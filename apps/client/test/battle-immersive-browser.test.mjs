@@ -594,12 +594,12 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   await page.waitForFunction(health=>Number(document.querySelector('.enemy-hero-zone .hero-health')?.textContent)<health,before);
   assert.equal(await hand.getAttribute('aria-expanded'),await page.locator('.own-hand .battle-card').count()>0?'true':'false');
   const rail=page.locator('.impact-rail');
-  await rail.locator('.impact-icon').nth(4).waitFor();
+  await rail.locator('.impact-icon').nth(2).waitFor();
   assert.ok(await rail.evaluate(el=>{
     const visible=el.getBoundingClientRect();
     const entries=[...el.querySelectorAll('.impact-icon')].slice(0,3).map(button=>button.getBoundingClientRect());
     const captions=[...document.querySelectorAll('.battle-dialogue-captions')].filter(node=>node.childElementCount).map(node=>node.getBoundingClientRect());
-    return el.scrollHeight>el.clientHeight&&entries.length===3&&entries.every(entry=>
+    return entries.length===3&&entries.every(entry=>
       entry.top>=visible.top-.5&&entry.bottom<=visible.bottom+.5&&captions.every(caption=>entry.bottom<=caption.top||entry.top>=caption.bottom));
   }),'three complete action records stay clear of dialogue');
   assert.ok(await rail.locator('.impact-icon').evaluateAll(buttons=>buttons.every(button=>{
@@ -609,9 +609,6 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
     return a.width>0&&b.width>0&&a.right<=b.left+.5;
   })), 'action glyphs have their own column');
   await page.screenshot({path:'ui-evidence/phone-action-rail.png'});
-  await rail.evaluate(el=>{el.scrollTop=el.scrollHeight;});
-  await page.getByRole('button',{name:'최신 행동으로 이동'}).click();
-  await page.waitForFunction(()=>document.querySelector('.impact-rail').scrollTop===0);
   for(const [width,height] of [[1366,768],[1920,1080]]){
     await page.setViewportSize({width,height});
     await rail.locator('.impact-icon').first().waitFor();

@@ -29,6 +29,7 @@ test('mobile hand keeps its size, visible costs and independent mana with zero t
               state.revision=++revision;
               state.activePlayer=fixture.view.seat;
               state.opponent.handCount=count;
+              Object.assign(state.opponent,{heroClass:'mage',mana:3,maxMana:5});
               Object.assign(state.self,{mana,maxMana,lockedMana,pendingOverload});
               state.self.handCount=count;
               const cards=['wolf','fatal_finish','iron_axe','grommash_hellscream','wolf','fatal_finish','wolf','iron_axe','wolf','wolf'];

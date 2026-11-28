@@ -1,3 +1,9 @@
+## 2026-11-28 — RUNEHALL v0.342.0
+
+- Short landscape battles mirror the hand counts, hand thumbnails and mana readouts. Deck counters sit on the left. The expanded hand keeps its card dimensions and reserves room for a two-column mana panel, including spent, future and overloaded slots.
+- The public action rail omits plain turn transitions while retaining turn-boundary effects and stored history. Mobile taps open an entry and native scrolling can keep older entries in view. Mouse hover remains available on large screens.
+- The offline/PWA build for this release combines the published v0.341.0 reward-track executable with the battle UI from this branch. The v0.341.0 Pages commit is pinned and its game files are checksum-verified before assembly.
+
 ## 2026-11-28 — RUNEHALL v0.340.0
 
 - Class textures form a continuous bevel around all four edges. Actionable cards, units, heroes and powers use a shared green glow.
