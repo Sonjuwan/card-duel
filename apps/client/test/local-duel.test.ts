@@ -194,10 +194,10 @@ test('offline ledger preserves old receipts, guards duplicate settlement and car
   ownedDeck(basicDeck(catalog,'mage'),catalog,record.profile);assert.equal(rankInfo(record.profile.rank,growth.ranks).rank,record.profile.rank);
 });
 
-test('190 synthetic offline ranked results reach the complete ladder without same-day quest replacement and survive backup reloads',()=>{
+test('500 synthetic offline ranked results reach the complete ladder without same-day quest replacement and survive backup reloads',()=>{
   const growth=offlineGrowth(catalog);let record=readOfflineGrowth(undefined,growth),expectedXp=0,allCardsAt=0;
   const visited=new Set<number>(),questClasses=new Set<string>();let first:ReturnType<typeof createOfflineRankedInput>['ranked'];
-  for(let i=0;i<190;i++){
+  for(let i=0;i<500;i++){
     const profile=record.profile,quest=questStatus(profile.questGames),outcome=i%2===0?'win':'loss';
     const deck=recommendedOwnedDeck(catalog,growth,quest.heroClass,profile,i+1),ranked=createOfflineRankedInput({...savedInput,seed:i+1,code:`full-growth-${i}`,deck},record,growth),context=ranked.ranked!;
     if(i===0)first=context;visited.add(context.rank);questClasses.add(quest.heroClass);
@@ -207,8 +207,8 @@ test('190 synthetic offline ranked results reach the complete ladder without sam
     if(!allCardsAt&&record.profile.ownedCards.length===382)allCardsAt=i+1;
     if((i+1)%30===0)record=decodeGrowthBackup(JSON.parse(JSON.stringify(createGrowthBackup(record,growth))),growth);
   }
-  assert.equal(visited.size,25);assert.equal(questClasses.size,2);assert.equal(record.profile.rank,25);assert.equal(record.profile.ownedCards.length,382);assert.ok(allCardsAt>0&&allCardsAt<190);
-  assert.equal(record.profile.matchStats?.ranked.wins,95);assert.equal(record.profile.matchStats?.ranked.losses,95);assert.equal(questStatus(record.profile.questGames).completed,1);assert.equal(record.profile.revision,190);assert.equal(record.settledMatchIds.length,190);
+  assert.equal(visited.size,25);assert.equal(questClasses.size,2);assert.equal(record.profile.rank,25);assert.equal(record.profile.ownedCards.length,382);assert.ok(allCardsAt>0&&allCardsAt<500);
+  assert.equal(record.profile.matchStats?.ranked.wins,250);assert.equal(record.profile.matchStats?.ranked.losses,250);assert.equal(questStatus(record.profile.questGames).completed,1);assert.equal(record.profile.revision,500);assert.equal(record.settledMatchIds.length,500);
   assert.equal(settleOfflineRanked(record,growth,first!,{matchId:'full-growth-0',rank:1,heroClass:'warrior',mode:'ranked',outcome:'win',eligible:true}),record);
 });
 
