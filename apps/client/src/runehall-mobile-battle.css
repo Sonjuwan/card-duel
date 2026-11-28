@@ -3,8 +3,9 @@
   .game-main .duel-screen.preview-compact .battle-arena.classic-table{
     --rh-impact-size:clamp(25px,7.45dvh,33px);
     --rh-mobile-y:max(4px,env(safe-area-inset-top),env(safe-area-inset-bottom));
-    --rh-mobile-hand-width:57px;
+    --rh-mobile-hand-width:71px;
     --rh-mobile-hand-height:44px;
+    --rh-mobile-mana-width:57px;
     --rh-mobile-mana-gap:4px;
     --rh-mobile-edge:max(4px,env(safe-area-inset-right));
     --rh-mobile-left:max(5px,env(safe-area-inset-left));
@@ -54,10 +55,11 @@
   }
   .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot,
   .game-main .duel-screen.preview-compact .own-hand .folded-cards i{
-    position:absolute;width:18px!important;height:27px!important;min-height:0;
+    position:absolute;box-sizing:border-box;width:18px!important;height:27px!important;min-height:0;
     inset:2px auto auto 5px;margin:0!important;border-radius:3px;
     transform:rotate(-16deg)!important;transform-origin:bottom center;
   }
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:not(:first-child){margin-left:0!important}
   .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:nth-child(2),
   .game-main .duel-screen.preview-compact .own-hand .folded-cards i:nth-child(2){transform:none!important}
   .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:nth-child(3),
@@ -158,7 +160,7 @@
     top:auto!important;bottom:var(--rh-mana-inset)!important;
   }
   .game-main .duel-screen.preview-compact .battle-mana .mana-display{
-    box-sizing:border-box;width:var(--rh-mobile-hand-width)!important;height:24px;
+    box-sizing:border-box;width:var(--rh-mobile-mana-width)!important;height:24px;
     padding:1px 2px;gap:0;font-variant-numeric:tabular-nums;
   }
   .game-main .duel-screen.preview-compact .battle-mana .mana-number{font:850 14px/1 system-ui;color:#e5f5ff}

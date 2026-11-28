@@ -137,6 +137,17 @@ test('mobile hand keeps its size, visible costs and independent mana with zero t
         assert.ok(report.overlap>=.33&&report.overlap<=.501,diagnostic);
         assert.ok(Math.abs(report.center-width/2)<2,diagnostic);
         if(count===10&&width<=844)assert.ok(report.cards[1].left-report.cards[0].left<card.width,diagnostic);
+        if(count===10){
+          const hands=await page.evaluate(()=>['.arena-field>.hidden-hand','.folded-hand'].map(selector=>{
+            const panel=document.querySelector(selector),box=panel.getBoundingClientRect();
+            const readout=panel.querySelector('.compact-hand-count,b').getBoundingClientRect();
+            const cards=[...panel.querySelectorAll('.opponent-card-slot,.folded-cards>i')].slice(0,3).map(card=>card.getBoundingClientRect());
+            return {innerRight:box.right-readout.right,artGap:readout.left-Math.max(...cards.map(card=>card.right)),
+              cardSizes:cards.map(card=>[card.width.toFixed(2),card.height.toFixed(2)])};
+          }));
+          assert.ok(hands.every(hand=>hand.innerRight>1&&hand.artGap>=1),JSON.stringify({width,hands}));
+          assert.deepEqual(hands[0].cardSizes,hands[1].cardSizes);
+        }
       }
       if([1,5,7,10].includes(count)){
         await page.screenshot({path:'ui-evidence/hand-'+width+'-'+count+'.png'});
