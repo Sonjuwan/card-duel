@@ -3,13 +3,19 @@ import { scaledBattleTiming } from '../../../packages/protocol.ts';
 import type { BattleAnimation, RoomView } from '../../../packages/protocol.ts';
 
 export const discardRevealDuration=(speed:RoomView['animationSpeed'])=>speed==='fast'?1375:2500;
-export type PlaybackCue={windup?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number};
+export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number};
 export function freshAcceptedAnimation(before:RoomView,after:RoomView):BattleAnimation|null{
   if(before.code!==after.code||before.seat!==after.seat||before.state?.phase!=='playing'||!after.state||after.state.revision!==before.state.revision+1||after.animation?.revision!==after.state.revision)return null;
   return after.animation;
 }
 export function nextPlayback(before:RoomView,after:RoomView):PlaybackCue|null{
   if(after.animationSpeed==='instant')return null;const animation=freshAcceptedAnimation(before,after);if(!animation)return null;
+  if(animation.kind==='attack'||animation.kind==='heroAttack'){
+    const scale=after.animationSpeed==='fast'?.55:1;
+    const beat=(ms:number)=>Math.round(ms*scale);
+    const effect=animation.events?.some(event=>event.kind==='death'||event.kind==='deathrattle'||event.kind==='secretTriggered');
+    return {animation,before,after,windup:beat(400),impact:beat(500),contact:beat(665),returnAt:beat(790),duration:beat(effect?1100:790)};
+  }
   return {animation,before,after,...scaledBattleTiming(animation,after.animationSpeed)};
 }
 type PlaybackClock={schedule:(fn:()=>void,ms:number)=>ReturnType<typeof setTimeout>;cancel:(timer:ReturnType<typeof setTimeout>)=>void};
@@ -46,11 +52,13 @@ export class PlaybackTimeline {
     const next=this.pending.shift();if(!next)return;
     const playback=nextPlayback(this.current,next);
     if(!playback){this.show(next);this.process();return;}
-    if(playback.animation.kind==='attack'||playback.animation.kind==='heroAttack'){
-      const windup=playback.impact*700/820;
+    if(playback.windup!==undefined&&playback.contact!==undefined&&playback.returnAt!==undefined){
+      const windup=playback.windup;
       const credit=Math.min(windup,this.attackCredit(playback.animation));
       playback.windup=windup-credit;
       playback.impact-=credit;
+      playback.contact-=credit;
+      playback.returnAt-=credit;
       playback.duration-=credit;
     }
     this.running=true;this.onCue(playback);

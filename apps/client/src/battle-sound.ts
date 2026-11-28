@@ -171,8 +171,9 @@ export function playBattleSound(a:BattleAnimation,theme:FxTheme,beat:'start'|'lu
       const weight=Math.min(1.8,.65+attack*.105);
       tone(82,31,.25+Math.min(attack,12)*.035,.36*weight,'sine');
       noise(.18+Math.min(attack,12)*.022,1650,85,.32*weight,0,'lowpass');
-      if(attack>=5){noise(.6+Math.min(attack,12)*.06,850,340,.12*weight,.08,'bandpass');tone(103,62,.65,.10*weight,'triangle',.12);}
-      if(attack>=9){noise(1.15,1600,450,.17,.16,'bandpass');tone(61,26,.82,.32,'sine',.04);}
+      if(attack>=3)tone(148,69,.22,.14*weight,'triangle',.025);
+      if(attack>=6){noise(.6+Math.min(attack,12)*.06,850,340,.12*weight,.08,'bandpass');tone(103,62,.65,.10*weight,'triangle',.12);}
+      if(attack>=10){noise(1.15,1600,450,.17,.16,'bandpass');tone(61,26,.82,.32,'sine',.04);}
       tone(122+variant*18,48,.20,.42*intensity,'sine');
       tone(205+variant*34,87,.145,.18*intensity,'triangle');
       noise(.096,2300+variant*560,540,.34*intensity);

@@ -25,3 +25,4 @@ import './runehall-book-type.css';
 import './runehall-minion-status.css';
 import './runehall-action-glow.css';
 import './runehall-mobile-battle.css';
+import './runehall-grand-hall.css';

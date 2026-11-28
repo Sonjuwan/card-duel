@@ -288,7 +288,8 @@ test('accepted attack metadata is public, mirrored on both seats, and uses exact
   const {after,animation}=action(s,{type:'attack',attackerId:'public-wolf',target:{kind:'hero'}});
   assert.deepEqual(animation,{revision:after.revision,actor:0,kind:'attack',attackerId:'public-wolf',target:enemyHero,heavy:true});
   const own=nextPlayback(room(s,0),room(after,0,animation))!,opponent=nextPlayback(room(s,1),room(after,1,animation))!;
-  assert.equal(own.duration,1300);assert.equal(own.impact,820);assert.equal(opponent.impact,own.impact);
+  assert.equal(own.duration,790);assert.equal(own.windup,400);assert.equal(own.impact,500);
+  assert.equal(own.contact,665);assert.equal(own.returnAt,790);assert.equal(opponent.impact,own.impact);
   assert.deepEqual(impactChanges(own.before.state!,own.after.state!,0),[{side:1,target:enemyHero,kind:'damage',amount:5}]);
   assert.deepEqual(impactChanges(opponent.before.state!,opponent.after.state!,1),[{side:1,target:enemyHero,kind:'damage',amount:5}]);
 });
@@ -526,9 +527,9 @@ test('reserved windup credit leaves the travel, contact and return intact',()=>{
   },()=>900);
   timeline.receive(end,true);
   assert.equal(cues[0].windup,0);
-  assert.equal(cues[0].impact,120);
-  assert.equal(cues[0].duration,600);
-  assert.deepEqual(delays,[120,600]);
+  assert.equal(cues[0].impact,100);
+  assert.equal(cues[0].duration,390);
+  assert.deepEqual(delays,[100,390]);
 });
 
 test('Cruel Taskmaster uses the same valid minion targets on either side',()=>{

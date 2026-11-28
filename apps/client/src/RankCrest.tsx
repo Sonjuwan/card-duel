@@ -25,6 +25,10 @@ export function RankCrest({rank}:{rank:RankInfo}){
     {(tier===1||tier===4)&&<path d={wings} fill={`url(#${id})`} stroke={light} strokeLinejoin="round"/>}
     <path d={shape} fill={`url(#${id})`} stroke={light} strokeWidth="2.5"/>
     <path d={shape} transform="translate(8.4 7.84) scale(.86)" fill="#141724" stroke={dark} strokeWidth="2"/>
+    {tier===0&&<path d="m32 36 8-4m-5 11 6-2m40-10 7 4m-7 4 4 2m-49 28 6 7m35 0 6-7" fill="none" stroke={light} strokeWidth="1.6" opacity=".58"/>}
+    {tier===1&&<path d="M34 55Q41 31 53 30M86 55Q79 31 67 30M38 65Q41 78 53 85M82 65Q79 78 67 85" fill="none" stroke={light} opacity=".58"/>}
+    {tier===3&&<path d="m60 10 5 7-5 7-5-7Zm-39 42 5 7-5 7-5-7Zm78 0 5 7-5 7-5-7Z" fill={gem} stroke={light}/>}
+    {tier===4&&<path d="m14 18 3 6 6 3-6 3-3 6-3-6-6-3 6-3Zm92 0 3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" fill={gem} stroke={light} strokeWidth=".75"/>}
     {tier===2||tier===4?<path d={crown} fill={`url(#${id})`} stroke={light} strokeWidth="1.8" strokeLinejoin="round"/>:null}
     {tier>=3&&<path d="M60 26 88 42 92 68 60 92 28 68 32 42Z" fill={`url(#${id}-stone)`} stroke={gem} strokeWidth={1+tier*.27}/>}
     {tier===4&&<path d="M60 26 46 47 41 67 60 92 79 67 74 47Z M32 42 46 47H74l14-5 M28 68l13-1h38l13 1" fill="none" stroke={light} opacity={division===1?.8:.55}/>}

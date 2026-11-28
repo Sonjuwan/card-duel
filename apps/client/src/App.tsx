@@ -1,3 +1,5 @@
+import {SlotManagement} from './SlotManagement.tsx';
+import {holdSlotWhilePlaying,retrySlotCleanup} from './slot-reset.ts';
 import {questDay,questTimeZone} from '../../../packages/quest-calendar.ts';
 import {PlayerGrowth,RunehallHome} from './RunehallHome.tsx';
 import runehallMark from './assets/runehall-mark.svg';
@@ -53,7 +55,7 @@ import {OfflineGrowthPanel,OfflineDeveloperPanel} from './OfflineGrowthPanel.tsx
 import {readDecks,saveNamedDeck,deleteNamedDeck,withDeckLibraryLock,deckLibraryAfterWriteFailure,checkedDeckLibrary} from './named-decks.ts';
 import {watchDeckLibraryChanges} from './deck-library-sync.ts';
 import type {NamedDeck} from './named-decks.ts';
-import {SOLO_SLOTS,readSelectedSlot,rememberSlot,soloSlotStorage,hasSlotLocalData,slotPreviewRefreshAction,currentSoloNamespace} from './solo-slots.ts';
+import {SOLO_SLOTS,readSelectedSlot,rememberSlot,soloSlotStorage,hasSlotLocalData,slotPreviewRefreshAction,currentSoloNamespace,readSlotReset,slotResetKey} from './solo-slots.ts';
 import {rankInfo} from '../../../packages/progression.ts';
 import type {SoloSlot,SlotStorage} from './solo-slots.ts';
 import project from '../../../package.json';
@@ -291,7 +293,14 @@ export function App(props:AppProps={}){
 function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const lossOnExit=standalone&&currentSoloNamespace()==='ui-preview';
-  const makeWorker=(target:SoloSlot,developerFree=false)=>{if(!baseWorkerFactory)throw Error('저장 슬롯 작업 스레드가 없습니다.');const worker=baseWorkerFactory();if(standalone&&(developerFree||target!==1||currentSoloNamespace()==='ui-preview'))worker.postMessage({type:'selectSlot',slot:target,...(developerFree?{developerFree:true}:{}),...(currentSoloNamespace()==='ui-preview'?{namespace:'ui-preview'}:{})});return worker;};
+  const makeWorker=(target:SoloSlot,developerFree=false)=>{
+    if(!baseWorkerFactory)throw Error('저장 슬롯 작업 스레드가 없습니다.');
+    const namespace=currentSoloNamespace(),generation=standalone?readSlotReset(target,namespace).generation:'';
+    const worker=baseWorkerFactory();
+    if(standalone&&(developerFree||target!==1||namespace==='ui-preview'||generation))
+      worker.postMessage({type:'selectSlot',slot:target,...(developerFree?{developerFree:true}:{}),...(namespace==='ui-preview'?{namespace}:{}),...(generation?{generation}:{})});
+    return worker;
+  };
   const workerFactory=baseWorkerFactory?()=>makeWorker(slot):undefined;
   const socketRef=useRef<Socket<ServerEvents,ClientEvents>|null>(null);const sessionRef=useRef<Session|null>(standalone?null:readSession());
   const ticketRef=useRef<string|null>(standalone?null:readRoomTicket(sessionStore())),connectionEpoch=useRef(0);
@@ -303,6 +312,20 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const [connected,setConnected]=useState(false),[room,setRoom]=useState<RoomView|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[code,setCode]=useState('');
   const [workerStalled,setWorkerStalled]=useState(false),workerStalledRef=useRef(false);
   const markWorkerStalled=(message:string)=>{if(workerRef.current){workerStalledRef.current=true;setWorkerStalled(true);setError(message);}};
+  useEffect(()=>{
+    if(!standalone)return;
+    retrySlotCleanup();
+    const key=slotResetKey(slot,currentSoloNamespace());
+    const sync=(event:StorageEvent)=>{
+      if(event.key!==key)return;
+      const previous=event.oldValue?JSON.parse(event.oldValue).generation:'';
+      const next=event.newValue?JSON.parse(event.newValue).generation:'';
+      if(previous!==next)location.reload();
+    };
+    window.addEventListener('storage',sync);
+    return ()=>window.removeEventListener('storage',sync);
+  },[standalone,slot]);
+  useEffect(()=>standalone&&(busy||room)?holdSlotWhilePlaying(slot):undefined,[standalone,slot,busy,!!room]);
   const acknowledgeWorker=(clearDelayMessage=false)=>{clearWatchdog();if(workerStalledRef.current&&clearDelayMessage)setError('');workerStalledRef.current=false;setWorkerStalled(false);};
   const [account,setAccount]=useState<AccountView|null>(null);
   const [offlineProfile,setOfflineProfile]=useState<AccountProfile>();
@@ -663,7 +686,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     ?masteryTier(careerOf(activeProfile).heroes[playerHero]?.xp??0):0;
   return <main className={room?'game-main':lossOnExit?'lobby-main preview-lobby':'lobby-main'} data-game-viewport="landscape"><header className="app-header"><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?'● 오프라인 솔로':connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu}/>
     <div className="screen-content" id="card-duel-screen" ref={screenScrollRef}>
-    {!room&&<div className="lobby-settings-entry"><LobbyDialog label="설정" icon="⚙"><AudioMixer/>{standalone&&<OfflineStatus/>}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
+    {!room&&<div className="lobby-settings-entry"><LobbyDialog label="설정" icon="⚙"><AudioMixer/>{standalone&&<OfflineStatus/>}{standalone&&<SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/>}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
     {toast&&!error&&!room&&(!toast.homeOnly||lobbyView==='home')&&<ToastNotice key={toast.text} kind={toast.kind}>{toast.text}</ToastNotice>}
     {(error||workerStalled)&&<div className="error game-error-toast" role="alert">{error||'기기 AI 작업 응답을 기다리는 중입니다.'}{workerStalled?<><small>응답을 기다리거나 마지막으로 저장된 상태를 복구할 수 있습니다.</small><button type="button" className="secondary" onClick={recoverStalledWorker}>마지막 저장으로 복구</button></>:<button className="secondary" onClick={()=>setError('')}>닫기</button>}</div>}
     {updatePending&&<div className="account-maintenance" role="status">서버에 새 게임 버전이 준비되었습니다. 지금 기기 AI 대전은 유지되며 로비로 돌아가면 최신 버전이 적용됩니다. 카드 설정이 달라진 경우 이전 저장 경기의 이어하기는 제한될 수 있으니 현재 경기를 마치는 것을 권장합니다.</div>}

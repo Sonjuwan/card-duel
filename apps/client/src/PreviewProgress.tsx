@@ -1,3 +1,4 @@
+import rewardThemes from '../../../data/progression/reward-road-themes.json';
 import {nextQuestMidnight} from '../../../packages/quest-calendar.ts';
 import {careerOf,totalMatches,winPercentage} from '../../../packages/career.ts';
 import {QUEST_SLOTS} from '../../../packages/quest-types.ts';
@@ -82,7 +83,7 @@ function RewardRoad({path,owned,xp,status,pathNav,reservedXp,onCatalog}:{
   const nextCard=rewards[next]?.cards[0]?.cardId;
   const playable=nextCard?catalog[nextCard]:undefined;
   const rarity=nextCard?(preview.get(nextCard)?.rarity??(playable?.kind!=='coin'?playable?.rarity:undefined)):undefined;
-  return <section className="reward-road" aria-label="보상의 길" onTouchStart={e=>{touch.current=e.touches[0]?.clientX??null;}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{
+  return <section className="reward-road" data-reward-theme={(rewardThemes[path.id as keyof typeof rewardThemes]??rewardThemes.original).theme} aria-label="보상의 길" onTouchStart={e=>{touch.current=e.touches[0]?.clientX??null;}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{
     const x=e.changedTouches[0]?.clientX;
     if(touch.current!==null&&x!==undefined&&Math.abs(x-touch.current)>45)turn(x<touch.current?1:-1);
     touch.current=null;

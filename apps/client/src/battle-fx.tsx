@@ -180,9 +180,9 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       prepareFxGhost(ghost);layer.parentElement?.append(ghost);ghosts.push(ghost);
       const geometry={left:`${box.left-rect.left}px`,top:`${box.top-rect.top}px`,width:`${box.width}px`,height:`${box.height}px`};
       const dies=a.attackerId&&impacts.some(i=>i.kind==='leave'&&i.target.kind==='minion'&&i.target.instanceId===a.attackerId);
-      const windup=(cue.windup??cue.impact*700/820)/cue.duration;
-      const hold=Math.min(1,at+180*(cue.impact-(cue.windup??cue.impact*700/820))/120/cue.duration);
-      const returned=at+(1-at)*(dies?.48:1);
+      const windup=(cue.windup??0)/cue.duration;
+      const hold=(cue.contact??cue.impact)/cue.duration;
+      const returned=(cue.returnAt??cue.duration)/cue.duration;
       const prepared='translate('+(-dx*.095)+'px,'+(-dy*.095)+'px) scale(1.08)';
       const collided='translate('+(dx*reach)+'px,'+(dy*reach)+'px) scale(1.13)';
       animations.push(caster.animate([{opacity:0},{opacity:0}],{duration:cue.duration,fill:'none'}));
@@ -192,7 +192,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         {...geometry,transform:prepared,opacity:1,offset:windup,easing:'cubic-bezier(.66,0,.9,.55)'},
         {...geometry,transform:collided,opacity:1,offset:at},
         {...geometry,transform:collided,opacity:1,offset:hold,easing:'ease-out'},
-        {...geometry,transform:'translate(0,0) scale(1)',opacity:1,offset:returned},
+        {...geometry,transform:dies?collided:'translate(0,0) scale(1)',opacity:dies?0:1,offset:returned},
         {...geometry,transform:dies?'translateY(14px) scale(.38) rotate(-12deg)':'translate(0,0) scale(1)',opacity:dies?0:1,offset:1}
       ],{duration:cue.duration,fill:'both'}));
     }
@@ -279,6 +279,8 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     }
     const start=performance.now(),feedback=impactFeedback(a,impacts);
     if(a.kind==='attack'||a.kind==='heroAttack'){feedback.attackPower=a.kind==='heroAttack'?actor.heroAttack+(actor.weapon?.attack??0):actor.board.find(m=>m.instanceId===a.attackerId)?.attack;}
+    const power=feedback.attackPower??0;
+    const impactTier=Number(power>=3)+Number(power>=6)+Number(power>=10);
     const recovery=cue.duration-cue.impact;
     const trace=a.events??[];
     const deathBeat=(key:string)=>{
@@ -288,13 +290,14 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     const hasDeath=trace.some(event=>event.kind==='death');
     const secretBeat=Math.max(0,trace.findIndex(event=>event.kind==='secretTriggered'))*35;
     playBattleSound(a,theme,'start');
-    if(attack)timeouts.push(setTimeout(()=>playBattleSound(a,theme,'lunge'),cue.windup??cue.impact*700/820));
+    if(attack)timeouts.push(setTimeout(()=>playBattleSound(a,theme,'lunge'),cue.windup??0));
     const impact=()=>{
       if(impacted||document.hidden)return;impacted=true;playBattleSound(a,theme,'impact',feedback);playBattleHaptic(a,feedback,seat);
       if(feedback.shake>0&&!reduced&&!spatialInvalid){
         for(const change of impacts.filter(change=>change.kind==='damage'||change.kind==='shield')){
           const struck=elementFor(arena,change.target,seat)?.querySelector('.minion-medallion,.hero-emblem');
-          struck?.animate([{translate:'0'},{translate:'-5px 2px'},{translate:'4px -2px'},{translate:'0'}],{duration:270,easing:'ease-out'});
+          const shift=attack?Math.round(2+impactTier*1.5):5;
+          struck?.animate([{translate:'0'},{translate:`${-shift}px 2px`},{translate:`${shift-1}px -2px`},{translate:'0'}],{duration:attack?140+impactTier*12:270,easing:'ease-out'});
         }
       }
       const departureSound=departureSoundKind(impacts);
@@ -354,7 +357,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         }
         if(elapsed>=cue.impact){
           resolveNewPositions();
-          if(!reduced&&!spatialInvalid&&a.kind!=='turn'&&a.kind!=='choice')burst(ctx,to,u,a.blocked||feedback.kind==='armor'?'gold':theme,a.heavy&&feedback.kind!=='armor'?1.65:1.0,a.revision,budget.particleDensity,particlesFor);
+          if(!reduced&&!spatialInvalid&&a.kind!=='turn'&&a.kind!=='choice')burst(ctx,to,u,a.blocked||feedback.kind==='armor'?'gold':theme,attack?.7+impactTier*.28:a.heavy&&feedback.kind!=='armor'?1.65:1.0,a.revision,budget.particleDensity,particlesFor);
           if(!reduced)for(const [index,event] of trace.entries()){
             if(event.kind!=='fatigue'&&event.kind!=='deathrattle')continue;
             const p=event.kind==='deathrattle'?positions.get(targetKey(event.target)):center(elementFor(arena,event.target,seat));
