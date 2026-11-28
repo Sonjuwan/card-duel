@@ -21,6 +21,13 @@ export function refreshAuras(s:GameState):void{
       if(aura.target!=='allOtherMinions'&&source.owner!==target.owner)continue;
       if(aura.target==='adjacentFriendlyMinions'&&Math.abs(source.index-target.index)!==1)continue;
       const def=s.catalog[target.minion.cardId];if(aura.tribe&&(def?.kind!=='minion'||def.tribe!==aura.tribe))continue;
+      if(aura.diverseNeighbors){
+        const left=board.find(b=>b.owner===source.owner&&b.index===source.index-1),right=board.find(b=>b.owner===source.owner&&b.index===source.index+1);
+        const a=left?s.catalog[left.minion.cardId]:undefined,b=right?s.catalog[right.minion.cardId]:undefined;
+        if(a?.kind==='minion'&&b?.kind==='minion'&&a.tribe!=='none'&&b.tribe!=='none'&&a.tribe!==b.tribe){
+          const sum=totals.get(target.minion)!;sum.attack+=aura.diverseNeighbors.attack;sum.health+=aura.diverseNeighbors.health;continue;
+        }
+      }
       const sum=totals.get(target.minion)!;sum.attack+=aura.attack;sum.health+=aura.health;
     }
   }
@@ -33,7 +40,12 @@ export function refreshAuras(s:GameState):void{
       if(dh>0)emitCombat(s,{kind:'healthBuff',owner,amount:dh});
     }
     m.attack+=da;m.maxHealth+=dh;m.health=Math.min(m.maxHealth,m.health+dh);m.auraAttack=next.attack;m.auraHealth=next.health;
-    const def=s.catalog[m.cardId];if(!m.silenced&&def.kind==='minion'&&def.attackEqualsHealth)m.attack=Math.max(0,m.health);
+    const def=s.catalog[m.cardId];
+    m.attack+=m.appliedAttackDebuff??0;
+    if(!m.silenced&&def.kind==='minion'&&def.attackEqualsHealth)m.attack=Math.max(0,m.health);
+    const reduction=Math.min(Math.max(0,m.attack),m.attackDebuffs?.reduce((n,d)=>n+d.amount,0)??0);
+    if(reduction)m.appliedAttackDebuff=reduction;else delete m.appliedAttackDebuff;
+    m.attack-=reduction;
     const wasWind=m.auraWindfury===true,nowWind=windfury.has(m);if(nowWind)m.auraWindfury=true;else delete m.auraWindfury;
     if(owner===s.activePlayer&&wasWind!==nowWind&&(m.summonedTurn!==s.turn||m.keywords?.includes('charge')||m.keywords?.includes('rush')||charge.has(m)||m.returnController!==undefined)){const limit=(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0);m.attacksRemaining=Math.max(0,limit);}
     const was=m.auraCharge===true,now=charge.has(m);if(now)m.auraCharge=true;else delete m.auraCharge;

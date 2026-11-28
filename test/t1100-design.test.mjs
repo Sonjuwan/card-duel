@@ -6,7 +6,8 @@ import {CardStore} from '../apps/server/card-store.ts';
 import compiled from '../data/designs/t1100/compiled-basic.json' with {type:'json'};
 import tokens from '../data/designs/t1100/compiled-tokens.json' with {type:'json'};
 import firstPatch from '../data/designs/t1100/compiled-patch-01.json' with {type:'json'};
-import patch from '../data/designs/t1100/compiled-patch-02.json' with {type:'json'};
+import secondPatch from '../data/designs/t1100/compiled-patch-02.json' with {type:'json'};
+import patch from '../data/designs/t1100/compiled-patch-03.json' with {type:'json'};
 import preview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
 const bytes=readFileSync(new URL('../data/designs/t1100/runehall-t1100-design.json',import.meta.url));
@@ -60,21 +61,28 @@ test('T1100 reward preview and staged card faces match the canonical design',()=
 
 test('the active server catalog uses the verified T1100 definitions and preserves every other card',()=>{
   const store=new CardStore();
-  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.25.0.json');
-  assert.equal(version,'v0.26.0.json');
+  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.26.0.json');
+  const {cards:first}=store.read('v0.25.0.json');
+  assert.equal(version,'v0.27.0.json');
   const {cards:released}=store.read('v0.24.0.json');
   const firstUpdates=new Map(firstPatch.map(card=>[card.id,card]));
   const releasedIds=new Set(released.map(card=>card.id));
-  assert.deepEqual(previous,[...released.map(card=>firstUpdates.get(card.id)??card),...firstPatch.filter(card=>!releasedIds.has(card.id))]);
+  assert.deepEqual(first,[...released.map(card=>firstUpdates.get(card.id)??card),...firstPatch.filter(card=>!releasedIds.has(card.id))]);
+  const secondUpdates=new Map(secondPatch.map(card=>[card.id,card]));
+  const firstIds=new Set(first.map(card=>card.id));
+  assert.deepEqual(previous,[...first.map(card=>secondUpdates.get(card.id)??card),...secondPatch.filter(card=>!firstIds.has(card.id))]);
+  assert.equal(active.length,607);
+  assert.equal(active.filter(card=>card.collectible!==false).length,535);
+  assert.deepEqual(new Set(active.map(card=>card.id)),new Set(source.cards.map(card=>card.id)));
   const updates=new Map(patch.map(card=>[card.id,card]));
   const oldIds=new Set(previous.map(card=>card.id));
   const additions=patch.filter(card=>!oldIds.has(card.id));
   assert.equal(patch.length,updates.size);
   assert.deepEqual(active,[...previous.map(card=>updates.get(card.id)??card),...additions]);
-  assert.equal(additions.filter(card=>card.collectible!==false).length,92);
-  assert.equal(additions.filter(card=>card.collectible===false).length,11);
+  assert.equal(additions.filter(card=>card.collectible!==false).length,36);
+  assert.equal(additions.filter(card=>card.collectible===false).length,3);
   const byId=new Map(source.cards.map(card=>[card.id,card]));
-  for(const card of patch){
+  for(const card of [...firstPatch,...secondPatch,...patch]){
     const spec=byId.get(card.id);
     assert.equal(card.name,spec.name,card.id);
     assert.equal(card.class,classes[spec.class]??'neutral',card.id);

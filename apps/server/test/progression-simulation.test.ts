@@ -7,9 +7,9 @@ import {loadCatalog} from '../server.ts';
 const catalog=loadCatalog(),growth=buildGrowth(catalog);
 test('forecast reaches all 25 ranks and all cards at hypothetical positive win rates without violating rank XP gates',()=>{
   const summary=[35,50,70].map(win=>simulateGrowth(growth,win));
-  assert.deepEqual(summary.map(r=>[r.rank25At,r.allCardsAt]),[[206,174],[144,149],[103,126]]);
+  assert.deepEqual(summary.map(r=>[r.rank25At,r.allCardsAt]),[[206,240],[144,206],[103,179]]);
   for(const run of summary){
-    assert.equal(run.rank,25);assert.equal(run.ownedCards,growth.starterIds.length+growth.unlocks.length);
+    assert.equal(run.rank,25);assert.equal(run.ownedCards,535);
     assert.equal(run.milestones.length,25);assert.equal(run.wins,Math.floor(run.games*run.winPercent/100));
     for(const [index,m] of run.milestones.entries()){
       assert.equal(m.rank,index+1);assert.ok(m.xp>=(growth.ranks[index].minimumXp??0));

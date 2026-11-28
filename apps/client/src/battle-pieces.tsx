@@ -113,6 +113,7 @@ export function minionTags(m:Minion):string[]{return [
   ...(m.drawOnAttackOwners?.length?['공격 시 드로우']:[]),
   ...(m.deathrattleSummons?.length?['소환 죽음의 메아리']:[]),
   ...(m.frozenThroughTurn!==undefined?['빙결']:[]),
+  ...(m.attackBlockedThrough!==undefined?['일시적 공격 불가']:[]),
   ...(m.immuneThisTurn?['면역']:[]),
   ...(m.buffer?[`완충 ${m.buffer.amount}`]:[]),
   ...(m.returnController!==undefined?['임시 조종']:[]),

@@ -1,3 +1,4 @@
+import {rewardPaths,rewardPathXp} from '../../../packages/reward-road.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,8 +17,9 @@ test('25 ranked tiers span bronze 5 through diamond 1; each AI deck uses only it
   assert.equal(baseIds.size,382);
   assert.ok([...baseIds].every(id=>catalog[id]?.kind!=='coin'&&!id.startsWith('exp1_')));
   assert.deepEqual(buildGrowth(catalog),growth);assert.equal(new Set(growth.unlocks.map(c=>c.power)).size,24);
-  for(const r of RANKS)for(const hero of HERO_CLASSES){const deck=rankedBotDeck(catalog,growth,hero,r.deckPower,123);validateDeck(deck,catalog);assert.ok(deck.cards.every(id=>growth.starterIds.includes(id)||growth.unlocks.some(c=>c.cardId===id&&c.power<=r.deckPower)));}
-  const powers=new Map(growth.unlocks.map(c=>[c.cardId,c.power]));for(const hero of HERO_CLASSES){let last=0;for(const tier of RANKS){const deck=rankedBotDeck(catalog,growth,hero,tier.deckPower,123),total=deck.cards.reduce((sum,id)=>sum+(powers.get(id)??1),0);assert.ok(total>=last,`${hero} ${tier.rank}`);last=total;}const high=rankedBotDeck(catalog,growth,hero,25,123);assert.ok(last>30);assert.ok(high.cards.some(id=>(powers.get(id)??1)>=20));}
+  const fullUnlocks=rewardPaths(growth).flatMap(path=>path.unlocks);
+  for(const r of RANKS)for(const hero of HERO_CLASSES){const deck=rankedBotDeck(catalog,growth,hero,r.deckPower,123);validateDeck(deck,catalog);assert.ok(deck.cards.every(id=>growth.starterIds.includes(id)||fullUnlocks.some(c=>c.cardId===id&&c.power<=r.deckPower)));}
+  const powers=new Map(fullUnlocks.map(c=>[c.cardId,c.power]));for(const hero of HERO_CLASSES){let last=0;for(const tier of RANKS){const deck=rankedBotDeck(catalog,growth,hero,tier.deckPower,123),total=deck.cards.reduce((sum,id)=>sum+(powers.get(id)??1),0);assert.ok(total>=last,`${hero} ${tier.rank}`);last=total;}const high=rankedBotDeck(catalog,growth,hero,25,123);assert.ok(last>30);assert.ok(high.cards.some(id=>(powers.get(id)??1)>=20));}
 });
 test('initial decks are legal for every class; higher-power cards unlock in increasing XP order',()=>{
   const initial=syncOwned(newProfile(),growth);for(const hero of HERO_CLASSES)ownedDeck(basicDeck(catalog,hero),catalog,initial);
@@ -27,7 +29,7 @@ test('initial decks are legal for every class; higher-power cards unlock in incr
   assert.ok(syncOwned({...all,xp:0},growth).ownedCards.includes(last.cardId)); // patches never revoke earned ownership
 });
 test('growth recommendation uses actual owned IDs, never all cards in a partly unlocked tier',()=>{
-  const xpTiers=[0,...[2,7,13,19,25].map(power=>growth.unlocks.find(c=>c.power===power)!.xp),growth.unlocks.at(-1)!.xp];
+  const xpTiers=[0,...[2,7,13,19,25].map(power=>growth.unlocks.find(c=>c.power===power)!.xp),rewardPaths(growth).reduce((xp,path)=>xp+rewardPathXp(path),0)];
   for(const xp of xpTiers){
     const profile=syncOwned({...newProfile(),xp},growth);
     for(const hero of HERO_CLASSES){

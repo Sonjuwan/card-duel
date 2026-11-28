@@ -202,7 +202,7 @@ test('nine heroes have six distinct original emotes and every collectible can sp
     const line=heroEmote(hero,0,key);assert.equal(line.kind,'emote');assert.ok(line.text);emotes.add(line.text);
   }
   assert.equal(emotes.size,54);
-  const cards=Object.values(catalog).filter(c=>c.kind!=='coin'&&c.collectible!==false);assert.equal(cards.length,499);
+  const cards=Object.values(catalog).filter(c=>c.kind!=='coin'&&c.collectible!==false);assert.equal(cards.length,535);
   for(const c of cards)for(const kind of ['play','attack','hit','death'] as const){
     const line=cardDialogue(c,'mage',0,kind,11);assert.equal(line.cardId,c.id);assert.equal(line.speaker,c.name);assert.equal(line.kind,kind);assert.ok(line.text);
   }

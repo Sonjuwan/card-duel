@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {DEFAULT_REWARD_PATHS} from '../../../packages/reward-path-config.ts';
+import {CardStore} from '../card-store.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {collectionBotDeck} from '../../../packages/collection-bot-deck.ts';
 import {activeRewardPath,rewardMilestones,rewardPathXp,rewardProgressXp} from '../../../packages/reward-road.ts';
@@ -13,6 +13,7 @@ import {LocalAccountStore,newProfile} from '../account-store.ts';
 import {loadCatalog} from '../server.ts';
 
 const catalog=loadCatalog(),growth=buildGrowth(catalog);
+const partial=buildGrowth(new CardStore().read('v0.26.0.json').catalog);
 
 test('all collectible Basics are granted and rarity rounds use every card exactly once',()=>{
   const collectible=Object.values(catalog).filter((card):card is Exclude<Card,{kind:'coin'}>=>card.kind!=='coin'&&card.collectible!==false);
@@ -36,8 +37,8 @@ test('all collectible Basics are granted and rarity rounds use every card exactl
   const ids=[...growth.starterIds,...growth.unlocks.map(item=>item.cardId)];
   assert.equal(new Set(ids).size,382);
   assert.equal(ids.length,382);
-  assert.equal(collectible.filter(card=>!ids.includes(card.id)).length,117);
-  assert.equal(growth.rewardPaths?.[1].unlocks.length,0);
+  assert.equal(collectible.filter(card=>!ids.includes(card.id)).length,153);
+  assert.equal(growth.rewardPaths?.[1].unlocks.length,153);
 });
 
 test('basic presets are legal independent copies, and a single owned card can improve a bot deck',()=>{
@@ -72,32 +73,23 @@ test('old owned IDs, saved decks and lifetime XP survive reordering and tighter 
 });
 
 test('configured expansion previews T1100 IDs and retains XP until the completed catalog is available',()=>{
-  const [original,expansion]=growth.rewardPaths!;
-  assert.deepEqual(decodeGrowthView(growth),growth);
+  const [original,expansion]=partial.rewardPaths!;
+  assert.deepEqual(decodeGrowthView(partial),partial);
   assert.deepEqual([original.cardIds.length,expansion.cardIds.length],[249,153]);
   assert.deepEqual([rewardPathXp(original),rewardPathXp(expansion)],[24900,15300]);
   assert.deepEqual(rewardMilestones(original).slice(-4).map(r=>[r.xp,r.cards.length]),[[22200,9],[23100,9],[24000,9],[24900,9]]);
   assert.deepEqual(rewardMilestones(expansion).slice(-4).map(r=>[r.xp,r.cards.length]),[[13600,9],[14200,6],[14800,6],[15300,5]]);
   assert.equal(expansion.preview!.cards.filter(card=>card.set==='잿빛 성채').length,30);
   assert.equal(expansion.preview!.cards.filter(card=>card.set==='강철 공방').length,123);
-  const waiting=syncOwned({...newProfile(),xp:40275},growth);
+  const waiting=syncOwned({...newProfile(),xp:40275},partial);
   assert.equal(waiting.ownedCards.length,382);
   assert.deepEqual(waiting.rewardRoad?.paths[expansion.id],{xp:15300,complete:false});
   assert.equal(waiting.rewardRoad?.reservedXp,75);
-  assert.deepEqual(syncOwned(decodeAccountProfile(waiting),growth),waiting);
+  assert.deepEqual(syncOwned(decodeAccountProfile(waiting),partial),waiting);
 });
 
-function fullFixture(){
-  const base=catalog.harvest_golem;
-  assert.equal(base.kind,'minion');
-  // Test card definitions supply IDs and rarity only. The playable catalog
-  // continues to use the release's validated card definitions.
-  const entries=DEFAULT_REWARD_PATHS[1].previewCards!.map(card=>[card.id,{...base,...card}]);
-  return buildGrowth({...catalog,...Object.fromEntries(entries)});
-}
-
-test('535-card fixture grants every exact boundary, with no early or duplicate bundle payout',()=>{
-  const full=fullFixture();
+test('the 535-card playable catalog grants every exact boundary, with no early or duplicate bundle payout',()=>{
+  const full=growth;
   const [original,expansion]=full.rewardPaths!;
   const firstLegend=original.unlocks.find(c=>c.xp===22200)!.cardId;
   const profile={...newProfile(),ownedCards:[firstLegend,'retired']};
@@ -118,12 +110,12 @@ test('535-card fixture grants every exact boundary, with no early or duplicate b
   assert.equal(at(25000).rewardRoad?.paths[expansion.id].xp,100);
   assert.equal(at(25000).ownedCards.length,384);
   assert.equal(at(40230).rewardRoad?.reservedXp,30);
-  const initiallyPending=syncOwned({...newProfile(),xp:40230},growth);
+  const initiallyPending=syncOwned({...newProfile(),xp:40230},partial);
   assert.deepEqual(syncOwned(initiallyPending,full),syncOwned({...newProfile(),xp:40230},full));
 });
 
 test('legacy completion is kept, partial independent XP is audited, and prior surplus stays reserved',()=>{
-  const full=fullFixture();
+  const full=growth;
   const original=growth.rewardPaths![0], priorPaths={original:{xp:5500,complete:true},'expansion-1':{xp:10,complete:false}};
   const migrated=syncOwned({...newProfile(),xp:5600,ownedCards:[...original.cardIds,'retired'],rank:10,questGames:12,
     rewardRoad:{selectedPathId:'expansion-1',paths:priorPaths}},full);
@@ -147,7 +139,7 @@ test('legacy completion is kept, partial independent XP is audited, and prior su
 });
 
 test('SQLite settlement crosses the route boundary once and reports newly awarded cards from both routes',async()=>{
-  const full=fullFixture(),store=new LocalAccountStore(':memory:',full);
+  const full=growth,store=new LocalAccountStore(':memory:',full);
   try{
     const account=await store.register('sequential@example.test','test-password');
     let n=0,profile=account.account.profile;

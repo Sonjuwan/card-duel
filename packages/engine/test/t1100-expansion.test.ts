@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {applyAction,createGame,starterDeck,validateDeck} from '../src/index.ts';
+import {applyAction,createGame,getPlayerView,starterDeck,validateDeck} from '../src/index.ts';
 import {CardStore} from '../../../apps/server/card-store.ts';
 import {candidates} from '../src/simulate.ts';
 import type {Action,GameState,HeroClass,Minion,PlayerId,Target} from '../src/index.ts';
@@ -192,4 +192,69 @@ test('first-time class expansion cards always have a legal action in a seeded re
     assert.ok(options.length,card.id);
     assert.doesNotThrow(()=>applyAction(s,0,options[0]),card.id);
   }
+});
+
+test('first deployment tracks distinct starting-deck originals and keeps private origin out of the opponent view',()=>{
+  let s=setup('druid');
+  s.players[0].hand=[
+    {cardId:'ogre',instanceId:'original-a',startDeckOwner:0},
+    {cardId:'ogre',instanceId:'original-b',startDeckOwner:0},
+    {cardId:'core_hound',instanceId:'generated'},
+  ];
+  for(const id of ['original-a','original-b','generated']){
+    s.players[0].mana=10;
+    s=applyAction(s,0,{type:'playCard',instanceId:id});
+  }
+  assert.deepEqual(s.players[0].deployments?.map(d=>d.instanceId),['original-a','original-b']);
+  assert.ok(!getPlayerView(s,1).opponent.board.some(m=>Object.hasOwn(m,'startDeckOwner')));
+  assert.equal(getPlayerView(s,1).opponent.deployments,undefined);
+  s.players[0].mana=10;
+  s=play(s,'twisting_nether');
+  assert.ok(s.players[0].deployments?.every(d=>d.died));
+  s.players[0].mana=10;
+  s=play(s,'exp1_c_0133');
+  assert.deepEqual(s.players[0].board.map(m=>m.cardId),['exp1_c_0133','ogre']);
+  assert.equal(s.players[0].board[1].startDeckOwner,undefined);
+  assert.equal(s.players[0].deployments?.length,2);
+});
+
+test('direct recruitment from the deck preserves original eligibility and summons no duplicate types',()=>{
+  let s=setup('druid');
+  s.players[0].deck=[
+    {cardId:'exp1_c_0500',instanceId:'deck-a',startDeckOwner:0},
+    {cardId:'exp1_c_0500',instanceId:'deck-b',startDeckOwner:0},
+    {cardId:'exp1_c_0425',instanceId:'deck-c',startDeckOwner:0},
+  ];
+  s=play(s,'exp1_c_0260');
+  assert.deepEqual(new Set(s.players[0].board.slice(1).map(m=>m.cardId)),new Set(['exp1_c_0500','exp1_c_0425']));
+  assert.equal(s.players[0].deck.length,1);
+  assert.equal(s.players[0].deployments?.length,2);
+});
+
+test('circuit replication pays at most once and a generated replica cannot trigger the next copy',()=>{
+  let s=setup('rogue');
+  s.players[0].hand=[];
+  for(const id of ['exp1_c_0431','exp1_c_0431','exp1_c_0390','exp1_c_0390'])board(s,0,id,4);
+  const target={kind:'minion' as const,instanceId:s.players[0].board[2].instanceId};
+  s=play(s,'exp1_t_0575',{target});
+  assert.equal(s.players[0].hand.length,1);
+  const replica=s.players[0].hand[0];
+  assert.equal(replica.noPartRecursion,true);
+  s=applyAction(s,0,{type:'playCard',instanceId:replica.instanceId,target});
+  assert.equal(s.players[0].hand.length,0);
+  assert.deepEqual(s.players[0].partIdsUsed,['exp1_t_0575']);
+});
+
+test('the Arcane Reflector consumes only after actual minion spell damage, after the spell has resolved',()=>{
+  let s=setup('mage');
+  s.players[1].secrets.push({cardId:'exp1_c_0291',instanceId:'secret'});
+  const minion=board(s,1,'wolf',5);
+  (s.players[1].board[0] as Minion).keywords=['divineShield'];
+  const target={kind:'minion' as const,instanceId:minion.instanceId};
+  s=play(s,'ice_shard',{target});
+  assert.equal(s.players[1].secrets.length,1);
+  s=play(s,'ice_shard',{target});
+  assert.equal(s.players[1].secrets.length,0);
+  assert.equal(s.players[0].health,27);
+  assert.ok(s.players[1].hand.some(c=>/^exp1_t_057[0-5]$/.test(c.cardId)));
 });

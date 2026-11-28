@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
 import {HERO_CLASSES,validateDeck} from '../../../packages/engine/src/index.ts';
 import {buildGrowth,ownedDeck,questStatus,recommendedOwnedDeck} from '../../../packages/progression.ts';
+import {rewardPaths,rewardPathXp} from '../../../packages/reward-road.ts';
 import {simulateGrowth} from '../../../packages/progression-simulation.ts';
 import type {AccountView,MatchAward} from '../../../packages/account-protocol.ts';
 import {LocalAccountStore} from '../account-store.ts';
@@ -15,7 +16,13 @@ import {loadCatalog} from '../server.ts';
 
 // This is a synthetic result ledger test, not a simulation of AI win strength.
 test('all 25 ranks, 9-class quests and the entire card collection persist across device sessions and restarts',async()=>{
-  const catalog=loadCatalog(),growth=buildGrowth(catalog),forecast=simulateGrowth(growth,50),total=growth.starterIds.length+growth.unlocks.length;
+  const catalog=loadCatalog(),growth=buildGrowth(catalog),forecast=simulateGrowth(growth,50);
+  let accumulatedXp=0;
+  const unlocks=rewardPaths(growth).flatMap(path=>{
+    const cards=path.unlocks.map(c=>({...c,xp:accumulatedXp+c.xp}));
+    accumulatedXp+=rewardPathXp(path);return cards;
+  });
+  const total=growth.starterIds.length+unlocks.length;
   const dir=mkdtempSync(join(tmpdir(),'duel-long-growth-')),path=join(dir,'accounts.sqlite');
   let store=new LocalAccountStore(path,growth);
   try{
@@ -41,7 +48,7 @@ test('all 25 ranks, 9-class quests and the entire card collection persist across
       const current=account.profile,base=20+10*before.rank,expectedXp=(award.outcome==='win'?base:Math.floor(base/2))+(game%10===0?600:0);
       assert.equal(current.xp-before.xp,expectedXp);assert.equal(current.questGames,game);assert.equal(current.revision,before.revision+1);
       assert.ok(before.ownedCards.every(card=>current.ownedCards.includes(card)));
-      assert.deepEqual(current.ownedCards,[...growth.starterIds,...growth.unlocks.filter(card=>card.xp<=current.xp).map(card=>card.cardId)].sort());
+      assert.deepEqual(current.ownedCards,[...growth.starterIds,...unlocks.filter(card=>card.xp<=current.xp).map(card=>card.cardId)].sort());
       if(current.ownedCards.length===total)allCardsAt??=game;
       checkRoom(account);
       if(game===90){
