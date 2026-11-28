@@ -496,6 +496,10 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   await turn.waitFor();
   await turn.tap();
   await turn.waitFor({state:'hidden'});
+  const opponentReveal=page.locator('.summon-reveal[data-summon-side="enemy"]');
+  await opponentReveal.waitFor({timeout:15000});
+  const opponentPosition=await opponentReveal.boundingBox();
+  assert.ok(opponentPosition);
   await turn.waitFor({timeout:35000});
   assert.equal(await page.locator('.own-mana .mana-number').textContent(),'2/2');
   await hand.tap();
@@ -577,6 +581,7 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   assert.ok(geometry.gap>=5&&geometry.center<780/2&&geometry.width>=165,JSON.stringify(geometry));
   assert.equal(geometry.clickThrough,'none');
   assert.equal(geometry.duration,'3s');
+  assert.ok(Math.abs(opponentPosition.x-geometry.left)<1);
   assert.equal(await hand.getAttribute('aria-expanded'),'true');
   const pending=page.locator('.own-hand button[data-preview-card="mana_wyrm"]');
   await pending.waitFor();
@@ -595,11 +600,6 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   await page.waitForFunction(()=>window.touchActions.at(-1)==='endTurn');
   assert.deepEqual(await page.evaluate(()=>window.touchActions.slice(2,5)),['playCard','playCard','endTurn']);
   await turn.waitFor({state:'hidden'});
-  const opponentReveal=page.locator('.summon-reveal[data-summon-side="enemy"]');
-  await opponentReveal.waitFor({timeout:12000});
-  const opponentPosition=await opponentReveal.boundingBox();
-  const ownPosition=geometry.left;
-  assert.ok(opponentPosition&&Math.abs(opponentPosition.x-ownPosition)<1);
   await turn.waitFor({timeout:35000});
   assert.equal(await mana.textContent(),'3/3');
   await hand.tap();
