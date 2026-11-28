@@ -9,10 +9,13 @@ import {pathToFileURL} from 'node:url';
 export function verifyPlayableData(baseline,read){
   if(baseline.schemaVersion!==1||!baseline.files||typeof baseline.files!=='object')throw Error('Invalid playable data baseline');
   const paths=Object.keys(baseline.files).sort();
-  if(paths.length!==5||!paths.includes('data/cards/active.json')||!paths.includes('data/cards/v0.23.0.json')||!paths.includes('data/progression/online.json')||paths.filter(x=>x.startsWith('data/ai-release/')).length!==2)throw Error('Unexpected guarded playable data files');
+  if(!/^v\d+\.\d+\.\d+\.json$/.test(baseline.activeCardFile))throw Error('Invalid active card revision');
+  const activePath='data/cards/'+baseline.activeCardFile;
+  const expectedCount=activePath==='data/cards/v0.23.0.json'?5:6;
+  if(paths.length!==expectedCount||!paths.includes(activePath)||!paths.includes('data/cards/active.json')||!paths.includes('data/cards/v0.23.0.json')||!paths.includes('data/progression/online.json')||paths.filter(x=>x.startsWith('data/ai-release/')).length!==2)throw Error('Unexpected guarded playable data files');
   const bytes={};
   for(const path of paths){
-    if(!/^data\/(?:cards\/(?:active|v0\.23\.0)\.json|progression\/online\.json|ai-release\/[a-f0-9]{64}\/champion\.json)$/.test(path))throw Error('Unsafe playable data path: '+path);
+    if(!/^data\/(?:cards\/(?:active|v\d+\.\d+\.\d+)\.json|progression\/online\.json|ai-release\/[a-f0-9]{64}\/champion\.json)$/.test(path))throw Error('Unsafe playable data path: '+path);
     const content=read(path);const actual=createHash('sha256').update(content).digest('hex');
     if(actual!==baseline.files[path])throw Error('Playable game data drift (approval required): '+path);
     bytes[path]=content;

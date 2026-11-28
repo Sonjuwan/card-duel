@@ -54,3 +54,13 @@ test('T1100 reward preview and staged card faces match the canonical design',()=
     assert.equal(card.tribe,tribes[design.tribe]);
   }
 });
+
+
+test('the active server catalog uses the verified T1100 definitions and preserves every other card',()=>{
+  const store=new CardStore();
+  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.23.0.json');
+  assert.equal(version,'v0.24.0.json');
+  const replacements=new Map([...compiled,...tokens].map(card=>[card.id,card]));
+  assert.equal(replacements.size,11);
+  assert.deepEqual(active,previous.map(card=>replacements.get(card.id)??card));
+});
