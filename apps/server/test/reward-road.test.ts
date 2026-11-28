@@ -173,6 +173,17 @@ test('flat pricing migration preserves the unspent balance on partial legendary 
   assert.deepEqual(syncOwned(decodeAccountProfile(finished),growth),finished);
 });
 
+test('a completed independent legacy route stays complete behind an unfinished route',()=>{
+  const [original,expansion]=growth.rewardPaths!;
+  const old={...newProfile(),xp:15300,ownedCards:expansion.cardIds,rewardRoad:{
+    selectedPathId:original.id,paths:{[original.id]:{xp:0,complete:false},[expansion.id]:{xp:15300,complete:true}}}};
+  const current=syncOwned(old,growth);
+  assert.equal(current.rewardRoad?.paths[expansion.id].complete,true);
+  assert.equal(rewardProgressXp(current,expansion),46000);
+  assert.equal(rewardProgressXp(current,original),0);
+  assert.deepEqual(syncOwned(decodeAccountProfile(current),growth),current);
+});
+
 test('a future reward path derives its price from the registered card rarities',()=>{
   const selection=growth.unlocks.filter(card=>[100,200,400,800].includes(card.costXp!));
   const cardIds=[100,200,400,800].map(cost=>selection.find(card=>card.costXp===cost)!.cardId);

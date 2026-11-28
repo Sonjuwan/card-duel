@@ -89,7 +89,9 @@ export function syncRewardRoad(profile: AccountProfile, growth: GrowthView): Acc
         if(!path.preview)for(const card of step.cards)owned.add(card.cardId);
       }
     }
-    const complete:boolean = reachedEnd&&!path.preview;
+    // Older independent routes may already be complete ahead of the active route.
+    const complete:boolean = !path.preview&&(reachedEnd||path.unlocks.every(card=>held.has(card.cardId)));
+    if(complete)displayed=rewardPathXp(path);
     progress[path.id]={xp:(credit?.spentXp??0)+before-available,complete};
     displayXp[path.id]=displayed;
     blocked ||= !complete;
