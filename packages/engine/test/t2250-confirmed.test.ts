@@ -7,7 +7,7 @@ import patch from '../../../data/designs/t2250/confirmed-patch.json' with {type:
 import {applyAction,candidates,createGame,getPlayerView,publicCardReason,rankBotActions,starterDeck} from '../src/index.ts';
 import type {Action,GameState,HeroClass,Minion,PlayerId,Target} from '../src/index.ts';
 
-const {catalog,cards,version}=new CardStore().read();
+const {catalog,cards,version}=new CardStore().read('v0.30.0.json');
 const face:Target={kind:'hero',player:1};
 const choose=(id:string):Target=>({kind:'minion',instanceId:id});
 function setup(hero:HeroClass,id:string){
@@ -24,7 +24,7 @@ function cast(target?:Target,secondTarget?:Target):Action{
   return {type:'playCard',instanceId:'spell',target,secondTarget};
 }
 
-test('active T2250 snapshot changes exactly nine IDs in the approved scope and preserves all 607 definitions',()=>{
+test('historical T2250 snapshot changes exactly nine IDs in the approved scope and preserves all 607 definitions',()=>{
   assert.equal(version,'v0.30.0.json');
   assert.equal(patch.changes.length,12);
   assert.equal(patch.changes.filter(x=>Object.keys(x.fields).length>0).length,9);

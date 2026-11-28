@@ -1,0 +1,1657 @@
+[
+  {
+    "id": "crystal_sentinel",
+    "before": "수정 파수꾼",
+    "after": "실버문 수호병"
+  },
+  {
+    "id": "night_cat",
+    "before": "야행 잠입자",
+    "after": "늑대인간 침투요원"
+  },
+  {
+    "id": "field_medic",
+    "before": "야전 의무관",
+    "after": "대지 고리회 선견자"
+  },
+  {
+    "id": "shield_wall",
+    "before": "방벽 구축",
+    "after": "방패 올리기"
+  },
+  {
+    "id": "iron_axe",
+    "before": "철제 도끼",
+    "after": "이글거리는 전쟁 도끼"
+  },
+  {
+    "id": "wild_arrow",
+    "before": "야생의 화살",
+    "after": "살상 명령"
+  },
+  {
+    "id": "tripwire",
+    "before": "매복 철선",
+    "after": "저격"
+  },
+  {
+    "id": "wild_growth",
+    "before": "싹틔우기",
+    "after": "정신 자극"
+  },
+  {
+    "id": "forest_blessing",
+    "before": "야성의 축복",
+    "after": "야생의 힘"
+  },
+  {
+    "id": "flame_sphere",
+    "before": "화염 구체",
+    "after": "화염구"
+  },
+  {
+    "id": "arcane_barrier",
+    "before": "마력 차단막",
+    "after": "마법 차단"
+  },
+  {
+    "id": "ice_shard",
+    "before": "서리 파편",
+    "after": "얼음 화살"
+  },
+  {
+    "id": "sheep_hex",
+    "before": "양의 저주",
+    "after": "변이"
+  },
+  {
+    "id": "forest_sheep",
+    "before": "들판의 양",
+    "after": "양"
+  },
+  {
+    "id": "silencing_rune",
+    "before": "침묵의 룬",
+    "after": "침묵"
+  },
+  {
+    "id": "storm_retreat",
+    "before": "전술 후퇴",
+    "after": "혼절시키기"
+  },
+  {
+    "id": "twin_strike",
+    "before": "쌍격",
+    "after": "절개"
+  },
+  {
+    "id": "lightning_debt",
+    "before": "번개의 대가",
+    "after": "번개 화살"
+  },
+  {
+    "id": "root_bloom",
+    "before": "뿌리 개화",
+    "after": "급속 성장"
+  },
+  {
+    "id": "light_guard",
+    "before": "보호의 빛",
+    "after": "보호의 손길"
+  },
+  {
+    "id": "battle_cry",
+    "before": "돌격 명령",
+    "after": "돌진"
+  },
+  {
+    "id": "banner_captain",
+    "before": "방벽 지휘관",
+    "after": "아르거스의 수호자"
+  },
+  {
+    "id": "war_banner",
+    "before": "전쟁의 기수",
+    "after": "공격대장"
+  },
+  {
+    "id": "pack_wolf",
+    "before": "우두머리 늑대",
+    "after": "광포한 늑대 우두머리"
+  },
+  {
+    "id": "reef_scout",
+    "before": "산호초 정찰대",
+    "after": "멀록 약탈꾼"
+  },
+  {
+    "id": "reef_guard",
+    "before": "산호초 경비대",
+    "after": "멀록 바다사냥꾼"
+  },
+  {
+    "id": "battle_watcher",
+    "before": "전장의 구울",
+    "after": "굶주린 식인 구울"
+  },
+  {
+    "id": "blood_veteran",
+    "before": "갑옷 제작자",
+    "after": "방어구 제작자"
+  },
+  {
+    "id": "thunderstorm",
+    "before": "뇌우",
+    "after": "번개 폭풍"
+  },
+  {
+    "id": "shadow_duelist",
+    "before": "그림자 결투가",
+    "after": "SI:7 요원"
+  },
+  {
+    "id": "wild_tracker",
+    "before": "야생 추적자",
+    "after": "굶주린 대머리수리"
+  },
+  {
+    "id": "fire_trap",
+    "before": "폭발 함정",
+    "after": "폭발의 덫"
+  },
+  {
+    "id": "nature_wave",
+    "before": "별의 파도",
+    "after": "별똥별"
+  },
+  {
+    "id": "winter_field",
+    "before": "한겨울의 장막",
+    "after": "얼음 회오리"
+  },
+  {
+    "id": "nature_choice",
+    "before": "자연의 분노",
+    "after": "천벌"
+  },
+  {
+    "id": "grove_choice",
+    "before": "숲의 표식",
+    "after": "자연의 징표"
+  },
+  {
+    "id": "healing_scholar",
+    "before": "치유 연구자",
+    "after": "북녘골 성직자"
+  },
+  {
+    "id": "mind_claim",
+    "before": "정신 장악",
+    "after": "정신 지배"
+  },
+  {
+    "id": "thought_echo",
+    "before": "사념의 메아리",
+    "after": "생각 훔치기"
+  },
+  {
+    "id": "humbling_light",
+    "before": "겸손의 빛",
+    "after": "겸손"
+  },
+  {
+    "id": "final_stand",
+    "before": "최후의 함성",
+    "after": "지휘의 외침"
+  },
+  {
+    "id": "wind_blessing",
+    "before": "바람의 축복",
+    "after": "질풍"
+  },
+  {
+    "id": "scarred_rager",
+    "before": "상처 입은 광전사",
+    "after": "아마니 광전사"
+  },
+  {
+    "id": "fatal_finish",
+    "before": "확실한 마무리",
+    "after": "마무리 일격"
+  },
+  {
+    "id": "precise_stab",
+    "before": "정밀한 일격",
+    "after": "기습"
+  },
+  {
+    "id": "weakpoint_sentence",
+    "before": "약점의 심판",
+    "after": "어둠의 권능: 고통"
+  },
+  {
+    "id": "giant_sentence",
+    "before": "거인의 심판",
+    "after": "어둠의 권능: 죽음"
+  },
+  {
+    "id": "weapon_hone",
+    "before": "칼날 연마",
+    "after": "맹독"
+  },
+  {
+    "id": "spell_tutor",
+    "before": "마법 교육관",
+    "after": "마술사의 수습생"
+  },
+  {
+    "id": "tax_collector",
+    "before": "마력 유령",
+    "after": "마나 망령"
+  },
+  {
+    "id": "blade_raider",
+    "before": "칼날 해적",
+    "after": "공포의 해적"
+  },
+  {
+    "id": "healing_hammer",
+    "before": "치유의 전투망치",
+    "after": "용사의 진은검"
+  },
+  {
+    "id": "hunter_bow",
+    "before": "잠복 사냥꾼의 활",
+    "after": "독수리뿔 장궁"
+  },
+  {
+    "id": "storm_mace",
+    "before": "폭풍 철퇴",
+    "after": "폭풍으로 벼려낸 도끼"
+  },
+  {
+    "id": "ambush_dagger",
+    "before": "기습 단검",
+    "after": "전멸의 비수"
+  },
+  {
+    "id": "great_waraxe",
+    "before": "거대 전투도끼",
+    "after": "아케이나이트 도끼"
+  },
+  {
+    "id": "starlight_barrage",
+    "before": "별빛 탄막",
+    "after": "신비한 화살"
+  },
+  {
+    "id": "chaos_bomber",
+    "before": "혼돈 폭파병",
+    "after": "정신 나간 폭격수"
+  },
+  {
+    "id": "test_of_steel",
+    "before": "강철의 시험",
+    "after": "격돌"
+  },
+  {
+    "id": "shadow_lease",
+    "before": "그림자 임대",
+    "after": "암흑의 광기"
+  },
+  {
+    "id": "crowd_recruiter",
+    "before": "전열 협상가",
+    "after": "정신 지배 기술자"
+  },
+  {
+    "id": "hidden_arrow",
+    "before": "매복의 화살",
+    "after": "치명적인 사격"
+  },
+  {
+    "id": "mirage_patrol",
+    "before": "환영 방벽",
+    "after": "환영 복제"
+  },
+  {
+    "id": "mirage_token",
+    "before": "환영",
+    "after": "환영 복제"
+  },
+  {
+    "id": "mana_burst",
+    "before": "마력 폭발",
+    "after": "신비한 폭발"
+  },
+  {
+    "id": "arcane_notes",
+    "before": "마도 연구서",
+    "after": "신비한 지능"
+  },
+  {
+    "id": "flame_tide",
+    "before": "화염의 물결",
+    "after": "불기둥"
+  },
+  {
+    "id": "blade_cyclone",
+    "before": "칼날 회오리",
+    "after": "소용돌이"
+  },
+  {
+    "id": "twin_cleave",
+    "before": "가름 베기",
+    "after": "회전베기"
+  },
+  {
+    "id": "champion_strike",
+    "before": "용사의 일격",
+    "after": "영웅의 일격"
+  },
+  {
+    "id": "charge_officer",
+    "before": "진격 지휘관",
+    "after": "전쟁노래 사령관"
+  },
+  {
+    "id": "valor_blessing",
+    "before": "용기의 서약",
+    "after": "힘의 축복"
+  },
+  {
+    "id": "dawn_mace",
+    "before": "여명의 철퇴",
+    "after": "빛의 정의"
+  },
+  {
+    "id": "restoring_ray",
+    "before": "회복의 광휘",
+    "after": "성스러운 빛"
+  },
+  {
+    "id": "judgment_hammer",
+    "before": "심판의 망치",
+    "after": "천벌의 망치"
+  },
+  {
+    "id": "sovereign_blessing",
+    "before": "왕관의 축복",
+    "after": "왕의 축복"
+  },
+  {
+    "id": "hallowed_ground",
+    "before": "정화의 영역",
+    "after": "신성화"
+  },
+  {
+    "id": "moon_spark",
+    "before": "달빛 섬광",
+    "after": "달빛섬광"
+  },
+  {
+    "id": "thorn_claw",
+    "before": "가시 발톱",
+    "after": "할퀴기"
+  },
+  {
+    "id": "wild_mark",
+    "before": "숲의 각인",
+    "after": "야생의 징표"
+  },
+  {
+    "id": "overflow_bloom",
+    "before": "넘치는 생기",
+    "after": "넘치는 마나"
+  },
+  {
+    "id": "verdant_touch",
+    "before": "초록의 손길",
+    "after": "치유의 손길"
+  },
+  {
+    "id": "forest_roar",
+    "before": "숲의 포효",
+    "after": "야생의 포효"
+  },
+  {
+    "id": "raking_storm",
+    "before": "갈퀴 폭풍",
+    "after": "휘둘러치기"
+  },
+  {
+    "id": "star_fall",
+    "before": "별빛 낙하",
+    "after": "별빛섬광"
+  },
+  {
+    "id": "ironwood_guardian",
+    "before": "철목의 정령",
+    "after": "무쇠껍질 수호정령"
+  },
+  {
+    "id": "sacred_spark",
+    "before": "정결한 섬광",
+    "after": "성스러운 일격"
+  },
+  {
+    "id": "mental_glimpse",
+    "before": "마음의 조각",
+    "after": "마음의 눈"
+  },
+  {
+    "id": "life_barrier",
+    "before": "생명의 장막",
+    "after": "신의 권능: 보호막"
+  },
+  {
+    "id": "spirit_doubling",
+    "before": "영혼의 보강",
+    "after": "천상의 정신"
+  },
+  {
+    "id": "mind_burst",
+    "before": "정신 파동",
+    "after": "정신 분열"
+  },
+  {
+    "id": "radiant_wave",
+    "before": "성광의 물결",
+    "after": "신성한 폭발"
+  },
+  {
+    "id": "night_strike",
+    "before": "밤의 습격",
+    "after": "사악한 일격"
+  },
+  {
+    "id": "needle_cut",
+    "before": "바늘 베기",
+    "after": "독칼"
+  },
+  {
+    "id": "shadow_rapier",
+    "before": "그림자 레이피어",
+    "after": "암살자의 검"
+  },
+  {
+    "id": "smoke_escape",
+    "before": "연막 탈출",
+    "after": "소멸"
+  },
+  {
+    "id": "rapid_mission",
+    "before": "신속한 임무",
+    "after": "전력 질주"
+  },
+  {
+    "id": "ancestral_renewal",
+    "before": "선조의 회복",
+    "after": "선인의 치유력"
+  },
+  {
+    "id": "totem_resilience",
+    "before": "토템의 강인함",
+    "after": "토템의 힘"
+  },
+  {
+    "id": "frost_jolt",
+    "before": "서리 충격",
+    "after": "냉기 충격"
+  },
+  {
+    "id": "stone_edge",
+    "before": "돌의 예리함",
+    "after": "대지의 무기"
+  },
+  {
+    "id": "ember_totem",
+    "before": "불씨 토템",
+    "after": "불꽃의 토템"
+  },
+  {
+    "id": "toad_curse",
+    "before": "두꺼비 저주",
+    "after": "사술"
+  },
+  {
+    "id": "toad_token",
+    "before": "늪 두꺼비",
+    "after": "개구리"
+  },
+  {
+    "id": "blood_ritual",
+    "before": "전투의 열기",
+    "after": "피의 욕망"
+  },
+  {
+    "id": "flame_spirit",
+    "before": "화염 정령",
+    "after": "불의 정령"
+  },
+  {
+    "id": "demon_pact",
+    "before": "악마의 계약",
+    "after": "희생의 서약"
+  },
+  {
+    "id": "decay_mark",
+    "before": "부패의 낙인",
+    "after": "부패"
+  },
+  {
+    "id": "life_thread",
+    "before": "생명 실타래",
+    "after": "필멸의 고리"
+  },
+  {
+    "id": "void_sentinel",
+    "before": "공허 파수병",
+    "after": "공허방랑자"
+  },
+  {
+    "id": "tempting_fiend",
+    "before": "유혹의 마귀",
+    "after": "지옥파수견"
+  },
+  {
+    "id": "life_siphon",
+    "before": "생명 흡취",
+    "after": "생명력 흡수"
+  },
+  {
+    "id": "shadow_lance",
+    "before": "암영의 창",
+    "after": "어둠의 화살"
+  },
+  {
+    "id": "infernal_blast",
+    "before": "연옥의 폭발",
+    "after": "지옥의 불길"
+  },
+  {
+    "id": "abyssal_colossus",
+    "before": "심연의 거상",
+    "after": "공포의 지옥불악마"
+  },
+  {
+    "id": "prey_mark",
+    "before": "급소 표식",
+    "after": "사냥꾼의 징표"
+  },
+  {
+    "id": "arcane_arrow",
+    "before": "마력 화살",
+    "after": "신비한 사격"
+  },
+  {
+    "id": "forest_wolf",
+    "before": "숲 늑대",
+    "after": "회갈색 늑대"
+  },
+  {
+    "id": "companion_call",
+    "before": "동료의 부름",
+    "after": "야생의 벗"
+  },
+  {
+    "id": "companion_boar",
+    "before": "돌진 멧돼지",
+    "after": "킁킁이"
+  },
+  {
+    "id": "companion_bear",
+    "before": "수호 곰",
+    "after": "미샤"
+  },
+  {
+    "id": "companion_hawk",
+    "before": "격려 매",
+    "after": "레오크"
+  },
+  {
+    "id": "double_volley",
+    "before": "쌍발 사격",
+    "after": "일제 사격"
+  },
+  {
+    "id": "beast_tamer",
+    "before": "야수 조련사",
+    "after": "사냥개조련사"
+  },
+  {
+    "id": "tundra_beast",
+    "before": "설원 돌격수",
+    "after": "툰드라 코뿔소"
+  },
+  {
+    "id": "tracking_trail",
+    "before": "흔적 추적",
+    "after": "추적"
+  },
+  {
+    "id": "reef_oracle",
+    "before": "산호 예언자",
+    "after": "성난비늘 수련사"
+  },
+  {
+    "id": "wild_boar",
+    "before": "멧돼지 돌격수",
+    "after": "돌엄니멧돼지"
+  },
+  {
+    "id": "reef_charger",
+    "before": "산호초 돌격병",
+    "after": "푸른아가미 전사"
+  },
+  {
+    "id": "junior_inventor",
+    "before": "견습 발명가",
+    "after": "풋내기 기술자"
+  },
+  {
+    "id": "tower_mage",
+    "before": "탑의 마법사",
+    "after": "달라란 마법사"
+  },
+  {
+    "id": "iron_bear",
+    "before": "철갑 곰",
+    "after": "무쇠가죽 불곰"
+  },
+  {
+    "id": "boar_trapper",
+    "before": "멧돼지 사냥꾼",
+    "after": "가시덩굴 사냥꾼"
+  },
+  {
+    "id": "dawn_cleric",
+    "before": "새벽의 신관",
+    "after": "무너진 태양 성직자"
+  },
+  {
+    "id": "silver_gorilla",
+    "before": "은빛 고릴라",
+    "after": "은빛털고릴라 우두머리"
+  },
+  {
+    "id": "clockwork_smith",
+    "before": "태엽 기술자",
+    "after": "기계용 정비사"
+  },
+  {
+    "id": "senior_inventor",
+    "before": "숙련 발명가",
+    "after": "노움 발명가"
+  },
+  {
+    "id": "oasis_turtle",
+    "before": "오아시스 거북",
+    "after": "오아시스 무쇠턱거북"
+  },
+  {
+    "id": "cave_mage",
+    "before": "동굴 주문술사",
+    "after": "오우거 마법사"
+  },
+  {
+    "id": "citadel_guard",
+    "before": "성채 방패대장",
+    "after": "센진 방패대가"
+  },
+  {
+    "id": "moon_healer",
+    "before": "달빛 치유사",
+    "after": "어둠비늘 치유사"
+  },
+  {
+    "id": "frost_commander",
+    "before": "서리 사령관",
+    "after": "서리늑대 전쟁군주"
+  },
+  {
+    "id": "arena_berserker",
+    "before": "투기장 광전사",
+    "after": "구루바시 광전사"
+  },
+  {
+    "id": "high_mage",
+    "before": "대마도사",
+    "after": "대마법사"
+  },
+  {
+    "id": "rocket_raider",
+    "before": "로켓 돌격대",
+    "after": "못 말리는 로켓병"
+  },
+  {
+    "id": "core_hound",
+    "before": "화핵 사냥개",
+    "after": "심장부 사냥개"
+  },
+  {
+    "id": "citadel_champion",
+    "before": "성채의 용사",
+    "after": "스톰윈드 용사"
+  },
+  {
+    "id": "war_construct",
+    "before": "전투 거상",
+    "after": "전쟁 골렘"
+  },
+  {
+    "id": "reef_token",
+    "before": "산호초 졸개",
+    "after": "멀록 정찰병"
+  },
+  {
+    "id": "boar_token",
+    "before": "작은 멧돼지",
+    "after": "멧돼지"
+  },
+  {
+    "id": "inner_wrath",
+    "before": "내면의 격분",
+    "after": "내면의 분노"
+  },
+  {
+    "id": "battle_frenzy",
+    "before": "전투 광란",
+    "after": "광란"
+  },
+  {
+    "id": "battle_rage",
+    "before": "전장의 격노",
+    "after": "전투 격노"
+  },
+  {
+    "id": "frenzy_fighter",
+    "before": "광분 전투원",
+    "after": "거품 무는 광전사"
+  },
+  {
+    "id": "mortal_blow",
+    "before": "치명적인 일격",
+    "after": "필사의 일격"
+  },
+  {
+    "id": "weapon_upgrade",
+    "before": "무기 개량",
+    "after": "강화!"
+  },
+  {
+    "id": "return_to_earth",
+    "before": "대지로 귀환",
+    "after": "자연화"
+  },
+  {
+    "id": "shape_guardian",
+    "before": "변신의 수호자",
+    "after": "발톱의 드루이드"
+  },
+  {
+    "id": "wild_surge",
+    "before": "야성 폭주",
+    "after": "야생성"
+  },
+  {
+    "id": "fanged_bite",
+    "before": "맹수의 이빨",
+    "after": "물기"
+  },
+  {
+    "id": "fertile_land",
+    "before": "풍요로운 대지",
+    "after": "육성"
+  },
+  {
+    "id": "shadow_step",
+    "before": "그림자 걸음",
+    "after": "그림자 밟기"
+  },
+  {
+    "id": "cold_blade",
+    "before": "냉혹한 칼날",
+    "after": "냉혈"
+  },
+  {
+    "id": "smoke_veil",
+    "before": "연막 장막",
+    "after": "은폐"
+  },
+  {
+    "id": "treachery",
+    "before": "배반의 칼날",
+    "after": "배신"
+  },
+  {
+    "id": "blade_burst",
+    "before": "칼날 폭발",
+    "after": "폭풍의 칼날"
+  },
+  {
+    "id": "skull_strike",
+    "before": "두개골 일격",
+    "after": "머리 후려치기"
+  },
+  {
+    "id": "wild_panther",
+    "before": "야성 표범",
+    "after": "표범"
+  },
+  {
+    "id": "tree_spirit",
+    "before": "나무 정령",
+    "after": "나무정령"
+  },
+  {
+    "id": "dust_wraith",
+    "before": "모래 정령",
+    "after": "먼지 악령"
+  },
+  {
+    "id": "earth_shock",
+    "before": "대지의 충격",
+    "after": "대지 충격"
+  },
+  {
+    "id": "storm_elemental",
+    "before": "해방된 원소",
+    "after": "속박 풀린 정령"
+  },
+  {
+    "id": "lava_burst",
+    "before": "용암 분출",
+    "after": "용암 폭발"
+  },
+  {
+    "id": "spirit_pack",
+    "before": "영혼의 무리",
+    "after": "야수 정령"
+  },
+  {
+    "id": "mana_tide",
+    "before": "마나 파도 토템",
+    "after": "마나 해일 토템"
+  },
+  {
+    "id": "ancestor_spirit",
+    "before": "선조의 혼",
+    "after": "고대의 영혼"
+  },
+  {
+    "id": "demon_seek",
+    "before": "악마 탐색",
+    "after": "악마 감지"
+  },
+  {
+    "id": "infernal_fire",
+    "before": "악마의 불길",
+    "after": "악마의 불꽃"
+  },
+  {
+    "id": "fel_guard",
+    "before": "심연의 경비병",
+    "after": "지옥수호병"
+  },
+  {
+    "id": "void_devourer",
+    "before": "공허 포식자",
+    "after": "공허의 괴물"
+  },
+  {
+    "id": "shadow_flame",
+    "before": "그림자 화염",
+    "after": "암흑불길"
+  },
+  {
+    "id": "doom_guard",
+    "before": "파멸 수호자",
+    "after": "파멸수호병"
+  },
+  {
+    "id": "soul_drain",
+    "before": "영혼 흡수",
+    "after": "영혼 착취"
+  },
+  {
+    "id": "healing_circle",
+    "before": "치유의 원",
+    "after": "치유의 마법진"
+  },
+  {
+    "id": "inner_light",
+    "before": "내면의 빛",
+    "after": "내면의 열정"
+  },
+  {
+    "id": "shadow_healer",
+    "before": "어둠의 치유사",
+    "after": "아키나이 영혼사제"
+  },
+  {
+    "id": "mass_dispel",
+    "before": "대규모 해제",
+    "after": "대규모 무효화"
+  },
+  {
+    "id": "holy_flame",
+    "before": "성스러운 불꽃",
+    "after": "신성한 불꽃"
+  },
+  {
+    "id": "spirit_wolf",
+    "before": "영혼 늑대",
+    "after": "늑대 정령"
+  },
+  {
+    "id": "lesser_imp",
+    "before": "하급 임프",
+    "after": "임프"
+  },
+  {
+    "id": "ice_lance",
+    "before": "얼음 창",
+    "after": "얼음창"
+  },
+  {
+    "id": "cold_cone",
+    "before": "냉기 파동",
+    "after": "냉기 돌풍"
+  },
+  {
+    "id": "ice_barrier",
+    "before": "빙벽",
+    "after": "얼음 보호막"
+  },
+  {
+    "id": "mirror_entity",
+    "before": "거울 분신",
+    "after": "거울상"
+  },
+  {
+    "id": "vaporize",
+    "before": "소멸 결계",
+    "after": "증발시키기"
+  },
+  {
+    "id": "freeze_trap",
+    "before": "빙결 함정",
+    "after": "빙결의 덫"
+  },
+  {
+    "id": "hound_release",
+    "before": "사냥개 방출",
+    "after": "개들을 풀어라"
+  },
+  {
+    "id": "misdirection",
+    "before": "현혹 함정",
+    "after": "눈속임"
+  },
+  {
+    "id": "highmane",
+    "before": "초원의 사자",
+    "after": "사바나 사자"
+  },
+  {
+    "id": "explosive_shot",
+    "before": "폭발 화살",
+    "after": "폭발 사격"
+  },
+  {
+    "id": "eye_for_eye",
+    "before": "성광의 응답",
+    "after": "눈에는 눈"
+  },
+  {
+    "id": "equality",
+    "before": "성광의 저울",
+    "after": "평등"
+  },
+  {
+    "id": "peacekeeper",
+    "before": "평화의 집행자",
+    "after": "알도르 평화감시단"
+  },
+  {
+    "id": "holy_wrath",
+    "before": "신성한 분노",
+    "after": "신의 격노"
+  },
+  {
+    "id": "defender_token",
+    "before": "희생 수호병",
+    "after": "수호자"
+  },
+  {
+    "id": "deckhand",
+    "before": "해적 갑판원",
+    "after": "남쪽바다 갑판원"
+  },
+  {
+    "id": "silver_knight",
+    "before": "은빛 기사",
+    "after": "은빛 성기사단 기사"
+  },
+  {
+    "id": "young_hawk",
+    "before": "어린 매",
+    "after": "어린 용매"
+  },
+  {
+    "id": "harsh_sergeant",
+    "before": "가혹한 교관",
+    "after": "가혹한 하사관"
+  },
+  {
+    "id": "silent_owl",
+    "before": "무언의 부엉이",
+    "after": "무쇠부리 올빼미"
+  },
+  {
+    "id": "weapon_smith",
+    "before": "분노한 대장장이",
+    "after": "원한 맺힌 대장장이"
+  },
+  {
+    "id": "venture_merc",
+    "before": "욕심 많은 용병",
+    "after": "투자개발회사 용병"
+  },
+  {
+    "id": "wisp",
+    "before": "희미한 정령",
+    "after": "위습"
+  },
+  {
+    "id": "pain_scholar",
+    "before": "고통의 학자",
+    "after": "고통의 수행사제"
+  },
+  {
+    "id": "silver_squire",
+    "before": "빛의 종자",
+    "after": "은빛십자군 종자"
+  },
+  {
+    "id": "wind_farseer",
+    "before": "바람 예언자",
+    "after": "스랄마 선견자"
+  },
+  {
+    "id": "jungle_tiger",
+    "before": "밀림 호랑이",
+    "after": "가시덤불 호랑이"
+  },
+  {
+    "id": "wind_harpy",
+    "before": "질풍 하피",
+    "after": "성난바람 하피"
+  },
+  {
+    "id": "iron_dwarf",
+    "before": "강철 난쟁이",
+    "after": "검은무쇠 드워프"
+  },
+  {
+    "id": "spell_breaker",
+    "before": "마력 파쇄자",
+    "after": "주문파괴자"
+  },
+  {
+    "id": "old_brewer",
+    "before": "원로 양조사",
+    "after": "고대의 양조사"
+  },
+  {
+    "id": "frost_elemental",
+    "before": "서리 정령",
+    "after": "냉기 정령"
+  },
+  {
+    "id": "tauren_guard",
+    "before": "뿔 달린 전사",
+    "after": "타우렌 전사"
+  },
+  {
+    "id": "raging_wolf",
+    "before": "격노한 늑대인간",
+    "after": "흉포한 늑대인간"
+  },
+  {
+    "id": "harvest_golem",
+    "before": "수확 골렘",
+    "after": "허수아비골렘"
+  },
+  {
+    "id": "moon_priestess",
+    "before": "달빛 여사제",
+    "after": "엘룬의 여사제"
+  },
+  {
+    "id": "cult_master",
+    "before": "결사단 스승",
+    "after": "이교도 지도자"
+  },
+  {
+    "id": "blood_raider",
+    "before": "해적 약탈자",
+    "after": "붉은해적단 약탈자"
+  },
+  {
+    "id": "faerie_drake",
+    "before": "요정 비룡",
+    "after": "요정용"
+  },
+  {
+    "id": "raven_assassin",
+    "before": "까마귀 암살자",
+    "after": "라벤홀트 암살자"
+  },
+  {
+    "id": "injured_sword",
+    "before": "부상당한 검사",
+    "after": "부상당한 검귀"
+  },
+  {
+    "id": "light_warden",
+    "before": "빛의 감시병",
+    "after": "빛의 감시자"
+  },
+  {
+    "id": "alarm_bot",
+    "before": "경보 자동인형",
+    "after": "노움 자동경보기"
+  },
+  {
+    "id": "angry_chicken",
+    "before": "분노한 닭",
+    "after": "화난 닭"
+  },
+  {
+    "id": "sun_walker",
+    "before": "태양 수호자",
+    "after": "태양길잡이"
+  },
+  {
+    "id": "twilight_drake",
+    "before": "황혼 비룡",
+    "after": "황혼의 비룡"
+  },
+  {
+    "id": "quest_adventurer",
+    "before": "룬의 순례자",
+    "after": "퀘스트 중인 모험가"
+  },
+  {
+    "id": "ancient_watcher",
+    "before": "고대 감시자",
+    "after": "고대의 감시자"
+  },
+  {
+    "id": "cold_oracle",
+    "before": "심해 예언자",
+    "after": "시린빛 점쟁이"
+  },
+  {
+    "id": "mana_addict",
+    "before": "마력 탐닉자",
+    "after": "마나 중독자"
+  },
+  {
+    "id": "sun_protector",
+    "before": "태양의 보호자",
+    "after": "성난태양 파수병"
+  },
+  {
+    "id": "mad_alchemist",
+    "before": "기이한 연금술사",
+    "after": "광기의 연금술사"
+  },
+  {
+    "id": "silver_champion",
+    "before": "은빛 돌격대장",
+    "after": "은빛십자군 부대장"
+  },
+  {
+    "id": "tiny_summoner",
+    "before": "작은 소환사",
+    "after": "자그마한 소환사"
+  },
+  {
+    "id": "secret_keeper",
+    "before": "비밀 수호자",
+    "after": "비밀지기"
+  },
+  {
+    "id": "arcane_golem",
+    "before": "마력 골렘",
+    "after": "비전 골렘"
+  },
+  {
+    "id": "auctioneer",
+    "before": "룬 시장의 경매인",
+    "after": "가젯잔 경매인"
+  },
+  {
+    "id": "abomination",
+    "before": "흉물",
+    "after": "누더기골렘"
+  },
+  {
+    "id": "demolisher",
+    "before": "공성 기계",
+    "after": "파괴전차"
+  },
+  {
+    "id": "cold_seer",
+    "before": "심해 선견자",
+    "after": "시린빛 예언자"
+  },
+  {
+    "id": "azure_drake",
+    "before": "푸른 비룡",
+    "after": "하늘빛 비룡"
+  },
+  {
+    "id": "tide_caller",
+    "before": "밀물 부름꾼",
+    "after": "멀록 파도술사"
+  },
+  {
+    "id": "ancient_mage",
+    "before": "고대 마법사",
+    "after": "고대의 마법사"
+  },
+  {
+    "id": "imp_master",
+    "before": "임프 조련사",
+    "after": "임프 소환사"
+  },
+  {
+    "id": "knife_juggler",
+    "before": "칼날 곡예사",
+    "after": "단검 곡예사"
+  },
+  {
+    "id": "wild_pyromancer",
+    "before": "야생 화염술사",
+    "after": "광기의 화염술사"
+  },
+  {
+    "id": "blood_corsair",
+    "before": "붉은돛 해적",
+    "after": "붉은해적단 바다사냥꾼"
+  },
+  {
+    "id": "violet_teacher",
+    "before": "자줏빛 교관",
+    "after": "보랏빛 여교사"
+  },
+  {
+    "id": "master_smith",
+    "before": "검의 장인",
+    "after": "검 제작의 대가"
+  },
+  {
+    "id": "stampede_kodo",
+    "before": "돌진 코도",
+    "after": "날뛰는 코도"
+  },
+  {
+    "id": "squire_token",
+    "before": "기사 종자",
+    "after": "종자"
+  },
+  {
+    "id": "broken_golem",
+    "before": "손상 골렘",
+    "after": "손상된 골렘"
+  },
+  {
+    "id": "master_imp",
+    "before": "작은 임프",
+    "after": "임프"
+  },
+  {
+    "id": "apprentice_token",
+    "before": "수습생",
+    "after": "보랏빛 수습생"
+  },
+  {
+    "id": "kirin_mage",
+    "before": "결계 직조사",
+    "after": "키린 토 마법사"
+  },
+  {
+    "id": "brawl",
+    "before": "전선 붕괴",
+    "after": "난투"
+  },
+  {
+    "id": "gorehowl",
+    "before": "붉은 쇄성검",
+    "after": "피의 울음소리"
+  },
+  {
+    "id": "far_sight",
+    "before": "폭풍의 예견",
+    "after": "천리안"
+  },
+  {
+    "id": "doomhammer",
+    "before": "천둥 망치",
+    "after": "둠해머"
+  },
+  {
+    "id": "preparation",
+    "before": "잠행 준비",
+    "after": "마음가짐"
+  },
+  {
+    "id": "kidnapper",
+    "before": "그림자 운반책",
+    "after": "납치범"
+  },
+  {
+    "id": "sword_of_justice",
+    "before": "빛의 제련검",
+    "after": "정의의 칼날"
+  },
+  {
+    "id": "gladiators_longbow",
+    "before": "추적자의 장궁",
+    "after": "검투사의 장궁"
+  },
+  {
+    "id": "force_of_nature",
+    "before": "숲의 방위대",
+    "after": "자연의 군대"
+  },
+  {
+    "id": "pit_lord",
+    "before": "심연의 징수관",
+    "after": "지옥의 군주"
+  },
+  {
+    "id": "pyroblast",
+    "before": "성운 붕괴",
+    "after": "불덩이 작렬"
+  },
+  {
+    "id": "shadowform",
+    "before": "황혼의 서약",
+    "after": "어둠의 형상"
+  },
+  {
+    "id": "doomsayer",
+    "before": "멸망의 감시자",
+    "after": "파멸의 예언자"
+  },
+  {
+    "id": "big_game_hunter",
+    "before": "거대 사냥꾼",
+    "after": "나 이런 사냥꾼이야"
+  },
+  {
+    "id": "faceless_manipulator",
+    "before": "거울 조각사",
+    "after": "얼굴 없는 배후자"
+  },
+  {
+    "id": "murloc_warleader",
+    "before": "산호 군단장",
+    "after": "멀록 전투대장"
+  },
+  {
+    "id": "southsea_captain",
+    "before": "해안의 선장",
+    "after": "남쪽바다 선장"
+  },
+  {
+    "id": "sea_giant",
+    "before": "해구의 거인",
+    "after": "바다 거인"
+  },
+  {
+    "id": "mountain_giant",
+    "before": "산맥의 거인",
+    "after": "산악 거인"
+  },
+  {
+    "id": "molten_giant",
+    "before": "용암의 거인",
+    "after": "용암 거인"
+  },
+  {
+    "id": "grommash_hellscream",
+    "before": "철혈장군 바르칸",
+    "after": "그롬마쉬 헬스크림"
+  },
+  {
+    "id": "alakir",
+    "before": "천공의 중재자 라산",
+    "after": "바람의 군주 알아키르"
+  },
+  {
+    "id": "tirion_fordring",
+    "before": "새벽기사단장 에드란",
+    "after": "티리온 폴드링"
+  },
+  {
+    "id": "king_krush",
+    "before": "태고의 포식자 그라노스",
+    "after": "왕 크루쉬"
+  },
+  {
+    "id": "cenarius",
+    "before": "숲의 현자 엘드룬",
+    "after": "세나리우스"
+  },
+  {
+    "id": "lord_jaraxxus",
+    "before": "심연의 군주 자르베스",
+    "after": "군주 자락서스"
+  },
+  {
+    "id": "prophet_velen",
+    "before": "성역의 예언자 세리온",
+    "after": "예언자 벨렌"
+  },
+  {
+    "id": "bloodmage_thalnos",
+    "before": "핏빛 기록관 네리스",
+    "after": "혈법사 탈노스"
+  },
+  {
+    "id": "lorewalker_cho",
+    "before": "양피지 현자 오룬",
+    "after": "전승지기 초"
+  },
+  {
+    "id": "millhouse_manastorm",
+    "before": "역류의 마도사 펠런",
+    "after": "밀하우스 마나스톰"
+  },
+  {
+    "id": "nat_pagle",
+    "before": "물길의 수호자 네브",
+    "after": "내트 페이글"
+  },
+  {
+    "id": "king_mukla",
+    "before": "밀림의 군주 라투",
+    "after": "왕 무클라"
+  },
+  {
+    "id": "tinkmaster_overspark",
+    "before": "룬 공학자 텔로",
+    "after": "수석땜장이 오버스파크"
+  },
+  {
+    "id": "old_murk_eye",
+    "before": "심해 제독 브릴",
+    "after": "늙은 거먹눈 멀록"
+  },
+  {
+    "id": "captain_greenskin",
+    "before": "폭풍선장 코르",
+    "after": "선장 그린스킨"
+  },
+  {
+    "id": "harrison_jones",
+    "before": "유물 관리인 타벤",
+    "after": "해리슨 존스"
+  },
+  {
+    "id": "leeroy_jenkins",
+    "before": "선봉대장 리반",
+    "after": "리로이 젠킨스"
+  },
+  {
+    "id": "cairne_bloodhoof",
+    "before": "석벽대장 오르단",
+    "after": "케른 블러드후프"
+  },
+  {
+    "id": "the_black_knight",
+    "before": "황혼의 결투기사",
+    "after": "흑기사"
+  },
+  {
+    "id": "sylvanas_windrunner",
+    "before": "망령군주 베일라",
+    "after": "실바나스 윈드러너"
+  },
+  {
+    "id": "hogger",
+    "before": "변경의 사령관 가론",
+    "after": "들창코"
+  },
+  {
+    "id": "illidan_stormrage",
+    "before": "심연의 파수자 드라칸",
+    "after": "일리단 스톰레이지"
+  },
+  {
+    "id": "baron_geddon",
+    "before": "화산의 감독관 볼렌",
+    "after": "남작 게돈"
+  },
+  {
+    "id": "gruul",
+    "before": "산맥의 수문장 크로스",
+    "after": "그룰"
+  },
+  {
+    "id": "ragnaros",
+    "before": "화산의 핵 이그란",
+    "after": "불의 군주 라그나로스"
+  },
+  {
+    "id": "alexstrasza",
+    "before": "새벽의 용 에이라",
+    "after": "알렉스트라자"
+  },
+  {
+    "id": "malygos",
+    "before": "별의 용 세르노스",
+    "after": "말리고스"
+  },
+  {
+    "id": "nozdormu",
+    "before": "모래의 용 사르칸",
+    "after": "노즈도르무"
+  },
+  {
+    "id": "onyxia",
+    "before": "폭풍 둥지의 여왕 니바",
+    "after": "오닉시아"
+  },
+  {
+    "id": "ysera",
+    "before": "꿈결의 용 루미라",
+    "after": "이세라"
+  },
+  {
+    "id": "deathwing",
+    "before": "잿불의 용 바르가스",
+    "after": "데스윙"
+  },
+  {
+    "id": "gelbin_mekkatorque",
+    "before": "공방 설립자 올데르",
+    "after": "겔빈 멕카토크"
+  },
+  {
+    "id": "elite_tauren_chieftain",
+    "before": "길드의 음유시인 레온",
+    "after": "정예 타우렌 족장"
+  },
+  {
+    "id": "the_beast",
+    "before": "협곡의 대수 바르온",
+    "after": "괴수"
+  },
+  {
+    "id": "cenarius_treant",
+    "before": "숲의 나무정령",
+    "after": "나무정령"
+  },
+  {
+    "id": "ashbringer",
+    "before": "파멸의 검",
+    "after": "파멸의 인도자"
+  },
+  {
+    "id": "leeroy_whelp",
+    "before": "전령 새끼용",
+    "after": "새끼용"
+  },
+  {
+    "id": "baine_bloodhoof",
+    "before": "석벽 후계자",
+    "after": "바인 블러드후프"
+  },
+  {
+    "id": "illidan_flame",
+    "before": "심연의 불꽃",
+    "after": "아지노스의 불꽃"
+  },
+  {
+    "id": "onyxia_whelp",
+    "before": "폭풍 새끼용",
+    "after": "새끼용"
+  },
+  {
+    "id": "ysera_awakens",
+    "before": "꿈결의 각성",
+    "after": "이세라의 각성"
+  },
+  {
+    "id": "emboldener",
+    "before": "강화 로봇",
+    "after": "강화로봇 3000"
+  },
+  {
+    "id": "poultryizer",
+    "before": "변환 장치",
+    "after": "닭 변환기"
+  },
+  {
+    "id": "power_of_the_horde",
+    "before": "길드의 지원",
+    "after": "호드의 힘"
+  },
+  {
+    "id": "i_am_murloc",
+    "before": "나는 멀록!",
+    "after": "나는야 멀록"
+  },
+  {
+    "id": "rogues_do_it",
+    "before": "도적의 공연",
+    "after": "도적이 최고야"
+  }
+]

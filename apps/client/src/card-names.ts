@@ -1,11 +1,17 @@
 import {createContext,useContext} from 'react';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
+import selectedNames from '../../../data/designs/t2350/card-names.json' with {type:'json'};
+import nameChanges from '../../../data/designs/t2350/changes.json' with {type:'json'};
 import {REFERENCE_CARDS} from './reference-art-data.ts';
 import {keywords,tribes} from './data.ts';
 
-/** The player UI uses classic labels while engine data retains original names. */
+const t2350Names:Readonly<Record<string,string>>=selectedNames;
+const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));
+
+/** Active T2350 cards follow the selective name policy, including its original-name exceptions. */
 export const ClassicNamesContext=createContext(true);
 export function displayCardName(card:Card,classic:boolean):string{
+  if(t2350Names[card.id]===card.name)return card.name;
   return classic?(REFERENCE_CARDS[card.id]?.name??card.name):card.name;
 }
 export function useCardName(card:Card):string{return displayCardName(card,useContext(ClassicNamesContext));}
@@ -21,6 +27,8 @@ function indexSearchFields(card:Card):readonly string[]{
   const cached=searchFields.get(card);
   if(cached)return cached;
   const fields=[card.id,card.name,displayCardName(card,true)];
+  const previous=previousNames.get(card.id);
+  if(previous)fields.push(previous);
   fields.push(card.kind==='coin'?coinDescription:card.description);
   if(card.kind!=='coin'){
     if(card.detailDescription)fields.push(card.detailDescription);
