@@ -28,6 +28,7 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     await page.goto(endpoint);
     await restored();
     await page.locator('.rh-rank-link .rank-crest').waitFor();
+    assert.equal(await page.locator('#runehall-boot').isVisible(),false);
     assert.equal(await scene.getAttribute('data-home-world'),'original');
     assert.equal(await scene.locator('img').evaluate(img=>img.naturalWidth),touch?720:1440);
     await screenshot('original');
@@ -73,6 +74,12 @@ test('installed home uses the active reward route, isolates slots and keeps wall
       }finally{db.close();}
     });
     assert.ok(previous>0);
+    // The quest screen requests the real worker's fresh growth snapshot. This
+    // also exercises a route advance in the already-running app.
+    await button('퀘스트').click();
+    await button('메인으로').click();
+    await scene.locator('.rh-layer-wheel').waitFor();
+    assert.equal(await scene.getAttribute('data-home-world'),'expansion-1');
     await page.reload();
     await scene.locator('.rh-layer-wheel').waitFor();
     assert.equal(await scene.getAttribute('data-home-world'),'expansion-1');

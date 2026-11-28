@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readdirSync,readFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
 import ts from 'typescript';
 import {createCatalog,practiceDeck} from '../../../packages/engine/src/index.ts';
@@ -10,7 +10,7 @@ const js=html.match(/<script type="module">([\s\S]*?)<\/script>/)?.[1];
 const css=html.match(/<style>([\s\S]*?)<\/style>/)?.[1];
 test('standalone embeds the app, all registered illustrations and no external HTML resources',()=>{
   assert.ok(js&&css);
-  const backgrounds=['hall','hall-small','gallery','gallery-small','archive','archive-small','arena','arena-small','board'].map(name=>'runehall-'+name+'.webp');
+  const backgrounds=['gallery','gallery-small','archive','archive-small','arena','arena-small','board'].map(name=>'runehall-'+name+'.webp');
   const materials=['warrior','shaman','rogue','paladin','hunter','druid','warlock','mage','priest'].map(hero=>'frame-'+hero+'.webp');
   const textures=[...backgrounds,...materials];
   assert.equal((css.match(/data:image\/webp;base64,/g)??[]).length,458+textures.length);
@@ -18,9 +18,16 @@ test('standalone embeds the app, all registered illustrations and no external HT
     const content=readFileSync(new URL('../src/assets/'+file,import.meta.url)).toString('base64');
     assert.ok(css.includes('data:image/webp;base64,'+content),file+' must be available offline');
   }
+  const worlds=new URL('../src/assets/worlds/',import.meta.url);
+  for(const file of readdirSync(worlds).filter(name=>name.endsWith('.webp'))){
+    const content=readFileSync(new URL(file,worlds)).toString('base64');
+    assert.ok(js.includes('data:image/webp;base64,'+content),file+' must be available offline');
+  }
   assert.ok(html.includes(`<title>RUNEHALL v${JSON.parse(readFileSync('package.json','utf8')).version} · 오프라인 솔로</title>`));
   assert.doesNotMatch(css,/url\(["']?(?:https?:|\/\/|\.\/assets)/);
   assert.doesNotMatch(html.slice(0,html.indexOf('<script type="module">')),/<(?:link|script)\b[^>]*(?:src|href)=/);
+  assert.match(html,/<link id="runehall-favicon"[^>]* href="data:image\/png;base64,/);
+  assert.match(html,/<div id="runehall-boot"[^>]*><img[^>]* src="data:image\/png;base64,/);
   assert.match(js,/382|jaraxxus/);assert.match(js,/postMessage/);
 });
 test('worker embedded in the production standalone actually runs a complete game command exchange',{timeout:10000},async t=>{

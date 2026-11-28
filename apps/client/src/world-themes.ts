@@ -9,6 +9,7 @@ type SceneLayer={kind:string;x:number;y:number;width:number;height:number;second
 type HomeScene=Artwork&{shade:string;layers:SceneLayer[]};
 type RoadScene=Artwork&{crest:string;crestImage?:string;light:string;metal:string;depth:string;accent:string};
 type Theme={set:string;name:string;theme:string;home?:HomeScene;road?:RoadScene};
+type HomeWorld={id:string;theme:string;name:string;scene:HomeScene;picture?:Artwork};
 
 const assets=import.meta.glob<string>('./assets/worlds/*.{webp,png}',{eager:true,import:'default',query:'?inline'});
 const source=(name?:string)=>name?assets['./assets/worlds/'+name]:undefined;
@@ -21,7 +22,7 @@ function art(files:Artwork){
 }
 
 const image=(url?:string)=>url?`url("${url}")`:'none';
-export function homeTheme(profile?:AccountProfile,growth?:GrowthView){
+export function homeTheme(profile?:AccountProfile,growth?:GrowthView):HomeWorld{
   const id=(profile&&growth?activeRewardPath(profile,growth).path.id:profile?.rewardRoad?.selectedPathId)??ORIGINAL_REWARD_PATH;
   const theme=getTheme(id),picture=theme?.home&&art(theme.home);
   if(picture&&theme?.home)return {id,theme:theme.theme,name:theme.name,scene:theme.home,picture};
