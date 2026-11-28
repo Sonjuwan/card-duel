@@ -5,12 +5,13 @@ import {io as connect} from 'socket.io-client';
 import type {Socket} from 'socket.io-client';
 import {RoomService,RoomError} from '../rooms.ts';
 import {createDuelServer,loadCatalog} from '../server.ts';
-import {starterDeck} from '../../../packages/engine/src/index.ts';
+import {createCatalog,starterDeck} from '../../../packages/engine/src/index.ts';
 import type {GameState} from '../../../packages/engine/src/index.ts';
 import type {ClientEvents,ServerEvents,Result,Session,RoomView} from '../../../packages/protocol.ts';
 const catalog=loadCatalog(),deck=starterDeck(catalog,'mage');
 test('a human disconnect pauses combat and preserves the exact Nozdormu turn time',()=>{
-  let now=1000;const r=new RoomService(catalog,{clock:()=>now,reconnectGraceMs:10000});const a=r.create('a',deck),b=r.join('b',{code:a.code,deck});
+  const timerCatalog=createCatalog(Object.values(catalog).filter(card=>card.kind!=='coin').map(card=>card.id==='nozdormu'?{...card,turnTimeLimitSeconds:15}:card));
+  let now=1000;const r=new RoomService(timerCatalog,{clock:()=>now,reconnectGraceMs:10000});const a=r.create('a',deck),b=r.join('b',{code:a.code,deck});
   r.act('a',{revision:0,action:{type:'mulligan',replace:[]}});r.act('b',{revision:1,action:{type:'mulligan',replace:[]}});
   const state=(r as unknown as {rooms:Map<string,{state:GameState}>}).rooms.get(a.code)!.state,actor=state.activePlayer,actorSocket=actor===0?'a':'b',enemySocket=actor===0?'b':'a',enemySession=actor===0?b:a;
   state.players[actor].mana=10;state.players[actor].maxMana=10;state.players[actor].hand.push({cardId:'nozdormu',instanceId:'clock-test'});

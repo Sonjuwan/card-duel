@@ -36,7 +36,7 @@ test('all collectible Basics are granted and rarity rounds use every card exactl
   const ids=[...growth.starterIds,...growth.unlocks.map(item=>item.cardId)];
   assert.equal(new Set(ids).size,382);
   assert.equal(ids.length,382);
-  assert.equal(collectible.filter(card=>!ids.includes(card.id)).length,25);
+  assert.equal(collectible.filter(card=>!ids.includes(card.id)).length,117);
   assert.equal(growth.rewardPaths?.[1].unlocks.length,0);
 });
 
@@ -56,7 +56,7 @@ test('basic presets are legal independent copies, and a single owned card can im
   ownedDeck(improved,catalog,profile);
   assert.ok(improved.cards.includes(card));
   const conditional={...initial,ownedCards:[...initial.ownedCards,'captains_parrot']};
-  assert.deepEqual(collectionBotDeck(catalog,growth,'mage',conditional),basicDeck(catalog,'mage'));
+  ownedDeck(collectionBotDeck(catalog,growth,'mage',conditional),catalog,conditional);
 });
 
 test('old owned IDs, saved decks and lifetime XP survive reordering and tighter thresholds',()=>{

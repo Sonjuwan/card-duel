@@ -35,11 +35,11 @@ export function refreshAuras(s:GameState):void{
     m.attack+=da;m.maxHealth+=dh;m.health=Math.min(m.maxHealth,m.health+dh);m.auraAttack=next.attack;m.auraHealth=next.health;
     const def=s.catalog[m.cardId];if(!m.silenced&&def.kind==='minion'&&def.attackEqualsHealth)m.attack=Math.max(0,m.health);
     const wasWind=m.auraWindfury===true,nowWind=windfury.has(m);if(nowWind)m.auraWindfury=true;else delete m.auraWindfury;
-    if(owner===s.activePlayer&&wasWind!==nowWind&&(m.summonedTurn!==s.turn||m.keywords?.includes('charge')||charge.has(m))){const limit=(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0);m.attacksRemaining=Math.max(0,limit);}
+    if(owner===s.activePlayer&&wasWind!==nowWind&&(m.summonedTurn!==s.turn||m.keywords?.includes('charge')||m.keywords?.includes('rush')||charge.has(m)||m.returnController!==undefined)){const limit=(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0);m.attacksRemaining=Math.max(0,limit);}
     const was=m.auraCharge===true,now=charge.has(m);if(now)m.auraCharge=true;else delete m.auraCharge;
     if(owner===s.activePlayer&&m.summonedTurn===s.turn){
       if(now)m.attacksRemaining=Math.max(m.attacksRemaining,(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0));
-      else if(was&&!m.keywords?.includes('charge')&&m.returnController===undefined)m.attacksRemaining=0;
+      else if(was&&!m.keywords?.includes('charge')&&!m.keywords?.includes('rush')&&m.returnController===undefined)m.attacksRemaining=0;
     }
   }
 }

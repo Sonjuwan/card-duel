@@ -24,7 +24,7 @@ function imagined(view:PlayerView,catalog:Catalog,actor:PlayerId):GameState{
   const player=(p:PublicPlayer,side:string,hand:CardInstance[],secrets:CardInstance[]):Player=>({
     heroClass:p.heroClass,health:p.health,armor:p.armor,mana:p.mana,maxMana:p.maxMana,heroAttack:p.heroAttack,
     heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,heroPowerUsed:p.heroPowerUsed,protectMinionsThisTurn:p.protectMinionsThisTurn,heroFrozenThroughTurn:p.heroFrozenThroughTurn,
-    pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,lastElementalPlayTurn:p.lastElementalPlayTurn,elementalStreak:p.elementalStreak,nextSecretFree:p.nextSecretFree,weapon:p.weapon,
+    pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,lastElementalPlayTurn:p.lastElementalPlayTurn,elementalStreak:p.elementalStreak,heroAttackedMinionThisTurn:p.heroAttackedMinionThisTurn,spellsPlayedThisTurn:p.spellsPlayedThisTurn,partsPlayedThisTurn:p.partsPlayedThisTurn,reservedCosts:p.reservedCosts,partIdsUsed:p.partIdsUsed,startingLargeMinions:p.startingLargeMinions,collectibleDeaths:p.collectibleDeaths,minionDeaths:p.minionDeaths,totalOverload:p.totalOverload,heroHealing:p.heroHealing,weaponDurabilityUsed:p.weaponDurabilityUsed,undeadDiedOwnTurn:p.undeadDiedOwnTurn,undeadDiedOpponentTurn:p.undeadDiedOpponentTurn,nextSecretFree:p.nextSecretFree,weapon:p.weapon,
     fatigue:p.fatigue,board:p.board,mulliganDone:p.mulliganDone,hand,secrets,deck:unknown(p.deckCount,`${side}_deck`),
   });
   const own=player(view.self,'own',view.self.hand,view.self.secrets);
@@ -42,7 +42,7 @@ function value(s:GameState,actor:PlayerId,advanced=false):number{
     const board=p.board.reduce((n,m)=>{
       const c=s.catalog[m.cardId];
       const abilities=c?.kind==='minion'&&!m.silenced?((c.spellDamage??0)*.8+(c.deathrattle?.length??0)*.65+(c.triggers?.length??0)*.65+(c.auras?.length??0)*.6+(c.freezeOnCombatDamage?.valueOf()?0.65:0)):0;
-      return n+1.1+m.attack*1.05+m.health*.73+abilities+(m.keywords??[]).reduce((a,k)=>a+({taunt:.65,charge:.2,divineShield:1.5,windfury:m.attack*.60,stealth:.55,poisonous:1.1}[k]??0),0)-(m.frozenThroughTurn===undefined?0:.55);
+      return n+1.1+m.attack*1.05+m.health*.73+abilities+(m.keywords??[]).reduce((a,k)=>a+({taunt:.65,charge:.2,rush:.15,divineShield:1.5,windfury:m.attack*.60,stealth:.55,poisonous:1.1}[k]??0),0)-(m.frozenThroughTurn===undefined?0:.55);
     },0);
     const weapon=p.weapon?p.weapon.attack*(.8+.65*p.weapon.durability):0;
     return survival+board+weapon+p.hand.length*1.45+p.secrets.length*1.75+p.maxMana*.8-p.pendingOverload*.65-p.fatigue*.3;
@@ -112,7 +112,7 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
     for(const m of p.board){
       const c=s.catalog[m.cardId],d=c?.kind==='minion'&&!m.silenced?c:undefined;
       const ability=d?((d.spellDamage??0)*.8+(d.deathrattle?.length??0)*.75+(d.triggers?.length??0)*.9+(d.auras?.length??0)*.8+(d.freezeOnCombatDamage?.valueOf()?1:0)+(d.enrageAttack??0)*.2+(adaptive?persistentValue(s.catalog,d.id)+(d.spellAndPowerMultiplier??1)-1:0)):0;
-      const keys=(m.keywords??[]).reduce((a,k)=>a+({taunt:.9,charge:.15,divineShield:1.8,windfury:Math.max(.6,m.attack*.65),stealth:.75,poisonous:1.4}[k]??0),0);
+      const keys=(m.keywords??[]).reduce((a,k)=>a+({taunt:.9,charge:.15,rush:.1,divineShield:1.8,windfury:Math.max(.6,m.attack*.65),stealth:.75,poisonous:1.4}[k]??0),0);
       score+=w.body+m.attack*w.attack+m.health*w.durability+ability*w.ability+keys*w.keyword-(m.frozenThroughTurn===undefined?0:Math.max(.5,m.attack*.35));
       // No-attack bodies still absorb buffs and trade damage, but don't
       // contribute lane pressure until their effect is removed.
@@ -137,7 +137,7 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
 }
 type SearchNode={state:GameState;first:Action;value:number;bonus:number;rank:number;path?:Action[]};
 function stateKey(s:GameState):string{
-  return JSON.stringify([s.phase,s.activePlayer,s.winner,s.players.map(p=>[p.health,p.armor,p.mana,p.heroAttack,p.heroAttacksRemaining,p.heroPowerUsed,p.pendingOverload,p.cardsPlayedThisTurn,p.weapon,p.hand.map(h=>h.cardId+':'+(h.costDiscount??0)).sort(),p.secrets.map(h=>h.cardId).sort(),p.board.map(m=>[m.cardId,m.attack,m.health,m.maxHealth,m.attacksRemaining,m.frozenThroughTurn,m.silenced,[...m.keywords??[]].sort()]),p.deck.length,p.lastElementalPlayTurn,p.elementalStreak])]);
+  return JSON.stringify([s.phase,s.activePlayer,s.winner,s.players.map(p=>[p.health,p.armor,p.mana,p.heroAttack,p.heroAttacksRemaining,p.heroPowerUsed,p.pendingOverload,p.cardsPlayedThisTurn,p.weapon,p.hand.map(h=>h.cardId+':'+(h.costDiscount??0)).sort(),p.secrets.map(h=>h.cardId).sort(),p.board.map(m=>[m.cardId,m.attack,m.health,m.maxHealth,m.attacksRemaining,m.frozenThroughTurn,m.silenced,[...m.keywords??[]].sort()]),p.deck.length,p.lastElementalPlayTurn,p.elementalStreak,p.heroAttackedMinionThisTurn,p.spellsPlayedThisTurn,p.collectibleDeaths,p.undeadDiedOwnTurn,p.undeadDiedOpponentTurn,p.partsPlayedThisTurn,p.partIdsUsed,p.reservedCosts])]);
 }
 function stateKeyV2(s:GameState):string{
   const cardKey=({cardId,costDiscount}:CardInstance)=>[cardId,costDiscount??0];

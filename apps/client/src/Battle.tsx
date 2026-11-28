@@ -7,7 +7,7 @@ import {BattleIntentQueue,isBattleIntent,projectBattleIntents,validateBattleInte
 import {useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent,PointerEvent,MouseEvent,KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { BOT_DIFFICULTY_NAMES, cardChoiceReason, heroPowerReason, publicCardCost, publicCardReason, sameTarget } from '../../../packages/engine/src/index.ts';
-import type { Action, PlayerId, Target } from '../../../packages/engine/src/index.ts';
+import type { Action, Card, CardInstance, PlayerId, Target } from '../../../packages/engine/src/index.ts';
 import type { RoomView } from '../../../packages/protocol.ts';
 import { catalog,className } from './data.ts';
 import { hasRemainingBattleAction, planAttack, planCard, planDrag, planPower, selectionCard, repositionSelection, toggleActionSelection, keyboardTargetIndex, keyboardActionSource,keyboardReturnIndex,modalTabIndex,targetPickerRows, targetAction, targetsFor } from './battle-actions.ts';
@@ -40,6 +40,12 @@ import {TurnCountdown} from './battle-countdown.tsx';
 
 
 type BattleProps={room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
+function handCardFace(card:Card,instance:CardInstance):Card {
+  if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
+  return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
+    keywords:[...new Set([...(card.keywords??[]),...(instance.handKeywords??[])])]};
+}
+
 export function Battle(props:BattleProps){
   const attackTimes=useRef(new WeakMap<BattleIntent,number>());
   const attackCredit=useRef<{revision:number;actor:number;wait:number}|null>(null);
@@ -786,7 +792,7 @@ function BattleView({room,send,leave,onRematch,onPause,onRetrySave,autoSaved,sav
             onClick={toggleHand}>
             <span className="folded-cards" aria-hidden="true">{hand.slice(0,3).map(({instanceId,cardId,costDiscount})=><i key={instanceId}>{compactUi?<CompactHandThumbnail card={catalog[cardId]} cost={publicCardCost(rules,seat,catalog[cardId],catalog,costDiscount)}/>:<LocalCardArt card={catalog[cardId]}/>}</i>)}</span>
             <b>{hand.length}</b>
-          </button><div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)?' card-drawn':''}`} key={c.instanceId} data-hand-reflow-id={c.instanceId} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={catalog[c.cardId]} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}} onDragStart={e=>beginDrag(e,{kind:'card',id:c.instanceId})} onDragEnd={nativeDragEnd}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
+          </button><div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)?' card-drawn':''}`} key={c.instanceId} data-hand-reflow-id={c.instanceId} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={handCardFace(catalog[c.cardId],c)} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}} onDragStart={e=>beginDrag(e,{kind:'card',id:c.instanceId})} onDragEnd={nativeDragEnd}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
       </div>
       <div className="battle-mana enemy-mana"><ManaDisplay player={s.opponent} charging={visual?.turn==='enemy'}/></div>
       <div className="battle-mana own-mana own-resources"><ManaDisplay player={rules.self} charging={visual?.turn==='own'} previewCost={dragManaCost}/></div>

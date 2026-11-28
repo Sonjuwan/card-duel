@@ -125,14 +125,17 @@ export function planPower(view:PlayerView,seat:PlayerId,catalog:Catalog):Intent|
   return legalPublicTargets(view,seat,rule,catalog,true).length?{selection:{kind:'power'}}:null;
 }
 export function planAttack(view:PlayerView,seat:PlayerId,catalog:Catalog,id?:string):Selection|null {
-  if(!ownTurn(view,seat)||!publicAttackTargets(view,seat).length)return null;
-  if(id===undefined)return canAttackHero(view.self)?{kind:'heroAttack'}:null;
+  if(!ownTurn(view,seat))return null;
+  if(id===undefined)return canAttackHero(view.self)&&publicAttackTargets(view,seat).length?{kind:'heroAttack'}:null;
   const minion=view.self.board.find(m=>m.instanceId===id);
-  return minion&&canAttackMinion(minion,catalog)?{kind:'attack',id}:null;
+  return minion&&canAttackMinion(minion,catalog)&&publicAttackTargets(view,seat,minion).length?{kind:'attack',id}:null;
 }
 export function targetsFor(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null):Target[] {
   if(!ownTurn(view,seat)||!selection||selection.kind==='cardChoice'||selection.kind==='held')return [];
-  if(selection.kind==='attack')return planAttack(view,seat,catalog,selection.id)?publicAttackTargets(view,seat):[];
+  if(selection.kind==='attack'){
+    const minion=view.self.board.find(m=>m.instanceId===selection.id);
+    return minion&&canAttackMinion(minion,catalog)?publicAttackTargets(view,seat,minion):[];
+  }
   if(selection.kind==='heroAttack')return planAttack(view,seat,catalog)?publicAttackTargets(view,seat):[];
   if(selection.kind==='power')return planPower(view,seat,catalog)?.selection?legalPublicTargets(view,seat,getHeroPower(view.self).targetRule!,catalog,true):[];
   const plan=planCard(view,seat,catalog,selection.id,selection.position,selection.choice);

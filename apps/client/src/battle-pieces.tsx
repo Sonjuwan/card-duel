@@ -114,6 +114,7 @@ export function minionTags(m:Minion):string[]{return [
   ...(m.deathrattleSummons?.length?['소환 죽음의 메아리']:[]),
   ...(m.frozenThroughTurn!==undefined?['빙결']:[]),
   ...(m.immuneThisTurn?['면역']:[]),
+  ...(m.buffer?[`완충 ${m.buffer.amount}`]:[]),
   ...(m.returnController!==undefined?['임시 조종']:[]),
   ...((m.destroyAtStartOf?.length||m.destroyAtEndOf?.length)?['파멸 예정']:[])];}
 export type Inspectable={card:Card;minion?:Minion;weapon?:{attack:number;durability:number};cost?:number;reason?:string;title?:string};
@@ -168,7 +169,7 @@ export function BattleMinion({card,minion,catalog,ownTurn,turn,enabled=false,rea
   const healthTone=minion.health<minion.maxHealth?'reduced':card.kind==='minion'?statTone(minion.maxHealth,card.health):'normal';
   const info={card,minion};const hover=useCardHover(info,BATTLE_HOLD_DELAY,!targeted);
   const waiting=ownTurn&&turn!==undefined&&minion.summonedTurn===turn&&minion.attacksRemaining===0&&
-    (minion.attacksMadeThisTurn??0)===0&&!minion.auraCharge&&!minion.keywords?.includes('charge');
+    (minion.attacksMadeThisTurn??0)===0&&!minion.auraCharge&&!minion.keywords?.includes('charge')&&!minion.keywords?.includes('rush');
   const {taunt,shield,stealth,wind,frozen,charge,poison,death,enrage,magic,persistent}=traits;
   return <button type="button" className={`battle-minion faction-${cardFaction(card)}${ready?' is-ready':''}${selected?' is-selected':''}${targeted?' is-targeted':''}${dropTarget?' is-drop-target':''}${taunt?' has-taunt':''}${shield?' has-shield':''}${stealth?' has-stealth':''}${wind?' has-windfury':''}${frozen?' is-frozen':''}${enrage?' has-enrage':''}${minion.silenced?' is-silenced':''}${minion.immuneThisTurn?' is-immune':''}${entering?' is-entering':''}${preparing?' is-preparing':''}${blocked?' is-attack-blocked':''}${magic?' has-spell-power':''}${delta<0?' is-hit':delta>0?' is-healed':''}`} data-taunt-target={priorityTaunt||undefined} data-preview-card={card.id} data-preview-minion={minion.instanceId} data-action-source={sourceId} aria-disabled={!enabled} aria-pressed={sourceId&&!targeted?selected:undefined} aria-description={[minion.silenced?'침묵 (효과 제거)':cardDescription(card),targeted?'선택 가능한 대상':selected?'공격 선택 중, 다시 누르면 취소':ready?'공격 가능':''].filter(Boolean).join(' · ')} aria-label={`${displayName}, 공격력 ${minion.attack}, 생명력 ${minion.health}, ${[...tags,status].join(', ')}`} onClick={e=>{if(hover.consumeTouchClick(e.nativeEvent))return;hover.clear();if(enabled)onClick?.(e.detail===0);}} onFocus={e=>{onInspect?.(info);if(e.currentTarget.matches(':focus-visible'))hover.start(e.currentTarget);}} onBlur={hover.leave} onPointerEnter={e=>{onInspect?.(info);if(e.pointerType!=='touch')hover.start(e.currentTarget);}} onPointerLeave={hover.leave} onContextMenu={e=>{if(e.nativeEvent instanceof PointerEvent&&e.nativeEvent.pointerType!=='mouse')e.preventDefault();}} {...hover.touchProps} draggable={enabled&&!!onDragStart} onDragStart={e=>{hover.clear();onDragStart?.(e);}} onDragEnd={onDragEnd} onDragOver={onDragOver} onDrop={onDrop}>
     <span className="minion-medallion"><LocalCardArt card={card}/>{shield&&<span className="shield-ring"/>}<span className="stealth-veil" aria-hidden="true"/></span>

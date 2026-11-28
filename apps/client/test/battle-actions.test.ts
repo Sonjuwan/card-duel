@@ -170,3 +170,14 @@ test('turn-ready requires exhaustion of free cards, attacks and hero power, not 
   v.self.board[0].attacksRemaining=0;assert.equal(hasRemainingBattleAction(v,0,catalog),false);
   v.self.mana=2;v.self.heroPowerUsed=false;assert.equal(hasRemainingBattleAction(v,0,catalog),true);
 });
+
+test('Rush targeting offers enemy minions only during the entry turn',()=>{
+  const s=ready(),attacker=minion(s,0,'wolf','rush');
+  attacker.keywords=['rush'];attacker.summonedTurn=s.turn;
+  assert.equal(planAttack(getPlayerView(s,0),0,catalog,'rush'),null);
+  minion(s,1,'wolf','defender');
+  const view=getPlayerView(s,0),selection=planAttack(view,0,catalog,'rush');
+  assert.deepEqual(targetsFor(view,0,catalog,selection),[{kind:'minion',instanceId:'defender'}]);
+  attacker.keywords.push('charge');
+  assert.ok(targetsFor(getPlayerView(s,0),0,catalog,selection).some(t=>t.kind==='hero'));
+});

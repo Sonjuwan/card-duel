@@ -1,4 +1,4 @@
-import { hasKeyword, targetMatchesRule, effectiveTargetRule } from './effects.ts';
+import { canAttackHeroOnEntry, hasKeyword, targetMatchesRule, effectiveTargetRule } from './effects.ts';
 import { getHeroPower } from './hero-powers.ts';
 import { RULES, other } from './rules.ts';
 import { currentCost } from './costs.ts';
@@ -41,16 +41,16 @@ export function legalPublicTargets(view:PlayerView,seat:PlayerId,rule:TargetRule
   }
   return targets;
 }
-export function publicAttackTargets(view:PlayerView,seat:PlayerId):Target[] {
+export function publicAttackTargets(view:PlayerView,seat:PlayerId,attacker?:Minion):Target[] {
   const visible=view.opponent.board.filter(m=>m.health>0&&!hasKeyword(m,'stealth')&&!m.immuneThisTurn);
   const guards=visible.filter(m=>hasKeyword(m,'taunt'));
-  return [...(guards.length||view.opponent.heroImmuneThisTurn?[]:[{kind:'hero' as const,player:other(seat)}]),...(guards.length?guards:visible).map(m=>({kind:'minion' as const,instanceId:m.instanceId}))];
+  return [...(guards.length||view.opponent.heroImmuneThisTurn||(attacker&&!canAttackHeroOnEntry(attacker,view.turn))?[]:[{kind:'hero' as const,player:other(seat)}]),...(guards.length?guards:visible).map(m=>({kind:'minion' as const,instanceId:m.instanceId}))];
 }
 export function sameTarget(a:Target,b:Target):boolean {
   return a.kind==='hero'?b.kind==='hero'&&a.player===b.player:b.kind==='minion'&&a.instanceId===b.instanceId;
 }
 export function publicCardCost(view:PlayerView,seat:PlayerId,card:Card,catalog:Catalog,discount?:number):number {
-  return currentCost(card,catalog,seat,seat===0?[view.self.board,view.opponent.board]:[view.opponent.board,view.self.board],view.self.weapon,discount,view.self.nextSecretFree,view.self.minionsPlayedThisTurn,view.self);
+  return currentCost(card,catalog,seat,seat===0?[view.self.board,view.opponent.board]:[view.opponent.board,view.self.board],view.self.weapon,discount,view.self.nextSecretFree,view.self.minionsPlayedThisTurn,{...view.self,turn:view.turn});
 }
 
 export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog:Catalog,choice?:number):string|undefined {

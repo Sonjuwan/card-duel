@@ -5,7 +5,8 @@ import {test} from 'node:test';
 import {CardStore} from '../apps/server/card-store.ts';
 import compiled from '../data/designs/t1100/compiled-basic.json' with {type:'json'};
 import tokens from '../data/designs/t1100/compiled-tokens.json' with {type:'json'};
-import patch from '../data/designs/t1100/compiled-patch-01.json' with {type:'json'};
+import firstPatch from '../data/designs/t1100/compiled-patch-01.json' with {type:'json'};
+import patch from '../data/designs/t1100/compiled-patch-02.json' with {type:'json'};
 import preview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
 const bytes=readFileSync(new URL('../data/designs/t1100/runehall-t1100-design.json',import.meta.url));
@@ -59,15 +60,19 @@ test('T1100 reward preview and staged card faces match the canonical design',()=
 
 test('the active server catalog uses the verified T1100 definitions and preserves every other card',()=>{
   const store=new CardStore();
-  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.24.0.json');
-  assert.equal(version,'v0.25.0.json');
+  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.25.0.json');
+  assert.equal(version,'v0.26.0.json');
+  const {cards:released}=store.read('v0.24.0.json');
+  const firstUpdates=new Map(firstPatch.map(card=>[card.id,card]));
+  const releasedIds=new Set(released.map(card=>card.id));
+  assert.deepEqual(previous,[...released.map(card=>firstUpdates.get(card.id)??card),...firstPatch.filter(card=>!releasedIds.has(card.id))]);
   const updates=new Map(patch.map(card=>[card.id,card]));
   const oldIds=new Set(previous.map(card=>card.id));
   const additions=patch.filter(card=>!oldIds.has(card.id));
   assert.equal(patch.length,updates.size);
   assert.deepEqual(active,[...previous.map(card=>updates.get(card.id)??card),...additions]);
-  assert.equal(additions.filter(card=>card.collectible!==false).length,25);
-  assert.equal(additions.filter(card=>card.collectible===false).length,3);
+  assert.equal(additions.filter(card=>card.collectible!==false).length,92);
+  assert.equal(additions.filter(card=>card.collectible===false).length,11);
   const byId=new Map(source.cards.map(card=>[card.id,card]));
   for(const card of patch){
     const spec=byId.get(card.id);
@@ -75,7 +80,10 @@ test('the active server catalog uses the verified T1100 definitions and preserve
     assert.equal(card.class,classes[spec.class]??'neutral',card.id);
     assert.equal(card.rarity,rarities[spec.rarity]??'basic',card.id);
     assert.equal(card.tribe,tribes[spec.tribe],card.id);
-    for(const key of ['kind','cost','attack','health','durability'])assert.equal(card[key]??null,spec[key]??null,card.id+' '+key);
+    assert.equal(card.kind,spec.kind==='part'?'spell':spec.kind,card.id);
+    assert.equal(card.part??false,spec.kind==='part',card.id);
+    for(const key of ['cost','attack','health','durability'])assert.equal(card[key]??null,spec[key]??null,card.id+' '+key);
+    if(card.description)assert.equal(card.description,spec.display_text,card.id);
     assert.equal(card.collectible!==false,spec.collectible,card.id);
   }
 });

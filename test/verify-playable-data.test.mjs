@@ -6,7 +6,7 @@ const baseline=JSON.parse(readFileSync(new URL('../data/integrity/playable-basel
 const read=path=>readFileSync(new URL('../'+path,import.meta.url));
 test('the candidate cards, progression and two AI champions match frozen release data',()=>{
   const result=verifyPlayableData(baseline,read);
-  assert.deepEqual(result,{cards:465,aiChampions:2,guardedFiles:6});
+  assert.deepEqual(result,{cards:568,aiChampions:2,guardedFiles:6});
 });
 test('data changed after approval fails closed rather than shipping a silent balance modification',()=>{
   assert.throws(()=>verifyPlayableData(baseline,path=>path==='data/cards/active.json'?Buffer.from('{"file":"v0.23.0.json"}'):read(path)),/data drift/);

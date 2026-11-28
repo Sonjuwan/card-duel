@@ -2,31 +2,42 @@ export type PlayerId = 0 | 1;
 export type HeroClass = 'warrior' | 'shaman' | 'rogue' | 'paladin' | 'hunter' | 'druid' | 'warlock' | 'mage' | 'priest';
 export type Rarity = 'basic' | 'common' | 'rare' | 'epic' | 'legendary';
 export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'mech' | 'undead' | 'elemental' | 'none';
-export type Keyword = 'taunt' | 'charge' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';
-export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion';
-export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter';
-export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number};
-type TargetedEffect = { target: Selector; tribe?: Tribe; condition?: EffectCondition };
+export type Keyword = 'taunt' | 'charge' | 'rush' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';
+export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion' | 'enemyUndamagedMinion' | 'friendlyMechMinion' | 'friendlyTauntOrMechMinion';
+export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion';
+export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number}
+  | {kind:'all'|'any';conditions:EffectCondition[]} | {kind:'not';condition:EffectCondition}
+  | {kind:'heroAttacked';minionOnly?:boolean} | {kind:'hasWeapon'}
+  | {kind:'lockedMana'|'spellsPlayed'|'friendlyDeaths';minCount:number}
+  | {kind:'undeadDeath';when:'ownTurn'|'previousOpponentTurn'}
+  | {kind:'chosenSide';side:'friendly'|'enemy'} | {kind:'chosenTribe';tribe:Tribe}
+  | {kind:'chosenMinion'|'chosenDamaged'} | {kind:'chosenAttack'|'chosenCost'|'chosenHealth'|'sourceAttack'|'eventAmount'|'lastHeal'|'startingLargeCount'|'enemyDeckCount'|'lastSearch'|'partMastery'|'enemyDeaths';min:number}
+  | {kind:'chosenKeyword';keyword:Keyword}
+  | {kind:'tribeDiversity';tribes:Tribe[];minEach:number;minTribes:number}
+  | {kind:'deckCount';minCost?:number;tribe?:Tribe;minCount:number}
+  | {kind:'boardCount';target:Selector;tribe?:Tribe;keyword?:Keyword;minCount:number;minCost?:number;excludeTribe?:Tribe};
+type TargetedEffect = { target: Selector; tribe?: Tribe; excludeTribe?:Tribe; keywordFilter?:Keyword; excludeKeyword?:Keyword; minCost?:number; condition?: EffectCondition };
 export type Effect =
-  | (TargetedEffect & { kind: 'damage'; amount: number; amountMax?:number; excludeCardId?:string; bonusIfTribe?:{tribe:Tribe;amount:number}; bonusIfHeroHealthAtMost?:{health:number;amount:number}; bonusIfCombo?:number })
-  | (TargetedEffect & { kind: 'heal'; amount: number })
+  | (TargetedEffect & { kind: 'damage'; amount: number; amountMax?:number; excludeCardId?:string; bonusIfTribe?:{tribe:Tribe;amount:number}; bonusIfHeroHealthAtMost?:{health:number;amount:number}; bonusIfCombo?:number;bonusIf?:{condition:EffectCondition;amount:number};per?:'friendlyDeaths'|'lockedMana'|'partMastery' })
+  | (TargetedEffect & { kind: 'heal'; amount: number;bonusIf?:{condition:EffectCondition;amount:number};per?:'partMastery'|'otherFriendlyShields';onActual?:{attack?:number;keyword?:Keyword;attackFromHealCap?:number;minCost?:number} })
   | (TargetedEffect & {kind:'healFull'})
   | (TargetedEffect & {kind:'deferredDestroy';timing?:'startTurn'|'endTurn'})
   | {kind:'damageDistinct';count:number;amount:number;condition?:EffectCondition}
   | {kind:'damageSplash';target:'chosen';amount:number;splash:number;scope:'enemyCharacters'|'chosenAndAdjacent';condition?:EffectCondition}
   | (TargetedEffect & {kind:'multiplyHealth';factor:number})
   | (TargetedEffect & {kind:'damageFromHeroAttack'})
-  | (TargetedEffect & {kind:'damageFromArmor'|'immuneThisTurn'|'copyChosenMinion'})
+  | (TargetedEffect & {kind:'immuneThisTurn'|'copyChosenMinion'})
+  | (TargetedEffect & {kind:'damageFromArmor';cap?:number;consume?:boolean})
   | {kind:'brawl'|'consumeDivineShields'|'shadowform';condition?:EffectCondition}
   | {kind:'discountNextSpell'|'drawDiscounted';amount:number;condition?:EffectCondition}
   | {kind:'summonEnemyDeckMinion';fallbackCardId:string;condition?:EffectCondition}
   | {kind:'heroImmuneThisTurn';condition?:EffectCondition}
-  | (TargetedEffect & {kind:'grantDeathrattleSummon';cardId?:string})
+  | (TargetedEffect & {kind:'grantDeathrattleSummon';cardId?:string;unique?:boolean})
   | (TargetedEffect & {kind:'temporaryStealth'})
   | (TargetedEffect & {kind:'betrayal'})
   | {kind:'weaponBurst';condition?:EffectCondition}
   | {kind:'addCardNextTurn';cardId:string;condition?:EffectCondition}
-  | {kind:'searchDeck';count:number;cardKind?:'minion'|'spell'|'weapon'|'secret';tribe?:Tribe;minCost?:number;maxCost?:number;distinct?:boolean;condition?:EffectCondition}
+  | {kind:'searchDeck';count:number;cardKind?:'minion'|'spell'|'weapon'|'secret';tribe?:Tribe;minCost?:number;maxCost?:number;distinct?:boolean;minCandidatesForExtra?:number;halveCost?:boolean;condition?:EffectCondition}
   | {kind:'drawTribe';tribe:Tribe;count:number;fallbackCardId?:string;condition?:EffectCondition}
   | {kind:'loseCrystal';amount:number;condition?:EffectCondition}
   | {kind:'consumeAdjacent';condition?:EffectCondition}
@@ -35,11 +46,22 @@ export type Effect =
   | (TargetedEffect & {kind:'drawCostDamage'|'swapStats'})
   | (TargetedEffect & {kind:'grantSpellDamage';amount:number})
   | {kind:'damageWeapon';side:'friendly'|'enemy';amount:number;condition?:EffectCondition}
+  | {kind:'armorFromLastDamage';condition?:EffectCondition}
+  | {kind:'modifyHandMinions';attack?:number;health?:number;discount?:number;keyword?:Keyword;tribe?:Tribe;matchTauntOrMech?:boolean;excludeTribe?:Tribe;minCost?:number;randomOne?:boolean;fallback?:{tribe:Tribe;attack:number};condition?:EffectCondition}
+  | ({kind:'reserveCost';side:'friendly'|'enemy';nextTurn?:boolean;condition?:EffectCondition} & Omit<ReservedCost,'from'|'until'>)
+  | {kind:'reclaimParts'|'discardParts';attack?:number;health?:number;condition?:EffectCondition}
+  | (TargetedEffect & {kind:'spendArmorForHealth';cap:number;multiplier:number})
+  | {kind:'manaFromChosenCost';divisor:number;cap:number;condition?:EffectCondition}
+  | {kind:'gainParts';count:number;distinct?:boolean;per?:'otherStealth'|'otherMechPairs';plus?:number;cap?:number;condition?:EffectCondition}
+  | (TargetedEffect & {kind:'buffer';amount:number})
+  | {kind:'drawOpponentDiscounted';amount:number;condition?:EffectCondition}
+  | {kind:'brawlHighest';condition?:EffectCondition}
   | {kind:'nextSecretFree'|'destroyEnemySecrets'|'swapHandMinion';condition?:EffectCondition}
   | {kind:'redirectAttackRandom'|'copyEventMinion'|'reviveEventMinion'|'reflectDamage';condition?:EffectCondition}
   | {kind:'redirectAttackSummon';cardId:string;condition?:EffectCondition}
-  | {kind:'missiles';target:'randomEnemy'|'randomEnemyMinion'|'randomOtherCharacter';count:number;amount:number;condition?:EffectCondition}
-  | (TargetedEffect & { kind: 'buff'; attack: number; health: number; per?:'otherFriendlyMinions'|'hand'|'enemyHand'|'friendlyWeaponAttack'|'previousCards' })
+  | {kind:'missiles';target:'randomEnemy'|'randomEnemyMinion'|'randomOtherCharacter';count:number;amount:number;per?:'lockedMana'|'totalOverload'|'weaponDurabilityUsed';condition?:EffectCondition}
+  | (TargetedEffect & {kind:'buffFromEventAmount';attack:number;health:number})
+  | (TargetedEffect & { kind: 'buff'; attack: number; health: number; per?:'otherFriendlyMinions'|'hand'|'enemyHand'|'friendlyWeaponAttack'|'previousCards'|'friendlyMechs'|'otherFriendlyShields'|'partMastery'|'partsPlayedThisTurn'|'damagedOtherFriendlyMinions';attackPer?:boolean })
   | (TargetedEffect & { kind: 'destroy' | 'freeze' | 'silence' })
   | (TargetedEffect & {kind:'bounce';discount?:number})
   | (TargetedEffect & { kind:'transform'; cardId:string })
@@ -50,18 +72,19 @@ export type Effect =
   | (TargetedEffect & { kind:'giveKeyword'; keyword:Keyword })
   | (TargetedEffect & { kind:'control'|'temporaryControl' })
   | (TargetedEffect & { kind:'setStats'; attack?:number; health?:number })
-  | (TargetedEffect & { kind:'temporaryAttack'; amount:number })
+  | (TargetedEffect & { kind:'temporaryAttack'; amount:number;per?:'lockedMana' })
   | {kind:'destroyWeapon'; side:'friendly'|'enemy'; condition?:EffectCondition}
   | {kind:'buffWeapon'; attack:number; durability:number; condition?:EffectCondition; equipIfMissing?:{attack:number;durability:number}}
   | {kind:'protectMinionsThisTurn';condition?:EffectCondition}
   | {kind:'copyEnemyCard'; zone:'hand'|'deck'; count:number; condition?:EffectCondition}
-  | {kind:'draw';amount:number;side?:'friendly'|'enemy'|'both';per?:'damagedFriendlyCharacters'|'enemyHandDifference';condition?:EffectCondition}
-  | { kind: 'gainMana' | 'armor' | 'heroAttack' | 'overload' | 'discard'; amount: number; condition?: EffectCondition }
-  | {kind:'gainCrystal';amount:number;overflowCardId?:string;filled?:boolean;side?:'friendly'|'enemy';condition?:EffectCondition}
+  | {kind:'draw';amount:number;side?:'friendly'|'enemy'|'both';per?:'damagedFriendlyCharacters'|'enemyHandDifference'|'friendlyMinions'|'friendlyDeaths'|'chosenCost'|'lastHealedCharacters';divisor?:number;cap?:number;condition?:EffectCondition}
+  | {kind:'armor';amount:number;per?:'otherFriendlyShields'|'damagedOtherFriendlyMinions'|'partMastery'|'totalOverload'|'weaponDurabilityUsed'|'heroHealing';condition?:EffectCondition}
+  | { kind: 'gainMana' | 'heroAttack' | 'overload' | 'discard'; amount: number; condition?: EffectCondition }
+  | {kind:'gainCrystal';amount:number;overflowCardId?:string;filled?:boolean;drawAtCap?:boolean;side?:'friendly'|'enemy';condition?:EffectCondition}
   | {kind:'chooseTopDeck';count:number;condition?:never}
   | { kind:'addCard'; cardId:string; count:number; side?:'friendly'|'enemy'|'both'; condition?:EffectCondition }
   | { kind:'addRandomCard'; cardIds:string[]; count:number; side?:'friendly'|'enemy'|'both'; condition?:EffectCondition }
-  | { kind: 'summon'; cardId: string; count: number; countMax?:number; side?:'friendly'|'enemy'; per?:'enemyMinions'; condition?: EffectCondition }
+  | { kind: 'summon'; cardId: string; count: number; countMax?:number; limit?:number; side?:'friendly'|'enemy'; per?:'enemyMinions'|'sourceAttack'|'missingHeroHealth'|'friendlyShields'; plus?:number; divisor?:number; keyword?:Keyword; condition?: EffectCondition }
   | { kind: 'summonUniqueRandom'; cardIds: string[]; condition?: EffectCondition }
   | { kind: 'summonRandom'; cardIds: string[]; condition?: EffectCondition }
   | { kind: 'equip'; attack: number; durability: number; cardId?:string; condition?: EffectCondition }
@@ -78,6 +101,8 @@ export interface CardBase {
 export interface MinionCard extends CardBase {
   kind: 'minion'; attack: number; health: number; tribe: Tribe;
   keywords?: Keyword[];
+  firstDamageBuffer?:number;
+  combatBonus?:{amount:number;minCost?:number;taunt?:boolean;onKillBuff?:{attack:number;health:number}};
   spellDamage?: number;
   enrageAttack?: number;
   enrageWindfury?:boolean;
@@ -108,9 +133,9 @@ export interface MinionCard extends CardBase {
 export interface CardChoice {label:string; targetRule?:TargetRule; effects:Effect[]}
 export interface Aura { target:'otherFriendlyMinions'|'adjacentFriendlyMinions'|'allOtherMinions'; attack:number; health:number; tribe?:Tribe }
 export interface CostAura { kind:'spell'|'minion'|'weapon'|'any'; side:'friendly'|'both'; amount:number; tribe?:Tribe; minimum?:number; firstMinionOnly?:boolean; }
-export interface Trigger { event:'friendlyMinionSummoned'|'friendlySpellCast'|'friendlySpellPlayed'|'anySpellPlayed'|'friendlyMinionDied'|'anyMinionDied'|'selfDamaged'|'anyMinionHealed'|'friendlyMinionDamaged'|'anyMinionDamaged'|'friendlyOverload'|'friendlyOverloadCardPlayed'|'anyCharacterHealed'|'anyMinionSummoned'|'friendlyCardPlayed'|'anySecretPlayed'; tribe?:Tribe; effects:Effect[] }
-export interface SpellCard extends CardBase { kind: 'spell'; targetRule?: TargetRule; effects?: Effect[]; choices?:CardChoice[] }
-export interface WeaponCard extends CardBase { kind: 'weapon'; attack: number; durability: number; targetRule?:TargetRule; battlecry?:Effect[]; beforeAttack?:Effect[]; secretRevealed?:Effect[]; secretRevealedSide?:'friendly'|'both'; windfury?:boolean; immuneWhileAttacking?:boolean; attackLossVsMinion?:boolean; friendlySummon?:Effect[] }
+export interface Trigger { survived?:boolean; collectibleOnly?:boolean; minOverload?:number; heroTarget?:boolean; attackNumber?:number; activeOnly?:boolean; oncePerTurn?:boolean; maxAttack?:number; minCost?:number; minAmount?:number; event:'friendlyMinionSummoned'|'friendlySpellCast'|'friendlySpellPlayed'|'anySpellPlayed'|'friendlyMinionDied'|'anyMinionDied'|'selfDamaged'|'anyMinionHealed'|'friendlyMinionDamaged'|'anyMinionDamaged'|'friendlyOverload'|'friendlyOverloadCardPlayed'|'anyCharacterHealed'|'anyMinionSummoned'|'friendlyCardPlayed'|'anySecretPlayed'|'friendlyMinionPlayed'|'friendlyHeroAttackedMinion'|'friendlyMinionHealed'|'selfHealed'|'friendlyPartPlayed'|'friendlyCharacterHealed'|'friendlyMinionAttacked'|'selfAttackCompleted'|'friendlyArmorGained'; tribe?:Tribe; effects:Effect[] }
+export interface SpellCard extends CardBase { kind: 'spell'; part?:boolean; targetRule?: TargetRule; effects?: Effect[]; choices?:CardChoice[] }
+export interface WeaponCard extends CardBase { kind: 'weapon'; attack: number; durability: number; targetRule?:TargetRule; battlecry?:Effect[]; beforeAttack?:Effect[]; afterMinionAttack?:Effect[]; onPartPlayed?:number; afterMinionKill?:Effect[]; secretRevealed?:Effect[]; secretRevealedSide?:'friendly'|'both'; windfury?:boolean; immuneWhileAttacking?:boolean; attackLossVsMinion?:boolean; attackLossOnMinionKill?:boolean; immuneAgainstMinions?:boolean; secretOncePerTurn?:boolean; friendlySummon?:Effect[] }
 export type SecretTrigger = 'enemyAttackHero' | 'enemyAttackAny' | 'enemyMinionAttack' | 'enemyAttackFriendlyMinion' | 'enemyPlayMinion' | 'enemyCastSpell' | 'enemyTargetMinionSpell' | 'friendlyMinionDied' | 'friendlyHeroDamaged' | 'friendlyHeroLethal';
 export interface SecretCard extends CardBase { kind: 'secret'; trigger: SecretTrigger; effects: Effect[]; needsBoardSpace?:boolean; needsMinionAttacker?:boolean }
 export interface CoinCard {
@@ -122,7 +147,7 @@ export interface Deck {
   heroClass: HeroClass;
   cards: string[];
 }
-export interface CardInstance { instanceId: string; cardId: string; costDiscount?:number }
+export interface CardInstance { instanceId: string; cardId: string; costDiscount?:number; handAttack?:number; handHealth?:number; handKeywords?:Keyword[]; noPartRecursion?:boolean }
 export interface Minion extends CardInstance {
   originalOwner?: PlayerId;
   returnController?: PlayerId;
@@ -147,9 +172,13 @@ export interface Minion extends CardInstance {
   destroyAtEndOf?:PlayerId[];
   stealthUntilStartOf?:PlayerId;
   deathrattleSummons?:string[];
+  triggerTurns?:Record<number,number>;
+  buffer?:{amount:number;until:PlayerId};
+  usedDamageBufferTurn?:number;
   drawOnAttackOwners?:PlayerId[];
 }
-export interface Weapon { attack: number; auraAttack?:number; durability: number; cardId?: string }
+export interface Weapon { attack: number; auraAttack?:number; durability: number; cardId?: string; temporaryAttack?:number; lastSecretTurn?:number }
+export interface ReservedCost { cardKind:'spell'|'minion'|'secret'|'any'; tribe?:Tribe; minCost?:number; amount:number; bonusAtCost?:number; minimum?:number; from:number; until:number }
 export interface Player {
   heroClass: HeroClass;
   health: number;
@@ -166,6 +195,7 @@ export interface Player {
   freeSpellsNextTurn?:boolean;
   freeSpellsThisTurn?:boolean;
   nextSpellDiscount?:number;
+  reservedCosts?:ReservedCost[];
   heroPowerUsed: boolean;
   protectMinionsThisTurn?:boolean;
   nextSecretFree?:boolean;
@@ -176,6 +206,18 @@ export interface Player {
   cardsPlayedThisTurn: number;
   minionsPlayedThisTurn?:number;
   lastElementalPlayTurn?:number;
+  heroAttackedMinionThisTurn?:boolean;
+  spellsPlayedThisTurn?:number;
+  partIdsUsed?:string[];
+  partsPlayedThisTurn?:number;
+  totalOverload?:number;
+  heroHealing?:number;
+  weaponDurabilityUsed?:number;
+  startingLargeMinions?:number;
+  collectibleDeaths?:{turn:number;count:number};
+  minionDeaths?:{turn:number;count:number};
+  undeadDiedOwnTurn?:number;
+  undeadDiedOpponentTurn?:number;
   elementalStreak?:number;
   weapon: Weapon | null;
   secrets: CardInstance[];
@@ -239,6 +281,7 @@ export interface PublicPlayer {
   freeSpellsNextTurn?:boolean;
   freeSpellsThisTurn?:boolean;
   nextSpellDiscount?:number;
+  reservedCosts?:ReservedCost[];
   heroPowerUsed: boolean;
   protectMinionsThisTurn?:boolean;
   nextSecretFree?:boolean;
@@ -248,6 +291,18 @@ export interface PublicPlayer {
   cardsPlayedThisTurn: number;
   minionsPlayedThisTurn?:number;
   lastElementalPlayTurn?:number;
+  heroAttackedMinionThisTurn?:boolean;
+  spellsPlayedThisTurn?:number;
+  partIdsUsed?:string[];
+  partsPlayedThisTurn?:number;
+  totalOverload?:number;
+  heroHealing?:number;
+  weaponDurabilityUsed?:number;
+  startingLargeMinions?:number;
+  collectibleDeaths?:{turn:number;count:number};
+  minionDeaths?:{turn:number;count:number};
+  undeadDiedOwnTurn?:number;
+  undeadDiedOpponentTurn?:number;
   elementalStreak?:number;
   weapon: Weapon | null;
   secretCount: number;
