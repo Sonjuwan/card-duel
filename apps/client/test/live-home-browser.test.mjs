@@ -49,8 +49,8 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     await cdp.detach();
 
     await button('보상의 길').click();
-    await page.getByRole('button',{name:/제1확장팩/}).click();
-    assert.equal(await page.getByRole('region',{name:'보상의 길'}).getAttribute('data-reward-theme'),'forge');
+    assert.equal(await page.getByRole('button',{name:/제1확장팩/}).count(),0);
+    assert.equal(await page.getByRole('region',{name:'보상의 길'}).getAttribute('data-reward-theme'),'hall');
     assert.equal(await scene.count(),0);
     await button('메인으로').click();
     await restored();
@@ -75,25 +75,25 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     });
     assert.ok(previous>0);
     // The quest screen requests the real worker's fresh growth snapshot. This
-    // also exercises a route advance in the already-running app.
+    // also verifies that surplus XP cannot open the developer-only route.
     await button('퀘스트').click();
     await button('메인으로').click();
-    await scene.locator('.rh-layer-wheel').waitFor();
-    assert.equal(await scene.getAttribute('data-home-world'),'expansion-1');
+    await scene.locator('.rh-layer-rune').waitFor();
+    assert.equal(await scene.getAttribute('data-home-world'),'original');
     await page.reload();
-    await scene.locator('.rh-layer-wheel').waitFor();
-    assert.equal(await scene.getAttribute('data-home-world'),'expansion-1');
-    assert.equal(await scene.locator('img').evaluate(img=>img.naturalWidth),touch?768:1440);
-    await screenshot('expansion');
+    await scene.locator('.rh-layer-rune').waitFor();
+    assert.equal(await scene.getAttribute('data-home-world'),'original');
+    assert.equal(await scene.locator('img').evaluate(img=>img.naturalWidth),touch?720:1440);
+    await screenshot('locked-expansion');
 
-    for(const [slot,id] of [[2,'original'],[1,'expansion-1']]){
+    for(const [slot,id] of [[2,'original'],[1,'original']]){
       await button('슬롯 선택').click();
       await button('슬롯 '+slot).click();
       await page.locator(`.rh-live-backdrop[data-home-world="${id}"][data-motion=running]`).waitFor();
       await page.locator('.rh-rank-link .rank-crest').waitFor();
     }
 
-    const timestamp=()=>scene.locator('.rh-layer-wheel').evaluate(wheel=>wheel.getAnimations({subtree:true})[0]?.currentTime);
+    const timestamp=()=>scene.locator('.rh-layer-rune').evaluate(wheel=>wheel.getAnimations({subtree:true})[0]?.currentTime);
     const oldTime=await timestamp(),before=await scene.elementHandle();
     assert.equal(typeof oldTime,'number');
     assert.equal(await scene.evaluate(el=>getComputedStyle(el,'::after').opacity),'1');
@@ -125,12 +125,12 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     await button('설정').click();
     await page.getByRole('checkbox',{name:'배경 애니메이션'}).uncheck();
     assert.equal(await scene.locator('.rh-scene-layer').count(),0);
-    assert.equal(await scene.getAttribute('data-home-world'),'expansion-1');
+    assert.equal(await scene.getAttribute('data-home-world'),'original');
     await page.getByRole('dialog',{name:'설정',exact:true}).getByRole('button',{name:'닫기'}).click();
     await button('배경화면 보기').click();
     await page.reload();
     assert.equal(await wallpaper.count(),0);
-    await page.locator('.rh-live-backdrop[data-home-world="expansion-1"]').waitFor();
+    await page.locator('.rh-live-backdrop[data-home-world="original"]').waitFor();
     assert.equal(await scene.getAttribute('data-motion'),'paused');
     assert.equal(await scene.locator('.rh-scene-layer').count(),0);
     await button('설정').click();
@@ -139,11 +139,11 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     await restored();
     await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});
     await page.locator('.rh-live-backdrop[data-motion=paused]').waitFor();
-    assert.equal(await scene.locator('.rh-layer-wheel').evaluate(el=>getComputedStyle(el,'::before').animationPlayState),'paused');
+    assert.equal(await scene.locator('.rh-layer-rune').evaluate(el=>getComputedStyle(el,'::before').animationPlayState),'paused');
     await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
     await restored();
     await page.emulateMedia({reducedMotion:'reduce'});
-    assert.equal(await scene.locator('.rh-layer-wheel').isVisible(),false);
+    assert.equal(await scene.locator('.rh-layer-rune').isVisible(),false);
     if(touch){
       await page.setViewportSize({width:568,height:320});
       const box=await button('배경화면 보기').boundingBox();

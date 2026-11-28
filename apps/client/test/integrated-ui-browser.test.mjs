@@ -793,3 +793,46 @@ test('deck copy limits are shown immediately and stay separate from the catalogu
     }finally{await context.close();}
   }
 });
+
+test('player mode hides owned expansions and blocks legacy expansion decks without rewriting them',{timeout:30000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+  await page.goto(url);
+  await page.getByRole('button',{name:'보상의 길',exact:true}).click();
+  await page.getByRole('heading',{name:'오리지널 보상의 길'}).waitFor();
+  const catalog=loadCatalog(),growth=offlineGrowth(catalog),[original,expansion]=growth.rewardPaths;
+  const record=readOfflineGrowth(undefined,growth);
+  const expansionId=expansion.cardIds.find(id=>catalog[id].class==='neutral');
+  const deck=basicDeck(catalog,'warrior');
+  deck.cards[0]=expansionId;
+  const saved=[{name:'확장팩 보존 덱',deck}];
+  const key='card-duel-ui-preview-slot-1:card-duel-saved-decks';
+  const xp=original.unlocks.at(-1).xp+500;
+  Object.assign(record.profile,{xp,ownedCards:[...growth.starterIds,expansionId].sort()});
+  await page.evaluate(async ({record,key,saved})=>{
+    localStorage.setItem(key,JSON.stringify(saved));
+    const open=indexedDB.open('card-duel-solo-saves-v1-ui-preview',2);
+    const db=await new Promise((resolve,reject)=>{
+      open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+    });
+    try{
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('growth','readwrite');
+        tx.objectStore('growth').put(record,'player');
+        tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+      });
+    }finally{db.close();}
+  },{record,key,saved});
+  await page.reload();
+  await page.getByRole('button',{name:'카드 도감',exact:true}).click();
+  assert.equal(await page.getByRole('button',{name:/강철과 잿더미/}).count(),0);
+  await page.getByRole('button',{name:'메인으로',exact:true}).click();
+  await page.getByRole('button',{name:'대전',exact:true}).click();
+  await page.getByRole('button',{name:/확장팩 보존 덱/}).click();
+  assert.equal(await page.getByRole('button',{name:'선택한 덱으로 대전 시작'}).isDisabled(),true);
+  await page.getByRole('button',{name:'편집',exact:true}).click();
+  await page.getByText('개발자 전용 확장팩 카드 1장',{exact:true}).waitFor();
+  assert.equal(await page.locator(`[data-preview-card="${expansionId}"]`).count(),0);
+  assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),saved);
+  await page.close();
+});
