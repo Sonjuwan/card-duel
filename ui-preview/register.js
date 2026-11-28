@@ -29,7 +29,7 @@ if(window.isSecureContext&&!standaloneMode()){
   if(installHelp)installHelp.hidden=false;
   installHelp?.addEventListener('click',()=>{
     const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent||'');
-    installNotice(ios?'Safari 공유 메뉴 → 홈 화면에 추가를 선택하세요. 설치 후 아이콘으로 실행하면 주소창 없이 플레이할 수 있어요.':'브라우저 메뉴 → 앱 설치 또는 홈 화면에 추가를 선택하세요. 설치 후 아이콘으로 실행하면 주소창 없이 플레이할 수 있어요.');
+    installNotice(ios?'Safari 공유 메뉴 → 홈 화면에 추가를 선택하세요. 설치 후 룬홀 아이콘으로 실행하면 주소창 없이 플레이할 수 있어요.':'브라우저 메뉴 → 앱 설치 또는 홈 화면에 추가를 선택하세요. 설치 후 룬홀 아이콘으로 실행하면 주소창 없이 플레이할 수 있어요.');
   });
   window.addEventListener?.('beforeinstallprompt',event=>{
     event.preventDefault?.();
@@ -51,7 +51,7 @@ if(window.isSecureContext&&!standaloneMode()){
   });
   window.addEventListener?.('appinstalled',()=>{
     clearInstallOffer();
-    installNotice('홈 화면에 설치됨 · RUNEHALL 아이콘으로 실행하면 주소창 없이 플레이할 수 있어요.');
+    installNotice('홈 화면에 설치됨 · 룬홀 아이콘으로 실행하면 주소창 없이 플레이할 수 있어요.');
   });
 }
 const buildVersion=document.querySelector?.('meta[name="card-duel-build"]')?.content;
