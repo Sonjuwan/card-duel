@@ -1,0 +1,19 @@
+{
+  "reviewed_contact_images": ["structure-pairs-review-01.jpg", "structure-pairs-review-02.jpg"],
+  "reviewed_pairs": 24,
+  "findings": [
+    {
+      "ids": ["spell_tutor", "quest_adventurer"],
+      "decision": "rework",
+      "reason": "Both close portraits place a hooded figure holding an open glowing book at the same height; the images lose distinction in grayscale.",
+      "resume_card": "quest_adventurer",
+      "direction": "Remove the book and use a wide, sideways climbing or discovery silhouette grounded in the card effect."
+    },
+    {
+      "ids": ["hallowed_ground", "forest_blessing"],
+      "decision": "additional review",
+      "reason": "Both motifs lean strongly toward warm streaks and shallow landscape framing. Compare their original application areas and grayscale silhouettes before approving either."
+    }
+  ],
+  "scope": "Asset-pool structural candidates, sampled before final generation finished"
+}

@@ -1,0 +1,11 @@
+{
+  "score_order": ["mobile_readability","individuality","inter_card_distinction","effect_and_lore","visual_hierarchy","crop_and_composition","art_quality","world_fit"],
+  "cards": {
+    "quest_adventurer": {"scores":[19,15,14,13,9,8,9,5], "note":"The open-faced sideways leap and isolated silhouette distinguish the pilgrim from the seated spell tutor, including at 32px. The parcel at the hip remains secondary."},
+    "hallowed_ground": {"scores":[18,14,15,14,9,9,9,5], "note":"The continuous white lattice and broad group of enemies establish affected area. The largest antagonist marks the opposing leader, and the stacked perspective survives at 32px."},
+    "forest_blessing": {"scores":[19,15,15,15,9,9,9,5], "note":"Branching composition communicates the two choices. The armored group and spotted leopard have different silhouettes and survive color removal."},
+    "iron_bear": {"scores":[20,13,14,15,10,9,9,5], "note":"The outlined muzzle and one broad plate place the armored bear clearly in front of environmental details. The center crop preserves its face."},
+    "wolf": {"scores":[19,13,14,15,10,9,9,5], "note":"A simplified downward gray-wolf profile and lone pawprint read against dark blank space; compared to the previous design, there is no bright background cutting through its outline."}
+  },
+  "evidence": ["rework-contact.png","rework-contact.json","art-only-audit.json","production-structure.json"]
+}

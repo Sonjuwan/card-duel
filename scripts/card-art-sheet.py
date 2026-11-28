@@ -60,8 +60,7 @@ def main():
             crop.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(
                 candidate, "WEBP", quality=86, method=6)
             profile = profiles[card_id]
-            revision = {k: profile.get(k) for k in (
-                "status", "asset_paths", "hashes", "concept", "prompt", "qa_scores", "qa_evidence")}
+            revision = {k: v for k, v in profile.items() if k != "revision_history"}
             profile["revision_history"].append(revision)
             profile.update({k: v for k, v in cell.items() if k in (
                 "concept", "action_story", "focal_subject", "background_subject", "style_family",

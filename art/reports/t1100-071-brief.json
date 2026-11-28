@@ -1,0 +1,31 @@
+{
+  "batch": "t1100-071",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Original RUNEHALL art rework, four independent 3:4 portrait paintings in one mathematical 2x2 3:4 sheet, exact midpoint edges, no dividers or gutter or framing, no text or watermarks. Highest native resolution, preserve central thumbnail safe area and shape readability in grayscale. The four compositions and media must be unmistakably different. Top left, top right, bottom left, bottom right respectively:\nRune pilgrim: an original lanky elderly traveler in salmon triangular fabric with an open face, shown entirely in side view as she leaps sideways over a fissure to reach a rock waypoint, one rigid slate map tucked away, no hood, book, desk or glowing ring. Graphic 2-tone comic colored pencil, indigo negative space.\nA vast purifying domain hits enemy leader and all hostile silhouettes: from overhead, one continuous white rectangular lattice of light descends through a cloister and touches the broad head of an enemy formation, multiple dim enemy silhouettes ankle-deep in the illuminated geometry. Near-black navy surroundings, pale cool white, screenprint linework, no streaks or caster.\nWild blessing spell with either group strengthening or summoning a leopard. A deep blue-black tableau showing one centered handless horizontal pale green leaf fork; one branch thickens tawny leaf-armor on small allied silhouettes, the other releases a distinct pale spotted panther in profile. Flattened mint and-indigo cut-paper, no golden energy streaks or circular magic.\nThe armored brown bear watches from a low side profile, full head and massive muzzle clearly separated against flat cold ivory. The broad dark navy angular armor curves over one shoulder, arresting a shaft at the entrance of a dim gate. Graphite bristle gouache, cream ear rims, no flames or busy ruins.",
+  "cells": [
+    {
+      "card_id": "quest_adventurer",
+      "concept": "Rune pilgrim: an original lanky elderly traveler in salmon triangular fabric with an open face, shown entirely in side view as she leaps sideways over a fissure to reach a rock waypoint, one rigid slate map tucked away, no hood, book, desk or glowing ring. Graphic 2-tone comic colored pencil, indigo negative space."
+    },
+    {
+      "card_id": "hallowed_ground",
+      "concept": "A vast purifying domain hits enemy leader and all hostile silhouettes: from overhead, one continuous white rectangular lattice of light descends through a cloister and touches the broad head of an enemy formation, multiple dim enemy silhouettes ankle-deep in the illuminated geometry. Near-black navy surroundings, pale cool white, screenprint linework, no streaks or caster."
+    },
+    {
+      "card_id": "forest_blessing",
+      "concept": "Wild blessing spell with either group strengthening or summoning a leopard. A deep blue-black tableau showing one centered handless horizontal pale green leaf fork; one branch thickens tawny leaf-armor on small allied silhouettes, the other releases a distinct pale spotted panther in profile. Flattened mint and-indigo cut-paper, no golden energy streaks or circular magic.",
+      "style_family": "만화적 판타지"
+    },
+    {
+      "card_id": "iron_bear",
+      "concept": "The armored brown bear watches from a low side profile, full head and massive muzzle clearly separated against flat cold ivory. The broad dark navy angular armor curves over one shoulder, arresting a shaft at the entrance of a dim gate. Graphite bristle gouache, cream ear rims, no flames or busy ruins.",
+      "style_family": "거친 회화체"
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

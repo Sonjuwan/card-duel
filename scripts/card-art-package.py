@@ -20,6 +20,8 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--checkpoint", action="store_true",
                         help="Export partial results with a list of missing/unapproved IDs")
+    parser.add_argument("--exclude-source-media", action="store_true",
+                        help="Package delivery WebPs while leaving master sheets and revisions in the source repository")
     args = parser.parse_args()
     rules = art.load(art.ART / "art-direction.json")
     design = art.load(art.ART / "card-design.json")
@@ -65,6 +67,9 @@ def main():
         temporary_path = Path(temporary.name)
     try:
         with ZipFile(temporary_path, "w", ZIP_DEFLATED) as archive:
+            production_report = art.ART / "reports" / "T1100-PRODUCTION.md"
+            if production_report.is_file():
+                archive.write(production_report, "README.md")
             for card_id, asset in mapping.items():
                 path = (art.ART / candidates[card_id]["candidate"]).resolve()
                 if not path.is_relative_to(art.ART):
@@ -77,6 +82,7 @@ def main():
             archive.writestr("art/coverage.json", json_bytes({
                 "scope": len(cards), "images": len(mapping), "missing": missing,
                 "unapproved": unapproved, "mode": "checkpoint" if args.checkpoint else "final",
+                "source_media_included": not args.exclude_source_media,
             }))
             for name in ["art-direction.json", "card-design.json", "card-art-profiles.json",
                          "art-manifest.json", "art-progress.json", "ART_DIRECTION.md"]:
@@ -85,11 +91,12 @@ def main():
                 if report.is_file():
                     archive.write(report, f"art/reports/{report.name}")
             # Preserve the exact assets referenced in profiles, including replaced candidates.
-            for directory in ("candidates", "masters"):
-                for asset in sorted((art.ART / directory).rglob("*")):
-                    if asset.is_file():
-                        archive.write(asset, (Path("art") / asset.relative_to(art.ART)).as_posix(),
-                                      compress_type=ZIP_STORED)
+            if not args.exclude_source_media:
+                for directory in ("candidates", "masters"):
+                    for asset in sorted((art.ART / directory).rglob("*")):
+                        if asset.is_file():
+                            archive.write(asset, (Path("art") / asset.relative_to(art.ART)).as_posix(),
+                                          compress_type=ZIP_STORED)
             for name in ["card-art.py", "card-art-sheet.py", "card-art-contact.py",
                          "card-art-package.py", "card-art-technical.py", "card-art-plan.py",
                          "card-art-import.py", "card-art-structure.py"]:
