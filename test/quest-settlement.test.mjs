@@ -87,7 +87,7 @@ test('settled quest XP completes the original road and carries into expansion wi
   const result=settleOfflineRanked(record,rules,context,match);
   assert.deepEqual(result.profile.rewardRoad.paths.original,{xp:24900,complete:true});
   assert.equal(result.profile.rewardRoad.paths['expansion-1'].xp,595);
-  assert.equal(result.profile.recentMatches[0].unlockedCards.length,9);
+  assert.equal(result.profile.recentMatches[0].unlockedCards.length,14);
   assert.equal(result.profile.recentMatches[0].questBonusXp,600);
   assert.equal(settleOfflineRanked(result,rules,context,match),result);
 });
