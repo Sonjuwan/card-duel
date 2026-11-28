@@ -70,7 +70,8 @@ const assetWatch=`<script id="solo-asset-watch">(function(){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showMissing,{once:true});else showMissing();
   },true);
   window.addEventListener('load',()=>window.setTimeout(showDelayed,15000));
-})();</script>`.replace(/^[ \t]*\/\/.*\n/gm,'').replace(/^[ \t]+/gm,'');
+})();</script>`;
+const compactAssetWatch=assetWatch.replace(/^[ \t]*\/\/.*\n/gm,'').replace(/^[ \t]+/gm,'');
 // The freely shareable one-file HTML remains unchanged. Only the installable
 // package separates large card art CSS and game code into integrity-checked
 // same-origin resources so the document itself stays small.
@@ -88,7 +89,7 @@ const html=standalone.replace(viewport[0],immersiveViewport)
   .replace(/<link id="runehall-favicon"[^>]*>/,'')
   .replace(/(<div id="runehall-boot"[^>]*><img[^>]*src=")data:image\/png;base64,[A-Za-z0-9+/=]+"/,'$1icon-192.png"')
   .replace(script[0],`<script type="module" src="game.js" integrity="${integrity('game.js')}"></script>`)
-  .replace(style[0],assetWatch+`<link rel="stylesheet" href="game.css" integrity="${integrity('game.css')}">`)
+  .replace(style[0],compactAssetWatch+`<link rel="stylesheet" href="game.css" integrity="${integrity('game.css')}">`)
   .replace('</head>',head+shellStyle+'</head>').replace('<div id="root">',banner+'<div id="root">')
   .replace('</body>',`<script src="register.js" defer integrity="${integrity('register.js')}"></script></body>`);
 if(html===standalone||!html.includes(banner)||!html.includes('game.js')||!html.includes('game.css')||!html.includes('register.js'))throw Error('Could not package standalone game');

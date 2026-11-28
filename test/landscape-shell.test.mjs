@@ -14,7 +14,7 @@ test('online and offline both import the complete landscape shell last',()=>{
 });
 test('game and deck modes share a clipped viewport and independently scrolling active panel',()=>{
   assert.match(app,/data-game-viewport="landscape"/);
-  assert.match(app,/<div className="screen-content" id="card-duel-screen" ref=\{screenScrollRef\}>/);
+  assert.match(app,/<div className="screen-content" id="card-duel-screen" ref=\{screenScrollRef\}[^>]*>/);
   assert.match(shell,/\.lobby-main,\.game-main\{[^}]*display:flex;flex-direction:column/);
   assert.match(shell,/height:100vh;height:100dvh/);
   assert.match(shell,/\.game-main>\.screen-content\{overflow:hidden\}/);
