@@ -1,0 +1,105 @@
+body:has(#root > *) > #runehall-boot{display:none!important}
+
+/* Motion is localized to the objects in the painting. Every scene uses a
+   16:9 coordinate space so its effects stay aligned through viewport crops. */
+.lobby-main[data-home-backdrop]{position:relative;isolation:isolate;background:#121722;overflow:hidden}
+.rh-live-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;container-type:size;background:#121722}
+.rh-scene{
+  position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:max(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16 / 9;
+}
+.rh-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rh-live-backdrop::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 36%,var(--rh-scene-shade),transparent 62%),linear-gradient(90deg,#151b3063,#151e273c 51%,#171c2b62);
+  transition:opacity .22s ease;
+}
+.rh-scene-layer{
+  position:absolute;translate:-50% -50%;
+  animation-duration:var(--scene-period);animation-delay:var(--scene-phase);
+  animation-timing-function:ease-in-out;animation-iteration-count:infinite;
+}
+.rh-live-backdrop[data-motion="paused"] .rh-scene-layer{animation-play-state:paused}
+.rh-layer-torch{
+  animation-name:rh-torch-spill;
+  background:radial-gradient(ellipse at 50% 67%,#faaa5b46 0%,#df722721 33%,transparent 69%);
+}
+.rh-layer-torch::before,.rh-layer-torch::after{
+  content:"";position:absolute;left:41%;top:45%;width:19%;height:27%;transform-origin:50% 95%;
+  background:radial-gradient(ellipse at 48% 66%,#ffffd4 5%,#ffce66ed 31%,#e683289a 53%,transparent 77%);
+  border-radius:95% 35% 60% 45%;animation:rh-torch-tip 1.38s infinite ease-in-out;
+  animation-play-state:inherit;
+}
+.rh-layer-torch::after{left:47%;top:40%;width:12%;height:31%;animation-delay:-.61s;opacity:.6}
+.rh-layer-rune{
+  background:radial-gradient(ellipse,#8addff91,#3177cc31 27%,transparent 64%);
+  animation-name:rh-rune-breath;
+}
+.rh-layer-mist{
+  background:radial-gradient(ellipse at 26% 66%,#88bbdd26,transparent 55%),radial-gradient(ellipse at 66% 55%,#7ba7c72b,transparent 56%);
+  animation-name:rh-ground-mist;
+}
+.rh-layer-wheel{
+  mask-image:radial-gradient(transparent 10%,#000 21%,#000 45%,transparent 62%);
+}
+.rh-layer-wheel::before{
+  content:"";position:absolute;inset:0;
+  background:var(--scene-picture) var(--wheel-origin) / var(--wheel-size) no-repeat;
+  animation:rh-wheel-turn var(--scene-period) var(--scene-phase) infinite linear;
+  animation-play-state:inherit;
+}
+.rh-layer-kiln{
+  border-radius:50% 50% 13% 13%;
+  background:radial-gradient(ellipse at 50% 84%,#ffe694b5,#ff9e3069 37%,transparent 72%);
+  clip-path:polygon(15% 95%,15% 43%,18% 33%,29% 22%,49% 11%,73% 24%,82% 38%,86% 47%,86% 95%);
+  animation-name:rh-kiln;
+}
+.rh-layer-kiln::before,.rh-layer-kiln::after{
+  content:"";position:absolute;inset:36% 22% 0%;transform-origin:50% 100%;
+  background:radial-gradient(ellipse at 40% 100%,#fff0a380,transparent 70%),radial-gradient(ellipse at 64% 85%,#ffb9468f,transparent 60%);
+  animation:rh-kiln-tongue 2.3s infinite ease-in-out;animation-play-state:inherit;
+}
+.rh-layer-kiln::after{translate:14% 4%;animation-delay:-1.2s;opacity:.55}
+.rh-layer-soul{
+  background:radial-gradient(ellipse at 62% 70%,#75edff9c,transparent 37%),radial-gradient(ellipse at 27% 46%,#6fbfe746,transparent 39%);
+  animation-name:rh-soul-flow;
+}
+.rh-layer-ash{
+  background:radial-gradient(ellipse at 17% 62%,#acbccb46,transparent 54%),radial-gradient(ellipse at 47% 78%,#7a9abe45,transparent 46%);
+  animation-name:rh-ash-flow;
+}
+.rh-layer-reflection{
+  background:repeating-linear-gradient(178deg,transparent 0 16%,#fdb76a2d 18%,transparent 22%) center/100% 65%;
+  mask-image:radial-gradient(#000,transparent 68%);
+  animation-name:rh-reflection;
+}
+@keyframes rh-torch-spill{0%,100%{opacity:.62}33%{opacity:.9}64%{opacity:.66}83%{opacity:.85}}
+@keyframes rh-torch-tip{0%,100%{transform:rotate(-5deg) scale(.76,.9)}35%{transform:rotate(11deg) scale(1,1.16)}70%{transform:rotate(-12deg) scale(.82,.95)}}
+@keyframes rh-rune-breath{0%,100%{opacity:.32;transform:scale(.78,.91)}50%{opacity:.9;transform:scale(1.2,1.08)}}
+@keyframes rh-ground-mist{0%,100%{opacity:0;transform:translateX(-15%) scaleX(.8)}30%{opacity:.75}67%{opacity:.45}88%{opacity:0;transform:translateX(27%) scaleX(1.2)}}
+@keyframes rh-wheel-turn{from{transform:scaleX(.89) rotate(0) scaleX(1.124)}to{transform:scaleX(.89) rotate(360deg) scaleX(1.124)}}
+@keyframes rh-kiln{0%,100%{opacity:.53}40%{opacity:.8}58%{opacity:.67}79%{opacity:.96}}
+@keyframes rh-kiln-tongue{0%,100%{transform:scale(.82,.65) skewX(-9deg)}45%{transform:scale(1.11,1.2) skewX(10deg)}68%{transform:scale(.91,.82) skewX(-4deg)}}
+@keyframes rh-soul-flow{0%,100%{opacity:.15;transform:translate(-9%,14%) scale(.8,.75)}38%{opacity:.88;transform:translate(11%,-10%) scale(1,1.16)}77%{opacity:.25;transform:translate(-1%,-24%) scale(.82,1.19)}}
+@keyframes rh-ash-flow{0%,100%{opacity:0;transform:translate(-13%,7%) scale(.9)}30%{opacity:.77}63%{opacity:.53}88%{opacity:0;transform:translate(25%,-10%) scale(1.22,.85)}}
+@keyframes rh-reflection{0%,100%{opacity:.26;transform:scaleY(.88)}38%{opacity:.72}68%{opacity:.5;transform:scaleY(1.05)}}
+
+.rh-motion-setting{display:flex;align-items:center;gap:8px;min-height:40px;color:var(--rh-ink)}
+.lobby-main .rh-home-tools .rh-open-wallpaper{
+  color:#f9e3bb;border-color:#a5865d;background:linear-gradient(150deg,#344968,#212c41);
+}
+.lobby-main[data-home-backdrop] > .screen-content{transition:opacity .22s ease}
+.lobby-main[data-wallpaper] > :is(.screen-content,.app-header){opacity:0;pointer-events:none}
+.lobby-main[data-wallpaper] .rh-live-backdrop::after{opacity:0}
+body:has(.lobby-main[data-wallpaper]) :is(#solo-app-banner,#solo-game-update,.rotate-device-message){visibility:hidden;pointer-events:none}
+.lobby-main .rh-close-wallpaper{
+  position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));
+  z-index:65000;min-height:40px;padding:5px 11px;border:1px solid #ba9e6f;border-radius:6px;
+  background:#17253ce6;color:#ffeecc;font-size:clamp(11px,2.2dvh,15px);
+  transition:opacity .2s ease;
+}
+.rh-close-wallpaper[data-revealed="false"]:not(:focus-visible){opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){
+  .rh-scene-layer{display:none}
+  .rh-live-backdrop::after,.lobby-main[data-home-backdrop]>.screen-content,.lobby-main .rh-close-wallpaper{transition:none}
+}

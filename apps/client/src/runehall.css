@@ -37,11 +37,6 @@
 @media (prefers-reduced-motion:reduce){.promotion-sparks{animation:none}}
 
 .app-header .brand-emblem img{width:100%;height:100%;object-fit:contain}
-.preview-lobby{--rh-hall-art:url('./assets/runehall-hall.webp')}
-.preview-lobby:has(.runehall-home){
-  background:#141724 linear-gradient(90deg,#1b263882,#668ca330 51%,#1b26388a) center/cover;
-  background-image:linear-gradient(90deg,#1b263882,#668ca330 51%,#1b26388a),var(--rh-hall-art);
-}
 .preview-lobby:has(.runehall-home)>.app-header{display:none}
 .preview-lobby>.screen-content:has(.runehall-home){scrollbar-gutter:auto}
 .lobby-main.preview-lobby>.screen-content>.lobby-tabs.runehall-home[aria-label="게임 메뉴"]{
@@ -118,8 +113,6 @@
 .rh-class-detail dl{display:grid;grid-template-columns:1fr auto;gap:4px 9px;margin:8px 0 0;font-size:clamp(12px,2.2dvh,16px)}
 .rh-class-detail dd{margin:0;text-align:right;color:var(--rh-ink)}
 @media(orientation:landscape) and (max-height:540px){
-  .preview-lobby{--rh-hall-art:url('./assets/runehall-hall-small.webp')}
-  .preview-lobby:has(.runehall-home){background-image:linear-gradient(90deg,#1b26387a,#739bbe30 51%,#1b26388a),var(--rh-hall-art)}
   .lobby-main.preview-lobby>.screen-content>.lobby-tabs.runehall-home[aria-label="게임 메뉴"]{gap:4px;padding:4px 3px}
   .rh-brand{width:min(50%,380px)}
   .rh-brand img{height:clamp(44px,17dvh,87px)}

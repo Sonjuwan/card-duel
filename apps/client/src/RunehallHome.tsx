@@ -12,7 +12,7 @@ import {RankCrest,rankTitle} from './RankCrest.tsx';
 import logo from './assets/runehall-logo.svg';
 
 export type HomeDestination='play'|'catalog'|'rewards'|'quests'|'rank'|'slots'|'growth'|'developer';
-type HomeProps={profile?:AccountProfile;slot:number;developer:boolean;onOpen:(view:HomeDestination)=>void;fullscreenMenu:(menu:HTMLElement|null)=>void;update:ReactNode};
+type HomeProps={profile?:AccountProfile;slot:number;developer:boolean;onOpen:(view:HomeDestination)=>void;fullscreenMenu:(menu:HTMLElement|null)=>void;update:ReactNode;wallpaper?:ReactNode};
 const xpFormatter=new Intl.NumberFormat('ko-KR');
 const xpText=(xp:number)=>xpFormatter.format(xp)+' XP';
 const percentText=(rate:number|null)=>rate===null?'—':rate+'%';
@@ -23,7 +23,7 @@ const mainActions=[
   {view:'quests',label:'퀘스트',icon:'neutral'},
 ] as const;
 
-export function RunehallHome({profile,slot,developer,onOpen,fullscreenMenu,update}:HomeProps){
+export function RunehallHome({profile,slot,developer,onOpen,fullscreenMenu,update,wallpaper}:HomeProps){
   const rank=profile?rankInfo(profile.rank):undefined;
   const record=profile?careerOf(profile).record:emptyRecord();
   const level=levelProgress(profile?.xp??0,'account');
@@ -57,6 +57,7 @@ export function RunehallHome({profile,slot,developer,onOpen,fullscreenMenu,updat
         <button type="button" data-lobby-tab="growth" onClick={()=>onOpen('growth')}>직업별 성장</button>
         <button type="button" data-lobby-tab="developer" aria-label="개발자 모드" aria-pressed={developer} onClick={()=>onOpen('developer')}>개발자 모드 <span aria-hidden="true">{developer?'ON':'OFF'}</span></button>
         <div className="rh-fullscreen" ref={fullscreenMenu}/>
+        {wallpaper}
       </section>
     </div>
   </nav>;

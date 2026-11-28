@@ -1,4 +1,54 @@
 {
-  "original": {"set":"original","theme":"hall"},
-  "expansion-1": {"set":"expansion-1","theme":"forge"}
+  "original": {
+    "set": "original",
+    "name": "룬홀 전당",
+    "theme": "hall",
+    "home": {
+      "desktop": "hall.webp",
+      "mobile": "hall-small.webp",
+      "shade": "#192f5040",
+      "layers": [
+        {"kind":"torch","x":2.1,"y":33.7,"width":4.6,"height":15,"seconds":3.1,"phase":0.4},
+        {"kind":"torch","x":97.9,"y":33.7,"width":4.6,"height":15,"seconds":3.7,"phase":1.9},
+        {"kind":"rune","x":50,"y":13,"width":6.4,"height":14,"seconds":7.6,"phase":0.5},
+        {"kind":"mist","x":47,"y":63,"width":50,"height":20,"seconds":24,"phase":3}
+      ]
+    },
+    "road": {
+      "desktop": "hall.webp",
+      "mobile": "hall-small.webp",
+      "crest": "rune",
+      "light": "#27385885",
+      "metal": "#d9b881",
+      "depth": "#29364f",
+      "accent": "#80d9fa"
+    }
+  },
+  "expansion-1": {
+    "set": "expansion-1",
+    "name": "강철과 잿더미",
+    "theme": "forge",
+    "home": {
+      "desktop": "steel-and-ashes.webp",
+      "mobile": "steel-and-ashes-small.webp",
+      "shade": "#1d24304a",
+      "layers": [
+        {"kind":"wheel","x":82.2,"y":20.8,"width":19,"height":34,"seconds":30,"phase":0.9},
+        {"kind":"kiln","x":82.6,"y":58,"width":11,"height":21,"seconds":6.3,"phase":0.4},
+        {"kind":"soul","x":41.7,"y":35.9,"width":3.7,"height":15,"seconds":8.3,"phase":2.2},
+        {"kind":"soul","x":7.8,"y":24.8,"width":4.8,"height":20,"seconds":9.5,"phase":1.1},
+        {"kind":"ash","x":29,"y":55,"width":92,"height":33,"seconds":23,"phase":6},
+        {"kind":"reflection","x":84,"y":86,"width":28,"height":24,"seconds":6.3,"phase":0.4}
+      ]
+    },
+    "road": {
+      "desktop": "forge-road.webp",
+      "mobile": "forge-road-small.webp",
+      "crest": "foundry",
+      "light": "#26323a60",
+      "metal": "#ca9c73",
+      "depth": "#3e3330",
+      "accent": "#ffc179"
+    }
+  }
 }
