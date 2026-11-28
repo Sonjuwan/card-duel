@@ -1,3 +1,2 @@
-v0.342.0 fully built in Node24 and passed automated gates. Browser validation used Chromium.
-Build baseline: PREVIOUS VERIFIED v0.341.0.
-Source snapshot before the mobile UI work: v0.340.0. The offline build incorporates the published v0.341.0 executable as documented in PROGRESS.md.
+v0.343.0 fully built in Node24 and passed automated gates. Browser validation used Chromium.
+Build baseline: PREVIOUS VERIFIED v0.342.0.
