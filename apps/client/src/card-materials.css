@@ -24,7 +24,6 @@
 }
 .battle-card.faction-neutral .card-faction-mark{display:none}
 .battle-card:not(.faction-neutral,.faction-coin){
-  --frame-luster:color-mix(in srgb,var(--frame-shine),white 12%);
   border-color:transparent!important;
   background:linear-gradient(155deg,var(--paper-dark),var(--paper));
   box-shadow:0 3px 6px #131d2191;
@@ -34,14 +33,17 @@
 .battle-card:not(.faction-neutral,.faction-coin)::before,
 .compact-hand-thumbnail:not(.faction-neutral,.faction-coin)::before{
   content:"";position:absolute;inset:-1px;z-index:1;pointer-events:none;
-  border-radius:inherit;padding:clamp(3px,4.3cqi,9px);
-  background:linear-gradient(144deg,var(--frame-luster) 0%,transparent 24%,transparent 67%,#100b17be 100%),
-    var(--frame-material) center/140px;
-  box-shadow:inset 0 0 0 1px var(--frame-edge),inset 0 0 0 2px #ffedc358;
+  border-radius:inherit;padding:clamp(3.6px,5.16cqi,10.8px);
+  background:linear-gradient(145deg,#fff4d9ac,transparent 40%,transparent 57%,#110b1cb0),
+    var(--frame-material) center/clamp(60px,110cqi,140px);
+  background-blend-mode:soft-light,normal;
+  box-shadow:inset 0 0 0 1px #151017a6;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   mask-composite:exclude;
 }
-.compact-hand-thumbnail:not(.faction-neutral,.faction-coin)::before{inset:0;padding:2px}
+.compact-hand-thumbnail:not(.faction-neutral,.faction-coin)::before{
+  inset:0;padding:2.4px;background-size:auto,33px;
+}
 .battle-card:not(.faction-neutral,.faction-coin) .card-art{
   outline:1px solid var(--frame-shine);outline-offset:-1px;
 }
@@ -51,11 +53,11 @@
 }
 .battle-card:not(.faction-neutral,.faction-coin) .card-name,
 .compact-hand-thumbnail:not(.faction-neutral,.faction-coin) .card-name{
-  background-image:linear-gradient(110deg,#1a142760,#120f1b80),var(--frame-material);
+  background-image:linear-gradient(110deg,#1a142799,#120f1bad),var(--frame-material);
   background-size:cover;background-position:center 39%;
   color:#fff8ea;text-shadow:0 1px 2px #0c1222;
 }
 .battle-card.faction-priest .card-name,.compact-hand-thumbnail.faction-priest .card-name{
-  background-image:linear-gradient(#fbedd64d,#c9bba437),var(--frame-material);
+  background-image:linear-gradient(#fbedd68f,#e5dac379),var(--frame-material);
   color:#30291d;text-shadow:0 1px 1px #faf3e4;
 }

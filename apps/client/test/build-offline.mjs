@@ -22,5 +22,9 @@ if(version==='0.342.0'){
   const {retainRunehall0341}=await import('../../../scripts/retain-runehall-0341.mjs');
   html=retainRunehall0341(html,process.env.RUNEHALL_0341_PUBLISHED_DIR);
 }
+if(version==='0.343.0'){
+  const {retainRunehall0342}=await import('../../../scripts/retain-runehall-0342.mjs');
+  html=retainRunehall0342(html,process.env.RUNEHALL_0342_PUBLISHED_DIR);
+}
 writeFileSync('solo-offline.html',html);
 console.log(`Offline solo game written (${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MiB): solo-offline.html`);
