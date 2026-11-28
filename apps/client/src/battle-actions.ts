@@ -109,9 +109,9 @@ export function planCard(view:PlayerView,seat:PlayerId,catalog:Catalog,id:string
     if(choice===undefined)return {selection:{kind:'cardChoice',id,position:pos}};
     if(!card.choices[choice]||cardChoiceReason(view,seat,card,catalog,choice))return null;
   }
-  const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,choice);
+  const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,choice,{player:view.self,turn:view.turn});
   if(rule){
-    const targets=legalPublicTargets(view,seat,rule,catalog,card.kind==='spell');
+    const targets=legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',pos);
     if(targets.length)return {selection:{kind:'card',id,position:pos,choice}};
     // Minion/weapon battlecries may be skipped when there is no legal target.
     if(card.kind!=='minion'&&card.kind!=='weapon')return null;
@@ -141,8 +141,8 @@ export function targetsFor(view:PlayerView,seat:PlayerId,catalog:Catalog,selecti
   const plan=planCard(view,seat,catalog,selection.id,selection.position,selection.choice);
   const card=selectionCard(view,catalog,selection);
   if(!card||plan?.selection?.kind!=='card')return [];
-  const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,selection.choice);
-  return rule?legalPublicTargets(view,seat,rule,catalog,card.kind==='spell'):[];
+  const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,selection.choice,{player:view.self,turn:view.turn});
+  return rule?legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',selection.position):[];
 }
 export function targetAction(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null,target:Target):Action|null {
   if(!selection||!targetsFor(view,seat,catalog,selection).some(t=>sameTarget(t,target)))return null;

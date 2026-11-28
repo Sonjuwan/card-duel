@@ -4,7 +4,7 @@ import { once } from 'node:events';
 import { io as connect } from 'socket.io-client';
 import type { Socket } from 'socket.io-client';
 import { createDuelServer,loadCatalog } from '../server.ts';
-import { starterDeck,deckCards,hasKeyword,currentCost } from '../../../packages/engine/src/index.ts';
+import { starterDeck,deckCards,canAttackMinion,publicAttackTargets,publicCardCost } from '../../../packages/engine/src/index.ts';
 import type { Action,Deck,GameState } from '../../../packages/engine/src/index.ts';
 import type { ClientEvents,ServerEvents,RoomView,Result,Session } from '../../../packages/protocol.ts';
 type Client=Socket<ServerEvents,ClientEvents>;
@@ -60,10 +60,9 @@ test('latest catalogue: two independent socket clients complete a natural health
     let played=0,attacked=0;
     for(let i=0;i<100&&views[0].status!=='finished';i++){
       const seat=views[0].state!.activePlayer,v=views[seat].state!,p=v.self;
-      const attacker=p.board.find(m=>m.attack>0&&m.attacksRemaining>0&&m.frozenThroughTurn===undefined);
-      if(attacker){const guard=v.opponent.board.find(m=>hasKeyword(m,'taunt')&&!hasKeyword(m,'stealth'));await act(seat,{type:'attack',attackerId:attacker.instanceId,target:guard?{kind:'minion',instanceId:guard.instanceId}:{kind:'hero'}});attacked++;continue;}
-      const boards=seat===0?[p.board,v.opponent.board] as const:[v.opponent.board,p.board] as const;
-      const playable=p.hand.find(h=>catalog[h.cardId].kind==='minion'&&currentCost(catalog[h.cardId],catalog,seat,[...boards],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn)<=p.mana);
+      const attacker=p.board.find(m=>canAttackMinion(m,catalog)&&publicAttackTargets(v,seat,m).length);
+      if(attacker){await act(seat,{type:'attack',attackerId:attacker.instanceId,target:publicAttackTargets(v,seat,attacker)[0]});attacked++;continue;}
+      const playable=p.hand.find(h=>catalog[h.cardId].kind==='minion'&&publicCardCost(v,seat,catalog[h.cardId],catalog,h.costDiscount)<=p.mana);
       if(playable&&p.board.length<7){await act(seat,{type:'playCard',instanceId:playable.instanceId});played++;continue;}
       await act(seat,{type:'endTurn'});
     }

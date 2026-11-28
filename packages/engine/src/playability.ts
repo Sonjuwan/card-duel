@@ -1,4 +1,4 @@
-import { canAttackHeroOnEntry, hasKeyword, targetMatchesRule, effectiveTargetRule } from './effects.ts';
+import { adjacentAt, canAttackHeroOnEntry, hasKeyword, targetMatchesRule, effectiveTargetRule } from './effects.ts';
 import { getHeroPower } from './hero-powers.ts';
 import { RULES, other } from './rules.ts';
 import { currentCost } from './costs.ts';
@@ -32,12 +32,12 @@ export function canAttackHero(p:PublicPlayer):boolean {
 }
 
 /** Only the player's public view is used. No opponent hand or deck is needed. */
-export function legalPublicTargets(view:PlayerView,seat:PlayerId,rule:TargetRule,catalog:Catalog,spellOrPower=false):Target[] {
+export function legalPublicTargets(view:PlayerView,seat:PlayerId,rule:TargetRule,catalog:Catalog,spellOrPower=false,position?:number):Target[] {
   const targets:Target[]=[];
   for(const owner of [seat,other(seat)]){
     const p=owner===seat?view.self:view.opponent;
     if(!(owner!==seat&&p.heroImmuneThisTurn)&&targetMatchesRule(rule,seat,owner,undefined,catalog,spellOrPower,p.heroForm))targets.push({kind:'hero',player:owner});
-    for(const m of p.board)if(m.health>0&&targetMatchesRule(rule,seat,owner,m,catalog,spellOrPower))targets.push({kind:'minion',instanceId:m.instanceId});
+    for(const m of p.board)if(m.health>0&&(rule!=='friendlyAdjacentMinion'||owner===seat&&adjacentAt(p.board,position).includes(m))&&targetMatchesRule(rule,seat,owner,m,catalog,spellOrPower))targets.push({kind:'minion',instanceId:m.instanceId});
   }
   return targets;
 }
@@ -57,7 +57,7 @@ export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog
   if(card.kind==='spell'){
     const effects=choice===undefined?card.effects:card.choices?.[choice]?.effects;
     const requirement=spellRequirementReason(effects,view.self,view.opponent);if(requirement)return requirement;
-    const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,choice);
+    const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,choice,{player:view.self,turn:view.turn});
     if(rule&&!legalPublicTargets(view,seat,rule,catalog,true).length)return '선택할 수 있는 효과 대상이 없습니다.';
   }
 }

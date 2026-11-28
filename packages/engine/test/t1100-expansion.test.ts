@@ -258,3 +258,56 @@ test('the Arcane Reflector consumes only after actual minion spell damage, after
   assert.equal(s.players[0].health,27);
   assert.ok(s.players[1].hand.some(c=>/^exp1_t_057[0-5]$/.test(c.cardId)));
 });
+
+test('temporary Windfury permits a second attack only against minions and expires at end of turn',()=>{
+  let s=setup('shaman');
+  const own:Minion=board(s,0,'wolf',5,3),enemy=board(s,1,'ogre',7,1);
+  const heroHit={type:'attack',attackerId:own.instanceId,target:{kind:'hero',player:1}};
+  s=play(s,'wind_blessing',{target:{kind:'minion',instanceId:own.instanceId}});
+  assert.equal(s.players[0].board[0].attacksRemaining,2);
+  s=applyAction(s,0,heroHit);
+  assert.throws(()=>applyAction(s,0,heroHit),/임시 질풍/);
+  s=applyAction(s,0,{type:'attack',attackerId:own.instanceId,target:{kind:'minion',instanceId:enemy.instanceId}});
+  s=applyAction(s,0,{type:'endTurn'});
+  assert.ok(!s.players[0].board[0].keywords?.includes('windfury'));
+});
+
+test('Void Devourer can take one adjacent ally at the selected insertion gap',()=>{
+  let s=setup('warlock');
+  const near=board(s,0,'wolf',2,3);
+  board(s,0,'wolf',2,3);
+  const far=board(s,0,'ogre',6,6);
+  const source={cardId:'void_devourer',instanceId:'devourer'};
+  s.players[0].hand.push(source);
+  const playDevourer=(m:Minion)=>({type:'playCard',instanceId:source.instanceId,position:0,choice:0,target:{kind:'minion',instanceId:m.instanceId}});
+  assert.throws(()=>applyAction(s,0,playDevourer(far)),/선택할 수 없는/);
+  s=applyAction(s,0,playDevourer(near));
+  assert.ok(!s.players[0].board.some(m=>m.instanceId===near.instanceId));
+  assert.ok(s.players[0].board.some(m=>m.instanceId===far.instanceId));
+  const card=catalog.void_devourer;
+  assert.equal(card.kind,'minion');
+  assert.equal(s.players[0].board[0].attack,card.attack+3);
+  assert.equal(s.players[0].board[0].health,card.health+2);
+});
+
+test('Cabal possession accepts a third attack point only after a qualifying undead death',()=>{
+  let s=setup('priest');
+  const enemy=board(s,1,'wolf',2,3);
+  s.players[0].hand.push({cardId:'cabal_shadow_priest',instanceId:'cabal'});
+  const act={type:'playCard',instanceId:'cabal',target:{kind:'minion',instanceId:enemy.instanceId}};
+  assert.throws(()=>applyAction(s,0,act),/선택할 수 없는/);
+  s.players[0].undeadDiedOwnTurn=s.turn;
+  s=applyAction(s,0,act);
+  assert.equal(s.players[1].board.length,0);
+  assert.ok(s.players[0].board.some(m=>m.instanceId===enemy.instanceId));
+});
+
+test('Tracking places the unselected original cards at the bottom in presentation order',()=>{
+  let s=setup('hunter');
+  s.players[0].deck=['wolf','ogre','recruit','core_hound'].map((cardId,i)=>({cardId,instanceId:'tracking-'+i}));
+  s=play(s,'tracking_trail');
+  assert.equal(s.pendingChoice?.cards.length,3);
+  assert.equal(getPlayerView(s,0).self.bottomChoiceOthers,true);
+  s=applyAction(s,0,{type:'chooseDeckCard',instanceId:'tracking-1'});
+  assert.deepEqual(s.players[0].deck.map(c=>c.instanceId),['tracking-3','tracking-0','tracking-2']);
+});

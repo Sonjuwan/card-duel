@@ -8,6 +8,7 @@ import tokens from '../data/designs/t1100/compiled-tokens.json' with {type:'json
 import firstPatch from '../data/designs/t1100/compiled-patch-01.json' with {type:'json'};
 import secondPatch from '../data/designs/t1100/compiled-patch-02.json' with {type:'json'};
 import patch from '../data/designs/t1100/compiled-patch-03.json' with {type:'json'};
+import latestPatch from '../data/designs/t1100/compiled-patch-04.json' with {type:'json'};
 import preview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
 const bytes=readFileSync(new URL('../data/designs/t1100/runehall-t1100-design.json',import.meta.url));
@@ -63,7 +64,8 @@ test('the active server catalog uses the verified T1100 definitions and preserve
   const store=new CardStore();
   const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.26.0.json');
   const {cards:first}=store.read('v0.25.0.json');
-  assert.equal(version,'v0.27.0.json');
+  assert.equal(version,'v0.28.0.json');
+  const {cards:full}=store.read('v0.27.0.json');
   const {cards:released}=store.read('v0.24.0.json');
   const firstUpdates=new Map(firstPatch.map(card=>[card.id,card]));
   const releasedIds=new Set(released.map(card=>card.id));
@@ -78,11 +80,23 @@ test('the active server catalog uses the verified T1100 definitions and preserve
   const oldIds=new Set(previous.map(card=>card.id));
   const additions=patch.filter(card=>!oldIds.has(card.id));
   assert.equal(patch.length,updates.size);
-  assert.deepEqual(active,[...previous.map(card=>updates.get(card.id)??card),...additions]);
+  assert.deepEqual(full,[...previous.map(card=>updates.get(card.id)??card),...additions]);
+  const activeById=new Map(active.map(card=>[card.id,card]));
+  for(const spec of source.cards){
+    const card=activeById.get(spec.id);
+    for(const key of ['name','cost','attack','health','durability'])assert.equal(card[key]??null,spec[key]??null,spec.id+' '+key);
+    assert.equal(card.tribe,tribes[spec.tribe],spec.id);
+    assert.equal(card.class,classes[spec.class]??'neutral',spec.id);
+    assert.equal(card.rarity,rarities[spec.rarity]??'basic',spec.id);
+    assert.equal(card.kind,spec.kind==='part'?'spell':spec.kind,spec.id);
+    if(spec.collectible&&spec.effect!=='효과 없음.')assert.equal(card.description,spec.display_text,spec.id);
+  }
+  const latestUpdates=new Map(latestPatch.map(card=>[card.id,card]));
+  assert.deepEqual(active,full.map(card=>latestUpdates.get(card.id)??card));
   assert.equal(additions.filter(card=>card.collectible!==false).length,36);
   assert.equal(additions.filter(card=>card.collectible===false).length,3);
   const byId=new Map(source.cards.map(card=>[card.id,card]));
-  for(const card of [...firstPatch,...secondPatch,...patch]){
+  for(const card of [...firstPatch,...secondPatch,...patch,...latestPatch]){
     const spec=byId.get(card.id);
     assert.equal(card.name,spec.name,card.id);
     assert.equal(card.class,classes[spec.class]??'neutral',card.id);

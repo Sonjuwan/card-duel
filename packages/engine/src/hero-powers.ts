@@ -11,9 +11,9 @@ export const HERO_TOKENS: MinionCard[] = [
   token('__magic_totem','마력 토템',0,2,{tribe:'totem',description:'주문 공격력 +1',spellDamage:1})
 ];
 export interface HeroPower { name: string; cost: number; targetRule?: TargetRule; effects: Effect[] }
-export function getHeroPower(player:{heroClass:HeroClass;shadowformLevel?:1|2;heroForm?:'jaraxxus'}):HeroPower {
+export function getHeroPower(player:{heroClass:HeroClass;shadowformLevel?:1|2;shadowformT1100?:boolean;heroForm?:'jaraxxus'}):HeroPower {
   if(player.heroForm==='jaraxxus')return {name:'지옥불 소환',cost:2,effects:[{kind:'summon',cardId:'jaraxxus_infernal',count:1}]};
-  return player.shadowformLevel ? {name:player.shadowformLevel===1?'정신의 쐐기':'정신 분쇄',cost:2,targetRule:'anyCharacter',effects:[{kind:'damage',target:'chosen',amount:player.shadowformLevel+1}]} : HERO_POWERS[player.heroClass];
+  return player.shadowformLevel ? {name:player.shadowformLevel===1?'정신의 쐐기':'정신 분쇄',cost:2,targetRule:player.shadowformT1100?'enemyMinion':'anyCharacter',effects:[{kind:'damage',target:'chosen',amount:player.shadowformLevel+1}]} : HERO_POWERS[player.heroClass];
 }
 export const HERO_POWERS: Record<HeroClass, HeroPower> = {
   warrior:{name:'방어 태세',cost:2,effects:[{kind:'armor',amount:2}]},
