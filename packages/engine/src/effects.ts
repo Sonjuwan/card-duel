@@ -85,7 +85,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     if(e.condition!==undefined) {
       const condition=e.condition;
       if(record(condition)){const fields=unknownConditionFields(condition);requireRule(!fields.length,'지원하지 않는 효과 조건 필드: '+fields.join(', '));}
-      requireRule(record(condition)&&((condition.kind==='friendlyTribe'&&TRIBES.some(t=>t===condition.tribe)&&(condition.minCount===undefined||integer(condition.minCount,1,7)))||(condition.kind==='combo'&&(context==='spell'||context==='battlecry'||context==='weaponBattlecry'))||((condition.kind==='chosenSurvived'&&rule?.endsWith('Minion'))||(condition.kind==='chosenDied'&&!!rule))||(condition.kind==='chosenFriendlyTribe'&&rule?.endsWith('Minion')&&TRIBES.some(t=>t===condition.tribe)&&(condition.negate===undefined||typeof condition.negate==='boolean'))||(condition.kind==='enemyMinionCount'&&integer(condition.minCount,1,7))||(condition.kind==='chosenFrozen'&&!!rule&&(condition.negate===undefined||typeof condition.negate==='boolean'))||(condition.kind==='hasSecret')||(condition.kind==='eventTargetAttackAtMost'&&context==='event'&&integer(condition.amount,0,100))||(condition.kind==='chance'&&integer(condition.percent,0,100))),'잘못된 효과 조건');
+      requireRule(record(condition)&&((condition.kind==='friendlyTribe'&&TRIBES.some(t=>t===condition.tribe)&&(condition.minCount===undefined||integer(condition.minCount,1,7)))||(condition.kind==='combo'&&(context==='spell'||context==='battlecry'||context==='weaponBattlecry'))||((condition.kind==='chosenSurvived'&&rule?.endsWith('Minion'))||(condition.kind==='chosenDied'&&!!rule))||(condition.kind==='chosenFriendlyTribe'&&rule?.endsWith('Minion')&&TRIBES.some(t=>t===condition.tribe)&&(condition.negate===undefined||typeof condition.negate==='boolean'))||(condition.kind==='enemyMinionCount'&&integer(condition.minCount,1,7))||(condition.kind==='chosenFrozen'&&!!rule&&(condition.negate===undefined||typeof condition.negate==='boolean'))||(condition.kind==='dragonHand'&&(condition.negate===undefined||typeof condition.negate==='boolean'))||(condition.kind==='hasSecret')||(condition.kind==='eventTargetAttackAtMost'&&context==='event'&&integer(condition.amount,0,100))||(condition.kind==='chance'&&integer(condition.percent,0,100))),'잘못된 효과 조건');
     }
     if(['damage','heal','healFull','deferredDestroy','buff','destroy','freeze','silence','bounce','transform','giveKeyword','control','temporaryControl','setStats','temporaryAttack','multiplyHealth','damageFromHeroAttack','grantDeathrattleSummon','temporaryStealth','betrayal','sacrificeBlast','attackToHealth','doubleAttack','drawOnAttack','removeStealth','drawCostDamage','swapStats','grantSpellDamage','damageFromArmor','immuneThisTurn','copyChosenMinion'].some(k=>k===e.kind)) {
       requireRule(SELECTORS.some(t=>t===e.target),'지원하지 않는 대상 선택자');
@@ -130,6 +130,15 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='addCard')requireRule(typeof e.cardId==='string'&&Object.hasOwn(catalog,e.cardId)&&integer(e.count,1,10)&&(e.side===undefined||['friendly','enemy','both'].some(x=>x===e.side)),'잘못된 손패 추가 카드 또는 수량');
     else if(e.kind==='addRandomCard')requireRule(Array.isArray(e.cardIds)&&e.cardIds.length>0&&e.cardIds.length<=20&&e.cardIds.every(id=>typeof id==='string'&&Object.hasOwn(catalog,id))&&integer(e.count,1,10)&&(e.side===undefined||['friendly','enemy','both'].some(x=>x===e.side)),'잘못된 무작위 손패 추가');
     else if(e.kind==='addCardNextTurn')requireRule(typeof e.cardId==='string'&&Object.hasOwn(catalog,e.cardId),'잘못된 다음 턴 카드');
+    else if(e.kind==='searchDeck'){
+      requireRule(integer(e.count,1,10)
+        &&(e.cardKind===undefined||['minion','spell','weapon','secret'].some(kind=>kind===e.cardKind))
+        &&(e.tribe===undefined||((e.cardKind===undefined||e.cardKind==='minion')&&TRIBES.some(tribe=>tribe===e.tribe)))
+        &&(e.minCost===undefined||integer(e.minCost,0,30))
+        &&(e.maxCost===undefined||integer(e.maxCost,0,30))
+        &&(typeof e.minCost!=='number'||typeof e.maxCost!=='number'||e.minCost<=e.maxCost)
+        &&(e.distinct===undefined||typeof e.distinct==='boolean'),'탐색 조건이 올바르지 않습니다.');
+    }
     else if(e.kind==='drawTribe')requireRule(TRIBES.some(t=>t===e.tribe)&&integer(e.count,1,10)&&(e.fallbackCardId===undefined||(typeof e.fallbackCardId==='string'&&Object.hasOwn(catalog,e.fallbackCardId))),'잘못된 종족 드로우');
     else if(e.kind==='loseCrystal')requireRule(integer(e.amount,1,10),'잘못된 마나 수정 감소');
     else if(e.kind==='consumeAdjacent'||e.kind==='consumeDivineShields')requireRule(context==='battlecry','전투의 함성 전용 효과');
@@ -248,6 +257,13 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
     if(ctx.source)ctx.source=currentCharacter(s,ctx.source);
     if(ctx.eventTarget)ctx.eventTarget=currentCharacter(s,ctx.eventTarget);
     if(ctx.eventAttacker)ctx.eventAttacker=currentCharacter(s,ctx.eventAttacker);
+    if(e.condition?.kind==='dragonHand'){
+      const hasDragon=p.hand.some(card=>{
+        const def=s.catalog[card.cardId];
+        return def.kind==='minion'&&def.tribe==='dragon';
+      });
+      if(hasDragon===!!e.condition.negate)continue;
+    }
     if(e.condition?.kind==='hasSecret'&&!p.secrets.length)continue;
     if(e.condition?.kind==='chance'&&random(s)*100>=e.condition.percent)continue;
     if(e.condition?.kind==='chosenFrozen'){const c=ctx.chosen;const frozen=c?.kind==='hero'?s.players[c.player].heroFrozenThroughTurn!==undefined:c?.kind==='minion'&&c.minion.frozenThroughTurn!==undefined;if(!!frozen===!!e.condition.negate)continue;}
@@ -407,7 +423,36 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
       case 'chooseTopDeck':{const cards=p.deck.splice(0,e.count);if(cards.length)s.pendingChoice={owner:ctx.owner,cards};break;}
       case 'overload':p.pendingOverload=Math.min(RULES.maxMana,p.pendingOverload+e.amount);ops.overload(ctx.owner);break;
       case 'loseCrystal':p.maxMana=Math.max(0,p.maxMana-e.amount);p.mana=Math.min(p.mana,p.maxMana);p.lockedMana=Math.min(p.lockedMana,p.maxMana);break;
-      case 'drawTribe':for(let i=0;i<e.count;i++){const choices=p.deck.map((card,index)=>({card,index})).filter(({card})=>{const d=s.catalog[card.cardId];return d.kind==='minion'&&d.tribe===e.tribe;});if(choices.length){const [card]=p.deck.splice(choices[Math.floor(random(s)*choices.length)].index,1);const burned=p.hand.length>=RULES.maxHand;emitVisual(s,{kind:'draw',side:ctx.owner,burned});if(!burned){p.hand.push(card);if(tracking)emitCombat(s,{kind:'draw',owner:ctx.owner});}}else if(e.fallbackCardId)ops.addCard(ctx.owner,e.fallbackCardId);}break;
+      case 'drawTribe':case 'searchDeck':{
+        const seen=e.kind==='searchDeck'&&e.distinct?new Set<string>():undefined;
+        for(let i=0;i<e.count;i++){
+          const choices:number[]=[];
+          for(const [index,card] of p.deck.entries()){
+            const def=s.catalog[card.cardId];
+            if(e.kind==='drawTribe'){
+              if(def.kind!=='minion'||def.tribe!==e.tribe)continue;
+            }else if((e.cardKind!==undefined&&def.kind!==e.cardKind)
+              ||(e.tribe!==undefined&&(def.kind!=='minion'||def.tribe!==e.tribe))
+              ||def.cost<(e.minCost??0)||def.cost>(e.maxCost??Infinity)
+              ||seen?.has(card.cardId))continue;
+            choices.push(index);
+          }
+          if(!choices.length){
+            if(e.kind==='drawTribe'&&e.fallbackCardId)ops.addCard(ctx.owner,e.fallbackCardId);
+            else break;
+            continue;
+          }
+          const [card]=p.deck.splice(choices[Math.floor(random(s)*choices.length)],1);
+          seen?.add(card.cardId);
+          const burned=p.hand.length>=RULES.maxHand;
+          emitVisual(s,{kind:'draw',side:ctx.owner,burned});
+          if(!burned){
+            p.hand.push(card);
+            if(tracking)emitCombat(s,{kind:'draw',owner:ctx.owner});
+          }
+        }
+        break;
+      }
       case 'discard':{
         for(let i=0;i<e.amount&&p.hand.length;i++){
           const [discarded]=p.hand.splice(Math.floor(random(s)*p.hand.length),1);

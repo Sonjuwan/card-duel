@@ -1,11 +1,11 @@
 export type PlayerId = 0 | 1;
 export type HeroClass = 'warrior' | 'shaman' | 'rogue' | 'paladin' | 'hunter' | 'druid' | 'warlock' | 'mage' | 'priest';
 export type Rarity = 'basic' | 'common' | 'rare' | 'epic' | 'legendary';
-export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'none';
+export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'mech' | 'undead' | 'elemental' | 'none';
 export type Keyword = 'taunt' | 'charge' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';
 export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion';
 export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter';
-export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number};
+export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number};
 type TargetedEffect = { target: Selector; tribe?: Tribe; condition?: EffectCondition };
 export type Effect =
   | (TargetedEffect & { kind: 'damage'; amount: number; amountMax?:number; excludeCardId?:string; bonusIfTribe?:{tribe:Tribe;amount:number}; bonusIfHeroHealthAtMost?:{health:number;amount:number}; bonusIfCombo?:number })
@@ -26,6 +26,7 @@ export type Effect =
   | (TargetedEffect & {kind:'betrayal'})
   | {kind:'weaponBurst';condition?:EffectCondition}
   | {kind:'addCardNextTurn';cardId:string;condition?:EffectCondition}
+  | {kind:'searchDeck';count:number;cardKind?:'minion'|'spell'|'weapon'|'secret';tribe?:Tribe;minCost?:number;maxCost?:number;distinct?:boolean;condition?:EffectCondition}
   | {kind:'drawTribe';tribe:Tribe;count:number;fallbackCardId?:string;condition?:EffectCondition}
   | {kind:'loseCrystal';amount:number;condition?:EffectCondition}
   | {kind:'consumeAdjacent';condition?:EffectCondition}

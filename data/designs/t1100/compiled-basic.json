@@ -1,0 +1,141 @@
+[
+  {
+    "id": "moon_spark",
+    "name": "달빛 섬광",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 0,
+    "description": "캐릭터 하나에게 피해 1.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "ancestral_renewal",
+    "name": "선조의 회복",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "아군 하수인 하나를 완전 회복시키고 도발 부여.",
+    "targetRule": "friendlyMinion",
+    "effects": [
+      {
+        "kind": "healFull",
+        "target": "chosen"
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "chosen",
+        "keyword": "taunt"
+      }
+    ]
+  },
+  {
+    "id": "crown_sentinel",
+    "name": "왕관의 수호룡",
+    "kind": "minion",
+    "class": "paladin",
+    "rarity": "basic",
+    "cost": 7,
+    "description": "도발. 전투의 함성: 내 영웅 생명력 4 회복. 용의 기운: 대신 6 회복.",
+    "attack": 5,
+    "health": 7,
+    "tribe": "dragon",
+    "keywords": [
+      "taunt"
+    ],
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 4,
+        "condition": {
+          "kind": "dragonHand",
+          "negate": true
+        }
+      },
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 6,
+        "condition": {
+          "kind": "dragonHand"
+        }
+      }
+    ]
+  },
+  {
+    "id": "star_fall",
+    "name": "별빛 낙하",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 6,
+    "description": "적 하수인 하나에게 피해 5. 대형 하수인 1장 탐색. 용의 기운: 방어도 2 획득.",
+    "targetRule": "enemyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 5
+      },
+      {
+        "kind": "searchDeck",
+        "count": 1,
+        "cardKind": "minion",
+        "minCost": 6
+      },
+      {
+        "kind": "armor",
+        "amount": 2,
+        "condition": {
+          "kind": "dragonHand"
+        }
+      }
+    ]
+  },
+  {
+    "id": "winter_field",
+    "name": "한겨울의 장막",
+    "kind": "spell",
+    "class": "mage",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "모든 적 하수인을 빙결. 용의 기운: 방어도 2 획득.",
+    "effects": [
+      {
+        "kind": "freeze",
+        "target": "enemyMinions"
+      },
+      {
+        "kind": "armor",
+        "amount": 2,
+        "condition": {
+          "kind": "dragonHand"
+        }
+      }
+    ]
+  },
+  {
+    "id": "recruit",
+    "name": "비늘 견습룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "도발.",
+    "attack": 1,
+    "health": 2,
+    "tribe": "dragon",
+    "keywords": [
+      "taunt"
+    ]
+  }
+]

@@ -30,7 +30,7 @@ export function effectRoles(e:Effect,catalog:Catalog):CardRole{
     case 'armor':r.sustain=e.amount*.7;break;
     case 'heroImmuneThisTurn':case 'protectMinionsThisTurn':case 'immuneThisTurn':r.sustain=1.5;break;
     case 'draw':case 'drawDiscounted':if(!('side'in e)||e.side!=='enemy')r.draw=e.amount*1.1;break;
-    case 'drawTribe':case 'chooseTopDeck':case 'copyEnemyCard':r.draw=e.count*.8;r.synergy=.7;break;
+    case 'drawTribe':case 'searchDeck':case 'chooseTopDeck':case 'copyEnemyCard':r.draw=e.count*.8;r.synergy=.7;break;
     case 'addCard':case 'addRandomCard':if(e.side!=='enemy'){r.draw=e.count*.9;r.value=e.count*.5;}break;
     case 'addCardNextTurn':case 'copySpellToOther':r.value=.7;break;
     case 'summon':{const c=catalog[e.cardId];if(e.side!=='enemy'&&c?.kind==='minion')r.tempo=(c.attack+c.health)*e.count*.45;break;}
@@ -90,7 +90,10 @@ export function strategicDeck(catalog:Catalog,heroClass:HeroClass,style:DeckStyl
   if(style==='legendary')return legendaryPracticeDeck(catalog,heroClass);
   const cfg=configs[style],rng=seeded(seed),pool=deckCards(catalog,heroClass);
   const role=new Map(pool.map(c=>[c.id,cardRoles(c,catalog)]));
-  const preferredTribes=TRIBES.filter(t=>t!=='none').map(t=>({t,score:pool.filter(c=>c.kind==='minion'&&c.tribe===t).length*.15+pool.filter(c=>c.kind==='minion'&&c.class===heroClass&&(c.tribe===t||c.auras?.some(a=>a.tribe===t)||c.chargeAuraTribe===t)).length*1.1+rng()*3})).sort((a,b)=>b.score-a.score);
+  const tribesInPool=new Set(pool.flatMap(c=>c.kind==='minion'?[c.tribe]:[]));
+  const preferredTribes=TRIBES.filter(t=>t!=='none'&&(
+    (t!=='mech'&&t!=='undead'&&t!=='elemental')||tribesInPool.has(t)
+  )).map(t=>({t,score:pool.filter(c=>c.kind==='minion'&&c.tribe===t).length*.15+pool.filter(c=>c.kind==='minion'&&c.class===heroClass&&(c.tribe===t||c.auras?.some(a=>a.tribe===t)||c.chargeAuraTribe===t)).length*1.1+rng()*3})).sort((a,b)=>b.score-a.score);
   const tribe:Tribe=preferredTribes[0]?.t??'none';
   const jitter=new Map(pool.map(c=>[c.id,(rng()-.5)*2.5]));
   const cards:string[]=[],counts=new Map<string,number>(),curve=Array<number>(7).fill(0);let minions=0,weapons=0;

@@ -12,7 +12,7 @@ export function turnTimeLimitSeconds(s:GameState):number|undefined {
   return seconds;
 }
 export const HERO_CLASSES = ['warrior','shaman','rogue','paladin','hunter','druid','warlock','mage','priest'] as const;
-export const TRIBES: readonly Tribe[] = ['beast','demon','dragon','murloc','pirate','totem','none'];
+export const TRIBES: readonly Tribe[] = ['beast','demon','dragon','murloc','pirate','totem','mech','undead','elemental','none'];
 export class RuleError extends Error { constructor(message: string) { super(message); this.name = 'RuleError'; } }
 export function requireRule(condition: unknown, message: string): asserts condition { if (!condition) throw new RuleError(message); }
 export function record(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null && !Array.isArray(value); }
