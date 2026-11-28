@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {loadCatalog} from '../../server/server.ts';
+import {CardStore} from '../../server/card-store.ts';
 import {HERO_CLASSES,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
 import {PAINTED_ASSETS,paintedCardAsset,paintedHeroAsset,paintedPowerAsset} from '../src/painted-art-model.ts';
 const dir='apps/client/src/assets/illustrations';
@@ -70,4 +71,21 @@ test('artwork fills the shared full-card frame with proportional cover fitting',
   assert.match(frame,/\.hand-card-slot\{[^}]*aspect-ratio:5\/8/);
   assert.match(hover,/\.hover-large-card\{[^}]*aspect-ratio:var\(--full-card-ratio\)/);
   assert.match(frame,/\.battle-card \.card-mana\{position:absolute/);
+});
+
+test('T1100 card IDs resolve to their own bundled portrait WebP',()=>{
+  const css=readFileSync('apps/client/src/t1100-card-art.css','utf8');
+  const folder='apps/client/src/assets/t1100-card-art';
+  const ids=new CardStore().read().cards.map(card=>card.id).sort();
+  assert.equal(ids.length,607);
+  assert.deepEqual(readdirSync(folder).sort(),ids.map(id=>id+'.webp').sort());
+  const rules=[...css.matchAll(/data-card-art-id="([a-z0-9_]+)"\] > \.painted-art \{ background-image: url\("\.\/assets\/t1100-card-art\/([a-z0-9_]+)\.webp"\); \}/g)];
+  assert.deepEqual(rules.map(rule=>rule[1]).sort(),ids);
+  for(const [,id,filename] of rules){
+    assert.equal(filename,id);
+    const image=readFileSync(folder+'/'+filename+'.webp');
+    assert.equal(image.toString('ascii',8,12),'WEBP',id);
+    const [width,height]=webpDimensions(image);
+    assert.equal(width*4,height*3,id);
+  }
 });
