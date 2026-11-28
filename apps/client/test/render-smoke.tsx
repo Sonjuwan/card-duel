@@ -256,7 +256,7 @@ test('hover panel displays a large card with current buffed attack, damaged heal
 });
 test('deck builder has explicit set tabs with counts and each visible card has its copy-limit badge',()=>{
  const h=renderToStaticMarkup(<DeckEditor deck={{heroClass:'mage',cards:[]}} setDeck={noOp}/>);
- assert.match(h,/aria-label="카드 세트"/);assert.match(h,/aria-pressed="true">전체<small>263/);assert.match(h,/기본 카드<small>\d+/);assert.match(h,/룬홀 오리지널<small>\d+/);assert.match(h,/제1확장팩<small>81/);assert.equal((h.match(/collection-copy-badge/g)??[]).length,legalMageCount);
+ assert.match(h,/aria-label="카드 세트"/);assert.match(h,/aria-pressed="true">전체<small>263/);assert.match(h,/기본 카드<small>\d+/);assert.match(h,/룬홀 오리지널<small>\d+/);assert.match(h,/제1확장팩 · 강철과 잿더미<small>81/);assert.equal((h.match(/collection-copy-badge/g)??[]).length,legalMageCount);
 });
 test('deck builder basic and original initial views never display cards from the opposite set',()=>{
  const basic=renderToStaticMarkup(<DeckEditor deck={{heroClass:'mage',cards:[]}} setDeck={noOp} initialSet="basic"/>);

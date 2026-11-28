@@ -5,6 +5,8 @@ import {ORIGINAL_REWARD_PATH, REWARD_CARD_XP, rewardPathId} from './reward-road.
 import configuredPaths from '../data/progression/reward-paths.json' with {type:'json'};
 import expansionPreview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
+export const FIRST_EXPANSION_LABEL='제1확장팩 · 강철과 잿더미';
+
 const rarities = ['common','rare','epic','legendary'] as const;
 type DeckCard = Exclude<Card,{kind:'coin'}>;
 type CardClass = HeroClass | 'neutral';
@@ -25,7 +27,7 @@ export const DEFAULT_REWARD_PATHS: readonly RewardPathDefinition[] = [
     ['nat_pagle','captain_greenskin','elite_tauren_chieftain','sylvanas_windrunner','the_black_knight','hogger','ragnaros','alexstrasza','onyxia'],
     ['millhouse_manastorm','king_mukla','lorewalker_cho','illidan_stormrage','gelbin_mekkatorque','the_beast','gruul','malygos','deathwing'],
   ]},
-  {id:'expansion-1',name:'제1확장팩 · 잿빛 성채 + 강철 공방',previewCards:expansionPreview as RewardPreviewCard[],order:{},neutralLegendaryGroups:[
+  {id:'expansion-1',name:FIRST_EXPANSION_LABEL,previewCards:expansionPreview as RewardPreviewCard[],order:{},neutralLegendaryGroups:[
     ['exp1_c_0093','exp1_c_0101','exp1_c_0444','exp1_c_0484','exp1_c_0492','exp1_c_0500'],
     ['exp1_c_0109','exp1_c_0125','exp1_c_0452','exp1_c_0460','exp1_c_0468','exp1_c_0508'],
     ['exp1_c_0117','exp1_c_0133','exp1_c_0476','exp1_c_0516','exp1_c_0524'],

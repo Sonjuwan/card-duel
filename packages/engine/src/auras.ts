@@ -6,13 +6,16 @@ export function refreshAuras(s:GameState):void{
   const board:Positioned[]=[];
   for(const owner of [0,1] as const)s.players[owner].board.forEach((minion,index)=>{if(minion.health>0)board.push({owner,index,minion});});
   const totals=new Map<Minion,{attack:number;health:number}>(board.map(({minion})=>[minion,{attack:0,health:0}]));
-  const charge=new Set<Minion>();const windfury=new Set<Minion>();const weaponBonus=[0,0];
+  const charge=new Set<Minion>();const rush=new Set<Minion>();const windfury=new Set<Minion>();const weaponBonus=[0,0];
   for(const source of board){
     const card=s.catalog[source.minion.cardId];if(source.minion.silenced||card?.kind!=='minion')continue;
     if(card.chargeWithWeapon&&s.players[source.owner].weapon)charge.add(source.minion);
     if(source.minion.health<source.minion.maxHealth){if(card.enrageWindfury)windfury.add(source.minion);weaponBonus[source.owner]+=card.enrageWeaponAttack??0;}
-    if(card.chargeAuraTribe)for(const t of board){
-      const def=s.catalog[t.minion.cardId];if(t.owner===source.owner&&def.kind==='minion'&&def.tribe===card.chargeAuraTribe)charge.add(t.minion);
+    if(card.chargeAuraTribe||card.rushAuraTribe)for(const target of board){
+      const def=s.catalog[target.minion.cardId];
+      if(target.owner!==source.owner||def.kind!=='minion')continue;
+      if(def.tribe===card.chargeAuraTribe)charge.add(target.minion);
+      if(def.tribe===card.rushAuraTribe&&target.minion!==source.minion)rush.add(target.minion);
     }
     if(card.enrageAttack&&source.minion.health<source.minion.maxHealth)totals.get(source.minion)!.attack+=card.enrageAttack;
     if(card.attackPerOtherTribe){const {tribe,amount}=card.attackPerOtherTribe;totals.get(source.minion)!.attack+=amount*board.filter(t=>{const d=s.catalog[t.minion.cardId];return t.minion!==source.minion&&d.kind==='minion'&&d.tribe===tribe;}).length;}
@@ -47,11 +50,18 @@ export function refreshAuras(s:GameState):void{
     if(reduction)m.appliedAttackDebuff=reduction;else delete m.appliedAttackDebuff;
     m.attack-=reduction;
     const wasWind=m.auraWindfury===true,nowWind=windfury.has(m);if(nowWind)m.auraWindfury=true;else delete m.auraWindfury;
-    if(owner===s.activePlayer&&wasWind!==nowWind&&(m.summonedTurn!==s.turn||m.keywords?.includes('charge')||m.keywords?.includes('rush')||charge.has(m)||m.returnController!==undefined)){const limit=(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0);m.attacksRemaining=Math.max(0,limit);}
-    const was=m.auraCharge===true,now=charge.has(m);if(now)m.auraCharge=true;else delete m.auraCharge;
-    if(owner===s.activePlayer&&m.summonedTurn===s.turn){
-      if(now)m.attacksRemaining=Math.max(m.attacksRemaining,(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0));
-      else if(was&&!m.keywords?.includes('charge')&&!m.keywords?.includes('rush')&&m.returnController===undefined)m.attacksRemaining=0;
-    }
+    const hadSpeedAura=Boolean(m.auraCharge||m.auraRush);
+    const hasChargeAura=charge.has(m),hasRushAura=rush.has(m);
+    if(hasChargeAura)m.auraCharge=true;else delete m.auraCharge;
+    if(hasRushAura)m.auraRush=true;else delete m.auraRush;
+    if(owner!==s.activePlayer)continue;
+
+    const enteredThisTurn=m.summonedTurn===s.turn;
+    const hasSpeedAura=hasChargeAura||hasRushAura;
+    const canAttackOnEntry=hasSpeedAura||m.keywords?.includes('charge')||m.keywords?.includes('rush')||m.returnController!==undefined;
+    const remaining=Math.max(0,(nowWind||m.keywords?.includes('windfury')?2:1)-(m.attacksMadeThisTurn??0));
+    if(wasWind!==nowWind&&(!enteredThisTurn||canAttackOnEntry))m.attacksRemaining=remaining;
+    if(enteredThisTurn&&hasSpeedAura)m.attacksRemaining=Math.max(m.attacksRemaining,remaining);
+    if(enteredThisTurn&&hadSpeedAura&&!canAttackOnEntry)m.attacksRemaining=0;
   }
 }

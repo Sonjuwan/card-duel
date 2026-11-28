@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "reason": "T1100 card patch candidate. Pin the active snapshot, historical base catalog, progression config and historical AI champions.",
+  "reason": "T1150 active snapshot, historical base catalog, progression config and historical AI champions.",
   "files": {
-    "data/cards/active.json": "515e0762d2348957b18bb7419093ad0d3a1505ce992d3c52b0894df02d6febc5",
+    "data/cards/active.json": "2f88b0bd4908678e703e57a78ed05dce9791a8595ae84ccd5ebdd880dfcc2011",
     "data/cards/v0.23.0.json": "c5908c42bbf2efb197cae400f21505461bddd09aef9a2a13bdf0fae87f50096e",
     "data/progression/online.json": "893d96feb64c840732b5a2c88622a21d6d3b457f00bce6b1c4b0a29f82ea2b56",
     "data/ai-release/03e0c2dcec376377edec9d007a7557646397af2a03fc1b843330fc076b6f5d8f/champion.json": "bd16e7c1dd4d08d94c4d267c4492b7c9474f39f5d039b487307c07a0aab22f7a",
     "data/ai-release/4fda1c70ee9d13b2bafdc894021b7d550081b92c524d5b9aa100904d48307afb/champion.json": "5fcfe984aee202c0cd23fa3bd37f8a0294b39240a092d947adada7ec666e5237",
-    "data/cards/v0.28.0.json": "e925fb80232d24d4d1b0b40902fb92070239df5a7f9bbbab0aae1063fbdf390b"
+    "data/cards/v0.29.0.json": "9b00e905c49f1b7c2da2f51dfb279cad3740dfbc890e316d867b9532dcb12052"
   },
   "expectedActiveCards": 607,
-  "activeCardFile": "v0.28.0.json"
+  "activeCardFile": "v0.29.0.json"
 }

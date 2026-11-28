@@ -5,7 +5,7 @@ const classes={neutral:'공용',warrior:'전사',shaman:'주술사',rogue:'도�
 const kinds={minion:'하수인',spell:'주문',weapon:'무기',secret:'비밀'};
 const rarities={basic:'기본',common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'};
 const tribes={none:'없음',beast:'야수',demon:'악마',dragon:'용족',murloc:'멀록',pirate:'해적',totem:'토템',mech:'기계',undead:'언데드',elemental:'정령'};
-const keywords={taunt:'도발',charge:'돌진',rush:'돌파',divineShield:'천상의 보호막',windfury:'질풍',stealth:'은신',poisonous:'독성'};
+const keywords={taunt:'도발',charge:'돌진',rush:'속공',divineShield:'천상의 보호막',windfury:'질풍',stealth:'은신',poisonous:'독성'};
 const zones={battlecry:'전투의 함성/장착 직후',deathrattle:'죽음의 메아리',startTurn:'내 턴 시작',endTurn:'내 턴 종료',endAnyTurn:'모든 턴 종료',effects:'주문/비밀 일반 효과',beforeAttack:'무기 공격 직전',friendlySummon:'아군 소환 시',secretRevealed:'비밀 공개 시'};
 const numberNames={amount:'수치',amountMax:'최대 수치',attack:'공격력',health:'생명력',durability:'내구도',count:'횟수',factor:'배수',spellDamage:'주문 공격력',minimum:'최소 비용',discount:'비용 할인',splash:'범위 피해',bonusIfCombo:'연계 추가 피해',enrageAttack:'격노 공격력',enrageWeaponAttack:'격노 무기 공격력'};
 let version='',cards=[],original=[],index=0,formDirty=false,busy=false;

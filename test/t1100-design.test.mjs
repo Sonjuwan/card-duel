@@ -60,11 +60,10 @@ test('T1100 reward preview and staged card faces match the canonical design',()=
 });
 
 
-test('the active server catalog uses the verified T1100 definitions and preserves every other card',()=>{
+test('the historical T1100 catalog uses the verified definitions and preserves every other card',()=>{
   const store=new CardStore();
-  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.26.0.json');
+  const {cards:active}=store.read('v0.28.0.json'),{cards:previous}=store.read('v0.26.0.json');
   const {cards:first}=store.read('v0.25.0.json');
-  assert.equal(version,'v0.28.0.json');
   const {cards:full}=store.read('v0.27.0.json');
   const {cards:released}=store.read('v0.24.0.json');
   const firstUpdates=new Map(firstPatch.map(card=>[card.id,card]));

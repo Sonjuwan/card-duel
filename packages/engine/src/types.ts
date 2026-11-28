@@ -44,7 +44,7 @@ export type Effect =
   | (TargetedEffect & {kind:'temporaryStealth'|'markPrey';count?:number})
   | (TargetedEffect & {kind:'temporaryStats';attack:number;health:number})
   | (TargetedEffect & {kind:'awardArmorOnKill';amount:number})
-  | (TargetedEffect & {kind:'limitedWindfury';combatAttack?:number})
+  | (TargetedEffect & {kind:'limitedWindfury';combatAttack?:number;minionsOnlyOnSecondAttack?:boolean})
   | (TargetedEffect & {kind:'reduceAttack';amount:number})
   | (TargetedEffect & {kind:'reducePermanentAttack';amount:number;setToOneAt?:number})
   | (TargetedEffect & {kind:'copyPrintedStats'})
@@ -127,6 +127,7 @@ export interface CardBase {
   rarity: Rarity;
   class: HeroClass | 'neutral';
   description: string;
+  detailDescription?: string;
   collectible?: boolean;
 }
 export interface MinionCard extends CardBase {
@@ -165,6 +166,7 @@ export interface MinionCard extends CardBase {
   endAnyTurn?: Effect[];
   auras?: Aura[];
   chargeAuraTribe?:Tribe;
+  rushAuraTribe?:Tribe;
   triggers?: Trigger[];
   choices?:CardChoice[];
 }
@@ -206,6 +208,7 @@ export interface Minion extends CardInstance {
   temporaryAttack?:number;
   immuneThisTurn?:boolean;
   auraCharge?:boolean;
+  auraRush?:boolean;
   auraWindfury?:boolean;
   bonusSpellDamage?:number;
   destroyAtStartOf?:PlayerId[];
@@ -216,7 +219,7 @@ export interface Minion extends CardInstance {
   triggerTurns?:Record<number,number>;
   triggerCounts?:Record<number,number>;
   diedInCombat?:boolean;
-  temporaryWindfury?:{turn:number;grant:boolean;combatAttack:number};
+  temporaryWindfury?:{turn:number;grant:boolean;combatAttack:number;minionsOnlyOnSecondAttack?:boolean};
   temporaryHealth?:number;
   armorOnKill?:{turn:number;amount:number};
   drawAfterFirstAttackOwners?:PlayerId[];

@@ -3,6 +3,8 @@ import { maxCardCopies } from '../../../packages/engine/src/index.ts';
 import { HISTORICAL_BASIC, HISTORICAL_ORIGINAL } from './card-set-data.ts';
 import expansionCards from '../../../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 import { displayCardName } from './card-names.ts';
+import { FIRST_EXPANSION_LABEL } from '../../../packages/reward-path-config.ts';
+export { FIRST_EXPANSION_LABEL };
 const expansionIds=new Set(expansionCards.map(card=>card.id));
 export type CardSet='basic'|'original'|'expansion-1'|'token';
 export type CardSetFilter='all'|Exclude<CardSet,'token'>;
@@ -15,7 +17,7 @@ export function cardSet(card:Card):CardSet{
   return card.rarity==='basic'?'basic':'original';
 }
 export function matchesCardSet(card:Card,filter:CardSetFilter|'token'){return filter==='all'||cardSet(card)===filter;}
-export function cardSetLabel(card:Card){return {basic:'기본 카드',original:'룬홀 오리지널','expansion-1':'제1확장팩',token:'생성 카드'}[cardSet(card)];}
+export function cardSetLabel(card:Card){return {basic:'기본 카드',original:'룬홀 오리지널','expansion-1':FIRST_EXPANSION_LABEL,token:'생성 카드'}[cardSet(card)];}
 // Presentation only: preserve the catalog and engine's deck order.
 const cardNameCollator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
 export function sortCardsForDisplay<T extends Card>(cards:readonly T[],classicNames=true):T[]{

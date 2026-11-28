@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { createHoverTiming } from './hover-timing.ts';
 import { HoverContext } from './hover-context.ts';
 import type { CardPreview } from './hover-context.ts';
-import { CardFace,cardDescription, factionLabel, cardKindLabel, minionTags } from './battle-pieces.tsx';
+import { CardFace,cardDetailDescription, factionLabel, cardKindLabel, minionTags } from './battle-pieces.tsx';
 import { useCardName } from './card-names.ts';
 import { keywords } from './data.ts';
 import { cardSetLabel } from './card-sets.ts';
@@ -18,13 +18,13 @@ export function CardHoverPanel({preview,example=false}:{preview:CardPreview;exam
   const tags=minion?minionTags(minion):[];
   const rarity=card.kind==='coin'?'basic':card.rarity;
   const powers=card.kind==='minion'?new Set<Keyword>(minion?minion.keywords??[]:card.keywords??[]):new Set<Keyword>();
-  if(minion?.auraCharge)powers.add('charge');if(minion?.auraWindfury)powers.add('windfury');if(minion?.stealthUntilStartOf!==undefined)powers.add('stealth');
+  if(minion?.auraCharge)powers.add('charge');if(minion?.auraRush)powers.add('rush');if(minion?.auraWindfury)powers.add('windfury');if(minion?.stealthUntilStartOf!==undefined)powers.add('stealth');
   return <aside className={`card-hover-panel hover-${preview.side}${example?' hover-example':''}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
     <div className={`battle-card hover-large-card faction-${card.kind==='coin'?'coin':card.class} kind-${card.kind} rarity-${rarity}`}>
       <CardFace card={card} name={name} cost={cost} attack={minion?.attack??weapon?.attack} health={minion?.health??weapon?.durability}/>
     </div>
     <div className="hover-details"><span className="hover-caption">카드 상세 · {cardSetLabel(card)}</span><strong>{name}</strong><span className="hover-class">{factionLabel(card)} · {cardKindLabel[card.kind]} · {rarity==='legendary'?'전설':rarity==='epic'?'영웅':rarity==='rare'?'희귀':rarity==='common'?'일반':'기본'}</span>
-      <div className="hover-description">{cardDescription(card)}{minion?.silenced&&<small>침묵 (원래 카드 효과 제거)</small>}</div>
+      <div className="hover-description">{cardDetailDescription(card)}{minion?.silenced&&<small>침묵 (원래 카드 효과 제거)</small>}</div>
       {minion&&<div className="hover-live"><b>전장 능력치</b><span>공격 {minion.attack} · 생명력 {minion.health}/{minion.maxHealth}</span>{card.kind==='minion'&&!minion.silenced&&!!((card.spellDamage??0)+(minion.bonusSpellDamage??0))&&<span>주문 공격력 +{(card.spellDamage??0)+(minion.bonusSpellDamage??0)}</span>}{tags.length>0&&<span>{tags.join(' · ')}</span>}</div>}
       {weapon&&<div className="hover-live"><b>장착 중인 능력치</b><span>공격 {weapon.attack} · 내구도 {weapon.durability}</span></div>}
       {powers.size>0&&<dl className="hover-keywords">{[...powers].map(k=><div key={k}><dt>{keywords[k]}</dt><dd>{keywordHelp[k]}</dd></div>)}</dl>}

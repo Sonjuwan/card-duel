@@ -47,7 +47,7 @@ export function PreviewRewards({profile,growth,onCatalog}:{profile?:AccountProfi
     pathNav={<nav className="reward-path-picker" aria-label="보상의 길 열람">{paths.map(path=><button
       key={path.id} type="button" className="secondary" data-active={status(path)==='진행 중'} aria-pressed={inspected.id===path.id}
       onClick={()=>setViewed(path.id===active.id?undefined:path.id)}>
-      <span>{path.id==='expansion-1'?'제1확장팩':path.name}</span><small>{status(path)==='잠금'?'🔒 ':''}{status(path)} · {path.cardIds.filter(id=>owned.has(id)).length}/{path.cardIds.length}</small>
+      <span>{path.name}</span><small>{status(path)==='잠금'?'🔒 ':''}{status(path)} · {path.cardIds.filter(id=>owned.has(id)).length}/{path.cardIds.length}</small>
     </button>)}</nav>}
     reservedXp={profile.rewardRoad?.reservedXp??0}/>;
 }

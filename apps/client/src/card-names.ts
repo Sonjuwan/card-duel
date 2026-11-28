@@ -22,6 +22,10 @@ function indexSearchFields(card:Card):readonly string[]{
   if(cached)return cached;
   const fields=[card.id,card.name,displayCardName(card,true)];
   fields.push(card.kind==='coin'?coinDescription:card.description);
+  if(card.kind!=='coin'){
+    if(card.detailDescription)fields.push(card.detailDescription);
+    if(card.description.includes('속공')||card.kind==='minion'&&card.keywords?.includes('rush'))fields.push('돌파');
+  }
   if(card.kind==='minion'){
     fields.push(tribes[card.tribe],...((card.keywords??[]).map(k=>keywords[k])));
     if(card.battlecry?.length)fields.push('전투의 함성');

@@ -14,6 +14,6 @@ export function minionVisualState(card:Card,minion:Minion){
     death:(printed?.deathrattle?.length??0)>0||(minion.deathrattleSummons?.length??0)>0,
     enrage:minion.health<minion.maxHealth&&Boolean(printed?.enrageAttack||printed?.enrageWindfury||printed?.enrageWeaponAttack),
     magic:(printed?.spellDamage??0)+(minion.bonusSpellDamage??0)>0,
-    persistent:Boolean(printed?.auras?.length||printed?.costAuras?.length||printed?.startTurn?.length||printed?.endTurn?.length||printed?.endAnyTurn?.length),
+    persistent:Boolean(printed?.auras?.length||printed?.rushAuraTribe||printed?.costAuras?.length||printed?.startTurn?.length||printed?.endTurn?.length||printed?.endAnyTurn?.length),
   };
 }

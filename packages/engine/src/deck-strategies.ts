@@ -64,7 +64,7 @@ export function cardRoles(c:Card,catalog:Catalog):CardRole{
     if(c.keywords?.includes('windfury'))r.reach+=c.attack*.5;
     if(c.keywords?.includes('divineShield'))r.tempo+=1.3;
     if(c.keywords?.includes('poisonous'))r.removal+=1.3;
-    if(c.auras?.length||c.triggers?.length||c.spellDamage||c.spellAndPowerMultiplier||c.attackPerOtherTribe||c.chargeAuraTribe||c.costAuras?.length)r.synergy+=2;
+    if(c.auras?.length||c.triggers?.length||c.spellDamage||c.spellAndPowerMultiplier||c.attackPerOtherTribe||c.chargeAuraTribe||c.rushAuraTribe||c.costAuras?.length)r.synergy+=2;
     list(c.battlecry);list(c.deathrattle,.8);list(c.startTurn,1.05);list(c.endTurn,1.1);list(c.endAnyTurn,1.4);
     for(const t of c.triggers??[])list(t.effects,.65);
   }else if(c.kind==='weapon'){
@@ -93,7 +93,7 @@ export function strategicDeck(catalog:Catalog,heroClass:HeroClass,style:DeckStyl
   const tribesInPool=new Set(pool.flatMap(c=>c.kind==='minion'?[c.tribe]:[]));
   const preferredTribes=TRIBES.filter(t=>t!=='none'&&(
     (t!=='mech'&&t!=='undead'&&t!=='elemental')||tribesInPool.has(t)
-  )).map(t=>({t,score:pool.filter(c=>c.kind==='minion'&&c.tribe===t).length*.15+pool.filter(c=>c.kind==='minion'&&c.class===heroClass&&(c.tribe===t||c.auras?.some(a=>a.tribe===t)||c.chargeAuraTribe===t)).length*1.1+rng()*3})).sort((a,b)=>b.score-a.score);
+  )).map(t=>({t,score:pool.filter(c=>c.kind==='minion'&&c.tribe===t).length*.15+pool.filter(c=>c.kind==='minion'&&c.class===heroClass&&(c.tribe===t||c.auras?.some(a=>a.tribe===t)||c.chargeAuraTribe===t||c.rushAuraTribe===t)).length*1.1+rng()*3})).sort((a,b)=>b.score-a.score);
   const tribe:Tribe=preferredTribes[0]?.t??'none';
   const jitter=new Map(pool.map(c=>[c.id,(rng()-.5)*2.5]));
   const cards:string[]=[],counts=new Map<string,number>(),curve=Array<number>(7).fill(0);let minions=0,weapons=0;
@@ -106,7 +106,7 @@ export function strategicDeck(catalog:Catalog,heroClass:HeroClass,style:DeckStyl
       const scarcity=(want-curve[bucket])*1.35-(want===0?4:0);
       const boardNeed=(cfg.minions-minions)-(cfg.minions/30)*(30-cards.length);
       const minionScore=c.kind==='minion'?Math.min(4,boardNeed*.6):Math.max(-5,-boardNeed*.6);
-      const tribal=style==='synergy'&&c.kind==='minion'?(c.tribe===tribe?2.3:0)+(c.auras?.some(a=>a.tribe===tribe)||c.chargeAuraTribe===tribe||c.attackPerOtherTribe?.tribe===tribe?2.5:0):0;
+      const tribal=style==='synergy'&&c.kind==='minion'?(c.tribe===tribe?2.3:0)+(c.auras?.some(a=>a.tribe===tribe)||c.chargeAuraTribe===tribe||c.rushAuraTribe===tribe||c.attackPerOtherTribe?.tribe===tribe?2.5:0):0;
       const score=quality*2+scarcity+minionScore+tribal+(c.class===heroClass?.7:0)+(jitter.get(c.id)??0)-count*1.8-(c.kind==='weapon'?Math.max(0,weapons-2)*2:0);
       if(score>bestScore){bestScore=score;best=c;}
     }

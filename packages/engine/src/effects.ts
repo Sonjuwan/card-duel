@@ -27,14 +27,14 @@ export interface EffectOps {
   overload(owner:PlayerId):void;
   settle():void;
 }
-export function hasKeyword(m:Minion, keyword:string):boolean { return (keyword==='windfury'&&m.auraWindfury===true)||(keyword==='charge'&&m.auraCharge===true)||(keyword==='stealth'&&m.stealthUntilStartOf!==undefined)||(m.keywords?.some(k=>k===keyword) ?? false); }
+export function hasKeyword(m:Minion, keyword:string):boolean { return (keyword==='windfury'&&m.auraWindfury===true)||(keyword==='charge'&&m.auraCharge===true)||(keyword==='rush'&&m.auraRush===true)||(keyword==='stealth'&&m.stealthUntilStartOf!==undefined)||(m.keywords?.some(k=>k===keyword) ?? false); }
 export function hasDeathrattle(s:GameState,m:Minion):boolean {
   const card=s.catalog[m.cardId];
   return !!(card.kind==='minion'&&!m.silenced&&card.deathrattle?.length||m.deathrattleSummons?.length||m.deathrattleAttackSummons?.length);
 }
 export function isPart(card:Card):boolean {return card.kind==='spell'&&card.part===true;}
 export function canAttackHeroOnEntry(m:Minion, turn:number):boolean {
-  if(m.temporaryWindfury?.turn===turn&&(m.attacksMadeThisTurn??0)>0)return false;
+  if(m.temporaryWindfury?.turn===turn&&m.temporaryWindfury.minionsOnlyOnSecondAttack!==false&&(m.attacksMadeThisTurn??0)>0)return false;
   return m.summonedTurn!==turn||m.returnController!==undefined||!hasKeyword(m,'rush')||hasKeyword(m,'charge');
 }
 export function minions(s:GameState, player:PlayerId):Character[] {
@@ -204,7 +204,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       if(e.kind==='temporaryStats')requireRule(integer(e.attack,0,20)&&integer(e.health,0,20),'잘못된 임시 능력치');
       if(e.kind==='temporaryStealth')requireRule(e.count===undefined||integer(e.count,1,7),'잘못된 은신 대상 수');
       if(e.kind==='drawCostDamage')requireRule(e.cap===undefined||integer(e.cap,1,100),'잘못된 비용 피해 상한');
-      if(e.kind==='limitedWindfury')requireRule((e.combatAttack===undefined||integer(e.combatAttack,1,20))&&e.target==='chosen'&&rule==='friendlyMinion','잘못된 임시 질풍');
+      if(e.kind==='limitedWindfury')requireRule((e.combatAttack===undefined||integer(e.combatAttack,1,20))&&(e.minionsOnlyOnSecondAttack===undefined||typeof e.minionsOnlyOnSecondAttack==='boolean')&&e.target==='chosen'&&rule==='friendlyMinion','잘못된 임시 질풍');
       if(e.kind==='reducePermanentAttack')requireRule(integer(e.amount,1,100)&&(e.setToOneAt===undefined||integer(e.setToOneAt,1,100)),'잘못된 공격력 변경');
       if(e.kind==='copyPrintedStats')requireRule(context==='battlecry'&&e.target==='chosen'&&rule==='anyMinion','잘못된 기본 능력치 복사');
       if(e.kind==='reduceAttack')requireRule(integer(e.amount,1,100),'잘못된 공격력 감소');
@@ -534,7 +534,7 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
         const {instanceId,originalOwner,enteredOrder}=source;
         for(const key of Object.keys(source))delete (source as unknown as Record<string,unknown>)[key];
         Object.assign(source,copy,{instanceId,originalOwner,enteredOrder,summonedTurn:s.turn,attacksMadeThisTurn:0});
-        delete source.returnController;delete source.startDeckOwner;source.lineage=copy.lineage??copy.instanceId;delete source.auraCharge;delete source.auraWindfury;
+        delete source.returnController;delete source.startDeckOwner;source.lineage=copy.lineage??copy.instanceId;delete source.auraCharge;delete source.auraRush;delete source.auraWindfury;
         if(copy.auraCharge&&!source.keywords?.includes('charge'))source.keywords=[...(source.keywords??[]),'charge'];
         source.attacksRemaining=(hasKeyword(source,'charge')||hasKeyword(source,'rush'))?(hasKeyword(source,'windfury')?2:1):0;
         break;
@@ -718,7 +718,7 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
         const m=c.minion,def=s.catalog[e.kind==='transform'?e.cardId:e.cardIds[Math.floor(random(s)*e.cardIds.length)]];if(def.kind!=='minion')continue;
         if(tracking)clearMortal(s,m);m.cardId=def.id;
         m.transformedBaseAttack=e.kind==='transform'?e.baseAttack:undefined;m.transformedBaseHealth=e.kind==='transform'?e.baseHealth:undefined;
-        m.attack=m.transformedBaseAttack??def.attack;m.health=m.maxHealth=m.transformedBaseHealth??def.health;m.keywords=[...(def.keywords??[])];m.auraAttack=0;m.auraHealth=0;m.temporaryAttack=0;delete m.silenced;delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;delete m.auraCharge;
+        m.attack=m.transformedBaseAttack??def.attack;m.health=m.maxHealth=m.transformedBaseHealth??def.health;m.keywords=[...(def.keywords??[])];m.auraAttack=0;m.auraHealth=0;m.temporaryAttack=0;delete m.silenced;delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;delete m.auraCharge;delete m.auraRush;
         m.summonedTurn=s.turn;m.attacksMadeThisTurn=0;m.attacksRemaining=c.player===s.activePlayer&&(m.keywords.includes('charge')||m.keywords.includes('rush'))?(m.keywords.includes('windfury')?2:1):0;m.enteredOrder=s.nextEntryOrder??1;s.nextEntryOrder=m.enteredOrder+1;
         // Transformation replaces the temporary control enchantment; the new
         // minion stays on its current controller's side.
@@ -730,8 +730,10 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
         m.summonedTurn=s.turn;m.attacksMadeThisTurn=0;p.board.push(m);}break;
       case 'setStats':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){const m=c.minion;if(e.attack!==undefined){m.attack=e.attack+(m.auraAttack??0);m.temporaryAttack=0;}if(e.health!==undefined){m.maxHealth=e.health+(m.auraHealth??0);m.health=m.maxHealth;}}break;
       case 'limitedWindfury':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){
-        const m=c.minion;const grant=m.temporaryWindfury?.grant??!m.keywords?.includes('windfury');
-        m.temporaryWindfury={turn:s.turn,grant,combatAttack:Math.max(m.temporaryWindfury?.combatAttack??0,e.combatAttack??0)};
+        const m=c.minion,previous=m.temporaryWindfury;
+        const grant=previous?.grant??!m.keywords?.includes('windfury');
+        const alreadyRestricted=previous!==undefined&&previous.minionsOnlyOnSecondAttack!==false;
+        m.temporaryWindfury={turn:s.turn,grant,combatAttack:Math.max(previous?.combatAttack??0,e.combatAttack??0),minionsOnlyOnSecondAttack:alreadyRestricted||e.minionsOnlyOnSecondAttack!==false};
         if(grant&&!m.keywords?.includes('windfury'))m.keywords=[...(m.keywords??[]),'windfury'];
         if(c.player===s.activePlayer&&(m.summonedTurn!==s.turn||hasKeyword(m,'charge')||hasKeyword(m,'rush')||m.returnController!==undefined))m.attacksRemaining=Math.max(m.attacksRemaining,2-(m.attacksMadeThisTurn??0));
       }break;

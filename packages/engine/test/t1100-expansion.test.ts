@@ -5,7 +5,7 @@ import {CardStore} from '../../../apps/server/card-store.ts';
 import {candidates} from '../src/simulate.ts';
 import type {Action,GameState,HeroClass,Minion,PlayerId,Target} from '../src/index.ts';
 
-const {catalog}=new CardStore().read();
+const {catalog}=new CardStore().read('v0.28.0.json');
 function setup(hero:HeroClass){
   let s=createGame(catalog,[starterDeck(catalog,hero),starterDeck(catalog,'warrior')],{seed:21,firstPlayer:0});
   for(const player of [0,1] as const)s=applyAction(s,player,{type:'mulligan',replace:[]});
@@ -79,7 +79,7 @@ test('Rush permits immediate minion attacks, respects taunt, and permits face at
   const face={kind:'hero' as const,player:1 as const};
   const strike=(target:Target)=>({type:'attack',attackerId:reaper.instanceId,target});
   assert.equal(reaper.attacksRemaining,1);
-  assert.throws(()=>applyAction(s,0,strike(face)),/돌파/);
+  assert.throws(()=>applyAction(s,0,strike(face)),/적 하수인만/);
   assert.ok(!candidates(s,0).some(a=>a.type==='attack'&&a.attackerId===reaper.instanceId&&a.target.kind==='hero'));
   const regular=board(s,1,'wolf',2);
   const guard:Minion=board(s,1,'recruit',1);
