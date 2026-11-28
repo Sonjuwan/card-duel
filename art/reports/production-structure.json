@@ -1,0 +1,426 @@
+{
+  "method": "Cosine between spatial gradient histogram features and normalized square luminance thumbnails",
+  "images": 385,
+  "pairs": [
+    {
+      "ids": [
+        "master_smith",
+        "exp1_c_0109"
+      ],
+      "structure_similarity": 0.78953
+    },
+    {
+      "ids": [
+        "dust_wraith",
+        "abyssal_colossus"
+      ],
+      "structure_similarity": 0.78164
+    },
+    {
+      "ids": [
+        "spell_tutor",
+        "quest_adventurer"
+      ],
+      "structure_similarity": 0.77463
+    },
+    {
+      "ids": [
+        "lightning_debt",
+        "redemption"
+      ],
+      "structure_similarity": 0.77149
+    },
+    {
+      "ids": [
+        "hidden_arrow",
+        "knife_juggler"
+      ],
+      "structure_similarity": 0.77073
+    },
+    {
+      "ids": [
+        "imp_master",
+        "exp1_c_0256"
+      ],
+      "structure_similarity": 0.7637
+    },
+    {
+      "ids": [
+        "toad_curse",
+        "exp1_t_0584"
+      ],
+      "structure_similarity": 0.74976
+    },
+    {
+      "ids": [
+        "tide_caller",
+        "exp1_c_0192"
+      ],
+      "structure_similarity": 0.74955
+    },
+    {
+      "ids": [
+        "snow_brute",
+        "exp1_c_0307"
+      ],
+      "structure_similarity": 0.74917
+    },
+    {
+      "ids": [
+        "mukla_banana",
+        "exp1_c_0293"
+      ],
+      "structure_similarity": 0.7491
+    },
+    {
+      "ids": [
+        "abyssal_colossus",
+        "spell_tutor"
+      ],
+      "structure_similarity": 0.74719
+    },
+    {
+      "ids": [
+        "inner_wrath",
+        "exp1_c_0419"
+      ],
+      "structure_similarity": 0.74714
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "exp1_t_0584"
+      ],
+      "structure_similarity": 0.74182
+    },
+    {
+      "ids": [
+        "spell_breaker",
+        "exp1_c_0054"
+      ],
+      "structure_similarity": 0.73631
+    },
+    {
+      "ids": [
+        "hidden_arrow",
+        "tide_caller"
+      ],
+      "structure_similarity": 0.73415
+    },
+    {
+      "ids": [
+        "archer",
+        "exp1_c_0271"
+      ],
+      "structure_similarity": 0.73198
+    },
+    {
+      "ids": [
+        "root_bloom",
+        "pyroblast"
+      ],
+      "structure_similarity": 0.7294
+    },
+    {
+      "ids": [
+        "spell_tutor",
+        "exp1_c_0068"
+      ],
+      "structure_similarity": 0.72929
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0068"
+      ],
+      "structure_similarity": 0.72769
+    },
+    {
+      "ids": [
+        "ice_block",
+        "spell_breaker"
+      ],
+      "structure_similarity": 0.7271
+    },
+    {
+      "ids": [
+        "snow_brute",
+        "exp1_t_0583"
+      ],
+      "structure_similarity": 0.72466
+    },
+    {
+      "ids": [
+        "abyssal_colossus",
+        "exp1_c_0390"
+      ],
+      "structure_similarity": 0.72403
+    },
+    {
+      "ids": [
+        "raven_assassin",
+        "master_smith"
+      ],
+      "structure_similarity": 0.72291
+    },
+    {
+      "ids": [
+        "hidden_arrow",
+        "exp1_c_0271"
+      ],
+      "structure_similarity": 0.72103
+    },
+    {
+      "ids": [
+        "noble_sacrifice",
+        "exp1_c_0419"
+      ],
+      "structure_similarity": 0.72061
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0390"
+      ],
+      "structure_similarity": 0.72046
+    },
+    {
+      "ids": [
+        "silent_owl",
+        "exp1_c_0419"
+      ],
+      "structure_similarity": 0.71977
+    },
+    {
+      "ids": [
+        "exp1_c_0254",
+        "exp1_c_0436"
+      ],
+      "structure_similarity": 0.7185
+    },
+    {
+      "ids": [
+        "spirit_pack",
+        "exp1_c_0293"
+      ],
+      "structure_similarity": 0.71849
+    },
+    {
+      "ids": [
+        "judgment_hammer",
+        "frost_guard"
+      ],
+      "structure_similarity": 0.71694
+    },
+    {
+      "ids": [
+        "ice_lance",
+        "exp1_c_0293"
+      ],
+      "structure_similarity": 0.71665
+    },
+    {
+      "ids": [
+        "ice_shard",
+        "exp1_c_0205"
+      ],
+      "structure_similarity": 0.71594
+    },
+    {
+      "ids": [
+        "reef_token",
+        "exp1_c_0419"
+      ],
+      "structure_similarity": 0.71554
+    },
+    {
+      "ids": [
+        "twin_strike",
+        "high_mage"
+      ],
+      "structure_similarity": 0.71552
+    },
+    {
+      "ids": [
+        "high_mage",
+        "exp1_c_0253"
+      ],
+      "structure_similarity": 0.71426
+    },
+    {
+      "ids": [
+        "master_smith",
+        "sea_giant"
+      ],
+      "structure_similarity": 0.71407
+    },
+    {
+      "ids": [
+        "exp1_c_0418",
+        "exp1_t_0574"
+      ],
+      "structure_similarity": 0.714
+    },
+    {
+      "ids": [
+        "mindgames",
+        "exp1_c_0305"
+      ],
+      "structure_similarity": 0.71397
+    },
+    {
+      "ids": [
+        "root_bloom",
+        "temple_guardian"
+      ],
+      "structure_similarity": 0.71395
+    },
+    {
+      "ids": [
+        "citadel_guard",
+        "exp1_c_0419"
+      ],
+      "structure_similarity": 0.71358
+    },
+    {
+      "ids": [
+        "mind_burst",
+        "mirage_token"
+      ],
+      "structure_similarity": 0.71299
+    },
+    {
+      "ids": [
+        "mana_wyrm",
+        "knife_juggler"
+      ],
+      "structure_similarity": 0.7128
+    },
+    {
+      "ids": [
+        "frost_jolt",
+        "exp1_c_0390"
+      ],
+      "structure_similarity": 0.71256
+    },
+    {
+      "ids": [
+        "crowd_recruiter",
+        "exp1_c_0221"
+      ],
+      "structure_similarity": 0.712
+    },
+    {
+      "ids": [
+        "tide_caller",
+        "tinkmaster_overspark"
+      ],
+      "structure_similarity": 0.71187
+    },
+    {
+      "ids": [
+        "wild_panther",
+        "exp1_c_0305"
+      ],
+      "structure_similarity": 0.7112
+    },
+    {
+      "ids": [
+        "tide_caller",
+        "exp1_c_0133"
+      ],
+      "structure_similarity": 0.71107
+    },
+    {
+      "ids": [
+        "gorehowl",
+        "exp1_c_0068"
+      ],
+      "structure_similarity": 0.71087
+    },
+    {
+      "ids": [
+        "holy_flame",
+        "shadowform"
+      ],
+      "structure_similarity": 0.7106
+    },
+    {
+      "ids": [
+        "abyssal_colossus",
+        "quest_adventurer"
+      ],
+      "structure_similarity": 0.70993
+    },
+    {
+      "ids": [
+        "cold_cone",
+        "exp1_c_0254"
+      ],
+      "structure_similarity": 0.70833
+    },
+    {
+      "ids": [
+        "mindgames",
+        "wild_panther"
+      ],
+      "structure_similarity": 0.7081
+    },
+    {
+      "ids": [
+        "raven_assassin",
+        "sea_giant"
+      ],
+      "structure_similarity": 0.70799
+    },
+    {
+      "ids": [
+        "redemption",
+        "spell_tutor"
+      ],
+      "structure_similarity": 0.70751
+    },
+    {
+      "ids": [
+        "hidden_arrow",
+        "exp1_c_0205"
+      ],
+      "structure_similarity": 0.70742
+    },
+    {
+      "ids": [
+        "preparation",
+        "fire_trap"
+      ],
+      "structure_similarity": 0.70715
+    },
+    {
+      "ids": [
+        "lava_rager",
+        "spell_breaker"
+      ],
+      "structure_similarity": 0.70687
+    },
+    {
+      "ids": [
+        "exp1_c_0238",
+        "exp1_c_0275"
+      ],
+      "structure_similarity": 0.70604
+    },
+    {
+      "ids": [
+        "snow_brute",
+        "exp1_c_0423"
+      ],
+      "structure_similarity": 0.70593
+    },
+    {
+      "ids": [
+        "tinkmaster_overspark",
+        "exp1_c_0192"
+      ],
+      "structure_similarity": 0.70552
+    }
+  ]
+}

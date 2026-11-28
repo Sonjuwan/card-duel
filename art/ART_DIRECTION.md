@@ -21,3 +21,7 @@
 `python scripts/card-art.py --art-only`는 카드 설계와 이미지 파일만으로 검수 보고서를 갱신한다. 이미지마다 소형/흑백/색각 모의, 형태 식별성, 카드 효과 및 설정, 프레임을 가정한 중심 크롭, 생성 오류를 평가한다. 공식 가중치는 그대로 적용하며, 점수와 치명 결함, 확인한 환경은 `qa_scores`, `qa_evidence.fatal_failures`, `qa_evidence.art_checks`에 기록한다. 게임 빌드는 후속 작업에서 검증한다.
 
 `python scripts/card-art-package.py 결과.zip`은 모든 카드가 기준을 통과한 경우에만 최종본을 패키징한다. `--checkpoint`를 지정하면 검수 대기 및 누락 카드 ID를 함께 담는 중간본을 만들 수 있다. 확장팩 작업에서는 같은 설정, 프로필 스키마와 검수 절차를 사용한다.
+
+`python scripts/card-art-plan.py 계획.json`은 대기 중인 카드의 설계 효과, 구도, 화풍, 색상과 적용 가능한 스펙트럼 목표의 초안을 만든다. 제작자는 초안을 검토해 효과 대상 수와 개별 콘셉트를 확정한 뒤 이미지 생성에 사용한다. 계획값과 실제 이미지 관찰·검수값은 별도로 기록한다. `python scripts/card-art-import.py 생성폴더`는 완료된 시트와 칸별 지시 JSON을 배치 순서대로 가져온다. 배치 JSON에는 원본 `path`, 전체 `prompt`, 순서대로 나열한 `[card_id, concept]` 쌍 `cells`, 필요시 개별 목표를 담은 `profiles`가 들어간다. 파일명은 `sheet-배치번호.json`을 사용한다.
+
+`python scripts/card-art-technical.py`는 축소 대비와 중심선 강도를, NumPy를 사용하는 `python scripts/card-art-structure.py`는 전체 카드쌍의 구조 유사도 상위 후보를 기록한다. 이 수치는 후보 선별용이다. 구조 특징은 작은 흑백 이미지의 공간적 윤곽 및 질감 차이를 나타내며, 인물이나 주문의 의미를 확인하려면 직접 대조한다.

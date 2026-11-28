@@ -4,6 +4,7 @@ from hashlib import sha256
 from importlib import import_module
 import json
 from pathlib import Path
+import re
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
@@ -30,6 +31,8 @@ def main():
         parser.error("Refresh a clean art-only audit before packaging")
     missing, unapproved, mapping = [], [], {}
     for card_id, card in cards.items():
+        if not re.fullmatch(r"[a-z0-9_-]+", card_id):
+            parser.error(f"Invalid image ID: {card_id}")
         profile = profiles.get(card_id, {})
         if profile.get("source_fingerprint") != art.fingerprint(card):
             parser.error(f"Stale profile for {card_id}")
@@ -63,7 +66,10 @@ def main():
     try:
         with ZipFile(temporary_path, "w", ZIP_DEFLATED) as archive:
             for card_id, asset in mapping.items():
-                data = (art.ART / candidates[card_id]["candidate"]).read_bytes()
+                path = (art.ART / candidates[card_id]["candidate"]).resolve()
+                if not path.is_relative_to(art.ART):
+                    raise ValueError(f"Image path escapes art directory for {card_id}")
+                data = path.read_bytes()
                 if sha256(data).hexdigest() != asset["sha256"]:
                     raise ValueError(f"Image bytes changed for {card_id}")
                 archive.writestr(asset["path"], data, compress_type=ZIP_STORED)
@@ -86,7 +92,7 @@ def main():
                                       compress_type=ZIP_STORED)
             for name in ["card-art.py", "card-art-sheet.py", "card-art-contact.py",
                          "card-art-package.py", "card-art-technical.py", "card-art-plan.py",
-                         "card-art-import.py"]:
+                         "card-art-import.py", "card-art-structure.py"]:
                 archive.write(art.ROOT / "scripts" / name, f"scripts/{name}")
         temporary_path.replace(args.output)
     finally:

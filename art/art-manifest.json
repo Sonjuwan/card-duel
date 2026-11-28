@@ -638,6 +638,15 @@
     ],
     "status": "generated"
   },
+  "valor_blessing": {
+    "candidate": "candidates/t1100-043/valor_blessing.webp",
+    "sha256": "8804edc0e763e16d9499ec424bdc2d5565100972e956b3535badf90de308ffec",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "restoring_ray": {
     "candidate": "candidates/t1100-027/restoring_ray.webp",
     "sha256": "44668185ff2f71d4353557f03be6558ebc71e8b3649edbae2caefe63a2538be1",
@@ -719,9 +728,36 @@
     ],
     "status": "generated"
   },
+  "blessed_champion": {
+    "candidate": "candidates/t1100-032/blessed_champion.webp",
+    "sha256": "7053bc22c52b36f756ae517de31d5dd3701e359b4a5e8eece355f38897b79bcf",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "holy_wrath": {
+    "candidate": "candidates/t1100-020/holy_wrath.webp",
+    "sha256": "faad1caee8d50066305e0a3d206b5633668a7367633dd09879e4023685441b59",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "sword_of_justice": {
     "candidate": "candidates/t1100-021/sword_of_justice.webp",
     "sha256": "afa4f836e0330d22bb7130e6621f1cd34c20af1f42696a777b503fb8d6e3ea26",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "tirion_fordring": {
+    "candidate": "candidates/t1100-047/tirion_fordring.webp",
+    "sha256": "cee47b503cc1772c2ec62fcfb4afed0271a7bd2309f5a855df6bc5fea1cd3656",
     "size": [
       360,
       480
@@ -755,9 +791,36 @@
     ],
     "status": "generated"
   },
+  "hidden_arrow": {
+    "candidate": "candidates/t1100-042/hidden_arrow.webp",
+    "sha256": "6edf5bde17d5596286aafe73a2a118baf5d278b3d40a79d27f25da5224a0b2f3",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "arcane_arrow": {
     "candidate": "candidates/t1100-017/arcane_arrow.webp",
     "sha256": "4b6a16d1cd8ad0801315c795a00108737df5d4479533f360050bbfdd2e937a42",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "companion_call": {
+    "candidate": "candidates/t1100-046/companion_call.webp",
+    "sha256": "09fd8faaa838974cbda53424b30e5ce78ee3e345ad47801887719b2ad621a37f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "double_volley": {
+    "candidate": "candidates/t1100-047/double_volley.webp",
+    "sha256": "495b824540de76cf5775c495edee77660594081eaedbf5c7d94f4b55c0bef484",
     "size": [
       360,
       480
@@ -818,6 +881,24 @@
     ],
     "status": "generated"
   },
+  "explosive_shot": {
+    "candidate": "candidates/t1100-046/explosive_shot.webp",
+    "sha256": "f2bb7f7df20f84bea33d00d3f80de81915569bb657d348a5fe690358abf0aff1",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "flare": {
+    "candidate": "candidates/t1100-036/flare.webp",
+    "sha256": "2e3263b0d8be2fde949a33bf22e63432a175d58fa58956ad353fb229276b4d8a",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "snake_trap": {
     "candidate": "candidates/t1100-007/snake_trap.webp",
     "sha256": "94c40ba322f36e90c02c49609e104c9194fe0a5f6ab40e19931f7b24f79476b7",
@@ -846,13 +927,22 @@
     "status": "generated"
   },
   "root_bloom": {
-    "candidate": "candidates/handoff/root_bloom.webp",
-    "sha256": "30525a9330ae21708097eec66dd44bb5cc7369bb9a4332cb401a76a57ee24e94",
+    "candidate": "candidates/t1100-038/root_bloom.webp",
+    "sha256": "5bd4d07f3dadc631445f3a881d3c58de051c269b6d92d33267025c459f484dd0",
     "size": [
-      300,
-      400
+      360,
+      480
     ],
-    "status": "candidate"
+    "status": "generated"
+  },
+  "wild_mark": {
+    "candidate": "candidates/t1100-032/wild_mark.webp",
+    "sha256": "dd9a8e6f39b8a9bee04d0795a9f7f91518f7eceafbde5b0f871cfefaf33477d5",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
   },
   "forest_roar": {
     "candidate": "candidates/handoff/forest_roar.webp",
@@ -881,9 +971,54 @@
     ],
     "status": "generated"
   },
+  "ironwood_guardian": {
+    "candidate": "candidates/t1100-038/ironwood_guardian.webp",
+    "sha256": "a22206fbd928c7dcf97d71135b56cb300d756ddc827f06138032fe7efb9328c3",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "shape_guardian": {
+    "candidate": "candidates/t1100-044/shape_guardian.webp",
+    "sha256": "361b95dcbdecb5199bb1ae9dbf6a39c6d1ff828a77c8e80453b00324055eca27",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "wild_surge": {
+    "candidate": "candidates/t1100-038/wild_surge.webp",
+    "sha256": "06a0728d668d4c0346bd09e46c9afb231a8566356f1d7f7ca02da7f77a4a7995",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "fanged_bite": {
     "candidate": "candidates/t1100-021/fanged_bite.webp",
     "sha256": "3a3d92bfb23c703c6a33cd69c6606b26ded84aee3b299ae95c08936585caf53b",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "ancient_of_lore": {
+    "candidate": "candidates/t1100-047/ancient_of_lore.webp",
+    "sha256": "6527fc68ea7761fa35ac75c0819f85507933ce7a8c59ebb35a21f52f6a1f9d86",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "cenarius": {
+    "candidate": "candidates/t1100-036/cenarius.webp",
+    "sha256": "86db8a2938c2792d48e9bce88e31999d3ed56718741cffdb120d7e81d96628af",
     "size": [
       360,
       480
@@ -935,6 +1070,15 @@
     ],
     "status": "generated"
   },
+  "shadow_lance": {
+    "candidate": "candidates/t1100-042/shadow_lance.webp",
+    "sha256": "6bd393508670521b2d86704b0e5223cd40b18dcb2578c4b1fab226246da6c75d",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "abyssal_colossus": {
     "candidate": "candidates/t1100-030/abyssal_colossus.webp",
     "sha256": "b1aea39221e15657fb5579eb0ee8ea8cd92ddd3db01b97a7d0b8a33169b26eb4",
@@ -944,9 +1088,36 @@
     ],
     "status": "generated"
   },
+  "void_devourer": {
+    "candidate": "candidates/t1100-046/void_devourer.webp",
+    "sha256": "fd2f35cf8aa9de12c782f4e722414a198c257ce5a8b5d05a3324c6c98f28fd4c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "shadow_flame": {
+    "candidate": "candidates/t1100-050/shadow_flame.webp",
+    "sha256": "2df941d35af5bb3db5392dcccd1c833e9d56062aaa1b944544e488fee362a052",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "soul_drain": {
     "candidate": "candidates/t1100-035/soul_drain.webp",
     "sha256": "41efe73955327570d8b839dd0b2d5e55ff0a9e9d585f8fe894a4030834b579a1",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "lord_jaraxxus": {
+    "candidate": "candidates/t1100-050/lord_jaraxxus.webp",
+    "sha256": "e177659509b62dc69d60db7e6487fa3035af81d9d921b78c7f988522af956dbf",
     "size": [
       360,
       480
@@ -983,6 +1154,42 @@
   "winter_field": {
     "candidate": "candidates/t1100-018/winter_field.webp",
     "sha256": "f118d6522e94b5f9af4ace933ed7c06177293afbd77069860c9049d8ec0f5b00",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "spell_tutor": {
+    "candidate": "candidates/t1100-020/spell_tutor.webp",
+    "sha256": "7fe5216454f8679c9a6a5c62e5221f62727dcf3ba023a629efee8dc1395e40e6",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "starlight_barrage": {
+    "candidate": "candidates/t1100-038/starlight_barrage.webp",
+    "sha256": "417f03c227b74c3f2e2e77a30f3a18c1d93849d0270a7896f4684d98c8672f53",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "mirage_patrol": {
+    "candidate": "candidates/t1100-044/mirage_patrol.webp",
+    "sha256": "a8b24edfe4f5e54460811a5a98349d22e41885c019645a8c606a93d773ceebfc",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "arcane_notes": {
+    "candidate": "candidates/t1100-046/arcane_notes.webp",
+    "sha256": "b45028ecba97d05d9d9a7f2228421e98d60c24b9a800b6209a5290db2e119e70",
     "size": [
       360,
       480
@@ -1043,6 +1250,15 @@
     ],
     "status": "generated"
   },
+  "pyroblast": {
+    "candidate": "candidates/t1100-046/pyroblast.webp",
+    "sha256": "57fec78fbf6787e9b14c13fa832fe9e6a078d1dcad3b46ee6f9299033ea2198b",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "ice_block": {
     "candidate": "candidates/t1100-008/ice_block.webp",
     "sha256": "ff831bf1b2f955ea6af87e4b90e482b0e0895b85e3453cafee28f4de9555134b",
@@ -1097,6 +1313,24 @@
     ],
     "status": "generated"
   },
+  "shadow_lease": {
+    "candidate": "candidates/t1100-043/shadow_lease.webp",
+    "sha256": "6b08f915465f60edc5f8263e58049e59642f746fac96fa40408a203196c4fc45",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "sacred_spark": {
+    "candidate": "candidates/t1100-045/sacred_spark.webp",
+    "sha256": "37138a156d3170b8510d53390fb5a28fca50dba465924e791813a704aada7c7a",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "mental_glimpse": {
     "candidate": "candidates/t1100-023/mental_glimpse.webp",
     "sha256": "398c09f94f35aa453d8a6bf7adae82089c6db71baeaed237a06cea19d5f3db54",
@@ -1124,6 +1358,15 @@
     ],
     "status": "generated"
   },
+  "light_entity": {
+    "candidate": "candidates/t1100-050/light_entity.webp",
+    "sha256": "6abcb90f149a394c79c0c54cc50259d8d5888cb719859863e93cebc202f991e6",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "temple_guardian": {
     "candidate": "candidates/t1100-031/temple_guardian.webp",
     "sha256": "eb0936aae50ee12e8514865b67234d474dafa753f3e92a4c724278c45e2d89aa",
@@ -1133,9 +1376,36 @@
     ],
     "status": "generated"
   },
+  "shadow_healer": {
+    "candidate": "candidates/t1100-045/shadow_healer.webp",
+    "sha256": "aab262705890e388dbc9a000f36e2c7a4b614d784c70004d73c9e100b3c0df39",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "mass_dispel": {
+    "candidate": "candidates/t1100-043/mass_dispel.webp",
+    "sha256": "5bc6025b63321f2e3c53e9685d0e7fb7584110a7b915b5525babd4489e2f542e",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "holy_flame": {
     "candidate": "candidates/t1100-029/holy_flame.webp",
     "sha256": "f349f8f2e7a89f7a48a3f17666f676233f2840672a5dd655f56066b2cc5a47f7",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "shadowform": {
+    "candidate": "candidates/t1100-032/shadowform.webp",
+    "sha256": "2a25ffc7eee8cdd298271cbf52d481babc98fc66230220bda1a6ddd9da8f4bf5",
     "size": [
       360,
       480
@@ -1205,14 +1475,32 @@
     ],
     "status": "generated"
   },
-  "archer": {
-    "candidate": "candidates/handoff/archer.webp",
-    "sha256": "9d123dc5f546d55f341f9be65b39563eaa06cf67e2e2c6a64824526631f51ebc",
+  "venom_snake": {
+    "candidate": "candidates/t1100-044/venom_snake.webp",
+    "sha256": "3a08e853b55f699a71e4d97f06fc487f3bdc558f40c0ccecc1efafc5872ee81c",
     "size": [
-      300,
-      400
+      360,
+      480
     ],
-    "status": "candidate"
+    "status": "generated"
+  },
+  "archer": {
+    "candidate": "candidates/t1100-020/archer.webp",
+    "sha256": "eb32e6c728d75db102f0dd0fef69c20f0488e9d89d4954ae89afb9b067491432",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "banner_captain": {
+    "candidate": "candidates/t1100-043/banner_captain.webp",
+    "sha256": "33c3256f4b1cedcb51be97d4b6532403acb6f38d15a5d229d73558b08ade92ff",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
   },
   "war_banner": {
     "candidate": "candidates/handoff/war_banner.webp",
@@ -1280,6 +1568,24 @@
   "tax_collector": {
     "candidate": "candidates/t1100-021/tax_collector.webp",
     "sha256": "822bee6b74f088e46595bb06a534373902d1194bef69a66b5a25693eed3ba6d6",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "chaos_bomber": {
+    "candidate": "candidates/t1100-046/chaos_bomber.webp",
+    "sha256": "27cfb97e10ef95cb459ca834146f69bce223708534cc9af6a05681a52e90c53c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "crowd_recruiter": {
+    "candidate": "candidates/t1100-020/crowd_recruiter.webp",
+    "sha256": "0fcf588f57f12aebdf3625dd3967633da4e8c15d0d5be6a6ce0ad37c50096271",
     "size": [
       360,
       480
@@ -1448,6 +1754,15 @@
     ],
     "status": "generated"
   },
+  "moon_healer": {
+    "candidate": "candidates/t1100-043/moon_healer.webp",
+    "sha256": "8046629d23a388221b7803d6cdae6aaaf51cbf57e1e1fccca042d2d56c485206",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "shadow_blade": {
     "candidate": "candidates/t1100-023/shadow_blade.webp",
     "sha256": "084f9147866a4f29bba433f6172aa790acd3608c6a010ffd471ab5e6fecac02b",
@@ -1484,9 +1799,27 @@
     ],
     "status": "generated"
   },
+  "war_construct": {
+    "candidate": "candidates/t1100-047/war_construct.webp",
+    "sha256": "28142ded09b8a16ea23035c75e4873c42460598a6adf38aa55b28feed9d46cad",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "fen_creeper": {
     "candidate": "candidates/t1100-014/fen_creeper.webp",
     "sha256": "5ce9b0554ed3ef11bd5e3a47947281018358b04094b1b19a577d5135a57e3d81",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "silver_knight": {
+    "candidate": "candidates/t1100-044/silver_knight.webp",
+    "sha256": "3fb42ca40d8c075322cfffa9fddc69ef2f4f9ead7eaacf9063ca3a5d8845f3bf",
     "size": [
       360,
       480
@@ -1520,6 +1853,15 @@
     ],
     "status": "generated"
   },
+  "wisp": {
+    "candidate": "candidates/t1100-045/wisp.webp",
+    "sha256": "b44e30d05ecd40f5f4fa28c11d100373f003cfb07c1fd9e7b391a3a7ac18aec8",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "silver_squire": {
     "candidate": "candidates/t1100-033/silver_squire.webp",
     "sha256": "cf7478d675fae1545b8c0cd4dbb228217fac737b2a2cbc21543449b3e59f6ea2",
@@ -1538,9 +1880,81 @@
     ],
     "status": "generated"
   },
+  "scarlet_knight": {
+    "candidate": "candidates/t1100-045/scarlet_knight.webp",
+    "sha256": "7bb438db0f6d0c8fb36c119a3032989cb39effa57c0ce52c5090baf80f3c5b6d",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "jungle_tiger": {
+    "candidate": "candidates/t1100-036/jungle_tiger.webp",
+    "sha256": "df9270bf3d37719d4208b8b6b2754f18c68a2679779f26bc446bd2e296232591",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "plague_gnome": {
+    "candidate": "candidates/t1100-046/plague_gnome.webp",
+    "sha256": "04185f561986f3c198a0d99653cca6e6832c2fdba1c4c3cb7b9c42edde9fb0a2",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "spell_breaker": {
+    "candidate": "candidates/t1100-044/spell_breaker.webp",
+    "sha256": "8dae40cb2b9684dd6068c995157f3107efac51c069e10f4c483b81c42438dc75",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "young_brewer": {
+    "candidate": "candidates/t1100-032/young_brewer.webp",
+    "sha256": "a00ba607c31422a9eedb209798983de564d9c3ed0b5836e9a1d24c5b5540b6fa",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "old_brewer": {
     "candidate": "candidates/t1100-027/old_brewer.webp",
     "sha256": "93531840cbda4b45a61d30bf40f7539f6a18f834b6cb7161e09c04e339744ca9",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "raging_wolf": {
+    "candidate": "candidates/t1100-044/raging_wolf.webp",
+    "sha256": "f00978538b19c76b6bdb11f0364d8cc6c367b84110f89ca026b80bf7d8689c99",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "harvest_golem": {
+    "candidate": "candidates/t1100-020/harvest_golem.webp",
+    "sha256": "02f3a9dc606dac2ce90e6db801820547fb70051b8aad1135c78773f53271ca68",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "cult_master": {
+    "candidate": "candidates/t1100-042/cult_master.webp",
+    "sha256": "13eed7999c47e62d003a9a0a2c8ca3cf107889a7ea7ca6648d88673d132a8546",
     "size": [
       360,
       480
@@ -1556,9 +1970,45 @@
     ],
     "status": "generated"
   },
+  "raven_assassin": {
+    "candidate": "candidates/t1100-050/raven_assassin.webp",
+    "sha256": "5b2b398aa05b002157feda2c24305d8e95228e5693e7d6f8190ead1e9ec9fb75",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "light_warden": {
+    "candidate": "candidates/t1100-047/light_warden.webp",
+    "sha256": "e1364a1ac4928e8f424c301743e07bd31699e4214a82063cd349240947fca014",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "young_priestess": {
     "candidate": "candidates/t1100-040/young_priestess.webp",
     "sha256": "f599518bb7ea6391664dfd56fab5b90401f9f6609c485cb3eec82f1cd2617188",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "alarm_bot": {
+    "candidate": "candidates/t1100-042/alarm_bot.webp",
+    "sha256": "fc581ed5975fa3bb5d4f8e9d3f2da343e02185ac92c42fd13e1625205f4c7587",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "angry_chicken": {
+    "candidate": "candidates/t1100-045/angry_chicken.webp",
+    "sha256": "c290591e8777d6881bbe7201ddae829132be19721e3875a4c229bc1ee3e06091",
     "size": [
       360,
       480
@@ -1619,6 +2069,15 @@
     ],
     "status": "generated"
   },
+  "cold_seer": {
+    "candidate": "candidates/t1100-043/cold_seer.webp",
+    "sha256": "ed35c83582791683e6c4e680c41f2ea042b1d815458da9c90520bfb7898bebca",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "tide_caller": {
     "candidate": "candidates/t1100-019/tide_caller.webp",
     "sha256": "56f347c65f8cf9cbe1e1239e9d1e77c976c792ee73fe3fe61e6c0f6fab8b2251",
@@ -1637,9 +2096,36 @@
     ],
     "status": "generated"
   },
+  "imp_master": {
+    "candidate": "candidates/t1100-032/imp_master.webp",
+    "sha256": "219d3885ad259469d6f249bb738bace9444abe813a8ded9b78fb74e1dc8cd6a3",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "knife_juggler": {
+    "candidate": "candidates/t1100-020/knife_juggler.webp",
+    "sha256": "c513f18e44de1a2e9986485d346e332ddccac654c21f72abdcdecaa3767bc37b",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "wild_pyromancer": {
     "candidate": "candidates/t1100-017/wild_pyromancer.webp",
     "sha256": "dc0a2dd8be6c233c81a1ffa384784906eed211f9f6e7bd9fb283e72cd0f786ce",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "master_smith": {
+    "candidate": "candidates/t1100-044/master_smith.webp",
+    "sha256": "827c3bfa4bc878bed87c892113599f858b9730e8615a0dd8165b5d0633078e0c",
     "size": [
       360,
       480
@@ -1655,6 +2141,15 @@
     ],
     "status": "generated"
   },
+  "big_game_hunter": {
+    "candidate": "candidates/t1100-020/big_game_hunter.webp",
+    "sha256": "1a7f7af96fa87f8e29c5e4599a798bfae078c442f9efa4b1f77c8852b151ce3b",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "blood_knight": {
     "candidate": "candidates/t1100-014/blood_knight.webp",
     "sha256": "9673e6d01452acb0dd8d15ec72739100106d1a2c94792cf1cb2e437ff27a0ca6",
@@ -1664,9 +2159,27 @@
     ],
     "status": "generated"
   },
+  "hungry_crab": {
+    "candidate": "candidates/t1100-036/hungry_crab.webp",
+    "sha256": "f75c1f450933831c3addbc6753b6ff1f3de209e82bc78e9c8aa13c5b97731a1d",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "sea_giant": {
     "candidate": "candidates/t1100-031/sea_giant.webp",
     "sha256": "c25ed75e4f5dd4da53f73894c281447368737bfa4f4b7e4024a0836e3dd943b3",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "molten_giant": {
+    "candidate": "candidates/t1100-047/molten_giant.webp",
+    "sha256": "51f26b8af686fe41964b62f26ecd79caf633d6debf082a22298b1597126ae981",
     "size": [
       360,
       480
@@ -1685,6 +2198,33 @@
   "millhouse_manastorm": {
     "candidate": "candidates/t1100-041/millhouse_manastorm.webp",
     "sha256": "db89bb6955de48b045e646bd9b23a75ce81f0be407e9d0c221208b7a8e11c97f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "tinkmaster_overspark": {
+    "candidate": "candidates/t1100-045/tinkmaster_overspark.webp",
+    "sha256": "fc5890756c4bb24ba341aa0f956cfe76190c2e708959932916986ec33608bae0",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "old_murk_eye": {
+    "candidate": "candidates/t1100-050/old_murk_eye.webp",
+    "sha256": "ef3287e0015b95fc8858558836a663e9673fe8b371d94721b31b39fd35de81bb",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "captain_greenskin": {
+    "candidate": "candidates/t1100-043/captain_greenskin.webp",
+    "sha256": "900892c4e00b3b648759541bca83db332922a0ac17f762126358811e55d0f82e",
     "size": [
       360,
       480
@@ -1727,6 +2267,24 @@
     ],
     "status": "generated"
   },
+  "alexstrasza": {
+    "candidate": "candidates/t1100-050/alexstrasza.webp",
+    "sha256": "eb80d6d9e5f44914832967f695b50a63bb8cf707f44f9a1e22dcf81aaf44dbef",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "malygos": {
+    "candidate": "candidates/t1100-046/malygos.webp",
+    "sha256": "8cee44954d8da8004360f859808f3d77169d5441257c6461bc57fe10500c40a5",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "ysera": {
     "candidate": "candidates/t1100-029/ysera.webp",
     "sha256": "0b056901b5971b36ddb811d4e750f33635f6c381db72cba47d369d5ac1f3d77f",
@@ -1736,9 +2294,27 @@
     ],
     "status": "generated"
   },
+  "elite_tauren_chieftain": {
+    "candidate": "candidates/t1100-043/elite_tauren_chieftain.webp",
+    "sha256": "10a9042106ffd3e9c3b4625d9165e4806065e5bd21e349abb297b41a8fc8d826",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "forest_sheep": {
     "candidate": "candidates/t1100-035/forest_sheep.webp",
     "sha256": "e08bb4f368754ccd1e6d652e2c91f077056e8195c67cff21aa7302e4d4573751",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "mirage_token": {
+    "candidate": "candidates/t1100-044/mirage_token.webp",
+    "sha256": "ecae8a6c8947e61f8dac45825415bf5673af8ff2b4eff9659b4d5aed02f26fe5",
     "size": [
       360,
       480
@@ -1790,9 +2366,36 @@
     ],
     "status": "generated"
   },
+  "tree_spirit": {
+    "candidate": "candidates/t1100-038/tree_spirit.webp",
+    "sha256": "f69ffc0761a6816fec6c02f6fe1ae66076232491f6e3331dbd59a3dda91e2c3d",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "guard_form": {
     "candidate": "candidates/t1100-021/guard_form.webp",
     "sha256": "0aa8bfebe64548487c637c264ff1ee0b2070ba5f7682f1741593a5701fb4d397",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "hound_token": {
+    "candidate": "candidates/t1100-045/hound_token.webp",
+    "sha256": "fd1d048b89f7b05aa51c8e20782051b4cea5b8331a1313c4b860938196390587",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "squire_token": {
+    "candidate": "candidates/t1100-050/squire_token.webp",
+    "sha256": "22f9c8bd5c4c73925ea4aa0b21d727d10c17fb0adf77ef41d3469319b3b3f1c6",
     "size": [
       360,
       480
@@ -1817,6 +2420,15 @@
     ],
     "status": "generated"
   },
+  "epic_snake_token": {
+    "candidate": "candidates/t1100-020/epic_snake_token.webp",
+    "sha256": "5df61c47e3fb57bd763ad4e66286dc22ed99549dad5fb0e0180e8427ad1da97f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "spellbender_token": {
     "candidate": "candidates/t1100-016/spellbender_token.webp",
     "sha256": "f4fbb2d8a2cf17b4bc24b817951a3a092e7156a54bba2cef04bbd033fa65ce7d",
@@ -1829,6 +2441,15 @@
   "ashbringer": {
     "candidate": "candidates/t1100-033/ashbringer.webp",
     "sha256": "00f532c6561efb104a01be466e3827519ad0ac9a3dd27f73c8aea2faa7c0eed9",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "mukla_banana": {
+    "candidate": "candidates/t1100-050/mukla_banana.webp",
+    "sha256": "af696f8080dac54562908f77f4607a6de9b0816dfd32bdc79f2342b08c14edf4",
     "size": [
       360,
       480
@@ -1889,6 +2510,15 @@
     ],
     "status": "generated"
   },
+  "ysera_awakens": {
+    "candidate": "candidates/t1100-044/ysera_awakens.webp",
+    "sha256": "2d0c04ba232b289b5ce6d8bd7326677739acdb1dbe40a3dc1cb3dfd185b2e957",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "homing_chicken": {
     "candidate": "candidates/t1100-034/homing_chicken.webp",
     "sha256": "ea2770cff5e5a960f040747d862d96191eef073308e9a608e31697ddfb806be3",
@@ -1934,6 +2564,15 @@
     ],
     "status": "generated"
   },
+  "finkle_einhorn": {
+    "candidate": "candidates/t1100-045/finkle_einhorn.webp",
+    "sha256": "abfe627e615b2d549c70e03afadad12b4e3c7df2a317c761f5f68e3bc36d81ee",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0052": {
     "candidate": "candidates/t1100-017/exp1_c_0052.webp",
     "sha256": "8afe8c0424d2fcd9a474c22f48a9b1fc55b51e0656c18110beddab6b944c8348",
@@ -1949,6 +2588,15 @@
     "size": [
       384,
       512
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0055": {
+    "candidate": "candidates/t1100-038/exp1_c_0055.webp",
+    "sha256": "dd0ab93799363960f5265df513956855be0ec2a9be410420f1dae92d036aaf16",
+    "size": [
+      360,
+      480
     ],
     "status": "generated"
   },
@@ -1982,6 +2630,15 @@
   "exp1_c_0068": {
     "candidate": "candidates/t1100-014/exp1_c_0068.webp",
     "sha256": "ebeef802a285466824804dbe5abaea2510fde9454592a32d3b31852a34e31d07",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0069": {
+    "candidate": "candidates/t1100-036/exp1_c_0069.webp",
+    "sha256": "bebd1a10092fc5cf75eb374e86f9240d7f6cf633003794c7c004635500a5d7ab",
     "size": [
       360,
       480
@@ -2042,6 +2699,24 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0089": {
+    "candidate": "candidates/t1100-043/exp1_c_0089.webp",
+    "sha256": "f95612774c70fbb267565915d463691e4893ae244f6da5c456a2dc8eb4304e0e",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0101": {
+    "candidate": "candidates/t1100-038/exp1_c_0101.webp",
+    "sha256": "48e4e99475c4b64cbdf7a0383b57ec8dbb56c919a6c058fee1bc3cb3fa64c158",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0109": {
     "candidate": "candidates/t1100-033/exp1_c_0109.webp",
     "sha256": "3f7839544bfc72f6828f98ca3a3200847ed80cb1e3ee1c3b83ab9ced3ca328d9",
@@ -2051,9 +2726,45 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0117": {
+    "candidate": "candidates/t1100-050/exp1_c_0117.webp",
+    "sha256": "6951518647134c5de7e84201a48dcfee301ba143c091f2c762143d129b3828df",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0125": {
+    "candidate": "candidates/t1100-047/exp1_c_0125.webp",
+    "sha256": "53d96890be3f32f1a062922a2c0b4fb7626045fcb4b98231871ccdbe536c378f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0133": {
+    "candidate": "candidates/t1100-042/exp1_c_0133.webp",
+    "sha256": "ad810b53eb2ca05d6991794df86a9e4173c7f2964c455a70be995fa711a73727",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0168": {
     "candidate": "candidates/t1100-016/exp1_c_0168.webp",
     "sha256": "bf38e4fbc353e58497edeb5ed7c348685d802eff1f2560f09442ac3c0e6be807",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0170": {
+    "candidate": "candidates/t1100-042/exp1_c_0170.webp",
+    "sha256": "483bf7662eb4892dcc19158923a918315f5412390469bf34058b7904bd7d4f81",
     "size": [
       360,
       480
@@ -2105,9 +2816,27 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0207": {
+    "candidate": "candidates/t1100-038/exp1_c_0207.webp",
+    "sha256": "5b98e751c47099b23b85c0fe75244b77bf19df15ec7e8a8658a08803eb9ed75f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0219": {
     "candidate": "candidates/t1100-026/exp1_c_0219.webp",
     "sha256": "6eacc591e8ec030e0d131a3953572e15c4ce4369bdc880f41ccee513bd069cd0",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0221": {
+    "candidate": "candidates/t1100-032/exp1_c_0221.webp",
+    "sha256": "3fd6ca8ed5e124e71a00539edc650bd2ccd3a169fbe09ddb9ed51297a1034447",
     "size": [
       360,
       480
@@ -2144,6 +2873,15 @@
   "exp1_c_0238": {
     "candidate": "candidates/t1100-035/exp1_c_0238.webp",
     "sha256": "0d159e7045dc8365e2ca8d7e85b2c43d8124293dc0193e657ef24303234932f8",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0239": {
+    "candidate": "candidates/t1100-032/exp1_c_0239.webp",
+    "sha256": "d30131aab14a369e21a4bb1c424b9dfc5b2515840cf67617dd321a38ddb4b529",
     "size": [
       360,
       480
@@ -2204,6 +2942,24 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0258": {
+    "candidate": "candidates/t1100-020/exp1_c_0258.webp",
+    "sha256": "a807f84bcb53f7142ad590b884a7b4eeba99d2c3fda60f829768e04b821569ed",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0259": {
+    "candidate": "candidates/t1100-032/exp1_c_0259.webp",
+    "sha256": "c3bcd2a39d71c7697b4c6c75b42963e09478e842d05a4430b278845069820cfd",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0270": {
     "candidate": "candidates/t1100-016/exp1_c_0270.webp",
     "sha256": "e42c1876fee5a6c9175292340ae61b9feeaa350ed5bf434ba934408e1081a7c7",
@@ -2240,6 +2996,15 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0287": {
+    "candidate": "candidates/t1100-047/exp1_c_0287.webp",
+    "sha256": "867effb56034864ec612844d56a87f42b2968089a2220a599e0b4f7154155c3c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0291": {
     "candidate": "candidates/t1100-009/exp1_c_0291.webp",
     "sha256": "0304a2741ee7365b5f0e9271f5ea7118a720c597195e4820b9f5446235f193e6",
@@ -2258,6 +3023,15 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0293": {
+    "candidate": "candidates/t1100-045/exp1_c_0293.webp",
+    "sha256": "c402cb950dbdf61513b306e85d51ece350942fce97baac4cb9db492deae5ce6b",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0305": {
     "candidate": "candidates/t1100-035/exp1_c_0305.webp",
     "sha256": "1043f549dee6f3715bbccf5c5814657830b4022226d450f108180ed4bb6c9b39",
@@ -2270,6 +3044,15 @@
   "exp1_c_0306": {
     "candidate": "candidates/t1100-034/exp1_c_0306.webp",
     "sha256": "ddeeba3ea5a203a45611ac1b192a863dc628730f18f23fc94d1b02133f7f408c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0307": {
+    "candidate": "candidates/t1100-036/exp1_c_0307.webp",
+    "sha256": "5cce7a571bc91c96fcc041ea4e30dfed0693d1904f9244db8d9c7b0abf2fbcb5",
     "size": [
       360,
       480
@@ -2303,6 +3086,15 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0311": {
+    "candidate": "candidates/t1100-036/exp1_c_0311.webp",
+    "sha256": "85f03caeeaf97098e342ee5aae7540de5ec3fe4d9cb0e8dbb2886bc62855af05",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0389": {
     "candidate": "candidates/t1100-041/exp1_c_0389.webp",
     "sha256": "61d4ca8178fa669a79db1deb2665737b4601e78a65d9cbff435ce5c6086aa6d2",
@@ -2324,6 +3116,15 @@
   "exp1_c_0393": {
     "candidate": "candidates/t1100-019/exp1_c_0393.webp",
     "sha256": "2230803fbb1500daf490b257ba6d27330343297eb6494381c28964e804ba9f5a",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0394": {
+    "candidate": "candidates/t1100-038/exp1_c_0394.webp",
+    "sha256": "08f087b4468ac15bb6fd80fb391270da8d53dd9e51585602acfaa7ff174cef50",
     "size": [
       360,
       480
@@ -2366,9 +3167,36 @@
     ],
     "status": "generated"
   },
+  "exp1_c_0408": {
+    "candidate": "candidates/t1100-036/exp1_c_0408.webp",
+    "sha256": "15955d794093da910e2a2a05a3967b91585767d67bd5550ad6a8a0bd405f329a",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_c_0411": {
     "candidate": "candidates/t1100-018/exp1_c_0411.webp",
     "sha256": "3cbf864e0da1e8088b7e002599353f8f0da29f1850fc581418c31e731bad1aee",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0412": {
+    "candidate": "candidates/t1100-046/exp1_c_0412.webp",
+    "sha256": "92120339147e19ed06142726f1aa2f2efb044b2ab6c7f0c6cd31873cfc43fd96",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0413": {
+    "candidate": "candidates/t1100-036/exp1_c_0413.webp",
+    "sha256": "24454dd640ddc729c3fc23933d3af87ff33de922f381bac0dd0594fef80a3820",
     "size": [
       360,
       480
@@ -2396,6 +3224,15 @@
   "exp1_c_0418": {
     "candidate": "candidates/t1100-041/exp1_c_0418.webp",
     "sha256": "132070c20b7a63a87eadec7c6a12704114f6cd23132916bde56ca043ed611f8d",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0419": {
+    "candidate": "candidates/t1100-047/exp1_c_0419.webp",
+    "sha256": "f2ef8617779161efc8f03e1c6d9b096dbbaa5abc3dd8801d106b1f99259c5f19",
     "size": [
       360,
       480
@@ -2432,6 +3269,15 @@
   "exp1_c_0432": {
     "candidate": "candidates/t1100-023/exp1_c_0432.webp",
     "sha256": "1ff335b29b55cb68f6387bc059cf99d35800f4eac962c3f928bd2a7dcda96898",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0435": {
+    "candidate": "candidates/t1100-032/exp1_c_0435.webp",
+    "sha256": "6459122a5031d708bfabbf2b6b086b00991e8d4277d19529ceaae5e379b2fc38",
     "size": [
       360,
       480
@@ -2477,6 +3323,15 @@
   "exp1_c_0476": {
     "candidate": "candidates/t1100-033/exp1_c_0476.webp",
     "sha256": "1961d39d1735e67a6219cffb04fceb2cab0a208b0b2a3cd0aa95416546c4c22c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0484": {
+    "candidate": "candidates/t1100-042/exp1_c_0484.webp",
+    "sha256": "c27bad7dc44f1afd0d5f2a433c169ebb11c0fdc93f883d2a0ec6d17f29be7c13",
     "size": [
       360,
       480
@@ -2564,6 +3419,15 @@
     ],
     "status": "generated"
   },
+  "exp1_t_0584": {
+    "candidate": "candidates/t1100-042/exp1_t_0584.webp",
+    "sha256": "85dbd00b3afaf3f1762586e08019565e73bd83e1507ff9c3e3073ce380efe117",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "exp1_t_0585": {
     "candidate": "candidates/t1100-029/exp1_t_0585.webp",
     "sha256": "4cdfbed0c06b40c235060f846c99ba3d56bc9ecb49ecc4e0af5380660d98dc26",
@@ -2576,6 +3440,15 @@
   "exp1_t_0586": {
     "candidate": "candidates/t1100-016/exp1_t_0586.webp",
     "sha256": "48da699873788c392ec6b55ef6fa3a96cfb0a2bf79280465570755dd74a40994",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0592": {
+    "candidate": "candidates/t1100-042/exp1_t_0592.webp",
+    "sha256": "aed4637d7464d3c083c0c6df7ebbef6aadbf926b627ff3e7173c59ba199c370c",
     "size": [
       360,
       480

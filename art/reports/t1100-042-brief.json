@@ -1,0 +1,624 @@
+{
+  "batch": "t1100-042",
+  "rows": 3,
+  "columns": 3,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Paint one RUNEHALL original dark fantasy vertical 3:4 card illustration sheet comprising exactly 3 equal columns and 3 equal rows, each vertical 3:4.  Distinct independent paintings separated at exact equal grid lines, no borders, margins between panels, grids, frames, text, numbers, logos or watermarks. Every panel must read clearly at 32px. Native maximum resolution. Strongest contrast on primary motif only, centered inside safe margins, quiet background and lower-contrast secondary silhouettes. For spells show the effect and specific direction, action and target count. For elements and dead creatures follow the different creature anatomy requirements. The following briefs are ordered row-major; do not letter the panels. Do not imitate any third-party characters.\n1,1: Original illustration for 매복의 화살, category spell, set 오리지널. Design effect in Korean (visual interpretation only, print none): 공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함.. The exact spell effect is the focal subject. Depict exact target count, range and direction. Do not center a caster. In a wind-cut canyon in one muted tone, make the change in power, material or trajectory visible at the point of action. Palette pale lavender and orange-brown on dusty earth. Style 신비로운 회화체; approach: 전신/넓은 장면(식별성 조건); 하이앵글; 정면; 양식화된 반실사; 매끄러움; 유기적. Design semantics and mobile clarity take precedence. Mystical painterly watercolor: soft washes, dry brush accents, transparent subtly mottled paper, crisp isolated focal silhouette with no uncontrolled bloom.\n1,2: Original illustration for 결사단 스승, category minion, set 오리지널. Design effect in Korean (visual interpretation only, print none): 내 턴에 처음 다른 수집 가능 아군 하수인이 전투로 사망하면 카드 1장 뽑기.. The named creature is the primary subject, with visibly correct tribe 없음. In a dockside mechanism against sleeping harbor silhouettes, express resource flow with blank, unfurled seals or folios subordinate to the primary effect. Palette scarlet, black and pale apricot on smoky stone. Style 장엄한 극화체; approach: 극단적 클로즈업; 로우앵글; 왼쪽 측면; 균형; 폭발적; 사실적인 극화체(사진풍 제외); 매끄러움. Design semantics and mobile clarity take precedence. Grand dramatic illustration: boldly arranged theatrical shapes, rich low-key oil chiaroscuro and strong asymmetrical composition with clean negative space.\n1,3: Original illustration for 암영의 창, category spell, set 기본. Design effect in Korean (visual interpretation only, print none): 하수인 하나에게 피해 4.. The exact spell effect is the focal subject. Depict exact target count, range and direction. Do not center a caster. In a quiet workshop under one off-frame window, emphasize the readable instant of impact or evasion, distinct from a static battle pose. Palette light azure and terracotta on chalk shadows. Style 우아한 장식화풍; approach: 전신/넓은 장면(식별성 조건); 눈높이; 정면; 사실적인 극화체(사진풍 제외); 혼합; 기하학적. Design semantics and mobile clarity take precedence. Ornamental fantasy: flat decorative shapes, ink line and enamel-like pattern in the object, restrained illuminated-manuscript composition with no framing or script.\n2,1: Original illustration for 분열 병기, category minion, set 확장팩 비수집. Design effect in Korean (visual interpretation only, print none): 기계. The named creature is the primary subject, with visibly correct tribe 기계. In a salt cavern with softened boulders, show a distinctive quiet moment that gives the named subject a readable purpose. Palette moss and rust-brown with warm cream on subdued old timber. Style 만화적 판타지; approach: 상반신; 로우앵글; 왼쪽 측면; 균형; 정적; 양식화된 반실사; 혼합. Design semantics and mobile clarity take precedence. Distinct comic fantasy: thick ink outlines, simple two-tone cel shadows, slightly exaggerated expression and readable large hand-colored shapes.\n2,2: Original illustration for 묘지 쥐, category minion, set 확장팩 비수집. Design effect in Korean (visual interpretation only, print none): 야수. The named creature is the primary subject, with visibly correct tribe 야수. In a low stone bridge with very pale fog, show a distinctive quiet moment that gives the named subject a readable purpose. Palette saffron and violet with smoky gray on muted ceramic. Style 거친 회화체; approach: 상반신; 로우앵글; 정면; 균형; 폭발적; 만화체; 혼합. Design semantics and mobile clarity take precedence. Rough painterly: chunky bristle marks and coarse opaque gouache, earthy matter-of-fact contrasts, broad blocks of contrasting value.\n2,3: Original illustration for 압축 철퇴, category weapon, set 강철 공방. Design effect in Korean (visual interpretation only, print none): 내 영웅이 하수인을 공격한 후 방어도 2 획득.. Isolate the named weapon as the focal subject with a distinct silhouette and one visual indication of its function. In a dark gate with broad empty wall planes, hold back an approaching force, sheltering the most vulnerable understandable subject. Palette saffron and violet with smoky gray on muted ceramic. Style 거친 회화체; approach: 극단적 클로즈업; 눈높이; 오른쪽 측면; 사실적인 극화체(사진풍 제외); 혼합. Design semantics and mobile clarity take precedence. Rough painterly: chunky bristle marks and coarse opaque gouache, earthy matter-of-fact contrasts, broad blocks of contrasting value.\n3,1: Original illustration for 경보 자동인형, category minion, set 오리지널. Design effect in Korean (visual interpretation only, print none): 내 턴 시작 시 내 손의 무작위 대형 하수인 하나와 자리를 교환. 없으면 발동하지 않음.. The named creature is the primary subject, with visibly correct tribe 기계. In a solitary shaded stair with worn treads, show a distinctive quiet moment that gives the named subject a readable purpose. Palette peach and ink-blue on a worn night wall. Style 신비로운 회화체; approach: 전신/넓은 장면(식별성 조건); 눈높이; 왼쪽 측면; 균형; 정적; 사실적인 극화체(사진풍 제외); 혼합. Design semantics and mobile clarity take precedence. Mystical painterly watercolor: soft washes, dry brush accents, transparent subtly mottled paper, crisp isolated focal silhouette with no uncontrolled bloom.\n3,2: Original illustration for 잿빛 군주 모르칸, category minion, set 잿빛 성채. Design effect in Korean (visual interpretation only, print none): 전투의 함성: 이번 경기 최초 전개 후 사망한 서로 다른 아군 대형 하수인을 최대 4기 무작위 부활. 자신 제외.. The named creature is the primary subject, with visibly correct tribe 언데드. Show recognizably dead anatomy or time-worn organic traces, never a natural element given form. In an ochre foundry gallery with very dim windows, focus on the exact number and silhouette of newly arriving beings as the main action. Palette soft white with indigo and amber on a slate chamber. Style 양식화된 반실사; approach: 상반신; 하이앵글; 왼쪽 측면; 균형; 폭발적; 사실적인 극화체(사진풍 제외); 혼합. Design semantics and mobile clarity take precedence. Stylized semi-realism: sculpted believable form, graceful simplification, sharply focused controlled light and fine but selective surface detail.\n3,3: Original illustration for 별빛 관측자 오르비스, category minion, set 강철 공방. Design effect in Korean (visual interpretation only, print none): 전투의 함성: 경량 편성이고 상대 덱에 카드 5장 이하라면 상대가 카드 5장을 뽑기. 조건 미충족 시 대신 방어도 3 획득.. The named creature is the primary subject, with visibly correct tribe 없음. In a quiet tunnel mouth fringed by a muted curtain, hold back an approaching force, sheltering the most vulnerable understandable subject. Palette peach and ink-blue on a worn night wall. Style 신비로운 회화체; approach: 상반신; 눈높이; 정면; 균형; 정적; 만화체; 혼합. Design semantics and mobile clarity take precedence. Mystical painterly watercolor: soft washes, dry brush accents, transparent subtly mottled paper, crisp isolated focal silhouette with no uncontrolled bloom.",
+  "cells": [
+    {
+      "card_id": "hidden_arrow",
+      "concept": "Original illustration for 매복의 화살, category spell, set 오리지널. Design effect in Korean (visual interpretation only, print none): 공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함.. The exact spell effect is the focal subject. Depict exact target count, range and direction. Do not center a caster. In a wind-cut canyon in one muted tone, make the change in power, material or trajectory visible at the point of action. Palette pale lavender and orange-brown on dusty earth. Style 신비로운 회화체; approach: 전신/넓은 장면(식별성 조건); 하이앵글; 정면; 양식화된 반실사; 매끄러움; 유기적. Design semantics and mobile clarity take precedence. Mystical painterly watercolor: soft washes, dry brush accents, transparent subtly mottled paper, crisp isolated focal silhouette with no uncontrolled bloom.",
+      "target_axes": {
+        "distance": 93,
+        "elevation": 6,
+        "yaw": 47,
+        "tilt": 86,
+        "perspective": 48,
+        "subject_x": 2,
+        "occupancy": 75,
+        "tension": 77,
+        "realism": 55,
+        "brushwork": 8,
+        "edge": 42,
+        "palette_breadth": 40,
+        "texture": 73,
+        "lighting_drama": 91,
+        "temperature": 27,
+        "concentration": 49,
+        "direction": 92,
+        "geometry": 15,
+        "physicality": 70,
+        "flow": 97
+      },
+      "style_family": "신비로운 회화체",
+      "palette": "pale lavender and orange-brown",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            5,
+            20
+          ],
+          "contrast": [
+            5,
+            20
+          ]
+        },
+        "support": {
+          "saturation": [
+            30,
+            50
+          ],
+          "contrast": [
+            30,
+            50
+          ]
+        },
+        "focal": {
+          "saturation": [
+            85,
+            100
+          ],
+          "contrast": [
+            85,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "cult_master",
+      "concept": "Original illustration for 결사단 스승, category minion, set 오리지널. Design effect in Korean (visual interpretation only, print none): 내 턴에 처음 다른 수집 가능 아군 하수인이 전투로 사망하면 카드 1장 뽑기.. The named creature is the primary subject, with visibly correct tribe 없음. In a dockside mechanism against sleeping harbor silhouettes, express resource flow with blank, unfurled seals or folios subordinate to the primary effect. Palette scarlet, black and pale apricot on smoky stone. Style 장엄한 극화체; approach: 극단적 클로즈업; 로우앵글; 왼쪽 측면; 균형; 폭발적; 사실적인 극화체(사진풍 제외); 매끄러움. Design semantics and mobile clarity take precedence. Grand dramatic illustration: boldly arranged theatrical shapes, rich low-key oil chiaroscuro and strong asymmetrical composition with clean negative space.",
+      "target_axes": {
+        "distance": 18,
+        "elevation": 85,
+        "yaw": 21,
+        "tilt": 80,
+        "perspective": 61,
+        "subject_x": 89,
+        "occupancy": 56,
+        "tension": 10,
+        "realism": 91,
+        "brushwork": 20,
+        "edge": 43,
+        "palette_breadth": 93,
+        "texture": 86,
+        "lighting_drama": 80,
+        "temperature": 81,
+        "body_bulk": 36,
+        "angularity": 20,
+        "otherworldliness": 40,
+        "motion": 84,
+        "weight": 97,
+        "gear_scale": 20,
+        "wear": 82
+      },
+      "style_family": "장엄한 극화체",
+      "palette": "scarlet, black and pale apricot",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "shadow_lance",
+      "concept": "Original illustration for 암영의 창, category spell, set 기본. Design effect in Korean (visual interpretation only, print none): 하수인 하나에게 피해 4.. The exact spell effect is the focal subject. Depict exact target count, range and direction. Do not center a caster. In a quiet workshop under one off-frame window, emphasize the readable instant of impact or evasion, distinct from a static battle pose. Palette light azure and terracotta on chalk shadows. Style 우아한 장식화풍; approach: 전신/넓은 장면(식별성 조건); 눈높이; 정면; 사실적인 극화체(사진풍 제외); 혼합; 기하학적. Design semantics and mobile clarity take precedence. Ornamental fantasy: flat decorative shapes, ink line and enamel-like pattern in the object, restrained illuminated-manuscript composition with no framing or script.",
+      "target_axes": {
+        "distance": 88,
+        "elevation": 45,
+        "yaw": 62,
+        "tilt": 26,
+        "perspective": 82,
+        "subject_x": 57,
+        "occupancy": 68,
+        "tension": 40,
+        "realism": 96,
+        "brushwork": 31,
+        "edge": 99,
+        "palette_breadth": 35,
+        "texture": 93,
+        "lighting_drama": 6,
+        "temperature": 6,
+        "concentration": 67,
+        "direction": 68,
+        "geometry": 88,
+        "physicality": 47,
+        "flow": 37
+      },
+      "style_family": "우아한 장식화풍",
+      "palette": "light azure and terracotta",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            5,
+            20
+          ],
+          "contrast": [
+            5,
+            20
+          ]
+        },
+        "support": {
+          "saturation": [
+            30,
+            50
+          ],
+          "contrast": [
+            30,
+            50
+          ]
+        },
+        "focal": {
+          "saturation": [
+            85,
+            100
+          ],
+          "contrast": [
+            85,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "exp1_t_0592",
+      "concept": "Original illustration for 분열 병기, category minion, set 확장팩 비수집. Design effect in Korean (visual interpretation only, print none): 기계. The named creature is the primary subject, with visibly correct tribe 기계. In a salt cavern with softened boulders, show a distinctive quiet moment that gives the named subject a readable purpose. Palette moss and rust-brown with warm cream on subdued old timber. Style 만화적 판타지; approach: 상반신; 로우앵글; 왼쪽 측면; 균형; 정적; 양식화된 반실사; 혼합. Design semantics and mobile clarity take precedence. Distinct comic fantasy: thick ink outlines, simple two-tone cel shadows, slightly exaggerated expression and readable large hand-colored shapes.",
+      "target_axes": {
+        "distance": 27,
+        "elevation": 95,
+        "yaw": 11,
+        "tilt": 12,
+        "perspective": 66,
+        "subject_x": 21,
+        "occupancy": 86,
+        "tension": 26,
+        "realism": 67,
+        "brushwork": 49,
+        "edge": 48,
+        "palette_breadth": 61,
+        "texture": 98,
+        "lighting_drama": 87,
+        "temperature": 20,
+        "body_bulk": 55,
+        "angularity": 52,
+        "otherworldliness": 12,
+        "motion": 11,
+        "weight": 72
+      },
+      "style_family": "만화적 판타지",
+      "palette": "moss and rust-brown with warm cream",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "exp1_t_0584",
+      "concept": "Original illustration for 묘지 쥐, category minion, set 확장팩 비수집. Design effect in Korean (visual interpretation only, print none): 야수. The named creature is the primary subject, with visibly correct tribe 야수. In a low stone bridge with very pale fog, show a distinctive quiet moment that gives the named subject a readable purpose. Palette saffron and violet with smoky gray on muted ceramic. Style 거친 회화체; approach: 상반신; 로우앵글; 정면; 균형; 폭발적; 만화체; 혼합. Design semantics and mobile clarity take precedence. Rough painterly: chunky bristle marks and coarse opaque gouache, earthy matter-of-fact contrasts, broad blocks of contrasting value.",
+      "target_axes": {
+        "distance": 69,
+        "elevation": 90,
+        "yaw": 66,
+        "tilt": 40,
+        "perspective": 70,
+        "subject_x": 35,
+        "occupancy": 53,
+        "tension": 69,
+        "realism": 1,
+        "brushwork": 69,
+        "edge": 56,
+        "palette_breadth": 31,
+        "texture": 47,
+        "lighting_drama": 86,
+        "temperature": 50,
+        "body_bulk": 56,
+        "angularity": 58,
+        "otherworldliness": 70,
+        "motion": 85,
+        "weight": 68
+      },
+      "style_family": "거친 회화체",
+      "palette": "saffron and violet with smoky gray",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "exp1_c_0170",
+      "concept": "Original illustration for 압축 철퇴, category weapon, set 강철 공방. Design effect in Korean (visual interpretation only, print none): 내 영웅이 하수인을 공격한 후 방어도 2 획득.. Isolate the named weapon as the focal subject with a distinct silhouette and one visual indication of its function. In a dark gate with broad empty wall planes, hold back an approaching force, sheltering the most vulnerable understandable subject. Palette saffron and violet with smoky gray on muted ceramic. Style 거친 회화체; approach: 극단적 클로즈업; 눈높이; 오른쪽 측면; 사실적인 극화체(사진풍 제외); 혼합. Design semantics and mobile clarity take precedence. Rough painterly: chunky bristle marks and coarse opaque gouache, earthy matter-of-fact contrasts, broad blocks of contrasting value.",
+      "target_axes": {
+        "distance": 11,
+        "elevation": 33,
+        "yaw": 100,
+        "tilt": 22,
+        "perspective": 22,
+        "subject_x": 0,
+        "occupancy": 44,
+        "tension": 44,
+        "realism": 89,
+        "brushwork": 33,
+        "edge": 100,
+        "palette_breadth": 89,
+        "texture": 22,
+        "lighting_drama": 33,
+        "temperature": 33
+      },
+      "style_family": "거친 회화체",
+      "palette": "saffron and violet with smoky gray",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "alarm_bot",
+      "concept": "Original illustration for 경보 자동인형, category minion, set 오리지널. Design effect in Korean (visual interpretation only, print none): 내 턴 시작 시 내 손의 무작위 대형 하수인 하나와 자리를 교환. 없으면 발동하지 않음.. The named creature is the primary subject, with visibly correct tribe 기계. In a solitary shaded stair with worn treads, show a distinctive quiet moment that gives the named subject a readable purpose. Palette peach and ink-blue on a worn night wall. Style 신비로운 회화체; approach: 전신/넓은 장면(식별성 조건); 눈높이; 왼쪽 측면; 균형; 정적; 사실적인 극화체(사진풍 제외); 혼합. Design semantics and mobile clarity take precedence. Mystical painterly watercolor: soft washes, dry brush accents, transparent subtly mottled paper, crisp isolated focal silhouette with no uncontrolled bloom.",
+      "target_axes": {
+        "distance": 78,
+        "elevation": 31,
+        "yaw": 13,
+        "tilt": 57,
+        "perspective": 91,
+        "subject_x": 94,
+        "occupancy": 18,
+        "tension": 23,
+        "realism": 86,
+        "brushwork": 46,
+        "edge": 69,
+        "palette_breadth": 16,
+        "texture": 94,
+        "lighting_drama": 65,
+        "temperature": 96,
+        "body_bulk": 37,
+        "angularity": 64,
+        "otherworldliness": 1,
+        "motion": 15,
+        "weight": 78
+      },
+      "style_family": "신비로운 회화체",
+      "palette": "peach and ink-blue",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "exp1_c_0133",
+      "concept": "Original illustration for 잿빛 군주 모르칸, category minion, set 잿빛 성채. Design effect in Korean (visual interpretation only, print none): 전투의 함성: 이번 경기 최초 전개 후 사망한 서로 다른 아군 대형 하수인을 최대 4기 무작위 부활. 자신 제외.. The named creature is the primary subject, with visibly correct tribe 언데드. Show recognizably dead anatomy or time-worn organic traces, never a natural element given form. In an ochre foundry gallery with very dim windows, focus on the exact number and silhouette of newly arriving beings as the main action. Palette soft white with indigo and amber on a slate chamber. Style 양식화된 반실사; approach: 상반신; 하이앵글; 왼쪽 측면; 균형; 폭발적; 사실적인 극화체(사진풍 제외); 혼합. Design semantics and mobile clarity take precedence. Stylized semi-realism: sculpted believable form, graceful simplification, sharply focused controlled light and fine but selective surface detail.",
+      "target_axes": {
+        "distance": 70,
+        "elevation": 2,
+        "yaw": 1,
+        "tilt": 35,
+        "perspective": 39,
+        "subject_x": 80,
+        "occupancy": 65,
+        "tension": 41,
+        "realism": 93,
+        "brushwork": 38,
+        "edge": 83,
+        "palette_breadth": 74,
+        "texture": 81,
+        "lighting_drama": 93,
+        "temperature": 47,
+        "body_bulk": 44,
+        "angularity": 59,
+        "otherworldliness": 66,
+        "motion": 90,
+        "weight": 6,
+        "gear_scale": 56,
+        "wear": 9
+      },
+      "style_family": "양식화된 반실사",
+      "palette": "soft white with indigo and amber",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    },
+    {
+      "card_id": "exp1_c_0484",
+      "concept": "Original illustration for 별빛 관측자 오르비스, category minion, set 강철 공방. Design effect in Korean (visual interpretation only, print none): 전투의 함성: 경량 편성이고 상대 덱에 카드 5장 이하라면 상대가 카드 5장을 뽑기. 조건 미충족 시 대신 방어도 3 획득.. The named creature is the primary subject, with visibly correct tribe 없음. In a quiet tunnel mouth fringed by a muted curtain, hold back an approaching force, sheltering the most vulnerable understandable subject. Palette peach and ink-blue on a worn night wall. Style 신비로운 회화체; approach: 상반신; 눈높이; 정면; 균형; 정적; 만화체; 혼합. Design semantics and mobile clarity take precedence. Mystical painterly watercolor: soft washes, dry brush accents, transparent subtly mottled paper, crisp isolated focal silhouette with no uncontrolled bloom.",
+      "target_axes": {
+        "distance": 37,
+        "elevation": 35,
+        "yaw": 68,
+        "tilt": 56,
+        "perspective": 56,
+        "subject_x": 8,
+        "occupancy": 23,
+        "tension": 36,
+        "realism": 6,
+        "brushwork": 31,
+        "edge": 18,
+        "palette_breadth": 34,
+        "texture": 70,
+        "lighting_drama": 82,
+        "temperature": 65,
+        "body_bulk": 62,
+        "angularity": 68,
+        "otherworldliness": 57,
+        "motion": 18,
+        "weight": 53,
+        "gear_scale": 59,
+        "wear": 60
+      },
+      "style_family": "신비로운 회화체",
+      "palette": "peach and ink-blue",
+      "hierarchy": {
+        "background": {
+          "saturation": [
+            10,
+            30
+          ],
+          "contrast": [
+            10,
+            30
+          ]
+        },
+        "support": {
+          "saturation": [
+            25,
+            45
+          ],
+          "contrast": [
+            25,
+            45
+          ]
+        },
+        "subject": {
+          "saturation": [
+            40,
+            65
+          ],
+          "contrast": [
+            40,
+            65
+          ]
+        },
+        "focal": {
+          "saturation": [
+            75,
+            100
+          ],
+          "contrast": [
+            75,
+            100
+          ]
+        }
+      }
+    }
+  ],
+  "candidate_size": [
+    360,
+    480
+  ]
+}
