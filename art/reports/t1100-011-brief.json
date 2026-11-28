@@ -1,0 +1,49 @@
+{
+  "batch": "t1100-011",
+  "rows": 3,
+  "columns": 3,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Official art for original RUNEHALL ancient fantasy collectible card set. One portrait 3:4 sheet with a precise three equal columns and three equal rows, all vertical 3:4. Output native 1152x1536 or larger if supported. Boundaries at exact thirds; no borders, gaps, letters, numbers, frame, watermark or adjacent spill. Center key shapes with at least 12% margin and strong silhouette and value separation. No uniform glow or palette. Quiet scenery, selective detailed focal points. Use distinctly different compositions/media as specified. Each cell independent and ordered row-major:\n1,1: One zigzag flash forks cleanly at one joint toward exactly two isolated pillars, orange and titanium white on purple-black wet rock. High clarity as pure shapes.\n1,2: A triangular creature formed from teal storm waves pulls a loose ring of gray hail into its rib cage, with no biological anatomy. Low angle, storm oil.\n1,3: A tightly focused volcanic column launches up through a single isolated obelisk, opaque molten coral framed by dark violet fumaroles. No surrounding target.\n2,1: Precisely two spectral wolves with upright broad shoulder ruffs burst from the same dark slate arc and stop side by side to guard the path. Pale cyan silhouettes and sandy ground.\n2,2: Tall twisted whale-bone tide totem with an aqua current threading through its side-carved grooves to unfurl a single paper at the summit. Long upward close-up, emerald decorative ink.\n2,3: One attached translucent outline floats just behind a living allied traveler in the exact same shape, held by a narrow ring of dusky amber at the shoulder. Indigo layered print.\n3,1: A cloud prism strips up to three frost-crusted weights off one opened strategy folio suspended at its center. Distant green-black turbulent sky, hard focused white shapes.\n3,2: Double-headed thunder hammer hung by one loose chain in a shaft, alternating engraved cobalt strikes and repaired brass rivets. No characters, deep burgundy vignette.\n3,3: Faceless squat boulder elemental assembled from floating hexagonal slabs, patch of green mineral visibly knitting the stone, blocking a fissure. Dense coarse slate oil.",
+  "cells": [
+    {
+      "card_id": "forked_bolt",
+      "concept": "One zigzag flash forks cleanly at one joint toward exactly two isolated pillars, orange and titanium white on purple-black wet rock. High clarity as pure shapes."
+    },
+    {
+      "card_id": "storm_elemental",
+      "concept": "A triangular creature formed from teal storm waves pulls a loose ring of gray hail into its rib cage, with no biological anatomy. Low angle, storm oil."
+    },
+    {
+      "card_id": "lava_burst",
+      "concept": "A tightly focused volcanic column launches up through a single isolated obelisk, opaque molten coral framed by dark violet fumaroles. No surrounding target."
+    },
+    {
+      "card_id": "spirit_pack",
+      "concept": "Precisely two spectral wolves with upright broad shoulder ruffs burst from the same dark slate arc and stop side by side to guard the path. Pale cyan silhouettes and sandy ground."
+    },
+    {
+      "card_id": "mana_tide",
+      "concept": "Tall twisted whale-bone tide totem with an aqua current threading through its side-carved grooves to unfurl a single paper at the summit. Long upward close-up, emerald decorative ink."
+    },
+    {
+      "card_id": "ancestor_spirit",
+      "concept": "One attached translucent outline floats just behind a living allied traveler in the exact same shape, held by a narrow ring of dusky amber at the shoulder. Indigo layered print."
+    },
+    {
+      "card_id": "far_sight",
+      "concept": "A cloud prism strips up to three frost-crusted weights off one opened strategy folio suspended at its center. Distant green-black turbulent sky, hard focused white shapes."
+    },
+    {
+      "card_id": "doomhammer",
+      "concept": "Double-headed thunder hammer hung by one loose chain in a shaft, alternating engraved cobalt strikes and repaired brass rivets. No characters, deep burgundy vignette."
+    },
+    {
+      "card_id": "earth_elemental",
+      "concept": "Faceless squat boulder elemental assembled from floating hexagonal slabs, patch of green mineral visibly knitting the stone, blocking a fissure. Dense coarse slate oil."
+    }
+  ],
+  "candidate_size": [
+    360,
+    480
+  ]
+}

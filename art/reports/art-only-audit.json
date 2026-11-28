@@ -10,6 +10,42 @@
   "similarity_flags": [
     {
       "ids": [
+        "iron_axe",
+        "smoke_escape"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9666
+    },
+    {
+      "ids": [
+        "iron_axe",
+        "old_brewer"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9617
+    },
+    {
+      "ids": [
+        "iron_axe",
+        "sylvanas_windrunner"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.956
+    },
+    {
+      "ids": [
+        "iron_axe",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9735
+    },
+    {
+      "ids": [
         "blood_veteran",
         "eye_for_eye"
       ],
@@ -46,6 +82,114 @@
     },
     {
       "ids": [
+        "great_waraxe",
+        "wild_tracker"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9526
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "highmane"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9591
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "decay_mark"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9538
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "citadel_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9796
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9719
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9699
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9604
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "concert_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9597
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9561
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "exp1_c_0393"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9571
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9571
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9602
+    },
+    {
+      "ids": [
         "twin_cleave",
         "tripwire"
       ],
@@ -65,11 +209,101 @@
     {
       "ids": [
         "charge_officer",
+        "swift_horse"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9512
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "arena_master"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9863
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "hogger"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9739
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "wild_panther"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9616
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "exp1_c_0205"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9555
+    },
+    {
+      "ids": [
+        "charge_officer",
         "exp1_c_0240"
       ],
       "identical": false,
       "dhash_distance": 27,
       "color_similarity": 0.9853
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9568
+    },
+    {
+      "ids": [
+        "vanguard_elite",
+        "swift_horse"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9579
+    },
+    {
+      "ids": [
+        "vanguard_elite",
+        "cairne_bloodhoof"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.955
+    },
+    {
+      "ids": [
+        "vanguard_elite",
+        "ashbringer"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9595
+    },
+    {
+      "ids": [
+        "vanguard_elite",
+        "exp1_c_0068"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.952
     },
     {
       "ids": [
@@ -100,12 +334,192 @@
     },
     {
       "ids": [
+        "battle_frenzy",
+        "highmane"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9773
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "decay_mark"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9557
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "citadel_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 22,
+      "color_similarity": 0.9639
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "abomination"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.964
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9758
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9807
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9565
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9712
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9651
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9727
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9517
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "exp1_c_0444"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9573
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9813
+    },
+    {
+      "ids": [
+        "harsh_overseer",
+        "exp1_c_0205"
+      ],
+      "identical": false,
+      "dhash_distance": 18,
+      "color_similarity": 0.9572
+    },
+    {
+      "ids": [
+        "war_smith",
+        "healing_hammer"
+      ],
+      "identical": false,
+      "dhash_distance": 40,
+      "color_similarity": 0.9657
+    },
+    {
+      "ids": [
+        "war_smith",
+        "swift_horse"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.961
+    },
+    {
+      "ids": [
+        "war_smith",
+        "battle_watcher"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9561
+    },
+    {
+      "ids": [
+        "war_smith",
+        "arena_master"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9633
+    },
+    {
+      "ids": [
+        "war_smith",
+        "hogger"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9562
+    },
+    {
+      "ids": [
         "war_smith",
         "exp1_c_0240"
       ],
       "identical": false,
       "dhash_distance": 25,
       "color_similarity": 0.9625
+    },
+    {
+      "ids": [
+        "war_smith",
+        "exp1_c_0414"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9556
     },
     {
       "ids": [
@@ -118,12 +532,84 @@
     },
     {
       "ids": [
+        "weapon_upgrade",
+        "decay_mark"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9729
+    },
+    {
+      "ids": [
+        "weapon_upgrade",
+        "citadel_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9594
+    },
+    {
+      "ids": [
+        "weapon_upgrade",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9565
+    },
+    {
+      "ids": [
+        "weapon_upgrade",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.959
+    },
+    {
+      "ids": [
+        "weapon_upgrade",
+        "concert_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9788
+    },
+    {
+      "ids": [
+        "shield_slam",
+        "mirror_entity"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.983
+    },
+    {
+      "ids": [
         "gorehowl",
         "storm_mace"
       ],
       "identical": false,
       "dhash_distance": 28,
       "color_similarity": 0.9721
+    },
+    {
+      "ids": [
+        "gorehowl",
+        "doomhammer"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9724
+    },
+    {
+      "ids": [
+        "gorehowl",
+        "silent_execution"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9587
     },
     {
       "ids": [
@@ -136,6 +622,411 @@
     },
     {
       "ids": [
+        "grommash_hellscream",
+        "highmane"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9838
+    },
+    {
+      "ids": [
+        "grommash_hellscream",
+        "abomination"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9633
+    },
+    {
+      "ids": [
+        "grommash_hellscream",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9637
+    },
+    {
+      "ids": [
+        "grommash_hellscream",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.969
+    },
+    {
+      "ids": [
+        "grommash_hellscream",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9595
+    },
+    {
+      "ids": [
+        "grommash_hellscream",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9552
+    },
+    {
+      "ids": [
+        "storm_mace",
+        "doomhammer"
+      ],
+      "identical": false,
+      "dhash_distance": 22,
+      "color_similarity": 0.9636
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "highmane"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9806
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "decay_mark"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9572
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "boar_trapper"
+      ],
+      "identical": false,
+      "dhash_distance": 24,
+      "color_similarity": 0.9647
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "citadel_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9526
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "abomination"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9523
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9759
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9879
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9604
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9709
+    },
+    {
+      "ids": [
+        "stone_edge",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9616
+    },
+    {
+      "ids": [
+        "toad_curse",
+        "homing_chicken"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9595
+    },
+    {
+      "ids": [
+        "wind_oracle",
+        "alakir"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.954
+    },
+    {
+      "ids": [
+        "mana_tide",
+        "sea_giant"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9635
+    },
+    {
+      "ids": [
+        "precise_stab",
+        "tripwire"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9638
+    },
+    {
+      "ids": [
+        "needle_cut",
+        "rapid_mission"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9587
+    },
+    {
+      "ids": [
+        "smoke_escape",
+        "vaporize"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9508
+    },
+    {
+      "ids": [
+        "smoke_escape",
+        "sylvanas_windrunner"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9634
+    },
+    {
+      "ids": [
+        "smoke_escape",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9661
+    },
+    {
+      "ids": [
+        "shadow_step",
+        "cave_mage"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9533
+    },
+    {
+      "ids": [
+        "shadow_step",
+        "exp1_c_0425"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9611
+    },
+    {
+      "ids": [
+        "cold_blade",
+        "pack_wolf"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9524
+    },
+    {
+      "ids": [
+        "cold_blade",
+        "exp1_t_0585"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9634
+    },
+    {
+      "ids": [
+        "masked_agent",
+        "exp1_c_0399"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9501
+    },
+    {
+      "ids": [
+        "preparation",
+        "wild_tracker"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9672
+    },
+    {
+      "ids": [
+        "preparation",
+        "reef_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9614
+    },
+    {
+      "ids": [
+        "preparation",
+        "faerie_drake"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9674
+    },
+    {
+      "ids": [
+        "preparation",
+        "quest_adventurer"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9696
+    },
+    {
+      "ids": [
+        "preparation",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.955
+    },
+    {
+      "ids": [
+        "preparation",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9635
+    },
+    {
+      "ids": [
+        "preparation",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9706
+    },
+    {
+      "ids": [
+        "humbling_light",
+        "king_krush"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.957
+    },
+    {
+      "ids": [
+        "humbling_light",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9649
+    },
+    {
+      "ids": [
+        "healing_hammer",
+        "arena_master"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9572
+    },
+    {
+      "ids": [
+        "judgment_hammer",
+        "forest_blessing"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9507
+    },
+    {
+      "ids": [
+        "redemption",
+        "mirror_entity"
+      ],
+      "identical": false,
+      "dhash_distance": 20,
+      "color_similarity": 0.9587
+    },
+    {
+      "ids": [
+        "silver_protector",
+        "reef_oracle"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9513
+    },
+    {
+      "ids": [
+        "silver_protector",
+        "exp1_c_0219"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9677
+    },
+    {
+      "ids": [
+        "silver_protector",
+        "exp1_c_0438"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9666
+    },
+    {
+      "ids": [
         "tripwire",
         "snake_trap"
       ],
@@ -145,24 +1036,3246 @@
     },
     {
       "ids": [
-        "ogre",
-        "rust_collector"
+        "tripwire",
+        "exp1_c_0271"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9544
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "forest_blessing"
+      ],
+      "identical": false,
+      "dhash_distance": 40,
+      "color_similarity": 0.9535
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "holy_flame"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9545
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "reef_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9754
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "faerie_drake"
       ],
       "identical": false,
       "dhash_distance": 32,
-      "color_similarity": 0.9687
+      "color_similarity": 0.9703
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "quest_adventurer"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9714
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9535
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9676
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "i_am_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9625
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9661
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9535
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9754
+    },
+    {
+      "ids": [
+        "wild_tracker",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9652
+    },
+    {
+      "ids": [
+        "arcane_arrow",
+        "ice_shard"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9697
+    },
+    {
+      "ids": [
+        "arcane_arrow",
+        "silencing_rune"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9505
+    },
+    {
+      "ids": [
+        "tundra_beast",
+        "exp1_c_0080"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9596
+    },
+    {
+      "ids": [
+        "tundra_beast",
+        "exp1_c_0310"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9528
+    },
+    {
+      "ids": [
+        "scavenger",
+        "dawn_cleric"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.952
+    },
+    {
+      "ids": [
+        "scavenger",
+        "venture_merc"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9563
+    },
+    {
+      "ids": [
+        "scavenger",
+        "exp1_c_0237"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9766
+    },
+    {
+      "ids": [
+        "hound_release",
+        "pack_wolf"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9583
+    },
+    {
+      "ids": [
+        "hound_release",
+        "tide_caller"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.97
+    },
+    {
+      "ids": [
+        "hound_release",
+        "doomsayer"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9501
+    },
+    {
+      "ids": [
+        "hound_release",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9592
+    },
+    {
+      "ids": [
+        "hound_release",
+        "spellbender_token"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9664
+    },
+    {
+      "ids": [
+        "hound_release",
+        "tink_squirrel"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9598
+    },
+    {
+      "ids": [
+        "hound_release",
+        "hogger_gnoll"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9518
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_c_0073"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9599
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_c_0082"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9545
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9543
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_c_0418"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9534
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_c_0436"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9532
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9512
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_t_0585"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9515
+    },
+    {
+      "ids": [
+        "hound_release",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9608
+    },
+    {
+      "ids": [
+        "highmane",
+        "boar_trapper"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9674
+    },
+    {
+      "ids": [
+        "highmane",
+        "abomination"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9645
+    },
+    {
+      "ids": [
+        "highmane",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9773
+    },
+    {
+      "ids": [
+        "highmane",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9806
+    },
+    {
+      "ids": [
+        "highmane",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9683
+    },
+    {
+      "ids": [
+        "highmane",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9627
+    },
+    {
+      "ids": [
+        "highmane",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9559
+    },
+    {
+      "ids": [
+        "king_krush",
+        "faerie_drake"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9519
+    },
+    {
+      "ids": [
+        "king_krush",
+        "exp1_c_0088"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9503
+    },
+    {
+      "ids": [
+        "king_krush",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9515
+    },
+    {
+      "ids": [
+        "king_krush",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9508
+    },
+    {
+      "ids": [
+        "king_krush",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9621
+    },
+    {
+      "ids": [
+        "king_krush",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9547
+    },
+    {
+      "ids": [
+        "forest_blessing",
+        "companion_hawk"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9603
+    },
+    {
+      "ids": [
+        "forest_blessing",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9625
+    },
+    {
+      "ids": [
+        "forest_blessing",
+        "exp1_t_0593"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9537
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "swift_horse"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9592
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "battle_watcher"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9594
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "sea_giant"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9505
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "ashbringer"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9575
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "exp1_c_0068"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9575
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "exp1_c_0308"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9698
+    },
+    {
+      "ids": [
+        "raking_storm",
+        "exp1_c_0476"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9613
+    },
+    {
+      "ids": [
+        "star_fall",
+        "archmage_antonidas"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9506
+    },
+    {
+      "ids": [
+        "star_fall",
+        "prophet_velen"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9536
+    },
+    {
+      "ids": [
+        "star_fall",
+        "exp1_c_0071"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9649
+    },
+    {
+      "ids": [
+        "fanged_bite",
+        "herb_doctor"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.969
+    },
+    {
+      "ids": [
+        "fanged_bite",
+        "exp1_c_0438"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9534
+    },
+    {
+      "ids": [
+        "imp_scout",
+        "scarred_rager"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9741
+    },
+    {
+      "ids": [
+        "decay_mark",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9661
+    },
+    {
+      "ids": [
+        "void_sentinel",
+        "dream"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9552
+    },
+    {
+      "ids": [
+        "void_sentinel",
+        "exp1_c_0203"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9726
+    },
+    {
+      "ids": [
+        "abyssal_colossus",
+        "cave_mage"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9644
+    },
+    {
+      "ids": [
+        "abyssal_colossus",
+        "exp1_c_0203"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9557
+    },
+    {
+      "ids": [
+        "soul_drain",
+        "spellbender_token"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9593
+    },
+    {
+      "ids": [
+        "soul_drain",
+        "exp1_c_0305"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9703
+    },
+    {
+      "ids": [
+        "silencing_rune",
+        "exp1_c_0082"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9553
+    },
+    {
+      "ids": [
+        "giant_sentence",
+        "scarred_rager"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.9668
+    },
+    {
+      "ids": [
+        "mental_glimpse",
+        "mind_burst"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9697
+    },
+    {
+      "ids": [
+        "mental_glimpse",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9518
+    },
+    {
+      "ids": [
+        "mental_glimpse",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9559
+    },
+    {
+      "ids": [
+        "mind_burst",
+        "master_imp"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.9601
+    },
+    {
+      "ids": [
+        "temple_guardian",
+        "silver_squire"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9635
+    },
+    {
+      "ids": [
+        "holy_flame",
+        "i_am_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9531
+    },
+    {
+      "ids": [
+        "holy_flame",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9511
+    },
+    {
+      "ids": [
+        "holy_flame",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9626
+    },
+    {
+      "ids": [
+        "cabal_shadow_priest",
+        "silent_owl"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9584
+    },
+    {
+      "ids": [
+        "mindgames",
+        "high_mage"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9585
+    },
+    {
+      "ids": [
+        "mindgames",
+        "doomsayer"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9536
+    },
+    {
+      "ids": [
+        "mindgames",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9531
+    },
+    {
+      "ids": [
+        "prophet_velen",
+        "pack_wolf"
+      ],
+      "identical": false,
+      "dhash_distance": 19,
+      "color_similarity": 0.9549
+    },
+    {
+      "ids": [
+        "prophet_velen",
+        "exp1_c_0059"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9501
+    },
+    {
+      "ids": [
+        "prophet_velen",
+        "exp1_c_0071"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9504
+    },
+    {
+      "ids": [
+        "prophet_velen",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9564
+    },
+    {
+      "ids": [
+        "prophet_velen",
+        "exp1_c_0309"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9678
+    },
+    {
+      "ids": [
+        "ogre",
+        "faerie_drake"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9538
+    },
+    {
+      "ids": [
+        "ogre",
+        "millhouse_manastorm"
+      ],
+      "identical": false,
+      "dhash_distance": 40,
+      "color_similarity": 0.9607
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "battle_watcher"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9645
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "arena_master"
+      ],
+      "identical": false,
+      "dhash_distance": 24,
+      "color_similarity": 0.9523
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "ashbringer"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9567
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "concert_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9544
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "exp1_c_0068"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9629
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "exp1_c_0414"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9551
+    },
+    {
+      "ids": [
+        "swift_horse",
+        "exp1_c_0476"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9597
+    },
+    {
+      "ids": [
+        "pack_wolf",
+        "dawn_cleric"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9559
+    },
+    {
+      "ids": [
+        "pack_wolf",
+        "spellbender_token"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.973
+    },
+    {
+      "ids": [
+        "pack_wolf",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9641
+    },
+    {
+      "ids": [
+        "pack_wolf",
+        "exp1_t_0585"
+      ],
+      "identical": false,
+      "dhash_distance": 23,
+      "color_similarity": 0.9661
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "faerie_drake"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9798
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "quest_adventurer"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.9662
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9748
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "i_am_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9533
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0202"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.9589
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9617
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9545
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9602
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9609
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9635
+    },
+    {
+      "ids": [
+        "reef_guard",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9543
+    },
+    {
+      "ids": [
+        "battle_watcher",
+        "ashbringer"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.96
+    },
+    {
+      "ids": [
+        "battle_watcher",
+        "exp1_c_0068"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9518
+    },
+    {
+      "ids": [
+        "rust_collector",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 19,
+      "color_similarity": 0.9525
+    },
+    {
+      "ids": [
+        "rust_collector",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9557
+    },
+    {
+      "ids": [
+        "scarred_rager",
+        "port_guard"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9503
+    },
+    {
+      "ids": [
+        "scarred_rager",
+        "cairne_bloodhoof"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9653
+    },
+    {
+      "ids": [
+        "reef_oracle",
+        "ancient_mage"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9639
+    },
+    {
+      "ids": [
+        "reef_oracle",
+        "exp1_c_0059"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9598
+    },
+    {
+      "ids": [
+        "reef_oracle",
+        "exp1_c_0219"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9632
+    },
+    {
+      "ids": [
+        "reef_oracle",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.956
+    },
+    {
+      "ids": [
+        "tower_mage",
+        "companion_hawk"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9583
+    },
+    {
+      "ids": [
+        "tower_mage",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9672
+    },
+    {
+      "ids": [
+        "iron_bear",
+        "weapon_smith"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9551
+    },
+    {
+      "ids": [
+        "iron_bear",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9613
+    },
+    {
+      "ids": [
+        "boar_trapper",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 23,
+      "color_similarity": 0.9681
+    },
+    {
+      "ids": [
+        "dawn_cleric",
+        "exp1_c_0237"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9672
+    },
+    {
+      "ids": [
+        "dawn_cleric",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9609
+    },
+    {
+      "ids": [
+        "dawn_cleric",
+        "exp1_c_0436"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9523
+    },
+    {
+      "ids": [
+        "oasis_turtle",
+        "old_brewer"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9621
+    },
+    {
+      "ids": [
+        "cave_mage",
+        "reef_token"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9597
+    },
+    {
+      "ids": [
+        "cave_mage",
+        "exp1_c_0203"
+      ],
+      "identical": false,
+      "dhash_distance": 20,
+      "color_similarity": 0.9766
+    },
+    {
+      "ids": [
+        "citadel_guard",
+        "concert_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9515
+    },
+    {
+      "ids": [
+        "citadel_guard",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.952
+    },
+    {
+      "ids": [
+        "citadel_guard",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9592
+    },
+    {
+      "ids": [
+        "citadel_guard",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9512
+    },
+    {
+      "ids": [
+        "citadel_guard",
+        "exp1_c_0414"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9527
+    },
+    {
+      "ids": [
+        "port_guard",
+        "arena_master"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9506
+    },
+    {
+      "ids": [
+        "port_guard",
+        "cairne_bloodhoof"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9524
+    },
+    {
+      "ids": [
+        "port_guard",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9537
+    },
+    {
+      "ids": [
+        "port_guard",
+        "exp1_t_0593"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9588
+    },
+    {
+      "ids": [
+        "shadow_blade",
+        "ancient_watcher"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9593
+    },
+    {
+      "ids": [
+        "shadow_blade",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9685
+    },
+    {
+      "ids": [
+        "arena_master",
+        "hogger"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9643
+    },
+    {
+      "ids": [
+        "arena_master",
+        "wild_panther"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9508
+    },
+    {
+      "ids": [
+        "arena_master",
+        "exp1_c_0073"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9506
+    },
+    {
+      "ids": [
+        "arena_master",
+        "exp1_c_0240"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9823
+    },
+    {
+      "ids": [
+        "arena_master",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9525
+    },
+    {
+      "ids": [
+        "fen_creeper",
+        "exp1_c_0240"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9589
+    },
+    {
+      "ids": [
+        "weapon_smith",
+        "exp1_c_0202"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9598
+    },
+    {
+      "ids": [
+        "weapon_smith",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9576
+    },
+    {
+      "ids": [
+        "weapon_smith",
+        "exp1_c_0444"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9639
+    },
+    {
+      "ids": [
+        "jungle_cat",
+        "secret_keeper"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9708
+    },
+    {
+      "ids": [
+        "jungle_cat",
+        "hogger"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9553
+    },
+    {
+      "ids": [
+        "jungle_cat",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9759
+    },
+    {
+      "ids": [
+        "old_brewer",
+        "sylvanas_windrunner"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9509
+    },
+    {
+      "ids": [
+        "old_brewer",
+        "tink_squirrel"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9571
+    },
+    {
+      "ids": [
+        "old_brewer",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9822
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "quest_adventurer"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9732
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9528
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "master_imp"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9501
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9716
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9615
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9739
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9513
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9573
+    },
+    {
+      "ids": [
+        "faerie_drake",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9607
+    },
+    {
+      "ids": [
+        "young_priestess",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9501
+    },
+    {
+      "ids": [
+        "young_priestess",
+        "exp1_c_0225"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9545
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "boar_token"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9678
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9718
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9588
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9519
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9665
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0418"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9514
+    },
+    {
+      "ids": [
+        "quest_adventurer",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9559
+    },
+    {
+      "ids": [
+        "ancient_watcher",
+        "exp1_c_0202"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9513
+    },
+    {
+      "ids": [
+        "ancient_watcher",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9623
+    },
+    {
+      "ids": [
+        "ancient_watcher",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9562
+    },
+    {
+      "ids": [
+        "ancient_watcher",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9578
+    },
+    {
+      "ids": [
+        "ancient_watcher",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.9574
+    },
+    {
+      "ids": [
+        "sun_protector",
+        "exp1_c_0309"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.952
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "companion_hawk"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9612
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9582
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9577
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9677
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9568
+    },
+    {
+      "ids": [
+        "secret_keeper",
+        "exp1_t_0593"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9678
+    },
+    {
+      "ids": [
+        "abomination",
+        "bloodmage_thalnos"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.974
+    },
+    {
+      "ids": [
+        "abomination",
+        "sylvanas_windrunner"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9597
+    },
+    {
+      "ids": [
+        "abomination",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9511
+    },
+    {
+      "ids": [
+        "abomination",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9592
+    },
+    {
+      "ids": [
+        "abomination",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9725
+    },
+    {
+      "ids": [
+        "abomination",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 42,
+      "color_similarity": 0.9737
+    },
+    {
+      "ids": [
+        "abomination",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9776
+    },
+    {
+      "ids": [
+        "tide_caller",
+        "doomsayer"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.961
+    },
+    {
+      "ids": [
+        "tide_caller",
+        "baine_bloodhoof"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9555
+    },
+    {
+      "ids": [
+        "tide_caller",
+        "exp1_c_0073"
+      ],
+      "identical": false,
+      "dhash_distance": 22,
+      "color_similarity": 0.9521
+    },
+    {
+      "ids": [
+        "ancient_mage",
+        "exp1_c_0219"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9514
+    },
+    {
+      "ids": [
+        "ancient_mage",
+        "exp1_c_0305"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9508
+    },
+    {
+      "ids": [
+        "wild_pyromancer",
+        "exp1_c_0202"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9502
+    },
+    {
+      "ids": [
+        "wild_pyromancer",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 24,
+      "color_similarity": 0.9512
+    },
+    {
+      "ids": [
+        "doomsayer",
+        "baine_bloodhoof"
+      ],
+      "identical": false,
+      "dhash_distance": 23,
+      "color_similarity": 0.9705
+    },
+    {
+      "ids": [
+        "doomsayer",
+        "hogger_gnoll"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9621
+    },
+    {
+      "ids": [
+        "doomsayer",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 24,
+      "color_similarity": 0.9627
+    },
+    {
+      "ids": [
+        "doomsayer",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9785
+    },
+    {
+      "ids": [
+        "doomsayer",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9637
+    },
+    {
+      "ids": [
+        "blood_knight",
+        "poultry_chicken"
+      ],
+      "identical": false,
+      "dhash_distance": 19,
+      "color_similarity": 0.9528
+    },
+    {
+      "ids": [
+        "blood_knight",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9541
+    },
+    {
+      "ids": [
+        "sea_giant",
+        "ashbringer"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9576
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "clockwork_token"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9761
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9533
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "concert_murloc"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.952
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9515
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9523
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9527
+    },
+    {
+      "ids": [
+        "bloodmage_thalnos",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.959
+    },
+    {
+      "ids": [
+        "cairne_bloodhoof",
+        "exp1_c_0066"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.962
+    },
+    {
+      "ids": [
+        "cairne_bloodhoof",
+        "exp1_c_0068"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9607
+    },
+    {
+      "ids": [
+        "sylvanas_windrunner",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.966
+    },
+    {
+      "ids": [
+        "sylvanas_windrunner",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9731
+    },
+    {
+      "ids": [
+        "hogger",
+        "exp1_c_0240"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9813
+    },
+    {
+      "ids": [
+        "hogger",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9575
+    },
+    {
+      "ids": [
+        "companion_hawk",
+        "wild_panther"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9519
+    },
+    {
+      "ids": [
+        "boar_token",
+        "wild_panther"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9733
+    },
+    {
+      "ids": [
+        "boar_token",
+        "tink_squirrel"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9521
+    },
+    {
+      "ids": [
+        "boar_token",
+        "emboldener"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9513
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0073"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9624
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0082"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9502
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0205"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9509
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0225"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9522
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9682
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.963
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9628
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0418"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9533
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0423"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9564
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9685
+    },
+    {
+      "ids": [
+        "boar_token",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9568
+    },
+    {
+      "ids": [
+        "clockwork_token",
+        "exp1_c_0411"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9535
+    },
+    {
+      "ids": [
+        "clockwork_token",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9577
+    },
+    {
+      "ids": [
+        "wild_panther",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9502
+    },
+    {
+      "ids": [
+        "wild_panther",
+        "exp1_c_0423"
+      ],
+      "identical": false,
+      "dhash_distance": 19,
+      "color_similarity": 0.9503
+    },
+    {
+      "ids": [
+        "wild_panther",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9616
+    },
+    {
+      "ids": [
+        "wild_panther",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9657
+    },
+    {
+      "ids": [
+        "guard_form",
+        "poultry_chicken"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9541
+    },
+    {
+      "ids": [
+        "master_imp",
+        "tink_squirrel"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.955
+    },
+    {
+      "ids": [
+        "master_imp",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9695
+    },
+    {
+      "ids": [
+        "master_imp",
+        "exp1_c_0393"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9636
+    },
+    {
+      "ids": [
+        "master_imp",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9658
+    },
+    {
+      "ids": [
+        "master_imp",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9536
+    },
+    {
+      "ids": [
+        "master_imp",
+        "exp1_c_0444"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9532
+    },
+    {
+      "ids": [
+        "master_imp",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.965
+    },
+    {
+      "ids": [
+        "apprentice_token",
+        "exp1_c_0203"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9633
+    },
+    {
+      "ids": [
+        "apprentice_token",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.959
+    },
+    {
+      "ids": [
+        "spellbender_token",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.964
+    },
+    {
+      "ids": [
+        "spellbender_token",
+        "exp1_t_0585"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9622
+    },
+    {
+      "ids": [
+        "spellbender_token",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.9505
+    },
+    {
+      "ids": [
+        "ashbringer",
+        "exp1_c_0397"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9699
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "hogger_gnoll"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9508
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "exp1_c_0072"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9611
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "exp1_c_0073"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9657
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "exp1_c_0205"
+      ],
+      "identical": false,
+      "dhash_distance": 23,
+      "color_similarity": 0.9638
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9566
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.968
+    },
+    {
+      "ids": [
+        "tink_squirrel",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9685
+    },
+    {
+      "ids": [
+        "baine_bloodhoof",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9726
+    },
+    {
+      "ids": [
+        "hogger_gnoll",
+        "exp1_c_0273"
+      ],
+      "identical": false,
+      "dhash_distance": 41,
+      "color_similarity": 0.9558
+    },
+    {
+      "ids": [
+        "hogger_gnoll",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9734
+    },
+    {
+      "ids": [
+        "hogger_gnoll",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9519
+    },
+    {
+      "ids": [
+        "homing_chicken",
+        "exp1_c_0306"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9645
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0168"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9699
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0202"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9698
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0255"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9607
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9626
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9685
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.951
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9793
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9633
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 23,
+      "color_similarity": 0.9528
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0444"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9509
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9729
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 41,
+      "color_similarity": 0.9531
+    },
+    {
+      "ids": [
+        "emboldener",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9622
+    },
+    {
+      "ids": [
+        "i_am_murloc",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.958
+    },
+    {
+      "ids": [
+        "i_am_murloc",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9561
+    },
+    {
+      "ids": [
+        "i_am_murloc",
+        "exp1_c_0306"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9721
+    },
+    {
+      "ids": [
+        "i_am_murloc",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9527
+    },
+    {
+      "ids": [
+        "concert_murloc",
+        "exp1_c_0476"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9513
+    },
+    {
+      "ids": [
+        "exp1_c_0059",
+        "exp1_c_0219"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9641
+    },
+    {
+      "ids": [
+        "exp1_c_0059",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9625
+    },
+    {
+      "ids": [
+        "exp1_c_0072",
+        "exp1_c_0240"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9518
+    },
+    {
+      "ids": [
+        "exp1_c_0073",
+        "exp1_c_0205"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9688
+    },
+    {
+      "ids": [
+        "exp1_c_0073",
+        "exp1_c_0292"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.955
+    },
+    {
+      "ids": [
+        "exp1_c_0073",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9518
+    },
+    {
+      "ids": [
+        "exp1_c_0073",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9652
+    },
+    {
+      "ids": [
+        "exp1_c_0082",
+        "exp1_c_0205"
+      ],
+      "identical": false,
+      "dhash_distance": 38,
+      "color_similarity": 0.9528
+    },
+    {
+      "ids": [
+        "exp1_c_0082",
+        "exp1_c_0423"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9576
+    },
+    {
+      "ids": [
+        "exp1_c_0088",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9564
+    },
+    {
+      "ids": [
+        "exp1_c_0168",
+        "exp1_c_0270"
+      ],
+      "identical": false,
+      "dhash_distance": 23,
+      "color_similarity": 0.9623
+    },
+    {
+      "ids": [
+        "exp1_c_0168",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9638
+    },
+    {
+      "ids": [
+        "exp1_c_0168",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9505
+    },
+    {
+      "ids": [
+        "exp1_c_0171",
+        "exp1_c_0397"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9562
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9583
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9747
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0306"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9588
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9784
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9644
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9583
+    },
+    {
+      "ids": [
+        "exp1_c_0202",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9777
+    },
+    {
+      "ids": [
+        "exp1_c_0203",
+        "exp1_c_0425"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9637
+    },
+    {
+      "ids": [
+        "exp1_c_0219",
+        "exp1_c_0224"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.97
+    },
+    {
+      "ids": [
+        "exp1_c_0219",
+        "exp1_c_0438"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9602
+    },
+    {
+      "ids": [
+        "exp1_c_0224",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 24,
+      "color_similarity": 0.963
+    },
+    {
+      "ids": [
+        "exp1_c_0225",
+        "exp1_c_0308"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9619
+    },
+    {
+      "ids": [
+        "exp1_c_0225",
+        "exp1_c_0423"
+      ],
+      "identical": false,
+      "dhash_distance": 21,
+      "color_similarity": 0.951
+    },
+    {
+      "ids": [
+        "exp1_c_0225",
+        "exp1_c_0476"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9511
+    },
+    {
+      "ids": [
+        "exp1_c_0240",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9567
+    },
+    {
+      "ids": [
+        "exp1_c_0254",
+        "exp1_c_0256"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9511
+    },
+    {
+      "ids": [
+        "exp1_c_0255",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9763
+    },
+    {
+      "ids": [
+        "exp1_c_0255",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9593
+    },
+    {
+      "ids": [
+        "exp1_c_0255",
+        "exp1_c_0444"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9678
+    },
+    {
+      "ids": [
+        "exp1_c_0255",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9781
+    },
+    {
+      "ids": [
+        "exp1_c_0256",
+        "exp1_c_0257"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9724
+    },
+    {
+      "ids": [
+        "exp1_c_0256",
+        "exp1_c_0306"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9631
+    },
+    {
+      "ids": [
+        "exp1_c_0256",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9574
+    },
+    {
+      "ids": [
+        "exp1_c_0256",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9618
+    },
+    {
+      "ids": [
+        "exp1_c_0257",
+        "exp1_c_0306"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9521
+    },
+    {
+      "ids": [
+        "exp1_c_0257",
+        "exp1_c_0395"
+      ],
+      "identical": false,
+      "dhash_distance": 39,
+      "color_similarity": 0.9686
+    },
+    {
+      "ids": [
+        "exp1_c_0257",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9733
+    },
+    {
+      "ids": [
+        "exp1_c_0257",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9685
+    },
+    {
+      "ids": [
+        "exp1_c_0273",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9584
+    },
+    {
+      "ids": [
+        "exp1_c_0292",
+        "exp1_c_0390"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9677
+    },
+    {
+      "ids": [
+        "exp1_c_0292",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9597
+    },
+    {
+      "ids": [
+        "exp1_c_0306",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9556
+    },
+    {
+      "ids": [
+        "exp1_c_0308",
+        "exp1_c_0397"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9581
+    },
+    {
+      "ids": [
+        "exp1_c_0389",
+        "exp1_c_0476"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9735
+    },
+    {
+      "ids": [
+        "exp1_c_0390",
+        "exp1_c_0393"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9624
+    },
+    {
+      "ids": [
+        "exp1_c_0390",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9642
+    },
+    {
+      "ids": [
+        "exp1_c_0390",
+        "exp1_c_0432"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9507
+    },
+    {
+      "ids": [
+        "exp1_c_0390",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 17,
+      "color_similarity": 0.9738
+    },
+    {
+      "ids": [
+        "exp1_c_0393",
+        "exp1_c_0437"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9589
+    },
+    {
+      "ids": [
+        "exp1_c_0393",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.974
+    },
+    {
+      "ids": [
+        "exp1_c_0395",
+        "exp1_c_0417"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9584
+    },
+    {
+      "ids": [
+        "exp1_c_0395",
+        "exp1_c_0420"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9665
+    },
+    {
+      "ids": [
+        "exp1_c_0395",
+        "exp1_c_0444"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9538
+    },
+    {
+      "ids": [
+        "exp1_c_0395",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9851
+    },
+    {
+      "ids": [
+        "exp1_c_0414",
+        "exp1_c_0476"
+      ],
+      "identical": false,
+      "dhash_distance": 36,
+      "color_similarity": 0.9557
+    },
+    {
+      "ids": [
+        "exp1_c_0417",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 31,
+      "color_similarity": 0.9527
+    },
+    {
+      "ids": [
+        "exp1_c_0418",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9543
+    },
+    {
+      "ids": [
+        "exp1_c_0420",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9619
+    },
+    {
+      "ids": [
+        "exp1_c_0432",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 30,
+      "color_similarity": 0.9695
+    },
+    {
+      "ids": [
+        "exp1_c_0432",
+        "exp1_t_0593"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9514
+    },
+    {
+      "ids": [
+        "exp1_c_0437",
+        "exp1_c_0516"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9559
+    },
+    {
+      "ids": [
+        "exp1_c_0444",
+        "exp1_c_0508"
+      ],
+      "identical": false,
+      "dhash_distance": 35,
+      "color_similarity": 0.9544
+    },
+    {
+      "ids": [
+        "exp1_c_0444",
+        "exp1_t_0572"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9623
+    },
+    {
+      "ids": [
+        "exp1_c_0516",
+        "exp1_t_0586"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.9543
     }
   ],
   "target_axes": {
     "body_bulk": {
-      "count": 4,
-      "mean": 54.5,
-      "stddev": 25.342651794948374
+      "count": 142,
+      "mean": 47.74647887323944,
+      "stddev": 29.60334883504827
     },
     "angularity": {
-      "count": 1,
-      "mean": 82,
-      "stddev": 0.0
+      "count": 139,
+      "mean": 48.431654676258994,
+      "stddev": 29.75609492241599
     },
     "head_ratio": {
       "count": 0,
@@ -200,14 +4313,14 @@
       "stddev": null
     },
     "gear_scale": {
-      "count": 2,
-      "mean": 74,
-      "stddev": 6.0
+      "count": 81,
+      "mean": 56.160493827160494,
+      "stddev": 28.136113953389334
     },
     "wear": {
-      "count": 1,
-      "mean": 77,
-      "stddev": 0.0
+      "count": 80,
+      "mean": 45.875,
+      "stddev": 28.568940739901436
     },
     "material": {
       "count": 0,
@@ -220,9 +4333,9 @@
       "stddev": null
     },
     "otherworldliness": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 138,
+      "mean": 47.17391304347826,
+      "stddev": 27.688461742639262
     },
     "intimidation": {
       "count": 0,
@@ -245,64 +4358,64 @@
       "stddev": null
     },
     "motion": {
-      "count": 4,
-      "mean": 60,
-      "stddev": 21.805962487356524
+      "count": 142,
+      "mean": 51.40845070422535,
+      "stddev": 28.5615606276514
     },
     "weight": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 138,
+      "mean": 47.7463768115942,
+      "stddev": 28.780292571405422
     },
     "distance": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 49.78888888888889,
+      "stddev": 28.26186847815521
     },
     "elevation": {
-      "count": 4,
-      "mean": 60.75,
-      "stddev": 36.4580238082099
+      "count": 184,
+      "mean": 48.51086956521739,
+      "stddev": 28.86192563599611
     },
     "yaw": {
-      "count": 2,
-      "mean": 90,
-      "stddev": 5.0
+      "count": 182,
+      "mean": 50.55494505494506,
+      "stddev": 28.528465690732663
     },
     "tilt": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 51.477777777777774,
+      "stddev": 27.895331261213578
     },
     "perspective": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 51.166666666666664,
+      "stddev": 28.63651515111432
     },
     "subject_x": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 51.138888888888886,
+      "stddev": 28.263986486317982
     },
     "occupancy": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 48.94444444444444,
+      "stddev": 29.250398330093486
     },
     "tension": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 49.66111111111111,
+      "stddev": 28.44901167759785
     },
     "realism": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 48.73888888888889,
+      "stddev": 29.544761500116486
     },
     "brushwork": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 49.43888888888889,
+      "stddev": 30.1349121800407
     },
     "shape_detail": {
       "count": 0,
@@ -315,14 +4428,14 @@
       "stddev": null
     },
     "edge": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 49.45,
+      "stddev": 28.662456086122294
     },
     "palette_breadth": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 51.416666666666664,
+      "stddev": 29.62185285674525
     },
     "mood": {
       "count": 0,
@@ -335,14 +4448,14 @@
       "stddev": null
     },
     "texture": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 49.51111111111111,
+      "stddev": 28.178693465668324
     },
     "lighting_drama": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 180,
+      "mean": 49.83888888888889,
+      "stddev": 28.084231219847847
     },
     "light_size": {
       "count": 0,
@@ -350,9 +4463,9 @@
       "stddev": null
     },
     "temperature": {
-      "count": 8,
-      "mean": 49.375,
-      "stddev": 23.259070811191062
+      "count": 188,
+      "mean": 47.388297872340424,
+      "stddev": 28.354204747973366
     },
     "palette_relation": {
       "count": 0,
@@ -370,24 +4483,24 @@
       "stddev": 36.8057966449127
     },
     "concentration": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 38,
+      "mean": 53.36842105263158,
+      "stddev": 27.59044557415863
     },
     "direction": {
-      "count": 1,
-      "mean": 80,
-      "stddev": 0.0
+      "count": 39,
+      "mean": 51.51282051282051,
+      "stddev": 29.904867792480424
     },
     "geometry": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 38,
+      "mean": 54.21052631578947,
+      "stddev": 30.25258396509457
     },
     "physicality": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 38,
+      "mean": 56.921052631578945,
+      "stddev": 30.242338376370867
     },
     "duration": {
       "count": 0,
@@ -400,9 +4513,9 @@
       "stddev": null
     },
     "flow": {
-      "count": 0,
-      "mean": null,
-      "stddev": null
+      "count": 38,
+      "mean": 49,
+      "stddev": 28.479909816533738
     }
   },
   "observed_axes": {
@@ -658,11 +4771,11 @@
     }
   },
   "styles": {
-    "거친 회화체": 8,
-    "양식화된 반실사": 4,
-    "우아한 장식화풍": 11,
-    "만화적 판타지": 4,
-    "신비로운 회화체": 2,
-    "장엄한 극화체": 1
+    "거친 회화체": 41,
+    "양식화된 반실사": 35,
+    "우아한 장식화풍": 43,
+    "만화적 판타지": 28,
+    "신비로운 회화체": 29,
+    "장엄한 극화체": 36
   }
 }

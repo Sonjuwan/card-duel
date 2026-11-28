@@ -1,0 +1,51 @@
+{
+  "batch": "t1100-013",
+  "rows": 3,
+  "columns": 3,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Official art for original RUNEHALL ancient fantasy collectible card set. One portrait 3:4 sheet with a precise three equal columns and three equal rows, all vertical 3:4. Output native 1152x1536 or larger if supported. Boundaries at exact thirds; no borders, gaps, letters, numbers, frame, watermark or adjacent spill. Center key shapes with at least 12% margin and strong silhouette and value separation. No uniform glow or palette. Quiet scenery, selective detailed focal points. Use distinctly different compositions/media as specified. Each cell independent and ordered row-major:\n1,1: An arc of metallic knives spreads like a folding fan among a dark line of several remote enemy dummies, only top edges catching bright lavender. Hand-tinted animation cels.\n1,2: A lone carved chess guardian disappears downward through a black rectangular gap at the center; a thin cream line marks silence and deletion, dramatic geometric minimalism.\n1,3: Original long violet steel rapier with one serpent-like looping brass hand guard, horizontal tilt against a square lavender shadow. Elegant metallic watercolor, no weapon wielder.\n2,1: The entire floorplan is overrun by chalk-black smoke, many pale figures withdrawing to two opposite edges; a single pale salmon route lights up on the ally side. Top-down rough drawing.\n2,2: Three staggered blank parchment folios ride up a slender rush of wind; a low brass plate braces the rising trail, green smoky palette with bright golden fronts.\n2,3: A pair of pale footprints carry one crouched ally's silhouette backward into a darkened origin aperture. Plum carved woodblock with sharp side angle.\n3,1: Icy forged teeth form along a single allied blade like a serrated white fern, against soft ochre charcoal. Extremely close, feature only the growing blade.\n3,2: Two discrete rounded columns of mauve smoke, each concealing a figure with a uniquely shaped shoulder silhouette; dim gold floor and strong subtle negative space.\n3,3: A single iron crescent is rotated by an amber thread to strike two adjacent stone targets, with the center target still standing. Bold isometric engraving.",
+  "cells": [
+    {
+      "card_id": "knife_fan",
+      "concept": "An arc of metallic knives spreads like a folding fan among a dark line of several remote enemy dummies, only top edges catching bright lavender. Hand-tinted animation cels."
+    },
+    {
+      "card_id": "silent_execution",
+      "concept": "A lone carved chess guardian disappears downward through a black rectangular gap at the center; a thin cream line marks silence and deletion, dramatic geometric minimalism."
+    },
+    {
+      "card_id": "shadow_rapier",
+      "concept": "Original long violet steel rapier with one serpent-like looping brass hand guard, horizontal tilt against a square lavender shadow. Elegant metallic watercolor, no weapon wielder.",
+      "style_family": "신비로운 회화체"
+    },
+    {
+      "card_id": "smoke_escape",
+      "concept": "The entire floorplan is overrun by chalk-black smoke, many pale figures withdrawing to two opposite edges; a single pale salmon route lights up on the ally side. Top-down rough drawing."
+    },
+    {
+      "card_id": "rapid_mission",
+      "concept": "Three staggered blank parchment folios ride up a slender rush of wind; a low brass plate braces the rising trail, green smoky palette with bright golden fronts."
+    },
+    {
+      "card_id": "shadow_step",
+      "concept": "A pair of pale footprints carry one crouched ally's silhouette backward into a darkened origin aperture. Plum carved woodblock with sharp side angle.",
+      "style_family": "우아한 장식화풍"
+    },
+    {
+      "card_id": "cold_blade",
+      "concept": "Icy forged teeth form along a single allied blade like a serrated white fern, against soft ochre charcoal. Extremely close, feature only the growing blade."
+    },
+    {
+      "card_id": "smoke_veil",
+      "concept": "Two discrete rounded columns of mauve smoke, each concealing a figure with a uniquely shaped shoulder silhouette; dim gold floor and strong subtle negative space."
+    },
+    {
+      "card_id": "treachery",
+      "concept": "A single iron crescent is rotated by an amber thread to strike two adjacent stone targets, with the center target still standing. Bold isometric engraving."
+    }
+  ],
+  "candidate_size": [
+    360,
+    480
+  ]
+}

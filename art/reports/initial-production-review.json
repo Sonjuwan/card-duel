@@ -1,0 +1,31 @@
+{
+  "review_method": "The contact sheet records 64, 48 and 32px at original colors, grayscale and simulated deuteranopia. A separate comparison checked square center crops and the visually larger source against the card design.",
+  "score_order": ["mobile_readability","individuality","inter_card_distinction","effect_and_lore","visual_hierarchy","crop_and_composition","art_quality","world_fit"],
+  "cards": {
+    "twin_cleave": {
+      "scores": [19,14,14,15,9,8,9,5],
+      "observation": "The two diverging blades and exactly two targets survive at 32px in all three variants. Center crop trims outer stone edges without hiding either impact."
+    },
+    "great_waraxe": {
+      "scores": [18,13,13,14,9,8,9,5],
+      "observation": "The two-lobed steel head and the dark diagonal shaft create a legible weapon silhouette. The quarry is somewhat close in value to the steel."
+    },
+    "storm_mace": {
+      "scores": [16,13,13,14,9,9,9,5],
+      "observation": "Approximate thunderhead shape and metal rim read without color, though dark purple cloth and mace edges converge at the smallest scale."
+    },
+    "ancestral_renewal": {
+      "scores": [17,12,13,12,9,9,9,5],
+      "observation": "Single protected target is clear at 32px. The repair of fractures is subtler and depends on seeing the full artwork."
+    },
+    "weapon_upgrade": {
+      "scores": [17,13,12,14,8,8,9,5],
+      "observation": "The clamp around a blade captures the upgrade but becomes hard to parse at 32px in grayscale and resembles other workshop images. Hold for a visual adjacent-card comparison."
+    },
+    "final_stand": {
+      "scores": [18,14,13,14,9,9,9,5],
+      "observation": "High view and circular ward preserve a distinct group silhouette. Tiny feet and surrounding debris fade at 32px, while the group protection remains clear."
+    }
+  },
+  "status": "provisional; pool-wide visual comparison pending"
+}

@@ -1,0 +1,2594 @@
+{
+  "shield_wall": {
+    "grayscale_stddev": {
+      "32": 30.5,
+      "48": 33.17,
+      "64": 34.76
+    },
+    "central_edge_intensity": 41.38,
+    "square_crop_stddev": 35.11
+  },
+  "iron_axe": {
+    "grayscale_stddev": {
+      "32": 40.64,
+      "48": 42.03,
+      "64": 42.7
+    },
+    "central_edge_intensity": 21.86,
+    "square_crop_stddev": 43.36
+  },
+  "battle_cry": {
+    "grayscale_stddev": {
+      "32": 38.51,
+      "48": 40.38,
+      "64": 41.47
+    },
+    "central_edge_intensity": 55.09,
+    "square_crop_stddev": 45.55
+  },
+  "blood_veteran": {
+    "grayscale_stddev": {
+      "32": 27.58,
+      "48": 29.46,
+      "64": 30.69
+    },
+    "central_edge_intensity": 28.54,
+    "square_crop_stddev": 32.92
+  },
+  "final_stand": {
+    "grayscale_stddev": {
+      "32": 40.21,
+      "48": 42.4,
+      "64": 43.69
+    },
+    "central_edge_intensity": 39.88,
+    "square_crop_stddev": 45.07
+  },
+  "fatal_finish": {
+    "grayscale_stddev": {
+      "32": 47.84,
+      "48": 50.39,
+      "64": 52.02
+    },
+    "central_edge_intensity": 56.17,
+    "square_crop_stddev": 50.62
+  },
+  "great_waraxe": {
+    "grayscale_stddev": {
+      "32": 33.87,
+      "48": 35.77,
+      "64": 36.89
+    },
+    "central_edge_intensity": 30.46,
+    "square_crop_stddev": 38.73
+  },
+  "test_of_steel": {
+    "grayscale_stddev": {
+      "32": 58.24,
+      "48": 60.02,
+      "64": 61.03
+    },
+    "central_edge_intensity": 31.83,
+    "square_crop_stddev": 58.78
+  },
+  "blade_cyclone": {
+    "grayscale_stddev": {
+      "32": 25.54,
+      "48": 27.68,
+      "64": 29.01
+    },
+    "central_edge_intensity": 23.37,
+    "square_crop_stddev": 31.46
+  },
+  "twin_cleave": {
+    "grayscale_stddev": {
+      "32": 30.79,
+      "48": 32.34,
+      "64": 33.41
+    },
+    "central_edge_intensity": 23.15,
+    "square_crop_stddev": 37.93
+  },
+  "champion_strike": {
+    "grayscale_stddev": {
+      "32": 26.28,
+      "48": 28.81,
+      "64": 30.33
+    },
+    "central_edge_intensity": 33.69,
+    "square_crop_stddev": 30.86
+  },
+  "charge_officer": {
+    "grayscale_stddev": {
+      "32": 26.28,
+      "48": 29.54,
+      "64": 31.58
+    },
+    "central_edge_intensity": 28.64,
+    "square_crop_stddev": 33.86
+  },
+  "vanguard_elite": {
+    "grayscale_stddev": {
+      "32": 27.7,
+      "48": 31.9,
+      "64": 34.27
+    },
+    "central_edge_intensity": 35.48,
+    "square_crop_stddev": 37.15
+  },
+  "inner_wrath": {
+    "grayscale_stddev": {
+      "32": 34.25,
+      "48": 35.8,
+      "64": 36.65
+    },
+    "central_edge_intensity": 29.03,
+    "square_crop_stddev": 37.32
+  },
+  "battle_frenzy": {
+    "grayscale_stddev": {
+      "32": 31.92,
+      "48": 34.19,
+      "64": 35.6
+    },
+    "central_edge_intensity": 34.75,
+    "square_crop_stddev": 36.96
+  },
+  "battle_rage": {
+    "grayscale_stddev": {
+      "32": 48.71,
+      "48": 50.52,
+      "64": 51.54
+    },
+    "central_edge_intensity": 32.47,
+    "square_crop_stddev": 50.25
+  },
+  "harsh_overseer": {
+    "grayscale_stddev": {
+      "32": 29.24,
+      "48": 31.7,
+      "64": 33.27
+    },
+    "central_edge_intensity": 28.53,
+    "square_crop_stddev": 36.54
+  },
+  "war_smith": {
+    "grayscale_stddev": {
+      "32": 31.82,
+      "48": 33.89,
+      "64": 35.32
+    },
+    "central_edge_intensity": 32.68,
+    "square_crop_stddev": 38.87
+  },
+  "frenzy_fighter": {
+    "grayscale_stddev": {
+      "32": 32.9,
+      "48": 35.3,
+      "64": 36.83
+    },
+    "central_edge_intensity": 32.48,
+    "square_crop_stddev": 38.99
+  },
+  "mortal_blow": {
+    "grayscale_stddev": {
+      "32": 62.31,
+      "48": 63.93,
+      "64": 64.79
+    },
+    "central_edge_intensity": 30.29,
+    "square_crop_stddev": 66.57
+  },
+  "weapon_upgrade": {
+    "grayscale_stddev": {
+      "32": 28.37,
+      "48": 30.5,
+      "64": 31.77
+    },
+    "central_edge_intensity": 23.39,
+    "square_crop_stddev": 33.85
+  },
+  "brawl": {
+    "grayscale_stddev": {
+      "32": 29.53,
+      "48": 30.36,
+      "64": 30.76
+    },
+    "central_edge_intensity": 18.68,
+    "square_crop_stddev": 31.27
+  },
+  "shield_slam": {
+    "grayscale_stddev": {
+      "32": 27.99,
+      "48": 29.29,
+      "64": 30.11
+    },
+    "central_edge_intensity": 28.41,
+    "square_crop_stddev": 31.68
+  },
+  "gorehowl": {
+    "grayscale_stddev": {
+      "32": 20.96,
+      "48": 21.95,
+      "64": 22.56
+    },
+    "central_edge_intensity": 15.65,
+    "square_crop_stddev": 23.49
+  },
+  "grommash_hellscream": {
+    "grayscale_stddev": {
+      "32": 36.37,
+      "48": 37.68,
+      "64": 38.43
+    },
+    "central_edge_intensity": 24.36,
+    "square_crop_stddev": 38.75
+  },
+  "lightning_debt": {
+    "grayscale_stddev": {
+      "32": 61.35,
+      "48": 63.43,
+      "64": 64.53
+    },
+    "central_edge_intensity": 20.53,
+    "square_crop_stddev": 66.73
+  },
+  "thunderstorm": {
+    "grayscale_stddev": {
+      "32": 30.36,
+      "48": 31.75,
+      "64": 32.57
+    },
+    "central_edge_intensity": 29.21,
+    "square_crop_stddev": 33.9
+  },
+  "wind_blessing": {
+    "grayscale_stddev": {
+      "32": 36.03,
+      "48": 37.22,
+      "64": 37.83
+    },
+    "central_edge_intensity": 26.13,
+    "square_crop_stddev": 36.82
+  },
+  "storm_mace": {
+    "grayscale_stddev": {
+      "32": 16.15,
+      "48": 17.35,
+      "64": 18.05
+    },
+    "central_edge_intensity": 11.99,
+    "square_crop_stddev": 17.07
+  },
+  "ancestral_renewal": {
+    "grayscale_stddev": {
+      "32": 42.7,
+      "48": 44.02,
+      "64": 44.74
+    },
+    "central_edge_intensity": 26.75,
+    "square_crop_stddev": 43.95
+  },
+  "totem_resilience": {
+    "grayscale_stddev": {
+      "32": 29.98,
+      "48": 32.42,
+      "64": 33.72
+    },
+    "central_edge_intensity": 32.15,
+    "square_crop_stddev": 35.48
+  },
+  "frost_jolt": {
+    "grayscale_stddev": {
+      "32": 29.5,
+      "48": 31.65,
+      "64": 33.08
+    },
+    "central_edge_intensity": 45.14,
+    "square_crop_stddev": 34.41
+  },
+  "stone_edge": {
+    "grayscale_stddev": {
+      "32": 30.17,
+      "48": 31.45,
+      "64": 32.21
+    },
+    "central_edge_intensity": 30.27,
+    "square_crop_stddev": 33.54
+  },
+  "ember_totem": {
+    "grayscale_stddev": {
+      "32": 23.36,
+      "48": 24.77,
+      "64": 25.62
+    },
+    "central_edge_intensity": 21.07,
+    "square_crop_stddev": 24.84
+  },
+  "toad_curse": {
+    "grayscale_stddev": {
+      "32": 46.44,
+      "48": 47.91,
+      "64": 48.82
+    },
+    "central_edge_intensity": 24.87,
+    "square_crop_stddev": 44.82
+  },
+  "wind_oracle": {
+    "grayscale_stddev": {
+      "32": 29.92,
+      "48": 31.79,
+      "64": 32.85
+    },
+    "central_edge_intensity": 27.36,
+    "square_crop_stddev": 35.65
+  },
+  "blood_ritual": {
+    "grayscale_stddev": {
+      "32": 21.16,
+      "48": 25.28,
+      "64": 28.15
+    },
+    "central_edge_intensity": 43.34,
+    "square_crop_stddev": 31.38
+  },
+  "flame_spirit": {
+    "grayscale_stddev": {
+      "32": 32.46,
+      "48": 34.19,
+      "64": 35.18
+    },
+    "central_edge_intensity": 23.25,
+    "square_crop_stddev": 37.85
+  },
+  "dust_wraith": {
+    "grayscale_stddev": {
+      "32": 24.24,
+      "48": 25.72,
+      "64": 26.52
+    },
+    "central_edge_intensity": 29.18,
+    "square_crop_stddev": 26.3
+  },
+  "earth_shock": {
+    "grayscale_stddev": {
+      "32": 31.33,
+      "48": 32.94,
+      "64": 33.94
+    },
+    "central_edge_intensity": 41.75,
+    "square_crop_stddev": 35.98
+  },
+  "forked_bolt": {
+    "grayscale_stddev": {
+      "32": 30.75,
+      "48": 32.51,
+      "64": 33.52
+    },
+    "central_edge_intensity": 19.86,
+    "square_crop_stddev": 33.17
+  },
+  "storm_elemental": {
+    "grayscale_stddev": {
+      "32": 36.99,
+      "48": 39.3,
+      "64": 40.67
+    },
+    "central_edge_intensity": 28.9,
+    "square_crop_stddev": 41.47
+  },
+  "lava_burst": {
+    "grayscale_stddev": {
+      "32": 31.42,
+      "48": 32.32,
+      "64": 32.8
+    },
+    "central_edge_intensity": 14.57,
+    "square_crop_stddev": 33.73
+  },
+  "spirit_pack": {
+    "grayscale_stddev": {
+      "32": 53.02,
+      "48": 54.53,
+      "64": 55.38
+    },
+    "central_edge_intensity": 26.63,
+    "square_crop_stddev": 56.87
+  },
+  "mana_tide": {
+    "grayscale_stddev": {
+      "32": 46.63,
+      "48": 49.25,
+      "64": 50.76
+    },
+    "central_edge_intensity": 33.32,
+    "square_crop_stddev": 51.78
+  },
+  "ancestor_spirit": {
+    "grayscale_stddev": {
+      "32": 30.64,
+      "48": 32.43,
+      "64": 33.47
+    },
+    "central_edge_intensity": 34.1,
+    "square_crop_stddev": 36.08
+  },
+  "far_sight": {
+    "grayscale_stddev": {
+      "32": 50.78,
+      "48": 52.5,
+      "64": 53.45
+    },
+    "central_edge_intensity": 27.73,
+    "square_crop_stddev": 53.42
+  },
+  "doomhammer": {
+    "grayscale_stddev": {
+      "32": 27.08,
+      "48": 27.96,
+      "64": 28.57
+    },
+    "central_edge_intensity": 19.12,
+    "square_crop_stddev": 31.51
+  },
+  "earth_elemental": {
+    "grayscale_stddev": {
+      "32": 28.54,
+      "48": 30.62,
+      "64": 31.79
+    },
+    "central_edge_intensity": 29.07,
+    "square_crop_stddev": 33.45
+  },
+  "alakir": {
+    "grayscale_stddev": {
+      "32": 31.64,
+      "48": 34.0,
+      "64": 35.32
+    },
+    "central_edge_intensity": 28.09,
+    "square_crop_stddev": 32.73
+  },
+  "storm_retreat": {
+    "grayscale_stddev": {
+      "32": 29.19,
+      "48": 30.38,
+      "64": 31.09
+    },
+    "central_edge_intensity": 16.02,
+    "square_crop_stddev": 32.6
+  },
+  "twin_strike": {
+    "grayscale_stddev": {
+      "32": 34.96,
+      "48": 36.58,
+      "64": 37.52
+    },
+    "central_edge_intensity": 35.95,
+    "square_crop_stddev": 39.91
+  },
+  "shadow_duelist": {
+    "grayscale_stddev": {
+      "32": 50.29,
+      "48": 52.73,
+      "64": 54.23
+    },
+    "central_edge_intensity": 34.63,
+    "square_crop_stddev": 54.79
+  },
+  "precise_stab": {
+    "grayscale_stddev": {
+      "32": 21.25,
+      "48": 22.26,
+      "64": 22.86
+    },
+    "central_edge_intensity": 14.6,
+    "square_crop_stddev": 25.15
+  },
+  "weapon_hone": {
+    "grayscale_stddev": {
+      "32": 36.08,
+      "48": 36.83,
+      "64": 37.25
+    },
+    "central_edge_intensity": 18.38,
+    "square_crop_stddev": 38.48
+  },
+  "ambush_dagger": {
+    "grayscale_stddev": {
+      "32": 21.11,
+      "48": 22.66,
+      "64": 23.62
+    },
+    "central_edge_intensity": 28.92,
+    "square_crop_stddev": 26.31
+  },
+  "night_strike": {
+    "grayscale_stddev": {
+      "32": 29.21,
+      "48": 30.24,
+      "64": 30.83
+    },
+    "central_edge_intensity": 21.34,
+    "square_crop_stddev": 29.71
+  },
+  "needle_cut": {
+    "grayscale_stddev": {
+      "32": 42.14,
+      "48": 43.15,
+      "64": 43.69
+    },
+    "central_edge_intensity": 23.21,
+    "square_crop_stddev": 48.7
+  },
+  "knife_fan": {
+    "grayscale_stddev": {
+      "32": 28.05,
+      "48": 30.14,
+      "64": 31.27
+    },
+    "central_edge_intensity": 18.51,
+    "square_crop_stddev": 34.16
+  },
+  "silent_execution": {
+    "grayscale_stddev": {
+      "32": 40.44,
+      "48": 41.28,
+      "64": 41.93
+    },
+    "central_edge_intensity": 10.25,
+    "square_crop_stddev": 47.06
+  },
+  "shadow_rapier": {
+    "grayscale_stddev": {
+      "32": 31.3,
+      "48": 32.54,
+      "64": 33.36
+    },
+    "central_edge_intensity": 21.27,
+    "square_crop_stddev": 36.15
+  },
+  "smoke_escape": {
+    "grayscale_stddev": {
+      "32": 39.6,
+      "48": 41.38,
+      "64": 42.46
+    },
+    "central_edge_intensity": 21.35,
+    "square_crop_stddev": 40.99
+  },
+  "rapid_mission": {
+    "grayscale_stddev": {
+      "32": 50.15,
+      "48": 50.99,
+      "64": 51.4
+    },
+    "central_edge_intensity": 14.02,
+    "square_crop_stddev": 54.75
+  },
+  "shadow_step": {
+    "grayscale_stddev": {
+      "32": 25.23,
+      "48": 26.71,
+      "64": 27.7
+    },
+    "central_edge_intensity": 51.23,
+    "square_crop_stddev": 29.47
+  },
+  "cold_blade": {
+    "grayscale_stddev": {
+      "32": 37.59,
+      "48": 39.04,
+      "64": 39.87
+    },
+    "central_edge_intensity": 33.5,
+    "square_crop_stddev": 41.12
+  },
+  "smoke_veil": {
+    "grayscale_stddev": {
+      "32": 23.7,
+      "48": 24.31,
+      "64": 24.6
+    },
+    "central_edge_intensity": 10.56,
+    "square_crop_stddev": 23.92
+  },
+  "treachery": {
+    "grayscale_stddev": {
+      "32": 38.11,
+      "48": 40.13,
+      "64": 41.26
+    },
+    "central_edge_intensity": 57.58,
+    "square_crop_stddev": 44.2
+  },
+  "masked_agent": {
+    "grayscale_stddev": {
+      "32": 33.09,
+      "48": 34.54,
+      "64": 35.48
+    },
+    "central_edge_intensity": 17.1,
+    "square_crop_stddev": 38.51
+  },
+  "preparation": {
+    "grayscale_stddev": {
+      "32": 46.63,
+      "48": 48.27,
+      "64": 49.27
+    },
+    "central_edge_intensity": 24.69,
+    "square_crop_stddev": 47.17
+  },
+  "humbling_light": {
+    "grayscale_stddev": {
+      "32": 38.35,
+      "48": 40.43,
+      "64": 41.61
+    },
+    "central_edge_intensity": 24.13,
+    "square_crop_stddev": 42.25
+  },
+  "healing_hammer": {
+    "grayscale_stddev": {
+      "32": 37.53,
+      "48": 39.73,
+      "64": 40.9
+    },
+    "central_edge_intensity": 22.68,
+    "square_crop_stddev": 43.54
+  },
+  "restoring_ray": {
+    "grayscale_stddev": {
+      "32": 47.61,
+      "48": 49.27,
+      "64": 50.19
+    },
+    "central_edge_intensity": 21.81,
+    "square_crop_stddev": 51.18
+  },
+  "judgment_hammer": {
+    "grayscale_stddev": {
+      "32": 45.7,
+      "48": 47.0,
+      "64": 47.8
+    },
+    "central_edge_intensity": 23.7,
+    "square_crop_stddev": 48.99
+  },
+  "hallowed_ground": {
+    "grayscale_stddev": {
+      "32": 68.26,
+      "48": 69.98,
+      "64": 70.84
+    },
+    "central_edge_intensity": 16.09,
+    "square_crop_stddev": 64.13
+  },
+  "eye_for_eye": {
+    "grayscale_stddev": {
+      "32": 47.44,
+      "48": 49.24,
+      "64": 50.22
+    },
+    "central_edge_intensity": 17.79,
+    "square_crop_stddev": 49.6
+  },
+  "noble_sacrifice": {
+    "grayscale_stddev": {
+      "32": 44.44,
+      "48": 46.19,
+      "64": 47.27
+    },
+    "central_edge_intensity": 21.06,
+    "square_crop_stddev": 50.15
+  },
+  "redemption": {
+    "grayscale_stddev": {
+      "32": 26.66,
+      "48": 27.85,
+      "64": 28.67
+    },
+    "central_edge_intensity": 16.46,
+    "square_crop_stddev": 30.47
+  },
+  "repentance": {
+    "grayscale_stddev": {
+      "32": 30.18,
+      "48": 31.46,
+      "64": 32.14
+    },
+    "central_edge_intensity": 39.74,
+    "square_crop_stddev": 34.69
+  },
+  "silver_protector": {
+    "grayscale_stddev": {
+      "32": 43.17,
+      "48": 45.58,
+      "64": 46.95
+    },
+    "central_edge_intensity": 28.47,
+    "square_crop_stddev": 45.33
+  },
+  "divine_favor": {
+    "grayscale_stddev": {
+      "32": 46.34,
+      "48": 48.21,
+      "64": 49.17
+    },
+    "central_edge_intensity": 19.57,
+    "square_crop_stddev": 50.39
+  },
+  "sword_of_justice": {
+    "grayscale_stddev": {
+      "32": 35.77,
+      "48": 37.77,
+      "64": 39.06
+    },
+    "central_edge_intensity": 26.15,
+    "square_crop_stddev": 40.19
+  },
+  "tripwire": {
+    "grayscale_stddev": {
+      "32": 22.34,
+      "48": 23.46,
+      "64": 24.19
+    },
+    "central_edge_intensity": 13.29,
+    "square_crop_stddev": 26.85
+  },
+  "wild_tracker": {
+    "grayscale_stddev": {
+      "32": 46.5,
+      "48": 48.67,
+      "64": 49.96
+    },
+    "central_edge_intensity": 24.42,
+    "square_crop_stddev": 48.83
+  },
+  "fire_trap": {
+    "grayscale_stddev": {
+      "32": 45.64,
+      "48": 46.34,
+      "64": 46.73
+    },
+    "central_edge_intensity": 17.54,
+    "square_crop_stddev": 48.37
+  },
+  "arcane_arrow": {
+    "grayscale_stddev": {
+      "32": 27.36,
+      "48": 29.59,
+      "64": 30.99
+    },
+    "central_edge_intensity": 26.63,
+    "square_crop_stddev": 31.0
+  },
+  "tundra_beast": {
+    "grayscale_stddev": {
+      "32": 32.77,
+      "48": 35.41,
+      "64": 36.98
+    },
+    "central_edge_intensity": 29.07,
+    "square_crop_stddev": 37.92
+  },
+  "scavenger": {
+    "grayscale_stddev": {
+      "32": 41.33,
+      "48": 43.81,
+      "64": 45.17
+    },
+    "central_edge_intensity": 32.25,
+    "square_crop_stddev": 47.97
+  },
+  "freeze_trap": {
+    "grayscale_stddev": {
+      "32": 44.87,
+      "48": 46.98,
+      "64": 48.21
+    },
+    "central_edge_intensity": 30.7,
+    "square_crop_stddev": 48.12
+  },
+  "hound_release": {
+    "grayscale_stddev": {
+      "32": 35.29,
+      "48": 38.03,
+      "64": 39.58
+    },
+    "central_edge_intensity": 28.07,
+    "square_crop_stddev": 40.38
+  },
+  "misdirection": {
+    "grayscale_stddev": {
+      "32": 38.57,
+      "48": 39.85,
+      "64": 40.54
+    },
+    "central_edge_intensity": 9.97,
+    "square_crop_stddev": 41.74
+  },
+  "highmane": {
+    "grayscale_stddev": {
+      "32": 32.16,
+      "48": 33.79,
+      "64": 34.85
+    },
+    "central_edge_intensity": 22.44,
+    "square_crop_stddev": 35.32
+  },
+  "snake_trap": {
+    "grayscale_stddev": {
+      "32": 19.73,
+      "48": 21.44,
+      "64": 22.5
+    },
+    "central_edge_intensity": 15.2,
+    "square_crop_stddev": 24.47
+  },
+  "king_krush": {
+    "grayscale_stddev": {
+      "32": 36.43,
+      "48": 38.33,
+      "64": 39.52
+    },
+    "central_edge_intensity": 26.29,
+    "square_crop_stddev": 38.5
+  },
+  "forest_blessing": {
+    "grayscale_stddev": {
+      "32": 41.6,
+      "48": 43.83,
+      "64": 45.07
+    },
+    "central_edge_intensity": 25.27,
+    "square_crop_stddev": 47.13
+  },
+  "root_bloom": {
+    "grayscale_stddev": {
+      "32": 55.06,
+      "48": 57.95,
+      "64": 59.42
+    },
+    "central_edge_intensity": 26.37,
+    "square_crop_stddev": 61.69
+  },
+  "forest_roar": {
+    "grayscale_stddev": {
+      "32": 56.62,
+      "48": 59.3,
+      "64": 60.71
+    },
+    "central_edge_intensity": 20.61,
+    "square_crop_stddev": 62.25
+  },
+  "raking_storm": {
+    "grayscale_stddev": {
+      "32": 39.77,
+      "48": 42.99,
+      "64": 44.62
+    },
+    "central_edge_intensity": 24.22,
+    "square_crop_stddev": 46.47
+  },
+  "star_fall": {
+    "grayscale_stddev": {
+      "32": 39.65,
+      "48": 41.59,
+      "64": 42.88
+    },
+    "central_edge_intensity": 32.84,
+    "square_crop_stddev": 42.66
+  },
+  "fanged_bite": {
+    "grayscale_stddev": {
+      "32": 41.15,
+      "48": 43.56,
+      "64": 44.95
+    },
+    "central_edge_intensity": 24.49,
+    "square_crop_stddev": 45.9
+  },
+  "soul_flame": {
+    "grayscale_stddev": {
+      "32": 40.51,
+      "48": 42.08,
+      "64": 43.08
+    },
+    "central_edge_intensity": 24.44,
+    "square_crop_stddev": 45.54
+  },
+  "imp_scout": {
+    "grayscale_stddev": {
+      "32": 37.81,
+      "48": 40.42,
+      "64": 41.79
+    },
+    "central_edge_intensity": 23.91,
+    "square_crop_stddev": 43.91
+  },
+  "decay_mark": {
+    "grayscale_stddev": {
+      "32": 23.2,
+      "48": 25.24,
+      "64": 26.55
+    },
+    "central_edge_intensity": 21.72,
+    "square_crop_stddev": 28.69
+  },
+  "void_sentinel": {
+    "grayscale_stddev": {
+      "32": 33.28,
+      "48": 34.81,
+      "64": 35.86
+    },
+    "central_edge_intensity": 21.22,
+    "square_crop_stddev": 38.42
+  },
+  "tempting_fiend": {
+    "grayscale_stddev": {
+      "32": 36.36,
+      "48": 38.38,
+      "64": 39.61
+    },
+    "central_edge_intensity": 26.98,
+    "square_crop_stddev": 40.99
+  },
+  "abyssal_colossus": {
+    "grayscale_stddev": {
+      "32": 44.87,
+      "48": 46.46,
+      "64": 47.45
+    },
+    "central_edge_intensity": 24.08,
+    "square_crop_stddev": 49.76
+  },
+  "soul_drain": {
+    "grayscale_stddev": {
+      "32": 38.79,
+      "48": 41.39,
+      "64": 42.99
+    },
+    "central_edge_intensity": 33.32,
+    "square_crop_stddev": 45.07
+  },
+  "flame_sphere": {
+    "grayscale_stddev": {
+      "32": 63.63,
+      "48": 65.07,
+      "64": 65.78
+    },
+    "central_edge_intensity": 16.86,
+    "square_crop_stddev": 69.2
+  },
+  "arcane_barrier": {
+    "grayscale_stddev": {
+      "32": 66.77,
+      "48": 67.53,
+      "64": 67.94
+    },
+    "central_edge_intensity": 14.58,
+    "square_crop_stddev": 69.37
+  },
+  "ice_shard": {
+    "grayscale_stddev": {
+      "32": 35.97,
+      "48": 38.07,
+      "64": 39.41
+    },
+    "central_edge_intensity": 29.76,
+    "square_crop_stddev": 42.54
+  },
+  "winter_field": {
+    "grayscale_stddev": {
+      "32": 40.88,
+      "48": 43.75,
+      "64": 45.49
+    },
+    "central_edge_intensity": 34.37,
+    "square_crop_stddev": 44.24
+  },
+  "ice_lance": {
+    "grayscale_stddev": {
+      "32": 35.19,
+      "48": 37.51,
+      "64": 38.92
+    },
+    "central_edge_intensity": 28.84,
+    "square_crop_stddev": 41.05
+  },
+  "mana_wyrm": {
+    "grayscale_stddev": {
+      "32": 37.52,
+      "48": 38.95,
+      "64": 39.88
+    },
+    "central_edge_intensity": 21.39,
+    "square_crop_stddev": 40.83
+  },
+  "cold_cone": {
+    "grayscale_stddev": {
+      "32": 49.67,
+      "48": 51.51,
+      "64": 52.74
+    },
+    "central_edge_intensity": 32.36,
+    "square_crop_stddev": 48.52
+  },
+  "ice_barrier": {
+    "grayscale_stddev": {
+      "32": 47.74,
+      "48": 50.03,
+      "64": 51.04
+    },
+    "central_edge_intensity": 18.77,
+    "square_crop_stddev": 47.16
+  },
+  "mirror_entity": {
+    "grayscale_stddev": {
+      "32": 23.09,
+      "48": 24.97,
+      "64": 26.06
+    },
+    "central_edge_intensity": 15.06,
+    "square_crop_stddev": 26.03
+  },
+  "vaporize": {
+    "grayscale_stddev": {
+      "32": 35.12,
+      "48": 36.02,
+      "64": 36.65
+    },
+    "central_edge_intensity": 26.31,
+    "square_crop_stddev": 37.57
+  },
+  "ice_block": {
+    "grayscale_stddev": {
+      "32": 52.77,
+      "48": 54.05,
+      "64": 54.79
+    },
+    "central_edge_intensity": 29.6,
+    "square_crop_stddev": 55.41
+  },
+  "spellbender": {
+    "grayscale_stddev": {
+      "32": 35.29,
+      "48": 36.2,
+      "64": 36.75
+    },
+    "central_edge_intensity": 14.18,
+    "square_crop_stddev": 35.18
+  },
+  "archmage_antonidas": {
+    "grayscale_stddev": {
+      "32": 41.65,
+      "48": 44.06,
+      "64": 45.42
+    },
+    "central_edge_intensity": 27.28,
+    "square_crop_stddev": 45.61
+  },
+  "silencing_rune": {
+    "grayscale_stddev": {
+      "32": 32.79,
+      "48": 34.78,
+      "64": 36.0
+    },
+    "central_edge_intensity": 23.7,
+    "square_crop_stddev": 35.67
+  },
+  "thought_echo": {
+    "grayscale_stddev": {
+      "32": 37.23,
+      "48": 39.16,
+      "64": 40.34
+    },
+    "central_edge_intensity": 22.94,
+    "square_crop_stddev": 42.64
+  },
+  "giant_sentence": {
+    "grayscale_stddev": {
+      "32": 44.79,
+      "48": 47.16,
+      "64": 48.51
+    },
+    "central_edge_intensity": 24.71,
+    "square_crop_stddev": 51.39
+  },
+  "mental_glimpse": {
+    "grayscale_stddev": {
+      "32": 43.92,
+      "48": 45.49,
+      "64": 46.29
+    },
+    "central_edge_intensity": 19.34,
+    "square_crop_stddev": 44.86
+  },
+  "mind_burst": {
+    "grayscale_stddev": {
+      "32": 38.07,
+      "48": 40.2,
+      "64": 41.41
+    },
+    "central_edge_intensity": 24.99,
+    "square_crop_stddev": 43.29
+  },
+  "radiant_wave": {
+    "grayscale_stddev": {
+      "32": 36.23,
+      "48": 38.3,
+      "64": 39.41
+    },
+    "central_edge_intensity": 24.59,
+    "square_crop_stddev": 39.98
+  },
+  "temple_guardian": {
+    "grayscale_stddev": {
+      "32": 42.2,
+      "48": 44.89,
+      "64": 46.5
+    },
+    "central_edge_intensity": 28.62,
+    "square_crop_stddev": 46.69
+  },
+  "holy_flame": {
+    "grayscale_stddev": {
+      "32": 49.1,
+      "48": 50.1,
+      "64": 50.72
+    },
+    "central_edge_intensity": 21.37,
+    "square_crop_stddev": 51.85
+  },
+  "cabal_shadow_priest": {
+    "grayscale_stddev": {
+      "32": 29.82,
+      "48": 32.43,
+      "64": 33.9
+    },
+    "central_edge_intensity": 32.91,
+    "square_crop_stddev": 34.48
+  },
+  "mindgames": {
+    "grayscale_stddev": {
+      "32": 38.7,
+      "48": 40.27,
+      "64": 41.09
+    },
+    "central_edge_intensity": 20.12,
+    "square_crop_stddev": 43.52
+  },
+  "prophet_velen": {
+    "grayscale_stddev": {
+      "32": 39.15,
+      "48": 41.79,
+      "64": 43.56
+    },
+    "central_edge_intensity": 36.25,
+    "square_crop_stddev": 44.6
+  },
+  "recruit": {
+    "grayscale_stddev": {
+      "32": 50.56,
+      "48": 53.59,
+      "64": 55.26
+    },
+    "central_edge_intensity": 30.25,
+    "square_crop_stddev": 57.04
+  },
+  "wolf": {
+    "grayscale_stddev": {
+      "32": 34.29,
+      "48": 36.85,
+      "64": 38.06
+    },
+    "central_edge_intensity": 18.38,
+    "square_crop_stddev": 40.39
+  },
+  "ogre": {
+    "grayscale_stddev": {
+      "32": 42.03,
+      "48": 43.89,
+      "64": 45.09
+    },
+    "central_edge_intensity": 23.54,
+    "square_crop_stddev": 44.46
+  },
+  "swift_horse": {
+    "grayscale_stddev": {
+      "32": 32.33,
+      "48": 35.06,
+      "64": 36.6
+    },
+    "central_edge_intensity": 27.15,
+    "square_crop_stddev": 39.21
+  },
+  "archer": {
+    "grayscale_stddev": {
+      "32": 40.01,
+      "48": 42.84,
+      "64": 44.71
+    },
+    "central_edge_intensity": 30.62,
+    "square_crop_stddev": 44.17
+  },
+  "war_banner": {
+    "grayscale_stddev": {
+      "32": 52.12,
+      "48": 55.72,
+      "64": 57.78
+    },
+    "central_edge_intensity": 34.4,
+    "square_crop_stddev": 60.25
+  },
+  "pack_wolf": {
+    "grayscale_stddev": {
+      "32": 35.3,
+      "48": 37.33,
+      "64": 38.51
+    },
+    "central_edge_intensity": 21.21,
+    "square_crop_stddev": 37.42
+  },
+  "reef_scout": {
+    "grayscale_stddev": {
+      "32": 44.25,
+      "48": 47.79,
+      "64": 50.08
+    },
+    "central_edge_intensity": 35.03,
+    "square_crop_stddev": 50.5
+  },
+  "reef_guard": {
+    "grayscale_stddev": {
+      "32": 45.55,
+      "48": 47.89,
+      "64": 49.31
+    },
+    "central_edge_intensity": 23.33,
+    "square_crop_stddev": 45.51
+  },
+  "battle_watcher": {
+    "grayscale_stddev": {
+      "32": 38.15,
+      "48": 41.2,
+      "64": 42.85
+    },
+    "central_edge_intensity": 35.98,
+    "square_crop_stddev": 44.62
+  },
+  "rust_collector": {
+    "grayscale_stddev": {
+      "32": 49.61,
+      "48": 53.74,
+      "64": 55.93
+    },
+    "central_edge_intensity": 34.51,
+    "square_crop_stddev": 59.92
+  },
+  "scarred_rager": {
+    "grayscale_stddev": {
+      "32": 36.22,
+      "48": 38.79,
+      "64": 40.26
+    },
+    "central_edge_intensity": 28.83,
+    "square_crop_stddev": 40.98
+  },
+  "tax_collector": {
+    "grayscale_stddev": {
+      "32": 29.48,
+      "48": 31.74,
+      "64": 33.04
+    },
+    "central_edge_intensity": 27.39,
+    "square_crop_stddev": 35.7
+  },
+  "reef_oracle": {
+    "grayscale_stddev": {
+      "32": 32.97,
+      "48": 35.71,
+      "64": 37.38
+    },
+    "central_edge_intensity": 25.82,
+    "square_crop_stddev": 39.56
+  },
+  "wild_boar": {
+    "grayscale_stddev": {
+      "32": 39.3,
+      "48": 41.35,
+      "64": 42.5
+    },
+    "central_edge_intensity": 24.36,
+    "square_crop_stddev": 43.57
+  },
+  "herb_doctor": {
+    "grayscale_stddev": {
+      "32": 40.64,
+      "48": 42.71,
+      "64": 44.05
+    },
+    "central_edge_intensity": 24.14,
+    "square_crop_stddev": 45.0
+  },
+  "reef_charger": {
+    "grayscale_stddev": {
+      "32": 44.65,
+      "48": 49.48,
+      "64": 52.17
+    },
+    "central_edge_intensity": 42.76,
+    "square_crop_stddev": 54.03
+  },
+  "frost_guard": {
+    "grayscale_stddev": {
+      "32": 52.79,
+      "48": 56.21,
+      "64": 58.28
+    },
+    "central_edge_intensity": 32.83,
+    "square_crop_stddev": 59.83
+  },
+  "earth_mage": {
+    "grayscale_stddev": {
+      "32": 42.96,
+      "48": 44.77,
+      "64": 45.94
+    },
+    "central_edge_intensity": 26.52,
+    "square_crop_stddev": 45.3
+  },
+  "junior_inventor": {
+    "grayscale_stddev": {
+      "32": 41.53,
+      "48": 45.03,
+      "64": 47.19
+    },
+    "central_edge_intensity": 34.44,
+    "square_crop_stddev": 48.92
+  },
+  "river_lizard": {
+    "grayscale_stddev": {
+      "32": 22.99,
+      "48": 25.12,
+      "64": 26.49
+    },
+    "central_edge_intensity": 25.56,
+    "square_crop_stddev": 27.49
+  },
+  "tower_mage": {
+    "grayscale_stddev": {
+      "32": 47.31,
+      "48": 49.07,
+      "64": 50.12
+    },
+    "central_edge_intensity": 25.91,
+    "square_crop_stddev": 49.91
+  },
+  "iron_bear": {
+    "grayscale_stddev": {
+      "32": 41.6,
+      "48": 43.39,
+      "64": 44.47
+    },
+    "central_edge_intensity": 23.9,
+    "square_crop_stddev": 44.43
+  },
+  "lava_rager": {
+    "grayscale_stddev": {
+      "32": 34.11,
+      "48": 36.2,
+      "64": 37.36
+    },
+    "central_edge_intensity": 25.8,
+    "square_crop_stddev": 38.82
+  },
+  "boar_trapper": {
+    "grayscale_stddev": {
+      "32": 26.68,
+      "48": 29.33,
+      "64": 30.96
+    },
+    "central_edge_intensity": 23.37,
+    "square_crop_stddev": 33.31
+  },
+  "dawn_cleric": {
+    "grayscale_stddev": {
+      "32": 45.14,
+      "48": 47.7,
+      "64": 49.05
+    },
+    "central_edge_intensity": 23.31,
+    "square_crop_stddev": 48.18
+  },
+  "snow_brute": {
+    "grayscale_stddev": {
+      "32": 50.18,
+      "48": 51.63,
+      "64": 52.45
+    },
+    "central_edge_intensity": 20.91,
+    "square_crop_stddev": 49.69
+  },
+  "oasis_turtle": {
+    "grayscale_stddev": {
+      "32": 30.75,
+      "48": 32.57,
+      "64": 33.63
+    },
+    "central_edge_intensity": 26.53,
+    "square_crop_stddev": 35.66
+  },
+  "cave_mage": {
+    "grayscale_stddev": {
+      "32": 34.83,
+      "48": 37.01,
+      "64": 38.28
+    },
+    "central_edge_intensity": 23.85,
+    "square_crop_stddev": 40.94
+  },
+  "citadel_guard": {
+    "grayscale_stddev": {
+      "32": 30.47,
+      "48": 32.38,
+      "64": 33.63
+    },
+    "central_edge_intensity": 27.56,
+    "square_crop_stddev": 36.56
+  },
+  "port_guard": {
+    "grayscale_stddev": {
+      "32": 30.55,
+      "48": 32.62,
+      "64": 33.88
+    },
+    "central_edge_intensity": 27.18,
+    "square_crop_stddev": 36.09
+  },
+  "shadow_blade": {
+    "grayscale_stddev": {
+      "32": 34.39,
+      "48": 36.52,
+      "64": 37.8
+    },
+    "central_edge_intensity": 24.53,
+    "square_crop_stddev": 40.14
+  },
+  "peak_commando": {
+    "grayscale_stddev": {
+      "32": 36.32,
+      "48": 38.06,
+      "64": 39.23
+    },
+    "central_edge_intensity": 25.46,
+    "square_crop_stddev": 39.21
+  },
+  "high_mage": {
+    "grayscale_stddev": {
+      "32": 41.77,
+      "48": 43.35,
+      "64": 44.23
+    },
+    "central_edge_intensity": 25.1,
+    "square_crop_stddev": 45.85
+  },
+  "arena_master": {
+    "grayscale_stddev": {
+      "32": 25.39,
+      "48": 28.39,
+      "64": 29.96
+    },
+    "central_edge_intensity": 27.28,
+    "square_crop_stddev": 31.79
+  },
+  "fen_creeper": {
+    "grayscale_stddev": {
+      "32": 22.77,
+      "48": 24.38,
+      "64": 25.4
+    },
+    "central_edge_intensity": 25.42,
+    "square_crop_stddev": 26.37
+  },
+  "silent_owl": {
+    "grayscale_stddev": {
+      "32": 36.01,
+      "48": 38.4,
+      "64": 39.87
+    },
+    "central_edge_intensity": 25.42,
+    "square_crop_stddev": 41.44
+  },
+  "weapon_smith": {
+    "grayscale_stddev": {
+      "32": 40.68,
+      "48": 42.75,
+      "64": 43.92
+    },
+    "central_edge_intensity": 27.08,
+    "square_crop_stddev": 47.04
+  },
+  "venture_merc": {
+    "grayscale_stddev": {
+      "32": 41.33,
+      "48": 44.53,
+      "64": 46.21
+    },
+    "central_edge_intensity": 34.14,
+    "square_crop_stddev": 48.81
+  },
+  "silver_squire": {
+    "grayscale_stddev": {
+      "32": 41.57,
+      "48": 43.4,
+      "64": 44.41
+    },
+    "central_edge_intensity": 25.66,
+    "square_crop_stddev": 40.68
+  },
+  "jungle_cat": {
+    "grayscale_stddev": {
+      "32": 28.45,
+      "48": 30.82,
+      "64": 32.36
+    },
+    "central_edge_intensity": 21.98,
+    "square_crop_stddev": 35.27
+  },
+  "old_brewer": {
+    "grayscale_stddev": {
+      "32": 34.81,
+      "48": 37.01,
+      "64": 38.48
+    },
+    "central_edge_intensity": 31.37,
+    "square_crop_stddev": 40.32
+  },
+  "faerie_drake": {
+    "grayscale_stddev": {
+      "32": 44.31,
+      "48": 46.63,
+      "64": 48.12
+    },
+    "central_edge_intensity": 28.15,
+    "square_crop_stddev": 49.52
+  },
+  "young_priestess": {
+    "grayscale_stddev": {
+      "32": 40.88,
+      "48": 42.81,
+      "64": 43.9
+    },
+    "central_edge_intensity": 25.09,
+    "square_crop_stddev": 45.3
+  },
+  "quest_adventurer": {
+    "grayscale_stddev": {
+      "32": 51.72,
+      "48": 53.65,
+      "64": 54.77
+    },
+    "central_edge_intensity": 20.94,
+    "square_crop_stddev": 57.03
+  },
+  "ancient_watcher": {
+    "grayscale_stddev": {
+      "32": 34.87,
+      "48": 37.0,
+      "64": 38.41
+    },
+    "central_edge_intensity": 28.46,
+    "square_crop_stddev": 39.06
+  },
+  "sun_protector": {
+    "grayscale_stddev": {
+      "32": 39.66,
+      "48": 41.96,
+      "64": 43.27
+    },
+    "central_edge_intensity": 35.28,
+    "square_crop_stddev": 45.44
+  },
+  "secret_keeper": {
+    "grayscale_stddev": {
+      "32": 36.3,
+      "48": 37.87,
+      "64": 38.75
+    },
+    "central_edge_intensity": 19.61,
+    "square_crop_stddev": 40.04
+  },
+  "arcane_golem": {
+    "grayscale_stddev": {
+      "32": 38.95,
+      "48": 41.65,
+      "64": 43.14
+    },
+    "central_edge_intensity": 26.01,
+    "square_crop_stddev": 44.89
+  },
+  "abomination": {
+    "grayscale_stddev": {
+      "32": 38.18,
+      "48": 40.85,
+      "64": 42.65
+    },
+    "central_edge_intensity": 35.15,
+    "square_crop_stddev": 45.3
+  },
+  "tide_caller": {
+    "grayscale_stddev": {
+      "32": 32.27,
+      "48": 34.52,
+      "64": 36.04
+    },
+    "central_edge_intensity": 26.48,
+    "square_crop_stddev": 36.99
+  },
+  "ancient_mage": {
+    "grayscale_stddev": {
+      "32": 36.13,
+      "48": 38.56,
+      "64": 39.97
+    },
+    "central_edge_intensity": 33.96,
+    "square_crop_stddev": 39.98
+  },
+  "wild_pyromancer": {
+    "grayscale_stddev": {
+      "32": 38.62,
+      "48": 41.44,
+      "64": 43.04
+    },
+    "central_edge_intensity": 30.87,
+    "square_crop_stddev": 44.78
+  },
+  "doomsayer": {
+    "grayscale_stddev": {
+      "32": 36.83,
+      "48": 39.38,
+      "64": 40.99
+    },
+    "central_edge_intensity": 22.88,
+    "square_crop_stddev": 42.5
+  },
+  "blood_knight": {
+    "grayscale_stddev": {
+      "32": 42.3,
+      "48": 44.39,
+      "64": 45.59
+    },
+    "central_edge_intensity": 30.73,
+    "square_crop_stddev": 45.23
+  },
+  "sea_giant": {
+    "grayscale_stddev": {
+      "32": 38.46,
+      "48": 41.22,
+      "64": 42.91
+    },
+    "central_edge_intensity": 29.96,
+    "square_crop_stddev": 45.24
+  },
+  "bloodmage_thalnos": {
+    "grayscale_stddev": {
+      "32": 38.01,
+      "48": 40.42,
+      "64": 41.96
+    },
+    "central_edge_intensity": 33.78,
+    "square_crop_stddev": 45.38
+  },
+  "millhouse_manastorm": {
+    "grayscale_stddev": {
+      "32": 44.45,
+      "48": 47.21,
+      "64": 48.69
+    },
+    "central_edge_intensity": 27.91,
+    "square_crop_stddev": 50.8
+  },
+  "cairne_bloodhoof": {
+    "grayscale_stddev": {
+      "32": 31.77,
+      "48": 34.2,
+      "64": 35.81
+    },
+    "central_edge_intensity": 29.13,
+    "square_crop_stddev": 34.68
+  },
+  "sylvanas_windrunner": {
+    "grayscale_stddev": {
+      "32": 42.02,
+      "48": 44.43,
+      "64": 46.02
+    },
+    "central_edge_intensity": 26.84,
+    "square_crop_stddev": 43.07
+  },
+  "hogger": {
+    "grayscale_stddev": {
+      "32": 24.53,
+      "48": 26.68,
+      "64": 28.02
+    },
+    "central_edge_intensity": 26.17,
+    "square_crop_stddev": 29.3
+  },
+  "illidan_stormrage": {
+    "grayscale_stddev": {
+      "32": 39.28,
+      "48": 41.23,
+      "64": 42.58
+    },
+    "central_edge_intensity": 32.17,
+    "square_crop_stddev": 43.03
+  },
+  "ysera": {
+    "grayscale_stddev": {
+      "32": 37.74,
+      "48": 39.95,
+      "64": 41.26
+    },
+    "central_edge_intensity": 22.47,
+    "square_crop_stddev": 42.94
+  },
+  "forest_sheep": {
+    "grayscale_stddev": {
+      "32": 31.24,
+      "48": 32.65,
+      "64": 33.57
+    },
+    "central_edge_intensity": 28.16,
+    "square_crop_stddev": 32.88
+  },
+  "companion_hawk": {
+    "grayscale_stddev": {
+      "32": 42.86,
+      "48": 45.15,
+      "64": 46.59
+    },
+    "central_edge_intensity": 27.32,
+    "square_crop_stddev": 49.03
+  },
+  "reef_token": {
+    "grayscale_stddev": {
+      "32": 24.62,
+      "48": 27.0,
+      "64": 28.6
+    },
+    "central_edge_intensity": 21.92,
+    "square_crop_stddev": 31.65
+  },
+  "boar_token": {
+    "grayscale_stddev": {
+      "32": 42.58,
+      "48": 44.74,
+      "64": 45.94
+    },
+    "central_edge_intensity": 25.56,
+    "square_crop_stddev": 44.54
+  },
+  "clockwork_token": {
+    "grayscale_stddev": {
+      "32": 33.46,
+      "48": 36.53,
+      "64": 38.29
+    },
+    "central_edge_intensity": 26.82,
+    "square_crop_stddev": 40.97
+  },
+  "wild_panther": {
+    "grayscale_stddev": {
+      "32": 42.33,
+      "48": 43.92,
+      "64": 45.03
+    },
+    "central_edge_intensity": 28.17,
+    "square_crop_stddev": 46.68
+  },
+  "guard_form": {
+    "grayscale_stddev": {
+      "32": 27.51,
+      "48": 29.69,
+      "64": 30.89
+    },
+    "central_edge_intensity": 23.55,
+    "square_crop_stddev": 32.16
+  },
+  "master_imp": {
+    "grayscale_stddev": {
+      "32": 29.25,
+      "48": 31.6,
+      "64": 33.06
+    },
+    "central_edge_intensity": 25.25,
+    "square_crop_stddev": 35.44
+  },
+  "apprentice_token": {
+    "grayscale_stddev": {
+      "32": 31.62,
+      "48": 33.39,
+      "64": 34.34
+    },
+    "central_edge_intensity": 18.27,
+    "square_crop_stddev": 35.6
+  },
+  "spellbender_token": {
+    "grayscale_stddev": {
+      "32": 36.1,
+      "48": 38.79,
+      "64": 40.23
+    },
+    "central_edge_intensity": 25.58,
+    "square_crop_stddev": 41.98
+  },
+  "ashbringer": {
+    "grayscale_stddev": {
+      "32": 36.37,
+      "48": 38.58,
+      "64": 39.88
+    },
+    "central_edge_intensity": 27.74,
+    "square_crop_stddev": 41.23
+  },
+  "tink_squirrel": {
+    "grayscale_stddev": {
+      "32": 30.74,
+      "48": 32.73,
+      "64": 33.97
+    },
+    "central_edge_intensity": 20.55,
+    "square_crop_stddev": 35.0
+  },
+  "baine_bloodhoof": {
+    "grayscale_stddev": {
+      "32": 28.52,
+      "48": 29.54,
+      "64": 30.23
+    },
+    "central_edge_intensity": 18.09,
+    "square_crop_stddev": 27.47
+  },
+  "hogger_gnoll": {
+    "grayscale_stddev": {
+      "32": 39.93,
+      "48": 42.03,
+      "64": 43.3
+    },
+    "central_edge_intensity": 27.4,
+    "square_crop_stddev": 43.07
+  },
+  "illidan_flame": {
+    "grayscale_stddev": {
+      "32": 33.05,
+      "48": 34.62,
+      "64": 35.5
+    },
+    "central_edge_intensity": 19.03,
+    "square_crop_stddev": 34.27
+  },
+  "dream": {
+    "grayscale_stddev": {
+      "32": 43.61,
+      "48": 45.79,
+      "64": 47.12
+    },
+    "central_edge_intensity": 22.86,
+    "square_crop_stddev": 44.97
+  },
+  "nightmare": {
+    "grayscale_stddev": {
+      "32": 35.91,
+      "48": 38.14,
+      "64": 39.65
+    },
+    "central_edge_intensity": 27.94,
+    "square_crop_stddev": 37.57
+  },
+  "homing_chicken": {
+    "grayscale_stddev": {
+      "32": 50.92,
+      "48": 53.93,
+      "64": 55.56
+    },
+    "central_edge_intensity": 25.83,
+    "square_crop_stddev": 57.84
+  },
+  "emboldener": {
+    "grayscale_stddev": {
+      "32": 43.51,
+      "48": 45.75,
+      "64": 47.08
+    },
+    "central_edge_intensity": 28.31,
+    "square_crop_stddev": 49.55
+  },
+  "poultry_chicken": {
+    "grayscale_stddev": {
+      "32": 36.24,
+      "48": 37.56,
+      "64": 38.32
+    },
+    "central_edge_intensity": 20.04,
+    "square_crop_stddev": 38.09
+  },
+  "i_am_murloc": {
+    "grayscale_stddev": {
+      "32": 47.04,
+      "48": 49.72,
+      "64": 51.35
+    },
+    "central_edge_intensity": 30.38,
+    "square_crop_stddev": 53.57
+  },
+  "concert_murloc": {
+    "grayscale_stddev": {
+      "32": 35.72,
+      "48": 37.14,
+      "64": 37.93
+    },
+    "central_edge_intensity": 20.75,
+    "square_crop_stddev": 41.43
+  },
+  "exp1_c_0052": {
+    "grayscale_stddev": {
+      "32": 41.97,
+      "48": 44.63,
+      "64": 46.24
+    },
+    "central_edge_intensity": 29.31,
+    "square_crop_stddev": 46.01
+  },
+  "exp1_c_0054": {
+    "grayscale_stddev": {
+      "32": 30.62,
+      "48": 31.91,
+      "64": 32.69
+    },
+    "central_edge_intensity": 24.97,
+    "square_crop_stddev": 35.33
+  },
+  "exp1_c_0058": {
+    "grayscale_stddev": {
+      "32": 38.88,
+      "48": 40.25,
+      "64": 40.96
+    },
+    "central_edge_intensity": 21.98,
+    "square_crop_stddev": 41.29
+  },
+  "exp1_c_0059": {
+    "grayscale_stddev": {
+      "32": 39.44,
+      "48": 41.4,
+      "64": 42.58
+    },
+    "central_edge_intensity": 31.55,
+    "square_crop_stddev": 44.63
+  },
+  "exp1_c_0066": {
+    "grayscale_stddev": {
+      "32": 30.92,
+      "48": 34.08,
+      "64": 36.0
+    },
+    "central_edge_intensity": 30.35,
+    "square_crop_stddev": 38.55
+  },
+  "exp1_c_0068": {
+    "grayscale_stddev": {
+      "32": 34.39,
+      "48": 36.19,
+      "64": 37.23
+    },
+    "central_edge_intensity": 25.64,
+    "square_crop_stddev": 37.05
+  },
+  "exp1_c_0071": {
+    "grayscale_stddev": {
+      "32": 29.37,
+      "48": 31.87,
+      "64": 33.32
+    },
+    "central_edge_intensity": 26.46,
+    "square_crop_stddev": 35.67
+  },
+  "exp1_c_0072": {
+    "grayscale_stddev": {
+      "32": 33.82,
+      "48": 37.42,
+      "64": 39.85
+    },
+    "central_edge_intensity": 37.8,
+    "square_crop_stddev": 40.82
+  },
+  "exp1_c_0073": {
+    "grayscale_stddev": {
+      "32": 33.78,
+      "48": 35.8,
+      "64": 36.92
+    },
+    "central_edge_intensity": 25.05,
+    "square_crop_stddev": 38.9
+  },
+  "exp1_c_0080": {
+    "grayscale_stddev": {
+      "32": 35.0,
+      "48": 37.54,
+      "64": 39.04
+    },
+    "central_edge_intensity": 28.3,
+    "square_crop_stddev": 40.48
+  },
+  "exp1_c_0082": {
+    "grayscale_stddev": {
+      "32": 38.26,
+      "48": 40.56,
+      "64": 41.98
+    },
+    "central_edge_intensity": 24.82,
+    "square_crop_stddev": 43.53
+  },
+  "exp1_c_0088": {
+    "grayscale_stddev": {
+      "32": 34.2,
+      "48": 37.33,
+      "64": 39.24
+    },
+    "central_edge_intensity": 32.34,
+    "square_crop_stddev": 42.87
+  },
+  "exp1_c_0109": {
+    "grayscale_stddev": {
+      "32": 44.32,
+      "48": 46.36,
+      "64": 47.58
+    },
+    "central_edge_intensity": 30.12,
+    "square_crop_stddev": 50.68
+  },
+  "exp1_c_0168": {
+    "grayscale_stddev": {
+      "32": 44.06,
+      "48": 45.22,
+      "64": 45.98
+    },
+    "central_edge_intensity": 17.03,
+    "square_crop_stddev": 44.83
+  },
+  "exp1_c_0171": {
+    "grayscale_stddev": {
+      "32": 39.73,
+      "48": 42.2,
+      "64": 43.59
+    },
+    "central_edge_intensity": 24.22,
+    "square_crop_stddev": 47.31
+  },
+  "exp1_c_0192": {
+    "grayscale_stddev": {
+      "32": 41.12,
+      "48": 43.94,
+      "64": 45.66
+    },
+    "central_edge_intensity": 30.96,
+    "square_crop_stddev": 48.42
+  },
+  "exp1_c_0202": {
+    "grayscale_stddev": {
+      "32": 40.97,
+      "48": 45.12,
+      "64": 47.75
+    },
+    "central_edge_intensity": 38.38,
+    "square_crop_stddev": 49.49
+  },
+  "exp1_c_0203": {
+    "grayscale_stddev": {
+      "32": 32.27,
+      "48": 34.74,
+      "64": 36.23
+    },
+    "central_edge_intensity": 29.08,
+    "square_crop_stddev": 36.83
+  },
+  "exp1_c_0205": {
+    "grayscale_stddev": {
+      "32": 32.3,
+      "48": 34.1,
+      "64": 35.37
+    },
+    "central_edge_intensity": 25.34,
+    "square_crop_stddev": 38.3
+  },
+  "exp1_c_0219": {
+    "grayscale_stddev": {
+      "32": 43.55,
+      "48": 46.03,
+      "64": 47.53
+    },
+    "central_edge_intensity": 30.44,
+    "square_crop_stddev": 50.13
+  },
+  "exp1_c_0224": {
+    "grayscale_stddev": {
+      "32": 39.96,
+      "48": 42.14,
+      "64": 43.38
+    },
+    "central_edge_intensity": 27.01,
+    "square_crop_stddev": 43.94
+  },
+  "exp1_c_0225": {
+    "grayscale_stddev": {
+      "32": 45.47,
+      "48": 47.7,
+      "64": 48.99
+    },
+    "central_edge_intensity": 27.12,
+    "square_crop_stddev": 49.69
+  },
+  "exp1_c_0237": {
+    "grayscale_stddev": {
+      "32": 42.91,
+      "48": 45.72,
+      "64": 47.42
+    },
+    "central_edge_intensity": 36.37,
+    "square_crop_stddev": 49.56
+  },
+  "exp1_c_0238": {
+    "grayscale_stddev": {
+      "32": 39.14,
+      "48": 41.25,
+      "64": 42.69
+    },
+    "central_edge_intensity": 35.25,
+    "square_crop_stddev": 43.2
+  },
+  "exp1_c_0240": {
+    "grayscale_stddev": {
+      "32": 27.01,
+      "48": 28.73,
+      "64": 29.68
+    },
+    "central_edge_intensity": 16.0,
+    "square_crop_stddev": 29.05
+  },
+  "exp1_c_0253": {
+    "grayscale_stddev": {
+      "32": 44.69,
+      "48": 46.14,
+      "64": 46.97
+    },
+    "central_edge_intensity": 26.58,
+    "square_crop_stddev": 45.91
+  },
+  "exp1_c_0254": {
+    "grayscale_stddev": {
+      "32": 48.88,
+      "48": 51.22,
+      "64": 52.66
+    },
+    "central_edge_intensity": 24.13,
+    "square_crop_stddev": 50.21
+  },
+  "exp1_c_0255": {
+    "grayscale_stddev": {
+      "32": 30.03,
+      "48": 33.89,
+      "64": 36.29
+    },
+    "central_edge_intensity": 37.23,
+    "square_crop_stddev": 38.82
+  },
+  "exp1_c_0256": {
+    "grayscale_stddev": {
+      "32": 47.07,
+      "48": 49.47,
+      "64": 50.77
+    },
+    "central_edge_intensity": 22.87,
+    "square_crop_stddev": 54.05
+  },
+  "exp1_c_0257": {
+    "grayscale_stddev": {
+      "32": 38.81,
+      "48": 41.62,
+      "64": 43.4
+    },
+    "central_edge_intensity": 30.17,
+    "square_crop_stddev": 44.56
+  },
+  "exp1_c_0270": {
+    "grayscale_stddev": {
+      "32": 35.85,
+      "48": 37.95,
+      "64": 39.06
+    },
+    "central_edge_intensity": 19.34,
+    "square_crop_stddev": 42.84
+  },
+  "exp1_c_0271": {
+    "grayscale_stddev": {
+      "32": 31.71,
+      "48": 33.82,
+      "64": 35.06
+    },
+    "central_edge_intensity": 19.24,
+    "square_crop_stddev": 38.02
+  },
+  "exp1_c_0273": {
+    "grayscale_stddev": {
+      "32": 44.94,
+      "48": 47.75,
+      "64": 49.34
+    },
+    "central_edge_intensity": 25.86,
+    "square_crop_stddev": 48.93
+  },
+  "exp1_c_0275": {
+    "grayscale_stddev": {
+      "32": 40.5,
+      "48": 42.98,
+      "64": 44.37
+    },
+    "central_edge_intensity": 24.91,
+    "square_crop_stddev": 47.14
+  },
+  "exp1_c_0291": {
+    "grayscale_stddev": {
+      "32": 40.64,
+      "48": 42.58,
+      "64": 43.64
+    },
+    "central_edge_intensity": 20.79,
+    "square_crop_stddev": 46.3
+  },
+  "exp1_c_0292": {
+    "grayscale_stddev": {
+      "32": 40.35,
+      "48": 43.48,
+      "64": 45.34
+    },
+    "central_edge_intensity": 30.91,
+    "square_crop_stddev": 48.08
+  },
+  "exp1_c_0305": {
+    "grayscale_stddev": {
+      "32": 38.66,
+      "48": 41.21,
+      "64": 42.69
+    },
+    "central_edge_intensity": 36.27,
+    "square_crop_stddev": 44.9
+  },
+  "exp1_c_0306": {
+    "grayscale_stddev": {
+      "32": 45.9,
+      "48": 48.61,
+      "64": 50.26
+    },
+    "central_edge_intensity": 28.79,
+    "square_crop_stddev": 54.09
+  },
+  "exp1_c_0308": {
+    "grayscale_stddev": {
+      "32": 47.02,
+      "48": 49.12,
+      "64": 50.37
+    },
+    "central_edge_intensity": 25.71,
+    "square_crop_stddev": 50.96
+  },
+  "exp1_c_0309": {
+    "grayscale_stddev": {
+      "32": 42.66,
+      "48": 44.67,
+      "64": 45.82
+    },
+    "central_edge_intensity": 27.65,
+    "square_crop_stddev": 46.69
+  },
+  "exp1_c_0310": {
+    "grayscale_stddev": {
+      "32": 35.98,
+      "48": 38.18,
+      "64": 39.49
+    },
+    "central_edge_intensity": 25.32,
+    "square_crop_stddev": 40.23
+  },
+  "exp1_c_0389": {
+    "grayscale_stddev": {
+      "32": 35.05,
+      "48": 39.23,
+      "64": 41.51
+    },
+    "central_edge_intensity": 33.7,
+    "square_crop_stddev": 44.56
+  },
+  "exp1_c_0390": {
+    "grayscale_stddev": {
+      "32": 40.73,
+      "48": 42.86,
+      "64": 44.1
+    },
+    "central_edge_intensity": 23.48,
+    "square_crop_stddev": 45.57
+  },
+  "exp1_c_0393": {
+    "grayscale_stddev": {
+      "32": 37.54,
+      "48": 39.55,
+      "64": 40.75
+    },
+    "central_edge_intensity": 22.79,
+    "square_crop_stddev": 40.28
+  },
+  "exp1_c_0395": {
+    "grayscale_stddev": {
+      "32": 42.45,
+      "48": 44.43,
+      "64": 45.64
+    },
+    "central_edge_intensity": 24.0,
+    "square_crop_stddev": 46.43
+  },
+  "exp1_c_0396": {
+    "grayscale_stddev": {
+      "32": 37.18,
+      "48": 39.57,
+      "64": 40.95
+    },
+    "central_edge_intensity": 27.87,
+    "square_crop_stddev": 40.97
+  },
+  "exp1_c_0397": {
+    "grayscale_stddev": {
+      "32": 40.24,
+      "48": 42.91,
+      "64": 44.42
+    },
+    "central_edge_intensity": 28.01,
+    "square_crop_stddev": 43.41
+  },
+  "exp1_c_0399": {
+    "grayscale_stddev": {
+      "32": 31.41,
+      "48": 33.37,
+      "64": 34.52
+    },
+    "central_edge_intensity": 22.8,
+    "square_crop_stddev": 35.32
+  },
+  "exp1_c_0411": {
+    "grayscale_stddev": {
+      "32": 34.73,
+      "48": 36.86,
+      "64": 38.3
+    },
+    "central_edge_intensity": 21.84,
+    "square_crop_stddev": 40.95
+  },
+  "exp1_c_0414": {
+    "grayscale_stddev": {
+      "32": 30.12,
+      "48": 32.25,
+      "64": 33.43
+    },
+    "central_edge_intensity": 24.32,
+    "square_crop_stddev": 32.84
+  },
+  "exp1_c_0417": {
+    "grayscale_stddev": {
+      "32": 36.67,
+      "48": 38.95,
+      "64": 40.37
+    },
+    "central_edge_intensity": 26.2,
+    "square_crop_stddev": 42.81
+  },
+  "exp1_c_0418": {
+    "grayscale_stddev": {
+      "32": 46.59,
+      "48": 49.68,
+      "64": 51.65
+    },
+    "central_edge_intensity": 31.86,
+    "square_crop_stddev": 54.78
+  },
+  "exp1_c_0420": {
+    "grayscale_stddev": {
+      "32": 42.91,
+      "48": 45.44,
+      "64": 46.72
+    },
+    "central_edge_intensity": 31.66,
+    "square_crop_stddev": 52.25
+  },
+  "exp1_c_0423": {
+    "grayscale_stddev": {
+      "32": 42.58,
+      "48": 44.86,
+      "64": 46.3
+    },
+    "central_edge_intensity": 26.77,
+    "square_crop_stddev": 45.58
+  },
+  "exp1_c_0425": {
+    "grayscale_stddev": {
+      "32": 24.47,
+      "48": 27.08,
+      "64": 28.76
+    },
+    "central_edge_intensity": 28.42,
+    "square_crop_stddev": 31.67
+  },
+  "exp1_c_0432": {
+    "grayscale_stddev": {
+      "32": 29.92,
+      "48": 31.68,
+      "64": 32.71
+    },
+    "central_edge_intensity": 21.93,
+    "square_crop_stddev": 34.13
+  },
+  "exp1_c_0436": {
+    "grayscale_stddev": {
+      "32": 46.07,
+      "48": 47.8,
+      "64": 48.81
+    },
+    "central_edge_intensity": 27.43,
+    "square_crop_stddev": 48.64
+  },
+  "exp1_c_0437": {
+    "grayscale_stddev": {
+      "32": 28.66,
+      "48": 30.76,
+      "64": 32.1
+    },
+    "central_edge_intensity": 26.18,
+    "square_crop_stddev": 32.68
+  },
+  "exp1_c_0438": {
+    "grayscale_stddev": {
+      "32": 44.89,
+      "48": 47.78,
+      "64": 49.55
+    },
+    "central_edge_intensity": 31.7,
+    "square_crop_stddev": 52.17
+  },
+  "exp1_c_0444": {
+    "grayscale_stddev": {
+      "32": 31.98,
+      "48": 34.64,
+      "64": 36.21
+    },
+    "central_edge_intensity": 26.76,
+    "square_crop_stddev": 39.81
+  },
+  "exp1_c_0476": {
+    "grayscale_stddev": {
+      "32": 35.26,
+      "48": 37.88,
+      "64": 39.45
+    },
+    "central_edge_intensity": 27.72,
+    "square_crop_stddev": 40.33
+  },
+  "exp1_c_0508": {
+    "grayscale_stddev": {
+      "32": 36.52,
+      "48": 39.43,
+      "64": 41.32
+    },
+    "central_edge_intensity": 32.63,
+    "square_crop_stddev": 41.09
+  },
+  "exp1_c_0516": {
+    "grayscale_stddev": {
+      "32": 34.82,
+      "48": 38.0,
+      "64": 39.78
+    },
+    "central_edge_intensity": 27.91,
+    "square_crop_stddev": 42.1
+  },
+  "exp1_t_0570": {
+    "grayscale_stddev": {
+      "32": 35.69,
+      "48": 37.44,
+      "64": 38.46
+    },
+    "central_edge_intensity": 26.67,
+    "square_crop_stddev": 40.91
+  },
+  "exp1_t_0571": {
+    "grayscale_stddev": {
+      "32": 21.04,
+      "48": 22.73,
+      "64": 23.81
+    },
+    "central_edge_intensity": 17.34,
+    "square_crop_stddev": 26.48
+  },
+  "exp1_t_0572": {
+    "grayscale_stddev": {
+      "32": 36.01,
+      "48": 38.03,
+      "64": 39.14
+    },
+    "central_edge_intensity": 27.77,
+    "square_crop_stddev": 40.61
+  },
+  "exp1_t_0573": {
+    "grayscale_stddev": {
+      "32": 46.1,
+      "48": 47.94,
+      "64": 49.04
+    },
+    "central_edge_intensity": 35.06,
+    "square_crop_stddev": 50.05
+  },
+  "exp1_t_0574": {
+    "grayscale_stddev": {
+      "32": 57.08,
+      "48": 58.43,
+      "64": 59.39
+    },
+    "central_edge_intensity": 22.84,
+    "square_crop_stddev": 62.8
+  },
+  "exp1_t_0575": {
+    "grayscale_stddev": {
+      "32": 44.16,
+      "48": 46.61,
+      "64": 47.99
+    },
+    "central_edge_intensity": 26.52,
+    "square_crop_stddev": 48.28
+  },
+  "exp1_t_0583": {
+    "grayscale_stddev": {
+      "32": 40.05,
+      "48": 42.21,
+      "64": 43.5
+    },
+    "central_edge_intensity": 26.97,
+    "square_crop_stddev": 42.85
+  },
+  "exp1_t_0585": {
+    "grayscale_stddev": {
+      "32": 38.24,
+      "48": 40.02,
+      "64": 41.13
+    },
+    "central_edge_intensity": 26.54,
+    "square_crop_stddev": 35.54
+  },
+  "exp1_t_0586": {
+    "grayscale_stddev": {
+      "32": 37.01,
+      "48": 39.38,
+      "64": 40.72
+    },
+    "central_edge_intensity": 24.92,
+    "square_crop_stddev": 42.44
+  },
+  "exp1_t_0593": {
+    "grayscale_stddev": {
+      "32": 30.42,
+      "48": 32.45,
+      "64": 33.46
+    },
+    "central_edge_intensity": 17.85,
+    "square_crop_stddev": 36.49
+  }
+}

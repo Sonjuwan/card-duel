@@ -85,7 +85,8 @@ def main():
                         archive.write(asset, (Path("art") / asset.relative_to(art.ART)).as_posix(),
                                       compress_type=ZIP_STORED)
             for name in ["card-art.py", "card-art-sheet.py", "card-art-contact.py",
-                         "card-art-package.py"]:
+                         "card-art-package.py", "card-art-technical.py", "card-art-plan.py",
+                         "card-art-import.py"]:
                 archive.write(art.ROOT / "scripts" / name, f"scripts/{name}")
         temporary_path.replace(args.output)
     finally:

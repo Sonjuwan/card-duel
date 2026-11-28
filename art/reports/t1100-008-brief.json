@@ -1,0 +1,29 @@
+{
+  "batch": "t1100-008",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create original RUNEHALL fantasy card illustrations. One precisely aligned 2×2 portrait 3:4 sheet. Each of four equal separate panels is 3:4 vertical. Split at half width and half height, no borders, gaps, text, numbers, watermarks or framing. Keep each panel's primary object centered and well within safe margins around edges; no sharing between quadrants. Highest possible native resolution. Distinct style and value silhouette in each panel. Secondary silhouettes quiet, subdued background, sharp selective focal contrast. Each specified position must get exactly its own distinct painting.\nTOP LEFT: A water-polished dark mirror produces a clear twin to one small brass-clockwork entrant, pale gold around its frame and slate architectural shadow; deliberate symmetry.\nTOP RIGHT: A looming hostile suit of armor unthreads into dusty vertical ash strips on contact with a thin translucent low fence, flash-free raven-black and warm gray mezzotint.\nBOTTOM LEFT: A decisive fiery blow stalls outside a small smooth flawless blue ice lens that fully encloses a vulnerable silhouette. Extreme close-up, strong ivory-orange/blue value split.\nBOTTOM RIGHT: A small hooded effigy rises from a violet ceramic ring between a single incoming spell and its intended distant target, with the trajectory visibly bent. Flat ochre sky.",
+  "cells": [
+    {
+      "card_id": "mirror_entity",
+      "concept": "A water-polished dark mirror produces a clear twin to one small brass-clockwork entrant, pale gold around its frame and slate architectural shadow; deliberate symmetry."
+    },
+    {
+      "card_id": "vaporize",
+      "concept": "A looming hostile suit of armor unthreads into dusty vertical ash strips on contact with a thin translucent low fence, flash-free raven-black and warm gray mezzotint."
+    },
+    {
+      "card_id": "ice_block",
+      "concept": "A decisive fiery blow stalls outside a small smooth flawless blue ice lens that fully encloses a vulnerable silhouette. Extreme close-up, strong ivory-orange/blue value split."
+    },
+    {
+      "card_id": "spellbender",
+      "concept": "A small hooded effigy rises from a violet ceramic ring between a single incoming spell and its intended distant target, with the trajectory visibly bent. Flat ochre sky."
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

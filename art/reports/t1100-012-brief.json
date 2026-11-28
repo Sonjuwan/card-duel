@@ -1,0 +1,49 @@
+{
+  "batch": "t1100-012",
+  "rows": 3,
+  "columns": 3,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Official art for original RUNEHALL ancient fantasy collectible card set. One portrait 3:4 sheet with a precise three equal columns and three equal rows, all vertical 3:4. Output native 1152x1536 or larger if supported. Boundaries at exact thirds; no borders, gaps, letters, numbers, frame, watermark or adjacent spill. Center key shapes with at least 12% margin and strong silhouette and value separation. No uniform glow or palette. Quiet scenery, selective detailed focal points. Use distinctly different compositions/media as specified. Each cell independent and ordered row-major:\n1,1: Original Rasan wind elemental, suspended spiral of paper-thin air fins and oversized drifting irises made of hail, sends fine lightning outward above tiny shielded idols. Cloud white and saffron, towering angle.\n1,2: One small enemy silhouette slides backwards through a clear straight air tunnel into an open palm-shaped recess. Oblique violet monochrome with mint trajectory.\n1,3: Two sharp offset amber incisions hit the exact same copper target, one impact line secondary; side view on coal-gray background, thick ink.\n2,1: Tall duelist wearing asymmetric lilac quilt armor and a visor lifts a long harmless-looking floret of ribbons, whose shadow shows a single raised rapier. Ink silhouette of original costume.\n2,2: A thin white pin pierces the dead center of pristine round varnished armor; centered and quiet single-object macro oil, dim moss wood.\n2,3: A small pale whetstone traverses a chipped bronze edge, leaving a straight bright polished silver seam. Layered olive and peach hand-painted studio still life.\n3,1: Folded raven-like dagger with a forward hook appears from behind a dark scarlet curtain, distinct slim bright edge, handle short and heavy; side-lit wood print.\n3,2: One broad curved strike across an enemy guard's black shoulder is picked out by a violet moon reflection; prior swing is a dim second arc. Sparse ink and chalk.\n3,3: A needle-thin amber slash opens a single concentric paper rosette from a dark green defense seam, showing the draw with a folded corner. Close view, flat shapes.",
+  "cells": [
+    {
+      "card_id": "alakir",
+      "concept": "Original Rasan wind elemental, suspended spiral of paper-thin air fins and oversized drifting irises made of hail, sends fine lightning outward above tiny shielded idols. Cloud white and saffron, towering angle."
+    },
+    {
+      "card_id": "storm_retreat",
+      "concept": "One small enemy silhouette slides backwards through a clear straight air tunnel into an open palm-shaped recess. Oblique violet monochrome with mint trajectory."
+    },
+    {
+      "card_id": "twin_strike",
+      "concept": "Two sharp offset amber incisions hit the exact same copper target, one impact line secondary; side view on coal-gray background, thick ink."
+    },
+    {
+      "card_id": "shadow_duelist",
+      "concept": "Tall duelist wearing asymmetric lilac quilt armor and a visor lifts a long harmless-looking floret of ribbons, whose shadow shows a single raised rapier. Ink silhouette of original costume."
+    },
+    {
+      "card_id": "precise_stab",
+      "concept": "A thin white pin pierces the dead center of pristine round varnished armor; centered and quiet single-object macro oil, dim moss wood."
+    },
+    {
+      "card_id": "weapon_hone",
+      "concept": "A small pale whetstone traverses a chipped bronze edge, leaving a straight bright polished silver seam. Layered olive and peach hand-painted studio still life."
+    },
+    {
+      "card_id": "ambush_dagger",
+      "concept": "Folded raven-like dagger with a forward hook appears from behind a dark scarlet curtain, distinct slim bright edge, handle short and heavy; side-lit wood print."
+    },
+    {
+      "card_id": "night_strike",
+      "concept": "One broad curved strike across an enemy guard's black shoulder is picked out by a violet moon reflection; prior swing is a dim second arc. Sparse ink and chalk."
+    },
+    {
+      "card_id": "needle_cut",
+      "concept": "A needle-thin amber slash opens a single concentric paper rosette from a dark green defense seam, showing the draw with a folded corner. Close view, flat shapes."
+    }
+  ],
+  "candidate_size": [
+    360,
+    480
+  ]
+}
