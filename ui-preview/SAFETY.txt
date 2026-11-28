@@ -1,2 +1,2 @@
-RUNEHALL v0.342.0.
+RUNEHALL v0.343.0.
 This play address keeps its existing slot-specific progress and deck library.
