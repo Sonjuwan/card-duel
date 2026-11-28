@@ -53,6 +53,28 @@ test('mobile hand keeps its size, visible costs and independent mana with zero t
   await page.locator('.mulligan-confirm').click();
   await page.waitForFunction(()=>typeof window.setHandFixture==='function');
   mkdirSync('ui-evidence',{recursive:true});
+  if(!baseline){
+    await page.evaluate(()=>window.setHandFixture(3));
+    const folded=page.locator('.folded-hand[aria-expanded=false]');
+    const thumbnail=folded.locator('.compact-hand-thumbnail.faction-warrior').first();
+    await thumbnail.waitFor();
+    const frame=locator=>locator.evaluate(el=>{
+      const style=getComputedStyle(el,'::before');
+      return {sides:['Top','Right','Bottom','Left'].map(side=>parseFloat(style['padding'+side])),
+        texture:style.backgroundImage.includes('data:'),blend:style.backgroundBlendMode};
+    });
+    assert.deepEqual(await frame(thumbnail),{sides:[2.4,2.4,2.4,2.4],texture:true,blend:'soft-light, normal'});
+    assert.equal((await frame(folded.locator('.compact-hand-thumbnail.faction-neutral').first())).texture,false);
+    await page.screenshot({path:'ui-evidence/material-folded-phone.png'});
+    await folded.tap();
+    const opened=page.locator('.own-hand[data-hand-open=true]');
+    const classCard=opened.locator('.battle-card.faction-warrior').first();
+    await classCard.waitFor();
+    const rim=await frame(classCard);
+    assert.ok(rim.texture&&rim.sides[0]>=3.6&&rim.sides.every(side=>side===rim.sides[0]));
+    assert.equal((await frame(opened.locator('.battle-card.faction-neutral').first())).texture,false);
+    await page.screenshot({path:'ui-evidence/material-expanded-phone.png'});
+  }
   for(const [width,height] of [[568,320],[640,360],[844,390],[932,430]]){
     await page.setViewportSize({width,height});
     const open=page.locator('.folded-hand[aria-expanded=true]');
