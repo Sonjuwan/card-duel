@@ -7,11 +7,11 @@ export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter'
 export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen';
 export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number}
   | {kind:'all'|'any';conditions:EffectCondition[]} | {kind:'not';condition:EffectCondition}
-  | {kind:'heroAttacked';minionOnly?:boolean} | {kind:'hasWeapon'|'enemyWeapon'| 'outsideSourceLimit'}
+  | {kind:'heroAttacked';minionOnly?:boolean} | {kind:'hasWeapon'|'enemyWeapon'}
   | {kind:'lockedMana'|'spellsPlayed'|'friendlyDeaths';minCount:number}
   | {kind:'undeadDeath';when:'ownTurn'|'previousOpponentTurn'}
   | {kind:'chosenSide';side:'friendly'|'enemy'} | {kind:'chosenTribe';tribe:Tribe}
-  | {kind:'sourceCombatDeath'|'noChosen'|'successfulBounce'|'sourceDidNotAttack'|'eventShadowMissing'} | {kind:'eventCost'|'previousCards';min:number} | {kind:'eventFriendly'|'eventTargetAlive'}
+  | {kind:'sourceCombatDeath'|'noChosen'|'successfulBounce'|'sourceDidNotAttack'} | {kind:'eventCost'|'previousCards';min:number} | {kind:'eventFriendly'|'eventTargetAlive'}
   | {kind:'eventHadDeathrattle'} | {kind:'eventTribe';tribe:Tribe}
   | {kind:'chosenMinion'|'chosenDamaged'} | {kind:'chosenAttack'|'chosenMaxHealth'|'chosenCost'|'chosenHealth'|'sourceAttack'|'eventAmount'|'lastHeal'|'startingLargeCount'|'enemyDeckCount'|'lastSearch'|'partMastery'|'enemyDeaths'|'selfDamageHealth'|'handSize'|'heroHealThisTurn';min:number}
   | {kind:'chosenKeyword';keyword:Keyword}
@@ -20,7 +20,7 @@ export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: 
   | {kind:'boardCount';target:Selector;tribe?:Tribe;keyword?:Keyword;minCount:number;minCost?:number;excludeTribe?:Tribe};
 type TargetedEffect = { target: Selector; tribe?: Tribe; excludeTribe?:Tribe; keywordFilter?:Keyword; excludeKeyword?:Keyword; minCost?:number; maxAttack?:number; minHealth?:number; condition?: EffectCondition };
 export type Effect =
-  | (TargetedEffect & { kind: 'damage'; amount: number; amountMax?:number; excludeCardId?:string; bonusIfTribe?:{tribe:Tribe;amount:number}; bonusIfHeroHealthAtMost?:{health:number;amount:number}; bonusIfCombo?:number;bonusIf?:{condition:EffectCondition;amount:number};per?:'friendlyDeaths'|'lockedMana'|'partMastery';frozenBonus?:number;resonanceBonusCap?:number })
+  | (TargetedEffect & { kind: 'damage'; amount: number; amountMax?:number; excludeCardId?:string; bonusIfTribe?:{tribe:Tribe;amount:number}; bonusIfHeroHealthAtMost?:{health:number;amount:number}; bonusIfCombo?:number;bonusIf?:{condition:EffectCondition;amount:number};per?:'friendlyDeaths'|'lockedMana'|'partMastery';frozenBonus?:number;resonanceBonusCap?:number;fallbackHeroAmount?:number })
   | (TargetedEffect & { kind: 'heal'; amount: number;bonusIf?:{condition:EffectCondition;amount:number};per?:'partMastery'|'otherFriendlyShields';onActual?:{attack?:number;keyword?:Keyword;attackFromHealCap?:number;minCost?:number} })
   | (TargetedEffect & {kind:'healFull'})
   | (TargetedEffect & {kind:'deferredDestroy';timing?:'startTurn'|'endTurn'})
@@ -93,7 +93,7 @@ export type Effect =
   | (TargetedEffect & {kind:'buffFromEventAmount';attack:number;health:number})
   | (TargetedEffect & { kind: 'buff'; attack: number; health: number; per?:'otherFriendlyMinions'|'hand'|'enemyHand'|'friendlyWeaponAttack'|'previousCards'|'friendlyMechs'|'otherFriendlyShields'|'partMastery'|'partsPlayedThisTurn'|'damagedOtherFriendlyMinions'|'deadMechPairs';attackPer?:boolean })
   | (TargetedEffect & { kind: 'destroy' | 'freeze' | 'silence' })
-  | (TargetedEffect & {kind:'bounce';discount?:number;perMech?:boolean;minimum?:number;preserveOnOverflow?:boolean;nonStacking?:boolean})
+  | (TargetedEffect & {kind:'bounce';discount?:number;perMech?:boolean;minimum?:number;preserveOnOverflow?:boolean})
   | (TargetedEffect & { kind:'transform'; cardId:string; baseAttack?:number;baseHealth?:number })
   | (TargetedEffect & {kind:'consumeChosen'})
   | (TargetedEffect & { kind:'randomTransform'; cardIds:string[];maxCost?:number })

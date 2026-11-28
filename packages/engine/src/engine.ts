@@ -263,7 +263,7 @@ function summon(s:GameState,owner:PlayerId,cardId:string,card?:CardInstance,posi
 }
 /** Shared death queue: simultaneous deaths are removed before deathrattles; order of entry is independent of board position. */
 function entryOrder(a:Minion,b:Minion):number{return (a.enteredOrder??0)-(b.enteredOrder??0);}
-type GameEvent={kind:'summon'|'spell'|'spellPlayed'|'death'|'damage'|'heal'|'overload'|'overloadCardPlayed'|'cardPlayed'|'secretPlayed'|'heroAttackedMinion'|'minionAttacked'|'armor'|'deathrattle'|'minionKilled'|'heroKilledMinion'|'selfDamage'|'weaponEquipped';owner:PlayerId;target?:Character;cardId?:string;amount?:number;attackTarget?:Character;overload?:number;combat?:boolean;partCopy?:EffectContext['partCopy']};
+type GameEvent={kind:'summon'|'spell'|'spellPlayed'|'death'|'damage'|'heal'|'overload'|'overloadCardPlayed'|'cardPlayed'|'secretPlayed'|'heroAttackedMinion'|'minionAttacked'|'armor'|'deathrattle'|'minionKilled'|'heroKilledMinion'|'selfDamage'|'weaponEquipped';owner:PlayerId;target?:Character;cardId?:string;amount?:number;attackTarget?:Character;overload?:number;combat?:boolean;noDelayedReturn?:boolean;partCopy?:EffectContext['partCopy']};
 function matchesTrigger(s:GameState,event:GameEvent,trigger:Trigger['event'],owner:PlayerId,m:Minion):boolean {
   const friendly=owner===event.owner;
   const subject=event.target?.kind==='minion'?event.target.minion:undefined;
@@ -303,7 +303,7 @@ function matchesTrigger(s:GameState,event:GameEvent,trigger:Trigger['event'],own
 }
 interface Resolver extends EffectOps {event(event:GameEvent):void}
 function resolution(s:GameState):Resolver {
-  const queue:{owner:PlayerId;effects:Effect[];source:Character;live?:boolean;eventTarget?:Character;eventCardId?:string;eventOwner?:PlayerId;eventAmount?:number;partCopy?:EffectContext['partCopy'];deathSecret?:boolean;deathrattle?:boolean;weapon?:Weapon}[]=[];
+  const queue:{owner:PlayerId;effects:Effect[];source:Character;live?:boolean;eventTarget?:Character;eventCardId?:string;eventOwner?:PlayerId;eventAmount?:number;noDelayedReturn?:boolean;partCopy?:EffectContext['partCopy'];deathSecret?:boolean;deathrattle?:boolean;weapon?:Weapon}[]=[];
   const damageQueue:typeof queue=[];
   const heroSecretEvents:{owner:PlayerId;target:Character;amount:number}[]=[];
   const placements=new Map<Minion,DeathPlacement>();
@@ -350,7 +350,7 @@ function resolution(s:GameState):Resolver {
         if(trigger.minAmount!==undefined&&(event.amount??0)<trigger.minAmount)continue;
         if(trigger.tribe){const c=subject?s.catalog[subject.cardId]:undefined;if(c?.kind!=='minion'||c.tribe!==trigger.tribe)continue;}
         if(limit){(m.triggerTurns??={})[index]=s.turn;(m.triggerCounts??={})[index]=count+1;}
-        (event.kind==='damage'?damageQueue:queue).push({owner,effects:trigger.effects,source:{kind:'minion',player:owner,minion:m},live:event.kind!=='damage',eventTarget:target,eventCardId:event.cardId,eventOwner:event.owner,eventAmount:event.amount,partCopy:event.partCopy});
+        (event.kind==='damage'?damageQueue:queue).push({owner,effects:trigger.effects,source:{kind:'minion',player:owner,minion:m},live:event.kind!=='damage',eventTarget:target,eventCardId:event.cardId,eventOwner:event.owner,eventAmount:event.amount,noDelayedReturn:event.noDelayedReturn,partCopy:event.partCopy});
       }
     }
   };
@@ -362,7 +362,7 @@ function resolution(s:GameState):Resolver {
       emit({kind:'summon',owner:id,target:{kind:'minion',player:id,minion:m}});
     }
     return m;
-  },addCard:(id,c,noPartRecursion,discount)=>{if(s.players[id].hand.length<RULES.maxHand)s.players[id].hand.push({...instance(s,c),...(noPartRecursion?{noPartRecursion:true}:{}),...(discount?{costDiscount:discount}:{})});},weaponEquipped:owner=>emit({kind:'weaponEquipped',owner}),armor:(owner,amount)=>{if(amount>0){s.players[owner].armor+=amount;emit({kind:'armor',owner,amount});}},settle:()=>{
+  },addCard:(id,c,noPartRecursion,discount,noDelayedReturn)=>{if(s.players[id].hand.length<RULES.maxHand)s.players[id].hand.push({...instance(s,c),...(noPartRecursion?{noPartRecursion:true}:{}),...(discount?{costDiscount:discount}:{}),...(noDelayedReturn?{noDelayedReturn:true}:{})});},weaponEquipped:owner=>emit({kind:'weaponEquipped',owner}),armor:(owner,amount)=>{if(amount>0){s.players[owner].armor+=amount;emit({kind:'armor',owner,amount});}},settle:()=>{
     if(s.phase==='finished'||processingDamage)return;
     // Damage reactions resolve before removing mortally wounded minions, so
     // armor and draw effects can trigger on their source's lethal damage.
@@ -370,7 +370,7 @@ function resolution(s:GameState):Resolver {
     while((heroSecretEvents.length||damageQueue.length)&&(s as GameState).phase!=='finished'){
       if(heroSecretEvents.length){const e=heroSecretEvents.shift()!;triggerSecrets(s,e.owner,'friendlyHeroDamaged',e.target,undefined,undefined,e.amount,ops);continue;}
       requireRule(--budget>=0,'효과 연쇄 처리 한도를 초과했습니다.');
-      const next=damageQueue.shift()!;resolveEffects(s,next.effects,{owner:next.owner,source:next.source,eventTarget:next.eventTarget,eventAmount:next.eventAmount,partCopy:next.partCopy},ops);
+      const next=damageQueue.shift()!;resolveEffects(s,next.effects,{owner:next.owner,source:next.source,eventTarget:next.eventTarget,eventAmount:next.eventAmount,noDelayedReturn:next.noDelayedReturn,partCopy:next.partCopy},ops);
     }
     processingDamage=false;
     if((s as GameState).phase==='finished'){
@@ -428,7 +428,7 @@ function resolution(s:GameState):Resolver {
         emitVisual(s,{kind:'deathrattle',side:next.owner,target:visualTarget(next.source)});
         if(next.source.kind==='minion'&&!announcedRattles.has(next.source.minion)){announcedRattles.add(next.source.minion);emit({kind:'deathrattle',owner:next.owner,target:next.source});}
       }
-      resolveEffects(s,next.effects,{owner:next.owner,source:next.source,eventTarget:next.eventTarget,eventCardId:next.eventCardId,eventOwner:next.eventOwner,eventAmount:next.eventAmount,partCopy:next.partCopy},ops);
+      resolveEffects(s,next.effects,{owner:next.owner,source:next.source,eventTarget:next.eventTarget,eventCardId:next.eventCardId,eventOwner:next.eventOwner,eventAmount:next.eventAmount,noDelayedReturn:next.noDelayedReturn,partCopy:next.partCopy},ops);
     }
     processing=false;
   }};
@@ -530,7 +530,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   }
   const overloadCard=effects?.reduce((n,e)=>n+(e.kind==='overload'?e.amount:0),0)??0;
   if(def.kind!=='minion'){const ops=resolution(s);ops.event({kind:'cardPlayed',owner:id,cardId:def.id});if(overloadCard)ops.event({kind:'overloadCardPlayed',owner:id,overload:overloadCard});ops.settle();if(s.phase==='finished')return;}
-  if(def.kind==='spell'||def.kind==='coin'||def.kind==='secret'){const ops=resolution(s);ops.event({kind:'spellPlayed',owner:id,target:chosen,cardId:def.id,partCopy:isPart(def)?{used:false,forbidden:!!card.noPartRecursion}:undefined});if(def.kind==='secret')ops.event({kind:'secretPlayed',owner:id});ops.settle();if(s.phase==='finished')return;}
+  if(def.kind==='spell'||def.kind==='coin'||def.kind==='secret'){const ops=resolution(s);ops.event({kind:'spellPlayed',owner:id,target:chosen,cardId:def.id,noDelayedReturn:card.noDelayedReturn,partCopy:isPart(def)?{used:false,forbidden:!!card.noPartRecursion}:undefined});if(def.kind==='secret')ops.event({kind:'secretPlayed',owner:id});ops.settle();if(s.phase==='finished')return;}
   switch(def.kind){
     case 'minion':{
       const m=summon(s,id,def.id,card,position as number|undefined)!;

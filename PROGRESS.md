@@ -1,3 +1,15 @@
+## 2026-11-28 — RUNEHALL v0.343.0
+
+- Class cards use a uniformly 20% thicker painted rim. The nine existing material textures have stronger highlights and deeper grooves. Folded handset thumbnails use the same textures at a separate display scale.
+- The material layer sits inside the existing card frame, with card dimensions, information layout, neutral cards, and the external green action glow preserved.
+- The offline build keeps the v0.342.0 Pages executable, including the reward-road and mobile battle updates. It replaces the material stylesheet section and package version marker, then regenerates the PWA integrity manifest.
+
+## 2026-11-28 — RUNEHALL v0.342.0
+
+- Short landscape battles mirror the hand counts, hand thumbnails and mana readouts. Deck counters sit on the left. The expanded hand keeps its card dimensions and reserves room for a two-column mana panel, including spent, future and overloaded slots.
+- The public action rail omits plain turn transitions while retaining turn-boundary effects and stored history. Mobile taps open an entry and native scrolling can keep older entries in view. Mouse hover remains available on large screens.
+- The offline/PWA build for this release combines the published v0.341.0 reward-track executable with the battle UI from this branch. The v0.341.0 Pages commit is pinned and its game files are checksum-verified before assembly.
+
 ## 2026-11-28 — RUNEHALL v0.340.0
 
 - Class textures form a continuous bevel around all four edges. Actionable cards, units, heroes and powers use a shared green glow.

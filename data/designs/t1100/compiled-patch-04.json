@@ -382,8 +382,7 @@
         "kind": "bounce",
         "target": "chosen",
         "discount": 2,
-        "minimum": 1,
-        "nonStacking": true
+        "minimum": 1
       }
     ]
   },
@@ -960,21 +959,10 @@
     "endTurn": [
       {
         "kind": "damage",
-        "target": "enemyHero",
-        "amount": 3,
-        "condition": {
-          "kind": "not",
-          "condition": {
-            "kind": "enemyMinionCount",
-            "minCount": 1
-          }
-        }
-      },
-      {
-        "kind": "damage",
         "target": "highestEnemyMinion",
         "amount": 4,
-        "resonanceBonusCap": 3
+        "resonanceBonusCap": 3,
+        "fallbackHeroAmount": 3
       }
     ]
   },

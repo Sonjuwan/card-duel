@@ -21,7 +21,7 @@ export interface EffectOps {
   drawCard(owner:PlayerId):string|undefined;
   summon(owner:PlayerId, cardId:string,card?:import('./types.ts').CardInstance,position?:number,source?:PlayerId,observe?:boolean):Minion|undefined;
   deathPlacement(minion:Minion):DeathPlacement|undefined;
-  addCard(owner:PlayerId,cardId:string,noPartRecursion?:boolean,discount?:number):void;
+  addCard(owner:PlayerId,cardId:string,noPartRecursion?:boolean,discount?:number,noDelayedReturn?:boolean):void;
   armor(owner:PlayerId,amount:number):void;
   weaponEquipped(owner:PlayerId):void;
   overload(owner:PlayerId):void;
@@ -134,7 +134,6 @@ function validateCondition(condition:unknown,context:string,rule?:TargetRule,dep
     case 'undeadDeath':check(condition.when==='ownTurn'||condition.when==='previousOpponentTurn');break;
     case 'chosenSide':check(condition.side==='friendly'||condition.side==='enemy');break;
     case 'noChosen':case 'successfulBounce':check(!!rule);break;
-    case 'outsideSourceLimit':case 'eventShadowMissing':break;
     case 'sourceDidNotAttack':case 'sourceCombatDeath':check(context==='trigger');break;
     case 'eventTargetAlive':case 'eventFriendly':check(context==='event');break;
     case 'eventHadDeathrattle':check(context==='event');break;
@@ -186,7 +185,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
         requireRule(record(e.bonusIf)&&integer(e.bonusIf.amount,1,100),'잘못된 조건부 수치');
         validateCondition(e.bonusIf.condition,context,rule);
       }
-      if(e.kind==='damage')requireRule([e.frozenBonus,e.resonanceBonusCap].every(v=>v===undefined||integer(v,1,20)),'잘못된 조건부 피해');
+      if(e.kind==='damage')requireRule([e.frozenBonus,e.resonanceBonusCap,e.fallbackHeroAmount].every(v=>v===undefined||integer(v,1,20)),'잘못된 조건부 피해');
       if(e.kind==='damage')requireRule(e.per===undefined||['friendlyDeaths','lockedMana','partMastery'].some(k=>k===e.per),'잘못된 피해 배율');
       if(e.kind==='heal')requireRule(e.per===undefined||['partMastery','otherFriendlyShields'].some(k=>k===e.per),'잘못된 회복 배율');
       if(e.kind==='damage'&&e.amountMax!==undefined)requireRule(integer(e.amountMax,e.amount as number,100),'무작위 피해 범위가 잘못됐습니다.');
@@ -210,7 +209,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       if(e.kind==='copyPrintedStats')requireRule(context==='battlecry'&&e.target==='chosen'&&rule==='anyMinion','잘못된 기본 능력치 복사');
       if(e.kind==='reduceAttack')requireRule(integer(e.amount,1,100),'잘못된 공격력 감소');
       if(e.kind==='markPrey')requireRule(context==='spell'&&rule==='enemyMinion'&&e.target==='chosen','잘못된 사냥감 표식');
-      if(e.kind==='bounce')requireRule((e.discount===undefined||integer(e.discount,-10,10))&&(e.minimum===undefined||integer(e.minimum,0,10))&&(e.perMech===undefined||typeof e.perMech==='boolean')&&(e.preserveOnOverflow===undefined||typeof e.preserveOnOverflow==='boolean')&&(e.nonStacking===undefined||typeof e.nonStacking==='boolean'),'잘못된 반환 카드 할인');
+      if(e.kind==='bounce')requireRule((e.discount===undefined||integer(e.discount,-10,10))&&(e.minimum===undefined||integer(e.minimum,0,10))&&(e.perMech===undefined||typeof e.perMech==='boolean')&&(e.preserveOnOverflow===undefined||typeof e.preserveOnOverflow==='boolean'),'잘못된 반환 카드 할인');
       if(e.kind==='betrayal')requireRule(e.target==='chosen'&&rule==='enemyMinion','배반은 적 하수인 하나를 선택해야 합니다.');
       if(e.kind==='consumeChosen')requireRule(context==='battlecry'&&rule==='friendlyAdjacentMinion'&&e.target==='chosen','잘못된 인접 희생');
       if(e.kind==='transform')requireRule((e.baseAttack===undefined||integer(e.baseAttack,0,100))&&(e.baseHealth===undefined||integer(e.baseHealth,1,100))&&typeof e.cardId==='string'&&Object.hasOwn(catalog,e.cardId)&&catalog[e.cardId].kind==='minion','잘못된 변신 카드');
@@ -461,8 +460,6 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
       case 'noChosen':return !chosen;
       case 'successfulBounce':return successfulBounce;
       case 'sourceDidNotAttack':return ctx.source?.kind==='minion'&&!(ctx.source.minion.attacksMadeThisTurn??0);
-      case 'eventShadowMissing':return !p.shadowformLevel;
-      case 'outsideSourceLimit':return !ctx.noDelayedReturn;
       case 'previousCards':return p.cardsPlayedThisTurn-1>=c.min;
       case 'eventCost':return !!ctx.eventCardId&&s.catalog[ctx.eventCardId].cost>=c.min;
       case 'sourceCombatDeath':return ctx.source?.kind==='minion'&&!!ctx.source.minion.diedInCombat&&s.activePlayer===ctx.owner;
@@ -498,7 +495,9 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
         const conditional=e.bonusIf&&matchesCondition(e.bonusIf.condition)?e.bonusIf.amount:0;
         const units=e.per==='friendlyDeaths'?nDeaths():e.per==='lockedMana'?p.lockedMana:e.per==='partMastery'?partMastery():1;
         if(!units)break;
-        for(const c of select(s,ctx,e.target,e.tribe,e)){comboApplied=true;dealDamage(c,e.amount*units+conditional+(c.kind==='minion'&&c.minion.frozenThroughTurn!==undefined?e.frozenBonus??0:0)+Math.min(e.resonanceBonusCap??0,p.elementalStreak??0)+(e.amountMax===undefined?0:Math.floor(random(s)*(e.amountMax-e.amount+1)))+bonus+healthBonus+(ctx.comboActive?e.bonusIfCombo??0:0)+(ctx.spellDamage??0));}break;
+        const pool=select(s,ctx,e.target,e.tribe,e);
+        if(!pool.length&&e.fallbackHeroAmount!==undefined)dealDamage(hero(other(ctx.owner)),e.fallbackHeroAmount);
+        for(const c of pool){comboApplied=true;dealDamage(c,e.amount*units+conditional+(c.kind==='minion'&&c.minion.frozenThroughTurn!==undefined?e.frozenBonus??0:0)+Math.min(e.resonanceBonusCap??0,p.elementalStreak??0)+(e.amountMax===undefined?0:Math.floor(random(s)*(e.amountMax-e.amount+1)))+bonus+healthBonus+(ctx.comboActive?e.bonusIfCombo??0:0)+(ctx.spellDamage??0));}break;
       }
       case 'damageDistinct':{
         const pool=minions(s,other(ctx.owner));
@@ -543,7 +542,7 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
       case 'discountNextSpell':p.nextSpellDiscount=(p.nextSpellDiscount??0)+e.amount;break;
       case 'enemyFreeSpellsNextTurn':s.players[other(ctx.owner)].freeSpellsNextTurn=true;break;
       case 'destroyEnemyWeaponDraw':{const enemy=s.players[other(ctx.owner)],durability=enemy.weapon?.durability??0;enemy.weapon=null;for(let i=0;i<durability;i++)ops.draw(ctx.owner);break;}
-      case 'copySpellToOther':if(ctx.eventCardId&&ctx.eventOwner!==undefined)ops.addCard(other(ctx.eventOwner),ctx.eventCardId);break;
+      case 'copySpellToOther':if(ctx.eventCardId&&ctx.eventOwner!==undefined)ops.addCard(other(ctx.eventOwner),ctx.eventCardId,ctx.partCopy?.forbidden,undefined,ctx.noDelayedReturn);break;
       case 'setHeroHealth':if(ctx.chosen?.kind==='hero'){const h=s.players[ctx.chosen.player];h.health=Math.min(h.maxHealth??RULES.heroHealth,e.amount);}break;
       case 'replaceHero':if(ctx.source?.kind==='minion'&&p.board.includes(ctx.source.minion)){
         const w=s.catalog[e.weaponCardId];if(w.kind!=='weapon')break;
@@ -649,7 +648,7 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
         const subject=ctx.eventTarget;
         if(e.from==='event'&&subject?.kind==='minion'){
           if(e.minCostForArmor!==undefined&&s.catalog[subject.minion.cardId].cost>=e.minCostForArmor)ops.armor(ctx.owner,e.placeArmor??0);
-          else summonNear(subject.minion.cardId);
+          else{const m=summonNear(subject.minion.cardId);if(m)m.lineage=subject.minion.lineage??subject.minion.instanceId;}
         }else if(e.from==='enemy'){
           const c=select(s,ctx,'randomEnemyMinion',undefined,{maxAttack:e.maxAttack})[0];
           if(c?.kind==='minion'){const m=summonNear(c.minion.cardId);if(m)m.lineage=c.minion.lineage??c.minion.instanceId;}
@@ -917,7 +916,7 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
         let pool=s.players[other(ctx.owner)][e.zone].filter(item=>{const c=s.catalog[item.cardId];return (!e.collectibleOnly||c.kind!=='coin'&&c.collectible!==false)&&(!e.minionOnly||c.kind==='minion');});
         for(let i=0;i<e.count&&pool.length;i++){
           const c=pool.splice(Math.floor(random(s)*pool.length),1)[0];
-          ops.addCard(ctx.owner,c.cardId,c.noPartRecursion,s.catalog[c.cardId].cost>=6?e.discountLarge:0);
+          ops.addCard(ctx.owner,c.cardId,c.noPartRecursion,s.catalog[c.cardId].cost>=6?e.discountLarge:0,c.noDelayedReturn);
           if(e.distinct)pool=pool.filter(item=>item.cardId!==c.cardId);
         }break;
       }

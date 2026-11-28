@@ -239,7 +239,7 @@ const ManaReadout=memo(function ManaReadout({mana,maxMana,lockedMana,pendingOver
   </div>;
 });
 export const HiddenHand=memo(function HiddenHand({count}:{count:number}){
-  return <div className="hidden-hand" aria-label={`상대 손패 ${count}장`}><div className="card-back-row" aria-hidden="true">{Array.from({length:Math.max(0,Math.min(10,count))},(_,i)=><span key={i} className={`opponent-card-slot ${fanSlot(i,Math.min(10,count))}`}><span className="card-back"><LocalCardBack/></span></span>)}</div><span className="hand-count">손패 {count}/10</span></div>;
+  return <div className="hidden-hand" aria-label={`상대 손패 ${count}장`}><div className="card-back-row" aria-hidden="true">{Array.from({length:Math.max(0,Math.min(10,count))},(_,i)=><span key={i} className={`opponent-card-slot ${fanSlot(i,Math.min(10,count))}`}><span className="card-back"><LocalCardBack/></span></span>)}</div><span className="hand-count">손패 {count}/10</span><span className="compact-hand-count" aria-hidden="true">{count}/10</span></div>;
 });
 export function DeckPile({player,label}:{player:PublicPlayer;label:string}){
   return <DeckReadout deckCount={player.deckCount} fatigue={player.fatigue} label={label}/>;

@@ -50,7 +50,7 @@ for(const card of cards.filter(relevant)){
       const bot=rankBotActions(view,catalog,0,6);
       for(const branch of branches){
         const rule=effectiveTargetRule(card,combo,branch);
-        const expected=rule?legalPublicTargets(view,0,rule,catalog,card.kind==='spell'):[];
+        const expected=rule?legalPublicTargets(view,0,rule,catalog,card.kind==='spell',1):[];
         const plan=planCard(view,0,catalog,'test-held',1,branch);
         if(!plan){assert.equal(expected.length,0,`${card.id} choice ${branch}`);continue;}
         const actions:Action[]=plan.action?[plan.action]:targetsFor(view,0,catalog,plan.selection).map(target=>{

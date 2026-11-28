@@ -1,8 +1,16 @@
+.compact-hand-count{display:none}
 @media (orientation:landscape) and (max-height:540px){
   .game-main .duel-screen.preview-compact .battle-arena.classic-table{
-    --rh-impact-size:clamp(27px,8dvh,38px);
+    --rh-impact-size:clamp(25px,7.45dvh,33px);
+    --rh-mobile-y:max(4px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+    --rh-mobile-hand-width:71px;
+    --rh-mobile-hand-height:44px;
+    --rh-mobile-mana-width:57px;
+    --rh-mobile-mana-gap:4px;
     --rh-mobile-edge:max(4px,env(safe-area-inset-right));
     --rh-mobile-left:max(5px,env(safe-area-inset-left));
+    --rh-mobile-deck-offset:45px;
+    --rh-mobile-deck-width:50px;
     --rh-mobile-gutter:max(58px,9dvw,calc(env(safe-area-inset-left) + 55px),calc(env(safe-area-inset-right) + 55px));
     border-width:1px;border-radius:10px;
     box-shadow:inset 0 0 0 1px #a6afac51;
@@ -21,34 +29,99 @@
     background:linear-gradient(transparent calc(50% - .5px),#cdb999a1 calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));opacity:1;
   }
   .game-main .duel-screen.preview-compact .arena-field>.battle-divider>span{visibility:hidden}
-  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand{
-    right:calc(var(--rh-mobile-edge) + 51px)!important;
-    max-width:none;
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand,
+  .game-main .duel-screen.preview-compact .arena-field .own-hand>.folded-hand{
+    left:auto!important;right:var(--rh-mobile-edge)!important;
+    box-sizing:border-box;display:grid!important;grid-template-columns:28px minmax(0,1fr);
+    place-items:center;gap:2px;padding:2px;
+    width:var(--rh-mobile-hand-width)!important;max-width:none;
+    height:var(--rh-mobile-hand-height)!important;max-height:none;
+    margin:0!important;border:1px solid var(--rh-edge);border-radius:8px;
+    background:var(--rh-metal);color:var(--rh-ink);box-shadow:none;
   }
-  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:not(:first-child){
-    margin-left:calc(min(2.3dvh,.86dvw) - 8dvh)!important;
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand{top:var(--rh-mobile-y)!important}
+  .game-main .duel-screen.preview-compact .arena-field .own-hand>.folded-hand{bottom:var(--rh-mobile-y)}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .hand-count{display:none!important}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .compact-hand-count{display:block}
+  .game-main .duel-screen.preview-compact .arena-field :is(.compact-hand-count,.folded-hand>b){
+    margin:0;padding:0;background:none;color:inherit;font:850 12px/1.1 system-ui;
+    font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap;
   }
-  .game-main .duel-screen.preview-compact .arena-right>.turn-control{
-    right:var(--rh-mobile-edge)!important;
+  .game-main .duel-screen.preview-compact .folded-hand>b::after{content:"/10"}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .card-back-row,
+  .game-main .duel-screen.preview-compact .own-hand .folded-cards{
+    position:relative;box-sizing:border-box;width:28px;height:32px;max-height:32px;
+    padding:0;margin:0;overflow:visible;
+  }
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot,
+  .game-main .duel-screen.preview-compact .own-hand .folded-cards i{
+    position:absolute;box-sizing:border-box;width:18px!important;height:27px!important;min-height:0;
+    inset:2px auto auto 5px;margin:0!important;border-radius:3px;
+    transform:rotate(-16deg)!important;transform-origin:bottom center;
+  }
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:not(:first-child){margin-left:0!important}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:nth-child(2),
+  .game-main .duel-screen.preview-compact .own-hand .folded-cards i:nth-child(2){transform:none!important}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:nth-child(3),
+  .game-main .duel-screen.preview-compact .own-hand .folded-cards i:nth-child(3){transform:rotate(16deg)!important}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .opponent-card-slot:nth-child(n+4){display:none!important}
+  .game-main .duel-screen.preview-compact .arena-field>.hidden-hand .card-back{
+    display:block;width:100%!important;height:100%!important;max-width:none;border-radius:3px;
+  }
+  .game-main .duel-screen.preview-compact .arena-right>.turn-control{right:var(--rh-mobile-edge)!important}
+  .game-main .duel-screen.preview-compact .arena-right>.resource-block{
+    left:calc(var(--rh-mobile-left) + var(--rh-mobile-deck-offset))!important;right:auto!important;
+    width:var(--rh-mobile-deck-width)!important;
+  }
+  .game-main .duel-screen.preview-compact .arena-right>.opponent-resources{top:var(--rh-mobile-y)!important}
+  .game-main .duel-screen.preview-compact .arena-right>.own-resources{
+    top:auto!important;bottom:var(--rh-mobile-y)!important;
+  }
+  .game-main .duel-screen.preview-compact .arena-right .resource-block .deck-pile{
+    display:grid!important;grid-template-columns:17px 1fr;gap:3px;
+    align-items:center;height:29px;min-width:43px!important;padding:2px!important;
+  }
+  .game-main .duel-screen.preview-compact .arena-right .resource-block .deck-stack{
+    width:16px!important;height:23px!important;min-width:0;transform:none;
+  }
+  .game-main .duel-screen.preview-compact .arena-right .resource-block .deck-number{
+    margin:0;font:850 16px/1 system-ui;font-variant-numeric:tabular-nums;
   }
   .game-main .duel-screen.preview-compact .battle-arena.classic-table>.arena-left{
-    inset:50% auto auto var(--rh-mobile-left)!important;translate:0 -50%;
-    width:var(--impact-width)!important;max-height:none;
-    --impact-size:var(--rh-impact-size);
-    --impact-width:calc(var(--impact-size) + 12px);
+    inset:25% auto 25% var(--rh-mobile-left)!important;translate:none;
+    height:auto!important;width:var(--impact-width)!important;max-height:none;
+    --impact-size:var(--rh-impact-size);--impact-width:calc(var(--impact-size) + 12px);
   }
-  .game-main .duel-screen.preview-compact .arena-left .impact-rail-shell{
-    --impact-size:inherit;--impact-count:3;
+  .game-main .duel-screen.preview-compact .arena-left .impact-rail-shell{--impact-size:inherit;height:100%}
+  .game-main .duel-screen.preview-compact .arena-left .impact-rail{
+    max-height:100%;display:flex;flex-direction:column;
+  }
+  .game-main .duel-screen.preview-compact .arena-left .impact-rail-entry{flex:none}
+  .game-main .duel-screen.preview-compact .arena-left .impact-latest{
+    position:absolute;left:calc(100% + 2px);bottom:0;min-width:21px;width:21px;min-height:24px;
+  }
+  .game-main .duel-screen.preview-compact .arena-left .impact-rail-shell>.impact-preview{
+    width:min(295px,calc(100dvw - 110px));max-height:calc(72dvh - 16px);
+    top:50%!important;translate:0 -50%;z-index:1;box-sizing:border-box;
   }
   .game-main .duel-screen.preview-compact .hero-zone .battle-dialogue-captions{
-    display:flex;flex-direction:column;justify-content:safe end;
-    left:var(--rh-mobile-left);width:min(23dvw,148px);overflow:hidden;
+    display:flex;flex-direction:column;justify-content:safe end;overflow:auto;scrollbar-width:none;
+    left:var(--rh-mobile-left);width:min(23dvw,148px);
+    max-height:calc(25dvh - var(--rh-mobile-y) - 47px);
+  }
+  .game-main .duel-screen.preview-compact .hero-zone .battle-dialogue-line{
+    grid-template-columns:18px minmax(0,1fr);align-items:center;
+    gap:3px;padding:2px 4px;font-size:10px;line-height:1.12;flex:none;
+  }
+  .game-main .duel-screen.preview-compact .hero-zone .battle-dialogue-line .dialogue-portrait{
+    width:18px;height:18px;
   }
   .game-main .duel-screen.preview-compact .enemy-hero-zone .battle-dialogue-captions{
-    top:47px;max-height:calc(50dvh - 1.5 * var(--rh-impact-size) - 55px);
+    top:calc(var(--rh-mobile-y) + 44px);
   }
   .game-main .duel-screen.preview-compact .self-hero-zone .battle-dialogue-captions{
-    bottom:3px;max-height:calc(50dvh - 1.5 * var(--rh-impact-size) - 10px);
+    bottom:calc(var(--rh-mobile-y) + 34px);
+    max-height:calc(25dvh - var(--rh-mobile-y) - 38px);
   }
 
   /* The overlay reaches at most halfway into the friendly minion row. All
@@ -57,7 +130,7 @@
     height:calc(37.5% - 3px)!important;max-height:none!important;
   }
   .game-main .duel-screen.preview-compact .arena-field .own-hand .battle-hand{
-    --rh-hand-gutter:max(60px,calc(var(--rh-mobile-edge) + 54px),calc(var(--rh-mobile-left) + 54px));
+    --rh-hand-gutter:max(60px,calc(var(--rh-mobile-edge) + 54px),calc(var(--rh-mobile-left) + var(--rh-mobile-deck-offset) + var(--rh-mobile-deck-width)));
     --rh-card-width:min(calc((100cqh - 9px) / 1.55),calc(100cqw - 20px));
     --rh-card-step:min(calc(var(--rh-card-width) + 4px),calc((100cqw - var(--rh-card-width) - 22px) / max(1,var(--hand-count) - 1)));
     inset:0 var(--rh-hand-gutter) 2px!important;margin:0!important;
@@ -76,24 +149,65 @@
   .game-main .duel-screen.preview-compact .own-hand .folded-hand[data-playable=true]{
     outline:none;box-shadow:0 0 6px #7ebc75;
   }
-  .game-main .duel-screen.preview-compact .folded-cards{width:30px;height:32px}
-  .game-main .duel-screen.preview-compact .folded-cards i{width:20px;height:30px;left:5px}
-  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana{
-    bottom:max(53px,calc(env(safe-area-inset-bottom) + 49px))!important;
+  .game-main .duel-screen.preview-compact .battle-arena>.battle-mana{
+    left:auto!important;right:var(--rh-mobile-edge)!important;
+    --rh-mana-inset:calc(var(--rh-mobile-y) + var(--rh-mobile-hand-height) + var(--rh-mobile-mana-gap));
   }
-  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.arena-right>.own-resources{
-    top:calc(50% + 24px)!important;bottom:auto!important;
+  .game-main .duel-screen.preview-compact .battle-arena>.enemy-mana{
+    top:var(--rh-mana-inset)!important;bottom:auto!important;
+  }
+  .game-main .duel-screen.preview-compact .battle-arena>.own-mana{
+    top:auto!important;bottom:var(--rh-mana-inset)!important;
+  }
+  .game-main .duel-screen.preview-compact .battle-mana .mana-display{
+    box-sizing:border-box;width:var(--rh-mobile-mana-width)!important;height:24px;
+    padding:1px 2px;gap:0;font-variant-numeric:tabular-nums;
+  }
+  .game-main .duel-screen.preview-compact .battle-mana .mana-number{font:850 14px/1 system-ui;color:#e5f5ff}
+  .game-main .duel-screen.preview-compact .battle-mana .mana-number small{color:inherit}
+  .game-main .duel-screen.preview-compact .battle-mana .mana-warning{
+    position:absolute;right:0;max-width:100%;padding:1px 2px;background:#252a40;color:#ffdfa7;
+    border-radius:3px;font:650 8px/1.1 system-ui;
+  }
+  .game-main .duel-screen.preview-compact .enemy-mana .mana-warning{top:100%}
+  .game-main .duel-screen.preview-compact .own-mana .mana-warning{bottom:100%}
+  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana{
+    top:calc(50% + 25px)!important;display:grid;align-items:end;
   }
   .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana .mana-display{
-    display:flex!important;align-items:center;flex-direction:column-reverse;gap:1px;
-    background:#25364a;
+    display:grid!important;justify-items:center;height:100%;max-height:153px;min-height:0;
+    grid-template-rows:auto minmax(0,1fr) auto;align-content:center;gap:2px;padding:3px 2px;background:#25364a;
+  }
+  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana .mana-number{
+    font-size:clamp(16px,4.6dvh,20px);white-space:nowrap;
+  }
+  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana .mana-warning{
+    position:static;white-space:normal;text-align:center;
   }
   .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana .mana-crystals{
-    display:flex!important;flex-direction:column-reverse;gap:1px;
+    display:grid!important;grid-template-columns:repeat(2,max-content);
+    grid-template-rows:repeat(5,minmax(0,1fr));gap:1px 3px;min-height:0;height:100%;
   }
   .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana .mana-crystal{
-    width:clamp(9px,3.1dvh,15px);height:clamp(3px,1dvh,6px);
-    border-radius:2px;flex:none;line-height:1;font-size:5px;
+    --rh-crystal-shape:polygon(50% 0,84% 18%,100% 72%,75% 100%,25% 100%,0 72%,16% 18%);
+    position:relative;display:grid;place-items:center;clip-path:var(--rh-crystal-shape);
+    width:clamp(14px,4.9dvh,22px);
+    height:100%;min-height:0;max-height:22px;
+    padding:0;border:0;border-radius:0;box-shadow:none;transform:none;box-sizing:border-box;
+    outline:0;background:#5f7796;color:#fff;line-height:1;font-size:8px;
+  }
+  .game-main .duel-screen.preview-compact .own-mana .mana-crystal.future::before{
+    content:"";position:absolute;inset:1px;background:#26384b;clip-path:var(--rh-crystal-shape);
+  }
+  .game-main .duel-screen.preview-compact .own-mana .mana-crystal.spent{
+    background:conic-gradient(from 12deg at 48% 46%,#2b5179,#15345e,#1b4970,#2c577d,#2b5179)!important;
+  }
+  .game-main .duel-screen.preview-compact .own-mana .mana-crystal.filled{
+    background:conic-gradient(from 12deg at 48% 46%,#d4f7ff,#53c1ff,#2c6fcd,#88d9ff,#d4f7ff)!important;
+  }
+  .game-main .duel-screen.preview-compact .own-mana .mana-crystal.locked{background:#685574!important}
+  .game-main .duel-screen.preview-compact .own-mana .mana-crystal.preview-spend{
+    background:conic-gradient(from 12deg at 48% 46%,#fff3ce,#eccc65,#a56832,#ffe398,#fff3ce)!important;
   }
 
   .game-main .duel-screen.preview-compact .arena-field .own-hand[data-hand-open=false] .battle-hand{display:none!important}
@@ -113,14 +227,5 @@
   }
   @media (prefers-reduced-motion:reduce){
     .game-main .duel-screen.preview-compact .arena-field .own-hand[data-hand-open=true] .battle-hand{transition:none}
-  }
-}
-
-@media (orientation:landscape) and (max-height:340px){
-  /* Short viewports reserve room for the deck above the mana and the hand
-     below it. Two vertical stacks keep all ten crystals legible. */
-  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana .mana-crystals{
-    display:grid!important;grid-template-columns:repeat(2,max-content);
-    grid-template-rows:repeat(5,auto);grid-auto-flow:column;
   }
 }
