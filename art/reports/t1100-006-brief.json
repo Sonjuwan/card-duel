@@ -1,0 +1,31 @@
+{
+  "batch": "t1100-006",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create original RUNEHALL fantasy card illustrations. One precisely aligned 2×2 portrait 3:4 sheet. Each of four equal separate panels is 3:4 vertical. Split at half width and half height, no borders, gaps, text, numbers, watermarks or framing. Keep each panel's primary object centered and well within safe margins around edges; no sharing between quadrants. Highest possible native resolution. Distinct style and value silhouette in each panel. Secondary silhouettes quiet, subdued background, sharp selective focal contrast. Each specified position must get exactly its own distinct painting.\nTOP LEFT: A fallen sentinel's empty stone outline refills from its heels with a single ribbon of soft blue light, dark cavern floor and humble gold accents; solemn oil portrait.\nTOP RIGHT: A massive freshly arrived armored figure casts an enormous violet shadow; three hidden amber pins activate only beneath its landing point. High-angle copper etching.\nBOTTOM LEFT: A concealed silver taut wire stretches across a cellar doorway, one boot touches it and a spring-loaded bronze plate snaps toward that single entrant, tight side close-up; desaturated maroon.\nBOTTOM RIGHT: A concealed device beneath the defended dais opens into a horseshoe of fire spreading toward several enemy silhouettes, sparkling hot amber low in the frame. Smoky black/salmon tempera.",
+  "cells": [
+    {
+      "card_id": "redemption",
+      "concept": "A fallen sentinel's empty stone outline refills from its heels with a single ribbon of soft blue light, dark cavern floor and humble gold accents; solemn oil portrait."
+    },
+    {
+      "card_id": "repentance",
+      "concept": "A massive freshly arrived armored figure casts an enormous violet shadow; three hidden amber pins activate only beneath its landing point. High-angle copper etching.",
+      "style_family": "우아한 장식화풍"
+    },
+    {
+      "card_id": "tripwire",
+      "concept": "A concealed silver taut wire stretches across a cellar doorway, one boot touches it and a spring-loaded bronze plate snaps toward that single entrant, tight side close-up; desaturated maroon."
+    },
+    {
+      "card_id": "fire_trap",
+      "concept": "A concealed device beneath the defended dais opens into a horseshoe of fire spreading toward several enemy silhouettes, sparkling hot amber low in the frame. Smoky black/salmon tempera.",
+      "style_family": "우아한 장식화풍"
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

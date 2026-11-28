@@ -1,0 +1,29 @@
+{
+  "batch": "t1100-007",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create original RUNEHALL fantasy card illustrations. One precisely aligned 2×2 portrait 3:4 sheet. Each of four equal separate panels is 3:4 vertical. Split at half width and half height, no borders, gaps, text, numbers, watermarks or framing. Keep each panel's primary object centered and well within safe margins around edges; no sharing between quadrants. Highest possible native resolution. Distinct style and value silhouette in each panel. Secondary silhouettes quiet, subdued background, sharp selective focal contrast. Each specified position must get exactly its own distinct painting.\nTOP LEFT: A frozen spring gate flips one charging figure back through the arch it came from, crystal motion trail signposting retreat. Navy and frosty rose limited palette.\nTOP RIGHT: Two chalk arrows diverge sharply at the instant a curved hidden mirror catches the attacking figure's gaze; move the visual aim toward one nearby guard, misty amber silent film look.\nBOTTOM LEFT: Exactly three lime-and-teal vipers angle outward from an upturned square trap next to a defended ally, top-down dark burgundy sand, elegant serpentine silhouette.\nBOTTOM RIGHT: A broad upright stack of eight layers of translucent teal frost closes just in front of a defended silhouette, high charcoal surround and a frosted flat top; no rebound or damage.",
+  "cells": [
+    {
+      "card_id": "freeze_trap",
+      "concept": "A frozen spring gate flips one charging figure back through the arch it came from, crystal motion trail signposting retreat. Navy and frosty rose limited palette."
+    },
+    {
+      "card_id": "misdirection",
+      "concept": "Two chalk arrows diverge sharply at the instant a curved hidden mirror catches the attacking figure's gaze; move the visual aim toward one nearby guard, misty amber silent film look."
+    },
+    {
+      "card_id": "snake_trap",
+      "concept": "Exactly three lime-and-teal vipers angle outward from an upturned square trap next to a defended ally, top-down dark burgundy sand, elegant serpentine silhouette."
+    },
+    {
+      "card_id": "ice_barrier",
+      "concept": "A broad upright stack of eight layers of translucent teal frost closes just in front of a defended silhouette, high charcoal surround and a frosted flat top; no rebound or damage."
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

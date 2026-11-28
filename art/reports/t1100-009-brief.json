@@ -1,0 +1,31 @@
+{
+  "batch": "t1100-009",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create original RUNEHALL fantasy card illustrations. One precisely aligned 2×2 portrait 3:4 sheet. Each of four equal separate panels is 3:4 vertical. Split at half width and half height, no borders, gaps, text, numbers, watermarks or framing. Keep each panel's primary object centered and well within safe margins around edges; no sharing between quadrants. Highest possible native resolution. Distinct style and value silhouette in each panel. Secondary silhouettes quiet, subdued background, sharp selective focal contrast. Each specified position must get exactly its own distinct painting.\nTOP LEFT: An amber halo sheds from a fallen ally and settles into a hard translucent shield around a wounded surviving figure behind it, visible rising transfer and shallow focus; pale bronze fresco.\nTOP RIGHT: A fallen silhouette is delicately impressed into one ivory paper shard caught just above a shadowed hand, enclosed in a faded plum ripple; fine-line ink and wash.\nBOTTOM LEFT: Hidden wall recess ejects a compact brass dart toward one attacker while a tiny three-wing scout drone emerges below it, blueprints visually suggested by material only, slate/copper semi-realism.\nBOTTOM RIGHT: A faceted indigo reflector redirects after-impact light toward a distant onyx throne, dropping one visible metal gear at its base. Hard angular geometric forms and crisp ivory lash.",
+  "cells": [
+    {
+      "card_id": "exp1_c_0054",
+      "concept": "An amber halo sheds from a fallen ally and settles into a hard translucent shield around a wounded surviving figure behind it, visible rising transfer and shallow focus; pale bronze fresco.",
+      "style_family": "우아한 장식화풍"
+    },
+    {
+      "card_id": "exp1_c_0058",
+      "concept": "A fallen silhouette is delicately impressed into one ivory paper shard caught just above a shadowed hand, enclosed in a faded plum ripple; fine-line ink and wash."
+    },
+    {
+      "card_id": "exp1_c_0240",
+      "concept": "Hidden wall recess ejects a compact brass dart toward one attacker while a tiny three-wing scout drone emerges below it, blueprints visually suggested by material only, slate/copper semi-realism.",
+      "style_family": "양식화된 반실사"
+    },
+    {
+      "card_id": "exp1_c_0291",
+      "concept": "A faceted indigo reflector redirects after-impact light toward a distant onyx throne, dropping one visible metal gear at its base. Hard angular geometric forms and crisp ivory lash."
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

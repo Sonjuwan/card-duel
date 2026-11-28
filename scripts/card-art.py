@@ -98,6 +98,14 @@ def compare(card, runtime):
     return {"status": "review" if differences else "matched", "differences": differences}
 
 
+def valid_candidate_size(size, assets):
+    return (size in (assets["runtime_candidate_px"], assets["legacy_candidate_px"])
+            or (isinstance(size, list) and len(size) == 2
+                and all(type(d) is int and d > 0 for d in size)
+                and size[0] * 4 == size[1] * 3
+                and assets["legacy_candidate_px"][0] <= size[0] <= assets["runtime_candidate_px"][0]))
+
+
 def audit_image(relative_path, size):
     path = (ART / relative_path).resolve()
     if not path.is_relative_to(ART):
@@ -145,13 +153,15 @@ def distribution(profiles, field, axes, scale):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--design", type=Path, default=ART / "card-design.json")
+    parser.add_argument("--art-only", action="store_true",
+                        help="Audit against the design snapshot without loading the game catalog")
     options = parser.parse_args()
     rules = load(ART / "art-direction.json")
     design = load(options.design)
     active = json.loads(subprocess.check_output(
-        ["node", str(ROOT / "scripts/card-art-catalog.mjs")], text=True))
+        ["node", str(ROOT / "scripts/card-art-catalog.mjs")], text=True)) if not options.art_only else None
     cards = indexed(design["cards"], "id")
-    engine = indexed(active["cards"], "id")
+    engine = indexed(active["cards"], "id") if active else {}
     profile_path = ART / "card-art-profiles.json"
     previous = indexed(load(profile_path), "card_id") if profile_path.exists() else {}
     profiles = {}
@@ -163,15 +173,15 @@ def main():
         profile = profile_for(card, previous.get(card_id, {}), design["version"],
                               rules["profile_fields"])
         profiles[card_id] = profile
-        comparison[card_id] = compare(card, engine.get(card_id))
+        if active:
+            comparison[card_id] = compare(card, engine.get(card_id))
         path = (profile.get("asset_paths") or {}).get("candidate")
         if not path:
             continue
         try:
             size = (profile.get("asset_paths") or {}).get("candidate_size",
                                                          rules["assets"]["runtime_candidate_px"])
-            if size not in [rules["assets"]["runtime_candidate_px"],
-                            rules["assets"]["legacy_candidate_px"]]:
+            if not valid_candidate_size(size, rules["assets"]):
                 raise ValueError("Candidate size is outside the configured sizes")
             features[card_id] = audit_image(path, size)
             digest = features[card_id][0]
@@ -186,7 +196,7 @@ def main():
     axes = [axis for group in stats["axes_anchors_0_50_100"].values() for axis in group]
     scale = stats["scale"]
     report = {
-        "design_version": design["version"], "runtime_catalog": active["file"],
+        "design_version": design["version"], "runtime_catalog": active["file"] if active else None,
         "counts": dict(Counter(row["status"] for row in comparison.values())),
         "runtime_only_ids": sorted(engine.keys() - cards.keys()),
         "removed_design_ids": sorted(previous.keys() - cards.keys()),
@@ -198,7 +208,8 @@ def main():
     }
     save(profile_path, [*profiles.values(), *(previous[k] for k in sorted(previous.keys() - cards.keys()))])
     save(ART / "art-manifest.json", manifest)
-    save(ART / "reports/catalog-and-assets.json", report)
+    report_name = "art-only-audit.json" if options.art_only else "catalog-and-assets.json"
+    save(ART / "reports" / report_name, report)
     save(ART / "art-progress.json", {
         "design_version": design["version"], "total": len(cards),
         "status_counts": dict(Counter(p["status"] for p in profiles.values())),

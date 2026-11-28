@@ -1,0 +1,29 @@
+{
+  "batch": "t1100-005",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create original RUNEHALL fantasy card illustrations. One precisely aligned 2×2 portrait 3:4 sheet. Each of four equal separate panels is 3:4 vertical. Split at half width and half height, no borders, gaps, text, numbers, watermarks or framing. Keep each panel's primary object centered and well within safe margins around edges; no sharing between quadrants. Highest possible native resolution. Distinct style and value silhouette in each panel. Secondary silhouettes quiet, subdued background, sharp selective focal contrast. Each specified position must get exactly its own distinct painting.\nTOP LEFT: Black honeycomb shock pad deforming around one incoming heavy sphere, strong white side light, cross section on slate, graphic industrial illustration.\nTOP RIGHT: A brass deployable defense stance module extending two triangular legs and a single tall shield, distinguished from a bolt or turbine, sky blue against timber, decorative hand-painted metal.\nBOTTOM LEFT: A warm column of light simultaneously folds back toward an assailant and wraps an injured hero in a thin curve, hidden until triggered, elegant white and vermilion chiaroscuro.\nBOTTOM RIGHT: An empty paving seam opens into ivory stepping stones as a compact spectral guardian catches a redirected heavy blow with their small shield, silhouette from ground level.",
+  "cells": [
+    {
+      "card_id": "exp1_t_0574",
+      "concept": "Black honeycomb shock pad deforming around one incoming heavy sphere, strong white side light, cross section on slate, graphic industrial illustration."
+    },
+    {
+      "card_id": "exp1_t_0575",
+      "concept": "A brass deployable defense stance module extending two triangular legs and a single tall shield, distinguished from a bolt or turbine, sky blue against timber, decorative hand-painted metal."
+    },
+    {
+      "card_id": "eye_for_eye",
+      "concept": "A warm column of light simultaneously folds back toward an assailant and wraps an injured hero in a thin curve, hidden until triggered, elegant white and vermilion chiaroscuro."
+    },
+    {
+      "card_id": "noble_sacrifice",
+      "concept": "An empty paving seam opens into ivory stepping stones as a compact spectral guardian catches a redirected heavy blow with their small shield, silhouette from ground level."
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

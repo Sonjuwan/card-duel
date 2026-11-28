@@ -1,0 +1,52 @@
+{
+  "batch": "t1100-002",
+  "rows": 3,
+  "columns": 3,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Original RUNEHALL dark medieval fantasy collectible card paintings. Create ONE portrait 3:4 sheet of exactly three equal columns and three equal rows, each tile precisely 3:4. Output native at least 1152x1536 if available. The boundary divisions are at exact thirds. NO borders, gaps, typography, numbers, text, UI or watermarks. Every cell shows an entirely separate painting, no crossing boundaries. Keep the whole focal motif in central 72% of each tile; isolate crisp outlines, localized high contrast, subdued secondary shapes and backgrounds. Treat motifs as original fantasy rather than reproducing any existing franchise. Nine distinct illustrations using the indicated concepts and diverse media, ordered row-major:\n1,1: A slim silver-haired drill officer raises a forked pennant sideways while an apprentice breaks through a gap in training shields. Bird's-eye blue-and-rust animation background.\n1,2: Undead vanguard with exposed age-worn jaw and fragmented lilac quilt armor, thrusting a notched shield through hanging links; fast profile, sea-green wash.\n1,3: A tiny obsidian thorn punctures a granite training effigy as two vivid vermilion pressure bands build around its upper limbs. Dramatic sparse charcoal.\n2,1: A scratched allied crest receives inlaid red and ochre bands that harden into a protective metal ridge as a defeated target falls in shadow. Close-up oil impasto.\n2,2: Several scuffed allied helmets half-buried below rise of up to three pale strategy folios, radial from the injured allies. Amber silhouette lithograph.\n2,3: A deck overseer with a braided gray beard hammers a training peg beside a recruit's buckler, abrasive posture, towering navy mast ropes. Side-on storybook gouache.\n3,1: A one-eyed shipboard smith with black linen apron tempers an upright turquoise blade in a bucket during heavy seas. Slanted horizon and subdued copper highlights.\n3,2: A lanky fighter grins with teeth clenched as two impacts on shields at flanks tighten scarlet coiled wraps around their fists. Bold maroon-and-salmon gesture painting.\n3,3: One sharply pointed white slash terminating at a cracked dark target column, backed by a shorter companion notch in the same column. Ivory-and-indigo ink only.",
+  "cells": [
+    {
+      "card_id": "charge_officer",
+      "concept": "A slim silver-haired drill officer raises a forked pennant sideways while an apprentice breaks through a gap in training shields. Bird's-eye blue-and-rust animation background."
+    },
+    {
+      "card_id": "vanguard_elite",
+      "concept": "Undead vanguard with exposed age-worn jaw and fragmented lilac quilt armor, thrusting a notched shield through hanging links; fast profile, sea-green wash."
+    },
+    {
+      "card_id": "inner_wrath",
+      "concept": "A tiny obsidian thorn punctures a granite training effigy as two vivid vermilion pressure bands build around its upper limbs. Dramatic sparse charcoal."
+    },
+    {
+      "card_id": "battle_frenzy",
+      "concept": "A scratched allied crest receives inlaid red and ochre bands that harden into a protective metal ridge as a defeated target falls in shadow. Close-up oil impasto.",
+      "style_family": "거친 회화체"
+    },
+    {
+      "card_id": "battle_rage",
+      "concept": "Several scuffed allied helmets half-buried below rise of up to three pale strategy folios, radial from the injured allies. Amber silhouette lithograph."
+    },
+    {
+      "card_id": "harsh_overseer",
+      "concept": "A deck overseer with a braided gray beard hammers a training peg beside a recruit's buckler, abrasive posture, towering navy mast ropes. Side-on storybook gouache.",
+      "style_family": "거친 회화체"
+    },
+    {
+      "card_id": "war_smith",
+      "concept": "A one-eyed shipboard smith with black linen apron tempers an upright turquoise blade in a bucket during heavy seas. Slanted horizon and subdued copper highlights."
+    },
+    {
+      "card_id": "frenzy_fighter",
+      "concept": "A lanky fighter grins with teeth clenched as two impacts on shields at flanks tighten scarlet coiled wraps around their fists. Bold maroon-and-salmon gesture painting.",
+      "style_family": "거친 회화체"
+    },
+    {
+      "card_id": "mortal_blow",
+      "concept": "One sharply pointed white slash terminating at a cracked dark target column, backed by a shorter companion notch in the same column. Ivory-and-indigo ink only."
+    }
+  ],
+  "candidate_size": [
+    360,
+    480
+  ]
+}

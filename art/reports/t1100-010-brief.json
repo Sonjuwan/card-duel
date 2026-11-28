@@ -1,0 +1,51 @@
+{
+  "batch": "t1100-010",
+  "rows": 3,
+  "columns": 3,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Official art for original RUNEHALL ancient fantasy collectible card set. One portrait 3:4 sheet with a precise three equal columns and three equal rows, all vertical 3:4. Output native 1152x1536 or larger if supported. Boundaries at exact thirds; no borders, gaps, letters, numbers, frame, watermark or adjacent spill. Center key shapes with at least 12% margin and strong silhouette and value separation. No uniform glow or palette. Quiet scenery, selective detailed focal points. Use distinctly different compositions/media as specified. Each cell independent and ordered row-major:\n1,1: Five leaning stone totems acquire upright bands of green mineral along cracks; the very smallest is newly emerging from soil. Flat wide amber basin; spring-green graphic shapes.\n1,2: A needle of bright frost pins a solitary maroon silhouette to a slate courtyard and immobilizes it in sharp concentric crystals. Thin drypoint, diagonal.\n1,3: A single rough basalt wedge emerges from and sharpens the edge of a raised allied tool, bold granular ochre crack with one glint. Macro charcoal and color chalk.\n2,1: Short red clay hare-shaped idol holds a breathing coal in a basket mouth and casts one ember to each neighboring spear tip. Low eye-level narrative gouache.\n2,2: Original coral-scaled fishfolk herald with translucent ruffled gills, small flippers, tilts a pearly shell to direct two wind loops at one ally. Rose coral side view watercolor.\n2,3: A field of stylized ochre hand prints flares together around a long maroon banner, with a carved totem and web-footed ally gaining cream rims. Flat tapestry composition.\n3,1: A fox-like creature made entirely from peeled fire ribbons with no solid body crouches to toss one ember at a distant stone dummy. Crimson and apricot brushwork, deep charcoal.\n3,2: An elemental made only of fine sand twists into two hollow raptor-like heads on one column, walking sideways across rippled dunes. Minimal ochre-gray pastel.\n3,3: A solitary earth fracture swallows an incantation's floating clay flecks before one heavy kick of grit hits its caster. Side section in moss-brown lithography.",
+  "cells": [
+    {
+      "card_id": "totem_resilience",
+      "concept": "Five leaning stone totems acquire upright bands of green mineral along cracks; the very smallest is newly emerging from soil. Flat wide amber basin; spring-green graphic shapes."
+    },
+    {
+      "card_id": "frost_jolt",
+      "concept": "A needle of bright frost pins a solitary maroon silhouette to a slate courtyard and immobilizes it in sharp concentric crystals. Thin drypoint, diagonal."
+    },
+    {
+      "card_id": "stone_edge",
+      "concept": "A single rough basalt wedge emerges from and sharpens the edge of a raised allied tool, bold granular ochre crack with one glint. Macro charcoal and color chalk."
+    },
+    {
+      "card_id": "ember_totem",
+      "concept": "Short red clay hare-shaped idol holds a breathing coal in a basket mouth and casts one ember to each neighboring spear tip. Low eye-level narrative gouache.",
+      "style_family": "거친 회화체"
+    },
+    {
+      "card_id": "wind_oracle",
+      "concept": "Original coral-scaled fishfolk herald with translucent ruffled gills, small flippers, tilts a pearly shell to direct two wind loops at one ally. Rose coral side view watercolor.",
+      "style_family": "신비로운 회화체"
+    },
+    {
+      "card_id": "blood_ritual",
+      "concept": "A field of stylized ochre hand prints flares together around a long maroon banner, with a carved totem and web-footed ally gaining cream rims. Flat tapestry composition."
+    },
+    {
+      "card_id": "flame_spirit",
+      "concept": "A fox-like creature made entirely from peeled fire ribbons with no solid body crouches to toss one ember at a distant stone dummy. Crimson and apricot brushwork, deep charcoal."
+    },
+    {
+      "card_id": "dust_wraith",
+      "concept": "An elemental made only of fine sand twists into two hollow raptor-like heads on one column, walking sideways across rippled dunes. Minimal ochre-gray pastel."
+    },
+    {
+      "card_id": "earth_shock",
+      "concept": "A solitary earth fracture swallows an incantation's floating clay flecks before one heavy kick of grit hits its caster. Side section in moss-brown lithography."
+    }
+  ],
+  "candidate_size": [
+    360,
+    480
+  ]
+}

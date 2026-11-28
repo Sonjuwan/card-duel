@@ -1,0 +1,668 @@
+{
+  "design_version": "Runehall T1100",
+  "runtime_catalog": null,
+  "counts": {},
+  "runtime_only_ids": [],
+  "removed_design_ids": [],
+  "runtime_fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "cards": {},
+  "asset_errors": {},
+  "similarity_flags": [
+    {
+      "ids": [
+        "blood_veteran",
+        "eye_for_eye"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9548
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "battle_frenzy"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9799
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "weapon_upgrade"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9684
+    },
+    {
+      "ids": [
+        "great_waraxe",
+        "stone_edge"
+      ],
+      "identical": false,
+      "dhash_distance": 34,
+      "color_similarity": 0.9736
+    },
+    {
+      "ids": [
+        "twin_cleave",
+        "tripwire"
+      ],
+      "identical": false,
+      "dhash_distance": 26,
+      "color_similarity": 0.952
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "war_smith"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9583
+    },
+    {
+      "ids": [
+        "charge_officer",
+        "exp1_c_0240"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9853
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "weapon_upgrade"
+      ],
+      "identical": false,
+      "dhash_distance": 33,
+      "color_similarity": 0.9543
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "grommash_hellscream"
+      ],
+      "identical": false,
+      "dhash_distance": 24,
+      "color_similarity": 0.9632
+    },
+    {
+      "ids": [
+        "battle_frenzy",
+        "stone_edge"
+      ],
+      "identical": false,
+      "dhash_distance": 29,
+      "color_similarity": 0.9871
+    },
+    {
+      "ids": [
+        "war_smith",
+        "exp1_c_0240"
+      ],
+      "identical": false,
+      "dhash_distance": 25,
+      "color_similarity": 0.9625
+    },
+    {
+      "ids": [
+        "weapon_upgrade",
+        "stone_edge"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9648
+    },
+    {
+      "ids": [
+        "gorehowl",
+        "storm_mace"
+      ],
+      "identical": false,
+      "dhash_distance": 28,
+      "color_similarity": 0.9721
+    },
+    {
+      "ids": [
+        "grommash_hellscream",
+        "stone_edge"
+      ],
+      "identical": false,
+      "dhash_distance": 37,
+      "color_similarity": 0.9602
+    },
+    {
+      "ids": [
+        "tripwire",
+        "snake_trap"
+      ],
+      "identical": false,
+      "dhash_distance": 27,
+      "color_similarity": 0.9527
+    },
+    {
+      "ids": [
+        "ogre",
+        "rust_collector"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9687
+    }
+  ],
+  "target_axes": {
+    "body_bulk": {
+      "count": 4,
+      "mean": 54.5,
+      "stddev": 25.342651794948374
+    },
+    "angularity": {
+      "count": 1,
+      "mean": 82,
+      "stddev": 0.0
+    },
+    "head_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "neck_length": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shoulder_width": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "limb_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "face_shape": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "symmetry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "upper_body_weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "gear_scale": {
+      "count": 2,
+      "mean": 74,
+      "stddev": 6.0
+    },
+    "wear": {
+      "count": 1,
+      "mean": 77,
+      "stddev": 0.0
+    },
+    "material": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "exaggeration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "otherworldliness": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "intimidation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "emotion_intensity": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "confidence": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "humor": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "motion": {
+      "count": 4,
+      "mean": 60,
+      "stddev": 21.805962487356524
+    },
+    "weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "distance": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "elevation": {
+      "count": 4,
+      "mean": 60.75,
+      "stddev": 36.4580238082099
+    },
+    "yaw": {
+      "count": 2,
+      "mean": 90,
+      "stddev": 5.0
+    },
+    "tilt": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "perspective": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "subject_x": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "occupancy": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "tension": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "realism": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "brushwork": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shape_detail": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "rendering": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "edge": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "palette_breadth": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "mood": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "ornament": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "texture": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "lighting_drama": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "light_size": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "temperature": {
+      "count": 8,
+      "mean": 49.375,
+      "stddev": 23.259070811191062
+    },
+    "palette_relation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "era": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "range": {
+      "count": 3,
+      "mean": 38,
+      "stddev": 36.8057966449127
+    },
+    "concentration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "direction": {
+      "count": 1,
+      "mean": 80,
+      "stddev": 0.0
+    },
+    "geometry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "physicality": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "duration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "volatility": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "flow": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    }
+  },
+  "observed_axes": {
+    "body_bulk": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "angularity": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "head_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "neck_length": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shoulder_width": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "limb_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "face_shape": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "symmetry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "upper_body_weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "gear_scale": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "wear": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "material": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "exaggeration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "otherworldliness": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "intimidation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "emotion_intensity": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "confidence": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "humor": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "motion": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "distance": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "elevation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "yaw": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "tilt": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "perspective": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "subject_x": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "occupancy": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "tension": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "realism": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "brushwork": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shape_detail": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "rendering": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "edge": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "palette_breadth": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "mood": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "ornament": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "texture": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "lighting_drama": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "light_size": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "temperature": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "palette_relation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "era": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "range": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "concentration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "direction": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "geometry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "physicality": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "duration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "volatility": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "flow": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    }
+  },
+  "styles": {
+    "거친 회화체": 8,
+    "양식화된 반실사": 4,
+    "우아한 장식화풍": 11,
+    "만화적 판타지": 4,
+    "신비로운 회화체": 2,
+    "장엄한 극화체": 1
+  }
+}

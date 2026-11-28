@@ -1,0 +1,32 @@
+{
+  "batch": "t1100-004",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create original RUNEHALL fantasy card illustrations. One precisely aligned 2×2 portrait 3:4 sheet. Each of four equal separate panels is 3:4 vertical. Split at half width and half height, no borders, gaps, text, numbers, watermarks or framing. Keep each panel's primary object centered and well within safe margins around edges; no sharing between quadrants. Highest possible native resolution. Distinct style and value silhouette in each panel. Secondary silhouettes quiet, subdued background, sharp selective focal contrast. Each specified position must get exactly its own distinct painting.\nTOP LEFT: A knurled copper bolt wedged diagonally into a cracked brass automaton shoulder plate, holding two separated edges together; ochre side light, close-up oil impasto.\nTOP RIGHT: A copper turbine booster with three copper fins briefly overclocking a single cylinder beneath it; vermilion heated sectors against gray workshop chalk, frontal focal.\nBOTTOM LEFT: A pale jade articulated repair circuit spreads across a torn metal shell like an open hand soldering it shut, top-down, dim violet surroundings, carved enamel.\nBOTTOM RIGHT: An offset pear-shaped cream-and-orange fuel capsule feeds a dark mechanical engine through a single narrow umbilical, cropped hands absent, geometric woodblock style.",
+  "cells": [
+    {
+      "card_id": "exp1_t_0570",
+      "concept": "A knurled copper bolt wedged diagonally into a cracked brass automaton shoulder plate, holding two separated edges together; ochre side light, close-up oil impasto.",
+      "style_family": "거친 회화체"
+    },
+    {
+      "card_id": "exp1_t_0571",
+      "concept": "A copper turbine booster with three copper fins briefly overclocking a single cylinder beneath it; vermilion heated sectors against gray workshop chalk, frontal focal."
+    },
+    {
+      "card_id": "exp1_t_0572",
+      "concept": "A pale jade articulated repair circuit spreads across a torn metal shell like an open hand soldering it shut, top-down, dim violet surroundings, carved enamel.",
+      "style_family": "우아한 장식화풍"
+    },
+    {
+      "card_id": "exp1_t_0573",
+      "concept": "An offset pear-shaped cream-and-orange fuel capsule feeds a dark mechanical engine through a single narrow umbilical, cropped hands absent, geometric woodblock style.",
+      "style_family": "우아한 장식화풍"
+    }
+  ],
+  "candidate_size": [
+    384,
+    512
+  ]
+}

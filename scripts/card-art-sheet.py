@@ -25,7 +25,10 @@ def main():
     path = art.ART / "card-art-profiles.json"
     profiles = art.indexed(art.load(path), "card_id")
     rules = art.load(art.ART / "art-direction.json")
-    size = tuple(rules["assets"]["runtime_candidate_px"])
+    dimensions = brief.get("candidate_size", rules["assets"]["runtime_candidate_px"])
+    if not art.valid_candidate_size(dimensions, rules["assets"]):
+        parser.error("Candidate size must follow the official 3:4 asset range")
+    size = tuple(dimensions)
     master = art.ART / "masters" / f"{batch}.png"
     directory = art.ART / "candidates" / batch
     if directory.exists() or master.exists():
@@ -37,10 +40,12 @@ def main():
             parser.error(f"Reviewed artwork is already recorded for {card_id}")
     with Image.open(args.sheet) as sheet:
         width, height = sheet.size
-        cell_w, cell_h = width // columns, height // rows
-        if (sheet.format != "PNG" or width % columns or height % rows
-                or cell_w * 4 != cell_h * 3 or cell_w < size[0] or cell_h < size[1]):
-            parser.error("PNG cells must be exact 3:4 and at least runtime size")
+        scale = min(width // (columns * 3), height // (rows * 4))
+        cell_w, cell_h = scale * 3, scale * 4
+        excess_x, excess_y = width - columns * cell_w, height - rows * cell_h
+        if (sheet.format != "PNG" or excess_x > columns * 4 or excess_y > rows * 4
+                or cell_w < size[0] or cell_h < size[1]):
+            parser.error("PNG grid must have 3:4 cells at least as large as the candidate")
         sheet.load()
         directory.mkdir(parents=True)
         master.parent.mkdir(exist_ok=True)
@@ -48,7 +53,10 @@ def main():
         for index, (card_id, cell) in enumerate(cells.items()):
             y, x = divmod(index, columns)
             candidate = directory / f"{card_id}.webp"
-            crop = sheet.crop((x * cell_w, y * cell_h, (x + 1) * cell_w, (y + 1) * cell_h))
+            left = round((x + .5) * width / columns - cell_w / 2)
+            top = round((y + .5) * height / rows - cell_h / 2)
+            bounds = (left, top, left + cell_w, top + cell_h)
+            crop = sheet.crop(bounds)
             crop.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(
                 candidate, "WEBP", quality=86, method=6)
             profile = profiles[card_id]
@@ -61,10 +69,12 @@ def main():
             profile.update(
                 prompt=brief["prompt"],
                 generation_tool_and_parameters={"tool": brief["tool"], "batch": batch,
-                                                "grid": [rows, columns], "cell": [y, x]},
+                                                "grid": [rows, columns], "cell": [y, x],
+                                                "pixel_crop": list(bounds)},
                 asset_paths={"master_sheet": str(master.relative_to(art.ART)),
                              "native_cell_size": [cell_w, cell_h],
-                             "candidate": str(candidate.relative_to(art.ART))},
+                             "candidate": str(candidate.relative_to(art.ART)),
+                             "candidate_size": dimensions},
                 hashes={"candidate_sha256": art.audit_image(
                     candidate.relative_to(art.ART), size)[0]},
                 status="generated", qa_scores=None, qa_evidence=None, observed_axes={})

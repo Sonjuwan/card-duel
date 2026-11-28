@@ -1,12 +1,12 @@
 {
   "shield_wall": {
-    "candidate": "candidates/handoff/shield_wall.webp",
-    "sha256": "d19e278d6aeffb52fda01030d0a560f769608eda4bf94e3fde676ccba50f07a1",
+    "candidate": "candidates/t1100-001/shield_wall.webp",
+    "sha256": "f6141998bc89bddc39952b0177d74bd538da39900386cc964448b995ff7a9cfe",
     "size": [
-      300,
-      400
+      360,
+      480
     ],
-    "status": "candidate"
+    "status": "generated"
   },
   "iron_axe": {
     "candidate": "candidates/pilot-02/iron_axe.webp",
@@ -14,6 +14,60 @@
     "size": [
       384,
       512
+    ],
+    "status": "generated"
+  },
+  "battle_cry": {
+    "candidate": "candidates/t1100-001/battle_cry.webp",
+    "sha256": "eb911658e7c4f83fe865d6228a0054169449faaddc61b9a84a756bf9addcb535",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "blood_veteran": {
+    "candidate": "candidates/t1100-001/blood_veteran.webp",
+    "sha256": "574ff45887e73b82c6d2bd44bd96f1d633cdd9ec3ee431717f97fe27912606e0",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "final_stand": {
+    "candidate": "candidates/t1100-001/final_stand.webp",
+    "sha256": "699aa1faaae0fb73075fa23f1ff50d06a6344e7e8179a2307ad059d8cfebdfd0",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "fatal_finish": {
+    "candidate": "candidates/t1100-001/fatal_finish.webp",
+    "sha256": "155fdbc24a057d8ca57d1c77b9c80152120f60ca42ebb30a46aa61dfddc17c30",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "great_waraxe": {
+    "candidate": "candidates/t1100-001/great_waraxe.webp",
+    "sha256": "80878a9c5857d61340659923f4155047cee6b99827c27246581978460dc71b63",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "test_of_steel": {
+    "candidate": "candidates/t1100-001/test_of_steel.webp",
+    "sha256": "4f7ea1d98e9eb0a926efad593399dfedd44c46e1086d97e77079c03081f50323",
+    "size": [
+      360,
+      480
     ],
     "status": "generated"
   },
@@ -26,6 +80,150 @@
     ],
     "status": "generated"
   },
+  "twin_cleave": {
+    "candidate": "candidates/t1100-001/twin_cleave.webp",
+    "sha256": "c6c49a59a4edeb558895b3938e6ad2079a2d0baf1aac4f331e7123f58ad727ae",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "champion_strike": {
+    "candidate": "candidates/t1100-001/champion_strike.webp",
+    "sha256": "205ded7fe56adc70ad7e4c7d1edea33f5f138ed4bbac47f8e2627211806969b4",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "charge_officer": {
+    "candidate": "candidates/t1100-002/charge_officer.webp",
+    "sha256": "bfe1b4ccc18ad4896c77b0b2ac7ea558dc8a713943b05ba15afaa94d59afbb0f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "vanguard_elite": {
+    "candidate": "candidates/t1100-002/vanguard_elite.webp",
+    "sha256": "2fb88bc05b0674e03956b2c75fd103e6a14fd6f5f4b4096cb149a5b7f298a5b8",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "inner_wrath": {
+    "candidate": "candidates/t1100-002/inner_wrath.webp",
+    "sha256": "1344656b562f146d271cee448524d4812903a45ad2f22f0d58d55a65ac02e57e",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "battle_frenzy": {
+    "candidate": "candidates/t1100-002/battle_frenzy.webp",
+    "sha256": "bcf8780c1dae6b5a31561fedecc21e6683c502e27946738a2e61ab2b007d8fac",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "battle_rage": {
+    "candidate": "candidates/t1100-002/battle_rage.webp",
+    "sha256": "07e3fc64c0aeba1505cfe5264aa0f081f1a38f8a5527d4ea0575cb956831c906",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "harsh_overseer": {
+    "candidate": "candidates/t1100-002/harsh_overseer.webp",
+    "sha256": "18fea9b3374647eb7e645c70636b32e6581e30b0d7ba4889d10a06acc91665f1",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "war_smith": {
+    "candidate": "candidates/t1100-002/war_smith.webp",
+    "sha256": "32eaf81c4d91aedfcd4301b861996e8172da2b0020ba6d70c59f1a8c84a401f1",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "frenzy_fighter": {
+    "candidate": "candidates/t1100-002/frenzy_fighter.webp",
+    "sha256": "c8781acf17aad2922d076fccb1e96faf49bf8866bc4c4046ac444d0561538188",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "mortal_blow": {
+    "candidate": "candidates/t1100-002/mortal_blow.webp",
+    "sha256": "5230edfbd3c393f87cd925a68b0db3a65d3b6939c08e0a2062bc9123975a2c7d",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "weapon_upgrade": {
+    "candidate": "candidates/t1100-003/weapon_upgrade.webp",
+    "sha256": "2225582c1acc4080c7408217bee1f06ed6d7cdd8bd3d215f3bdcf1f974d1083c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "brawl": {
+    "candidate": "candidates/t1100-003/brawl.webp",
+    "sha256": "1dc696e81346107664ab89be3fc93e5332c91a2d88374a412cca57b7ac233d2b",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "shield_slam": {
+    "candidate": "candidates/t1100-003/shield_slam.webp",
+    "sha256": "e8f30974198147db9739b5bc06daf7fcbeb8beabc9fdb62ccb68d3a3df9a1937",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "gorehowl": {
+    "candidate": "candidates/t1100-003/gorehowl.webp",
+    "sha256": "183ded2e902fcc5e2f4bff5a0415fd7b09bf5abc448580a9988a4081a0b64be0",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "grommash_hellscream": {
+    "candidate": "candidates/t1100-003/grommash_hellscream.webp",
+    "sha256": "0800e0eaaeacea491e9277846ba68ff5f90e9726887e5a5d41f429a6b26e38b4",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "lightning_debt": {
     "candidate": "candidates/handoff/lightning_debt.webp",
     "sha256": "6054bf77bf4673cf01d8017992556f016ce25a7e10b4a880b31cb241abffe58e",
@@ -35,12 +233,129 @@
     ],
     "status": "candidate"
   },
+  "thunderstorm": {
+    "candidate": "candidates/t1100-003/thunderstorm.webp",
+    "sha256": "29de4ff220b6b07c59922b3ad9b7fb313e81193ad1bc17ebbd7c26621caa740c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "wind_blessing": {
+    "candidate": "candidates/t1100-003/wind_blessing.webp",
+    "sha256": "01e6b9214c9175b7bae266d44fb53fe7eb1df91671a54e486c94a8ce61ab8981",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "storm_mace": {
+    "candidate": "candidates/t1100-003/storm_mace.webp",
+    "sha256": "9ab47af65a0f006d2dc732e6859ed5a033f4bc0c408e730f5cc5b23273346f8c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "ancestral_renewal": {
+    "candidate": "candidates/t1100-003/ancestral_renewal.webp",
+    "sha256": "2f7ae103d2aa023815e57e605853ddb0f4ccd034134326856b4193af7e6487d7",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "totem_resilience": {
+    "candidate": "candidates/t1100-010/totem_resilience.webp",
+    "sha256": "23e316810c073494dcd9b2eb0f05d14d2b091e298b5979d71428956e65d6f75c",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "frost_jolt": {
+    "candidate": "candidates/t1100-010/frost_jolt.webp",
+    "sha256": "620406d6bf279ec6e4a95348fb8eba8c82d49be9ae28951c6e06118e5ebe5412",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "stone_edge": {
+    "candidate": "candidates/t1100-010/stone_edge.webp",
+    "sha256": "3638210e6f77f4a061acd3947e9eb0ffbe25dfeacfda81f7f948490cc3f5f82a",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "ember_totem": {
+    "candidate": "candidates/t1100-010/ember_totem.webp",
+    "sha256": "85d896741b6860e66417fc4d5940dd51f6ab2bf7ef13181e32bb452770fc1d91",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
   "toad_curse": {
     "candidate": "candidates/pilot-02/toad_curse.webp",
     "sha256": "e04756ea7e7f63d757a44cfe1f21630872f5ded67567da6f3ab68df2b49c3fd5",
     "size": [
       384,
       512
+    ],
+    "status": "generated"
+  },
+  "wind_oracle": {
+    "candidate": "candidates/t1100-010/wind_oracle.webp",
+    "sha256": "3b1e034309347fc0c5d10e90cb2eae0542d54fc9078d1120bd6d8ced6b43821f",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "blood_ritual": {
+    "candidate": "candidates/t1100-010/blood_ritual.webp",
+    "sha256": "1adb3f21f95af8bb3c88025dc8254b03ac7ddf29ccdc0504192475f23c101d31",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "flame_spirit": {
+    "candidate": "candidates/t1100-010/flame_spirit.webp",
+    "sha256": "81f3b5170bb582e8e8a63b0bfa467b3fabf678a86b54d0cb616891ba4a7716de",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "dust_wraith": {
+    "candidate": "candidates/t1100-010/dust_wraith.webp",
+    "sha256": "835ebbe79436ced4a02cb0520fd48efc6b026c5bc7d4ec41a76035b3f0ed39ec",
+    "size": [
+      360,
+      480
+    ],
+    "status": "generated"
+  },
+  "earth_shock": {
+    "candidate": "candidates/t1100-010/earth_shock.webp",
+    "sha256": "05f03305dfddfeb450e4f6a607a6a2c0bdc02f68de1ab457746600433d5dcc3b",
+    "size": [
+      360,
+      480
     ],
     "status": "generated"
   },
@@ -61,6 +376,87 @@
       400
     ],
     "status": "candidate"
+  },
+  "eye_for_eye": {
+    "candidate": "candidates/t1100-005/eye_for_eye.webp",
+    "sha256": "0150a1c251afe29160b70917dc2964bbb2eca45cf0d0d2bcc37c613eb6221220",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "noble_sacrifice": {
+    "candidate": "candidates/t1100-005/noble_sacrifice.webp",
+    "sha256": "8ef4451cb863a788d767461c2662633656ff253662445de1753cf19fe900555b",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "redemption": {
+    "candidate": "candidates/t1100-006/redemption.webp",
+    "sha256": "e46b0242a2d294f9ee75a0ed6ae9ae6c4dc5f13b99f5b20d811639ce980e4754",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "repentance": {
+    "candidate": "candidates/t1100-006/repentance.webp",
+    "sha256": "dbd913ff2fd17ba74884bb61c741d500bc48a49e94f1e8bd460d082fc6a6a57d",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "tripwire": {
+    "candidate": "candidates/t1100-006/tripwire.webp",
+    "sha256": "14fa56952c13b37e1eca86f9d4c0d3439e7926e23d8a71dd0f26c59fd94cab74",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "fire_trap": {
+    "candidate": "candidates/t1100-006/fire_trap.webp",
+    "sha256": "b51417c2edd5546b0892b9b2e2ab95cab2a148e946f7b322de63f1a2accac5b0",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "freeze_trap": {
+    "candidate": "candidates/t1100-007/freeze_trap.webp",
+    "sha256": "af93e2ae2ea6a04dfbe18485bdbbf7357e202aa1da6c84819390f21e3c297e0d",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "misdirection": {
+    "candidate": "candidates/t1100-007/misdirection.webp",
+    "sha256": "f6c99a482744a20dcb59989b998394ab4c62d8035ee3c363bc06ee3877f7aa24",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "snake_trap": {
+    "candidate": "candidates/t1100-007/snake_trap.webp",
+    "sha256": "94c40ba322f36e90c02c49609e104c9194fe0a5f6ab40e19931f7b24f79476b7",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
   },
   "root_bloom": {
     "candidate": "candidates/handoff/root_bloom.webp",
@@ -115,6 +511,15 @@
       400
     ],
     "status": "candidate"
+  },
+  "ice_barrier": {
+    "candidate": "candidates/t1100-007/ice_barrier.webp",
+    "sha256": "8f8794db14cb90389fdf337169d42f06a40e7b8e96f32c9a60e7dc48a08cae76",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
   },
   "recruit": {
     "candidate": "candidates/handoff/recruit.webp",
@@ -272,6 +677,96 @@
   "iron_bear": {
     "candidate": "candidates/pilot-01/iron_bear.webp",
     "sha256": "02a67e6ec136f504a33d7bde56958da4e91866eb264940d12d91b6b6b877fb59",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0054": {
+    "candidate": "candidates/t1100-009/exp1_c_0054.webp",
+    "sha256": "09ba8abc3eb1c28cf3a3fab74c7efe84a53b48ad639f3c9ad4842e86f3d38eca",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0058": {
+    "candidate": "candidates/t1100-009/exp1_c_0058.webp",
+    "sha256": "c3afac185b5505ace89694e3c0669710da72149cdcca1bcbb23859b6b4fd34cf",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0240": {
+    "candidate": "candidates/t1100-009/exp1_c_0240.webp",
+    "sha256": "59c0be0894b1f661d2128ac966d124ae83658e4b94d5c35d3e176b56f11c3f70",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_c_0291": {
+    "candidate": "candidates/t1100-009/exp1_c_0291.webp",
+    "sha256": "0304a2741ee7365b5f0e9271f5ea7118a720c597195e4820b9f5446235f193e6",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0570": {
+    "candidate": "candidates/t1100-004/exp1_t_0570.webp",
+    "sha256": "8ba449cd751ffaac5c3b7a6e3efc24d2a12ec9a42624508245e2411298ff2c76",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0571": {
+    "candidate": "candidates/t1100-004/exp1_t_0571.webp",
+    "sha256": "35665cf054b67c155aa41dcd8f0383503dc89ccb14df799907b280994ce1ac43",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0572": {
+    "candidate": "candidates/t1100-004/exp1_t_0572.webp",
+    "sha256": "1a94845859b85a3cad4288540aae2ea39a9a2c981c821a2d4c2fbd9fab5dc95e",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0573": {
+    "candidate": "candidates/t1100-004/exp1_t_0573.webp",
+    "sha256": "60232088d7ce0aee23f0e02d13865c77cc6ba3fd7e5ac25fc55f8d69226c92f7",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0574": {
+    "candidate": "candidates/t1100-005/exp1_t_0574.webp",
+    "sha256": "0164bf800d5ea4f2e8d30ea26413fdf5e707479d82b84f4b3589bfd4e12c8045",
+    "size": [
+      384,
+      512
+    ],
+    "status": "generated"
+  },
+  "exp1_t_0575": {
+    "candidate": "candidates/t1100-005/exp1_t_0575.webp",
+    "sha256": "8723dfe900a1778015e81ec6386ab0b1c9cec1669a932e3eba918fed7ac9bc5d",
     "size": [
       384,
       512
