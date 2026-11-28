@@ -40,7 +40,7 @@ export interface DeveloperRuntimeStatus {rooms:{total:number;playing:number;wait
 export interface DeveloperStatus {role:'developer';version:string;collectible:number;rankCount:number;growthHash?:string;runtime?:DeveloperRuntimeStatus;aiModel?:{source:'local'|'release'|'default';catalogHash:string;games:number;promotions:number}}
 export interface DeckUpdate { revision: number; decks: AccountDeck[] }
 export interface RankInfo { rank:number; league:string; division:number; name:string; deckPower:number; intelligence:number;minimumXp?:number }
-export interface CardUnlock { cardId:string; power:number; xp:number }
+export interface CardUnlock { cardId:string; power:number; xp:number; costXp?:number }
 export interface RewardPreviewCard {
   id:string;
   name:string;
@@ -59,10 +59,12 @@ export interface RewardPath {
 export interface RewardRoadProgress {
   selectedPathId: string;
   paths: Record<string,{xp:number;complete:boolean}>;
-  schema?: 2;
+  schema?: 2 | 3;
+  prepaid?: Record<string,{spentXp:number;cardIds:string[]}>;
+  displayXp?: Record<string,number>;
   reservedXp?: number;
   legacyCompletionXp?: Record<string,number>;
   migration?: {previousPathId:string;previousPaths:RewardRoadProgress['paths'];lifetimeXp:number};
 }
-export interface GrowthView { ranks:RankInfo[]; unlocks:CardUnlock[]; starterIds:string[]; questOrder:string[]; questLength:number; winsPerRank:number; rewardPaths?:RewardPath[]; rewardRoadMode?:'sequential' }
+export interface GrowthView { ranks:RankInfo[]; unlocks:CardUnlock[]; starterIds:string[]; questOrder:string[]; questLength:number; winsPerRank:number; rewardPaths?:RewardPath[]; rewardRoadMode?:'sequential'; rewardXpPricing?:'rarity' }
 export interface MatchAward { matchId:string; rank:number; heroClass:Deck['heroClass']; outcome:'win'|'loss'|'draw'; eligible:boolean;mode?:'ranked'|'pvp';completedAt?:number;turns?:number;opponentClass?:Deck['heroClass'] }

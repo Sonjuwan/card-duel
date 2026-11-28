@@ -81,11 +81,11 @@ test('only the ranked worker retains counters, and its restored action continues
 
 test('settled quest XP completes the original road and carries into expansion without changing selection',()=>{
   const rules=offlineGrowth(catalog),record=readOfflineGrowth(undefined,rules);
-  record.profile.xp=24880;
+  record.profile.xp=69580;
   record.profile.quests.active.basic.progress=9;
   const context=createOfflineRankedInput(input,record,rules).ranked;
   const result=settleOfflineRanked(record,rules,context,match);
-  assert.deepEqual(result.profile.rewardRoad.paths.original,{xp:24900,complete:true});
+  assert.deepEqual(result.profile.rewardRoad.paths.original,{xp:69600,complete:true});
   assert.equal(result.profile.rewardRoad.paths['expansion-1'].xp,595);
   assert.equal(result.profile.recentMatches[0].unlockedCards.length,14);
   assert.equal(result.profile.recentMatches[0].questBonusXp,600);

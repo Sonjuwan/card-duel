@@ -24,8 +24,19 @@ export function decodeAccountProfile(input:unknown,options:{revision?:number;leg
     if(road.schema===undefined){
       if(!validProgress(road.paths,Number(p.xp)))return invalid();
     }else{
-      if(road.schema!==2||!integer(road.reservedXp,0,Number(p.xp))||!record(road.legacyCompletionXp))return invalid();
-      if(!Object.entries(road.legacyCompletionXp).every(([id,xp])=>rewardPathId(id)&&integer(xp,1)))return invalid();
+      if((road.schema!==2&&road.schema!==3)||!integer(road.reservedXp,0,Number(p.xp)))return invalid();
+      if(road.schema===2){
+        if(!record(road.legacyCompletionXp)||!Object.entries(road.legacyCompletionXp).every(([id,xp])=>rewardPathId(id)&&integer(xp,1)))return invalid();
+      }else{
+        if(!record(road.prepaid)||!record(road.displayXp))return invalid();
+        let spent=Number(road.reservedXp);
+        for(const [id,entry] of Object.entries(road.prepaid)){
+          if(!rewardPathId(id)||!record(entry)||!integer(entry.spentXp)||!ids(entry.cardIds)||new Set(entry.cardIds).size!==entry.cardIds.length)return invalid();
+          spent+=Number(entry.spentXp);
+        }
+        if(spent>Number(p.xp)||Object.keys(road.displayXp).length!==Object.keys(road.paths).length||
+          !Object.entries(road.displayXp).every(([id,xp])=>Object.hasOwn(road.paths as object,id)&&integer(xp)))return invalid();
+      }
       if(!validProgress(road.paths,Number(p.xp)))return invalid();
       if(road.migration!==undefined){
         const m=road.migration;

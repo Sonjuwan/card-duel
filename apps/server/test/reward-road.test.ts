@@ -3,7 +3,8 @@ import {test} from 'node:test';
 import {CardStore} from '../card-store.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {collectionBotDeck} from '../../../packages/collection-bot-deck.ts';
-import {activeRewardPath,rewardMilestones,rewardPathXp,rewardProgressXp} from '../../../packages/reward-road.ts';
+import {activeRewardPath,rewardMilestones,rewardPathXp,rewardProgressXp,rewardXpRemaining} from '../../../packages/reward-road.ts';
+import {DEFAULT_REWARD_PATHS} from '../../../packages/reward-path-config.ts';
 import {buildGrowth,ownedDeck,syncOwned} from '../../../packages/progression.ts';
 import {decodeAccountProfile} from '../../../packages/account-profile.ts';
 import {decodeGrowthView} from '../../client/src/account-status.ts';
@@ -76,14 +77,14 @@ test('configured expansion previews T1100 IDs and retains XP until the completed
   const [original,expansion]=partial.rewardPaths!;
   assert.deepEqual(decodeGrowthView(partial),partial);
   assert.deepEqual([original.cardIds.length,expansion.cardIds.length],[249,153]);
-  assert.deepEqual([rewardPathXp(original),rewardPathXp(expansion)],[24900,15300]);
-  assert.deepEqual(rewardMilestones(original).slice(-4).map(r=>[r.xp,r.cards.length]),[[22200,9],[23100,9],[24000,9],[24900,9]]);
-  assert.deepEqual(rewardMilestones(expansion).slice(-4).map(r=>[r.xp,r.cards.length]),[[13600,9],[14200,6],[14800,6],[15300,5]]);
+  assert.deepEqual([rewardPathXp(original),rewardPathXp(expansion)],[69600,46000]);
+  assert.deepEqual(rewardMilestones(original).slice(-4).map(r=>[r.xp,r.cards.length]),[[48000,9],[55200,9],[62400,9],[69600,9]]);
+  assert.deepEqual(rewardMilestones(expansion).slice(-4).map(r=>[r.xp,r.cards.length]),[[32400,9],[37200,6],[42000,6],[46000,5]]);
   assert.equal(expansion.preview!.cards.filter(card=>card.set==='잿빛 성채').length,30);
   assert.equal(expansion.preview!.cards.filter(card=>card.set==='강철 공방').length,123);
-  const waiting=syncOwned({...newProfile(),xp:40275},partial);
+  const waiting=syncOwned({...newProfile(),xp:115675},partial);
   assert.equal(waiting.ownedCards.length,382);
-  assert.deepEqual(waiting.rewardRoad?.paths[expansion.id],{xp:15300,complete:false});
+  assert.deepEqual(waiting.rewardRoad?.paths[expansion.id],{xp:46000,complete:false});
   assert.equal(waiting.rewardRoad?.reservedXp,75);
   assert.deepEqual(syncOwned(decodeAccountProfile(waiting),partial),waiting);
 });
@@ -91,27 +92,28 @@ test('configured expansion previews T1100 IDs and retains XP until the completed
 test('the 535-card playable catalog grants every exact boundary, with no early or duplicate bundle payout',()=>{
   const full=growth;
   const [original,expansion]=full.rewardPaths!;
-  const firstLegend=original.unlocks.find(c=>c.xp===22200)!.cardId;
+  const firstLegend=original.unlocks.find(c=>c.xp===48000)!.cardId;
   const profile={...newProfile(),ownedCards:[firstLegend,'retired']};
   const milestones=[
-    [0,133],[9400,227],[17500,308],[21300,346],[22200,355],[23100,364],[24000,373],[24900,382],
-    [30700,440],[34800,481],[37600,509],[38500,518],[39100,524],[39700,530],[40200,535],
+    [0,133],[100,134],[9400,227],[9600,228],[25600,308],[26000,309],[40800,346],
+    [48000,355],[55200,364],[62400,373],[69600,382],
+    [75400,440],[83600,481],[94800,509],[102000,518],[106800,524],[111600,530],[115600,535],
   ];
   for(const [xp,count] of milestones){
     const current=syncOwned({...newProfile(),xp},full);
     assert.equal(current.ownedCards.length,count,`XP ${xp}`);
-    assert.equal(activeRewardPath(current,full).path.id,xp<24900?'original':'expansion-1');
+    assert.equal(activeRewardPath(current,full).path.id,xp<69600?'original':'expansion-1');
   }
   const at=(xp:number)=>syncOwned({...profile,xp},full);
-  assert.equal(at(22199).ownedCards.length,348); // Legacy ownership + retired card.
-  assert.equal(at(22200).ownedCards.length-at(22199).ownedCards.length,8);
-  assert.equal(at(24899).ownedCards.length,374);
-  assert.equal(at(24900).rewardRoad?.paths[expansion.id].xp,0);
-  assert.equal(at(25000).rewardRoad?.paths[expansion.id].xp,100);
-  assert.equal(at(25000).ownedCards.length,384);
-  assert.equal(at(40230).rewardRoad?.reservedXp,30);
-  const initiallyPending=syncOwned({...newProfile(),xp:40230},partial);
-  assert.deepEqual(syncOwned(initiallyPending,full),syncOwned({...newProfile(),xp:40230},full));
+  assert.equal(at(47199).ownedCards.length,348); // Prepaid card plus retired card.
+  assert.equal(at(47200).ownedCards.length-at(47199).ownedCards.length,8);
+  assert.equal(at(68799).ownedCards.length,374);
+  assert.equal(at(68800).rewardRoad?.paths[expansion.id].xp,0);
+  assert.equal(at(68900).rewardRoad?.paths[expansion.id].xp,100);
+  assert.equal(at(68900).ownedCards.length,384);
+  assert.equal(at(114830).rewardRoad?.reservedXp,30);
+  const initiallyPending=syncOwned({...newProfile(),xp:115630},partial);
+  assert.deepEqual(syncOwned(initiallyPending,full),syncOwned({...newProfile(),xp:115630},full));
 });
 
 test('legacy completion is kept, partial independent XP is audited, and prior surplus stays reserved',()=>{
@@ -119,9 +121,9 @@ test('legacy completion is kept, partial independent XP is audited, and prior su
   const original=growth.rewardPaths![0], priorPaths={original:{xp:5500,complete:true},'expansion-1':{xp:10,complete:false}};
   const migrated=syncOwned({...newProfile(),xp:5600,ownedCards:[...original.cardIds,'retired'],rank:10,questGames:12,
     rewardRoad:{selectedPathId:'expansion-1',paths:priorPaths}},full);
-  assert.equal(migrated.rewardRoad?.legacyCompletionXp?.original,19300);
+  assert.equal(migrated.rewardRoad?.prepaid?.original.spentXp,5600);
   assert.deepEqual(migrated.rewardRoad?.paths.original,{xp:5600,complete:true});
-  assert.equal(rewardProgressXp(migrated,original),24900);
+  assert.equal(rewardProgressXp(migrated,original),69600);
   assert.deepEqual(migrated.rewardRoad?.migration,{previousPathId:'expansion-1',previousPaths:priorPaths,lifetimeXp:5600});
   assert.equal(activeRewardPath(migrated,full).path.id,'expansion-1');
   assert.equal(migrated.rewardRoad?.paths['expansion-1'].xp,0);
@@ -129,13 +131,59 @@ test('legacy completion is kept, partial independent XP is audited, and prior su
   assert.deepEqual([migrated.xp,migrated.rank,migrated.questGames],[5600,10,12]);
   assert.deepEqual(syncOwned(decodeAccountProfile(migrated),full),migrated);
 
-  const capped=syncOwned({...newProfile(),xp:40300},full);
+  const capped=syncOwned({...newProfile(),xp:115700},full);
   const next={id:'expansion-2',name:'Fixture',cardIds:['new-card'],unlocks:[{cardId:'new-card',power:2,xp:100}],afterCompletion:'accumulate'} as const;
   const future={...full,rewardPaths:[...full.rewardPaths!,{...next,cardIds:[...next.cardIds],unlocks:[...next.unlocks]}]};
   assert.equal(syncOwned(capped,future).rewardRoad?.paths[next.id].xp,0);
-  const newXp=syncOwned({...capped,xp:40400},future);
+  const newXp=syncOwned({...capped,xp:115800},future);
   assert.equal(newXp.rewardRoad?.reservedXp,100);
   assert.ok(newXp.ownedCards.includes('new-card'));
+});
+
+test('flat pricing migration preserves the unspent balance on partial legendary bundles and already-complete roads',()=>{
+  const [original,expansion]=growth.rewardPaths!;
+  const oldOwned=original.unlocks.slice(0,213).map(card=>card.cardId);
+  const old={...newProfile(),xp:22199,ownedCards:oldOwned,rewardRoad:{schema:2 as const,selectedPathId:'original',
+    paths:{original:{xp:22199,complete:false},'expansion-1':{xp:0,complete:false}},reservedXp:0,legacyCompletionXp:{}}};
+  const migrated=syncOwned(decodeAccountProfile(old),growth);
+  assert.equal(migrated.xp,22199);
+  assert.equal(migrated.rewardRoad?.prepaid?.original.spentXp,21300);
+  assert.equal(rewardProgressXp(migrated,original),41699);
+  assert.equal(rewardXpRemaining(migrated,original,48000),6301);
+  assert.equal(migrated.ownedCards.length,346);
+  assert.equal(syncOwned({...migrated,xp:28499},growth).ownedCards.length,346);
+  const earned=syncOwned({...migrated,xp:28500},growth);
+  assert.equal(earned.ownedCards.length,355);
+  assert.deepEqual(syncOwned(decodeAccountProfile(earned),growth),earned);
+
+  const afterOriginal=syncOwned({...old,xp:25050,ownedCards:[...original.cardIds,expansion.unlocks[0].cardId],
+    rewardRoad:{...old.rewardRoad,selectedPathId:expansion.id,paths:{original:{xp:24900,complete:true},[expansion.id]:{xp:150,complete:false}}}},growth);
+  assert.equal(rewardProgressXp(afterOriginal,original),69600);
+  assert.equal(rewardProgressXp(afterOriginal,expansion),150);
+  assert.equal(afterOriginal.rewardRoad?.prepaid?.[expansion.id].spentXp,100);
+  assert.equal(afterOriginal.ownedCards.length,383);
+  assert.equal(syncOwned({...afterOriginal,xp:25100},growth).ownedCards.length,384);
+
+  const finished=syncOwned({...old,xp:40300,ownedCards:[...original.cardIds,...expansion.cardIds],
+    rewardRoad:{...old.rewardRoad,selectedPathId:expansion.id,reservedXp:100,
+      paths:{original:{xp:24900,complete:true},[expansion.id]:{xp:15300,complete:true}}}},growth);
+  assert.equal(finished.rewardRoad?.paths[expansion.id].complete,true);
+  assert.equal(rewardProgressXp(finished,expansion),46000);
+  assert.equal(finished.rewardRoad?.reservedXp,100);
+  assert.deepEqual(syncOwned(decodeAccountProfile(finished),growth),finished);
+});
+
+test('a future reward path derives its price from the registered card rarities',()=>{
+  const selection=growth.unlocks.filter(card=>[100,200,400,800].includes(card.costXp!));
+  const cardIds=[100,200,400,800].map(cost=>selection.find(card=>card.costXp===cost)!.cardId);
+  const future=buildGrowth(catalog,{}, {},undefined,[...DEFAULT_REWARD_PATHS,{id:'expansion-future',name:'Future',cardIds,order:{}}]);
+  const path=future.rewardPaths!.at(-1)!;
+  assert.equal(rewardPathXp(path),1500);
+  assert.deepEqual(path.unlocks.map(card=>card.costXp),[100,200,400,800]);
+  assert.deepEqual(decodeGrowthView(future),future);
+  const malformed=structuredClone(future);
+  malformed.rewardPaths!.at(-1)!.unlocks.at(-1)!.costXp=100;
+  assert.throws(()=>decodeGrowthView(malformed));
 });
 
 test('SQLite settlement crosses the route boundary once and reports newly awarded cards from both routes',async()=>{
@@ -143,15 +191,15 @@ test('SQLite settlement crosses the route boundary once and reports newly awarde
   try{
     const account=await store.register('sequential@example.test','test-password');
     let n=0,profile=account.account.profile;
-    // Advance close to the 24,900 XP boundary without bypassing the ledger.
-    for(;profile.xp<24840;n++){
+    // Advance close to the 69,600 XP boundary without bypassing the ledger.
+    for(;profile.xp<69540;n++){
       const step=await store.recordMatch(account.account.id,{matchId:`reward-${n}`,rank:25,heroClass:'mage',outcome:'win',eligible:true},full);
       profile=step.profile;
     }
     const match={matchId:'crossing',rank:25,heroClass:'mage' as const,outcome:'win' as const,eligible:true};
     const settled=await store.recordMatch(account.account.id,match,full);
     assert.deepEqual(await store.recordMatch(account.account.id,match,full),settled);
-    assert.equal(settled.profile.rewardRoad?.paths['expansion-1'].xp,settled.profile.xp-24900);
+    assert.equal(settled.profile.rewardRoad?.paths['expansion-1'].xp,settled.profile.xp-69600);
     assert.ok(settled.profile.recentMatches![0].unlockedCards!.some(id=>id.startsWith('exp1_')));
   }finally{store.close();}
 });

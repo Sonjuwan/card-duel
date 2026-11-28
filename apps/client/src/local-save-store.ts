@@ -13,9 +13,10 @@ const storeName='matches',growthStoreName='growth',growthKey='player';
 const rewardMigrationBackupKey='before-sequential-rewards';
 
 function writeGrowth(store:IDBObjectStore,raw:OfflineGrowthRecord|undefined,record:OfflineGrowthRecord){
-  if(raw&&raw.profile.rewardRoad?.schema!==2&&record.profile.rewardRoad?.schema===2){
-    const backup=store.get(rewardMigrationBackupKey);
-    backup.onsuccess=()=>{if(backup.result===undefined)store.add(raw,rewardMigrationBackupKey);};
+  if(raw&&raw.profile.rewardRoad?.schema!==3&&record.profile.rewardRoad?.schema===3){
+    const key=raw.profile.rewardRoad?.schema===2?'before-rarity-reward-pricing':rewardMigrationBackupKey;
+    const backup=store.get(key);
+    backup.onsuccess=()=>{if(backup.result===undefined)store.add(raw,key);};
   }
   store.put(record,growthKey);
 }

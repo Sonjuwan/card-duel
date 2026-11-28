@@ -1,7 +1,7 @@
 import {HERO_CLASSES} from './engine/src/index.ts';
 import type {Card, HeroClass, Rarity} from './engine/src/index.ts';
 import type {CardUnlock, RewardPath, RewardPreviewCard} from './account-protocol.ts';
-import {ORIGINAL_REWARD_PATH, REWARD_CARD_XP, rewardPathId} from './reward-road.ts';
+import {ORIGINAL_REWARD_PATH, REWARD_XP_BY_RARITY, rewardPathId} from './reward-road.ts';
 import configuredPaths from '../data/progression/reward-paths.json' with {type:'json'};
 import expansionPreview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
@@ -121,8 +121,8 @@ export function buildRewardPaths(
     const powers = new Map(powerOrder.map((card,index)=>[card.id,Math.max(2,overrides[card.id]??2+Math.floor(index*24/powerOrder.length))]));
     let xp = 0;
     const unlocks:CardUnlock[] = groups.flatMap(group=>{
-      xp += REWARD_CARD_XP*group.length;
-      return group.map(card=>({cardId:card.id,power:powers.get(card.id)!,xp}));
+      xp += group.reduce((cost,card)=>cost+REWARD_XP_BY_RARITY[card.rarity],0);
+      return group.map(card=>({cardId:card.id,power:powers.get(card.id)!,xp,costXp:REWARD_XP_BY_RARITY[card.rarity]}));
     });
     const pending=!!path.previewCards&&loaded!==members.length;
     return {id:path.id,name:path.name,cardIds:members.map(card=>card.id).sort(),unlocks:pending?[]:unlocks,afterCompletion:'accumulate',

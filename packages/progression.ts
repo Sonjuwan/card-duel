@@ -58,7 +58,7 @@ export function buildGrowth(catalog:Catalog,overrides:Readonly<Record<string,num
     // Keep the existing lifetime XP requirement when collection rules change.
     const target=tier.deckPower===1?0:legacy.find(c=>c.power===tier.deckPower)?.xp??legacy.filter(c=>c.power<tier.deckPower).at(-1)?.xp??0;
     minimumXp=r.rank===1?0:Math.max(minimumXp,target);return {...tier,minimumXp};});
-  return {ranks,unlocks:paths[0].unlocks,rewardPaths:paths,rewardRoadMode:'sequential',starterIds:[...starter].sort(),questOrder:[...HERO_CLASSES],questLength:QUEST_LENGTH,winsPerRank:WINS_PER_RANK};
+  return {ranks,unlocks:paths[0].unlocks,rewardPaths:paths,rewardRoadMode:'sequential',rewardXpPricing:'rarity',starterIds:[...starter].sort(),questOrder:[...HERO_CLASSES],questLength:QUEST_LENGTH,winsPerRank:WINS_PER_RANK};
 }
 export function syncOwned(profile:AccountProfile,growth:GrowthView):AccountProfile{
   return syncRewardRoad({...profile,rankWins:profile.rankWins??0},growth);

@@ -1,7 +1,7 @@
 import type {AccountActiveRoom,AccountView,AccountExport,DeveloperRuntimeStatus,DeveloperStatus,GrowthView} from '../../../packages/account-protocol.ts';
 import {HERO_CLASSES} from '../../../packages/engine/src/index.ts';
 import {QUEST_LENGTH,WINS_PER_RANK} from '../../../packages/progression.ts';
-import {ORIGINAL_REWARD_PATH,REWARD_CARD_XP,rewardPathId} from '../../../packages/reward-road.ts';
+import {ORIGINAL_REWARD_PATH,REWARD_CARD_XP,REWARD_XP_BY_RARITY,rewardPathId} from '../../../packages/reward-road.ts';
 import {decodeAccountProfile} from '../../../packages/account-profile.ts';
 const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value:unknown,min=0,max=Number.MAX_SAFE_INTEGER)=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -28,14 +28,18 @@ export function decodeGrowthView(input:unknown):GrowthView{
   const ids=new Set<string>();for(const id of input.starterIds){if(typeof id!=='string'||!id||ids.has(id))return invalid();ids.add(id);}
   const sequential=input.rewardRoadMode==='sequential';
   if(input.rewardRoadMode!==undefined&&(!sequential||input.rewardPaths===undefined))return invalid();
+  const priced=input.rewardXpPricing==='rarity';
+  if(input.rewardXpPricing!==undefined&&(!priced||!sequential))return invalid();
+  const costs=new Set<number>(Object.values(REWARD_XP_BY_RARITY).filter(cost=>cost>0));
   const validUnlocks=(unlocks:unknown[],seen:Set<string>)=>{
-    let xp=0,index=0;
+    let target=0,paid=0;
     for(const card of unlocks){
-      if(!record(card)||typeof card.cardId!=='string'||!card.cardId||seen.has(card.cardId)||!integer(card.power,2,25)||!integer(card.xp)||Number(card.xp)<xp||(!sequential&&Number(card.xp)===xp))return false;
-      if(sequential&&Number(card.xp)!==xp&&xp!==index*REWARD_CARD_XP)return false;
-      seen.add(card.cardId);xp=Number(card.xp);index++;
+      if(!record(card)||typeof card.cardId!=='string'||!card.cardId||seen.has(card.cardId)||!integer(card.power,2,25)||!integer(card.xp,1)||Number(card.xp)<target||(!sequential&&Number(card.xp)===target))return false;
+      if(sequential&&Number(card.xp)!==target&&target!==paid)return false;
+      if(priced&&(typeof card.costXp!=='number'||!costs.has(card.costXp)))return false;
+      seen.add(card.cardId);target=Number(card.xp);paid+=priced?Number(card.costXp):REWARD_CARD_XP;
     }
-    return !sequential||xp===index*REWARD_CARD_XP;
+    return !sequential||target===paid;
   };
   if(!validUnlocks(input.unlocks,new Set(ids)))return invalid();
   if(input.rewardPaths!==undefined){
@@ -61,6 +65,10 @@ export function decodeGrowthView(input:unknown):GrowthView{
           previewIds.add(card.id);
         }
         pathUnlocks=path.preview.unlocks;
+        if(priced){
+          const costsById=new Map(path.preview.cards.map(card=>[card.id,REWARD_XP_BY_RARITY[card.rarity as keyof typeof REWARD_XP_BY_RARITY]]));
+          if(pathUnlocks.some(card=>!record(card)||card.costXp!==costsById.get(card.cardId)))return invalid();
+        }
       }
       if(!validUnlocks(pathUnlocks,unlocked)||pathUnlocks.some(item=>!members.has(item.cardId)))return invalid();
       if(i===0&&JSON.stringify(path.unlocks)!==JSON.stringify(input.unlocks))return invalid();
@@ -114,7 +122,7 @@ export function developerPatchLabel(runtime:DeveloperRuntimeStatus|undefined,con
   return '경기/저장 종료 대기 · 상태 새로 확인';
 }
 
-export function cardTierProgress(growth:GrowthView,owned:ReadonlySet<string>,xp:number){
+export function cardTierProgress(growth:GrowthView,owned:ReadonlySet<string>,xp:number,remaining=(target:number)=>Math.max(0,target-xp)){
   const cards=[...growth.starterIds.map(cardId=>({cardId,power:1,xp:0})),...growth.unlocks];
-  return Array.from({length:25},(_,i)=>{const power=i+1,tier=cards.filter(card=>card.power===power),held=tier.filter(card=>owned.has(card.cardId)).length,next=tier.filter(card=>!owned.has(card.cardId)).sort((a,b)=>a.xp-b.xp)[0];return {power,total:tier.length,owned:held,nextXp:next?Math.max(0,next.xp-xp):null};});
+  return Array.from({length:25},(_,i)=>{const power=i+1,tier=cards.filter(card=>card.power===power),held=tier.filter(card=>owned.has(card.cardId)).length,next=tier.filter(card=>!owned.has(card.cardId)).sort((a,b)=>a.xp-b.xp)[0];return {power,total:tier.length,owned:held,nextXp:next?remaining(next.xp):null};});
 }

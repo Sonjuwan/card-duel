@@ -58,7 +58,7 @@ test('강철과 잿더미 combines both themes under the existing reward path an
   assert.deepEqual(paths.map(path=>[path.id,path.cardIds.length]),[['original',249],['expansion-1',153]]);
   assert.equal(paths[1].name,FIRST_EXPANSION_LABEL);
   assert.match(paths[1].name,/강철과 잿더미/);
-  assert.deepEqual(paths.map(path=>path.unlocks.at(-1).xp),[24900,15300]);
+  assert.deepEqual(paths.map(path=>path.unlocks.at(-1).xp),[69600,46000]);
   assert.deepEqual(new Set(paths[1].cardIds),new Set(expansion.map(card=>card.id)));
   assert.deepEqual(design.rules.expansion_groups['강철과 잿더미'],{
     id:'steel_and_ashes',themes:['잿빛 성채','강철 공방'],collectible_count:153

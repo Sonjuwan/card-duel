@@ -515,6 +515,7 @@ test('mixed-class decks share one picker, selection and editing across desktop a
 
 test('reward routes are browsable and legendary bundles list every card on desktop and phone',{timeout:50000},async t=>{
   const {browser,url}=await previewBrowser(t);
+  mkdirSync('ui-evidence',{recursive:true});
   for(const viewport of [{width:1280,height:800},{width:844,height:390}]){
     const page=await browser.newPage({viewport});
     try{
@@ -527,17 +528,20 @@ test('reward routes are browsable and legendary bundles list every card on deskt
       await expansion.click();
       assert.equal(await original.getAttribute('data-active'),'true');
       assert.equal(await expansion.getAttribute('aria-pressed'),'true');
-      await road.getByText('0 / 15,300 XP',{exact:true}).waitFor();
+      await road.getByText('0 / 46,000 XP',{exact:true}).waitFor();
       const next=road.getByRole('button',{name:'다음 보상 구간'});
       while(await next.isEnabled())await next.click();
       await road.getByRole('button',{name:/전설 묶음.*9종/}).click();
       const dialog=page.getByRole('dialog',{name:'전설 묶음 카드'});
       assert.equal(await dialog.getByRole('listitem').count(),9);
+      await dialog.getByText('묶음 해금 비용 7,200 XP · 누적 32,400 XP',{exact:true}).waitFor();
       assert.equal(await dialog.evaluate(el=>el.scrollHeight<=el.clientHeight+1),true);
       await dialog.getByRole('button',{name:'닫기',exact:true}).click();
       await original.click();
-      await road.getByText('0 / 24,900 XP',{exact:true}).waitFor();
+      await road.getByText('0 / 69,600 XP',{exact:true}).waitFor();
       assert.equal(await road.evaluate(el=>el.scrollHeight<=el.clientHeight+1),true);
+      await road.getByText(/다음 보상까지 100 XP · 해금 비용 100 XP/).waitFor();
+      await page.screenshot({path:`ui-evidence/reward-xp-${viewport.width}.png`});
     }finally{await page.close();}
   }
 });
@@ -569,10 +573,10 @@ test('legacy reward progress is archived in IndexedDB before the migrated record
   await access(legacy);
   await page.reload();
   await openRewards();
-  await page.getByText('50 / 24,900 XP',{exact:true}).waitFor();
+  await page.getByText('50 / 69,600 XP',{exact:true}).waitFor();
   const {current,backup}=await access(null);
   assert.deepEqual(backup,legacy);
-  assert.equal(current.profile.rewardRoad.schema,2);
+  assert.equal(current.profile.rewardRoad.schema,3);
   assert.equal(current.profile.rewardRoad.migration.previousPaths.original.xp,40);
   assert.ok(current.profile.ownedCards.includes('harvest_golem'));
   await page.close();
@@ -673,4 +677,56 @@ test('Double Volley waits for two distinct targets on desktop and a touch screen
       assert.equal(await spell.count(),0);
     }finally{await context.close();}
   }
+});
+
+test('flat-price balances migrate once in every save slot',{timeout:45000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
+  await page.goto(url);
+  const catalog=loadCatalog(),growth=offlineGrowth(catalog),[original,expansion]=growth.rewardPaths;
+  const access=(slot,record)=>page.evaluate(async ({slot,record})=>{
+    const name='card-duel-solo-saves-v1'+(slot===1?'':'-slot-'+slot)+'-ui-preview';
+    const request=indexedDB.open(name,2);
+    const db=await new Promise((resolve,reject)=>{
+      request.onupgradeneeded=()=>{request.result.createObjectStore('growth');request.result.createObjectStore('matches');};
+      request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+    });
+    try{
+      return await new Promise((resolve,reject)=>{
+        const tx=db.transaction('growth',record?'readwrite':'readonly'),store=tx.objectStore('growth');
+        const current=record?store.put(record,'player'):store.get('player');
+        const backup=store.get('before-rarity-reward-pricing');
+        tx.oncomplete=()=>resolve({current:current.result,backup:backup.result});
+        tx.onabort=()=>reject(tx.error);
+      });
+    }finally{db.close();}
+  },{slot,record});
+  for(const [slot,xp,first,second,ownedFirst,ownedSecond,shown] of [
+    [1,22199,{xp:22199,complete:false},{xp:0,complete:false},213,0,'41,699 / 69,600 XP'],
+    [2,25050,{xp:24900,complete:true},{xp:150,complete:false},249,1,'150 / 46,000 XP'],
+    [3,40300,{xp:24900,complete:true},{xp:15300,complete:true},249,153,'46,000 / 46,000 XP'],
+  ]){
+    const old=readOfflineGrowth(undefined,growth);
+    const held=(path,count)=>path.unlocks.slice(0,count).map(card=>card.cardId);
+    const deck={name:'보존 덱 '+slot,deck:basicDeck(catalog,'warrior')};
+    Object.assign(old.profile,{xp,decks:[deck],ownedCards:[...growth.starterIds,...held(original,ownedFirst),...held(expansion,ownedSecond)].sort(),
+      rewardRoad:{schema:2,selectedPathId:slot===1?original.id:expansion.id,paths:{[original.id]:first,[expansion.id]:second},legacyCompletionXp:{},reservedXp:slot===3?100:0}});
+    await access(slot,old);
+    await page.evaluate(slot=>localStorage.setItem('card-duel-ui-preview-active-solo-slot-v1',String(slot)),slot);
+    await page.reload();
+    const open=()=>page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
+    await open();
+    await page.getByText(shown,{exact:true}).waitFor();
+    const migrated=await access(slot,null);
+    assert.deepEqual(migrated.backup,old);
+    assert.equal(migrated.current.profile.rewardRoad.schema,3);
+    assert.equal(migrated.current.profile.xp,xp);
+    assert.deepEqual(migrated.current.profile.decks,[deck]);
+    assert.deepEqual(migrated.current.profile.ownedCards,old.profile.ownedCards);
+    await page.reload();
+    await open();
+    await page.getByText(shown,{exact:true}).waitFor();
+    assert.deepEqual(await access(slot,null),migrated);
+  }
+  await page.close();
 });

@@ -1,7 +1,8 @@
 import type {AccountProfile, CardUnlock, GrowthView, RewardPath, RewardRoadProgress} from './account-protocol.ts';
 
 export const ORIGINAL_REWARD_PATH = 'original';
-export const REWARD_CARD_XP = 100;
+export const REWARD_CARD_XP = 100; // Historical flat pricing.
+export const REWARD_XP_BY_RARITY = {basic:0,common:100,rare:200,epic:400,legendary:800} as const;
 export const rewardPathId = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(value) && value !== 'constructor';
 
@@ -15,12 +16,12 @@ export function rewardPaths(growth: GrowthView): readonly RewardPath[] {
   }];
 }
 
-export function rewardMilestones(path:RewardPath): {xp:number;cards:CardUnlock[]}[] {
-  const milestones:{xp:number;cards:CardUnlock[]}[]=[];
+export function rewardMilestones(path:RewardPath): {xp:number;cost:number;cards:CardUnlock[]}[] {
+  const milestones:{xp:number;cost:number;cards:CardUnlock[]}[]=[];
   for(const card of path.preview?.unlocks??path.unlocks){
     const previous=milestones.at(-1);
     if(previous?.xp===card.xp)previous.cards.push(card);
-    else milestones.push({xp:card.xp,cards:[card]});
+    else milestones.push({xp:card.xp,cost:card.xp-(previous?.xp??0),cards:[card]});
   }
   return milestones;
 }
@@ -32,6 +33,7 @@ export function rewardPathXp(path:RewardPath):number {
 export function rewardProgressXp(profile:AccountProfile,path:RewardPath):number {
   const saved=profile.rewardRoad?.paths[path.id];
   if(!saved)return path.id===ORIGINAL_REWARD_PATH?profile.xp:0;
+  if(profile.rewardRoad?.schema===3)return Math.min(rewardPathXp(path),profile.rewardRoad.displayXp?.[path.id]??0);
   const credit=saved.complete?(profile.rewardRoad?.legacyCompletionXp?.[path.id]??0):0;
   return Math.min(rewardPathXp(path),saved.xp+credit);
 }
@@ -55,47 +57,97 @@ export function syncRewardRoad(profile: AccountProfile, growth: GrowthView): Acc
     return {...profile,ownedCards:[...owned].sort()};
   }
 
-  const legacyCompletionXp = {...previous?.legacyCompletionXp};
-  if(previous?.schema!==2){
-    // Preserve a completed legacy path even if the new schedule costs more.
-    // Actual lifetime XP is consumed once. This credit can only satisfy the
-    // already-owned path's remaining cost and never carries into another path.
-    let available = profile.xp;
-    for(const path of paths){
-      if(path.preview || !path.unlocks.every(card=>owned.has(card.cardId)))break;
-      const total=rewardPathXp(path);
-      if(available<total)legacyCompletionXp[path.id]=total-available;
-      available=Math.max(0,available-total);
-    }
-  }
-  const required = (path:RewardPath) => {
-    const total=rewardPathXp(path);
-    return total-Math.min(total,legacyCompletionXp[path.id]??0);
-  };
-  const capacity = paths.reduce((sum,path)=>sum+required(path),0);
-  const reservedXp = Math.max(previous?.reservedXp??0,profile.xp-capacity);
-  let available = profile.xp-reservedXp;
-  let blocked:boolean=false;
+
+  // Flat-price previews could reserve overflow before their cards became available.
+  const resumeFlatOverflow = previous?.schema===2&&Object.values(previous.paths).some(path=>!path.complete);
+  const reservedBefore = resumeFlatOverflow?0:previous?.reservedXp??0;
+  // Historic spend is deducted once. Prepaid cards only waive their own cost.
+  const prepaid = previous?.schema===3 ? previous.prepaid! : migrateFlatPricing(profile,paths,owned);
+  let available = profile.xp-reservedBefore-Object.values(prepaid).reduce((sum, entry)=>sum+entry.spentXp,0);
   const progress:RewardRoadProgress['paths'] = {};
+  const displayXp:NonNullable<RewardRoadProgress['displayXp']> = {};
+  let blocked = false;
   for(const path of paths){
-    const target=required(path);
-    const used:number=blocked?0:Math.min(available,target);
-    const xp=blocked?0:used+rewardPathXp(path)-target;
-    available-=used;
-    for(const card of path.unlocks){
-      if(path.preview||blocked||card.xp>xp)break;
-      owned.add(card.cardId);
+    const credit = prepaid[path.id];
+    const held = new Set(credit?.cardIds);
+    const before = available;
+    let displayed = 0;
+    let reachedEnd:boolean = !blocked;
+    if(!blocked){
+      for(const step of rewardMilestones(path)){
+        const cost = step.cost;
+        const waived = waivedXp(step.cards,held,cost);
+        const payable = cost-waived;
+        if(available<payable){
+          displayed+=waived+available;
+          available=0;
+          reachedEnd=false;
+          break;
+        }
+        available-=payable;
+        displayed=step.xp;
+        if(!path.preview)for(const card of step.cards)owned.add(card.cardId);
+      }
     }
-    const complete:boolean=!blocked&&!path.preview&&used===target;
-    progress[path.id]={xp:used,complete};
+    const complete:boolean = reachedEnd&&!path.preview;
+    progress[path.id]={xp:(credit?.spentXp??0)+before-available,complete};
+    displayXp[path.id]=displayed;
     blocked ||= !complete;
   }
   const active = paths.find(path=>!progress[path.id].complete)??paths.at(-1)!;
+  const reservedXp = reservedBefore+available;
+  const migration = previous?.migration??(previous&&previous.schema===undefined?{
+    previousPathId:previous.selectedPathId,previousPaths:previous.paths,lifetimeXp:profile.xp,
+  }:undefined);
   return {...profile,ownedCards:[...owned].sort(),rewardRoad:{
-    schema:2,selectedPathId:active.id,paths:progress,reservedXp,legacyCompletionXp,
-    ...(previous?.schema===2&&previous.migration?{migration:previous.migration}:{}),
-    ...(previous&&previous.schema===undefined?{migration:{
-      previousPathId:previous.selectedPathId,previousPaths:previous.paths,lifetimeXp:profile.xp,
-    }}:{}),
+    schema:3,selectedPathId:active.id,paths:progress,reservedXp,prepaid,displayXp,
+    ...(migration?{migration}:{}),
   }};
+}
+
+function waivedXp(cards:readonly CardUnlock[],held:ReadonlySet<string>,cost:number):number{
+  return cards.reduce((sum,card)=>sum+(held.has(card.cardId)?card.costXp??cost/cards.length:0),0);
+}
+
+function migrateFlatPricing(profile:AccountProfile,paths:readonly RewardPath[],owned:Set<string>){
+  const previous=profile.rewardRoad;
+  let available=profile.xp-(previous?.reservedXp??0);
+  const prepaid:NonNullable<RewardRoadProgress['prepaid']>={};
+  for(const path of paths){
+    if(path.preview)continue;
+    const saved=previous?.paths[path.id];
+    const complete=saved?.complete||path.unlocks.every(card=>owned.has(card.cardId));
+    if(saved?.complete)for(const card of path.unlocks)owned.add(card.cardId);
+    const cardIds=path.unlocks.filter(card=>owned.has(card.cardId)).map(card=>card.cardId);
+    if(!cardIds.length)continue;
+    const flatCredit=previous?.legacyCompletionXp?.[path.id]??0;
+    const budget=Math.min(available,previous?.schema===2?(saved?.xp??0):available);
+    let flatThreshold=0;
+    let spentXp=0;
+    for(const step of rewardMilestones(path)){
+      flatThreshold+=step.cards.length*REWARD_CARD_XP;
+      const charged=Math.max(0,flatThreshold-flatCredit);
+      if(charged>budget||!step.cards.every(card=>owned.has(card.cardId)))break;
+      spentXp=charged;
+    }
+    if(complete)spentXp=Math.min(budget,Math.max(0,path.unlocks.length*REWARD_CARD_XP-flatCredit));
+    prepaid[path.id]={spentXp,cardIds};
+    available-=spentXp;
+  }
+  return prepaid;
+}
+
+/** Additional XP required for this milestone on the current route. */
+export function rewardXpRemaining(profile:AccountProfile,path:RewardPath,target:number):number{
+  const xp=rewardProgressXp(profile,path);
+  const held=new Set(profile.rewardRoad?.prepaid?.[path.id]?.cardIds);
+  let remaining=Math.max(0,target-xp);
+  let previous=0;
+  for(const step of rewardMilestones(path)){
+    if(step.xp>target)break;
+    // Credit at the next milestone is already included in display XP.
+    if(previous>xp || previous===xp&&profile.rewardRoad?.selectedPathId!==path.id)remaining-=waivedXp(step.cards,held,step.cost);
+    previous=step.xp;
+  }
+  return Math.max(0,remaining);
 }

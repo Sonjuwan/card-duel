@@ -43,7 +43,7 @@ export function PreviewRewards({profile,growth,onCatalog}:{profile?:AccountProfi
   const inspected=paths.find(path=>path.id===viewed)??active;
   const owned=new Set(profile.ownedCards);
   const status=(path:RewardPath)=>profile.rewardRoad?.paths[path.id]?.complete?'완료':path.id===active.id&&!path.preview?'진행 중':'잠금';
-  return <RewardRoad key={inspected.id} path={inspected} owned={owned} xp={rewardProgressXp(profile,inspected)} status={status(inspected)} onCatalog={onCatalog}
+  return <RewardRoad key={inspected.id} path={inspected} owned={owned} xp={rewardProgressXp(profile,inspected)} status={status(inspected)} lifetimeXp={profile.xp} onCatalog={onCatalog}
     pathNav={<nav className="reward-path-picker" aria-label="보상의 길 열람">{paths.map(path=><button
       key={path.id} type="button" className="secondary" data-active={status(path)==='진행 중'} aria-pressed={inspected.id===path.id}
       onClick={()=>setViewed(path.id===active.id?undefined:path.id)}>
@@ -60,8 +60,8 @@ function rewardCardName(id:string,previewName?:string){
   return previewName??(catalog[id]?displayCardName(catalog[id],false):id);
 }
 
-function RewardRoad({path,owned,xp,status,pathNav,reservedXp,onCatalog}:{
-  path:RewardPath;owned:ReadonlySet<string>;xp:number;status:string;pathNav:React.ReactNode;reservedXp:number;onCatalog?:(id:string)=>void;
+function RewardRoad({path,owned,xp,status,pathNav,reservedXp,lifetimeXp,onCatalog}:{
+  path:RewardPath;owned:ReadonlySet<string>;xp:number;status:string;pathNav:React.ReactNode;reservedXp:number;lifetimeXp:number;onCatalog?:(id:string)=>void;
 }){
   const rewards=rewardMilestones(path);
   const preview=new Map(path.preview?.cards.map(card=>[card.id,card]));
@@ -93,17 +93,18 @@ function RewardRoad({path,owned,xp,status,pathNav,reservedXp,onCatalog}:{
       {pathNav}
       <h2>{path.name}</h2>
       <p><strong>{formatXp(xp)} / {formatXp(rewardPathXp(path))} XP</strong>{' · '}
-        {status==='완료'?'해금 완료':next<0?'목표 XP 충족':`${rarity?rarityLabels[rarity]+' · ':''}다음 보상까지 ${formatXp(rewards[next].xp-xp)} XP`}
+        {status==='완료'?'해금 완료':next<0?'목표 XP 충족':`${rarity?rarityLabels[rarity]+' · ':''}다음 보상까지 ${formatXp(rewards[next].xp-xp)} XP · 해금 비용 ${formatXp(rewards[next].cost)} XP`}
         {path.preview?' · 카드 적용 대기':''}{status==='잠금'&&!path.preview?' · 앞선 보상의 길 완료 필요':''}
+        {` · 누적 ${formatXp(lifetimeXp)} XP`}
         {reservedXp>0?` · 별도 보관 ${formatXp(reservedXp)} XP`:''}
       </p>
     </header>
     <button className="secondary road-edge previous" type="button" aria-label="이전 보상 구간" disabled={start===0} onClick={()=>turn(-1)}>◀</button>
     <div className="road-cards" style={{'--road-progress':`${roadPercent}%`} as React.CSSProperties}>
-      <span className="road-progress" aria-label={`현재 ${formatXp(xp)} XP`}/>
+      <span className="road-progress" role="progressbar" aria-label="보상의 길 전체 진행률" aria-valuenow={xp} aria-valuemax={rewardPathXp(path)||1}/>
       {rewards.slice(start,start+perPage).map((item,i)=>{
         const {cardId}=item.cards[0],isBundle=item.cards.length>1;
-        const acquired=isBundle?status!=='잠금'&&item.xp<=xp:owned.has(cardId);
+        const acquired=item.cards.every(card=>owned.has(card.cardId));
         const isNext=status==='진행 중'&&start+i===next;
         const known=catalog[cardId];
         return <div key={item.xp} className="road-stop" data-state={acquired?'owned':isNext?'next':'locked'}>
@@ -111,13 +112,14 @@ function RewardRoad({path,owned,xp,status,pathNav,reservedXp,onCatalog}:{
             :known?<BattleCard card={known} enabled={acquired&&!!onCatalog} onClick={acquired&&onCatalog?()=>onCatalog(cardId):undefined}/>
             :<span className="road-bundle road-preview-card">{rewardCardName(cardId,preview.get(cardId)?.name)}</span>}
           <span className="road-marker" aria-label={acquired?'획득 완료':isNext?'다음 보상':'잠김'}>{acquired?'✓':isNext?'◆':'·'}</span>
-          <small>{formatXp(item.xp)} XP</small>
+          <small title={`해금 비용 ${formatXp(item.cost)} XP`}>{formatXp(item.xp)} XP</small>
         </div>;
       })}
     </div>
     <button className="secondary road-edge next" type="button" aria-label="다음 보상 구간" disabled={start>=last} onClick={()=>turn(1)}>▶</button>
     {bundle&&<dialog ref={dialog} className="lobby-dialog reward-bundle-dialog" aria-label="전설 묶음 카드" onClose={()=>setBundle(undefined)}>
       <h3>전설 묶음 · {bundle.cards.length}종</h3>
+      <p>묶음 해금 비용 {formatXp(bundle.cost)} XP · 누적 {formatXp(bundle.xp)} XP</p>
       <ul>{bundle.cards.map(({cardId})=><li key={cardId}>{rewardCardName(cardId,preview.get(cardId)?.name)}</li>)}</ul>
       <button type="button" className="secondary" onClick={()=>dialog.current?.close()}>닫기</button>
     </dialog>}

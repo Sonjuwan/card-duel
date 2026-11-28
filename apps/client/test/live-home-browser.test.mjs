@@ -66,7 +66,7 @@ test('installed home uses the active reward route, isolates slots and keeps wall
           get.onsuccess=()=>{
             const saved=get.result;
             owned=saved.profile.ownedCards.length;
-            saved.profile.xp=25100;
+            saved.profile.xp=69800;
             store.put(saved,'player');
           };
           tx.oncomplete=()=>resolve(owned);tx.onabort=()=>reject(tx.error);
