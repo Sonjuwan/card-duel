@@ -1,3 +1,4 @@
+import {assertPlayerDeck,isExpansionCardId} from '../../../packages/reward-path-config.ts';
 import {SlotManagement} from './SlotManagement.tsx';
 import {holdSlotWhilePlaying,retrySlotCleanup} from './slot-reset.ts';
 import {questDay,questTimeZone} from '../../../packages/quest-calendar.ts';
@@ -66,7 +67,7 @@ import project from '../../../package.json';
 const sessionKey='card-duel-session-v03';
 const random32=()=>typeof globalThis.crypto!=='undefined'?crypto.getRandomValues(new Uint32Array(1))[0]:(Math.random()*4294967296)>>>0;
 function readSession():Session|null{try{const s:unknown=JSON.parse(sessionStorage.getItem(sessionKey)??'null');if(!s||typeof s!=='object')return null;const v=s as Session;return typeof v.code==='string'&&/^[A-Z2-9]{6}$/.test(v.code)&&typeof v.token==='string'&&/^[0-9a-f]{64}$/.test(v.token)&&(v.seat===0||v.seat===1)?v:null;}catch{return null;}}
-type DeckEditorProps={deck:Deck;setDeck:(deck:Deck)=>void;undo?:()=>void;undoAvailable?:boolean;draftStored?:boolean;initialSet?:CardSetFilter;workspaceMode?:boolean;initialName?:string;ownedCards?:readonly string[];forceOwned?:boolean;strategicPresets?:boolean;storage?:SlotStorage;onSaved?:(entry:NamedDeck)=>void};
+type DeckEditorProps={deck:Deck;setDeck:(deck:Deck)=>void;undo?:()=>void;undoAvailable?:boolean;draftStored?:boolean;initialSet?:CardSetFilter;workspaceMode?:boolean;hideExpansions?:boolean;initialName?:string;ownedCards?:readonly string[];forceOwned?:boolean;strategicPresets?:boolean;storage?:SlotStorage;onSaved?:(entry:NamedDeck)=>void};
 /** Keep the displayed named-deck list fresh when another tab updates the
  * same slot, while leaving local unsaved edits and stored bytes untouched. */
 function useDeckLibraryAutoRefresh(storage:SlotStorage,saved:NamedDeck[],setSaved:(value:NamedDeck[])=>void,canRefresh:()=>boolean,onChanged:()=>void,onError:(message:string)=>void,onRecovered:(previousError:string)=>void,refreshWhenReady:boolean){
@@ -89,7 +90,7 @@ function useCompactCollection(){
   return compact;
 }
 
-function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,initialSet='all',workspaceMode=false,initialName='',ownedCards,forceOwned=false,strategicPresets=false,storage:providedStorage,onSaved}:DeckEditorProps){
+function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,initialSet='all',workspaceMode=false,hideExpansions=false,initialName='',ownedCards,forceOwned=false,strategicPresets=false,storage:providedStorage,onSaved}:DeckEditorProps){
   const classicNames=useContext(ClassicNamesContext);
   const storage=useMemo(()=>providedStorage??soloSlotStorage(1),[providedStorage]);
   const [editNotice,setEditNotice]=useState<{key:string;message:string;warning:boolean;cardId?:string}|null>(null);
@@ -102,14 +103,14 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
   const [search,setSearch]=useState('');const [kind,setKind]=useState('all');const [filterRarity,setFilterRarity]=useState('all'),[filterCost,setFilterCost]=useState('all'),[deckTab,setDeckTab]=useState<HeroClass|'neutral'>(deck.heroClass);const [shareCode,setShareCode]=useState('');
   const [ownedOnly,setOwnedOnly]=useState(true);const owned=useMemo(()=>ownedCards?new Set(ownedCards):null,[ownedCards]);
   const restricted=!!owned&&(forceOwned||ownedOnly);
-  const deckCatalog=useMemo(()=>restricted?Object.fromEntries(Object.entries(catalog).filter(([id,c])=>c.kind==='coin'||c.collectible===false||owned!.has(id))):catalog,[restricted,owned]);
+  const deckCatalog=useMemo(()=>restricted||hideExpansions?Object.fromEntries(Object.entries(catalog).filter(([id,c])=>(!hideExpansions||!isExpansionCardId(id))&&(!restricted||c.kind==='coin'||c.collectible===false||owned!.has(id)))):catalog,[restricted,owned,hideExpansions]);
   const [saved,setSaved]=useState<NamedDeck[]>(()=>readDecks(storage)),[deckName,setDeckName]=useState(initialName),[savedIndex,setSavedIndex]=useState(''),[storageMessage,setStorageMessage]=useState(()=>checkedDeckLibrary([],storage).warning??'');
   const shareRef=useRef<HTMLTextAreaElement>(null);
   const copyShare=async()=>{if(!shareCode.trim())return;try{await navigator.clipboard.writeText(shareCode);setStorageMessage('공유 코드 복사 완료');}catch{shareRef.current?.focus();shareRef.current?.select();setStorageMessage('공유 코드를 선택했습니다. Ctrl+C로 복사하세요.');}};
   const storageFailure=(e:unknown)=>{setSaved(current=>deckLibraryAfterWriteFailure(current,storage));setSavedIndex('');setStorageMessage(e instanceof Error?e.message:'브라우저 저장 공간을 사용할 수 없습니다.');};
   const mutationBusy=useRef(false),[mutating,setMutating]=useState(false);
   useDeckLibraryAutoRefresh(storage,saved,setSaved,()=>!mutationBusy.current,()=>{setSavedIndex('');setStorageMessage('다른 탭의 저장 덱 변경을 반영했습니다. 목록에서 다시 선택하세요.');},setStorageMessage,previous=>setStorageMessage(current=>current===previous?'저장 덱 확인 완료':current),!mutating);
-  const save=async()=>{if(mutationBusy.current)return;const name=deckName.trim();if(!name||name.length>40){setStorageMessage('덱 이름을 1~40자로 입력하세요.');return;}try{validateDeck(deck,catalog);}catch(e){setStorageMessage((e as Error).message);return;}const old=saved.find(d=>d.name===name)??null;if(old&&!window.confirm('기존 이름의 덱을 덮어쓸까요?'))return;mutationBusy.current=true;setMutating(true);try{const entry={name,deck:structuredClone(deck)},next=await withDeckLibraryLock(()=>saveNamedDeck(entry,old,storage));setSaved(next);setSavedIndex(String(next.findIndex(d=>d.name===name)));setStorageMessage('덱 저장 완료');onSaved?.(entry);}catch(e){storageFailure(e);}finally{mutationBusy.current=false;setMutating(false);}};
+  const save=async()=>{if(mutationBusy.current)return;const name=deckName.trim();if(!name||name.length>40){setStorageMessage('덱 이름을 1~40자로 입력하세요.');return;}try{if(hideExpansions)assertPlayerDeck(deck.cards);validateDeck(deck,catalog);}catch(e){setStorageMessage((e as Error).message);return;}const old=saved.find(d=>d.name===name)??null;if(old&&!window.confirm('기존 이름의 덱을 덮어쓸까요?'))return;mutationBusy.current=true;setMutating(true);try{const entry={name,deck:structuredClone(deck)},next=await withDeckLibraryLock(()=>saveNamedDeck(entry,old,storage));setSaved(next);setSavedIndex(String(next.findIndex(d=>d.name===name)));setStorageMessage('덱 저장 완료');onSaved?.(entry);}catch(e){storageFailure(e);}finally{mutationBusy.current=false;setMutating(false);}};
   const load=()=>{const item=saved[Number(savedIndex)];if(!savedIndex||!item)return;try{validateDeck(item.deck,catalog);setDeck(structuredClone(item.deck));setDeckName(item.name);setStorageMessage('덱 불러오기 완료');}catch{const repaired=repairDeck(catalog,item.deck);if(!window.confirm(`현재 버전에서 사용할 수 없는 카드 ${repaired.discarded.length}장이 있습니다. 사용 가능한 카드만 가져오시겠습니까? 원래 저장 덱은 남습니다.`))return;setDeck(repaired.deck);setDeckName((item.name+' (복원)').slice(0,40));setStorageMessage(`호환 카드 ${repaired.deck.cards.length}장 불러옴. 나머지 카드를 추가하세요.`);}};
   const removeSaved=async()=>{if(mutationBusy.current)return;const entry=saved[Number(savedIndex)];if(!savedIndex||!entry||!window.confirm('저장한 덱을 삭제할까요?'))return;mutationBusy.current=true;setMutating(true);try{setSaved(await withDeckLibraryLock(()=>deleteNamedDeck(entry,storage)));setSavedIndex('');setStorageMessage('저장 덱 삭제 완료');}catch(e){storageFailure(e);}finally{mutationBusy.current=false;setMutating(false);}};
   const cappedDetail=useRef<HTMLDialogElement>(null);
@@ -118,7 +119,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
   const counts=useMemo(()=>{const map=new Map<string,number>();for(const id of deck.cards)map.set(id,(map.get(id)??0)+1);return map;},[deck.cards]);
   // Sort only when the active class or name preference changes, not on every
   // card add/remove, search keystroke, or temporary status message.
-  const legal=useMemo(()=>sortCardsForDisplay(deckCards(catalog,deck.heroClass),classicNames),[deck.heroClass,classicNames]);
+  const legal=useMemo(()=>sortCardsForDisplay(deckCards(catalog,deck.heroClass).filter(card=>!hideExpansions||!isExpansionCardId(card.id)),classicNames),[deck.heroClass,classicNames,hideExpansions]);
   const setCards=useMemo(()=>legal.filter(c=>matchesCardSet(c,filterSet)&&(!restricted||owned!.has(c.id))),[legal,filterSet,restricted,owned]);
   const legalSetCounts=useMemo(()=>collectionSetCounts(legal),[legal]);
   const availableRarities=useMemo(()=>new Set(setCards.map(c=>c.rarity)),[setCards]);
@@ -133,6 +134,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
   const activeTab=bookPage.current?.key??deck.heroClass;
   const turnBook=(page:number)=>{const next=spread.spreads[page];if(next)setDeckTab(next.key as HeroClass|'neutral');setBookPosition({key:filterKey,page});};
   const selectBook=(value:HeroClass|'neutral')=>{const index=spread.spreads.findIndex(p=>p.key===value);if(index>=0)turnBook(index);};
+  const lockedCopies=hideExpansions?deck.cards.filter(isExpansionCardId).length:0;
   const deckRows=useMemo(()=>legal.filter(card=>counts.has(card.id)),[legal,counts]);
   const kindCounts={minion:0,spell:0,weapon:0,secret:0};for(const id of deck.cards){const c=catalog[id];if(c&&c.kind!=='coin')kindCounts[c.kind]++;}
   const averageCost=deck.cards.length?(curve.reduce((sum,n,i)=>sum+n*i,0)/deck.cards.length).toFixed(1):'0.0';
@@ -169,7 +171,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
     }catch(e){setStorageMessage((e as Error).message);}
   };
   const compact=useCompactCollection();
-  const deckList=<div className="deck-list"><h3>내 덱 <span className="deck-live-count">{deck.cards.length}/30</span></h3><div className="deck-stats"><strong>평균 마나 {averageCost}</strong><span>하수인 {kindCounts.minion} · 주문 {kindCounts.spell}</span><span>무기 {kindCounts.weapon} · 비밀 {kindCounts.secret}</span></div><div className="mana-curve" role="img" aria-label={deckManaCurveLabel(curve)}>{curve.map((n,i)=><div key={i} data-recent={notice?.cardId&&Math.min(10,catalog[notice.cardId].cost)===i||undefined} aria-hidden="true" title={`${i===10?'10+':i}마나 ${n}장`}><small>{n||''}</small><span style={{height:`${Math.max(2,n/curveMax*48)}px`}}/><small>{i===10?'10+':i}</small></div>)}</div><div className="deck-list-scroll" ref={motion.list}>{deckRows.map(c=><div className="deck-entry" data-deck-card={c.id} data-recent={notice?.cardId===c.id||undefined} key={c.id}><button type="button" className="deck-inspect-row" aria-label={`${displayCardName(c,classicNames)} 카드 위치 보기 · ${counts.get(c.id)}장`} onClick={()=>locate(c.id)}><span className="local-deck-tile"><LocalCardArt card={c}/></span><span className="cost small">{c.cost}</span><span>{displayCardName(c,classicNames)}</span><b>×{counts.get(c.id)}</b></button><button type="button" className="deck-remove" aria-label={`${displayCardName(c,classicNames)} 한 장 제거`} title="한 장 제거" onClick={event=>remove(c.id,event.currentTarget.closest<HTMLElement>('.deck-entry')??event.currentTarget)}>−</button></div>)}{!deck.cards.length&&<p>카드를 눌러 덱에 추가하세요.</p>}</div><div className="controls saved-decks"><input placeholder="저장할 덱 이름" value={deckName} maxLength={40} onChange={e=>setDeckName(e.target.value)}/><button className="deck-save-primary" disabled={mutating||deck.cards.length!==30} onClick={save}>덱 저장</button>{!workspaceMode&&<><select value={savedIndex} onChange={e=>setSavedIndex(e.target.value)}><option value="">저장된 덱 ({saved.length})</option>{saved.map((d,i)=><option key={d.name} value={i}>{d.name} · {className[d.deck.heroClass]}</option>)}</select><button className="secondary" disabled={!savedIndex} onClick={load}>불러오기</button><button className="secondary" disabled={mutating||!savedIndex} onClick={removeSaved}>삭제</button></>}{storageMessage&&<small role="status">{storageMessage}</small>}</div></div>;
+  const deckList=<div className="deck-list"><h3>내 덱 <span className="deck-live-count">{deck.cards.length}/30</span></h3><div className="deck-stats"><strong>평균 마나 {averageCost}</strong><span>하수인 {kindCounts.minion} · 주문 {kindCounts.spell}</span><span>무기 {kindCounts.weapon} · 비밀 {kindCounts.secret}</span></div><div className="mana-curve" role="img" aria-label={deckManaCurveLabel(curve)}>{curve.map((n,i)=><div key={i} data-recent={notice?.cardId&&Math.min(10,catalog[notice.cardId].cost)===i||undefined} aria-hidden="true" title={`${i===10?'10+':i}마나 ${n}장`}><small>{n||''}</small><span style={{height:`${Math.max(2,n/curveMax*48)}px`}}/><small>{i===10?'10+':i}</small></div>)}</div><div className="deck-list-scroll" ref={motion.list}>{lockedCopies>0&&<div><p>개발자 전용 확장팩 카드 {lockedCopies}장</p><button type="button" onClick={()=>setDeck({...deck,cards:deck.cards.filter(id=>!isExpansionCardId(id))})}>확장팩 카드 제거</button></div>}{deckRows.map(c=><div className="deck-entry" data-deck-card={c.id} data-recent={notice?.cardId===c.id||undefined} key={c.id}><button type="button" className="deck-inspect-row" aria-label={`${displayCardName(c,classicNames)} 카드 위치 보기 · ${counts.get(c.id)}장`} onClick={()=>locate(c.id)}><span className="local-deck-tile"><LocalCardArt card={c}/></span><span className="cost small">{c.cost}</span><span>{displayCardName(c,classicNames)}</span><b>×{counts.get(c.id)}</b></button><button type="button" className="deck-remove" aria-label={`${displayCardName(c,classicNames)} 한 장 제거`} title="한 장 제거" onClick={event=>remove(c.id,event.currentTarget.closest<HTMLElement>('.deck-entry')??event.currentTarget)}>−</button></div>)}{!deck.cards.length&&<p>카드를 눌러 덱에 추가하세요.</p>}</div><div className="controls saved-decks"><input placeholder="저장할 덱 이름" value={deckName} maxLength={40} onChange={e=>setDeckName(e.target.value)}/><button className="deck-save-primary" disabled={mutating||deck.cards.length!==30} onClick={save}>덱 저장</button>{!workspaceMode&&<><select value={savedIndex} onChange={e=>setSavedIndex(e.target.value)}><option value="">저장된 덱 ({saved.length})</option>{saved.map((d,i)=><option key={d.name} value={i}>{d.name} · {className[d.deck.heroClass]}</option>)}</select><button className="secondary" disabled={!savedIndex} onClick={load}>불러오기</button><button className="secondary" disabled={mutating||!savedIndex} onClick={removeSaved}>삭제</button></>}{storageMessage&&<small role="status">{storageMessage}</small>}</div></div>;
   return <section className="panel deck-panel deck-builder collection-workspace">
     <div className="deck-editor-controls collection-toolbar">
     <LobbyDialog label="덱 관리" icon={compact?"⋯":undefined}>
@@ -211,7 +213,7 @@ function CardBrowser({initialClass='all',focusCardId,unreadIds=EMPTY_UNREAD_IDS,
   };
   const unread=useMemo(()=>new Set(unreadIds),[unreadIds]);
   const owned=useMemo(()=>ownedCards?new Set(ownedCards):null,[ownedCards]);
-  const all=useMemo(()=>{return sortCardsForDisplay(Object.values(catalog).filter(c=>developer||maxCardCopies(c)>0&&(!owned||owned.has(c.id))),classic).sort((a,b)=>Number(unread.has(b.id))-Number(unread.has(a.id)));},[classic,owned,unread,developer]);
+  const all=useMemo(()=>{return sortCardsForDisplay(Object.values(catalog).filter(c=>developer||!isExpansionCardId(c.id)&&maxCardCopies(c)>0&&(!owned||owned.has(c.id))),classic).sort((a,b)=>Number(unread.has(b.id))-Number(unread.has(a.id)));},[classic,owned,unread,developer]);
   const allSetCounts=useMemo(()=>collectionSetCounts(all),[all]);
   const [tribe,setTribe]=useState('all');
   const tribes=useMemo(()=>[...new Set(all.flatMap(c=>c.kind==='minion'&&c.tribe!=='none'?[c.tribe]:[]))],[all]);
@@ -289,7 +291,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,developer=false,pre
     {screen==='cards'&&<CardBrowser developer={developer}/>}
     {screen==='build'&&<div data-deck-screen="build">
       <button className={`secondary ${preview?'preview-deck-back':'workspace-deck-back'}`} type="button" onClick={showList}>← 덱 목록</button>
-      <DeckEditor {...props} workspaceMode initialName={editName} strategicPresets={developer} onSaved={entry=>{
+      <DeckEditor {...props} hideExpansions={!developer} workspaceMode initialName={editName} strategicPresets={developer} onSaved={entry=>{
         setSelection({kind:'saved',name:entry.name});showList();
       }}/>
     </div>}
@@ -377,7 +379,8 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const practiceLobby=lossOnExit?(offlineMode==='developer'?'developer':'decks'):'play';
   const developerDeckStorage=useMemo(()=>soloSlotStorage(slot,undefined,currentSoloNamespace(),'developer'),[slot]);
   const modeDecks=useRef<Partial<Record<OfflineMode,Deck>>>({});
-  const localGrowth=useMemo(()=>standalone?offlineGrowth(catalog):undefined,[standalone]);
+  const localGrowth=useMemo(()=>standalone?offlineGrowth(catalog,true):undefined,[standalone]);
+  const developerGrowth=useMemo(()=>standalone&&offlineMode==='developer'?offlineGrowth(catalog):undefined,[standalone,offlineMode]);
   const [updatePending,setUpdatePending]=useState(false),[updateBlocked,setUpdateBlocked]=useState(false);
   const [accountSync,setAccountSync]=useState(0),[growthSync,setGrowthSync]=useState(0);const [roomSync,setRoomSync]=useState(0);const [maintenance,setMaintenance]=useState(false);
   const [deck,setDeck]=useState<Deck>(()=>standalone&&initialOfflineMode==='developer'?readDeveloperDraft(catalog,catalogHash,storage):readDraft(catalog,catalogHash,storage,()=>basicDeck(catalog,'warrior')));
@@ -620,11 +623,12 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const newLocalCode=()=>`LOCAL-${random32().toString(16)}-${random32().toString(16)}`;
   const beginLocal=(config:ResolvedSolo,matchDeck:Deck,ranked=false,developerRank?:number,developerExperiment=false,free?:{opponentDeck:Deck;selection:FreeMatchSelection})=>{
     const developerFree=free!==undefined;
+    if(offlineMode!=='developer'&&account?.role!=='developer')try{assertPlayerDeck(matchDeck.cards);}catch(error){setError((error as Error).message);return;}
     if(developerFree&&(!standalone||offlineMode!=='developer'||ranked||developerRank!==undefined))return;
     let practiceOpponent:Deck|undefined;
     if(!ranked&&developerRank===undefined&&!developerFree&&account?.role!=='developer'&&(!standalone||offlineMode==='player')){
       if(account){
-        const growth=offlineGrowth(catalog);
+        const growth=offlineGrowth(catalog,true);
         practiceOpponent=collectionBotDeck(catalog,growth,config.heroClass,syncOwned(account.profile,growth));
       }else practiceOpponent=basicDeck(catalog,config.heroClass);
     }
@@ -666,7 +670,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const begin=(mode:'create'|'join'|'bot'|AccountPlayMode,accountCode?:string,expectedAccountId?:string)=>{
     const accountMode=mode!=='create'&&mode!=='join'&&mode!=='bot';
     if(accountMode&&!expectedAccountId){setError('로그인 계정을 다시 확인하세요.');return;}
-    if(mode!=='account-resume')try{validateDeck(deck,catalog);}catch(e){setError((e as Error).message);return;}
+    if(mode!=='account-resume')try{if(account?.role!=='developer'||mode==='ranked'||mode.startsWith('owned-'))assertPlayerDeck(deck.cards);validateDeck(deck,catalog);}catch(e){setError((e as Error).message);return;}
     const config=mode==='bot'?resolveSolo(soloSettings,random32()):undefined;
     if(config&&botEngine==='device'){beginLocal(config,deck);return;}
     const socket=socketRef.current;if(!connected||!releaseReady()||!socket?.connected||busyRef.current||sessionRef.current||ticketRef.current)return;setError('');changeBusy(true);
@@ -738,10 +742,10 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     :lobbyView==='rank'&&lossOnExit?<PreviewRank profile={offlineProfile} growth={localGrowth}/>
     :lobbyView==='growth'&&lossOnExit?<PlayerGrowth profile={offlineProfile}/>
     :lobbyView==='quests'&&standalone?<PreviewQuests profile={offlineProfile} ready={growthReady}/>
-    :lobbyView==='rewards'&&lossOnExit?<PreviewRewards profile={offlineProfile} growth={localGrowth}
+    :lobbyView==='rewards'&&lossOnExit?<PreviewRewards profile={offlineProfile} growth={developerGrowth??localGrowth}
       onCatalog={id=>openLobbyView('catalog',true,id)}/>
     :lobbyView==='developer'&&lossOnExit?<PreviewDeveloper mode={offlineMode} onMode={switchOfflineMode}><button type="button" className="secondary" onClick={()=>openLobbyView('catalog',true)}>카드 도감</button><DeveloperFreePlay selection={freeSelection} onSelection={setFreeSelection} saved={readDecks(developerDeckStorage)} draft={deck} catalog={catalog} onEdit={hero=>{if(deck.heroClass!==hero)editDeck({heroClass:hero,cards:[]});setEnterDeckEditor(true);openLobbyView('decks',true);}} busy={busy} ready={freeSave?.available} onStart={beginDeveloperFree} onResume={freeSave?.save&&freeSave.save.phase!=='finished'?resumeDeveloperFree:undefined}/>{localGrowth&&<OfflineDeveloperPanel growth={localGrowth} deck={deck} busy={busy} onBuild={()=>{setEnterDeckEditor(false);openLobbyView('decks',true);}} onStart={(rank,experiment)=>beginLocal(resolveSolo(soloSettings,random32()),deck,false,rank,experiment)}/>}</PreviewDeveloper>
-    :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards:[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit}
+    :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards.filter(id=>!isExpansionCardId(id)):[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit}
         developer={standalone?offlineMode==='developer':account?.role==='developer'}
         storage={standalone&&offlineMode==='developer'?developerDeckStorage:storage}
         onPlay={current=>{

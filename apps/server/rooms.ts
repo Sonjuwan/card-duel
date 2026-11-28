@@ -154,7 +154,7 @@ export class RoomService {
     this.ensureAccountFree(account.id);
     assert(![...this.rankedResults.values()].some(r=>r.accountId===account.id),'이전 랭크 경기 결과 저장 중입니다.');
     const profile=syncOwned(account.profile,growth),tier=rankInfo(profile.rank,growth.ranks),deck=this.deck(input.deck);
-    try{ownedDeck(deck,this.catalog,profile);}catch(error){throw new RuleError(error instanceof Error?error.message:'잘못된 덱입니다.');}
+    try{ownedDeck(deck,this.catalog,profile,growth.expansionsDeveloperOnly);}catch(error){throw new RuleError(error instanceof Error?error.message:'잘못된 덱입니다.');}
     const session=this.createTierBot(socketId,deck,tier,growth,profile),r=this.get(session.code);
     r.members[0].accountId=account.id;r.ranked={accountId:account.id,matchId:randomUUID(),rank:tier.rank,deckPower:tier.deckPower,intelligence:tier.intelligence,reward:'pending'};return session;
   }
@@ -173,7 +173,7 @@ export class RoomService {
   }
   private ensureAccountFree(accountId:string){assert(![...this.rooms.values()].some(r=>r.state?.phase!=='finished'&&r.members.some(m=>m?.accountId===accountId&&!m.abandoned)),'이미 이 계정에서 대전 중입니다.');}
   private accountDeck(input:unknown,account:AccountView,growth:GrowthView){
-    const deck=this.deck(input);try{ownedDeck(deck,this.catalog,syncOwned(account.profile,growth));}catch(error){throw new RuleError(error instanceof Error?error.message:'잘못된 덱입니다.');}return deck;
+    const deck=this.deck(input);try{ownedDeck(deck,this.catalog,syncOwned(account.profile,growth),growth.expansionsDeveloperOnly);}catch(error){throw new RuleError(error instanceof Error?error.message:'잘못된 덱입니다.');}return deck;
   }
   createOwnedPvp(socketId:string,input:unknown,account:AccountView,growth:GrowthView):Session{
     this.cleanup();this.ensureFree(socketId);this.ensureAccountFree(account.id);assert(object(input),'잘못된 계정 대전 요청입니다.');

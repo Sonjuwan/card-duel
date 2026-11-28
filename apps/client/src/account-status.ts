@@ -27,6 +27,7 @@ export function decodeGrowthView(input:unknown):GrowthView{
   }
   const ids=new Set<string>();for(const id of input.starterIds){if(typeof id!=='string'||!id||ids.has(id))return invalid();ids.add(id);}
   const sequential=input.rewardRoadMode==='sequential';
+  if(input.expansionsDeveloperOnly!==undefined&&input.expansionsDeveloperOnly!==true)return invalid();
   if(input.rewardRoadMode!==undefined&&(!sequential||input.rewardPaths===undefined))return invalid();
   const priced=input.rewardXpPricing==='rarity';
   if(input.rewardXpPricing!==undefined&&(!priced||!sequential))return invalid();

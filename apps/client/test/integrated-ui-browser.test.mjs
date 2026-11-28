@@ -513,7 +513,7 @@ test('mixed-class decks share one picker, selection and editing across desktop a
   }
 });
 
-test('reward routes are browsable and legendary bundles list every card on desktop and phone',{timeout:50000},async t=>{
+test('expansion rewards are hidden for players and browsable for developers on desktop and phone',{timeout:50000},async t=>{
   const {browser,url}=await previewBrowser(t);
   mkdirSync('ui-evidence',{recursive:true});
   for(const viewport of [{width:1280,height:800},{width:844,height:390}]){
@@ -522,12 +522,15 @@ test('reward routes are browsable and legendary bundles list every card on deskt
       await page.goto(url);
       await page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
       const road=page.getByRole('region',{name:'보상의 길',exact:true});
+      await road.getByText('0 / 69,600 XP',{exact:true}).waitFor();
+      assert.equal(await road.getByRole('button',{name:/제1확장팩/}).count(),0);
+      await page.getByRole('button',{name:'메인으로',exact:true}).click();
+      await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
+      await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).click();
+      await page.getByRole('button',{name:'메인으로',exact:true}).click();
+      await page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
       const original=road.getByRole('button',{name:/오리지널 보상의 길.*진행 중/});
-      const expansion=road.getByRole('button',{name:/제1확장팩.*잠금.*0\/153/});
-      await original.waitFor();
-      await expansion.click();
-      assert.equal(await original.getAttribute('data-active'),'true');
-      assert.equal(await expansion.getAttribute('aria-pressed'),'true');
+      await road.getByRole('button',{name:/제1확장팩.*잠금.*0\/153/}).click();
       await road.getByText('0 / 46,000 XP',{exact:true}).waitFor();
       const next=road.getByRole('button',{name:'다음 보상 구간'});
       while(await next.isEnabled())await next.click();
@@ -703,8 +706,8 @@ test('flat-price balances migrate once in every save slot',{timeout:45000},async
   },{slot,record});
   for(const [slot,xp,first,second,ownedFirst,ownedSecond,shown] of [
     [1,22199,{xp:22199,complete:false},{xp:0,complete:false},213,0,'41,699 / 69,600 XP'],
-    [2,25050,{xp:24900,complete:true},{xp:150,complete:false},249,1,'150 / 46,000 XP'],
-    [3,40300,{xp:24900,complete:true},{xp:15300,complete:true},249,153,'46,000 / 46,000 XP'],
+    [2,25050,{xp:24900,complete:true},{xp:150,complete:false},249,1,'69,600 / 69,600 XP'],
+    [3,40300,{xp:24900,complete:true},{xp:15300,complete:true},249,153,'69,600 / 69,600 XP'],
   ]){
     const old=readOfflineGrowth(undefined,growth);
     const held=(path,count)=>path.unlocks.slice(0,count).map(card=>card.cardId);
@@ -721,6 +724,7 @@ test('flat-price balances migrate once in every save slot',{timeout:45000},async
     assert.deepEqual(migrated.backup,old);
     assert.equal(migrated.current.profile.rewardRoad.schema,3);
     assert.equal(migrated.current.profile.xp,xp);
+    assert.deepEqual(migrated.current.profile.rewardRoad.paths[expansion.id],second);
     assert.deepEqual(migrated.current.profile.decks,[deck]);
     assert.deepEqual(migrated.current.profile.ownedCards,old.profile.ownedCards);
     await page.reload();

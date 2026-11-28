@@ -25,7 +25,7 @@ export function SlotDeckLaunch({slot,storage,profile,deck,ready,blocked,busy,onD
   try{decks=readDecks(storage);}catch{/* Keep existing saved bytes intact on errors. */}
   const current=decks.findIndex(d=>d.deck.heroClass===deck.heroClass&&d.deck.cards.length===deck.cards.length&&d.deck.cards.every((id,i)=>id===deck.cards[i]));
   let owned=false;
-  if(profile)try{ownedDeck(deck,catalog,profile);owned=true;}catch{/* Invalid or unowned decks are never started in player mode. */}
+  if(profile)try{ownedDeck(deck,catalog,profile,true);owned=true;}catch{/* Invalid or unowned decks are never started in player mode. */}
   const playable=!!profile&&ready===true&&!blocked&&!busy&&owned;
   const useSaved=(value:string)=>{
     const index=Number(value),selected=Number.isInteger(index)?decks[index]:undefined;

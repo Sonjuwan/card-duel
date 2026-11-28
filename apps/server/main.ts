@@ -13,6 +13,7 @@ if(!allowedGameBind(host,process.env.CARD_DUEL_ACCOUNT_BACKEND,process.env.CARD_
 const cloud=process.env.CARD_DUEL_ACCOUNT_BACKEND==='supabase';
 if(process.env.CARD_DUEL_ACCOUNT_BACKEND&&!['local','supabase'].includes(process.env.CARD_DUEL_ACCOUNT_BACKEND))throw new Error('잘못된 CARD_DUEL_ACCOUNT_BACKEND');
 const catalog=loadCatalog(),growth=loadGrowth(catalog);
+growth.expansionsDeveloperOnly=true;
 verifyRankedDecks(catalog,growth);
 const config=cloud?cloudConfig(process.env):undefined;
 if(config)await verifyCloudStorage(config);

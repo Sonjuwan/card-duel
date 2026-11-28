@@ -43,7 +43,7 @@ export function DeckPicker({storage,selection,onSelect,profile,requireOwned,read
   if(active){
     try{
       validateDeck(active,catalog);
-      if(requireOwned&&profile)ownedDeck(active,catalog,profile);
+      if(requireOwned&&profile)ownedDeck(active,catalog,profile,true);
       valid=!requireOwned||!!profile;
     }catch{}
   }

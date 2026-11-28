@@ -16,6 +16,11 @@ export function rewardPaths(growth: GrowthView): readonly RewardPath[] {
   }];
 }
 
+export function playerRewardPaths(growth:GrowthView):readonly RewardPath[]{
+  const paths=rewardPaths(growth);
+  return growth.expansionsDeveloperOnly?paths.slice(0,1):paths;
+}
+
 export function rewardMilestones(path:RewardPath): {xp:number;cost:number;cards:CardUnlock[]}[] {
   const milestones:{xp:number;cost:number;cards:CardUnlock[]}[]=[];
   for(const card of path.preview?.unlocks??path.unlocks){
@@ -39,7 +44,7 @@ export function rewardProgressXp(profile:AccountProfile,path:RewardPath):number 
 }
 
 export function activeRewardPath(profile: AccountProfile, growth: GrowthView) {
-  const paths = rewardPaths(growth);
+  const paths = playerRewardPaths(growth);
   const path = growth.rewardRoadMode==='sequential'
     ? paths.find(item=>!profile.rewardRoad?.paths[item.id]?.complete)??paths.at(-1)!
     : paths.find(item=>item.id===profile.rewardRoad?.selectedPathId)??paths[0];
@@ -68,6 +73,13 @@ export function syncRewardRoad(profile: AccountProfile, growth: GrowthView): Acc
   const displayXp:NonNullable<RewardRoadProgress['displayXp']> = {};
   let blocked = false;
   for(const path of paths){
+    if(growth.expansionsDeveloperOnly&&path.id!==ORIGINAL_REWARD_PATH){
+      // Freeze previously earned progress. Excess lifetime XP remains available
+      // when this road is released, without being counted as a new reward now.
+      progress[path.id]=previous?.paths[path.id]??{xp:0,complete:false};
+      displayXp[path.id]=previous?.displayXp?.[path.id]??(progress[path.id].complete?rewardPathXp(path):0);
+      continue;
+    }
     const credit = prepaid[path.id];
     const held = new Set(credit?.cardIds);
     const before = available;
@@ -96,8 +108,9 @@ export function syncRewardRoad(profile: AccountProfile, growth: GrowthView): Acc
     displayXp[path.id]=displayed;
     blocked ||= !complete;
   }
-  const active = paths.find(path=>!progress[path.id].complete)??paths.at(-1)!;
-  const reservedXp = reservedBefore+available;
+  const accessible=playerRewardPaths(growth);
+  const active = accessible.find(path=>!progress[path.id].complete)??accessible.at(-1)!;
+  const reservedXp = reservedBefore+(accessible.length===paths.length?available:0);
   const migration = previous?.migration??(previous&&previous.schema===undefined?{
     previousPathId:previous.selectedPathId,previousPaths:previous.paths,lifetimeXp:profile.xp,
   }:undefined);

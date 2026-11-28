@@ -214,3 +214,26 @@ test('SQLite settlement crosses the route boundary once and reports newly awarde
     assert.ok(settled.profile.recentMatches![0].unlockedCards!.some(id=>id.startsWith('exp1_')));
   }finally{store.close();}
 });
+
+test('developer-only expansions freeze ownership and progress while preserving XP and saved decks',()=>{
+  const [original,expansion]=growth.rewardPaths!;
+  const playerGrowth={...growth,expansionsDeveloperOnly:true as const};
+  const fresh=syncOwned({...newProfile(),xp:rewardPathXp(original)+350},playerGrowth);
+  assert.equal(fresh.ownedCards.length,382);
+  assert.equal(activeRewardPath(fresh,playerGrowth).path.id,'original');
+  assert.deepEqual(fresh.rewardRoad?.paths[expansion.id],{xp:0,complete:false});
+  assert.equal(syncOwned(fresh,growth).ownedCards.length,385);
+  const historic=syncOwned({...newProfile(),xp:rewardPathXp(original)+350},growth);
+  const expansionId=expansion.unlocks[0].cardId;
+  const deck={heroClass:'warrior' as const,cards:[expansionId,...basicDeck(catalog,'warrior').cards.slice(1)]};
+  const saved={...historic,decks:[{name:'Historical',deck}],xp:historic.xp+1000};
+  const locked=syncOwned(saved,playerGrowth);
+  assert.deepEqual(locked.ownedCards,historic.ownedCards);
+  assert.deepEqual(locked.decks,saved.decks);
+  assert.deepEqual(locked.rewardRoad?.paths[expansion.id],historic.rewardRoad?.paths[expansion.id]);
+  assert.equal(locked.xp,saved.xp);
+  assert.deepEqual(syncOwned(decodeAccountProfile(locked),playerGrowth),locked);
+  assert.throws(()=>ownedDeck(deck,catalog,locked,true),/개발자 모드/);
+  assert.ok(!collectionBotDeck(catalog,playerGrowth,'warrior',locked).cards.some(id=>expansion.cardIds.includes(id)));
+  assert.deepEqual(syncOwned(locked,growth).ownedCards,syncOwned(saved,growth).ownedCards);
+});

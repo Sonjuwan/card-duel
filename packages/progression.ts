@@ -3,7 +3,7 @@ import type {CompletedQuest} from './quest-types.ts';
 import {HERO_CLASSES,practiceDeck,strategicDeck,validateDeck,deckCards,maxCardCopies} from './engine/src/index.ts';
 import type {Catalog,Deck,HeroClass} from './engine/src/index.ts';
 import {rewardPaths,syncRewardRoad} from './reward-road.ts';
-import {buildRewardPaths,DEFAULT_REWARD_PATHS} from './reward-path-config.ts';
+import {assertPlayerDeck,buildRewardPaths,DEFAULT_REWARD_PATHS} from './reward-path-config.ts';
 import type {RewardPathDefinition} from './reward-path-config.ts';
 import type {Card} from './engine/src/index.ts';
 import type {AccountProfile,CardUnlock,GrowthView,MatchAward,MatchHistoryEntry,RankInfo} from './account-protocol.ts';
@@ -63,7 +63,8 @@ export function buildGrowth(catalog:Catalog,overrides:Readonly<Record<string,num
 export function syncOwned(profile:AccountProfile,growth:GrowthView):AccountProfile{
   return syncRewardRoad({...profile,rankWins:profile.rankWins??0},growth);
 }
-export function ownedDeck(deck:Deck,catalog:Catalog,profile:AccountProfile){
+export function ownedDeck(deck:Deck,catalog:Catalog,profile:AccountProfile,expansionsDeveloperOnly=false){
+  if(expansionsDeveloperOnly)assertPlayerDeck(deck.cards);
   validateDeck(deck,catalog);const owned=new Set(profile.ownedCards);
   if(deck.cards.some(id=>!owned.has(id)))throw new Error('아직 얻지 못한 카드가 덱에 있습니다.');
 }

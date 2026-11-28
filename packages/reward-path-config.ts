@@ -34,6 +34,16 @@ export const DEFAULT_REWARD_PATHS: readonly RewardPathDefinition[] = [
   ]},
 ];
 
+const expansionIds=new Set(DEFAULT_REWARD_PATHS.slice(1).flatMap(path=>path.cardIds??path.previewCards?.map(card=>card.id)??[]));
+
+export function isExpansionCardId(id:string):boolean{
+  return expansionIds.has(id);
+}
+
+export function assertPlayerDeck(cards:readonly string[]):void{
+  if(cards.some(isExpansionCardId))throw Error('확장팩 카드는 현재 개발자 모드에서만 사용할 수 있습니다.');
+}
+
 function orderCardGroups(cards: RewardCard[], path:RewardPathDefinition) {
   const byId = new Map(cards.map(card=>[card.id,card]));
   const groups: RewardCard[][] = [];

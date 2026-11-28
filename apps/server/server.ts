@@ -1,3 +1,4 @@
+import {assertPlayerDeck} from '../../packages/reward-path-config.ts';
 import { createServer } from 'node:http';
 import {catalogPayload,sha256Text} from './release-identity.ts';
 import { readFileSync, existsSync } from 'node:fs';
@@ -232,18 +233,23 @@ export function createDuelServer(catalog:Catalog,options:{trustedOrigin?:string;
       }catch(error){if(socket.connected)reply({ok:false,error:error instanceof AccountError?error.message:'계정 확인에 실패했습니다.',code:'serverError'});}
       finally{authenticating=false;}
     }
-    socket.on('room:create',(input,reply)=>guard(reply,()=>{const wrapped=input&&typeof input==='object'&&'deck'in input;const data=rooms.withTicket(socket.id,wrapped?input.ticket:undefined,()=>rooms.create(socket.id,wrapped?input.deck:input));return{data,code:data.code};}));
+    const enforcePlayerDeck=(deck:unknown)=>{
+      if(growth?.expansionsDeveloperOnly&&deck&&typeof deck==='object'&&'cards' in deck&&Array.isArray(deck.cards)){
+        try{assertPlayerDeck(deck.cards);}catch(error){throw new RuleError((error as Error).message);}
+      }
+    };
+    socket.on('room:create',(input,reply)=>guard(reply,()=>{const wrapped=input&&typeof input==='object'&&'deck'in input;const deck=wrapped?input.deck:input;const data=rooms.withTicket(socket.id,wrapped?input.ticket:undefined,()=>{enforcePlayerDeck(deck);return rooms.create(socket.id,deck);});return{data,code:data.code};}));
     socket.on('room:bot',(input,reply)=>{
       if(growth&&tokenFrom(socket.request)){
         void withAccount(reply,account=>{
           const collection=account.role==='developer'?undefined:{growth,profile:syncOwned(account.profile,growth)};
-          const data=rooms.withTicket(socket.id,input?.ticket,()=>rooms.createBot(socket.id,input,collection));
+          const data=rooms.withTicket(socket.id,input?.ticket,()=>{if(account.role!=='developer')enforcePlayerDeck(input?.deck);return rooms.createBot(socket.id,input,collection);});
           return {data,code:data.code};
         },input?.expectedAccountId);
       }else if(input?.expectedAccountId!==undefined){
         reply?.({ok:false,error:'대전 연결의 로그인 계정이 변경되었습니다. 계정을 다시 확인하세요.',code:'accountChanged'});
       }else guard(reply,()=>{
-        const data=rooms.withTicket(socket.id,input?.ticket,()=>rooms.createBot(socket.id,input,'basic'));
+        const data=rooms.withTicket(socket.id,input?.ticket,()=>{enforcePlayerDeck(input?.deck);return rooms.createBot(socket.id,input,'basic');});
         return {data,code:data.code};
       });
     });
@@ -253,7 +259,7 @@ export function createDuelServer(catalog:Catalog,options:{trustedOrigin?:string;
     socket.on('room:owned-join',(input,reply)=>{void withAccount(reply,account=>{if(!growth)throw new RuleError('계정 대전이 활성화되지 않았습니다.');const data=rooms.withTicket(socket.id,input?.ticket,()=>{requireAccountMatchOpen();return rooms.joinOwnedPvp(socket.id,input,account,growth);},account.id);return{data,code:data.code};},input?.expectedAccountId);});
     socket.on('room:owned-match',(input,reply)=>{void withAccount(reply,account=>{if(!growth)throw new RuleError('계정 대전이 활성화되지 않았습니다.');const data=rooms.withTicket(socket.id,input?.ticket,()=>{requireAccountMatchOpen();return rooms.matchOwnedPvp(socket.id,input,account,growth);},account.id);return{data,code:data.code};},input?.expectedAccountId);});
     socket.on('room:account-resume',(input,reply)=>{void withAccount(reply,account=>{const data=rooms.withTicket(socket.id,input?.ticket,()=>rooms.resumeAccount(socket.id,account.id,account.role),account.id,account.role);return{data,code:data.code};},input?.expectedAccountId);});
-    socket.on('room:join',(input,reply)=>guard(reply,()=>{const data=rooms.withTicket(socket.id,input?.ticket,()=>rooms.join(socket.id,input));return{data,code:data.code};}));
+    socket.on('room:join',(input,reply)=>guard(reply,()=>{const data=rooms.withTicket(socket.id,input?.ticket,()=>{enforcePlayerDeck(input?.deck);return rooms.join(socket.id,input);});return{data,code:data.code};}));
     socket.on('room:recover',(input,reply)=>{const restore=(account?:AccountView)=>{const data=rooms.recover(socket.id,input,account?.id,account?.role);return{data,code:data.code};};if(rooms.resumeNeedsAccount(input,true))void withAccount(reply,restore);else guard(reply,()=>restore());});
     socket.on('room:resume',(input,reply)=>{const restore=(account?:AccountView)=>{const data=rooms.resume(socket.id,input,account?.id,account?.role);return{data,code:data.code};};if(rooms.resumeNeedsAccount(input))void withAccount(reply,restore);else guard(reply,()=>restore());});
     socket.on('room:action',(input,reply)=>{void guardActive(reply,()=>{const code=rooms.act(socket.id,input);return{data:rooms.view(socket.id),code};});});

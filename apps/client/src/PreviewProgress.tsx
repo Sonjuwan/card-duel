@@ -8,7 +8,7 @@ import type {KeyboardEvent,MouseEvent} from 'react';
 import {RankCrest,rankTitle} from './RankCrest.tsx';
 import {playCinematicSound} from './battle-sound.ts';
 import type {AccountProfile,GrowthView,RewardPath} from '../../../packages/account-protocol.ts';
-import {activeRewardPath,rewardMilestones,rewardPathXp,rewardPaths,rewardProgressXp} from '../../../packages/reward-road.ts';
+import {activeRewardPath,playerRewardPaths,rewardMilestones,rewardPathXp,rewardPaths,rewardProgressXp} from '../../../packages/reward-road.ts';
 import {rankInfo} from '../../../packages/progression.ts';
 import {catalog,className} from './data.ts';
 import {BattleCard} from './battle-pieces.tsx';
@@ -39,7 +39,7 @@ const formatXp=(xp:number)=>xp.toLocaleString('ko-KR');
 export function PreviewRewards({profile,growth,onCatalog}:{profile?:AccountProfile;growth?:GrowthView;onCatalog?:(id:string)=>void}){
   const [viewed,setViewed]=useState<string>();
   if(!profile||!growth)return <section className="preview-progress">성장 기록을 불러오는 중입니다.</section>;
-  const paths=rewardPaths(growth),active=activeRewardPath(profile,growth).path;
+  const paths=playerRewardPaths(growth),active=activeRewardPath(profile,growth).path;
   const inspected=paths.find(path=>path.id===viewed)??active;
   const owned=new Set(profile.ownedCards);
   const status=(path:RewardPath)=>profile.rewardRoad?.paths[path.id]?.complete?'완료':path.id===active.id&&!path.preview?'진행 중':'잠금';

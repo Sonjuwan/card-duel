@@ -17,8 +17,9 @@ export interface OfflineRankContext extends OfflineTierContext{profileRevision:n
 
 /** The offline release uses the same developer-tuned growth rules as the server. */
 const questCatalogs=new WeakMap<GrowthView,Catalog>();
-export function offlineGrowth(catalog:Catalog){
+export function offlineGrowth(catalog:Catalog,expansionsDeveloperOnly=false){
   const growth=buildGrowth(catalog,growthConfig.cardPowerOverrides,growthConfig.rankTuning,('unlockXp' in growthConfig?growthConfig.unlockXp:undefined) as Parameters<typeof buildGrowth>[3]);
+  if(expansionsDeveloperOnly)growth.expansionsDeveloperOnly=true;
   questCatalogs.set(growth,catalog);
   return growth;
 }
@@ -71,7 +72,7 @@ export function canRestoreGrowth(record:OfflineGrowthRecord){const p=record.prof
  * practice settings. Only the current owned collection may enter the match. */
 export function createOfflineRankedInput(input:LocalDuelInput,record:OfflineGrowthRecord,growth:GrowthView):LocalDuelInput{
   const profile=syncOwned(record.profile,growth),tier=rankInfo(profile.rank,growth.ranks);
-  ownedDeck(input.deck,input.catalog,profile);
+  ownedDeck(input.deck,input.catalog,profile,growth.expansionsDeveloperOnly);
   const {base,context}=tierInput(input,tier,hero=>collectionBotDeck(input.catalog,growth,hero,profile));
   return {...base,deviceMode:'auto',ranked:{...context,profileRevision:profile.revision,questSerial:profile.quests?.serial}};
 }

@@ -66,5 +66,5 @@ export interface RewardRoadProgress {
   legacyCompletionXp?: Record<string,number>;
   migration?: {previousPathId:string;previousPaths:RewardRoadProgress['paths'];lifetimeXp:number};
 }
-export interface GrowthView { ranks:RankInfo[]; unlocks:CardUnlock[]; starterIds:string[]; questOrder:string[]; questLength:number; winsPerRank:number; rewardPaths?:RewardPath[]; rewardRoadMode?:'sequential'; rewardXpPricing?:'rarity' }
+export interface GrowthView { ranks:RankInfo[]; unlocks:CardUnlock[]; starterIds:string[]; questOrder:string[]; questLength:number; winsPerRank:number; rewardPaths?:RewardPath[]; rewardRoadMode?:'sequential'; rewardXpPricing?:'rarity'; expansionsDeveloperOnly?: true }
 export interface MatchAward { matchId:string; rank:number; heroClass:Deck['heroClass']; outcome:'win'|'loss'|'draw'; eligible:boolean;mode?:'ranked'|'pvp';completedAt?:number;turns?:number;opponentClass?:Deck['heroClass'] }

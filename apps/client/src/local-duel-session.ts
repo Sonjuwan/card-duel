@@ -54,9 +54,9 @@ function schedule(){
 }
 scope.onmessage=({data})=>{
   enqueue(async()=>{try{
-    if(data.type==='inspectSlot'){if(duel||!store.inspectSlot)throw Error('저장 슬롯 정보를 확인할 수 없습니다.');scope.postMessage({type:'slotInfo',overview:await store.inspectSlot(data.catalogHash,offlineGrowth(data.catalog))});return;}
+    if(data.type==='inspectSlot'){if(duel||!store.inspectSlot)throw Error('저장 슬롯 정보를 확인할 수 없습니다.');scope.postMessage({type:'slotInfo',overview:await store.inspectSlot(data.catalogHash,offlineGrowth(data.catalog,true))});return;}
     if(data.type==='exportGrowth'||data.type==='restoreGrowth'){
-      if(duel)throw Error('대전 중에는 성장 백업을 변경할 수 없습니다.');const currentGrowth=offlineGrowth(data.catalog);
+      if(duel)throw Error('대전 중에는 성장 백업을 변경할 수 없습니다.');const currentGrowth=offlineGrowth(data.catalog,true);
       if(data.type==='exportGrowth'){if(!store.readGrowth)throw Error('성장 저장소를 사용할 수 없습니다.');const record=await store.readGrowth(currentGrowth);scope.postMessage({type:'growthBackup',backup:createGrowthBackup(record,currentGrowth),profile:record.profile});}
       else{if(!store.restoreGrowth)throw Error('성장 저장소를 사용할 수 없습니다.');const record=await store.restoreGrowth(data.backup,currentGrowth);scope.postMessage({type:'growthRestored',profile:record.profile});}return;
     }
@@ -76,13 +76,13 @@ scope.onmessage=({data})=>{
           if(!completed)throw Error('중단 경기 패배 상태를 기록하지 못했습니다.');
           if(Date.parse(completed.summary.savedAt)<=Date.parse(previous.savedAt))
             completed.summary.savedAt=new Date(Date.parse(previous.savedAt)+1).toISOString();
-          const rules=snapshot.input.ranked?offlineGrowth(data.catalog):undefined;
+          const rules=snapshot.input.ranked?offlineGrowth(data.catalog,true):undefined;
           const ranked=rules?{growth:rules,award:abandoned.rankedAward()}:undefined;
           const applied=await store.write(completed,owner,true,previous,ranked);
           if(!applied)throw Error('경기 기록이 다른 탭에서 변경되었습니다. 저장소를 다시 확인하세요.');
         }
       }
-      const available=await refresh(data.catalogHash);let otherActiveRanked:boolean|undefined;if(data.catalog&&store.readGrowth)try{const rules=offlineGrowth(data.catalog);profile=(await store.readGrowth(rules)).profile;if(store.inspectSlot)otherActiveRanked=(await store.inspectSlot(data.catalogHash,rules)).otherActiveRanked;}catch{/* Practice can still use the old match store. */}scope.postMessage({type:'saveInfo',save:lastSaved,available,profile,otherActiveRanked});return;}
+      const available=await refresh(data.catalogHash);let otherActiveRanked:boolean|undefined;if(data.catalog&&store.readGrowth)try{const rules=offlineGrowth(data.catalog,true);profile=(await store.readGrowth(rules)).profile;if(store.inspectSlot)otherActiveRanked=(await store.inspectSlot(data.catalogHash,rules)).otherActiveRanked;}catch{/* Practice can still use the old match store. */}scope.postMessage({type:'saveInfo',save:lastSaved,available,profile,otherActiveRanked});return;}
     if(data.type==='forfeitSaved'){
       if(duel)throw Error('전투 중에는 저장 경기 교체를 처리할 수 없습니다.');
       const snapshot=await store.read(data.catalogHash);
@@ -97,22 +97,22 @@ scope.onmessage=({data})=>{
         if(!completed)throw Error('기존 경기를 패배로 정산하지 못했습니다.');
         if(Date.parse(completed.summary.savedAt)<=Date.parse(previous.savedAt))
           completed.summary.savedAt=new Date(Date.parse(previous.savedAt)+1).toISOString();
-        const growthRules=snapshot.input.ranked?offlineGrowth(data.catalog):undefined;
+        const growthRules=snapshot.input.ranked?offlineGrowth(data.catalog,true):undefined;
         if(!await store.write(completed,owner,true,previous,growthRules?{growth:growthRules,award:abandoned.rankedAward()}:undefined))
           throw Error('저장 경기 패배 정산에 실패했습니다. 기존 경기를 보존했습니다.');
       }
       if(!await refresh(data.catalogHash)||!lastSaved)throw Error('패배 정산 확인에 실패했습니다. 저장소를 다시 확인하세요.');
-      if(store.readGrowth&&snapshot.input.ranked)profile=(await store.readGrowth(offlineGrowth(data.catalog))).profile;
+      if(store.readGrowth&&snapshot.input.ranked)profile=(await store.readGrowth(offlineGrowth(data.catalog,true))).profile;
       scope.postMessage({type:'forfeited',requestId:data.requestId,save:lastSaved,profile});
       return;
     }
-    if(data.type==='start'){clear();if(developerFree!==Boolean(data.input.developerFree)||developerFree&&(data.ranked||data.developerRank!==undefined))throw Error('개발자 자유 대전 저장소가 일치하지 않습니다.');if(data.ranked&&data.developerRank!==undefined)throw Error('랭크와 개발자 시험은 동시에 시작할 수 없습니다.');if(data.developerExperiment!==undefined&&(typeof data.developerExperiment!=='boolean'||data.developerRank===undefined||data.ranked))throw Error('실험 AI는 개발자 시험에서만 사용할 수 있습니다.');const {ranked:_,developerTest:__,...practice}=data.input;growth=undefined;profile=undefined;let input=practice;if(data.ranked){if(!store.readGrowth)throw Error('오프라인 성장 저장소가 필요합니다.');growth=offlineGrowth(practice.catalog);if(store.inspectSlot&&practice.catalogHash&&(await store.inspectSlot(practice.catalogHash,growth)).otherActiveRanked)throw Error('이전 카드 버전의 진행 중인 랭크 경기가 있습니다. 해당 버전에서 경기를 완료한 뒤 다시 시작하세요.');const record=await store.readGrowth(growth);profile=record.profile;input=createOfflineRankedInput(practice,record,growth);}else if(data.developerRank!==undefined)input=createOfflineDeveloperInput(practice,offlineGrowth(practice.catalog),data.developerRank,data.developerExperiment);duel=new LocalDuel(input);ownsSave=false;saveAvailable=true;lastSaved=null;
+    if(data.type==='start'){clear();if(developerFree!==Boolean(data.input.developerFree)||developerFree&&(data.ranked||data.developerRank!==undefined))throw Error('개발자 자유 대전 저장소가 일치하지 않습니다.');if(data.ranked&&data.developerRank!==undefined)throw Error('랭크와 개발자 시험은 동시에 시작할 수 없습니다.');if(data.developerExperiment!==undefined&&(typeof data.developerExperiment!=='boolean'||data.developerRank===undefined||data.ranked))throw Error('실험 AI는 개발자 시험에서만 사용할 수 있습니다.');const {ranked:_,developerTest:__,...practice}=data.input;growth=undefined;profile=undefined;let input=practice;if(data.ranked){if(!store.readGrowth)throw Error('오프라인 성장 저장소가 필요합니다.');growth=offlineGrowth(practice.catalog,true);if(store.inspectSlot&&practice.catalogHash&&(await store.inspectSlot(practice.catalogHash,growth)).otherActiveRanked)throw Error('이전 카드 버전의 진행 중인 랭크 경기가 있습니다. 해당 버전에서 경기를 완료한 뒤 다시 시작하세요.');const record=await store.readGrowth(growth);profile=record.profile;input=createOfflineRankedInput(practice,record,growth);}else if(data.developerRank!==undefined)input=createOfflineDeveloperInput(practice,offlineGrowth(practice.catalog),data.developerRank,data.developerExperiment);duel=new LocalDuel(input);ownsSave=false;saveAvailable=true;lastSaved=null;
       initialClaimExpected=data.replaceSave??null;
       initialClaimRetryable=!data.ranked;
       const saved=await persist(true,initialClaimExpected);
       if(data.ranked&&!saved){duel=undefined;initialClaimRetryable=false;throw Error('랭크 경기 저장에 실패했습니다. 다른 탭이나 저장소를 확인하세요.');}
       view();schedule();return;}
-    if(data.type==='resume'){clear();initialClaimRetryable=false;const saved=await store.read(data.catalogHash);if(!saved||Boolean(saved.input.developerFree)!==developerFree){lastSaved=null;throw Error('이어할 저장 경기가 없습니다.');}lastSaved=publicSaveSummary(saved,data.catalogHash);if(data.expectedCode!==undefined&&data.expectedCode!==lastSaved.code)throw Error('다른 탭에서 새 경기를 저장했습니다. 다시 확인해 주세요.');growth=saved.input.ranked?offlineGrowth(data.catalog):undefined;profile=undefined;duel=LocalDuel.restore(saved,data.catalog,data.catalogHash,data.device);saveAvailable=true;if(!await persist(true,lastSaved)){duel=undefined;throw Error('다른 탭에서 저장 경기 또는 성장 기록을 변경했습니다. 다시 확인해 주세요.');}view(undefined,true);schedule();return;}
+    if(data.type==='resume'){clear();initialClaimRetryable=false;const saved=await store.read(data.catalogHash);if(!saved||Boolean(saved.input.developerFree)!==developerFree){lastSaved=null;throw Error('이어할 저장 경기가 없습니다.');}lastSaved=publicSaveSummary(saved,data.catalogHash);if(data.expectedCode!==undefined&&data.expectedCode!==lastSaved.code)throw Error('다른 탭에서 새 경기를 저장했습니다. 다시 확인해 주세요.');growth=saved.input.ranked?offlineGrowth(data.catalog,true):undefined;profile=undefined;duel=LocalDuel.restore(saved,data.catalog,data.catalogHash,data.device);saveAvailable=true;if(!await persist(true,lastSaved)){duel=undefined;throw Error('다른 탭에서 저장 경기 또는 성장 기록을 변경했습니다. 다시 확인해 주세요.');}view(undefined,true);schedule();return;}
     if(data.type==='rematch'&&duel){clear();initialClaimRetryable=false;duel=duel.rematch(data.code,data.seed);await emit(data.requestId);schedule();return;}
     if(data.type==='retrySave'&&duel){
       // A background save may already have recovered after the user saw the

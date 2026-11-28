@@ -1,5 +1,6 @@
 import type {AccountProfile, GrowthView} from './account-protocol.ts';
 import {basicDeck} from './basic-decks.ts';
+import {isExpansionCardId} from './reward-path-config.ts';
 import {rewardPaths} from './reward-road.ts';
 import {cardRoles} from './engine/src/deck-strategies.ts';
 import {deckCards,maxCardCopies,validateDeck} from './engine/src/index.ts';
@@ -25,7 +26,7 @@ function areaRemoval(card:DeckCard) {
 
 export function collectionBotDeck(catalog:Catalog,growth:GrowthView,heroClass:HeroClass,profile:Pick<AccountProfile,'ownedCards'>):Deck {
   const deck = basicDeck(catalog,heroClass);
-  const owned = new Set(profile.ownedCards);
+  const owned = new Set(profile.ownedCards.filter(id=>!growth.expansionsDeveloperOnly||!isExpansionCardId(id)));
   if(deck.cards.some(id=>!owned.has(id)))throw Error('AI 기본 덱에 미보유 카드가 있습니다.');
   const pool = deckCards(catalog,heroClass).filter(card=>owned.has(card.id));
   const unlockOrder = rewardPaths(growth).flatMap(path=>path.unlocks.map(card=>card.cardId));
