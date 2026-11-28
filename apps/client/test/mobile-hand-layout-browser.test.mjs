@@ -110,7 +110,7 @@ test('mobile hand keeps its size, visible costs and independent mana with zero t
             hit:hit?.closest('[data-action-source]')===card,compact:!card.querySelector('.card-copy,.card-tribe,.rarity-gem')};
         });
         const overlaps=(a,b)=>a.left<b.right-.5&&a.right>b.left+.5&&a.top<b.bottom-.5&&a.bottom>b.top+.5;
-        const fieldClear=cards.every(card=>!overlaps(card,enemy)&&!overlaps(card,mana)&&!overlaps(card,turn));
+        const fieldClear=cards.every(card=>!overlaps(card,enemy)&&!overlaps(card,mana)&&!overlaps(card,turn)&&!overlaps(card,deck));
         const boardClear=[...document.querySelectorAll('.minion-row .battle-minion')].every(unit=>!overlaps(unit.getBoundingClientRect(),turn));
         const foeHand=document.querySelector('.arena-field>.hidden-hand');
         const ownFold=rect('.folded-hand');

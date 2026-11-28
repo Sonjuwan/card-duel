@@ -8,6 +8,8 @@
     --rh-mobile-mana-gap:4px;
     --rh-mobile-edge:max(4px,env(safe-area-inset-right));
     --rh-mobile-left:max(5px,env(safe-area-inset-left));
+    --rh-mobile-deck-offset:45px;
+    --rh-mobile-deck-width:50px;
     --rh-mobile-gutter:max(58px,9dvw,calc(env(safe-area-inset-left) + 55px),calc(env(safe-area-inset-right) + 55px));
     border-width:1px;border-radius:10px;
     box-shadow:inset 0 0 0 1px #a6afac51;
@@ -66,7 +68,8 @@
   }
   .game-main .duel-screen.preview-compact .arena-right>.turn-control{right:var(--rh-mobile-edge)!important}
   .game-main .duel-screen.preview-compact .arena-right>.resource-block{
-    left:calc(var(--rh-mobile-left) + 45px)!important;right:auto!important;width:50px!important;
+    left:calc(var(--rh-mobile-left) + var(--rh-mobile-deck-offset))!important;right:auto!important;
+    width:var(--rh-mobile-deck-width)!important;
   }
   .game-main .duel-screen.preview-compact .arena-right>.opponent-resources{top:var(--rh-mobile-y)!important}
   .game-main .duel-screen.preview-compact .arena-right>.own-resources{
@@ -125,7 +128,7 @@
     height:calc(37.5% - 3px)!important;max-height:none!important;
   }
   .game-main .duel-screen.preview-compact .arena-field .own-hand .battle-hand{
-    --rh-hand-gutter:max(60px,calc(var(--rh-mobile-edge) + 54px),calc(var(--rh-mobile-left) + 54px));
+    --rh-hand-gutter:max(60px,calc(var(--rh-mobile-edge) + 54px),calc(var(--rh-mobile-left) + var(--rh-mobile-deck-offset) + var(--rh-mobile-deck-width)));
     --rh-card-width:min(calc((100cqh - 9px) / 1.55),calc(100cqw - 20px));
     --rh-card-step:min(calc(var(--rh-card-width) + 4px),calc((100cqw - var(--rh-card-width) - 22px) / max(1,var(--hand-count) - 1)));
     inset:0 var(--rh-hand-gutter) 2px!important;margin:0!important;
