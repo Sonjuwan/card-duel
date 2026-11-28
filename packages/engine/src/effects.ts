@@ -6,7 +6,7 @@ import {unknownEffectFields,unknownConditionFields} from './card-schema.ts';
 
 export const TARGET_RULES = ['anyCharacter','enemyCharacter','friendlyCharacter','anyHero','anyMinion','enemyMinion','friendlyMinion','damagedMinion','enemyDamagedMinion','undamagedMinion','lowAttackEnemyMinion','highAttackEnemyMinion','lowAttackMinion','highAttackMinion','friendlyBeastMinion','demonMinion','attackAtLeast7Minion','enemyAttackAtMost2Minion','murlocMinion','tauntMinion','enemyTauntMinion'] as const;
 export const KEYWORDS = ['taunt','charge','divineShield','windfury','stealth','poisonous'] as const;
-const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHero','friendlyMinions','enemyMinions','allMinions','otherMinions','allCharacters','friendlyCharacters','enemyCharacters','otherCharacters','randomEnemy','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomEnemyMinion','eventTarget','eventAttacker','adjacent','chosenAndAdjacent','randomLowAttackEnemyMinion','otherFriendlyMinions','randomMinion','randomOtherMinion','randomDamagedCharacter'];
+const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHero','friendlyMinions','enemyMinions','damagedEnemyMinions','allMinions','otherMinions','allCharacters','friendlyCharacters','enemyCharacters','otherCharacters','randomEnemy','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomEnemyMinion','eventTarget','eventAttacker','adjacent','chosenAndAdjacent','randomLowAttackEnemyMinion','otherFriendlyMinions','randomMinion','randomOtherMinion','randomDamagedCharacter'];
 /** A transient death-wave snapshot: each original board slot remembers its replacements. */
 export interface DeathSlot { minion:Minion; replacements:Minion[] }
 export interface DeathPlacement { slots:DeathSlot[]; index:number }
@@ -181,6 +181,7 @@ function select(s:GameState,ctx:EffectContext,selector:Selector,tribe?:Tribe):Ch
     case 'randomDamagedFriendlyCharacter':case 'randomDamagedCharacter':list=(selector==='randomDamagedCharacter'?[hero(ally),hero(enemy),...minions(s,ally),...minions(s,enemy)]:[hero(ally),...minions(s,ally)]).filter(c=>c.kind==='hero'?s.players[c.player].health<(s.players[c.player].maxHealth??RULES.heroHealth):c.minion.health<c.minion.maxHealth);break;
     case 'randomLowAttackEnemyMinion':list=minions(s,enemy).filter(c=>c.kind==='minion'&&c.minion.attack<=2);break;
     case 'enemyMinions':case 'randomEnemyMinion':list=minions(s,enemy);break;
+    case 'damagedEnemyMinions':list=minions(s,enemy).filter(c=>c.kind==='minion'&&c.minion.health<c.minion.maxHealth);break;
     case 'allMinions':case 'otherMinions':case 'randomMinion':case 'randomOtherMinion':list=[...minions(s,ally),...minions(s,enemy)];if(selector==='otherMinions'||selector==='randomOtherMinion')list=list.filter(c=>ctx.source?.kind!=='minion'||c.kind!=='minion'||ctx.source.minion!==c.minion);break;
     case 'allCharacters':case 'otherCharacters':list=[hero(ally),hero(enemy),...minions(s,ally),...minions(s,enemy)];if(selector==='otherCharacters')list=list.filter(c=>ctx.source?.kind==='minion'?(c.kind!=='minion'||c.minion!==ctx.source.minion):ctx.source?.kind==='hero'?(c.kind!=='hero'||c.player!==ctx.source.player):true);break;
     case 'friendlyCharacters':list=[hero(ally),...minions(s,ally)];break;
@@ -217,7 +218,7 @@ export function minionDamageResult(s:GameState,source:Character,target:Character
   }
 }
 /** Executes declarative data only; never evaluates card-supplied code. */
-const areaSelectors=new Set(['enemyMinions','enemyCharacters','allMinions','allCharacters','otherMinions','otherCharacters','chosenAndAdjacent','adjacent']);
+const areaSelectors=new Set(['enemyMinions','damagedEnemyMinions','enemyCharacters','allMinions','allCharacters','otherMinions','otherCharacters','chosenAndAdjacent','adjacent']);
 const buffEffects=new Set(['buff','temporaryAttack','multiplyHealth','doubleAttack','setStats','giveKeyword','attackToHealth','consumeDivineShields','consumeAdjacent','grantSpellDamage','grantDeathrattleSummon']);
 export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,ops:EffectOps):void {
   const p=s.players[ctx.owner],tracking=observingCombat(s);

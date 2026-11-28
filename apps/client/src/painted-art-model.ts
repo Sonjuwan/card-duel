@@ -124,6 +124,8 @@ export const PAINTED_OVERRIDES:Readonly<Record<string,PaintedAsset>>={
   arcane_barrier:'shield-barrier',ice_barrier:'shield-barrier',shield_wall:'shield',life_barrier:'shield-barrier',noble_sacrifice:'knight-guard',holy_flame:'classic-holy-flame',healing_circle:'classic-healing-circle',restoring_ray:'classic-restoring-ray',
   inner_light:'classic-inner-light',forest_blessing:'nature',nature_choice:'nature-gem',grove_choice:'nature',wild_growth:'nature-gem',root_bloom:'nature',spirit_doubling:'spirit-wisp',mind_burst:'shadow-curse',shadow_lance:'shadow-curse',
   mana_burst:'arcane-missiles',moon_spark:'classic-moon-spark',star_fall:'classic-star-fall',cold_blade:'sword',night_strike:'sword-dark',weapon_upgrade:'sword',mortal_blow:'sword-dark',
+  // Preserve existing art for T1100 changes to names or tribes.
+  mountain_rifleman:'archer-falcon',
   // Dedicated v0.32 paintings intentionally take precedence over legacy
   // shared subjects. Preserve the previous assignments for traceability.
   ...DISTINCT_CARD_ART as Readonly<Record<string,PaintedAsset>>,

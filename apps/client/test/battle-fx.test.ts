@@ -202,7 +202,7 @@ test('nine heroes have six distinct original emotes and every collectible can sp
     const line=heroEmote(hero,0,key);assert.equal(line.kind,'emote');assert.ok(line.text);emotes.add(line.text);
   }
   assert.equal(emotes.size,54);
-  const cards=Object.values(catalog).filter(c=>c.kind!=='coin'&&c.collectible!==false);assert.equal(cards.length,382);
+  const cards=Object.values(catalog).filter(c=>c.kind!=='coin'&&c.collectible!==false);assert.equal(cards.length,407);
   for(const c of cards)for(const kind of ['play','attack','hit','death'] as const){
     const line=cardDialogue(c,'mage',0,kind,11);assert.equal(line.cardId,c.id);assert.equal(line.speaker,c.name);assert.equal(line.kind,kind);assert.ok(line.text);
   }
@@ -325,7 +325,7 @@ test('accepted armor, shield gain, absorption and silence show separate defense 
   const target:Target={kind:'minion',instanceId:'target'};
   const trace=(state:GameState,act:Action)=>{const events:BattleVisualEvent[]=[];const after=applyAction(state,0,act,{visualEvent:e=>events.push(e)});assert.deepEqual(after,applyAction(state,0,act));return [0,1].map(seat=>impactChanges(getPlayerView(state,seat as PlayerId),getPlayerView(after,seat as PlayerId),seat as PlayerId,events));};
   const armor=trace(s,{type:'heroPower'});assert.deepEqual(armor[0],armor[1]);assert.deepEqual(armor[0],[{side:0,target:{kind:'hero',player:0},kind:'armorGain',amount:2}]);
-  s.players[0].hand=[{instanceId:'grant',cardId:'light_guard'}];const grant=trace(s,{type:'playCard',instanceId:'grant',target});assert.deepEqual(grant[0],grant[1]);assert.ok(grant[0].some(i=>i.kind==='shieldGain'));
+  s.players[0].hand=[{instanceId:'grant',cardId:'light_guard'}];const grant=trace(s,{type:'playCard',instanceId:'grant',target:{kind:'minion',instanceId:'attacker'}});assert.deepEqual(grant[0],grant[1]);assert.ok(grant[0].some(i=>i.kind==='shieldGain'));
   s.players[1].board[0].keywords=['divineShield'];const hit=trace(s,{type:'attack',attackerId:'attacker',target});assert.deepEqual(hit[0],hit[1]);assert.equal(hit[0].filter(i=>i.kind==='shield').length,1);assert.ok(!hit[0].some(i=>i.kind==='damage'&&i.side===1));
   s.players[0].hand=[{instanceId:'silence',cardId:'silencing_rune'}];const silence=trace(s,{type:'playCard',instanceId:'silence',target});assert.deepEqual(silence[0],silence[1]);assert.ok(!silence[0].some(i=>i.kind==='shield'));
   const silenced=applyAction(s,0,{type:'playCard',instanceId:'silence',target});assert.ok(!impactChanges(getPlayerView(s,0),getPlayerView(silenced,0),0).some(i=>i.kind==='shield'));

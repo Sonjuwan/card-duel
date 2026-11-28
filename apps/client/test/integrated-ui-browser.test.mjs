@@ -577,3 +577,18 @@ test('legacy reward progress is archived in IndexedDB before the migrated record
   assert.ok(current.profile.ownedCards.includes('harvest_golem'));
   await page.close();
 });
+
+test('developer collection exposes actual T1100 expansion cards in their own filter',{timeout:30000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  const page=await browser.newPage({viewport:{width:1280,height:800}});
+  await page.goto(url);
+  await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
+  await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).click();
+  await page.getByRole('button',{name:'카드 도감',exact:true}).click();
+  await page.locator('.developer-catalog-count').getByText(/덱 구성 407종/).waitFor();
+  await page.getByRole('button',{name:/제1확장팩.*25/}).click();
+  const visible=await page.locator('.collection-leaf [data-preview-card]').evaluateAll(cards=>cards.map(card=>card.getAttribute('data-preview-card')));
+  assert.ok(visible.length>0 && visible.length<=8);
+  assert.ok(visible.every(id=>id?.startsWith('exp1_c_')));
+  await page.close();
+});

@@ -34,8 +34,10 @@ test('all collectible Basics are granted and rarity rounds use every card exactl
     }
   }
   const ids=[...growth.starterIds,...growth.unlocks.map(item=>item.cardId)];
-  assert.equal(new Set(ids).size,collectible.length);
-  assert.equal(ids.length,collectible.length);
+  assert.equal(new Set(ids).size,382);
+  assert.equal(ids.length,382);
+  assert.equal(collectible.filter(card=>!ids.includes(card.id)).length,25);
+  assert.equal(growth.rewardPaths?.[1].unlocks.length,0);
 });
 
 test('basic presets are legal independent copies, and a single owned card can improve a bot deck',()=>{
@@ -49,7 +51,7 @@ test('basic presets are legal independent copies, and a single owned card can im
     deck.cards.pop();
     assert.equal(basicDeck(catalog,hero).cards.length,30);
   }
-  const card='harvest_golem',profile={...initial,ownedCards:[...initial.ownedCards,card]};
+  const card='spell_tutor',profile={...initial,ownedCards:[...initial.ownedCards,card]};
   const improved=collectionBotDeck(catalog,growth,'mage',profile);
   ownedDeck(improved,catalog,profile);
   assert.ok(improved.cards.includes(card));

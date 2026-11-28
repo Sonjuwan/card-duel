@@ -13,7 +13,7 @@ test('25 ranked tiers span bronze 5 through diamond 1; each AI deck uses only it
   assert.equal(RANKS.length,25);assert.equal(RANKS[0].name,'브론즈 5');assert.equal(RANKS[24].name,'다이아몬드 1');
   assert.equal(new Set(RANKS.map(r=>r.deckPower)).size,25);assert.equal(new Set(RANKS.map(r=>r.intelligence)).size,25);
   const collectible=Object.values(catalog).filter(c=>c.kind!=='coin'&&c.collectible!==false);
-  assert.equal(growth.starterIds.length+growth.unlocks.length,collectible.length);
+  assert.equal(growth.starterIds.length+growth.unlocks.length,collectible.length-25);
   assert.deepEqual(buildGrowth(catalog),growth);assert.equal(new Set(growth.unlocks.map(c=>c.power)).size,24);
   for(const r of RANKS)for(const hero of HERO_CLASSES){const deck=rankedBotDeck(catalog,growth,hero,r.deckPower,123);validateDeck(deck,catalog);assert.ok(deck.cards.every(id=>growth.starterIds.includes(id)||growth.unlocks.some(c=>c.cardId===id&&c.power<=r.deckPower)));}
   const powers=new Map(growth.unlocks.map(c=>[c.cardId,c.power]));for(const hero of HERO_CLASSES){let last=0;for(const tier of RANKS){const deck=rankedBotDeck(catalog,growth,hero,tier.deckPower,123),total=deck.cards.reduce((sum,id)=>sum+(powers.get(id)??1),0);assert.ok(total>=last,`${hero} ${tier.rank}`);last=total;}const high=rankedBotDeck(catalog,growth,hero,25,123);assert.ok(last>30);assert.ok(high.cards.some(id=>(powers.get(id)??1)>=20));}

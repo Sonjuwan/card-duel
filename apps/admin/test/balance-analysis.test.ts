@@ -11,7 +11,7 @@ import type {LabStatus} from '../balance-lab.ts';
 const store=new CardStore();
 test('balance analysis describes all deck cards, cost peer group and stat change without mutation',()=>{
   const base=store.read(),before=JSON.stringify(base.catalog),draft=structuredClone(base.cards),wolf=draft.find(c=>c.id==='wolf');assert.ok(wolf?.kind==='minion');wolf.attack+=3;
-  const data=analyzeBalance(base.catalog,createCatalog(draft));assert.equal(data.rows.length,382);assert.equal(data.classes.reduce((n,c)=>n+c.count,0),382);assert.equal(data.classes.reduce((n,c)=>n+c.curve.reduce((x,y)=>x+y,0),0),382);
+  const data=analyzeBalance(base.catalog,createCatalog(draft));assert.equal(data.rows.length,407);assert.equal(data.classes.reduce((n,c)=>n+c.count,0),407);assert.equal(data.classes.reduce((n,c)=>n+c.curve.reduce((x,y)=>x+y,0),0),407);
   const row=data.rows.find(c=>c.id===wolf.id)!;assert.ok(row.changed&&row.oldScore!==null&&row.score>row.oldScore);assert.ok(row.peerCount>0);assert.equal(JSON.stringify(base.catalog),before);
 });
 test('same catalog yields identical paired results, and all card metrics have a valid denominator',{timeout:20000},()=>{

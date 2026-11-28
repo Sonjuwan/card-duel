@@ -1,0 +1,2963 @@
+[
+  {
+    "id": "iron_axe",
+    "name": "철제 도끼",
+    "kind": "weapon",
+    "class": "warrior",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "",
+    "attack": 3,
+    "durability": 2
+  },
+  {
+    "id": "fatal_finish",
+    "name": "확실한 마무리",
+    "kind": "spell",
+    "class": "warrior",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "부상당한 적 하수인 하나 처치.",
+    "targetRule": "enemyDamagedMinion",
+    "effects": [
+      {
+        "kind": "destroy",
+        "target": "chosen"
+      }
+    ]
+  },
+  {
+    "id": "great_waraxe",
+    "name": "거대 전투도끼",
+    "kind": "weapon",
+    "class": "warrior",
+    "rarity": "basic",
+    "cost": 5,
+    "description": "",
+    "attack": 5,
+    "durability": 2
+  },
+  {
+    "id": "blade_cyclone",
+    "name": "칼날 회오리",
+    "kind": "spell",
+    "class": "warrior",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "양쪽 전장의 하수인 모두에게 피해 1.",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "allMinions",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "twin_cleave",
+    "name": "가름 베기",
+    "kind": "spell",
+    "class": "warrior",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "서로 다른 무작위 적 하수인 최대 2기에게 각각 피해 2.",
+    "effects": [
+      {
+        "kind": "damageDistinct",
+        "count": 2,
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "inner_wrath",
+    "name": "내면의 격분",
+    "kind": "spell",
+    "class": "warrior",
+    "rarity": "common",
+    "cost": 0,
+    "description": "아군 하수인 하나에 피해 1 및 공격력 +2.",
+    "targetRule": "friendlyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      },
+      {
+        "kind": "buff",
+        "target": "chosen",
+        "attack": 2,
+        "health": 0
+      }
+    ]
+  },
+  {
+    "id": "harsh_overseer",
+    "name": "갑판 감독관",
+    "kind": "minion",
+    "class": "warrior",
+    "rarity": "common",
+    "cost": 2,
+    "description": "전투의 함성: 하수인 하나에게 피해 1, 공격력 +2.",
+    "attack": 2,
+    "health": 2,
+    "tribe": "pirate",
+    "targetRule": "anyMinion",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      },
+      {
+        "kind": "buff",
+        "target": "chosen",
+        "attack": 2,
+        "health": 0
+      }
+    ]
+  },
+  {
+    "id": "weapon_upgrade",
+    "name": "무기 개량",
+    "kind": "spell",
+    "class": "warrior",
+    "rarity": "rare",
+    "cost": 1,
+    "description": "무기에 +1/+1. 무기가 없으면 1/3 무기를 장착.",
+    "effects": [
+      {
+        "kind": "buffWeapon",
+        "attack": 1,
+        "durability": 1,
+        "equipIfMissing": {
+          "attack": 1,
+          "durability": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "lightning_debt",
+    "name": "번개의 대가",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "common",
+    "cost": 1,
+    "description": "캐릭터 하나에게 피해 3. 과부하 (1).",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 3
+      },
+      {
+        "kind": "overload",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "frost_jolt",
+    "name": "서리 충격",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "적 캐릭터 하나에게 피해 1 및 빙결.",
+    "targetRule": "enemyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      },
+      {
+        "kind": "freeze",
+        "target": "chosen"
+      }
+    ]
+  },
+  {
+    "id": "stone_edge",
+    "name": "돌의 예리함",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "이번 턴 아군 캐릭터 하나의 공격력 +3.",
+    "targetRule": "friendlyCharacter",
+    "effects": [
+      {
+        "kind": "temporaryAttack",
+        "target": "chosen",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "ember_totem",
+    "name": "불씨 토템",
+    "kind": "minion",
+    "class": "shaman",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "양옆 아군 하수인의 공격력 +2.",
+    "attack": 0,
+    "health": 3,
+    "tribe": "totem",
+    "auras": [
+      {
+        "target": "adjacentFriendlyMinions",
+        "attack": 2,
+        "health": 0
+      }
+    ]
+  },
+  {
+    "id": "earth_shock",
+    "name": "대지의 충격",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "common",
+    "cost": 1,
+    "description": "하수인 하나를 침묵시킨 뒤 피해 1.",
+    "targetRule": "anyMinion",
+    "effects": [
+      {
+        "kind": "silence",
+        "target": "chosen"
+      },
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "forked_bolt",
+    "name": "갈래 번개",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "common",
+    "cost": 1,
+    "description": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
+    "effects": [
+      {
+        "kind": "damageDistinct",
+        "count": 2,
+        "amount": 2
+      },
+      {
+        "kind": "overload",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "lava_burst",
+    "name": "용암 분출",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "캐릭터 하나에게 피해 5. 과부하 (2).",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 5
+      },
+      {
+        "kind": "overload",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "spirit_pack",
+    "name": "영혼의 무리",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "2/3 도발 늑대 둘 소환. 과부하 (2).",
+    "effects": [
+      {
+        "kind": "summon",
+        "cardId": "spirit_wolf",
+        "count": 2
+      },
+      {
+        "kind": "overload",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "mana_tide",
+    "name": "마나 파도 토템",
+    "kind": "minion",
+    "class": "shaman",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기.",
+    "attack": 0,
+    "health": 4,
+    "tribe": "totem",
+    "endTurn": [
+      {
+        "kind": "draw",
+        "amount": 1,
+        "condition": {
+          "kind": "friendlyTribe",
+          "tribe": "totem"
+        }
+      }
+    ]
+  },
+  {
+    "id": "storm_retreat",
+    "name": "전술 후퇴",
+    "kind": "spell",
+    "class": "rogue",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "적 하수인을 현재 조종자의 손으로 돌려보냅니다.",
+    "targetRule": "enemyMinion",
+    "effects": [
+      {
+        "kind": "bounce",
+        "target": "chosen"
+      }
+    ]
+  },
+  {
+    "id": "twin_strike",
+    "name": "쌍격",
+    "kind": "spell",
+    "class": "rogue",
+    "rarity": "common",
+    "cost": 2,
+    "description": "캐릭터 하나에게 피해 2. 연계: 피해 4.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2,
+        "bonusIfCombo": 2
+      }
+    ]
+  },
+  {
+    "id": "shadow_duelist",
+    "name": "그림자 결투가",
+    "kind": "minion",
+    "class": "rogue",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "연계: 캐릭터 하나에게 피해 2.",
+    "attack": 3,
+    "health": 3,
+    "tribe": "none",
+    "targetRule": "anyCharacter",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2,
+        "condition": {
+          "kind": "combo"
+        }
+      }
+    ]
+  },
+  {
+    "id": "weapon_hone",
+    "name": "칼날 연마",
+    "kind": "spell",
+    "class": "rogue",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "내 무기 공격력 +1 및 내구도 +1. 무기가 없으면 1/1 단검 장착.",
+    "effects": [
+      {
+        "kind": "buffWeapon",
+        "attack": 1,
+        "durability": 1,
+        "equipIfMissing": {
+          "attack": 1,
+          "durability": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "knife_fan",
+    "name": "칼날 부채",
+    "kind": "spell",
+    "class": "rogue",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "적 하수인 모두에게 피해 1. 카드 한 장을 뽑습니다.",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "enemyMinions",
+        "amount": 1
+      },
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "shadow_rapier",
+    "name": "그림자 레이피어",
+    "kind": "weapon",
+    "class": "rogue",
+    "rarity": "basic",
+    "cost": 5,
+    "description": "",
+    "attack": 3,
+    "durability": 4
+  },
+  {
+    "id": "patient_assassin",
+    "name": "망령 암살자",
+    "kind": "minion",
+    "class": "rogue",
+    "rarity": "epic",
+    "cost": 2,
+    "description": "은신. 독성.",
+    "attack": 1,
+    "health": 2,
+    "tribe": "undead",
+    "keywords": [
+      "stealth",
+      "poisonous"
+    ]
+  },
+  {
+    "id": "light_guard",
+    "name": "보호의 빛",
+    "kind": "spell",
+    "class": "paladin",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "아군 하수인 하나에게 천상의 보호막 부여.",
+    "targetRule": "friendlyMinion",
+    "effects": [
+      {
+        "kind": "giveKeyword",
+        "target": "chosen",
+        "keyword": "divineShield"
+      }
+    ]
+  },
+  {
+    "id": "humbling_light",
+    "name": "겸손의 빛",
+    "kind": "spell",
+    "class": "paladin",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "하수인 하나의 공격력을 1로 바꿉니다.",
+    "targetRule": "anyMinion",
+    "effects": [
+      {
+        "kind": "setStats",
+        "target": "chosen",
+        "attack": 1
+      }
+    ]
+  },
+  {
+    "id": "dawn_mace",
+    "name": "여명의 철퇴",
+    "kind": "weapon",
+    "class": "paladin",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "attack": 1,
+    "durability": 4
+  },
+  {
+    "id": "judgment_hammer",
+    "name": "심판의 망치",
+    "kind": "spell",
+    "class": "paladin",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 3
+      },
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "hallowed_ground",
+    "name": "정화의 영역",
+    "kind": "spell",
+    "class": "paladin",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "적 영웅과 적 하수인 전부에게 피해 2.",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "enemyCharacters",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "blessed_champion",
+    "name": "축복받은 용사",
+    "kind": "spell",
+    "class": "paladin",
+    "rarity": "rare",
+    "cost": 5,
+    "description": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여.",
+    "targetRule": "friendlyMinion",
+    "effects": [
+      {
+        "kind": "buff",
+        "target": "chosen",
+        "attack": 3,
+        "health": 3
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "chosen",
+        "keyword": "divineShield"
+      }
+    ]
+  },
+  {
+    "id": "arcane_arrow",
+    "name": "마력 화살",
+    "kind": "spell",
+    "class": "hunter",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "캐릭터 하나에게 피해 2.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "forest_wolf",
+    "name": "숲 늑대",
+    "kind": "minion",
+    "class": "hunter",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "다른 아군 야수의 공격력 +1.",
+    "attack": 1,
+    "health": 1,
+    "tribe": "beast",
+    "auras": [
+      {
+        "target": "otherFriendlyMinions",
+        "attack": 1,
+        "health": 0,
+        "tribe": "beast"
+      }
+    ]
+  },
+  {
+    "id": "double_volley",
+    "name": "쌍발 사격",
+    "kind": "spell",
+    "class": "hunter",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "서로 다른 무작위 적 하수인 최대 2기에 피해 3.",
+    "effects": [
+      {
+        "kind": "damageDistinct",
+        "count": 2,
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "beast_tamer",
+    "name": "야수 조련사",
+    "kind": "minion",
+    "class": "hunter",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "전투의 함성: 아군 야수 하나에게 +2/+2와 도발을 부여합니다.",
+    "attack": 4,
+    "health": 3,
+    "tribe": "none",
+    "targetRule": "friendlyBeastMinion",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "chosen",
+        "attack": 2,
+        "health": 2
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "chosen",
+        "keyword": "taunt"
+      }
+    ]
+  },
+  {
+    "id": "wild_growth",
+    "name": "싹틔우기",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "이번 턴 사용 가능 마나 2 획득. 최대 10.",
+    "effects": [
+      {
+        "kind": "gainMana",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "thorn_claw",
+    "name": "가시 발톱",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "이번 턴 내 영웅 공격력 +2, 방어도 2 획득.",
+    "effects": [
+      {
+        "kind": "heroAttack",
+        "amount": 2
+      },
+      {
+        "kind": "armor",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "wild_mark",
+    "name": "숲의 각인",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "하수인 하나에게 +2/+2와 도발을 부여합니다.",
+    "targetRule": "anyMinion",
+    "effects": [
+      {
+        "kind": "buff",
+        "target": "chosen",
+        "attack": 2,
+        "health": 2
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "chosen",
+        "keyword": "taunt"
+      }
+    ]
+  },
+  {
+    "id": "verdant_touch",
+    "name": "초록의 손길",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "캐릭터 하나의 생명력을 8 회복합니다.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "heal",
+        "target": "chosen",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "forest_roar",
+    "name": "숲의 포효",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "이번 턴 모든 아군 하수인 공격력 +2. 내 영웅 공격력 +1.",
+    "effects": [
+      {
+        "kind": "temporaryAttack",
+        "target": "friendlyMinions",
+        "amount": 2
+      },
+      {
+        "kind": "heroAttack",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "return_to_earth",
+    "name": "대지로 귀환",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "common",
+    "cost": 2,
+    "description": "적 하수인 하나를 처치하고 상대가 카드 2장 뽑기.",
+    "targetRule": "enemyMinion",
+    "effects": [
+      {
+        "kind": "destroy",
+        "target": "chosen"
+      },
+      {
+        "kind": "draw",
+        "amount": 2,
+        "side": "enemy"
+      }
+    ]
+  },
+  {
+    "id": "fertile_land",
+    "name": "풍요로운 대지",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "rare",
+    "cost": 5,
+    "description": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득.",
+    "choices": [
+      {
+        "label": "빈 마나 수정 2개",
+        "effects": [
+          {
+            "kind": "gainCrystal",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "label": "카드 2장과 방어도 3",
+        "effects": [
+          {
+            "kind": "draw",
+            "amount": 2
+          },
+          {
+            "kind": "armor",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ancient_of_lore",
+    "name": "지식의 고대정령",
+    "kind": "minion",
+    "class": "druid",
+    "rarity": "epic",
+    "cost": 7,
+    "description": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복.",
+    "attack": 5,
+    "health": 6,
+    "tribe": "elemental",
+    "choices": [
+      {
+        "label": "대형 하수인 2장 탐색",
+        "effects": [
+          {
+            "kind": "searchDeck",
+            "count": 2,
+            "cardKind": "minion",
+            "minCost": 6
+          }
+        ]
+      },
+      {
+        "label": "내 영웅 생명력 7 회복",
+        "effects": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ancient_of_war",
+    "name": "산림의 용",
+    "kind": "minion",
+    "class": "druid",
+    "rarity": "epic",
+    "cost": 7,
+    "description": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발.",
+    "attack": 5,
+    "health": 5,
+    "tribe": "dragon",
+    "choices": [
+      {
+        "label": "공격력 +3 및 천상의 보호막",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 3,
+            "health": 0
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "divineShield"
+          }
+        ]
+      },
+      {
+        "label": "생명력 +5 및 도발",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 0,
+            "health": 5
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "taunt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soul_flame",
+    "name": "영혼의 불꽃",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "적 하수인 하나에게 피해 4. 내 영웅에게 피해 2.",
+    "targetRule": "enemyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 4
+      },
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "imp_scout",
+    "name": "화염 임프",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "common",
+    "cost": 1,
+    "description": "전투의 함성: 내 영웅에게 피해 3.",
+    "attack": 3,
+    "health": 2,
+    "tribe": "demon",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "life_thread",
+    "name": "생명 실타래",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "하수인 하나에게 피해 1. 이 피해로 사망하면 카드 1장 뽑기.",
+    "targetRule": "anyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      },
+      {
+        "kind": "draw",
+        "amount": 1,
+        "condition": {
+          "kind": "chosenDied"
+        }
+      }
+    ]
+  },
+  {
+    "id": "void_sentinel",
+    "name": "공허 파수병",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "도발",
+    "attack": 1,
+    "health": 3,
+    "tribe": "demon",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "tempting_fiend",
+    "name": "유혹의 마귀",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "전투의 함성: 내 영웅에게 피해 3.",
+    "attack": 4,
+    "health": 3,
+    "tribe": "demon",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "life_siphon",
+    "name": "생명 흡취",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "적 하수인 하나에게 피해 3. 내 영웅 생명력 2 회복.",
+    "targetRule": "enemyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 3
+      },
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "shadow_lance",
+    "name": "암영의 창",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "하수인 하나에게 피해 4.",
+    "targetRule": "anyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "infernal_blast",
+    "name": "연옥의 폭발",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "양쪽 영웅과 모든 하수인에게 피해 3.",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "allCharacters",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "abyssal_colossus",
+    "name": "심연의 거상",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "basic",
+    "cost": 6,
+    "description": "전투의 함성: 자신을 제외한 모든 하수인에게 피해 1. 내 영웅에게 피해 2.",
+    "attack": 6,
+    "health": 6,
+    "tribe": "demon",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "otherMinions",
+        "amount": 1
+      },
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "fel_guard",
+    "name": "심연의 경비병",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "도발. 전투의 함성: 내 영웅에게 피해 3.",
+    "attack": 3,
+    "health": 5,
+    "tribe": "demon",
+    "keywords": [
+      "taunt"
+    ],
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "soul_drain",
+    "name": "영혼 흡수",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "rare",
+    "cost": 6,
+    "description": "하수인 하나 제거. 내 영웅 생명력 3 회복.",
+    "targetRule": "anyMinion",
+    "effects": [
+      {
+        "kind": "destroy",
+        "target": "chosen"
+      },
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "twisting_nether",
+    "name": "뒤틀린 황천",
+    "kind": "spell",
+    "class": "warlock",
+    "rarity": "epic",
+    "cost": 8,
+    "description": "모든 하수인을 처치합니다.",
+    "effects": [
+      {
+        "kind": "destroy",
+        "target": "allMinions"
+      }
+    ]
+  },
+  {
+    "id": "pit_lord",
+    "name": "심연의 징수관",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "epic",
+    "cost": 4,
+    "description": "전투의 함성: 내 영웅에게 피해 4. 죽음의 메아리: 내 영웅 생명력 2 회복.",
+    "attack": 5,
+    "health": 6,
+    "tribe": "demon",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 4
+      }
+    ],
+    "deathrattle": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "flame_sphere",
+    "name": "화염 구체",
+    "kind": "spell",
+    "class": "mage",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "캐릭터 하나에게 피해 6.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "id": "healing_circle",
+    "name": "치유의 원",
+    "kind": "spell",
+    "class": "priest",
+    "rarity": "common",
+    "cost": 1,
+    "description": "모든 하수인 생명력 4 회복.",
+    "effects": [
+      {
+        "kind": "heal",
+        "target": "allMinions",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "mass_dispel",
+    "name": "대규모 해제",
+    "kind": "spell",
+    "class": "priest",
+    "rarity": "rare",
+    "cost": 4,
+    "description": "적 하수인 모두 침묵. 카드 한 장 뽑기.",
+    "effects": [
+      {
+        "kind": "silence",
+        "target": "enemyMinions"
+      },
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "holy_flame",
+    "name": "성스러운 불꽃",
+    "kind": "spell",
+    "class": "priest",
+    "rarity": "rare",
+    "cost": 6,
+    "description": "캐릭터 하나에게 피해 5. 내 영웅 생명력 5 회복.",
+    "targetRule": "anyCharacter",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 5
+      },
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 5
+      }
+    ]
+  },
+  {
+    "id": "wolf",
+    "name": "회색 늑대",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "",
+    "attack": 3,
+    "health": 2,
+    "tribe": "beast"
+  },
+  {
+    "id": "ogre",
+    "name": "동굴 거인",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 6,
+    "description": "",
+    "attack": 6,
+    "health": 7,
+    "tribe": "none"
+  },
+  {
+    "id": "crystal_sentinel",
+    "name": "수정 파수꾼",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 4,
+    "description": "천상의 보호막.",
+    "attack": 3,
+    "health": 4,
+    "tribe": "none",
+    "keywords": [
+      "divineShield"
+    ]
+  },
+  {
+    "id": "night_cat",
+    "name": "야행 잠입자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "은신",
+    "attack": 2,
+    "health": 1,
+    "tribe": "none",
+    "keywords": [
+      "stealth"
+    ]
+  },
+  {
+    "id": "venom_snake",
+    "name": "황제 코브라",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "독성",
+    "attack": 2,
+    "health": 3,
+    "tribe": "beast",
+    "keywords": [
+      "poisonous"
+    ]
+  },
+  {
+    "id": "field_medic",
+    "name": "야전 의무관",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "전투의 함성: 캐릭터 하나 생명력 3 회복.",
+    "attack": 3,
+    "health": 3,
+    "tribe": "none",
+    "targetRule": "anyCharacter",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "chosen",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "courier",
+    "name": "망자의 수집가",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "죽음의 메아리: 카드 한 장 뽑기.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "undead",
+    "deathrattle": [
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "archer",
+    "name": "묘지 궁수",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "전투의 함성: 캐릭터 하나에게 피해 1.",
+    "attack": 1,
+    "health": 1,
+    "tribe": "undead",
+    "targetRule": "anyCharacter",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "war_banner",
+    "name": "전쟁의 기수",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "양옆 아군 하수인의 공격력 +1.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "none",
+    "auras": [
+      {
+        "target": "adjacentFriendlyMinions",
+        "attack": 1,
+        "health": 0
+      }
+    ]
+  },
+  {
+    "id": "reef_scout",
+    "name": "산호초 정찰대",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "attack": 2,
+    "health": 1,
+    "tribe": "murloc"
+  },
+  {
+    "id": "rust_collector",
+    "name": "고철 회수기",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "전투의 함성: 상대 무기 내구도 1 감소.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "mech",
+    "battlecry": [
+      {
+        "kind": "damageWeapon",
+        "side": "enemy",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "reef_oracle",
+    "name": "산호 예언자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "다른 아군 멀록의 공격력 +1.",
+    "attack": 1,
+    "health": 2,
+    "tribe": "murloc",
+    "auras": [
+      {
+        "target": "otherFriendlyMinions",
+        "attack": 1,
+        "health": 0,
+        "tribe": "murloc"
+      }
+    ]
+  },
+  {
+    "id": "wild_boar",
+    "name": "멧돼지 돌격수",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "돌진",
+    "attack": 1,
+    "health": 1,
+    "tribe": "beast",
+    "keywords": [
+      "charge"
+    ]
+  },
+  {
+    "id": "frost_guard",
+    "name": "서리 망령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "도발.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "undead",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "junior_inventor",
+    "name": "견습 발명가",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "전투의 함성: 카드 한 장을 뽑습니다.",
+    "attack": 1,
+    "health": 1,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "river_lizard",
+    "name": "강의 도마뱀",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 2,
+    "description": "",
+    "attack": 2,
+    "health": 3,
+    "tribe": "beast"
+  },
+  {
+    "id": "tower_mage",
+    "name": "탑의 마법사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "주문 공격력 +1. 도발.",
+    "attack": 1,
+    "health": 4,
+    "tribe": "none",
+    "spellDamage": 1,
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "mountain_rifleman",
+    "name": "산악 비룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "전투의 함성: 적 하수인 하나에게 피해 1. 용의 기운: 대신 피해 2.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "dragon",
+    "targetRule": "enemyMinion",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 1,
+        "condition": {
+          "kind": "dragonHand",
+          "negate": true
+        }
+      },
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2,
+        "condition": {
+          "kind": "dragonHand"
+        }
+      }
+    ]
+  },
+  {
+    "id": "iron_bear",
+    "name": "철갑 곰",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "도발",
+    "attack": 3,
+    "health": 3,
+    "tribe": "beast",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "silver_gorilla",
+    "name": "은빛 고릴라",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 3,
+    "description": "도발.",
+    "attack": 1,
+    "health": 5,
+    "tribe": "beast",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "snow_brute",
+    "name": "설산 정령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "",
+    "attack": 4,
+    "health": 5,
+    "tribe": "elemental"
+  },
+  {
+    "id": "clockwork_smith",
+    "name": "태엽 기술자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "전투의 함성: 2/1 태엽 장치 소환.",
+    "attack": 2,
+    "health": 4,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "summon",
+        "cardId": "clockwork_token",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "oasis_turtle",
+    "name": "오아시스 거북",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "",
+    "attack": 2,
+    "health": 7,
+    "tribe": "beast"
+  },
+  {
+    "id": "cave_mage",
+    "name": "동굴 주문술사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "주문 공격력 +1.",
+    "attack": 3,
+    "health": 5,
+    "tribe": "none",
+    "spellDamage": 1
+  },
+  {
+    "id": "citadel_guard",
+    "name": "성채 방패대장",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 4,
+    "description": "도발",
+    "attack": 3,
+    "health": 5,
+    "tribe": "none",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "port_guard",
+    "name": "항구의 방패 선원",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 5,
+    "description": "도발.",
+    "attack": 4,
+    "health": 6,
+    "tribe": "pirate",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "moon_healer",
+    "name": "달빛 치유사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 5,
+    "description": "전투의 함성: 모든 아군 캐릭터 생명력 2 회복.",
+    "attack": 4,
+    "health": 5,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "friendlyCharacters",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "frost_commander",
+    "name": "서리 사령관",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 5,
+    "description": "전투의 함성: 다른 아군 하수인 수만큼 +1/+1.",
+    "attack": 4,
+    "health": 4,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 1,
+        "health": 1,
+        "per": "otherFriendlyMinions"
+      }
+    ]
+  },
+  {
+    "id": "peak_commando",
+    "name": "고산의 화염룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 5,
+    "description": "전투의 함성: 캐릭터 하나에게 피해 2.",
+    "attack": 4,
+    "health": 2,
+    "tribe": "dragon",
+    "targetRule": "anyCharacter",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "high_mage",
+    "name": "대마도사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 6,
+    "description": "주문 공격력 +1.",
+    "attack": 4,
+    "health": 7,
+    "tribe": "none",
+    "spellDamage": 1
+  },
+  {
+    "id": "core_hound",
+    "name": "화핵 사냥개",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 7,
+    "description": "",
+    "attack": 8,
+    "health": 6,
+    "tribe": "beast"
+  },
+  {
+    "id": "citadel_champion",
+    "name": "성채의 용사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 7,
+    "description": "다른 아군 하수인에게 공격력 +1.",
+    "attack": 5,
+    "health": 7,
+    "tribe": "none",
+    "auras": [
+      {
+        "target": "otherFriendlyMinions",
+        "attack": 1,
+        "health": 0
+      }
+    ]
+  },
+  {
+    "id": "war_construct",
+    "name": "전투 거상",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 7,
+    "description": "도발.",
+    "attack": 7,
+    "health": 7,
+    "tribe": "mech",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "fen_creeper",
+    "name": "늪지 비룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 5,
+    "description": "도발",
+    "attack": 3,
+    "health": 6,
+    "tribe": "dragon",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "young_hawk",
+    "name": "어린 매",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "질풍",
+    "attack": 1,
+    "health": 1,
+    "tribe": "beast",
+    "keywords": [
+      "windfury"
+    ]
+  },
+  {
+    "id": "harsh_sergeant",
+    "name": "가혹한 교관",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "전투의 함성: 하수인 하나 이번 턴 공격력 +2.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "none",
+    "targetRule": "anyMinion",
+    "battlecry": [
+      {
+        "kind": "temporaryAttack",
+        "target": "chosen",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "silent_owl",
+    "name": "무언의 부엉이",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "전투의 함성: 하수인 하나 침묵.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "beast",
+    "targetRule": "anyMinion",
+    "battlecry": [
+      {
+        "kind": "silence",
+        "target": "chosen"
+      }
+    ]
+  },
+  {
+    "id": "silver_squire",
+    "name": "빛의 종자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "천상의 보호막",
+    "attack": 1,
+    "health": 1,
+    "tribe": "none",
+    "keywords": [
+      "divineShield"
+    ]
+  },
+  {
+    "id": "jungle_cat",
+    "name": "밀림 표범",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "은신",
+    "attack": 4,
+    "health": 2,
+    "tribe": "beast",
+    "keywords": [
+      "stealth"
+    ]
+  },
+  {
+    "id": "scarlet_knight",
+    "name": "진홍 비룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "천상의 보호막.",
+    "attack": 3,
+    "health": 2,
+    "tribe": "dragon",
+    "keywords": [
+      "divineShield"
+    ]
+  },
+  {
+    "id": "wind_farseer",
+    "name": "바람 예언자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "질풍.",
+    "attack": 2,
+    "health": 4,
+    "tribe": "none",
+    "keywords": [
+      "windfury"
+    ]
+  },
+  {
+    "id": "jungle_tiger",
+    "name": "밀림 호랑이",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 5,
+    "description": "은신",
+    "attack": 5,
+    "health": 5,
+    "tribe": "beast",
+    "keywords": [
+      "stealth"
+    ]
+  },
+  {
+    "id": "plague_gnome",
+    "name": "역병 망자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "죽음의 메아리: 적 영웅 피해 2.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "undead",
+    "deathrattle": [
+      {
+        "kind": "damage",
+        "target": "enemyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "iron_dwarf",
+    "name": "강철 난쟁이",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 4,
+    "description": "전투의 함성: 하수인 하나 이번 턴 공격력 +2.",
+    "attack": 4,
+    "health": 4,
+    "tribe": "none",
+    "targetRule": "anyMinion",
+    "battlecry": [
+      {
+        "kind": "temporaryAttack",
+        "target": "chosen",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "spell_breaker",
+    "name": "마력 파쇄자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 4,
+    "description": "전투의 함성: 하수인 하나 침묵.",
+    "attack": 4,
+    "health": 3,
+    "tribe": "none",
+    "targetRule": "anyMinion",
+    "battlecry": [
+      {
+        "kind": "silence",
+        "target": "chosen"
+      }
+    ]
+  },
+  {
+    "id": "tauren_guard",
+    "name": "뿔 달린 전사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "도발. 격노: 공격력 +3.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "none",
+    "keywords": [
+      "taunt"
+    ],
+    "enrageAttack": 3
+  },
+  {
+    "id": "stone_warden",
+    "name": "바위의 감시령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 4,
+    "description": "도발. 전투의 함성: 공명이면 공격력 +1.",
+    "attack": 1,
+    "health": 7,
+    "tribe": "elemental",
+    "keywords": [
+      "taunt"
+    ],
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 1,
+        "health": 0,
+        "condition": {
+          "kind": "resonance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "heavy_shield",
+    "name": "해골 방패병",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "도발",
+    "attack": 0,
+    "health": 4,
+    "tribe": "undead",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "raging_wolf",
+    "name": "격노한 늑대인간",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "격노: 공격력 +1 및 질풍.",
+    "attack": 3,
+    "health": 3,
+    "tribe": "none",
+    "enrageAttack": 1,
+    "enrageWindfury": true
+  },
+  {
+    "id": "harvest_golem",
+    "name": "수확 골렘",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "죽음의 메아리: 2/1 손상 골렘 소환.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "mech",
+    "deathrattle": [
+      {
+        "kind": "summon",
+        "cardId": "broken_golem",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "moon_priestess",
+    "name": "달빛 여사제",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 6,
+    "description": "전투의 함성: 내 영웅 생명력 4 회복.",
+    "attack": 5,
+    "health": 4,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "faerie_drake",
+    "name": "요정 비룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "주문과 영웅 능력으로 직접 지정할 수 없음.",
+    "attack": 3,
+    "health": 2,
+    "tribe": "dragon",
+    "untargetableBySpells": true
+  },
+  {
+    "id": "raven_assassin",
+    "name": "까마귀 암살자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 7,
+    "description": "은신. 전투의 함성: 부상당한 적 하수인 하나에게 피해 2.",
+    "attack": 6,
+    "health": 6,
+    "tribe": "none",
+    "keywords": [
+      "stealth"
+    ],
+    "targetRule": "enemyDamagedMinion",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "injured_sword",
+    "name": "부상당한 검사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "전투의 함성: 자신에게 피해 4.",
+    "attack": 4,
+    "health": 7,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "self",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "angry_chicken",
+    "name": "분노한 닭",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 1,
+    "description": "격노: 공격력 +5.",
+    "attack": 1,
+    "health": 1,
+    "tribe": "beast",
+    "enrageAttack": 5
+  },
+  {
+    "id": "sun_walker",
+    "name": "태양 수호자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 6,
+    "description": "도발, 천상의 보호막.",
+    "attack": 4,
+    "health": 5,
+    "tribe": "none",
+    "keywords": [
+      "taunt",
+      "divineShield"
+    ]
+  },
+  {
+    "id": "twilight_drake",
+    "name": "황혼 비룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 4,
+    "description": "전투의 함성: 내 손패 수만큼 생명력 증가.",
+    "attack": 4,
+    "health": 1,
+    "tribe": "dragon",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 0,
+        "health": 1,
+        "per": "hand"
+      }
+    ]
+  },
+  {
+    "id": "ancient_watcher",
+    "name": "고대 감시자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 2,
+    "description": "스스로 공격할 수 없음.",
+    "attack": 4,
+    "health": 5,
+    "tribe": "none",
+    "noAttack": true
+  },
+  {
+    "id": "cold_oracle",
+    "name": "심해 예언자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "전투의 함성: 양쪽 카드 2장씩 뽑기.",
+    "attack": 2,
+    "health": 2,
+    "tribe": "murloc",
+    "battlecry": [
+      {
+        "kind": "draw",
+        "amount": 2,
+        "side": "both"
+      }
+    ]
+  },
+  {
+    "id": "mad_alchemist",
+    "name": "기이한 연금술사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 2,
+    "description": "전투의 함성: 하수인 하나 공격력과 현재 생명력 맞교환.",
+    "attack": 2,
+    "health": 2,
+    "tribe": "none",
+    "targetRule": "anyMinion",
+    "battlecry": [
+      {
+        "kind": "swapStats",
+        "target": "chosen"
+      }
+    ]
+  },
+  {
+    "id": "abomination",
+    "name": "흉물",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 5,
+    "description": "도발. 죽음의 메아리: 모든 캐릭터에게 피해 2.",
+    "attack": 4,
+    "health": 4,
+    "tribe": "undead",
+    "keywords": [
+      "taunt"
+    ],
+    "deathrattle": [
+      {
+        "kind": "damage",
+        "target": "allCharacters",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "demolisher",
+    "name": "공성 기계",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "내 턴 시작 시 무작위 적 하수인에게 피해 2.",
+    "attack": 1,
+    "health": 4,
+    "tribe": "mech",
+    "startTurn": [
+      {
+        "kind": "damage",
+        "target": "randomEnemyMinion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "azure_drake",
+    "name": "푸른 비룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 5,
+    "description": "주문 공격력 +1. 전투의 함성: 카드 한 장 뽑기.",
+    "attack": 4,
+    "health": 4,
+    "tribe": "dragon",
+    "spellDamage": 1,
+    "battlecry": [
+      {
+        "kind": "draw",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "ancient_mage",
+    "name": "고대 마법사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 4,
+    "description": "전투의 함성: 양옆 하수인 주문 공격력 +1.",
+    "attack": 2,
+    "health": 5,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "grantSpellDamage",
+        "target": "adjacent",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "bloodmage_thalnos",
+    "name": "핏빛 기록관 네리스",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 2,
+    "description": "주문 공격력 +1. 죽음의 메아리: 주문 1장 탐색.",
+    "attack": 1,
+    "health": 2,
+    "tribe": "undead",
+    "spellDamage": 1,
+    "deathrattle": [
+      {
+        "kind": "searchDeck",
+        "count": 1,
+        "cardKind": "spell"
+      }
+    ]
+  },
+  {
+    "id": "clockwork_token",
+    "name": "태엽 장치",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "collectible": false,
+    "attack": 2,
+    "health": 1,
+    "tribe": "mech"
+  },
+  {
+    "id": "broken_golem",
+    "name": "손상 골렘",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "collectible": false,
+    "attack": 2,
+    "health": 1,
+    "tribe": "mech"
+  },
+  {
+    "id": "exp1_c_0065",
+    "name": "묘지의 파수꾼",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "죽음의 메아리: 내 영웅의 생명력 2 회복.",
+    "attack": 1,
+    "health": 2,
+    "tribe": "undead",
+    "deathrattle": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0067",
+    "name": "망자의 갑옷",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "도발. 죽음의 메아리: 방어도 2 획득.",
+    "attack": 1,
+    "health": 3,
+    "tribe": "undead",
+    "keywords": [
+      "taunt"
+    ],
+    "deathrattle": [
+      {
+        "kind": "armor",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0068",
+    "name": "지하묘지 쥐",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "죽음의 메아리: 1/2 묘지 쥐 소환.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "beast",
+    "deathrattle": [
+      {
+        "kind": "summon",
+        "cardId": "exp1_t_0584",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0070",
+    "name": "역병 감시자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "죽음의 메아리: 피해를 입은 모든 적 하수인에게 피해 2.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "undead",
+    "deathrattle": [
+      {
+        "kind": "damage",
+        "target": "damagedEnemyMinions",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0072",
+    "name": "저주받은 검투사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 3,
+    "description": "죽음의 메아리: 내 영웅에게 피해 4.",
+    "attack": 5,
+    "health": 4,
+    "tribe": "undead",
+    "deathrattle": [
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 4
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0186",
+    "name": "폭풍 회로",
+    "kind": "spell",
+    "class": "shaman",
+    "rarity": "common",
+    "cost": 1,
+    "description": "적 하수인에게 피해 2. 아군 토템이 있으면 피해 1 추가. 과부하 (1).",
+    "targetRule": "enemyMinion",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 2,
+        "bonusIfTribe": {
+          "tribe": "totem",
+          "amount": 1
+        }
+      },
+      {
+        "kind": "overload",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0188",
+    "name": "뇌전 전투기",
+    "kind": "minion",
+    "class": "shaman",
+    "rarity": "rare",
+    "cost": 4,
+    "description": "질풍. 과부하 (1).",
+    "attack": 3,
+    "health": 4,
+    "tribe": "mech",
+    "keywords": [
+      "windfury"
+    ],
+    "battlecry": [
+      {
+        "kind": "overload",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0203",
+    "name": "은밀한 약탈자",
+    "kind": "minion",
+    "class": "rogue",
+    "rarity": "common",
+    "cost": 2,
+    "description": "전투의 함성: 이번 턴에 앞서 사용한 다른 카드마다 공격력 +1.",
+    "attack": 1,
+    "health": 2,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 1,
+        "health": 0,
+        "per": "previousCards"
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0219",
+    "name": "황동 신병",
+    "kind": "minion",
+    "class": "paladin",
+    "rarity": "common",
+    "cost": 2,
+    "description": "천상의 보호막.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "mech",
+    "keywords": [
+      "divineShield"
+    ]
+  },
+  {
+    "id": "exp1_c_0236",
+    "name": "기계 사냥매",
+    "kind": "minion",
+    "class": "hunter",
+    "rarity": "common",
+    "cost": 1,
+    "description": "전투의 함성: 아군 야수가 있다면 공격력 +1 및 돌진 획득.",
+    "attack": 1,
+    "health": 1,
+    "tribe": "mech",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 1,
+        "health": 0,
+        "condition": {
+          "kind": "friendlyTribe",
+          "tribe": "beast"
+        }
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "self",
+        "keyword": "charge",
+        "condition": {
+          "kind": "friendlyTribe",
+          "tribe": "beast"
+        }
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0240",
+    "name": "매복 발사기",
+    "kind": "secret",
+    "class": "hunter",
+    "rarity": "rare",
+    "cost": 2,
+    "description": "비밀: 적 하수인이 내 영웅을 공격하려 하면 공격자에게 피해 2를 준 뒤 1/1 정찰 드론을 소환합니다.",
+    "trigger": "enemyAttackHero",
+    "needsMinionAttacker": true,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "eventAttacker",
+        "amount": 2
+      },
+      {
+        "kind": "summon",
+        "cardId": "exp1_t_0589",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0255",
+    "name": "나무껍질 곰",
+    "kind": "minion",
+    "class": "druid",
+    "rarity": "common",
+    "cost": 4,
+    "description": "선택: 도발 획득 또는 공격력 +2.",
+    "attack": 3,
+    "health": 5,
+    "tribe": "beast",
+    "choices": [
+      {
+        "label": "도발 획득",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "taunt"
+          }
+        ]
+      },
+      {
+        "label": "공격력 +2",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 2,
+            "health": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0257",
+    "name": "숲의 재가동",
+    "kind": "spell",
+    "class": "druid",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "선택: 아군 하수인 하나를 완전 회복하거나 +2/+2.",
+    "choices": [
+      {
+        "label": "아군 하수인 완전 회복",
+        "effects": [
+          {
+            "kind": "healFull",
+            "target": "chosen"
+          }
+        ],
+        "targetRule": "friendlyMinion"
+      },
+      {
+        "label": "아군 하수인 +2/+2",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 2,
+            "health": 2
+          }
+        ],
+        "targetRule": "friendlyMinion"
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0259",
+    "name": "고대 숲정령",
+    "kind": "minion",
+    "class": "druid",
+    "rarity": "epic",
+    "cost": 8,
+    "description": "선택: 도발 획득 또는 내 영웅의 생명력 6 회복. 공명: 대신 두 효과 모두 적용.",
+    "attack": 6,
+    "health": 9,
+    "tribe": "elemental",
+    "choices": [
+      {
+        "label": "도발 획득",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "taunt"
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 6,
+            "condition": {
+              "kind": "resonance"
+            }
+          }
+        ]
+      },
+      {
+        "label": "내 영웅 생명력 6 회복",
+        "effects": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 6
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "taunt",
+            "condition": {
+              "kind": "resonance"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0270",
+    "name": "지옥 동력기",
+    "kind": "minion",
+    "class": "warlock",
+    "rarity": "common",
+    "cost": 1,
+    "description": "전투의 함성: 내 영웅에게 피해 3.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "mech",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "friendlyHero",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0306",
+    "name": "성광 수리기",
+    "kind": "minion",
+    "class": "priest",
+    "rarity": "common",
+    "cost": 3,
+    "description": "전투의 함성: 내 영웅의 생명력 2 회복.",
+    "attack": 2,
+    "health": 4,
+    "tribe": "mech",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0390",
+    "name": "황동 정찰병",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "description": "전투의 함성: 다른 아군 기계가 2기 이상 있다면 공격력 +2 및 돌진 획득.",
+    "attack": 1,
+    "health": 1,
+    "tribe": "mech",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 2,
+        "health": 0,
+        "condition": {
+          "kind": "friendlyTribe",
+          "tribe": "mech",
+          "minCount": 2
+        }
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "self",
+        "keyword": "charge",
+        "condition": {
+          "kind": "friendlyTribe",
+          "tribe": "mech",
+          "minCount": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0391",
+    "name": "이동식 방벽",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "도발.",
+    "attack": 1,
+    "health": 4,
+    "tribe": "mech",
+    "keywords": [
+      "taunt"
+    ]
+  },
+  {
+    "id": "exp1_c_0395",
+    "name": "공방 의무관",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "description": "전투의 함성: 아군 캐릭터 하나의 생명력 2 회복.",
+    "attack": 2,
+    "health": 2,
+    "tribe": "none",
+    "targetRule": "friendlyCharacter",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "chosen",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0397",
+    "name": "공방의 짐꾼",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 4,
+    "description": "죽음의 메아리: 1/2 보조 작업기 소환.",
+    "attack": 3,
+    "health": 4,
+    "tribe": "none",
+    "deathrattle": [
+      {
+        "kind": "summon",
+        "cardId": "exp1_t_0590",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0409",
+    "name": "자력 수집기",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 2,
+    "description": "전투의 함성: 기계 1장 탐색.",
+    "attack": 2,
+    "health": 1,
+    "tribe": "mech",
+    "battlecry": [
+      {
+        "kind": "searchDeck",
+        "tribe": "mech",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0410",
+    "name": "장갑 복원공",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "전투의 함성: 아군 하수인 하나를 3 회복. 기계라면 대신 완전 회복.",
+    "attack": 3,
+    "health": 3,
+    "tribe": "none",
+    "targetRule": "friendlyMinion",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "chosen",
+        "amount": 3,
+        "condition": {
+          "kind": "chosenFriendlyTribe",
+          "tribe": "mech",
+          "negate": true
+        }
+      },
+      {
+        "kind": "healFull",
+        "target": "chosen",
+        "condition": {
+          "kind": "chosenFriendlyTribe",
+          "tribe": "mech"
+        }
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0412",
+    "name": "오작동 폭뢰",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "죽음의 메아리: 무작위 적 하수인에게 피해 3.",
+    "attack": 2,
+    "health": 2,
+    "tribe": "mech",
+    "deathrattle": [
+      {
+        "kind": "damage",
+        "target": "randomEnemyMinion",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0414",
+    "name": "멀록 감시자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 3,
+    "description": "전투의 함성: 방어도 2 획득. 적 하수인이 3기 이상이라면 카드 1장 뽑기.",
+    "attack": 2,
+    "health": 3,
+    "tribe": "murloc",
+    "battlecry": [
+      {
+        "kind": "armor",
+        "amount": 2
+      },
+      {
+        "kind": "draw",
+        "amount": 1,
+        "condition": {
+          "kind": "enemyMinionCount",
+          "minCount": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "exp1_c_0424",
+    "name": "야전 치유사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 5,
+    "description": "내 턴 종료 시 다른 모든 아군 하수인의 생명력 2 회복.",
+    "attack": 3,
+    "health": 6,
+    "tribe": "none",
+    "endTurn": [
+      {
+        "kind": "heal",
+        "target": "otherFriendlyMinions",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "exp1_t_0584",
+    "name": "묘지 쥐",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "collectible": false,
+    "attack": 1,
+    "health": 2,
+    "tribe": "beast"
+  },
+  {
+    "id": "exp1_t_0589",
+    "name": "정찰 드론",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "collectible": false,
+    "attack": 1,
+    "health": 1,
+    "tribe": "mech"
+  },
+  {
+    "id": "exp1_t_0590",
+    "name": "보조 작업기",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "description": "",
+    "collectible": false,
+    "attack": 1,
+    "health": 2,
+    "tribe": "mech"
+  }
+]

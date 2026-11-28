@@ -5,13 +5,14 @@ import {test} from 'node:test';
 import {CardStore} from '../apps/server/card-store.ts';
 import compiled from '../data/designs/t1100/compiled-basic.json' with {type:'json'};
 import tokens from '../data/designs/t1100/compiled-tokens.json' with {type:'json'};
+import patch from '../data/designs/t1100/compiled-patch-01.json' with {type:'json'};
 import preview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
 const bytes=readFileSync(new URL('../data/designs/t1100/runehall-t1100-design.json',import.meta.url));
 const source=JSON.parse(bytes);
 const distribution=(items,key)=>Object.fromEntries(Object.entries(Object.groupBy(items,item=>item[key])).map(([value,group])=>[value,group.length]));
 const tribes={'없음':'none','야수':'beast','악마':'demon','용족':'dragon','멀록':'murloc','해적':'pirate','토템':'totem','기계':'mech','언데드':'undead','정령':'elemental'};
-const rarities={'일반':'common','희귀':'rare','영웅':'epic','전설':'legendary'};
+const rarities={'기본':'basic','일반':'common','희귀':'rare','영웅':'epic','전설':'legendary'};
 const classes={'전사':'warrior','주술사':'shaman','도적':'rogue','성기사':'paladin','사냥꾼':'hunter','드루이드':'druid','흑마법사':'warlock','마법사':'mage','사제':'priest','공용':'neutral'};
 
 test('T1100 design has 607 unique cards and preserves every currently published ID',()=>{
@@ -58,9 +59,23 @@ test('T1100 reward preview and staged card faces match the canonical design',()=
 
 test('the active server catalog uses the verified T1100 definitions and preserves every other card',()=>{
   const store=new CardStore();
-  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.23.0.json');
-  assert.equal(version,'v0.24.0.json');
-  const replacements=new Map([...compiled,...tokens].map(card=>[card.id,card]));
-  assert.equal(replacements.size,11);
-  assert.deepEqual(active,previous.map(card=>replacements.get(card.id)??card));
+  const {version,cards:active}=store.read(),{cards:previous}=store.read('v0.24.0.json');
+  assert.equal(version,'v0.25.0.json');
+  const updates=new Map(patch.map(card=>[card.id,card]));
+  const oldIds=new Set(previous.map(card=>card.id));
+  const additions=patch.filter(card=>!oldIds.has(card.id));
+  assert.equal(patch.length,updates.size);
+  assert.deepEqual(active,[...previous.map(card=>updates.get(card.id)??card),...additions]);
+  assert.equal(additions.filter(card=>card.collectible!==false).length,25);
+  assert.equal(additions.filter(card=>card.collectible===false).length,3);
+  const byId=new Map(source.cards.map(card=>[card.id,card]));
+  for(const card of patch){
+    const spec=byId.get(card.id);
+    assert.equal(card.name,spec.name,card.id);
+    assert.equal(card.class,classes[spec.class]??'neutral',card.id);
+    assert.equal(card.rarity,rarities[spec.rarity]??'basic',card.id);
+    assert.equal(card.tribe,tribes[spec.tribe],card.id);
+    for(const key of ['kind','cost','attack','health','durability'])assert.equal(card[key]??null,spec[key]??null,card.id+' '+key);
+    assert.equal(card.collectible!==false,spec.collectible,card.id);
+  }
 });

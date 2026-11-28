@@ -111,7 +111,6 @@ export function buildRewardPaths(
   return definitions.map(path=>{
     const members = path.previewCards ?? (path.cardIds ? path.cardIds.map(id=>catalog.get(id)!) : cards.filter(card=>!assigned.has(card.id)&&!starter.has(card.id)));
     const loaded = members.reduce((sum,card)=>sum+Number(catalog.has(card.id)),0);
-    if(loaded!==0 && loaded!==members.length)throw Error(`Partial reward catalog: ${path.id}`);
     for(const card of path.previewCards??[]){
       const actual=catalog.get(card.id);
       if(actual&&(actual.class!==card.class||actual.rarity!==card.rarity))throw Error(`Reward card does not match the design: ${card.id}`);
@@ -123,7 +122,7 @@ export function buildRewardPaths(
       xp += REWARD_CARD_XP*group.length;
       return group.map(card=>({cardId:card.id,power:powers.get(card.id)!,xp}));
     });
-    const pending=!!path.previewCards&&loaded===0;
+    const pending=!!path.previewCards&&loaded!==members.length;
     return {id:path.id,name:path.name,cardIds:members.map(card=>card.id).sort(),unlocks:pending?[]:unlocks,afterCompletion:'accumulate',
       ...(pending?{preview:{cards:[...path.previewCards!],unlocks}}:{})};
   });

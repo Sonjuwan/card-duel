@@ -21,7 +21,7 @@ test('nine epic-rich matches via independent real Socket.IO clients validate pub
   const url=`http://127.0.0.1:${address.port}`;
   function deck(cls:HeroClass):Deck{
     const legal=deckCards(catalog,cls);
-    const epics=legal.filter(c=>c.rarity==='epic'&&c.class===cls);
+    const epics=legal.filter(c=>c.rarity==='epic'&&c.class===cls&&!c.id.startsWith('exp1_'));
     const neutral=legal.filter(c=>c.rarity==='epic'&&c.class==='neutral'&&c.cost<=5).slice(0,4);
     const cheap=legal.filter(c=>c.kind==='minion'&&c.rarity!=='epic'&&c.cost<=3&&c.attack>=1&&!c.noAttack&&!c.choices&&!c.targetRule).slice(0,8);
     assert.equal(epics.length,3);assert.equal(neutral.length,4);assert.equal(cheap.length,8);

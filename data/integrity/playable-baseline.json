@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "reason": "v0.340.0 integration candidate. Pin the eleven verified T1100 replacements, the legacy catalog, progression config, and both historical AI champions.",
+  "reason": "T1100 card patch candidate. Pin the active snapshot, historical base catalog, progression config and historical AI champions.",
   "files": {
-    "data/cards/active.json": "9607bbdc6ad0f016e8a3ec57ed0669328fd1ad51d255031f9251fefa8c465aef",
+    "data/cards/active.json": "acbb4250f3c0d3305b6956c8e3ea07a53fbebe227f844bfac3447d244883a797",
     "data/cards/v0.23.0.json": "c5908c42bbf2efb197cae400f21505461bddd09aef9a2a13bdf0fae87f50096e",
     "data/progression/online.json": "893d96feb64c840732b5a2c88622a21d6d3b457f00bce6b1c4b0a29f82ea2b56",
     "data/ai-release/03e0c2dcec376377edec9d007a7557646397af2a03fc1b843330fc076b6f5d8f/champion.json": "bd16e7c1dd4d08d94c4d267c4492b7c9474f39f5d039b487307c07a0aab22f7a",
     "data/ai-release/4fda1c70ee9d13b2bafdc894021b7d550081b92c524d5b9aa100904d48307afb/champion.json": "5fcfe984aee202c0cd23fa3bd37f8a0294b39240a092d947adada7ec666e5237",
-    "data/cards/v0.24.0.json": "7425c5a3858ace956151b5825582c4a6d16046c324430613269a0ea6639bba6d"
+    "data/cards/v0.25.0.json": "1a7cf9ceaa912c5d3b699c4a9cca04597371ff24e19080ddfa504eb7e623c579"
   },
-  "expectedActiveCards": 437,
-  "activeCardFile": "v0.24.0.json"
+  "expectedActiveCards": 465,
+  "activeCardFile": "v0.25.0.json"
 }
