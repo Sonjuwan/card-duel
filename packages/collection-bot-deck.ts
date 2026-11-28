@@ -19,7 +19,7 @@ function areaRemoval(card:DeckCard) {
   if(card.kind==='minion')effects=[...(card.battlecry??[]),...(card.deathrattle??[]),...card.choices?.flatMap(choice=>choice.effects)??[]];
   else if(card.kind==='weapon')effects=card.battlecry??[];
   else effects=[...card.effects??[],...(card.kind==='spell'?card.choices?.flatMap(choice=>choice.effects)??[]:[])];
-  return effects.some(effect=>effect.kind==='brawl'||effect.kind==='damageDistinct'||effect.kind==='damageSplash'
+  return effects.some(effect=>effect.kind==='brawl'||effect.kind==='damageDistinct'||effect.kind==='damageSplit'||effect.kind==='damageSplash'
     ||'target' in effect&&areaTargets.has(effect.target)&&areaEffects.has(effect.kind));
 }
 

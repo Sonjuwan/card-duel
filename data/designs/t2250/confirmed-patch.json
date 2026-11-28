@@ -1,0 +1,275 @@
+{
+  "base": {
+    "release": "v0.348.0",
+    "file": "v0.29.0.json",
+    "sha256": "9b00e905c49f1b7c2da2f51dfb279cad3740dfbc890e316d867b9532dcb12052"
+  },
+  "source": {
+    "file": "Runehall-T2250-Proposed-Patch.json",
+    "sha256": "803b629582cac4de2b48fa38289b99c9b4ce898450875a0dea75483488e2f164"
+  },
+  "selection": "사용자 확정",
+  "changes": [
+    {
+      "id": "mana_burst",
+      "fields": {}
+    },
+    {
+      "id": "flame_tide",
+      "fields": {}
+    },
+    {
+      "id": "twin_cleave",
+      "fields": {
+        "description": {
+          "before": "서로 다른 무작위 적 하수인 최대 2기에게 각각 피해 2.",
+          "after": "적 하수인 하나에게 피해 2. 다른 무작위 적 하수인 하나에게 피해 2."
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damageDistinct",
+              "count": 2,
+              "amount": 2
+            }
+          ],
+          "after": [
+            {
+              "kind": "damageSplit",
+              "amount": 2,
+              "second": "random"
+            }
+          ]
+        },
+        "targetRule": {
+          "before": null,
+          "after": "enemyMinion"
+        }
+      }
+    },
+    {
+      "id": "judgment_hammer",
+      "fields": {
+        "description": {
+          "before": "캐릭터 하나에게 피해 3을 주고 카드 1장 뽑기.",
+          "after": "캐릭터 하나에게 피해 4. 카드 1장 뽑기."
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 3
+            },
+            {
+              "kind": "draw",
+              "amount": 1
+            }
+          ],
+          "after": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 4
+            },
+            {
+              "kind": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        "detailDescription": {
+          "before": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다.",
+          "after": null
+        }
+      }
+    },
+    {
+      "id": "crown_sentinel",
+      "fields": {}
+    },
+    {
+      "id": "ironwood_guardian",
+      "fields": {
+        "attack": {
+          "before": 7,
+          "after": 9
+        },
+        "description": {
+          "before": "도발. 전함: 내 영웅 생명력 5 회복.",
+          "after": "전함: 내 영웅 생명력 5 회복."
+        },
+        "detailDescription": {
+          "before": "도발. 전투의 함성: 내 영웅 생명력 5 회복.",
+          "after": "전투의 함성: 내 영웅 생명력 5 회복."
+        },
+        "keywords": {
+          "before": [
+            "taunt"
+          ],
+          "after": null
+        }
+      }
+    },
+    {
+      "id": "sacred_spark",
+      "fields": {
+        "description": {
+          "before": "적 하수인 하나에게 피해 2.",
+          "after": "적 하수인 하나에게 피해 3."
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 2
+            }
+          ],
+          "after": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mind_burst",
+      "fields": {
+        "description": {
+          "before": "적 하수인 하나에게 피해 3.",
+          "after": "적 영웅에게 피해 5."
+        },
+        "targetRule": {
+          "before": "enemyMinion",
+          "after": null
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 3
+            }
+          ],
+          "after": [
+            {
+              "kind": "damage",
+              "target": "enemyHero",
+              "amount": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "silent_execution",
+      "fields": {
+        "name": {
+          "before": "고요한 처형",
+          "after": "암살"
+        },
+        "cost": {
+          "before": 5,
+          "after": 4
+        },
+        "description": {
+          "before": "적 하수인 하나를 제거합니다.",
+          "after": "적 하수인 하나 처치."
+        }
+      }
+    },
+    {
+      "id": "life_siphon",
+      "fields": {
+        "description": {
+          "before": "적 하수인 하나에게 피해 3. 내 영웅 생명력 2 회복.",
+          "after": "적 하수인 하나에게 피해 3. 내 영웅 생명력 3 회복."
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 3
+            },
+            {
+              "kind": "heal",
+              "target": "friendlyHero",
+              "amount": 2
+            }
+          ],
+          "after": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 3
+            },
+            {
+              "kind": "heal",
+              "target": "friendlyHero",
+              "amount": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shadow_lance",
+      "fields": {
+        "description": {
+          "before": "하수인 하나에게 피해 4.",
+          "after": "하수인 하나에게 피해 5."
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 4
+            }
+          ],
+          "after": [
+            {
+              "kind": "damage",
+              "target": "chosen",
+              "amount": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "double_volley",
+      "fields": {
+        "description": {
+          "before": "서로 다른 무작위 적 하수인 최대 2기에 피해 3.",
+          "after": "서로 다른 적 하수인 최대 2기를 선택하여 각각 피해 3."
+        },
+        "effects": {
+          "before": [
+            {
+              "kind": "damageDistinct",
+              "count": 2,
+              "amount": 3
+            }
+          ],
+          "after": [
+            {
+              "kind": "damageSplit",
+              "amount": 3,
+              "second": "chosen"
+            }
+          ]
+        },
+        "targetRule": {
+          "before": null,
+          "after": "enemyMinion"
+        }
+      }
+    }
+  ]
+}

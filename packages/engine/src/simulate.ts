@@ -1,9 +1,9 @@
 import { applyAction, createGame, RuleError } from './engine.ts';
-import { canAttackHeroOnEntry, availableTargets, hasKeyword, effectiveTargetRule } from './effects.ts';
+import { canAttackHeroOnEntry, availableTargets, hasKeyword, effectiveTargetRule, spellSelectsTwoTargets } from './effects.ts';
 import type { Character } from './effects.ts';
 import { getHeroPower } from './hero-powers.ts';
 import { currentCost } from './costs.ts';
-import type { Action, Catalog, Deck, GameState, PlayerId, Target, TargetRule } from './types.ts';
+import type { Action, Card, Catalog, Deck, GameState, PlayerId, Target, TargetRule } from './types.ts';
 function toTarget(c:Character):Target{return c.kind==='hero'?{kind:'hero',player:c.player}:{kind:'minion',instanceId:c.minion.instanceId};}
 function targets(s:GameState,actor:PlayerId,rule:TargetRule|undefined,optional=false,spellOrPower=false,position?:number):(Target|undefined)[]{if(!rule)return[undefined];const list=availableTargets(s,actor,rule,spellOrPower,position).map(toTarget);return list.length?list:optional?[undefined]:[];}
 export function candidates(s:GameState,actor:PlayerId):Action[]{
@@ -16,7 +16,26 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   const attackTargets:Target[]=[{kind:'hero',player:enemy},...s.players[enemy].board.filter(m=>!hasKeyword(m,'stealth')).map(m=>({kind:'minion' as const,instanceId:m.instanceId}))];
   for(const a of p.board)if(a.attacksRemaining>0&&a.attack>0&&a.attackBlockedThrough===undefined&&a.frozenThroughTurn===undefined&&(a.silenced||!(s.catalog[a.cardId].kind==='minion'&&(s.catalog[a.cardId] as import('./types.ts').MinionCard).noAttack)))for(const target of attackTargets)if(target.kind==='minion'||canAttackHeroOnEntry(a,s.turn))list.push({type:'attack',attackerId:a.instanceId,target});
   if(p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined)for(const target of attackTargets)list.push({type:'heroAttack',target});
-  for(const h of p.hand){const c=s.catalog[h.cardId];if(currentCost(c,s.catalog,actor,[s.players[0].board,s.players[1].board],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{handCount:p.hand.length,health:p.health,nextSpellDiscount:p.nextSpellDiscount,freeSpellsThisTurn:p.freeSpellsThisTurn,maxHealth:p.maxHealth,reservedCosts:p.reservedCosts,deployments:p.deployments,playedMinionTribes:p.playedMinionTribes,playedCosts:p.playedCosts,turn:s.turn})>p.mana||(c.kind==='minion'&&p.board.length>=7))continue;const rule=effectiveTargetRule(c,p.cardsPlayedThisTurn>0,undefined,{player:p,turn:s.turn});const choices=c.kind==='spell'||c.kind==='minion'?c.choices:undefined;const position=c.kind==='minion'?Math.floor(p.board.length/2):undefined;if(choices){for(const [choice] of choices.entries())for(const target of targets(s,actor,effectiveTargetRule(c,p.cardsPlayedThisTurn>0,choice,{player:p,turn:s.turn}),c.kind==='minion',c.kind==='spell',position))list.push({type:'playCard',instanceId:h.instanceId,target,position,choice});}else for(const target of targets(s,actor,rule,c.kind==='minion'||c.kind==='weapon',c.kind==='spell',position))list.push({type:'playCard',instanceId:h.instanceId,target,position});}
+  function addCardActions(card:Card,instanceId:string,position:number|undefined,choice?:number){
+    const rule=effectiveTargetRule(card,p.cardsPlayedThisTurn>0,choice,{player:p,turn:s.turn});
+    const legal=targets(s,actor,rule,card.kind==='minion'||card.kind==='weapon',card.kind==='spell',position);
+    const paired=legal.length>1&&spellSelectsTwoTargets(card,choice);
+    for(const [index,target] of legal.entries()){
+      const action={type:'playCard' as const,instanceId,target,position,...(choice===undefined?{}:{choice})};
+      if(paired){
+        for(const secondTarget of legal.slice(index+1))list.push({...action,secondTarget});
+      }else list.push(action);
+    }
+  }
+  for(const h of p.hand){
+    const card=s.catalog[h.cardId];
+    if(currentCost(card,s.catalog,actor,[s.players[0].board,s.players[1].board],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{handCount:p.hand.length,health:p.health,nextSpellDiscount:p.nextSpellDiscount,freeSpellsThisTurn:p.freeSpellsThisTurn,maxHealth:p.maxHealth,reservedCosts:p.reservedCosts,deployments:p.deployments,playedMinionTribes:p.playedMinionTribes,playedCosts:p.playedCosts,turn:s.turn})>p.mana)continue;
+    if(card.kind==='minion'&&p.board.length>=7)continue;
+    const choices=card.kind==='spell'||card.kind==='minion'?card.choices:undefined;
+    const position=card.kind==='minion'?Math.floor(p.board.length/2):undefined;
+    if(choices)for(const [choice] of choices.entries())addCardActions(card,h.instanceId,position,choice);
+    else addCardActions(card,h.instanceId,position);
+  }
   const power=getHeroPower(p);if(!p.heroPowerUsed&&p.mana>=power.cost)for(const target of targets(s,actor,power.targetRule,false,true))list.push({type:'heroPower',target});
   return list;
 }

@@ -1,6 +1,6 @@
 import {getHeroPower,heroPowerReason,publicCardCost,publicCardReason} from '../../../packages/engine/src/index.ts';
 import type {Action,Catalog,PlayerId,PlayerView} from '../../../packages/engine/src/index.ts';
-import {planAttack,planCard,planPower,targetAction} from './battle-actions.ts';
+import {planAttack,planCard,planPower,targetAction,targetIntent} from './battle-actions.ts';
 
 export type BattleIntent=Extract<Action,{type:'playCard'|'attack'|'heroAttack'|'heroPower'|'endTurn'}>;
 
@@ -50,8 +50,11 @@ export function validateBattleIntent(view:PlayerView,seat:PlayerId,catalog:Catal
     if(reason)return reason;
     const plan=planCard(view,seat,catalog,action.instanceId,action.position,action.choice);
     if(action.position!==undefined&&action.position>view.self.board.length)return '예약한 전장 위치를 사용할 수 없습니다.';
-    if(action.target&&targetAction(view,seat,catalog,plan?.selection??null,action.target))return;
-    if(!action.target&&plan?.action)return;
+    if(action.target){
+      const first=targetIntent(view,seat,catalog,plan?.selection??null,action.target);
+      if(first?.action&&action.secondTarget===undefined)return;
+      if(first?.selection&&action.secondTarget&&targetAction(view,seat,catalog,first.selection,action.secondTarget))return;
+    }else if(action.secondTarget===undefined&&plan?.action)return;
     return '카드의 대상이나 효과 선택이 유효하지 않습니다.';
   }
   if(action.type==='heroPower'){

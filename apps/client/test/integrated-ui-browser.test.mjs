@@ -592,3 +592,85 @@ test('developer collection exposes actual T1100 expansion cards in their own fil
   assert.ok(visible.every(id=>id?.startsWith('exp1_c_')));
   await page.close();
 });
+
+test('Double Volley waits for two distinct targets on desktop and a touch screen',{timeout:60000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  const {catalog,cards}=new CardStore().read();
+  const catalogHash=createHash('sha256').update(JSON.stringify(cards)).digest('hex');
+  const deck=basicDeck(catalog,'hunter');
+  const duel=new LocalDuel({catalog,catalogHash,deck,heroClass:'mage',difficulty:1,seed:2250,firstPlayer:0,code:'LOCAL-T2250'});
+  duel.act(0,{type:'mulligan',replace:[]});
+  duel.botStep();
+  const snapshot=duel.checkpoint();
+  assert.equal(snapshot.state.phase,'playing');
+  assert.equal(snapshot.state.activePlayer,0);
+  snapshot.state.players[0].mana=snapshot.state.players[0].maxMana=10;
+  snapshot.state.players[0].hand=[{cardId:'double_volley',instanceId:'volley'}];
+  snapshot.state.players[1].board=['first','second','third'].map((instanceId,enteredOrder)=>({
+    cardId:'wolf',instanceId,attack:3,health:7,maxHealth:7,attacksRemaining:0,enteredOrder,
+  }));
+  for(const [width,height,hasTouch] of [[1280,800,false],[844,390,true]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch,isMobile:hasTouch,reducedMotion:'reduce'});
+    try{
+      const page=await context.newPage();
+      page.setDefaultTimeout(9000);
+      await page.goto(url);
+      await page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
+      await page.getByRole('heading',{name:'오리지널 보상의 길'}).waitFor();
+      await page.evaluate(async snapshot=>{
+        const request=indexedDB.open('card-duel-solo-saves-v1-ui-preview',2);
+        const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+        try{
+          await new Promise((resolve,reject)=>{
+            const tx=db.transaction('matches','readwrite');
+            tx.objectStore('matches').put({hash:snapshot.catalogHash,owner:'fixture',snapshot});
+            tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+          });
+        }finally{db.close();}
+      },snapshot);
+      await page.reload();
+      await page.getByRole('button',{name:'대전',exact:true}).click();
+      await page.getByRole('button',{name:'이어서 플레이하기'}).click();
+      const mana=page.locator('.own-mana .mana-number');
+      const spell=page.locator('.battle-hand [data-preview-card="double_volley"]');
+      const first=page.locator('[data-preview-minion="first"]');
+      const second=page.locator('[data-preview-minion="second"]');
+      const third=page.locator('[data-preview-minion="third"]');
+      await first.waitFor();
+      if(hasTouch){
+        await page.locator('.folded-hand').tap();
+        const cdp=await context.newCDPSession(page);
+        const a=await spell.boundingBox(),b=await first.boundingBox();
+        assert.ok(a&&b);
+        const start={x:Math.round(a.x+a.width/2),y:Math.round(a.y+a.height/2)};
+        const end={x:Math.round(b.x+b.width/2),y:Math.round(b.y+b.height/2)};
+        const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+        await touch('touchStart',[start]);
+        for(let step=1;step<=8;step++){
+          await touch('touchMove',[{x:Math.round(start.x+(end.x-start.x)*step/8),y:Math.round(start.y+(end.y-start.y)*step/8)}]);
+        }
+        await touch('touchEnd',[]);
+      }else{
+        await spell.press('Enter');
+        await first.press('Enter');
+      }
+      await page.getByRole('status').filter({hasText:'두 번째 적 하수인을 선택하세요.'}).waitFor();
+      assert.equal(await mana.textContent(),'10/10');
+      assert.match(await first.getAttribute('aria-label'),/생명력 7/);
+      assert.equal(await first.getAttribute('aria-disabled'),'true');
+      assert.equal(await second.getAttribute('aria-disabled'),'false');
+      if(hasTouch)await second.tap();
+      else await second.press('Enter');
+      await page.waitForFunction(()=>['first','second'].every(id=>
+        document.querySelector(`[data-preview-minion="${id}"]`)?.getAttribute('aria-label')?.includes('생명력 4')))
+        .catch(async error=>{
+          t.diagnostic(`${width}x${height}, mana ${await mana.textContent()}, ${await page.locator('.arena-message').innerText()}, targets ${await first.getAttribute('aria-label')} / ${await second.getAttribute('aria-label')}`);
+          throw error;
+        });
+      assert.equal(await mana.textContent(),'6/10');
+      for(const minion of [first,second])assert.match(await minion.getAttribute('aria-label'),/생명력 4/);
+      assert.match(await third.getAttribute('aria-label'),/생명력 7/);
+      assert.equal(await spell.count(),0);
+    }finally{await context.close();}
+  }
+});

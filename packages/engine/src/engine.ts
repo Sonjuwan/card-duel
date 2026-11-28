@@ -3,7 +3,7 @@ import type {CombatCause,CombatSource} from './combat-observation.ts';
 import type { Card, CardInstance, Catalog, Deck, GameState, HeroClass, Minion, Player, PlayerId, PlayerView, PublicPlayer, SecretTrigger, Effect, Weapon, Target, Trigger } from './types.ts';
 import { RULES, HERO_CLASSES, TRIBES, RuleError, requireRule, record, integer, isClass, other, validPlayer, random, setRuntime, opaqueId, emitVisual,log,maxCardCopies } from './rules.ts';
 import type { RuntimeOptions } from './rules.ts';
-import { canAttackHeroOnEntry, chooseTarget, isPart, effectiveTargetRule, hasDeathrattle, hasKeyword, hero, lookupTarget, resolveEffects, TARGET_RULES, KEYWORDS, validateEffects, minionDamageResult } from './effects.ts';
+import { availableTargets, canAttackHeroOnEntry, chooseTarget, spellSelectsTwoTargets, isPart, effectiveTargetRule, hasDeathrattle, hasKeyword, hero, lookupTarget, resolveEffects, TARGET_RULES, KEYWORDS, validateEffects, minionDamageResult } from './effects.ts';
 import type { Character, EffectContext, EffectOps, DeathPlacement, DeathSlot } from './effects.ts';
 import { getHeroPower, HERO_TOKENS } from './hero-powers.ts';
 import { refreshAuras } from './auras.ts';
@@ -477,7 +477,7 @@ function triggerSecrets(s:GameState,owner:PlayerId,trigger:SecretTrigger,eventTa
   }
   return false;
 }
-function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknown, position:unknown,choiceIndex:unknown): void {
+function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknown, position:unknown,choiceIndex:unknown,secondTarget:unknown): void {
   const p = s.players[id];
   const index = p.hand.findIndex(c => c.instanceId === instanceId);
   requireRule(index >= 0, '자신의 손패에 없는 카드입니다.');
@@ -497,6 +497,12 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   const effects=choice?.effects??(def.kind==='minion'||def.kind==='weapon'?def.battlecry:def.kind==='spell'||def.kind==='coin'?def.effects:undefined);
   const rule=effectiveTargetRule(def,p.cardsPlayedThisTurn>0,choiceIndex as number|undefined,{player:p,turn:s.turn});
   const chosen=chooseTarget(s,id,rule,target,def.kind==='minion'||def.kind==='weapon',def.kind==='spell',position as number|undefined);
+  const needsSecond=spellSelectsTwoTargets(def,choiceIndex as number|undefined)&&rule!==undefined&&availableTargets(s,id,rule,true).length>1;
+  let secondChosen:Character|undefined;
+  if(needsSecond){
+    secondChosen=chooseTarget(s,id,rule,secondTarget,false,true);
+    requireRule(chosen?.kind==='minion'&&secondChosen?.kind==='minion'&&chosen.minion!==secondChosen.minion,'서로 다른 적 하수인을 선택해야 합니다.');
+  }else requireRule(secondTarget===undefined,'두 번째 대상을 지정할 수 없습니다.');
   if(def.kind==='spell'){const reason=spellRequirementReason(effects,p,s.players[other(id)]);requireRule(!reason,reason??'주문을 사용할 수 없습니다.');}
   if(def.kind==='secret'){
     requireRule(p.secrets.length<RULES.maxSecrets,'비밀은 최대 5개입니다.');
@@ -515,7 +521,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   log(s,id,def.kind==='secret'?'비밀 설치':`${def.name} 사용${choice?` (${choice.label})`:''}`);
   if(def.kind==='spell'&&card.startDeckOwner===id&&def.collectible!==false){
     if(def.cost<=2&&!p.cheapOriginalSpells?.includes(def.id))(p.cheapOriginalSpells??=[]).push(def.id);
-    const removal=(effects??[]).some(e=>'target' in e&&e.target==='chosen'&&['damage','damageFromArmor','damageFromHeroAttack','damageSplash','destroy','silence','transform','bounce'].includes(e.kind));
+    const removal=(effects??[]).some(e=>e.kind==='damageSplit'||'target' in e&&e.target==='chosen'&&['damage','damageFromArmor','damageFromHeroAttack','damageSplash','destroy','silence','transform','bounce'].includes(e.kind));
     if(def.cost<=3&&removal&&rule?.endsWith('Minion')&&!rule.startsWith('friendly')&&!p.originalRemovalSpells?.includes(def.id))(p.originalRemovalSpells??=[]).push(def.id);
   }
   if(def.kind==='spell'||def.kind==='secret'){
@@ -554,7 +560,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
         const spellDamage=p.board.reduce((sum,m)=>{const c=s.catalog[m.cardId];return sum+(!m.silenced&&c?.kind==='minion'?(c.spellDamage??0)+(m.bonusSpellDamage??0):0);},0);
         if(choice&&observingCombat(s))emitCombat(s,{kind:'choose',owner:id});
         const spellHits=new Set<PlayerId>();
-        runEffects(s,effects??[],{owner:id,spellHits,noDelayedReturn:card.noDelayedReturn,combatSource:def.kind==='spell'?'spell':'card',chosen:spellEvent.target,spellDamage,spellPowerMultiplier:spellPowerMultiplier(s,id),comboActive});
+        runEffects(s,effects??[],{owner:id,spellHits,noDelayedReturn:card.noDelayedReturn,combatSource:def.kind==='spell'?'spell':'card',chosen:spellEvent.target,secondChosen,spellDamage,spellPowerMultiplier:spellPowerMultiplier(s,id),comboActive});
         if(s.phase==='playing'&&def.kind==='spell'&&spellHits.has(other(id)))triggerSecrets(s,other(id),'friendlySpellDamage');
         if(s.phase==='playing'&&!s.pendingChoice){const ops=resolution(s);ops.event({kind:'spell',owner:id,target:chosen,cardId:def.id});ops.settle();}
       }break;
@@ -693,7 +699,7 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
         delete s.pendingChoice;const p=s.players[actor];if(choice.bottomOthers)p.deck.push(...choice.cards.filter(c=>c!==card));if(p.hand.length<RULES.maxHand)p.hand.push(card);
         log(s,actor,'덱 카드 선택 완료');const ops=resolution(s);ops.event({kind:'spell',owner:actor});ops.settle();break;
       }
-      case 'playCard': playCard(s, actor, action.instanceId,action.target,action.position,action.choice); break;
+      case 'playCard': playCard(s, actor, action.instanceId,action.target,action.position,action.choice,action.secondTarget); break;
       case 'attack': attack(s, actor, action.attackerId, action.target); break;
       case 'heroAttack':heroAttack(s,actor,action.target);break;
       case 'heroPower':heroPower(s,actor,action.target);break;

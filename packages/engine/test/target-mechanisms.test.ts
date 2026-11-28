@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {applyAction,createCatalog,createGame,effectiveTargetRule,getPlayerView,legalPublicTargets,practiceDeck,publicCardCost,rankBotActions} from '../src/index.ts';
+import {applyAction,createCatalog,createGame,effectiveTargetRule,getPlayerView,legalPublicTargets,practiceDeck,publicCardCost,rankBotActions,sameTarget} from '../src/index.ts';
 import type {Action,Card,GameState,Target} from '../src/index.ts';
-import {planCard,targetAction,targetsFor} from '../../../apps/client/src/battle-actions.ts';
+import {planCard,targetAction,targetIntent,targetsFor} from '../../../apps/client/src/battle-actions.ts';
 import {validateBattleIntent} from '../../../apps/client/src/battle-intents.ts';
 
 const data=new URL('../../../data/cards/',import.meta.url);
@@ -53,9 +53,16 @@ for(const card of cards.filter(relevant)){
         const expected=rule?legalPublicTargets(view,0,rule,catalog,card.kind==='spell',1):[];
         const plan=planCard(view,0,catalog,'test-held',1,branch);
         if(!plan){assert.equal(expected.length,0,`${card.id} choice ${branch}`);continue;}
-        const actions:Action[]=plan.action?[plan.action]:targetsFor(view,0,catalog,plan.selection).map(target=>{
-          const action=targetAction(view,0,catalog,plan.selection,target);
-          assert.ok(action);return action;
+        const actions:Action[]=plan.action?[plan.action]:targetsFor(view,0,catalog,plan.selection).flatMap(target=>{
+          const first=targetIntent(view,0,catalog,plan.selection,target);
+          assert.ok(first);
+          if(first.action)return [first.action];
+          assert.deepEqual(targetsFor(view,0,catalog,first.selection),expected.filter(other=>!sameTarget(other,target)));
+          return targetsFor(view,0,catalog,first.selection).map(second=>{
+            const action=targetAction(view,0,catalog,first.selection,second);
+            assert.ok(action);
+            return action;
+          });
         });
         assert.ok(actions.length>0);
         if(plan.selection){

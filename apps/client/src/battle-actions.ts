@@ -1,11 +1,11 @@
-import { cardChoiceReason, canAttackHero, canAttackMinion, effectiveTargetRule, getHeroPower, heroPowerReason, legalPublicTargets, publicAttackTargets, publicCardReason, sameTarget } from '../../../packages/engine/src/index.ts';
+import { cardChoiceReason, canAttackHero, canAttackMinion, effectiveTargetRule, getHeroPower, heroPowerReason, legalPublicTargets, publicAttackTargets, publicCardReason, sameTarget, spellSelectsTwoTargets } from '../../../packages/engine/src/index.ts';
 import type { Action, Card, Catalog, HeroClass, PlayerId, PlayerView, Target } from '../../../packages/engine/src/index.ts';
 
 /** Only the public view is used to decide what the interface may offer. The
  * server still validates every action against the authoritative game state. */
 export type Selection =
   | {kind:'held';id:string}
-  | {kind:'card';id:string;position?:number;choice?:number}
+  | {kind:'card';id:string;position?:number;choice?:number;firstTarget?:Target}
   | {kind:'cardChoice';id:string;position?:number}
   | {kind:'attack';id:string}
   | {kind:'power'}
@@ -142,17 +142,32 @@ export function targetsFor(view:PlayerView,seat:PlayerId,catalog:Catalog,selecti
   const card=selectionCard(view,catalog,selection);
   if(!card||plan?.selection?.kind!=='card')return [];
   const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,selection.choice,{player:view.self,turn:view.turn});
-  return rule?legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',selection.position):[];
+  if(!rule)return [];
+  const targets=legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',selection.position);
+  const first=selection.firstTarget;
+  if(!first)return targets;
+  if(!targets.some(target=>sameTarget(target,first)))return [];
+  return targets.filter(target=>!sameTarget(target,first));
 }
-export function targetAction(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null,target:Target):Action|null {
-  if(!selection||!targetsFor(view,seat,catalog,selection).some(t=>sameTarget(t,target)))return null;
+export function targetIntent(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null,target:Target):Intent|null {
+  const targets=targetsFor(view,seat,catalog,selection);
+  if(!selection||!targets.some(t=>sameTarget(t,target)))return null;
   switch(selection.kind){
-    case 'card':return {type:'playCard',instanceId:selection.id,target,position:selection.position,choice:selection.choice};
-    case 'attack':return {type:'attack',attackerId:selection.id,target};
-    case 'power':return {type:'heroPower',target};
-    case 'heroAttack':return {type:'heroAttack',target};
+    case 'card':{
+      const card=selectionCard(view,catalog,selection);
+      const {id,position,choice,firstTarget}=selection;
+      if(firstTarget)return {action:{type:'playCard',instanceId:id,target:firstTarget,secondTarget:target,position,choice}};
+      if(card&&targets.length>1&&spellSelectsTwoTargets(card,choice))return {selection:{...selection,firstTarget:target}};
+      return {action:{type:'playCard',instanceId:id,target,position,choice}};
+    }
+    case 'attack':return {action:{type:'attack',attackerId:selection.id,target}};
+    case 'power':return {action:{type:'heroPower',target}};
+    case 'heroAttack':return {action:{type:'heroAttack',target}};
     default:return null;
   }
+}
+export function targetAction(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null,target:Target):Action|null {
+  return targetIntent(view,seat,catalog,selection,target)?.action??null;
 }
 export function planDrag(view:PlayerView,seat:PlayerId,catalog:Catalog,drag:DragIntent,position?:number):Intent|null {
   if(drag.kind==='card')return planCard(view,seat,catalog,drag.id,position);
@@ -167,8 +182,7 @@ export function resolveDrop(view:PlayerView,seat:PlayerId,catalog:Catalog,drag:D
     return drag.intent.kind==='card'?planCard(view,seat,catalog,drag.intent.id,drop.position):null;
   }
   const plan=planDrag(view,seat,catalog,drag.intent,drop.position);
-  const action=targetAction(view,seat,catalog,plan?.selection??null,drop.target);
-  return action?{action}:null;
+  return targetIntent(view,seat,catalog,plan?.selection??null,drop.target);
 }
 
 /** An end-turn prompt is valid only after every real legal action is exhausted. */

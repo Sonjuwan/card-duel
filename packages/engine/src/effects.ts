@@ -12,7 +12,7 @@ const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHer
 export interface DeathSlot { minion:Minion; replacements:Minion[] }
 export interface DeathPlacement { slots:DeathSlot[]; index:number }
 export type Character = { kind:'hero'; player:PlayerId } | { kind:'minion'; player:PlayerId; minion:Minion; deathPlacement?:DeathPlacement };
-export interface EffectContext { owner: PlayerId; combatSource?:CombatSource; chosen?: Character; source?: Character; eventTarget?: Character; eventAttacker?: Character; spellDamage?: number; spellPowerMultiplier?:number; eventCardId?:string; eventOwner?:PlayerId; canceled?: boolean; comboActive?:boolean; redirected?:Character; eventDamage?:number; eventAmount?:number; partCopy?:{used:boolean;forbidden:boolean}; noDelayedReturn?:boolean; spellHits?:Set<PlayerId> }
+export interface EffectContext { owner: PlayerId; combatSource?:CombatSource; chosen?: Character; secondChosen?: Character; source?: Character; eventTarget?: Character; eventAttacker?: Character; spellDamage?: number; spellPowerMultiplier?:number; eventCardId?:string; eventOwner?:PlayerId; canceled?: boolean; comboActive?:boolean; redirected?:Character; eventDamage?:number; eventAmount?:number; partCopy?:{used:boolean;forbidden:boolean}; noDelayedReturn?:boolean; spellHits?:Set<PlayerId> }
 export interface EffectOps {
   /** True only if Health or Armor actually decreased. Shield/protection may absorb all damage. */
   damage(target:Character, amount:number,cause?:CombatCause,combat?:boolean):boolean;
@@ -77,6 +77,11 @@ export function targetMatchesRule(rule:TargetRule,owner:PlayerId,targetOwner:Pla
     if(rule==='murlocMinion'||rule==='enemyMurlocMinion'){const d=catalog?.[m.cardId];if(d?.kind!=='minion'||d.tribe!=='murloc')return false;}
   }
   return true;
+}
+export function spellSelectsTwoTargets(card:Card,choice?:number):boolean{
+  if(card.kind!=='spell')return false;
+  const effects=choice===undefined?card.effects:card.choices?.[choice]?.effects;
+  return effects?.some(e=>e.kind==='damageSplit'&&e.second==='chosen')??false;
 }
 export function effectiveTargetRule(card:Card,comboActive:boolean,choiceIndex?:number,history?:{player:Pick<Player,'undeadDiedOwnTurn'|'undeadDiedOpponentTurn'>;turn:number}):TargetRule|undefined{
   if(card.kind!=='spell'&&card.kind!=='minion'&&card.kind!=='weapon')return;
@@ -227,6 +232,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='copySpellToOther')requireRule(context==='event','주문 복사는 이벤트 전용');
     else if(e.kind==='missiles')requireRule(['randomEnemy','randomEnemyMinion','randomOtherCharacter'].some(t=>t===e.target)&&integer(e.count,1,20)&&integer(e.amount,1,20)&&(e.cap===undefined||integer(e.cap,1,100))&&(e.spellPowerFirstHit===undefined||typeof e.spellPowerFirstHit==='boolean')&&(e.per===undefined||['lockedMana','totalOverload','weaponDurabilityUsed'].some(k=>k===e.per)),'잘못된 연속 무작위 피해');
     else if(e.kind==='damageDistinct')requireRule(integer(e.count,1,7)&&integer(e.amount,1,100),'잘못된 다중 무작위 피해');
+    else if(e.kind==='damageSplit')requireRule(context==='spell'&&rule==='enemyMinion'&&raw.length===1&&e.condition===undefined&&integer(e.amount,1,100)&&(e.second==='chosen'||e.second==='random'),'잘못된 분할 피해 주문');
     else if(e.kind==='damageSplash')requireRule(e.target==='chosen'&&((rule==='enemyCharacter'&&e.scope==='enemyCharacters')||(rule==='enemyMinion'&&e.scope==='enemyMinions')||(rule==='anyCharacter'&&e.scope==='enemyNeighbors')||(rule?.endsWith('Minion')&&e.scope==='chosenAndAdjacent'))&&integer(e.amount,1,100)&&integer(e.splash,1,100),'잘못된 범위 피해');
     else if(e.kind==='gainCrystal')requireRule(integer(e.amount,1,100)&&(e.overflowCardId===undefined||typeof e.overflowCardId==='string'&&Object.hasOwn(catalog,e.overflowCardId))&&(e.filled===undefined||typeof e.filled==='boolean')&&(e.drawAtCap===undefined||typeof e.drawAtCap==='boolean')&&(e.side===undefined||e.side==='friendly'||e.side==='enemy'),'잘못된 마나 수정 또는 초과 카드');
     else if(e.kind==='chooseTopDeck')requireRule(context==='spell'&&!rule&&raw.length===1&&e.condition===undefined&&integer(e.count,1,10)&&(e.bottomOthers===undefined||typeof e.bottomOthers==='boolean'),'덱 선택은 대상 없는 단일 주문 효과여야 합니다.');
@@ -298,7 +304,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='cancelEvent') requireRule(context==='secret','이벤트 취소는 비밀만 가능');
     else requireRule(false,'지원하지 않는 효과');
   }
-  if(rule) requireRule(raw.some(e=>e.target==='chosen'||e.target==='chosenAndAdjacent'||e.target==='adjacentToChosen'),'targetRule에 대응하는 chosen 효과가 필요합니다.');
+  if(rule) requireRule(raw.some(e=>e.kind==='damageSplit'||e.target==='chosen'||e.target==='chosenAndAdjacent'||e.target==='adjacentToChosen'),'targetRule에 대응하는 chosen 효과가 필요합니다.');
 }
 function getTribe(s:GameState,c:Character):Tribe|undefined { if(c.kind!=='minion')return; const card=s.catalog[c.minion.cardId]; return card?.kind==='minion'?card.tribe:undefined; }
 function currentCharacter(s:GameState,c:Character):Character{if(c.kind==='minion'&&!s.players[c.player].board.includes(c.minion)&&s.players[other(c.player)].board.includes(c.minion))return {...c,player:other(c.player)};return c;}
@@ -481,7 +487,7 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
     if(e.condition&&!matchesCondition(e.condition))continue;
     cause={owner:ctx.owner,source:ctx.combatSource??(ctx.source?.kind==='minion'?'minion':'card'),
       area:('target' in e&&areaSelectors.has(e.target))||e.kind==='damageDistinct'&&e.count>1||
-        e.kind==='brawl'||e.kind==='damageSplash'||e.kind==='weaponBurst'||e.kind==='sacrificeBlast'};
+        e.kind==='brawl'||e.kind==='damageSplit'||e.kind==='damageSplash'||e.kind==='weaponBurst'||e.kind==='sacrificeBlast'};
     const beforeBuff=tracking&&buffEffects.has(e.kind)?p.board.filter(m=>m.health>0).map(m=>({
       m,attack:m.attack,maxHealth:m.maxHealth,keywords:m.keywords?.length??0,spellDamage:m.bonusSpellDamage??0,deathrattles:m.deathrattleSummons?.length??0,
     })):undefined;
@@ -502,6 +508,16 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
       case 'damageDistinct':{
         const pool=minions(s,other(ctx.owner));
         for(let i=0;i<e.count&&pool.length;i++){const [c]=pool.splice(Math.floor(random(s)*pool.length),1);dealDamage(c,e.amount+(ctx.spellDamage??0));}
+        break;
+      }
+      case 'damageSplit':{
+        const first=ctx.chosen,amount=e.amount+(ctx.spellDamage??0);
+        if(first)dealDamage(first,amount);
+        const others=minions(s,other(ctx.owner)).filter(c=>c.kind==='minion'&&(first?.kind!=='minion'||c.minion!==first.minion));
+        const second=e.second==='random'
+          ?(others.length?others[Math.floor(random(s)*others.length)]:undefined)
+          :others.find(c=>c.kind==='minion'&&ctx.secondChosen?.kind==='minion'&&c.minion===ctx.secondChosen.minion);
+        if(second)dealDamage(second,amount);
         break;
       }
       case 'damageFromHeroAttack':for(const c of select(s,ctx,e.target,e.tribe,e))dealDamage(c,p.heroAttack+(p.weapon?.attack??0)+(ctx.spellDamage??0));break;

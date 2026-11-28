@@ -10,7 +10,7 @@ import { BOT_DIFFICULTY_NAMES, cardChoiceReason, heroPowerReason, publicCardCost
 import type { Action, Card, CardInstance, PlayerId, Target } from '../../../packages/engine/src/index.ts';
 import type { RoomView } from '../../../packages/protocol.ts';
 import { catalog,className } from './data.ts';
-import { hasRemainingBattleAction, planAttack, planCard, planDrag, planPower, selectionCard, repositionSelection, toggleActionSelection, keyboardTargetIndex, keyboardActionSource,keyboardReturnIndex,modalTabIndex,targetPickerRows, targetAction, targetsFor } from './battle-actions.ts';
+import { hasRemainingBattleAction, planAttack, planCard, planDrag, planPower, selectionCard, repositionSelection, toggleActionSelection, keyboardTargetIndex, keyboardActionSource,keyboardReturnIndex,modalTabIndex,targetPickerRows, targetIntent, targetsFor } from './battle-actions.ts';
 import type { DragIntent, DragState, Intent, Selection } from './battle-actions.ts';
 import { CompactHandThumbnail,BattleCard, BattleMinion, CardInspector, DeckPile, HeroPortrait, HeroPower, HiddenHand, ManaDisplay, Secrets, Sigil, targetRowText, WeaponSlot } from './battle-pieces.tsx';
 import type { Inspectable } from './battle-pieces.tsx';
@@ -418,7 +418,7 @@ function BattleView({room,send,leave,onRematch,onPause,onRetrySave,autoSaved,sav
   const stagedCard=!currentDrag&&selected?.kind==='card'&&selected.position!==undefined
     ?selectionCard(rules,catalog,selected):undefined;
   const stagedMinion=stagedCard?.kind==='minion'?stagedCard:undefined;
-  const stagedSpell=!currentDrag&&selected?.kind==='card'&&selected.choice!==undefined&&selectedCard?.kind==='spell';
+  const stagedSpell=!currentDrag&&selected?.kind==='card'&&(selected.choice!==undefined||selected.firstTarget!==undefined)&&selectedCard?.kind==='spell';
   const stagedAim=!!stagedMinion||stagedSpell;
   const cardTargeting=selected?.kind==='card'||selected?.kind==='cardChoice';
   const handObscured=currentDrag?.kind==='card'||cardTargeting;
@@ -482,7 +482,7 @@ function BattleView({room,send,leave,onRematch,onPause,onRetrySave,autoSaved,sav
   const choiceCard=selected?.kind==='cardChoice'?selectionCard(s,catalog,selected):undefined;
   const enemyLabel=room.mode==='bot'?'AI':'상대';
   const handReady=(id:string)=>active&&!!planCard(rules,seat,catalog,id,boardPosition);
-  const choose=(target:Target,keyboard=false)=>{if(!active)return;const action=targetAction(rules,seat,catalog,selected,target);if(action)perform(action,keyboard);};
+  const choose=(target:Target,keyboard=false)=>applyIntent(targetIntent(rules,seat,catalog,selected,target),keyboard);
   const beginDrag=(event:DragEvent<HTMLButtonElement>,intent:DragIntent)=>{
     if(stagedAim||!active||!planDrag(rules,seat,catalog,intent,boardPosition)){event.preventDefault();return;}
     event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','card-duel-action');
@@ -569,7 +569,8 @@ function BattleView({room,send,leave,onRematch,onPause,onRetrySave,autoSaved,sav
     const result=spell&&!castRef.current
       ?{intent:null,feedback:'cancel' as const}
       :pointerDrop(rules,seat,catalog,d,description,boardPosition);
-    const action=result.intent?.action,target=action&&'target' in action?action.target:undefined;
+    const action=result.intent?.action,selection=result.intent?.selection;
+    const target=action&&'target' in action?action.target:selection?.kind==='card'?selection.firstTarget:undefined;
     return {...result,target,slot:result.intent?description.slot:undefined};
   };
   const updatePointerFeedback=(hit:Element|null,x:number,y:number,d:DragState,touch=false)=>{const plan=pointerPlan(hit,x,y,d,touch);setTouchSlot(plan.slot);setDropTarget(old=>old&&plan.target&&sameTarget(old,plan.target)?old:plan.target);setDropFeedback(plan.feedback);return plan;};
@@ -683,7 +684,11 @@ function BattleView({room,send,leave,onRematch,onPause,onRetrySave,autoSaved,sav
   const result=s.winner===null?'무승부':s.winner===seat?'대전 승리':'대전 패배';
   const resultReason=s.reason==='fatigue'?'탈진':s.reason==='turnLimit'?'최대 턴 도달':s.reason==='concede'?'항복':'영웅 체력 소진';
   const pauseMessage=`상대 재접속 대기${reconnectLeft===null?'':` · ${Math.floor(reconnectLeft/60)}분 ${reconnectLeft%60}초`}`;
-  const status=s.phase==='finished'?'대전 종료':!connected?'서버 재연결 대기':!opponentReady?'상대 재접속 대기 중':playing?'전투 연출 재생 중':busy?'행동 처리 중':s.choicePending?(s.self.pendingChoice?'덱 카드 선택 중':`${turnLabel} · 덱 카드 선택 중`):currentDrag&&dropFeedback?(tauntBlocking&&dropFeedback==='invalid'?'도발 하수인을 먼저 공격해야 합니다.':dropFeedbackText(dropFeedback,touchSlot,dropLabel)):dropNotice?dropNotice:choiceCard?'카드 효과를 선택하세요.'+(pendingPosition===undefined?'':` · 배치 ${boardPosition+1}번`):currentDrag?.kind==='card'&&highlight?.kind==='cardChoice'?'전장에 놓은 뒤 카드 효과를 선택하세요.':stagedMinion?'소환할 하수인에서 효과 대상으로 화살표를 끌어 놓으세요.':highlight?.kind==='attack'||highlight?.kind==='heroAttack'?`공격 대상 ${legalTargets.length}개 · 강조된 대상 선택`:highlight?`선택할 대상 ${legalTargets.length}개${pendingPosition===undefined?'':` · 배치 ${boardPosition+1}번`} · 강조된 대상 선택`:currentDrag?.kind==='card'?'내 전장 또는 유효한 대상에 카드를 놓으세요.':active?'초록색으로 빛나는 카드와 하수인을 사용할 수 있습니다.':'상대방의 행동을 기다리는 중';
+  const firstTarget=selected?.kind==='card'?selected.firstTarget:undefined;
+  const targetStatus=firstTarget&&legalTargets.length===0
+    ? '두 번째 대상을 선택할 수 없습니다. 카드를 다시 선택하세요.'
+    : firstTarget?'두 번째 적 하수인을 선택하세요.':'';
+  const status=s.phase==='finished'?'대전 종료':!connected?'서버 재연결 대기':!opponentReady?'상대 재접속 대기 중':playing?'전투 연출 재생 중':busy?'행동 처리 중':s.choicePending?(s.self.pendingChoice?'덱 카드 선택 중':`${turnLabel} · 덱 카드 선택 중`):currentDrag&&dropFeedback?(tauntBlocking&&dropFeedback==='invalid'?'도발 하수인을 먼저 공격해야 합니다.':dropFeedbackText(dropFeedback,touchSlot,dropLabel)):dropNotice?dropNotice:choiceCard?'카드 효과를 선택하세요.'+(pendingPosition===undefined?'':` · 배치 ${boardPosition+1}번`):currentDrag?.kind==='card'&&highlight?.kind==='cardChoice'?'전장에 놓은 뒤 카드 효과를 선택하세요.':stagedMinion?'소환할 하수인에서 효과 대상으로 화살표를 끌어 놓으세요.':highlight?.kind==='attack'||highlight?.kind==='heroAttack'?`공격 대상 ${legalTargets.length}개 · 강조된 대상 선택`:targetStatus?targetStatus:highlight?`선택할 대상 ${legalTargets.length}개${pendingPosition===undefined?'':` · 배치 ${boardPosition+1}번`} · 강조된 대상 선택`:currentDrag?.kind==='card'?'내 전장 또는 유효한 대상에 카드를 놓으세요.':active?'초록색으로 빛나는 카드와 하수인을 사용할 수 있습니다.':'상대방의 행동을 기다리는 중';
   const confirmConcede=()=>{
     if(!window.confirm('항복하시겠습니까?'))return;
     closeSettings();

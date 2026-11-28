@@ -18,7 +18,7 @@ test('T1150 activates the approved changes while retaining all card IDs, sets an
   assert.equal(design.changes.filter(row=>row.category==='gameplay_proposal').length,51);
 
   const store=new CardStore();
-  const {cards,catalog,version}=store.read();
+  const {cards,catalog,version}=store.read('v0.29.0.json');
   const old=store.read('v0.28.0.json').catalog;
   assert.equal(version,'v0.29.0.json');
   assert.equal(cards.length,607);

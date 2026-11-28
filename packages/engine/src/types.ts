@@ -25,6 +25,7 @@ export type Effect =
   | (TargetedEffect & {kind:'healFull'})
   | (TargetedEffect & {kind:'deferredDestroy';timing?:'startTurn'|'endTurn'})
   | {kind:'damageDistinct';count:number;amount:number;condition?:EffectCondition}
+  | {kind:'damageSplit';amount:number;second:'chosen'|'random';condition?:never}
   | {kind:'damageSplash';target:'chosen';amount:number;splash:number;scope:'enemyCharacters'|'enemyMinions'|'chosenAndAdjacent'|'enemyNeighbors';condition?:EffectCondition}
   | (TargetedEffect & {kind:'multiplyHealth';factor:number})
   | (TargetedEffect & {kind:'damageFromHeroAttack'})
@@ -321,7 +322,7 @@ export type BattleVisualEvent =
   | {kind:'discard';cardId:string;side:PlayerId};
 export type Action =
   | { type: 'mulligan'; replace: string[] }
-  | { type: 'playCard'; instanceId: string; target?: Target; position?: number; choice?:number }
+  | { type: 'playCard'; instanceId: string; target?: Target; secondTarget?: Target; position?: number; choice?:number }
   | { type: 'attack'; attackerId: string; target: Target }
   | { type: 'heroAttack'; target: Target }
   | { type: 'heroPower'; target?: Target }

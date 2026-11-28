@@ -38,7 +38,7 @@ export function printedQuestMetrics(card:Card):QuestMetric[]{
 const allyMinionTargets=new Set(['friendlyMinions','otherFriendlyMinions','allMinions','allCharacters','otherCharacters','friendlyCharacters','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomDamagedCharacter','randomMinion','otherMinions','self','adjacent','chosenAndAdjacent']);
 const enemyMinionTargets=new Set(['enemyMinions','enemyCharacters','allMinions','allCharacters','otherMinions','otherCharacters','randomEnemy','randomEnemyMinion','randomLowAttackEnemyMinion','randomMinion','randomOtherMinion','chosenAndAdjacent']);
 const areaTargets=new Set(['enemyMinions','enemyCharacters','allMinions','allCharacters','otherMinions','otherCharacters','chosenAndAdjacent']);
-const damageKinds=new Set(['damage','damageDistinct','damageSplash','damageFromHeroAttack','damageFromArmor','missiles','weaponBurst','betrayal','sacrificeBlast','drawCostDamage','reflectDamage']);
+const damageKinds=new Set(['damage','damageDistinct','damageSplit','damageSplash','damageFromHeroAttack','damageFromArmor','missiles','weaponBurst','betrayal','sacrificeBlast','drawCostDamage','reflectDamage']);
 function effectMetrics(e:Effect,rule:TargetRule|undefined,card:Card|undefined,lookup:(id:string)=>Card|undefined):QuestMetric[]{
   const metrics:QuestMetric[]=[];
   const target='target' in e?e.target:undefined;
@@ -55,11 +55,11 @@ function effectMetrics(e:Effect,rule:TargetRule|undefined,card:Card|undefined,lo
     if(target==='enemyHero'||target==='enemyCharacters'||target==='allCharacters'||chosen&&!friendlyRule&&!rule?.includes('Minion')||e.kind==='missiles'||e.kind==='reflectDamage')metrics.push('heroDamage','earlyDamage');
   }
   const canKill=canEnemyMinion&&(damage||e.kind==='destroy'||e.kind==='deferredDestroy')||
-    ['brawl','damageDistinct','damageSplash','missiles','weaponBurst','betrayal','sacrificeBlast'].includes(e.kind);
+    ['brawl','damageDistinct','damageSplit','damageSplash','missiles','weaponBurst','betrayal','sacrificeBlast'].includes(e.kind);
   if(canKill){
     metrics.push('kills');
     if(card?.kind==='spell')metrics.push('spellKills');
-    if(!!target&&areaTargets.has(target)||['brawl','damageDistinct','damageSplash','sacrificeBlast','weaponBurst'].includes(e.kind))metrics.push('areaKills');
+    if(!!target&&areaTargets.has(target)||['brawl','damageDistinct','damageSplit','damageSplash','sacrificeBlast','weaponBurst'].includes(e.kind))metrics.push('areaKills');
   }
   if((e.kind==='heal'||e.kind==='healFull')&&(canAllyMinion||target==='friendlyHero'))metrics.push('heal');
   if((e.kind==='heal'||e.kind==='healFull')&&canAllyMinion)metrics.push('minionHeal');

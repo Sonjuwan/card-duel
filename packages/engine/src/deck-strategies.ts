@@ -18,6 +18,7 @@ export function effectRoles(e:Effect,catalog:Catalog):CardRole{
   const r=empty();
   switch(e.kind){
     case 'damage':if(offensive(e.target)){r.removal=e.amount*(area(e.target)?1.8:.75);r.reach=e.target.includes('Minion')?0:e.amount*.6;}break;
+    case 'damageSplit':r.removal=e.amount*2;break;
     case 'missiles':case 'damageDistinct':r.removal=e.amount*e.count*.65;r.reach=e.amount*e.count*.30;break;
     case 'damageSplash':r.removal=e.amount+e.splash*1.5;r.reach=e.amount*.5;break;
     case 'damageFromHeroAttack':case 'damageFromArmor':case 'weaponBurst':case 'betrayal':case 'sacrificeBlast':case 'drawCostDamage':r.removal=3;r.synergy=1;break;

@@ -152,7 +152,7 @@ function optimizedOptions(s:GameState,actor:PlayerId):Action[]{
     if((a.type==='attack'||a.type==='heroAttack')&&taunts.size>0&&(a.target.kind!=='minion'||!taunts.has(a.target.instanceId)))return false;
     if(a.type==='playCard'){
       const h=own.hand.find(x=>x.instanceId===a.instanceId);if(!h)return false;
-      const key=JSON.stringify([h.cardId,h.costDiscount,a.position,a.choice,a.target]);
+      const key=JSON.stringify([h.cardId,h.costDiscount,a.position,a.choice,a.target,a.secondTarget]);
       if(seen.has(key))return false;seen.add(key);
     }
     return true;
