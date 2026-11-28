@@ -1,4 +1,5 @@
 import type {AccountProfile,GrowthView} from './account-protocol.ts';
+import {rewardPaths} from './reward-road.ts';
 import {HERO_CLASSES} from './engine/src/index.ts';
 import {awardMatch,questStatus,syncOwned} from './progression.ts';
 
@@ -11,7 +12,7 @@ export interface GrowthSimulation {winPercent:number;followQuest:boolean;games:n
 export function simulateGrowth(growth:GrowthView,winPercent:number,followQuest=true,maxGames=5000):GrowthSimulation{
   if(!Number.isInteger(winPercent)||winPercent<0||winPercent>100||!Number.isInteger(maxGames)||maxGames<1||maxGames>10000)throw new Error('Invalid growth simulation settings');
   let profile:AccountProfile=syncOwned({revision:0,decks:[],xp:0,rank:1,rankWins:0,questGames:0,ownedCards:[]},growth);
-  const total=growth.starterIds.length+growth.unlocks.length,milestones:GrowthMilestone[]=[{rank:1,games:0,xp:profile.xp,ownedCards:profile.ownedCards.length}];
+  const total=growth.starterIds.length+rewardPaths(growth).reduce((count,path)=>count+path.unlocks.length,0),milestones:GrowthMilestone[]=[{rank:1,games:0,xp:profile.xp,ownedCards:profile.ownedCards.length}];
   let games=0,wins=0,rank25At:number|null=null,allCardsAt:number|null=profile.ownedCards.length===total?0:null;
   while(games<maxGames&&(rank25At===null||allCardsAt===null)){
     games++;

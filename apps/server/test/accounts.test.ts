@@ -66,7 +66,7 @@ test('a patch grants new ownership on login and subsequent rollback cannot revok
   const dir=mkdtempSync(join(tmpdir(),'duel-patch-ownership-')),path=join(dir,'accounts.db'),catalog=loadCatalog(),original=buildGrowth(catalog),card=original.unlocks.at(-1)!.cardId;
   let store=new LocalAccountStore(path,original);try{
     const first=await store.register(credentials.email,credentials.password);assert.ok(!first.account.profile.ownedCards.includes(card));store.close();
-    store=new LocalAccountStore(path,buildGrowth(catalog,{[card]:1}));const granted=await store.session(first.token);assert.ok(granted?.profile.ownedCards.includes(card));assert.equal(granted?.profile.revision,1);store.close();
+    store=new LocalAccountStore(path,{...original,starterIds:[...original.starterIds,card]});const granted=await store.session(first.token);assert.ok(granted?.profile.ownedCards.includes(card));assert.equal(granted?.profile.revision,1);store.close();
     store=new LocalAccountStore(path,original);const rolledBack=await store.session(first.token);assert.ok(rolledBack?.profile.ownedCards.includes(card));assert.equal(rolledBack?.profile.revision,1);
   }finally{store.close();rmSync(dir,{recursive:true,force:true});}
 });
@@ -97,6 +97,7 @@ test('account HTTP protects roles and progress; devices share decks and reject s
     assert.equal((await call('register','POST',credentials,undefined,'https://evil.example')).status,403);
     const r=await call('register','POST',{...credentials,role:'developer',xp:99999});assert.equal(r.status,201);const c1=getCookie(r);const first=await r.json();assert.equal(first.role,'player');assert.equal(first.profile.xp,0);assert.ok(!('password_hash'in first));
     assert.equal((await call('developer','GET',undefined,c1)).status,403);
+    assert.equal((await call('reward-path','PUT',{pathId:'expansion-1'},c1)).status,409);
     const l=await call('login','POST',credentials);assert.equal(l.status,200);const c2=getCookie(l);assert.notEqual(c1,c2);assert.equal((await l.json()).id,first.id);
     const deck=practiceDeck(catalog,'mage');const update={revision:0,decks:[{name:'동기화 덱',deck}],xp:1234,rank:25,role:'developer'};
     const saved=await call('decks','PUT',update,c1);assert.equal(saved.status,200);const profile=(await saved.json()).profile;assert.equal(profile.revision,1);assert.equal(profile.xp,0);assert.equal(profile.rank,1);

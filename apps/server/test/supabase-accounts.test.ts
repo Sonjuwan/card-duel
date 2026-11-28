@@ -69,7 +69,7 @@ test('cloud adapter uses provider auth, preserves profile at simultaneous logins
   await store.changePassword(id,email,'test-password','new-password');assert.equal(await store.session(second.token),null);await assert.rejects(store.login(email,'test-password'),/로그인/);const changed=await store.login(email,'new-password');assert.equal(changed.account.profile.xp,30);
   await store.requestPasswordRecovery(email);await assert.rejects(store.completePasswordRecovery(email,'999999','reset-password'),/인증 코드/);assert.ok(await store.session(changed.token));
   assert.equal(await store.completePasswordRecovery(email,'123456','reset-password'),id);assert.equal(await store.session(changed.token),null);assert.equal((await store.login(email,'reset-password')).account.profile.xp,30);
-  const initial=buildGrowth(loadCatalog()),card=initial.unlocks.at(-1)!.cardId;const patched=new SupabaseAccountStore({url:'https://test.supabase.co',publicKey:'sb_publishable_test',secretKey:'sb_secret_test',fetcher,growth:buildGrowth(loadCatalog(),{[card]:1})});
+  const initial=buildGrowth(loadCatalog()),card=initial.unlocks.at(-1)!.cardId;const patched=new SupabaseAccountStore({url:'https://test.supabase.co',publicKey:'sb_publishable_test',secretKey:'sb_secret_test',fetcher,growth:{...initial,starterIds:[...initial.starterIds,card]}});
   const granted=await patched.login(email,'reset-password');assert.ok(granted.account.profile.ownedCards.includes(card));assert.ok((await store.session(granted.token))?.profile.ownedCards.includes(card));
 });
 test('cloud room restoration drains all pages even with a smaller provider cap and fails closed on invalid rows',async()=>{

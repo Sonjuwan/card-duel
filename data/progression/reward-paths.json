@@ -2,7 +2,6 @@
   {
     "id": "original",
     "name": "오리지널 보상의 길",
-    "afterCompletion": "accumulate",
     "order": {
       "common": {
         "warrior": ["harsh_overseer", "test_of_steel", "battle_rage", "war_smith", "inner_wrath", "battle_frenzy"],

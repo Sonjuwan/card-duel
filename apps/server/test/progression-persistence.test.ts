@@ -38,7 +38,7 @@ test('all 25 ranks, 9-class quests and the entire card collection persist across
       first??=award;
       account=await store.recordMatch(id,award,growth);
       if(game%20===0)assert.deepEqual(await store.recordMatch(id,award,growth),account);
-      const current=account.profile,base=20+10*before.rank,expectedXp=(award.outcome==='win'?base:Math.floor(base/2))+(game%10===0?100+10*before.rank:0);
+      const current=account.profile,base=20+10*before.rank,expectedXp=(award.outcome==='win'?base:Math.floor(base/2))+(game%10===0?600:0);
       assert.equal(current.xp-before.xp,expectedXp);assert.equal(current.questGames,game);assert.equal(current.revision,before.revision+1);
       assert.ok(before.ownedCards.every(card=>current.ownedCards.includes(card)));
       assert.deepEqual(current.ownedCards,[...growth.starterIds,...growth.unlocks.filter(card=>card.xp<=current.xp).map(card=>card.cardId)].sort());

@@ -332,8 +332,9 @@ test('saved match awards persist before each click-confirmed reveal on desktop, 
   const {catalog,cards}=new CardStore().read();
   const growth=offlineGrowth(catalog),hash=createHash('sha256').update(JSON.stringify(cards)).digest('hex');
   const initial=readOfflineGrowth(undefined,growth);
-  initial.profile.xp=13;
-  initial.profile.rewardRoad.paths.original.xp=13;
+  initial.profile.xp=85;
+  initial.profile.rank=25;
+  initial.profile.rewardRoad.paths.original.xp=85;
   const input=createOfflineRankedInput({
     catalog,catalogHash:hash,deck:basicDeck(catalog,'warrior'),heroClass:'mage',difficulty:1,seed:3,code:'LOCAL-REWARD-CHECK'
   },initial,growth);
@@ -394,7 +395,7 @@ test('saved match awards persist before each click-confirmed reveal on desktop, 
         }finally{db.close();}
       });
       const saved=await record();
-      assert.equal(saved.profile.xp,28);
+      assert.equal(saved.profile.xp,220);
       assert.deepEqual(saved.settledMatchIds,[input.code]);
       assert.ok(expected.every(id=>saved.profile.ownedCards.includes(id)));
       if(touch){await press();await press();}
@@ -509,5 +510,34 @@ test('mixed-class decks share one picker, selection and editing across desktop a
       assert.equal(await button('편집').isDisabled(),true);
       assert.equal(await page.locator('[data-deck-screen=saved]').count(),0);
     }finally{await context.close();}
+  }
+});
+
+test('reward routes are browsable and legendary bundles list every card on desktop and phone',{timeout:50000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  for(const viewport of [{width:1280,height:800},{width:844,height:390}]){
+    const page=await browser.newPage({viewport});
+    try{
+      await page.goto(url);
+      await page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
+      const road=page.getByRole('region',{name:'보상의 길',exact:true});
+      const original=road.getByRole('button',{name:/오리지널 보상의 길.*진행 중/});
+      const expansion=road.getByRole('button',{name:/제1확장팩.*잠금.*0\/153/});
+      await original.waitFor();
+      await expansion.click();
+      assert.equal(await original.getAttribute('data-active'),'true');
+      assert.equal(await expansion.getAttribute('aria-pressed'),'true');
+      await road.getByText('0 / 15,300 XP',{exact:true}).waitFor();
+      const next=road.getByRole('button',{name:'다음 보상 구간'});
+      while(await next.isEnabled())await next.click();
+      await road.getByRole('button',{name:/전설 묶음.*9종/}).click();
+      const dialog=page.getByRole('dialog',{name:'전설 묶음 카드'});
+      assert.equal(await dialog.getByRole('listitem').count(),9);
+      assert.equal(await dialog.evaluate(el=>el.scrollHeight<=el.clientHeight+1),true);
+      await dialog.getByRole('button',{name:'닫기',exact:true}).click();
+      await original.click();
+      await road.getByText('0 / 24,900 XP',{exact:true}).waitFor();
+      assert.equal(await road.evaluate(el=>el.scrollHeight<=el.clientHeight+1),true);
+    }finally{await page.close();}
   }
 });

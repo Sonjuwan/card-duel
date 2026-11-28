@@ -1,7 +1,7 @@
 import type {AccountActiveRoom,AccountView,AccountExport,DeveloperRuntimeStatus,DeveloperStatus,GrowthView} from '../../../packages/account-protocol.ts';
 import {HERO_CLASSES} from '../../../packages/engine/src/index.ts';
 import {QUEST_LENGTH,WINS_PER_RANK} from '../../../packages/progression.ts';
-import {ORIGINAL_REWARD_PATH,rewardPathId} from '../../../packages/reward-road.ts';
+import {ORIGINAL_REWARD_PATH,REWARD_CARD_XP,rewardPathId} from '../../../packages/reward-road.ts';
 import {decodeAccountProfile} from '../../../packages/account-profile.ts';
 const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const integer=(value:unknown,min=0,max=Number.MAX_SAFE_INTEGER)=>typeof value==='number'&&Number.isSafeInteger(value)&&value>=min&&value<=max;
@@ -26,13 +26,16 @@ export function decodeGrowthView(input:unknown):GrowthView{
     minXp=Number(rank.minimumXp);
   }
   const ids=new Set<string>();for(const id of input.starterIds){if(typeof id!=='string'||!id||ids.has(id))return invalid();ids.add(id);}
+  const sequential=input.rewardRoadMode==='sequential';
+  if(input.rewardRoadMode!==undefined&&(!sequential||input.rewardPaths===undefined))return invalid();
   const validUnlocks=(unlocks:unknown[],seen:Set<string>)=>{
-    let xp=0;
+    let xp=0,index=0;
     for(const card of unlocks){
-      if(!record(card)||typeof card.cardId!=='string'||!card.cardId||seen.has(card.cardId)||!integer(card.power,2,25)||!integer(card.xp)||Number(card.xp)<=xp)return false;
-      seen.add(card.cardId);xp=Number(card.xp);
+      if(!record(card)||typeof card.cardId!=='string'||!card.cardId||seen.has(card.cardId)||!integer(card.power,2,25)||!integer(card.xp)||Number(card.xp)<xp||(!sequential&&Number(card.xp)===xp))return false;
+      if(sequential&&Number(card.xp)!==xp&&xp!==index*REWARD_CARD_XP)return false;
+      seen.add(card.cardId);xp=Number(card.xp);index++;
     }
-    return true;
+    return !sequential||xp===index*REWARD_CARD_XP;
   };
   if(!validUnlocks(input.unlocks,new Set(ids)))return invalid();
   if(input.rewardPaths!==undefined){
@@ -45,9 +48,24 @@ export function decodeGrowthView(input:unknown):GrowthView{
       const members=new Set(path.cardIds);
       if(members.size!==path.cardIds.length)return invalid();
       for(const id of members){if(typeof id!=='string'||!id||memberships.has(id))return invalid();memberships.add(id);}
-      if(!validUnlocks(path.unlocks,unlocked)||path.unlocks.some(item=>!members.has(item.cardId)))return invalid();
+      let pathUnlocks=path.unlocks;
+      if(path.preview!==undefined){
+        if(!sequential||i===0||path.unlocks.length||!record(path.preview)||!Array.isArray(path.preview.cards)||
+          !Array.isArray(path.preview.unlocks)||path.preview.cards.length!==members.size)return invalid();
+        const previewIds=new Set<string>();
+        for(const card of path.preview.cards){
+          if(!record(card)||typeof card.id!=='string'||!members.has(card.id)||previewIds.has(card.id)||
+            typeof card.name!=='string'||!card.name.trim()||typeof card.set!=='string'||!card.set.trim()||
+            !['common','rare','epic','legendary'].includes(String(card.rarity))||
+            (card.class!=='neutral'&&!HERO_CLASSES.some(hero=>hero===card.class)))return invalid();
+          previewIds.add(card.id);
+        }
+        pathUnlocks=path.preview.unlocks;
+      }
+      if(!validUnlocks(pathUnlocks,unlocked)||pathUnlocks.some(item=>!members.has(item.cardId)))return invalid();
       if(i===0&&JSON.stringify(path.unlocks)!==JSON.stringify(input.unlocks))return invalid();
     }
+    if(sequential){for(const id of ids){if(memberships.has(id))return invalid();memberships.add(id);}}
     if(memberships.size!==unlocked.size||[...unlocked].some(id=>!memberships.has(id)))return invalid();
   }
   return input as unknown as GrowthView;

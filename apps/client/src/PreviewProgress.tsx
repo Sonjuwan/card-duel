@@ -6,11 +6,12 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import type {KeyboardEvent,MouseEvent} from 'react';
 import {RankCrest,rankTitle} from './RankCrest.tsx';
 import {playCinematicSound} from './battle-sound.ts';
-import type {AccountProfile,GrowthView} from '../../../packages/account-protocol.ts';
-import {activeRewardPath,rewardPaths} from '../../../packages/reward-road.ts';
+import type {AccountProfile,GrowthView,RewardPath} from '../../../packages/account-protocol.ts';
+import {activeRewardPath,rewardMilestones,rewardPathXp,rewardPaths} from '../../../packages/reward-road.ts';
 import {rankInfo} from '../../../packages/progression.ts';
 import {catalog,className} from './data.ts';
 import {BattleCard} from './battle-pieces.tsx';
+import {displayCardName} from './card-names.ts';
 import type {HeroClass} from '../../../packages/engine/src/index.ts';
 
 export function PreviewRank({profile,growth}:{profile?:AccountProfile;growth?:GrowthView}){
@@ -30,33 +31,48 @@ export function PreviewRank({profile,growth}:{profile?:AccountProfile;growth?:Gr
   </section>;
 }
 
-type RewardPathProps={profile:AccountProfile;growth:GrowthView;busy?:boolean;onSelect?:(id:string)=>void};
-export function RewardPathPicker({profile,growth,busy,onSelect}:RewardPathProps){
-  const paths=rewardPaths(growth),{path}=activeRewardPath(profile,growth);
-  if(paths.length===1)return <h2>{path.name}</h2>;
-  return <label className="reward-path-picker">보상의 길
-    <select value={path.id} disabled={busy||!onSelect} onChange={e=>onSelect?.(e.target.value)}>
-      {paths.map(item=>{
-        const held=item.unlocks.filter(card=>profile.ownedCards.includes(card.cardId)).length;
-        return <option key={item.id} value={item.id}>{item.name} · {held}/{item.unlocks.length}</option>;
-      })}
-    </select>
-  </label>;
+type RewardPathProps={profile:AccountProfile;growth:GrowthView};
+const rarityLabels={basic:'기본',common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'};
+const formatXp=(xp:number)=>xp.toLocaleString('ko-KR');
+
+export function PreviewRewards({profile,growth,onCatalog}:{profile?:AccountProfile;growth?:GrowthView;onCatalog?:(id:string)=>void}){
+  const [viewed,setViewed]=useState<string>();
+  if(!profile||!growth)return <section className="preview-progress">성장 기록을 불러오는 중입니다.</section>;
+  const paths=rewardPaths(growth),active=activeRewardPath(profile,growth).path;
+  const inspected=paths.find(path=>path.id===viewed)??active;
+  const owned=new Set(profile.ownedCards);
+  const status=(path:RewardPath)=>profile.rewardRoad?.paths[path.id]?.complete?'완료':path.id===active.id&&!path.preview?'진행 중':'잠금';
+  const progress=profile.rewardRoad?.paths[inspected.id];
+  return <RewardRoad key={inspected.id} path={inspected} owned={owned} xp={progress?.xp??0} status={status(inspected)} onCatalog={onCatalog}
+    pathNav={<nav className="reward-path-picker" aria-label="보상의 길 열람">{paths.map(path=><button
+      key={path.id} type="button" className="secondary" data-active={status(path)==='진행 중'} aria-pressed={inspected.id===path.id}
+      onClick={()=>setViewed(path.id===active.id?undefined:path.id)}>
+      <span>{path.id==='expansion-1'?'제1확장팩':path.name}</span><small>{status(path)==='잠금'?'🔒 ':''}{status(path)} · {path.cardIds.filter(id=>owned.has(id)).length}/{path.cardIds.length}</small>
+    </button>)}</nav>}
+    reservedXp={profile.rewardRoad?.reservedXp??0}/>;
 }
 
-export function PreviewRewards({profile,growth,onCatalog,busy,onSelect}:{profile?:AccountProfile;growth?:GrowthView;onCatalog?:(id:string)=>void;busy?:boolean;onSelect?:(id:string)=>void}){
-  if(!profile||!growth)return <section className="preview-progress">성장 기록을 불러오는 중입니다.</section>;
-  const {path,xp}=activeRewardPath(profile,growth);
-  return <RewardRoad key={path.id} profile={profile} growth={growth} xp={xp} rewards={path.unlocks} busy={busy} onSelect={onSelect} onCatalog={onCatalog}/>;
+export function RewardRoadSection({profile,growth}:RewardPathProps){
+  return <details><summary>보상의 길</summary><PreviewRewards profile={profile} growth={growth}/></details>;
 }
-function RewardRoad({profile,growth,xp,rewards,busy,onSelect,onCatalog}:RewardPathProps&{xp:number;rewards:GrowthView['unlocks'];onCatalog?:(id:string)=>void}){
-  const owned=new Set(profile.ownedCards);
-  rewards=rewards.filter(item=>!!catalog[item.cardId]);
-  const next=rewards.findIndex(item=>!owned.has(item.cardId));
-  const [position,setPosition]=useState(()=>Math.max(0,(next<0?rewards.length-1:next)-2));
+
+function rewardCardName(id:string,previewName?:string){
+  return previewName??(catalog[id]?displayCardName(catalog[id],false):id);
+}
+
+function RewardRoad({path,owned,xp,status,pathNav,reservedXp,onCatalog}:{
+  path:RewardPath;owned:ReadonlySet<string>;xp:number;status:string;pathNav:React.ReactNode;reservedXp:number;onCatalog?:(id:string)=>void;
+}){
+  const rewards=rewardMilestones(path);
+  const preview=new Map(path.preview?.cards.map(card=>[card.id,card]));
+  const next=rewards.findIndex(item=>item.xp>xp);
+  const [position,setPosition]=useState<number>();
+  const [bundle,setBundle]=useState<(typeof rewards)[number]>();
+  const dialog=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{if(bundle&&!dialog.current?.open)dialog.current?.showModal();},[bundle]);
   const perPage=5;
   const last=Math.max(0,rewards.length-perPage);
-  const start=Math.min(position,last);
+  const start=Math.min(position??Math.max(0,(next<0?rewards.length-1:next)-2),last);
   const touch=useRef<number|null>(null);
   const nextIndex=next<0?rewards.length:next;
   const lower=nextIndex>0?rewards[nextIndex-1].xp:0;
@@ -64,36 +80,74 @@ function RewardRoad({profile,growth,xp,rewards,busy,onSelect,onCatalog}:RewardPa
   const fractional=Math.max(0,Math.min(1,(xp-lower)/Math.max(1,upper-lower)));
   const roadPercent=Math.max(0,Math.min(100,(nextIndex-1-start+fractional)/(perPage-1)*100));
   const turn=(direction:number)=>setPosition(Math.max(0,Math.min(last,start+direction*perPage)));
+  const nextCard=rewards[next]?.cards[0]?.cardId;
+  const playable=nextCard?catalog[nextCard]:undefined;
+  const rarity=nextCard?(preview.get(nextCard)?.rarity??(playable?.kind!=='coin'?playable?.rarity:undefined)):undefined;
   return <section className="reward-road" aria-label="보상의 길" onTouchStart={e=>{touch.current=e.touches[0]?.clientX??null;}} onTouchCancel={()=>{touch.current=null;}} onTouchEnd={e=>{
     const x=e.changedTouches[0]?.clientX;
     if(touch.current!==null&&x!==undefined&&Math.abs(x-touch.current)>45)turn(x<touch.current?1:-1);
     touch.current=null;
   }}>
-    <header><RewardPathPicker profile={profile} growth={growth} busy={busy} onSelect={onSelect}/><strong>{xp.toLocaleString('ko-KR')} XP</strong><p>{next<0?'모든 카드 획득 완료':`다음 카드까지 ${Math.max(0,rewards[next].xp-xp).toLocaleString('ko-KR')} XP`}</p></header>
+    <header>
+      {pathNav}
+      <h2>{path.name}</h2>
+      <p><strong>{formatXp(xp)} / {formatXp(rewardPathXp(path))} XP</strong>{' · '}
+        {status==='완료'?'해금 완료':next<0?'목표 XP 충족':`${rarity?rarityLabels[rarity]+' · ':''}다음 보상까지 ${formatXp(rewards[next].xp-xp)} XP`}
+        {path.preview?' · 카드 적용 대기':''}{status==='잠금'&&!path.preview?' · 앞선 보상의 길 완료 필요':''}
+        {reservedXp>0?` · 별도 보관 ${formatXp(reservedXp)} XP`:''}
+      </p>
+    </header>
     <button className="secondary road-edge previous" type="button" aria-label="이전 보상 구간" disabled={start===0} onClick={()=>turn(-1)}>◀</button>
     <div className="road-cards" style={{'--road-progress':`${roadPercent}%`} as React.CSSProperties}>
-      <span className="road-progress" aria-label={`현재 ${xp.toLocaleString('ko-KR')} XP`}/>
+      <span className="road-progress" aria-label={`현재 ${formatXp(xp)} XP`}/>
       {rewards.slice(start,start+perPage).map((item,i)=>{
-        const acquired=owned.has(item.cardId);
-        return <div key={item.cardId} className="road-stop" data-state={acquired?'owned':start+i===next?'next':'locked'}>
-          <BattleCard card={catalog[item.cardId]} enabled={acquired&&!!onCatalog} onClick={acquired&&onCatalog?()=>onCatalog(item.cardId):undefined}/>
-          <span className="road-marker" aria-label={acquired?'획득 완료':start+i===next?'다음 보상':'잠김'}>{acquired?'✓':start+i===next?'◆':'·'}</span>
-          <small>{item.xp.toLocaleString('ko-KR')} XP</small>
+        const {cardId}=item.cards[0],isBundle=item.cards.length>1;
+        const acquired=isBundle?status!=='잠금'&&item.xp<=xp:owned.has(cardId);
+        const isNext=status==='진행 중'&&start+i===next;
+        const known=catalog[cardId];
+        return <div key={item.xp} className="road-stop" data-state={acquired?'owned':isNext?'next':'locked'}>
+          {isBundle?<button type="button" className="secondary road-bundle" onClick={()=>setBundle(item)}><span>전설 묶음</span><span>{item.cards.length}종</span></button>
+            :known?<BattleCard card={known} enabled={acquired&&!!onCatalog} onClick={acquired&&onCatalog?()=>onCatalog(cardId):undefined}/>
+            :<span className="road-bundle road-preview-card">{rewardCardName(cardId,preview.get(cardId)?.name)}</span>}
+          <span className="road-marker" aria-label={acquired?'획득 완료':isNext?'다음 보상':'잠김'}>{acquired?'✓':isNext?'◆':'·'}</span>
+          <small>{formatXp(item.xp)} XP</small>
         </div>;
       })}
     </div>
     <button className="secondary road-edge next" type="button" aria-label="다음 보상 구간" disabled={start>=last} onClick={()=>turn(1)}>▶</button>
+    {bundle&&<dialog ref={dialog} className="lobby-dialog reward-bundle-dialog" aria-label="전설 묶음 카드" onClose={()=>setBundle(undefined)}>
+      <h3>전설 묶음 · {bundle.cards.length}종</h3>
+      <ul>{bundle.cards.map(({cardId})=><li key={cardId}>{rewardCardName(cardId,preview.get(cardId)?.name)}</li>)}</ul>
+      <button type="button" className="secondary" onClick={()=>dialog.current?.close()}>닫기</button>
+    </dialog>}
   </section>;
 }
 const REWARD_ANIMATION_MS=680;
 const MIN_CONFIRM_INTERVAL_MS=500;
 
-export function RewardReveal({cards,rank,onClose}:{cards:string[];rank?:{before:number;after:number};onClose:()=>void}){
+export function RewardReveal({cards,growth,rank,onClose}:{cards:string[];growth:GrowthView;rank?:{before:number;after:number};onClose:()=>void}){
+  const rewards=useMemo(()=>{
+    const bundles=new Map<string,string[]>();
+    for(const path of rewardPaths(growth))for(const item of rewardMilestones(path)){
+      if(item.cards.length>1){
+        const ids=item.cards.map(card=>card.cardId);
+        for(const id of ids)bundles.set(id,ids);
+      }
+    }
+    const granted=new Set(cards),used=new Set<string>();
+    return cards.flatMap(id=>{
+      if(used.has(id))return [];
+      const bundle=bundles.get(id);
+      const awarded=(bundle??[id]).filter(cardId=>granted.has(cardId));
+      for(const cardId of awarded)used.add(cardId);
+      return [{ids:awarded,bundleSize:bundle?.length}];
+    });
+  },[cards,growth]);
   const [index,setIndex]=useState(0);
-  const card=catalog[cards[index]];
+  const reward=rewards[index],card=reward?catalog[reward.ids[0]]:undefined;
   const after=rank?rankInfo(rank.after):undefined;
   const before=rank?rankInfo(rank.before):undefined;
-  const promote=index===cards.length&&!!after;
+  const promote=index===rewards.length&&!!after;
   const [readyIndex,setReadyIndex]=useState(-1);
   const ready=readyIndex===index;
   const committedIndex=useRef(-1),pressedIndex=useRef(-1),lastConfirmed=useRef(-Infinity);
@@ -111,7 +165,7 @@ export function RewardReveal({cards,rank,onClose}:{cards:string[];rank?:{before:
     const now=performance.now();
     if(!ready||committedIndex.current===index||now-lastConfirmed.current<MIN_CONFIRM_INTERVAL_MS)return;
     committedIndex.current=index;lastConfirmed.current=now;
-    if(index+1<cards.length||card&&after)setIndex(index+1);
+    if(index+1<rewards.length||card&&after)setIndex(index+1);
     else onClose();
   };
   const confirmClick=(event:MouseEvent<HTMLDivElement>)=>{
@@ -129,8 +183,8 @@ export function RewardReveal({cards,rank,onClose}:{cards:string[];rank?:{before:
     onPointerDown={event=>{pressedIndex.current=event.isPrimary&&event.button===0&&ready?index:-1;}}
     onPointerCancel={()=>{pressedIndex.current=-1;}} onClick={confirmClick} onKeyDown={confirmKey}>
     <section className="preview-card-reward-popup reward-reveal" data-rarity={rarity} key={index}>
-      <h2>{card?'새로운 카드':promote&&after?rankTitle(after)+' 승급!':'보상 획득 완료'}</h2>
-      {card&&<div className="preview-reward-popup-card" onAnimationEnd={event=>{if(event.target===event.currentTarget)setReadyIndex(index);}}>
+      <h2>{reward?.bundleSize?'전설 묶음 해금':card?'새로운 카드':promote&&after?rankTitle(after)+' 승급!':'보상 획득 완료'}</h2>
+      {reward?.bundleSize?<ul className="reward-bundle-award">{reward.ids.map(id=><li key={id}>{rewardCardName(id)}</li>)}</ul>:card&&<div className="preview-reward-popup-card" onAnimationEnd={event=>{if(event.target===event.currentTarget)setReadyIndex(index);}}>
         <BattleCard card={card} enabled displayOnly/>
       </div>}
       {promote&&after&&before&&<div className="promotion-crest" data-tier-up={before.league!==after.league} data-tier={Math.floor((after.rank-1)/5)}><span className="promotion-sparks" aria-hidden="true"/><span className="promotion-previous" aria-hidden="true"><RankCrest rank={before}/></span><span className="promotion-current"><RankCrest rank={after}/></span></div>}

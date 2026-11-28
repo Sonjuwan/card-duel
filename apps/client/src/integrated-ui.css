@@ -328,7 +328,6 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   min-width:0;min-height:44px;padding:0;
 }
 .road-edge.previous{left:2px}.road-edge.next{right:2px}
-.reward-path-picker{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-block:.25rem}
 .preview-card-reward-overlay[data-ready=true]{cursor:pointer}
 .preview-card-reward-popup.reward-reveal{
   --reward-glow:#d8dde4;
@@ -1375,3 +1374,17 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
     max-width:100%;--opening-gap:clamp(5px,1.1dvw,17px);
   }
 }
+
+.reward-path-picker{display:flex;align-items:stretch;justify-content:center;gap:.4rem;margin-block:.2rem}
+.reward-path-picker button{display:grid;gap:0;min-width:0;min-height:36px;padding:.1rem .5rem;line-height:1.15;font-size:clamp(11px,2.1dvh,16px)}
+.reward-path-picker button[data-active=true]{border-color:#e9ba78;color:#ffe3a4}
+.reward-path-picker button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #e9ba78}
+.reward-path-picker small{font-size:.9em}
+.reward-road header p strong{font-size:inherit}
+.road-stop>.road-bundle{width:min(100%,252px,calc((100dvh - 131px) / 1.55));min-width:0;aspect-ratio:var(--full-card-ratio);display:grid;align-content:center;gap:.35rem;padding:.25rem;overflow-wrap:anywhere;font-size:clamp(10px,2.8dvh,19px);color:#ffe3a4;border:1px solid #af8966;background:#332636}
+.road-stop[data-state=next]>.road-bundle{outline:2px solid #fdd588}
+.road-stop>.road-preview-card{color:#e3d7e5;background:#282531;border-color:#6b6070}
+.reward-bundle-dialog{box-sizing:border-box;width:min(92vw,640px);max-height:calc(100dvh - 1rem);padding:clamp(.4rem,2dvh,1rem);text-align:center}
+.reward-bundle-dialog h3{margin:.15em 0}
+.reward-bundle-dialog ul,.reward-bundle-award{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.45rem 0;padding:0}
+.reward-bundle-dialog li,.reward-bundle-award li{display:grid;align-content:center;padding:.28rem;overflow-wrap:anywhere;font-size:clamp(11px,3.1dvh,16px);background:#302734;border:1px solid #705a47;border-radius:.3rem}

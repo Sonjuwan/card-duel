@@ -1,7 +1,7 @@
 import type {AccountProfile,GrowthView} from '../../../packages/account-protocol.ts';
 import type {Deck,HeroClass} from '../../../packages/engine/src/index.ts';
 import {ownedDeck,rankInfo,questStatus,rankedXpReward,rankedQuestBonus,deckPowerTotal} from '../../../packages/progression.ts';
-import {RewardPathPicker} from './PreviewProgress.tsx';
+import {RewardRoadSection} from './PreviewProgress.tsx';
 import {activeRewardPath,rewardPaths} from '../../../packages/reward-road.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {catalog,className} from './data.ts';
@@ -27,19 +27,16 @@ export function OfflineDeveloperPanel({growth,deck,busy,onStart,onBuild}:{growth
   return <section className="account-growth" aria-label="오프라인 개발자 시험"><p className="eyebrow">OFFLINE TEST · 개발자 모드</p><h2>랭크 AI 시험</h2><p>덱 구성 카드 {developerCardCount}종 전체 해금 · 개발자 모드 전용</p><p>시험 대전은 XP, 승급, 퀘스트, 카드 획득 및 유저 전적에 반영되지 않습니다.</p>{onBuild&&<button type="button" className="secondary" onClick={onBuild}>시험 덱 구성</button>}<div className="account-row"><label>시험할 랭크<select value={rank} onChange={e=>setRank(Number(e.target.value))}>{growth.ranks.map(r=><option key={r.rank} value={r.rank}>{r.name} · 덱 전력 {r.deckPower} · AI {r.intelligence}</option>)}</select></label><button type="button" disabled={busy||!legal} onClick={()=>onStart(rank)}>개발자 랭크 시험 시작</button></div><p>{tier.name} 실제 덱 전력 {tier.deckPower} / AI {tier.intelligence}단계를 사용합니다.</p><details><summary>AI 난이도 실험 후보 (사용자 랭크 미적용)</summary><p>같은 덱 전력을 사용하되 턴마다 초보/최고 정책을 고정 시드로 선택합니다. 이 단계의 최고 정책 선택 확률 {(expertProbability(tier.intelligence as BotDifficulty)*100).toFixed(1)}% · 실전 승률과 다릅니다.</p><button className="secondary" type="button" disabled={busy||!legal} onClick={()=>onStart(rank,true)}>실험 AI 시험 시작 · 보상 없음</button></details></section>;
 }
 
-export function OfflineGrowthPanel({profile,growth,deck,busy,ready,rankBlocked,onStart,onDeck,onSelectRewardPath}:{profile?:AccountProfile;growth:GrowthView;deck:Deck;busy:boolean;ready?:boolean;rankBlocked?:boolean;onStart:()=>void;onDeck:(deck:Deck)=>void;onSelectRewardPath?:(id:string)=>void}){
-  const classic=useContext(ClassicNamesContext);
+export function OfflineGrowthPanel({profile,growth,deck,busy,ready,rankBlocked,onStart,onDeck}:{profile?:AccountProfile;growth:GrowthView;deck:Deck;busy:boolean;ready?:boolean;rankBlocked?:boolean;onStart:()=>void;onDeck:(deck:Deck)=>void}){
   if(!profile)return <section className="account-growth" aria-label="오프라인 성장"><h3>솔로 랭크 · 유저 모드</h3><p>{ready===undefined?'기기 저장소를 확인 중입니다.':'성장 기록에 접근할 수 없습니다. 기존 기록을 덮어쓰지 않습니다.'} 개발자 모드에서 자유 연습 대전을 이용할 수 있습니다.</p></section>;
-  const tier=rankInfo(profile.rank,growth.ranks),quest=questStatus(profile.questGames),active=activeRewardPath(profile,growth),next=active.path.unlocks.find(c=>!profile.ownedCards.includes(c.cardId)),promotion=offlineRankProgress(profile,growth);
-  const owned=new Set(profile.ownedCards),allIds=rewardPaths(growth).flatMap(path=>path.cardIds),ownedCount=allIds.filter(id=>owned.has(id)).length;
-  const priorXp=next?active.path.unlocks.filter(c=>c.xp<next.xp).at(-1)?.xp??0:0;
+  const tier=rankInfo(profile.rank,growth.ranks),quest=questStatus(profile.questGames),active=activeRewardPath(profile,growth),promotion=offlineRankProgress(profile,growth);
+  const owned=new Set(profile.ownedCards),allIds=[...growth.starterIds,...rewardPaths(growth).flatMap(path=>path.unlocks.map(card=>card.cardId))],ownedCount=allIds.filter(id=>owned.has(id)).length;
   let legal=true;try{ownedDeck(deck,catalog,profile);}catch{legal=false;}
   return <section className="account-growth" aria-label="오프라인 성장"><p className="eyebrow">OFFLINE RANKED · 유저 모드</p><h2>{tier.name} · {profile.rank}/25</h2><p>XP {profile.xp.toLocaleString('ko-KR')} · 보유 카드 {ownedCount}/{allIds.length} · AI {tier.intelligence}단계</p>
     <p>랭크 전적 {profile.matchStats?.ranked.wins??0}승 {profile.matchStats?.ranked.losses??0}패 {profile.matchStats?.ranked.draws??0}무</p>
     {promotion.complete?<p className="good">최고 랭크 달성</p>:<section className="solo-promotion" aria-label="다음 랭크 승급 진행"><strong>다음 랭크 · {promotion.next.name}</strong><div><span>승급 승리 {promotion.wins}/{promotion.requiredWins}</span><small>{promotion.winsRemaining>0?`${promotion.winsRemaining}승 남음`:'승리 횟수 충족'}</small><progress aria-label="승급 승리 진행률" value={promotion.wins} max={promotion.requiredWins}/></div><div><span>누적 XP {profile.xp.toLocaleString('ko-KR')} / {promotion.targetXp.toLocaleString('ko-KR')}</span><small>{promotion.xpRemaining?`${promotion.xpRemaining.toLocaleString('ko-KR')} XP 남음`:'XP 조건 충족'}</small><progress aria-label="승급 XP 진행률" value={promotion.xpBarValue} max={promotion.xpBarMax}/></div><p>{!promotion.winsRemaining&&!promotion.xpRemaining?'다음 유효한 현재 랭크 승리에서 승급합니다.':'두 조건을 충족한 현재 랭크 승리 후 승급합니다.'}</p></section>}<p>직업 퀘스트: {className[quest.heroClass]} {quest.games}/{growth.questLength}판 · 완료 {quest.completed}회</p>
-    <p>이번 랭크 보상: 승리 {rankedXpReward(tier.rank,'win')} · 무승부 {rankedXpReward(tier.rank,'draw')} · 패배 {rankedXpReward(tier.rank,'loss')} XP, 직업 퀘스트 완료 +{rankedQuestBonus(tier.rank)} XP. 조기 항복은 제외됩니다.</p>
-    <RewardPathPicker profile={profile} growth={growth} busy={busy||!ready} onSelect={onSelectRewardPath}/>
-    {next?<><p>다음 카드: {catalog[next.cardId]?displayCardName(catalog[next.cardId],classic):next.cardId} · 전력 {next.power} · {Math.max(0,next.xp-active.xp)} XP 남음</p><div className="account-unlock-progress"><progress value={Math.max(0,Math.min(next.xp-priorXp,active.xp-priorXp))} max={Math.max(1,next.xp-priorXp)} aria-label="다음 카드 XP 진행률"/><small>{active.xp.toLocaleString('ko-KR')} / {next.xp.toLocaleString('ko-KR')} 누적 XP</small></div></>:<p>모든 현재 카드 해금 완료</p>}
+    <p>이번 랭크 보상: 승리 {rankedXpReward(tier.rank,'win')} · 무승부 {rankedXpReward(tier.rank,'draw')} · 패배 {rankedXpReward(tier.rank,'loss')} XP, 직업 퀘스트 완료 +{rankedQuestBonus()} XP. 조기 항복은 제외됩니다.</p>
+    <RewardRoadSection profile={profile} growth={growth}/>
     {rankBlocked&&<p role="alert">이전 카드 버전의 진행 중인 랭크 경기가 있습니다. 해당 버전에서 경기를 완료한 후 현재 페이지를 다시 불러오세요. 다른 저장 슬롯은 사용할 수 있습니다.</p>}
     <div className="account-row"><button type="button" disabled={busy||!ready||!legal||rankBlocked} onClick={onStart}>솔로 랭크 대전 시작</button><button className="secondary" type="button" disabled={busy} onClick={()=>onDeck(basicDeck(catalog,deck.heroClass))}>기본 덱</button><button className="secondary" type="button" disabled={busy} onClick={()=>onDeck(basicDeck(catalog,quest.heroClass))}>퀘스트 직업 기본 덱</button>{legal&&<small>현재 덱 잠정 전력 합계 {deckPowerTotal(deck,growth)}</small>}</div>
     {!legal&&<p className="warn">덱에 미보유 카드가 있거나 30장 덱이 완성되지 않았습니다.</p>}<p>이 기기에 성장 기록이 저장됩니다. 개발자 모드의 AI 시험과 연습 대전은 전체 카드를 사용하며 XP를 지급하지 않습니다.</p>

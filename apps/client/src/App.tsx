@@ -581,27 +581,6 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   };
   const deviceInfo=()=>({cores:navigator.hardwareConcurrency,memoryGb:(navigator as Navigator&{deviceMemory?:number}).deviceMemory});
   const newLocalCode=()=>`LOCAL-${random32().toString(16)}-${random32().toString(16)}`;
-  const chooseOfflineRewardPath=(pathId:string)=>{
-    if(!workerFactory||busyRef.current||workerRef.current)return;
-    changeBusy(true);setError('');
-    let worker:Worker|undefined;
-    const finish=(error?:string)=>{
-      clearTimeout(timer);worker?.terminate();changeBusy(false);
-      if(error)setError(error);
-    };
-    const timer=setTimeout(()=>finish('보상의 길 저장 응답이 지연되고 있습니다.'),10000);
-    try{
-      worker=workerFactory();
-      worker.onmessage=({data}:MessageEvent<LocalResponse>)=>{
-        if(data.type==='error'){finish(data.error);return;}
-        if(data.type!=='rewardPathSelected'||!data.profile)return;
-        setOfflineProfile(previous=>!previous||data.profile!.revision>=previous.revision?data.profile:previous);
-        finish();
-      };
-      worker.onerror=()=>finish('보상의 길을 저장하지 못했습니다.');
-      worker.postMessage({type:'selectRewardPath',catalog,pathId} satisfies LocalRequest);
-    }catch{finish('보상의 길을 저장하지 못했습니다.');}
-  };
   const beginLocal=(config:ResolvedSolo,matchDeck:Deck,ranked=false,developerRank?:number,developerExperiment=false,free?:{opponentDeck:Deck;selection:FreeMatchSelection})=>{
     const developerFree=free!==undefined;
     if(developerFree&&(!standalone||offlineMode!=='developer'||ranked||developerRank!==undefined))return;
@@ -673,7 +652,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const slotManagementContent=<>
       {standalone&&<section className="saved-duel-panel slot-panel" aria-label="로컬 저장 슬롯"><div><strong>저장 슬롯 {slot} · {offlineProfile?`XP ${offlineProfile.xp}`:'기록 확인 중'}</strong><p>빈 슬롯에서 새로 시작하세요. 다른 슬롯의 카드·랭크·덱·경기는 보존됩니다.</p></div>{nextFresh!==undefined&&<button type="button" disabled={busy||lobbyView!==(lossOnExit?'slots':'play')} onClick={()=>switchSlot(nextFresh)}>새로 시작 · 슬롯 {nextFresh}</button>}<div className="slot-grid">{SOLO_SLOTS.map(value=>{const preview=slotPreviews[value],selected=value===slot,profile=selected?offlineProfile:preview,match=selected?savedMatch:preview?.save;return <div className={`slot-tile${selected?' selected':''}`} key={value}><button type="button" aria-pressed={selected} aria-describedby={`slot-${value}-state slot-${value}-progress slot-${value}-match`} className={selected?'chosen':'secondary'} disabled={busy||selected||lobbyView!==(lossOnExit?'slots':'play')} onClick={()=>switchSlot(value)}>슬롯 {value}</button><small id={`slot-${value}-state`}>{selected?'현재 선택':freshSlot(value)?'새로 시작 가능':preview===null?'기록 확인 실패':preview===undefined?'기록 확인 중':'저장 기록'}</small><small id={`slot-${value}-progress`}>{profile?`${rankInfo(profile.rank).name} · XP ${profile.xp}`:'—'}</small><small id={`slot-${value}-match`}>{match?match.phase==='finished'?'지난 경기 결과':'이어할 경기 있음':(selected?oldRankedPending:preview?.otherActiveRanked)?'이전 버전 랭크 진행 중':!selected&&preview?.otherSaves?'이전 버전 경기 있음':profile?'진행 중 경기 없음':'—'}</small></div>;})}</div></section>}
       {standalone&&<nav className="lobby-tabs" aria-label="오프라인 게임 모드"><button className={offlineMode==='player'?'chosen':''} aria-pressed={offlineMode==='player'} disabled={busy} onClick={()=>switchOfflineMode('player')}>유저 모드</button><button className={offlineMode==='developer'?'chosen':''} aria-pressed={offlineMode==='developer'} disabled={busy} onClick={()=>switchOfflineMode('developer')}>개발자 모드</button></nav>}
-      {standalone&&localGrowth&&(lossOnExit?lobbyView==='slots':lobbyView==='play')&&(offlineMode==='player'?<OfflineGrowthPanel profile={offlineProfile} growth={localGrowth} onSelectRewardPath={chooseOfflineRewardPath} deck={deck} busy={busy} ready={growthReady} rankBlocked={oldRankedPending} onDeck={editDeck} onStart={()=>beginLocal(resolveSolo(soloSettings,random32()),deck,true)}/>:<OfflineDeveloperPanel growth={localGrowth} deck={deck} busy={busy} onStart={(rank,experiment)=>beginLocal(resolveSolo(soloSettings,random32()),deck,false,rank,experiment)}/>)}
+      {standalone&&localGrowth&&(lossOnExit?lobbyView==='slots':lobbyView==='play')&&(offlineMode==='player'?<OfflineGrowthPanel profile={offlineProfile} growth={localGrowth} deck={deck} busy={busy} ready={growthReady} rankBlocked={oldRankedPending} onDeck={editDeck} onStart={()=>beginLocal(resolveSolo(soloSettings,random32()),deck,true)}/>:<OfflineDeveloperPanel growth={localGrowth} deck={deck} busy={busy} onStart={(rank,experiment)=>beginLocal(resolveSolo(soloSettings,random32()),deck,false,rank,experiment)}/>)}
 <div className="saved-duel-panel" aria-label="저장된 솔로 대전">{savedMatch?<><div><strong>{savedMatch.phase==='finished'?'지난 대전 결과':savedMatch.rank!==undefined?'진행 중인 랭크 대전':savedMatch.testRank!==undefined?(savedMatch.testExperiment?'진행 중인 실험 AI 시험':'진행 중인 개발자 시험'):'진행 중인 솔로 대전'}</strong><p>{className[savedMatch.heroClass]} vs {className[savedMatch.opponent]} · {savedMatch.difficulty}단계 · {savedMatch.turn}턴 · {new Date(savedMatch.savedAt).toLocaleString('ko-KR')}</p>{savedMatchConfidence(saveAvailable)&&<small role="status" className="warn">{savedMatchConfidence(saveAvailable)}</small>}</div>{!lossOnExit&&<button disabled={busy||saveAvailable===undefined} onClick={resumeLocal}>{saveAvailable===false?'이어하기 재시도':savedMatch.phase==='finished'?'결과 보기':'이어하기'}</button>}<button disabled={busy||saveAvailable!==true||savedMatch.rank!==undefined&&savedMatch.phase!=='finished'} className="secondary" onClick={discardSaved}>저장 경기 제거</button></>:<small>{saveAvailable===undefined?'저장 경기 확인 중…':saveAvailable?'기기 AI 대전은 자동으로 저장됩니다.':'경기 저장소에 접근할 수 없습니다.'}</small>}{workerFactory&&saveAvailable!==undefined&&(savedMatch||!saveAvailable||standalone&&oldRankedPending===undefined)&&<button type="button" className="secondary" disabled={busy} onClick={recheckSave}>저장소 다시 확인</button>}</div></>;
   const battleSaveAvailable=room?.developerFree?freeSave?.available:saveAvailable;
   const gameUpdateMenu=standalone&&typeof document!=='undefined'&&document.querySelector('meta[name="card-duel-build"]')&&
@@ -689,7 +668,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     {(error||workerStalled)&&<div className="error game-error-toast" role="alert">{error||'기기 AI 작업 응답을 기다리는 중입니다.'}{workerStalled?<><small>응답을 기다리거나 마지막으로 저장된 상태를 복구할 수 있습니다.</small><button type="button" className="secondary" onClick={recoverStalledWorker}>마지막 저장으로 복구</button></>:<button className="secondary" onClick={()=>setError('')}>닫기</button>}</div>}
     {updatePending&&<div className="account-maintenance" role="status">서버에 새 게임 버전이 준비되었습니다. 지금 기기 AI 대전은 유지되며 로비로 돌아가면 최신 버전이 적용됩니다. 카드 설정이 달라진 경우 이전 저장 경기의 이어하기는 제한될 수 있으니 현재 경기를 마치는 것을 권장합니다.</div>}
     {updateBlocked&&!updatePending&&<div className="account-maintenance" role="alert">최신 서버와 화면 버전이 일치하지 않습니다. 반복 새로고침을 막기 위해 자동 갱신을 중단했습니다. 계정 대전은 최신 화면으로 갱신한 뒤 이용하세요. <button type="button" className="secondary" disabled={!!workerRef.current} onClick={()=>window.location.reload()}>최신 화면 다시 불러오기</button></div>}
-    {!room&&(rewardPopup.length>0||promotion)&&<RewardReveal cards={rewardPopup} rank={promotion} onClose={closeRewardReveal}/>}
+    {!room&&(rewardPopup.length>0||promotion)&&<RewardReveal cards={rewardPopup} growth={localGrowth??offlineGrowth(catalog)} rank={promotion} onClose={closeRewardReveal}/>}
     {room?<Battle fullscreenMenu={setBattleLandscapeMenu} compactUi={lossOnExit} mastery={portraitMastery} key={room.code} room={room} send={send} leave={leave} intentEpoch={intentEpoch} connected={connected||onDevice} busy={busy} onRematch={onDevice&&!updatePending&&!room.ranked&&!saveRetryable?rematch:undefined} onPause={onDevice&&(battleSaveAvailable||saveRetryable)?()=>{if(updatePending&&room.status==='playing'&&releaseRef.current.catalog!==catalogHash&&!window.confirm('새 카드 버전에서는 이 저장 경기를 복원하지 못할 수 있습니다. 그래도 저장하고 업데이트할까요?'))return;localCommand('pause');}:room.ranked&&!onDevice?pauseAccount:undefined} onRetrySave={onDevice&&saveRetryable?()=>localCommand('retrySave'):undefined} saveRetryable={onDevice&&saveRetryable} savePending={onDevice&&busy} autoSaved={onDevice?!!battleSaveAvailable:room.ranked||room.ownedPvp||room.developerTest?true:undefined}/>:<>
       {lobbyView==='home'?lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
         fullscreenMenu={setLandscapeMenu} update={gameUpdateMenu} onOpen={view=>{
@@ -704,7 +683,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     :lobbyView==='growth'&&lossOnExit?<PlayerGrowth profile={offlineProfile}/>
     :lobbyView==='quests'&&standalone?<PreviewQuests profile={offlineProfile} ready={growthReady}/>
     :lobbyView==='rewards'&&lossOnExit?<PreviewRewards profile={offlineProfile} growth={localGrowth}
-      busy={busy||!growthReady} onSelect={chooseOfflineRewardPath} onCatalog={id=>openLobbyView('catalog',true,id)}/>
+      onCatalog={id=>openLobbyView('catalog',true,id)}/>
     :lobbyView==='developer'&&lossOnExit?<PreviewDeveloper mode={offlineMode} onMode={switchOfflineMode}><button type="button" className="secondary" onClick={()=>openLobbyView('catalog',true)}>카드 도감</button><DeveloperFreePlay selection={freeSelection} onSelection={setFreeSelection} saved={readDecks(developerDeckStorage)} draft={deck} catalog={catalog} onEdit={hero=>{if(deck.heroClass!==hero)editDeck({heroClass:hero,cards:[]});setEnterDeckEditor(true);openLobbyView('decks',true);}} busy={busy} ready={freeSave?.available} onStart={beginDeveloperFree} onResume={freeSave?.save&&freeSave.save.phase!=='finished'?resumeDeveloperFree:undefined}/>{localGrowth&&<OfflineDeveloperPanel growth={localGrowth} deck={deck} busy={busy} onBuild={()=>{setEnterDeckEditor(false);openLobbyView('decks',true);}} onStart={(rank,experiment)=>beginLocal(resolveSolo(soloSettings,random32()),deck,false,rank,experiment)}/>}</PreviewDeveloper>
     :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards:[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit}
         developer={standalone?offlineMode==='developer':account?.role==='developer'}

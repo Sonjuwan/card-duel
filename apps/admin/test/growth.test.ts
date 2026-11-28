@@ -19,7 +19,7 @@ test('growth editor validates without writing; save backs up old config and neve
     const path=join(dir,'online.json'),original='{"schemaVersion":1,"rankTuning":{},"cardPowerOverrides":{}}';writeFileSync(path,original);
     const cardStore=new CardStore(),{catalog,version}=cardStore.read(),cardBytes=readFileSync(join(cardStore.dir,version)),store=new GrowthConfigStore(path),before=store.read(catalog),id=before.growth.unlocks.at(-1)!.cardId;
     const config={schemaVersion:1,cardPowerOverrides:{[id]:1},rankTuning:{'1':{deckPower:2,intelligence:3}}};
-    const draft=store.check(before.baseHash,config,catalog);assert.ok(draft.growth.starterIds.includes(id));assert.ok(syncOwned(newProfile(),draft.growth).ownedCards.includes(id));assert.ok(!draft.growth.unlocks.some(c=>c.cardId===id));
+    const draft=store.check(before.baseHash,config,catalog);assert.ok(!draft.growth.starterIds.includes(id));assert.ok(!syncOwned(newProfile(),draft.growth).ownedCards.includes(id));assert.equal(draft.growth.unlocks.find(c=>c.cardId===id)?.power,2);
     assert.equal(readFileSync(path,'utf8'),original);assert.deepEqual(readdirSync(dir),['online.json']);
     assert.throws(()=>store.save(before.baseHash,{...config,unexpected:true},catalog),/잘못된/);
     assert.throws(()=>store.save(before.baseHash,{...config,cardPowerOverrides:{[before.growth.starterIds[0]]:2}},catalog),/Invalid/);

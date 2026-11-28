@@ -1,30 +1,46 @@
 import {HERO_CLASSES} from './engine/src/index.ts';
 import type {Card, HeroClass, Rarity} from './engine/src/index.ts';
-import type {CardUnlock, RewardPath} from './account-protocol.ts';
-import {ORIGINAL_REWARD_PATH, rewardPathId} from './reward-road.ts';
+import type {CardUnlock, RewardPath, RewardPreviewCard} from './account-protocol.ts';
+import {ORIGINAL_REWARD_PATH, REWARD_CARD_XP, rewardPathId} from './reward-road.ts';
 import configuredPaths from '../data/progression/reward-paths.json' with {type:'json'};
+import expansionPreview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
-const rarities = ['basic','common','rare','epic','legendary'] as const;
+const rarities = ['common','rare','epic','legendary'] as const;
 type DeckCard = Exclude<Card,{kind:'coin'}>;
 type CardClass = HeroClass | 'neutral';
+type RewardCard = Pick<DeckCard,'id'|'class'|'rarity'>;
 export interface RewardPathDefinition {
   id: string;
   name: string;
   cardIds?: readonly string[];
+  previewCards?: readonly RewardPreviewCard[];
   order: Partial<Record<Rarity,Partial<Record<CardClass,readonly string[]>>>>;
-  xpCosts?: Readonly<Record<string,number>>;
-  afterCompletion: RewardPath['afterCompletion'];
+  neutralLegendaryGroups?: readonly (readonly string[])[];
 }
-export const DEFAULT_REWARD_PATHS: readonly RewardPathDefinition[] = configuredPaths as RewardPathDefinition[];
 
-function orderCards(cards: DeckCard[], order: RewardPathDefinition['order']): DeckCard[] {
+const original = configuredPaths[0] as RewardPathDefinition;
+export const DEFAULT_REWARD_PATHS: readonly RewardPathDefinition[] = [
+  {...original,neutralLegendaryGroups:[
+    ['leeroy_jenkins','old_murk_eye','bloodmage_thalnos','tinkmaster_overspark','harrison_jones','cairne_bloodhoof','baron_geddon','ysera','nozdormu'],
+    ['nat_pagle','captain_greenskin','elite_tauren_chieftain','sylvanas_windrunner','the_black_knight','hogger','ragnaros','alexstrasza','onyxia'],
+    ['millhouse_manastorm','king_mukla','lorewalker_cho','illidan_stormrage','gelbin_mekkatorque','the_beast','gruul','malygos','deathwing'],
+  ]},
+  {id:'expansion-1',name:'제1확장팩 · 잿빛 성채 + 강철 공방',previewCards:expansionPreview as RewardPreviewCard[],order:{},neutralLegendaryGroups:[
+    ['exp1_c_0093','exp1_c_0101','exp1_c_0444','exp1_c_0484','exp1_c_0492','exp1_c_0500'],
+    ['exp1_c_0109','exp1_c_0125','exp1_c_0452','exp1_c_0460','exp1_c_0468','exp1_c_0508'],
+    ['exp1_c_0117','exp1_c_0133','exp1_c_0476','exp1_c_0516','exp1_c_0524'],
+  ]},
+];
+
+function orderCardGroups(cards: RewardCard[], path:RewardPathDefinition) {
   const byId = new Map(cards.map(card=>[card.id,card]));
-  const result: DeckCard[] = [];
+  const groups: RewardCard[][] = [];
+  const powerOrder: RewardCard[] = [];
   for (const rarity of rarities) {
     const queues = [...HERO_CLASSES,'neutral' as const].map(hero=>{
-      const ids = order[rarity]?.[hero] ?? [];
+      const ids = path.order[rarity]?.[hero] ?? [];
       const seen = new Set<string>();
-      const predefined: DeckCard[] = [];
+      const predefined: RewardCard[] = [];
       for (const id of ids) {
         if (seen.has(id)) throw Error(`Duplicate reward card: ${id}`);
         seen.add(id);
@@ -39,65 +55,76 @@ function orderCards(cards: DeckCard[], order: RewardPathDefinition['order']): De
     const neutral = queues.pop()!;
     const rounds = Math.max(1,...queues.map(queue=>queue.length));
     for (let round=0;round<rounds;round++) {
-      for (const queue of queues) if (queue[round]) result.push(queue[round]);
+      const batch = queues.flatMap(queue=>queue[round]?[queue[round]]:[]);
       const from = Math.floor(round*neutral.length/rounds);
       const to = Math.floor((round+1)*neutral.length/rounds);
-      result.push(...neutral.slice(from,to));
+      powerOrder.push(...batch,...neutral.slice(from,to));
+      if(rarity==='legendary'){
+        if(batch.length)groups.push(batch);
+      }else{
+        groups.push(...[...batch,...neutral.slice(from,to)].map(card=>[card]));
+      }
+    }
+    if(rarity==='legendary'){
+      const assigned = new Set<string>();
+      for(const ids of path.neutralLegendaryGroups??[]){
+        const batch:RewardCard[] = [];
+        for(const id of ids){
+          const card=byId.get(id);
+          if(!card)continue; // Older developer catalogs can lack a configured card.
+          if(card.rarity!=='legendary'||card.class!=='neutral'||assigned.has(id))throw Error(`Invalid legendary group card: ${id}`);
+          batch.push(card);
+          assigned.add(id);
+        }
+        if(batch.length)groups.push(batch);
+      }
+      const remaining=neutral.filter(card=>!assigned.has(card.id));
+      if(remaining.length)groups.push(remaining);
     }
   }
-  return result;
-}
-
-// Keep the first two card milestones and the original completion XP. With all
-// Basic cards granted immediately, distribute the remaining milestones across
-// the existing XP curve.
-function originalXpCosts(cardCount:number,legacy:readonly CardUnlock[]) {
-  if(cardCount<3||cardCount>=legacy.length)return legacy.map((card,i)=>card.xp-(legacy[i-1]?.xp??0));
-  const milestones=Array.from({length:cardCount},(_,i)=>{
-    const previousIndex=i<2?i:1+Math.floor((i-1)*(legacy.length-2)/(cardCount-2));
-    return legacy[previousIndex].xp;
-  });
-  return milestones.map((xp,i)=>xp-(milestones[i-1]??0));
+  return {groups,powerOrder};
 }
 
 export function buildRewardPaths(
   cards: DeckCard[],
   starter: ReadonlySet<string>,
-  legacyXp: readonly CardUnlock[],
-  xpCost: (power:number)=>number,
   overrides: Readonly<Record<string,number>>,
   definitions: readonly RewardPathDefinition[]
 ): RewardPath[] {
   const [original,...expansions] = definitions;
-  if (original?.id !== ORIGINAL_REWARD_PATH || original.cardIds) throw Error('Original reward path must be registered first');
+  if (original?.id !== ORIGINAL_REWARD_PATH || original.cardIds || original.previewCards) throw Error('Original reward path must be registered first');
   const usedSets = new Set<string>();
-  const usedCards = new Set<string>();
-  const catalogIds = new Set(cards.map(card=>card.id));
+  const assigned = new Set<string>();
+  const catalog = new Map(cards.map(card=>[card.id,card]));
   for (const path of definitions) {
-    if (!rewardPathId(path.id) || usedSets.has(path.id) || !path.name.trim()
-      || !['accumulate','cap'].includes(path.afterCompletion)) throw Error(`Invalid reward path: ${path.id}`);
+    if (!rewardPathId(path.id) || usedSets.has(path.id) || !path.name.trim()) throw Error(`Invalid reward path: ${path.id}`);
     usedSets.add(path.id);
   }
   for (const path of expansions) {
-    if (!path.cardIds?.length) throw Error(`Missing cards for reward path: ${path.id}`);
-    for (const id of path.cardIds) {
-      if (!catalogIds.has(id) || usedCards.has(id)) throw Error(`Invalid or duplicate reward set card: ${id}`);
-      usedCards.add(id);
+    const ids = path.previewCards?.map(card=>card.id) ?? path.cardIds;
+    if (!ids?.length || path.previewCards && path.cardIds) throw Error(`Missing or ambiguous cards for reward path: ${path.id}`);
+    for (const id of ids) {
+      if (assigned.has(id) || starter.has(id) || (!path.previewCards && !catalog.has(id))) throw Error(`Invalid or duplicate reward set card: ${id}`);
+      assigned.add(id);
     }
   }
   return definitions.map(path=>{
-    const assigned = path.cardIds ? new Set(path.cardIds) : undefined;
-    const members = cards.filter(card=>assigned ? assigned.has(card.id) : !usedCards.has(card.id));
-    const pathCards = orderCards(members.filter(card=>!starter.has(card.id)),path.order);
-    const originalCosts=path.id===ORIGINAL_REWARD_PATH?originalXpCosts(pathCards.length,legacyXp):[];
+    const members = path.previewCards ?? (path.cardIds ? path.cardIds.map(id=>catalog.get(id)!) : cards.filter(card=>!assigned.has(card.id)&&!starter.has(card.id)));
+    const loaded = members.reduce((sum,card)=>sum+Number(catalog.has(card.id)),0);
+    if(loaded!==0 && loaded!==members.length)throw Error(`Partial reward catalog: ${path.id}`);
+    for(const card of path.previewCards??[]){
+      const actual=catalog.get(card.id);
+      if(actual&&(actual.class!==card.class||actual.rarity!==card.rarity))throw Error(`Reward card does not match the design: ${card.id}`);
+    }
+    const {groups,powerOrder} = orderCardGroups([...members],path);
+    const powers = new Map(powerOrder.map((card,index)=>[card.id,Math.max(2,overrides[card.id]??2+Math.floor(index*24/powerOrder.length))]));
     let xp = 0;
-    const unlocks = pathCards.map((card,index)=>{
-      const power = overrides[card.id] ?? 2+Math.floor(index*24/pathCards.length);
-      const cost = path.xpCosts?.[card.id] ?? originalCosts[index] ?? xpCost(power);
-      if (!Number.isSafeInteger(cost) || cost < 1 || !Number.isSafeInteger(xp+cost)) throw Error(`Invalid reward XP: ${card.id}`);
-      xp += cost;
-      return {cardId:card.id,power,xp};
+    const unlocks:CardUnlock[] = groups.flatMap(group=>{
+      xp += REWARD_CARD_XP*group.length;
+      return group.map(card=>({cardId:card.id,power:powers.get(card.id)!,xp}));
     });
-    return {id:path.id,name:path.name,cardIds:members.map(card=>card.id).sort(),unlocks,afterCompletion:path.afterCompletion};
+    const pending=!!path.previewCards&&loaded===0;
+    return {id:path.id,name:path.name,cardIds:members.map(card=>card.id).sort(),unlocks:pending?[]:unlocks,afterCompletion:'accumulate',
+      ...(pending?{preview:{cards:[...path.previewCards!],unlocks}}:{})};
   });
 }

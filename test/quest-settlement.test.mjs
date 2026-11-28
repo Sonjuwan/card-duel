@@ -79,19 +79,17 @@ test('only the ranked worker retains counters, and its restored action continues
   assert.throws(()=>LocalDuel.restore({...checkpoint,questCounters:{armor:-1}},catalog,input.catalogHash),/퀘스트 기록/);
 });
 
-test('reward path selected after match start receives the quest XP and its own unlocks',async ()=>{
-  const {selectRewardPath}=await import('../packages/reward-road.ts');
-  const rules=offlineGrowth(catalog),unlock={...rules.unlocks[0],xp:16};
-  rules.rewardPaths=[...rules.rewardPaths,{id:'test-expansion',name:'검증용 보상의 길',cardIds:[unlock.cardId],unlocks:[unlock],afterCompletion:'accumulate'}];
-  const record=readOfflineGrowth(undefined,rules);
+test('settled quest XP completes the original road and carries into expansion without changing selection',()=>{
+  const rules=offlineGrowth(catalog),record=readOfflineGrowth(undefined,rules);
+  record.profile.xp=24880;
   record.profile.quests.active.basic.progress=9;
   const context=createOfflineRankedInput(input,record,rules).ranked;
-  record.profile=selectRewardPath(record.profile,rules,'test-expansion');
   const result=settleOfflineRanked(record,rules,context,match);
-  assert.equal(result.profile.rewardRoad.paths.original.xp,0);
-  assert.equal(result.profile.rewardRoad.paths['test-expansion'].xp,rankedXpReward(1,'loss')+600);
-  assert.deepEqual(result.profile.recentMatches[0].unlockedCards,[unlock.cardId]);
+  assert.deepEqual(result.profile.rewardRoad.paths.original,{xp:24900,complete:true});
+  assert.equal(result.profile.rewardRoad.paths['expansion-1'].xp,595);
+  assert.equal(result.profile.recentMatches[0].unlockedCards.length,9);
   assert.equal(result.profile.recentMatches[0].questBonusXp,600);
+  assert.equal(settleOfflineRanked(result,rules,context,match),result);
 });
 
 test('v0.337 active rewards update without repricing any paid receipts',()=>{

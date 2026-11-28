@@ -26,9 +26,9 @@ test('25 card tiers count permanent ownership rather than recomputing ownership 
   assert.deepEqual(tiers[0],{power:1,total:1,owned:1,nextXp:null});assert.deepEqual(tiers[1],{power:2,total:2,owned:1,nextXp:8});assert.deepEqual(tiers[2],{power:3,total:0,owned:0,nextXp:null});assert.deepEqual(tiers[24],{power:25,total:1,owned:1,nextXp:null});
   assert.equal(tiers.reduce((sum,tier)=>sum+tier.owned,0),3);
 });
-test('displayed ranked and quest XP are the same formulas as server awards and rise at all 25 ranks',()=>{
-  assert.equal(rankedXpReward(1,'win'),30);assert.equal(rankedXpReward(1,'loss'),15);assert.equal(rankedXpReward(1,'draw'),21);assert.equal(rankedXpReward(25,'win'),270);assert.equal(rankedQuestBonus(1),110);assert.equal(rankedQuestBonus(25),350);
-  for(let rank=2;rank<=25;rank++){for(const outcome of ['win','loss','draw'] as const)assert.ok(rankedXpReward(rank,outcome)>rankedXpReward(rank-1,outcome));assert.ok(rankedQuestBonus(rank)>rankedQuestBonus(rank-1));}
+test('displayed ranked and quest XP are the same formulas as server awards and match rewards rise at all 25 ranks',()=>{
+  assert.equal(rankedXpReward(1,'win'),30);assert.equal(rankedXpReward(1,'loss'),15);assert.equal(rankedXpReward(1,'draw'),21);assert.equal(rankedXpReward(25,'win'),270);assert.equal(rankedQuestBonus(),600);
+  for(let rank=2;rank<=25;rank++){for(const outcome of ['win','loss','draw'] as const)assert.ok(rankedXpReward(rank,outcome)>rankedXpReward(rank-1,outcome));}
 });
 test('presence requires the current account and sync epoch before enabling match actions',()=>{
   const room=decodeActivePresence({room:{mode:'ranked',status:'playing',connected:false,rank:25,resumeAllowed:true}});

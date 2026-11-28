@@ -68,7 +68,7 @@ test('match receipt records only newly earned cards, exact quest bonus and promo
   const start=syncOwned({...newProfile(),questGames:9,rankWins:2},growth);
   const profile=awardMatch(start,growth,{matchId:randomUUID(),rank:1,heroClass:'warrior',outcome:'win',eligible:true});
   const receipt=profile.recentMatches![0];
-  assert.equal(receipt.xp,140);assert.equal(receipt.questCompleted,true);assert.equal(receipt.questAdvanced,true);assert.equal(receipt.questBonusXp,110);assert.equal(receipt.rankAfter,2);
+  assert.equal(receipt.xp,630);assert.equal(receipt.questCompleted,true);assert.equal(receipt.questAdvanced,true);assert.equal(receipt.questBonusXp,600);assert.equal(receipt.rankAfter,2);
   assert.deepEqual(new Set(receipt.unlockedCards),new Set(profile.ownedCards.filter(id=>!start.ownedCards.includes(id))));assert.ok(receipt.unlockedCards!.length>0);
   const noReward=awardMatch(profile,growth,{matchId:randomUUID(),rank:2,heroClass:'hunter',outcome:'loss',eligible:false,completedAt:Date.now()+1000}).recentMatches![0];
   assert.equal(noReward.xp,0);assert.equal(noReward.questBonusXp,0);assert.equal(noReward.questCompleted,false);assert.deepEqual(noReward.unlockedCards,[]);

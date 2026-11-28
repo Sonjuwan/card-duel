@@ -2,7 +2,7 @@ import {advanceCareer,careerOf,levelUpsFor} from './career.ts';
 import type {CompletedQuest} from './quest-types.ts';
 import {HERO_CLASSES,practiceDeck,strategicDeck,validateDeck,deckCards,maxCardCopies} from './engine/src/index.ts';
 import type {Catalog,Deck,HeroClass} from './engine/src/index.ts';
-import {activeRewardPath,creditRewardPath,rewardPaths,syncRewardRoad} from './reward-road.ts';
+import {rewardPaths,syncRewardRoad} from './reward-road.ts';
 import {buildRewardPaths,DEFAULT_REWARD_PATHS} from './reward-path-config.ts';
 import type {RewardPathDefinition} from './reward-path-config.ts';
 import type {Card} from './engine/src/index.ts';
@@ -19,7 +19,7 @@ export type UnlockXp={base:number;perPower:number};
 export const DEFAULT_UNLOCK_XP:UnlockXp={base:8,perPower:3};
 export const questStatus=(total:number)=>({heroClass:HERO_CLASSES[Math.floor(total/QUEST_LENGTH)%HERO_CLASSES.length],games:total%QUEST_LENGTH,completed:Math.floor(total/QUEST_LENGTH)});
 export function rankedXpReward(rank:number,outcome:MatchAward['outcome']){const base=20+Math.max(1,Math.min(25,rank))*10;return outcome==='win'?base:outcome==='draw'?Math.floor(base*.7):Math.floor(base*.5);}
-export const rankedQuestBonus=(rank:number)=>100+Math.max(1,Math.min(25,rank))*10;
+export const rankedQuestBonus=()=>600;
 
 // Preserve the pre-patch XP cadence and rank XP thresholds independently of
 // the card set ordering and the player's collection.
@@ -46,20 +46,19 @@ export function buildGrowth(catalog:Catalog,overrides:Readonly<Record<string,num
   }
   for(const [id,power] of Object.entries(overrides)){
     if(!collectible.some(c=>c.id===id)||!Number.isInteger(power)||power<1||power>25||starter.has(id)&&power!==1)throw new Error(`Invalid card power override: ${id}`);
-    if(power===1)starter.add(id);
   }
-  const expansionIds=new Set(definitions.slice(1).flatMap(path=>path.cardIds??[]));
+  const expansionIds=new Set(definitions.slice(1).flatMap(path=>path.cardIds??path.previewCards?.map(card=>card.id)??[]));
   const originalCards=collectible.filter(card=>!expansionIds.has(card.id));
   const originalCatalog=expansionIds.size?Object.fromEntries(Object.entries(catalog).filter(([id])=>!expansionIds.has(id))):catalog;
   const legacy=legacyUnlocks(originalCatalog,originalCards,overrides,unlockXp);
-  const paths=buildRewardPaths(collectible,starter,legacy,power=>unlockXp.base+power*unlockXp.perPower,overrides,definitions);
+  const paths=buildRewardPaths(collectible,starter,overrides,definitions);
   for(const [rank,tuning] of Object.entries(rankTuning))if(!/^(?:[1-9]|1[0-9]|2[0-5])$/.test(rank)||!tuning||![tuning.deckPower,tuning.intelligence].every(v=>Number.isInteger(v)&&v>=1&&v<=25))throw new Error(`Invalid rank tuning: ${rank}`);
   let minimumXp=0;
   const ranks=RANKS.map(r=>{const tuning=rankTuning[String(r.rank)],tier=tuning?{...r,...tuning}:{...r};
     // Keep the existing lifetime XP requirement when collection rules change.
     const target=tier.deckPower===1?0:legacy.find(c=>c.power===tier.deckPower)?.xp??legacy.filter(c=>c.power<tier.deckPower).at(-1)?.xp??0;
     minimumXp=r.rank===1?0:Math.max(minimumXp,target);return {...tier,minimumXp};});
-  return {ranks,unlocks:paths[0].unlocks,rewardPaths:paths,starterIds:[...starter].sort(),questOrder:[...HERO_CLASSES],questLength:QUEST_LENGTH,winsPerRank:WINS_PER_RANK};
+  return {ranks,unlocks:paths[0].unlocks,rewardPaths:paths,rewardRoadMode:'sequential',starterIds:[...starter].sort(),questOrder:[...HERO_CLASSES],questLength:QUEST_LENGTH,winsPerRank:WINS_PER_RANK};
 }
 export function syncOwned(profile:AccountProfile,growth:GrowthView):AccountProfile{
   return syncRewardRoad({...profile,rankWins:profile.rankWins??0},growth);
@@ -119,8 +118,8 @@ export function awardMatch(profile:AccountProfile,growth:GrowthView,match:MatchA
   const stats=structuredClone(current.matchStats??{ranked:{wins:0,losses:0,draws:0},pvp:{wins:0,losses:0,draws:0}});
   stats[mode][match.outcome==='win'?'wins':match.outcome==='loss'?'losses':'draws']++;
   const finish=(next:AccountProfile,questBonusXp=0)=>{const before=new Set(current.ownedCards),questAdvanced=quests?.advanced??(next.questGames>current.questGames);
-    const {path}=activeRewardPath(current,growth),after=new Set(next.ownedCards);
-    const unlockedCards=path.unlocks.map(card=>card.cardId).filter(id=>after.has(id)&&!before.has(id));
+    const after=new Set(next.ownedCards);
+    const unlockedCards=rewardPaths(growth).flatMap(path=>path.unlocks).map(card=>card.cardId).filter(id=>after.has(id)&&!before.has(id));
     const receipt:MatchHistoryEntry={matchId:match.matchId,mode,rank:match.rank,heroClass:match.heroClass,opponentClass:match.opponentClass,outcome:match.outcome,completedAt:match.completedAt??Date.now(),turns:match.turns,xp:next.xp-current.xp,questAdvanced,questCompleted:quests?quests.completed.length>0:questAdvanced&&next.questGames%growth.questLength===0,questBonusXp,
       ...(quests?{matchXp:next.xp-current.xp-questBonusXp,completedQuests:quests.completed}:{}),unlockedCards,rankAfter:next.rank,eligible:match.eligible};
     if(receipt.eligible){
@@ -135,8 +134,8 @@ export function awardMatch(profile:AccountProfile,growth:GrowthView,match:MatchA
   let xp=current.xp+rankedXpReward(rank,match.outcome);
   let questGames=current.questGames,questBonusXp=0;
   if(quests){if(quests.basicAdvanced)questGames++;questBonusXp=quests.xp;xp+=questBonusXp;}
-  else if(questStatus(questGames).heroClass===match.heroClass){questGames++;if(questGames%QUEST_LENGTH===0){questBonusXp=rankedQuestBonus(rank);xp+=questBonusXp;}}
+  else if(questStatus(questGames).heroClass===match.heroClass){questGames++;if(questGames%QUEST_LENGTH===0){questBonusXp=rankedQuestBonus();xp+=questBonusXp;}}
   let nextRank=current.rank,rankWins=current.rankWins;
   if(match.outcome==='win'&&rank===current.rank&&nextRank<25){rankWins=Math.min(WINS_PER_RANK,rankWins+1);if(rankWins>=WINS_PER_RANK&&xp>=(rankInfo(nextRank+1,growth.ranks).minimumXp??0)){nextRank++;rankWins=0;}}
-  return finish(creditRewardPath({...current,xp,questGames,rank:nextRank,rankWins},growth,xp-current.xp),questBonusXp);
+  return finish(syncRewardRoad({...current,xp,questGames,rank:nextRank,rankWins},growth),questBonusXp);
 }

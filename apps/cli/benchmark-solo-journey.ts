@@ -42,7 +42,7 @@ for(let i=0;i<count;i++){
   }
   const award=duel.rankedAward();assert.ok(award?.eligible,`Match ${i+1} failed to complete an eligible result (${actions} actions)`);moves+=actions;outcomes[award.outcome]++;
   record=settleOfflineRanked(record,growth,input.ranked!,award);const next=record.profile;
-  assert.equal(next.revision,prior.revision+1);assert.equal(next.questGames,prior.questGames+1);assert.equal(next.xp-prior.xp,rankedXpReward(prior.rank,award.outcome)+(next.questGames%growth.questLength===0?rankedQuestBonus(prior.rank):0));
+  assert.equal(next.revision,prior.revision+1);assert.equal(next.questGames,prior.questGames+1);assert.equal(next.xp-prior.xp,rankedXpReward(prior.rank,award.outcome)+(next.questGames%growth.questLength===0?rankedQuestBonus():0));
   assert.ok(next.rank>=prior.rank&&next.rank<=Math.min(25,prior.rank+1));
   assert.ok(next.ownedCards.length<=growth.starterIds.length+growth.unlocks.length);
   assert.ok(prior.ownedCards.every(id=>next.ownedCards.includes(id)));assert.equal(settleOfflineRanked(record,growth,input.ranked!,award),record);

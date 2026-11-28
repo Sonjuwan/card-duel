@@ -19,8 +19,21 @@ export function decodeAccountProfile(input:unknown,options:{revision?:number;leg
   if(p.rewardRoad!==undefined){
     const road=p.rewardRoad;
     if(!record(road)||!rewardPathId(road.selectedPathId)||!record(road.paths)||!Object.hasOwn(road.paths,road.selectedPathId))return invalid();
-    for(const [id,progress] of Object.entries(road.paths)){
-      if(!rewardPathId(id)||!record(progress)||!integer(progress.xp,0,p.xp as number)||typeof progress.complete!=='boolean')return invalid();
+    const validProgress=(paths:Record<string,unknown>,limit:number)=>Object.entries(paths).every(([id,progress])=>
+      rewardPathId(id)&&record(progress)&&integer(progress.xp,0,limit)&&typeof progress.complete==='boolean');
+    if(road.schema===undefined){
+      if(!validProgress(road.paths,Number(p.xp)))return invalid();
+    }else{
+      if(road.schema!==2||!integer(road.reservedXp,0,Number(p.xp))||!record(road.legacyCompletionXp))return invalid();
+      if(!Object.entries(road.legacyCompletionXp).every(([id,xp])=>rewardPathId(id)&&integer(xp,1)))return invalid();
+      const limit=Number(p.xp)+Object.values(road.legacyCompletionXp).reduce<number>((sum,xp)=>sum+Number(xp),0);
+      if(!Number.isSafeInteger(limit)||!validProgress(road.paths,limit))return invalid();
+      if(road.migration!==undefined){
+        const m=road.migration;
+        if(!record(m)||!rewardPathId(m.previousPathId)||!record(m.previousPaths)||
+          !Object.hasOwn(m.previousPaths,m.previousPathId)||!integer(m.lifetimeXp,0,Number(p.xp))||
+          !validProgress(m.previousPaths,Number(m.lifetimeXp)))return invalid();
+      }
     }
   }
   const names=new Set<string>();
