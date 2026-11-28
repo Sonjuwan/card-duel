@@ -1,2 +1,2 @@
-v0.348.0 fully built in Node24 and passed automated gates. Browser validation used Chromium.
-Build baseline: PREVIOUS VERIFIED v0.347.0.
+v0.350.0 fully built in Node24 and passed automated gates. Browser validation used Chromium.
+Build baseline: PREVIOUS VERIFIED v0.349.0.
