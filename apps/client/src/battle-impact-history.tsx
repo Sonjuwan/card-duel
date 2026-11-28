@@ -38,8 +38,14 @@ export function useImpactHistory(room:RoomView,connected:boolean,catalog:Catalog
   },[history]);
   return history.key===key?history.entries:emptyHistory;
 }
-const actionMark={summon:'＋',attack:'⚔',heroAttack:'⚔',spell:'✦',weapon:'⚒',secret:'?',coin:'◉',power:'ϟ',turn:'↻',choice:'▣',heal:'✚',death:'☠',draw:'▤'};
-const actionLabel={summon:'소환',attack:'공격',heroAttack:'영웅 공격',spell:'주문',weapon:'무기',secret:'비밀',coin:'동전',power:'영웅 능력',turn:'턴 변경',choice:'카드 선택'};
+const actionMark={summon:'＋',attack:'⚔',heroAttack:'⚔',spell:'✦',weapon:'⚒',secret:'?',coin:'◉',power:'ϟ',turn:'✦',choice:'▣',heal:'✚',death:'☠',draw:'▤'};
+const actionLabel={summon:'소환',attack:'공격',heroAttack:'영웅 공격',spell:'주문',weapon:'무기',secret:'비밀',coin:'동전',power:'영웅 능력',turn:'효과 발동',choice:'카드 선택'};
+
+// A pure turn transition stays in the stored history. Keep public effects
+// that happened at the turn boundary under the effect label.
+function visibleImpact(entry:ImpactHistoryEntry){
+  return entry.kind!=='turn'||entry.effects.length>0||entry.lines.some(line=>line!=='턴 변경');
+}
 
 function Portrait({item,catalog}:{item:ImpactPortrait;catalog:Catalog}){
   const card=item.cardId?catalog[item.cardId]:undefined;
@@ -58,30 +64,39 @@ function ImpactDetail({entry,catalog}:{entry:ImpactHistoryEntry;catalog:Catalog}
 }
 
 export const ImpactRail=memo(function ImpactRail({entries,catalog}:{entries:readonly ImpactHistoryEntry[];catalog:Catalog}){
-  const press=useRef<{id:number;x:number;y:number;timer:ReturnType<typeof setTimeout>}|null>(null);
-  const clearPress=()=>{if(press.current)clearTimeout(press.current.timer);press.current=null;};
-  useEffect(()=>()=>{if(press.current)clearTimeout(press.current.timer);},[]);
+  const press=useRef<{id:number;x:number;y:number;revision:number}|null>(null);
   const [selected,setSelected]=useState<number|null>(null);
   const [hovered,setHovered]=useState<number|null>(null);
   const [focused,setFocused]=useState<number|null>(null);
+  const shell=useRef<HTMLDivElement>(null);
   const scroller=useRef<HTMLDivElement>(null);
   const prior=useRef<{revision:number|undefined;height:number}>({revision:undefined,height:0});
   const atLatest=useRef(true);
   const [following,setFollowing]=useState(true);
+  const visible=entries.filter(visibleImpact);
   const revision=hovered??focused??selected;
-  const preview=entries.find(entry=>entry.revision===revision);
+  const preview=visible.find(entry=>entry.revision===revision);
+  useEffect(()=>{
+    if(selected===null)return;
+    const dismiss=(event:PointerEvent)=>{
+      if(event.target instanceof Node&&!shell.current?.contains(event.target))setSelected(null);
+    };
+    document.addEventListener('pointerdown',dismiss,true);
+    return ()=>document.removeEventListener('pointerdown',dismiss,true);
+  },[selected]);
   useLayoutEffect(()=>{
     const element=scroller.current;if(!element)return;
-    if(prior.current.revision!==entries[0]?.revision){
+    const newest=visible[0]?.revision;
+    if(prior.current.revision!==newest){
       element.scrollTop=atLatest.current?0:element.scrollTop+Math.max(0,element.scrollHeight-prior.current.height);
     }
-    prior.current={revision:entries[0]?.revision,height:element.scrollHeight};
+    prior.current={revision:newest,height:element.scrollHeight};
   },[entries]);
-  return <div className="impact-rail-shell">
+  return <div className="impact-rail-shell" ref={shell}>
     <div className="impact-rail" aria-label="최근 행동" ref={scroller} onScroll={event=>{
-      clearPress();atLatest.current=event.currentTarget.scrollTop<=2;setFollowing(atLatest.current);setHovered(null);
+      press.current=null;atLatest.current=event.currentTarget.scrollTop<=2;setFollowing(atLatest.current);setHovered(null);
     }}>
-    {entries.map(entry=>{
+    {visible.map(entry=>{
       const portrait=entry.source??entry.effects[0]??entry.target;
       const open=(hovered??focused??selected)===entry.revision;
       const previewId=`impact-preview-${entry.revision}`;
@@ -91,16 +106,24 @@ export const ImpactRail=memo(function ImpactRail({entries,catalog}:{entries:read
           onFocus={event=>{if(event.currentTarget.matches(':focus-visible'))setFocused(entry.revision);}} onBlur={()=>setFocused(null)}
           onPointerDown={event=>{
             if(event.pointerType==='mouse'||!event.isPrimary)return;
-            clearPress();
-            press.current={id:event.pointerId,x:event.clientX,y:event.clientY,timer:setTimeout(()=>setHovered(entry.revision),300)};
+            setHovered(null);
+            press.current={id:event.pointerId,x:event.clientX,y:event.clientY,revision:entry.revision};
           }}
           onPointerMove={event=>{
             if(event.pointerType==='mouse'){setHovered(entry.revision);return;}
             const p=press.current;
-            if(p?.id===event.pointerId&&Math.hypot(p.x-event.clientX,p.y-event.clientY)>8){clearPress();setHovered(null);}
+            if(p?.id===event.pointerId&&Math.hypot(p.x-event.clientX,p.y-event.clientY)>8)press.current=null;
           }}
-          onPointerUp={event=>{if(event.pointerType!=='mouse'){clearPress();setHovered(null);}}}
-          onPointerCancel={()=>{clearPress();setHovered(null);}}
+          onPointerUp={event=>{
+            const p=press.current;
+            if(p?.id!==event.pointerId)return;
+            press.current=null;
+            if(p.revision===entry.revision&&Math.hypot(p.x-event.clientX,p.y-event.clientY)<=8){
+              setFocused(null);
+              setSelected(entry.revision);
+            }
+          }}
+          onPointerCancel={()=>{press.current=null;}}
           onClick={event=>{if(event.detail===0)setSelected(selected===entry.revision?null:entry.revision);}}>
           {portrait?<Portrait item={portrait} catalog={catalog}/>:<Sigil kind={entry.kind==='secret'?'secret':'spell'}/>}
           <span className="impact-kind" aria-hidden="true">{actionMark[entry.mark??entry.kind]}</span>
@@ -115,5 +138,6 @@ export const ImpactRail=memo(function ImpactRail({entries,catalog}:{entries:read
 });
 
 export const ImpactHistory=memo(function ImpactHistory({entries,catalog}:{entries:readonly ImpactHistoryEntry[];catalog:Catalog}){
-  return <details className="impact-history"><summary>최근 전투 결과 ({entries.length})</summary>{entries.length?<ol className="impact-history-list">{entries.map(entry=><li key={entry.revision}><ImpactDetail entry={entry} catalog={catalog}/></li>)}</ol>:<p>아직 기록 없음</p>}</details>;
+  const visible=entries.filter(visibleImpact);
+  return <details className="impact-history"><summary>최근 전투 결과 ({visible.length})</summary>{visible.length?<ol className="impact-history-list">{visible.map(entry=><li key={entry.revision}><ImpactDetail entry={entry} catalog={catalog}/></li>)}</ol>:<p>아직 기록 없음</p>}</details>;
 });

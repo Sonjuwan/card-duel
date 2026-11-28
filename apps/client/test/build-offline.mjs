@@ -18,5 +18,9 @@ html=html.replace(/<link\b[^>]*\bhref="([^"\r\n]+)"[^>]*>/g,(_,src)=>{
 });
 if(scripts!==1||styles!==1)throw Error(`Expected 1 script and stylesheet; got ${scripts}, ${styles}`);
 if(/url\(["']?(?:https?:|\/\/|\.\/assets)/.test(html))throw Error('External CSS resource left in offline game');
+if(version==='0.342.0'){
+  const {retainRunehall0341}=await import('../../../scripts/retain-runehall-0341.mjs');
+  html=retainRunehall0341(html,process.env.RUNEHALL_0341_PUBLISHED_DIR);
+}
 writeFileSync('solo-offline.html',html);
 console.log(`Offline solo game written (${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MiB): solo-offline.html`);

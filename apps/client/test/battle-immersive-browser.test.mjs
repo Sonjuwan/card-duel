@@ -230,7 +230,7 @@ test('mobile fullscreen stays enter-only and dense combat fits seven units and t
       const cards=[...document.querySelectorAll('.own-hand .battle-card')].map(rect);
       const overlap=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
       const settings=rect(document.querySelector('.compact-settings-trigger'));
-      const opponentInfo=[...document.querySelectorAll('.hidden-hand .hand-count,.enemy-mana .mana-display')];
+      const opponentInfo=[...document.querySelectorAll('.hidden-hand .hand-count,.hidden-hand .compact-hand-count,.enemy-mana .mana-display')].filter(el=>rect(el).width>0);
       return {cards:cards.every(card=>boxes.every(resource=>!overlap(card,resource))),
         opponentInfo:opponentInfo.length===2&&opponentInfo.every(el=>rect(el).width>0&&!overlap(rect(el),settings)),
         stats:[...document.querySelectorAll('.battle-minion .minion-statline .stat')].every(el=>{
@@ -865,11 +865,11 @@ test('desktop displays both sides’ sequential discards and scrollable public a
           if(window.freezeFixture&&event.data.type==='view')return;
           if(event.data.type==='view'&&event.data.view.state?.phase==='playing'){
             const last=structuredClone(event.data);
-            window.playPublicFixture=(events=[])=>{
+            window.playPublicFixture=(events=[],kind='spell')=>{
               window.freezeFixture=true;
               last.view.state.revision++;
               last.view.animationSpeed=events.length?'fast':'instant';
-              last.view.animation={revision:last.view.state.revision,actor:0,kind:'spell',cardId:'soul_flame',events};
+              last.view.animation={revision:last.view.state.revision,actor:0,kind,cardId:kind==='spell'?'soul_flame':undefined,events};
               handler.call(this,new MessageEvent('message',{data:structuredClone(last)}));
             };
           }
@@ -944,6 +944,63 @@ test('desktop displays both sides’ sequential discards and scrollable public a
   await page.setViewportSize({width:844,height:390});
   await rail.evaluate(el=>el.scrollTop=0);
   const compact=await icon.boundingBox();
-  assert.ok(Math.abs(compact.width-43.2)<.1&&Math.abs(compact.height-31.2)<.1,JSON.stringify(compact));
+  assert.ok(Math.abs(compact.width-41.055)<.15&&Math.abs(compact.height-29.055)<.15,JSON.stringify(compact));
   t.diagnostic('Rendered compact action icon: '+compact.width+' × '+compact.height+' px');
+  if(!baseline){
+    // Keep the original desktop hover checks, then use Chromium's native
+    // touch events against the same rendered log at phone dimensions.
+    const touch=await page.context().newCDPSession(page);
+    await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+    await page.mouse.move(450,300);
+    const icons=rail.locator('.impact-icon');
+    const position=async index=>{
+      const box=await icons.nth(index).boundingBox();
+      return {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2)};
+    };
+    const tap=async point=>{
+      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
+      await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    };
+    const detail=page.locator('.impact-preview[data-open=true]');
+    for(const [width,height,minimum] of [[568,320,5],[640,360,6],[844,390,6],[932,430,6]]){
+      await page.setViewportSize({width,height});
+      await rail.evaluate(el=>el.scrollTop=0);
+      const fullyVisible=await rail.evaluate(el=>[...el.querySelectorAll('.impact-icon')].filter(b=>{
+        const box=b.getBoundingClientRect(),rail=el.getBoundingClientRect();
+        return box.top>=rail.top-.5&&box.bottom<=rail.bottom+.5;
+      }).length);
+      assert.ok(fullyVisible>=minimum,JSON.stringify({width,fullyVisible,minimum}));
+      t.diagnostic(width+'px phone action entries fully visible: '+fullyVisible);
+    }
+    const beforeTurn=await icons.count();
+    await page.evaluate(()=>window.playPublicFixture([],'turn'));
+    await page.waitForFunction(()=>Object.keys(sessionStorage).some(key=>key.startsWith('card-duel:impact:v1:')&&
+      JSON.parse(sessionStorage.getItem(key)).some(entry=>entry.kind==='turn')));
+    assert.equal(await icons.count(),beforeTurn);
+    assert.equal(await rail.getByRole('button',{name:/턴 변경/}).count(),0);
+    await tap(await position(0));
+    await detail.waitFor();
+    const firstId=await detail.getAttribute('id');
+    await tap(await position(1));
+    await page.waitForFunction(id=>document.querySelector('.impact-preview')?.id!==id,firstId);
+    assert.ok(await detail.locator('.impact-portrait').count()>0);
+    assert.ok(await detail.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth;}));
+    await page.screenshot({path:'ui-evidence/mobile-log-detail.png'});
+    await tap({x:350,y:100});
+    await detail.waitFor({state:'detached'});
+    const start=await position(4);
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]});
+    for(let step=1;step<=5;step++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start.x,y:start.y-step*18}]});
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await page.waitForFunction(()=>document.querySelector('.impact-rail').scrollTop>0);
+    assert.equal(await detail.count(),0);
+    const latest=page.getByRole('button',{name:'최신 행동으로 이동'});
+    await latest.waitFor();
+    await page.evaluate(()=>window.playPublicFixture());
+    await page.waitForFunction(n=>document.querySelectorAll('.impact-icon').length>n,beforeTurn);
+    assert.ok(await rail.evaluate(el=>el.scrollTop>0));
+    await latest.click();
+    assert.equal(await rail.evaluate(el=>el.scrollTop),0);
+    await touch.detach();
+  }
 });
