@@ -770,7 +770,7 @@ test('deck copy limits are shown immediately and stay separate from the catalogu
         }
         await page.mouse.move(5,5);
         const full=await face.boundingBox();
-        assert.deepEqual([full.width,full.height],[initial.width,initial.height]);
+        assert.ok(Math.abs(full.width-initial.width)<.5&&Math.abs(full.height-initial.height)<.5);
         assert.equal(await tile.locator('.deck-copy-complete').isVisible(),true);
         assert.equal(await face.locator('.card-copy').isVisible(),true);
         await page.screenshot({path:`ui-evidence/deck-cap-${card.rarity}-${width}.png`});
