@@ -1,0 +1,48 @@
+{
+  "prompt": "Original Runehall card art. One aspect ratio 3:4 portrait canvas with exactly equal 3×3 mathematical grid, nine fully separate 3:4 vertical paintings, no border, gaps, grid lines, watermark, lettering or card UI. Canvas at maximum native scale. Center key silhouettes in tile with quiet low-contrast environments and selective intense focus, varied styles. Order is row-major:\n1. Forest fury: two different paths split from the center root, one thick green lance splits a brittle training statue, the other tiny burst lifts a blank ivory folio from a shallow groove. Etched coral and black, no wizard.\n2. A broad gray mirror sculptor in flat ash-brown cloth measures a fellow statue's size with one round brass caliper and copies those proportions into its own chest. Facing left, blue backdrop, comic gouache.\n3. A pale blue spectral wolf stands head-on with paws braced and intentionally blocks one path between dark slate pillars. Large ears and wide ruffled silhouette, flat pastel dry brush.\n4. A strange floating elemental of articulated ice prisms freezes one distant small humanoid with a sideways barrier of spines, no organic anatomy. Light frosted blue and burgundy screenprint.\n5. A short agate sentinel with blunt chisel-shaped shoulders and one translucent angled ivory plate intercepting a small blow. Warm flax and pale amber watercolor.\n6. One black sword breaks at the center and sends a radial shower of steel slivers toward a full crescent of shadowy enemy targets. Overhead red-black ink; composition distinct from just a small explosion.\n7. Precisely two luminous lime bud tips spring from one simple seed cross section, isolated roots against red dark earth, large visible silhouette, decorative parchment shapes.\n8. One allied willow training figure dissolves into three pale turquoise root-shaped mana motes in dark soil. Thick broad opaque ink wash; torn texture against ochre ground, no animal or casting person.\n9. Original small buck-toothed pirate crew leader, yellow knitted hat and one upturned boot, whistles to a runner climbing out of a hold. Low-angle tropical desaturated teal cartoon, clear central silhouette.",
+  "cells": [
+    [
+      "nature_choice",
+      "Forest fury: two different paths split from the center root, one thick green lance splits a brittle training statue, the other tiny burst lifts a blank ivory folio from a shallow groove. Etched coral and black, no wizard."
+    ],
+    [
+      "faceless_manipulator",
+      "A broad gray mirror sculptor in flat ash-brown cloth measures a fellow statue's size with one round brass caliper and copies those proportions into its own chest. Facing left, blue backdrop, comic gouache."
+    ],
+    [
+      "spirit_wolf",
+      "A pale blue spectral wolf stands head-on with paws braced and intentionally blocks one path between dark slate pillars. Large ears and wide ruffled silhouette, flat pastel dry brush."
+    ],
+    [
+      "frost_elemental",
+      "A strange floating elemental of articulated ice prisms freezes one distant small humanoid with a sideways barrier of spines, no organic anatomy. Light frosted blue and burgundy screenprint."
+    ],
+    [
+      "crystal_sentinel",
+      "A short agate sentinel with blunt chisel-shaped shoulders and one translucent angled ivory plate intercepting a small blow. Warm flax and pale amber watercolor."
+    ],
+    [
+      "blade_burst",
+      "One black sword breaks at the center and sends a radial shower of steel slivers toward a full crescent of shadowy enemy targets. Overhead red-black ink; composition distinct from just a small explosion."
+    ],
+    [
+      "wild_growth",
+      "Precisely two luminous lime bud tips spring from one simple seed cross section, isolated roots against red dark earth, large visible silhouette, decorative parchment shapes."
+    ],
+    [
+      "exp1_c_0056",
+      "One allied willow training figure dissolves into three pale turquoise root-shaped mana motes in dark soil. Thick broad opaque ink wash; torn texture against ochre ground, no animal or casting person."
+    ],
+    [
+      "bandit_leader",
+      "Original small buck-toothed pirate crew leader, yellow knitted hat and one upturned boot, whistles to a runner climbing out of a hold. Low-angle tropical desaturated teal cartoon, clear central silhouette."
+    ]
+  ],
+  "master_path": "masters/t1100-072-alternate.png",
+  "native_sheet_size": [
+    1086,
+    1448
+  ],
+  "sha256": "c34830f7899bfaaa9e68ff413b9145a741b99fa988f459bd8a23c8e7b66691ad",
+  "disposition": "Alternate to batch 65, current candidate mappings unchanged pending visual comparison."
+}
