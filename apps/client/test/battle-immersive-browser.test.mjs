@@ -791,8 +791,9 @@ test('real worker queues two attacks while a staged battlecry validates its targ
   assert.equal(await wind.evaluate(unit=>unit.classList.contains('is-ready')),false);
   await drag(wolf,enemyHero);
   assert.equal(await wolf.evaluate(unit=>unit.classList.contains('is-ready')),false);
-  // Throttled input can take long enough for the queued attack to begin.
-  if(!profileCombat)assert.equal(await wolf.evaluate(unit=>unit.classList.contains('is-preparing')),true);
+  // With the shorter playback, this reservation may already have been sent.
+  assert.ok(await wolf.evaluate(unit=>unit.classList.contains('is-preparing')||
+    window.combatActions.some(action=>action.type==='attack'&&action.attackerId==='test-wolf')));
   const hand=page.locator('.folded-hand'),card=page.locator('[data-preview-card="harsh_overseer"].battle-card');
   await hand.tap();
   await drag(card,page.locator('.enemy-board'));
