@@ -317,15 +317,18 @@ test('desktop native drag shares the mobile placement and rejected-control feedb
     const minions=page.locator('.friendly-minions .battle-minion'),count=await minions.count();
     await card.dragTo(page.locator('.self-hero-zone .hero-power'));
     assert.equal(await minions.count(),count);
-    const stage=page.locator('.fx-play-card[data-card-reveal-kind="summon"]');
+    const stage=page.locator('.summon-reveal[data-summon-side="own"]');
     await card.dragTo(page.locator('.friendly-board'));
     await stage.waitFor();
     assert.equal(await stage.locator('.battle-card').count(),1);
-    assert.equal(await stage.locator('.fx-summon-portrait').count(),1);
+    assert.equal(await page.locator('.fx-summon-origin .fx-summon-portrait').count(),1);
+    assert.equal(await page.locator('.fx-summon-origin .battle-card').count(),0);
     mkdirSync('ui-evidence',{recursive:true});
-    await page.screenshot({path:'ui-evidence/summon-transition.png'});
     await minions.nth(count).waitFor();
+    await page.screenshot({path:'ui-evidence/summon-transition.png'});
     assert.equal(await minions.count(),count+1);
+    assert.equal(await stage.count(),1);
+    await stage.waitFor({state:'detached',timeout:3500});
   }finally{await browser.close();}
 });
 test('desktop short click leaves the hand unchanged and offers no manual button',{timeout:60000},async()=>{

@@ -568,7 +568,15 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   });
   const summon=page.locator('.battle-fx-layer[data-fx-kind="summon"][data-fx-side="own"]');
   await summon.waitFor();
-  assert.ok(await summon.locator('.fx-play-card .battle-card .card-copy').isVisible());
+  const reveal=page.locator('.summon-reveal');
+  assert.ok(await reveal.locator('.battle-card .card-copy').isVisible());
+  const geometry=await reveal.evaluate(el=>{
+    const rect=el.getBoundingClientRect(),rail=document.querySelector('.arena-left').getBoundingClientRect();
+    return {width:rect.width,gap:rect.left-rail.right,center:rect.x+rect.width/2,clickThrough:getComputedStyle(el).pointerEvents,duration:getComputedStyle(el.firstElementChild).animationDuration};
+  });
+  assert.ok(geometry.gap>=5&&geometry.center<780/2&&geometry.width>=165,JSON.stringify(geometry));
+  assert.equal(geometry.clickThrough,'none');
+  assert.equal(geometry.duration,'3s');
   assert.equal(await hand.getAttribute('aria-expanded'),'true');
   const pending=page.locator('.own-hand button[data-preview-card="mana_wyrm"]');
   await pending.waitFor();
@@ -577,6 +585,9 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
     assert.equal(await page.locator('.duel-screen').evaluate(el=>el.classList.contains('is-dragging')),true);
   });
   await pending.waitFor({state:'detached'});
+  await reveal.locator('[data-preview-card=mana_wyrm]').waitFor();
+  assert.equal(await reveal.count(),1);
+  await page.screenshot({path:'ui-evidence/summon-reveal-mobile.png'});
   assert.match(await page.locator('.own-resources .mana-number').textContent(),/^0\//);
   assert.equal(await mana.textContent(),'0/2');
   await page.waitForTimeout(300);

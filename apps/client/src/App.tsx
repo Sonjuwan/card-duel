@@ -112,6 +112,8 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
   const save=async()=>{if(mutationBusy.current)return;const name=deckName.trim();if(!name||name.length>40){setStorageMessage('덱 이름을 1~40자로 입력하세요.');return;}try{validateDeck(deck,catalog);}catch(e){setStorageMessage((e as Error).message);return;}const old=saved.find(d=>d.name===name)??null;if(old&&!window.confirm('기존 이름의 덱을 덮어쓸까요?'))return;mutationBusy.current=true;setMutating(true);try{const entry={name,deck:structuredClone(deck)},next=await withDeckLibraryLock(()=>saveNamedDeck(entry,old,storage));setSaved(next);setSavedIndex(String(next.findIndex(d=>d.name===name)));setStorageMessage('덱 저장 완료');onSaved?.(entry);}catch(e){storageFailure(e);}finally{mutationBusy.current=false;setMutating(false);}};
   const load=()=>{const item=saved[Number(savedIndex)];if(!savedIndex||!item)return;try{validateDeck(item.deck,catalog);setDeck(structuredClone(item.deck));setDeckName(item.name);setStorageMessage('덱 불러오기 완료');}catch{const repaired=repairDeck(catalog,item.deck);if(!window.confirm(`현재 버전에서 사용할 수 없는 카드 ${repaired.discarded.length}장이 있습니다. 사용 가능한 카드만 가져오시겠습니까? 원래 저장 덱은 남습니다.`))return;setDeck(repaired.deck);setDeckName((item.name+' (복원)').slice(0,40));setStorageMessage(`호환 카드 ${repaired.deck.cards.length}장 불러옴. 나머지 카드를 추가하세요.`);}};
   const removeSaved=async()=>{if(mutationBusy.current)return;const entry=saved[Number(savedIndex)];if(!savedIndex||!entry||!window.confirm('저장한 덱을 삭제할까요?'))return;mutationBusy.current=true;setMutating(true);try{setSaved(await withDeckLibraryLock(()=>deleteNamedDeck(entry,storage)));setSavedIndex('');setStorageMessage('저장 덱 삭제 완료');}catch(e){storageFailure(e);}finally{mutationBusy.current=false;setMutating(false);}};
+  const cappedDetail=useRef<HTMLDialogElement>(null);
+  const [cappedCard,setCappedCard]=useState<Card|null>(null);
   const counts=useMemo(()=>{const map=new Map<string,number>();for(const id of deck.cards)map.set(id,(map.get(id)??0)+1);return map;},[deck.cards]);
   // Sort only when the active class or name preference changes, not on every
   // card add/remove, search keystroke, or temporary status message.
@@ -178,12 +180,20 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
     <LobbyDialog label="카드 필터" icon={compact?"⌕":undefined}><div className="card-set-tabs" role="group" aria-label="카드 세트">{([["all","전체"],["basic","기본 카드"],["original","룬홀 오리지널"],["expansion-1",FIRST_EXPANSION_LABEL]] as const).filter(([key])=>key!=='expansion-1'||legalSetCounts[key]>0).map(([key,label])=><button type="button" key={key} data-set-filter={key} aria-pressed={filterSet===key} onClick={()=>{setFilterSet(key);setFilterRarity('all');}}>{label}<small>{legalSetCounts[key]}</small></button>)}</div><div className="controls"><input type="search" aria-label="카드 이름 또는 효과 검색" title="이름 · 효과 · 종족 · 능력 (여러 검색어 가능)" placeholder="카드 이름 또는 효과 검색" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="카드 종류" value={kind} onChange={e=>setKind(e.target.value)}><option value="all">전체 종류</option><option value="minion">하수인</option><option value="spell">주문</option><option value="weapon">무기</option><option value="secret">비밀</option></select><select aria-label="카드 등급" value={filterRarity} onChange={e=>setFilterRarity(e.target.value)}><option value="all">전체 등급</option>{availableRarities.has('basic')&&<option value="basic">기본</option>}{availableRarities.has('common')&&<option value="common">일반</option>}{availableRarities.has('rare')&&<option value="rare">희귀</option>}{availableRarities.has('epic')&&<option value="epic">영웅</option>}{availableRarities.has('legendary')&&<option value="legendary">전설</option>}</select><ManaFilter value={filterCost} onChange={setFilterCost}/><button className="secondary" onClick={()=>{setSearch('');setKind('all');setFilterRarity('all');setFilterCost('all');setFilterSet('all');}}>필터 초기화</button><small>{shown.length}/{legal.length}종</small></div></LobbyDialog>
     {notice&&<ToastNotice key={notice.message} kind={notice.warning?'error':'success'}>{notice.message}</ToastNotice>}
     </div>
-    <div className={`deck-layout collection-body${compact?' compact-deck-body':''}`}><div className="book-pane"><div className="book-with-tabs"><BookTabs classes={[deck.heroClass,'neutral']} active={activeTab} onClass={selectBook}/><CollectionBook cards={bookPage.current?.items??[]} paging={{...bookPage,label:bookPage.current?`${bookPage.current.index+1} / ${bookPage.current.pages}`:'검색 결과 없음',onPage:turnBook}} renderCard={c=><div key={c.id} className="collection-item">
-      <BattleCard card={c} enabled actionLabel="덱에 추가" onClick={(_,source)=>add(c.id,source)}/>
-      {located?.id===c.id&&<span key={located.sequence} className="deck-card-located" aria-hidden="true"/>}
-      <small className="collection-copy-badge" aria-label={`덱에 ${counts.get(c.id)??0}장`}>{counts.get(c.id)??0}/{owned&&!owned.has(c.id)?0:maxCardCopies(c)}</small>
-    </div>}/></div></div>
+    <div className={`deck-layout collection-body${compact?' compact-deck-body':''}`}><div className="book-pane"><div className="book-with-tabs"><BookTabs classes={[deck.heroClass,'neutral']} active={activeTab} onClass={selectBook}/><CollectionBook cards={bookPage.current?.items??[]} paging={{...bookPage,label:bookPage.current?`${bookPage.current.index+1} / ${bookPage.current.pages}`:'검색 결과 없음',onPage:turnBook}} renderCard={c=>{
+      const copies=counts.get(c.id)??0,limit=maxCardCopies(c);
+      const capped=limit>0&&copies>=limit;
+      return <div key={c.id} className="collection-item" data-deck-copy-limit={capped||undefined}>
+        <BattleCard card={c} enabled deckCopyComplete={capped} actionLabel={capped?'편입 완료 · 카드 상세 보기':'덱에 추가'} onClick={(_,source)=>{
+          if(capped){setCappedCard(c);showCollectionDetail(cappedDetail.current,null);}
+          else add(c.id,source);
+        }}/>
+        {located?.id===c.id&&<span key={located.sequence} className="deck-card-located" aria-hidden="true"/>}
+        <small className="collection-copy-badge" aria-label={`덱에 ${copies}장`}>{copies}/{owned&&!owned.has(c.id)?0:limit}</small>
+      </div>;
+    }}/></div></div>
     <aside className="deck-sidebar">{deckList}</aside></div>
+    <CollectionDetailDialog dialogRef={cappedDetail} item={cappedCard?{card:cappedCard}:null} catalog={catalog} onClosed={()=>setCappedCard(null)}/>
   </section>;
 }
 export type DeckScreen='classes'|'select'|'cards'|'build'|'basic';

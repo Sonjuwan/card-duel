@@ -202,7 +202,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     if(reveal&&typeof reveal.animate==='function'&&!reduced){
       const r=center(reveal)??boardCenter,hand=arena.querySelector(side==='self'?'.own-hand':'.hidden-hand');
       const source=center(hand)??from;
-      const end=a.kind==='summon'?destination:a.kind==='weapon'?(center(arena.querySelector(side==='self'?'.self-hero-zone .weapon-slot':'.enemy-hero-zone .weapon-slot'))??from):a.kind==='secret'||a.kind==='coin'?from:to;
+      const end=a.kind==='weapon'?(center(arena.querySelector(side==='self'?'.self-hero-zone .weapon-slot':'.enemy-hero-zone .weapon-slot'))??from):a.kind==='secret'||a.kind==='coin'?from:to;
       if(summonPortrait&&typeof summonPortrait.animate==='function'){
         const target=destination;
         animations.push(summonPortrait.animate([
@@ -213,12 +213,12 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
           {opacity:0,transform:`translate(${target.x-r.x}px,${target.y-r.y}px) scale(.38)`,offset:1},
         ],{duration:cue.duration,fill:'both'}));
       }
-      const fullCard=reveal.querySelector<HTMLElement>('.battle-card,.fx-secret-card')??reveal;
-      animations.push(fullCard.animate([
+      const fullCard=reveal.querySelector<HTMLElement>('.battle-card,.fx-secret-card');
+      if(fullCard)animations.push(fullCard.animate([
         {opacity:.1,transform:`translate(${source.x-r.x}px,${source.y-r.y}px) scale(.38) rotate(${side==='self'?9:-9}deg)`,offset:0},
-        {opacity:1,transform:'translate(0,0) scale(1) rotate(0)',offset:summon?.15:.23,easing:'ease-in-out'},
-        {opacity:1,transform:'translate(0,0) scale(1)',offset:summon?impactOffset*.65:Math.max(.25,cue.impact/cue.duration-.12)},
-        {opacity:0,transform:summon?'scale(.72)':`translate(${end.x-r.x}px,${end.y-r.y}px) scale(.28)`,offset:summon?impactOffset*.79:Math.min(.85,cue.impact/cue.duration+.13)},
+        {opacity:1,transform:'translate(0,0) scale(1) rotate(0)',offset:.23,easing:'ease-in-out'},
+        {opacity:1,transform:'translate(0,0) scale(1)',offset:Math.max(.25,impactOffset-.12)},
+        {opacity:0,transform:`translate(${end.x-r.x}px,${end.y-r.y}px) scale(.28)`,offset:Math.min(.85,impactOffset+.13)},
         {opacity:0,transform:`translate(${end.x-r.x}px,${end.y-r.y}px) scale(.2)`,offset:1},
       ],{duration:cue.duration,fill:'both'}));
     }
@@ -422,6 +422,9 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
   return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
     {transfers.map((transfer,index)=><span key={index} className="fx-deck-transfer" data-side={transfer.side} data-direction={transfer.direction} data-burned={transfer.burned}><LocalCardBack/></span>)}
     <canvas ref={canvas} className="battle-fx-canvas"/>
-    {showCard&&<div className="fx-play-card" ref={cardReveal} data-card-reveal-kind={a.kind}>{card?<><BattleCard card={card}/>{a.kind==='summon'&&<span className="fx-summon-portrait"><LocalCardArt card={card}/></span>}</>:<div className="fx-secret-card"><LocalCardBack/><strong>비밀 설치</strong></div>}</div>}
+    {showCard&&<div className={a.kind==='summon'?'fx-summon-origin':'fx-play-card'} ref={cardReveal}>
+      {a.kind==='summon'&&card?<span className="fx-summon-portrait"><LocalCardArt card={card}/></span>
+        :card?<BattleCard card={card}/>:<div className="fx-secret-card"><LocalCardBack/><strong>비밀 설치</strong></div>}
+    </div>}
   </div>;
 });

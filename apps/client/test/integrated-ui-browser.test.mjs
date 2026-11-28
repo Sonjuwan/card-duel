@@ -730,3 +730,62 @@ test('flat-price balances migrate once in every save slot',{timeout:45000},async
   }
   await page.close();
 });
+
+test('deck copy limits are shown immediately and stay separate from the catalogue',{timeout:60000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  mkdirSync('ui-evidence',{recursive:true});
+  const catalog=loadCatalog();
+  const ordinary=Object.values(catalog).find(card=>card.kind==='minion'&&card.class==='warrior'&&card.rarity==='common');
+  const legendary=Object.values(catalog).find(card=>card.kind==='minion'&&card.class==='warrior'&&card.rarity==='legendary');
+  for(const [width,height,touch] of [[1280,800,false],[844,390,true]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
+    try{
+      const page=await context.newPage(),button=name=>page.getByRole('button',{name,exact:true});
+      await page.goto(url);
+      await button('개발자 모드').click();
+      await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).click();
+      await button('시험 덱 구성').click();
+      await button('새 덱 만들기').click();
+      await button('전사').click();
+      const book=page.locator('.deck-builder .collection-book');
+      await book.waitFor();
+      assert.equal(await book.locator('.battle-card').count(),8);
+      const filter=async (rarity,card)=>{
+        await button('카드 필터').click();
+        const dialog=page.getByRole('dialog',{name:'카드 필터',exact:true});
+        await dialog.getByRole('combobox',{name:'카드 등급'}).selectOption(rarity);
+        await dialog.getByRole('searchbox').fill(card.name);
+        await dialog.getByRole('button',{name:'닫기',exact:true}).click();
+      };
+      for(const [card,limit] of [[ordinary,2],[legendary,1]]){
+        await filter(card.rarity,card);
+        const face=book.locator(`[data-preview-card="${card.id}"]`);
+        const tile=face.locator('..');
+        await face.waitFor();
+        const initial=await face.boundingBox();
+        assert.equal(await tile.getAttribute('data-deck-copy-limit'),null);
+        for(let copies=1;copies<=limit;copies++){
+          await face.click();
+          assert.equal(await tile.getAttribute('data-deck-copy-limit'),copies===limit?'true':null);
+        }
+        await page.mouse.move(5,5);
+        const full=await face.boundingBox();
+        assert.deepEqual([full.width,full.height],[initial.width,initial.height]);
+        assert.equal(await tile.locator('.deck-copy-complete').isVisible(),true);
+        assert.equal(await face.locator('.card-copy').isVisible(),true);
+        await page.screenshot({path:`ui-evidence/deck-cap-${card.rarity}-${width}.png`});
+        const count=await page.locator('.deck-live-count').textContent();
+        await face.click();
+        const popup=page.getByRole('dialog',{name:'카드 확대 상세',exact:true});
+        assert.equal(await popup.locator(`[data-preview-card="${card.id}"]`).count(),1);
+        assert.equal(await page.locator('.deck-live-count').textContent(),count);
+        await popup.getByRole('button',{name:'닫기',exact:true}).click();
+        await page.locator(`[data-deck-card="${card.id}"] .deck-remove`).click();
+        assert.equal(await tile.getAttribute('data-deck-copy-limit'),null);
+      }
+      await button('메인으로').click();
+      await button('카드 도감').click();
+      assert.equal(await page.locator('.collection-book [data-deck-copy-limit]').count(),0);
+    }finally{await context.close();}
+  }
+});

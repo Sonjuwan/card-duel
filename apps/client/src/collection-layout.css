@@ -468,3 +468,17 @@
   .lobby-main.preview-lobby>.screen-content>.lobby-home:not(:has(>button:nth-child(8)))>button{grid-column:span 2}
   .lobby-main.preview-lobby>.screen-content>.lobby-home:not(:has(>button:nth-child(8)))>button:nth-child(5){grid-column:2/span 2}
 }
+
+.deck-builder .collection-book .collection-item[data-deck-copy-limit]>.battle-card{
+  outline:2px solid #b2a1c7;
+  outline-offset:0;
+}
+.deck-builder .collection-book .collection-item[data-deck-copy-limit]>.battle-card .card-art .original-art{
+  filter:brightness(.91);
+}
+.deck-builder .collection-book .battle-card>.deck-copy-complete{
+  position:absolute;z-index:6;top:5px;right:5px;
+  display:grid;place-items:center;width:clamp(14px,4.5dvh,22px);aspect-ratio:1;
+  border:1px solid #d7c3ee;border-radius:50%;background:#423450;color:#f5eaff;
+  font:800 clamp(10px,2.8dvh,15px)/1 system-ui;pointer-events:none;
+}

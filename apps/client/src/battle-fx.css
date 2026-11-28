@@ -1,6 +1,6 @@
 .battle-fx-layer{position:absolute;inset:0;pointer-events:none;z-index:22;overflow:visible}
 .battle-fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
-.battle-fx-layer .fx-play-card{position:absolute;left:50%;top:48%;translate:-50% -50%;width:min(clamp(104px,14vw,190px),30dvh);aspect-ratio:1/1.55;filter:drop-shadow(0 8px 13px #0d0905c9);transform-origin:center;pointer-events:none;z-index:27}
+.battle-fx-layer :is(.fx-play-card,.fx-summon-origin){position:absolute;left:50%;top:48%;translate:-50% -50%;width:min(clamp(104px,14vw,190px),30dvh);aspect-ratio:1/1.55;filter:drop-shadow(0 8px 13px #0d0905c9);transform-origin:center;pointer-events:none;z-index:27}
 .fx-play-card .battle-card{width:100%;height:100%;max-width:none;min-height:0;max-height:none;opacity:1;filter:none;pointer-events:none}
 .fx-play-card .fx-secret-card{width:100%;height:100%;border:3px solid #a58a61;border-radius:12px;overflow:hidden;background:#35214c;position:relative;color:#fff5d4;text-align:center}
 .fx-secret-card .local-card-back-art{width:100%;height:100%}.fx-secret-card strong{position:absolute;inset:auto 0 10%;padding:8px;background:#1d112bc9;font-size:14px}
@@ -175,3 +175,30 @@
 .intent-badge{position:absolute;top:3px;right:3px;z-index:12;pointer-events:none;min-width:20px;text-align:center;border-radius:8px;border:1px dashed #ffe7ad;background:#30263c;color:#fff5da;font-weight:800}
 .battle-sequence{position:absolute;left:50%;top:44%;translate:-50% -50%;z-index:29;pointer-events:none;padding:5px 10px;border-radius:7px;border:1px solid #f1cf8a;background:#31251eed;color:#fff1c9;font-weight:800;font-size:clamp(12px,2.5dvh,18px)}
 .battle-sequence small{font-weight:400}
+
+.summon-reveal{
+  position:absolute;left:calc(var(--summon-rail-edge,0px) + 9px);top:50%;
+  translate:0 -50%;z-index:23;width:min(250px,38dvh,31dvw);aspect-ratio:1/1.55;
+  pointer-events:none;
+  filter:drop-shadow(0 5px 12px #110d0ae0);
+}
+.summon-reveal>.battle-card{
+  width:100%;height:100%;max-width:none;min-height:0;max-height:none;
+  opacity:1;filter:none;pointer-events:none;
+}
+.summon-reveal .battle-card .card-name{white-space:normal;overflow-wrap:anywhere}
+.summon-reveal .battle-card .card-art{flex-basis:44%}
+.summon-reveal .battle-card .card-copy{font-size:clamp(11px,7.4cqi,16px);line-height:1.22}
+@media(orientation:landscape) and (max-height:540px){
+  .summon-reveal{width:min(212px,48dvh,30dvw)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .summon-reveal>.battle-card{animation:summon-card-read var(--summon-reveal-time) both}
+}
+@keyframes summon-card-read{
+  0%{opacity:0;transform:translateX(-8px) scale(.97)}
+  6%,93%{opacity:1;transform:none}
+  100%{opacity:0;transform:translateX(-5px) scale(.99)}
+}
+.duel-screen.is-dragging .summon-reveal,
+.battle-arena:has(.aim-overlay) .summon-reveal{opacity:.16}
