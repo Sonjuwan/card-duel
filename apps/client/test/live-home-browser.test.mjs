@@ -139,7 +139,7 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     await restored();
     await page.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));});
     await page.locator('.rh-live-backdrop[data-motion=paused]').waitFor();
-    assert.equal(await scene.locator('.rh-layer-rune').evaluate(el=>getComputedStyle(el,'::before').animationPlayState),'paused');
+    assert.equal(await scene.locator('.rh-layer-rune').evaluate(el=>getComputedStyle(el).animationPlayState),'paused');
     await page.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'));});
     await restored();
     await page.emulateMedia({reducedMotion:'reduce'});
