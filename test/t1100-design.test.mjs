@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {CardStore} from '../apps/server/card-store.ts';
 import compiled from '../data/designs/t1100/compiled-basic.json' with {type:'json'};
+import tokens from '../data/designs/t1100/compiled-tokens.json' with {type:'json'};
 import preview from '../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 
 const bytes=readFileSync(new URL('../data/designs/t1100/runehall-t1100-design.json',import.meta.url));
@@ -41,10 +42,12 @@ test('T1100 reward preview and staged card faces match the canonical design',()=
     assert.equal(group.filter(card=>card.class==='neutral').length,neutralCount);
     for(const hero of Object.values(classes).filter(hero=>hero!=='neutral'))assert.equal(group.filter(card=>card.class===hero).length,classCount);
   }
-  assert.equal(new Set(compiled.map(card=>card.id)).size,compiled.length);
-  for(const card of compiled){
+  const staged=[...compiled,...tokens];
+  assert.equal(new Set(staged.map(card=>card.id)).size,staged.length);
+  for(const card of staged){
     const design=source.cards.find(item=>item.id===card.id);
-    assert.equal(design.set,'기본');
+    assert.equal(design.set,card.collectible===false?'본편 비수집':'기본');
+    assert.equal(design.collectible,card.collectible!==false);
     for(const key of ['name','kind','cost','attack','health','durability'])assert.equal(card[key]??null,design[key]??null,card.id+' '+key);
     assert.equal(card.description,design.display_text);
     assert.equal(card.class,classes[design.class]);

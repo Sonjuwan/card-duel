@@ -5,7 +5,7 @@ export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem'
 export type Keyword = 'taunt' | 'charge' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';
 export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion';
 export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter';
-export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number};
+export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number};
 type TargetedEffect = { target: Selector; tribe?: Tribe; condition?: EffectCondition };
 export type Effect =
   | (TargetedEffect & { kind: 'damage'; amount: number; amountMax?:number; excludeCardId?:string; bonusIfTribe?:{tribe:Tribe;amount:number}; bonusIfHeroHealthAtMost?:{health:number;amount:number}; bonusIfCombo?:number })
@@ -175,6 +175,8 @@ export interface Player {
   lockedMana: number;
   cardsPlayedThisTurn: number;
   minionsPlayedThisTurn?:number;
+  lastElementalPlayTurn?:number;
+  elementalStreak?:number;
   weapon: Weapon | null;
   secrets: CardInstance[];
   fatigue: number;
@@ -245,6 +247,8 @@ export interface PublicPlayer {
   lockedMana: number;
   cardsPlayedThisTurn: number;
   minionsPlayedThisTurn?:number;
+  lastElementalPlayTurn?:number;
+  elementalStreak?:number;
   weapon: Weapon | null;
   secretCount: number;
   fatigue: number;

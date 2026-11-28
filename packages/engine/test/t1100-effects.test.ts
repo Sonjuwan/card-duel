@@ -6,7 +6,7 @@ import type {Deck,GameState,HeroClass,Minion,PlayerId,Target} from '../src/index
 
 const load=(path:string)=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const base=load('../../../data/cards/v0.23.0.json');
-const compiled=load('../../../data/designs/t1100/compiled-basic.json');
+const compiled=[...load('../../../data/designs/t1100/compiled-basic.json'),...load('../../../data/designs/t1100/compiled-tokens.json')];
 const entries=new Map<string,unknown>(base.map((card:{id:string})=>[card.id,card]));
 for(const card of compiled)entries.set(card.id,card);
 const vanilla={kind:'minion',class:'neutral',rarity:'common',attack:1,health:6,cost:6,description:''};
@@ -15,6 +15,10 @@ for(const tribe of tribes)entries.set('test-'+tribe,{...vanilla,id:'test-'+tribe
 entries.set('test-search',{id:'test-search',name:'탐색 시험',kind:'spell',class:'neutral',rarity:'basic',cost:0,
   description:'',effects:[{kind:'searchDeck',count:3,cardKind:'minion',tribe:'mech',minCost:6,maxCost:6,distinct:true}]});
 entries.set('test-other-mech',{...vanilla,id:'test-other-mech',name:'다른 기계',tribe:'mech'});
+entries.set('test-summon-spirit',{id:'test-summon-spirit',name:'정령 소환 시험',kind:'spell',class:'neutral',rarity:'basic',cost:0,
+  description:'',effects:[{kind:'summon',cardId:'tree_spirit',count:1}]});
+entries.set('test-streak',{id:'test-streak',name:'연속 공명 시험',kind:'spell',class:'neutral',rarity:'basic',cost:0,
+  description:'',effects:[{kind:'armor',amount:1,condition:{kind:'resonance',minTurns:2}}]});
 const catalog=createCatalog([...entries.values()]);
 
 function ready(heroClass:HeroClass,seed=42){
@@ -106,4 +110,63 @@ test('search uses printed cost and actual deck instances, stops without fatigue,
   assert.equal(burned.players[0].hand.length,10);
   assert.equal(burned.players[0].deck.length,0);
   assert.equal(burned.players[0].fatigue,0);
+});
+
+
+function nextOwnTurn(s:GameState){
+  const opponent=applyAction(s,0,{type:'endTurn'});
+  const next=applyAction(opponent,1,{type:'endTurn'});
+  next.players[0].mana=10;next.players[0].maxMana=10;
+  return next;
+}
+
+test('resonance snapshots direct elemental play across own turns and clears after a skipped turn',()=>{
+  const initial=ready('druid');
+  initial.players[0].health=18;
+  let s=play(initial,'herb_doctor',{kind:'hero',player:0});
+  assert.equal(s.players[0].health,20);
+  assert.equal(s.players[0].lastElementalPlayTurn,s.turn);
+  s=play(s,'lava_rager');
+  assert.equal(s.players[0].board.at(-1)?.maxHealth,1);
+  assert.equal(s.players[0].elementalStreak,undefined);
+  assert.equal(play(structuredClone(s),'test-streak').players[0].armor,0);
+
+  s=nextOwnTurn(s);
+  assert.equal(getPlayerView(s,1).opponent.elementalStreak,1);
+  const health=s.players[0].health;
+  s=play(s,'ironwood_guardian');
+  assert.equal(s.players[0].health,health+5);
+  s=play(s,'earth_mage');
+  assert.ok(s.players[0].hand.some(card=>card.cardId==='tree_spirit'));
+  s=nextOwnTurn(s);
+  assert.equal(s.players[0].elementalStreak,2);
+  s=play(s,'test-streak');
+  assert.equal(s.players[0].armor,1);
+  assert.equal(nextOwnTurn(s).players[0].elementalStreak,undefined);
+});
+
+test('resonance ignores special summons and failed plays but counts a generated token played from hand',()=>{
+  let s=play(ready('mage'),'test-summon-spirit');
+  assert.equal(s.players[0].board[0].cardId,'tree_spirit');
+  assert.equal(s.players[0].lastElementalPlayTurn,undefined);
+  s=nextOwnTurn(s);
+  assert.equal(s.players[0].elementalStreak,undefined);
+  s.players[0].mana=0;
+  assert.throws(()=>play(s,'earth_mage'),/마나가 부족/);
+  assert.equal(s.players[0].lastElementalPlayTurn,undefined);
+
+  s=play(ready('mage'),'lava_rager');
+  s=nextOwnTurn(s);
+  s=play(s,'earth_mage');
+  const generated=s.players[0].hand.find(card=>card.cardId==='tree_spirit');
+  assert.ok(generated);
+  s=nextOwnTurn(s);
+  assert.equal(s.players[0].elementalStreak,2);
+  assert.notEqual(s.players[0].lastElementalPlayTurn,s.turn);
+  s=applyAction(s,0,{type:'playCard',instanceId:generated.instanceId});
+  assert.equal(s.players[0].lastElementalPlayTurn,s.turn);
+  s=nextOwnTurn(s);
+  assert.equal(s.players[0].elementalStreak,3);
+  s=play(s,'lava_rager');
+  assert.equal(s.players[0].board.at(-1)?.maxHealth,2);
 });

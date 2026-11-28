@@ -1,0 +1,15 @@
+[
+  {
+    "id": "tree_spirit",
+    "name": "나무 정령",
+    "kind": "minion",
+    "class": "druid",
+    "rarity": "basic",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "tribe": "elemental",
+    "collectible": false,
+    "description": ""
+  }
+]

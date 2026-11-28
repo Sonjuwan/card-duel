@@ -139,6 +139,10 @@ function startTurn(s: GameState, id: PlayerId): void {
   s.turn++;
   log(s,id,'턴 시작');
   const p = s.players[id];
+  // A player's prior own turn is two global turns before this one. Current
+  // plays never change the snapshot read by conditions during this turn.
+  if(p.lastElementalPlayTurn===s.turn-2)p.elementalStreak=(p.elementalStreak??0)+1;
+  else if(p.elementalStreak!==undefined)delete p.elementalStreak;
   p.maxMana = Math.min(RULES.maxMana, p.maxMana + 1);
   p.lockedMana=Math.min(p.maxMana,p.pendingOverload);p.pendingOverload=0;
   p.mana = p.maxMana-p.lockedMana;p.cardsPlayedThisTurn=0;p.minionsPlayedThisTurn=0;
@@ -383,6 +387,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   switch(def.kind){
     case 'minion':{
       const m=summon(s,id,def.id,card,position as number|undefined)!;
+      if(def.tribe==='elemental')p.lastElementalPlayTurn=s.turn;
       if(observingCombat(s))observedSummon(s,id,m);
       const source:Character={kind:'minion',player:id,minion:m};const cardOps=resolution(s);cardOps.event({kind:'cardPlayed',owner:id,target:source});if(overloadCard)cardOps.event({kind:'overloadCardPlayed',owner:id,target:source});cardOps.settle();
       resolution(s).settle();
@@ -518,7 +523,9 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
   return s;
 }
 function publicPlayer(p: Player): PublicPlayer {
-  return { heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,weapon:structuredClone(p.weapon),secretCount:p.secrets.length,fatigue: p.fatigue, board: structuredClone(p.board), deckCount: p.deck.length, handCount: p.hand.length, mulliganDone: p.mulliganDone };
+  return { heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
+    ...(p.lastElementalPlayTurn!==undefined?{lastElementalPlayTurn:p.lastElementalPlayTurn}:{}),
+    ...(p.elementalStreak!==undefined?{elementalStreak:p.elementalStreak}:{}),weapon:structuredClone(p.weapon),secretCount:p.secrets.length,fatigue: p.fatigue, board: structuredClone(p.board), deckCount: p.deck.length, handCount: p.hand.length, mulliganDone: p.mulliganDone };
 }
 /** Whitelist, never serialize the complete GameState to a client. */
 export function getPlayerView(s: GameState, viewer: PlayerId): PlayerView {

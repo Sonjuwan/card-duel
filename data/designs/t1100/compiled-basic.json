@@ -137,5 +137,117 @@
     "keywords": [
       "taunt"
     ]
+  },
+  {
+    "id": "ironwood_guardian",
+    "name": "철목의 정령",
+    "kind": "minion",
+    "rarity": "basic",
+    "cost": 8,
+    "attack": 7,
+    "health": 9,
+    "tribe": "elemental",
+    "description": "도발. 전투의 함성: 내 영웅 생명력 3 회복. 공명: 대신 5 회복.",
+    "class": "druid",
+    "keywords": [
+      "taunt"
+    ],
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 3,
+        "condition": {
+          "kind": "resonance",
+          "negate": true
+        }
+      },
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 5,
+        "condition": {
+          "kind": "resonance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "herb_doctor",
+    "name": "샘의 정령",
+    "kind": "minion",
+    "rarity": "basic",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "tribe": "elemental",
+    "description": "전투의 함성: 아군 캐릭터 하나 생명력 2 회복. 공명: 대신 3 회복.",
+    "class": "neutral",
+    "targetRule": "friendlyCharacter",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "chosen",
+        "amount": 2,
+        "condition": {
+          "kind": "resonance",
+          "negate": true
+        }
+      },
+      {
+        "kind": "heal",
+        "target": "chosen",
+        "amount": 3,
+        "condition": {
+          "kind": "resonance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "lava_rager",
+    "name": "용암 정령",
+    "kind": "minion",
+    "rarity": "basic",
+    "cost": 3,
+    "attack": 5,
+    "health": 1,
+    "tribe": "elemental",
+    "description": "전투의 함성: 공명이면 생명력 +1.",
+    "class": "neutral",
+    "battlecry": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 0,
+        "health": 1,
+        "condition": {
+          "kind": "resonance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "earth_mage",
+    "name": "대지의 불꽃",
+    "kind": "minion",
+    "rarity": "basic",
+    "cost": 2,
+    "attack": 1,
+    "health": 2,
+    "tribe": "elemental",
+    "description": "주문 공격력 +1. 전투의 함성: 공명이면 2/2 나무 정령 1장을 손에 추가.",
+    "class": "neutral",
+    "spellDamage": 1,
+    "battlecry": [
+      {
+        "kind": "addCard",
+        "cardId": "tree_spirit",
+        "count": 1,
+        "condition": {
+          "kind": "resonance"
+        }
+      }
+    ]
   }
 ]
