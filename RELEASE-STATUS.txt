@@ -1,3 +1,2 @@
-RUNEHALL v0.344.0 integrates T1100 on the verified v0.343.0 base.
-The active catalogue contains 607 definitions and 535 collectible cards, including all 153 first expansion cards.
-Verified 1,064 automated tests, 67 React render checks, Node 24 type checking, and browser validation of the 535-card catalogue and account migration.
+v0.345.0 fully built in Node24 and passed automated gates. Browser validation used Chromium.
+Build baseline: PREVIOUS VERIFIED v0.344.0.
