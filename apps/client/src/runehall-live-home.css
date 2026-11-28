@@ -91,7 +91,7 @@ body:has(#root > *) > #runehall-boot{display:none!important}
 .lobby-main[data-home-backdrop] > .screen-content{transition:opacity .22s ease}
 .lobby-main[data-wallpaper] > :is(.screen-content,.app-header){opacity:0;pointer-events:none}
 .lobby-main[data-wallpaper] .rh-live-backdrop::after{opacity:0}
-body:has(.lobby-main[data-wallpaper]) :is(#solo-app-banner,#solo-game-update,.rotate-device-message){visibility:hidden;pointer-events:none}
+body:has(.lobby-main[data-wallpaper]) :is(#solo-app-banner,#solo-game-update,.rotate-device-message,.landscape-fullscreen-feedback){visibility:hidden;pointer-events:none}
 .lobby-main .rh-close-wallpaper{
   position:absolute;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));
   z-index:65000;min-height:40px;padding:5px 11px;border:1px solid #ba9e6f;border-radius:6px;

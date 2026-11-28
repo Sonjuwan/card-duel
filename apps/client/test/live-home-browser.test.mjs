@@ -104,6 +104,12 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     assert.ok(await timestamp()>oldTime);
     await page.waitForFunction(()=>getComputedStyle(document.querySelector('.rh-live-backdrop'),'::after').opacity==='0');
     await screenshot('wallpaper');
+    if(touch){
+      await page.setViewportSize({width:390,height:844});
+      assert.equal(await page.locator('.rotate-device-message').isVisible(),false);
+      await page.setViewportSize({width,height});
+      assert.equal(await page.locator('.screen-content').evaluate(element=>element.inert),true);
+    }
     const back=button('메인 화면으로 돌아가기');
     await page.locator('.rh-close-wallpaper[data-revealed=false]').waitFor();
     if(touch)await page.touchscreen.tap(width*.5,height*.55);

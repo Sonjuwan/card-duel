@@ -4,7 +4,7 @@ import {isInstalledGameDisplay,requestLandscapeFeatures} from './landscape-mode.
 
 /** The browser may refuse fullscreen or orientation lock. Neither is needed to
  * play: the same layout is available by turning the device physically. */
-export function LandscapeExperience({menu,battleMenu}: {menu?:HTMLElement|null;battleMenu?:HTMLElement|null} = {}){
+export function LandscapeExperience({menu,battleMenu,wallpaper=false}: {menu?:HTMLElement|null;battleMenu?:HTMLElement|null;wallpaper?:boolean} = {}){
   const [desktop,setDesktop]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(pointer: fine)').matches);
   const [fullscreen,setFullscreen]=useState(false);
   const [notice,setNotice]=useState('');
@@ -30,10 +30,10 @@ export function LandscapeExperience({menu,battleMenu}: {menu?:HTMLElement|null;b
       // readers from silently interacting with the covered game.
       for(const selector of ['.screen-content','.app-header .connection','.app-header .brand','.app-header .landscape-fullscreen-control','main > footer','.slot-entry-content']){
         const element=document.querySelector<HTMLElement>(selector);
-        if(element)element.inert=media.matches;
+        if(element)element.inert=media.matches||wallpaper;
       }
-      if(media.matches)rotateButton.current?.focus();
-      else if(document.activeElement===rotateButton.current){
+      if(media.matches&&!wallpaper)rotateButton.current?.focus();
+      else if(!wallpaper&&document.activeElement===rotateButton.current){
         document.querySelector<HTMLElement>('.lobby-tabs[aria-label=\"게임 메뉴\"] button,.duel-title button,.slot-entry-choose,.landscape-menu-button')?.focus();
       }
     };
@@ -43,7 +43,7 @@ export function LandscapeExperience({menu,battleMenu}: {menu?:HTMLElement|null;b
         const element=document.querySelector<HTMLElement>(selector);if(element)element.inert=false;
       }
     };
-  },[]);
+  },[wallpaper]);
   const requestLandscape=async()=>{
     if(requestPending.current)return;
     requestPending.current=true;setBusy(true);setNotice('');
