@@ -114,6 +114,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
   const removeSaved=async()=>{if(mutationBusy.current)return;const entry=saved[Number(savedIndex)];if(!savedIndex||!entry||!window.confirm('저장한 덱을 삭제할까요?'))return;mutationBusy.current=true;setMutating(true);try{setSaved(await withDeckLibraryLock(()=>deleteNamedDeck(entry,storage)));setSavedIndex('');setStorageMessage('저장 덱 삭제 완료');}catch(e){storageFailure(e);}finally{mutationBusy.current=false;setMutating(false);}};
   const cappedDetail=useRef<HTMLDialogElement>(null);
   const [cappedCard,setCappedCard]=useState<Card|null>(null);
+  useEffect(()=>{if(cappedCard)showCollectionDetail(cappedDetail.current,null);},[cappedCard]);
   const counts=useMemo(()=>{const map=new Map<string,number>();for(const id of deck.cards)map.set(id,(map.get(id)??0)+1);return map;},[deck.cards]);
   // Sort only when the active class or name preference changes, not on every
   // card add/remove, search keystroke, or temporary status message.
@@ -185,7 +186,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
       const capped=limit>0&&copies>=limit;
       return <div key={c.id} className="collection-item" data-deck-copy-limit={capped||undefined}>
         <BattleCard card={c} enabled deckCopyComplete={capped} actionLabel={capped?'편입 완료 · 카드 상세 보기':'덱에 추가'} onClick={(_,source)=>{
-          if(capped){setCappedCard(c);showCollectionDetail(cappedDetail.current,null);}
+          if(capped)setCappedCard(c);
           else add(c.id,source);
         }}/>
         {located?.id===c.id&&<span key={located.sequence} className="deck-card-located" aria-hidden="true"/>}
@@ -193,7 +194,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
       </div>;
     }}/></div></div>
     <aside className="deck-sidebar">{deckList}</aside></div>
-    <CollectionDetailDialog dialogRef={cappedDetail} item={cappedCard?{card:cappedCard}:null} catalog={catalog} onClosed={()=>setCappedCard(null)}/>
+    {cappedCard&&<CollectionDetailDialog dialogRef={cappedDetail} item={{card:cappedCard}} catalog={catalog} onClosed={()=>setCappedCard(null)}/>}
   </section>;
 }
 export type DeckScreen='classes'|'select'|'cards'|'build'|'basic';
