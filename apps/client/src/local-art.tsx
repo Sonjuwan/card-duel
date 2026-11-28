@@ -147,13 +147,13 @@ function Magic({subject:s,p,v}:{subject:ArtSubject;p:Colors;v:number}){
   return <>{ring}<path d="m80 18 34 54-34 54-34-54Z" fill={a}/><path d="m80 18 0 108-34-54Z" fill={b}/><path d="m80 44 18 28-18 29-18-29Z" fill={c}/><Spark x={80} y={72} r={12} color={b}/>{[0,1,2,3,4,5].map(i=><Spark key={i} x={80+Math.cos(i*Math.PI/3+v*.05)*53} y={72+Math.sin(i*Math.PI/3+v*.05)*53} r={5} color={b}/>)}</>;
 }
 
-function PaintedArt({recipe,asset}:{recipe:ArtRecipe;asset:PaintedAsset}){
-  return <span className="original-art" data-art-subject={recipe.subject} data-art-seed={recipe.seed} data-art-asset={asset} aria-hidden="true"><span className={`painted-art art-${asset}`}/></span>;
+function PaintedArt({recipe,asset,cardId}:{recipe:ArtRecipe;asset:PaintedAsset;cardId?:string}){
+  return <span className="original-art" data-art-subject={recipe.subject} data-art-seed={recipe.seed} data-art-asset={asset} data-card-art-id={cardId} aria-hidden="true"><span className={`painted-art art-${asset}`}/></span>;
 }
 // Vector art remains available as a project-owned fallback and regression fixture.
 export function LocalVectorCardArt({card}:{card:Card}){return <ArtFrame recipe={cardArtRecipe(card)}/>;}
 export function LocalVectorHeroArt({heroClass}:{heroClass:HeroClass}){return <ArtFrame recipe={heroArtRecipe(heroClass)}/>;}
-export const LocalCardArt=memo(function LocalCardArt({card}:{card:Card}){const recipe=cardArtRecipe(card);return <PaintedArt recipe={recipe} asset={paintedCardAsset(card,recipe)}/>;});
+export const LocalCardArt=memo(function LocalCardArt({card}:{card:Card}){const recipe=cardArtRecipe(card);return <PaintedArt recipe={recipe} asset={paintedCardAsset(card,recipe)} cardId={card.id}/>;});
 export const LocalHeroArt=memo(function LocalHeroArt({heroClass,heroForm}:{heroClass:HeroClass;heroForm?:'jaraxxus'}){return <PaintedArt recipe={heroArtRecipe(heroClass)} asset={heroForm==='jaraxxus'?'legend-lord-jaraxxus':paintedHeroAsset(heroClass)}/>;});
 export const LocalPowerArt=memo(function LocalPowerArt({heroClass,shadowformLevel,heroForm}:{heroClass:HeroClass;shadowformLevel?:1|2;heroForm?:'jaraxxus'}){return <PaintedArt recipe={powerArtRecipe(heroClass)} asset={heroForm==='jaraxxus'?'legend-jaraxxus-infernal':shadowformLevel?'epic-shadowform':paintedPowerAsset(heroClass)}/>;});
 
