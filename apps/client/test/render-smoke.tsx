@@ -279,7 +279,7 @@ test('deck workspace uses a class picker, read-only catalogue and builder; book 
   const h=renderToStaticMarkup(<DeckWorkspace {...props} initialScreen={screen}/>);assert.match(h,new RegExp(`data-deck-screen="${screen}"`));
   assert.equal((h.match(/data-deck-screen=/g)??[]).length,1);assert.doesNotMatch(h,/data-deck-nav=/);
   if(screen==='cards'){assert.equal((h.match(/class="collection-item"/g)??[]).length,8);assert.match(h,/data-book-page="left"/);assert.match(h,/data-book-page="right"/);}
-  if(screen==='cards'){assert.match(h,/전체<small>535<\/small>/);assert.doesNotMatch(h,/덱 저장/);assert.match(h,/<dialog class="collection-detail-dialog" aria-label="카드 확대 상세"/);}
+  if(screen==='cards'){assert.match(h,/전체<small>382<\/small>/);assert.doesNotMatch(h,/덱 저장/);assert.match(h,/<dialog class="collection-detail-dialog" aria-label="카드 확대 상세"/);}
   if(screen==='build'){assert.equal((h.match(/class="collection-item"/g)??[]).length,8);assert.match(h,/book-edge/);assert.doesNotMatch(h,/collection-continuous/);}
   if(screen==='select'){assert.equal((h.match(/class="preview-deck-empty"/g)??[]).length,9);assert.doesNotMatch(h,/덱 백업/);}
   if(screen==='classes')assert.equal((h.match(/class="preview-hero-tile /g)??[]).length,9);
