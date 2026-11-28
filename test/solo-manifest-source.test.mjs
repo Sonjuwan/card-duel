@@ -12,6 +12,9 @@ test('installable PWA launches independently, without address bar, in landscape 
   assert.equal(soloManifest.scope,'./');
   assert.equal(soloManifest.id,'./');
   assert.equal(soloManifest.lang,'ko');
+  assert.equal(soloManifest.name,'룬홀');
+  assert.equal(soloManifest.short_name,'룬홀');
+  assert.ok(soloManifest.icons.every(icon=>icon.purpose.split(' ').includes('maskable')));
   assert.deepEqual(soloManifest.icons.map(icon=>icon.sizes),['192x192','512x512']);
 });
 test('builder uses the shared manifest and iOS standalone metadata without promising forced browser rotation',()=>{

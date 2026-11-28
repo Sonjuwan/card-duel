@@ -26,5 +26,8 @@ if(version==='0.343.0'){
   const {retainRunehall0342}=await import('../../../scripts/retain-runehall-0342.mjs');
   html=retainRunehall0342(html,process.env.RUNEHALL_0342_PUBLISHED_DIR);
 }
+const icon='data:image/png;base64,'+readFileSync('apps/client/solo-app/icon-192.png').toString('base64');
+html=html.replace('</head>',`<link id="runehall-favicon" rel="icon" type="image/png" href="${icon}"></head>`)
+    .replace('<body>',`<body><div id="runehall-boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#121722;color:#f7e4ba;font:600 16px system-ui"><img width="76" height="76" src="${icon}" alt="">룬홀을 불러오는 중</div>`);
 writeFileSync('solo-offline.html',html);
 console.log(`Offline solo game written (${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MiB): solo-offline.html`);

@@ -2,7 +2,7 @@
  * manifest. Prefer immersive launch where supported and retain a standalone
  * install fallback, including on devices that do not honor display_override. */
 export const soloManifest={
-  id:'./',name:'RUNEHALL · 룬홀',short_name:'룬홀',lang:'ko',
+  id:'./',name:'룬홀',short_name:'룬홀',lang:'ko',
   start_url:'./',scope:'./',display:'standalone',display_override:['fullscreen','standalone'],orientation:'landscape',
   background_color:'#121722',theme_color:'#121722',
   icons:[

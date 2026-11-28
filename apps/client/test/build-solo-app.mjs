@@ -9,7 +9,7 @@ const standalone=readFileSync('solo-offline.html','utf8');
 const version=JSON.parse(readFileSync('package.json','utf8')).version;
 if(typeof version!=='string'||!/^\d+\.\d+\.\d+$/.test(version))throw Error('Invalid release version');
 
-const head=`<meta name="card-duel-build" content="${version}"><meta name="theme-color" content="${manifest.theme_color}"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">`;
+const head=`<meta name="card-duel-build" content="${version}"><meta name="theme-color" content="${manifest.theme_color}"><meta name="apple-mobile-web-app-title" content="룬홀"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">`;
 const banner=`<aside id="solo-app-banner" hidden role="region" aria-label="오프라인 설치와 업데이트 상태" style="font:12px/1.45 system-ui,sans-serif;color:#e1ca98;background:#31281ff2;margin:0"><strong>RUNEHALL v${version}</strong> · <span id="solo-app-status" role="status"></span> <button id="solo-app-check-update" type="button" hidden>패치 확인</button> <button id="solo-app-install" type="button" hidden>앱 설치</button> <button id="solo-app-install-help" type="button" hidden>설치 방법</button> · <span id="solo-storage-status" role="status"></span> <button id="solo-storage-protect" type="button" hidden>기기 저장 보호 요청</button> <button id="solo-app-dismiss" type="button" aria-label="상태 알림 닫기">✕</button></aside>`;
 // Status is an overlay, NOT a full-width layout row: otherwise the PWA
 // banner adds height to a 100dvh game and re-enables document scrolling.
@@ -85,6 +85,8 @@ const score=splitSoloMusic(script[1],name=>readFileSync(resolve('apps/client/src
 const files={...score.files,'game.js':Buffer.from(score.script),'game.css':Buffer.from(style[1]),'manifest.webmanifest':Buffer.from(JSON.stringify(manifest,null,2)), 'register.js':readFileSync(resolve(source,'register.js')),'icon-192.png':readFileSync(resolve(source,'icon-192.png')),'icon-512.png':readFileSync(resolve(source,'icon-512.png'))};
 const integrity=name=>'sha256-'+createHash('sha256').update(files[name]).digest('base64');
 const html=standalone.replace(viewport[0],immersiveViewport)
+  .replace(/<link id="runehall-favicon"[^>]*>/,'')
+  .replace(/(<div id="runehall-boot"[^>]*><img[^>]*src=")data:image\/png;base64,[A-Za-z0-9+/=]+"/,'$1icon-192.png"')
   .replace(script[0],`<script type="module" src="game.js" integrity="${integrity('game.js')}"></script>`)
   .replace(style[0],assetWatch+`<link rel="stylesheet" href="game.css" integrity="${integrity('game.css')}">`)
   .replace('</head>',head+shellStyle+'</head>').replace('<div id="root">',banner+'<div id="root">')
