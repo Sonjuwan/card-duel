@@ -1,6 +1,6 @@
 /* Keep the three-column navigation and let the account panel carry the crest. */
 .preview-lobby:has(.runehall-home){
-  background-image:radial-gradient(ellipse at 50% 34%,#69a1df24,transparent 56%),linear-gradient(90deg,#141a2f80,#1e304435 50%,#221c2b7c),url('./assets/runehall-hall.webp');
+  background-image:radial-gradient(ellipse at 50% 34%,#69a1df24,transparent 56%),linear-gradient(90deg,#141a2f80,#1e304435 50%,#221c2b7c),var(--rh-hall-art);
 }
 .rh-brand img{filter:drop-shadow(0 3px #392219) drop-shadow(0 7px 11px #111828)}
 .runehall-home .rh-home-account{
@@ -28,7 +28,7 @@
 .runehall-home .rh-main-actions button:active{box-shadow:inset 0 2px 5px #10182ce6}
 
 .preview-lobby .reward-road{
-  --road-art:url('./assets/runehall-hall.webp');--road-light:#27385885;
+  --road-art:var(--rh-hall-art);--road-light:#27385885;
   --road-metal:#d9b881;--road-depth:#29364f;--road-active:#80d9fa;
   border-color:var(--road-metal);
   background:linear-gradient(180deg,var(--road-light),#10152582),var(--road-art) center/cover;
@@ -64,11 +64,10 @@
 .rh-slot-delete{background:#963d44;color:#fff3e9;border:1px solid #e1aa8c}
 @media (orientation:landscape) and (max-height:540px){
   .preview-lobby:has(.runehall-home){
-    background-image:radial-gradient(ellipse at 51% 34%,#69a1df24,transparent 58%),linear-gradient(90deg,#17233b79,#253d5a2f 50%,#231d3074),url('./assets/runehall-hall-small.webp');
+    background-image:radial-gradient(ellipse at 51% 34%,#69a1df24,transparent 58%),linear-gradient(90deg,#17233b79,#253d5a2f 50%,#231d3074),var(--rh-hall-art);
   }
   .runehall-home .rh-rank-link{font-size:clamp(15px,4.35dvh,23px);gap:4px}
   .rh-rank-link .rank-crest{width:min(100%,clamp(72px,27dvh,139px))}
-  .preview-lobby .reward-road{--road-art:url('./assets/runehall-hall-small.webp')}
   .preview-lobby .reward-road[data-reward-theme="forge"]{--road-art:url('./assets/runehall-forge-small.webp')}
 }
 @media (prefers-reduced-motion:reduce){.runehall-home .rh-main-actions button{transition:none}}
