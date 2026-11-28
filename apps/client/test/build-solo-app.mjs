@@ -70,7 +70,7 @@ const assetWatch=`<script id="solo-asset-watch">(function(){
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showMissing,{once:true});else showMissing();
   },true);
   window.addEventListener('load',()=>window.setTimeout(showDelayed,15000));
-})();</script>`;
+})();</script>`.replace(/^[ \t]*\/\/.*\n/gm,'').replace(/^[ \t]+/gm,'');
 // The freely shareable one-file HTML remains unchanged. Only the installable
 // package separates large card art CSS and game code into integrity-checked
 // same-origin resources so the document itself stays small.
