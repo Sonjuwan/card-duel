@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {DEFAULT_REWARD_PATHS} from '../../../packages/reward-path-config.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {collectionBotDeck} from '../../../packages/collection-bot-deck.ts';
-import {activeRewardPath,rewardMilestones,rewardPathXp} from '../../../packages/reward-road.ts';
+import {activeRewardPath,rewardMilestones,rewardPathXp,rewardProgressXp} from '../../../packages/reward-road.ts';
 import {buildGrowth,ownedDeck,syncOwned} from '../../../packages/progression.ts';
 import {decodeAccountProfile} from '../../../packages/account-profile.ts';
 import {decodeGrowthView} from '../../client/src/account-status.ts';
@@ -126,6 +126,8 @@ test('legacy completion is kept, partial independent XP is audited, and prior su
   const migrated=syncOwned({...newProfile(),xp:5600,ownedCards:[...original.cardIds,'retired'],rank:10,questGames:12,
     rewardRoad:{selectedPathId:'expansion-1',paths:priorPaths}},full);
   assert.equal(migrated.rewardRoad?.legacyCompletionXp?.original,19300);
+  assert.deepEqual(migrated.rewardRoad?.paths.original,{xp:5600,complete:true});
+  assert.equal(rewardProgressXp(migrated,original),24900);
   assert.deepEqual(migrated.rewardRoad?.migration,{previousPathId:'expansion-1',previousPaths:priorPaths,lifetimeXp:5600});
   assert.equal(activeRewardPath(migrated,full).path.id,'expansion-1');
   assert.equal(migrated.rewardRoad?.paths['expansion-1'].xp,0);

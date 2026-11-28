@@ -7,7 +7,7 @@ import type {KeyboardEvent,MouseEvent} from 'react';
 import {RankCrest,rankTitle} from './RankCrest.tsx';
 import {playCinematicSound} from './battle-sound.ts';
 import type {AccountProfile,GrowthView,RewardPath} from '../../../packages/account-protocol.ts';
-import {activeRewardPath,rewardMilestones,rewardPathXp,rewardPaths} from '../../../packages/reward-road.ts';
+import {activeRewardPath,rewardMilestones,rewardPathXp,rewardPaths,rewardProgressXp} from '../../../packages/reward-road.ts';
 import {rankInfo} from '../../../packages/progression.ts';
 import {catalog,className} from './data.ts';
 import {BattleCard} from './battle-pieces.tsx';
@@ -42,8 +42,7 @@ export function PreviewRewards({profile,growth,onCatalog}:{profile?:AccountProfi
   const inspected=paths.find(path=>path.id===viewed)??active;
   const owned=new Set(profile.ownedCards);
   const status=(path:RewardPath)=>profile.rewardRoad?.paths[path.id]?.complete?'완료':path.id===active.id&&!path.preview?'진행 중':'잠금';
-  const progress=profile.rewardRoad?.paths[inspected.id];
-  return <RewardRoad key={inspected.id} path={inspected} owned={owned} xp={progress?.xp??0} status={status(inspected)} onCatalog={onCatalog}
+  return <RewardRoad key={inspected.id} path={inspected} owned={owned} xp={rewardProgressXp(profile,inspected)} status={status(inspected)} onCatalog={onCatalog}
     pathNav={<nav className="reward-path-picker" aria-label="보상의 길 열람">{paths.map(path=><button
       key={path.id} type="button" className="secondary" data-active={status(path)==='진행 중'} aria-pressed={inspected.id===path.id}
       onClick={()=>setViewed(path.id===active.id?undefined:path.id)}>

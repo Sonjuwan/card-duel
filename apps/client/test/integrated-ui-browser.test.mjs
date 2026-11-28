@@ -541,3 +541,39 @@ test('reward routes are browsable and legendary bundles list every card on deskt
     }finally{await page.close();}
   }
 });
+
+test('legacy reward progress is archived in IndexedDB before the migrated record is committed',{timeout:25000},async t=>{
+  const {browser,url}=await previewBrowser(t);
+  const page=await browser.newPage({viewport:{width:1280,height:800}});
+  await page.goto(url);
+  const openRewards=()=>page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
+  await openRewards();
+  await page.getByRole('heading',{name:'오리지널 보상의 길'}).waitFor();
+  const legacy=readOfflineGrowth(undefined,offlineGrowth(loadCatalog()));
+  legacy.profile.xp=50;
+  legacy.profile.ownedCards.push('harvest_golem');
+  legacy.profile.rewardRoad={selectedPathId:'original',paths:{original:{xp:40,complete:false}}};
+  const access=(record)=>page.evaluate(async record=>{
+    const request=indexedDB.open('card-duel-solo-saves-v1-ui-preview',2);
+    const db=await new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
+    try{
+      return await new Promise((resolve,reject)=>{
+        const tx=db.transaction('growth',record?'readwrite':'readonly'),store=tx.objectStore('growth');
+        const current=record?store.put(record,'player'):store.get('player');
+        const backup=store.get('before-sequential-rewards');
+        tx.oncomplete=()=>resolve({current:current.result,backup:backup.result});
+        tx.onabort=()=>reject(tx.error);
+      });
+    }finally{db.close();}
+  },record);
+  await access(legacy);
+  await page.reload();
+  await openRewards();
+  await page.getByText('50 / 24,900 XP',{exact:true}).waitFor();
+  const {current,backup}=await access(null);
+  assert.deepEqual(backup,legacy);
+  assert.equal(current.profile.rewardRoad.schema,2);
+  assert.equal(current.profile.rewardRoad.migration.previousPaths.original.xp,40);
+  assert.ok(current.profile.ownedCards.includes('harvest_golem'));
+  await page.close();
+});

@@ -26,8 +26,7 @@ export function decodeAccountProfile(input:unknown,options:{revision?:number;leg
     }else{
       if(road.schema!==2||!integer(road.reservedXp,0,Number(p.xp))||!record(road.legacyCompletionXp))return invalid();
       if(!Object.entries(road.legacyCompletionXp).every(([id,xp])=>rewardPathId(id)&&integer(xp,1)))return invalid();
-      const limit=Number(p.xp)+Object.values(road.legacyCompletionXp).reduce<number>((sum,xp)=>sum+Number(xp),0);
-      if(!Number.isSafeInteger(limit)||!validProgress(road.paths,limit))return invalid();
+      if(!validProgress(road.paths,Number(p.xp)))return invalid();
       if(road.migration!==undefined){
         const m=road.migration;
         if(!record(m)||!rewardPathId(m.previousPathId)||!record(m.previousPaths)||

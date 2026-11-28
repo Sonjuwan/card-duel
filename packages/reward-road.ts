@@ -29,12 +29,19 @@ export function rewardPathXp(path:RewardPath):number {
   return (path.preview?.unlocks??path.unlocks).at(-1)?.xp??0;
 }
 
+export function rewardProgressXp(profile:AccountProfile,path:RewardPath):number {
+  const saved=profile.rewardRoad?.paths[path.id];
+  if(!saved)return path.id===ORIGINAL_REWARD_PATH?profile.xp:0;
+  const credit=saved.complete?(profile.rewardRoad?.legacyCompletionXp?.[path.id]??0):0;
+  return Math.min(rewardPathXp(path),saved.xp+credit);
+}
+
 export function activeRewardPath(profile: AccountProfile, growth: GrowthView) {
   const paths = rewardPaths(growth);
   const path = growth.rewardRoadMode==='sequential'
     ? paths.find(item=>!profile.rewardRoad?.paths[item.id]?.complete)??paths.at(-1)!
     : paths.find(item=>item.id===profile.rewardRoad?.selectedPathId)??paths[0];
-  const xp = profile.rewardRoad?.paths[path.id]?.xp ?? (path.id === ORIGINAL_REWARD_PATH ? profile.xp : 0);
+  const xp = rewardProgressXp(profile,path);
   return {path, xp};
 }
 
@@ -80,7 +87,7 @@ export function syncRewardRoad(profile: AccountProfile, growth: GrowthView): Acc
       owned.add(card.cardId);
     }
     const complete:boolean=!blocked&&!path.preview&&used===target;
-    progress[path.id]={xp,complete};
+    progress[path.id]={xp:used,complete};
     blocked ||= !complete;
   }
   const active = paths.find(path=>!progress[path.id].complete)??paths.at(-1)!;
