@@ -574,12 +574,14 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   });
   await pending.waitFor({state:'detached'});
   assert.match(await page.locator('.own-resources .mana-number').textContent(),/^0\//);
+  assert.equal(await mana.textContent(),'0/1');
   await page.waitForTimeout(300);
   await turn.evaluate(button=>button.click());
   await page.waitForFunction(()=>window.touchActions.at(-1)==='endTurn');
   assert.deepEqual(await page.evaluate(()=>window.touchActions.slice(1,4)),['playCard','playCard','endTurn']);
   await turn.waitFor({state:'hidden'});
   await turn.waitFor({timeout:35000});
+  assert.equal(await mana.textContent(),'2/2');
   await hand.tap();
   const spell=page.locator('.own-hand button[data-preview-card="ice_shard"]');
   await spell.waitFor();
@@ -592,6 +594,7 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   });
   await page.locator('.battle-fx-layer[data-fx-kind="spell"][data-fx-side="own"]').waitFor();
   await page.waitForFunction(health=>Number(document.querySelector('.enemy-hero-zone .hero-health')?.textContent)<health,before);
+  assert.equal(await mana.textContent(),'0/2');
   assert.equal(await hand.getAttribute('aria-expanded'),await page.locator('.own-hand .battle-card').count()>0?'true':'false');
   const rail=page.locator('.impact-rail');
   await rail.locator('.impact-icon').nth(2).waitFor();
@@ -998,6 +1001,12 @@ test('desktop displays both sides’ sequential discards and scrollable public a
     assert.ok(await rail.evaluate(el=>el.scrollTop>0));
     await latest.click();
     assert.equal(await rail.evaluate(el=>el.scrollTop),0);
+    await page.evaluate(()=>window.playPublicFixture([{kind:'discard',side:0,cardId:'wolf'}],'turn'));
+    const effect=rail.getByRole('button',{name:/효과 발동/});
+    await effect.waitFor();
+    await tap(await position(0));
+    await detail.locator('.impact-effects .impact-portrait').first().waitFor();
+    assert.match(await detail.textContent(),/효과 발동.*버림/);
     await touch.detach();
   }
 });
