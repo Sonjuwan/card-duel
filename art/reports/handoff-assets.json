@@ -1,0 +1,272 @@
+{
+  "archer": {
+    "candidate": "candidates/handoff/archer.webp",
+    "sha256": "9d123dc5f546d55f341f9be65b39563eaa06cf67e2e2c6a64824526631f51ebc",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "earth_mage": {
+    "candidate": "candidates/handoff/earth_mage.webp",
+    "sha256": "08f33df4558e40d35ffa134786ddec510240a35aea90f02ce622222999565d82",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "flame_sphere": {
+    "candidate": "candidates/handoff/flame_sphere.webp",
+    "sha256": "97476cb4f455d9e624f30a92da56e5ab8e8efe39391c97700070e3b2d90b7c4f",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "어두운 배경에 붉은 화염 구체",
+    "status": "unreviewed"
+  },
+  "forest_roar": {
+    "candidate": "candidates/handoff/forest_roar.webp",
+    "sha256": "a846f0dc4cbf4779133bff004dd0f747563ccc1ad515b0ccd5d0dede7ae1ad63",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "숲 위로 솟구치는 야수의 포효",
+    "status": "unreviewed"
+  },
+  "frost_guard": {
+    "candidate": "candidates/handoff/frost_guard.webp",
+    "sha256": "2b8d57a3d06a3ac4c77ae942510291d618dfa366a9c1efd0703d93262de9c055",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "hallowed_ground": {
+    "candidate": "candidates/handoff/hallowed_ground.webp",
+    "sha256": "bcf2fa233636423736ac32f77ca374a2356b6a88e14200cf99cc21f7c7d0cb6f",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "지면에 펼쳐진 황금 정화 마법진",
+    "status": "unreviewed"
+  },
+  "herb_doctor": {
+    "candidate": "candidates/handoff/herb_doctor.webp",
+    "sha256": "f3931dd8604a1b105b4fa5a5e2a1d9ca6ea27301f3d4f620efdc65723e297e11",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "ice_shard": {
+    "candidate": "candidates/handoff/ice_shard.webp",
+    "sha256": "aa3cefec8376ce508f4a88591d170be7d7b4fb625c0dfa1ef7723a63e0bf6c01",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "푸른 배경에 빛나는 얼음 결정",
+    "status": "unreviewed"
+  },
+  "iron_bear": {
+    "candidate": "candidates/handoff/iron_bear.webp",
+    "sha256": "0ede00eb7f9050849e818a615d6f4d125a437fd74d5b124ff5f176e937f0b1b4",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "junior_inventor": {
+    "candidate": "candidates/handoff/junior_inventor.webp",
+    "sha256": "a68573fb62cc8f01603c8cb7ed3704a51a94f6385bf21608ecd62c9be9281670",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "lightning_debt": {
+    "candidate": "candidates/handoff/lightning_debt.webp",
+    "sha256": "6054bf77bf4673cf01d8017992556f016ce25a7e10b4a880b31cb241abffe58e",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "어두운 하늘에서 내려꽂히는 푸른 번개",
+    "status": "unreviewed"
+  },
+  "ogre": {
+    "candidate": "candidates/handoff/ogre.webp",
+    "sha256": "04179440e9d4c50f5cd75ea059c78e1ba557604f23b8ee91532f962cb8b09c63",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "precise_stab": {
+    "candidate": "candidates/handoff/precise_stab.webp",
+    "sha256": "a5dedc5e6536b33a44cc981f839b14798d7eb18536f654c65a2a55d78aad965f",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "보라색 궤적의 단검 일격",
+    "status": "unreviewed"
+  },
+  "recruit": {
+    "candidate": "candidates/handoff/recruit.webp",
+    "sha256": "57e1c2f75a7799cebfd05056ed94533ac2551a5b8faccdc1838455a18f4575a9",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "reef_charger": {
+    "candidate": "candidates/handoff/reef_charger.webp",
+    "sha256": "d80f34623180182cd5e7ff16028451ecb353a2b1ab2055f81a6386e61e65478e",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "reef_guard": {
+    "candidate": "candidates/handoff/reef_guard.webp",
+    "sha256": "038e6b4af701966ab42aa47120cf8e65523d01c81d5d4800eccf83048b9b8b6f",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "reef_oracle": {
+    "candidate": "candidates/handoff/reef_oracle.webp",
+    "sha256": "a6d26674f4e7fd602ad3fab69e88363a0c5a183c9ebcf85af7a82d8906c4ad8e",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "reef_scout": {
+    "candidate": "candidates/handoff/reef_scout.webp",
+    "sha256": "6ae6eed51a7284a041591bfd0977f152cbdfc0ee11772a15bb9b14b93a3f3afc",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "river_lizard": {
+    "candidate": "candidates/handoff/river_lizard.webp",
+    "sha256": "4e7d7f15dea81c2fab32573e0e451429d9dd3c06d21620c121b04afb59a7df38",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "root_bloom": {
+    "candidate": "candidates/handoff/root_bloom.webp",
+    "sha256": "30525a9330ae21708097eec66dd44bb5cc7369bb9a4332cb401a76a57ee24e94",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "뿌리로 둘러싸인 초록 마나 수정",
+    "status": "unreviewed"
+  },
+  "rust_collector": {
+    "candidate": "candidates/handoff/rust_collector.webp",
+    "sha256": "4edb28aa157960fb297e03a3e2e02706038e815cd3f9f70c075f6aafc8e855d1",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "shield_wall": {
+    "candidate": "candidates/handoff/shield_wall.webp",
+    "sha256": "d19e278d6aeffb52fda01030d0a560f769608eda4bf94e3fde676ccba50f07a1",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "성벽 앞에 빛나는 황금 방패",
+    "status": "unreviewed"
+  },
+  "soul_flame": {
+    "candidate": "candidates/handoff/soul_flame.webp",
+    "sha256": "a56422adcda9e10a599a279ebe25dbee922ad0ec173d88d6029d57e1e7e13cf3",
+    "size": [
+      300,
+      400
+    ],
+    "concept": "검보라색 혼령 불꽃",
+    "status": "unreviewed"
+  },
+  "swift_horse": {
+    "candidate": "candidates/handoff/swift_horse.webp",
+    "sha256": "d57fc8454dfdfc54ff0a21e2eb5ddc3d13af28a1c4af03c8dad66bc699b61be0",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "war_banner": {
+    "candidate": "candidates/handoff/war_banner.webp",
+    "sha256": "8b50f6545732d90c60b9fe8bf775bf949b78d0f6a772505bf56ee333517d9914",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "wild_boar": {
+    "candidate": "candidates/handoff/wild_boar.webp",
+    "sha256": "48267ef3244b02b9991125cddc9c2bbabc6ab23febd3221f7abbd0f8a63a1230",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  },
+  "wolf": {
+    "candidate": "candidates/handoff/wolf.webp",
+    "sha256": "6908a6c4251a676516a46002be27bfe9155ca8ad6b46cd71eee0dd1fe5366fd3",
+    "size": [
+      300,
+      400
+    ],
+    "concept": null,
+    "status": "unreviewed"
+  }
+}

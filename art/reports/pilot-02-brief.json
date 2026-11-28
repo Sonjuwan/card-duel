@@ -1,0 +1,49 @@
+{
+  "batch": "pilot-02",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Original RUNEHALL fantasy collectible card illustration pilot. A borderless, four-quadrant 2×2 sheet: precise equal halves, overall portrait 3:4, each separate quadrant 3:4. Paint four independent scenes with distinct silhouettes, composition and palette. No gutters, bleed between cells, text, watermark, card border or UI. Center focal motifs with margins for thumbnails. Top left, Blade Cyclone: clearly broad-area two opposing lines of muted training figures swept by a single wide silver spiral of loose blade-like slivers, viewed from above, steel brush strokes on dark red-brown slate. Top right, Toad Curse: singular transformation, wide squat amber toad at center with a broken gray stone creature's shadow dissolving into green leaf-shaped fragments behind it, cream and moss ink wash, dim ground. Bottom left, Arcane Barrier: a curved ivory porcelain shell stopping and sharply splitting one violet magical needle against its edge, graphic diagonal composition and near black background, spell is the subject. Bottom right, Iron Axe: ornate but utilitarian cold black forged bearded axe with chipped edge, leather-wrapped handle, isolated upright diagonal over a pale clay smith's cloth, clear silhouette, natural side light, expressive muted still life. Paint at highest native resolution. Mobile readability, independent quadrants.",
+  "cells": [
+    {
+      "card_id": "blade_cyclone",
+      "concept": "양 진영을 함께 훑는 은빛 칼날 소용돌이",
+      "style_family": "거친 회화체",
+      "target_axes": {
+        "range": 90,
+        "elevation": 95,
+        "temperature": 33
+      }
+    },
+    {
+      "card_id": "toad_curse",
+      "concept": "돌 그림자가 잎 조각으로 흩어지며 두꺼비로 변하는 장면",
+      "style_family": "우아한 장식화풍",
+      "target_axes": {
+        "range": 10,
+        "elevation": 35,
+        "temperature": 62
+      }
+    },
+    {
+      "card_id": "arcane_barrier",
+      "concept": "도자기 껍질 모양 결계가 보라색 마력을 꺾는 순간",
+      "style_family": "만화적 판타지",
+      "target_axes": {
+        "range": 14,
+        "direction": 80,
+        "temperature": 23
+      }
+    },
+    {
+      "card_id": "iron_axe",
+      "concept": "옅은 천 위에 놓인 이 빠진 검은 대장간 도끼",
+      "style_family": "양식화된 반실사",
+      "target_axes": {
+        "gear_scale": 68,
+        "wear": 77,
+        "temperature": 42
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "batch": "pilot-01",
+  "rows": 2,
+  "columns": 2,
+  "tool": "OpenAI ImageGen",
+  "prompt": "Create an original RUNEHALL fantasy card art pilot sheet, exactly 2 columns by 2 rows with no gaps and no frames. Overall portrait 3:4 aspect ratio, each quadrant independent with 3:4 ratio, no subjects cross quadrant lines. No letters numbers or watermarks. Each focal silhouette reads as a thumbnail and is centrally placed within its quadrant, comfortable margins and muted simple environments. Upper left: Iron Bear, an original giant honey-brown bear in scuffed blue-black layered iron shoulder plates, standing defensively across a narrow stone gate, side-on paw braced, solid silhouette and a warm orange reflected light, painterly expressive fantasy. Upper right: Gray Wolf, alert silver wolf moving laterally to the right along snow over a wind-felled trunk, tail low, paper-cut-inspired angular shapes in lilac and dark slate, close forest only as tonal planes. Lower left: River Lizard, squat mossy olive lizard with a sharply distinctive triangular frill breaking the still water, viewed from directly above, silhouette separated from deep teal ripples, ornate watercolor. Lower right: Charging Boar, stocky russet boar charges across ochre leaves from a low three-quarter angle, two thick ivory tusks and black mane as focal accents, bold expressive gouache diagonals, calm pale autumn boulders behind. These are original non-franchise paintings for different cards, distinct composition, lighting, style and silhouette, interior shading crisply legible. Render at highest available native resolution.",
+  "cells": [
+    {
+      "card_id": "iron_bear",
+      "focal_subject": "철갑 곰",
+      "concept": "철갑을 두른 곰이 좁은 관문을 몸으로 막는다.",
+      "action_story": "철갑을 두른 곰이 좁은 관문을 몸으로 막는다.",
+      "background_subject": "관문과 희미한 오렌지빛",
+      "style_family": "거친 회화체",
+      "target_axes": {
+        "body_bulk": 88,
+        "gear_scale": 80,
+        "motion": 43,
+        "yaw": 85,
+        "temperature": 78
+      }
+    },
+    {
+      "card_id": "wolf",
+      "focal_subject": "회색 늑대",
+      "concept": "회색 늑대가 눈 덮인 쓰러진 나무를 옆으로 건넌다.",
+      "action_story": "회색 늑대가 눈 덮인 쓰러진 나무를 옆으로 건넌다.",
+      "background_subject": "보라빛 눈 덮인 숲",
+      "style_family": "만화적 판타지",
+      "target_axes": {
+        "body_bulk": 37,
+        "angularity": 82,
+        "motion": 64,
+        "yaw": 95,
+        "temperature": 22
+      }
+    },
+    {
+      "card_id": "river_lizard",
+      "focal_subject": "강의 도마뱀",
+      "concept": "넓은 세모 볏의 도마뱀이 물결을 가른다.",
+      "action_story": "넓은 세모 볏의 도마뱀이 물결을 가른다.",
+      "background_subject": "연잎과 청록색 수면",
+      "style_family": "우아한 장식화풍",
+      "target_axes": {
+        "body_bulk": 24,
+        "motion": 39,
+        "elevation": 98,
+        "temperature": 46
+      }
+    },
+    {
+      "card_id": "wild_boar",
+      "focal_subject": "멧돼지 돌격수",
+      "concept": "검은 갈기와 상아색 엄니의 적갈색 멧돼지가 낙엽을 가르며 돌진한다.",
+      "action_story": "검은 갈기와 상아색 엄니의 적갈색 멧돼지가 낙엽을 가르며 돌진한다.",
+      "background_subject": "가을 바위와 옅은 낙엽",
+      "style_family": "장엄한 극화체",
+      "target_axes": {
+        "body_bulk": 69,
+        "motion": 94,
+        "elevation": 15,
+        "temperature": 89
+      }
+    }
+  ]
+}

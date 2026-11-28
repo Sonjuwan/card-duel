@@ -1,0 +1,5620 @@
+{
+  "design_version": "Runehall T1100",
+  "runtime_catalog": "v0.23.0.json",
+  "counts": {
+    "review": 281,
+    "matched": 156,
+    "missing": 170
+  },
+  "runtime_only_ids": [
+    "__flame_totem",
+    "__healing_totem",
+    "__magic_totem",
+    "__squire",
+    "__stone_totem"
+  ],
+  "removed_design_ids": [],
+  "runtime_fingerprint": "a9f50baef528188b81bc663cb463f465d17689410b1b645bc937086fc3d1bdd5",
+  "cards": {
+    "shield_wall": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "방어도 4 획득. 이번 턴 내 영웅이 하수인을 공격했다면 카드 1장 뽑기",
+          "runtime": "방어도 5를 얻고 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "iron_axe": {
+      "status": "matched",
+      "differences": {}
+    },
+    "battle_cry": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "전열 돌파",
+          "runtime": "돌격 명령"
+        },
+        "description": {
+          "design": "아군 하수인 하나에게 공격력 +2. 돌파 부여",
+          "runtime": "아군 하수인 하나에게 공격력 +2 및 돌진을 줍니다"
+        }
+      }
+    },
+    "blood_veteran": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 다른 아군 하수인이 전투로 피해를 받고 살아남을 때마다 방어도 2 획득",
+          "runtime": "아군 하수인이 피해를 받을 때마다 방어도 1 획득"
+        }
+      }
+    },
+    "final_stand": {
+      "status": "matched",
+      "differences": {}
+    },
+    "fatal_finish": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "부상당한 적 하수인 하나 처치",
+          "runtime": "부상당한 적 하수인을 제거합니다"
+        }
+      }
+    },
+    "great_waraxe": {
+      "status": "matched",
+      "differences": {}
+    },
+    "test_of_steel": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "하수인 하나에게 피해 1. 아군이며 살아남았다면 카드 1장 뽑고 방어도 2 획득",
+          "runtime": "하수인 하나에게 피해 2. 살아남으면 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "blade_cyclone": {
+      "status": "matched",
+      "differences": {}
+    },
+    "twin_cleave": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "서로 다른 무작위 적 하수인 최대 2기에게 각각 피해 2",
+          "runtime": "서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 적이 둘 이상 필요합니다"
+        }
+      }
+    },
+    "champion_strike": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "이번 턴 내 영웅 공격력 +3. 이미 장착한 무기가 있다면 방어도 2 획득",
+          "runtime": "이번 턴 내 영웅 공격력 +4"
+        }
+      }
+    },
+    "charge_officer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 직접 낸 다른 공격력 3 이하 하수인에게 돌파 부여",
+          "runtime": "다른 아군 하수인이 소환될 때 공격력이 3 이하이면 돌진을 부여합니다"
+        }
+      }
+    },
+    "vanguard_elite": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "망령 선봉대",
+          "runtime": "정예 선봉대"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "돌파",
+          "runtime": "돌진"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "inner_wrath": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에 피해 1 및 공격력 +2",
+          "runtime": "하수인 하나에게 피해 1을 주고 공격력을 2 높입니다"
+        }
+      }
+    },
+    "battle_frenzy": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득",
+          "runtime": "부상당한 하수인 하나에게 +3/+3"
+        }
+      }
+    },
+    "battle_rage": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "부상당한 아군 캐릭터 2명당 카드 1장 뽑기(올림). 최대 3장",
+          "runtime": "부상당한 아군 캐릭터 수만큼 카드를 뽑습니다"
+        }
+      }
+    },
+    "harsh_overseer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "갑판 감독관",
+          "runtime": "가혹한 감독관"
+        },
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        }
+      }
+    },
+    "war_smith": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "함선 대장장이",
+          "runtime": "전쟁 대장장이"
+        },
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득",
+          "runtime": "전투의 함성: 2/2 무기를 장착합니다"
+        }
+      }
+    },
+    "frenzy_fighter": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mortal_blow": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정)",
+          "runtime": "캐릭터 하나에게 피해 4. 내 영웅 생명력이 12 이하이면 피해 6"
+        }
+      }
+    },
+    "weapon_upgrade": {
+      "status": "matched",
+      "differences": {}
+    },
+    "brawl": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "전선 붕괴",
+          "runtime": "난투"
+        },
+        "description": {
+          "design": "각 전장에서 공격력이 가장 높은 하수인 1기씩을 남기고 나머지를 처치. 동률은 무작위",
+          "runtime": "무작위 하수인 하나를 제외한 모든 하수인을 처치합니다"
+        }
+      }
+    },
+    "shield_slam": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 내 방어도만큼 피해. 최대 8",
+          "runtime": "내 방어도만큼 하수인 하나에게 피해를 줍니다"
+        }
+      }
+    },
+    "gorehowl": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "붉은 쇄성검",
+          "runtime": "피의 울음소리"
+        },
+        "description": {
+          "design": "적 하수인을 공격해 처치하면 내구도 대신 공격력이 1 감소(공격력 최소 1, 1이면 내구도 소비)",
+          "runtime": "하수인을 공격할 때 내구도 대신 공격력이 1 감소합니다"
+        },
+        "attack": {
+          "design": 6,
+          "runtime": 7
+        },
+        "durability": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "grommash_hellscream": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "철혈장군 바르칸",
+          "runtime": "전쟁의 광전사"
+        },
+        "description": {
+          "design": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전투의 함성: 방어도 5 획득",
+          "runtime": "돌진. 격노: 공격력 +6"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "lightning_debt": {
+      "status": "matched",
+      "differences": {}
+    },
+    "thunderstorm": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "모든 적 하수인에게 피해 2. 현재 잠긴 마나 수정이 2개 이상이면 대신 피해 3. 과부하 (2)",
+          "runtime": "적 하수인 각각에게 무작위 피해 2~3. 과부하 (2)"
+        }
+      }
+    },
+    "wind_blessing": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에게 이번 턴 질풍 부여. 이번 턴 그 하수인의 두 번째 공격은 적 하수인만 대상으로 가능",
+          "runtime": "하수인 하나에게 질풍을 부여합니다"
+        }
+      }
+    },
+    "storm_mace": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ancestral_renewal": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나를 완전 회복시키고 도발 부여",
+          "runtime": "하수인 하나의 생명력을 완전히 회복시키고 도발을 부여합니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "totem_resilience": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "모든 아군 토템에게 생명력 +2. 아군 토템이 없으면 기본 토템 1기 무작위 소환",
+          "runtime": "내 토템 전부의 생명력을 2 높입니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "frost_jolt": {
+      "status": "matched",
+      "differences": {}
+    },
+    "stone_edge": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ember_totem": {
+      "status": "matched",
+      "differences": {}
+    },
+    "toad_curse": {
+      "status": "matched",
+      "differences": {}
+    },
+    "wind_oracle": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "산호의 전령",
+          "runtime": "바람의 전령"
+        },
+        "tribe": {
+          "design": "murloc",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 질풍 및 공격할 때마다 전투 강화 2 부여. 이번 턴 그 하수인의 두 번째 공격은 적 하수인만 가능",
+          "runtime": "전투의 함성: 아군 하수인 하나에게 질풍을 부여합니다"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "blood_ritual": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "이번 턴 모든 아군 하수인 공격력 +2. 아군 토템과 멀록은 생명력 +1도 획득",
+          "runtime": "이번 턴 내 하수인 모두의 공격력 +3"
+        }
+      }
+    },
+    "flame_spirit": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 적 하수인 하나에게 피해 3. 잠긴 마나 수정이 있거나 공명이면 방어도 2 획득",
+          "runtime": "전투의 함성: 캐릭터 하나에게 피해 3"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "dust_wraith": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "모래 정령",
+          "runtime": "모래의 혼령"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "질풍. 과부하 (1)",
+          "runtime": "질풍. 과부하 (2)"
+        },
+        "attack": {
+          "design": 2,
+          "runtime": 3
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "earth_shock": {
+      "status": "matched",
+      "differences": {}
+    },
+    "forked_bolt": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2)",
+          "runtime": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2)"
+        }
+      }
+    },
+    "storm_elemental": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴에 처음 과부하 카드 사용 시 +1/+1. 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 공격력 +1",
+          "runtime": "과부하 카드 사용 때마다 +1/+1"
+        }
+      }
+    },
+    "lava_burst": {
+      "status": "matched",
+      "differences": {}
+    },
+    "spirit_pack": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mana_tide": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기",
+          "runtime": "내 턴 종료마다 카드 한 장 뽑기"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "ancestor_spirit": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에 죽음의 메아리: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가",
+          "runtime": "하수인 하나에게 죽음의 메아리: 같은 하수인 다시 소환"
+        }
+      }
+    },
+    "far_sight": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "폭풍의 예견",
+          "runtime": "천리안"
+        },
+        "description": {
+          "design": "카드 1장 뽑기. 현재 잠긴 마나 수정 수만큼 그 카드 비용 감소. 최소 1마나, 최대 감소 3",
+          "runtime": "카드를 1장 뽑습니다. 그 카드의 비용이 (3) 감소합니다"
+        }
+      }
+    },
+    "doomhammer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "천둥 망치",
+          "runtime": "둠해머"
+        },
+        "description": {
+          "design": "질풍. 과부하 (2). 내 영웅이 하수인을 공격하여 처치할 때마다 무기 내구도 +1(턴당 1회)",
+          "runtime": "질풍, 과부하: (2)"
+        },
+        "durability": {
+          "design": 5,
+          "runtime": 8
+        }
+      }
+    },
+    "earth_elemental": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 과부하 (2). 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 생명력 2 회복",
+          "runtime": "도발, 과부하: (3)"
+        },
+        "cost": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "alakir": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "천공의 중재자 라산",
+          "runtime": "바람 군주"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 전투의 함성: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여",
+          "runtime": "질풍, 돌진, 천상의 보호막, 도발"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 3
+        },
+        "health": {
+          "design": 7,
+          "runtime": 5
+        }
+      }
+    },
+    "storm_retreat": {
+      "status": "matched",
+      "differences": {}
+    },
+    "twin_strike": {
+      "status": "matched",
+      "differences": {}
+    },
+    "shadow_duelist": {
+      "status": "matched",
+      "differences": {}
+    },
+    "precise_stab": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "부상당하지 않은 적 하수인 하나에게 피해 2",
+          "runtime": "부상당하지 않은 하수인에게 피해 2"
+        }
+      }
+    },
+    "weapon_hone": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 무기 공격력 +1 및 내구도 +1. 무기가 없으면 1/1 단검 장착",
+          "runtime": "장착한 내 무기의 공격력을 2 높입니다"
+        }
+      }
+    },
+    "ambush_dagger": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 적 하수인에게 피해 1. 연계: 대신 피해 3",
+          "runtime": "전투의 함성: 캐릭터 하나에게 피해 1. 연계: 피해 2"
+        }
+      }
+    },
+    "night_strike": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인에게 피해 2. 이번 턴 내 영웅이 공격했다면 대신 피해 3",
+          "runtime": "상대 영웅에게 피해 3"
+        }
+      }
+    },
+    "needle_cut": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인에게 피해 1. 카드 1장 뽑기. 이번 턴 내 영웅이 공격했다면 피해 1 추가",
+          "runtime": "캐릭터 하나에게 피해 1. 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "knife_fan": {
+      "status": "matched",
+      "differences": {}
+    },
+    "silent_execution": {
+      "status": "matched",
+      "differences": {}
+    },
+    "shadow_rapier": {
+      "status": "matched",
+      "differences": {}
+    },
+    "smoke_escape": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "모든 하수인을 현재 조종자의 손으로 반환. 내 반환된 하수인 중 무작위 1기의 비용 1 감소",
+          "runtime": "전장에 있는 모든 하수인을 현재 조종자의 손으로 돌려보냅니다"
+        }
+      }
+    },
+    "rapid_mission": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "카드 3장 뽑기. 이번 턴 내 영웅이 공격했다면 방어도 3 획득",
+          "runtime": "카드 네 장을 뽑습니다"
+        },
+        "cost": {
+          "design": 6,
+          "runtime": 7
+        }
+      }
+    },
+    "shadow_step": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나를 손으로 반환. 비용 2 감소, 최소 1마나. 같은 원본 개체에 이 효과의 할인 중첩 불가",
+          "runtime": "아군 하수인 하나를 손패로 돌리고 비용을 2 낮춥니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "cold_blade": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "이번 턴 아군 하수인 하나 공격력 +2. 연계: 대신 +4",
+          "runtime": "하수인 공격력 +2. 연계: 추가로 +2"
+        }
+      }
+    },
+    "smoke_veil": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 연계: 대신 서로 다른 아군 하수인 최대 2기(무작위)",
+          "runtime": "다음 내 턴 시작까지 아군 하수인 전부 은신"
+        }
+      }
+    },
+    "treachery": {
+      "status": "matched",
+      "differences": {}
+    },
+    "bandit_leader": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        },
+        "description": {
+          "design": "연계: 2/1 도적단 선원 소환",
+          "runtime": "연계: 2/1 도적 토큰 소환"
+        }
+      }
+    },
+    "blade_burst": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 무기를 파괴하고 그 공격력만큼 모든 적 하수인에게 피해",
+          "runtime": "내 무기를 파괴하고 그 공격력만큼 모든 적 캐릭터에 피해"
+        }
+      }
+    },
+    "skull_strike": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 3. 연계 또는 잔혼이면 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외",
+          "runtime": "적 영웅에게 피해 2. 연계: 다음 내 턴 시작에 이 카드가 손으로 돌아옵니다"
+        }
+      }
+    },
+    "masked_agent": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1",
+          "runtime": "전투의 함성: 아군 하수인 하나에게 은신 부여"
+        },
+        "health": {
+          "design": 3,
+          "runtime": 4
+        }
+      }
+    },
+    "preparation": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "잠행 준비",
+          "runtime": "마음가짐"
+        },
+        "description": {
+          "design": "이번 턴 다음 주문에 예약 할인 2(최소 0마나). 동일 효과 중첩 불가",
+          "runtime": "이번 턴에 내는 다음 주문의 비용이 (3) 감소합니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "patient_assassin": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "망령 암살자",
+          "runtime": "침착한 암살자"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "은신. 독성",
+          "runtime": "은신. 피해를 준 하수인을 처치합니다"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "kidnapper": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "그림자 운반책",
+          "runtime": "납치범"
+        },
+        "description": {
+          "design": "전투의 함성: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소",
+          "runtime": "연계: 하수인 하나를 현재 조종자의 손으로 돌려보냅니다"
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        },
+        "health": {
+          "design": 5,
+          "runtime": 3
+        }
+      }
+    },
+    "edwin_vancleef": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "밤길의 선장 베리스",
+          "runtime": "그림자단 두목"
+        },
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회)",
+          "runtime": "연계: 이번 턴 앞서 사용한 카드마다 +2/+2"
+        },
+        "cost": {
+          "design": 5,
+          "runtime": 3
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 2
+        },
+        "health": {
+          "design": 5,
+          "runtime": 2
+        }
+      }
+    },
+    "light_guard": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에게 천상의 보호막 부여",
+          "runtime": "하수인 하나에게 천상의 보호막을 부여합니다"
+        }
+      }
+    },
+    "humbling_light": {
+      "status": "matched",
+      "differences": {}
+    },
+    "healing_hammer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 영웅이 하수인을 공격한 후 생명력 2 회복",
+          "runtime": "영웅이 공격하기 직전 생명력 2를 회복합니다"
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 4
+        },
+        "durability": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "valor_blessing": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나 공격력 +2. 이미 천상의 보호막이 있다면 생명력 +1도 부여",
+          "runtime": "하수인 하나의 공격력을 3 높입니다"
+        }
+      }
+    },
+    "dawn_mace": {
+      "status": "matched",
+      "differences": {}
+    },
+    "restoring_ray": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 캐릭터 하나의 생명력 5 회복. 실제로 3 이상 회복하면 방어도 1 획득",
+          "runtime": "캐릭터 하나의 생명력을 6 회복합니다"
+        }
+      }
+    },
+    "judgment_hammer": {
+      "status": "matched",
+      "differences": {}
+    },
+    "sovereign_blessing": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에게 +3/+4. 대상이 도발 또는 용족이거나 용의 기운을 충족하면 천상의 보호막 부여",
+          "runtime": "하수인 하나의 공격력과 생명력을 각각 4 높입니다"
+        }
+      }
+    },
+    "hallowed_ground": {
+      "status": "matched",
+      "differences": {}
+    },
+    "crown_sentinel": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "왕관의 수호룡",
+          "runtime": "왕관의 파수꾼"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 전투의 함성: 내 영웅 생명력 4 회복. 용의 기운: 대신 6 회복",
+          "runtime": "전투의 함성: 내 영웅의 생명력을 6 회복합니다"
+        },
+        "health": {
+          "design": 7,
+          "runtime": 6
+        }
+      }
+    },
+    "eye_for_eye": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "성광의 응답",
+          "runtime": "되갚음"
+        },
+        "description": {
+          "design": "비밀: 상대 턴 내 영웅이 공격 피해를 받으면 공격자에게 피해 2, 내 영웅 생명력 2 회복(영웅 생존 시)",
+          "runtime": "비밀: 내 영웅이 피해를 입으면 적 영웅에게 같은 피해"
+        }
+      }
+    },
+    "noble_sacrifice": {
+      "status": "matched",
+      "differences": {}
+    },
+    "redemption": {
+      "status": "matched",
+      "differences": {}
+    },
+    "repentance": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전투의 함성 해결 후 살아 있는 그 하수인에게 피해 3",
+          "runtime": "비밀: 적이 하수인을 내면 생명력을 1로 설정"
+        }
+      }
+    },
+    "wisdom_blessing": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에게 내 턴 첫 공격 완료 후 카드 1장 뽑는 능력 부여(턴당 1회)",
+          "runtime": "하수인 하나가 공격할 때마다 내 카드 한 장 뽑기"
+        }
+      }
+    },
+    "silver_protector": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "은빛 새끼용",
+          "runtime": "은빛 보호자"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여",
+          "runtime": "전투의 함성: 아군 하수인 하나에게 천상의 보호막"
+        }
+      }
+    },
+    "equality": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "성광의 저울",
+          "runtime": "평등"
+        },
+        "description": {
+          "design": "모든 하수인의 현재 및 최대 생명력을 2로 설정. 기존 1인 하수인은 변경하지 않음",
+          "runtime": "모든 하수인의 생명력을 1로 변경"
+        },
+        "cost": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "divine_favor": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 수만큼 카드 뽑기. 최대 3장",
+          "runtime": "적 손패 수와 같아질 때까지 카드 뽑기"
+        }
+      }
+    },
+    "peacekeeper": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경",
+          "runtime": "전투의 함성: 적 하수인 하나의 공격력을 1로 설정"
+        }
+      }
+    },
+    "blessed_champion": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여",
+          "runtime": "하수인 하나의 공격력 두 배"
+        }
+      }
+    },
+    "holy_wrath": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8)",
+          "runtime": "카드 한 장을 뽑고 그 기본 비용만큼 대상에게 피해"
+        }
+      }
+    },
+    "lay_on_hands": {
+      "status": "matched",
+      "differences": {}
+    },
+    "avenging_wrath": {
+      "status": "matched",
+      "differences": {}
+    },
+    "sword_of_justice": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "빛의 제련검",
+          "runtime": "정의의 칼날"
+        },
+        "description": {
+          "design": "내 턴에 직접 낸 첫 하수인에게 +1/+2를 부여하고 내구도 1 소비",
+          "runtime": "내가 하수인을 소환할 때마다 그 하수인에게 +1/+1을 부여하고 내구도가 1 감소합니다"
+        },
+        "durability": {
+          "design": 4,
+          "runtime": 5
+        }
+      }
+    },
+    "tirion_fordring": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "새벽기사단장 에드란",
+          "runtime": "빛의 수호기사"
+        },
+        "description": {
+          "design": "도발. 천상의 보호막. 내 턴 종료 시 다른 보호막 없는 아군 하수인 중 생명력이 가장 낮은 하수인 하나에게 천상의 보호막 부여. 동률 무작위",
+          "runtime": "천상의 보호막, 도발. 죽음의 메아리: 5/3 무기 장착"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        },
+        "health": {
+          "design": 8,
+          "runtime": 6
+        }
+      }
+    },
+    "wild_arrow": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "캐릭터 하나에게 피해 3. 대상이 하수인이며 아군 야수가 있으면 대신 피해 5",
+          "runtime": "캐릭터 하나에게 피해 3. 아군 야수가 있으면 피해 5"
+        }
+      }
+    },
+    "tripwire": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "비밀: 적이 하수인을 직접 내고 전투의 함성 해결 후 그 하수인이 살아 있으면 피해 3",
+          "runtime": "비밀: 적이 하수인을 내면 피해 4"
+        }
+      }
+    },
+    "wild_tracker": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 다른 아군 야수가 직접 사용되면 카드 1장 뽑기",
+          "runtime": "다른 아군 야수가 소환될 때마다 카드 한 장을 뽑습니다"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "fire_trap": {
+      "status": "matched",
+      "differences": {}
+    },
+    "hunter_bow": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 비밀이 발동할 때마다 내구도 +1(턴당 1회)",
+          "runtime": "어느 쪽이든 비밀이 발동하면 내구도 +1"
+        }
+      }
+    },
+    "hidden_arrow": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함",
+          "runtime": "무작위 적 하수인 하나 제거"
+        }
+      }
+    },
+    "prey_mark": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "급소 표식",
+          "runtime": "사냥감 표식"
+        },
+        "description": {
+          "design": "적 하수인 하나의 현재 및 최대 생명력을 2로 설정. 기존 생명력 1이면 유지",
+          "runtime": "하수인 하나의 생명력을 1로 바꿉니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "arcane_arrow": {
+      "status": "matched",
+      "differences": {}
+    },
+    "forest_wolf": {
+      "status": "matched",
+      "differences": {}
+    },
+    "companion_call": {
+      "status": "matched",
+      "differences": {}
+    },
+    "double_volley": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "서로 다른 무작위 적 하수인 최대 2기에 피해 3",
+          "runtime": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다"
+        }
+      }
+    },
+    "beast_tamer": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tundra_beast": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 직접 낸 다른 아군 야수에게 돌파 부여",
+          "runtime": "내 야수 모두에게 돌진을 부여하는 지속 효과"
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "tracking_trail": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "덱 맨 위 최대 3장 중 1장을 선택하여 손에 넣고 나머지는 원래 순서로 덱 맨 아래에 둔다",
+          "runtime": "덱 맨 위의 카드 최대 세 장 중 하나를 손패에 넣고 나머지는 버립니다"
+        }
+      }
+    },
+    "scavenger": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "다른 아군 야수가 전투로 사망할 때마다 +1/+1",
+          "runtime": "다른 아군 야수 사망마다 +2/+1"
+        }
+      }
+    },
+    "freeze_trap": {
+      "status": "matched",
+      "differences": {}
+    },
+    "hound_release": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 수만큼 1/1 돌파 사냥개 소환. 최대 5기",
+          "runtime": "적 하수인 수만큼 1/1 돌진 사냥개 소환"
+        }
+      }
+    },
+    "misdirection": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음",
+          "runtime": "비밀: 내 영웅 공격 시 공격 대상을 다른 무작위 캐릭터로 바꿈"
+        }
+      }
+    },
+    "highmane": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "죽음의 메아리: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여",
+          "runtime": "죽음의 메아리: 2/2 하이에나 둘 소환"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "explosive_shot": {
+      "status": "matched",
+      "differences": {}
+    },
+    "flare": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 은신 해제 및 적 비밀 제거. 카드 1장 뽑기",
+          "runtime": "모든 하수인 은신 해제, 적 비밀 제거, 카드 한 장 뽑기"
+        },
+        "cost": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "bestial_wrath": {
+      "status": "matched",
+      "differences": {}
+    },
+    "snake_trap": {
+      "status": "matched",
+      "differences": {}
+    },
+    "gladiators_longbow": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "추적자의 장궁",
+          "runtime": "검투사의 장궁"
+        },
+        "description": {
+          "design": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기",
+          "runtime": "내 영웅이 공격하는 동안 면역 상태가 됩니다"
+        }
+      }
+    },
+    "king_krush": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "태고의 포식자 그라노스",
+          "runtime": "거대 공룡왕"
+        },
+        "description": {
+          "design": "전투의 함성: 적 하수인 하나에게 피해 6. 그 하수인이 사망하면 천상의 보호막 획득. 도발",
+          "runtime": "돌진"
+        }
+      }
+    },
+    "wild_growth": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "싹틔우기",
+          "runtime": "생명의 기운"
+        },
+        "description": {
+          "design": "이번 턴 사용 가능 마나 2 획득. 최대 10",
+          "runtime": "이번 턴에 마나 2를 얻습니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "forest_blessing": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "선택: 다른 모든 아군 하수인 생명력 +1 및 이번 턴 공격력 +1 / 3/2 야성 표범 소환",
+          "runtime": "선택: 아군 하수인 모두 +1/+1 / 3/2 야수 소환"
+        }
+      }
+    },
+    "root_bloom": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "빈 마나 수정 1개 획득. 최대 마나가 10이면 대신 카드 1장 뽑기",
+          "runtime": "빈 마나 수정 1개를 얻습니다. 최대 마나가 10이면 대신 0마나 드로우 카드를 얻습니다"
+        }
+      }
+    },
+    "nature_wave": {
+      "status": "matched",
+      "differences": {}
+    },
+    "nature_choice": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ancient_warden": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "숲의 수호령",
+          "runtime": "고대의 숲지기"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명: 선택한 효과 해결 후 정령 1장 탐색",
+          "runtime": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵"
+        },
+        "health": {
+          "design": 3,
+          "runtime": 4
+        }
+      }
+    },
+    "grove_choice": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발",
+          "runtime": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발"
+        }
+      }
+    },
+    "moon_spark": {
+      "status": "matched",
+      "differences": {}
+    },
+    "thorn_claw": {
+      "status": "matched",
+      "differences": {}
+    },
+    "wild_mark": {
+      "status": "matched",
+      "differences": {}
+    },
+    "verdant_touch": {
+      "status": "matched",
+      "differences": {}
+    },
+    "forest_roar": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "이번 턴 모든 아군 하수인 공격력 +2. 내 영웅 공격력 +1",
+          "runtime": "이번 턴 모든 아군 캐릭터의 공격력 +2"
+        }
+      }
+    },
+    "raking_storm": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 4. 나머지 적 하수인에게 피해 1",
+          "runtime": "선택한 적에게 피해 4, 나머지 적 캐릭터에게 피해 1"
+        }
+      }
+    },
+    "star_fall": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 5. 대형 하수인 1장 탐색. 용의 기운: 방어도 2 획득",
+          "runtime": "캐릭터 하나에게 피해 5. 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "ironwood_guardian": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "철목의 정령",
+          "runtime": "철목 수호자"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 전투의 함성: 내 영웅 생명력 3 회복. 공명: 대신 5 회복",
+          "runtime": "도발"
+        },
+        "attack": {
+          "design": 7,
+          "runtime": 8
+        },
+        "health": {
+          "design": 9,
+          "runtime": 8
+        }
+      }
+    },
+    "return_to_earth": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나를 처치하고 상대가 카드 2장 뽑기",
+          "runtime": "하수인 하나를 제거하고 상대에게 카드 두 장을 뽑게 합니다"
+        },
+        "cost": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "forest_soul": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽음의 메아리: 2/2 나무 정령 소환 부여",
+          "runtime": "아군 하수인 전부에게 죽음의 메아리: 2/2 나무 정령 소환"
+        }
+      }
+    },
+    "shape_guardian": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "선택: 발톱 야수 형태(4/4, 돌파) / 수호 야수 형태(4/6, 도발). 두 형태 모두 야수",
+          "runtime": "선택: 4/4 돌진 형태 / 4/6 도발 형태"
+        }
+      }
+    },
+    "wild_surge": {
+      "status": "matched",
+      "differences": {}
+    },
+    "fanged_bite": {
+      "status": "matched",
+      "differences": {}
+    },
+    "fertile_land": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득",
+          "runtime": "선택: 채워진 마나 수정 2개 / 카드 3장 뽑기"
+        }
+      }
+    },
+    "force_of_nature": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "숲의 방위대",
+          "runtime": "자연의 군대"
+        },
+        "description": {
+          "design": "도발과 돌파를 가진 2/2 나무정령 3기 소환",
+          "runtime": "돌진을 가진 2/2 나무정령을 3마리 소환합니다. 이번 턴이 끝날 때 처치됩니다"
+        }
+      }
+    },
+    "ancient_of_lore": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복",
+          "runtime": "선택: 카드를 2장 뽑거나 생명력을 5 회복합니다"
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "ancient_of_war": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "산림의 용",
+          "runtime": "전쟁의 고대정령"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "description": {
+          "design": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발",
+          "runtime": "선택: 공격력 +5 또는 생명력 +5와 도발을 얻습니다"
+        }
+      }
+    },
+    "cenarius": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "숲의 현자 엘드룬",
+          "runtime": "숲의 반신"
+        },
+        "description": {
+          "design": "선택: 손의 대형 하수인 최대 3장에 +2/+2 / 다른 모든 아군 하수인에게 +1/+2 및 도발",
+          "runtime": "선택: 다른 아군 하수인 +2/+2 또는 도발 2/2 나무정령 둘 소환"
+        }
+      }
+    },
+    "soul_flame": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 4. 내 영웅에게 피해 2",
+          "runtime": "캐릭터 하나에게 피해 4. 무작위 손패 한 장을 버립니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "imp_scout": {
+      "status": "matched",
+      "differences": {}
+    },
+    "demon_pact": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 악마 또는 언데드 하나를 처치합니다. 성공하면 내 영웅의 생명력을 5 회복합니다. 언데드였다면 대신 3 회복",
+          "runtime": "악마 하나를 제거하고 내 영웅 생명력을 5 회복합니다"
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "decay_mark": {
+      "status": "matched",
+      "differences": {}
+    },
+    "life_thread": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "하수인 하나에게 피해 1. 이 피해로 사망하면 카드 1장 뽑기",
+          "runtime": "하수인 하나에게 피해 1. 죽으면 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "void_sentinel": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tempting_fiend": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 내 영웅에게 피해 3",
+          "runtime": "전투의 함성: 무작위 손패 한 장을 버립니다"
+        }
+      }
+    },
+    "life_siphon": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 3. 내 영웅 생명력 2 회복",
+          "runtime": "캐릭터 하나에게 피해 2. 내 영웅 생명력을 2 회복합니다"
+        }
+      }
+    },
+    "shadow_lance": {
+      "status": "matched",
+      "differences": {}
+    },
+    "infernal_blast": {
+      "status": "matched",
+      "differences": {}
+    },
+    "abyssal_colossus": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 자신을 제외한 모든 하수인에게 피해 1. 내 영웅에게 피해 2",
+          "runtime": "전투의 함성: 자신을 제외한 모든 캐릭터에게 피해 1"
+        }
+      }
+    },
+    "blood_imp": {
+      "status": "matched",
+      "differences": {}
+    },
+    "overpower": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에 이번 턴 +3/+3. 턴 종료 시 그 하수인 처치",
+          "runtime": "아군 하수인 하나에게 +4/+4. 내 턴 종료에 제거됩니다"
+        }
+      }
+    },
+    "demon_seek": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복",
+          "runtime": "덱에서 악마 2장을 뽑습니다. 부족하면 1/1 임프를 보충합니다"
+        }
+      }
+    },
+    "demon_gate": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "묘역의 문지기",
+          "runtime": "소환의 문"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴에 처음 직접 내는 대형 악마의 비용 2 감소. 최소 2마나. 동일 효과 중첩 불가",
+          "runtime": "내 하수인 비용 -2. 이 효과로 1 미만이 되지 않습니다"
+        },
+        "attack": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "infernal_fire": {
+      "status": "matched",
+      "differences": {}
+    },
+    "fel_guard": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "도발. 전투의 함성: 내 영웅에게 피해 3",
+          "runtime": "도발. 전투의 함성: 내 마나 수정 1개 잃음"
+        }
+      }
+    },
+    "void_devourer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득",
+          "runtime": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다"
+        }
+      }
+    },
+    "shadow_flame": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나를 처치하고 사망 직전 공격력만큼 모든 적 하수인에게 피해(최대 8)",
+          "runtime": "아군 하수인 하나를 제거하고 그 공격력만큼 적 하수인 전부에게 피해"
+        }
+      }
+    },
+    "doom_guard": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "돌파. 전투의 함성: 내 영웅에게 피해 5",
+          "runtime": "돌진. 전투의 함성: 무작위 손패 두 장 버림"
+        },
+        "health": {
+          "design": 6,
+          "runtime": 7
+        }
+      }
+    },
+    "soul_drain": {
+      "status": "matched",
+      "differences": {}
+    },
+    "twisting_nether": {
+      "status": "matched",
+      "differences": {}
+    },
+    "bane_of_doom": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환",
+          "runtime": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다"
+        }
+      }
+    },
+    "pit_lord": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "심연의 징수관",
+          "runtime": "지옥의 군주"
+        },
+        "description": {
+          "design": "전투의 함성: 내 영웅에게 피해 4. 죽음의 메아리: 내 영웅 생명력 2 회복",
+          "runtime": "전투의 함성: 내 영웅에게 피해를 5 줍니다"
+        }
+      }
+    },
+    "lord_jaraxxus": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "심연의 군주 자르베스",
+          "runtime": "지옥의 군주"
+        },
+        "description": {
+          "design": "도발. 전투의 함성: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환",
+          "runtime": "전투의 함성: 내 영웅을 생명력 15의 군주로 교체하고 3/8 무기 장착"
+        },
+        "attack": {
+          "design": 6,
+          "runtime": 3
+        },
+        "health": {
+          "design": 9,
+          "runtime": 15
+        }
+      }
+    },
+    "flame_sphere": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "캐릭터 하나에게 피해 6",
+          "runtime": "선택한 캐릭터에게 피해 6"
+        }
+      }
+    },
+    "arcane_barrier": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ice_shard": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "캐릭터 하나에게 피해 2 및 빙결. 하수인이면 피해 1 추가",
+          "runtime": "캐릭터 하나에게 피해 3을 주고 빙결시킵니다"
+        }
+      }
+    },
+    "sheep_hex": {
+      "status": "matched",
+      "differences": {}
+    },
+    "winter_field": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "모든 적 하수인을 빙결. 용의 기운: 방어도 2 획득",
+          "runtime": "적 하수인 모두를 빙결시킵니다"
+        }
+      }
+    },
+    "spell_tutor": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴 처음 내는 기본 비용 2 이상 주문 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가",
+          "runtime": "내 주문 비용 -1"
+        },
+        "attack": {
+          "design": 2,
+          "runtime": 3
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "starlight_barrage": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "무작위 적 하수인에게 피해 1씩 3회. 주문 공격력은 전체 피해량에 한 번만 적용(추가분은 첫 발에 더함)",
+          "runtime": "무작위 적에게 피해 1을 세 번 줍니다. 주문 공격력은 발사 횟수에 더해집니다"
+        }
+      }
+    },
+    "mirage_patrol": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "0/2 도발 환영 2기 소환. 이미 적 하수인이 3기 이상이면 내 영웅 방어도 2 획득",
+          "runtime": "0/2 도발 환영 2기를 소환합니다"
+        },
+        "cost": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "mana_burst": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "모든 적 하수인에게 피해 1. 빙결 상태인 적 하수인에게 피해 1 추가",
+          "runtime": "적 전장 전체에 피해 1"
+        }
+      }
+    },
+    "arcane_notes": {
+      "status": "matched",
+      "differences": {}
+    },
+    "flame_tide": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "모든 적 하수인에게 피해 4",
+          "runtime": "적 전장 전체에 피해 4"
+        }
+      }
+    },
+    "glacial_construct": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "빙하의 수호령",
+          "runtime": "빙하의 수호체"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "이 하수인이 실제 피해를 준 캐릭터를 빙결시킵니다. 전투의 함성: 공명이면 무작위 적 하수인 하나를 빙결",
+          "runtime": "이 하수인이 실제 피해를 준 캐릭터를 빙결시킵니다"
+        }
+      }
+    },
+    "ice_lance": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나를 빙결. 이미 빙결 상태라면 대신 피해 4",
+          "runtime": "캐릭터 하나를 빙결. 이미 빙결이면 대신 피해 4"
+        }
+      }
+    },
+    "mana_wyrm": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "마력 불씨",
+          "runtime": "마력 뱀"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴에 처음 주문을 사용하면 공격력 +1",
+          "runtime": "내 주문 사용마다 공격력 +1"
+        }
+      }
+    },
+    "cold_cone": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나와 양옆 적 하수인을 빙결시키고 피해 2",
+          "runtime": "하수인 하나와 양옆 하수인을 빙결시키고 피해 1"
+        }
+      }
+    },
+    "ice_barrier": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mirror_entity": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "비밀: 상대가 하수인을 직접 내면 전투의 함성 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득",
+          "runtime": "비밀: 적이 하수인을 내면 복사본 소환"
+        }
+      }
+    },
+    "vaporize": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ether_mage": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "결계 정령",
+          "runtime": "영계 술사"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명이면 대신 방어도 1 획득",
+          "runtime": "내 턴 종료 시 비밀이 있다면 +2/+2"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "blizzard": {
+      "status": "matched",
+      "differences": {}
+    },
+    "kirin_mage": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "결계 직조사",
+          "runtime": "키린의 탑술사"
+        },
+        "description": {
+          "design": "전투의 함성: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나)",
+          "runtime": "전투의 함성: 이번 턴 다음 비밀 비용 0"
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 4
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "pyroblast": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "성운 붕괴",
+          "runtime": "불덩이 작렬"
+        },
+        "description": {
+          "design": "캐릭터 하나에게 피해 8. 대상이 하수인이면 양옆 적 하수인에게 피해 2",
+          "runtime": "피해를 10 줍니다"
+        },
+        "cost": {
+          "design": 9,
+          "runtime": 10
+        }
+      }
+    },
+    "ice_block": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "비밀: 내 영웅이 치명적인 피해를 받기 직전 그 피해를 막고 이번 턴 영웅에게 면역 부여. 경기당 한 번만 효과 발동",
+          "runtime": "비밀: 내 영웅이 치명적인 피해를 받으려 하면 그 피해를 막고 이번 턴에 면역 상태가 됩니다"
+        }
+      }
+    },
+    "spellbender": {
+      "status": "matched",
+      "differences": {}
+    },
+    "archmage_antonidas": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "별빛의 용 아르키온",
+          "runtime": "대마법사 현자"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴에 기본 비용 3 이상 주문을 처음 사용한 후, 무작위 적 하수인에게 피해 3. 적 하수인이 없으면 카드 1장 뽑기",
+          "runtime": "내가 주문을 사용할 때마다 화염구를 손에 추가"
+        }
+      }
+    },
+    "silencing_rune": {
+      "status": "matched",
+      "differences": {}
+    },
+    "healing_scholar": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 다른 아군 하수인의 생명력이 실제로 2 이상 회복되면 카드 1장 뽑기",
+          "runtime": "하수인이 실제 생명력을 회복할 때마다 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "mind_claim": {
+      "status": "matched",
+      "differences": {}
+    },
+    "thought_echo": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "상대 덱의 무작위 서로 다른 수집 가능 카드 최대 2종의 기본 복사본 획득",
+          "runtime": "상대 덱의 무작위 카드 2장 복사"
+        }
+      }
+    },
+    "weakpoint_sentence": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "공격력 2 이하 적 하수인 하나 처치. 부상당했다면 공격력 3 이하도 가능",
+          "runtime": "공격력이 3 이하인 하수인을 제거합니다"
+        }
+      }
+    },
+    "giant_sentence": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "기본 비용 6 이상 또는 공격력 6 이상인 적 하수인 하나 처치",
+          "runtime": "공격력이 5 이상인 하수인을 제거합니다"
+        }
+      }
+    },
+    "shadow_lease": {
+      "status": "matched",
+      "differences": {}
+    },
+    "sacred_spark": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 2. 추모: 대신 피해 3",
+          "runtime": "캐릭터 하나에게 피해 2"
+        }
+      }
+    },
+    "mental_glimpse": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "상대 손의 무작위 수집 가능 카드 1장의 기본 복사본 획득. 원본 정보는 공개하지 않음",
+          "runtime": "상대 손패의 무작위 카드 한 장을 복사해 내 손에 넣습니다"
+        }
+      }
+    },
+    "life_barrier": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나에게 생명력 +2. 그 하수인이 부상당해 있었다면 생명력 1 회복(용족은 대신 2 회복)",
+          "runtime": "하수인 하나의 생명력을 2 높이고 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "spirit_doubling": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "영혼의 보강",
+          "runtime": "영혼의 증폭"
+        },
+        "description": {
+          "design": "아군 하수인 하나의 생명력 +3. 부상당했다면 생명력 2 회복",
+          "runtime": "하수인 하나의 현재 생명력을 두 배로 늘립니다"
+        }
+      }
+    },
+    "mind_burst": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "적 하수인 하나에게 피해 3. 내 영웅의 생명력을 이번 턴 실제로 3 이상 회복했다면 내 영웅 방어도 2 획득",
+          "runtime": "상대 영웅에게 피해 5"
+        }
+      }
+    },
+    "radiant_wave": {
+      "status": "matched",
+      "differences": {}
+    },
+    "healing_circle": {
+      "status": "review",
+      "differences": {
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "light_entity": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "빛의 정령",
+          "runtime": "빛의 형상"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회)",
+          "runtime": "공격력이 자신의 현재 생명력과 같습니다"
+        },
+        "attack": {
+          "design": 2,
+          "runtime": 0
+        }
+      }
+    },
+    "temple_guardian": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "성전의 치유룡",
+          "runtime": "성전 집행자"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운: 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3)",
+          "runtime": "전투의 함성: 아군 하수인 하나 생명력 +3"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        },
+        "health": {
+          "design": 7,
+          "runtime": 6
+        }
+      }
+    },
+    "inner_light": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "아군 하수인 하나 공격력 +1. 현재 생명력이 5 이상이면 공격력 +2 추가",
+          "runtime": "하수인 하나의 공격력을 현재 생명력과 같게 설정"
+        }
+      }
+    },
+    "light_well": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "묘역의 치유등",
+          "runtime": "빛의 샘"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모: 대신 4 회복. 동률 무작위",
+          "runtime": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복"
+        }
+      }
+    },
+    "shadow_healer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 적 캐릭터를 대상으로 하는 내 회복 효과는 대신 같은 양의 피해를 줌. 아군 회복은 정상 처리",
+          "runtime": "내 치유 효과가 대신 피해를 줍니다"
+        }
+      }
+    },
+    "mass_dispel": {
+      "status": "matched",
+      "differences": {}
+    },
+    "holy_flame": {
+      "status": "matched",
+      "differences": {}
+    },
+    "shadowform": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "황혼의 서약",
+          "runtime": "어둠의 형상"
+        },
+        "description": {
+          "design": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복",
+          "runtime": "영웅 능력이 피해 2를 주는 능력으로 바뀝니다. 이미 바뀌었다면 피해 3을 줍니다"
+        }
+      }
+    },
+    "cabal_shadow_priest": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "망자의 집행자",
+          "runtime": "비밀결사단 어둠사제"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능",
+          "runtime": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다"
+        }
+      }
+    },
+    "mindgames": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "상대 덱에서 무작위 수집 가능 하수인의 기본 복사본을 손에 추가. 기본 비용 6 이상이면 그 비용 2 감소",
+          "runtime": "상대의 덱에 있는 무작위 하수인을 복사하여 내 전장에 소환합니다"
+        }
+      }
+    },
+    "prophet_velen": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "성역의 예언자 세리온",
+          "runtime": "빛의 예언자"
+        },
+        "description": {
+          "design": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전투의 함성: 내 영웅 생명력 5 회복",
+          "runtime": "내 주문과 영웅 능력의 피해 및 치유량이 두 배"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 7
+        },
+        "health": {
+          "design": 8,
+          "runtime": 7
+        }
+      }
+    },
+    "recruit": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "비늘 견습룡",
+          "runtime": "신병"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        }
+      }
+    },
+    "wolf": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ogre": {
+      "status": "matched",
+      "differences": {}
+    },
+    "swift_horse": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "해안의 습격자",
+          "runtime": "번개 기병"
+        },
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        },
+        "description": {
+          "design": "돌파",
+          "runtime": "돌진"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "crystal_sentinel": {
+      "status": "review",
+      "differences": {
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "night_cat": {
+      "status": "matched",
+      "differences": {}
+    },
+    "venom_snake": {
+      "status": "matched",
+      "differences": {}
+    },
+    "field_medic": {
+      "status": "matched",
+      "differences": {}
+    },
+    "courier": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "망자의 수집가",
+          "runtime": "보물 수집가"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        }
+      }
+    },
+    "archer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "묘지 궁수",
+          "runtime": "경계 궁수"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        }
+      }
+    },
+    "banner_captain": {
+      "status": "matched",
+      "differences": {}
+    },
+    "war_banner": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "양옆 아군 하수인의 공격력 +1",
+          "runtime": "다른 아군 하수인의 공격력 +1"
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "pack_wolf": {
+      "status": "matched",
+      "differences": {}
+    },
+    "reef_scout": {
+      "status": "matched",
+      "differences": {}
+    },
+    "reef_guard": {
+      "status": "matched",
+      "differences": {}
+    },
+    "battle_watcher": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴에 다른 하수인이 전투로 사망할 때마다 공격력 +1. 그 하수인이 아군 언데드였다면 대신 +2(턴당 최대 2회)",
+          "runtime": "하수인 사망마다 공격력 +1"
+        }
+      }
+    },
+    "rust_collector": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "고철 회수기",
+          "runtime": "녹슨 철 수집가"
+        },
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 상대 무기 내구도 1 감소",
+          "runtime": "전투의 함성: 상대 무기를 파괴합니다"
+        },
+        "attack": {
+          "design": 2,
+          "runtime": 3
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "scarred_rager": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tax_collector": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        }
+      }
+    },
+    "blade_raider": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "도발. 내 무기가 있으면 비용 1 감소",
+          "runtime": "도발. 내 무기 공격력만큼 비용 감소"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "chaos_bomber": {
+      "status": "matched",
+      "differences": {}
+    },
+    "crowd_recruiter": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "전열 협상가",
+          "runtime": "정신 통제술사"
+        },
+        "description": {
+          "design": "전투의 함성: 적 하수인이 4기 이상이면 무작위 적 하수인 하나의 공격력 2 감소 및 내 영웅 방어도 2 획득",
+          "runtime": "전투의 함성: 적 하수인이 4개 이상이면 무작위 하나 가져오기"
+        }
+      }
+    },
+    "reef_oracle": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "다른 아군 멀록의 공격력 +1",
+          "runtime": "자신 외 모든 멀록의 공격력 +1"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "wild_boar": {
+      "status": "matched",
+      "differences": {}
+    },
+    "herb_doctor": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "샘의 정령",
+          "runtime": "약초 의술사"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 아군 캐릭터 하나 생명력 2 회복. 공명: 대신 3 회복",
+          "runtime": "전투의 함성: 캐릭터 하나의 생명력 2 회복"
+        },
+        "attack": {
+          "design": 1,
+          "runtime": 2
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "reef_charger": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 다른 아군 멀록이 있으면 이번 턴 공격력 +1 및 돌파 획득",
+          "runtime": "돌진"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "frost_guard": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "서리 망령",
+          "runtime": "서리 방패병"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "earth_mage": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "대지의 불꽃",
+          "runtime": "대지 마법사"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "주문 공격력 +1. 전투의 함성: 공명이면 2/2 나무 정령 1장을 손에 추가",
+          "runtime": "주문 공격력 +1"
+        },
+        "attack": {
+          "design": 1,
+          "runtime": 2
+        }
+      }
+    },
+    "junior_inventor": {
+      "status": "matched",
+      "differences": {}
+    },
+    "river_lizard": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tower_mage": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "주문 공격력 +1. 도발",
+          "runtime": "주문 공격력 +1"
+        }
+      }
+    },
+    "mountain_rifleman": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "산악 비룡",
+          "runtime": "산악 사수"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 적 하수인 하나에게 피해 1. 용의 기운: 대신 피해 2",
+          "runtime": "전투의 함성: 캐릭터 하나에게 피해 1"
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "iron_bear": {
+      "status": "matched",
+      "differences": {}
+    },
+    "lava_rager": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "용암 정령",
+          "runtime": "용암 격노체"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 공명이면 생명력 +1",
+          "runtime": ""
+        }
+      }
+    },
+    "boar_trapper": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 1/1 작은 멧돼지 소환. 다른 아군 야수가 있으면 그 멧돼지에게 도발 부여",
+          "runtime": "전투의 함성: 1/1 야수 토큰 소환"
+        }
+      }
+    },
+    "dawn_cleric": {
+      "status": "matched",
+      "differences": {}
+    },
+    "silver_gorilla": {
+      "status": "review",
+      "differences": {
+        "health": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "snow_brute": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "설산 정령",
+          "runtime": "설산의 괴수"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        }
+      }
+    },
+    "clockwork_smith": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 2/1 태엽 장치 소환",
+          "runtime": "전투의 함성: 2/1 장치 토큰 소환"
+        }
+      }
+    },
+    "senior_inventor": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 카드 1장 뽑기. 내 손에 다른 카드가 2장 이하이면 생명력 +1",
+          "runtime": "전투의 함성: 카드 한 장을 뽑습니다"
+        }
+      }
+    },
+    "oasis_turtle": {
+      "status": "matched",
+      "differences": {}
+    },
+    "cave_mage": {
+      "status": "review",
+      "differences": {
+        "attack": {
+          "design": 3,
+          "runtime": 4
+        },
+        "health": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "citadel_guard": {
+      "status": "matched",
+      "differences": {}
+    },
+    "citadel_knight": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "망령 기사",
+          "runtime": "성채 기사"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "돌파",
+          "runtime": "돌진"
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 2
+        },
+        "health": {
+          "design": 4,
+          "runtime": 5
+        }
+      }
+    },
+    "port_guard": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "항구의 방패 선원",
+          "runtime": "항구 경호원"
+        },
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        },
+        "health": {
+          "design": 6,
+          "runtime": 4
+        }
+      }
+    },
+    "moon_healer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 모든 아군 캐릭터 생명력 2 회복",
+          "runtime": "전투의 함성: 아군 캐릭터 모두 생명력 2 회복"
+        }
+      }
+    },
+    "frost_commander": {
+      "status": "matched",
+      "differences": {}
+    },
+    "arena_berserker": {
+      "status": "matched",
+      "differences": {}
+    },
+    "shadow_blade": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "묘역의 칼잡이",
+          "runtime": "그림자 칼잡이"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 적 영웅에게 피해 2. 잔혼: 대신 피해 3",
+          "runtime": "전투의 함성: 상대 영웅에게 피해 3"
+        }
+      }
+    },
+    "peak_commando": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "고산의 화염룡",
+          "runtime": "고산 특공대"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        }
+      }
+    },
+    "high_mage": {
+      "status": "matched",
+      "differences": {}
+    },
+    "arena_master": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "묘역의 투사",
+          "runtime": "투기장 지배자"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 전투의 함성: 잔혼이면 생명력 +2",
+          "runtime": "도발"
+        }
+      }
+    },
+    "rocket_raider": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "돌파",
+          "runtime": "돌진"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 2
+        }
+      }
+    },
+    "core_hound": {
+      "status": "review",
+      "differences": {
+        "attack": {
+          "design": 8,
+          "runtime": 9
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "citadel_champion": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "다른 아군 하수인에게 공격력 +1",
+          "runtime": "다른 아군 하수인에게 +1/+1"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        },
+        "health": {
+          "design": 7,
+          "runtime": 6
+        }
+      }
+    },
+    "war_construct": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발",
+          "runtime": ""
+        }
+      }
+    },
+    "fen_creeper": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "늪지 비룡",
+          "runtime": "늪지 괴물"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        }
+      }
+    },
+    "deckhand": {
+      "status": "matched",
+      "differences": {}
+    },
+    "silver_knight": {
+      "status": "matched",
+      "differences": {}
+    },
+    "young_hawk": {
+      "status": "matched",
+      "differences": {}
+    },
+    "harsh_sergeant": {
+      "status": "matched",
+      "differences": {}
+    },
+    "silent_owl": {
+      "status": "matched",
+      "differences": {}
+    },
+    "weapon_smith": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 영웅이 하수인을 공격해 처치할 때마다 이 하수인 공격력 +1(턴당 1회)",
+          "runtime": "격노: 내 무기 공격력 +2"
+        }
+      }
+    },
+    "venture_merc": {
+      "status": "matched",
+      "differences": {}
+    },
+    "wisp": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 공명이면 다음 내 턴 종료까지 다음에 직접 내는 기본 비용 2 이상 정령에 예약 할인 1(최소 1마나, 동일 효과 중첩 불가)",
+          "runtime": ""
+        },
+        "cost": {
+          "design": 1,
+          "runtime": 0
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "pain_scholar": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 피해를 받고 살아남으면 카드 1장 뽑기",
+          "runtime": "피해 받을 때마다 카드 1장 뽑기"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "silver_squire": {
+      "status": "matched",
+      "differences": {}
+    },
+    "jungle_cat": {
+      "status": "matched",
+      "differences": {}
+    },
+    "scarlet_knight": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "진홍 비룡",
+          "runtime": "진홍 기사"
+        },
+        "tribe": {
+          "design": "dragon",
+          "runtime": null
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "wind_farseer": {
+      "status": "review",
+      "differences": {
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "jungle_tiger": {
+      "status": "matched",
+      "differences": {}
+    },
+    "plague_gnome": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "역병 망자",
+          "runtime": "역병 난쟁이"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        }
+      }
+    },
+    "wind_harpy": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "질풍. 내 턴에 첫 공격으로 적 하수인을 처치하면 생명력 2 회복",
+          "runtime": "질풍"
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "iron_dwarf": {
+      "status": "matched",
+      "differences": {}
+    },
+    "spell_breaker": {
+      "status": "matched",
+      "differences": {}
+    },
+    "young_brewer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 다른 아군 기본 비용 3 이하 하수인 하나를 선택해 손으로 반환할 수 있음",
+          "runtime": "전투의 함성: 아군 하수인 하나 손으로 반환"
+        }
+      }
+    },
+    "old_brewer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 다른 아군 대형 하수인 하나를 손으로 반환할 수 있음. 반환에 성공하면 내 영웅 생명력 3 회복",
+          "runtime": "전투의 함성: 아군 하수인 하나 손으로 반환"
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        },
+        "health": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "frost_elemental": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 캐릭터 하나를 빙결. 공명: 그 대상이 적 하수인이라면 피해 2도 줍니다",
+          "runtime": "전투의 함성: 캐릭터 하나 빙결"
+        }
+      }
+    },
+    "tauren_guard": {
+      "status": "matched",
+      "differences": {}
+    },
+    "stone_warden": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "바위의 감시령",
+          "runtime": "돌의 감시자"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 전투의 함성: 공명이면 공격력 +1",
+          "runtime": "도발"
+        }
+      }
+    },
+    "heavy_shield": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "해골 방패병",
+          "runtime": "중갑 방패병"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        }
+      }
+    },
+    "raging_wolf": {
+      "status": "matched",
+      "differences": {}
+    },
+    "harvest_golem": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        }
+      }
+    },
+    "moon_priestess": {
+      "status": "matched",
+      "differences": {}
+    },
+    "cult_master": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 다른 수집 가능 아군 하수인이 전투로 사망하면 카드 1장 뽑기",
+          "runtime": "다른 아군 하수인 사망마다 카드 한 장 뽑기"
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 4
+        },
+        "health": {
+          "design": 4,
+          "runtime": 2
+        }
+      }
+    },
+    "blood_raider": {
+      "status": "matched",
+      "differences": {}
+    },
+    "faerie_drake": {
+      "status": "matched",
+      "differences": {}
+    },
+    "raven_assassin": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "은신. 전투의 함성: 부상당한 적 하수인 하나에게 피해 2",
+          "runtime": "은신"
+        },
+        "attack": {
+          "design": 6,
+          "runtime": 7
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "injured_sword": {
+      "status": "matched",
+      "differences": {}
+    },
+    "light_warden": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 아군 캐릭터가 실제로 2 이상 회복되면 공격력 +2",
+          "runtime": "캐릭터가 실제 치유될 때마다 공격력 +2"
+        }
+      }
+    },
+    "young_priestess": {
+      "status": "matched",
+      "differences": {}
+    },
+    "alarm_bot": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 시작 시 내 손의 무작위 대형 하수인 하나와 자리를 교환. 없으면 발동하지 않음",
+          "runtime": "내 턴 시작 시 손패 무작위 하수인과 자리 교환"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "angry_chicken": {
+      "status": "matched",
+      "differences": {}
+    },
+    "sun_walker": {
+      "status": "matched",
+      "differences": {}
+    },
+    "twilight_drake": {
+      "status": "matched",
+      "differences": {}
+    },
+    "quest_adventurer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "룬의 순례자",
+          "runtime": "모험가"
+        },
+        "description": {
+          "design": "내 턴에 처음 기본 비용 3 이상 카드 사용 시 +1/+1",
+          "runtime": "내가 다른 카드를 사용하면 +1/+1"
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "ancient_watcher": {
+      "status": "matched",
+      "differences": {}
+    },
+    "cold_oracle": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mana_addict": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 주문 사용 시 이번 턴 공격력 +2. 두 번째 기본 비용 2 이상 주문 사용 시 추가 공격력 +1",
+          "runtime": "내 주문 사용마다 이번 턴 공격력 +2"
+        }
+      }
+    },
+    "sun_protector": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mad_alchemist": {
+      "status": "matched",
+      "differences": {}
+    },
+    "silver_champion": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "돌파. 천상의 보호막",
+          "runtime": "돌진, 천상의 보호막"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 2
+        }
+      }
+    },
+    "tiny_summoner": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴 처음 직접 내는 기본 비용 3 이상 하수인 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가",
+          "runtime": "내 턴 첫 하수인 비용 -1"
+        }
+      }
+    },
+    "secret_keeper": {
+      "status": "matched",
+      "differences": {}
+    },
+    "arcane_golem": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "전투의 함성: 다음 상대 턴에 처음 상대가 직접 내는 하수인의 비용 1 감소(최소 1마나). 돌파",
+          "runtime": "돌진. 전투의 함성: 상대 빈 마나 수정 1개 증가"
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "auctioneer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "룬 시장의 경매인",
+          "runtime": "장터 경매인"
+        },
+        "description": {
+          "design": "내 턴에 처음 기본 비용 2 이상 주문을 사용하면 카드 1장 뽑기. 세 번째 주문을 사용하면 카드 1장 추가 뽑기",
+          "runtime": "내 주문 사용마다 카드 한 장 뽑기"
+        }
+      }
+    },
+    "abomination": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        }
+      }
+    },
+    "demolisher": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 시작 시 무작위 적 하수인에게 피해 2",
+          "runtime": "내 턴 시작 시 무작위 적에게 피해 2"
+        }
+      }
+    },
+    "cold_seer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 다른 모든 아군 멀록 생명력 +1. 아군 멀록이 3기 이상이면 대신 +2",
+          "runtime": "전투의 함성: 양쪽 전장의 다른 모든 멀록 생명력 +2"
+        }
+      }
+    },
+    "azure_drake": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tide_caller": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 다른 아군 멀록을 소환하면 공격력 +1",
+          "runtime": "다른 멀록이 소환될 때마다 공격력 +1"
+        }
+      }
+    },
+    "ancient_mage": {
+      "status": "matched",
+      "differences": {}
+    },
+    "imp_master": {
+      "status": "matched",
+      "differences": {}
+    },
+    "knife_juggler": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 다른 아군 하수인이 소환될 때마다 무작위 적 하수인에게 피해 1(턴당 최대 3회)",
+          "runtime": "다른 아군 하수인 소환마다 무작위 적에게 피해 1"
+        },
+        "attack": {
+          "design": 2,
+          "runtime": 3
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "wild_pyromancer": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 기본 비용 2 이상 주문을 처음 사용한 후 모든 하수인에게 피해 1",
+          "runtime": "내 주문 사용 후 모든 하수인에게 피해 1"
+        }
+      }
+    },
+    "blood_corsair": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 상대 무기가 있으면 내구도 1 감소. 없고 내 무기가 있으면 이번 턴 공격력 +1",
+          "runtime": "전투의 함성: 상대 무기 내구도 1 감소"
+        }
+      }
+    },
+    "violet_teacher": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "내 턴에 처음 주문을 사용하면 1/1 수습생 소환. 기본 비용 3 이상이면 그 수습생 생명력 +1",
+          "runtime": "내 주문 사용마다 1/1 수습생 소환"
+        }
+      }
+    },
+    "master_smith": {
+      "status": "matched",
+      "differences": {}
+    },
+    "stampede_kodo": {
+      "status": "matched",
+      "differences": {}
+    },
+    "doomsayer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "멸망의 감시자",
+          "runtime": "파멸의 예언자"
+        },
+        "description": {
+          "design": "내 턴 시작 시 양쪽 전장의 다른 하수인 중 공격력 4 이하인 하수인을 모두 처치하고 자신도 처치",
+          "runtime": "내 턴이 시작될 때 모든 하수인을 처치합니다"
+        },
+        "health": {
+          "design": 6,
+          "runtime": 7
+        }
+      }
+    },
+    "big_game_hunter": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "거대 사냥꾼",
+          "runtime": "나 이런 사냥꾼이야"
+        },
+        "description": {
+          "design": "전투의 함성: 공격력 7 이상 적 하수인 하나 처치. 대상이 없으면 무작위 적 하수인에게 피해 2",
+          "runtime": "전투의 함성: 공격력이 7 이상인 하수인 하나를 처치합니다"
+        },
+        "cost": {
+          "design": 4,
+          "runtime": 3
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 4
+        },
+        "health": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "blood_knight": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 모든 하수인의 천상의 보호막 제거. 제거한 보호막마다 +1/+2(최대 4회)",
+          "runtime": "전투의 함성: 모든 하수인의 천상의 보호막을 없애고, 하나당 +3/+3을 얻습니다"
+        }
+      }
+    },
+    "faceless_manipulator": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "거울 조각사",
+          "runtime": "얼굴 없는 배후자"
+        },
+        "description": {
+          "design": "전투의 함성: 다른 하수인 하나의 기본 공격력·생명력을 자신의 능력치로 설정. 그 하수인의 효과는 복사하지 않음",
+          "runtime": "전투의 함성: 하수인 하나를 선택해 그 하수인으로 변신합니다"
+        },
+        "health": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "murloc_warleader": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "산호 군단장",
+          "runtime": "멀록 전투대장"
+        },
+        "description": {
+          "design": "다른 아군 멀록 공격력 +1. 내 턴에 처음 다른 멀록을 직접 내면 그 하수인 생명력 +1",
+          "runtime": "다른 모든 멀록들이 +2/+1을 얻습니다"
+        }
+      }
+    },
+    "southsea_captain": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "해안의 선장",
+          "runtime": "남쪽바다 선장"
+        },
+        "description": {
+          "design": "다른 아군 해적 공격력 +1. 내가 무기를 장착할 때마다 무작위 다른 아군 해적 생명력 +1",
+          "runtime": "다른 아군 해적들이 +1/+1을 얻습니다"
+        }
+      }
+    },
+    "hungry_crab": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 적 멀록 하나 처치. 성공하면 +1/+2. 대상이 없으면 생명력 +1",
+          "runtime": "전투의 함성: 멀록 하나를 처치하고 +2/+2를 얻습니다"
+        }
+      }
+    },
+    "sea_giant": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "해구의 거인",
+          "runtime": "바다 거인"
+        },
+        "description": {
+          "design": "전장의 다른 하수인 1기당 비용 1 감소. 최소 3마나",
+          "runtime": "전장에 있는 하수인 하나당 비용이 (1) 감소합니다"
+        }
+      }
+    },
+    "mountain_giant": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "산맥의 거인",
+          "runtime": "산악 거인"
+        },
+        "description": {
+          "design": "손의 다른 카드 1장당 비용 1 감소. 최소 4마나",
+          "runtime": "내 손의 다른 카드 하나당 비용이 (1) 감소합니다"
+        },
+        "cost": {
+          "design": 10,
+          "runtime": 12
+        }
+      }
+    },
+    "molten_giant": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "용암의 거인",
+          "runtime": "용암 거인"
+        },
+        "description": {
+          "design": "내 영웅이 잃은 현재 생명력 3당 비용 1 감소(내림). 최소 3마나",
+          "runtime": "내 영웅이 잃은 생명력 하나당 비용이 (1) 감소합니다"
+        },
+        "cost": {
+          "design": 10,
+          "runtime": 20
+        }
+      }
+    },
+    "captains_parrot": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "전투의 함성: 해적 1장 탐색. 실패하면 이번 턴 공격력 +1",
+          "runtime": "전투의 함성: 내 덱에서 무작위 해적 하나를 뽑습니다"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "bloodmage_thalnos": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "핏빛 기록관 네리스",
+          "runtime": "피의 마법사"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "주문 공격력 +1. 죽음의 메아리: 주문 1장 탐색",
+          "runtime": "주문 공격력 +1. 죽음의 메아리: 카드 한 장 뽑기"
+        },
+        "health": {
+          "design": 2,
+          "runtime": 1
+        }
+      }
+    },
+    "lorewalker_cho": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "양피지 현자 오룬",
+          "runtime": "전승의 현인"
+        },
+        "description": {
+          "design": "양쪽 플레이어는 자신의 턴에 처음 기본 비용 3 이상 주문을 사용하면 카드 1장 뽑기",
+          "runtime": "어느 쪽이든 주문을 사용하면 상대의 손에 복사본 추가"
+        },
+        "cost": {
+          "design": 3,
+          "runtime": 2
+        },
+        "attack": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "millhouse_manastorm": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "역류의 마도사 펠런",
+          "runtime": "혼돈의 마나술사"
+        },
+        "description": {
+          "design": "전투의 함성: 다음 상대 턴 처음 사용하는 주문의 비용 2 감소(최소 1마나)",
+          "runtime": "전투의 함성: 다음 상대 턴 동안 상대 주문 비용 0"
+        },
+        "cost": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "nat_pagle": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "물길의 수호자 네브",
+          "runtime": "낚시 명인"
+        },
+        "description": {
+          "design": "내 턴 종료 시 이 하수인이 이번 턴 공격하지 않았다면 덱에서 기본 비용 1 이하 하수인 1장 탐색(경기당 최대 2회, 카드 개체 기준)",
+          "runtime": "내 턴 시작 시 50% 확률로 카드 한 장 뽑기"
+        },
+        "attack": {
+          "design": 1,
+          "runtime": 0
+        }
+      }
+    },
+    "king_mukla": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "밀림의 군주 라투",
+          "runtime": "바나나의 왕"
+        },
+        "description": {
+          "design": "전투의 함성: 내 영웅과 상대 영웅의 생명력 3 회복. 내 턴에 처음 다른 아군 야수가 공격하면 해당 전투에서 전투 강화 2",
+          "runtime": "전투의 함성: 상대 손에 바나나 두 개 추가"
+        },
+        "cost": {
+          "design": 4,
+          "runtime": 3
+        }
+      }
+    },
+    "tinkmaster_overspark": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "룬 공학자 텔로",
+          "runtime": "기계 변환술사"
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인 하나를 3/3 기본 능력의 하수인으로 변신시킬 수 있음. 대상의 기본 비용이 5 이상이면 대신 5/5로 변신. 종족 없음, 추가 효과 없음",
+          "runtime": "전투의 함성: 다른 무작위 하수인을 5/5 데빌사우루스 또는 1/1 다람쥐로 변신"
+        }
+      }
+    },
+    "old_murk_eye": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "심해 제독 브릴",
+          "runtime": "늙은 지느러미"
+        },
+        "description": {
+          "design": "전투의 함성: 아군 다른 멀록이 2기 이상이면 다른 모든 아군 멀록에게 +1/+1. 자신은 돌파",
+          "runtime": "돌진. 전장의 다른 멀록 하나당 공격력 +1"
+        },
+        "attack": {
+          "design": 3,
+          "runtime": 2
+        }
+      }
+    },
+    "captain_greenskin": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "폭풍선장 코르",
+          "runtime": "선장 초록수염"
+        },
+        "description": {
+          "design": "전투의 함성: 내 무기에 공격력 +1 및 내구도 +1. 내 무기가 없다면 2/2 무기 장착",
+          "runtime": "전투의 함성: 내 무기 공격력과 내구도 +1"
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        },
+        "health": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "harrison_jones": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "유물 관리인 타벤",
+          "runtime": "유물 탐험가"
+        },
+        "description": {
+          "design": "전투의 함성: 상대 무기를 파괴하고 내구도만큼 방어도 획득(최대 5). 무기가 없으면 카드 1장 뽑기",
+          "runtime": "전투의 함성: 상대 무기를 파괴하고 내구도만큼 카드 뽑기"
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        },
+        "health": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "leeroy_jenkins": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "선봉대장 리반",
+          "runtime": "무모한 돌격대장"
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인이 있으면 돌파. 전투로 적 하수인을 처치하고 살아남으면 천상의 보호막 획득",
+          "runtime": "돌진. 전투의 함성: 상대편에 1/1 새끼용 둘 소환"
+        },
+        "cost": {
+          "design": 5,
+          "runtime": 4
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        },
+        "health": {
+          "design": 4,
+          "runtime": 2
+        }
+      }
+    },
+    "cairne_bloodhoof": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "석벽대장 오르단",
+          "runtime": "대족장"
+        },
+        "description": {
+          "design": "도발. 죽음의 메아리: 4/5 석벽 후계자 소환. 자신이 내 턴에 전투로 사망했다면 그 후계자에게 공격력 +1",
+          "runtime": "죽음의 메아리: 4/5 후계자 소환"
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "the_black_knight": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "황혼의 결투기사",
+          "runtime": "검은 기사"
+        },
+        "description": {
+          "design": "전투의 함성: 적 도발 하수인 하나에게 피해 6. 이 피해로 처치하면 자신이 도발 획득",
+          "runtime": "전투의 함성: 적 도발 하수인 하나 파괴"
+        }
+      }
+    },
+    "sylvanas_windrunner": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "망령군주 베일라",
+          "runtime": "망자의 여왕"
+        },
+        "tribe": {
+          "design": "undead",
+          "runtime": null
+        },
+        "description": {
+          "design": "죽음의 메아리: 공격력 3 이하 무작위 적 하수인 하나의 기본 복사본을 소환. 후보가 없으면 내 영웅 방어도 4 획득",
+          "runtime": "죽음의 메아리: 무작위 적 하수인 하나 지배"
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "hogger": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "변경의 사령관 가론",
+          "runtime": "놀의 우두머리"
+        },
+        "description": {
+          "design": "내 턴 종료 시 다른 아군 하수인이 없으면 2/2 도발 놀 2기 소환. 있으면 1기 소환",
+          "runtime": "내 턴이 끝날 때 2/2 도발 놀 소환"
+        },
+        "health": {
+          "design": 5,
+          "runtime": 4
+        }
+      }
+    },
+    "illidan_stormrage": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "심연의 파수자 드라칸",
+          "runtime": "배신자 악마사냥꾼"
+        },
+        "description": {
+          "design": "내 턴에 첫 번째로 내 카드 또는 영웅 능력으로 실제 영웅 생명력을 잃으면 2/1 심연의 불꽃 1기 소환하고 방어도 2 획득",
+          "runtime": "내가 카드를 사용할 때마다 2/1 아지노스의 불꽃 소환"
+        },
+        "attack": {
+          "design": 6,
+          "runtime": 7
+        }
+      }
+    },
+    "baron_geddon": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "화산의 감독관 볼렌",
+          "runtime": "불의 남작"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 종료 시 자신을 제외한 피해 입은 모든 하수인에게 피해 2",
+          "runtime": "내 턴이 끝날 때 다른 모든 캐릭터에게 피해 2"
+        },
+        "attack": {
+          "design": 6,
+          "runtime": 7
+        },
+        "health": {
+          "design": 6,
+          "runtime": 5
+        }
+      }
+    },
+    "gruul": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "산맥의 수문장 크로스",
+          "runtime": "산맥의 폭군"
+        },
+        "description": {
+          "design": "도발. 적 턴에 처음 전투 피해를 받고 살아남으면 +1/+2",
+          "runtime": "매 턴이 끝날 때 +1/+1"
+        },
+        "health": {
+          "design": 8,
+          "runtime": 7
+        }
+      }
+    },
+    "ragnaros": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "화산의 핵 이그란",
+          "runtime": "불의 군주"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "공격할 수 없음. 내 턴 종료 시 가장 생명력이 높은 적 하수인에게 피해 4. 연속 공명 1당 피해 +1(최대 +3). 동률 무작위. 적 하수인이 없으면 적 영웅에게 피해 3",
+          "runtime": "공격할 수 없음. 내 턴 끝에 무작위 적에게 피해 8"
+        },
+        "attack": {
+          "design": 7,
+          "runtime": 8
+        }
+      }
+    },
+    "alexstrasza": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "새벽의 용 에이라",
+          "runtime": "생명의 용"
+        },
+        "description": {
+          "design": "전투의 함성: 내 영웅 생명력 8 회복. 실제 회복량이 6 이상이면 모든 다른 아군 하수인 생명력 +2",
+          "runtime": "전투의 함성: 선택한 영웅의 생명력을 15로 설정"
+        },
+        "attack": {
+          "design": 7,
+          "runtime": 8
+        },
+        "health": {
+          "design": 9,
+          "runtime": 8
+        }
+      }
+    },
+    "malygos": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "별의 용 세르노스",
+          "runtime": "비전의 용"
+        },
+        "description": {
+          "design": "주문 공격력 +2. 내 턴에 처음 기본 비용 4 이상 주문을 사용하면 무작위 적 하수인에게 피해 3",
+          "runtime": "주문 공격력 +5"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 4
+        },
+        "health": {
+          "design": 10,
+          "runtime": 12
+        }
+      }
+    },
+    "nozdormu": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "모래의 용 사르칸",
+          "runtime": "시간의 용"
+        },
+        "description": {
+          "design": "전투의 함성: 상대 다음 턴에 처음 사용하는 기본 비용 4 이상 카드의 비용 2 증가",
+          "runtime": "플레이어의 턴 시간이 15초로 제한"
+        }
+      }
+    },
+    "onyxia": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "폭풍 둥지의 여왕 니바",
+          "runtime": "검은용의 여왕"
+        },
+        "description": {
+          "design": "전투의 함성: 전장 빈자리 중 최대 3곳에 1/1 폭풍 새끼용 소환. 용의 기운: 소환된 새끼용에게 +1/+1 및 도발",
+          "runtime": "전투의 함성: 내 전장을 1/1 새끼용으로 가득 채움"
+        },
+        "attack": {
+          "design": 7,
+          "runtime": 8
+        }
+      }
+    },
+    "ysera": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "꿈결의 용 루미라",
+          "runtime": "꿈의 용"
+        },
+        "description": {
+          "design": "내 턴 종료 시 덱에서 대형 하수인 1장 탐색. 실패하면 내 영웅 생명력 4 회복",
+          "runtime": "내 턴이 끝날 때 무작위 꿈 카드 한 장 추가"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 4
+        },
+        "health": {
+          "design": 10,
+          "runtime": 12
+        }
+      }
+    },
+    "deathwing": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "잿불의 용 바르가스",
+          "runtime": "파멸의 검은용"
+        },
+        "description": {
+          "design": "전투의 함성: 자신을 제외한 모든 하수인에게 피해 8. 내 손의 무작위 카드 최대 2장 버리기",
+          "runtime": "전투의 함성: 다른 모든 하수인을 파괴하고 내 손패를 모두 버림"
+        },
+        "attack": {
+          "design": 10,
+          "runtime": 12
+        },
+        "health": {
+          "design": 10,
+          "runtime": 12
+        }
+      }
+    },
+    "gelbin_mekkatorque": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "공방 설립자 올데르",
+          "runtime": "발명의 대가"
+        },
+        "description": {
+          "design": "전투의 함성: 탐색 장치, 수리 로봇, 강화 로봇, 변환 장치 중 하나를 선택해 소환. 그 발명품은 다음 내 턴 시작까지 도발",
+          "runtime": "전투의 함성: 무작위 발명품 하나 소환"
+        },
+        "attack": {
+          "design": 5,
+          "runtime": 6
+        }
+      }
+    },
+    "elite_tauren_chieftain": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "길드의 음유시인 레온",
+          "runtime": "록의 대족장"
+        },
+        "description": {
+          "design": "전투의 함성: 다른 아군 하수인의 서로 다른 실제 종족 수만큼 카드 뽑기(최대 3장, 종족 없음 제외)",
+          "runtime": "전투의 함성: 양쪽 손에 무작위 공연 카드 하나 추가"
+        },
+        "attack": {
+          "design": 4,
+          "runtime": 5
+        }
+      }
+    },
+    "the_beast": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "협곡의 대수 바르온",
+          "runtime": "거대한 야수"
+        },
+        "description": {
+          "design": "죽음의 메아리: 상대편에 3/3 협곡의 사냥꾼 소환. 내 턴에 전투로 사망했다면 대신 2/2로 소환",
+          "runtime": "죽음의 메아리: 상대편에 3/3 핑클 아인혼 소환"
+        },
+        "attack": {
+          "design": 7,
+          "runtime": 9
+        }
+      }
+    },
+    "forest_sheep": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mirage_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "overflow_bloom": {
+      "status": "matched",
+      "differences": {}
+    },
+    "toad_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "companion_boar": {
+      "status": "matched",
+      "differences": {}
+    },
+    "companion_bear": {
+      "status": "matched",
+      "differences": {}
+    },
+    "companion_hawk": {
+      "status": "matched",
+      "differences": {}
+    },
+    "reef_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "boar_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "clockwork_token": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        }
+      }
+    },
+    "wild_panther": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tree_spirit": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        }
+      }
+    },
+    "claw_form": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "발톱 야수 형태",
+          "runtime": "발톱 형태"
+        },
+        "tribe": {
+          "design": "beast",
+          "runtime": null
+        },
+        "description": {
+          "design": "돌파",
+          "runtime": "돌진"
+        }
+      }
+    },
+    "guard_form": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "수호 야수 형태",
+          "runtime": "수호 형태"
+        },
+        "tribe": {
+          "design": "beast",
+          "runtime": null
+        }
+      }
+    },
+    "bandit_token": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "도적단 선원",
+          "runtime": "도적단 부하"
+        },
+        "tribe": {
+          "design": "pirate",
+          "runtime": null
+        }
+      }
+    },
+    "spirit_wolf": {
+      "status": "matched",
+      "differences": {}
+    },
+    "lesser_imp": {
+      "status": "matched",
+      "differences": {}
+    },
+    "hound_token": {
+      "status": "review",
+      "differences": {
+        "description": {
+          "design": "돌파",
+          "runtime": "돌진"
+        }
+      }
+    },
+    "hyena_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "defender_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "squire_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "broken_golem": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        }
+      }
+    },
+    "master_imp": {
+      "status": "matched",
+      "differences": {}
+    },
+    "apprentice_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "epic_snake_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "force_treant": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        },
+        "description": {
+          "design": "도발. 돌파",
+          "runtime": "돌진. 턴 종료 시 죽습니다"
+        }
+      }
+    },
+    "spellbender_token": {
+      "status": "matched",
+      "differences": {}
+    },
+    "shadow_of_nothing": {
+      "status": "matched",
+      "differences": {}
+    },
+    "cenarius_treant": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        }
+      }
+    },
+    "ashbringer": {
+      "status": "matched",
+      "differences": {}
+    },
+    "blood_fury": {
+      "status": "matched",
+      "differences": {}
+    },
+    "jaraxxus_infernal": {
+      "status": "matched",
+      "differences": {}
+    },
+    "mukla_banana": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tink_devil": {
+      "status": "matched",
+      "differences": {}
+    },
+    "tink_squirrel": {
+      "status": "matched",
+      "differences": {}
+    },
+    "leeroy_whelp": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "전령 새끼용",
+          "runtime": "새끼용"
+        }
+      }
+    },
+    "baine_bloodhoof": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "석벽 후계자",
+          "runtime": "후계자"
+        }
+      }
+    },
+    "hogger_gnoll": {
+      "status": "matched",
+      "differences": {}
+    },
+    "illidan_flame": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "심연의 불꽃",
+          "runtime": "아지노스의 불꽃"
+        },
+        "tribe": {
+          "design": "elemental",
+          "runtime": null
+        }
+      }
+    },
+    "onyxia_whelp": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "폭풍 새끼용",
+          "runtime": "새끼용"
+        }
+      }
+    },
+    "dream": {
+      "status": "matched",
+      "differences": {}
+    },
+    "nightmare": {
+      "status": "matched",
+      "differences": {}
+    },
+    "ysera_awakens": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "꿈결의 각성",
+          "runtime": "이세라의 각성"
+        },
+        "description": {
+          "design": "꿈결의 용 루미라를 제외한 모든 캐릭터에게 피해 5",
+          "runtime": "이세라를 제외한 모든 캐릭터에게 피해 5"
+        }
+      }
+    },
+    "laughing_sister": {
+      "status": "matched",
+      "differences": {}
+    },
+    "emerald_drake": {
+      "status": "matched",
+      "differences": {}
+    },
+    "homing_chicken": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "탐색 장치",
+          "runtime": "유도 닭"
+        },
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 시작 시 자신을 처치하고 카드 2장 뽑기",
+          "runtime": "내 턴 시작 시 자신을 파괴하고 카드 3장 뽑기"
+        }
+      }
+    },
+    "repair_bot": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 종료 시 무작위 부상당한 아군 캐릭터 생명력 3 회복",
+          "runtime": "내 턴 끝에 무작위 피해 입은 캐릭터의 생명력 6 회복"
+        }
+      }
+    },
+    "emboldener": {
+      "status": "review",
+      "differences": {
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 종료 시 무작위 다른 아군 하수인 하나에 +1/+1",
+          "runtime": "내 턴 끝에 무작위 하수인 하나에게 +1/+1"
+        }
+      }
+    },
+    "poultryizer": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "변환 장치",
+          "runtime": "닭 변환기"
+        },
+        "tribe": {
+          "design": "mech",
+          "runtime": null
+        },
+        "description": {
+          "design": "내 턴 시작 시 무작위 적 기본 비용 3 이하 하수인을 1/1 닭으로 변신",
+          "runtime": "내 턴 시작 시 무작위 다른 하수인을 1/1 닭으로 변신"
+        }
+      }
+    },
+    "poultry_chicken": {
+      "status": "matched",
+      "differences": {}
+    },
+    "power_of_the_horde": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "길드의 지원",
+          "runtime": "호드의 힘"
+        }
+      }
+    },
+    "i_am_murloc": {
+      "status": "matched",
+      "differences": {}
+    },
+    "rogues_do_it": {
+      "status": "matched",
+      "differences": {}
+    },
+    "concert_murloc": {
+      "status": "matched",
+      "differences": {}
+    },
+    "finkle_einhorn": {
+      "status": "review",
+      "differences": {
+        "name": {
+          "design": "협곡의 사냥꾼",
+          "runtime": "핑클 아인혼"
+        }
+      }
+    },
+    "exp1_c_0051": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0052": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0053": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0054": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0055": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0056": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0057": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0058": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0059": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0065": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0066": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0067": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0068": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0069": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0070": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0071": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0072": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0073": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0079": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0080": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0081": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0082": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0088": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0089": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0093": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0101": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0109": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0117": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0125": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0133": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0168": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0169": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0170": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0171": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0172": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0173": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0174": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0175": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0185": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0186": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0187": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0188": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0189": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0190": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0191": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0192": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0202": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0203": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0204": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0205": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0206": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0207": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0208": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0209": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0219": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0220": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0221": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0222": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0223": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0224": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0225": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0226": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0236": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0237": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0238": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0239": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0240": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0241": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0242": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0243": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0253": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0254": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0255": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0256": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0257": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0258": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0259": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0260": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0270": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0271": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0272": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0273": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0274": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0275": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0276": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0277": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0287": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0288": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0289": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0290": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0291": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0292": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0293": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0294": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0304": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0305": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0306": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0307": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0308": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0309": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0310": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0311": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0389": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0390": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0391": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0392": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0393": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0394": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0395": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0396": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0397": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0398": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0399": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0400": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0401": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0407": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0408": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0409": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0410": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0411": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0412": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0413": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0414": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0415": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0416": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0417": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0418": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0419": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0420": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0421": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0422": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0423": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0424": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0425": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0431": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0432": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0433": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0434": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0435": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0436": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0437": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0438": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0444": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0452": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0460": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0468": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0476": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0484": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0492": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0500": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0508": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0516": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_c_0524": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0570": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0571": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0572": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0573": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0574": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0575": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0583": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0584": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0585": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0586": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0587": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0588": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0589": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0590": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0591": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0592": {
+      "status": "missing",
+      "differences": {}
+    },
+    "exp1_t_0593": {
+      "status": "missing",
+      "differences": {}
+    }
+  },
+  "asset_errors": {},
+  "similarity_flags": [
+    {
+      "ids": [
+        "ogre",
+        "rust_collector"
+      ],
+      "identical": false,
+      "dhash_distance": 32,
+      "color_similarity": 0.9687
+    }
+  ],
+  "target_axes": {
+    "body_bulk": {
+      "count": 4,
+      "mean": 54.5,
+      "stddev": 25.342651794948374
+    },
+    "angularity": {
+      "count": 1,
+      "mean": 82,
+      "stddev": 0.0
+    },
+    "head_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "neck_length": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shoulder_width": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "limb_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "face_shape": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "symmetry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "upper_body_weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "gear_scale": {
+      "count": 2,
+      "mean": 74,
+      "stddev": 6.0
+    },
+    "wear": {
+      "count": 1,
+      "mean": 77,
+      "stddev": 0.0
+    },
+    "material": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "exaggeration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "otherworldliness": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "intimidation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "emotion_intensity": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "confidence": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "humor": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "motion": {
+      "count": 4,
+      "mean": 60,
+      "stddev": 21.805962487356524
+    },
+    "weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "distance": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "elevation": {
+      "count": 4,
+      "mean": 60.75,
+      "stddev": 36.4580238082099
+    },
+    "yaw": {
+      "count": 2,
+      "mean": 90,
+      "stddev": 5.0
+    },
+    "tilt": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "perspective": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "subject_x": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "occupancy": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "tension": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "realism": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "brushwork": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shape_detail": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "rendering": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "edge": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "palette_breadth": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "mood": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "ornament": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "texture": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "lighting_drama": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "light_size": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "temperature": {
+      "count": 8,
+      "mean": 49.375,
+      "stddev": 23.259070811191062
+    },
+    "palette_relation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "era": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "range": {
+      "count": 3,
+      "mean": 38,
+      "stddev": 36.8057966449127
+    },
+    "concentration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "direction": {
+      "count": 1,
+      "mean": 80,
+      "stddev": 0.0
+    },
+    "geometry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "physicality": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "duration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "volatility": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "flow": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    }
+  },
+  "observed_axes": {
+    "body_bulk": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "angularity": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "head_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "neck_length": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shoulder_width": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "limb_ratio": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "face_shape": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "symmetry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "upper_body_weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "gear_scale": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "wear": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "material": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "exaggeration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "otherworldliness": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "intimidation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "emotion_intensity": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "confidence": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "humor": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "motion": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "weight": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "distance": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "elevation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "yaw": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "tilt": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "perspective": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "subject_x": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "occupancy": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "tension": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "realism": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "brushwork": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "shape_detail": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "rendering": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "edge": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "palette_breadth": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "mood": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "ornament": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "texture": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "lighting_drama": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "light_size": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "temperature": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "palette_relation": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "era": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "range": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "concentration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "direction": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "geometry": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "physicality": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "duration": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "volatility": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    },
+    "flow": {
+      "count": 0,
+      "mean": null,
+      "stddev": null
+    }
+  },
+  "styles": {
+    "양식화된 반실사": 1,
+    "거친 회화체": 2,
+    "우아한 장식화풍": 2,
+    "만화적 판타지": 2,
+    "장엄한 극화체": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "design_version": "Runehall T1100",
+  "total": 607,
+  "status_counts": {
+    "candidate": 23,
+    "generated": 8,
+    "pending": 576
+  },
+  "audited_candidates": 31,
+  "qa_passed": 0,
+  "integrated": 0,
+  "verified": 0
+}
