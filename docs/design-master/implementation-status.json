@@ -2,12 +2,12 @@
   "schema": 1,
   "observed": "2026-11-29",
   "baseline": {
-    "branch": "integration/tutorial-v0.359",
-    "commit": "d5aba7ced233a8e20c3d0e720452a136b2a568d5",
-    "version": "v0.359.0",
+    "branch": "integration/battle-presentation-t006",
+    "commit": "68c25eae24a51392921590eccf3d3be53ff93967",
+    "version": "v0.360.0",
     "cardVersion": "v0.31.0",
-    "evidence": "docs/tutorial-adventure-v0.359.md",
-    "evidenceCommit": "303cf98ec007dd231c533360bcc383e8790c23c2"
+    "evidence": "IMPLEMENTATION_STATUS.md · T006/I024",
+    "evidenceCommit": "68c25eae24a51392921590eccf3d3be53ff93967"
   },
   "records": [
     {
@@ -229,6 +229,39 @@
       "scope": "v0.358.0 정적 조사, 10회 검토와 명령 작성. 최신 구현·런타임 재현 결과를 뜻하지 않음. 다른 개발 채팅의 T006/I018 로컬 구현 증거 보존",
       "tests": "이 분석 채팅에서는 게임·브라우저 재생·실기기·음향 청취 테스트 미실행",
       "deployment": "이 분석 및 문서 동기화에서 배포하지 않음"
+    },
+    {
+      "id": "I024",
+      "area": "전투",
+      "state": "VERIFIED",
+      "task": "T006",
+      "evidence": "https://github.com/Sonjuwan/card-duel/commit/68c25eae24a51392921590eccf3d3be53ff93967",
+      "scope": "최신 v0.359 통합본을 기반으로 공통 엔진 사건 기록과 비밀 인터럽트, 공격 인계, 독립 효과를 통합. 확인 가능한 원격·로컬 작업 트리·제공 파일에서 8fa38ec와 패치를 확보하지 못해 현행 코드와 승인 명세의 누락 범위를 추가했다. 카드·저장·모험/확장·AI 연구 기준 보존.",
+      "tests": "타입 검사 통과, 기존 회귀와 신규 집중 검사 포함 1,113/1,113, 렌더 67/67, Chromium 전투 6/6(데스크톱·844×390 가로, 비밀 취소·대상 변경·예약 입력·복구), 튜토리얼 6/6(네 경기 완주, 양쪽 화면 진입·이어하기·스킵, 휴대폰 크기 드래그, 최종 재도전), 양쪽 Socket.IO 공개 투영·거절·재동기화, D041 독립 3초 공개, 저장 격리·PWA 업데이트 및 실제 공개 v0.359.0 저장의 동일 주소 v0.360.0 복원 확인.",
+      "deployment": "공개 여명의 길목 플레이테스트 v0.360.0, gh-pages f143b32ac27009f4279e20780877450ee8028082. 정식 v0.357.0 유지.",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+      "implementation": {
+        "branch": "integration/battle-presentation-t006",
+        "commit": "68c25eae24a51392921590eccf3d3be53ff93967",
+        "implementationCommit": "0271e3136b6ad0a45ce768857b084fc618b5ad42",
+        "baseCommit": "d5aba7ced233a8e20c3d0e720452a136b2a568d5",
+        "designCommit": "3ea93c6aae332d12502acb69368a67c0f1ba0de1",
+        "version": "v0.360.0",
+        "cardVersion": "v0.31.0",
+        "confirmation": "D041 및 D056–D061, 2026-11-29 KST T006 통합 지시",
+        "tests": "타입 검사 통과, 기존 회귀와 신규 집중 검사 포함 1,113/1,113, 렌더 67/67, Chromium 전투 6/6(데스크톱·844×390 가로, 비밀 취소·대상 변경·예약 입력·복구), 튜토리얼 6/6(네 경기 완주, 양쪽 화면 진입·이어하기·스킵, 휴대폰 크기 드래그, 최종 재도전), 양쪽 Socket.IO 공개 투영·거절·재동기화, D041 독립 3초 공개, 저장 격리·PWA 업데이트 및 실제 공개 v0.359.0 저장의 동일 주소 v0.360.0 복원 확인.",
+        "build": "웹·설치형 PWA 빌드, 패키지 무결성 및 GitHub 재빌드 동일 릴리스 04e363581c6f3a343c8cb3c5e9047af5f8eda8b627390ca01c7fe5396c62ee8d.",
+        "deployment": "공개 여명의 길목 플레이테스트 v0.360.0, gh-pages f143b32ac27009f4279e20780877450ee8028082. 정식 v0.357.0 유지.",
+        "deploymentCommit": "f143b32ac27009f4279e20780877450ee8028082",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "remaining": "물리 기기 입력·화면 확인, 실제 음향 청취, 직접 file:// 실행"
+      },
+      "unverified": [
+        "물리 기기 입력·화면 확인",
+        "실제 음향 청취",
+        "직접 file:// 실행"
+      ]
     }
   ]
 }

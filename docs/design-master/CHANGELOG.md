@@ -45,3 +45,8 @@
 - P014·P015 추가 정책과 기존 폐기 기록을 분리했다. T027 DOCUMENTED, T028 REVIEW_REQUIRED, I023 과거 정적 조사 BASELINE을 추가했다. T006의 IN_PROGRESS·구현 메타데이터와 기존 검증 상태는 유지했다.
 - `node docs/design-master/validate.mjs` 통과: card coverage, snapshots, tasks, approval references. 추가 문서 검사에서 중복 ID·없는 결정/작업 참조·충돌 마커·공백 오류가 없고, 기존 작업 필드와 구현 기록 22개 및 D041 보존을 확인했다.
 - 변경은 `docs/design-master`의 기획·출처·상태 문서 14개에 한정한다. 게임 코드, 게임/카드 데이터, 승인 카드 DB, 검증 스크립트, 배포 파일은 변경하지 않았다. 게임 테스트·브라우저 재생·배포는 이번 문서 작업에서 재실행하지 않았다.
+
+## 2026-11-29 · T006 통합 및 Dawn 플레이테스트 v0.360.0
+
+- D041·D056–D061의 전투 연출을 기존 4경기 튜토리얼 통합본에 적용했다. [구현 및 검증 소스](https://github.com/Sonjuwan/card-duel/commit/68c25eae24a51392921590eccf3d3be53ff93967)
+- T006 및 I024에 새 검증과 공개 주소를 기록했다. I018의 이전 로컬 후보 검증, 활성 카드 v0.31.0, 정식 v0.357.0을 보존했다.
