@@ -521,3 +521,21 @@
     padding:0 3px;min-width:30px;min-height:26px;font-size:9px;line-height:1;
   }
 }
+
+/* Keep urgent install status and deck controls in separate boxes. Only the
+   sidebar gives up space, and the card list still scrolls independently. */
+.deck-offline-notice{display:contents}
+.deck-offline-notice #solo-app-banner{
+  position:static;width:auto;max-height:none;overflow:visible;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px;
+  flex:none;padding:4px;font-size:11px!important;
+}
+.deck-offline-notice #solo-app-banner #solo-app-banner-body{
+  display:block;pointer-events:auto;max-height:clamp(44px,24dvh,110px);
+  overflow:auto;overscroll-behavior:contain;
+}
+.deck-offline-notice #solo-app-banner button{
+  display:inline-grid;place-items:center;width:auto;max-width:100%;padding:3px;
+  text-align:center;white-space:normal;
+}
+.deck-offline-notice #solo-app-banner #solo-app-dismiss{float:none;margin:0}

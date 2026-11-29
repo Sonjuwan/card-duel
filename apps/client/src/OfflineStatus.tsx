@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 
 export function OfflineStatus(){
   const [status,setStatus]=useState('오프라인 솔로 지원');
@@ -23,4 +23,18 @@ export function OfflineStatus(){
     <small role="status">{status}</small>
     <div className="controls">{buttons.map(({id,text})=><button key={id} type="button" className="secondary" onClick={()=>document.getElementById(id)?.click()}>{text}</button>)}</div>
   </div>;
+}
+
+export function DeckOfflineNotice(){
+  const slot=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const banner=document.getElementById('solo-app-banner');
+    const parent=banner?.parentNode;
+    if(!slot.current||!banner||!parent)return;
+    const next=banner.nextSibling;
+    // Retain the shell's live status, buttons and listeners while the deck is open.
+    slot.current.append(banner);
+    return ()=>{parent.insertBefore(banner,next);};
+  },[]);
+  return <div className="deck-offline-notice" ref={slot}/>;
 }

@@ -3,6 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
+import presets from '../../../data/progression/basic-decks.json' with {type:'json'};
 
 test('installed landscape solo app caches the game and resumes a ranked checkpoint without network',{timeout:90000},async t=>{
   const server=createSoloAppServer();
@@ -74,4 +75,75 @@ test('installed landscape solo app caches the game and resumes a ranked checkpoi
     await page.getByRole('dialog',{name:'슬롯 · 성장 · 저장 경기'}).getByRole('button',{name:'이어하기',exact:true}).click();await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
     assert.deepEqual(errors,[]);
   }finally{await browser.close();}
+});
+
+test('an install failure stays readable and dismissible without blocking saved deck edits',{timeout:65000},async t=>{
+  const server=createSoloAppServer();
+  server.prependListener('request',request=>{request.url=request.url.replace(/^\/dawn-playtest(?=\/)/,'');});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+  t.after(()=>browser.close());
+  const origin=`http://127.0.0.1:${server.address().port}`;
+  const storageKey='runehall-dawn-playtest:slot-1:card-duel-saved-decks';
+  const warrior={name:'설치 알림 회귀 덱',deck:{heroClass:'warrior',cards:presets.warrior.flatMap(id=>[id,id])}};
+  const storageState={cookies:[],origins:[{origin,localStorage:[{name:storageKey,value:JSON.stringify([warrior])},
+    {name:'runehall-dawn-playtest:runehall-tutorial-v2',value:JSON.stringify({version:2,seen:true,started:false,current:0,completed:[],skipped:true,finished:false})}]}]};
+  for(const [width,height,touch] of [[640,300,true],[844,390,true],[1366,768,false]]){
+    const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch,storageState,reducedMotion:'reduce'});
+    try{
+      await context.addInitScript(()=>{
+        Object.defineProperty(ServiceWorkerContainer.prototype,'register',{
+          value:()=>Promise.reject(new Error('Test service worker registration failure')),
+        });
+      });
+      const page=await context.newPage();
+      page.setDefaultTimeout(8500);
+      const button=name=>page.getByRole('button',{name,exact:true});
+      const activate=target=>touch?target.tap():target.click();
+      const notice=page.getByRole('region',{name:'오프라인 설치와 업데이트 상태'});
+      const failure=notice.getByText(/오프라인 앱 준비 실패/);
+      const dismiss=notice.getByRole('button',{name:'상태 알림 닫기',exact:true});
+      const openDeck=async()=>{
+        await activate(button('대전'));
+        await activate(page.getByRole('button',{name:/설치 알림 회귀 덱/}));
+        await activate(button('편집'));
+      };
+      await page.goto(origin+'/dawn-playtest/');
+      await openDeck();
+      await failure.waitFor();
+      const remove=button('마무리 일격 한 장 제거');
+      const deckCount=page.locator('.deck-live-count');
+      assert.equal(await deckCount.textContent(),'30/30');
+      const hitTarget=target=>target.evaluate(element=>{
+        const rect=element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+      });
+      assert.ok(await hitTarget(remove),'the first card is touchable while the notice is open');
+      assert.ok(await hitTarget(dismiss),'the notice can be dismissed independently');
+      await activate(remove);
+      assert.equal(await deckCount.textContent(),'29/30');
+      assert.match(await page.locator('[data-deck-card="fatal_finish"] .deck-inspect-row').getAttribute('aria-label'),/1장$/);
+      assert.ok(await failure.isVisible());
+      await activate(dismiss);
+      await notice.waitFor({state:'hidden'});
+      assert.equal(await deckCount.textContent(),'29/30');
+      const replacement=page.locator('.collection-book [data-preview-card="blade_cyclone"]');
+      await activate(replacement);
+      assert.equal(await deckCount.textContent(),'30/30');
+      page.once('dialog',dialog=>void dialog.accept());
+      await activate(button('덱 저장'));
+      const readCards=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key))[0].deck.cards,storageKey);
+      await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key))[0].deck.cards.includes('blade_cyclone'),storageKey);
+      const expected=[...warrior.deck.cards];expected.splice(expected.indexOf('fatal_finish'),1);
+      expected.push('blade_cyclone');
+      assert.deepEqual((await readCards()).sort(),expected.sort());
+      await page.reload();
+      await openDeck();
+      assert.equal(await deckCount.textContent(),'30/30');
+      assert.deepEqual((await readCards()).sort(),expected);
+      await activate(button('메인으로'));
+      assert.equal(await page.locator('body > #solo-app-banner').count(),1);
+    }finally{await context.close();}
+  }
 });
