@@ -445,6 +445,16 @@
         "version": "v0.361.1",
         "cardVersion": "v0.31.0"
       }
+    },
+    {
+      "id": "I038",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D080",
+      "observed": "2026-11-30",
+      "evidence": "MAIN_INTEGRATION.md 및 HANDOFF_PROTOCOL.md D080",
+      "scope": "새 메인 통합 채팅의 진입 문구와 공식 운영 절차 및 재개 지점을 문서화했다."
     }
   ]
 }

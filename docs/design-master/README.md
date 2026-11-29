@@ -3,6 +3,9 @@
 
 이 폴더는 게임 실행 코드와 분리한 공식 기획 기록이다. 브랜치 `design/master`의 최신 커밋을 기준으로 읽는다. 기존 브랜치에 포함된 문서와 게임 코드가 최신 구현인지 별도로 확인한다.
 
+## 메인 통합기획방
+채팅을 옮길 때는 [메인 통합기획방](MAIN_INTEGRATION.md)의 시작 문구와 마지막 재개 지점을 사용한다.
+
 ## 읽는 순서
 1. [MASTER_DESIGN](MASTER_DESIGN.md) — 절대 원칙 및 상태 구분
 2. 해당 분야 문서: [WORLD](WORLD_DESIGN.md), [CARD](CARD_DESIGN.md), [AI](AI_DESIGN.md), [UI](UI_DESIGN.md), [전투 애니메이션](BATTLE_ANIMATION.md), [ADVENTURE](ADVENTURE_DESIGN.md), [EXPANSION](EXPANSION_DESIGN.md)
