@@ -43,10 +43,19 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const [trialLevel,setTrialLevel]=useState<number>(1),[trialBoss,setTrialBoss]=useState(false);
   const [trialClass,setTrialClass]=useState(1),[trialStyle,setTrialStyle]=useState(1),[trialVariant,setTrialVariant]=useState(1);
   const route=useRef<HTMLElement>(null);
+  const hubHeading=useRef<HTMLHeadingElement>(null);
+  const returnFocusPending=useRef(false);
+  const inBattle=Boolean(room);
   const inspectorDialog=useRef<HTMLDialogElement>(null),rewardDialog=useRef<HTMLDialogElement>(null);
   const [rewards,setRewards]=useState<string[]>([]),[inspected,inspect]=useState<Card>();
   useEffect(()=>{if(inspected&&!inspectorDialog.current?.open)inspectorDialog.current?.showModal();},[inspected]);
   useEffect(()=>{if(!room&&rewards.length&&!rewardDialog.current?.open)rewardDialog.current?.showModal();},[room,rewards]);
+  useEffect(()=>{
+    if(inBattle){returnFocusPending.current=true;return;}
+    if(!returnFocusPending.current||rewards.length||!hubHeading.current)return;
+    returnFocusPending.current=false;
+    hubHeading.current.focus();
+  },[inBattle,rewards.length]);
   const [editing,setEditing]=useState(false),[questOpen,setQuestOpen]=useState(false);
   const playtest=currentSoloNamespace()==='dawn-playtest';
   const draftKey=dawnPlaytestStorageKey(`runehall-dawn-deck-${slot}`);
@@ -67,7 +76,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     const path=route.current,center=path?.querySelector<HTMLElement>('[aria-current="step"]');
     if(!path||!center)return;
     path.scrollLeft+=center.getBoundingClientRect().left-path.getBoundingClientRect().left+(center.clientWidth-path.clientWidth)/2;
-  },[overview?.stage,Boolean(room)]);
+  },[overview?.stage,inBattle]);
 
   useEffect(()=>{
     const connection=new DawnWorker();
@@ -111,6 +120,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   if(room)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
     <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} dawnRegion={dawnStages[(battleDefinition?.stage??1)-1].region} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
+      resultReturnLabel={trial?'시험 설정으로 돌아가기':'여명의 길목으로 돌아가기'}
       autoSaved={trial?undefined:true} savePending={!trial&&busy}
       send={action=>{if(room.state)send({type:'act',revision:room.state.revision,action});}}
       leave={()=>send({type:'pause'})} onPause={trial?undefined:()=>send({type:'pause'})}/>
@@ -121,7 +131,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     const stage=dawnStages[(stagePreview??1)-1];
     const trialCards=dawnExclusiveDefinitions(stage.id);
     return <section className="dawn-page" aria-label="여명의 길목 시험" data-region={stage.region}>
-      <h2>여명의 길목 시험</h2>
+      <h2 ref={hubHeading} tabIndex={-1}>여명의 길목 시험</h2>
       <div className="dawn-controls">
         <label>장소 <select value={stage.id} onChange={event=>{const id=Number(event.target.value);setPreview(id);setTrialLevel(trialBoss?dawnStages[id-1].boss_ai_level:dawnStages[id-1].ai_level);}}>{dawnStages.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>상대 <select value={trialBoss?'boss':'regular'} onChange={event=>{const boss=event.target.value==='boss';setTrialBoss(boss);setTrialLevel(boss?stage.boss_ai_level:stage.ai_level);}}><option value="regular">일반 모험</option><option value="boss">{stage.boss.name}</option></select></label>
@@ -155,7 +165,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const representative=overview.rival?.representative&&dawnExclusiveDefinitions(current.id).find(c=>c.id===overview.rival?.representative);
   const quests=Object.values(overview.quests?.active??{});
   return <section className="dawn-page" aria-label={dawnCrossroads.name} data-region={current.region}>
-    <header className="dawn-heading"><div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2>{stage.name}</h2></div>
+    <header className="dawn-heading"><div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
       <div className="dawn-tabs" role="group" aria-label="플레이 모드">
         {(['adventure','arena'] as const).map(tab=><button key={tab} type="button" aria-pressed={mode===tab} onClick={()=>{setMode(tab);setEditing(false);}}>{modes[tab]}</button>)}
       </div>

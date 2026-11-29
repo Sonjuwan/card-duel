@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 
-test('installed journey enters real adventure and arena battles, resumes after reload and keeps legacy access',{timeout:65000},async t=>{
+test('installed journey resumes real adventure and arena battles and returns focus to the journey',{timeout:90000},async t=>{
   const server=createSoloAppServer();
   server.prependListener('request',req=>{if(req.url.startsWith('/ui-preview/'))req.url=req.url.slice('/ui-preview'.length);});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -11,7 +11,7 @@ test('installed journey enters real adventure and arena battles, resumes after r
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
   const url=`http://127.0.0.1:${server.address().port}/ui-preview/`;
-  for(const [width,height,hasTouch,homeMode] of [[1280,800,false,'모험'],[1024,768,true,'모험'],[844,390,true,'투기장']]){
+  for(const [width,height,hasTouch,homeMode] of [[1280,800,false,'모험'],[1024,768,true,'모험'],[844,390,true,'투기장'],[640,300,true,'모험']]){
     const context=await browser.newContext({viewport:{width,height},hasTouch,isMobile:hasTouch,reducedMotion:'reduce'});
     try{
       const page=await context.newPage();
@@ -62,7 +62,14 @@ test('installed journey enters real adventure and arena battles, resumes after r
       await button('전투 설정').click();
       page.once('dialog',dialog=>void dialog.accept());
       await button('항복하기').click();
-      await page.getByRole('dialog',{name:'대전 결과'}).waitFor();
+      const result=page.getByRole('dialog',{name:'대전 결과'});
+      await result.getByRole('button',{name:'여명의 길목으로 돌아가기',exact:true}).click();
+      await page.waitForFunction(()=>document.activeElement?.matches('.dawn-heading h2'));
+      await page.keyboard.press('Tab');
+      assert.equal(await journey.getByRole('group',{name:'플레이 모드'}).getByRole('button',{name:'모험',exact:true})
+        .evaluate(button=>document.activeElement===button),true);
+      await button('메인으로').click();
+      await menu.getByRole('button',{name:homeMode,exact:true}).waitFor();
       assert.deepEqual(errors,[]);
     }finally{await context.close();}
   }
@@ -98,6 +105,13 @@ test('developer can trial a locked region boss without writing a journey',{timeo
     const databases=await indexedDB.databases();
     return databases.some(info=>info.name==='runehall-dawn-crossroads-v1');
   }),false);
+  await page.getByRole('button',{name:/^확정/}).click();
+  await button('전투 설정').click();
+  page.once('dialog',dialog=>void dialog.accept());
+  await button('항복하기').click();
+  await page.getByRole('dialog',{name:'대전 결과'}).getByRole('button',{name:'시험 설정으로 돌아가기',exact:true}).click();
+  await page.waitForFunction(()=>document.activeElement?.textContent==='여명의 길목 시험'&&document.activeElement?.tagName==='H2');
+  assert.equal(await trial.getByRole('combobox',{name:'장소',exact:true}).inputValue(),'11');
 });
 
 test('an adventure keeps the saved turn while hidden and resumes the AI on return',{timeout:45000},async t=>{
@@ -195,16 +209,20 @@ test('a real third adventure win reveals exactly the first reward card',{timeout
   await button('전투 설정').click();
   await button('저장 후 나가기').click();
   await button('모험 이어하기').waitFor();
+  await page.waitForFunction(()=>document.activeElement?.matches('.dawn-heading h2'));
   await editFixture('lethal');
   await button('모험 이어하기').click();
   await page.locator('[data-preview-minion="fixture-wolf"]').press('Enter');
   await page.locator('.enemy-hero-zone .hero-portrait').click();
   await page.getByRole('dialog',{name:'대전 결과'}).getByRole('heading',{name:'대전 승리'}).waitFor();
-  await button('대전 준비로 돌아가기').click();
+  await button('여명의 길목으로 돌아가기').click();
   const reward=page.getByRole('dialog',{name:'모험 카드 획득'});
   await reward.getByText('격돌',{exact:true}).waitFor();
   assert.equal(await reward.locator('.battle-card').count(),1);
-  await reward.getByRole('button',{name:'확인',exact:true}).click();
+  const confirm=reward.getByRole('button',{name:'확인',exact:true});
+  assert.equal(await confirm.evaluate(button=>document.activeElement===button),true);
+  await confirm.click();
+  await page.waitForFunction(()=>document.activeElement?.matches('.dawn-heading h2'));
   assert.match(await page.locator('.dawn-objectives').innerText(),/일반 모험 3\/36 · 보유 134\/382종/);
   await page.reload();
   await button('모험').click();
