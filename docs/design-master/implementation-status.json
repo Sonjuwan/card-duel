@@ -485,6 +485,36 @@
       "observed": "2026-11-30",
       "evidence": "D084 설정 DB, D085 문구 후보 DB 및 orders/2026-11-30-round-01.md",
       "scope": "조건부 문구 승인 78건과 승인 세계관 설정을 인계했다. 적용 및 검증 증거는 후속 작업에서 기록한다."
+    },
+    {
+      "id": "I042",
+      "task": "T005",
+      "area": "덱 편집 설치 실패 알림",
+      "state": "VERIFIED",
+      "decisionId": "D064",
+      "evidence": "handoffs/2026-11-30-team-1-to-6-install-banner.md",
+      "scope": "D064·D072, 제1회 1번. 덱 편집 중 설치 실패 알림은 덱 목록 안에 배치해 카드·페이지·홈·덱 버튼과 겹치지 않게 했다. 삭제 후 알림이 유지되고 닫기는 별도 동작한다.",
+      "tests": "타입 통과, 전체 회귀 1,113/1,113, Chromium PWA·덱 UI·모험·저장 11/11. 출시 데이터 607 항목·AI 챔피언 2개·체크섬 6개 일치. 640×300·844×390·1366×768에서 같은 저장 복제본을 이용해 알림 닫기·덱 제거·30장 저장·재접속·모험 복귀 확인.",
+      "deployment": "공개 여명의 길목 v0.362.0에서 640×300·844×390·1366×768 Chromium의 덱 편집·저장·재접속·모험 복귀와 정식 v0.357.0 응답을 확인했다. 서비스 워커 등록 실패를 주입해 알림을 재현했다.",
+      "implementation": {
+        "branch": "codex/t005-deck-install-notice",
+        "commit": "750d577aadc9235ac88d2286ae2926e8c060d742",
+        "baseCommit": "fc367b5e494bd13784947787084a1d87513a0356",
+        "designCommit": "a1cb6ba09a81e6d696366a081d2af7111c9435cb",
+        "version": "v0.362.0",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 통과, 전체 회귀 1,113/1,113, Chromium PWA·덱 UI·모험·저장 11/11. 출시 데이터 607 항목·AI 챔피언 2개·체크섬 6개 일치. 640×300·844×390·1366×768에서 같은 저장 복제본을 이용해 알림 닫기·덱 제거·30장 저장·재접속·모험 복귀 확인.",
+        "deployment": "공개 여명의 길목 v0.362.0에서 640×300·844×390·1366×768 Chromium의 덱 편집·저장·재접속·모험 복귀와 정식 v0.357.0 응답을 확인했다. 서비스 워커 등록 실패를 주입해 알림을 재현했다.",
+        "deploymentCommit": "3c1823f60f88177b7fa1cdcca1a877e173702f5f",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "22dc3d81744cf546c6664c36575c62d32d23faa339780a8d438b63e07aa760b4"
+      },
+      "unverified": [
+        "물리 휴대폰·태블릿 실기",
+        "제보 환경에서 설치 실패가 시작된 원인",
+        "6번 독립 통합 후보 전 구간 재검증"
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 # 구현 상태
 기계 판독 기준은 [implementation-status.json](implementation-status.json). 기획 승인과 실제 코드 반영, 배포, 물리 기기 검증을 별개로 관리한다.
 - 통합 기준: `integration/battle-presentation-t006` @ `68c25eae24a51392921590eccf3d3be53ff93967`, 게임 v0.360.0, 카드 v0.31.0.
-- 공개 버전 응답 확인: [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.361.1](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-adventure-navigation@fc367b5`이며 v0.361.0과 같은 저장 경로를 사용한다.
+- 공개 버전 응답 확인: [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.362.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-deck-install-notice@750d577`이며 v0.361.1의 저장을 사용한다.
 - 정식 v0.350 등급 XP·v0.352 소환 공개/덱 한도·v0.353 제1확장 제한·v0.354 교육·v0.355 설정 재진입·v0.356 영웅·v0.357 터치 교육의 구현 증거는 JSON 참조. 개별 UI 전체와 최신 통합 브랜치의 동작을 다시 검증한 것은 아니다.
 - 당시에 수행한 테스트와 배포는 각 기록의 근거로 보존한다. 최신 T006 통합 테스트와 배포는 I024에 연결했다.
 - T004·T014의 로컬 AI 연구 기준은 feature/research-v4의 2394a3c 및 90e028a. Linux에서 통계 27개 테스트와 원장 보존, 4→8경기 재개를 확인했다. 독립 Windows ZIP 제공 상태이며 실제 노트북 재부팅·장시간 안정성과 최신 게임 통합은 별도 검증한다.
@@ -106,3 +106,11 @@ T001·T002 · I041은 D084 설정 DB와 D085 문구 후보 78건의 인계 근�
 ## T005 · 1번 설치 실패 알림 수정 후보
 
 공개 v0.361.1에서 844×390 덱 제거 버튼을 가리는 경로를 재현했다. 후보 24aeec3에서 작은 UI 알림을 카드 행 아래로 이동했고 Chromium 6/6에서 닫기·제거·덱 저장·재접속 및 모험 복귀를 확인했다. 기존 복제 저장으로 하는 6번 독립 검증은 후보 인계 단계다. [후보·캡처 및 재검사](handoffs/2026-11-30-team-1-to-6-install-banner.md)
+
+## T005 · 제1회 덱 편집 설치 실패 알림 (I042)
+
+- 공개 v0.361.1의 844×390에서 마무리 일격 제거 버튼 중앙의 입력이 닫기로 전달되는 경로를 재현했다. 수정 후 두 버튼 모두 다른 좌표에서 작동한다. [소스 750d577](https://github.com/Sonjuwan/card-duel/commit/750d577aadc9235ac88d2286ae2926e8c060d742) · [6번 절차·캡처](handoffs/2026-11-30-team-1-to-6-install-banner.md)
+- 초기 후보 24aeec3과 비교해 1024×768·1366×768에서 남던 홈·덱 목록·페이지 영역의 시각적 겹침을 해소했다. 640×300·844×390·932×430·1024×540과 두 큰 화면에서 알림 경계를 대조했다.
+- 타입 통과, 전체 회귀 1,113/1,113, Chromium PWA·덱 UI·모험·저장 11/11. 출시 데이터 607 항목·AI 챔피언 2개·체크섬 6개 일치. 640×300·844×390·1366×768에서 같은 저장 복제본을 이용해 알림 닫기·덱 제거·30장 저장·재접속·모험 복귀 확인. 기존 카드도감·덱메이커의 1×4·2×4와 모험 보상 1회 지급 회귀를 포함했다.
+- 공개 여명의 길목 v0.362.0에서 640×300·844×390·1366×768 Chromium의 덱 편집·저장·재접속·모험 복귀와 정식 v0.357.0 응답을 확인했다. 서비스 워커 등록 실패를 주입해 알림을 재현했다. [Pages 배포](https://github.com/Sonjuwan/card-duel/commit/3c1823f60f88177b7fa1cdcca1a877e173702f5f) · [플레이 주소](https://sonjuwan.github.io/card-duel/dawn-playtest/)
+- 물리 기기 확인, 제보 환경의 원래 설치 실패 원인과 6번 독립 통합 재검증은 미확인이다.
