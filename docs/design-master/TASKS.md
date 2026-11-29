@@ -6,7 +6,7 @@
 | T001 | 카드 | 기본·오리지널 382종 명칭/효과 전수 개편 | DESIGN_PENDING |
 | T002 | 세계관 | 웨이룬 이름·세계관 및 캐릭터 세부 검토 | DESIGN_PENDING |
 | T003 | 모험 | 13개 지역·보스·튜토리얼 서사 재연결 | DESIGN_PENDING |
-| T004 | AI | v4 연구 데이터 버전별 통계 및 연구 단위 표본 | REQUESTED |
+| T004 | AI | V4 연구 통계 및 Windows 실기 | IN_PROGRESS |
 | T005 | UI | 큰 UI/휴대폰 가로 독립 구조 및 모험 흐름 | REQUESTED |
 | T006 | 전투 | 사건 순서·비밀 인터럽트 애니메이션 | REVIEW_REQUIRED |
 | T007 | 아트 | 9직업 독자 인간 영웅 및 카드 아트 | REQUESTED |
@@ -16,3 +16,4 @@
 | T011 | 운영 | 다른 채팅 확정 내용의 누락/충돌 점검 | IN_PROGRESS |
 | T012 | UI | 튜토리얼 조작 및 강조 표시 개선 | REQUESTED |
 | T013 | 사운드 | 효과음 방향·기존 요구 점검 | REVIEW_REQUIRED |
+| T014 | AI | V4 독립 실행·독립 심사·재부팅 및 장시간 검증 | IN_PROGRESS |
