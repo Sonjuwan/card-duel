@@ -13,7 +13,8 @@ test('installed landscape solo app caches the game and resumes a ranked checkpoi
   const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   try{
     const context=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true});
-    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await context.addInitScript(()=>localStorage.setItem('runehall-tutorial-v1',JSON.stringify({version:1,seen:true,started:false,current:0,completed:[],skipped:[],finished:false})));
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const openRecords=async(fresh=false)=>{
       const home=page.getByRole('button',{name:'대전',exact:true});
       if(fresh)await home.waitFor();

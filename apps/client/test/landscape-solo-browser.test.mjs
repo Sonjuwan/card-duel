@@ -24,6 +24,7 @@ test('landscape mobile PWA stays within one screen from lobby through first turn
     viewport:{width:844,height:390},isMobile:true,hasTouch:true,
     deviceScaleFactor:2
   });
+  await context.addInitScript(()=>localStorage.setItem('runehall-tutorial-v1',JSON.stringify({version:1,seen:true,started:false,current:0,completed:[],skipped:[],finished:false})));
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));

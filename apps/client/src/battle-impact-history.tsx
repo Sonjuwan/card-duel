@@ -15,24 +15,24 @@ function restoreHistory(key:string,revision:number):ImpactHistoryEntry[]{
     return entries.filter(entry=>Number.isInteger(entry?.revision)&&entry.revision<=revision&&Array.isArray(entry.lines)&&Array.isArray(entry.effects));
   }catch{return [];}
 }
-export function useImpactHistory(room:RoomView,connected:boolean,catalog:Catalog,name:(card:Card)=>string){
+export function useImpactHistory(room:RoomView,connected:boolean,catalog:Catalog,name:(card:Card)=>string,initial?:readonly ImpactHistoryEntry[]){
   const key=`${room.code}:${room.seat}`;
   const before=useRef<RoomView|null>(null);
   const [history,setHistory]=useState<{key:string;entries:ImpactHistoryEntry[]}>(()=>({
-    key,entries:room.state?restoreHistory(key,room.state.revision):[],
+    key,entries:initial?[...initial]:room.state?restoreHistory(key,room.state.revision):[],
   }));
   useEffect(()=>{
     if(!connected||!room.state)return;
     const prior=before.current;
     before.current=room;
     setHistory(old=>{
-      if(!prior||old.key!==key||!prior.state)return {key,entries:restoreHistory(key,room.state!.revision)};
+      if(!prior||old.key!==key||!prior.state)return {key,entries:initial?[...initial]:restoreHistory(key,room.state!.revision)};
       const entries=advanceImpactHistory(prior,room,old.entries,catalog,name);
       return entries===old.entries?old:{key,entries};
     });
   },[room.code,room.seat,room.state?.revision,connected]);
   useEffect(()=>{
-    if(!history.entries.length)return;
+    if(initial||!history.entries.length)return;
     try{sessionStorage.setItem(historyStorageKey(history.key),JSON.stringify(history.entries));}
     catch{/* Private mode and storage limits can leave history available only in memory. */}
   },[history]);

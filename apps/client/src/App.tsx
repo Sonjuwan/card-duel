@@ -1,3 +1,6 @@
+import {Tutorial,TutorialSettings,TutorialWelcome} from './Tutorial.tsx';
+import {advanceTutorial,isFirstTutorialLaunch,readTutorial,writeTutorial} from './tutorial-progress.ts';
+import type {TutorialProgress} from './tutorial-progress.ts';
 import {assertPlayerDeck,isExpansionCardId} from '../../../packages/reward-path-config.ts';
 import {SlotManagement} from './SlotManagement.tsx';
 import {holdSlotWhilePlaying,retrySlotCleanup} from './slot-reset.ts';
@@ -260,9 +263,9 @@ function compatibleDeckEntry(entry:NamedDeck){
   }
 }
 
-export function DeckWorkspace({initialScreen='select',onPlay,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,...props}:DeckEditorProps&{
+export function DeckWorkspace({initialScreen='select',onPlay,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,editBasicForTutorial,...props}:DeckEditorProps&{
   initialScreen?:DeckScreen;onPlay?:(deck:Deck)=>void;developer?:boolean;preview?:boolean;pickerReady?:boolean;
-  pickerBlocked?:boolean;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;
+  pickerBlocked?:boolean;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;editBasicForTutorial?:boolean;
 }){
   const storage=useMemo(()=>props.storage??soloSlotStorage(1),[props.storage]);
   const [screen,setScreen]=useState(initialScreen);
@@ -283,7 +286,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,developer=false,pre
         else build({name:'',deck:{heroClass:hero,cards:[]}});
       }}/>
     </div>}
-    {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker storage={storage}
+    {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker storage={storage} editBasicForTutorial={editBasicForTutorial}
       selection={selection} onSelect={setSelection} profile={profile} requireOwned={props.forceOwned}
       ready={pickerReady} blocked={pickerBlocked} busy={busy} pending={pending} onStart={onPlay}
       onBasic={()=>setScreen('basic')} onBuild={()=>setScreen('classes')}
@@ -292,7 +295,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,developer=false,pre
     {screen==='build'&&<div data-deck-screen="build">
       <button className={`secondary ${preview?'preview-deck-back':'workspace-deck-back'}`} type="button" onClick={showList}>← 덱 목록</button>
       <DeckEditor {...props} hideExpansions={!developer} workspaceMode initialName={editName} strategicPresets={developer} onSaved={entry=>{
-        setSelection({kind:'saved',name:entry.name});showList();
+        props.onSaved?.(entry);setSelection({kind:'saved',name:entry.name});showList();
       }}/>
     </div>}
   </section>;
@@ -304,9 +307,31 @@ type AppProps={initialLobbyView?:LobbyView;standalone?:boolean;workerFactory?:()
 export function App(props:AppProps={}){
   const [slot,setSlot]=useState<SoloSlot>(()=>props.standalone?readSelectedSlot():1);
   const selectSlot=(next:SoloSlot)=>{rememberSlot(next);setSlot(next);};
-  return <AppSession key={slot} {...props} slot={slot} onSlotChange={selectSlot}/>;
+  const [progress,setProgress]=useState(readTutorial);
+  const [firstProbe]=useState(()=>props.standalone&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
+  const [welcome,setWelcome]=useState(false);
+  const [learning,setLearning]=useState<{index:number;finished:boolean}>();
+  useEffect(()=>{
+    let mounted=true;
+    void firstProbe?.then(first=>{if(mounted&&first)setWelcome(true);});
+    return()=>{mounted=false;};
+  },[firstProbe]);
+  const persist=(next:TutorialProgress)=>{setProgress(next);writeTutorial(next);};
+  const begin=(index:number)=>{
+    persist({...progress,seen:true,started:true,current:index,finished:false});
+    setWelcome(false);setLearning({index,finished:false});
+  };
+  if(learning)return <Tutorial index={learning.index} finished={learning.finished} progress={progress} workspace={DeckWorkspace}
+    leave={()=>setLearning(undefined)} replay={begin} advance={mode=>{
+      const next=advanceTutorial(progress,learning.index,mode);
+      persist(next.progress);setLearning({index:next.progress.current,finished:next.finished});
+    }}/>;
+  return <>
+    <AppSession key={slot} {...props} slot={slot} onSlotChange={selectSlot} tutorialSettings={props.standalone?<TutorialSettings progress={progress} start={begin}/>:undefined}/>
+    {welcome&&<TutorialWelcome start={()=>begin(0)} skip={()=>{persist({...progress,seen:true});setWelcome(false);}}/>}
+  </>;
 }
-function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void}){
+function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const lossOnExit=standalone&&currentSoloNamespace()==='ui-preview';
   const makeWorker=(target:SoloSlot,developerFree=false)=>{
@@ -721,7 +746,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
       onClick={wallpaper.leave}>메인 화면으로 돌아가기</button>}
     <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?'● 오프라인 솔로':connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
     <div className="screen-content" id="card-duel-screen" ref={screenScrollRef} inert={enjoyingWallpaper} aria-hidden={enjoyingWallpaper||undefined}>
-    {!room&&<div className="lobby-settings-entry"><LobbyDialog label="설정" icon="⚙"><AudioMixer/>
+    {!room&&<div className="lobby-settings-entry"><LobbyDialog label="설정" icon="⚙"><AudioMixer/>{tutorialSettings}
       <label className="rh-motion-setting"><input type="checkbox" checked={backgroundMotion} onChange={event=>changeBackgroundMotion(event.currentTarget.checked)}/>배경 애니메이션</label>
       {!motionStored&&<p role="status">현재 화면에 적용했습니다. 브라우저에 설정을 저장할 수 없습니다.</p>}{standalone&&<OfflineStatus/>}{standalone&&<SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/>}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
     {toast&&!error&&!room&&(!toast.homeOnly||lobbyView==='home')&&<ToastNotice key={toast.text} kind={toast.kind}>{toast.text}</ToastNotice>}

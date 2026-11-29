@@ -19,11 +19,11 @@ export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:Her
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
 export type DeckSelection={kind:'saved';name:string}|{kind:'basic';hero:HeroClass};
-type PickerProps={storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
+type PickerProps={editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
   profile?:AccountProfile;requireOwned?:boolean;ready?:boolean;blocked?:boolean;busy?:boolean;
   pending?:PendingMatch;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
 
-export function DeckPicker({storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
+export function DeckPicker({editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
   const [library,setLibrary]=useState(()=>checkedDeckLibrary([],storage));
   const saved=library.decks;
   const selected=selection?.kind==='saved'?saved.find(item=>item.name===selection.name):undefined;
@@ -83,7 +83,7 @@ export function DeckPicker({storage,selection,onSelect,profile,requireOwned,read
       <button type="button" className={`preview-deck-tile${basicHero?' chosen':''}`}
         aria-pressed={!!basicHero} onClick={onBasic}>기본 덱{basicHero&&<small>{className[basicHero]} · 30장</small>}</button>
       <button type="button" className="preview-deck-tile" onClick={onBuild}>새 덱 만들기</button>
-      <button type="button" className="preview-deck-tile" disabled={!selected||deleting||!!library.warning} onClick={()=>selected&&onEdit(selected)}>편집</button>
+      <button type="button" className="preview-deck-tile" disabled={(!selected&&!(editBasicForTutorial&&basicHero))||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);else if(editBasicForTutorial&&active)onEdit({name:'연습용 마법사 덱',deck:active});}}>편집</button>
     </div>
     <div className="preview-deck-actions">
       {onStart&&<button type="button" className="slot-deck-primary"

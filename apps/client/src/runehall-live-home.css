@@ -103,3 +103,53 @@ body:has(.lobby-main[data-wallpaper]) :is(#solo-app-banner,#solo-game-update,.ro
   .rh-scene-layer{display:none}
   .rh-live-backdrop::after,.lobby-main[data-home-backdrop]>.screen-content,.lobby-main .rh-close-wallpaper{transition:none}
 }
+
+.tutorial-stage{width:100%;height:100dvh;overflow:hidden}
+.tutorial-welcome,.tutorial-finish>section,.tutorial-guide{
+  border:2px solid #c9a566;border-radius:12px;background:#151f32;color:#fff6e2;
+  box-shadow:inset 0 0 0 3px #6d563450,0 14px 42px #070811b0;
+  padding:clamp(10px,2dvh,20px);
+}
+.tutorial-welcome{width:min(92vw,520px);margin:auto}
+.tutorial-welcome::backdrop{background:#050b17a0}
+.tutorial-welcome h2,.tutorial-guide h2,.tutorial-finish h1{color:#ffdd9e;margin:0 0 4px}
+.tutorial-welcome p{margin:10px 0}
+.tutorial-welcome small{display:block;margin-top:8px;color:#ddc99e}
+.tutorial-settings ol{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}
+.tutorial-settings li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tutorial-settings summary{color:#f6d394;font-weight:800;cursor:pointer}
+.tutorial-guide{
+  position:fixed;z-index:2400;top:max(7px,env(safe-area-inset-top));right:max(7px,env(safe-area-inset-right));
+  width:min(45vw,435px);max-height:min(82dvh,430px);overflow:auto;
+  line-height:1.3;font-size:clamp(12px,1.9dvh,16px);
+}
+.tutorial-guide[data-left=true]{right:auto;left:max(7px,env(safe-area-inset-left))}
+.tutorial-guide[data-bottom=true]{top:auto;bottom:max(7px,env(safe-area-inset-bottom))}
+.tutorial-guide h2{font-size:1.2em}
+.tutorial-guide small{color:#edc583}
+.tutorial-guide p{margin:4px 0 7px}
+.tutorial-guide .tutorial-hint{color:#ffe09e}
+.tutorial-actions{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tutorial-actions button,.tutorial-guide>button{font-size:inherit;padding:4px 6px;min-height:28px}
+.tutorial-guide>button{margin-bottom:5px}
+.tutorial-stage dialog .tutorial-guide{position:static;width:100%;max-height:none;margin-top:6px;grid-column:1/-1}
+.tutorial-spot{position:fixed;z-index:2380;pointer-events:none;border-radius:8px;box-shadow:0 0 0 160vmax #05081392,inset 0 0 0 2px #f0cb87}
+.tutorial-arrow{position:fixed;inset:0;width:100vw;height:100dvh;z-index:2390;pointer-events:none}
+.tutorial-arrow line{stroke:#f8d38c;stroke-width:3;stroke-dasharray:7 5;animation:tutorial-flow .7s linear infinite}
+@keyframes tutorial-flow{to{stroke-dashoffset:-24}}
+.tutorial-card-study,.tutorial-finish{
+  display:grid;place-items:center;width:100%;height:100dvh;background:#141d2c url('./assets/runehall-archive.webp') center/cover;
+}
+.tutorial-face{width:min(29vw,50dvh,245px);margin-inline:auto}
+.tutorial-face>.battle-card{width:100%;max-width:none;height:auto;aspect-ratio:1/1.55;filter:none!important}
+.tutorial-face .card-copy{font-size:clamp(11px,7.4cqi,16px)}
+.tutorial-card-study:has(.tutorial-rarity){align-items:end;padding:0 10px 12dvh}
+.tutorial-rarity{display:flex;gap:clamp(4px,2vw,20px);text-align:center;color:#ffdc9a}
+.tutorial-rarity .tutorial-face{width:min(16vw,35dvh,185px)}
+.tutorial-finish>section{max-width:90vw;max-height:95dvh;overflow:auto}
+.tutorial-finish li{margin:.2rem 0}
+@media(max-height:540px){
+  .tutorial-guide{width:min(43vw,350px);padding:6px;font-size:11px}
+  .tutorial-actions button,.tutorial-guide>button{min-height:26px}
+}
+@media(prefers-reduced-motion:reduce){.tutorial-arrow line{animation:none}}
