@@ -10,7 +10,7 @@ export * from './simulate.ts';
 export { rankBotActions, BOT_DIFFICULTIES, BOT_DIFFICULTY_NAMES, isBotDifficulty } from './bot.ts';
 export type { BotDifficulty } from './bot.ts';
 export { BOT_WEIGHT_KEYS, DEFAULT_BOT_WEIGHTS, validateBotWeights, botSearchConfig } from './bot-profile.ts';
-export type { BotWeights, BotOptions, BotSearchConfig } from './bot-profile.ts';
+export type { BotWeights, BotOptions, BotSearchConfig, BotDecision } from './bot-profile.ts';
 export { targetMatchesRule,hasKeyword,effectiveTargetRule,spellSelectsTwoTargets } from './effects.ts';
 export { currentCost } from './costs.ts';
 export * from './playability.ts';

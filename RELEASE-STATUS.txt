@@ -1,2 +1,3 @@
-v0.357.0 fully built in Node24 and passed automated gates. Browser validation used Chromium.
-Build baseline: PREVIOUS VERIFIED v0.356.0.
+v0.358.0 fully built in Node24 and passed automated gates.
+Build baseline is PREVIOUS VERIFIED v0.357.0 at cbce256.
+GitHub playtest candidate. The public game uses v0.357.0 while campaign balance and broader acceptance testing continue.

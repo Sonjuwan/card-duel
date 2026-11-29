@@ -20,17 +20,21 @@
 .dawn-controls{margin-top:8px}.dawn-controls select{font:inherit;margin-inline:4px}
 .dawn-popup{position:fixed;inset:12% max(6%,calc((100% - 840px)/2));z-index:1000;display:flex;flex-direction:column;padding:16px;overflow:auto;background:#1a2026;box-shadow:0 0 0 100vmax #000a;color:#fff8e5;border:1px solid #d8b978;border-radius:14px}
 .dawn-popup>button{align-self:flex-end}.dawn-reveal .battle-card{flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .dawn-reveal .battle-card{animation:dawn-card-reveal 300ms ease-out both}
+  @keyframes dawn-card-reveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+}
 @media (max-height:540px) and (orientation:landscape){
   .dawn-page{padding:8px 10px}.dawn-heading h2{font-size:1.05rem}.dawn-heading p,.dawn-summary p,.dawn-objectives p{font-size:.78rem}
   .dawn-body{gap:6px}.dawn-summary,.dawn-objectives{padding:6px}.dawn-route{padding:5px 0}
   .dawn-tabs button,.dawn-controls button,.dawn-route button{min-height:36px;padding:4px 8px}
 }
 .dawn-road{margin-top:8px}.dawn-road summary{cursor:pointer;width:fit-content}
-.dawn-battle{--dawn-combat-light:#8eca9630}
-.dawn-battle[data-region="황금 왕도"]{--dawn-combat-light:#e0a84b36}
-.dawn-battle[data-region="잊혀진 성소"]{--dawn-combat-light:#838ee845}
-.dawn-battle[data-region="전설의 관문"]{--dawn-combat-light:#c381e144}
-.game-main .dawn-battle .battle-arena{box-shadow:inset 0 0 90px var(--dawn-combat-light)}
+[data-dawn-region]{--dawn-combat-light:#8eca9630}
+[data-dawn-region="황금 왕도"]{--dawn-combat-light:#e0a84b36}
+[data-dawn-region="잊혀진 성소"]{--dawn-combat-light:#838ee845}
+[data-dawn-region="전설의 관문"]{--dawn-combat-light:#c381e144}
+.game-main [data-dawn-region] .battle-arena{box-shadow:inset 0 0 90px var(--dawn-combat-light)}
 dialog.dawn-popup:not([open]){display:none}
 dialog.dawn-popup{width:auto;max-width:none;min-height:0}
 dialog.dawn-popup::backdrop{background:#091015cc}

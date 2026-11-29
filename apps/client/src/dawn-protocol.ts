@@ -7,7 +7,7 @@ export type DawnRequest={type:'load';catalog:Catalog;hash:string;slot:DawnSlot;t
   |{type:'journey';seed:number}|{type:'start';mode:DawnMode;stage?:number;deck:Deck;animationSpeed:AnimationSpeed}
   |{type:'trial';stage:number;candidate:string;level:number;seed:number;deck:Deck;animationSpeed:AnimationSpeed}
   |{type:'resume'}|{type:'act';revision:number;action:Action}|{type:'plan';revision:number}|{type:'bot';revision:number}
-  |{type:'pause'}|{type:'speed';speed:DawnSpeed};
+  |{type:'pause'}|{type:'speed';speed:DawnSpeed}|{type:'visibility';visible:boolean;at:number};
 export type DawnOverview=Omit<DawnProgress,'battle'>&{
   pending?:{id:string;mode:DawnMode;stage:number};
   quests?:QuestProgress;

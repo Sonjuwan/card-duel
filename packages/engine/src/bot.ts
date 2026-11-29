@@ -252,9 +252,13 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const r=legalResult(s,actor,a);used++;if(!r)continue;
     const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
-    if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000))return[a,end];
+    if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
+      if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=best.size;}
+      return[a,end];
+    }
     if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)frontier.push(node);
   }
+  if(settings.decision)settings.decision.legalActions=best.size;
   const breadth=(nodes:SearchNode[])=>{
     nodes.sort((a,b)=>b.rank-a.rank);
     // Preserve root diversity rather than spending every branch on one trade.
@@ -272,7 +276,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         const r=legalResult(node.state,actor,a);used++;if(!r)continue;
         const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
         const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
-        if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000))return[node.first,...[...best.keys()].filter(a=>a!==node.first),end];
+        if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
+          if(settings.decision)settings.decision.lethal=true;
+          return[node.first,...[...best.keys()].filter(a=>a!==node.first),end];
+        }
         if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
         if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)next.push(child);
       }
@@ -315,6 +322,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
 /** Difficulty changes decisions, never resources or rules. The expert searches
  * two consecutive actions in a bounded beam, then replans after the real result. */
 export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,difficulty:BotDifficulty=3,settings:BotOptions={}):Action[]{
+  if(settings.decision){settings.decision.legalActions=0;settings.decision.lethal=false;}
   if(view.phase==='finished'||(view.phase==='playing'&&view.activePlayer!==actor))return[];
   if(!isBotDifficulty(difficulty))throw new Error('Invalid AI difficulty');
   catalog=snapshotBattleCatalog(catalog);
@@ -323,6 +331,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
       const score=(id:string)=>{const c=catalog[id];return c?(c.cost<=view.self.mana?2:0)+(c.kind==='minion'?(c.attack+c.health)*.45:1.5)-c.cost*.15:0;};
       return score(b.cardId)-score(a.cardId);
     });
+    if(settings.decision)settings.decision.legalActions=cards.length;
     return cards.map(c=>({type:'chooseDeckCard',instanceId:c.instanceId}));
   }
   const s=imagined(view,catalog,actor);
@@ -335,6 +344,10 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
   }
   if(difficulty>=6)return strongSearch(view,s,actor,difficulty,settings);
   const advanced=difficulty>=4,ranked=evaluate(s,actor,advanced,options(s,actor,advanced));
+  if(settings.decision){
+    settings.decision.legalActions=ranked.length;
+    settings.decision.lethal=ranked.some(x=>x.result.phase==='finished'&&x.result.winner===actor);
+  }
   const positive=ranked.filter(x=>x.score>.15);
   const random=randomFor(view,actor);
   if(difficulty===1){
@@ -361,6 +374,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
       const follow=evaluate(x.result,actor,true,next)[0];
       const final=follow?.result;
       const wins=final?.phase==='finished'&&final.winner===actor;
+      if(wins&&settings.decision)settings.decision.lethal=true;
       const improvement=follow?Math.max(0,value(follow.result,actor,true)-value(x.result,actor,true)):0;
       return {action:x.action,score:wins?1e6:value(x.result,actor,true)-base+.85*improvement+.1*x.score};
     }).filter(x=>x.score>.15).sort((a,b)=>b.score-a.score);

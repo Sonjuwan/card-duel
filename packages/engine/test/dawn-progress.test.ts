@@ -173,6 +173,25 @@ test('a saved early battle retains its original deck and AI after the introducti
   }
 });
 
+test('campaign thinking time follows the situation and keeps speed separate from game state',async()=>{
+  const {dawnThinkingMs}=await import('../../../apps/client/src/dawn-duel.ts');
+  const turn={phase:'playing' as const,turn:3,acted:false,boardCount:2,danger:false};
+  for(const {situation,legalActions,lethal,ends,low,high} of [
+    {situation:turn,legalActions:0,lethal:false,ends:true,low:1000,high:2000},
+    {situation:turn,legalActions:1,lethal:false,ends:false,low:3000,high:6000},
+    {situation:{...turn,turn:9},legalActions:4,lethal:false,ends:false,low:7000,high:12000},
+    {situation:turn,legalActions:12,lethal:false,ends:false,low:10000,high:18000},
+    {situation:turn,legalActions:1,lethal:true,ends:false,low:15000,high:25000},
+    {situation:{...turn,acted:true},legalActions:4,lethal:false,ends:false,low:800,high:2000},
+    {situation:{...turn,acted:true},legalActions:0,lethal:false,ends:true,low:600,high:1000},
+  ]){
+    const decision={legalActions,lethal},normal=dawnThinkingMs(situation,decision,ends,'normal',91,4);
+    assert.ok(normal>=low&&normal<=high);
+    assert.ok(Math.abs(dawnThinkingMs(situation,decision,ends,'fast',91,4)-normal*.2)<=1);
+    assert.ok(Math.abs(dawnThinkingMs(situation,decision,ends,'slow',91,4)-normal*2)<=1);
+  }
+});
+
 test('the 22 design tokens validate as non-collectible engine definitions scoped to their region',async()=>{
   const {createCatalog,maxCardCopies}=await import('../src/index.ts');
   const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');

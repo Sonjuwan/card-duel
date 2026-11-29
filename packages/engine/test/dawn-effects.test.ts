@@ -5,7 +5,7 @@ import {basicDeck} from '../../basic-decks.ts';
 import {dawnMatchCatalog,dawnMatchSetup} from '../../campaign/match.ts';
 import {dawnTrainingTickets} from '../../campaign/decks.ts';
 import {dawnExclusiveDefinitions} from '../../campaign/exclusive-cards.ts';
-import {applyAction,candidates,createGame,getPlayerView,hasKeyword,validateDeck} from '../src/index.ts';
+import {applyAction,candidates,createGame,getPlayerView,hasKeyword,RuleError,validateDeck} from '../src/index.ts';
 import type {GameState,Minion} from '../src/index.ts';
 import type {DawnBattle} from '../../campaign/progress.ts';
 
@@ -34,7 +34,19 @@ test('each exclusive card validates and has a legal engine action in a controlle
       game.players[0].hand.push({cardId:'ogre',instanceId:'large'});
       const playable=candidates(game,0).filter(a=>a.type==='playCard'&&a.instanceId==='trial');
       assert.ok(playable.length,card.id);
-      game=applyAction(game,0,playable[0]);
+      const action=playable[0];
+      if(card.cost>0){
+        const unpaid={...game,players:[{...game.players[0],mana:0},game.players[1]] as GameState['players']};
+        assert.throws(()=>applyAction(unpaid,0,action),RuleError,card.id);
+      }
+      if(action.type==='playCard'&&action.target){
+        assert.throws(()=>applyAction(game,0,{...action,target:{kind:'minion',instanceId:'absent'}}),RuleError,card.id);
+      }
+      if(card.kind==='minion'){
+        const crowded={...game,players:[{...game.players[0],board:Array.from({length:7},(_,i)=>unit('ally-'+i))},game.players[1]] as GameState['players']};
+        assert.throws(()=>applyAction(crowded,0,action),RuleError,card.id);
+      }
+      game=applyAction(game,0,action);
       if(game.pendingChoice)game=applyAction(game,0,{type:'chooseDeckCard',instanceId:'large'});
       assert.ok(!game.players[0].hand.some(c=>c.instanceId==='trial'),card.id);
       assert.equal(card.collectible,false);

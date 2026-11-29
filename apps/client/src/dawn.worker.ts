@@ -6,7 +6,7 @@ import {dawnOpponentDeck} from '../../../packages/campaign/decks.ts';
 import {hasDawnOpponentTuning} from '../../../packages/campaign/opponent-ai.ts';
 import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
-import type {Action,Catalog} from '../../../packages/engine/src/index.ts';
+import type {Action,BotDecision,Catalog} from '../../../packages/engine/src/index.ts';
 import type {DawnRequest,DawnResponse,DawnOverview} from './dawn-protocol.ts';
 import {DawnSaveStore} from './dawn-save.ts';
 import type {DawnJourneyRecord} from './dawn-save.ts';
@@ -18,7 +18,8 @@ let slot:DawnSlot=1,hash='',catalog:Catalog;
 let record:DawnJourneyRecord|null=null,duel:LocalDuel|undefined;
 let battleDefinition:DawnBattle|undefined;
 let trial=false;
-let planned:{revision:number;actions:Action[];readyAt:number}|undefined;
+let planned:{revision:number;actions:Action[];startedAt:number;readyAt:number}|undefined;
+let hiddenAt:number|undefined;
 let queue=Promise.resolve();
 
 const send=(message:DawnResponse)=>globalThis.postMessage(message);
@@ -66,6 +67,11 @@ async function saveTurn(previous:number){
   update(dawnOwnedCards(record).filter(id=>!before.has(id)));
 }
 async function handle(message:DawnRequest){
+  if(message.type==='visibility'){
+    if(!message.visible){hiddenAt??=message.at;return;}
+    if(hiddenAt!==undefined&&planned)planned.readyAt+=Math.max(0,message.at-Math.max(hiddenAt,planned.startedAt));
+    hiddenAt=undefined;return;
+  }
   if(message.type==='load'){
     slot=message.slot;hash=message.hash;catalog=message.catalog;trial=message.trial===true;
     record=trial?null:await store.read(slot);update();return;
@@ -106,20 +112,21 @@ async function handle(message:DawnRequest){
   switch(message.type){
     case 'act':duel.act(revision,message.action);await saveTurn(revision);return;
     case 'plan':{
-      if(!duel.botReady())return;
+      if(hiddenAt!==undefined||!duel.botReady())return;
       if(planned?.revision!==revision){
         const start=performance.now();
         const situation=duel.campaignBotSituation();
-        const actions=duel.planBotActions();
-        const target=dawnThinkingMs(situation,actions,trial?'fast':record!.speed,battleDefinition!.seed,revision);
+        const decision:BotDecision={legalActions:0,lethal:false};
+        const actions=duel.planBotActions(decision);
+        const target=dawnThinkingMs(situation,decision,actions[0]?.type==='endTurn',trial?'fast':record!.speed,battleDefinition!.seed,revision);
         const animation=room.animation?scaledBattleTiming(room.animation,room.animationSpeed).duration:0;
-        planned={revision,actions,readyAt:start+Math.max(target,animation)};
+        planned={revision,actions,startedAt:performance.timeOrigin+start,readyAt:start+Math.max(target,animation)};
       }
       send({type:'planned',revision,wait:Math.max(0,planned.readyAt-performance.now())});
       return;
     }
     case 'bot':
-      if(!planned||!duel.botReady()||planned.revision!==revision)return;
+      if(hiddenAt!==undefined||!planned||!duel.botReady()||planned.revision!==revision)return;
       if(performance.now()+2<planned.readyAt){send({type:'planned',revision,wait:planned.readyAt-performance.now()});return;}
       if(duel.botStep(planned.actions))await saveTurn(revision);
       return;

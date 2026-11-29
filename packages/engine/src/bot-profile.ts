@@ -20,6 +20,7 @@ export function botSearchConfig(level:number):BotSearchConfig{
   const n=Math.max(0,Math.min(19,level-6));
   return {depth:Math.min(8,2+Math.floor(n/3)),beam:4+n,nodes:90+n*44,responses:n<6?0:Math.min(5,1+Math.floor((n-6)/3)),responseNodes:n<6?0:16+(n-6)*7};
 }
+export interface BotDecision{legalActions:number;lethal:boolean;}
 export interface BotOptions{
   weights?:Readonly<BotWeights>;
   /** Training and benchmark override only; public difficulty uses its budget. */
@@ -28,4 +29,6 @@ export interface BotOptions{
   responseLimit?:number;
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;
+  /** Optional timing observations from the public-view search. */
+  decision?:BotDecision;
 }

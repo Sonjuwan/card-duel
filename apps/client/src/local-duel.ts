@@ -2,7 +2,7 @@ import {countQuestEvent} from '../../../packages/quest-combat.ts';
 import {validQuestCounters} from '../../../packages/quests.ts';
 import type {QuestCounters} from '../../../packages/quest-types.ts';
 import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,strategicDeck,DECK_STYLES,validateDeck,turnTimeLimitSeconds,RuleError,validateBotWeights,HERO_CLASSES,RULES} from '../../../packages/engine/src/index.ts';
-import type {Action,BattleVisualEvent,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
+import type {Action,BattleVisualEvent,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
 import type {BattleAnimation,RoomView,AnimationSpeed} from '../../../packages/protocol.ts';
@@ -157,13 +157,13 @@ export class LocalDuel{
     return {phase:s.phase,turn:s.turn,acted:this.botTurn===s.turn&&this.botActions>0,boardCount:view.self.board.length+view.opponent.board.length,
       danger:boardDamage(view.opponent.board)+(view.opponent.weapon?.attack??0)>=view.self.health+view.self.armor};
   }
-  planBotActions():Action[]{
+  planBotActions(decision?:BotDecision):Action[]{
     const s=this.state;
     if(this.botTurn!==s.turn){this.botTurn=s.turn;this.botActions=0;}
     const difficulty=this.input.developerTest?.experiment==='mixture-v1'?experimentalPolicy(this.input.difficulty,this.input.seed,1,s.turn):this.input.difficulty;
     const budget=deviceBudget(difficulty,this.input.deviceMode,this.input.device);
     const rank=this.input.dawnOpponentRevision===1?rankDawnOpponentActions:rankBotActions;
-    return this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rank(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights});
+    return this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rank(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights,decision});
   }
   botStep(planned?:Action[]):boolean{
     if(this.expireTurn())return true;

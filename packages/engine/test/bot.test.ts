@@ -16,6 +16,19 @@ test('AI chooses immediate lethal, does not mutate its input',()=>{
   assert.deepEqual(view,before);assert.equal(ranked[0].type,'attack');
   assert.equal(applyAction(s,1,ranked[0]).winner,1);
 });
+test('AI timing observations use evaluated legal moves and the same public-view strategy',()=>{
+  const s=ready();
+  const decision={legalActions:18,lethal:true};
+  rankBotActions(getPlayerView(s,1),s.catalog,1,6,{decision});
+  assert.deepEqual(decision,{legalActions:0,lethal:false});
+  s.players[0].health=5;
+  s.players[1].board=[minion('big',5,6),minion('small',3,4)];
+  s.players[0].board=[{...minion('guard',1,3),originalOwner:0,keywords:['taunt']}];
+  const view=getPlayerView(s,1);
+  const ordinary=rankBotActions(view,s.catalog,1,6);
+  assert.deepEqual(rankBotActions(view,s.catalog,1,6,{decision}),ordinary);
+  assert.deepEqual(decision,{legalActions:2,lethal:true});
+});
 test('AI chooses a favorable trade and does not attack through taunt',()=>{
   const s=ready();s.players[1].board=[minion('attacker',5,7)];s.players[0].board=[{...minion('guard',2,3),originalOwner:0,keywords:['taunt']}];
   const [action]=rankBotActions(getPlayerView(s,1),s.catalog,1);

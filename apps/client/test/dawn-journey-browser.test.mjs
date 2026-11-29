@@ -99,3 +99,115 @@ test('developer can trial a locked region boss without writing a journey',{timeo
     return databases.some(info=>info.name==='runehall-dawn-crossroads-v1');
   }),false);
 });
+
+test('an adventure keeps the saved turn while hidden and resumes the AI on return',{timeout:45000},async t=>{
+  const server=createSoloAppServer();
+  server.prependListener('request',req=>{if(req.url.startsWith('/ui-preview/'))req.url=req.url.slice('/ui-preview'.length);});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+  await page.addInitScript(()=>{
+    let hidden=false;
+    Object.defineProperty(document,'hidden',{get:()=>hidden});
+    window.setTestBackground=(value)=>{hidden=value;document.dispatchEvent(new Event('visibilitychange'));};
+    window.readDawnRevision=async()=>{
+      const db=await new Promise((resolve,reject)=>{
+        const open=indexedDB.open('runehall-dawn-crossroads-v1');
+        open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+      });
+      try{
+        const progress=await new Promise((resolve,reject)=>{
+          const read=db.transaction('journeys').objectStore('journeys').get(1);
+          read.onsuccess=()=>resolve(read.result);read.onerror=()=>reject(read.error);
+        });
+        const state=progress?.checkpoint?.state;
+        return state&&{revision:state.revision,actor:state.activePlayer};
+      }finally{db.close();}
+    };
+  });
+  const button=name=>page.getByRole('button',{name,exact:typeof name==='string'});
+  await page.goto(`http://127.0.0.1:${server.address().port}/ui-preview/`);
+  await button('건너뛰기').click();
+  await button('모험').click();
+  await button('새 여행 시작').click();
+  await page.getByText('전투 속도',{exact:false}).locator('select').selectOption('fast');
+  await button('모험 전투 시작').click();
+  await button(/^확정/).click();
+  const end=button('턴 종료');
+  await page.waitForFunction(()=>document.querySelector('.battle.phase-playing .end-turn.your-turn:not(:disabled)'));
+  const before=await page.evaluate(()=>window.readDawnRevision());
+  await end.click();
+  await page.evaluate(()=>window.setTestBackground(true));
+  await page.waitForFunction(async rev=>{
+    const after=await window.readDawnRevision();return after?.actor===1&&after.revision===rev+1;
+  },before.revision);
+  await page.waitForTimeout(3000);
+  assert.deepEqual(await page.evaluate(()=>window.readDawnRevision()),{actor:1,revision:before.revision+1});
+  await page.evaluate(()=>window.setTestBackground(false));
+  await page.waitForFunction(async rev=>(await window.readDawnRevision())?.revision>rev+1,before.revision);
+});
+
+test('a real third adventure win reveals exactly the first reward card',{timeout:50000},async t=>{
+  const server=createSoloAppServer();
+  server.prependListener('request',req=>{if(req.url.startsWith('/ui-preview/'))req.url=req.url.slice('/ui-preview'.length);});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+  const button=name=>page.getByRole('button',{name,exact:typeof name==='string'});
+  const editFixture=phase=>page.evaluate(async phase=>{
+    const db=await new Promise((resolve,reject)=>{
+      const open=indexedDB.open('runehall-dawn-crossroads-v1');
+      open.onsuccess=()=>resolve(open.result);open.onerror=()=>reject(open.error);
+    });
+    try{
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction('journeys','readwrite'),store=tx.objectStore('journeys'),read=store.get(1);
+        read.onsuccess=()=>{
+          const record=read.result;
+          if(phase==='before')Object.assign(record,{stageXp:88,regularWins:2,rewardedWins:2,activityXp:100,nextBattle:3});
+          else{
+            const state=record.checkpoint.state;
+            state.players[0].board=[{cardId:'wolf',instanceId:'fixture-wolf',attack:3,health:2,maxHealth:2,attacksRemaining:1}];
+            state.players[1].board=[];
+            state.players[1].health=1;
+            record.quests.active={}; // Isolate the 44 XP battle reward.
+          }
+          store.put(record);
+        };
+        tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);
+      });
+    }finally{db.close();}
+  },phase);
+  await page.goto(`http://127.0.0.1:${server.address().port}/ui-preview/`);
+  await button('건너뛰기').click();
+  await button('모험').click();
+  await button('새 여행 시작').click();
+  await page.getByRole('heading',{name:'초원의 갈림길'}).waitFor();
+  await editFixture('before');
+  await page.getByText('전투 속도',{exact:false}).locator('select').selectOption('fast');
+  await button('모험 전투 시작').click();
+  await button(/^확정/).click();
+  await page.waitForFunction(()=>document.querySelector('.end-turn.your-turn:not(:disabled)'));
+  await button('전투 설정').click();
+  await button('저장 후 나가기').click();
+  await button('모험 이어하기').waitFor();
+  await editFixture('lethal');
+  await button('모험 이어하기').click();
+  await page.locator('[data-preview-minion="fixture-wolf"]').press('Enter');
+  await page.locator('.enemy-hero-zone .hero-portrait').click();
+  await page.getByRole('dialog',{name:'대전 결과'}).getByRole('heading',{name:'대전 승리'}).waitFor();
+  await button('대전 준비로 돌아가기').click();
+  const reward=page.getByRole('dialog',{name:'모험 카드 획득'});
+  await reward.getByText('격돌',{exact:true}).waitFor();
+  assert.equal(await reward.locator('.battle-card').count(),1);
+  await reward.getByRole('button',{name:'확인',exact:true}).click();
+  assert.match(await page.locator('.dawn-objectives').innerText(),/일반 모험 3\/36 · 보유 134\/382종/);
+  await page.reload();
+  await button('모험').click();
+  assert.match(await page.locator('.dawn-objectives').innerText(),/일반 모험 3\/36 · 보유 134\/382종/);
+  assert.equal(await reward.count(),0);
+});

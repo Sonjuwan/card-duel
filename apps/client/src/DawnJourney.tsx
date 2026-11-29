@@ -74,7 +74,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     const onVisibility=()=>{
       stopTimer();
       const match=view.current;
-      if(!document.hidden&&match?.state&&canDawnBotMove(match))connection.postMessage({type:'plan',revision:match.state.revision} satisfies DawnRequest);
+      const visible=!document.hidden;
+      connection.postMessage({type:'visibility',visible,at:performance.timeOrigin+performance.now()} satisfies DawnRequest);
+      if(visible&&match?.state&&canDawnBotMove(match))connection.postMessage({type:'plan',revision:match.state.revision} satisfies DawnRequest);
     };
     connection.onmessage=({data}:MessageEvent<DawnResponse>)=>{
       if(data.type==='error'){setBusy(false);setError(data.message);return;}
@@ -95,6 +97,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     connection.onerror=()=>{setBusy(false);setError('여명의 길목 전투 모듈을 시작할 수 없습니다.');};
     document.addEventListener('visibilitychange',onVisibility);
     connection.postMessage({type:'load',slot,catalog,hash,trial} satisfies DawnRequest);
+    if(document.hidden)onVisibility();
     return ()=>{stopTimer();document.removeEventListener('visibilitychange',onVisibility);connection.terminate();worker.current=null;onBattle(false);};
   },[catalog,hash,slot,trial,onBattle]);
   const send=(message:DawnRequest)=>{setError('');setBusy(true);worker.current?.postMessage(message);};
@@ -103,13 +106,13 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     return pending?dawnMatchCatalog(catalog,{...pending,id:'ui',deckId:'ui',playerUnlockIndex:0,aiLevel:1,seed:0}):catalog;
   },[catalog,battleDefinition?.stage,battleDefinition?.mode]);
 
-  if(room)return <div className="dawn-battle" data-region={dawnStages[(battleDefinition?.stage??1)-1].region}>
+  if(room)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
-    <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
+    <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} dawnRegion={dawnStages[(battleDefinition?.stage??1)-1].region} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
       autoSaved={trial?undefined:true} savePending={!trial&&busy}
       send={action=>{if(room.state)send({type:'act',revision:room.state.revision,action});}}
       leave={()=>send({type:'pause'})} onPause={trial?undefined:()=>send({type:'pause'})}/>
-  </div>;
+  </>;
   if(overview===undefined)return <p className="dawn-status" role={error?'alert':'status'}>{error||'여명의 길목을 불러오는 중입니다.'}</p>;
   const cardPopup=inspected&&<dialog className="dawn-popup" ref={inspectorDialog} aria-label="모험 카드 상세" onClose={()=>inspect(undefined)}><button type="button" autoFocus onClick={()=>inspectorDialog.current?.close()}>닫기</button><CardInspector item={{card:inspected}} catalog={catalog}/></dialog>;
   if(trial){
