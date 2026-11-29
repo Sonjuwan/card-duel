@@ -1,0 +1,49 @@
+name: Publish verified Dawn navigation v0.361.1
+on:
+  push:
+    branches:
+      - ops/t005-adventure-return-playtest
+permissions:
+  contents: write
+concurrency:
+  group: dawn-playtest-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fc367b5e494bd13784947787084a1d87513a0356
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify:release-baseline
+      - run: npm run build:solo-app
+      - name: Verify the package against the tested release
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {loadSoloRelease} from './apps/cli/serve-solo-app.mjs';
+          import {readFileSync} from 'node:fs';
+          assert.equal(loadSoloRelease().id,'62c709151a4baa9f3fce214bbfa54b79c6c8c3b175edda1c02b3e9357936a3d7');
+          assert.equal(JSON.parse(readFileSync('dist/solo-app/version.json','utf8')).version,'0.361.1');
+          JS
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Update the Dawn playtest path
+        run: |
+          test "$(git -C pages rev-parse HEAD)" = '2fc4169e5ca8070bb8e860a754db371f9fd0e06f'
+          cp -a dist/solo-app/. pages/dawn-playtest/
+          git -C pages add -- dawn-playtest
+          git -C pages diff --cached --name-only | awk '!/^dawn-playtest\//{bad=1} END{exit bad}'
+          git -C pages config user.name 'github-actions[bot]'
+          git -C pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C pages commit -m 'Publish Wayrune v0.361.1 adventure return fixes'
+          git -C pages push origin HEAD:gh-pages
