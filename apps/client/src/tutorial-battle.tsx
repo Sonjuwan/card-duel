@@ -31,8 +31,8 @@ function seedHistory(code:string){
   return {state,history};
 }
 
-export function TutorialBattle({id,code,initial,observe,complete,leave}:{
-  id:string;code:string;initial?:GameState;observe:(guide:BattleGuide)=>void;complete:(state?:GameState)=>void;leave:()=>void;
+export function TutorialBattle({id,code,initial,observe,complete,leave,paused}:{
+  id:string;code:string;initial?:GameState;observe:(guide:BattleGuide)=>void;complete:(state?:GameState)=>void;leave:()=>void;paused:boolean;
 }){
   const exercise=exercises[id];
   const study=id.startsWith('2-');
@@ -62,6 +62,7 @@ export function TutorialBattle({id,code,initial,observe,complete,leave}:{
     hints.current.add(id);setNotice(message);
   };
   const send=(action:Action)=>{
+    if(paused)return;
     setActivity(value=>value+1);
     if(duel){
       const view=room.state!;
@@ -83,12 +84,12 @@ export function TutorialBattle({id,code,initial,observe,complete,leave}:{
   };
 
   useEffect(()=>{
-    if(!duel||!duel.botReady())return;
+    if(paused||!duel||!duel.botReady())return;
     const timer=setTimeout(()=>{if(duel.botStep())setRoom(duel.view());},duel.botDelay());
     return()=>clearTimeout(timer);
-  },[room,duel]);
+  },[room,duel,paused]);
   useEffect(()=>{
-    if(!exercise?.opponent||done||state.phase!=='playing'||state.activePlayer!==1)return;
+    if(paused||!exercise?.opponent||done||state.phase!=='playing'||state.activePlayer!==1)return;
     const plan=exercise.opponent[opponentIndex];
     if(!plan)return;
     const timer=setTimeout(()=>{
@@ -96,7 +97,7 @@ export function TutorialBattle({id,code,initial,observe,complete,leave}:{
       catch(e){setNotice((e as Error).message);}
     },room.animation?scaledBattleTiming(room.animation,'normal').duration+190:400);
     return()=>clearTimeout(timer);
-  },[exercise,state,done,opponentIndex]);
+  },[exercise,state,done,opponentIndex,paused]);
   useEffect(()=>{
     if(!duel||room.state?.activePlayer!==0||room.state.phase!=='playing')return;
     const timer=setTimeout(()=>{
@@ -126,7 +127,7 @@ export function TutorialBattle({id,code,initial,observe,complete,leave}:{
       document.removeEventListener('pointerup',release,true);document.removeEventListener('dragend',release,true);};
   },[id,ui]);
   useEffect(()=>{
-    if(id!=='3-2'&&id!=='3-10')return;
+    if(paused||id!=='3-2'&&id!=='3-10')return;
     const inspect=()=>{
       const visible=Boolean(document.querySelector('[data-hover-preview]:has([data-card-art-id=river_lizard]), .own-hand .hand-card-slot:hover [data-preview-card=river_lizard]:not([data-compact-hand])'));
       if(id==='3-2'){
@@ -148,7 +149,7 @@ export function TutorialBattle({id,code,initial,observe,complete,leave}:{
     };
     const timer=setInterval(inspect,60);
     return()=>clearInterval(timer);
-  },[id,ui]);
+  },[id,ui,paused]);
   useEffect(()=>{
     if(!duel&&id!=='4-3a'&&id!=='4-6b')return;
     const explain=(event:PointerEvent)=>{
@@ -169,12 +170,12 @@ export function TutorialBattle({id,code,initial,observe,complete,leave}:{
   },[id,ui]);
 
   useEffect(()=>{
-    if(done){
+    if(done&&!paused){
       const delay=room.animation?scaledBattleTiming(room.animation,'normal').duration+100:180;
       const timer=setTimeout(()=>complete(state),delay);
       return()=>clearTimeout(timer);
     }
-  },[done,state,room.animation]);
+  },[done,state,room.animation,paused]);
   const guide:BattleGuide={notice};
   if(id==='3-2'){
     guide.target=ui===0&&compactHand()&&document.querySelector('.own-hand[data-hand-open=false]')?'.folded-hand':handCard('river_lizard');

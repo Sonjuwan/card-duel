@@ -66,3 +66,16 @@ test('the lowest-difficulty practice duel reaches an engine result with both cur
   }
   assert.fail('Practice duel did not reach a result');
 });
+
+test('all lessons complete in order without recording any skips',()=>{
+  let progress=emptyTutorial();
+  for(let index=0;index<lessons.length;index++){
+    assert.equal(progress.current,index);
+    const result=advanceTutorial(progress,index,'complete');
+    assert.equal(result.finished,index===lessons.length-1);
+    progress=result.progress;
+  }
+  assert.equal(progress.completed.length,lessons.length);
+  assert.deepEqual(progress.skipped,[]);
+  for(let chapter=1;chapter<=5;chapter++)assert.equal(chapterStatus(progress,chapter),'완료');
+});

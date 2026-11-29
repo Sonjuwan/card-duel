@@ -1,0 +1,212 @@
+{
+  "previousCommit": "5e7ac3d96979ecf796cdbb3607dcac65058abf87",
+  "portraits": [
+    {
+      "heroClass": "warrior",
+      "name": "전사",
+      "original": {
+        "path": "docs/hero-portraits/originals/warrior.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 3066861,
+        "sha256": "52eaa7bb693dc074b049ab990ed0c6cd4a5532adef26f3e2f192eadd92c0b117"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-warrior.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 31932,
+        "sha256": "ae32f38c3d2c31240caeab94e0f451b1ae024fba83f001332bd2e1d7ff1d2563"
+      },
+      "battleCrop": {
+        "size": "132% auto",
+        "position": "47% 4%"
+      },
+      "compactClassChoiceFocus": "center 11%"
+    },
+    {
+      "heroClass": "shaman",
+      "name": "주술사",
+      "original": {
+        "path": "docs/hero-portraits/originals/shaman.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 3295813,
+        "sha256": "fb37cf0b872f254f5fd57fe347fdd29fa936f681170ab72033f105c8a8ee167c"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-shaman.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 39744,
+        "sha256": "ae59f2856fa03423fc8862cb2e7caccc1d339732aacc1ca70345640b5a4bacd0"
+      },
+      "battleCrop": {
+        "size": "128% auto",
+        "position": "63% 8%"
+      },
+      "compactClassChoiceFocus": "center 12%"
+    },
+    {
+      "heroClass": "rogue",
+      "name": "도적",
+      "original": {
+        "path": "docs/hero-portraits/originals/rogue.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 2757926,
+        "sha256": "782b53a3f0c88be2e8111c77bb0c1d1332fc8f378ec765330401c869e599e2d3"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-rogue.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 24688,
+        "sha256": "e7e48acb27613b24e226593c4b4e364b035204afb4656d46a421ee2c356e29af"
+      },
+      "battleCrop": {
+        "size": "127% auto",
+        "position": "48% 9%"
+      },
+      "compactClassChoiceFocus": "center 20%"
+    },
+    {
+      "heroClass": "paladin",
+      "name": "성기사",
+      "original": {
+        "path": "docs/hero-portraits/originals/paladin.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 3148338,
+        "sha256": "0c043635ff54bba7a9e281f72594a2d098633bfa317c53595424ce60fa62ca39"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-paladin.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 38238,
+        "sha256": "2a934efc1d8eda6a3e9fac1b28b455cd4a0417c967373c8b06aa148c13eff3d2"
+      },
+      "battleCrop": {
+        "size": "126% auto",
+        "position": "50% 9%"
+      },
+      "compactClassChoiceFocus": "center 8%"
+    },
+    {
+      "heroClass": "hunter",
+      "name": "사냥꾼",
+      "original": {
+        "path": "docs/hero-portraits/originals/hunter.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 3183279,
+        "sha256": "0e23434b2edb4bd5585ca9a65b37ce14576175416896b726c24cc459be54aef0"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-hunter.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 38474,
+        "sha256": "1c2cb93617731f0eaa4a95239b023a4101191f9ad058345bd8163ae1c8d6cccd"
+      },
+      "battleCrop": {
+        "size": "130% auto",
+        "position": "45% 5%"
+      },
+      "compactClassChoiceFocus": "center 14%"
+    },
+    {
+      "heroClass": "druid",
+      "name": "드루이드",
+      "original": {
+        "path": "docs/hero-portraits/originals/druid.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 2936731,
+        "sha256": "af1c64b3cb693c8be9b3afdea6f5f825dfa14b4f921344e8f7573945df4e6de9"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-druid.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 28146,
+        "sha256": "4590ef039d34c1c6306bdd93faa87df520c6db17258cb8f78bfc76d3f43bf6b8"
+      },
+      "battleCrop": {
+        "size": "128% auto",
+        "position": "59% 12%"
+      },
+      "compactClassChoiceFocus": "center 18%"
+    },
+    {
+      "heroClass": "warlock",
+      "name": "흑마법사",
+      "original": {
+        "path": "docs/hero-portraits/originals/warlock.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 2900932,
+        "sha256": "7a2956c5480ca7928af949c0cf34cca330bb4d80ec149178eff6d5630e7de314"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-warlock.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 23318,
+        "sha256": "c50706961843f06a2c9f16b7cadf09e9a243bedff4c70216421fb2ac4720c01f"
+      },
+      "battleCrop": {
+        "size": "127% auto",
+        "position": "40% 8%"
+      },
+      "compactClassChoiceFocus": "center 15%"
+    },
+    {
+      "heroClass": "mage",
+      "name": "마법사",
+      "original": {
+        "path": "docs/hero-portraits/originals/mage.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 3088539,
+        "sha256": "a321b4efc01545041f6aaa4864259fe78bb4cf72c9e5954ca5916d0edae222fc"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-mage.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 35636,
+        "sha256": "1cecfdd03058dae58927af0d03cb5fc31bb675203ffd29671282338a5c787399"
+      },
+      "battleCrop": {
+        "size": "126% auto",
+        "position": "59% 12%"
+      },
+      "compactClassChoiceFocus": "center 16%"
+    },
+    {
+      "heroClass": "priest",
+      "name": "사제",
+      "original": {
+        "path": "docs/hero-portraits/originals/priest.png",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 3349677,
+        "sha256": "44c9d93140e603966485463066ba52f2322f4dd245e44190cef0b5788f12b07d"
+      },
+      "game": {
+        "path": "apps/client/src/assets/illustrations/hero-priest.webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 34116,
+        "sha256": "31b3a061830ae6b79c0f6a44d8b33a515f8659431fca145e8db09d0a235515bf"
+      },
+      "battleCrop": {
+        "size": "125% auto",
+        "position": "50% 10%"
+      },
+      "compactClassChoiceFocus": "center 16%"
+    }
+  ]
+}
