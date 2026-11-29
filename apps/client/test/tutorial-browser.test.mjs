@@ -145,3 +145,31 @@ test('mobile hand drag plays a minion while the welcome dialogue is visible',{ti
     assert.ok(!b||a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y,'hint overlaps '+selector);
   }
 });
+
+test('the final opponent permits retry and finishing after a loss',{timeout:60000},async t=>{
+  const {page,url,button}=await fixture(t,false);
+  await page.addInitScript(()=>{
+    if(!localStorage.getItem('runehall-tutorial-v2'))localStorage.setItem('runehall-tutorial-v2',JSON.stringify({
+      version:2,seen:true,started:true,current:3,completed:[0,1,2],finished:false,skipped:false,
+    }));
+  });
+  await page.goto(url);
+  await button('설정').click();
+  await button('튜토리얼 이어하기').click();
+  await page.getByRole('button',{name:/왕국 기사단 경기장/}).click();
+  const concede=async()=>{
+    await page.getByRole('button',{name:/^확정/}).click();
+    await button('전투 설정').click();
+    page.once('dialog',dialog=>void dialog.accept());
+    await button('항복하기').click();
+    const result=page.getByRole('dialog',{name:'대전 결과'});
+    await result.getByText('대전 패배',{exact:true}).waitFor();
+    await result.getByRole('button',{name:'대전 준비로 돌아가기'}).click();
+  };
+  await concede();
+  await button('다시 도전').click();
+  await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+  await concede();
+  await button('튜토리얼 마치기').click();
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).finished));
+});
