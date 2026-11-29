@@ -367,6 +367,16 @@
       "observed": "2026-11-29",
       "evidence": "HANDOFF_PROTOCOL.md 및 SOURCES.md의 D076",
       "scope": "해당 채팅에서 요청받은 코덱스 명령에 승인 후 남은 구현 범위를 누적하는 인계 기준을 문서화했다."
+    },
+    {
+      "id": "I033",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D077",
+      "observed": "2026-11-29",
+      "evidence": "HANDOFF_PROTOCOL.md D077 및 orders/2026-11-29-six-teams.md",
+      "scope": "여섯 쌍의 담당 및 명령서 작성. 개별 팀의 실행·배포는 별도 확인."
     }
   ]
 }
