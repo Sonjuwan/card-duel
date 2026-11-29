@@ -217,6 +217,18 @@
       "state": "BASELINE",
       "evidence": "release/v0.344.0@25f69299158c1131c4922726eb4a102df7b4a1b6",
       "scope": "역사적 T1100 v0.28.0: 607 정의/535 수집(153 확장), 1064 테스트/67 렌더 보고. 최신 v0.31.0 및 현재 로컬 패키지 대체 증거 아님"
+    },
+    {
+      "id": "I023",
+      "area": "전투 분석 채팅의 과거 정적 조사",
+      "state": "BASELINE",
+      "task": "T027",
+      "evidence": "integration/dawn-v0.358@2548df477e3e6800b7ac1a17e5293fa968b4ec90",
+      "source": "sources/battle-animation-2026-11-29.md",
+      "documentSyncBase": "62b75f9612be147564641799d077d600d86f4d00",
+      "scope": "v0.358.0 정적 조사, 10회 검토와 명령 작성. 최신 구현·런타임 재현 결과를 뜻하지 않음. 다른 개발 채팅의 T006/I018 로컬 구현 증거 보존",
+      "tests": "이 분석 채팅에서는 게임·브라우저 재생·실기기·음향 청취 테스트 미실행",
+      "deployment": "이 분석 및 문서 동기화에서 배포하지 않음"
     }
   ]
 }
