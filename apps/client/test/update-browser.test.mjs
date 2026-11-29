@@ -7,6 +7,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {loadSoloRelease} from '../../cli/serve-solo-app.mjs';
+import {TUTORIAL_KEY} from '../src/tutorial-progress.ts';
 
 const hash=value=>createHash('sha256').update(value).digest('hex');
 function nextRelease(base){
@@ -63,6 +64,15 @@ test('installed game verifies and explicitly applies an update without reinstall
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
   const context=await browser.newContext({viewport:{width:780,height:360},hasTouch:true,isMobile:true});
+  const tutorialProgress={version:1,seen:true,started:true,current:1,completed:[0],skipped:[],finished:false};
+  // Initialize an existing player on the first test navigation only so a
+  // reload cannot mask progress that was modified or lost during an update.
+  await context.route(url+'?prepare-tutorial',route=>route.fulfill({contentType:'text/html',body:'<!doctype html>'}));
+  let first=await context.newPage();
+  await first.goto(url+'?prepare-tutorial');
+  await first.evaluate(({key,progress})=>localStorage.setItem(key,JSON.stringify(progress)),{key:TUTORIAL_KEY,progress:tutorialProgress});
+  await context.unroute(url+'?prepare-tutorial');
+  const assertTutorial=async page=>assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),TUTORIAL_KEY),tutorialProgress);
   const home=page=>page.getByRole('navigation',{name:'게임 메뉴'});
   const select=async(page,slot)=>{
     const gateway=page.getByRole('button',{name:`슬롯 ${slot} 선택`,exact:true});
@@ -77,7 +87,7 @@ test('installed game verifies and explicitly applies an update without reinstall
     await home(page).waitFor();
     await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
   };
-  let first=await context.newPage();await first.goto(url);await select(first,1);
+  await first.goto(url);await select(first,1);
   if(previous?.files.has('version.json')){
     const oldSlot=page=>page.evaluate(async()=>{
       const open=indexedDB.open('card-duel-solo-saves-v1-ui-preview',2);
@@ -117,6 +127,7 @@ test('installed game verifies and explicitly applies an update without reinstall
     await dialog.getByRole('button',{name:'업데이트 확인',exact:true}).tap();
     await dialog.getByRole('button',{name:'최신 버전 적용',exact:true}).tap();
     await select(first,1);
+    await assertTutorial(first);
     await first.getByRole('button',{name:/보상의 길/}).tap();
     await first.getByRole('heading',{name:'오리지널 보상의 길'}).waitFor();
     const migrated=await oldSlot(first);
@@ -229,6 +240,7 @@ test('installed game verifies and explicitly applies an update without reinstall
   for(const page of [first,second]){
     await page.waitForFunction(version=>document.querySelector('meta[name="card-duel-build"]')?.content===version,next.version);
     await home(page).waitFor();
+    await assertTutorial(page);
   }
   assert.deepEqual(await snapshot(second),before);
   assert.ok((await second.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),deckKeys)).every(value=>value?.includes('업데이트 시험 덱')));
