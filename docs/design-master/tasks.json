@@ -49,14 +49,17 @@
       "status": "IN_PROGRESS",
       "doc": "AI_DESIGN.md",
       "decisionId": "D028",
-      "acceptance": "알고리즘·카드·연구·세션·기간 분리, 공통 예산 비교, 구형 기록 보존, Windows 실기; 실제 Windows V4 리비전, 카드 교차 필터, 연구 신규·계승·재사용·유효 데이터/CPU 및 사이클 617 귀속 확인",
+      "acceptance": "알고리즘·카드·연구·세션·기간 분리, 공통 예산 비교, 구형 기록 보존, Windows 실기; 실제 Windows V4 리비전, 카드 교차 필터, 연구 신규·계승·재사용·유효 데이터/CPU 및 사이클 617 귀속 확인; AI_DESIGN.md의 대시보드 요약·근거·HTML/JSON/CSV 검증",
       "implementation": {
         "branch": "feature/research-v4 (로컬 확인)",
         "commit": "2394a3ce64b3d6d1bc421e2488b592b72068012d",
         "tests": "node --test apps/cli/test/research-statistics.test.ts apps/cli/test/research-v4.test.ts apps/cli/test/research-v2.test.ts (27 통과, Linux)",
         "deployment": "독립 Windows ZIP 제공; 사용자 기기 실기 및 게임 배포 미확인",
         "designBaseline": "24af796"
-      }
+      },
+      "relatedTasks": [
+        "T025"
+      ]
     },
     {
       "id": "T005",
@@ -346,11 +349,14 @@
       "id": "T025",
       "area": "AI/카드",
       "title": "기본+오리지널 382종 연구 환경 확인",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "AI_DESIGN.md",
       "decisionId": "D067",
-      "acceptance": "기존 가져오기 기능, 382 수집 ID·최신 해시·필수 토큰/효과 참조·덱 후보 검증, 535 환경과 연구 분리, 게임 카드/해금 불변",
-      "implementation": null
+      "acceptance": "기존 가져오기 기능, 382 수집 ID·최신 해시·필수 토큰/효과 참조·덱 후보 검증, 535 환경과 연구 분리, 게임 카드/해금 불변; 실제 덱 생성과 교체 입구에서 382/535 집합과 엔진 생성/효과 참조 확인",
+      "implementation": null,
+      "relatedTasks": [
+        "T004"
+      ]
     },
     {
       "id": "T026",

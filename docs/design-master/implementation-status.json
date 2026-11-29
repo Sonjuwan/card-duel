@@ -310,6 +310,15 @@
       "observed": "2026-11-29",
       "evidence": "MASTER_DESIGN.md 및 HANDOFF_PROTOCOL.md D073, SOURCES.md 사용자 발언",
       "scope": "방향 단위 위임과 예외 일괄 보고를 문서화한 범위. 분야별 구현과 실제 적용 결과는 각 작업에서 확인."
+    },
+    {
+      "id": "I029",
+      "task": "T025",
+      "area": "AI/카드",
+      "state": "BASELINE",
+      "decisionId": "D074",
+      "evidence": "IMPLEMENTATION_STATUS.md · T004/T025, 68c25ea v0.31.0",
+      "scope": "공개 카탈로그 분류 및 집합 검사. 실제 V4 실행과 Windows 미검증."
     }
   ]
 }
