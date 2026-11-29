@@ -300,6 +300,16 @@
         "실제 S24 및 물리 휴대폰 가로 입력",
         "오리지널 긴 설명의 줄바꿈과 가독성"
       ]
+    },
+    {
+      "id": "I028",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D073",
+      "observed": "2026-11-29",
+      "evidence": "MASTER_DESIGN.md 및 HANDOFF_PROTOCOL.md D073, SOURCES.md 사용자 발언",
+      "scope": "방향 단위 위임과 예외 일괄 보고를 문서화한 범위. 분야별 구현과 실제 적용 결과는 각 작업에서 확인."
     }
   ]
 }
