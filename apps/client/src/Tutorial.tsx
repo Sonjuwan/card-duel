@@ -110,56 +110,56 @@ type TutorialProps={
 };
 export function Tutorial(props:TutorialProps){
   const carried=useRef<GameState|undefined>(undefined);
-  return <TutorialLesson key={props.index} {...props} carried={carried}/>;
+  const lastAdvance=useRef(-Infinity);
+  return <TutorialLesson key={props.index} {...props} carried={carried} lastAdvance={lastAdvance}/>;
 }
-function TutorialLesson({index,progress,finished,workspace,advance,leave,replay,carried}:TutorialProps&{
+function TutorialLesson({index,progress,finished,workspace,advance,leave,replay,carried,lastAdvance}:TutorialProps&{
   carried:React.RefObject<GameState|undefined>;
+  lastAdvance:React.RefObject<number>;
 }){
-  const [attempt,setAttempt]=useState(0),[guide,setGuide]=useState<BattleGuide>({});
-  const [hint,setHint]=useState(0),[confirmation,setConfirmation]=useState(false);
-  const [completion,setCompletion]=useState<string>();
+  const [guide,setGuide]=useState<BattleGuide>({});
+  const [confirming,setConfirming]=useState(false);
+  const [completed,setCompleted]=useState(false);
   const [code]=useState(()=>`TRAIN-${Date.now()}-${index}`);
   const lesson=lessons[index],chapter=chapterOf(index),step=lesson.id;
   const standaloneCard=lesson.card||step==='2-9';
   const interactive=step==='1-10'||chapter>=3;
-  const passed=()=>advance('complete');
   const finish=(state?:GameState)=>{
     if(step==='3-3')carried.current=state;
-    if(lesson.complete)setCompletion(lesson.complete);
-    else advance('complete');
+    setCompleted(true);
   };
   useEffect(()=>{
-    if(!interactive||completion||finished){setHint(0);return;}
-    setHint(0);
-    const first=setTimeout(()=>{if(!document.querySelector('[data-hover-preview],.impact-preview,dialog[open]'))setHint(value=>Math.max(value,1));},10000);
-    const second=setTimeout(()=>{if(!document.querySelector('[data-hover-preview],.impact-preview,dialog[open]'))setHint(2);},20000);
-    return()=>{clearTimeout(first);clearTimeout(second);};
-  },[index,attempt,interactive,completion,finished,guide.target,guide.instruction]);
+    if(finished||confirming||(!completed&&!guide.done))return;
+    const timer=setTimeout(()=>advance('complete'),completed&&lesson.complete?2000:guide.done&&step==='3-10'?1800:300);
+    return()=>clearTimeout(timer);
+  },[completed,guide.done,confirming,finished,lesson.complete,step,advance]);
+  const continueReading=()=>{
+    const now=performance.now();
+    if(confirming||now-lastAdvance.current<280)return;
+    lastAdvance.current=now;
+    advance('complete');
+  };
   if(finished)return <main className="tutorial-finish" data-game-viewport="landscape"><section>
     <h1>튜토리얼 완료</h1><p>이제 룬홀의 전장에 도전할 준비가 되었습니다.</p>
     <ul>{chapters.map((name,i)=><li key={name}>{name} <strong>{chapterStatus(progress,i+1)}</strong></li>)}</ul>
     <div className="tutorial-actions"><button type="button" onClick={leave}>메인 화면으로</button><button type="button" className="secondary" onClick={()=>replay(chapterStart(5))}>다시 연습하기</button></div>
   </section></main>;
-  const next=completion?passed:!interactive?passed:guide.done?()=>finish():undefined;
-  const instructions=completion??guide.instruction??lesson.instruction;
+  const instructions=(completed&&lesson.complete)||guide.instruction||lesson.instruction;
   const start=chapterStart(chapter),end=chapterStart(chapter+1);
   return <div className="tutorial-stage">
-    {step==='1-10'?<DeckExercise key={attempt} Workspace={workspace} onGuide={setGuide} onComplete={finish}/>
+    <div className="tutorial-scene" inert={!interactive||completed||confirming}>
+    {step==='1-10'?<DeckExercise Workspace={workspace} onGuide={setGuide} onComplete={finish}/>
       :chapter===1?<TrainingHome/>
       :standaloneCard?<main className="tutorial-card-study" data-game-viewport="landscape"><LandscapeExperience/>{step==='2-9'?<div className="tutorial-rarity">
         {rarityExamples().map((card,i)=><div className="tutorial-face" key={card.id}><BattleCard card={card} displayOnly/><strong>{['기본','일반','희귀','영웅','전설'][i]}</strong></div>)}
       </div>:<div className="tutorial-face"><BattleCard card={catalog[lesson.card!]} displayOnly/></div>}</main>
-      :<TutorialBattle key={attempt} id={step} code={code+'-'+attempt} initial={step==='3-4'&&attempt===0?carried.current:undefined} observe={setGuide} complete={finish} leave={leave}/>}
+      :<TutorialBattle id={step} code={code} initial={step==='3-4'?carried.current:undefined} observe={setGuide} complete={finish} leave={()=>setConfirming(true)} paused={confirming}/>}
+    </div>
     <TutorialOverlay heading={`${chapter}장 · ${chapters[chapter-1]} · ${index-start+1}/${(end<0?lessons.length:end)-start}`}
-      title={lesson.title} instruction={instructions} target={!completion?guide.target??lesson.target:undefined} destination={guide.destination} showArrow={hint>=2&&!completion}
-      detail={guide.notice||(hint===1?'강조된 위치와 안내 문구를 확인하세요.':hint>=2?'화살표가 표시되면 출발점에서 대상까지 드래그하세요. 버튼은 직접 눌러 진행하세요.':undefined)}
-      next={next} controls={<>
-        <button type="button" className="secondary" onClick={()=>setHint(value=>value===0?1:2)}>힌트</button>
-        <button type="button" className="secondary" onClick={()=>{setCompletion(undefined);setGuide({});setAttempt(value=>value+1);setHint(0);}}>현재 실습 다시 시작</button>
-        <button type="button" className="secondary" onClick={()=>advance('skip')}>현재 실습 건너뛰기</button>
-        <button type="button" className="secondary" onClick={()=>advance('chapter')}>현재 장 건너뛰기</button>
-        <button type="button" className="secondary" onClick={()=>setConfirmation(value=>!value)}>튜토리얼 종료</button>
-        {confirmation&&<button type="button" onClick={leave}>종료하고 메인으로</button>}
-      </>}/>
+      title={lesson.title} instruction={instructions} target={!completed?guide.target??lesson.target:undefined}
+      destination={!completed&&interactive&&guide.target!=='.folded-hand'?guide.destination:undefined}
+      detail={!completed?guide.notice:undefined} practice={interactive}
+      continueReading={!interactive?continueReading:undefined} confirming={confirming}
+      onConfirmChange={open=>{if(!open)lastAdvance.current=-Infinity;setConfirming(open);}} leave={leave}/>
   </div>;
 }

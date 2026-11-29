@@ -19,6 +19,7 @@ async function fixture(t,width,height,touch){
   const url='http://127.0.0.1:'+server.address().port+'/ui-preview/';
   const button=name=>page.getByRole('button',{name,exact:true});
   const guide=page.getByRole('region',{name:'튜토리얼 안내'});
+  const skip=async()=>{await button('튜토리얼 건너뛰기').click();await button('건너뛰고 메인으로').click();};
   const settings=page.getByRole('dialog',{name:'설정',exact:true});
   const replay=page.getByRole('dialog',{name:'튜토리얼 다시 하기',exact:true});
   const activate=locator=>touch?locator.tap():locator.click();
@@ -34,11 +35,11 @@ async function fixture(t,width,height,touch){
   };
   mkdirSync('ui-evidence',{recursive:true});
   const shot=name=>page.screenshot({path:`ui-evidence/tutorial-${width}-${name}.png`});
-  return {context,page,url,button,guide,open,openReplay,replay,settings,shot};
+  return {context,page,url,button,guide,open,openReplay,replay,settings,shot,skip};
 }
 
 test('first launch, deck practice, card reading and resume on desktop',{timeout:65000},async t=>{
-  const {page,url,button,guide,open,shot}=await fixture(t,1280,800,false);
+  const {page,url,button,guide,open,shot,skip}=await fixture(t,1280,800,false);
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(url);
   await page.getByRole('heading',{name:'룬홀에 오신 것을 환영합니다.'}).waitFor();
@@ -46,7 +47,14 @@ test('first launch, deck practice, card reading and resume on desktop',{timeout:
   await button('튜토리얼 시작').click();
   await guide.getByRole('heading',{name:'등급 문장'}).waitFor();
   await shot('home');
-  for(let step=0;step<9;step++)await button('다음').click();
+  assert.equal(await button('다음').count(),0);
+  await guide.dblclick();
+  await guide.getByRole('heading',{name:lessons[1].title,exact:true}).waitFor();
+  for(let step=1;step<9;step++){
+    await page.waitForTimeout(310);
+    await page.mouse.click(18,380);
+    await guide.getByRole('heading',{name:lessons[step+1].title,exact:true}).waitFor();
+  }
   await button('대전').click();
   await button('기본 덱').click();
   await button('마법사').click();
@@ -68,17 +76,17 @@ test('first launch, deck practice, card reading and resume on desktop',{timeout:
   await guide.getByRole('heading',{name:'마나 비용'}).waitFor();
   await shot('card');
   assert.equal(await page.evaluate(()=>localStorage.getItem('card-duel-ui-preview-slot-1:card-duel-saved-decks')),null);
-  await button('현재 실습 건너뛰기').click();
+  await guide.click();
   await guide.getByRole('heading',{name:'공격력'}).waitFor();
   await page.reload();
   await open('이어서 진행','settings');
   await guide.getByRole('heading',{name:'공격력'}).waitFor();
-  await button('현재 장 건너뛰기').click();
+  await skip();
+  await open('실제 전투 조작');
   await guide.getByRole('heading',{name:'멀리건'}).waitFor();
   await page.locator('.mulligan-cards [data-preview-card=ogre]').click();
   await page.locator('.mulligan-confirm').click();
   await guide.getByText(/후공은 시작 카드 4장/).waitFor();
-  await button('다음').click();
   await guide.getByRole('heading',{name:'손패와 상세 정보'}).waitFor();
   await page.locator('.battle-hand [data-preview-card=river_lizard]').hover();
   await guide.getByText(/마우스를 옮기거나/).waitFor();
@@ -87,8 +95,8 @@ test('first launch, deck practice, card reading and resume on desktop',{timeout:
   assert.deepEqual(errors,[]);
 });
 
-test('mobile can skip welcome, restart a lesson and use real touch info and battle inputs',{timeout:65000},async t=>{
-  const {page,url,button,guide,openReplay,replay,shot,context}=await fixture(t,844,390,true);
+test('mobile can skip welcome, cancel tutorial exit and use real touch and drag',{timeout:65000},async t=>{
+  const {page,url,button,guide,openReplay,replay,shot,context,open,skip}=await fixture(t,844,390,true);
   await page.goto(url);
   await button('건너뛰기').tap();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:18000});
@@ -103,11 +111,11 @@ test('mobile can skip welcome, restart a lesson and use real touch info and batt
   await replay.getByRole('button',{name:'실제 전투 조작',exact:true}).tap();
   const ogre=page.locator('.mulligan-cards [data-preview-card=ogre]');
   await ogre.tap();
-  await button('현재 실습 다시 시작').tap();
-  assert.equal(await ogre.getAttribute('aria-pressed'),'false');
-  await ogre.tap();await page.locator('.mulligan-confirm').tap();
+  await button('튜토리얼 건너뛰기').tap();
+  await button('취소').tap();
+  assert.equal(await ogre.getAttribute('aria-pressed'),'true');
+  await page.locator('.mulligan-confirm').tap();
   await guide.getByText(/후공은 시작 카드 4장/).waitFor();
-  await button('다음').tap();
   await page.locator('.folded-hand').tap();
   await page.locator('.battle-hand [data-preview-card=river_lizard]').tap();
   await page.locator('[data-hover-preview]').waitFor();
@@ -129,23 +137,26 @@ test('mobile can skip welcome, restart a lesson and use real touch info and batt
     if(cancel)await touch('touchMove',start);
     await touch('touchEnd');
   };
+  await page.waitForFunction(()=>document.querySelectorAll('.tutorial-ring').length===2);
+  await shot('drag-guide');
   await drag(true);
   await guide.getByText(/마나와 카드가 그대로/).waitFor();
   await drag(false);
   await guide.getByRole('heading',{name:'턴 종료 및 공격'}).waitFor();
   await page.locator('.friendly-minions [data-preview-card=river_lizard]').waitFor();
   await shot('summon');
-  await button('현재 장 건너뛰기').tap();
+  await skip();
+  await open('기초 전술 실습');
   await guide.getByRole('heading',{name:'유리한 하수인 교환'}).waitFor();
   await shot('tactics');
-  await button('현재 장 건너뛰기').tap();
+  await skip();
+  await open('실전 연습 대전');
   await guide.getByRole('heading',{name:'실전 연습 대전'}).waitFor();
   await page.locator('.mulligan-confirm').tap();
   await page.locator('.phase-playing').waitFor();
   await shot('practice');
-  await button('현재 실습 건너뛰기').tap();
-  await page.getByRole('heading',{name:'튜토리얼 완료'}).waitFor();
-  assert.match(await page.locator('.tutorial-finish li').last().innerText(),/건너뜀/);
+  await skip();
+  await button('대전').waitFor();
 });
 
 test('existing players can close and reopen tutorial replay from home settings',{timeout:20000},async t=>{
@@ -166,13 +177,13 @@ test('existing players can close and reopen tutorial replay from home settings',
   await replayButton.tap();
   await replay.getByRole('button',{name:'처음부터 시작',exact:true}).tap();
   await guide.getByRole('heading',{name:'등급 문장'}).waitFor();
-  await button('튜토리얼 종료').click();
-  await button('종료하고 메인으로').click();
+  await button('튜토리얼 건너뛰기').click();
+  await button('건너뛰고 메인으로').click();
   assert.match(await page.locator('.rh-slot').innerText(),/2/);
 });
 
 test('mobile reviews six real events, the battle settings and the folded hand before a tactical trade',{timeout:45000},async t=>{
-  const {page,url,button,guide,open,shot}=await fixture(t,780,360,true);
+  const {page,url,button,guide,open,shot,skip}=await fixture(t,780,360,true);
   const progress={version:1,seen:true,started:true,current:lessons.findIndex(lesson=>lesson.id==='3-10'),completed:[],skipped:[],finished:false};
   await page.addInitScript(({key,progress})=>localStorage.setItem(key,JSON.stringify(progress)),{key:TUTORIAL_KEY,progress});
   await page.goto(url);
@@ -195,7 +206,6 @@ test('mobile reviews six real events, the battle settings and the folded hand be
     await guide.getByText(instruction,{exact:true}).waitFor();
   }
   await shot('history-mana');
-  await button('다음').tap();
   await guide.getByRole('heading',{name:'유리한 하수인 교환'}).waitFor();
   const source=await page.locator('.friendly-minions [data-preview-card=river_lizard]').boundingBox();
   const target=await page.locator('.enemy-board [data-preview-card=reef_scout]').boundingBox();
@@ -213,19 +223,19 @@ test('mobile reviews six real events, the battle settings and the folded hand be
   await shot('trade');
 });
 
-test('idle hints appear at ten and twenty seconds and a restart clears them',{timeout:24000},async t=>{
-  const {page,url,button,guide,open}=await fixture(t,1280,800,false);
-  await page.addInitScript(key=>localStorage.setItem(key,JSON.stringify({
-    version:1,seen:true,started:false,current:0,completed:[],skipped:[],finished:false,
-  })),TUTORIAL_KEY);
+test('reading taps advance once and skip can be cancelled',{timeout:24000},async t=>{
+  const {page,url,button,guide}=await fixture(t,844,390,true);
   await page.goto(url);
-  await page.clock.install();
-  await open('기초 전술 실습');
-  await page.clock.fastForward(10050);
-  await guide.getByText('강조된 위치와 안내 문구를 확인하세요.',{exact:true}).waitFor();
-  await page.clock.fastForward(10050);
-  await guide.getByText(/출발점에서 대상까지 드래그/).waitFor();
-  assert.equal(await page.locator('.tutorial-arrow line').count(),1);
-  await button('현재 실습 다시 시작').click();
-  assert.equal(await page.locator('.tutorial-arrow').count(),0);
+  await button('튜토리얼 시작').tap();
+  await guide.getByRole('heading',{name:lessons[0].title,exact:true}).waitFor();
+  await page.touchscreen.tap(32,24);
+  await page.touchscreen.tap(32,24);
+  await guide.getByRole('heading',{name:lessons[1].title,exact:true}).waitFor();
+  assert.equal(await page.locator('.tutorial-scene[inert]').count(),1);
+  for(const name of ['다음','힌트','현재 실습 다시 시작','현재 실습 건너뛰기','현재 장 건너뛰기'])assert.equal(await button(name).count(),0);
+  await button('튜토리얼 건너뛰기').tap();
+  await button('취소').tap();
+  await guide.getByRole('heading',{name:lessons[1].title,exact:true}).waitFor();
+  await guide.tap();
+  await guide.getByRole('heading',{name:lessons[2].title,exact:true}).waitFor();
 });
