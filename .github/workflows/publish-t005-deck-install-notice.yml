@@ -1,0 +1,49 @@
+name: Publish verified deck install notice v0.362.0
+on:
+  push:
+    branches:
+      - ops/t005-deck-install-notice-playtest
+permissions:
+  contents: write
+concurrency:
+  group: dawn-playtest-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 750d577aadc9235ac88d2286ae2926e8c060d742
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify:release-baseline
+      - run: npm run build:solo-app
+      - name: Verify the package against the tested release
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {loadSoloRelease} from './apps/cli/serve-solo-app.mjs';
+          import {readFileSync} from 'node:fs';
+          assert.equal(loadSoloRelease().id,'22dc3d81744cf546c6664c36575c62d32d23faa339780a8d438b63e07aa760b4');
+          assert.equal(JSON.parse(readFileSync('dist/solo-app/version.json','utf8')).version,'0.362.0');
+          JS
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Update the Dawn playtest path
+        run: |
+          test "$(git -C pages rev-parse HEAD)" = 'e36df85415a36921139dfb212c1abb7e5aa99362'
+          cp -a dist/solo-app/. pages/dawn-playtest/
+          git -C pages add -- dawn-playtest
+          git -C pages diff --cached --name-only | awk '!/^dawn-playtest\//{bad=1} END{exit bad}'
+          git -C pages config user.name 'github-actions[bot]'
+          git -C pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C pages commit -m 'Publish Wayrune v0.362.0 deck notice fix'
+          git -C pages push origin HEAD:gh-pages
