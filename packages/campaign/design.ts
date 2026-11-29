@@ -11,9 +11,9 @@ export function dawnRank(points:number){
   let floor=0;
   for(const level of dawnRankLevels){
     const next=floor+level.points_required;
-    if(points<next)return {...level,points:points-floor,complete:false};
+    if(points<next)return {...level,points:points-floor,complete:false as const};
     floor=next;
   }
   const last=dawnRankLevels.at(-1)!;
-  return {...last,points:last.points_required,complete:true,title:dawnFinalTitle};
+  return {...last,points:last.points_required,complete:true as const,title:dawnFinalTitle};
 }
