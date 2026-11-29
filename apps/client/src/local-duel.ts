@@ -11,6 +11,7 @@ import type {DeviceInfo,DeviceMode} from './device-budget.ts';
 import type {MatchAward,AccountProfile} from '../../../packages/account-protocol.ts';
 import type {OfflineRankContext,OfflineDeveloperContext} from './offline-growth.ts';
 import {experimentalPolicy} from '../../../packages/experimental-difficulty.ts';
+import {rankDawnOpponentActions} from '../../../packages/campaign/opponent-ai.ts';
 const opaqueCardId=()=>typeof globalThis.crypto!=='undefined'?Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join(''):Array.from({length:4},()=>Math.floor(Math.random()*4294967296).toString(16).padStart(8,'0')).join('');
 
 export interface LocalDuelInput{
@@ -23,6 +24,7 @@ export interface LocalDuelInput{
   developerOpponentDeck?:Deck;
   practiceOpponentDeck?:Deck;
   campaignSeats?:[GameSeatOptions,GameSeatOptions];
+  dawnOpponentRevision?:1;
 }
 export interface LocalSaveSummary{catalogHash:string;code:string;heroClass:HeroClass;opponent:HeroClass;difficulty:BotDifficulty;turn:number;phase:GameState['phase'];revision:number;savedAt:string;rank?:number;developerFree?:true;testRank?:number;testExperiment?:'mixture-v1';}
 export interface LocalSlotOverview{initialized:boolean;rank:number;xp:number;ownedCards:number;save:LocalSaveSummary|null;otherSaves:number;otherActiveRanked:boolean;}
@@ -78,6 +80,7 @@ export class LocalDuel{
     if(practiceOpponent&&(tier||input.developerFree||practiceOpponent.heroClass!==input.heroClass))throw new RuleError('상대 AI 직업과 연습 덱이 일치하지 않습니다.');
     const opponent=tier?.opponentDeck??chosenOpponent??practiceOpponent??strategicDeck(input.catalog,input.heroClass,this.style,this.input.deckSeed);
     if(input.campaignSeats&&(!practiceOpponent||input.campaignSeats[0].exclusiveDeckIds?.length||input.campaignSeats[0].power))throw new RuleError('잘못된 모험 대전 설정');
+    if(input.dawnOpponentRevision!==undefined&&(input.dawnOpponentRevision!==1||!input.campaignSeats))throw new RuleError('잘못된 모험 상대 버전');
     this.state=createGame(input.catalog,[input.deck,opponent],{seed:input.seed,firstPlayer:input.firstPlayer,runtime:{instanceId:opaqueCardId},seats:input.campaignSeats});
   }
   checkpoint(now=Date.now()):LocalDuelCheckpoint|null{
@@ -159,7 +162,8 @@ export class LocalDuel{
     if(this.botTurn!==s.turn){this.botTurn=s.turn;this.botActions=0;}
     const difficulty=this.input.developerTest?.experiment==='mixture-v1'?experimentalPolicy(this.input.difficulty,this.input.seed,1,s.turn):this.input.difficulty;
     const budget=deviceBudget(difficulty,this.input.deviceMode,this.input.device);
-    return this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rankBotActions(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights});
+    const rank=this.input.dawnOpponentRevision===1?rankDawnOpponentActions:rankBotActions;
+    return this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rank(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights});
   }
   botStep(planned?:Action[]):boolean{
     if(this.expireTurn())return true;

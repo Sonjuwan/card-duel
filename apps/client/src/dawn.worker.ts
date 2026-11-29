@@ -3,6 +3,7 @@ import {arenaOpponent,adventureOpponent} from '../../../packages/campaign/oppone
 import {dawnCrossroads,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnOwnedCards,isDawnArena} from '../../../packages/campaign/progress.ts';
 import {dawnOpponentDeck} from '../../../packages/campaign/decks.ts';
+import {hasDawnOpponentTuning} from '../../../packages/campaign/opponent-ai.ts';
 import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
 import type {Action,Catalog} from '../../../packages/engine/src/index.ts';
@@ -89,7 +90,8 @@ async function handle(message:DawnRequest){
       if(!trial||!stage||!isBotDifficulty(message.level)||!(message.candidate==='boss'||/^c[1-9]_a[1-4]_v[1-5]$/.test(message.candidate)))throw new Error('잘못된 모험 시험 설정입니다.');
       const boss=message.candidate==='boss',unlock=boss?stage.end_owned_count:stage.start_owned_count;
       const ticket:DawnBattle={id:`dawn-test:${message.seed}`,mode:boss?'boss':'adventure',stage:stage.id,seed:message.seed,aiLevel:message.level,
-        deckId:boss?stage.boss.deck_id:`adv_s${String(stage.id).padStart(2,'0')}_${message.candidate}`,playerUnlockIndex:unlock-dawnCrossroads.initial_cards.length};
+        deckId:boss?stage.boss.deck_id:`adv_s${String(stage.id).padStart(2,'0')}_${message.candidate}`,playerUnlockIndex:unlock-dawnCrossroads.initial_cards.length,
+        ...(!boss&&hasDawnOpponentTuning(stage.id)?{opponentRevision:1 as const}:{})};
       duel=newDawnTrial(ticket,catalog,message.deck,message.animationSpeed);battleDefinition=ticket;planned=undefined;update();return;
     }
     case 'resume':

@@ -1,5 +1,6 @@
 import {dawnCrossroads,dawnRank,dawnStages,dawnRewardIds} from './design.ts';
 import {adventureOpponent,arenaOpponent} from './opponents.ts';
+import {hasDawnOpponentTuning} from './opponent-ai.ts';
 
 export type DawnSlot=1|2|3;
 export type DawnMode='adventure'|'arena'|'boss'|'adventurePractice'|'arenaPractice';
@@ -16,6 +17,7 @@ export interface DawnBattle {
   playerUnlockIndex:number;
   aiLevel:number;
   seed:number;
+  opponentRevision?:1;
 }
 export interface DawnProgress {
   schema:1;
@@ -81,8 +83,10 @@ function battleFor(state:DawnProgress,mode:DawnMode,serial:number,requestedStage
     deckId=view.stage.boss.deck_id;
     aiLevel=view.stage.boss_ai_level;
   }
+  const tuned=hasDawnOpponentTuning(stage)&&(mode==='adventure'||mode==='adventurePractice');
   return {id:`${state.slot}:${state.seed}:${serial}`,mode,stage,deckId,playerUnlockIndex,aiLevel,
-    seed:(Math.imul(state.seed^0x9747b28c,1664525)+Math.imul(serial,1013904223))>>>0};
+    seed:(Math.imul(state.seed^0x9747b28c,1664525)+Math.imul(serial,1013904223))>>>0,
+    ...(tuned?{opponentRevision:1 as const}:{})};
 }
 export function startDawnBattle(state:DawnProgress,mode:DawnMode,stage?:number):DawnProgress{
   if(!modes.includes(mode))throw new Error('잘못된 모험 전투 모드');
@@ -151,7 +155,10 @@ export function validateDawnProgress(raw:unknown,slot:DawnSlot):DawnProgress{
     try{
       if(!modes.includes(v.battle.mode)||v.nextBattle<2)throw invalid();
       const expected=battleFor(v,v.battle.mode,v.nextBattle-1,v.battle.stage);
-      for(const key of Object.keys(expected) as (keyof DawnBattle)[])if(v.battle[key]!==expected[key])throw invalid();
+      if(v.battle.opponentRevision!==undefined&&v.battle.opponentRevision!==expected.opponentRevision)throw invalid();
+      for(const key of Object.keys(expected) as (keyof DawnBattle)[]){
+        if(key!=='opponentRevision'&&v.battle[key]!==expected[key])throw invalid();
+      }
     }catch{throw invalid();}
   }
   return v;

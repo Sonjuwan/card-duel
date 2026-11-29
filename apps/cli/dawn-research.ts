@@ -8,12 +8,13 @@ import {dawnMatchSetup} from '../../packages/campaign/match.ts';
 import {dawnStages} from '../../packages/campaign/design.ts';
 import {dawnExclusiveDefinitions} from '../../packages/campaign/exclusive-cards.ts';
 import {dawnTokenDefinitions} from '../../packages/campaign/tokens.ts';
+import {hasDawnOpponentTuning,rankDawnOpponentActions} from '../../packages/campaign/opponent-ai.ts';
 import {DEFAULT_BOT_WEIGHTS,HERO_CLASSES,strategicDeck,isBotDifficulty} from '../../packages/engine/src/index.ts';
 import type {BotDifficulty,DeckStyle,PlayerId} from '../../packages/engine/src/index.ts';
 import type {CombatEvent} from '../../packages/engine/src/combat-observation.ts';
 import {playConfiguredTrainingMatch} from './ai-training-match.ts';
 
-type ResearchOptions={phase?:'holdout';candidateIds?:string[];stage?:number;profile?:'device';playerLevel?:BotDifficulty;aiLevelOffset?:number;playerDecks?:'arena';observe?:true};
+type ResearchOptions={phase?:'holdout';candidateIds?:string[];stage?:number;profile?:'device';playerLevel?:BotDifficulty;aiLevelOffset?:number;playerDecks?:'arena';observe?:true;opponentRevision?:1};
 type Row={id:string;game:number;seed:number;firstPlayer:PlayerId;profile:number;opponentStyle:DeckStyle;score:number;moves:number;turns:number;truncated:boolean};
 const [file,mode,rawBatch='12',rawNodes='60',rawRepeats='24',optionsFile]=process.argv.slice(2);
 const batch=Number(rawBatch),nodes=Number(rawNodes),repeats=Number(rawRepeats);
@@ -23,6 +24,7 @@ if(!file||!['adventure','arena','boss'].includes(mode)||![batch,nodes,repeats].e
 const options:ResearchOptions|undefined=optionsFile?JSON.parse(readFileSync(optionsFile,'utf8')):undefined;
 if(options&&(options.profile!==undefined&&options.profile!=='device'||options.phase!==undefined&&options.phase!=='holdout'||
   options.observe!==undefined&&options.observe!==true||options.playerDecks!==undefined&&options.playerDecks!=='arena'||
+  options.opponentRevision!==undefined&&(options.opponentRevision!==1||mode!=='adventure')||
   options.playerLevel!==undefined&&!isBotDifficulty(options.playerLevel)||
   options.aiLevelOffset!==undefined&&(!Number.isInteger(options.aiLevelOffset)||Math.abs(options.aiLevelOffset)>24||
     options.profile!=='device')||options.candidateIds!==undefined&&(!Array.isArray(options.candidateIds)||options.candidateIds.some(id=>typeof id!=='string')))){
@@ -42,6 +44,9 @@ if(options){
   fingerprint.update(JSON.stringify(options));
   for(const source of ['../client/src/device-budget.ts','../../packages/engine/src/bot-profile.ts','../../packages/campaign/match.ts','./ai-training-match.ts']){
     fingerprint.update(readFileSync(new URL(source,import.meta.url)));
+  }
+  if(options.opponentRevision)for(const source of ['intro-decks','opponent-ai','decks']){
+    fingerprint.update(readFileSync(new URL(`../../packages/campaign/${source}.ts`,import.meta.url)));
   }
 }
 const checksum=fingerprint.digest('hex');
@@ -106,7 +111,8 @@ try{
     if(options?.playerDecks==='arena'&&!arenaPool?.length)throw new Error('No legal arena snapshot for the reference deck.');
     const reference=arenaPool?.[seed%arenaPool.length];
     const player=reference?dawnOpponentDeck(reference,catalog).deck:strategicDeck(isolated,HERO_CLASSES[(cursor+game)%9],opponentStyle,seed);
-    const setup=dawnMatchSetup(catalog,ticket,player);
+    const revision=hasDawnOpponentTuning(ticket.stage)?options?.opponentRevision:undefined;
+    const setup=dawnMatchSetup(catalog,revision?{...ticket,opponentRevision:revision}:ticket,player);
     const playerLevel=options?.playerLevel??ticket.aiLevel as BotDifficulty;
     const candidateLevel=Math.min(25,Math.max(1,ticket.aiLevel+(options?.aiLevelOffset??0))) as BotDifficulty;
     const policy=(level:BotDifficulty)=>{
@@ -118,7 +124,7 @@ try{
     const result=playConfiguredTrainingMatch(setup.catalog,[player,setup.opponent],{
       seed,classes:[player.heroClass,setup.opponent.heroClass],styles:[false,false],firstPlayer,candidateSeat:1,
       candidate:DEFAULT_BOT_WEIGHTS,opponent:DEFAULT_BOT_WEIGHTS,nodes,level:ticket.aiLevel as BotDifficulty,
-    },setup.seats,policies,observer?.event);
+    },setup.seats,policies,observer?.event,revision?rankDawnOpponentActions:undefined);
     const row={id:ticket.id,game,seed,firstPlayer,profile:candidateLevel,opponentStyle,...result,
       ...(observer?{stats:observer.stats,playerClass:player.heroClass,referenceId:reference?.id}: {})};
     rows.push(row);

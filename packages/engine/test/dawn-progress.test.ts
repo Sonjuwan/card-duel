@@ -118,6 +118,61 @@ test('frozen arena candidates follow the exact owned prefix and adventure candid
   assert.throws(()=>dawnOpponentDeck({...encounter,stage:2},catalog));
 });
 
+test('the tuned introductory rosters keep cost curves, exclusive slots and five distinct variants',async()=>{
+  const {CardStore}=await import('../../../apps/server/card-store.ts');
+  const {dawnOpponentDeck,dawnTrainingTickets}=await import('../../campaign/decks.ts');
+  const {dawnMatchCatalog}=await import('../../campaign/match.ts');
+  const {validateDeck}=await import('../src/index.ts');
+  const {catalog}=new CardStore().read();
+  const tickets=dawnTrainingTickets().filter(ticket=>ticket.mode==='adventure'&&ticket.stage<=5);
+  const variants=Map.groupBy(tickets,ticket=>ticket.id.slice(0,-2));
+  let adjusted=0;
+  for(const group of variants.values()){
+    const decks=group.map(ticket=>{
+      const original=dawnOpponentDeck(ticket,catalog);
+      const tuned=dawnOpponentDeck({...ticket,opponentRevision:1},catalog);
+      const scoped=dawnMatchCatalog(catalog,ticket);
+      validateDeck(tuned.deck,scoped,new Set(tuned.exclusiveIds));
+      assert.deepEqual(tuned.exclusiveIds,original.exclusiveIds);
+      assert.deepEqual(tuned.deck.cards.map(id=>scoped[id].cost),original.deck.cards.map(id=>scoped[id].cost));
+      if(tuned.deck.cards.some((id,i)=>id!==original.deck.cards[i]))adjusted++;
+      return tuned.deck.cards;
+    });
+    assert.equal(decks.length,5);
+    for(const [index,cards] of decks.entries())for(const earlier of decks.slice(0,index)){
+      const remaining=[...earlier];
+      for(const id of cards){const matched=remaining.indexOf(id);if(matched>=0)remaining.splice(matched,1);}
+      assert.ok(remaining.length>=6,group[index].id);
+    }
+  }
+  assert.equal(tickets.length,900);
+  assert.ok(adjusted>0);
+});
+
+test('a saved early battle retains its original deck and AI after the introduction update',async()=>{
+  const {CardStore}=await import('../../../apps/server/card-store.ts');
+  const {basicDeck}=await import('../../basic-decks.ts');
+  const {newDawnDuel,restoreDawnDuel}=await import('../../../apps/client/src/dawn-duel.ts');
+  const {catalog}=new CardStore().read();
+  const hash='a'.repeat(64),player=basicDeck(catalog,'warrior');
+  const revised=startDawnBattle(ready(),'adventure');
+  assert.equal(revised.battle?.opponentRevision,1);
+  const {opponentRevision:_,...oldTicket}=revised.battle!;
+  const old:typeof revised={...revised,battle:oldTicket};
+  for(const progress of [old,revised]){
+    assert.equal(validateDawnProgress(progress,progress.slot),progress);
+    const duel=newDawnDuel(progress,catalog,player,hash,'normal');
+    duel.act(duel.view().state!.revision,{type:'mulligan',replace:[]});
+    const checkpoint=duel.checkpoint(0)!;
+    const restored=restoreDawnDuel(progress,catalog,checkpoint,hash);
+    assert.deepEqual(restored.checkpoint(0),checkpoint);
+    assert.deepEqual(restored.planBotActions(),duel.planBotActions());
+    assert.equal(checkpoint.input.dawnOpponentRevision,progress.battle?.opponentRevision);
+    const other=progress===old?revised:old;
+    assert.throws(()=>restoreDawnDuel(other,catalog,checkpoint,hash),/현재|변경/);
+  }
+});
+
 test('the 22 design tokens validate as non-collectible engine definitions scoped to their region',async()=>{
   const {createCatalog,maxCardCopies}=await import('../src/index.ts');
   const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');

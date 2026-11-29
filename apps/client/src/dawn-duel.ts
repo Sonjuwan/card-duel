@@ -9,7 +9,8 @@ function dawnInput(battle:DawnBattle|undefined,base:Catalog,deck:Deck,catalogHas
   if(!battle)throw new Error('보관 중인 여명의 길목 경기가 없습니다.');
   const {catalog,opponent,seats}=dawnMatchSetup(base,battle,deck);
   return {catalog,deck,catalogHash,animationSpeed,code:battle.id,seed:battle.seed,difficulty:battle.aiLevel as BotDifficulty,
-    heroClass:opponent.heroClass,practiceOpponentDeck:opponent,campaignSeats:seats};
+    heroClass:opponent.heroClass,practiceOpponentDeck:opponent,campaignSeats:seats,
+    ...(battle.opponentRevision?{dawnOpponentRevision:battle.opponentRevision}:{})};
 }
 export function newDawnDuel(progress:DawnProgress,base:Catalog,deck:Deck,hash:string,speed:AnimationSpeed){
   return new LocalDuel(dawnInput(progress.battle,base,deck,hash,speed));
@@ -20,6 +21,7 @@ export function newDawnTrial(battle:DawnBattle,base:Catalog,deck:Deck,speed:Anim
 export function restoreDawnDuel(progress:DawnProgress,base:Catalog,saved:LocalDuelCheckpoint,hash:string){
   const {catalog,...input}=dawnInput(progress.battle,base,saved.input.deck,hash,saved.input.animationSpeed??'normal');
   if(saved.catalogHash!==hash||saved.summary.code!==input.code||saved.input.seed!==input.seed||
+    saved.input.dawnOpponentRevision!==input.dawnOpponentRevision||
     saved.input.difficulty!==input.difficulty||JSON.stringify(saved.input.practiceOpponentDeck)!==JSON.stringify(input.practiceOpponentDeck)){
     throw new Error('이 경기의 카드 데이터나 상대 후보가 변경됐습니다. 원본 저장을 보존했습니다.');
   }

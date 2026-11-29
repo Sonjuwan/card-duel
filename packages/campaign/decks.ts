@@ -7,6 +7,7 @@ import type {Catalog,Deck,HeroClass} from '../engine/src/index.ts';
 import {dawnCrossroads,dawnRewardIds,dawnStages} from './design.ts';
 import {isDawnArena} from './progress.ts';
 import type {DawnBattle} from './progress.ts';
+import {dawnIntroDeck} from './intro-decks.ts';
 
 type SeedDeck={id:string;class:string;cards:Record<string,number>};
 const classIds=new Map(dawnCrossroads.classes.map((name,index)=>[name,HERO_CLASSES[index]]));
@@ -64,10 +65,11 @@ export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;d
   }
   const data=dawnStages[stage-1],seed=namedAdventureDecks.get(deckId);
   if(!data||!seed||seed.stage!==stage||(seed.id===data.boss.deck_id)!==(mode==='boss'))throw new Error('이 지역에서 사용할 수 없는 모험 후보입니다.');
-  const deck=namedDeck(seed);
   const allowedExclusive=new Set(mode==='boss'?[...data.op_card_ids,...data.boss_card_ids]:data.op_card_ids);
   const limit=mode==='boss'?data.end_owned_count:data.start_owned_count;
   const pool=new Set(journeyCards.slice(0,limit));
+  const original=namedDeck(seed);
+  const deck=battle.opponentRevision===1&&mode!=='boss'?dawnIntroDeck(original,catalog,stage,pool):original;
   const special=deck.cards.filter(id=>exclusiveCards.has(id));
   if(deck.cards.length!==30||special.some(id=>!allowedExclusive.has(id))||
     special.length!==(mode==='boss'?data.boss_ai_op_copies:data.ordinary_ai_op_copies)||

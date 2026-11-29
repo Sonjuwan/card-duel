@@ -33,13 +33,16 @@ export function playTrainingMatch(catalog:Catalog,job:TrainingJob):TrainingResul
 /** Reuse the projected-view evaluator with explicitly supplied, already checked decks. */
 type SeatPolicy={level:BotDifficulty;nodes:number;responses:number};
 type MatchObserver=(event:CombatEvent,turn:number)=>void;
-export function playConfiguredTrainingMatch(catalog:Catalog,decks:[Deck,Deck],job:TrainingJob,seats?:[GameSeatOptions,GameSeatOptions],policies?:readonly [SeatPolicy,SeatPolicy],observe?:MatchObserver):TrainingResult{
+type RankActions=typeof rankBotActions;
+export function playConfiguredTrainingMatch(catalog:Catalog,decks:[Deck,Deck],job:TrainingJob,seats?:[GameSeatOptions,GameSeatOptions],policies?:readonly [SeatPolicy,SeatPolicy],observe?:MatchObserver,rankCandidate:RankActions=rankBotActions):TrainingResult{
   let s=createGame(catalog,decks,{seed:job.seed,firstPlayer:job.firstPlayer,seats}),moves=0,lastTurn=-1,turnActions=0;
   while(s.phase!=='finished'&&moves<600){
     const actor:PlayerId=s.phase==='mulligan'?(s.players[0].mulliganDone?1:0):s.activePlayer;
     if(lastTurn!==s.turn){lastTurn=s.turn;turnActions=0;}
     const policy=policies?.[actor]??{level:job.level,nodes:job.nodes,responses:job.level===25?2:0};
-    const actions=turnActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'} as const]:rankBotActions(getPlayerView(s,actor),s.catalog,actor,policy.level,{weights:actor===job.candidateSeat?job.candidate:job.opponent,nodeLimit:policy.nodes,responseLimit:policy.responses,policyVersion:job.policyVersion??1});
+    const isCandidate=actor===job.candidateSeat;
+    const rank=isCandidate?rankCandidate:rankBotActions;
+    const actions=turnActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'} as const]:rank(getPlayerView(s,actor),s.catalog,actor,policy.level,{weights:isCandidate?job.candidate:job.opponent,nodeLimit:policy.nodes,responseLimit:policy.responses,policyVersion:job.policyVersion??1});
     let after:GameState|undefined;
     for(const action of actions){
       const events:CombatEvent[]|undefined=observe?[]:undefined;
