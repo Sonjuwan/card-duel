@@ -19,9 +19,10 @@ async function fixture(t,width,height,touch){
   const url='http://127.0.0.1:'+server.address().port+'/ui-preview/';
   const button=name=>page.getByRole('button',{name,exact:true});
   const guide=page.getByRole('region',{name:'튜토리얼 안내'});
-  const open=async name=>{
+  const open=async (name,capture)=>{
     await button('설정').click();
     await page.getByText('튜토리얼',{exact:true}).click();
+    if(capture)await shot(capture);
     await button(name).click();
   };
   mkdirSync('ui-evidence',{recursive:true});
@@ -63,7 +64,7 @@ test('first launch, deck practice, card reading and resume on desktop',{timeout:
   await button('현재 실습 건너뛰기').click();
   await guide.getByRole('heading',{name:'공격력'}).waitFor();
   await page.reload();
-  await open('이어서 진행');
+  await open('이어서 진행','settings');
   await guide.getByRole('heading',{name:'공격력'}).waitFor();
   await button('현재 장 건너뛰기').click();
   await guide.getByRole('heading',{name:'멀리건'}).waitFor();
@@ -80,9 +81,12 @@ test('first launch, deck practice, card reading and resume on desktop',{timeout:
 });
 
 test('mobile can skip welcome, restart a lesson and use real touch info and battle inputs',{timeout:65000},async t=>{
-  const {page,url,button,guide,open,shot}=await fixture(t,844,390,true);
+  const {page,url,button,guide,open,shot,context}=await fixture(t,844,390,true);
   await page.goto(url);
   await button('건너뛰기').tap();
+  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:18000});
+  await context.setOffline(true);
+  await page.reload();
   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).seen,TUTORIAL_KEY),true);
   await open('실제 전투 조작');
   const ogre=page.locator('.mulligan-cards [data-preview-card=ogre]');
@@ -185,4 +189,21 @@ test('mobile reviews six real events, the battle settings and the folded hand be
   assert.equal(await page.locator('.enemy-board .battle-minion').count(),0);
   assert.equal(await page.locator('.friendly-minions .stat-health').innerText(),'1');
   await shot('trade');
+});
+
+test('idle hints appear at ten and twenty seconds and a restart clears them',{timeout:24000},async t=>{
+  const {page,url,button,guide,open}=await fixture(t,1280,800,false);
+  await page.addInitScript(key=>localStorage.setItem(key,JSON.stringify({
+    version:1,seen:true,started:false,current:0,completed:[],skipped:[],finished:false,
+  })),TUTORIAL_KEY);
+  await page.goto(url);
+  await page.clock.install();
+  await open('기초 전술 실습');
+  await page.clock.fastForward(10050);
+  await guide.getByText('강조된 위치와 안내 문구를 확인하세요.',{exact:true}).waitFor();
+  await page.clock.fastForward(10050);
+  await guide.getByText(/출발점에서 대상까지 드래그/).waitFor();
+  assert.equal(await page.locator('.tutorial-arrow line').count(),1);
+  await button('현재 실습 다시 시작').click();
+  assert.equal(await page.locator('.tutorial-arrow').count(),0);
 });
