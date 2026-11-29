@@ -156,3 +156,9 @@
 2026-11-30 KST 통합 개발 채팅의 사용자 요청.
 
 > 앞으로 결과를 받으면 요약뿐만 아니라 개선안도 후보군 두개로 만들어줘
+
+## D084·D085 · 제1회 두 안건 승인
+
+사용자는 [제1회 재점검의 A·B안](https://github.com/Sonjuwan/card-duel/blob/d79eef05a5c0119a6c634c76362d8f71386b5794/docs/design-master/MAIN_INTEGRATION.md#제1회-재점검-및-판단-대기)을 보고 2026-11-30 KST에 두 안건의 A를 승인했다.
+
+> 둘다 a ㄱㄱ

@@ -1,0 +1,27 @@
+{
+  "decisionId": "D084",
+  "status": "confirmed",
+  "organizations": [
+    {"class": "warrior", "name": "변경 수비대", "role": "요새 수비·신병 훈련", "mark": "소속 교관 어깨 갑옷의 성벽 방패 문양", "region": "adv_base_s05"},
+    {"class": "shaman", "name": "원소 수호회", "role": "원소의 균형과 의식", "mark": "소속 술사 허리끈의 둥근 돌 인장", "region": "adv_base_s11"},
+    {"class": "rogue", "name": "왕도 잠행단", "role": "시장과 지붕길의 정찰·잠입", "mark": "소속 요원 옷깃의 검은 깃 장식", "region": "adv_base_s07"},
+    {"class": "paladin", "name": "왕실 기사단", "role": "왕궁 호위와 보호", "mark": "소속 기사 또는 전용 장비의 왕관 문양", "region": "adv_base_s09"},
+    {"class": "hunter", "name": "은빛 순찰대", "role": "숲길 순찰", "mark": "소속 순찰자 활 손잡이의 은빛 가죽 띠", "region": "adv_base_s02"},
+    {"class": "druid", "name": "고목 수호단", "role": "고목과 생명력 돌봄", "mark": "소속 숲지기 망토의 도토리 브로치", "region": "adv_base_s04"},
+    {"class": "warlock", "name": "봉인 연구회", "role": "계약·봉인 연구", "mark": "소속 연구복의 끊어진 고리 인장", "region": "adv_base_s10"},
+    {"class": "mage", "name": "왕립 마법학교", "role": "주문 교육·결계 실험", "mark": "소속 결계술사 옷깃의 마름모 수정 배지", "region": "adv_base_s08"},
+    {"class": "priest", "name": "황금 성당", "role": "치유·추모·성소 돌봄", "mark": "소속 성직자 목걸이의 작은 금빛 원판", "region": "adv_base_s09"}
+  ],
+  "linkedEquipment": {
+    "cardId": "sword_of_justice",
+    "characterId": "adv_s09_boss",
+    "storyRegion": "adv_base_s09",
+    "rewardRegion": "adv_base_s11",
+    "rewardNumber": 204,
+    "use": "아르델이 신병 지휘에 쓰는 검",
+    "artCue": "왕관 문양 하나",
+    "flavor": "아르델은 첫 검을 뽑는 신병 앞에서 이 칼을 들었다."
+  },
+  "habitatException": {"cardId": "ancient_of_war", "artHabitat": "숲"},
+  "keepGeneric": ["weapon_upgrade", "ancestor_spirit", "ambush_dagger", "hunter_bow", "forest_soul", "bane_of_doom", "spellbender", "shadowform"]
+}
