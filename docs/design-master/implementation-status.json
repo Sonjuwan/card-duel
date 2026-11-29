@@ -416,6 +416,16 @@
       "observed": "2026-11-29",
       "evidence": "HANDOFF_PROTOCOL.md D078 및 orders/2026-11-29-six-teams.md",
       "scope": "약 한 시간 분량의 작업과 완료 조건에 따른 후속 배정을 문서화했다."
+    },
+    {
+      "id": "I036",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D079",
+      "observed": "2026-11-30",
+      "evidence": "HANDOFF_PROTOCOL.md D079 및 SOURCES.md 사용자 발언",
+      "scope": "통합방의 호출, 결과 취합, 판단 질문, 사용자 답변 확정 후 전체 명령 작성 절차."
     }
   ]
 }
