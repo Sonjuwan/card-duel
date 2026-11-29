@@ -1,0 +1,351 @@
+{
+  "source_counts": {
+    "basic": 133,
+    "original": 249,
+    "main_tokens": 55
+  },
+  "reward_rarity": {
+    "일반": 94,
+    "희귀": 81,
+    "영웅": 38,
+    "전설": 36
+  },
+  "stages": 13,
+  "player_rewards": 249,
+  "exclusive_deck_cards": 234,
+  "exclusive_tokens": 22,
+  "adventure_deck_candidates": 2340,
+  "arena_deck_candidates": 2520,
+  "boss_deck_candidates": 13,
+  "adventure_required_wins": 481,
+  "arena_perfect_wins": 180,
+  "total_perfect_wins": 661,
+  "total_card_xp": 24900,
+  "checks": [
+    "all source reward IDs unique and present",
+    "exact rarity sequence",
+    "each class cycle 9 cards, neutral quota proportional",
+    "all deck sizes 30, legal class and count",
+    "all deck card pool restrictions",
+    "all 36 combinations and 5 variants per adventure stage and arena snapshot",
+    "minimum deck copy-swap distance >=6 within each combination",
+    "boss deck 2 copies of each exclusive boss card plus 1 role card",
+    "exact stage XP nominal minimum win schedule",
+    "rank point totals",
+    "all 250 arena unlock prefixes contain 180 legal seed slots; class count, minion minimum, big count and variant distance validated",
+    "all OP card IDs, token IDs and base IDs mutually distinct; token references valid",
+    "13 stages each 18 cards with exact role distribution",
+    "standalone progression model passes perfect and simulated-loss paths with 382 owned and 360 rank points; not engine test"
+  ],
+  "expected_matches_model": {
+    "0.5": {
+      "adventure_expected_matches": 962.0,
+      "arena_expected_matches": 687.86,
+      "arena_expected_wins": 343.93,
+      "total_expected_matches": 1649.86,
+      "hours_at_8": 219.98,
+      "hours_at_10": 274.98,
+      "hours_at_12": 329.97,
+      "hours_at_15": 412.47
+    },
+    "0.6": {
+      "adventure_expected_matches": 801.67,
+      "arena_expected_matches": 442.91,
+      "arena_expected_wins": 265.74,
+      "total_expected_matches": 1244.57,
+      "hours_at_8": 165.94,
+      "hours_at_10": 207.43,
+      "hours_at_12": 248.91,
+      "hours_at_15": 311.14
+    },
+    "0.65": {
+      "adventure_expected_matches": 740.0,
+      "arena_expected_matches": 375.99,
+      "arena_expected_wins": 244.4,
+      "total_expected_matches": 1115.99,
+      "hours_at_8": 148.8,
+      "hours_at_10": 186.0,
+      "hours_at_12": 223.2,
+      "hours_at_15": 279.0
+    },
+    "0.7": {
+      "adventure_expected_matches": 687.14,
+      "arena_expected_matches": 326.68,
+      "arena_expected_wins": 228.68,
+      "total_expected_matches": 1013.83,
+      "hours_at_8": 135.18,
+      "hours_at_10": 168.97,
+      "hours_at_12": 202.77,
+      "hours_at_15": 253.46
+    },
+    "0.8": {
+      "adventure_expected_matches": 601.25,
+      "arena_expected_matches": 258.86,
+      "arena_expected_wins": 207.09,
+      "total_expected_matches": 860.11,
+      "hours_at_8": 114.68,
+      "hours_at_10": 143.35,
+      "hours_at_12": 172.02,
+      "hours_at_15": 215.03
+    },
+    "1": {
+      "adventure_expected_matches": 481.0,
+      "arena_expected_matches": 180.0,
+      "arena_expected_wins": 180.0,
+      "total_expected_matches": 661.0,
+      "hours_at_8": 88.13,
+      "hours_at_10": 110.17,
+      "hours_at_12": 132.2,
+      "hours_at_15": 165.25
+    }
+  },
+  "not_tested": [
+    "runtime card effects",
+    "AI actual decision quality",
+    "deck strategy classification and competitive viability",
+    "win rates and actual play time",
+    "save migration",
+    "art assets",
+    "current live source integration"
+  ],
+  "arena_exact_card_prefixes_including_initial": 250,
+  "arena_prefix_swap_updates": 5481,
+  "arena_prefix_slots_per_prefix": 180,
+  "arena_prefix_min_swap_distance": 9,
+  "ordinary_npc_roles": 117,
+  "ordinary_subareas": 52,
+  "progression_math_simulations": [
+    {
+      "scenario": "perfect",
+      "regular_wins": 468,
+      "boss_wins": 13,
+      "arena_wins": 180,
+      "arena_matches": 180,
+      "total_wins": 661,
+      "final_owned": 382,
+      "final_rank_points": 360,
+      "stages": [
+        {
+          "stage": 1,
+          "owned": 152,
+          "rank_points": 14,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 43
+        },
+        {
+          "stage": 2,
+          "owned": 171,
+          "rank_points": 42,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 3,
+          "owned": 190,
+          "rank_points": 72,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 4,
+          "owned": 209,
+          "rank_points": 100,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 5,
+          "owned": 227,
+          "rank_points": 128,
+          "card_xp": 1800,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 6,
+          "owned": 247,
+          "rank_points": 158,
+          "card_xp": 2000,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 7,
+          "owned": 267,
+          "rank_points": 186,
+          "card_xp": 2000,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 8,
+          "owned": 287,
+          "rank_points": 216,
+          "card_xp": 2000,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 9,
+          "owned": 308,
+          "rank_points": 244,
+          "card_xp": 2100,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 10,
+          "owned": 327,
+          "rank_points": 272,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 11,
+          "owned": 346,
+          "rank_points": 302,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 12,
+          "owned": 364,
+          "rank_points": 330,
+          "card_xp": 1800,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 13,
+          "owned": 382,
+          "rank_points": 360,
+          "card_xp": 1800,
+          "carry": 0,
+          "card_reward_victories": 51
+        }
+      ]
+    },
+    {
+      "scenario": "losses",
+      "regular_wins": 468,
+      "boss_wins": 13,
+      "arena_wins": 237,
+      "arena_matches": 358,
+      "total_wins": 718,
+      "final_owned": 382,
+      "final_rank_points": 360,
+      "stages": [
+        {
+          "stage": 1,
+          "owned": 152,
+          "rank_points": 14,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 43
+        },
+        {
+          "stage": 2,
+          "owned": 171,
+          "rank_points": 42,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 3,
+          "owned": 190,
+          "rank_points": 72,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 4,
+          "owned": 209,
+          "rank_points": 100,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 5,
+          "owned": 227,
+          "rank_points": 128,
+          "card_xp": 1800,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 6,
+          "owned": 247,
+          "rank_points": 158,
+          "card_xp": 2000,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 7,
+          "owned": 267,
+          "rank_points": 186,
+          "card_xp": 2000,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 8,
+          "owned": 287,
+          "rank_points": 216,
+          "card_xp": 2000,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 9,
+          "owned": 308,
+          "rank_points": 244,
+          "card_xp": 2100,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 10,
+          "owned": 327,
+          "rank_points": 272,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 11,
+          "owned": 346,
+          "rank_points": 302,
+          "card_xp": 1900,
+          "carry": 0,
+          "card_reward_victories": 51
+        },
+        {
+          "stage": 12,
+          "owned": 364,
+          "rank_points": 330,
+          "card_xp": 1800,
+          "carry": 0,
+          "card_reward_victories": 50
+        },
+        {
+          "stage": 13,
+          "owned": 382,
+          "rank_points": 360,
+          "card_xp": 1800,
+          "carry": 0,
+          "card_reward_victories": 51
+        }
+      ]
+    }
+  ]
+}

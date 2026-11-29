@@ -1,0 +1,4619 @@
+{
+  "schema": "runehall.campaign.design.v1",
+  "status": "design_baseline_pending_engine_test",
+  "source": {
+    "name": "Runehall-T2350-Selective-Original-Names.json",
+    "sha256": "bf0ace7392b5f5ef6fc0b1a26699515ccd0fb9c1bef803644ddd1a489e62d7b2",
+    "note": "T2350 설계 원본 기준. 현재 라이브 엔진과 동일하다고 가정하지 않는다."
+  },
+  "campaign_id": "dawn_crossroads",
+  "name": "여명의 길목",
+  "initial_cards": [
+    "shield_wall",
+    "iron_axe",
+    "battle_cry",
+    "fatal_finish",
+    "great_waraxe",
+    "blade_cyclone",
+    "twin_cleave",
+    "champion_strike",
+    "charge_officer",
+    "vanguard_elite",
+    "wind_blessing",
+    "ancestral_renewal",
+    "totem_resilience",
+    "frost_jolt",
+    "stone_edge",
+    "ember_totem",
+    "toad_curse",
+    "wind_oracle",
+    "blood_ritual",
+    "flame_spirit",
+    "storm_retreat",
+    "precise_stab",
+    "weapon_hone",
+    "night_strike",
+    "needle_cut",
+    "knife_fan",
+    "silent_execution",
+    "shadow_rapier",
+    "smoke_escape",
+    "rapid_mission",
+    "light_guard",
+    "humbling_light",
+    "healing_hammer",
+    "valor_blessing",
+    "dawn_mace",
+    "restoring_ray",
+    "judgment_hammer",
+    "sovereign_blessing",
+    "hallowed_ground",
+    "crown_sentinel",
+    "wild_arrow",
+    "wild_tracker",
+    "prey_mark",
+    "arcane_arrow",
+    "forest_wolf",
+    "companion_call",
+    "double_volley",
+    "beast_tamer",
+    "tundra_beast",
+    "tracking_trail",
+    "wild_growth",
+    "root_bloom",
+    "moon_spark",
+    "thorn_claw",
+    "wild_mark",
+    "verdant_touch",
+    "forest_roar",
+    "raking_storm",
+    "star_fall",
+    "ironwood_guardian",
+    "soul_flame",
+    "demon_pact",
+    "decay_mark",
+    "life_thread",
+    "void_sentinel",
+    "tempting_fiend",
+    "life_siphon",
+    "shadow_lance",
+    "infernal_blast",
+    "abyssal_colossus",
+    "flame_sphere",
+    "ice_shard",
+    "sheep_hex",
+    "winter_field",
+    "starlight_barrage",
+    "mirage_patrol",
+    "mana_burst",
+    "arcane_notes",
+    "flame_tide",
+    "glacial_construct",
+    "healing_scholar",
+    "mind_claim",
+    "weakpoint_sentence",
+    "giant_sentence",
+    "sacred_spark",
+    "mental_glimpse",
+    "life_barrier",
+    "spirit_doubling",
+    "mind_burst",
+    "radiant_wave",
+    "recruit",
+    "wolf",
+    "ogre",
+    "swift_horse",
+    "archer",
+    "war_banner",
+    "reef_scout",
+    "reef_guard",
+    "rust_collector",
+    "reef_oracle",
+    "wild_boar",
+    "herb_doctor",
+    "reef_charger",
+    "frost_guard",
+    "earth_mage",
+    "junior_inventor",
+    "river_lizard",
+    "tower_mage",
+    "mountain_rifleman",
+    "iron_bear",
+    "lava_rager",
+    "boar_trapper",
+    "dawn_cleric",
+    "silver_gorilla",
+    "snow_brute",
+    "clockwork_smith",
+    "senior_inventor",
+    "oasis_turtle",
+    "cave_mage",
+    "citadel_guard",
+    "citadel_knight",
+    "port_guard",
+    "moon_healer",
+    "frost_commander",
+    "arena_berserker",
+    "shadow_blade",
+    "peak_commando",
+    "high_mage",
+    "arena_master",
+    "rocket_raider",
+    "core_hound",
+    "citadel_champion",
+    "war_construct"
+  ],
+  "reward_total": 249,
+  "reward_xp_per_card": 100,
+  "classes": [
+    "전사",
+    "주술사",
+    "도적",
+    "성기사",
+    "사냥꾼",
+    "드루이드",
+    "흑마법사",
+    "마법사",
+    "사제"
+  ],
+  "archetypes": [
+    "어그로",
+    "미드레인지",
+    "수비",
+    "빅덱"
+  ],
+  "rank_levels": [
+    {
+      "index": 0,
+      "name": "브론즈 5",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 1
+    },
+    {
+      "index": 1,
+      "name": "브론즈 4",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 1
+    },
+    {
+      "index": 2,
+      "name": "브론즈 3",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 2
+    },
+    {
+      "index": 3,
+      "name": "브론즈 2",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 2
+    },
+    {
+      "index": 4,
+      "name": "브론즈 1",
+      "points_required": 16,
+      "perfect_wins": 8,
+      "ai_profile_level": 3
+    },
+    {
+      "index": 5,
+      "name": "실버 5",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 3
+    },
+    {
+      "index": 6,
+      "name": "실버 4",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 4
+    },
+    {
+      "index": 7,
+      "name": "실버 3",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 5
+    },
+    {
+      "index": 8,
+      "name": "실버 2",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 5
+    },
+    {
+      "index": 9,
+      "name": "실버 1",
+      "points_required": 16,
+      "perfect_wins": 8,
+      "ai_profile_level": 6
+    },
+    {
+      "index": 10,
+      "name": "골드 5",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 6
+    },
+    {
+      "index": 11,
+      "name": "골드 4",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 7
+    },
+    {
+      "index": 12,
+      "name": "골드 3",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 8
+    },
+    {
+      "index": 13,
+      "name": "골드 2",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 8
+    },
+    {
+      "index": 14,
+      "name": "골드 1",
+      "points_required": 16,
+      "perfect_wins": 8,
+      "ai_profile_level": 9
+    },
+    {
+      "index": 15,
+      "name": "플래티넘 5",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 9
+    },
+    {
+      "index": 16,
+      "name": "플래티넘 4",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 10
+    },
+    {
+      "index": 17,
+      "name": "플래티넘 3",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 10
+    },
+    {
+      "index": 18,
+      "name": "플래티넘 2",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 11
+    },
+    {
+      "index": 19,
+      "name": "플래티넘 1",
+      "points_required": 16,
+      "perfect_wins": 8,
+      "ai_profile_level": 12
+    },
+    {
+      "index": 20,
+      "name": "다이아몬드 5",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 12
+    },
+    {
+      "index": 21,
+      "name": "다이아몬드 4",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 13
+    },
+    {
+      "index": 22,
+      "name": "다이아몬드 3",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 13
+    },
+    {
+      "index": 23,
+      "name": "다이아몬드 2",
+      "points_required": 14,
+      "perfect_wins": 7,
+      "ai_profile_level": 14
+    },
+    {
+      "index": 24,
+      "name": "다이아몬드 1",
+      "points_required": 16,
+      "perfect_wins": 8,
+      "ai_profile_level": 15
+    }
+  ],
+  "unlock_cycles": [
+    {
+      "rarity": "일반",
+      "cycle": 1,
+      "class_count": 9,
+      "neutral_count": 6,
+      "ids": [
+        "test_of_steel",
+        "lightning_debt",
+        "twin_strike",
+        "eye_for_eye",
+        "tripwire",
+        "forest_blessing",
+        "imp_scout",
+        "spell_tutor",
+        "silencing_rune",
+        "night_cat",
+        "crystal_sentinel",
+        "wind_harpy",
+        "courier",
+        "field_medic",
+        "frost_elemental"
+      ]
+    },
+    {
+      "rarity": "일반",
+      "cycle": 2,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "inner_wrath",
+        "storm_mace",
+        "shadow_step",
+        "noble_sacrifice",
+        "fire_trap",
+        "nature_choice",
+        "blood_imp",
+        "ice_lance",
+        "thought_echo",
+        "pack_wolf",
+        "battle_watcher",
+        "moon_priestess",
+        "scarred_rager",
+        "blade_raider",
+        "chaos_bomber",
+        "fen_creeper"
+      ]
+    },
+    {
+      "rarity": "일반",
+      "cycle": 3,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "battle_frenzy",
+        "dust_wraith",
+        "cold_blade",
+        "redemption",
+        "hidden_arrow",
+        "grove_choice",
+        "overpower",
+        "mana_wyrm",
+        "healing_circle",
+        "deckhand",
+        "silver_knight",
+        "young_hawk",
+        "weapon_smith",
+        "harsh_sergeant",
+        "venture_merc",
+        "silent_owl"
+      ]
+    },
+    {
+      "rarity": "일반",
+      "cycle": 4,
+      "class_count": 9,
+      "neutral_count": 6,
+      "ids": [
+        "battle_rage",
+        "earth_shock",
+        "smoke_veil",
+        "repentance",
+        "scavenger",
+        "return_to_earth",
+        "demon_seek",
+        "cold_cone",
+        "light_entity",
+        "pain_scholar",
+        "wisp",
+        "jungle_cat",
+        "silver_squire",
+        "scarlet_knight",
+        "plague_gnome"
+      ]
+    },
+    {
+      "rarity": "일반",
+      "cycle": 5,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "harsh_overseer",
+        "forked_bolt",
+        "treachery",
+        "wisdom_blessing",
+        "freeze_trap",
+        "forest_soul",
+        "demon_gate",
+        "ice_barrier",
+        "temple_guardian",
+        "wind_farseer",
+        "young_brewer",
+        "jungle_tiger",
+        "heavy_shield",
+        "iron_dwarf",
+        "blood_raider",
+        "spell_breaker"
+      ]
+    },
+    {
+      "rarity": "일반",
+      "cycle": 6,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "war_smith",
+        "storm_elemental",
+        "bandit_leader",
+        "silver_protector",
+        "hound_release",
+        "shape_guardian",
+        "infernal_fire",
+        "mirror_entity",
+        "inner_light",
+        "faerie_drake",
+        "old_brewer",
+        "tauren_guard",
+        "stone_warden",
+        "raging_wolf",
+        "harvest_golem",
+        "cult_master"
+      ]
+    },
+    {
+      "rarity": "희귀",
+      "cycle": 1,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "blood_veteran",
+        "thunderstorm",
+        "shadow_duelist",
+        "equality",
+        "hunter_bow",
+        "nature_wave",
+        "fel_guard",
+        "arcane_barrier",
+        "shadow_lease",
+        "tax_collector",
+        "venom_snake",
+        "raven_assassin",
+        "light_warden",
+        "banner_captain",
+        "sun_walker",
+        "young_priestess"
+      ]
+    },
+    {
+      "rarity": "희귀",
+      "cycle": 2,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "final_stand",
+        "lava_burst",
+        "ambush_dagger",
+        "divine_favor",
+        "misdirection",
+        "ancient_warden",
+        "void_devourer",
+        "vaporize",
+        "light_well",
+        "crowd_recruiter",
+        "silver_champion",
+        "angry_chicken",
+        "injured_sword",
+        "ancient_watcher",
+        "alarm_bot",
+        "mana_addict"
+      ]
+    },
+    {
+      "rarity": "희귀",
+      "cycle": 3,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "frenzy_fighter",
+        "spirit_pack",
+        "blade_burst",
+        "peacekeeper",
+        "highmane",
+        "wild_surge",
+        "shadow_flame",
+        "ether_mage",
+        "shadow_healer",
+        "twilight_drake",
+        "sun_protector",
+        "quest_adventurer",
+        "mad_alchemist",
+        "cold_oracle",
+        "tiny_summoner",
+        "arcane_golem"
+      ]
+    },
+    {
+      "rarity": "희귀",
+      "cycle": 4,
+      "class_count": 9,
+      "neutral_count": 7,
+      "ids": [
+        "mortal_blow",
+        "mana_tide",
+        "skull_strike",
+        "blessed_champion",
+        "explosive_shot",
+        "fanged_bite",
+        "doom_guard",
+        "blizzard",
+        "mass_dispel",
+        "secret_keeper",
+        "auctioneer",
+        "tide_caller",
+        "abomination",
+        "knife_juggler",
+        "demolisher",
+        "wild_pyromancer"
+      ]
+    },
+    {
+      "rarity": "희귀",
+      "cycle": 5,
+      "class_count": 9,
+      "neutral_count": 8,
+      "ids": [
+        "weapon_upgrade",
+        "ancestor_spirit",
+        "masked_agent",
+        "holy_wrath",
+        "flare",
+        "fertile_land",
+        "soul_drain",
+        "kirin_mage",
+        "holy_flame",
+        "cold_seer",
+        "blood_corsair",
+        "azure_drake",
+        "master_smith",
+        "ancient_mage",
+        "imp_master",
+        "violet_teacher",
+        "stampede_kodo"
+      ]
+    },
+    {
+      "rarity": "영웅",
+      "cycle": 1,
+      "class_count": 9,
+      "neutral_count": 3,
+      "ids": [
+        "brawl",
+        "far_sight",
+        "preparation",
+        "lay_on_hands",
+        "bestial_wrath",
+        "force_of_nature",
+        "twisting_nether",
+        "pyroblast",
+        "shadowform",
+        "doomsayer",
+        "big_game_hunter",
+        "sea_giant"
+      ]
+    },
+    {
+      "rarity": "영웅",
+      "cycle": 2,
+      "class_count": 9,
+      "neutral_count": 4,
+      "ids": [
+        "shield_slam",
+        "doomhammer",
+        "patient_assassin",
+        "avenging_wrath",
+        "snake_trap",
+        "ancient_of_lore",
+        "bane_of_doom",
+        "ice_block",
+        "cabal_shadow_priest",
+        "hungry_crab",
+        "blood_knight",
+        "mountain_giant",
+        "captains_parrot"
+      ]
+    },
+    {
+      "rarity": "영웅",
+      "cycle": 3,
+      "class_count": 9,
+      "neutral_count": 4,
+      "ids": [
+        "gorehowl",
+        "earth_elemental",
+        "kidnapper",
+        "sword_of_justice",
+        "gladiators_longbow",
+        "ancient_of_war",
+        "pit_lord",
+        "spellbender",
+        "mindgames",
+        "faceless_manipulator",
+        "molten_giant",
+        "murloc_warleader",
+        "southsea_captain"
+      ]
+    },
+    {
+      "rarity": "전설",
+      "cycle": 1,
+      "class_count": 9,
+      "neutral_count": 27,
+      "ids": [
+        "grommash_hellscream",
+        "alakir",
+        "edwin_vancleef",
+        "tirion_fordring",
+        "king_krush",
+        "cenarius",
+        "lord_jaraxxus",
+        "archmage_antonidas",
+        "prophet_velen",
+        "bloodmage_thalnos",
+        "millhouse_manastorm",
+        "cairne_bloodhoof",
+        "lorewalker_cho",
+        "king_mukla",
+        "the_black_knight",
+        "nat_pagle",
+        "tinkmaster_overspark",
+        "sylvanas_windrunner",
+        "old_murk_eye",
+        "hogger",
+        "captain_greenskin",
+        "illidan_stormrage",
+        "harrison_jones",
+        "baron_geddon",
+        "leeroy_jenkins",
+        "gruul",
+        "elite_tauren_chieftain",
+        "ragnaros",
+        "alexstrasza",
+        "malygos",
+        "nozdormu",
+        "onyxia",
+        "ysera",
+        "deathwing",
+        "gelbin_mekkatorque",
+        "the_beast"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "id_str": "adv_base_s01",
+      "name": "초원의 갈림길",
+      "region": "푸른 변경",
+      "story": "마을을 떠나 왕도로 가는 보급로의 산적을 제압한다.",
+      "environment": "햇살, 초원, 이정표, 야영지",
+      "rarity": "일반",
+      "reward_count": 19,
+      "rewards": [
+        {
+          "id": "test_of_steel",
+          "name": "격돌",
+          "class": "전사",
+          "rarity": "일반",
+          "global_index": 1,
+          "stage_xp": 100
+        },
+        {
+          "id": "lightning_debt",
+          "name": "번개 화살",
+          "class": "주술사",
+          "rarity": "일반",
+          "global_index": 2,
+          "stage_xp": 200
+        },
+        {
+          "id": "twin_strike",
+          "name": "절개",
+          "class": "도적",
+          "rarity": "일반",
+          "global_index": 3,
+          "stage_xp": 300
+        },
+        {
+          "id": "eye_for_eye",
+          "name": "눈에는 눈",
+          "class": "성기사",
+          "rarity": "일반",
+          "global_index": 4,
+          "stage_xp": 400
+        },
+        {
+          "id": "tripwire",
+          "name": "저격",
+          "class": "사냥꾼",
+          "rarity": "일반",
+          "global_index": 5,
+          "stage_xp": 500
+        },
+        {
+          "id": "forest_blessing",
+          "name": "야생의 힘",
+          "class": "드루이드",
+          "rarity": "일반",
+          "global_index": 6,
+          "stage_xp": 600
+        },
+        {
+          "id": "imp_scout",
+          "name": "화염 임프",
+          "class": "흑마법사",
+          "rarity": "일반",
+          "global_index": 7,
+          "stage_xp": 700
+        },
+        {
+          "id": "spell_tutor",
+          "name": "마술사의 수습생",
+          "class": "마법사",
+          "rarity": "일반",
+          "global_index": 8,
+          "stage_xp": 800
+        },
+        {
+          "id": "silencing_rune",
+          "name": "침묵",
+          "class": "사제",
+          "rarity": "일반",
+          "global_index": 9,
+          "stage_xp": 900
+        },
+        {
+          "id": "night_cat",
+          "name": "늑대인간 침투요원",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 10,
+          "stage_xp": 1000
+        },
+        {
+          "id": "crystal_sentinel",
+          "name": "실버문 수호병",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 11,
+          "stage_xp": 1100
+        },
+        {
+          "id": "wind_harpy",
+          "name": "성난바람 하피",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 12,
+          "stage_xp": 1200
+        },
+        {
+          "id": "courier",
+          "name": "망자의 수집가",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 13,
+          "stage_xp": 1300
+        },
+        {
+          "id": "field_medic",
+          "name": "대지 고리회 선견자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 14,
+          "stage_xp": 1400
+        },
+        {
+          "id": "frost_elemental",
+          "name": "냉기 정령",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 15,
+          "stage_xp": 1500
+        },
+        {
+          "id": "inner_wrath",
+          "name": "내면의 분노",
+          "class": "전사",
+          "rarity": "일반",
+          "global_index": 16,
+          "stage_xp": 1600
+        },
+        {
+          "id": "storm_mace",
+          "name": "폭풍으로 벼려낸 도끼",
+          "class": "주술사",
+          "rarity": "일반",
+          "global_index": 17,
+          "stage_xp": 1700
+        },
+        {
+          "id": "shadow_step",
+          "name": "그림자 밟기",
+          "class": "도적",
+          "rarity": "일반",
+          "global_index": 18,
+          "stage_xp": 1800
+        },
+        {
+          "id": "noble_sacrifice",
+          "name": "고귀한 희생",
+          "class": "성기사",
+          "rarity": "일반",
+          "global_index": 19,
+          "stage_xp": 1900
+        }
+      ],
+      "start_owned_count": 133,
+      "end_owned_count": 152,
+      "xp_required": 1900,
+      "cumulative_card_xp": 1900,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 0,
+      "arena_rank_target_completed": 1,
+      "arena_target_label": "브론즈 4",
+      "arena_rank_points_required": 14,
+      "arena_cumulative_points_required": 14,
+      "arena_min_wins_no_losses": 7,
+      "xp_schedule_denominator": 43,
+      "xp_schedule_numerator": 1900,
+      "xp_nominal_per_eligible_win": 44.186,
+      "ai_level": 1,
+      "boss_ai_level": 3,
+      "ordinary_ai_op_copies": 3,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s01_c01",
+        "adv_base_s01_c02",
+        "adv_base_s01_c03",
+        "adv_base_s01_c04",
+        "adv_base_s01_c05",
+        "adv_base_s01_c06",
+        "adv_base_s01_c07",
+        "adv_base_s01_c08",
+        "adv_base_s01_c09",
+        "adv_base_s01_c10",
+        "adv_base_s01_c11",
+        "adv_base_s01_c12",
+        "adv_base_s01_c13",
+        "adv_base_s01_c14",
+        "adv_base_s01_c15",
+        "adv_base_s01_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s01_c17",
+        "adv_base_s01_c18"
+      ],
+      "boss": {
+        "name": "산적 두목 로웬",
+        "class": "도적",
+        "archetype": "어그로",
+        "health": 30,
+        "hero_power": "기존 직업 영웅 능력",
+        "hero_power_token_refs": [],
+        "reward_title": "초원의 갈림길 정복자",
+        "deck_id": "adv_s01_boss",
+        "location": "갈림길 두목의 천막"
+      },
+      "op_token_ids": [
+        "adv_base_s01_t2"
+      ],
+      "subareas": [
+        {
+          "name": "마을 밖 교역로",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "바람의 목초지",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "교역 마차의 쉼터",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "산적 야영지",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "길목의 검객",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 길목의 검객 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "초원의 바람술사",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 초원의 바람술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "산적 척후병",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 산적 척후병 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "교역로 호위기사",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 교역로 호위기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "풀숲 사냥꾼",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 풀숲 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "초원의 약초지기",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 초원의 약초지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "떠돌이 주술 계약자",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 떠돌이 주술 계약자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "길가의 마법 수련생",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 길가의 마법 수련생 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "순례하는 치유사",
+          "portrait_brief": "초원의 갈림길 / 햇살, 초원, 이정표, 야영지 / 순례하는 치유사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "id_str": "adv_base_s02",
+      "name": "은빛 늑대의 숲",
+      "region": "푸른 변경",
+      "story": "숲의 사냥꾼과 야수의 영역을 지나 안전한 통로를 연다.",
+      "environment": "녹음, 숲길, 개울, 은빛 털의 야수",
+      "rarity": "일반",
+      "reward_count": 19,
+      "rewards": [
+        {
+          "id": "fire_trap",
+          "name": "폭발의 덫",
+          "class": "사냥꾼",
+          "rarity": "일반",
+          "global_index": 20,
+          "stage_xp": 100
+        },
+        {
+          "id": "nature_choice",
+          "name": "천벌",
+          "class": "드루이드",
+          "rarity": "일반",
+          "global_index": 21,
+          "stage_xp": 200
+        },
+        {
+          "id": "blood_imp",
+          "name": "피의 임프",
+          "class": "흑마법사",
+          "rarity": "일반",
+          "global_index": 22,
+          "stage_xp": 300
+        },
+        {
+          "id": "ice_lance",
+          "name": "얼음창",
+          "class": "마법사",
+          "rarity": "일반",
+          "global_index": 23,
+          "stage_xp": 400
+        },
+        {
+          "id": "thought_echo",
+          "name": "생각 훔치기",
+          "class": "사제",
+          "rarity": "일반",
+          "global_index": 24,
+          "stage_xp": 500
+        },
+        {
+          "id": "pack_wolf",
+          "name": "광포한 늑대 우두머리",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 25,
+          "stage_xp": 600
+        },
+        {
+          "id": "battle_watcher",
+          "name": "굶주린 식인 구울",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 26,
+          "stage_xp": 700
+        },
+        {
+          "id": "moon_priestess",
+          "name": "엘룬의 여사제",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 27,
+          "stage_xp": 800
+        },
+        {
+          "id": "scarred_rager",
+          "name": "아마니 광전사",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 28,
+          "stage_xp": 900
+        },
+        {
+          "id": "blade_raider",
+          "name": "공포의 해적",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 29,
+          "stage_xp": 1000
+        },
+        {
+          "id": "chaos_bomber",
+          "name": "정신 나간 폭격수",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 30,
+          "stage_xp": 1100
+        },
+        {
+          "id": "fen_creeper",
+          "name": "늪지 비룡",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 31,
+          "stage_xp": 1200
+        },
+        {
+          "id": "battle_frenzy",
+          "name": "광란",
+          "class": "전사",
+          "rarity": "일반",
+          "global_index": 32,
+          "stage_xp": 1300
+        },
+        {
+          "id": "dust_wraith",
+          "name": "먼지 악령",
+          "class": "주술사",
+          "rarity": "일반",
+          "global_index": 33,
+          "stage_xp": 1400
+        },
+        {
+          "id": "cold_blade",
+          "name": "냉혈",
+          "class": "도적",
+          "rarity": "일반",
+          "global_index": 34,
+          "stage_xp": 1500
+        },
+        {
+          "id": "redemption",
+          "name": "구원",
+          "class": "성기사",
+          "rarity": "일반",
+          "global_index": 35,
+          "stage_xp": 1600
+        },
+        {
+          "id": "hidden_arrow",
+          "name": "치명적인 사격",
+          "class": "사냥꾼",
+          "rarity": "일반",
+          "global_index": 36,
+          "stage_xp": 1700
+        },
+        {
+          "id": "grove_choice",
+          "name": "자연의 징표",
+          "class": "드루이드",
+          "rarity": "일반",
+          "global_index": 37,
+          "stage_xp": 1800
+        },
+        {
+          "id": "overpower",
+          "name": "압도적인 힘",
+          "class": "흑마법사",
+          "rarity": "일반",
+          "global_index": 38,
+          "stage_xp": 1900
+        }
+      ],
+      "start_owned_count": 152,
+      "end_owned_count": 171,
+      "xp_required": 1900,
+      "cumulative_card_xp": 3800,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 1,
+      "arena_rank_target_completed": 3,
+      "arena_target_label": "브론즈 2",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 42,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 1900,
+      "xp_nominal_per_eligible_win": 38.0,
+      "ai_level": 2,
+      "boss_ai_level": 4,
+      "ordinary_ai_op_copies": 3,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s02_c01",
+        "adv_base_s02_c02",
+        "adv_base_s02_c03",
+        "adv_base_s02_c04",
+        "adv_base_s02_c05",
+        "adv_base_s02_c06",
+        "adv_base_s02_c07",
+        "adv_base_s02_c08",
+        "adv_base_s02_c09",
+        "adv_base_s02_c10",
+        "adv_base_s02_c11",
+        "adv_base_s02_c12",
+        "adv_base_s02_c13",
+        "adv_base_s02_c14",
+        "adv_base_s02_c15",
+        "adv_base_s02_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s02_c17",
+        "adv_base_s02_c18"
+      ],
+      "boss": {
+        "name": "늑대왕 실반",
+        "class": "사냥꾼",
+        "archetype": "미드레인지",
+        "health": 30,
+        "hero_power": "기존 직업 영웅 능력",
+        "hero_power_token_refs": [],
+        "reward_title": "은빛 늑대의 숲 정복자",
+        "deck_id": "adv_s02_boss",
+        "location": "늑대왕의 둥지"
+      },
+      "op_token_ids": [
+        "adv_base_s02_t1",
+        "adv_base_s02_t2"
+      ],
+      "subareas": [
+        {
+          "name": "숲의 입구",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "은빛 숲길",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "고목의 계곡",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "늑대 무리의 영토",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "숲의 도끼잡이",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 숲의 도끼잡이 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "늑대의 정령술사",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 늑대의 정령술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "나뭇가지 은신자",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 나뭇가지 은신자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "숲길의 호위기사",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 숲길의 호위기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "은빛 사냥꾼",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 은빛 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "고목의 숲지기",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 고목의 숲지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "야수의 계약자",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 야수의 계약자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "숲의 불꽃술사",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 숲의 불꽃술사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "숲의 치유사",
+          "portrait_brief": "은빛 늑대의 숲 / 녹음, 숲길, 개울, 은빛 털의 야수 / 숲의 치유사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "id_str": "adv_base_s03",
+      "name": "산호빛 강가",
+      "region": "푸른 변경",
+      "story": "나루터에서 강의 부족과 교전하고 통행권을 확보한다.",
+      "environment": "강물, 갈대, 수중 정착지, 목교",
+      "rarity": "일반",
+      "reward_count": 19,
+      "rewards": [
+        {
+          "id": "mana_wyrm",
+          "name": "마력 불씨",
+          "class": "마법사",
+          "rarity": "일반",
+          "global_index": 39,
+          "stage_xp": 100
+        },
+        {
+          "id": "healing_circle",
+          "name": "치유의 마법진",
+          "class": "사제",
+          "rarity": "일반",
+          "global_index": 40,
+          "stage_xp": 200
+        },
+        {
+          "id": "deckhand",
+          "name": "남쪽바다 갑판원",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 41,
+          "stage_xp": 300
+        },
+        {
+          "id": "silver_knight",
+          "name": "은빛 성기사단 기사",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 42,
+          "stage_xp": 400
+        },
+        {
+          "id": "young_hawk",
+          "name": "어린 용매",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 43,
+          "stage_xp": 500
+        },
+        {
+          "id": "weapon_smith",
+          "name": "원한 맺힌 대장장이",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 44,
+          "stage_xp": 600
+        },
+        {
+          "id": "harsh_sergeant",
+          "name": "가혹한 하사관",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 45,
+          "stage_xp": 700
+        },
+        {
+          "id": "venture_merc",
+          "name": "투자개발회사 용병",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 46,
+          "stage_xp": 800
+        },
+        {
+          "id": "silent_owl",
+          "name": "무쇠부리 올빼미",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 47,
+          "stage_xp": 900
+        },
+        {
+          "id": "battle_rage",
+          "name": "전투 격노",
+          "class": "전사",
+          "rarity": "일반",
+          "global_index": 48,
+          "stage_xp": 1000
+        },
+        {
+          "id": "earth_shock",
+          "name": "대지 충격",
+          "class": "주술사",
+          "rarity": "일반",
+          "global_index": 49,
+          "stage_xp": 1100
+        },
+        {
+          "id": "smoke_veil",
+          "name": "은폐",
+          "class": "도적",
+          "rarity": "일반",
+          "global_index": 50,
+          "stage_xp": 1200
+        },
+        {
+          "id": "repentance",
+          "name": "참회",
+          "class": "성기사",
+          "rarity": "일반",
+          "global_index": 51,
+          "stage_xp": 1300
+        },
+        {
+          "id": "scavenger",
+          "name": "청소부 하이에나",
+          "class": "사냥꾼",
+          "rarity": "일반",
+          "global_index": 52,
+          "stage_xp": 1400
+        },
+        {
+          "id": "return_to_earth",
+          "name": "자연화",
+          "class": "드루이드",
+          "rarity": "일반",
+          "global_index": 53,
+          "stage_xp": 1500
+        },
+        {
+          "id": "demon_seek",
+          "name": "악마 감지",
+          "class": "흑마법사",
+          "rarity": "일반",
+          "global_index": 54,
+          "stage_xp": 1600
+        },
+        {
+          "id": "cold_cone",
+          "name": "냉기 돌풍",
+          "class": "마법사",
+          "rarity": "일반",
+          "global_index": 55,
+          "stage_xp": 1700
+        },
+        {
+          "id": "light_entity",
+          "name": "빛의 정령",
+          "class": "사제",
+          "rarity": "일반",
+          "global_index": 56,
+          "stage_xp": 1800
+        },
+        {
+          "id": "pain_scholar",
+          "name": "고통의 수행사제",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 57,
+          "stage_xp": 1900
+        }
+      ],
+      "start_owned_count": 171,
+      "end_owned_count": 190,
+      "xp_required": 1900,
+      "cumulative_card_xp": 5700,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 3,
+      "arena_rank_target_completed": 5,
+      "arena_target_label": "실버 5",
+      "arena_rank_points_required": 30,
+      "arena_cumulative_points_required": 72,
+      "arena_min_wins_no_losses": 15,
+      "xp_schedule_denominator": 51,
+      "xp_schedule_numerator": 1900,
+      "xp_nominal_per_eligible_win": 37.2549,
+      "ai_level": 3,
+      "boss_ai_level": 5,
+      "ordinary_ai_op_copies": 3,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s03_c01",
+        "adv_base_s03_c02",
+        "adv_base_s03_c03",
+        "adv_base_s03_c04",
+        "adv_base_s03_c05",
+        "adv_base_s03_c06",
+        "adv_base_s03_c07",
+        "adv_base_s03_c08",
+        "adv_base_s03_c09",
+        "adv_base_s03_c10",
+        "adv_base_s03_c11",
+        "adv_base_s03_c12",
+        "adv_base_s03_c13",
+        "adv_base_s03_c14",
+        "adv_base_s03_c15",
+        "adv_base_s03_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s03_c17",
+        "adv_base_s03_c18"
+      ],
+      "boss": {
+        "name": "지느러미 족장",
+        "class": "주술사",
+        "archetype": "미드레인지",
+        "health": 30,
+        "hero_power": "기존 직업 영웅 능력",
+        "hero_power_token_refs": [],
+        "reward_title": "산호빛 강가 정복자",
+        "deck_id": "adv_s03_boss",
+        "location": "지느러미 족장의 제단"
+      },
+      "op_token_ids": [
+        "adv_base_s03_t1",
+        "adv_base_s03_t2"
+      ],
+      "subareas": [
+        {
+          "name": "갈대밭 나루",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "목교 아래",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "산호 정착지",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "강의 성채",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "강변 창병",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 강변 창병 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "물결의 토템술사",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 물결의 토템술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "나루의 밀수꾼",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 나루의 밀수꾼 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "목교의 수호기사",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 목교의 수호기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "강물 사냥꾼",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 강물 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "습지의 자연술사",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 습지의 자연술사 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "심수의 계약자",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 심수의 계약자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "물결 마법사",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 물결 마법사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "강의 치유술사",
+          "portrait_brief": "산호빛 강가 / 강물, 갈대, 수중 정착지, 목교 / 강의 치유술사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "id_str": "adv_base_s04",
+      "name": "속삭이는 숲",
+      "region": "푸른 변경",
+      "story": "고목을 지키는 정령들의 시험을 통과한다.",
+      "environment": "빛나는 숲, 고목, 뿌리, 이끼",
+      "rarity": "일반",
+      "reward_count": 19,
+      "rewards": [
+        {
+          "id": "wisp",
+          "name": "위습",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 58,
+          "stage_xp": 100
+        },
+        {
+          "id": "jungle_cat",
+          "name": "밀림 표범",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 59,
+          "stage_xp": 200
+        },
+        {
+          "id": "silver_squire",
+          "name": "은빛십자군 종자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 60,
+          "stage_xp": 300
+        },
+        {
+          "id": "scarlet_knight",
+          "name": "진홍 비룡",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 61,
+          "stage_xp": 400
+        },
+        {
+          "id": "plague_gnome",
+          "name": "역병 망자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 62,
+          "stage_xp": 500
+        },
+        {
+          "id": "harsh_overseer",
+          "name": "갑판 감독관",
+          "class": "전사",
+          "rarity": "일반",
+          "global_index": 63,
+          "stage_xp": 600
+        },
+        {
+          "id": "forked_bolt",
+          "name": "갈래 번개",
+          "class": "주술사",
+          "rarity": "일반",
+          "global_index": 64,
+          "stage_xp": 700
+        },
+        {
+          "id": "treachery",
+          "name": "배신",
+          "class": "도적",
+          "rarity": "일반",
+          "global_index": 65,
+          "stage_xp": 800
+        },
+        {
+          "id": "wisdom_blessing",
+          "name": "지혜의 축복",
+          "class": "성기사",
+          "rarity": "일반",
+          "global_index": 66,
+          "stage_xp": 900
+        },
+        {
+          "id": "freeze_trap",
+          "name": "빙결의 덫",
+          "class": "사냥꾼",
+          "rarity": "일반",
+          "global_index": 67,
+          "stage_xp": 1000
+        },
+        {
+          "id": "forest_soul",
+          "name": "숲의 영혼",
+          "class": "드루이드",
+          "rarity": "일반",
+          "global_index": 68,
+          "stage_xp": 1100
+        },
+        {
+          "id": "demon_gate",
+          "name": "묘역의 문지기",
+          "class": "흑마법사",
+          "rarity": "일반",
+          "global_index": 69,
+          "stage_xp": 1200
+        },
+        {
+          "id": "ice_barrier",
+          "name": "얼음 보호막",
+          "class": "마법사",
+          "rarity": "일반",
+          "global_index": 70,
+          "stage_xp": 1300
+        },
+        {
+          "id": "temple_guardian",
+          "name": "성전의 치유룡",
+          "class": "사제",
+          "rarity": "일반",
+          "global_index": 71,
+          "stage_xp": 1400
+        },
+        {
+          "id": "wind_farseer",
+          "name": "스랄마 선견자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 72,
+          "stage_xp": 1500
+        },
+        {
+          "id": "young_brewer",
+          "name": "젊은 양조사",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 73,
+          "stage_xp": 1600
+        },
+        {
+          "id": "jungle_tiger",
+          "name": "가시덤불 호랑이",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 74,
+          "stage_xp": 1700
+        },
+        {
+          "id": "heavy_shield",
+          "name": "해골 방패병",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 75,
+          "stage_xp": 1800
+        },
+        {
+          "id": "iron_dwarf",
+          "name": "검은무쇠 드워프",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 76,
+          "stage_xp": 1900
+        }
+      ],
+      "start_owned_count": 190,
+      "end_owned_count": 209,
+      "xp_required": 1900,
+      "cumulative_card_xp": 7600,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 5,
+      "arena_rank_target_completed": 7,
+      "arena_target_label": "실버 3",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 100,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 1900,
+      "xp_nominal_per_eligible_win": 38.0,
+      "ai_level": 4,
+      "boss_ai_level": 6,
+      "ordinary_ai_op_copies": 3,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s04_c01",
+        "adv_base_s04_c02",
+        "adv_base_s04_c03",
+        "adv_base_s04_c04",
+        "adv_base_s04_c05",
+        "adv_base_s04_c06",
+        "adv_base_s04_c07",
+        "adv_base_s04_c08",
+        "adv_base_s04_c09",
+        "adv_base_s04_c10",
+        "adv_base_s04_c11",
+        "adv_base_s04_c12",
+        "adv_base_s04_c13",
+        "adv_base_s04_c14",
+        "adv_base_s04_c15",
+        "adv_base_s04_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s04_c17",
+        "adv_base_s04_c18"
+      ],
+      "boss": {
+        "name": "숲지기 오르벤",
+        "class": "드루이드",
+        "archetype": "빅덱",
+        "health": 30,
+        "hero_power": "기존 직업 영웅 능력",
+        "hero_power_token_refs": [],
+        "reward_title": "속삭이는 숲 정복자",
+        "deck_id": "adv_s04_boss",
+        "location": "오르벤의 고목 성소"
+      },
+      "op_token_ids": [
+        "adv_base_s04_t1",
+        "adv_base_s04_t2"
+      ],
+      "subareas": [
+        {
+          "name": "속삭이는 입구",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "뿌리의 산책로",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "빛나는 고목",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "정령의 숲",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "고목의 방패지기",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 고목의 방패지기 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "뿌리의 정령술사",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 뿌리의 정령술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "그늘의 정찰자",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 그늘의 정찰자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "숲의 성역기사",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 숲의 성역기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "숲의 야수 조련사",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 숲의 야수 조련사 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "새싹의 숲지기",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 새싹의 숲지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "금지된 뿌리 연구자",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 금지된 뿌리 연구자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "녹빛 비전술사",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 녹빛 비전술사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "고목의 회복술사",
+          "portrait_brief": "속삭이는 숲 / 빛나는 숲, 고목, 뿌리, 이끼 / 고목의 회복술사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "id_str": "adv_base_s05",
+      "name": "변경 요새",
+      "region": "푸른 변경",
+      "story": "요새의 시험을 치르고 왕국으로 들어갈 자격을 얻는다.",
+      "environment": "햇살 비치는 석벽, 병영, 깃발, 훈련장",
+      "rarity": "일반",
+      "reward_count": 18,
+      "rewards": [
+        {
+          "id": "blood_raider",
+          "name": "붉은해적단 약탈자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 77,
+          "stage_xp": 100
+        },
+        {
+          "id": "spell_breaker",
+          "name": "주문파괴자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 78,
+          "stage_xp": 200
+        },
+        {
+          "id": "war_smith",
+          "name": "함선 대장장이",
+          "class": "전사",
+          "rarity": "일반",
+          "global_index": 79,
+          "stage_xp": 300
+        },
+        {
+          "id": "storm_elemental",
+          "name": "속박 풀린 정령",
+          "class": "주술사",
+          "rarity": "일반",
+          "global_index": 80,
+          "stage_xp": 400
+        },
+        {
+          "id": "bandit_leader",
+          "name": "도적단 두목",
+          "class": "도적",
+          "rarity": "일반",
+          "global_index": 81,
+          "stage_xp": 500
+        },
+        {
+          "id": "silver_protector",
+          "name": "은빛 새끼용",
+          "class": "성기사",
+          "rarity": "일반",
+          "global_index": 82,
+          "stage_xp": 600
+        },
+        {
+          "id": "hound_release",
+          "name": "개들을 풀어라",
+          "class": "사냥꾼",
+          "rarity": "일반",
+          "global_index": 83,
+          "stage_xp": 700
+        },
+        {
+          "id": "shape_guardian",
+          "name": "발톱의 드루이드",
+          "class": "드루이드",
+          "rarity": "일반",
+          "global_index": 84,
+          "stage_xp": 800
+        },
+        {
+          "id": "infernal_fire",
+          "name": "악마의 불꽃",
+          "class": "흑마법사",
+          "rarity": "일반",
+          "global_index": 85,
+          "stage_xp": 900
+        },
+        {
+          "id": "mirror_entity",
+          "name": "거울상",
+          "class": "마법사",
+          "rarity": "일반",
+          "global_index": 86,
+          "stage_xp": 1000
+        },
+        {
+          "id": "inner_light",
+          "name": "내면의 열정",
+          "class": "사제",
+          "rarity": "일반",
+          "global_index": 87,
+          "stage_xp": 1100
+        },
+        {
+          "id": "faerie_drake",
+          "name": "요정용",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 88,
+          "stage_xp": 1200
+        },
+        {
+          "id": "old_brewer",
+          "name": "고대의 양조사",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 89,
+          "stage_xp": 1300
+        },
+        {
+          "id": "tauren_guard",
+          "name": "타우렌 전사",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 90,
+          "stage_xp": 1400
+        },
+        {
+          "id": "stone_warden",
+          "name": "바위의 감시령",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 91,
+          "stage_xp": 1500
+        },
+        {
+          "id": "raging_wolf",
+          "name": "흉포한 늑대인간",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 92,
+          "stage_xp": 1600
+        },
+        {
+          "id": "harvest_golem",
+          "name": "허수아비골렘",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 93,
+          "stage_xp": 1700
+        },
+        {
+          "id": "cult_master",
+          "name": "이교도 지도자",
+          "class": "공용",
+          "rarity": "일반",
+          "global_index": 94,
+          "stage_xp": 1800
+        }
+      ],
+      "start_owned_count": 209,
+      "end_owned_count": 227,
+      "xp_required": 1800,
+      "cumulative_card_xp": 9400,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 7,
+      "arena_rank_target_completed": 9,
+      "arena_target_label": "실버 1",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 128,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 1800,
+      "xp_nominal_per_eligible_win": 36.0,
+      "ai_level": 5,
+      "boss_ai_level": 7,
+      "ordinary_ai_op_copies": 3,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s05_c01",
+        "adv_base_s05_c02",
+        "adv_base_s05_c03",
+        "adv_base_s05_c04",
+        "adv_base_s05_c05",
+        "adv_base_s05_c06",
+        "adv_base_s05_c07",
+        "adv_base_s05_c08",
+        "adv_base_s05_c09",
+        "adv_base_s05_c10",
+        "adv_base_s05_c11",
+        "adv_base_s05_c12",
+        "adv_base_s05_c13",
+        "adv_base_s05_c14",
+        "adv_base_s05_c15",
+        "adv_base_s05_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s05_c17",
+        "adv_base_s05_c18"
+      ],
+      "boss": {
+        "name": "변경사령관 브란트",
+        "class": "전사",
+        "archetype": "미드레인지",
+        "health": 30,
+        "hero_power": "기존 직업 영웅 능력",
+        "hero_power_token_refs": [],
+        "reward_title": "변경 요새 정복자",
+        "deck_id": "adv_s05_boss",
+        "location": "사령관의 연무장"
+      },
+      "op_token_ids": [
+        "adv_base_s05_t2"
+      ],
+      "subareas": [
+        {
+          "name": "요새 외곽",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "변경의 훈련장",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "군수 보급소",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "성벽의 회랑",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "변경의 검병",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 변경의 검병 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "요새의 원소술사",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 요새의 원소술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "변경의 척후대",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 변경의 척후대 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "요새의 방패기사",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 요새의 방패기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "변경의 궁수",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 변경의 궁수 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "성벽의 야전 숲지기",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 성벽의 야전 숲지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "군단의 계약술사",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 군단의 계약술사 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "공성 마법사",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 공성 마법사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "전초 의무사",
+          "portrait_brief": "변경 요새 / 햇살 비치는 석벽, 병영, 깃발, 훈련장 / 전초 의무사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "id_str": "adv_base_s06",
+      "name": "왕립 투기장",
+      "region": "황금 왕도",
+      "story": "왕도의 축제에서 각 지방의 결투가와 맞선다.",
+      "environment": "밝은 관중석, 모래, 깃발, 승리의 꽃잎",
+      "rarity": "희귀",
+      "reward_count": 20,
+      "rewards": [
+        {
+          "id": "blood_veteran",
+          "name": "방어구 제작자",
+          "class": "전사",
+          "rarity": "희귀",
+          "global_index": 95,
+          "stage_xp": 100
+        },
+        {
+          "id": "thunderstorm",
+          "name": "번개 폭풍",
+          "class": "주술사",
+          "rarity": "희귀",
+          "global_index": 96,
+          "stage_xp": 200
+        },
+        {
+          "id": "shadow_duelist",
+          "name": "SI:7 요원",
+          "class": "도적",
+          "rarity": "희귀",
+          "global_index": 97,
+          "stage_xp": 300
+        },
+        {
+          "id": "equality",
+          "name": "평등",
+          "class": "성기사",
+          "rarity": "희귀",
+          "global_index": 98,
+          "stage_xp": 400
+        },
+        {
+          "id": "hunter_bow",
+          "name": "독수리뿔 장궁",
+          "class": "사냥꾼",
+          "rarity": "희귀",
+          "global_index": 99,
+          "stage_xp": 500
+        },
+        {
+          "id": "nature_wave",
+          "name": "별똥별",
+          "class": "드루이드",
+          "rarity": "희귀",
+          "global_index": 100,
+          "stage_xp": 600
+        },
+        {
+          "id": "fel_guard",
+          "name": "지옥수호병",
+          "class": "흑마법사",
+          "rarity": "희귀",
+          "global_index": 101,
+          "stage_xp": 700
+        },
+        {
+          "id": "arcane_barrier",
+          "name": "마법 차단",
+          "class": "마법사",
+          "rarity": "희귀",
+          "global_index": 102,
+          "stage_xp": 800
+        },
+        {
+          "id": "shadow_lease",
+          "name": "암흑의 광기",
+          "class": "사제",
+          "rarity": "희귀",
+          "global_index": 103,
+          "stage_xp": 900
+        },
+        {
+          "id": "tax_collector",
+          "name": "마나 망령",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 104,
+          "stage_xp": 1000
+        },
+        {
+          "id": "venom_snake",
+          "name": "황제 코브라",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 105,
+          "stage_xp": 1100
+        },
+        {
+          "id": "raven_assassin",
+          "name": "라벤홀트 암살자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 106,
+          "stage_xp": 1200
+        },
+        {
+          "id": "light_warden",
+          "name": "빛의 감시자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 107,
+          "stage_xp": 1300
+        },
+        {
+          "id": "banner_captain",
+          "name": "아르거스의 수호자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 108,
+          "stage_xp": 1400
+        },
+        {
+          "id": "sun_walker",
+          "name": "태양길잡이",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 109,
+          "stage_xp": 1500
+        },
+        {
+          "id": "young_priestess",
+          "name": "젊은 여사제",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 110,
+          "stage_xp": 1600
+        },
+        {
+          "id": "final_stand",
+          "name": "지휘의 외침",
+          "class": "전사",
+          "rarity": "희귀",
+          "global_index": 111,
+          "stage_xp": 1700
+        },
+        {
+          "id": "lava_burst",
+          "name": "용암 폭발",
+          "class": "주술사",
+          "rarity": "희귀",
+          "global_index": 112,
+          "stage_xp": 1800
+        },
+        {
+          "id": "ambush_dagger",
+          "name": "전멸의 비수",
+          "class": "도적",
+          "rarity": "희귀",
+          "global_index": 113,
+          "stage_xp": 1900
+        },
+        {
+          "id": "divine_favor",
+          "name": "신의 은총",
+          "class": "성기사",
+          "rarity": "희귀",
+          "global_index": 114,
+          "stage_xp": 2000
+        }
+      ],
+      "start_owned_count": 227,
+      "end_owned_count": 247,
+      "xp_required": 2000,
+      "cumulative_card_xp": 11400,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 9,
+      "arena_rank_target_completed": 11,
+      "arena_target_label": "골드 4",
+      "arena_rank_points_required": 30,
+      "arena_cumulative_points_required": 158,
+      "arena_min_wins_no_losses": 15,
+      "xp_schedule_denominator": 51,
+      "xp_schedule_numerator": 2000,
+      "xp_nominal_per_eligible_win": 39.2157,
+      "ai_level": 6,
+      "boss_ai_level": 8,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s06_c01",
+        "adv_base_s06_c02",
+        "adv_base_s06_c03",
+        "adv_base_s06_c04",
+        "adv_base_s06_c05",
+        "adv_base_s06_c06",
+        "adv_base_s06_c07",
+        "adv_base_s06_c08",
+        "adv_base_s06_c09",
+        "adv_base_s06_c10",
+        "adv_base_s06_c11",
+        "adv_base_s06_c12",
+        "adv_base_s06_c13",
+        "adv_base_s06_c14",
+        "adv_base_s06_c15",
+        "adv_base_s06_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s06_c17",
+        "adv_base_s06_c18"
+      ],
+      "boss": {
+        "name": "투기장 챔피언 라우크",
+        "class": "전사",
+        "archetype": "어그로",
+        "health": 30,
+        "hero_power": "2코: 이번 턴 내 영웅 공격력 +2. 방어도 1 획득.",
+        "hero_power_token_refs": [],
+        "reward_title": "왕립 투기장 정복자",
+        "deck_id": "adv_s06_boss",
+        "location": "챔피언의 경기장"
+      },
+      "op_token_ids": [
+        "adv_base_s06_t2"
+      ],
+      "subareas": [
+        {
+          "name": "투기장 광장",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "예선의 모래장",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "검투사 훈련장",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "왕립 결투장",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "왕도의 검투사",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 왕도의 검투사 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "투기장 토템술사",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 투기장 토템술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "쌍검 결투가",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 쌍검 결투가 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "황금 방패기사",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 황금 방패기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "왕도의 야수 조련사",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 왕도의 야수 조련사 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "자연의 결투가",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 자연의 결투가 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "계약의 검투사",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 계약의 검투사 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "마력 결투가",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 마력 결투가 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "투기장 전투사제",
+          "portrait_brief": "왕립 투기장 / 밝은 관중석, 모래, 깃발, 승리의 꽃잎 / 투기장 전투사제 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "id_str": "adv_base_s07",
+      "name": "왕도의 길드",
+      "region": "황금 왕도",
+      "story": "시장과 길드 구역에서 도전장을 받아 실력을 증명한다.",
+      "environment": "시장, 지붕, 은신처, 등불",
+      "rarity": "희귀",
+      "reward_count": 20,
+      "rewards": [
+        {
+          "id": "misdirection",
+          "name": "눈속임",
+          "class": "사냥꾼",
+          "rarity": "희귀",
+          "global_index": 115,
+          "stage_xp": 100
+        },
+        {
+          "id": "ancient_warden",
+          "name": "숲의 수호령",
+          "class": "드루이드",
+          "rarity": "희귀",
+          "global_index": 116,
+          "stage_xp": 200
+        },
+        {
+          "id": "void_devourer",
+          "name": "공허의 괴물",
+          "class": "흑마법사",
+          "rarity": "희귀",
+          "global_index": 117,
+          "stage_xp": 300
+        },
+        {
+          "id": "vaporize",
+          "name": "증발시키기",
+          "class": "마법사",
+          "rarity": "희귀",
+          "global_index": 118,
+          "stage_xp": 400
+        },
+        {
+          "id": "light_well",
+          "name": "묘역의 치유등",
+          "class": "사제",
+          "rarity": "희귀",
+          "global_index": 119,
+          "stage_xp": 500
+        },
+        {
+          "id": "crowd_recruiter",
+          "name": "정신 지배 기술자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 120,
+          "stage_xp": 600
+        },
+        {
+          "id": "silver_champion",
+          "name": "은빛십자군 부대장",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 121,
+          "stage_xp": 700
+        },
+        {
+          "id": "angry_chicken",
+          "name": "화난 닭",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 122,
+          "stage_xp": 800
+        },
+        {
+          "id": "injured_sword",
+          "name": "부상당한 검귀",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 123,
+          "stage_xp": 900
+        },
+        {
+          "id": "ancient_watcher",
+          "name": "고대의 감시자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 124,
+          "stage_xp": 1000
+        },
+        {
+          "id": "alarm_bot",
+          "name": "노움 자동경보기",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 125,
+          "stage_xp": 1100
+        },
+        {
+          "id": "mana_addict",
+          "name": "마나 중독자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 126,
+          "stage_xp": 1200
+        },
+        {
+          "id": "frenzy_fighter",
+          "name": "거품 무는 광전사",
+          "class": "전사",
+          "rarity": "희귀",
+          "global_index": 127,
+          "stage_xp": 1300
+        },
+        {
+          "id": "spirit_pack",
+          "name": "야수 정령",
+          "class": "주술사",
+          "rarity": "희귀",
+          "global_index": 128,
+          "stage_xp": 1400
+        },
+        {
+          "id": "blade_burst",
+          "name": "폭풍의 칼날",
+          "class": "도적",
+          "rarity": "희귀",
+          "global_index": 129,
+          "stage_xp": 1500
+        },
+        {
+          "id": "peacekeeper",
+          "name": "알도르 평화감시단",
+          "class": "성기사",
+          "rarity": "희귀",
+          "global_index": 130,
+          "stage_xp": 1600
+        },
+        {
+          "id": "highmane",
+          "name": "사바나 사자",
+          "class": "사냥꾼",
+          "rarity": "희귀",
+          "global_index": 131,
+          "stage_xp": 1700
+        },
+        {
+          "id": "wild_surge",
+          "name": "야생성",
+          "class": "드루이드",
+          "rarity": "희귀",
+          "global_index": 132,
+          "stage_xp": 1800
+        },
+        {
+          "id": "shadow_flame",
+          "name": "암흑불길",
+          "class": "흑마법사",
+          "rarity": "희귀",
+          "global_index": 133,
+          "stage_xp": 1900
+        },
+        {
+          "id": "ether_mage",
+          "name": "결계 정령",
+          "class": "마법사",
+          "rarity": "희귀",
+          "global_index": 134,
+          "stage_xp": 2000
+        }
+      ],
+      "start_owned_count": 247,
+      "end_owned_count": 267,
+      "xp_required": 2000,
+      "cumulative_card_xp": 13400,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 11,
+      "arena_rank_target_completed": 13,
+      "arena_target_label": "골드 2",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 186,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 2000,
+      "xp_nominal_per_eligible_win": 40.0,
+      "ai_level": 7,
+      "boss_ai_level": 9,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s07_c01",
+        "adv_base_s07_c02",
+        "adv_base_s07_c03",
+        "adv_base_s07_c04",
+        "adv_base_s07_c05",
+        "adv_base_s07_c06",
+        "adv_base_s07_c07",
+        "adv_base_s07_c08",
+        "adv_base_s07_c09",
+        "adv_base_s07_c10",
+        "adv_base_s07_c11",
+        "adv_base_s07_c12",
+        "adv_base_s07_c13",
+        "adv_base_s07_c14",
+        "adv_base_s07_c15",
+        "adv_base_s07_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s07_c17",
+        "adv_base_s07_c18"
+      ],
+      "boss": {
+        "name": "검은손의 네라",
+        "class": "도적",
+        "archetype": "어그로",
+        "health": 30,
+        "hero_power": "2코: 2/2 길드 단검 장착.",
+        "hero_power_token_refs": [
+          "adv_base_s07_dagger"
+        ],
+        "reward_title": "왕도의 길드 정복자",
+        "deck_id": "adv_s07_boss",
+        "location": "길드장의 결투실"
+      },
+      "op_token_ids": [
+        "adv_base_s07_t2",
+        "adv_base_s07_dagger"
+      ],
+      "subareas": [
+        {
+          "name": "상인 거리",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "지붕의 통로",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "길드 회랑",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "검은손의 은신처",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "길드의 용병",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 길드의 용병 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "암시장의 원소술사",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 암시장의 원소술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "뒷골목의 암살자",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 뒷골목의 암살자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "상단 호위기사",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 상단 호위기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "길드의 추적자",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 길드의 추적자 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "도시 정원의 숲지기",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 도시 정원의 숲지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "금지 거래의 계약자",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 금지 거래의 계약자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "길드의 마법 상인",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 길드의 마법 상인 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "길드의 치유사",
+          "portrait_brief": "왕도의 길드 / 시장, 지붕, 은신처, 등불 / 길드의 치유사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "id_str": "adv_base_s08",
+      "name": "왕립 마법학교",
+      "region": "황금 왕도",
+      "story": "마법학교에서 주문과 비전 병기의 시험을 통과한다.",
+      "environment": "마법탑, 서가, 수정, 밝은 비전 마법",
+      "rarity": "희귀",
+      "reward_count": 20,
+      "rewards": [
+        {
+          "id": "shadow_healer",
+          "name": "아키나이 영혼사제",
+          "class": "사제",
+          "rarity": "희귀",
+          "global_index": 135,
+          "stage_xp": 100
+        },
+        {
+          "id": "twilight_drake",
+          "name": "황혼의 비룡",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 136,
+          "stage_xp": 200
+        },
+        {
+          "id": "sun_protector",
+          "name": "성난태양 파수병",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 137,
+          "stage_xp": 300
+        },
+        {
+          "id": "quest_adventurer",
+          "name": "퀘스트 중인 모험가",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 138,
+          "stage_xp": 400
+        },
+        {
+          "id": "mad_alchemist",
+          "name": "광기의 연금술사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 139,
+          "stage_xp": 500
+        },
+        {
+          "id": "cold_oracle",
+          "name": "시린빛 점쟁이",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 140,
+          "stage_xp": 600
+        },
+        {
+          "id": "tiny_summoner",
+          "name": "자그마한 소환사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 141,
+          "stage_xp": 700
+        },
+        {
+          "id": "arcane_golem",
+          "name": "비전 골렘",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 142,
+          "stage_xp": 800
+        },
+        {
+          "id": "mortal_blow",
+          "name": "필사의 일격",
+          "class": "전사",
+          "rarity": "희귀",
+          "global_index": 143,
+          "stage_xp": 900
+        },
+        {
+          "id": "mana_tide",
+          "name": "마나 해일 토템",
+          "class": "주술사",
+          "rarity": "희귀",
+          "global_index": 144,
+          "stage_xp": 1000
+        },
+        {
+          "id": "skull_strike",
+          "name": "머리 후려치기",
+          "class": "도적",
+          "rarity": "희귀",
+          "global_index": 145,
+          "stage_xp": 1100
+        },
+        {
+          "id": "blessed_champion",
+          "name": "축복받은 용사",
+          "class": "성기사",
+          "rarity": "희귀",
+          "global_index": 146,
+          "stage_xp": 1200
+        },
+        {
+          "id": "explosive_shot",
+          "name": "폭발 사격",
+          "class": "사냥꾼",
+          "rarity": "희귀",
+          "global_index": 147,
+          "stage_xp": 1300
+        },
+        {
+          "id": "fanged_bite",
+          "name": "물기",
+          "class": "드루이드",
+          "rarity": "희귀",
+          "global_index": 148,
+          "stage_xp": 1400
+        },
+        {
+          "id": "doom_guard",
+          "name": "파멸수호병",
+          "class": "흑마법사",
+          "rarity": "희귀",
+          "global_index": 149,
+          "stage_xp": 1500
+        },
+        {
+          "id": "blizzard",
+          "name": "눈보라",
+          "class": "마법사",
+          "rarity": "희귀",
+          "global_index": 150,
+          "stage_xp": 1600
+        },
+        {
+          "id": "mass_dispel",
+          "name": "대규모 무효화",
+          "class": "사제",
+          "rarity": "희귀",
+          "global_index": 151,
+          "stage_xp": 1700
+        },
+        {
+          "id": "secret_keeper",
+          "name": "비밀지기",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 152,
+          "stage_xp": 1800
+        },
+        {
+          "id": "auctioneer",
+          "name": "가젯잔 경매인",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 153,
+          "stage_xp": 1900
+        },
+        {
+          "id": "tide_caller",
+          "name": "멀록 파도술사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 154,
+          "stage_xp": 2000
+        }
+      ],
+      "start_owned_count": 267,
+      "end_owned_count": 287,
+      "xp_required": 2000,
+      "cumulative_card_xp": 15400,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 13,
+      "arena_rank_target_completed": 15,
+      "arena_target_label": "플래티넘 5",
+      "arena_rank_points_required": 30,
+      "arena_cumulative_points_required": 216,
+      "arena_min_wins_no_losses": 15,
+      "xp_schedule_denominator": 51,
+      "xp_schedule_numerator": 2000,
+      "xp_nominal_per_eligible_win": 39.2157,
+      "ai_level": 8,
+      "boss_ai_level": 10,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s08_c01",
+        "adv_base_s08_c02",
+        "adv_base_s08_c03",
+        "adv_base_s08_c04",
+        "adv_base_s08_c05",
+        "adv_base_s08_c06",
+        "adv_base_s08_c07",
+        "adv_base_s08_c08",
+        "adv_base_s08_c09",
+        "adv_base_s08_c10",
+        "adv_base_s08_c11",
+        "adv_base_s08_c12",
+        "adv_base_s08_c13",
+        "adv_base_s08_c14",
+        "adv_base_s08_c15",
+        "adv_base_s08_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s08_c17",
+        "adv_base_s08_c18"
+      ],
+      "boss": {
+        "name": "마도교수 메르빈",
+        "class": "마법사",
+        "archetype": "수비",
+        "health": 32,
+        "hero_power": "2코: 캐릭터 하나에게 피해 2.",
+        "hero_power_token_refs": [],
+        "reward_title": "왕립 마법학교 정복자",
+        "deck_id": "adv_s08_boss",
+        "location": "마도교수의 시험장"
+      },
+      "op_token_ids": [
+        "adv_base_s08_t2"
+      ],
+      "subareas": [
+        {
+          "name": "왕립 학교의 정문",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "실습 서고",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "마력 수정 정원",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "비전 실험실",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "마법학교 검술 교관",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 마법학교 검술 교관 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "원소학 수련생",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 원소학 수련생 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "비전 정찰 수련생",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 비전 정찰 수련생 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "빛의 마법 수련기사",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 빛의 마법 수련기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "마력 야수 조련사",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 마력 야수 조련사 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "자연학 연구자",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 자연학 연구자 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "금단학 연구자",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 금단학 연구자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "왕립 주문술사",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 왕립 주문술사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "치유학 수련생",
+          "portrait_brief": "왕립 마법학교 / 마법탑, 서가, 수정, 밝은 비전 마법 / 치유학 수련생 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "id_str": "adv_base_s09",
+      "name": "황금 왕궁",
+      "region": "황금 왕도",
+      "story": "왕국의 기사단에게 모험가의 자격을 인정받는다.",
+      "environment": "왕궁, 성당, 금빛 대리석, 정원",
+      "rarity": "희귀",
+      "reward_count": 21,
+      "rewards": [
+        {
+          "id": "abomination",
+          "name": "누더기골렘",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 155,
+          "stage_xp": 100
+        },
+        {
+          "id": "knife_juggler",
+          "name": "단검 곡예사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 156,
+          "stage_xp": 200
+        },
+        {
+          "id": "demolisher",
+          "name": "파괴전차",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 157,
+          "stage_xp": 300
+        },
+        {
+          "id": "wild_pyromancer",
+          "name": "광기의 화염술사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 158,
+          "stage_xp": 400
+        },
+        {
+          "id": "weapon_upgrade",
+          "name": "강화!",
+          "class": "전사",
+          "rarity": "희귀",
+          "global_index": 159,
+          "stage_xp": 500
+        },
+        {
+          "id": "ancestor_spirit",
+          "name": "고대의 영혼",
+          "class": "주술사",
+          "rarity": "희귀",
+          "global_index": 160,
+          "stage_xp": 600
+        },
+        {
+          "id": "masked_agent",
+          "name": "가면 요원",
+          "class": "도적",
+          "rarity": "희귀",
+          "global_index": 161,
+          "stage_xp": 700
+        },
+        {
+          "id": "holy_wrath",
+          "name": "신의 격노",
+          "class": "성기사",
+          "rarity": "희귀",
+          "global_index": 162,
+          "stage_xp": 800
+        },
+        {
+          "id": "flare",
+          "name": "섬광",
+          "class": "사냥꾼",
+          "rarity": "희귀",
+          "global_index": 163,
+          "stage_xp": 900
+        },
+        {
+          "id": "fertile_land",
+          "name": "육성",
+          "class": "드루이드",
+          "rarity": "희귀",
+          "global_index": 164,
+          "stage_xp": 1000
+        },
+        {
+          "id": "soul_drain",
+          "name": "영혼 착취",
+          "class": "흑마법사",
+          "rarity": "희귀",
+          "global_index": 165,
+          "stage_xp": 1100
+        },
+        {
+          "id": "kirin_mage",
+          "name": "키린 토 마법사",
+          "class": "마법사",
+          "rarity": "희귀",
+          "global_index": 166,
+          "stage_xp": 1200
+        },
+        {
+          "id": "holy_flame",
+          "name": "신성한 불꽃",
+          "class": "사제",
+          "rarity": "희귀",
+          "global_index": 167,
+          "stage_xp": 1300
+        },
+        {
+          "id": "cold_seer",
+          "name": "시린빛 예언자",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 168,
+          "stage_xp": 1400
+        },
+        {
+          "id": "blood_corsair",
+          "name": "붉은해적단 바다사냥꾼",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 169,
+          "stage_xp": 1500
+        },
+        {
+          "id": "azure_drake",
+          "name": "하늘빛 비룡",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 170,
+          "stage_xp": 1600
+        },
+        {
+          "id": "master_smith",
+          "name": "검 제작의 대가",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 171,
+          "stage_xp": 1700
+        },
+        {
+          "id": "ancient_mage",
+          "name": "고대의 마법사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 172,
+          "stage_xp": 1800
+        },
+        {
+          "id": "imp_master",
+          "name": "임프 소환사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 173,
+          "stage_xp": 1900
+        },
+        {
+          "id": "violet_teacher",
+          "name": "보랏빛 여교사",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 174,
+          "stage_xp": 2000
+        },
+        {
+          "id": "stampede_kodo",
+          "name": "날뛰는 코도",
+          "class": "공용",
+          "rarity": "희귀",
+          "global_index": 175,
+          "stage_xp": 2100
+        }
+      ],
+      "start_owned_count": 287,
+      "end_owned_count": 308,
+      "xp_required": 2100,
+      "cumulative_card_xp": 17500,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 15,
+      "arena_rank_target_completed": 17,
+      "arena_target_label": "플래티넘 3",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 244,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 2100,
+      "xp_nominal_per_eligible_win": 42.0,
+      "ai_level": 9,
+      "boss_ai_level": 11,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s09_c01",
+        "adv_base_s09_c02",
+        "adv_base_s09_c03",
+        "adv_base_s09_c04",
+        "adv_base_s09_c05",
+        "adv_base_s09_c06",
+        "adv_base_s09_c07",
+        "adv_base_s09_c08",
+        "adv_base_s09_c09",
+        "adv_base_s09_c10",
+        "adv_base_s09_c11",
+        "adv_base_s09_c12",
+        "adv_base_s09_c13",
+        "adv_base_s09_c14",
+        "adv_base_s09_c15",
+        "adv_base_s09_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s09_c17",
+        "adv_base_s09_c18"
+      ],
+      "boss": {
+        "name": "기사단장 아르델",
+        "class": "성기사",
+        "archetype": "미드레인지",
+        "health": 32,
+        "hero_power": "2코: 2/2 왕실 신병 1기 소환.",
+        "hero_power_token_refs": [
+          "adv_base_s09_t2"
+        ],
+        "reward_title": "황금 왕궁 정복자",
+        "deck_id": "adv_s09_boss",
+        "location": "왕실 기사단의 시험장"
+      },
+      "op_token_ids": [
+        "adv_base_s09_t2"
+      ],
+      "subareas": [
+        {
+          "name": "왕궁 정원",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "황금 성당",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "왕실 병영",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "기사단 회랑",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "왕궁 검술사",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 왕궁 검술사 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "궁정 원소술사",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 궁정 원소술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "왕실 밀정",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 왕실 밀정 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "왕실의 수호기사",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 왕실의 수호기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "궁정 사냥꾼",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 궁정 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "왕궁 정원지기",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 왕궁 정원지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "왕국의 봉인술사",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 왕국의 봉인술사 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "궁정 대마법 수련생",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 궁정 대마법 수련생 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "황금 성당 사제",
+          "portrait_brief": "황금 왕궁 / 왕궁, 성당, 금빛 대리석, 정원 / 황금 성당 사제 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "id_str": "adv_base_s10",
+      "name": "금지된 유적",
+      "region": "잊혀진 성소",
+      "story": "고대 유적의 금단 연구를 조사하고 심연의 봉인을 지킨다.",
+      "environment": "고대 석실, 자색 마법진, 잊힌 기록",
+      "rarity": "영웅",
+      "reward_count": 19,
+      "rewards": [
+        {
+          "id": "brawl",
+          "name": "난투",
+          "class": "전사",
+          "rarity": "영웅",
+          "global_index": 176,
+          "stage_xp": 100
+        },
+        {
+          "id": "far_sight",
+          "name": "천리안",
+          "class": "주술사",
+          "rarity": "영웅",
+          "global_index": 177,
+          "stage_xp": 200
+        },
+        {
+          "id": "preparation",
+          "name": "마음가짐",
+          "class": "도적",
+          "rarity": "영웅",
+          "global_index": 178,
+          "stage_xp": 300
+        },
+        {
+          "id": "lay_on_hands",
+          "name": "신의 축복",
+          "class": "성기사",
+          "rarity": "영웅",
+          "global_index": 179,
+          "stage_xp": 400
+        },
+        {
+          "id": "bestial_wrath",
+          "name": "야수의 격노",
+          "class": "사냥꾼",
+          "rarity": "영웅",
+          "global_index": 180,
+          "stage_xp": 500
+        },
+        {
+          "id": "force_of_nature",
+          "name": "자연의 군대",
+          "class": "드루이드",
+          "rarity": "영웅",
+          "global_index": 181,
+          "stage_xp": 600
+        },
+        {
+          "id": "twisting_nether",
+          "name": "뒤틀린 황천",
+          "class": "흑마법사",
+          "rarity": "영웅",
+          "global_index": 182,
+          "stage_xp": 700
+        },
+        {
+          "id": "pyroblast",
+          "name": "불덩이 작렬",
+          "class": "마법사",
+          "rarity": "영웅",
+          "global_index": 183,
+          "stage_xp": 800
+        },
+        {
+          "id": "shadowform",
+          "name": "어둠의 형상",
+          "class": "사제",
+          "rarity": "영웅",
+          "global_index": 184,
+          "stage_xp": 900
+        },
+        {
+          "id": "doomsayer",
+          "name": "파멸의 예언자",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 185,
+          "stage_xp": 1000
+        },
+        {
+          "id": "big_game_hunter",
+          "name": "나 이런 사냥꾼이야",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 186,
+          "stage_xp": 1100
+        },
+        {
+          "id": "sea_giant",
+          "name": "바다 거인",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 187,
+          "stage_xp": 1200
+        },
+        {
+          "id": "shield_slam",
+          "name": "방패 밀쳐내기",
+          "class": "전사",
+          "rarity": "영웅",
+          "global_index": 188,
+          "stage_xp": 1300
+        },
+        {
+          "id": "doomhammer",
+          "name": "둠해머",
+          "class": "주술사",
+          "rarity": "영웅",
+          "global_index": 189,
+          "stage_xp": 1400
+        },
+        {
+          "id": "patient_assassin",
+          "name": "망령 암살자",
+          "class": "도적",
+          "rarity": "영웅",
+          "global_index": 190,
+          "stage_xp": 1500
+        },
+        {
+          "id": "avenging_wrath",
+          "name": "응징의 격노",
+          "class": "성기사",
+          "rarity": "영웅",
+          "global_index": 191,
+          "stage_xp": 1600
+        },
+        {
+          "id": "snake_trap",
+          "name": "뱀 덫",
+          "class": "사냥꾼",
+          "rarity": "영웅",
+          "global_index": 192,
+          "stage_xp": 1700
+        },
+        {
+          "id": "ancient_of_lore",
+          "name": "지식의 고대정령",
+          "class": "드루이드",
+          "rarity": "영웅",
+          "global_index": 193,
+          "stage_xp": 1800
+        },
+        {
+          "id": "bane_of_doom",
+          "name": "파멸의 저주",
+          "class": "흑마법사",
+          "rarity": "영웅",
+          "global_index": 194,
+          "stage_xp": 1900
+        }
+      ],
+      "start_owned_count": 308,
+      "end_owned_count": 327,
+      "xp_required": 1900,
+      "cumulative_card_xp": 19400,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 17,
+      "arena_rank_target_completed": 19,
+      "arena_target_label": "플래티넘 1",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 272,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 1900,
+      "xp_nominal_per_eligible_win": 38.0,
+      "ai_level": 10,
+      "boss_ai_level": 12,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s10_c01",
+        "adv_base_s10_c02",
+        "adv_base_s10_c03",
+        "adv_base_s10_c04",
+        "adv_base_s10_c05",
+        "adv_base_s10_c06",
+        "adv_base_s10_c07",
+        "adv_base_s10_c08",
+        "adv_base_s10_c09",
+        "adv_base_s10_c10",
+        "adv_base_s10_c11",
+        "adv_base_s10_c12",
+        "adv_base_s10_c13",
+        "adv_base_s10_c14",
+        "adv_base_s10_c15",
+        "adv_base_s10_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s10_c17",
+        "adv_base_s10_c18"
+      ],
+      "boss": {
+        "name": "금단의 연구자 벨로스",
+        "class": "흑마법사",
+        "archetype": "빅덱",
+        "health": 35,
+        "hero_power": "2코: 카드 1장 뽑기. 내 영웅에게 피해 1.",
+        "hero_power_token_refs": [],
+        "reward_title": "금지된 유적 정복자",
+        "deck_id": "adv_s10_boss",
+        "location": "벨로스의 의식실"
+      },
+      "op_token_ids": [
+        "adv_base_s10_t1",
+        "adv_base_s10_t2",
+        "adv_base_s10_t6"
+      ],
+      "subareas": [
+        {
+          "name": "고대 유적 입구",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "금단의 기록실",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "봉인된 회랑",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "심연 연구실",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "유적의 무장 탐험가",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 유적의 무장 탐험가 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "유적의 토템술사",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 유적의 토템술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "고대 유물 추적자",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 고대 유물 추적자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "봉인의 성기사",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 봉인의 성기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "유적 사냥꾼",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 유적 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "잊힌 자연술사",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 잊힌 자연술사 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "금단의 연구원",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 금단의 연구원 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "유적 마법학자",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 유적 마법학자 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "봉인의 사제",
+          "portrait_brief": "금지된 유적 / 고대 석실, 자색 마법진, 잊힌 기록 / 봉인의 사제 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "id_str": "adv_base_s11",
+      "name": "원소의 성소",
+      "region": "잊혀진 성소",
+      "story": "원소 수호자들의 시험을 통과해 관문을 여는 룬을 얻는다.",
+      "environment": "부유석, 물과 불, 바람과 번개",
+      "rarity": "영웅",
+      "reward_count": 19,
+      "rewards": [
+        {
+          "id": "ice_block",
+          "name": "얼음 방패",
+          "class": "마법사",
+          "rarity": "영웅",
+          "global_index": 195,
+          "stage_xp": 100
+        },
+        {
+          "id": "cabal_shadow_priest",
+          "name": "망자의 집행자",
+          "class": "사제",
+          "rarity": "영웅",
+          "global_index": 196,
+          "stage_xp": 200
+        },
+        {
+          "id": "hungry_crab",
+          "name": "굶주린 게",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 197,
+          "stage_xp": 300
+        },
+        {
+          "id": "blood_knight",
+          "name": "혈기사",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 198,
+          "stage_xp": 400
+        },
+        {
+          "id": "mountain_giant",
+          "name": "산악 거인",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 199,
+          "stage_xp": 500
+        },
+        {
+          "id": "captains_parrot",
+          "name": "선장의 앵무새",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 200,
+          "stage_xp": 600
+        },
+        {
+          "id": "gorehowl",
+          "name": "피의 울음소리",
+          "class": "전사",
+          "rarity": "영웅",
+          "global_index": 201,
+          "stage_xp": 700
+        },
+        {
+          "id": "earth_elemental",
+          "name": "대지의 정령",
+          "class": "주술사",
+          "rarity": "영웅",
+          "global_index": 202,
+          "stage_xp": 800
+        },
+        {
+          "id": "kidnapper",
+          "name": "납치범",
+          "class": "도적",
+          "rarity": "영웅",
+          "global_index": 203,
+          "stage_xp": 900
+        },
+        {
+          "id": "sword_of_justice",
+          "name": "정의의 칼날",
+          "class": "성기사",
+          "rarity": "영웅",
+          "global_index": 204,
+          "stage_xp": 1000
+        },
+        {
+          "id": "gladiators_longbow",
+          "name": "검투사의 장궁",
+          "class": "사냥꾼",
+          "rarity": "영웅",
+          "global_index": 205,
+          "stage_xp": 1100
+        },
+        {
+          "id": "ancient_of_war",
+          "name": "산림의 용",
+          "class": "드루이드",
+          "rarity": "영웅",
+          "global_index": 206,
+          "stage_xp": 1200
+        },
+        {
+          "id": "pit_lord",
+          "name": "지옥의 군주",
+          "class": "흑마법사",
+          "rarity": "영웅",
+          "global_index": 207,
+          "stage_xp": 1300
+        },
+        {
+          "id": "spellbender",
+          "name": "주문왜곡사",
+          "class": "마법사",
+          "rarity": "영웅",
+          "global_index": 208,
+          "stage_xp": 1400
+        },
+        {
+          "id": "mindgames",
+          "name": "심리 조작",
+          "class": "사제",
+          "rarity": "영웅",
+          "global_index": 209,
+          "stage_xp": 1500
+        },
+        {
+          "id": "faceless_manipulator",
+          "name": "얼굴 없는 배후자",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 210,
+          "stage_xp": 1600
+        },
+        {
+          "id": "molten_giant",
+          "name": "용암 거인",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 211,
+          "stage_xp": 1700
+        },
+        {
+          "id": "murloc_warleader",
+          "name": "멀록 전투대장",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 212,
+          "stage_xp": 1800
+        },
+        {
+          "id": "southsea_captain",
+          "name": "남쪽바다 선장",
+          "class": "공용",
+          "rarity": "영웅",
+          "global_index": 213,
+          "stage_xp": 1900
+        }
+      ],
+      "start_owned_count": 327,
+      "end_owned_count": 346,
+      "xp_required": 1900,
+      "cumulative_card_xp": 21300,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 19,
+      "arena_rank_target_completed": 21,
+      "arena_target_label": "다이아몬드 4",
+      "arena_rank_points_required": 30,
+      "arena_cumulative_points_required": 302,
+      "arena_min_wins_no_losses": 15,
+      "xp_schedule_denominator": 51,
+      "xp_schedule_numerator": 1900,
+      "xp_nominal_per_eligible_win": 37.2549,
+      "ai_level": 11,
+      "boss_ai_level": 13,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s11_c01",
+        "adv_base_s11_c02",
+        "adv_base_s11_c03",
+        "adv_base_s11_c04",
+        "adv_base_s11_c05",
+        "adv_base_s11_c06",
+        "adv_base_s11_c07",
+        "adv_base_s11_c08",
+        "adv_base_s11_c09",
+        "adv_base_s11_c10",
+        "adv_base_s11_c11",
+        "adv_base_s11_c12",
+        "adv_base_s11_c13",
+        "adv_base_s11_c14",
+        "adv_base_s11_c15",
+        "adv_base_s11_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s11_c17",
+        "adv_base_s11_c18"
+      ],
+      "boss": {
+        "name": "폭풍정령 카이론",
+        "class": "주술사",
+        "archetype": "미드레인지",
+        "health": 35,
+        "hero_power": "2코: 기존 주술사 영웅 능력과 동일하게 기본 토템을 소환한 뒤 그 토템에 +2/+1. 소환 실패 시 강화 없음.",
+        "hero_power_token_refs": [],
+        "reward_title": "원소의 성소 정복자",
+        "deck_id": "adv_s11_boss",
+        "location": "카이론의 제단"
+      },
+      "op_token_ids": [
+        "adv_base_s11_t2"
+      ],
+      "subareas": [
+        {
+          "name": "원소의 산책로",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "물과 불의 제단",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "번개의 돌다리",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "대원소 성소",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "성소의 방패 수호자",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 성소의 방패 수호자 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "성소의 폭풍술사",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 성소의 폭풍술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "원소의 그림자",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 원소의 그림자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "원소의 수호기사",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 원소의 수호기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "번개 야수 사냥꾼",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 번개 야수 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "대지의 숲지기",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 대지의 숲지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "원소 계약자",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 원소 계약자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "성소의 비전술사",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 성소의 비전술사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "물의 치유사",
+          "portrait_brief": "원소의 성소 / 부유석, 물과 불, 바람과 번개 / 물의 치유사 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "id_str": "adv_base_s12",
+      "name": "고룡의 성역",
+      "region": "전설의 관문",
+      "story": "산맥의 고룡에게 여정을 인정받아 관문의 위치를 찾는다.",
+      "environment": "황금빛 산정, 구름, 용의 둥지, 고대 석주",
+      "rarity": "전설",
+      "reward_count": 18,
+      "rewards": [
+        {
+          "id": "grommash_hellscream",
+          "name": "그롬마쉬 헬스크림",
+          "class": "전사",
+          "rarity": "전설",
+          "global_index": 214,
+          "stage_xp": 100
+        },
+        {
+          "id": "alakir",
+          "name": "바람의 군주 알아키르",
+          "class": "주술사",
+          "rarity": "전설",
+          "global_index": 215,
+          "stage_xp": 200
+        },
+        {
+          "id": "edwin_vancleef",
+          "name": "밤길의 선장 베리스",
+          "class": "도적",
+          "rarity": "전설",
+          "global_index": 216,
+          "stage_xp": 300
+        },
+        {
+          "id": "tirion_fordring",
+          "name": "티리온 폴드링",
+          "class": "성기사",
+          "rarity": "전설",
+          "global_index": 217,
+          "stage_xp": 400
+        },
+        {
+          "id": "king_krush",
+          "name": "왕 크루쉬",
+          "class": "사냥꾼",
+          "rarity": "전설",
+          "global_index": 218,
+          "stage_xp": 500
+        },
+        {
+          "id": "cenarius",
+          "name": "세나리우스",
+          "class": "드루이드",
+          "rarity": "전설",
+          "global_index": 219,
+          "stage_xp": 600
+        },
+        {
+          "id": "lord_jaraxxus",
+          "name": "군주 자락서스",
+          "class": "흑마법사",
+          "rarity": "전설",
+          "global_index": 220,
+          "stage_xp": 700
+        },
+        {
+          "id": "archmage_antonidas",
+          "name": "별빛의 용 아르키온",
+          "class": "마법사",
+          "rarity": "전설",
+          "global_index": 221,
+          "stage_xp": 800
+        },
+        {
+          "id": "prophet_velen",
+          "name": "예언자 벨렌",
+          "class": "사제",
+          "rarity": "전설",
+          "global_index": 222,
+          "stage_xp": 900
+        },
+        {
+          "id": "bloodmage_thalnos",
+          "name": "혈법사 탈노스",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 223,
+          "stage_xp": 1000
+        },
+        {
+          "id": "millhouse_manastorm",
+          "name": "밀하우스 마나스톰",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 224,
+          "stage_xp": 1100
+        },
+        {
+          "id": "cairne_bloodhoof",
+          "name": "케른 블러드후프",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 225,
+          "stage_xp": 1200
+        },
+        {
+          "id": "lorewalker_cho",
+          "name": "전승지기 초",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 226,
+          "stage_xp": 1300
+        },
+        {
+          "id": "king_mukla",
+          "name": "왕 무클라",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 227,
+          "stage_xp": 1400
+        },
+        {
+          "id": "the_black_knight",
+          "name": "흑기사",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 228,
+          "stage_xp": 1500
+        },
+        {
+          "id": "nat_pagle",
+          "name": "내트 페이글",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 229,
+          "stage_xp": 1600
+        },
+        {
+          "id": "tinkmaster_overspark",
+          "name": "수석땜장이 오버스파크",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 230,
+          "stage_xp": 1700
+        },
+        {
+          "id": "sylvanas_windrunner",
+          "name": "실바나스 윈드러너",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 231,
+          "stage_xp": 1800
+        }
+      ],
+      "start_owned_count": 346,
+      "end_owned_count": 364,
+      "xp_required": 1800,
+      "cumulative_card_xp": 23100,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 21,
+      "arena_rank_target_completed": 23,
+      "arena_target_label": "다이아몬드 2",
+      "arena_rank_points_required": 28,
+      "arena_cumulative_points_required": 330,
+      "arena_min_wins_no_losses": 14,
+      "xp_schedule_denominator": 50,
+      "xp_schedule_numerator": 1800,
+      "xp_nominal_per_eligible_win": 36.0,
+      "ai_level": 12,
+      "boss_ai_level": 14,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s12_c01",
+        "adv_base_s12_c02",
+        "adv_base_s12_c03",
+        "adv_base_s12_c04",
+        "adv_base_s12_c05",
+        "adv_base_s12_c06",
+        "adv_base_s12_c07",
+        "adv_base_s12_c08",
+        "adv_base_s12_c09",
+        "adv_base_s12_c10",
+        "adv_base_s12_c11",
+        "adv_base_s12_c12",
+        "adv_base_s12_c13",
+        "adv_base_s12_c14",
+        "adv_base_s12_c15",
+        "adv_base_s12_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s12_c17",
+        "adv_base_s12_c18"
+      ],
+      "boss": {
+        "name": "고대용 에르테온",
+        "class": "드루이드",
+        "archetype": "빅덱",
+        "health": 38,
+        "hero_power": "2코: 이번 턴 내 영웅 공격력 +2. 방어도 3 획득.",
+        "hero_power_token_refs": [],
+        "reward_title": "고룡의 성역 정복자",
+        "deck_id": "adv_s12_boss",
+        "location": "에르테온의 산정"
+      },
+      "op_token_ids": [
+        "adv_base_s12_t2"
+      ],
+      "subareas": [
+        {
+          "name": "고룡의 산길",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "새끼용 둥지",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "비늘의 회랑",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "태고의 용 제단",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "산맥 용기사",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 산맥 용기사 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "고룡의 원소술사",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 고룡의 원소술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "산맥의 잠행자",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 산맥의 잠행자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "비늘의 성기사",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 비늘의 성기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "고룡의 사냥꾼",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 고룡의 사냥꾼 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "용의 숲지기",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 용의 숲지기 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "고룡 계약술사",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 고룡 계약술사 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "용의 마법사",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 용의 마법사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "용의 성역사제",
+          "portrait_brief": "고룡의 성역 / 황금빛 산정, 구름, 용의 둥지, 고대 석주 / 용의 성역사제 / 사제 고유 외형"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "id_str": "adv_base_s13",
+      "name": "세계의 관문",
+      "region": "전설의 관문",
+      "story": "고대 수문장의 최종 시험을 통과하고 미지의 세계로 떠난다.",
+      "environment": "웅장한 석문, 룬, 황금빛 하늘과 자색 봉인",
+      "rarity": "전설",
+      "reward_count": 18,
+      "rewards": [
+        {
+          "id": "old_murk_eye",
+          "name": "늙은 거먹눈 멀록",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 232,
+          "stage_xp": 100
+        },
+        {
+          "id": "hogger",
+          "name": "들창코",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 233,
+          "stage_xp": 200
+        },
+        {
+          "id": "captain_greenskin",
+          "name": "선장 그린스킨",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 234,
+          "stage_xp": 300
+        },
+        {
+          "id": "illidan_stormrage",
+          "name": "일리단 스톰레이지",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 235,
+          "stage_xp": 400
+        },
+        {
+          "id": "harrison_jones",
+          "name": "해리슨 존스",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 236,
+          "stage_xp": 500
+        },
+        {
+          "id": "baron_geddon",
+          "name": "남작 게돈",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 237,
+          "stage_xp": 600
+        },
+        {
+          "id": "leeroy_jenkins",
+          "name": "리로이 젠킨스",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 238,
+          "stage_xp": 700
+        },
+        {
+          "id": "gruul",
+          "name": "그룰",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 239,
+          "stage_xp": 800
+        },
+        {
+          "id": "elite_tauren_chieftain",
+          "name": "정예 타우렌 족장",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 240,
+          "stage_xp": 900
+        },
+        {
+          "id": "ragnaros",
+          "name": "불의 군주 라그나로스",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 241,
+          "stage_xp": 1000
+        },
+        {
+          "id": "alexstrasza",
+          "name": "알렉스트라자",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 242,
+          "stage_xp": 1100
+        },
+        {
+          "id": "malygos",
+          "name": "말리고스",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 243,
+          "stage_xp": 1200
+        },
+        {
+          "id": "nozdormu",
+          "name": "노즈도르무",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 244,
+          "stage_xp": 1300
+        },
+        {
+          "id": "onyxia",
+          "name": "오닉시아",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 245,
+          "stage_xp": 1400
+        },
+        {
+          "id": "ysera",
+          "name": "이세라",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 246,
+          "stage_xp": 1500
+        },
+        {
+          "id": "deathwing",
+          "name": "데스윙",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 247,
+          "stage_xp": 1600
+        },
+        {
+          "id": "gelbin_mekkatorque",
+          "name": "겔빈 멕카토크",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 248,
+          "stage_xp": 1700
+        },
+        {
+          "id": "the_beast",
+          "name": "괴수",
+          "class": "공용",
+          "rarity": "전설",
+          "global_index": 249,
+          "stage_xp": 1800
+        }
+      ],
+      "start_owned_count": 364,
+      "end_owned_count": 382,
+      "xp_required": 1800,
+      "cumulative_card_xp": 24900,
+      "general_required_wins": 36,
+      "boss_required_wins": 1,
+      "arena_rank_start_completed": 23,
+      "arena_rank_target_completed": 25,
+      "arena_target_label": "다이아몬드 1 정복",
+      "arena_rank_points_required": 30,
+      "arena_cumulative_points_required": 360,
+      "arena_min_wins_no_losses": 15,
+      "xp_schedule_denominator": 51,
+      "xp_schedule_numerator": 1800,
+      "xp_nominal_per_eligible_win": 35.2941,
+      "ai_level": 13,
+      "boss_ai_level": 15,
+      "ordinary_ai_op_copies": 4,
+      "boss_ai_op_copies": 5,
+      "op_card_ids": [
+        "adv_base_s13_c01",
+        "adv_base_s13_c02",
+        "adv_base_s13_c03",
+        "adv_base_s13_c04",
+        "adv_base_s13_c05",
+        "adv_base_s13_c06",
+        "adv_base_s13_c07",
+        "adv_base_s13_c08",
+        "adv_base_s13_c09",
+        "adv_base_s13_c10",
+        "adv_base_s13_c11",
+        "adv_base_s13_c12",
+        "adv_base_s13_c13",
+        "adv_base_s13_c14",
+        "adv_base_s13_c15",
+        "adv_base_s13_c16"
+      ],
+      "boss_card_ids": [
+        "adv_base_s13_c17",
+        "adv_base_s13_c18"
+      ],
+      "boss": {
+        "name": "봉인의 수문장 바르칸",
+        "class": "흑마법사",
+        "archetype": "빅덱",
+        "health": 40,
+        "hero_power": "2코: 카드 1장 뽑기. 방어도 2 획득.",
+        "hero_power_token_refs": [],
+        "reward_title": "세계의 관문 정복자",
+        "deck_id": "adv_s13_boss",
+        "location": "바르칸의 봉인실"
+      },
+      "op_token_ids": [
+        "adv_base_s13_t1",
+        "adv_base_s13_t2",
+        "adv_base_s13_t6",
+        "adv_base_s13_t4"
+      ],
+      "subareas": [
+        {
+          "name": "세계의 석문",
+          "regular_wins_from": 0,
+          "regular_wins_to": 9
+        },
+        {
+          "name": "룬의 계단",
+          "regular_wins_from": 9,
+          "regular_wins_to": 18
+        },
+        {
+          "name": "봉인 회랑",
+          "regular_wins_from": 18,
+          "regular_wins_to": 27
+        },
+        {
+          "name": "관문의 수호군",
+          "regular_wins_from": 27,
+          "regular_wins_to": 36
+        }
+      ],
+      "encounter_titles": [
+        {
+          "class": "전사",
+          "name": "관문의 검병",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 검병 / 전사 고유 외형"
+        },
+        {
+          "class": "주술사",
+          "name": "관문의 룬술사",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 룬술사 / 주술사 고유 외형"
+        },
+        {
+          "class": "도적",
+          "name": "관문의 잠행자",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 잠행자 / 도적 고유 외형"
+        },
+        {
+          "class": "성기사",
+          "name": "관문의 성기사",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 성기사 / 성기사 고유 외형"
+        },
+        {
+          "class": "사냥꾼",
+          "name": "관문의 추적자",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 추적자 / 사냥꾼 고유 외형"
+        },
+        {
+          "class": "드루이드",
+          "name": "관문의 자연술사",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 자연술사 / 드루이드 고유 외형"
+        },
+        {
+          "class": "흑마법사",
+          "name": "관문의 계약자",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 계약자 / 흑마법사 고유 외형"
+        },
+        {
+          "class": "마법사",
+          "name": "관문의 마도사",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 마도사 / 마법사 고유 외형"
+        },
+        {
+          "class": "사제",
+          "name": "관문의 회복사",
+          "portrait_brief": "세계의 관문 / 웅장한 석문, 룬, 황금빛 하늘과 자색 봉인 / 관문의 회복사 / 사제 고유 외형"
+        }
+      ]
+    }
+  ],
+  "variants": {
+    "어그로": [
+      [
+        "직접 피해",
+        "burn"
+      ],
+      [
+        "저비용 전개",
+        "swarm"
+      ],
+      [
+        "돌진·속공",
+        "charge"
+      ],
+      [
+        "강화·전투",
+        "buff"
+      ],
+      [
+        "자원 유지",
+        "draw"
+      ]
+    ],
+    "미드레인지": [
+      [
+        "효율적 전투",
+        "trade"
+      ],
+      [
+        "종족 시너지",
+        "tribe"
+      ],
+      [
+        "지속 전개",
+        "swarm"
+      ],
+      [
+        "전장 강화",
+        "buff"
+      ],
+      [
+        "제압과 후속 전개",
+        "removal"
+      ]
+    ],
+    "수비": [
+      [
+        "광역 제압",
+        "aoe"
+      ],
+      [
+        "회복·방어도",
+        "heal"
+      ],
+      [
+        "단일 제압",
+        "removal"
+      ],
+      [
+        "카드 우위",
+        "draw"
+      ],
+      [
+        "도발·후반 역전",
+        "taunt"
+      ]
+    ],
+    "빅덱": [
+      [
+        "마나·비용 가속",
+        "ramp"
+      ],
+      [
+        "대형 하수인 전개",
+        "big"
+      ],
+      [
+        "대형 하수인 탐색",
+        "draw"
+      ],
+      [
+        "생존 후 대형 전개",
+        "heal"
+      ],
+      [
+        "대형 하수인과 필드 역전",
+        "trade"
+      ]
+    ]
+  },
+  "rules": {
+    "route": "linear",
+    "stage_regular_combinations": 36,
+    "variants_per_combination": 5,
+    "adventure_regular_win_once_per_combination": true,
+    "boss_after_all_combinations_xp_and_rank": true,
+    "arena_win_points": 2,
+    "arena_loss_points": -1,
+    "arena_floor": "stage entry checkpoint",
+    "arena_match_pool": "owned base + original only, no adventure-only cards, snapshot decks are subset; generator adapts exact prefix",
+    "reward_xp_schedule": "floor(k*N/D)-floor((k-1)*N/D), k=1..; N=stage XP target D=36+minimum rank wins; only eligible victories before card XP cap; carry final overflow only; no further card XP when cap met",
+    "boss_xp": "100 profile XP, not card XP",
+    "practice_xp": "profile XP only; no progression",
+    "player_card_copies": "basic/normal/rare/epic max 2; legendary max 1",
+    "new_mode_ai_speed_ms": {
+      "fast": 2000,
+      "normal": 10000,
+      "slow": 20000
+    },
+    "future_expansion_policy": "153 collectible Steel and Ashes preserved, not legal in base campaign/arena; actual later chapter order not set",
+    "npc_archetype_suffix": {
+      "어그로": "돌격대",
+      "미드레인지": "선봉대",
+      "수비": "수호대",
+      "빅덱": "거수대"
+    },
+    "training_encounters": [
+      {
+        "name": "수련 기사",
+        "class": "성기사",
+        "arena_deck_id": "arena_pool00_c4_a2_v1",
+        "ai_level": 1
+      },
+      {
+        "name": "마을 교관",
+        "class": "전사",
+        "arena_deck_id": "arena_pool00_c1_a2_v1",
+        "ai_level": 1
+      }
+    ]
+  }
+}

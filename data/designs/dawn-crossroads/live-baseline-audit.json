@@ -1,0 +1,1284 @@
+{
+  "version": "v0.31.0.json",
+  "differences": [
+    {
+      "id": "raking_storm",
+      "field": "description",
+      "design": "적 캐릭터 하나에게 피해 4. 나머지 모든 적 캐릭터에게 피해 1.",
+      "approved": "적 하수인 하나에게 피해 4. 나머지 적 하수인에게 피해 1."
+    },
+    {
+      "id": "soul_flame",
+      "field": "description",
+      "design": "캐릭터 하나에게 피해 4. 무작위 손패 1장 버림.",
+      "approved": "적 하수인 하나에게 피해 4. 내 영웅에게 피해 2."
+    },
+    {
+      "id": "tempting_fiend",
+      "field": "description",
+      "design": "전함: 무작위 손패 1장 버림.",
+      "approved": "전함: 내 영웅에게 피해 3."
+    },
+    {
+      "id": "life_siphon",
+      "field": "description",
+      "design": "캐릭터 하나에게 피해 3. 내 영웅 생명력 3 회복.",
+      "approved": "적 하수인 하나에게 피해 3. 내 영웅 생명력 3 회복."
+    },
+    {
+      "id": "frost_guard",
+      "field": "health",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "tower_mage",
+      "field": "attack",
+      "design": 2,
+      "approved": 1
+    },
+    {
+      "id": "tower_mage",
+      "field": "description",
+      "design": "주문 공격력 +1.",
+      "approved": "주문 공격력 +1. 도발."
+    },
+    {
+      "id": "port_guard",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "peak_commando",
+      "field": "health",
+      "design": 3,
+      "approved": 2
+    },
+    {
+      "id": "arena_master",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "citadel_champion",
+      "field": "attack",
+      "design": 6,
+      "approved": 5
+    },
+    {
+      "id": "war_construct",
+      "field": "health",
+      "design": 8,
+      "approved": 7
+    },
+    {
+      "id": "war_construct",
+      "field": "description",
+      "design": "",
+      "approved": "도발."
+    },
+    {
+      "id": "blood_veteran",
+      "field": "description",
+      "design": "아군 하수인이 피해를 받을 때마다 방어도 1 획득.",
+      "approved": "내 턴에 다른 아군 하수인이 전투로 피해를 받고 살아남을 때마다 방어도 2 획득."
+    },
+    {
+      "id": "battle_frenzy",
+      "field": "description",
+      "design": "부상당한 아군 하수인 하나에게 +3/+3.",
+      "approved": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득."
+    },
+    {
+      "id": "battle_rage",
+      "field": "description",
+      "design": "부상당한 아군 캐릭터마다 카드 1장 뽑기.",
+      "approved": "부상당한 아군 캐릭터 2명당 카드 1장 뽑기(올림). 최대 3장."
+    },
+    {
+      "id": "war_smith",
+      "field": "description",
+      "design": "전함: 2/2 무기 장착.",
+      "approved": "전함: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득."
+    },
+    {
+      "id": "mortal_blow",
+      "field": "description",
+      "design": "캐릭터 하나에게 피해 4. 내 영웅 생명력이 12 이하이면 대신 피해 6.",
+      "approved": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정)."
+    },
+    {
+      "id": "brawl",
+      "field": "description",
+      "design": "무작위 하수인 1기를 제외한 모든 하수인 처치.",
+      "approved": "각 전장에서 공격력이 가장 높은 하수인 1기씩을 남기고 나머지를 처치. 동률은 무작위."
+    },
+    {
+      "id": "shield_slam",
+      "field": "description",
+      "design": "적 하수인 하나에게 내 방어도만큼 피해.",
+      "approved": "적 하수인 하나에게 내 방어도만큼 피해. 최대 8."
+    },
+    {
+      "id": "gorehowl",
+      "field": "attack",
+      "design": 7,
+      "approved": 6
+    },
+    {
+      "id": "gorehowl",
+      "field": "durability",
+      "design": 1,
+      "approved": 2
+    },
+    {
+      "id": "gorehowl",
+      "field": "description",
+      "design": "하수인 공격 시 내구도 대신 공격력 1 감소. 공격력이 0이 되면 무기 파괴.",
+      "approved": "적 하수인을 공격해 처치하면 내구도 대신 공격력이 1 감소(공격력 최소 1, 1이면 내구도 소비)."
+    },
+    {
+      "id": "grommash_hellscream",
+      "field": "attack",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "grommash_hellscream",
+      "field": "description",
+      "design": "돌진. 격노: 공격력 +6.",
+      "approved": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전함: 방어도 5 획득."
+    },
+    {
+      "id": "thunderstorm",
+      "field": "description",
+      "design": "모든 적 하수인에게 각각 무작위 피해 2~3. 과부하 (2).",
+      "approved": "모든 적 하수인에게 피해 2. 현재 잠긴 마나 수정이 2개 이상이면 대신 피해 3. 과부하 (2)."
+    },
+    {
+      "id": "storm_elemental",
+      "field": "description",
+      "design": "내가 과부하 카드를 사용할 때마다 +1/+1.",
+      "approved": "내 턴에 처음 과부하 카드 사용 시 +1/+1. 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 공격력 +1."
+    },
+    {
+      "id": "mana_tide",
+      "field": "health",
+      "design": 3,
+      "approved": 4
+    },
+    {
+      "id": "mana_tide",
+      "field": "description",
+      "design": "내 턴 종료 시 카드 1장 뽑기.",
+      "approved": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기."
+    },
+    {
+      "id": "ancestor_spirit",
+      "field": "description",
+      "design": "아군 하수인 하나에게 죽메: 이 하수인의 기본 복사본 소환 부여.",
+      "approved": "아군 하수인 하나에 죽메: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가."
+    },
+    {
+      "id": "far_sight",
+      "field": "description",
+      "design": "카드 1장 뽑기. 그 카드의 비용 -3(최소 0마나).",
+      "approved": "카드 1장 뽑기. 현재 잠긴 마나 수정 수만큼 그 카드 비용 감소. 최소 1마나, 최대 감소 3."
+    },
+    {
+      "id": "doomhammer",
+      "field": "durability",
+      "design": 8,
+      "approved": 5
+    },
+    {
+      "id": "doomhammer",
+      "field": "description",
+      "design": "질풍. 과부하 (2).",
+      "approved": "질풍. 과부하 (2). 내 영웅이 하수인을 공격하여 처치할 때마다 무기 내구도 +1(턴당 1회)."
+    },
+    {
+      "id": "earth_elemental",
+      "field": "description",
+      "design": "도발. 과부하 (3).",
+      "approved": "도발. 과부하 (2). 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 생명력 2 회복."
+    },
+    {
+      "id": "alakir",
+      "field": "attack",
+      "design": 3,
+      "approved": 5
+    },
+    {
+      "id": "alakir",
+      "field": "health",
+      "design": 5,
+      "approved": 7
+    },
+    {
+      "id": "alakir",
+      "field": "description",
+      "design": "질풍. 돌진. 천상의 보호막. 도발.",
+      "approved": "도발. 전함: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여."
+    },
+    {
+      "id": "shadow_step",
+      "field": "description",
+      "design": "아군 하수인 하나를 손으로 반환. 비용 -2(최소 1).",
+      "approved": "아군 하수인 하나를 손으로 반환. 비용 2 감소, 최소 1마나. 같은 원본 개체에 이 효과의 할인 중첩 불가."
+    },
+    {
+      "id": "smoke_veil",
+      "field": "description",
+      "design": "다음 내 턴 시작까지 모든 아군 하수인에게 은신 부여.",
+      "approved": "아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 연계: 대신 서로 다른 아군 하수인 최대 2기(무작위)."
+    },
+    {
+      "id": "blade_burst",
+      "field": "description",
+      "design": "내 무기를 파괴하고 그 공격력만큼 모든 적 캐릭터에게 피해.",
+      "approved": "내 무기를 파괴하고 그 공격력만큼 모든 적 하수인에게 피해."
+    },
+    {
+      "id": "skull_strike",
+      "field": "description",
+      "design": "적 캐릭터 하나에게 피해 3. 연계: 다음 내 턴 시작 시 이 카드의 기본 복사본 획득.",
+      "approved": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+    },
+    {
+      "id": "preparation",
+      "field": "cost",
+      "design": 0,
+      "approved": 1
+    },
+    {
+      "id": "preparation",
+      "field": "description",
+      "design": "이번 턴 다음 주문에 예약 할인 2(최소 0마나).",
+      "approved": "이번 턴 다음 주문에 예약 할인 2(최소 0마나). 동일 효과 중첩 불가."
+    },
+    {
+      "id": "kidnapper",
+      "field": "attack",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "kidnapper",
+      "field": "health",
+      "design": 3,
+      "approved": 5
+    },
+    {
+      "id": "kidnapper",
+      "field": "description",
+      "design": "연계: 하수인 하나를 손으로 반환.",
+      "approved": "전함: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소."
+    },
+    {
+      "id": "edwin_vancleef",
+      "field": "cost",
+      "design": 3,
+      "approved": 5
+    },
+    {
+      "id": "edwin_vancleef",
+      "field": "attack",
+      "design": 2,
+      "approved": 4
+    },
+    {
+      "id": "edwin_vancleef",
+      "field": "health",
+      "design": 2,
+      "approved": 5
+    },
+    {
+      "id": "edwin_vancleef",
+      "field": "description",
+      "design": "연계: 이번 턴 앞서 사용한 카드마다 +2/+2.",
+      "approved": "전함: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회)."
+    },
+    {
+      "id": "eye_for_eye",
+      "field": "description",
+      "design": "비밀: 상대 턴 내 영웅이 피해를 받으면 적 영웅에게 같은 피해.",
+      "approved": "비밀: 상대 턴 내 영웅이 공격 피해를 받으면 공격자에게 피해 2, 내 영웅 생명력 2 회복(영웅 생존 시)."
+    },
+    {
+      "id": "repentance",
+      "field": "description",
+      "design": "비밀: 상대가 하수인을 내면 그 하수인의 생명력을 1로 설정.",
+      "approved": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전함 해결 후 살아 있는 그 하수인에게 피해 3."
+    },
+    {
+      "id": "wisdom_blessing",
+      "field": "description",
+      "design": "하수인 하나에게 공격할 때마다 내가 카드 1장 뽑는 능력 부여.",
+      "approved": "아군 하수인 하나에게 내 턴 첫 공격 완료 후 카드 1장 뽑는 능력 부여(턴당 1회)."
+    },
+    {
+      "id": "silver_protector",
+      "field": "description",
+      "design": "전함: 다른 아군 하수인 하나에게 천상의 보호막 부여.",
+      "approved": "전함: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여."
+    },
+    {
+      "id": "equality",
+      "field": "description",
+      "design": "모든 하수인의 생명력을 1로 설정.",
+      "approved": "모든 하수인의 현재 및 최대 생명력을 2로 설정. 기존 1인 하수인은 변경하지 않음."
+    },
+    {
+      "id": "divine_favor",
+      "field": "description",
+      "design": "상대 손패 수와 같아질 때까지 카드 뽑기.",
+      "approved": "아군 하수인 수만큼 카드 뽑기. 최대 3장."
+    },
+    {
+      "id": "peacekeeper",
+      "field": "description",
+      "design": "전함: 적 하수인 하나의 공격력을 1로 설정.",
+      "approved": "전함: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경."
+    },
+    {
+      "id": "blessed_champion",
+      "field": "description",
+      "design": "아군 하수인 하나의 공격력 2배.",
+      "approved": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여."
+    },
+    {
+      "id": "holy_wrath",
+      "field": "description",
+      "design": "카드 1장 뽑기. 적 캐릭터 하나에게 뽑은 카드의 기본 비용만큼 피해.",
+      "approved": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8)."
+    },
+    {
+      "id": "sword_of_justice",
+      "field": "durability",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "sword_of_justice",
+      "field": "description",
+      "design": "아군 하수인을 소환할 때마다 그 하수인에게 +1/+1. 내구도 1 감소.",
+      "approved": "내 턴에 직접 낸 첫 하수인에게 +1/+2를 부여하고 내구도 1 소비."
+    },
+    {
+      "id": "tirion_fordring",
+      "field": "attack",
+      "design": 6,
+      "approved": 5
+    },
+    {
+      "id": "tirion_fordring",
+      "field": "health",
+      "design": 6,
+      "approved": 8
+    },
+    {
+      "id": "tirion_fordring",
+      "field": "description",
+      "design": "도발. 천상의 보호막. 죽메: 5/3 무기 장착.",
+      "approved": "도발. 천상의 보호막. 내 턴 종료 시 다른 보호막 없는 아군 하수인 중 생명력이 가장 낮은 하수인 하나에게 천상의 보호막 부여. 동률 무작위."
+    },
+    {
+      "id": "hunter_bow",
+      "field": "description",
+      "design": "내 비밀이 발동할 때마다 내구도 +1.",
+      "approved": "내 비밀이 발동할 때마다 내구도 +1(턴당 1회)."
+    },
+    {
+      "id": "hidden_arrow",
+      "field": "description",
+      "design": "무작위 적 하수인 하나 처치.",
+      "approved": "공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함."
+    },
+    {
+      "id": "scavenger",
+      "field": "description",
+      "design": "다른 아군 야수가 사망할 때마다 +2/+1.",
+      "approved": "다른 아군 야수가 전투로 사망할 때마다 +1/+1."
+    },
+    {
+      "id": "hound_release",
+      "field": "description",
+      "design": "적 하수인 수만큼 1/1 돌진 사냥개 소환.",
+      "approved": "적 하수인 수만큼 1/1 속공 사냥개 소환. 최대 5기."
+    },
+    {
+      "id": "misdirection",
+      "field": "description",
+      "design": "비밀: 적 하수인이 내 영웅을 공격할 때, 공격 대상을 다른 무작위 캐릭터로 변경.",
+      "approved": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음."
+    },
+    {
+      "id": "highmane",
+      "field": "attack",
+      "design": 6,
+      "approved": 5
+    },
+    {
+      "id": "highmane",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "highmane",
+      "field": "description",
+      "design": "죽메: 2/2 하이에나 2기 소환.",
+      "approved": "죽메: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여."
+    },
+    {
+      "id": "gladiators_longbow",
+      "field": "description",
+      "design": "내 영웅이 공격하는 동안 면역.",
+      "approved": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기."
+    },
+    {
+      "id": "ancient_warden",
+      "field": "health",
+      "design": 4,
+      "approved": 3
+    },
+    {
+      "id": "ancient_warden",
+      "field": "description",
+      "design": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵.",
+      "approved": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명 시 선택한 효과 해결 후 정령 1장 탐색."
+    },
+    {
+      "id": "forest_soul",
+      "field": "description",
+      "design": "모든 아군 하수인에게 죽메: 2/2 나무 정령 소환 부여.",
+      "approved": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽메: 2/2 나무 정령 소환 부여."
+    },
+    {
+      "id": "fertile_land",
+      "field": "description",
+      "design": "선택: 빈 마나 수정 2개 획득 / 카드 3장 뽑기.",
+      "approved": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득."
+    },
+    {
+      "id": "force_of_nature",
+      "field": "description",
+      "design": "도발과 속공을 가진 2/2 나무정령 3기 소환.",
+      "approved": "도발과 속공를 가진 2/2 나무정령 3기 소환."
+    },
+    {
+      "id": "ancient_of_lore",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "ancient_of_lore",
+      "field": "description",
+      "design": "선택: 카드 2장 뽑기 / 내 영웅 생명력 5 회복.",
+      "approved": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복."
+    },
+    {
+      "id": "ancient_of_war",
+      "field": "description",
+      "design": "선택: 공격력 +5 / 생명력 +5 및 도발.",
+      "approved": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발."
+    },
+    {
+      "id": "cenarius",
+      "field": "description",
+      "design": "선택: 다른 아군 하수인 모두 +2/+2 / 2/2 도발 나무정령 2기 소환.",
+      "approved": "선택: 손의 대형 하수인 최대 3장에 +2/+2 / 다른 모든 아군 하수인에게 +1/+2 및 도발."
+    },
+    {
+      "id": "overpower",
+      "field": "description",
+      "design": "이번 턴 아군 하수인 하나에게 +4/+4. 턴 종료 시 그 하수인 처치.",
+      "approved": "아군 하수인 하나에 이번 턴 +3/+3. 턴 종료 시 그 하수인 처치."
+    },
+    {
+      "id": "demon_seek",
+      "field": "description",
+      "design": "악마 2장 탐색.",
+      "approved": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복."
+    },
+    {
+      "id": "demon_gate",
+      "field": "attack",
+      "design": 0,
+      "approved": 1
+    },
+    {
+      "id": "demon_gate",
+      "field": "description",
+      "design": "내 하수인 비용 -2(최소 1).",
+      "approved": "내 턴에 처음 직접 내는 대형 악마의 비용 2 감소. 최소 2마나. 동일 효과 중첩 불가."
+    },
+    {
+      "id": "void_devourer",
+      "field": "description",
+      "design": "전함: 양옆 아군 하수인을 처치하고 그 공격력과 생명력만큼 +공격력/+생명력 획득.",
+      "approved": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득."
+    },
+    {
+      "id": "shadow_flame",
+      "field": "description",
+      "design": "아군 하수인 하나를 처치하고 그 공격력만큼 모든 적 하수인에게 피해.",
+      "approved": "아군 하수인 하나를 처치하고 사망 직전 공격력만큼 모든 적 하수인에게 피해(최대 8)."
+    },
+    {
+      "id": "bane_of_doom",
+      "field": "description",
+      "design": "캐릭터 하나에게 피해 2. 이 피해로 처치하면 무작위 수집 가능 악마 1기 소환.",
+      "approved": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환."
+    },
+    {
+      "id": "pit_lord",
+      "field": "description",
+      "design": "전함: 내 영웅에게 피해 5.",
+      "approved": "전함: 내 영웅에게 피해 4. 죽메: 내 영웅 생명력 2 회복."
+    },
+    {
+      "id": "lord_jaraxxus",
+      "field": "attack",
+      "design": 3,
+      "approved": 6
+    },
+    {
+      "id": "lord_jaraxxus",
+      "field": "health",
+      "design": 15,
+      "approved": 9
+    },
+    {
+      "id": "lord_jaraxxus",
+      "field": "description",
+      "design": "전함: 내 영웅을 생명력 15의 군주 자락서스로 교체하고 3/8 무기 장착.",
+      "approved": "도발. 전함: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환."
+    },
+    {
+      "id": "spell_tutor",
+      "field": "description",
+      "design": "내 주문 비용 -1(최소 0).",
+      "approved": "내 턴 처음 내는 기본 비용 2 이상 주문 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가."
+    },
+    {
+      "id": "ice_lance",
+      "field": "description",
+      "design": "적 캐릭터 하나를 빙결. 이미 빙결 상태라면 대신 피해 4.",
+      "approved": "적 하수인 하나를 빙결. 이미 빙결 상태라면 대신 피해 4."
+    },
+    {
+      "id": "mana_wyrm",
+      "field": "health",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "mana_wyrm",
+      "field": "description",
+      "design": "내가 주문을 사용할 때마다 공격력 +1.",
+      "approved": "내 턴에 처음 주문을 사용하면 공격력 +1."
+    },
+    {
+      "id": "mirror_entity",
+      "field": "description",
+      "design": "비밀: 상대가 하수인을 내면 그 하수인의 기본 복사본 소환.",
+      "approved": "비밀: 상대가 하수인을 직접 내면 전함 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득."
+    },
+    {
+      "id": "ether_mage",
+      "field": "description",
+      "design": "내 턴 종료 시 비밀이 있으면 +2/+2.",
+      "approved": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명 시 대신 방어도 1 획득."
+    },
+    {
+      "id": "kirin_mage",
+      "field": "description",
+      "design": "전함: 이번 턴 다음 비밀의 비용 0.",
+      "approved": "전함: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나)."
+    },
+    {
+      "id": "pyroblast",
+      "field": "cost",
+      "design": 10,
+      "approved": 9
+    },
+    {
+      "id": "pyroblast",
+      "field": "description",
+      "design": "캐릭터 하나에게 피해 10.",
+      "approved": "캐릭터 하나에게 피해 8. 대상이 하수인이면 양옆 적 하수인에게 피해 2."
+    },
+    {
+      "id": "ice_block",
+      "field": "description",
+      "design": "비밀: 내 영웅의 치명적인 피해를 막고 이번 턴 면역.",
+      "approved": "비밀: 내 영웅이 치명적인 피해를 받기 직전 그 피해를 막고 이번 턴 영웅에게 면역 부여. 경기당 한 번만 효과 발동."
+    },
+    {
+      "id": "archmage_antonidas",
+      "field": "description",
+      "design": "내가 주문을 사용할 때마다 화염구 1장 획득.",
+      "approved": "내 턴에 기본 비용 3 이상 주문을 처음 사용한 후, 무작위 적 하수인에게 피해 3. 적 하수인이 없으면 카드 1장 뽑기."
+    },
+    {
+      "id": "light_entity",
+      "field": "attack",
+      "design": 0,
+      "approved": 2
+    },
+    {
+      "id": "light_entity",
+      "field": "description",
+      "design": "공격력이 자신의 현재 생명력과 같음.",
+      "approved": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회)."
+    },
+    {
+      "id": "temple_guardian",
+      "field": "attack",
+      "design": 6,
+      "approved": 5
+    },
+    {
+      "id": "temple_guardian",
+      "field": "health",
+      "design": 6,
+      "approved": 7
+    },
+    {
+      "id": "temple_guardian",
+      "field": "description",
+      "design": "전함: 아군 하수인 하나에게 생명력 +3.",
+      "approved": "전함: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운 시 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3)."
+    },
+    {
+      "id": "inner_light",
+      "field": "description",
+      "design": "하수인 하나의 공격력을 현재 생명력과 같게 설정.",
+      "approved": "아군 하수인 하나 공격력 +1. 현재 생명력이 5 이상이면 공격력 +2 추가."
+    },
+    {
+      "id": "light_well",
+      "field": "description",
+      "design": "내 턴 시작 시 부상당한 무작위 아군 캐릭터의 생명력 3 회복.",
+      "approved": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모 시 대신 4 회복. 동률 무작위."
+    },
+    {
+      "id": "shadow_healer",
+      "field": "description",
+      "design": "내 회복 효과가 대신 같은 양의 피해를 줌.",
+      "approved": "내 턴에 적 캐릭터를 대상으로 하는 내 회복 효과는 대신 같은 양의 피해를 줌. 아군 회복은 정상 처리."
+    },
+    {
+      "id": "shadowform",
+      "field": "description",
+      "design": "이번 경기 내 영웅 능력을 캐릭터 하나에게 피해 2를 주는 능력으로 변경. 이미 변경됐다면 피해 3으로 변경.",
+      "approved": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복."
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "field": "description",
+      "design": "전함: 공격력 2 이하 적 하수인 하나 지배.",
+      "approved": "전함: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능."
+    },
+    {
+      "id": "mindgames",
+      "field": "description",
+      "design": "상대 덱의 무작위 하수인 1기의 기본 복사본을 내 전장에 소환.",
+      "approved": "상대 덱에서 무작위 수집 가능 하수인의 기본 복사본을 손에 추가. 기본 비용 6 이상이면 그 비용 2 감소."
+    },
+    {
+      "id": "prophet_velen",
+      "field": "attack",
+      "design": 7,
+      "approved": 5
+    },
+    {
+      "id": "prophet_velen",
+      "field": "health",
+      "design": 7,
+      "approved": 8
+    },
+    {
+      "id": "prophet_velen",
+      "field": "description",
+      "design": "내 주문과 영웅 능력의 피해 및 회복량 2배.",
+      "approved": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전함: 내 영웅 생명력 5 회복."
+    },
+    {
+      "id": "battle_watcher",
+      "field": "description",
+      "design": "다른 하수인이 사망할 때마다 공격력 +1.",
+      "approved": "내 턴에 다른 하수인이 전투로 사망할 때마다 공격력 +1. 그 하수인이 아군 언데드였다면 대신 +2(턴당 최대 2회)."
+    },
+    {
+      "id": "crowd_recruiter",
+      "field": "description",
+      "design": "전함: 적 하수인이 4기 이상이면 무작위 적 하수인 하나 지배.",
+      "approved": "전함: 적 하수인이 4기 이상이면 무작위 적 하수인 하나의 공격력 2 감소 및 내 영웅 방어도 2 획득."
+    },
+    {
+      "id": "weapon_smith",
+      "field": "description",
+      "design": "격노: 내 무기 공격력 +2.",
+      "approved": "내 영웅이 하수인을 공격해 처치할 때마다 이 하수인 공격력 +1(턴당 1회)."
+    },
+    {
+      "id": "wisp",
+      "field": "description",
+      "design": "전함: 공명 시 +1/+1.",
+      "approved": "전함: 공명 시 다음 내 턴 종료까지 다음에 직접 내는 기본 비용 2 이상 정령에 예약 할인 1(최소 1마나, 동일 효과 중첩 불가)."
+    },
+    {
+      "id": "pain_scholar",
+      "field": "health",
+      "design": 3,
+      "approved": 4
+    },
+    {
+      "id": "pain_scholar",
+      "field": "description",
+      "design": "피해를 받을 때마다 카드 1장 뽑기.",
+      "approved": "내 턴에 처음 피해를 받고 살아남으면 카드 1장 뽑기."
+    },
+    {
+      "id": "young_brewer",
+      "field": "description",
+      "design": "전함: 다른 아군 하수인 하나를 손으로 반환.",
+      "approved": "전함: 다른 아군 기본 비용 3 이하 하수인 하나를 선택해 손으로 반환할 수 있음."
+    },
+    {
+      "id": "old_brewer",
+      "field": "attack",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "old_brewer",
+      "field": "health",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "old_brewer",
+      "field": "description",
+      "design": "전함: 다른 아군 하수인 하나를 손으로 반환.",
+      "approved": "전함: 다른 아군 대형 하수인 하나를 손으로 반환할 수 있음. 반환에 성공하면 내 영웅 생명력 3 회복."
+    },
+    {
+      "id": "cult_master",
+      "field": "attack",
+      "design": 4,
+      "approved": 3
+    },
+    {
+      "id": "cult_master",
+      "field": "health",
+      "design": 2,
+      "approved": 4
+    },
+    {
+      "id": "cult_master",
+      "field": "description",
+      "design": "다른 아군 하수인이 사망할 때마다 카드 1장 뽑기.",
+      "approved": "내 턴에 처음 다른 수집 가능 아군 하수인이 전투로 사망하면 카드 1장 뽑기."
+    },
+    {
+      "id": "light_warden",
+      "field": "description",
+      "design": "캐릭터가 실제 회복될 때마다 공격력 +2.",
+      "approved": "내 턴에 처음 아군 캐릭터가 실제로 2 이상 회복되면 공격력 +2."
+    },
+    {
+      "id": "quest_adventurer",
+      "field": "health",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "quest_adventurer",
+      "field": "description",
+      "design": "내가 카드를 사용할 때마다 +1/+1.",
+      "approved": "내 턴에 처음 기본 비용 3 이상 카드 사용 시 +1/+1."
+    },
+    {
+      "id": "mana_addict",
+      "field": "description",
+      "design": "내가 주문을 사용할 때마다 이번 턴 공격력 +2.",
+      "approved": "내 턴에 처음 주문 사용 시 이번 턴 공격력 +2. 두 번째 기본 비용 2 이상 주문 사용 시 추가 공격력 +1."
+    },
+    {
+      "id": "tiny_summoner",
+      "field": "description",
+      "design": "내 턴 첫 하수인 비용 -1(최소 0).",
+      "approved": "내 턴 처음 직접 내는 기본 비용 3 이상 하수인 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가."
+    },
+    {
+      "id": "arcane_golem",
+      "field": "health",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "arcane_golem",
+      "field": "description",
+      "design": "돌진. 전함: 상대에게 빈 마나 수정 1개 부여.",
+      "approved": "전함: 다음 상대 턴에 처음 상대가 직접 내는 하수인의 비용 1 감소(최소 1마나). 속공."
+    },
+    {
+      "id": "auctioneer",
+      "field": "description",
+      "design": "내가 주문을 사용할 때마다 카드 1장 뽑기.",
+      "approved": "내 턴에 처음 기본 비용 2 이상 주문을 사용하면 카드 1장 뽑기. 세 번째 주문을 사용하면 카드 1장 추가 뽑기."
+    },
+    {
+      "id": "tide_caller",
+      "field": "description",
+      "design": "다른 아군 멀록이 소환될 때마다 공격력 +1.",
+      "approved": "내 턴에 처음 다른 아군 멀록을 소환하면 공격력 +1."
+    },
+    {
+      "id": "knife_juggler",
+      "field": "health",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "knife_juggler",
+      "field": "description",
+      "design": "다른 아군 하수인이 소환될 때마다 무작위 적 캐릭터에게 피해 1.",
+      "approved": "내 턴에 다른 아군 하수인이 소환될 때마다 무작위 적 하수인에게 피해 1(턴당 최대 3회)."
+    },
+    {
+      "id": "wild_pyromancer",
+      "field": "description",
+      "design": "내가 주문을 사용한 후 모든 하수인에게 피해 1.",
+      "approved": "내 턴에 기본 비용 2 이상 주문을 처음 사용한 후 모든 하수인에게 피해 1."
+    },
+    {
+      "id": "violet_teacher",
+      "field": "description",
+      "design": "내가 주문을 사용할 때마다 1/1 수습생 소환.",
+      "approved": "내 턴에 처음 주문을 사용하면 1/1 수습생 소환. 기본 비용 3 이상이면 그 수습생 생명력 +1."
+    },
+    {
+      "id": "doomsayer",
+      "field": "health",
+      "design": 7,
+      "approved": 6
+    },
+    {
+      "id": "doomsayer",
+      "field": "description",
+      "design": "내 턴 시작 시 모든 하수인 처치.",
+      "approved": "내 턴 시작 시 양쪽 전장의 다른 하수인 중 공격력 4 이하인 하수인을 모두 처치하고 자신도 처치."
+    },
+    {
+      "id": "blood_knight",
+      "field": "description",
+      "design": "전함: 모든 하수인의 천상의 보호막 제거. 제거한 보호막마다 +3/+3.",
+      "approved": "전함: 모든 하수인의 천상의 보호막 제거. 제거한 보호막마다 +1/+2(최대 4회)."
+    },
+    {
+      "id": "faceless_manipulator",
+      "field": "health",
+      "design": 3,
+      "approved": 4
+    },
+    {
+      "id": "faceless_manipulator",
+      "field": "description",
+      "design": "전함: 다른 하수인 하나를 선택해 그 하수인으로 변신.",
+      "approved": "전함: 다른 하수인 하나의 기본 공격력·생명력을 자신의 능력치로 설정. 그 하수인의 효과는 복사하지 않음."
+    },
+    {
+      "id": "murloc_warleader",
+      "field": "description",
+      "design": "다른 아군 멀록에게 +2/+1.",
+      "approved": "다른 아군 멀록 공격력 +1. 내 턴에 처음 다른 멀록을 직접 내면 그 하수인 생명력 +1."
+    },
+    {
+      "id": "southsea_captain",
+      "field": "description",
+      "design": "다른 아군 해적에게 +1/+1.",
+      "approved": "다른 아군 해적 공격력 +1. 내가 무기를 장착할 때마다 무작위 다른 아군 해적 생명력 +1."
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "field": "health",
+      "design": 1,
+      "approved": 2
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "field": "description",
+      "design": "주문 공격력 +1. 죽메: 카드 1장 뽑기.",
+      "approved": "주문 공격력 +1. 죽메: 주문 1장 탐색."
+    },
+    {
+      "id": "lorewalker_cho",
+      "field": "cost",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "lorewalker_cho",
+      "field": "attack",
+      "design": 0,
+      "approved": 1
+    },
+    {
+      "id": "lorewalker_cho",
+      "field": "description",
+      "design": "어느 쪽이든 주문을 사용하면 상대 손에 그 주문의 기본 복사본 추가.",
+      "approved": "양쪽 플레이어는 자신의 턴에 처음 기본 비용 3 이상 주문을 사용하면 카드 1장 뽑기."
+    },
+    {
+      "id": "millhouse_manastorm",
+      "field": "description",
+      "design": "전함: 다음 상대 턴 동안 상대 주문 비용 0.",
+      "approved": "전함: 다음 상대 턴 처음 사용하는 주문의 비용 2 감소(최소 1마나)."
+    },
+    {
+      "id": "nat_pagle",
+      "field": "attack",
+      "design": 0,
+      "approved": 1
+    },
+    {
+      "id": "nat_pagle",
+      "field": "description",
+      "design": "내 턴 시작 시 50% 확률로 카드 1장 뽑기.",
+      "approved": "내 턴 종료 시 이 하수인이 이번 턴 공격하지 않았다면 덱에서 기본 비용 1 이하 하수인 1장 탐색(경기당 최대 2회, 카드 개체 기준)."
+    },
+    {
+      "id": "king_mukla",
+      "field": "cost",
+      "design": 3,
+      "approved": 4
+    },
+    {
+      "id": "king_mukla",
+      "field": "description",
+      "design": "전함: 상대 손에 바나나 2장 추가.",
+      "approved": "전함: 내 영웅과 상대 영웅의 생명력 3 회복. 내 턴에 처음 다른 아군 야수가 공격하면 해당 전투에서 전투 강화 2."
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "field": "description",
+      "design": "전함: 다른 무작위 하수인을 5/5 데빌사우루스 또는 1/1 다람쥐로 변신.",
+      "approved": "전함: 다른 아군 하수인 하나를 3/3 기본 능력의 하수인으로 변신시킬 수 있음. 대상의 기본 비용이 5 이상이면 대신 5/5로 변신. 종족 없음, 추가 효과 없음."
+    },
+    {
+      "id": "old_murk_eye",
+      "field": "attack",
+      "design": 2,
+      "approved": 3
+    },
+    {
+      "id": "old_murk_eye",
+      "field": "description",
+      "design": "돌진. 전장의 다른 멀록마다 공격력 +1.",
+      "approved": "전함: 아군 다른 멀록이 2기 이상이면 다른 모든 아군 멀록에게 +1/+1. 자신은 속공."
+    },
+    {
+      "id": "captain_greenskin",
+      "field": "attack",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "captain_greenskin",
+      "field": "health",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "captain_greenskin",
+      "field": "description",
+      "design": "전함: 내 무기 공격력 +1, 내구도 +1.",
+      "approved": "전함: 내 무기에 공격력 +1 및 내구도 +1. 내 무기가 없다면 2/2 무기 장착."
+    },
+    {
+      "id": "harrison_jones",
+      "field": "attack",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "harrison_jones",
+      "field": "health",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "harrison_jones",
+      "field": "description",
+      "design": "전함: 상대 무기를 파괴하고 내구도만큼 카드 뽑기.",
+      "approved": "전함: 상대 무기를 파괴하고 내구도만큼 방어도 획득(최대 5). 무기가 없으면 카드 1장 뽑기."
+    },
+    {
+      "id": "leeroy_jenkins",
+      "field": "attack",
+      "design": 6,
+      "approved": 5
+    },
+    {
+      "id": "leeroy_jenkins",
+      "field": "health",
+      "design": 2,
+      "approved": 4
+    },
+    {
+      "id": "leeroy_jenkins",
+      "field": "description",
+      "design": "돌진. 전함: 상대 전장에 1/1 전령 새끼용 2기 소환.",
+      "approved": "전함: 다른 아군 하수인이 있으면 속공. 전투로 적 하수인을 처치하고 살아남으면 천상의 보호막 획득."
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "field": "description",
+      "design": "죽메: 4/5 석벽 후계자 소환.",
+      "approved": "도발. 죽메: 4/5 석벽 후계자 소환. 자신이 내 턴에 전투로 사망했다면 그 후계자에게 공격력 +1."
+    },
+    {
+      "id": "the_black_knight",
+      "field": "description",
+      "design": "전함: 적 도발 하수인 하나 처치.",
+      "approved": "전함: 적 도발 하수인 하나에게 피해 6. 이 피해로 처치하면 자신이 도발 획득."
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "field": "attack",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "field": "description",
+      "design": "죽메: 무작위 적 하수인 하나 지배.",
+      "approved": "죽메: 공격력 3 이하 무작위 적 하수인 하나의 기본 복사본을 소환. 후보가 없으면 내 영웅 방어도 4 획득."
+    },
+    {
+      "id": "hogger",
+      "field": "health",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "hogger",
+      "field": "description",
+      "design": "내 턴 종료 시 2/2 도발 놀 1기 소환.",
+      "approved": "내 턴 종료 시 다른 아군 하수인이 없으면 2/2 도발 놀 2기 소환. 있으면 1기 소환."
+    },
+    {
+      "id": "illidan_stormrage",
+      "field": "attack",
+      "design": 7,
+      "approved": 6
+    },
+    {
+      "id": "illidan_stormrage",
+      "field": "description",
+      "design": "내가 카드를 사용할 때마다 2/1 심연의 불꽃 소환.",
+      "approved": "내 턴에 첫 번째로 내 카드 또는 영웅 능력으로 실제 영웅 생명력을 잃으면 2/1 심연의 불꽃 1기 소환하고 방어도 2 획득."
+    },
+    {
+      "id": "baron_geddon",
+      "field": "attack",
+      "design": 7,
+      "approved": 6
+    },
+    {
+      "id": "baron_geddon",
+      "field": "health",
+      "design": 5,
+      "approved": 6
+    },
+    {
+      "id": "baron_geddon",
+      "field": "description",
+      "design": "내 턴 종료 시 자신을 제외한 모든 캐릭터에게 피해 2.",
+      "approved": "내 턴 종료 시 자신을 제외한 피해 입은 모든 하수인에게 피해 2."
+    },
+    {
+      "id": "gruul",
+      "field": "health",
+      "design": 7,
+      "approved": 8
+    },
+    {
+      "id": "gruul",
+      "field": "description",
+      "design": "매 턴 종료 시 +1/+1.",
+      "approved": "도발. 적 턴에 처음 전투 피해를 받고 살아남으면 +1/+2."
+    },
+    {
+      "id": "ragnaros",
+      "field": "attack",
+      "design": 8,
+      "approved": 7
+    },
+    {
+      "id": "ragnaros",
+      "field": "description",
+      "design": "공격 불가. 내 턴 종료 시 무작위 적 캐릭터에게 피해 8.",
+      "approved": "공격할 수 없음. 내 턴 종료 시 가장 생명력이 높은 적 하수인에게 피해 4. 연속 공명 1당 피해 +1(최대 +3). 동률 무작위. 적 하수인이 없으면 적 영웅에게 피해 3."
+    },
+    {
+      "id": "alexstrasza",
+      "field": "attack",
+      "design": 8,
+      "approved": 7
+    },
+    {
+      "id": "alexstrasza",
+      "field": "health",
+      "design": 8,
+      "approved": 9
+    },
+    {
+      "id": "alexstrasza",
+      "field": "description",
+      "design": "전함: 선택한 영웅의 생명력을 15로 설정.",
+      "approved": "전함: 내 영웅 생명력 8 회복. 실제 회복량이 6 이상이면 모든 다른 아군 하수인 생명력 +2."
+    },
+    {
+      "id": "malygos",
+      "field": "attack",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "malygos",
+      "field": "health",
+      "design": 12,
+      "approved": 10
+    },
+    {
+      "id": "malygos",
+      "field": "description",
+      "design": "주문 공격력 +5.",
+      "approved": "주문 공격력 +2. 내 턴에 처음 기본 비용 4 이상 주문을 사용하면 무작위 적 하수인에게 피해 3."
+    },
+    {
+      "id": "nozdormu",
+      "field": "description",
+      "design": "전함: 다음 상대 턴 마나 수정 2개 잠금.",
+      "approved": "전함: 상대 다음 턴에 처음 사용하는 기본 비용 4 이상 카드의 비용 2 증가."
+    },
+    {
+      "id": "onyxia",
+      "field": "attack",
+      "design": 8,
+      "approved": 7
+    },
+    {
+      "id": "onyxia",
+      "field": "description",
+      "design": "전함: 내 전장의 빈자리를 1/1 폭풍 새끼용으로 채우기.",
+      "approved": "전함: 전장 빈자리 중 최대 3곳에 1/1 폭풍 새끼용 소환. 용의 기운 시 소환된 새끼용에게 +1/+1 및 도발."
+    },
+    {
+      "id": "ysera",
+      "field": "attack",
+      "design": 4,
+      "approved": 5
+    },
+    {
+      "id": "ysera",
+      "field": "health",
+      "design": 12,
+      "approved": 10
+    },
+    {
+      "id": "ysera",
+      "field": "description",
+      "design": "내 턴 종료 시 무작위 꿈 카드 1장 획득.",
+      "approved": "내 턴 종료 시 덱에서 대형 하수인 1장 탐색. 실패하면 내 영웅 생명력 4 회복."
+    },
+    {
+      "id": "deathwing",
+      "field": "attack",
+      "design": 12,
+      "approved": 10
+    },
+    {
+      "id": "deathwing",
+      "field": "health",
+      "design": 12,
+      "approved": 10
+    },
+    {
+      "id": "deathwing",
+      "field": "description",
+      "design": "전함: 다른 모든 하수인 처치. 내 손패 전부 버림.",
+      "approved": "전함: 자신을 제외한 모든 하수인에게 피해 8. 내 손의 무작위 카드 최대 2장 버리기."
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "field": "attack",
+      "design": 6,
+      "approved": 5
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "field": "description",
+      "design": "전함: 무작위 발명품 1기 소환.",
+      "approved": "전함: 탐색 장치, 수리 로봇, 강화 로봇, 변환 장치 중 하나를 선택해 소환. 그 발명품은 다음 내 턴 시작까지 도발."
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "field": "attack",
+      "design": 5,
+      "approved": 4
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "field": "description",
+      "design": "전함: 양쪽 손에 무작위 공연 카드 1장 추가.",
+      "approved": "전함: 다른 아군 하수인의 서로 다른 실제 종족 수만큼 카드 뽑기(최대 3장, 종족 없음 제외)."
+    },
+    {
+      "id": "the_beast",
+      "field": "attack",
+      "design": 9,
+      "approved": 7
+    },
+    {
+      "id": "the_beast",
+      "field": "description",
+      "design": "죽메: 상대 전장에 3/3 협곡의 사냥꾼 소환.",
+      "approved": "죽메: 상대편에 3/3 협곡의 사냥꾼 소환. 내 턴에 전투로 사망했다면 대신 2/2로 소환."
+    },
+    {
+      "id": "hound_token",
+      "field": "description",
+      "design": "돌진.",
+      "approved": "속공."
+    },
+    {
+      "id": "ysera_awakens",
+      "field": "description",
+      "design": "꿈의 용을 제외한 모든 캐릭터에게 피해 5.",
+      "approved": "꿈결의 용 루미라를 제외한 모든 캐릭터에게 피해 5."
+    }
+  ],
+  "invalidDeckEntries": []
+}
