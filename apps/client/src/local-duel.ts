@@ -2,7 +2,8 @@ import {countQuestEvent} from '../../../packages/quest-combat.ts';
 import {validQuestCounters} from '../../../packages/quests.ts';
 import type {QuestCounters} from '../../../packages/quest-types.ts';
 import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,strategicDeck,DECK_STYLES,validateDeck,turnTimeLimitSeconds,RuleError,validateBotWeights,HERO_CLASSES,RULES} from '../../../packages/engine/src/index.ts';
-import type {Action,BattleVisualEvent,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
+import type {Action,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
+import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
 import type {BattleAnimation,RoomView,AnimationSpeed} from '../../../packages/protocol.ts';
@@ -115,14 +116,15 @@ export class LocalDuel{
     return {code:this.input.code,seat:0,mode:'bot',botEngine:'device',botDifficulty:this.input.difficulty,botTrainingGeneration:this.input.generation??0,botDeckStyle:this.style,animationSpeed:this.input.animationSpeed??'normal',status:this.state.phase==='finished'?'finished':'playing',opponentConnected:true,state:getPlayerView(this.state,0),...(ranked?{ranked:{rank:ranked.rank,deckPower:ranked.deckPower,intelligence:ranked.intelligence,reward:'pending' as const}}:{}),...(this.input.developerFree?{developerFree:true as const}:{}),...(this.input.developerTest?{developerTest:{rank:this.input.developerTest.rank,deckPower:this.input.developerTest.deckPower,intelligence:this.input.developerTest.intelligence,...(this.input.developerTest.experiment?{experiment:this.input.developerTest.experiment}:{})}}:{}),...(this.animation?{animation:structuredClone(this.animation)}:{}),...(this.deadline!==undefined?{turnDeadlineMs:this.deadline}:{})};
   }
   private apply(actor:PlayerId,action:Action,now=Date.now()){
-    const before=this.state,trace:BattleVisualEvent[]=[];
+    const before=this.state,record=recordBattlePresentation(before,this.input.code);
     const counts=this.input.ranked||this.input.campaignSeats?{...this.questCounters}:undefined;
     this.state=applyAction(before,actor,action,{
-      instanceId:opaqueCardId,visualEvent:e=>{if(trace.length<96)trace.push(e);},
+      instanceId:opaqueCardId,visualEvent:record.visualEvent,visualFrame:record.visualFrame,
       ...(counts?{combatEvent:event=>countQuestEvent(counts,0,event)}:{}),
     });
     if(counts)this.questCounters=counts;
-    this.animation=describeAcceptedAction(before,this.state,actor,action,trace);
+    const {events,presentation}=record.finish(this.state);
+    this.animation=describeAcceptedAction(before,this.state,actor,action,events,presentation);
     this.updateClock(now);
   }
   private updateClock(now:number){

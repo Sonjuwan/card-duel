@@ -202,3 +202,18 @@
 }
 .duel-screen.is-dragging .summon-reveal,
 .battle-arena:has(.aim-overlay) .summon-reveal{opacity:.16}
+
+[data-fx-owned]{visibility:hidden!important}
+.presentation-motion .presentation-actor{left:0;top:0}
+.triggered-secret-card{z-index:29}
+.triggered-secret-card>.battle-card{animation:none;outline:2px solid #d6b0fb;box-shadow:0 0 18px #a569e8a0}
+.secret-row[data-secret-reacting] .secret-gem{
+  outline:2px solid #f5ddff;
+  box-shadow:0 0 10px 4px #bd7aff;
+}
+@media(prefers-reduced-motion:no-preference){
+  .secret-row[data-secret-reacting] .secret-gem{animation:secret-react .22s ease-out both}
+  @keyframes secret-react{50%{scale:1.27;filter:brightness(1.7)}}
+}
+.fx-prevention{position:absolute;inset:38% auto auto 50%;translate:-50% 0;color:#fff2c3;
+  padding:.2em .6em;background:#2c2034;border:1px solid #f7dba6;border-radius:.45em;z-index:27}

@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {chromium} from 'playwright';
+import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
+import {CardStore} from '../../server/card-store.ts';
+import {startTutorialBattle} from '../src/tutorial-adventure.ts';
+
+const key='runehall-dawn-playtest:runehall-tutorial-v2';
+const {catalog,version}=new CardStore().read();
+const cardData=JSON.parse(readFileSync('data/cards/'+version,'utf8'));
+const hash=createHash('sha256').update(JSON.stringify(cardData)).digest('hex');
+
+function saved(secret,behind){
+  const {catalog:_,...state}=startTutorialBattle(0,catalog);
+  state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
+    attacksRemaining:1,keywords:['windfury']},
+    ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
+  state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
+  return {version:2,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
+    battle:{hash,index:0,state,shown:['0','1','2','3']}};
+}
+async function open(t,secret,mobile,behind=false){
+  const server=createSoloAppServer();
+  server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile});
+  const errors=[];
+  page.on('pageerror',e=>errors.push(String(e)));
+  t.after(()=>assert.deepEqual(errors,[]));
+  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind)});
+  await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
+  const resume=async()=>{
+    await page.getByRole('button',{name:'설정',exact:true}).click();
+    await page.getByRole('button',{name:'튜토리얼 이어하기',exact:true}).click();
+    await page.getByRole('button',{name:/모험가 마을 훈련장.*이어하기/}).click();
+    await page.locator('.battle.phase-playing').waitFor();
+  };
+  await resume();
+  await page.evaluate(()=>{
+    const seen=new Set();
+    window.battleBeats=[];
+    window.lungeTarget=undefined;
+    const scan=()=>{
+      const phase=document.querySelector('.presentation-motion');
+      const secret=document.querySelector('[data-secret-phase]');
+      if(phase?.dataset.motion==='lunge')window.lungeTarget=phase.dataset.motionTarget;
+      const next=[
+        phase&&'motion:'+phase.dataset.motion,
+        secret&&'secret:'+secret.dataset.secretPhase,
+        document.querySelector('.enemy-hero-zone [data-secret-reacting]')&&'secret:icon',
+        document.querySelector('.enemy-board [data-preview-minion]')&&'defender',
+      ];
+      for(const beat of next){if(beat&&!seen.has(beat)){seen.add(beat);window.battleBeats.push(beat);}}
+    };
+    const observer=new MutationObserver(scan);
+    observer.observe(document.querySelector('.battle-arena'),{attributes:true,childList:true,subtree:true,attributeFilter:['data-motion','data-secret-reacting','data-secret-phase']});
+    scan();
+  });
+  const attack=async(id='t006-attacker')=>{
+    await page.locator('[data-action-source="minion:'+id+'"]').press('Enter');
+    await page.locator('.enemy-hero-zone .hero-portrait.is-targeted').press('Enter');
+  };
+  return {page,resume,attack};
+}
+
+for(const mobile of [false,true]){
+  test('renders the trap before canceling with no contact on '+(mobile?'landscape mobile':'desktop'),{timeout:60000},async t=>{
+    const {page,attack}=await open(t,'freeze_trap',mobile);
+    await attack();
+    await page.locator('[data-secret-phase="card"] [data-preview-card="freeze_trap"]').waitFor();
+    await page.locator('[data-motion="cancel"]').waitFor();
+    assert.deepEqual(await page.evaluate(()=>window.battleBeats),[
+      'motion:prepare','secret:icon','secret:card','secret:effect','motion:cancel',
+    ]);
+    await page.locator('[data-preview-minion="t006-attacker"]').waitFor({state:'detached'});
+    assert.equal(await page.locator('[data-preview-card="ice_block"]').count(),0);
+  });
+
+  test('resumes against the summoned defender on '+(mobile?'landscape mobile':'desktop'),{timeout:60000},async t=>{
+    const {page,attack}=await open(t,'noble_sacrifice',mobile);
+    await attack();
+    await page.locator('[data-secret-phase="card"] [data-preview-card="noble_sacrifice"]').waitFor();
+    await page.waitForFunction(()=>window.battleBeats.includes('motion:return'),null,{timeout:5000});
+    const {beats,lungeTarget}=await page.evaluate(()=>({beats:window.battleBeats,lungeTarget:window.lungeTarget}));
+    assert.ok(lungeTarget&&lungeTarget!=='1');
+    assert.ok(beats.indexOf('secret:effect')<beats.indexOf('defender'));
+    assert.ok(beats.indexOf('defender')<beats.indexOf('motion:lunge'));
+    assert.ok(beats.includes('motion:contact'));
+    await page.locator('.presentation-motion').waitFor({state:'detached'});
+    assert.equal(await page.locator('[data-fx-owned]').count(),0);
+  });
+}
+
+test('reload during the secret reveal uses saved results and clears the old playback',{timeout:60000},async t=>{
+  const {page,resume,attack}=await open(t,'freeze_trap',false);
+  await attack();
+  await page.locator('[data-secret-phase="card"]').waitFor();
+  const revision=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state.revision,key);
+  await page.reload();
+  await resume();
+  assert.equal(await page.locator('.presentation-motion, [data-secret-phase], [data-fx-owned]').count(),0);
+  assert.equal(await page.locator('[data-preview-minion="t006-attacker"]').count(),0);
+  assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state.revision,key),revision);
+});
+
+test('an input during the reveal waits for handoff and reaches the engine once',{timeout:60000},async t=>{
+  const {page,attack}=await open(t,'noble_sacrifice',true,true);
+  await attack();
+  await page.locator('[data-secret-phase="card"]').waitFor();
+  const rev=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state.revision,key);
+  const accepted=await rev();
+  await page.getByRole('button',{name:'턴 종료',exact:true}).tap();
+  assert.equal(await rev(),accepted);
+  await page.waitForFunction(({key,accepted})=>JSON.parse(localStorage.getItem(key)).battle.state.revision>accepted,{key,accepted});
+  assert.ok((await page.evaluate(()=>window.battleBeats)).includes('motion:return'));
+});

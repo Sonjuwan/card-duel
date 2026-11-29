@@ -1,7 +1,7 @@
 import {clearMortal,emitCombat,markMortal,observedSummon,observingCombat} from './combat-observation.ts';
 import type {CombatCause,CombatSource} from './combat-observation.ts';
 import type { Card, Catalog, CardInstance, Effect, EffectCondition, GameState, Keyword, Minion, Player, PlayerId, Selector, TargetRule, Tribe } from './types.ts';
-import { emitVisual, log, RULES, TRIBES, integer, other, random, record, requireRule, validPlayer } from './rules.ts';
+import { emitVisual, emitVisualBoundary, withVisualCause, log, RULES, TRIBES, integer, other, random, record, requireRule, validPlayer } from './rules.ts';
 import {currentCost} from './costs.ts';
 import {deployedTypes} from './deployment.ts';
 import {unknownEffectFields,unknownConditionFields} from './card-schema.ts';
@@ -397,6 +397,13 @@ function temporaryCharge(m:Minion,active:boolean){
   if(active)m.attacksRemaining=Math.max(m.attacksRemaining,(hasKeyword(m,'windfury')?2:1)-(m.attacksMadeThisTurn??0));
 }
 export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,ops:EffectOps):void {
+  const source=ctx.source;
+  if(source?.kind==='minion'){
+    const {instanceId,cardId}=source.minion;
+    withVisualCause(s,{kind:'minion',side:source.player,instanceId,cardId},()=>resolveEffectList(s,effects,ctx,ops));
+  }else resolveEffectList(s,effects,ctx,ops);
+}
+function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:EffectOps):void {
   const p=s.players[ctx.owner],tracking=observingCombat(s);
   let cause:CombatCause|undefined;
   let comboReported=false;
@@ -1057,5 +1064,6 @@ export function resolveEffects(s:GameState,effects:Effect[],ctx:EffectContext,op
       }
     }
     ops.settle();
+    emitVisualBoundary(s,{kind:'effectSettled'});
   }
 }

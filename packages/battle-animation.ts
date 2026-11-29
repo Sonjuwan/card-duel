@@ -1,15 +1,16 @@
 import type { BattleVisualEvent, GameState, PlayerId, Target } from './engine/src/index.ts';
+import type {BattlePresentation} from './battle-presentation.ts';
 import type { BattleAnimation } from './protocol.ts';
 
 /** Called only after applyAction accepted the transaction. Whitelist every
  * field, rather than forwarding the untrusted action or private game state. */
-export function describeAcceptedAction(before:GameState,after:GameState,actor:PlayerId,action:unknown,trace?:readonly BattleVisualEvent[]):BattleAnimation|undefined {
+export function describeAcceptedAction(before:GameState,after:GameState,actor:PlayerId,action:unknown,trace?:readonly BattleVisualEvent[],presentation?:BattlePresentation):BattleAnimation|undefined {
   if(before.phase!=='playing'||!action||typeof action!=='object')return;
   const a=action as Record<string,unknown>,p=before.players[actor];
   // Exclude transient objects that were never visible in either snapshot.
   const publicIds=new Set([...before.players,...after.players].flatMap(p=>p.board.map(m=>m.instanceId)));
-  const events=trace?.filter(e=>!('target' in e)||e.target.kind==='hero'||publicIds.has(e.target.instanceId));
-  const base={revision:after.revision,actor,...(events?{events:[...events]}:{})};
+  const events=presentation?.complete?trace:trace?.filter(e=>!('target' in e)||e.target.kind==='hero'||publicIds.has(e.target.instanceId));
+  const base={revision:after.revision,actor,...(events?{events:[...events]}:{}),...(presentation?{presentation}:{})};
   let target:Target|undefined;
   if(a.target&&typeof a.target==='object'){
     const t=a.target as Record<string,unknown>;
@@ -18,7 +19,7 @@ export function describeAcceptedAction(before:GameState,after:GameState,actor:Pl
   }
   const aimed=target?{target}:{};
   const combat=events?.find(e=>e.kind==='combat');
-  const strike={...(combat&&'target' in combat?{target:combat.target}:aimed),...(trace&&!combat?{blocked:true}:{})};
+  const strike={...(combat&&'target' in combat?{target:combat.target}:aimed),...(presentation?.complete?{originalTarget:target,...(presentation.steps.some(step=>step.event.kind==='attackCanceled')?{blocked:true}:{})}:trace&&!combat?{blocked:true}:{})};
   switch(a.type){
     case 'playCard':{
       const instance=p.hand.find(c=>c.instanceId===a.instanceId);

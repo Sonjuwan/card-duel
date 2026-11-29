@@ -28,7 +28,7 @@ export function fxFramePressure(previous:number,deltaMs:number){return Number.is
 /** Turn/choice cues with no public visual result still need their scheduled
  * audio/impact callback, but not a high-DPR canvas or 60fps paint loop. */
 export function fxNeedsCanvasAnimation(animation:BattleAnimation,impacts:readonly FxImpact[]):boolean{
-  return (animation.kind!=='turn'&&animation.kind!=='choice')||impacts.length>0||!!animation.events?.some(e=>e.kind==='secretTriggered');
+  return (animation.kind!=='turn'&&animation.kind!=='choice')||impacts.length>0||!!animation.events?.some(e=>e.kind==='secretTriggered'||e.kind==='deathrattle'||e.kind==='fatigue');
 }
 export const FX_AUTO_RECOVERY_MS=8000;
 /** Carry short-lived pressure across cues rather than paying the detection

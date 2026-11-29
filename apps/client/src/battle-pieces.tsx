@@ -259,8 +259,8 @@ function SecretGem({card,name}:{card?:Card;name?:string}){
   const hover=useCardHover(card?{card}:null);
   return <span className="secret-gem" title={name??'비공개 비밀'} tabIndex={card?0:undefined} onPointerEnter={e=>{if(card&&e.pointerType!=='touch')hover.start(e.currentTarget);}} onPointerLeave={hover.leave} onPointerCancel={hover.clear} onFocus={e=>{if(card)hover.start(e.currentTarget);}} onBlur={hover.leave}>?</span>;
 }
-export function Secrets({count,names,cards}:{count:number;names?:string[];cards?:Card[]}){
-  return <div className="secret-row" aria-label={`${names?'내 비밀':'상대 비밀'} ${count}개${names?.length?', '+names.join(', '):''}`} title={names?`내 비밀: ${names.join(', ')||'없음'}`:`상대 비밀 ${count}개 (이름 비공개)`}>{Array.from({length:count},(_,i)=><SecretGem key={i} card={cards?.[i]} name={names?.[i]}/>)}{count===0&&<small>비밀 없음</small>}</div>;
+export function Secrets({count,names,cards,reacting}:{count:number;names?:string[];cards?:Card[];reacting?:boolean}){
+  return <div className="secret-row" data-secret-reacting={reacting||undefined} aria-label={`${names?'내 비밀':'상대 비밀'} ${count}개${names?.length?', '+names.join(', '):''}`} title={names?`내 비밀: ${names.join(', ')||'없음'}`:`상대 비밀 ${count}개 (이름 비공개)`}>{Array.from({length:count},(_,i)=><SecretGem key={i} card={cards?.[i]} name={names?.[i]}/>)}{count===0&&<small>비밀 없음</small>}</div>;
 }
 export function CardInspector({item,catalog}:{item:Inspectable|null;catalog:Catalog}){
   if(!item)return <div className="card-inspector empty"><Sigil kind="deck"/><b>카드 확인</b><p>카드를 가리키거나 터치하면 능력과 상태가 표시됩니다.</p></div>;

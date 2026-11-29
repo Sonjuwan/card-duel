@@ -1,4 +1,5 @@
 import type { Deck, HeroClass, PlayerId, PlayerView, Action, BotDifficulty, Target, BattleVisualEvent, BotWeights, DeckStyle } from './engine/src/index.ts';
+import type {BattlePresentation} from './battle-presentation.ts';
 import type {RankedRewardSummary} from './account-protocol.ts';
 /** Only accepted, public actions are shared. Secret identities, hand instance IDs and deck choices never appear here. */
 export type BattleAnimationKind='summon'|'spell'|'weapon'|'secret'|'coin'|'attack'|'heroAttack'|'power'|'turn'|'choice';
@@ -6,6 +7,7 @@ export interface BattleAnimation {
   revision:number; actor:PlayerId; kind:BattleAnimationKind;
   cardId?:string; attackerId?:string; target?:Target; heavy?:boolean; choice?:number;
   blocked?:boolean; events?:BattleVisualEvent[];
+  originalTarget?:Target; presentation?:BattlePresentation;
 }
 /** The same timing controls the client playback and the default AI pacing. */
 export function battleAnimationTiming(animation:BattleAnimation):{duration:number;impact:number}{

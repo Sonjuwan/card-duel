@@ -327,6 +327,18 @@ export type BattleVisualEvent =
   | {kind:'combat';target:Target;side:PlayerId}
   | {kind:'secretTriggered';cardId:string;side:PlayerId}
   | {kind:'discard';cardId:string;side:PlayerId};
+/** Presentation-only boundaries emitted by the rules at their actual execution point. */
+export type BattleVisualBoundary =
+  | {kind:'effectSettled'|'combatResolved'|'attackCanceled'}
+  | {kind:'causeClosed'}
+  | {kind:'causeOpened';source:BattleVisualSource}
+  | {kind:'summoned';side:PlayerId;target:Target}
+  | {kind:'prevented';side:PlayerId;target:Target;reason:'immune'|'buffer'|'protected'};
+export type BattleVisualSource =
+  | {kind:'minion';side:PlayerId;instanceId:string;cardId:string}
+  | {kind:'secret'|'weapon';side:PlayerId;cardId:string}
+  | {kind:'anonymous';side:PlayerId};
+export type BattleVisualObservation=BattleVisualEvent|BattleVisualBoundary;
 export type Action =
   | { type: 'mulligan'; replace: string[] }
   | { type: 'playCard'; instanceId: string; target?: Target; secondTarget?: Target; position?: number; choice?:number }

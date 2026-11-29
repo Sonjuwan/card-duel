@@ -17,7 +17,7 @@ const clamp=(n:number)=>Math.max(0,Math.min(1,n));
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
 const point=(a:Point,b:Point,t:number):Point=>({x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t)});
 const targetKey=(target:Target)=>target.kind==='hero'?'hero:'+target.player:'minion:'+target.instanceId;
-function elementFor(arena:HTMLElement,target:Target,seat:PlayerId):HTMLElement|undefined{
+export function elementFor(arena:HTMLElement,target:Target,seat:PlayerId):HTMLElement|undefined{
   if(target.kind==='hero')return arena.querySelector<HTMLElement>(target.player===seat?'.self-hero-zone .hero-portrait':'.enemy-hero-zone .hero-portrait')??undefined;
   return [...arena.querySelectorAll<HTMLElement>('[data-preview-minion]')].find(el=>el.dataset.previewMinion===target.instanceId);
 }
@@ -107,12 +107,13 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     const heroTarget:Target={kind:'hero',player:a.actor};
     const actor=a.actor===seat?cue.before.state.self:cue.before.state.opponent;
     const actorClass=actor.heroClass;
-    const theme=a.kind==='power'&&actor.shadowformLevel?'shadow':animationTheme(a,card,actorClass);
+    const sourceCard=cue.source&&'cardId' in cue.source?catalog[cue.source.cardId]:undefined;
+    const theme=a.kind==='power'&&actor.shadowformLevel?'shadow':animationTheme(a,sourceCard??card,actorClass);
     const attack=a.kind==='attack'||a.kind==='heroAttack';
-    const caster=attack&&a.attackerId?elementFor(arena,{kind:'minion',instanceId:a.attackerId},seat):a.kind==='power'?arena.querySelector<HTMLElement>(side==='self'?'.self-hero-zone .hero-power':'.enemy-hero-zone .hero-power'):elementFor(arena,heroTarget,seat);
+    const caster=cue.source?.kind==='minion'?elementFor(arena,{kind:'minion',instanceId:cue.source.instanceId},seat):attack&&a.attackerId?elementFor(arena,{kind:'minion',instanceId:a.attackerId},seat):a.kind==='power'?arena.querySelector<HTMLElement>(side==='self'?'.self-hero-zone .hero-power':'.enemy-hero-zone .hero-power'):elementFor(arena,heroTarget,seat);
     const from=center(caster)??boardCenter;
     const intended=a.target?center(elementFor(arena,a.target,seat)):undefined;
-    const impacts=impactChanges(cue.before.state,cue.after.state,seat,a.events);
+    const impacts=cue.opening?[]:impactChanges(cue.before.state,cue.after.state,seat,a.events);
     const spellEffects=card?.kind==='spell'?(card.choices?.[a.choice??-1]?.effects??card.effects??[]):[];
     const areaSpell=spellEffects.some(effect=>effect.kind==='damageSplash'||effect.kind==='brawl'||
       'target' in effect&&/(?:Minions|Characters)$|adjacent/i.test(effect.target));
@@ -172,7 +173,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       const el=elementFor(arena,i.target,seat);
       return el&&typeof el.animate==='function'&&center(el)?.fullyVisible?[{ghost:el.cloneNode(true) as HTMLElement,box:el.getBoundingClientRect(),death:departureVisual(i)==='death',isAttacker:i.target.kind==='minion'&&i.target.instanceId===a.attackerId,key:targetKey(i.target)}]:[];
     });
-    if(attack&&caster&&center(caster)?.fullyVisible&&!reduced&&typeof caster.animate==='function'){
+    if(attack&&!cue.residual&&caster&&center(caster)?.fullyVisible&&!reduced&&typeof caster.animate==='function'){
       const dx=to.x-from.x,dy=to.y-from.y,at=cue.impact/cue.duration,reach=a.blocked ? .60 : .91;
       const box=caster.getBoundingClientRect(),ghost=caster.cloneNode(true) as HTMLElement;
       ghost.removeAttribute('data-preview-minion');ghost.removeAttribute('data-preview-card');ghost.removeAttribute('data-action-source');
@@ -267,7 +268,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         const reverse=node.dataset.direction==='into';
         const from=reverse?home:deck,to=node.dataset.burned==='true'?{x:deck.x-38,y:deck.y}:reverse?deck:home;
         const position=(p:Point)=>`translate(${p.x}px,${p.y}px) translate(-50%,-50%)`;
-        const duration=Math.min(840,cue.duration-120);
+        const duration=Math.max(1,Math.min(840,cue.duration-120));
         const delay=Math.min(Math.max(0,cue.duration-duration-50),Math.max(0,cue.impact-duration*.62)+index*85);
         animations.push(node.animate([
           {transform:position(from)+' scale(.52)',opacity:0},
@@ -289,15 +290,16 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     };
     const hasDeath=trace.some(event=>event.kind==='death');
     const secretBeat=Math.max(0,trace.findIndex(event=>event.kind==='secretTriggered'))*35;
-    playBattleSound(a,theme,'start');
-    if(attack)timeouts.push(setTimeout(()=>playBattleSound(a,theme,'lunge'),cue.windup??0));
+    if(!cue.residual)playBattleSound(a,theme,'start');
+    if(attack&&!cue.residual)timeouts.push(setTimeout(()=>playBattleSound(a,theme,'lunge'),cue.windup??0));
     const impact=()=>{
-      if(impacted||document.hidden)return;impacted=true;playBattleSound(a,theme,'impact',feedback);playBattleHaptic(a,feedback,seat);
+      if(impacted||document.hidden)return;impacted=true;if(!cue.residual||attack||impacts.length&&feedback.kind!=='neutral')
+        playBattleSound(a,theme,'impact',cue.prevention&&feedback.kind==='neutral'?{...feedback,kind:'blocked'}:feedback);if(!cue.residual||attack)playBattleHaptic(a,feedback,seat);
       if(feedback.shake>0&&!reduced&&!spatialInvalid){
         for(const change of impacts.filter(change=>change.kind==='damage'||change.kind==='shield')){
           const struck=elementFor(arena,change.target,seat)?.querySelector('.minion-medallion,.hero-emblem');
           const shift=attack?Math.round(2+impactTier*1.5):5;
-          struck?.animate([{translate:'0'},{translate:`${-shift}px 2px`},{translate:`${shift-1}px -2px`},{translate:'0'}],{duration:attack?140+impactTier*12:270,easing:'ease-out'});
+          if(struck)animations.push(struck.animate([{translate:'0'},{translate:`${-shift}px 2px`},{translate:`${shift-1}px -2px`},{translate:'0'}],{duration:attack?140+impactTier*12:270,easing:'ease-out'}));
         }
       }
       const departureSound=departureSoundKind(impacts);
@@ -321,12 +323,12 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       if(document.hidden||canvasInvalid)return;
       if(quality==='auto'&&!reduced&&lastFrame>0){slowFrames=fxFramePressure(slowFrames,now-lastFrame);if(slowFrames>=3){adaptiveUntil.current=fxAutoAdaptation(adaptiveUntil.current,now,slowFrames,quality,reduced).until;if(!adapted){adapted=true;budget.particleDensity*=.6;budget.frameInterval=Math.max(budget.frameInterval,1000/30);}}}
       lastFrame=now;
-      const elapsed=now-start,p=clamp(elapsed/cue.impact),u=clamp((elapsed-cue.impact)/Math.max(1,cue.duration-cue.impact));
+      const elapsed=now-start,p=clamp(elapsed/Math.max(1,cue.impact)),u=clamp((elapsed-cue.impact)/Math.max(1,cue.duration-cue.impact));
       if(elapsed>=cue.impact)impact();
       if(ctx&&(now-lastPaint>=budget.frameInterval-1||elapsed>=cue.duration)){lastPaint=now;
         refreshScrolledAnchors();
         ctx.clearRect(0,0,rect.width,rect.height);
-        if(!reduced&&!spatialInvalid&&elapsed<cue.impact){
+        if(!reduced&&!spatialInvalid&&elapsed<cue.impact&&(!cue.opening||summon)){
           if(anchoredSpell||a.kind==='power'&&!powerProjectile){
             radial(ctx,to,18+30*p,FX_COLORS[theme],.55*(1-p));
             ring(ctx,to,14+36*p,FX_COLORS[theme][1],p*.7,3);
@@ -357,7 +359,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         }
         if(elapsed>=cue.impact){
           resolveNewPositions();
-          if(!reduced&&!spatialInvalid&&a.kind!=='turn'&&a.kind!=='choice')burst(ctx,to,u,a.blocked||feedback.kind==='armor'?'gold':theme,attack?.7+impactTier*.28:a.heavy&&feedback.kind!=='armor'?1.65:1.0,a.revision,budget.particleDensity,particlesFor);
+          if(!reduced&&!spatialInvalid&&(!cue.opening||summon)&&a.kind!=='turn'&&a.kind!=='choice')burst(ctx,to,u,a.blocked||feedback.kind==='armor'?'gold':theme,attack?.7+impactTier*.28:a.heavy&&feedback.kind!=='armor'?1.65:1.0,a.revision,budget.particleDensity,particlesFor);
           if(!reduced)for(const [index,event] of trace.entries()){
             if(event.kind!=='fatigue'&&event.kind!=='deathrattle')continue;
             const p=event.kind==='deathrattle'?positions.get(targetKey(event.target)):center(elementFor(arena,event.target,seat));
@@ -376,7 +378,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
             if(elapsed-cue.impact<delay)continue;
             const progress=clamp((elapsed-cue.impact-delay)/Math.max(1,recovery-delay));
             const label=defenseImpactLabel(event),col:FxTheme=summon?.theme??(event.kind==='heal'?'nature':event.kind==='freeze'?'ice':label?'gold':event.kind==='leave'?(departureVisual(event)==='death'?'dust':'arcane'):theme);
-            if(!reduced&&(spatialInvalid||Math.hypot(pt.x-to.x,pt.y-to.y)>20))burst(ctx,pt,progress,col,event.kind==='leave'?1.15:.72,a.revision+i*11,budget.particleDensity,particlesFor);
+            if(!reduced&&(cue.residual&&!attack||spatialInvalid||Math.hypot(pt.x-to.x,pt.y-to.y)>20))burst(ctx,pt,progress,col,event.kind==='leave'?1.15:.72,a.revision+i*11,budget.particleDensity,particlesFor);
             if(!reduced&&summon)ring(ctx,pt,20+38*progress,FX_COLORS[col][1],(1-progress)*.75,2,.42);
             if(!reduced&&event.kind==='leave'){const colors=FX_COLORS[departureVisual(event)==='death'?'dust':'arcane'];radial(ctx,pt,40+45*progress,colors,(1-progress)*.6);}
             if(label&&!reduced)ring(ctx,pt,25+35*u,FX_COLORS.gold[1],(1-u)*.9,3);
@@ -408,8 +410,8 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       else {if(!impacted)impact();ctx?.clearRect(0,0,rect.width,rect.height);}
     };
     if(ctx)frame=requestAnimationFrame(paint);
-    timeouts.push(setTimeout(impact,cue.impact));
-    return()=>{stopBattleHaptics();cancelAnimationFrame(frame);for(const t of timeouts)clearTimeout(t);for(const animation of animations)animation.cancel();for(const ghost of ghosts)ghost.remove();for(const boardRow of rows)boardRow.removeEventListener('scroll',onBoardScroll);window.removeEventListener('resize',onResize);resizeObserver?.disconnect();if(reveal)reveal.style.removeProperty('visibility');ctx?.clearRect(0,0,rect.width,rect.height);};
+    if(cue.impact===0)impact();else timeouts.push(setTimeout(impact,cue.impact));
+    return()=>{if(!cue.residual)stopBattleHaptics();cancelAnimationFrame(frame);for(const t of timeouts)clearTimeout(t);for(const animation of animations)animation.cancel();for(const ghost of ghosts)ghost.remove();for(const boardRow of rows)boardRow.removeEventListener('scroll',onBoardScroll);window.removeEventListener('resize',onResize);resizeObserver?.disconnect();if(reveal)reveal.style.removeProperty('visibility');ctx?.clearRect(0,0,rect.width,rect.height);};
   },[cue,arenaRef,card,catalog]);
   if(!cue)return null;
   const a=cue.animation,own=a.actor===cue.before.seat,showCard=!!card||a.kind==='secret';
@@ -422,6 +424,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
   return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
     {transfers.map((transfer,index)=><span key={index} className="fx-deck-transfer" data-side={transfer.side} data-direction={transfer.direction} data-burned={transfer.burned}><LocalCardBack/></span>)}
     <canvas ref={canvas} className="battle-fx-canvas"/>
+    {cue.prevention&&<span className="fx-prevention">{cue.prevention}</span>}
     {showCard&&<div className={a.kind==='summon'?'fx-summon-origin':'fx-play-card'} ref={cardReveal}>
       {a.kind==='summon'&&card?<span className="fx-summon-portrait"><LocalCardArt card={card}/></span>
         :card?<BattleCard card={card}/>:<div className="fx-secret-card"><LocalCardBack/><strong>비밀 설치</strong></div>}

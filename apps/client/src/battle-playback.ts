@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { scaledBattleTiming } from '../../../packages/protocol.ts';
+import {stopBattleHaptics} from './battle-haptics.ts';
+import {makePresentationPlan} from './battle-presentation-plan.ts';
+import type {BattleVisualSource} from '../../../packages/engine/src/index.ts';
+import type {PresentationFrame} from './battle-presentation-plan.ts';
 import type { BattleAnimation, RoomView } from '../../../packages/protocol.ts';
 
 export const discardRevealDuration=(speed:RoomView['animationSpeed'])=>speed==='fast'?1375:2500;
-export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number};
+export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;prevention?:string;source?:BattleVisualSource};
 export function freshAcceptedAnimation(before:RoomView,after:RoomView):BattleAnimation|null{
   if(before.code!==after.code||before.seat!==after.seat||before.state?.phase!=='playing'||!after.state||after.state.revision!==before.state.revision+1||after.animation?.revision!==after.state.revision)return null;
   return after.animation;
@@ -32,11 +36,12 @@ export class PlaybackTimeline {
   private onView:(view:RoomView)=>void;
   private onCue:(cue:PlaybackCue|null)=>void;
   private clock:PlaybackClock;
+  private onFrame:(frame:PresentationFrame|null)=>void;
   private attackCredit:(animation:BattleAnimation)=>number;
-  constructor(initial:RoomView,onView:(view:RoomView)=>void,onCue:(cue:PlaybackCue|null)=>void,clock:PlaybackClock=realClock,attackCredit:(animation:BattleAnimation)=>number=()=>0){
-    this.current=initial;this.latest=initial;this.onView=onView;this.onCue=onCue;this.clock=clock;this.attackCredit=attackCredit;
+  constructor(initial:RoomView,onView:(view:RoomView)=>void,onCue:(cue:PlaybackCue|null)=>void,clock:PlaybackClock=realClock,attackCredit:(animation:BattleAnimation)=>number=()=>0,onFrame:(frame:PresentationFrame|null)=>void=()=>{}){
+    this.current=initial;this.latest=initial;this.onView=onView;this.onCue=onCue;this.clock=clock;this.attackCredit=attackCredit;this.onFrame=onFrame;
   }
-  dispose(){for(const t of this.timers)this.clock.cancel(t);this.timers=[];this.pending=[];this.running=false;}
+  dispose(){for(const t of this.timers)this.clock.cancel(t);this.timers=[];this.pending=[];this.running=false;this.onFrame(null);}
   /** Background tabs may throttle timers. Skip only presentation, not any
    * accepted game state; resuming never replays the skipped animations. */
   setVisible(visible:boolean){
@@ -50,8 +55,43 @@ export class PlaybackTimeline {
   private process(){
     if(this.running)return;
     const next=this.pending.shift();if(!next)return;
-    const playback=nextPlayback(this.current,next);
+    let playback:PlaybackCue|null=null;
+    try{playback=nextPlayback(this.current,next);}
+    catch{this.onFrame(null);}
     if(!playback){this.show(next);this.process();return;}
+    if(playback.animation.presentation){
+      let plan:ReturnType<typeof makePresentationPlan>=null;
+      try{plan=makePresentationPlan(this.current,next,playback.animation,this.attackCredit(playback.animation));}
+      catch{/* An incomplete protocol record falls back to the accepted room below. */}
+      if(!plan){this.onFrame(null);this.show(next);this.onCue(null);this.process();return;}
+      this.running=true;
+      const strike=plan.frames.find(frame=>frame.motion?.kind==='contact');
+      const firstImpact=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.events?.some(event=>
+        event.kind==='damage'||event.kind==='heal'||event.kind==='shield'));
+      const death=plan.frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='death'));
+      this.onCue({...playback,duration:plan.duration,impact:firstImpact?.at??strike?.at??Math.min(playback.impact,plan.duration),
+        deathAt:death?.at});
+      const groups=new Map<number,PresentationFrame[]>();
+      for(const frame of plan.frames){
+        const list=groups.get(frame.at)??[];
+        list.push(frame);groups.set(frame.at,list);
+      }
+      for(const [at,frames] of groups){
+        const present=()=>{
+          for(const frame of frames){
+            this.onFrame(frame);
+            if(frame.room)this.show(frame.room);
+          }
+        };
+        if(at===0)present();
+        else this.timers.push(this.clock.schedule(present,at));
+      }
+      this.timers.push(this.clock.schedule(()=>{
+        this.show(next);this.onFrame({at:plan.duration,secret:null,motion:undefined});
+        this.onCue(null);this.timers=[];this.running=false;this.process();
+      },plan.duration));
+      return;
+    }
     if(playback.windup!==undefined&&playback.contact!==undefined&&playback.returnAt!==undefined){
       const windup=playback.windup;
       const credit=Math.min(windup,this.attackCredit(playback.animation));
@@ -93,9 +133,30 @@ export class PlaybackTimeline {
 /** Preserve authoritative snapshots but display them at their impact beat. */
 export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCredit?:(animation:BattleAnimation)=>number){
   const [shown,setShown]=useState(incoming),[cue,setCue]=useState<PlaybackCue|null>(null);
-  const timeline=useRef<PlaybackTimeline|null>(null);
-  if(!timeline.current)timeline.current=new PlaybackTimeline(incoming,setShown,setCue,realClock,attackCredit);
+  const [effects,setEffects]=useState<{id:number;cue:PlaybackCue}[]>([]);
+  const [motion,setMotion]=useState<PresentationFrame['motion']>();
+  const [secret,setSecret]=useState<PresentationFrame['secret']>();
+  const timeline=useRef<PlaybackTimeline|null>(null),nextEffect=useRef(0);
+  const fxTimers=useRef(new Map<number,ReturnType<typeof setTimeout>>());
+  const present=(frame:PresentationFrame|null)=>{
+    if(!frame){
+      for(const timer of fxTimers.current.values())clearTimeout(timer);
+      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);
+      return;
+    }
+    if('motion' in frame)setMotion(frame.motion);
+    if('secret' in frame)setSecret(frame.secret);
+    if(frame.fx){
+      const effect={id:++nextEffect.current,cue:frame.fx};
+      setEffects(current=>[...current.slice(-7),effect]);
+      fxTimers.current.set(effect.id,setTimeout(()=>{
+        fxTimers.current.delete(effect.id);
+        setEffects(current=>current.filter(item=>item.id!==effect.id));
+      },frame.fx.duration));
+    }
+  };
+  if(!timeline.current)timeline.current=new PlaybackTimeline(incoming,setShown,setCue,realClock,attackCredit,present);
   useEffect(()=>{timeline.current!.setVisible(!globalThis.document?.hidden);timeline.current!.receive(incoming,connected);},[incoming,connected]);
   useEffect(()=>{const visibility=()=>timeline.current?.setVisible(!globalThis.document?.hidden);document.addEventListener('visibilitychange',visibility);return()=>{document.removeEventListener('visibilitychange',visibility);timeline.current?.dispose();};},[]);
-  return {room:shown,cue,playing:!!cue||shown.state?.revision!==incoming.state?.revision};
+  return {room:shown,cue,effects,motion,secret,playing:!!cue||shown.state?.revision!==incoming.state?.revision};
 }

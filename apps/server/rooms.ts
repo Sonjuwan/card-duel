@@ -3,10 +3,11 @@ import {collectionBotDeck} from '../../packages/collection-bot-deck.ts';
 import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { applyAction, createGame, getPlayerView, RuleError, validateDeck, HERO_CLASSES, strategicDeck, DECK_STYLES, rankBotActions, isBotDifficulty, turnTimeLimitSeconds } from '../../packages/engine/src/index.ts';
 import {snapshotCatalog,snapshotBattleCatalog} from '../../packages/engine/src/catalog-snapshot.ts';
-import type { Action,BattleVisualEvent, BotWeights, Catalog, Deck, GameState, HeroClass, PlayerId, RuntimeOptions, BotDifficulty,DeckStyle } from '../../packages/engine/src/index.ts';
+import type { Action, BotWeights, Catalog, Deck, GameState, HeroClass, PlayerId, RuntimeOptions, BotDifficulty,DeckStyle } from '../../packages/engine/src/index.ts';
 import type { RoomView, Session,FailureCode } from '../../packages/protocol.ts';
 import { battleAnimationTiming } from '../../packages/protocol.ts';
 import type { BattleAnimation } from '../../packages/protocol.ts';
+import {recordBattlePresentation} from '../../packages/battle-presentation.ts';
 import { describeAcceptedAction } from './battle-animation.ts';
 import { aiCatalogHash,readGameChampion } from './ai-profile-store.ts';
 import type {AccountActiveRoom,AccountRole,AccountView,AccountProfile,GrowthView,MatchAward,RankInfo,RankedRewardSummary} from '../../packages/account-protocol.ts';
@@ -285,9 +286,10 @@ export class RoomService {
     return animation?battleAnimationTiming(animation).duration+170:350;
   }
   private applyRoomAction(r:Room,actor:PlayerId,action:unknown,now=this.clock()){
-    const before=r.state!,events:BattleVisualEvent[]=[];
-    const after=applyAction(before,actor,action,{...runtime,visualEvent:event=>{if(events.length<96)events.push(event);}});
-    r.state=after;r.animation=describeAcceptedAction(before,after,actor,action,events);
+    const before=r.state!,record=recordBattlePresentation(before,r.code);
+    const after=applyAction(before,actor,action,{...runtime,visualEvent:record.visualEvent,visualFrame:record.visualFrame});
+    const {events,presentation}=record.finish(after);
+    r.state=after;r.animation=describeAcceptedAction(before,after,actor,action,events,presentation);
     this.captureRankedResult(r);
     this.updateTurnClock(r,now);
   }

@@ -35,6 +35,16 @@ export function SummonReveal({cue,catalog,seat,arena,enabled}:{
     return()=>document.removeEventListener('visibilitychange',hide);
   },[]);
 
+  useLeftRevealPosition(arena,overlay,face);
+
+  if(!face||!enabled)return null;
+  return <div key={face.revision} ref={overlay} className="summon-reveal" data-summon-side={face.actor===seat?'own':'enemy'} data-summon-revision={face.revision}
+    style={{'--summon-reveal-time':SUMMON_REVEAL_MS+'ms'} as React.CSSProperties} inert aria-hidden="true">
+    <BattleCard card={face.card} displayOnly/>
+  </div>;
+}
+
+export function useLeftRevealPosition(arena:RefObject<HTMLDivElement|null>,overlay:RefObject<HTMLDivElement|null>,key:unknown){
   useLayoutEffect(()=>{
     const table=arena.current,element=overlay.current;
     const rail=table?.querySelector<HTMLElement>('.arena-left');
@@ -54,11 +64,5 @@ export function SummonReveal({cue,catalog,seat,arena,enabled}:{
     const contents=new MutationObserver(position);
     contents.observe(rail,{childList:true,subtree:true});
     return()=>{observer.disconnect();contents.disconnect();};
-  },[arena,face,enabled]);
-
-  if(!face||!enabled)return null;
-  return <div key={face.revision} ref={overlay} className="summon-reveal" data-summon-side={face.actor===seat?'own':'enemy'} data-summon-revision={face.revision}
-    style={{'--summon-reveal-time':SUMMON_REVEAL_MS+'ms'} as React.CSSProperties} inert aria-hidden="true">
-    <BattleCard card={face.card} displayOnly/>
-  </div>;
+  },[arena,overlay,key]);
 }

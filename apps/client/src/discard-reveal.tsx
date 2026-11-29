@@ -31,7 +31,7 @@ export function DiscardReveal({cue,catalog,seat,arena}:{cue:PlaybackCue;catalog:
       if(!card)return null;
       const own=event.side===seat;
       return <article key={index} className="discard-reveal" data-discard-side={own?'own':'opponent'}
-        style={{animationDelay:`${cue.duration+index*beat}ms`,animationDuration:`${beat}ms`}}>
+        style={{animationDelay:`${(cue.residual?0:cue.duration)+index*beat}ms`,animationDuration:`${beat}ms`}}>
         <BattleCard card={card}/>
         <strong>{own?'내 카드 버림':'상대 카드 버림'}</strong>
       </article>;

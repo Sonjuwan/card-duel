@@ -63,7 +63,7 @@ export function useBattleDialogue(room:RoomView,cue:PlaybackCue|null,connected:b
         const plan=dialoguePlan(cue.animation,cue.before.state,cue.after.state,room.seat,catalog,name);
         show(plan.start);
         const impact=setTimeout(()=>show(plan.impact),cue.impact);
-        const death=setTimeout(()=>show(plan.death),Math.min(cue.duration-1,cue.impact+180));
+        const death=setTimeout(()=>show(plan.death),cue.deathAt??Math.min(cue.duration-1,cue.impact+180));
         return ()=>{clearTimeout(impact);clearTimeout(death);};
       }
     }

@@ -1,7 +1,8 @@
+import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import type {RoomView} from '../../../packages/protocol.ts';
 import {applyAction,candidates,createGame,getPlayerView,rankBotActions,RuleError} from '../../../packages/engine/src/index.ts';
-import type {Action,BattleVisualEvent,Catalog,Deck,GameState,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
+import type {Action,Catalog,Deck,GameState,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 
 const cards=(list:string)=>list.split(' ');
@@ -90,7 +91,8 @@ export function tutorialRoom(state:GameState,code:string,animation?:RoomView['an
   return {code,seat:0,mode:'bot',botEngine:'device',animationSpeed:'normal',opponentConnected:true,status:state.phase==='finished'?'finished':'playing',state:getPlayerView(state,0),animation};
 }
 export function tutorialMove(state:GameState,actor:PlayerId,action:Action,code:string){
-  const events:BattleVisualEvent[]=[];
-  const next=applyAction(state,actor,action,{visualEvent:event=>events.push(event)});
-  return {state:next,room:tutorialRoom(next,code,describeAcceptedAction(state,next,actor,action,events))};
+  const record=recordBattlePresentation(state,code);
+  const next=applyAction(state,actor,action,{visualEvent:record.visualEvent,visualFrame:record.visualFrame});
+  const {events,presentation}=record.finish(next);
+  return {state:next,room:tutorialRoom(next,code,describeAcceptedAction(state,next,actor,action,events,presentation))};
 }
