@@ -8,6 +8,7 @@
     "DOCUMENTED",
     "IMPLEMENTING",
     "VERIFIED",
+    "PAUSED",
     "BLOCKED",
     "SUPERSEDED"
   ],
@@ -15,11 +16,11 @@
     {
       "id": "T001",
       "area": "카드",
-      "title": "기본·오리지널 382종 명칭/효과 전수 개편",
+      "title": "기본·오리지널 382종 콘셉트 정리",
       "status": "DESIGN_PENDING",
       "doc": "CARD_DESIGN.md",
-      "decisionId": "D013",
-      "acceptance": "현재/제안/이유/지원 전략/검증/승인 표. 세계관 적용 범위와 직업 시각 기준 D069 대조. D070 장비·주문 우선 및 소속 카드 중심 표현. D071 인물 직접 연결 후보와 소속이 명확한 카드 식별 D081 등급별 하수인 비용 분포를 기본·오리지널에서 먼저 검토. 목표 비율과 카드별 변경은 P016. D085 문구 78건은 현행 전투 판정과 일치할 때 적용. D081 조사 병행.",
+      "decisionId": "D087",
+      "acceptance": "현행 비용·능력치·효과·문구를 기준으로 사용. D084 승인 설정과 기존 종족을 기준으로 이름·삽화 콘셉트 후보만 검토. 스펙은 사용자가 결정.",
       "implementation": null
     },
     {
@@ -46,7 +47,7 @@
       "id": "T004",
       "area": "AI",
       "title": "v4 연구 데이터 버전별 통계 및 연구 단위 표본",
-      "status": "IN_PROGRESS",
+      "status": "PAUSED",
       "doc": "AI_DESIGN.md",
       "decisionId": "D028",
       "acceptance": "알고리즘·카드·연구·세션·기간 분리, 공통 예산 비교, 구형 기록 보존, Windows 실기; 실제 Windows V4 리비전, 카드 교차 필터, 연구 신규·계승·재사용·유효 데이터/CPU 및 사이클 617 귀속 확인; AI_DESIGN.md의 대시보드 요약·근거·HTML/JSON/CSV 검증",
@@ -59,7 +60,8 @@
       },
       "relatedTasks": [
         "T025"
-      ]
+      ],
+      "notes": "D086 사용자 재개 지시까지 대기. 마지막 커밋·체크포인트와 결과 보존."
     },
     {
       "id": "T005",
@@ -209,7 +211,7 @@
       "id": "T014",
       "area": "AI",
       "title": "V4 독립 실행·독립 심사·재부팅 및 장시간 검증",
-      "status": "IN_PROGRESS",
+      "status": "PAUSED",
       "doc": "AI_DESIGN.md",
       "decisionId": "D027",
       "acceptance": "실제 Windows 저장 재개와 자원 계측, 동일 조건 독립 검증, 챔피언 보존; 기존 카드 반영 기능 보존, V4 시험값의 동일 CPU 시간 비교 및 챔피언 보호",
@@ -219,7 +221,8 @@
         "tests": "Linux 저장 4→8경기, 동일 조건 연속 8경기와 일치",
         "deployment": "독립 Windows ZIP 제공; 게임 배포 미확인",
         "designBaseline": "24af796"
-      }
+      },
+      "notes": "D086 사용자 재개 지시까지 대기. 마지막 커밋·체크포인트와 결과 보존."
     },
     {
       "id": "T015",
@@ -362,14 +365,15 @@
       "id": "T025",
       "area": "AI/카드",
       "title": "기본+오리지널 382종 연구 환경 확인",
-      "status": "IN_PROGRESS",
+      "status": "PAUSED",
       "doc": "AI_DESIGN.md",
       "decisionId": "D067",
       "acceptance": "기존 가져오기 기능, 382 수집 ID·최신 해시·필수 토큰/효과 참조·덱 후보 검증, 535 환경과 연구 분리, 게임 카드/해금 불변; 실제 덱 생성과 교체 입구에서 382/535 집합과 엔진 생성/효과 참조 확인",
       "implementation": null,
       "relatedTasks": [
         "T004"
-      ]
+      ],
+      "notes": "D086 사용자 재개 지시까지 대기. 마지막 커밋·체크포인트와 결과 보존."
     },
     {
       "id": "T026",

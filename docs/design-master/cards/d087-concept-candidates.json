@@ -1,0 +1,31 @@
+{
+  "decisionId": "D087",
+  "version": "v0.31.0",
+  "status": "proposed",
+  "candidates": [
+    {
+      "id": "clockwork_smith",
+      "currentName": "기계용 정비사",
+      "proposedName": "태엽 장치 정비사",
+      "artDirection": "태엽 장치를 손보는 정비사. 손에 든 공구와 작은 태엽 장치를 중심으로 표현."
+    },
+    {
+      "id": "rocket_raider",
+      "currentName": "못 말리는 로켓병",
+      "proposedName": "로켓 돌격병",
+      "artDirection": "로켓 추진 장비를 갖춘 돌격병. 장비와 전진하는 자세가 먼저 보이게 표현."
+    },
+    {
+      "id": "crowd_recruiter",
+      "currentName": "정신 지배 기술자",
+      "proposedName": "전열 교란병",
+      "artDirection": "상대 진형을 흐트러뜨리는 전열 교란병. 교란 신호와 흐트러진 대열을 표현."
+    },
+    {
+      "id": "big_game_hunter",
+      "currentName": "나 이런 사냥꾼이야",
+      "proposedName": "거인 사냥꾼",
+      "artDirection": "거대한 표적을 추적하는 사냥꾼. 표적과 사냥꾼의 크기 차이로 역할을 표현."
+    }
+  ]
+}
