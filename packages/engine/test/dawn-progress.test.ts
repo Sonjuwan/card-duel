@@ -97,3 +97,68 @@ test('campaign and arena independently cover each combination, with five distinc
   const cycle=Array.from({length:36},(_,index)=>arenaOpponent(2250,index));
   assert.equal(new Set(cycle.map(x=>`${x.classIndex}/${x.typeIndex}`)).size,36);
 });
+
+test('frozen arena candidates follow the exact owned prefix and adventure candidates retain their exclusive slots',async()=>{
+  const {CardStore}=await import('../../../apps/server/card-store.ts');
+  const {dawnDeckPool,dawnOpponentDeck,validateDawnPlayerDeck}=await import('../../campaign/decks.ts');
+  const {catalog}=new CardStore().read();
+  const initial=ready();
+  const arena=startDawnBattle(initial,'arena').battle!;
+  const baseline=dawnOpponentDeck(arena,catalog);
+  assert.equal(baseline.deck.cards.length,30);
+  assert.ok(baseline.deck.cards.every(id=>dawnDeckPool(0).includes(id)));
+  assert.deepEqual(baseline.exclusiveIds,[]);
+  assert.match(dawnOpponentDeck({...arena,playerUnlockIndex:249},catalog).id,/arena_prefix249/);
+  assert.deepEqual(dawnOpponentDeck(arena,catalog),baseline);
+  assert.throws(()=>validateDawnPlayerDeck({...baseline.deck,cards:[...baseline.deck.cards.slice(1),'exp1_c_0051']},catalog,249));
+  const encounter=startDawnBattle(initial,'adventure').battle!;
+  const opponent=dawnOpponentDeck(encounter,catalog);
+  assert.equal(opponent.exclusiveIds.length,3);
+  assert.throws(()=>validateDawnPlayerDeck(opponent.deck,catalog,0));
+  assert.throws(()=>dawnOpponentDeck({...encounter,stage:2},catalog));
+});
+
+test('the 22 design tokens validate as non-collectible engine definitions scoped to their region',async()=>{
+  const {createCatalog,maxCardCopies}=await import('../src/index.ts');
+  const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');
+  const tokens=dawnStages.flatMap(stage=>dawnTokenDefinitions(stage.id));
+  assert.equal(tokens.length,22);
+  const catalog=createCatalog(tokens);
+  assert.ok(tokens.every(token=>maxCardCopies(catalog[token.id])===0));
+  assert.equal(catalog.adv_base_s07_dagger.kind,'weapon');
+  assert.ok(dawnTokenDefinitions(1).every(card=>card.id.startsWith('adv_base_s01_')));
+});
+
+test('implemented first-region exclusive cards validate without entering the player deck pool',async()=>{
+  const {createCatalog,maxCardCopies}=await import('../src/index.ts');
+  const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');
+  const {dawnFirstStageDefinitions,firstStagePendingCards}=await import('../../campaign/exclusive-cards.ts');
+  const specials=dawnFirstStageDefinitions();
+  assert.deepEqual(firstStagePendingCards,['adv_base_s01_c12','adv_base_s01_c17']);
+  assert.equal(specials.length,16);
+  const catalog=createCatalog([...specials,...dawnTokenDefinitions(1)]);
+  assert.ok(specials.every(card=>maxCardCopies(catalog[card.id])===0));
+});
+
+test('first-stage summon and combined damage resolve through the existing battle engine',async()=>{
+  const {CardStore}=await import('../../../apps/server/card-store.ts');
+  const {createCatalog,createGame,applyAction,starterDeck}=await import('../src/index.ts');
+  const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');
+  const {dawnFirstStageDefinitions}=await import('../../campaign/exclusive-cards.ts');
+  const {cards}=new CardStore().read();
+  const catalog=createCatalog([...cards,...dawnFirstStageDefinitions(),...dawnTokenDefinitions(1)]);
+  const deck=starterDeck(catalog,'warrior');
+  let game=createGame(catalog,[deck,deck],{seed:12,firstPlayer:0});
+  game=applyAction(game,0,{type:'mulligan',replace:[]});
+  game=applyAction(game,1,{type:'mulligan',replace:[]});
+  game.players[0].mana=game.players[0].maxMana=10;
+  game.players[0].hand=[{cardId:'adv_base_s01_c06',instanceId:'summon'},{cardId:'adv_base_s01_c09',instanceId:'damage'}];
+  game.players[1].board=[{cardId:'wolf',instanceId:'target',attack:2,health:4,maxHealth:4,attacksRemaining:0}];
+  game=applyAction(game,0,{type:'playCard',instanceId:'summon'});
+  assert.deepEqual(game.players[0].board.map(card=>[card.cardId,card.attack,card.health]),[
+    ['adv_base_s01_t2',2,2],['adv_base_s01_t2',2,2],
+  ]);
+  game=applyAction(game,0,{type:'playCard',instanceId:'damage',target:{kind:'minion',instanceId:'target'}});
+  assert.equal(game.players[1].board[0].health,1);
+  assert.equal(game.players[0].armor,1);
+});

@@ -51,6 +51,15 @@ function check(deck,pool,stage,boss=false){
 }
 assert.equal(adventure.decks.length,2340);
 assert.equal(adventure.bosses.length,13);
+const variants=Map.groupBy(adventure.decks,deck=>`${deck.stage}/${deck.class}/${deck.archetype}`);
+assert.equal(variants.size,13*36);
+for(const group of variants.values()){
+  assert.deepEqual(group.map(deck=>deck.variant).sort((a,b)=>a-b),[1,2,3,4,5]);
+  for(const [i,a] of group.entries())for(const b of group.slice(i+1)){
+    const retained=Object.entries(a.cards).reduce((n,[id,count])=>n+Math.min(count,b.cards[id]??0),0);
+    assert.ok(30-retained>=6,`${a.id} / ${b.id}`);
+  }
+}
 assert.equal(arena.decks.length,2520);
 for(const deck of adventure.decks){
   const stage=dawnStages[deck.stage-1];
@@ -59,6 +68,7 @@ for(const deck of adventure.decks){
 for(const deck of adventure.bosses){
   const stage=dawnStages[deck.stage-1];
   check(deck,new Set(owned.slice(0,stage.end_owned_count)),stage,true);
+  assert.ok(stage.boss_card_ids.every(id=>deck.cards[id]===2),deck.id);
 }
 const bySnapshot=Array.from({length:14},()=>new Map());
 for(const deck of arena.decks)bySnapshot[deck.snapshot_after_stage].set(deck.id.replace(/^arena_pool\d+_/,'') ,deck);
