@@ -406,6 +406,16 @@
         "물리 휴대폰·태블릿 실기",
         "6번 독립 통합 후보의 전 구간 회귀"
       ]
+    },
+    {
+      "id": "I035",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D078",
+      "observed": "2026-11-29",
+      "evidence": "HANDOFF_PROTOCOL.md D078 및 orders/2026-11-29-six-teams.md",
+      "scope": "약 한 시간 분량의 작업과 완료 조건에 따른 후속 배정을 문서화했다."
     }
   ]
 }
