@@ -19,7 +19,7 @@
       "status": "DESIGN_PENDING",
       "doc": "CARD_DESIGN.md",
       "decisionId": "D013",
-      "acceptance": "현재/제안/이유/지원 전략/검증/승인 표. 세계관 적용 범위와 직업 시각 기준 D069 대조. D070 장비·주문 우선 및 소속 카드 중심 표현",
+      "acceptance": "현재/제안/이유/지원 전략/검증/승인 표. 세계관 적용 범위와 직업 시각 기준 D069 대조. D070 장비·주문 우선 및 소속 카드 중심 표현. D071 인물 직접 연결 후보와 소속이 명확한 카드 식별",
       "implementation": null
     },
     {
@@ -29,7 +29,7 @@
       "status": "IN_PROGRESS",
       "doc": "WORLD_DESIGN.md",
       "decisionId": "D011",
-      "acceptance": "D069 다섯 원칙 기록 완료. 대표 조직명·문양·세부 출현 장소·인물·카드 연결과 기존 저장 호환 기준 대조. D070 여섯 기준 확정, Q2 세부 후보 및 Q3 범위·강도 검토",
+      "acceptance": "D069 다섯 원칙 기록 완료. 대표 조직명·문양·세부 출현 장소·인물·카드 연결과 기존 저장 호환 기준 대조. D070 여섯 기준 및 D071 Q2-1·Q3-1 확정. 개별 소유·소속과 조직명·문양 검토",
       "implementation": null
     },
     {
@@ -39,7 +39,7 @@
       "status": "DESIGN_PENDING",
       "doc": "ADVENTURE_DESIGN.md",
       "decisionId": "D012",
-      "acceptance": "D069 모험 인물과 수집 카드 장비·주문 연결을 현재 덱/전용 카드/보상 및 D049 진행과 대조. D070에 따라 확정 연결의 플레이버 출처 및 삽화 단서 대조",
+      "acceptance": "D069 모험 인물과 수집 카드 장비·주문 연결을 현재 덱/전용 카드/보상 및 D049 진행과 대조. D070에 따라 확정 연결의 플레이버 출처 및 삽화 단서 대조. D071 인물 직접 연결을 승인된 경우에만 카드별로 반영",
       "implementation": null
     },
     {

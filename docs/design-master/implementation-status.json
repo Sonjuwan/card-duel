@@ -272,6 +272,16 @@
       "scope": "세계관 다섯 원칙 사용자 승인 및 문서 반영. 실제 적용은 설계 단계",
       "tests": "공식 기획 검사 및 원격 문서 반영 확인",
       "deployment": "기준 v0.360.0 플레이테스트, 활성 카드 v0.31.0. 변경 범위는 기획 문서"
+    },
+    {
+      "id": "I026",
+      "area": "세계관·카드·모험",
+      "state": "BASELINE",
+      "task": "T002",
+      "evidence": "D071 · WORLD_DESIGN.md · CARD_DESIGN.md · ADVENTURE_DESIGN.md",
+      "scope": "Q2-1과 Q3-1 사용자 승인 및 문서 반영. 카드별 이름·삽화·플레이버 반영은 설계 단계",
+      "tests": "공식 기획 검사 및 원격 문서 확인",
+      "deployment": "기획 전용"
     }
   ]
 }
