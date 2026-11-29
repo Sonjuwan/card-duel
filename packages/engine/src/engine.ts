@@ -174,6 +174,7 @@ function startTurn(s: GameState, id: PlayerId): void {
 export interface GameSeatOptions {
   exclusiveDeckIds?:readonly string[];
   startingHealth?:number;
+  openingOrder?:readonly string[];
   power?:import('./types.ts').HeroPower;
   generationPool?:readonly string[];
 }
@@ -208,7 +209,16 @@ export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { see
     const startingLarge=decks[id].cards.filter(cardId=>catalog[cardId].kind==='minion'&&catalog[cardId].cost>=6).length;
     if(startingLarge)p.startingLargeMinions=startingLarge;
     p.deck = decks[id].cards.map(cardId=>({...instance(s,cardId),startDeckOwner:id}));
-    shuffle(s, p.deck);
+    if(config?.openingOrder){
+      const prefix=config.openingOrder.map(cardId=>{
+        const index=p.deck.findIndex(card=>card.cardId===cardId);
+        requireRule(index>=0,'시작 카드가 덱에 없습니다.');
+        return p.deck.splice(index,1)[0];
+      });
+      shuffle(s,p.deck);
+      p.deck.unshift(...prefix);
+      p.keepOpeningOrder=true;
+    }else shuffle(s, p.deck);
     for (let i = 0; i < (id === s.firstPlayer ? 3 : 4); i++) draw(s, id);
   }
   return s;
@@ -223,7 +233,8 @@ function mulligan(s: GameState, id: PlayerId, replacement: unknown): void {
   p.hand = p.hand.filter(c => !ids.has(c.instanceId));
   for (const _ of returned) draw(s, id);
   p.deck.push(...returned);
-  shuffle(s, p.deck);
+  if(!p.keepOpeningOrder||returned.length)shuffle(s, p.deck);
+  delete p.keepOpeningOrder;
   p.mulliganDone = true;
   log(s,id,'시작 카드 선택 완료');
   if (s.players.every(player => player.mulliganDone)) {

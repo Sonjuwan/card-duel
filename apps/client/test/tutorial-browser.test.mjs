@@ -1,241 +1,147 @@
 import assert from 'node:assert/strict';
-import {mkdirSync} from 'node:fs';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
-import {TUTORIAL_KEY} from '../src/tutorial-progress.ts';
-import {lessons} from '../src/tutorial-lessons.ts';
 
-async function fixture(t,width,height,touch){
-  const server=createSoloAppServer(process.env.CARD_DUEL_SOLO_APP_DIST_DIR);
-  server.prependListener('request',req=>{if(req.url?.startsWith('/ui-preview/'))req.url=req.url.slice('/ui-preview'.length);});
+async function fixture(t,mobile){
+  const server=createSoloAppServer();
+  server.prependListener('request',req=>{req.url=req.url.replace(/^\/ui-preview(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
-  const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
-  const page=await context.newPage();
-  page.setDefaultTimeout(6500);
+  const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile});
   const url='http://127.0.0.1:'+server.address().port+'/ui-preview/';
   const button=name=>page.getByRole('button',{name,exact:true});
-  const guide=page.getByRole('region',{name:'튜토리얼 안내'});
-  const skip=async()=>{await button('튜토리얼 건너뛰기').click();await button('건너뛰고 메인으로').click();};
-  const settings=page.getByRole('dialog',{name:'설정',exact:true});
-  const replay=page.getByRole('dialog',{name:'튜토리얼 다시 하기',exact:true});
-  const activate=locator=>touch?locator.tap():locator.click();
-  const openReplay=async()=>{
-    await activate(button('설정'));
-    await activate(settings.getByRole('button',{name:'튜토리얼 다시 하기',exact:true}));
-    await replay.getByRole('heading',{name:'튜토리얼 다시 하기'}).waitFor();
-  };
-  const open=async(name,capture)=>{
-    await openReplay();
-    if(capture)await shot(capture);
-    await activate(replay.getByRole('button',{name,exact:true}));
-  };
-  mkdirSync('ui-evidence',{recursive:true});
-  const shot=name=>page.screenshot({path:`ui-evidence/tutorial-${width}-${name}.png`});
-  return {context,page,url,button,guide,open,openReplay,replay,settings,shot,skip};
+  return {page,url,button};
 }
 
-test('first launch, deck practice, card reading and resume on desktop',{timeout:65000},async t=>{
-  const {page,url,button,guide,open,shot,skip}=await fixture(t,1280,800,false);
-  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+for(const mobile of [false,true])test('starts a real match, saves a turn and resumes on '+(mobile?'mobile':'desktop'),{timeout:60000},async t=>{
+  const {page,url,button}=await fixture(t,mobile);
   await page.goto(url);
-  await page.getByRole('heading',{name:'룬홀에 오신 것을 환영합니다.'}).waitFor();
-  await shot('welcome');
-  await button('튜토리얼 시작').click();
-  await guide.getByRole('heading',{name:'등급 문장'}).waitFor();
-  await shot('home');
-  assert.equal(await button('다음').count(),0);
-  await guide.dblclick();
-  await guide.getByRole('heading',{name:lessons[1].title,exact:true}).waitFor();
-  for(let step=1;step<9;step++){
-    await page.waitForTimeout(310);
-    await page.mouse.click(18,380);
-    await guide.getByRole('heading',{name:lessons[step+1].title,exact:true}).waitFor();
-  }
-  await button('대전').click();
-  await button('기본 덱').click();
-  await button('마법사').click();
-  await button('편집').click();
-  const river=page.locator('.deck-list-scroll > [data-deck-card=river_lizard]');
-  await river.locator('.deck-remove').click();
-  assert.match(await page.locator('.deck-live-count').innerText(),/29\/30/);
-  await river.locator('.deck-inspect-row').click();
-  const face=page.locator('.collection-book [data-preview-card=river_lizard]');
-  await face.click();
-  await face.click();
-  const info=page.getByRole('dialog',{name:'카드 확대 상세'});
-  await info.waitFor();
-  // The guide tracks the same open card detail used by the editor.
-  await guide.getByText(/상세 정보를 닫고/).waitFor();
-  await info.getByRole('button',{name:'닫기'}).click();
-  await shot('deck');
-  await button('덱 저장').click();
-  await guide.getByRole('heading',{name:'마나 비용'}).waitFor();
-  await shot('card');
-  assert.equal(await page.evaluate(()=>localStorage.getItem('card-duel-ui-preview-slot-1:card-duel-saved-decks')),null);
-  await guide.click();
-  await guide.getByRole('heading',{name:'공격력'}).waitFor();
+  await button('모험 시작').click();
+  await page.locator('.battle.phase-playing').waitFor();
+  assert.equal(await page.getByText('첫 손패를 선택하세요').count(),0);
+  await button('턴 종료').click();
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2'))?.battle?.state.turn>=3);
   await page.reload();
-  await open('이어서 진행','settings');
-  await guide.getByRole('heading',{name:'공격력'}).waitFor();
-  await skip();
-  await open('실제 전투 조작');
-  await guide.getByRole('heading',{name:'멀리건'}).waitFor();
-  await page.locator('.mulligan-cards [data-preview-card=ogre]').click();
-  await page.locator('.mulligan-confirm').click();
-  await guide.getByText(/후공은 시작 카드 4장/).waitFor();
-  await guide.getByRole('heading',{name:'손패와 상세 정보'}).waitFor();
-  await page.locator('.battle-hand [data-preview-card=river_lizard]').hover();
-  await guide.getByText(/마우스를 옮기거나/).waitFor();
-  await page.mouse.move(5,400);
-  await guide.getByRole('heading',{name:'드래그 취소와 소환'}).waitFor();
+  await button('설정').click();
+  await button('튜토리얼 이어하기').click();
+  const map=page.getByRole('region',{name:'튜토리얼 모험 지도'});
+  await map.waitFor();
+  assert.equal(await map.locator('li').count(),4);
+  assert.equal(await map.locator('li button:disabled').count(),3);
+  await map.getByRole('button',{name:/모험가 마을 훈련장.*이어하기/}).click();
+  await page.locator('.battle.phase-playing').waitFor();
+  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).battle.state.turn>=3));
+  page.once('dialog',dialog=>void dialog.accept());
+  await button('튜토리얼 건너뛰기').click();
+  await page.getByRole('navigation',{name:'게임 메뉴'}).waitFor();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).skipped),true);
+});
+
+test('legacy completion suppresses a new first-run prompt and leaves replay available',{timeout:45000},async t=>{
+  const {page,url,button}=await fixture(t,false);
+  await page.addInitScript(()=>{
+    localStorage.setItem('runehall-tutorial-v1',JSON.stringify({version:1,seen:true,started:true,finished:true,completed:[0],skipped:[],current:0}));
+  });
+  await page.goto(url);
+  await button('설정').click();
+  await button('튜토리얼 다시 보기').click();
+  await page.getByRole('region',{name:'튜토리얼 모험 지도'}).waitFor();
+  assert.equal(await page.getByText('룬홀에 오신 것을 환영합니다.').count(),0);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v1')).finished),true);
+});
+
+test('all four tutorial battles can be won through the real desktop controls',{timeout:400000},async t=>{
+  const {CardStore}=await import('../../server/card-store.ts');
+  const {applyAction,rankBotActions,getPlayerView,RuleError}=await import('../../../packages/engine/src/index.ts');
+  const {catalog}=new CardStore().read();
+  const {page,url,button}=await fixture(t,false);
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2'))?.battle?.state);
+  const press=async selector=>{
+    const element=page.locator(selector);
+    await element.waitFor();
+    await element.press('Enter');
+  };
+  const target=async selected=>{
+    if(!selected)return;
+    const selector=selected.kind==='hero'
+      ?(selected.player===0?'.self-hero-zone':'.enemy-hero-zone')+' .hero-portrait.is-targeted'
+      :'[data-preview-minion="'+selected.instanceId+'"].is-targeted';
+    await press(selector);
+  };
+  await page.goto(url);
+  await button('모험 시작').click();
+  for(let i=0;i<4;i++){
+    const start=performance.now();
+    for(let attempt=0;attempt<150;attempt++){
+      await page.waitForFunction(()=>{
+        const battle=JSON.parse(localStorage.getItem('runehall-tutorial-v2'))?.battle?.state;
+        return battle&&(battle.phase!=='playing'||(battle.pendingChoice?.owner??battle.activePlayer)===0);
+      },null,{timeout:30000});
+      const state={...await read(),catalog};
+      if(state.phase==='finished')break;
+      if(state.phase==='mulligan'){
+        await page.locator('.mulligan-cards [data-preview-card="ogre"]').click();
+        await page.getByRole('button',{name:/^확정/}).click();
+      }else{
+        const action=[...rankBotActions(getPlayerView(state,0),catalog,0,4),{type:'endTurn'}].find(candidate=>{
+          try{applyAction(state,0,candidate);return true;}
+          catch(e){if(!(e instanceof RuleError))throw e;return false;}
+        });
+        assert.ok(action);
+        if(action.type==='endTurn')await button('턴 종료').click();
+        else if(action.type==='playCard'){
+          await press('.battle-hand [data-action-source="card:'+action.instanceId+'"][aria-disabled="false"]');
+          await target(action.target);
+          await target(action.secondTarget);
+        }else if(action.type==='heroPower'){
+          await press('[data-action-source="power"][aria-disabled="false"]');
+          await target(action.target);
+        }else if(action.type==='attack'){
+          await press('[data-action-source="minion:'+action.attackerId+'"][aria-disabled="false"]');
+          await target(action.target);
+        }else assert.fail('Unexpected tutorial action '+action.type);
+      }
+      await page.waitForFunction(revision=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).battle.state.revision>revision,state.revision,{timeout:18000});
+    }
+    assert.equal((await read()).winner,0,'battle '+(i+1));
+    const result=page.getByRole('dialog',{name:'대전 결과'});
+    await result.getByText('대전 승리',{exact:true}).waitFor();
+    await result.getByRole('button',{name:'대전 준비로 돌아가기'}).click();
+    t.diagnostic('Battle '+(i+1)+': '+Math.round((performance.now()-start)/1000)+' seconds via browser controls');
+    if(i<3)await button('다음 경기').click();
+  }
+  await button('튜토리얼 마치기').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).completed),[0,1,2,3]);
   assert.deepEqual(errors,[]);
 });
 
-test('mobile can skip welcome, cancel tutorial exit and use real touch and drag',{timeout:65000},async t=>{
-  const {page,url,button,guide,openReplay,replay,shot,context,open,skip}=await fixture(t,844,390,true);
+test('mobile hand drag plays a minion while the welcome dialogue is visible',{timeout:45000},async t=>{
+  const {page,url,button}=await fixture(t,true);
   await page.goto(url);
-  await button('건너뛰기').tap();
-  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:18000});
-  await context.setOffline(true);
-  await page.reload();
-  assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).seen,TUTORIAL_KEY),true);
-  await openReplay();
-  assert.equal(await replay.getByRole('button',{name:'이어서 진행'}).isDisabled(),true);
-  assert.equal(await replay.getByRole('listitem').count(),5);
-  assert.equal(await replay.evaluate(dialog=>dialog.scrollHeight<=dialog.clientHeight),true);
-  await shot('settings');
-  await replay.getByRole('button',{name:'실제 전투 조작',exact:true}).tap();
-  const ogre=page.locator('.mulligan-cards [data-preview-card=ogre]');
-  await ogre.tap();
-  await button('튜토리얼 건너뛰기').tap();
-  await button('취소').tap();
-  assert.equal(await ogre.getAttribute('aria-pressed'),'true');
-  await page.locator('.mulligan-confirm').tap();
-  await guide.getByText(/후공은 시작 카드 4장/).waitFor();
+  await button('모험 시작').tap();
   await page.locator('.folded-hand').tap();
-  await page.locator('.battle-hand [data-preview-card=river_lizard]').tap();
-  await page.locator('[data-hover-preview]').waitFor();
-  await shot('touch');
-  await page.touchscreen.tap(420,180);
-  await guide.getByRole('heading',{name:'드래그 취소와 소환'}).waitFor();
+  const card=page.locator('.battle-hand [data-preview-card="reef_scout"]');
+  await card.waitFor();
+  const middle=rect=>({x:Math.round(rect.x+rect.width/2),y:Math.round(rect.y+rect.height/2)});
+  const start=middle(await card.boundingBox()),end=middle(await page.locator('.friendly-board').boundingBox());
   const pointer=await page.context().newCDPSession(page);
-  await page.locator('.folded-hand').tap();
-  const river=page.locator('.battle-hand [data-preview-card=river_lizard]');
-  const card=await river.boundingBox(),field=await page.locator('.friendly-board').boundingBox();
-  const start={x:Math.round(card.x+card.width*.5),y:Math.round(card.y+card.height*.5)};
-  const end={x:Math.round(field.x+field.width*.5),y:Math.round(field.y+field.height*.5)};
-  const touch=async(type,point)=>pointer.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]});
-  const drag=async cancel=>{
-    await touch('touchStart',start);
-    await touch('touchMove',{x:start.x,y:start.y-32});
-    await touch('touchMove',end);
-    await page.locator('.duel-screen.is-dragging').waitFor();
-    if(cancel)await touch('touchMove',start);
-    await touch('touchEnd');
-  };
-  await page.waitForFunction(()=>document.querySelectorAll('.tutorial-ring').length===2);
-  await shot('drag-guide');
-  await drag(true);
-  await guide.getByText(/마나와 카드가 그대로/).waitFor();
-  await drag(false);
-  await guide.getByRole('heading',{name:'턴 종료 및 공격'}).waitFor();
-  await page.locator('.friendly-minions [data-preview-card=river_lizard]').waitFor();
-  await shot('summon');
-  await skip();
-  await open('기초 전술 실습');
-  await guide.getByRole('heading',{name:'유리한 하수인 교환'}).waitFor();
-  await shot('tactics');
-  await skip();
-  await open('실전 연습 대전');
-  await guide.getByRole('heading',{name:'실전 연습 대전'}).waitFor();
-  await page.locator('.mulligan-confirm').tap();
-  await page.locator('.phase-playing').waitFor();
-  await shot('practice');
-  await skip();
-  await button('대전').waitFor();
-});
-
-test('existing players can close and reopen tutorial replay from home settings',{timeout:20000},async t=>{
-  const {page,url,button,guide,openReplay,replay,settings}=await fixture(t,1024,640,true);
-  await page.addInitScript(()=>localStorage.setItem('card-duel-ui-preview-active-solo-slot-v1','2'));
-  await page.goto(url);
-  await button('슬롯 선택').waitFor();
-  assert.equal(await button('건너뛰기').count(),0);
-  await openReplay();
-  await page.keyboard.press('Escape');
-  await replay.waitFor({state:'hidden'});
-  const replayButton=settings.getByRole('button',{name:'튜토리얼 다시 하기',exact:true});
-  assert.equal(await replayButton.evaluate(element=>document.activeElement===element),true);
-  await replayButton.tap();
-  await replay.getByRole('button',{name:'닫기',exact:true}).tap();
-  await replay.waitFor({state:'hidden'});
-  await settings.waitFor();
-  await replayButton.tap();
-  await replay.getByRole('button',{name:'처음부터 시작',exact:true}).tap();
-  await guide.getByRole('heading',{name:'등급 문장'}).waitFor();
-  await button('튜토리얼 건너뛰기').click();
-  await button('건너뛰고 메인으로').click();
-  assert.match(await page.locator('.rh-slot').innerText(),/2/);
-});
-
-test('mobile reviews six real events, the battle settings and the folded hand before a tactical trade',{timeout:45000},async t=>{
-  const {page,url,button,guide,open,shot,skip}=await fixture(t,780,360,true);
-  const progress={version:1,seen:true,started:true,current:lessons.findIndex(lesson=>lesson.id==='3-10'),completed:[],skipped:[],finished:false};
-  await page.addInitScript(({key,progress})=>localStorage.setItem(key,JSON.stringify(progress)),{key:TUTORIAL_KEY,progress});
-  await page.goto(url);
-  await open('이어서 진행');
-  await guide.getByRole('heading',{name:'기록 및 전투 편의 기능'}).waitFor();
-  const entries=page.locator('.impact-icon');
-  assert.equal(await entries.count(),6);
-  await entries.first().tap();
-  await guide.getByText(/이전 행동을 확인/).waitFor();
-  await page.locator('.impact-rail').evaluate(log=>{log.scrollTop=log.scrollHeight;});
-  await guide.getByText('인게임 설정을 여세요.',{exact:true}).waitFor();
-  await button('전투 설정').tap();
-  await page.locator('.battle-settings-display button').tap();
-  await guide.getByText('설정을 닫으세요.',{exact:true}).waitFor();
-  const settings=page.locator('.battle-settings-dialog');
-  await settings.getByRole('button',{name:'게임 계속하기'}).tap();
-  await guide.getByText('손패를 펼치세요.',{exact:true}).waitFor();
-  for(const instruction of ['손패를 접으세요.','손패를 다시 펼치세요.','오른쪽의 확대 마나 수정을 확인하세요.']){
-    await page.locator('.folded-hand').tap();
-    await guide.getByText(instruction,{exact:true}).waitFor();
-  }
-  await shot('history-mana');
-  await guide.getByRole('heading',{name:'유리한 하수인 교환'}).waitFor();
-  const source=await page.locator('.friendly-minions [data-preview-card=river_lizard]').boundingBox();
-  const target=await page.locator('.enemy-board [data-preview-card=reef_scout]').boundingBox();
-  const pointer=await page.context().newCDPSession(page);
-  const position=rect=>({x:Math.round(rect.x+rect.width/2),y:Math.round(rect.y+rect.height/2)});
-  const start=position(source),end=position(target);
-  await pointer.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]});
-  await pointer.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start.x,y:start.y-25}]});
-  await pointer.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[end]});
+  const touch=(type,point)=>pointer.send('Input.dispatchTouchEvent',{type,touchPoints:point?[point]:[]});
+  await touch('touchStart',start);
+  await touch('touchMove',{x:start.x,y:start.y-32});
+  await touch('touchMove',end);
   await page.locator('.duel-screen.is-dragging').waitFor();
-  await pointer.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await guide.getByText(/하수인을 살리면서 상대의 하수인을 없애는 교환/).waitFor();
-  assert.equal(await page.locator('.enemy-board .battle-minion').count(),0);
-  assert.equal(await page.locator('.friendly-minions .stat-health').innerText(),'1');
-  await shot('trade');
-});
-
-test('reading taps advance once and skip can be cancelled',{timeout:24000},async t=>{
-  const {page,url,button,guide}=await fixture(t,844,390,true);
-  await page.goto(url);
-  await button('튜토리얼 시작').tap();
-  await guide.getByRole('heading',{name:lessons[0].title,exact:true}).waitFor();
-  await page.touchscreen.tap(32,24);
-  await page.touchscreen.tap(32,24);
-  await guide.getByRole('heading',{name:lessons[1].title,exact:true}).waitFor();
-  assert.equal(await page.locator('.tutorial-scene[inert]').count(),1);
-  for(const name of ['다음','힌트','현재 실습 다시 시작','현재 실습 건너뛰기','현재 장 건너뛰기'])assert.equal(await button(name).count(),0);
-  await button('튜토리얼 건너뛰기').tap();
-  await button('취소').tap();
-  await guide.getByRole('heading',{name:lessons[1].title,exact:true}).waitFor();
-  await guide.tap();
-  await guide.getByRole('heading',{name:lessons[2].title,exact:true}).waitFor();
+  await touch('touchEnd');
+  await page.locator('.friendly-minions [data-preview-card="reef_scout"]').waitFor();
+  await page.locator('.adventure-training-hint').waitFor();
+  for(const selector of ['.own-mana','.turn-control','.impact-rail']){
+    const area=page.locator(selector).first();
+    if(!await area.isVisible())continue;
+    const [a,b]=await Promise.all([area.boundingBox(),page.locator('.adventure-training-hint').boundingBox()]);
+    assert.ok(!b||a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y,'hint overlaps '+selector);
+  }
 });

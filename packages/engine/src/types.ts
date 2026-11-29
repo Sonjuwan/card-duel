@@ -313,6 +313,7 @@ export interface Player {
   hand: CardInstance[];
   board: Minion[];
   mulliganDone: boolean;
+  keepOpeningOrder?: boolean;
 }
 export type Target = { kind: 'hero'; player?: PlayerId } | { kind: 'minion'; instanceId: string };
 /** Optional presentation trace. Targets are already public characters, never

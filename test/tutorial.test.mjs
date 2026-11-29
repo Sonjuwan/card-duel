@@ -1,81 +1,89 @@
-import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import assert from 'node:assert/strict';
 import {CardStore} from '../apps/server/card-store.ts';
-import {exercises,acceptedExerciseAction,planAction,tutorialMove,tutorialState} from '../apps/client/src/tutorial-scenarios.ts';
-import {emptyTutorial,advanceTutorial,chapterStatus} from '../apps/client/src/tutorial-progress.ts';
-import {chapterStart,lessons} from '../apps/client/src/tutorial-lessons.ts';
+import {encounters,startTutorialBattle,tutorialOpponentAction} from '../apps/client/src/tutorial-adventure.ts';
+import {applyAction,candidates} from '../packages/engine/src/index.ts';
 
 const {catalog}=new CardStore().read();
-for(const [id,exercise] of Object.entries(exercises)){
-  if(['3-2','3-10'].includes(id))continue;
-  test('tutorial '+id+' reaches its objective with legal engine actions',()=>{
-    for(const reverse of [false,true]){
-      let state=tutorialState(catalog,exercise.setup),opponent=0,steps=0;
-      while(!exercise.done(state)&&steps++<8){
-        const plan=state.activePlayer===1?exercise.opponent[opponent++]:exercise.plans(state).at(reverse?-1:0);
-        assert.ok(plan,id);
-        const action=planAction(state,state.activePlayer,plan);
-        if(state.activePlayer===0)assert.equal(acceptedExerciseAction(state,exercise,action),true);
-        state=tutorialMove(state,state.activePlayer,action,'TRAIN-TEST').state;
-      }
-      assert.equal(exercise.done(state),true,id);
-    }
-  });
+const hand=(s,seat)=>s.players[seat].hand.map(x=>x.cardId);
+function opponentTurn(state,index){
+  for(let n=0;n<32&&state.phase==='playing'&&state.activePlayer===1;n++){
+    state=applyAction(state,1,tutorialOpponentAction(state,index));
+  }
+  assert.ok(state.phase==='finished'||state.activePlayer===0);
+  return state;
 }
-test('incorrect actions are rejected without changing game state',()=>{
-  const exercise=exercises['4-3a'],state=tutorialState(catalog,exercise.setup);
-  const wrong={type:'attack',attackerId:state.players[0].board[0].instanceId,target:{kind:'hero',player:1}};
-  assert.equal(acceptedExerciseAction(state,exercise,wrong),false);
-  assert.throws(()=>tutorialMove(state,0,wrong,'TRAIN-TEST'));
-  assert.equal(state.players[1].health,30);
-});
-test('chapter skip, lesson skip and replay completion remain distinct',()=>{
-  const skipped=advanceTutorial(emptyTutorial(),0,'chapter');
-  assert.equal(chapterStatus(skipped.progress,1),'건너뜀');
-  assert.equal(skipped.progress.current,chapterStart(2));
-  const completed=advanceTutorial(skipped.progress,0,'complete');
-  assert.ok(completed.progress.completed.includes(0));
-  assert.ok(!completed.progress.skipped.includes(0));
-  const end=advanceTutorial(completed.progress,lessons.length-1,'complete');
-  assert.equal(chapterStatus(end.progress,5),'완료');
-  assert.equal(end.finished,true);
-});
-
-test('the lowest-difficulty practice duel reaches an engine result with both current basic decks',async()=>{
-  const {LocalDuel}=await import('../apps/client/src/local-duel.ts');
-  const {basicDeck}=await import('../packages/basic-decks.ts');
-  const {rankBotActions}=await import('../packages/engine/src/index.ts');
-  const duel=new LocalDuel({catalog,deck:basicDeck(catalog,'mage'),practiceOpponentDeck:basicDeck(catalog,'warrior'),
-    heroClass:'warrior',difficulty:1,seed:100,code:'TRAIN-TEST-PRACTICE'});
-  for(let n=0;n<800;n++){
-    const room=duel.view(),state=room.state;
-    if(state.phase==='finished'){
-      assert.equal(duel.rankedAward(),undefined);
-      assert.equal(duel.checkpoint(),null);
-      assert.equal(state.self.heroClass,'mage');
-      assert.equal(state.opponent.heroClass,'warrior');
-      return;
-    }
-    if(duel.botReady()){assert.ok(duel.botStep());continue;}
-    if(state.phase==='mulligan'){duel.act(state.revision,{type:'mulligan',replace:[]});continue;}
-    let acted=false;
-    for(const action of rankBotActions(state,catalog,0,2)){
-      try{duel.act(state.revision,action);acted=true;break;}catch{}
-    }
-    assert.ok(acted);
+const end=s=>applyAction(s,0,{type:'endTurn'});
+function play(s,id){
+  const card=s.players[0].hand.find(c=>c.cardId===id);
+  const action=candidates(s,0).find(a=>a.type==='playCard'&&a.instanceId===card?.instanceId);
+  assert.ok(action,id);
+  return applyAction(s,0,action);
+}
+function attackFace(s){
+  while(s.phase==='playing'){
+    const a=candidates(s,0).find(a=>a.type==='attack'&&a.target.kind==='hero');
+    if(!a)break;
+    s=applyAction(s,0,a);
   }
-  assert.fail('Practice duel did not reach a result');
-});
-
-test('all lessons complete in order without recording any skips',()=>{
-  let progress=emptyTutorial();
-  for(let index=0;index<lessons.length;index++){
-    assert.equal(progress.current,index);
-    const result=advanceTutorial(progress,index,'complete');
-    assert.equal(result.finished,index===lessons.length-1);
-    progress=result.progress;
+  return s;
+}
+test('all four matches have legal decks and preserve the specified opening order',()=>{
+  assert.equal(encounters.length,4);
+  for(const [i,info] of encounters.entries()){
+    const s=startTutorialBattle(i,catalog);
+    assert.equal(s.players[0].health,30);
+    assert.equal(s.players[1].health,info.health);
+    assert.deepEqual(hand(s,0),i===3?info.hand:[...info.hand,info.draw[0]]);
+    assert.deepEqual(s.players[0].deck.slice(0,i===3?0:5).map(x=>x.cardId),info.draw.slice(1));
   }
-  assert.equal(progress.completed.length,lessons.length);
-  assert.deepEqual(progress.skipped,[]);
-  for(let chapter=1;chapter<=5;chapter++)assert.equal(chapterStatus(progress,chapter),'완료');
+});
+test('the instructor can be defeated through four ordinary turns',()=>{
+  let s=startTutorialBattle(0,catalog);
+  s=opponentTurn(end(play(s,'reef_scout')),0);
+  s=opponentTurn(end(play(attackFace(s),'river_lizard')),0);
+  s=attackFace(s);
+  assert.equal(s.players[1].health,4);
+  s=opponentTurn(end(play(play(s,'wolf'),'reef_scout')),0);
+  s=attackFace(s);
+  assert.equal(s.phase,'finished');
+  assert.equal(s.winner,0);
+});
+test('the forest encounter permits the mage power and spell through normal targeting',()=>{
+  let s=opponentTurn(end(startTutorialBattle(1,catalog)),1);
+  const target=s.players[1].board[0].instanceId;
+  s=applyAction(s,0,{type:'heroPower',target:{kind:'minion',instanceId:target}});
+  assert.equal(s.players[1].board.length,0);
+  s=opponentTurn(end(s),1);
+  s=play(s,'ice_shard');
+  assert.ok(!hand(s,0).includes('ice_shard'));
+});
+test('the gate summons all three small minions on turn three',()=>{
+  let s=startTutorialBattle(2,catalog);
+  for(let i=0;i<3;i++)s=opponentTurn(end(s),2);
+  assert.equal(s.players[1].board.filter(unit=>unit.health===1).length,3);
+  s=play(s,'mana_burst');
+  assert.equal(s.players[1].board.filter(unit=>unit.health===1).length,0);
+});
+test('the knight equips and attacks with a weapon and the player receives the Coin',()=>{
+  let s=startTutorialBattle(3,catalog);
+  const id=s.players[0].hand[0].instanceId;
+  s=applyAction(s,0,{type:'mulligan',replace:[id]});
+  assert.ok(hand(s,0).includes('__coin'));
+  assert.equal(s.players[1].hand.at(-1).cardId,'recruit');
+  s=opponentTurn(s,3);
+  s=opponentTurn(end(s),3);
+  assert.equal(s.players[1].weapon.cardId,'iron_axe');
+  assert.equal(s.players[1].weapon.durability,1);
+});
+test('the training secret really triggers when the knight attacks the mage',()=>{
+  let s=applyAction(startTutorialBattle(3,catalog),0,{type:'mulligan',replace:[]});
+  s=opponentTurn(s,3);
+  for(let i=0;i<2;i++)s=opponentTurn(end(s),3);
+  s=end(play(s,'ice_barrier'));
+  const recruit=s.players[1].board.find(unit=>unit.cardId==='recruit');
+  assert.ok(recruit);
+  s=applyAction(s,1,{type:'attack',attackerId:recruit.instanceId,target:{kind:'hero',player:0}});
+  assert.equal(s.players[0].secrets.length,0);
+  assert.equal(s.players[0].armor,7);
 });
