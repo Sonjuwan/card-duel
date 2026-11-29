@@ -357,6 +357,16 @@
       "observed": "2026-11-29",
       "evidence": "HANDOFF_PROTOCOL.md 및 SOURCES.md의 D075",
       "scope": "작업장 4곳과 코덱스 4곳의 번호별 1대1 인계와 통합 명령서 작성 기준을 문서화했다."
+    },
+    {
+      "id": "I032",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D076",
+      "observed": "2026-11-29",
+      "evidence": "HANDOFF_PROTOCOL.md 및 SOURCES.md의 D076",
+      "scope": "해당 채팅에서 요청받은 코덱스 명령에 승인 후 남은 구현 범위를 누적하는 인계 기준을 문서화했다."
     }
   ]
 }
