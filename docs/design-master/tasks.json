@@ -233,6 +233,21 @@
         "tests": "PC/모바일 설정 창·이어하기·기존 저장 보존",
         "deployment": "v0.355.0 정식 공개 배포 기록"
       }
+    },
+    {
+      "id": "T019",
+      "area": "튜토리얼",
+      "title": "신규 사용자 실전 튜토리얼 5장",
+      "status": "VERIFIED",
+      "doc": "UI_DESIGN.md",
+      "decisionId": "D042",
+      "acceptance": "교육 진행도 저장과 실제 성장·저장 격리",
+      "implementation": {
+        "branch": "release/v0.354.0",
+        "commit": "a86b8f8af3c840c860c8023b45e0fad153f130aa",
+        "tests": "v0.354.0 빌드 회귀 2086회와 대상 Chromium 5건, 공개 PWA 저장·이어하기 확인 기록",
+        "deployment": "v0.354.0 정식 공개 배포 기록"
+      }
     }
   ]
 }
