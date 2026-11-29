@@ -1,0 +1,128 @@
+import {scaledBattleTiming} from '../../../packages/protocol.ts';
+import {arenaOpponent,adventureOpponent} from '../../../packages/campaign/opponents.ts';
+import {dawnCrossroads,dawnStages} from '../../../packages/campaign/design.ts';
+import {dawnOwnedCards,isDawnArena} from '../../../packages/campaign/progress.ts';
+import {dawnOpponentDeck} from '../../../packages/campaign/decks.ts';
+import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
+import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
+import type {Action,Catalog} from '../../../packages/engine/src/index.ts';
+import type {DawnRequest,DawnResponse,DawnOverview} from './dawn-protocol.ts';
+import {DawnSaveStore} from './dawn-save.ts';
+import type {DawnJourneyRecord} from './dawn-save.ts';
+import {dawnThinkingMs,newDawnDuel,newDawnTrial,restoreDawnDuel} from './dawn-duel.ts';
+import type {LocalDuel} from './local-duel.ts';
+
+const store=new DawnSaveStore();
+let slot:DawnSlot=1,hash='',catalog:Catalog;
+let record:DawnJourneyRecord|null=null,duel:LocalDuel|undefined;
+let battleDefinition:DawnBattle|undefined;
+let trial=false;
+let planned:{revision:number;actions:Action[];readyAt:number}|undefined;
+let queue=Promise.resolve();
+
+const send=(message:DawnResponse)=>globalThis.postMessage(message);
+function overview():DawnOverview|null{
+  if(!record)return null;
+  const {checkpoint:_,matchQuestSerial:__,battle,...progress}=record;
+  const stage=dawnStages[progress.stage-1];
+  const arena=arenaOpponent(progress.seed,progress.arenaAttempts);
+  const result:DawnOverview={...progress};
+  if(battle)result.pending={id:battle.id,mode:battle.mode,stage:battle.stage};
+  if(progress.regularWins<36){
+    const ai=adventureOpponent(progress.seed,progress.stage,progress.regularWins,progress.regularAttempts);
+    const id=`adv_s${String(stage.id).padStart(2,'0')}_${ai.slot}`;
+    const chosen=dawnOpponentDeck({id:'preview',mode:'adventure',stage:stage.id,deckId:id,playerUnlockIndex:0,aiLevel:1,seed:0},catalog);
+    result.rival={name:`${stage.encounter_titles[ai.classIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[ai.archetype as keyof typeof dawnCrossroads.rules.npc_archetype_suffix]}`,
+      heroClass:ai.heroClass,archetype:ai.archetype,representative:chosen.exclusiveIds[0],arenaName:`${dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`};
+  }else result.rival={name:stage.boss.name,heroClass:'',archetype:stage.boss.archetype,arenaName:`${dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`};
+  return result;
+}
+function update(rewards?:string[]){
+  const ticket=battleDefinition;
+  const stage=ticket&&dawnStages[ticket.stage-1];
+  const pair=ticket?.deckId.match(/c([1-9])_a([1-4])_v[1-5]$/);
+  const heroIndex=Number(pair?.[1])-1,typeIndex=Number(pair?.[2])-1;
+  const style=dawnCrossroads.archetypes[typeIndex] as keyof typeof dawnCrossroads.rules.npc_archetype_suffix;
+  const opponentName=ticket?.mode==='boss'?stage!.boss.name:
+    pair&&ticket&&(isDawnArena(ticket.mode)?`${dawnCrossroads.classes[heroIndex]} · ${style}`:
+      `${stage!.encounter_titles[heroIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[style]}`)||'AI';
+  send({type:'update',overview:overview(),room:duel?.view(),battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName}:undefined,...(rewards?.length?{rewards}:{})});
+}
+async function saveTurn(previous:number){
+  if(trial){planned=undefined;update();return;}
+  const checkpoint=duel?.checkpoint();
+  if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
+  const before=new Set(dawnOwnedCards(record!));
+  try{
+    record=await store.saveTurn(slot,previous,checkpoint);
+  }catch(error){
+    record=await store.read(slot);
+    duel=record?.checkpoint?restoreDawnDuel(record,catalog,record.checkpoint,hash):undefined;
+    update();
+    throw error;
+  }
+  planned=undefined;
+  update(dawnOwnedCards(record).filter(id=>!before.has(id)));
+}
+async function handle(message:DawnRequest){
+  if(message.type==='load'){
+    slot=message.slot;hash=message.hash;catalog=message.catalog;trial=message.trial===true;
+    record=trial?null:await store.read(slot);update();return;
+  }
+  if(!catalog)throw new Error('모험을 불러오는 중입니다.');
+  if(trial&&['journey','speed','start','resume'].includes(message.type))throw new Error('시험 모드에서는 여정 진행을 변경할 수 없습니다.');
+  switch(message.type){
+    case 'journey':record=await store.startJourney(slot,message.seed);update();return;
+    case 'speed':record=await store.setSpeed(slot,message.speed);planned=undefined;update();return;
+    case 'start':{
+      let started:LocalDuel|undefined;
+      record=await store.openMatch(slot,message.mode,catalog,state=>{
+        started=newDawnDuel(state,catalog,message.deck,hash,message.animationSpeed);
+        const checkpoint=started.checkpoint();
+        if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
+        return checkpoint;
+      },message.stage);
+      duel=started;battleDefinition=record.battle;planned=undefined;update();return;
+    }
+    case 'trial':{
+      const stage=dawnStages[message.stage-1];
+      if(!trial||!stage||!isBotDifficulty(message.level)||!(message.candidate==='boss'||/^c[1-9]_a[1-4]_v[1-5]$/.test(message.candidate)))throw new Error('잘못된 모험 시험 설정입니다.');
+      const boss=message.candidate==='boss',unlock=boss?stage.end_owned_count:stage.start_owned_count;
+      const ticket:DawnBattle={id:`dawn-test:${message.seed}`,mode:boss?'boss':'adventure',stage:stage.id,seed:message.seed,aiLevel:message.level,
+        deckId:boss?stage.boss.deck_id:`adv_s${String(stage.id).padStart(2,'0')}_${message.candidate}`,playerUnlockIndex:unlock-dawnCrossroads.initial_cards.length};
+      duel=newDawnTrial(ticket,catalog,message.deck,message.animationSpeed);battleDefinition=ticket;planned=undefined;update();return;
+    }
+    case 'resume':
+      record=await store.read(slot);
+      if(!record?.checkpoint)throw new Error('저장된 경기가 없습니다.');
+      duel=restoreDawnDuel(record,catalog,record.checkpoint,hash);battleDefinition=record.battle;planned=undefined;update();return;
+    case 'pause':duel=undefined;battleDefinition=undefined;planned=undefined;update();return;
+  }
+  const room=duel?.view();
+  if(!duel||!room?.state||room.state.revision!==message.revision)throw new Error('이전 경기 화면입니다.');
+  const revision=room.state.revision;
+  switch(message.type){
+    case 'act':duel.act(revision,message.action);await saveTurn(revision);return;
+    case 'plan':{
+      if(!duel.botReady())return;
+      if(planned?.revision!==revision){
+        const start=performance.now();
+        const situation=duel.campaignBotSituation();
+        const actions=duel.planBotActions();
+        const target=dawnThinkingMs(situation,actions,trial?'fast':record!.speed,battleDefinition!.seed,revision);
+        const animation=room.animation?scaledBattleTiming(room.animation,room.animationSpeed).duration:0;
+        planned={revision,actions,readyAt:start+Math.max(target,animation)};
+      }
+      send({type:'planned',revision,wait:Math.max(0,planned.readyAt-performance.now())});
+      return;
+    }
+    case 'bot':
+      if(!planned||!duel.botReady()||planned.revision!==revision)return;
+      if(performance.now()+2<planned.readyAt){send({type:'planned',revision,wait:planned.readyAt-performance.now()});return;}
+      if(duel.botStep(planned.actions))await saveTurn(revision);
+      return;
+  }
+}
+globalThis.addEventListener('message',(event:MessageEvent<DawnRequest>)=>{
+  queue=queue.then(()=>handle(event.data)).catch(error=>send({type:'error',message:error instanceof Error?error.message:'모험 경기 요청을 처리할 수 없습니다.'}));
+});

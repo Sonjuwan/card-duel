@@ -7,9 +7,9 @@ import {BattleIntentQueue,isBattleIntent,projectBattleIntents,validateBattleInte
 import {useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent,PointerEvent,MouseEvent,KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { BOT_DIFFICULTY_NAMES, cardChoiceReason, heroPowerReason, publicCardCost, publicCardReason, sameTarget } from '../../../packages/engine/src/index.ts';
-import type { Action, Card, CardInstance, PlayerId, Target } from '../../../packages/engine/src/index.ts';
+import type { Action, Card, CardInstance, Catalog, PlayerId, Target } from '../../../packages/engine/src/index.ts';
 import type { RoomView } from '../../../packages/protocol.ts';
-import { catalog,className } from './data.ts';
+import { catalog as defaultCatalog,className } from './data.ts';
 import { hasRemainingBattleAction, planAttack, planCard, planDrag, planPower, selectionCard, repositionSelection, toggleActionSelection, keyboardTargetIndex, keyboardActionSource,keyboardReturnIndex,modalTabIndex,targetPickerRows, targetIntent, targetsFor } from './battle-actions.ts';
 import type { DragIntent, DragState, Intent, Selection } from './battle-actions.ts';
 import { CompactHandThumbnail,BattleCard, BattleMinion, CardInspector, DeckPile, HeroPortrait, HeroPower, HiddenHand, ManaDisplay, Secrets, Sigil, targetRowText, WeaponSlot } from './battle-pieces.tsx';
@@ -41,7 +41,7 @@ import {secondsUntilDeadline,watchDeadlineSeconds} from './battle-clock.ts';
 import {TurnCountdown} from './battle-countdown.tsx';
 
 
-type BattleProps={tutorialHistory?:readonly ImpactHistoryEntry[];room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
+type BattleProps={battleCatalog?:Catalog;opponentName?:string;tutorialHistory?:readonly ImpactHistoryEntry[];room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
 function handCardFace(card:Card,instance:CardInstance):Card {
   if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
   return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
@@ -49,6 +49,7 @@ function handCardFace(card:Card,instance:CardInstance):Card {
 }
 
 export function Battle(props:BattleProps){
+  const catalog=props.battleCatalog??defaultCatalog;
   const attackTimes=useRef(new WeakMap<BattleIntent,number>());
   const attackCredit=useRef<{revision:number;actor:number;wait:number}|null>(null);
   const playback=useBattlePlayback(props.room,props.connected,animation=>{
@@ -115,7 +116,8 @@ export function Battle(props:BattleProps){
     <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing}/>
   </HoverPreviewProvider>;
 }
-function BattleView({tutorialHistory,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing}:BattleProps&{cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
+function BattleView({battleCatalog,opponentName,tutorialHistory,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing}:BattleProps&{cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
+  const catalog=battleCatalog??defaultCatalog;
   const classicNames=useContext(ClassicNamesContext);
   const [selected,setSelected]=useState<Selection|null>(null);
   const [captionMode,setCaptionMode]=useState(readCaptionMode);
@@ -482,7 +484,7 @@ function BattleView({tutorialHistory,room,send,leave,onRematch,onPause,onRetrySa
   const power=active?planPower(rules,seat,catalog):null;
   const powerReason=heroPowerReason(rules.self)??(active&&!power?'선택할 수 있는 대상이 없습니다.':undefined);
   const choiceCard=selected?.kind==='cardChoice'?selectionCard(s,catalog,selected):undefined;
-  const enemyLabel=room.mode==='bot'?'AI':'상대';
+  const enemyLabel=opponentName??(room.mode==='bot'?'AI':'상대');
   const handReady=(id:string)=>active&&!!planCard(rules,seat,catalog,id,boardPosition);
   const choose=(target:Target,keyboard=false)=>applyIntent(targetIntent(rules,seat,catalog,selected,target),keyboard);
   const beginDrag=(event:DragEvent<HTMLButtonElement>,intent:DragIntent)=>{
@@ -810,7 +812,7 @@ function BattleView({tutorialHistory,room,send,leave,onRematch,onPause,onRetrySa
         <div className="resource-block own-resources"><DeckPile player={s.self} label="내"/>{s.self.nextSecretFree&&<small className="resource-buff">다음 비밀 무료</small>}{s.self.protectMinionsThisTurn&&<small className="resource-buff">하수인 피해 보호</small>}</div>
 
       </aside>
-      {s.choicePending&&!playing&&<div className="battle-overlay choice-overlay"><div className="choice-window" role={ownChoiceOpen?'dialog':'status'} aria-modal={ownChoiceOpen||undefined} tabIndex={ownChoiceOpen?-1:undefined} ref={ownChoiceOpen?choiceRef:undefined} onKeyDownCapture={ownChoiceOpen?choiceKeys:undefined} aria-label="덱 카드 선택"><h3>{!opponentReady?pauseMessage:s.self.pendingChoice?'덱 위의 카드 중 한 장을 선택하세요':'상대가 카드를 선택하는 중입니다'}</h3>{s.self.pendingChoice&&<><p>{s.self.bottomChoiceOthers?'한 장을 손패에 넣고 나머지는 덱 맨 아래에 둡니다.':'한 장을 손패에 넣고 나머지는 버립니다.'}</p><div className="choice-cards">{s.self.pendingChoice.map(c=><BattleCard key={c.instanceId} card={catalog[c.cardId]} enabled={connected&&opponentReady&&!busy} onClick={keyboard=>perform({type:'chooseDeckCard',instanceId:c.instanceId},keyboard)}/>)}</div>{ownChoiceOpen&&onPause&&<button type="button" className="secondary" disabled={busy} onClick={onPause}>{saveRetryable?'저장 재시도 후 나가기':'저장 후 나가기'}</button>}{ownChoiceOpen&&<button type="button" className="secondary" disabled={busy} onClick={leave}>나가기</button>}</>}</div></div>}
+      {s.choicePending&&!playing&&<div className="battle-overlay choice-overlay"><div className="choice-window" role={ownChoiceOpen?'dialog':'status'} aria-modal={ownChoiceOpen||undefined} tabIndex={ownChoiceOpen?-1:undefined} ref={ownChoiceOpen?choiceRef:undefined} onKeyDownCapture={ownChoiceOpen?choiceKeys:undefined} aria-label={s.self.handChoice?"손패 카드 선택":"덱 카드 선택"}><h3>{!opponentReady?pauseMessage:s.self.pendingChoice?s.self.handChoice?'비용을 낮출 대형 하수인을 선택하세요':'덱 위의 카드 중 한 장을 선택하세요':'상대가 카드를 선택하는 중입니다'}</h3>{s.self.pendingChoice&&<><p>{s.self.handChoice?'선택한 손패 카드의 비용이 줄어듭니다.':s.self.bottomChoiceOthers?'한 장을 손패에 넣고 나머지는 덱 맨 아래에 둡니다.':'한 장을 손패에 넣고 나머지는 버립니다.'}</p><div className="choice-cards">{s.self.pendingChoice.map(c=><BattleCard key={c.instanceId} card={catalog[c.cardId]} enabled={connected&&opponentReady&&!busy} onClick={keyboard=>perform({type:'chooseDeckCard',instanceId:c.instanceId},keyboard)}/>)}</div>{ownChoiceOpen&&onPause&&<button type="button" className="secondary" disabled={busy} onClick={onPause}>{saveRetryable?'저장 재시도 후 나가기':'저장 후 나가기'}</button>}{ownChoiceOpen&&<button type="button" className="secondary" disabled={busy} onClick={leave}>나가기</button>}</>}</div></div>}
       {active&&choiceCard&&(choiceCard.kind==='spell'||choiceCard.kind==='minion')&&selected?.kind==='cardChoice'&&<div className="battle-overlay choice-overlay"><div className="choice-window" role="dialog" aria-modal="true" tabIndex={-1} ref={choiceRef} onKeyDownCapture={choiceKeys} aria-label="카드 효과 선택"><h3>{displayCardName(choiceCard,classicNames)} · 효과 선택</h3><div className="effect-choices">{choiceCard.choices?.map((option,i)=>{
         const reason=cardChoiceReason(rules,seat,choiceCard,catalog,i);
         const activate=(keyboard:boolean)=>applyIntent(planCard(rules,seat,catalog,selected.id,selected.position,i),keyboard);

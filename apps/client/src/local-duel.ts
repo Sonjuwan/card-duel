@@ -2,7 +2,7 @@ import {countQuestEvent} from '../../../packages/quest-combat.ts';
 import {validQuestCounters} from '../../../packages/quests.ts';
 import type {QuestCounters} from '../../../packages/quest-types.ts';
 import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,strategicDeck,DECK_STYLES,validateDeck,turnTimeLimitSeconds,RuleError,validateBotWeights,HERO_CLASSES,RULES} from '../../../packages/engine/src/index.ts';
-import type {Action,BattleVisualEvent,GameState,Catalog,Deck,HeroClass,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
+import type {Action,BattleVisualEvent,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
 import type {BattleAnimation,RoomView,AnimationSpeed} from '../../../packages/protocol.ts';
@@ -22,6 +22,7 @@ export interface LocalDuelInput{
   developerFree?:true;
   developerOpponentDeck?:Deck;
   practiceOpponentDeck?:Deck;
+  campaignSeats?:[GameSeatOptions,GameSeatOptions];
 }
 export interface LocalSaveSummary{catalogHash:string;code:string;heroClass:HeroClass;opponent:HeroClass;difficulty:BotDifficulty;turn:number;phase:GameState['phase'];revision:number;savedAt:string;rank?:number;developerFree?:true;testRank?:number;testExperiment?:'mixture-v1';}
 export interface LocalSlotOverview{initialized:boolean;rank:number;xp:number;ownedCards:number;save:LocalSaveSummary|null;otherSaves:number;otherActiveRanked:boolean;}
@@ -37,11 +38,14 @@ export function publicSaveSummary(saved:LocalDuelCheckpoint,hash:string):LocalSa
 function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
   if(!s||!['mulligan','playing','finished'].includes(s.phase)||!integer(s.revision,0)||!integer(s.rng,0,0xffffffff)||!integer(s.nextId,1)||!integer(s.turn,0,RULES.maxTurns)||![0,1].includes(s.firstPlayer)||![0,1].includes(s.activePlayer)||!Array.isArray(s.players)||s.players.length!==2||!Array.isArray(s.history)||s.history.length>60||s.phase==='finished'&&(![null,0,1].includes(s.winner)||!['health','fatigue','concede','turnLimit'].includes(s.reason??''))||s.phase!=='finished'&&(s.winner!==null||s.reason!==null))throw new RuleError('저장 경기의 상태가 손상되었습니다.');
   const ids=new Set<string>();const card=(c:{instanceId:string;cardId:string})=>{if(!c||typeof c.instanceId!=='string'||!c.instanceId||ids.has(c.instanceId)||!Object.hasOwn(catalog,c.cardId))throw new RuleError('저장 경기의 카드가 올바르지 않습니다.');ids.add(c.instanceId);};
-  for(const p of s.players){if(!p||!HERO_CLASSES.includes(p.heroClass)||!integer(p.maxHealth??30,1,30)||!integer(p.health,0,p.maxHealth??30)||!integer(p.armor,0)||!integer(p.mana,0,10)||!integer(p.maxMana,0,10)||!integer(p.heroAttack,0)||!integer(p.heroAttacksRemaining,0,2)||!integer(p.pendingOverload,0)||!integer(p.lockedMana,0,10)||!integer(p.cardsPlayedThisTurn,0)||typeof p.heroPowerUsed!=='boolean'||!Array.isArray(p.hand)||p.hand.length>10||!Array.isArray(p.deck)||!Array.isArray(p.board)||p.board.length>7||!Array.isArray(p.secrets)||p.secrets.length>5||!integer(p.fatigue,0)||typeof p.mulliganDone!=='boolean')throw new RuleError('저장 경기의 플레이어 상태가 손상되었습니다.');
+  for(const p of s.players){if(!p||!HERO_CLASSES.includes(p.heroClass)||!integer(p.maxHealth??30,1,100)||!integer(p.health,0,p.maxHealth??30)||!integer(p.armor,0)||!integer(p.mana,0,10)||!integer(p.maxMana,0,10)||!integer(p.heroAttack,0)||!integer(p.heroAttacksRemaining,0,2)||!integer(p.pendingOverload,0)||!integer(p.lockedMana,0,10)||!integer(p.cardsPlayedThisTurn,0)||typeof p.heroPowerUsed!=='boolean'||!Array.isArray(p.hand)||p.hand.length>10||!Array.isArray(p.deck)||!Array.isArray(p.board)||p.board.length>7||!Array.isArray(p.secrets)||p.secrets.length>5||!integer(p.fatigue,0)||typeof p.mulliganDone!=='boolean')throw new RuleError('저장 경기의 플레이어 상태가 손상되었습니다.');
     for(const c of [...p.hand,...p.deck,...p.secrets,...p.board])card(c);for(const m of p.board)if(catalog[m.cardId].kind!=='minion'||!integer(m.attack,0)||!integer(m.health,1,m.maxHealth)||!integer(m.attacksRemaining,0,2))throw new RuleError('저장 경기의 하수인 상태가 손상되었습니다.');
     if(p.weapon&&(!integer(p.weapon.attack,0)||!integer(p.weapon.durability,1)||p.weapon.cardId&&!Object.hasOwn(catalog,p.weapon.cardId)))throw new RuleError('저장 경기의 무기 상태가 손상되었습니다.');if(p.secrets.some(c=>catalog[c.cardId].kind!=='secret'))throw new RuleError('저장 경기의 비밀 카드가 올바르지 않습니다.');
   }
-  if(s.pendingChoice){if(s.phase!=='playing'||s.pendingChoice.owner!==s.activePlayer||!Array.isArray(s.pendingChoice.cards)||!s.pendingChoice.cards.length||s.pendingChoice.cards.length>10)throw new RuleError('저장 경기의 선택 상태가 손상되었습니다.');for(const c of s.pendingChoice.cards)card(c);}
+  if(s.pendingChoice){if(s.phase!=='playing'||s.pendingChoice.owner!==s.activePlayer||!Array.isArray(s.pendingChoice.cards)||!s.pendingChoice.cards.length||s.pendingChoice.cards.length>10)throw new RuleError('저장 경기의 선택 상태가 손상되었습니다.');if(s.pendingChoice.handDiscount){
+    if(!integer(s.pendingChoice.handDiscount,1,10)||s.pendingChoice.bottomOthers||new Set(s.pendingChoice.cards.map(c=>c.instanceId)).size!==s.pendingChoice.cards.length||
+      s.pendingChoice.cards.some(c=>!s.players[s.pendingChoice!.owner].hand.some(h=>h.instanceId===c.instanceId&&h.cardId===c.cardId)))throw new RuleError('저장 경기의 손패 선택이 손상되었습니다.');
+  }else for(const c of s.pendingChoice.cards)card(c);}
   if(s.history.some(e=>!e||!integer(e.turn,0,RULES.maxTurns)||![0,1].includes(e.player)||typeof e.message!=='string'))throw new RuleError('저장 경기의 기록이 손상되었습니다.');
 }
 /** Local solo authority lives exclusively inside the worker. Only the same
@@ -73,17 +77,17 @@ export class LocalDuel{
     const practiceOpponent=input.practiceOpponentDeck;
     if(practiceOpponent&&(tier||input.developerFree||practiceOpponent.heroClass!==input.heroClass))throw new RuleError('상대 AI 직업과 연습 덱이 일치하지 않습니다.');
     const opponent=tier?.opponentDeck??chosenOpponent??practiceOpponent??strategicDeck(input.catalog,input.heroClass,this.style,this.input.deckSeed);
-    validateDeck(opponent,input.catalog);
-    this.state=createGame(input.catalog,[input.deck,opponent],{seed:input.seed,firstPlayer:input.firstPlayer,runtime:{instanceId:opaqueCardId}});
+    if(input.campaignSeats&&(!practiceOpponent||input.campaignSeats[0].exclusiveDeckIds?.length||input.campaignSeats[0].power))throw new RuleError('잘못된 모험 대전 설정');
+    this.state=createGame(input.catalog,[input.deck,opponent],{seed:input.seed,firstPlayer:input.firstPlayer,runtime:{instanceId:opaqueCardId},seats:input.campaignSeats});
   }
   checkpoint(now=Date.now()):LocalDuelCheckpoint|null{
     const hash=this.input.catalogHash;if(!hash||!/^[a-f0-9]{64}$/.test(hash))return null;
     const {catalog:_,device:__,...input}=this.input,{catalog:___,...state}=this.state;
-    return structuredClone({schema:1,catalogHash:hash,summary:{catalogHash:hash,code:this.input.code,heroClass:state.players[0].heroClass,opponent:state.players[1].heroClass,difficulty:this.input.difficulty,turn:state.turn,phase:state.phase,revision:state.revision,savedAt:new Date(now).toISOString(),...(input.ranked?{rank:input.ranked.rank}:{}),...(input.developerFree?{developerFree:true as const}:{}),...(input.developerTest?{testRank:input.developerTest.rank}:{}),...(input.developerTest?.experiment?{testExperiment:input.developerTest.experiment}:{})},input:{...input,style:this.style},state,...(this.deadline!==undefined?{remainingMs:Math.max(0,this.deadline-now)}:{}),botTurn:this.botTurn,botActions:this.botActions,...(input.ranked?{questCounters:this.questCounters}:{})});
+    return structuredClone({schema:1,catalogHash:hash,summary:{catalogHash:hash,code:this.input.code,heroClass:state.players[0].heroClass,opponent:state.players[1].heroClass,difficulty:this.input.difficulty,turn:state.turn,phase:state.phase,revision:state.revision,savedAt:new Date(now).toISOString(),...(input.ranked?{rank:input.ranked.rank}:{}),...(input.developerFree?{developerFree:true as const}:{}),...(input.developerTest?{testRank:input.developerTest.rank}:{}),...(input.developerTest?.experiment?{testExperiment:input.developerTest.experiment}:{})},input:{...input,style:this.style},state,...(this.deadline!==undefined?{remainingMs:Math.max(0,this.deadline-now)}:{}),botTurn:this.botTurn,botActions:this.botActions,...(input.ranked||input.campaignSeats?{questCounters:this.questCounters}:{})});
   }
   static restore(saved:LocalDuelCheckpoint,catalog:Catalog,hash:string,device?:DeviceInfo,now=Date.now()):LocalDuel{
     publicSaveSummary(saved,hash);
-    if(saved.questCounters!==undefined&&(!saved.input.ranked||!validQuestCounters(saved.questCounters)))throw new RuleError('저장 경기의 퀘스트 기록이 손상되었습니다.');
+    if(saved.questCounters!==undefined&&(!saved.input.ranked&&!saved.input.campaignSeats||!validQuestCounters(saved.questCounters)))throw new RuleError('저장 경기의 퀘스트 기록이 손상되었습니다.');
     if(!/^[a-f0-9]{64}$/.test(hash)||saved.input?.catalogHash!==hash||saved.summary.code!==saved.input.code||saved.summary.difficulty!==saved.input.difficulty||!integer(saved.input.seed,0,0xffffffff)||!integer(saved.input.deckSeed,0,0xffffffff)||!integer(saved.input.generation??0,0)||saved.input.firstPlayer!==undefined&&![0,1].includes(saved.input.firstPlayer)||saved.input.deviceMode!==undefined&&!['auto','fast','strong'].includes(saved.input.deviceMode)||!integer(saved.botTurn,-1,RULES.maxTurns)||!integer(saved.botActions,0,600)||saved.input.weights&&!validateBotWeights(saved.input.weights))throw new RuleError('현재 카드 버전과 일치하지 않거나 손상된 저장 경기입니다.');
     const duel=new LocalDuel({...saved.input,catalog,device});const state=structuredClone(saved.state);checkSavedState(state,duel.state.catalog);
     if(saved.summary.revision!==state.revision||saved.summary.phase!==state.phase||saved.summary.turn!==state.turn||saved.summary.heroClass!==state.players[0].heroClass||saved.summary.opponent!==state.players[1].heroClass||saved.input.deck.heroClass!==state.players[0].heroClass||saved.input.heroClass!==state.players[1].heroClass)throw new RuleError('저장 경기의 요약이 일치하지 않습니다.');
@@ -109,7 +113,7 @@ export class LocalDuel{
   }
   private apply(actor:PlayerId,action:Action,now=Date.now()){
     const before=this.state,trace:BattleVisualEvent[]=[];
-    const counts=this.input.ranked?{...this.questCounters}:undefined;
+    const counts=this.input.ranked||this.input.campaignSeats?{...this.questCounters}:undefined;
     this.state=applyAction(before,actor,action,{
       instanceId:opaqueCardId,visualEvent:e=>{if(trace.length<96)trace.push(e);},
       ...(counts?{combatEvent:event=>countQuestEvent(counts,0,event)}:{}),
@@ -119,7 +123,7 @@ export class LocalDuel{
     this.updateClock(now);
   }
   private updateClock(now:number){
-    const limit=turnTimeLimitSeconds(this.state);
+    const limit=this.input.campaignSeats?undefined:turnTimeLimitSeconds(this.state);
     if(limit===undefined){this.deadline=undefined;this.timedTurn=undefined;this.limit=undefined;return;}
     if(this.deadline===undefined||this.timedTurn!==this.state.turn){this.timedTurn=this.state.turn;this.deadline=now+limit*1000;}
     else if(this.limit!==undefined&&limit<this.limit)this.deadline=Math.min(this.deadline,now+limit*1000);
@@ -143,14 +147,24 @@ export class LocalDuel{
     return s.phase==='mulligan'&&s.players[0].mulliganDone&&!s.players[1].mulliganDone||s.phase==='playing'&&s.activePlayer===1;
   }
   botDelay():number{return this.input.animationSpeed==='instant'?35:this.animation?scaledBattleTiming(this.animation,this.input.animationSpeed).duration+(this.input.animationSpeed==='fast'?90:170):350;}
-  botStep():boolean{
-    if(this.expireTurn())return true;
-    if(!this.botReady())return false;
+  campaignBotSituation(){
+    const s=this.state;
+    const view=getPlayerView(s,1);
+    const boardDamage=(board:typeof view.self.board)=>board.reduce((sum,minion)=>sum+(minion.frozenThroughTurn===undefined?minion.attack:0),0);
+    return {phase:s.phase,turn:s.turn,acted:this.botTurn===s.turn&&this.botActions>0,boardCount:view.self.board.length+view.opponent.board.length,
+      danger:boardDamage(view.opponent.board)+(view.opponent.weapon?.attack??0)>=view.self.health+view.self.armor};
+  }
+  planBotActions():Action[]{
     const s=this.state;
     if(this.botTurn!==s.turn){this.botTurn=s.turn;this.botActions=0;}
     const difficulty=this.input.developerTest?.experiment==='mixture-v1'?experimentalPolicy(this.input.difficulty,this.input.seed,1,s.turn):this.input.difficulty;
     const budget=deviceBudget(difficulty,this.input.deviceMode,this.input.device);
-    const actions=this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'} as const]:rankBotActions(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights});
+    return this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rankBotActions(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights});
+  }
+  botStep(planned?:Action[]):boolean{
+    if(this.expireTurn())return true;
+    if(!this.botReady())return false;
+    const actions=planned??this.planBotActions();
     if(this.expireTurn())return true;
     for(const action of actions){
       try{this.apply(1,action);this.botActions++;return true;}catch(e){if(!(e instanceof RuleError))throw e;}

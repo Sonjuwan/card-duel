@@ -26,6 +26,7 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     const restored=()=>running.locator('img').waitFor();
     const screenshot=name=>page.screenshot({path:`ui-evidence/live-${width}-${name}.png`});
     await page.goto(endpoint);
+    await button('건너뛰기').click();
     await restored();
     await page.locator('.rh-rank-link .rank-crest').waitFor();
     assert.equal(await page.locator('#runehall-boot').isVisible(),false);

@@ -11,12 +11,14 @@ import {LocalHeroArt} from './local-art.tsx';
 import {RankCrest,rankTitle} from './RankCrest.tsx';
 import logo from './assets/runehall-logo.svg';
 
-export type HomeDestination='play'|'catalog'|'rewards'|'quests'|'rank'|'slots'|'growth'|'developer';
+export type HomeDestination='play'|'catalog'|'rewards'|'quests'|'rank'|'slots'|'growth'|'developer'|'dawn'|'dawnArena';
 type HomeProps={profile?:AccountProfile;slot:number;developer:boolean;onOpen:(view:HomeDestination)=>void;fullscreenMenu:(menu:HTMLElement|null)=>void;update:ReactNode;wallpaper?:ReactNode};
 const xpFormatter=new Intl.NumberFormat('ko-KR');
 const xpText=(xp:number)=>xpFormatter.format(xp)+' XP';
 const percentText=(rate:number|null)=>rate===null?'—':rate+'%';
 const mainActions=[
+  {view:'dawn',label:'모험',icon:'neutral'},
+  {view:'dawnArena',label:'투기장',icon:'warrior'},
   {view:'play',label:'대전',icon:'warrior'},
   {view:'catalog',label:'카드 도감',icon:'deck'},
   {view:'rewards',label:'보상의 길',icon:'shield'},
@@ -42,7 +44,7 @@ export function RunehallHome({profile,slot,developer,onOpen,fullscreenMenu,updat
       </section>
       <div className="rh-main-actions">
         {mainActions.map(({view,label,icon})=><button key={view} type="button" data-lobby-tab={view}
-          className={view==='play'?'rh-primary':undefined} onClick={()=>onOpen(view)}><Sigil kind={icon}/>{label}</button>)}
+          className={view==='dawn'?'rh-primary':undefined} onClick={()=>onOpen(view)}><Sigil kind={icon}/>{label}</button>)}
         {update}
       </div>
       <section className="rh-home-tools" aria-label="기록 및 설정">

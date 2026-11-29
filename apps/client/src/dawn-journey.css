@@ -1,0 +1,36 @@
+.dawn-page{--dawn-light:#d8b978;--dawn-tint:#315746;padding:clamp(12px,2vw,26px);margin:auto;max-width:1120px;color:#fff2d7;background:linear-gradient(120deg,#101b1bed,transparent),var(--dawn-tint);border:1px solid #d8b97880;border-radius:18px}
+.dawn-page[data-region="황금 왕도"]{--dawn-tint:#725227}
+.dawn-page[data-region="잊혀진 성소"]{--dawn-tint:#3d4371}
+.dawn-page[data-region="전설의 관문"]{--dawn-tint:#5b3656}
+.dawn-village{min-height:240px;display:grid;place-content:center;text-align:center;background:linear-gradient(90deg,#192d22e0,#314728a0),url('./assets/worlds/hall.webp') center/cover}
+.dawn-heading,.dawn-controls,.dawn-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.dawn-heading{justify-content:space-between}.dawn-heading :is(h2,p),.dawn-page h3{margin:0}.dawn-heading p{color:#f2d6ab}
+.dawn-tabs [aria-pressed=true],.dawn-route [aria-pressed=true]{background:#f9d581;color:#20160b}
+.dawn-route{display:flex;gap:8px;overflow-x:auto;padding:10px 1px;scrollbar-width:thin}
+.dawn-route button{min-height:42px;white-space:nowrap}.dawn-route [data-current=true]{outline:1px solid #f8daa4;outline-offset:-4px}
+.dawn-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px}
+.dawn-summary,.dawn-objectives,.dawn-quests{padding:12px;background:#121b20db;border:1px solid #ffffff30;border-radius:10px}
+.dawn-summary p,.dawn-objectives p{margin:4px 0 8px}.dawn-objectives progress,.dawn-summary>progress{display:block;width:100%;accent-color:#e6b960}
+.dawn-subareas{display:flex;gap:8px;margin-top:8px;overflow:auto}.dawn-subareas span{min-width:90px;flex:1;color:#d7d4c9;font-size:.78rem}
+.dawn-subareas [data-active=true]{color:#ffd68d}.dawn-subareas progress{display:block;width:100%;accent-color:#e6b960}
+.dawn-encounters{margin-top:8px}.dawn-encounters ol{max-height:12rem;overflow:auto;padding-inline-start:1.6em;font-size:.83rem}
+.dawn-rival{display:inline-flex;align-items:center;gap:8px;margin-right:8px}.dawn-rival>*{display:inline-block;width:42px;height:36px}
+.dawn-cards,.dawn-reveal{display:flex;gap:6px;overflow:auto;padding:4px}.dawn-cards button{white-space:nowrap;font-size:.78rem}
+.dawn-cards [data-owned=true]{color:#edcf96}
+.dawn-controls{margin-top:8px}.dawn-controls select{font:inherit;margin-inline:4px}
+.dawn-popup{position:fixed;inset:12% max(6%,calc((100% - 840px)/2));z-index:1000;display:flex;flex-direction:column;padding:16px;overflow:auto;background:#1a2026;box-shadow:0 0 0 100vmax #000a;color:#fff8e5;border:1px solid #d8b978;border-radius:14px}
+.dawn-popup>button{align-self:flex-end}.dawn-reveal .battle-card{flex:none}
+@media (max-height:540px) and (orientation:landscape){
+  .dawn-page{padding:8px 10px}.dawn-heading h2{font-size:1.05rem}.dawn-heading p,.dawn-summary p,.dawn-objectives p{font-size:.78rem}
+  .dawn-body{gap:6px}.dawn-summary,.dawn-objectives{padding:6px}.dawn-route{padding:5px 0}
+  .dawn-tabs button,.dawn-controls button,.dawn-route button{min-height:36px;padding:4px 8px}
+}
+.dawn-road{margin-top:8px}.dawn-road summary{cursor:pointer;width:fit-content}
+.dawn-battle{--dawn-combat-light:#8eca9630}
+.dawn-battle[data-region="황금 왕도"]{--dawn-combat-light:#e0a84b36}
+.dawn-battle[data-region="잊혀진 성소"]{--dawn-combat-light:#838ee845}
+.dawn-battle[data-region="전설의 관문"]{--dawn-combat-light:#c381e144}
+.game-main .dawn-battle .battle-arena{box-shadow:inset 0 0 90px var(--dawn-combat-light)}
+dialog.dawn-popup:not([open]){display:none}
+dialog.dawn-popup{width:auto;max-width:none;min-height:0}
+dialog.dawn-popup::backdrop{background:#091015cc}
