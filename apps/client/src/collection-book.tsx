@@ -10,8 +10,6 @@ import { className } from './data.ts';
 import {cardSetLabel} from './card-sets.ts';
 import { collectionNavigation } from './table-visuals.ts';
 
-export function useBookSize(){return 8;}
-
 export const bookClasses=[...HERO_CLASSES,'neutral'] as const;
 const initials=['전','주','도','성','냥','드','흑','마','사','공'];
 type BookClass=HeroClass|'neutral';

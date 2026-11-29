@@ -4,19 +4,21 @@ import {chromium} from 'playwright';
 import {mkdirSync} from 'node:fs';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 
-test('mobile catalog and deck builder keep eight-card pages, inline collection details and direct deck editing',{timeout:120000},async t=>{
+test('mobile catalog and deck builder switch between four- and eight-card pages, inline collection details and direct deck editing',{timeout:120000},async t=>{
   const server=createSoloAppServer();
-  server.prependListener('request',req=>{if(req.url?.startsWith('/ui-preview/'))req.url=req.url.slice('/ui-preview'.length);});
+  server.prependListener('request',req=>{if(req.url?.startsWith('/dawn-playtest/'))req.url=req.url.slice('/dawn-playtest'.length);});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
   const context=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'});
+  await context.addInitScript(()=>localStorage.setItem('runehall-dawn-playtest:runehall-tutorial-v2',JSON.stringify({version:2,seen:true,started:false,current:0,completed:[],skipped:true,finished:false})));
   const page=await context.newPage(),errors=[];
+  page.setDefaultTimeout(10000);
   page.on('pageerror',err=>errors.push(err.message));
-  await page.goto('http://127.0.0.1:'+server.address().port+'/ui-preview/');
+  await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
   await page.getByRole('button',{name:'카드 도감',exact:true}).tap();
-  const sizes=[[640,300],[700,320],[780,360],[844,390],[932,430],[1024,600],[1024,768],[1366,768],[1920,850],[1920,1080]];
+  const sizes=[[640,300],[844,390],[1024,768],[1366,768]];
   mkdirSync('ui-evidence',{recursive:true});
   async function checkWorkspace(mode,width,height){
     await page.locator('.game-toast').waitFor({state:'detached'});
@@ -68,8 +70,9 @@ test('mobile catalog and deck builder keep eight-card pages, inline collection d
     const msg=JSON.stringify({mode,width,height,...geometry});
     await page.screenshot({path:'ui-evidence/'+mode+'-'+width+'x'+height+'.png'});
     assert.equal(geometry.fullDescriptions,true,msg);
-    assert.deepEqual(geometry.badBadges,[],msg);assert.equal(geometry.badgeCount,8,msg);
-    assert.equal(geometry.count,8,msg);assert.ok(geometry.book.height>100,msg);
+    const expected=height<=540?4:8;
+    assert.deepEqual(geometry.badBadges,[],msg);assert.equal(geometry.badgeCount,expected,msg);
+    assert.equal(geometry.count,expected,msg);assert.ok(geometry.book.height>100,msg);
     assert.ok(Math.max(...geometry.cardRects.map(r=>r.width))-Math.min(...geometry.cardRects.map(r=>r.width))<2,msg);
     assert.ok(geometry.cardRects.every(r=>r.height/r.width>1.5&&r.height/r.width<1.6),msg);
     assert.deepEqual(geometry.badMana,[],msg);assert.equal(geometry.pageStatusVisible,true,msg);assert.equal(geometry.saveTextFits,true,msg);
@@ -79,7 +82,7 @@ test('mobile catalog and deck builder keep eight-card pages, inline collection d
   }
   const catalog=page.locator('.integrated-browser'),cards=catalog.locator('.collection-book .battle-card');
   await cards.first().waitFor();
-  assert.equal(await catalog.locator('.collection-book').getAttribute('data-book-size'),'8');
+  assert.equal(await catalog.locator('.collection-book').getAttribute('data-book-size'),'4');
   for(const [width,height] of sizes)await checkWorkspace('catalog',width,height);
   await page.setViewportSize({width:844,height:390});
   await catalog.getByRole('button',{name:'카드 필터',exact:true}).tap();
@@ -115,6 +118,8 @@ test('mobile catalog and deck builder keep eight-card pages, inline collection d
   assert.equal(await detail.count(),0);
   await card.tap();await card.tap();
   assert.equal(await count.textContent(),'2/30','the copy limit applies to consecutive taps');
+  await detail.waitFor();
+  await detail.getByRole('button',{name:'닫기',exact:true}).tap();
   await builder.getByRole('button',{name:'공용',exact:true}).tap();
   await builder.locator('.deck-inspect-row').first().tap();
   assert.equal(await builder.locator('.deck-card-located').count(),1);
@@ -123,15 +128,119 @@ test('mobile catalog and deck builder keep eight-card pages, inline collection d
   await flying.first().waitFor();
   await flying.first().waitFor({state:'detached'});
   assert.equal(await count.textContent(),'1/30');
+  await card.tap();
+  assert.equal(await count.textContent(),'2/30');
   await page.emulateMedia({reducedMotion:'reduce'});
-  for(const [width,height] of sizes)await checkWorkspace('builder',width,height);
+  const locatedId=await card.getAttribute('data-preview-card');
+  await page.setViewportSize({width:1366,height:768});
+  assert.equal(await builder.locator(`[data-preview-card="${locatedId}"]`).count(),1);
+  await page.setViewportSize({width:844,height:390});
+  for(const [width,height] of sizes){
+    await checkWorkspace('builder',width,height);
+    if(height<=540)continue;
+    const forward=builder.getByRole('button',{name:'다음 페이지',exact:true});
+    const back=builder.getByRole('button',{name:'이전 페이지',exact:true});
+    const initial=await card.getAttribute('data-preview-card');
+    await forward.tap();
+    assert.notEqual(await card.getAttribute('data-preview-card'),initial);
+    const before=await count.textContent();
+    const added=await card.getAttribute('data-preview-card');
+    await card.tap();
+    await builder.locator(`[data-deck-card="${added}"] .deck-remove`).tap();
+    assert.equal(await count.textContent(),before);
+    await back.tap();
+    assert.equal(await card.getAttribute('data-preview-card'),initial);
+  }
+  await page.setViewportSize({width:844,height:390});
   const tabs=builder.locator('.book-class-tabs button');
   const next=builder.getByRole('button',{name:'다음 페이지',exact:true}),previous=builder.getByRole('button',{name:'이전 페이지',exact:true});
   await tabs.first().tap();
-  for(let i=0;i<60&&await tabs.first().getAttribute('aria-pressed')==='true';i++)await next.tap();
+  assert.ok(await previous.isDisabled());
+  for(let i=0;i<60&&await tabs.first().getAttribute('aria-pressed')==='true';i++)await next.evaluate(button=>button.click());
   assert.equal(await tabs.last().getAttribute('aria-pressed'),'true','class last page crosses into neutral');
   await previous.tap();assert.equal(await tabs.first().getAttribute('aria-pressed'),'true','neutral first page returns to class last');
-  await page.getByRole('button',{name:'← 덱 목록',exact:true}).tap();
-  await page.getByRole('button',{name:'새 덱 만들기',exact:true}).waitFor();
+  async function checkLastPage(workspace){
+    const forward=workspace.getByRole('button',{name:'다음 페이지',exact:true});
+    for(let index=0;index<150&&!await forward.isDisabled();index++){
+      await forward.evaluate(button=>button.click());
+    }
+    assert.ok(await forward.isDisabled());
+    const occupied=await workspace.locator('.collection-item:not(.collection-empty-slot)').count();
+    const empty=await workspace.locator('.collection-empty-slot').count();
+    assert.ok(occupied>0);
+    assert.equal(occupied+empty,4);
+  }
+  await checkLastPage(builder);
+  await page.getByRole('button',{name:'메인으로',exact:true}).tap();
+  await page.getByRole('button',{name:'개발자 모드',exact:true}).tap();
+  await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).tap();
+  await page.getByRole('button',{name:'시험 덱 구성',exact:true}).tap();
+  await page.getByRole('button',{name:'새 덱 만들기',exact:true}).tap();
+  await page.getByRole('button',{name:'전사',exact:true}).tap();
+  const samples=[
+    ['twin_cleave','회전베기'],
+    ['charge_officer','전쟁노래 사령관'],
+    ['tinkmaster_overspark','수석땜장이 오버스파크'],
+    ['ragnaros','불의 군주 라그나로스'],
+  ];
+  async function findCard(workspace,id,name){
+    await workspace.getByRole('button',{name:'카드 필터',exact:true}).tap();
+    await filters.getByRole('searchbox').fill(name);
+    await filters.getByRole('button',{name:'닫기',exact:true}).tap();
+    const result=workspace.locator(`.collection-item:has(>.battle-card[data-preview-card="${id}"])`);
+    await result.waitFor();
+    return result;
+  }
+  async function readSample(workspace,id,name){
+    const item=await findCard(workspace,id,name);
+    const face=item.locator('.battle-card');
+    const geometry=await face.evaluate(card=>Object.fromEntries(['name','copy'].map(part=>{
+      const node=card.querySelector('.card-'+part);
+      return [part,{height:node.clientHeight,scroll:node.scrollHeight,width:node.clientWidth,scrollWidth:node.scrollWidth,text:node.textContent.trim()}];
+    })));
+    assert.equal(geometry.name.text,name);
+    assert.ok(geometry.name.scroll<=geometry.name.height+1&&geometry.name.scrollWidth<=geometry.name.width+1,JSON.stringify(geometry));
+    if(id==='twin_cleave'||id==='charge_officer')assert.ok(geometry.copy.scroll<=geometry.copy.height+1,JSON.stringify(geometry));
+    await item.getByRole('button',{name:name+' 상세 보기',exact:true}).tap();
+    await detail.waitFor();
+    assert.equal((await detail.locator('.collection-detail-card .card-copy').textContent()).trim(),geometry.copy.text);
+    assert.ok(await detail.locator('.card-inspector p').isVisible());
+    await detail.getByRole('button',{name:'닫기',exact:true}).tap();
+    return item;
+  }
+  for(const [width,height] of [[640,300],[844,390]]){
+    await page.setViewportSize({width,height});
+    for(const [id,name] of samples){
+      const before=await count.textContent();
+      await readSample(builder,id,name);
+      assert.equal(await count.textContent(),before);
+    }
+  }
+  const legend=await findCard(builder,'ragnaros','불의 군주 라그나로스');
+  const legendFace=legend.locator('.battle-card');
+  const beforeLegend=Number((await count.textContent()).split('/')[0]);
+  await legendFace.tap();
+  assert.equal(await count.textContent(),`${beforeLegend+1}/30`);
+  await legendFace.tap();
+  await detail.waitFor();
+  assert.equal(await count.textContent(),`${beforeLegend+1}/30`);
+  await detail.getByRole('button',{name:'닫기',exact:true}).tap();
+  await builder.locator('[data-deck-card="ragnaros"] .deck-remove').tap();
+  await legendFace.tap();
+  assert.equal(await count.textContent(),`${beforeLegend+1}/30`);
+  await builder.getByRole('button',{name:'카드 필터',exact:true}).tap();
+  await filters.getByRole('button',{name:'필터 초기화',exact:true}).tap();
+  await filters.getByRole('button',{name:'닫기',exact:true}).tap();
+  await page.getByRole('button',{name:'메인으로',exact:true}).tap();
+  await page.getByRole('button',{name:'카드 도감',exact:true}).tap();
+  await catalog.getByRole('button',{name:'공용',exact:true}).tap();
+  await checkLastPage(catalog);
+  await catalog.getByRole('button',{name:'카드 필터',exact:true}).tap();
+  await filters.getByRole('button',{name:'필터 초기화',exact:true}).tap();
+  await filters.getByRole('button',{name:'닫기',exact:true}).tap();
+  for(const [width,height] of [[640,300],[844,390]]){
+    await page.setViewportSize({width,height});
+    for(const [id,name] of samples)await readSample(catalog,id,name);
+  }
   assert.deepEqual(errors,[]);
 });

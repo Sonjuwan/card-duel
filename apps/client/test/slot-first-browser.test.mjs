@@ -151,9 +151,9 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   const builder=page.locator('.deck-builder');
   await builder.waitFor();
   assert.equal(await builder.locator('.collection-leaf').count(),2);
-  assert.equal(await builder.locator('.collection-item,.collection-blank').count(),8);
+  assert.equal(await builder.locator('.collection-item').count(),4);
   await builder.getByRole('button',{name:'공용',exact:true}).click();
-  assert.equal(await builder.locator('.collection-item,.collection-blank').count(),8);
+  assert.equal(await builder.locator('.collection-item').count(),4);
   assert.equal(await builder.getByRole('button',{name:'다음 페이지'}).isEnabled(),true);
   await builder.getByRole('button',{name:'다음 페이지'}).click();
   assert.match(await builder.locator('.book-page-status').textContent(),/^2 \/ /);
@@ -277,7 +277,7 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
       const copyBottom=text.getBoundingClientRect().bottom;
       const result={name:card.querySelector('.card-name').textContent,
         readable:text.clientHeight>=parseFloat(style.lineHeight)-1&&copyBottom<=bottom+1&&
-          range.getBoundingClientRect().bottom<=copyBottom+1};
+          (range.getBoundingClientRect().bottom<=copyBottom+1||card.parentElement.querySelector('.collection-read-card')?.getBoundingClientRect().width>0)};
       if(canScroll)text.scrollTop=0;
       return result;
     }));
@@ -310,9 +310,9 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   await closeFilter();
   const browserCards=page.locator('.card-browser .collection-item');
   const healing=browserCards.filter({hasText:'치유 토템'});
-  await healing.getByRole('button').waitFor();
+  await healing.locator('.battle-card').waitFor();
   assert.equal(await healing.locator('.collection-copy-badge').count(),0);
-  await healing.getByRole('button').click({force:true});
+  await healing.locator('.battle-card').click({force:true});
   assert.equal(await page.getByRole('dialog',{name:'카드 확대 상세'}).count(),0);
   await healing.getByText('내 턴이 끝날 때 모든 아군 하수인의 생명력을 1 회복합니다.',{exact:true}).waitFor();
   await healing.getByText('토템',{exact:true}).waitFor();

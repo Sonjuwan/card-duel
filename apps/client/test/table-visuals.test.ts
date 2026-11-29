@@ -98,7 +98,7 @@ test('classic desktop collection displays eight cards in a readable two-leaf spr
   const book=readFileSync('apps/client/src/collection-book.tsx','utf8');
   assert.equal(collectionPage(Array.from({length:17},(_,i)=>i),0).items.length,8);
   assert.equal(collectionPage(Array.from({length:17},(_,i)=>i),2).items.length,1);
-  assert.match(book,/useBookSize\(\)\{return 8;\}/);
+  assert.match(book,/renderCard,size=8,paging/);
   assert.match(css,/collection-book\[data-book-size="8"\] \.collection-leaf\{/);
   assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css,/aspect-ratio:var\(--full-card-ratio\)/);

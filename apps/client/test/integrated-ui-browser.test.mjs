@@ -88,7 +88,7 @@ test('preview book, audio settings and saved match work across desktop, tablet a
     assert.ok(settingsRect.x+settingsRect.width<width*.5&&homeRect.x>width*.5);
     const pageCards=page.locator('.collection-leaf .battle-card');
     await pageCards.first().waitFor();
-    assert.equal(await pageCards.count(),8,label);
+    assert.equal(await pageCards.count(),height<=540?4:8,label);
     assert.deepEqual(await page.locator('.book-class-tabs button').allTextContents(),['전','주','도','성','냥','드','흑','마','사','공']);
     const size=await pageCards.first().boundingBox();
     assert.ok(Math.abs(size.width/size.height-1/1.55)<.04,JSON.stringify(size));
@@ -753,7 +753,7 @@ test('deck copy limits are shown immediately and stay separate from the catalogu
       await button('전사').click();
       const book=page.locator('.deck-builder .collection-book');
       await book.waitFor();
-      assert.equal(await book.locator('.battle-card').count(),8);
+      assert.equal(await book.locator('.battle-card').count(),height<=540?4:8);
       const filter=async (rarity,card)=>{
         await button('카드 필터').click();
         const dialog=page.getByRole('dialog',{name:'카드 필터',exact:true});
