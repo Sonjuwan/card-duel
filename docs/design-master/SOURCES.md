@@ -1,0 +1,10 @@
+# 기준 자료 및 확인 범위
+2026-11-29 GitHub 조회 기준.
+- [통합본 v0.359.0](https://github.com/Sonjuwan/card-duel/tree/303cf98ec007dd231c533360bcc383e8790c23c2) / 브랜치 integration/tutorial-v0.359. 활성 카드 v0.31.0. 확인된 통합 기준이지 미래의 최신 상태를 보장하지 않음.
+- [main v0.91.0](https://github.com/Sonjuwan/card-duel/tree/641104107a1306c99c78487f57f355dec407889d): 오래된 기본 브랜치, 현재 게임 설계의 기준으로 사용 금지.
+- [AI 연구 브랜치 확인 커밋](https://github.com/Sonjuwan/card-duel/tree/a8d303e51a827fef7879e283de89efffc945aeb5): 최근 연구의 전체 최신 데이터 여부 미확인.
+- [T2250 승인 패치](../../data/designs/t2250/confirmed-patch.json), [T2350 명칭 자료](../../data/designs/t2350/changes.json), [카드 포인터](../../data/cards/active.json).
+- [여명의 길목 명세](../../data/designs/dawn-crossroads/00-IMPLEMENTATION-SPEC.md), [캠페인 데이터](../../data/designs/dawn-crossroads/01-campaign.json), [모험 진행](../dawn-crossroads-progress.md), [튜토리얼](../tutorial-adventure-v0.359.md).
+- [강철과 잿더미](../t1100/steel-and-ashes.md).
+- 사용자의 현 채팅 결정(2026-11-29): 개방형 세계관 승인, 카드 효과도 변경, 이름/효과 직관성, 기획 관리 구축. 기타 이전 대화 방향은 요약에 근거해 정리했으며 모든 원문 및 실제 최신 반영 여부를 전수 검증하지 못함. 충돌 발견 시 명시적 최신 결정을 우선해 수정.
+- 이전 대화의 Wayrune_Design_Bible_v1.docx, Wayrune_Design_Catalog_v1.xlsx, Wayrune_Design_Data_v1.zip은 이 브랜치에 실파일로 복사하지 않았음. 세부안은 승인 전 후보로 기록.
