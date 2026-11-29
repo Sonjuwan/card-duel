@@ -162,3 +162,7 @@
 사용자는 [제1회 재점검의 A·B안](https://github.com/Sonjuwan/card-duel/blob/d79eef05a5c0119a6c634c76362d8f71386b5794/docs/design-master/MAIN_INTEGRATION.md#제1회-재점검-및-판단-대기)을 보고 2026-11-30 KST에 두 안건의 A를 승인했다.
 
 > 둘다 a ㄱㄱ
+
+### D078 재확인 · 2026-11-30
+
+> 다음 그리고 한번에 일 길게할수있게 명령 주라고했잖아
