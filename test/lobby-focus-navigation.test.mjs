@@ -24,5 +24,5 @@ test('slot and growth are a separate preview home destination, not a play suppor
   assert.match(app,/lobbyView==='slots'&&lossOnExit\?<section className="preview-slot-only"/);
   assert.match(app,/!lossOnExit&&<LobbyDialog label="슬롯 · 성장 · 저장 경기">/);
   assert.match(app,/readSelectedSlot\(\)/);
-  assert.match(app,/return <AppSession key=\{slot\}/);
+  assert.match(app,/<AppSession key=\{slot\}/);
 });
