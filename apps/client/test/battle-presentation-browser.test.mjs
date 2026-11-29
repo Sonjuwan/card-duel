@@ -73,7 +73,7 @@ for(const mobile of [false,true]){
     const {page,attack}=await open(t,'freeze_trap',mobile);
     await attack();
     await page.locator('[data-secret-phase="card"] [data-preview-card="freeze_trap"]').waitFor();
-    await page.locator('[data-motion="cancel"]').waitFor();
+    await page.waitForFunction(()=>window.battleBeats.includes('motion:cancel'),null,{timeout:5000});
     assert.deepEqual(await page.evaluate(()=>window.battleBeats),[
       'motion:prepare','secret:icon','secret:card','secret:effect','motion:cancel',
     ]);
@@ -85,8 +85,10 @@ for(const mobile of [false,true]){
     const {page,attack}=await open(t,'noble_sacrifice',mobile);
     await attack();
     await page.locator('[data-secret-phase="card"] [data-preview-card="noble_sacrifice"]').waitFor();
-    await page.waitForFunction(()=>window.battleBeats.includes('motion:return'),null,{timeout:5000});
+    await page.locator('.presentation-motion').waitFor({state:'detached',timeout:5000});
     const {beats,lungeTarget}=await page.evaluate(()=>({beats:window.battleBeats,lungeTarget:window.lungeTarget}));
+    t.diagnostic(JSON.stringify({beats,lungeTarget}));
+    assert.ok(beats.includes('motion:return'));
     assert.ok(lungeTarget&&lungeTarget!=='1');
     assert.ok(beats.indexOf('secret:effect')<beats.indexOf('defender'));
     assert.ok(beats.indexOf('defender')<beats.indexOf('motion:lunge'));

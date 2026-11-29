@@ -186,3 +186,50 @@ test('active roster: real clients hide secret identity and reject forged opponen
     assert.ok(installed,'a secret should be installed before fatigue');const seat=views[0].state!.activePlayer;await act(seat,{type:'concede'});assert.equal(views[0].state?.winner,1-seat);assert.equal(views[1].state?.winner,1-seat);
   }finally{a.disconnect();b.disconnect();await io.close();}
 });
+
+test('accepted secret interruption is sent to both sockets without unrevealed card data',{timeout:20000},async()=>{
+  const catalog=loadCatalog(),{http,io,rooms}=createDuelServer(catalog);
+  http.listen(0,'127.0.0.1');
+  await once(http,'listening');
+  const address=http.address();
+  assert.ok(address&&typeof address==='object');
+  const url='http://127.0.0.1:'+address.port;
+  const clients:[Client,Client]=[connect(url,{forceNew:true}),connect(url,{forceNew:true})];
+  try{
+    await Promise.all(clients.map(waitConnected));
+    const deck=starterDeck(catalog,'mage');
+    const session=success(await ack<Session>(cb=>clients[0].emit('room:create',deck,cb)));
+    success(await ack<Session>(cb=>clients[1].emit('room:join',{code:session.code,deck},cb)));
+    for(const seat of [0,1] as const)
+      success(await ack<RoomView>(cb=>clients[seat].emit('room:action',{revision:seat,action:{type:'mulligan',replace:[]}},cb)));
+    const room=(rooms as unknown as {rooms:Map<string,{state:GameState}>}).rooms.get(session.code)!;
+    const actor=room.state.activePlayer,defender=actor===0?1:0;
+    room.state.players[actor].board=[{cardId:'wolf',instanceId:'visible-wolf',attack:3,health:3,maxHealth:3,attacksRemaining:1}];
+    room.state.players[defender].secrets=[{cardId:'noble_sacrifice',instanceId:'unpublished-trigger-instance'},
+      {cardId:'ice_block',instanceId:'unpublished-other-secret'}];
+    const wrong=await ack<RoomView>(cb=>clients[actor].emit('room:action',{revision:2,
+      action:{type:'attack',attackerId:'not-on-board',target:{kind:'hero',player:defender}}},cb));
+    assert.equal(wrong.ok,false);
+    const current=success(await ack<RoomView>(cb=>clients[actor].emit('room:sync',cb)));
+    assert.equal(current.state?.revision,2);
+    assert.equal(current.animation,undefined);
+    assert.equal(current.state?.opponent.secretCount,2);
+    assert.doesNotMatch(JSON.stringify(current),/noble_sacrifice|ice_block|unpublished/);
+    const both=clients.map(client=>waitView(client,v=>v.state?.revision===3));
+    success(await ack<RoomView>(cb=>clients[actor].emit('room:action',{revision:2,
+      action:{type:'attack',attackerId:'visible-wolf',target:{kind:'hero',player:defender}}},cb)));
+    const views=await Promise.all(both);
+    assert.deepEqual(views[actor].animation,views[defender].animation);
+    const record=views[actor].animation?.presentation;
+    assert.ok(record?.complete);
+    assert.doesNotMatch(JSON.stringify(record),/ice_block|unpublished/);
+    assert.ok(record.steps.some(s=>s.event.kind==='secretTriggered'&&s.event.cardId==='noble_sacrifice'));
+    assert.ok(record.steps.some(s=>s.event.kind==='combat'&&s.event.target.kind==='minion'));
+    assert.equal(views[defender].state?.self.secrets[0].cardId,'ice_block');
+    const synced=success(await ack<RoomView>(cb=>clients[actor].emit('room:sync',cb)));
+    assert.deepEqual(synced,views[actor]);
+  }finally{
+    clients.forEach(client=>client.disconnect());
+    await io.close();
+  }
+});

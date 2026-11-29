@@ -15,7 +15,7 @@ const view=(state:GameState,seat:PlayerId,animation?:BattleAnimation):RoomView=>
   code:'BATTLE',seat,mode:'human',opponentConnected:true,status:'playing',state:getPlayerView(state,seat),animation,
 });
 function fixture(secret?:string){
-  const state=createGame(catalog,[practiceDeck(catalog,'mage',1),practiceDeck(catalog,'paladin',2)],{seed:7,firstPlayer:0});
+  const state=createGame(catalog,[practiceDeck(catalog,'mage'),practiceDeck(catalog,'paladin')],{seed:7,firstPlayer:0});
   state.phase='playing';state.turn=3;
   state.players[0].board=[{cardId:'wolf',instanceId:'attacker',attack:3,health:3,maxHealth:3,attacksRemaining:1}];
   if(secret)state.players[1].secrets=[{cardId:secret,instanceId:'PRIVATE_TRIGGER_KEY'},{cardId:'ice_block',instanceId:'PRIVATE_OTHER_KEY'}];

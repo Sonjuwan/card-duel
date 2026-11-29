@@ -28,6 +28,7 @@ test('hosted UI preview keeps the root website saves intact after concede and re
   page.on('dialog',dialog=>dialog.accept());
   const base='http://127.0.0.1:'+address.port;
   await page.goto(base+'/ui-preview/');
+  await page.getByRole('dialog',{name:'룬홀에 오신 것을 환영합니다.'}).getByRole('button',{name:'건너뛰기',exact:true}).click();
   await page.getByRole('navigation',{name:'게임 메뉴'}).waitFor();
   await page.evaluate(async()=>{
     // This existing root save is purposely left invalid: the preview must
