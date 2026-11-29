@@ -347,6 +347,16 @@
         "물리 휴대폰·태블릿 실기",
         "Library PDF 원본 열람 (I027과 실제 공개 기준 화면 사용)"
       ]
+    },
+    {
+      "id": "I031",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D075",
+      "observed": "2026-11-29",
+      "evidence": "HANDOFF_PROTOCOL.md 및 SOURCES.md의 D075",
+      "scope": "작업장 4곳과 코덱스 4곳의 번호별 1대1 인계와 통합 명령서 작성 기준을 문서화했다."
     }
   ]
 }
