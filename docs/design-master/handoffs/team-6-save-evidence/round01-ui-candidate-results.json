@@ -1,0 +1,483 @@
+{
+  "seed": "seed.json",
+  "seedSha256": "bc9f56c9bca5c7331b3d466344a8098df94b830155f39425624fdb4e39ab74bf",
+  "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+  "pagesCommit": "3c1823f60f88177b7fa1cdcca1a877e173702f5f",
+  "mode": "Fresh Chromium context per run. Local candidate service worker script returns HTTP 503. Public checks reject serviceWorker.register only in the test context.",
+  "runs": [
+    {
+      "target": "local-candidate",
+      "commit": "24aeec3d849109abbb7d2ec5370c3ff403244035",
+      "version": "0.361.1",
+      "release": "77b1cf008de5fbd81529c2f11bc9468b68ceec2ec35474319b90f58281b846b3",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": {
+        "remove": {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            796.96875,
+            117.796875
+          ],
+          "covered": false,
+          "coverId": "",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        },
+        "closeCenterHitsButton": true,
+        "afterRemove": 29,
+        "afterDismiss": 29
+      },
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "11f658dfdd961875f7eba2447fec4e7d0fb898b8f01147880a0fa7583ceeaf0a",
+        "deckVerified": true
+      },
+      "returnLabel": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "afterCloseFocus": [
+        "H2",
+        "초원의 갈림길"
+      ],
+      "pageErrors": []
+    },
+    {
+      "target": "local-candidate",
+      "commit": "24aeec3d849109abbb7d2ec5370c3ff403244035",
+      "version": "0.361.1",
+      "release": "77b1cf008de5fbd81529c2f11bc9468b68ceec2ec35474319b90f58281b846b3",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1366,
+        768
+      ],
+      "controls": {
+        "remove": {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            1309.0625,
+            270.21875
+          ],
+          "covered": false,
+          "coverId": "",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        },
+        "closeCenterHitsButton": true,
+        "afterRemove": 29,
+        "afterDismiss": 29
+      },
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "167cdf02c28ae61814076f2952ca3b1b8aba0f8a3693586ec80fa3a2a1bfeb6c",
+        "deckVerified": true
+      },
+      "returnLabel": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "afterCloseFocus": [
+        "H2",
+        "초원의 갈림길"
+      ],
+      "pageErrors": []
+    },
+    {
+      "target": "local-candidate",
+      "commit": "750d577aadc9235ac88d2286ae2926e8c060d742",
+      "version": "0.362.0",
+      "release": "22dc3d81744cf546c6664c36575c62d32d23faa339780a8d438b63e07aa760b4",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": {
+        "remove": {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            796.96875,
+            224.390625
+          ],
+          "covered": false,
+          "coverId": "",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        },
+        "closeCenterHitsButton": true,
+        "afterRemove": 29,
+        "afterDismiss": 29
+      },
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "9c4c3fea977ea6c1c4cf8f745119b2a2516885b16d3e7773a2a116194f21c169",
+        "deckVerified": true
+      },
+      "returnLabel": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "pageErrors": []
+    },
+    {
+      "target": "local-candidate",
+      "commit": "750d577aadc9235ac88d2286ae2926e8c060d742",
+      "version": "0.362.0",
+      "release": "22dc3d81744cf546c6664c36575c62d32d23faa339780a8d438b63e07aa760b4",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1366,
+        768
+      ],
+      "controls": {
+        "remove": {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            1309.0625,
+            393.21875
+          ],
+          "covered": false,
+          "coverId": "",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        },
+        "closeCenterHitsButton": true,
+        "afterRemove": 29,
+        "afterDismiss": 29
+      },
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "3634e59f0adaae245bac489db0164bd203f0737a0de529a1a85275a87194a8b4",
+        "deckVerified": true
+      },
+      "returnLabel": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "pageErrors": []
+    },
+    {
+      "target": "public-pages",
+      "commit": "750d577aadc9235ac88d2286ae2926e8c060d742",
+      "version": "0.362.0",
+      "release": "22dc3d81744cf546c6664c36575c62d32d23faa339780a8d438b63e07aa760b4",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "controls": {
+        "remove": {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            796.96875,
+            224.390625
+          ],
+          "covered": false,
+          "coverId": "",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        },
+        "closeCenterHitsButton": true,
+        "afterRemove": 29,
+        "afterDismiss": 29
+      },
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "5539708df67d8d8c73eb7d8a9ba731073bac42cf57c1d3151c2074924e2b784c",
+        "deckVerified": true
+      },
+      "returnLabel": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "pageErrors": []
+    },
+    {
+      "target": "public-pages",
+      "commit": "750d577aadc9235ac88d2286ae2926e8c060d742",
+      "version": "0.362.0",
+      "release": "22dc3d81744cf546c6664c36575c62d32d23faa339780a8d438b63e07aa760b4",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1366,
+        768
+      ],
+      "controls": {
+        "remove": {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            1309.0625,
+            393.21875
+          ],
+          "covered": false,
+          "coverId": "",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        },
+        "closeCenterHitsButton": true,
+        "afterRemove": 29,
+        "afterDismiss": 29
+      },
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "666913eee771350cc93d93e38356b9e97a0cf2d9a85fe3d08d285e14928c1916",
+        "deckVerified": true
+      },
+      "returnLabel": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "pageErrors": []
+    }
+  ]
+}
