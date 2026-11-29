@@ -157,3 +157,64 @@ test('campaign minions support baseline copy, control and silence without becomi
   assert.equal(game.players[0].board[0].silenced,true);
   assert.throws(()=>validateDeck({...player,cards:[cardId,...player.cards.slice(1)]},game.catalog));
 });
+
+test('campaign summons count available space and previous spells without an extra summon',()=>{
+  let game=setup(3);
+  game.players[0].board=Array.from({length:3},(_,i)=>unit('ally-'+i));
+  hold(game,'adv_base_s03_c17');
+  game=play(game);
+  assert.equal(game.players[0].board.filter(card=>card.cardId==='adv_base_s03_t1').length,4);
+  game=setup(8);
+  game.players[0].spellsPlayedThisTurn=2;
+  game.players[0].printedSpellsThisTurn=[1,2];
+  hold(game,'adv_base_s08_c06');
+  const summoned=play(game);
+  assert.equal(summoned.players[0].board.length,3);
+  game.players[0].board=Array.from({length:5},(_,i)=>unit('ally-'+i));
+  assert.equal(play(game).players[0].board.filter(card=>card.cardId==='adv_base_s08_t2').length,2);
+});
+
+test('campaign area spells resolve their conditional bonus exactly once',()=>{
+  let game=setup(5);
+  game.players[1].board=[unit('enemy')];
+  hold(game,'adv_base_s05_c08');
+  assert.equal(play(game).players[1].board[0].health,4);
+  game.players[0].board=[{...unit('taunt'),keywords:['taunt']}];
+  assert.equal(play(game).players[1].board[0].health,2);
+  game=setup(9);
+  game.players[0].board=['shield-1','shield-2'].map(id=>({...unit(id),keywords:['divineShield']}));
+  game.players[1].board=[{...unit('shielded'),keywords:['divineShield']},unit('unshielded')];
+  hold(game,'adv_base_s09_c08');
+  const resolved=play(game);
+  assert.deepEqual(resolved.players[1].board.map(card=>card.health),[7,3]);
+  assert.equal(hasKeyword(resolved.players[1].board[0],'divineShield'),false);
+  game=setup(10);
+  game.players[0].board=[{...unit('sacrifice'),attack:4}];
+  game.players[1].board=[unit('enemy-1'),unit('enemy-2')];
+  hold(game,'adv_base_s10_c08');
+  const sacrificed=play(game,'sacrifice');
+  assert.equal(sacrificed.players[0].board.length,0);
+  assert.deepEqual(sacrificed.players[1].board.map(card=>card.health),[1,1]);
+});
+
+test('resonance reads the previous turn, dragon affinity reads the hand, and a full board retains deck summons',()=>{
+  let game=setup(11);
+  game.players[1].board=[unit('enemy')];
+  hold(game,'adv_base_s11_c01');
+  game=play(game);
+  hold(game,'adv_base_s11_c08');
+  assert.equal(play(game).players[1].board[0].health,4);
+  game=applyAction(game,0,{type:'endTurn'});
+  game=applyAction(game,1,{type:'endTurn'});
+  assert.equal(play(game).players[1].board[0].health,2);
+  game=setup(12);
+  game.players[1].board=[unit('enemy')];
+  hold(game,'adv_base_s12_c08');
+  assert.equal(play(game).players[1].board[0].health,4);
+  game.players[0].hand.push({instanceId:'dragon-hand',cardId:'recruit'});
+  assert.equal(play(game).players[1].board[0].health,2);
+  hold(game,'adv_base_s12_c17');
+  game.players[0].board=Array.from({length:7},(_,i)=>unit('ally-'+i));
+  game.players[0].deck=[{instanceId:'dragon-deck',cardId:'adv_base_s12_c10'}];
+  assert.deepEqual(play(game).players[0].deck,game.players[0].deck);
+});

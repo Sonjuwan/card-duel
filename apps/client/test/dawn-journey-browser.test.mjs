@@ -90,6 +90,7 @@ test('developer can trial a locked region boss without writing a journey',{timeo
   await trial.getByRole('button',{name:'카이론의 폭풍',exact:true}).click();
   const card=page.getByRole('dialog',{name:'모험 카드 상세'});
   await card.waitFor();
+  await card.getByText(/AI 전용/).waitFor();
   await card.getByRole('button',{name:'닫기',exact:true}).click();
   await button('시험 전투 시작').click();
   await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();

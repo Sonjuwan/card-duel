@@ -106,8 +106,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   if(room)return <div className="dawn-battle" data-region={dawnStages[(battleDefinition?.stage??1)-1].region}>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
     <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
+      autoSaved={trial?undefined:true} savePending={!trial&&busy}
       send={action=>{if(room.state)send({type:'act',revision:room.state.revision,action});}}
-      leave={()=>send({type:'pause'})} onPause={()=>send({type:'pause'})}/>
+      leave={()=>send({type:'pause'})} onPause={trial?undefined:()=>send({type:'pause'})}/>
   </div>;
   if(overview===undefined)return <p className="dawn-status" role={error?'alert':'status'}>{error||'여명의 길목을 불러오는 중입니다.'}</p>;
   const cardPopup=inspected&&<dialog className="dawn-popup" ref={inspectorDialog} aria-label="모험 카드 상세" onClose={()=>inspect(undefined)}><button type="button" autoFocus onClick={()=>inspectorDialog.current?.close()}>닫기</button><CardInspector item={{card:inspected}} catalog={catalog}/></dialog>;

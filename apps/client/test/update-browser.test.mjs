@@ -236,6 +236,16 @@ test('installed game verifies and explicitly applies an update without reinstall
     for(const key of keys)localStorage.setItem(key,JSON.stringify([{name:'업데이트 시험 덱',deck}]));
     return keys;
   },before[0][0].snapshot.input.deck);
+  await second.getByRole('button',{name:'모험',exact:true}).tap();
+  await second.getByRole('button',{name:'새 여행 시작'}).tap();
+  await second.getByRole('button',{name:'모험 전투 시작'}).tap();
+  await second.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+  await apply.tap();
+  await dialog.getByText(/진행 중인 대전을 저장하고/).waitFor();
+  await second.getByRole('button',{name:'전투 설정'}).tap();
+  await second.getByRole('button',{name:'저장 후 나가기'}).tap();
+  await second.getByRole('button',{name:'모험 이어하기'}).waitFor();
+  await second.getByRole('button',{name:'메인으로'}).tap();
   await apply.tap();
   for(const page of [first,second]){
     await page.waitForFunction(version=>document.querySelector('meta[name="card-duel-build"]')?.content===version,next.version);
@@ -244,6 +254,12 @@ test('installed game verifies and explicitly applies an update without reinstall
   }
   assert.deepEqual(await snapshot(second),before);
   assert.ok((await second.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),deckKeys)).every(value=>value?.includes('업데이트 시험 덱')));
+  await second.getByRole('button',{name:'모험',exact:true}).tap();
+  await second.getByRole('button',{name:'모험 이어하기'}).tap();
+  await second.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+  await second.getByRole('button',{name:'전투 설정'}).tap();
+  await second.getByRole('button',{name:'저장 후 나가기'}).tap();
+  await second.getByRole('button',{name:'메인으로'}).tap();
   await second.getByRole('button',{name:'대전',exact:true}).tap();
   await second.getByRole('button',{name:'이어서 플레이하기'}).tap();
   await second.locator('.battle.phase-playing').waitFor();

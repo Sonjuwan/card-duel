@@ -524,7 +524,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     if(!standalone)return;
     const safety=(event:Event)=>{
       const {respond}=(event as CustomEvent<{respond:(reason:string|null)=>void}>).detail;
-      respond(room||workerRef.current||busyRef.current?'진행 중인 대전을 저장하고 메인 메뉴로 돌아오세요.':
+      respond(room||dawnPlaying||workerRef.current||busyRef.current?'진행 중인 대전을 저장하고 메인 메뉴로 돌아오세요.':
         lobbyView!=='home'?'다른 게임 화면의 작업을 저장하고 메인 메뉴로 돌아오세요.':
         saveRetryable||!draftStored||saveAvailable!==true||
           persistedDraft.current?.deck!==deck||persistedDraft.current.mode!==offlineMode||
@@ -532,7 +532,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     };
     window.addEventListener('card-duel-update-safety',safety);
     return ()=>window.removeEventListener('card-duel-update-safety',safety);
-  },[standalone,room,saveRetryable,draftStored,saveAvailable,lobbyView,offlineMode,deck,soloSettings]);
+  },[standalone,room,dawnPlaying,saveRetryable,draftStored,saveAvailable,lobbyView,offlineMode,deck,soloSettings]);
   useEffect(()=>{
     if(standalone&&lobbyView==='home'&&!room)window.dispatchEvent(new Event('card-duel-update-home'));
   },[standalone,lobbyView,room]);

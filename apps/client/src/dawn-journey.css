@@ -34,3 +34,4 @@
 dialog.dawn-popup:not([open]){display:none}
 dialog.dawn-popup{width:auto;max-width:none;min-height:0}
 dialog.dawn-popup::backdrop{background:#091015cc}
+.dawn-exclusive-mark{position:absolute;inset:5px 6px auto auto;z-index:2;padding:1px 4px;border-radius:3px;background:#1b2128ef;color:#ffe0a2;font-size:.64rem;line-height:1.25}
