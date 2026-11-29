@@ -19,15 +19,22 @@ async function fixture(t,width,height,touch){
   const url='http://127.0.0.1:'+server.address().port+'/ui-preview/';
   const button=name=>page.getByRole('button',{name,exact:true});
   const guide=page.getByRole('region',{name:'튜토리얼 안내'});
-  const open=async (name,capture)=>{
-    await button('설정').click();
-    await page.getByText('튜토리얼',{exact:true}).click();
+  const settings=page.getByRole('dialog',{name:'설정',exact:true});
+  const replay=page.getByRole('dialog',{name:'튜토리얼 다시 하기',exact:true});
+  const activate=locator=>touch?locator.tap():locator.click();
+  const openReplay=async()=>{
+    await activate(button('설정'));
+    await activate(settings.getByRole('button',{name:'튜토리얼 다시 하기',exact:true}));
+    await replay.getByRole('heading',{name:'튜토리얼 다시 하기'}).waitFor();
+  };
+  const open=async(name,capture)=>{
+    await openReplay();
     if(capture)await shot(capture);
-    await button(name).click();
+    await activate(replay.getByRole('button',{name,exact:true}));
   };
   mkdirSync('ui-evidence',{recursive:true});
   const shot=name=>page.screenshot({path:`ui-evidence/tutorial-${width}-${name}.png`});
-  return {context,page,url,button,guide,open,shot};
+  return {context,page,url,button,guide,open,openReplay,replay,settings,shot};
 }
 
 test('first launch, deck practice, card reading and resume on desktop',{timeout:65000},async t=>{
@@ -81,14 +88,19 @@ test('first launch, deck practice, card reading and resume on desktop',{timeout:
 });
 
 test('mobile can skip welcome, restart a lesson and use real touch info and battle inputs',{timeout:65000},async t=>{
-  const {page,url,button,guide,open,shot,context}=await fixture(t,844,390,true);
+  const {page,url,button,guide,openReplay,replay,shot,context}=await fixture(t,844,390,true);
   await page.goto(url);
   await button('건너뛰기').tap();
   await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:18000});
   await context.setOffline(true);
   await page.reload();
   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).seen,TUTORIAL_KEY),true);
-  await open('실제 전투 조작');
+  await openReplay();
+  assert.equal(await replay.getByRole('button',{name:'이어서 진행'}).isDisabled(),true);
+  assert.equal(await replay.getByRole('listitem').count(),5);
+  assert.equal(await replay.evaluate(dialog=>dialog.scrollHeight<=dialog.clientHeight),true);
+  await shot('settings');
+  await replay.getByRole('button',{name:'실제 전투 조작',exact:true}).tap();
   const ogre=page.locator('.mulligan-cards [data-preview-card=ogre]');
   await ogre.tap();
   await button('현재 실습 다시 시작').tap();
@@ -136,14 +148,24 @@ test('mobile can skip welcome, restart a lesson and use real touch info and batt
   assert.match(await page.locator('.tutorial-finish li').last().innerText(),/건너뜀/);
 });
 
-test('an existing slot preference prevents a new welcome after an update',{timeout:12000},async t=>{
-  const {page,url,button,open}=await fixture(t,1024,640,true);
+test('existing players can close and reopen tutorial replay from home settings',{timeout:20000},async t=>{
+  const {page,url,button,guide,openReplay,replay,settings}=await fixture(t,1024,640,true);
   await page.addInitScript(()=>localStorage.setItem('card-duel-ui-preview-active-solo-slot-v1','2'));
   await page.goto(url);
   await button('슬롯 선택').waitFor();
   assert.equal(await button('건너뛰기').count(),0);
-  await open('기초 전술 실습');
-  await page.getByRole('region',{name:'튜토리얼 안내'}).getByRole('heading',{name:'유리한 하수인 교환'}).waitFor();
+  await openReplay();
+  await page.keyboard.press('Escape');
+  await replay.waitFor({state:'hidden'});
+  const replayButton=settings.getByRole('button',{name:'튜토리얼 다시 하기',exact:true});
+  assert.equal(await replayButton.evaluate(element=>document.activeElement===element),true);
+  await replayButton.tap();
+  await replay.getByRole('button',{name:'닫기',exact:true}).tap();
+  await replay.waitFor({state:'hidden'});
+  await settings.waitFor();
+  await replayButton.tap();
+  await replay.getByRole('button',{name:'처음부터 시작',exact:true}).tap();
+  await guide.getByRole('heading',{name:'등급 문장'}).waitFor();
   await button('튜토리얼 종료').click();
   await button('종료하고 메인으로').click();
   assert.match(await page.locator('.rh-slot').innerText(),/2/);

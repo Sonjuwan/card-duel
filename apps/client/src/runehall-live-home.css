@@ -115,9 +115,20 @@ body:has(.lobby-main[data-wallpaper]) :is(#solo-app-banner,#solo-game-update,.ro
 .tutorial-welcome h2,.tutorial-guide h2,.tutorial-finish h1{color:#ffdd9e;margin:0 0 4px}
 .tutorial-welcome p{margin:10px 0}
 .tutorial-welcome small{display:block;margin-top:8px;color:#ddc99e}
-.tutorial-settings ol{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}
-.tutorial-settings li{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tutorial-settings summary{color:#f6d394;font-weight:800;cursor:pointer}
+.tutorial-settings{margin-block:4px 12px}
+.tutorial-settings>button{min-height:44px}
+.tutorial-settings>.lobby-dialog{width:min(580px,92dvw)}
+.tutorial-settings form{align-items:center;gap:12px;background:inherit}
+.tutorial-settings h2{margin-inline-end:auto;font-size:clamp(17px,4dvh,24px);color:#ffdd9e}
+.tutorial-settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:8px 12px}
+.tutorial-settings-actions button,.tutorial-settings li button{min-height:44px}
+.tutorial-settings ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.tutorial-settings li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.tutorial-settings li button{text-align:start}
+.tutorial-settings li small{min-width:3em;text-align:end;color:#e3d6be}
+@media (min-width:600px) and (max-height:520px){
+  .tutorial-settings ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+}
 .tutorial-guide{
   position:fixed;z-index:2400;top:max(7px,env(safe-area-inset-top));right:max(7px,env(safe-area-inset-right));
   width:min(45vw,435px);max-height:min(82dvh,430px);overflow:auto;

@@ -34,11 +34,18 @@ export function TutorialWelcome({start,skip}:{start:()=>void;skip:()=>void}){
   </dialog>;
 }
 export function TutorialSettings({progress,start}:{progress:TutorialProgress;start:(index:number)=>void}){
-  return <details className="tutorial-settings"><summary>튜토리얼</summary>
-    <div className="tutorial-actions"><button type="button" onClick={()=>start(0)}>처음부터 시작</button>
-      <button type="button" className="secondary" disabled={!progress.started||progress.finished} onClick={()=>start(progress.current)}>이어서 진행</button></div>
-    <ol>{chapters.map((name,i)=><li key={name}><button type="button" className="secondary" onClick={()=>start(chapterStart(i+1))}>{name}</button><small>{chapterStatus(progress,i+1)}</small></li>)}</ol>
-  </details>;
+  return <div className="tutorial-settings">
+    <LobbyDialog label="튜토리얼 다시 하기" showTitle>
+      <div className="tutorial-settings-actions">
+        <button type="button" onClick={()=>start(0)}>처음부터 시작</button>
+        <button type="button" className="secondary" disabled={!progress.started||progress.finished} onClick={()=>start(progress.current)}>이어서 진행</button>
+      </div>
+      <ol aria-label="장별 선택">{chapters.map((name,index)=><li key={name}>
+        <button type="button" className="secondary" onClick={()=>start(chapterStart(index+1))}>{name}</button>
+        <small>{chapterStatus(progress,index+1)}</small>
+      </li>)}</ol>
+    </LobbyDialog>
+  </div>;
 }
 
 function practiceStorage():SlotStorage{
