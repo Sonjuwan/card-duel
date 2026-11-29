@@ -455,6 +455,16 @@
       "observed": "2026-11-30",
       "evidence": "MAIN_INTEGRATION.md 및 HANDOFF_PROTOCOL.md D080",
       "scope": "새 메인 통합 채팅의 진입 문구와 공식 운영 절차 및 재개 지점을 문서화했다."
+    },
+    {
+      "id": "I039",
+      "task": "T001",
+      "area": "카드·모험",
+      "state": "BASELINE",
+      "decisionId": "D081",
+      "observed": "2026-11-30",
+      "evidence": "v0.31.0 활성 카탈로그와 카드 DB의 기본·오리지널 ID를 대조. CARD_DESIGN.md D081, ADVENTURE_DESIGN.md D082",
+      "scope": "수집 하수인 219종의 희귀도·비용 현황 및 카드 확정 후 스테이지 재개 순서 기록."
     }
   ]
 }
