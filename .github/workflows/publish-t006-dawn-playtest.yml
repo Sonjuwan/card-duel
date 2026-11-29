@@ -1,0 +1,50 @@
+name: Publish verified T006 Dawn playtest
+on:
+  push:
+    branches:
+      - ops/t006-dawn-playtest
+permissions:
+  contents: write
+concurrency:
+  group: t006-dawn-playtest
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 68c25eae24a51392921590eccf3d3be53ff93967
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run verify:release-baseline
+      - run: npm run build:solo-app
+      - name: Check that generated package matches the locally verified release
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {loadSoloRelease} from './apps/cli/serve-solo-app.mjs';
+          import {readFileSync} from 'node:fs';
+          const result=loadSoloRelease();
+          assert.equal(result.id,'04e363581c6f3a343c8cb3c5e9047af5f8eda8b627390ca01c7fe5396c62ee8d');
+          assert.equal(JSON.parse(readFileSync('dist/solo-app/version.json','utf8')).version,'0.360.0');
+          JS
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Update only the existing Dawn playtest path
+        run: |
+          test "$(git -C pages rev-parse HEAD)" = 'be0e8f65f8744e96b8edd480aa0a410cf39434a8'
+          cp -a dist/solo-app/. pages/dawn-playtest/
+          git -C pages add -- dawn-playtest
+          git -C pages diff --cached --name-only | awk '!/^dawn-playtest\//{bad=1} END{exit bad}'
+          git -C pages config user.name 'github-actions[bot]'
+          git -C pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C pages commit -m 'Publish Wayrune T006 v0.360.0 to the Dawn playtest'
+          git -C pages push origin HEAD:gh-pages
