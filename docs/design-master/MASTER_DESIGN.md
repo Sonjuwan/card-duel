@@ -27,3 +27,6 @@
 
 ## 이 채팅에서 확정한 실행 범위
 [카드 통합](CARD_DESIGN.md), [전역 보상과 여정 해금](PROGRESSION_DESIGN.md), [여명의 길목](ADVENTURE_DESIGN.md), [모험 난이도](AI_DESIGN.md), [4경기 튜토리얼](TUTORIAL_DESIGN.md)은 D047~D031로 관리한다. 더 최근의 명시적 약정은 효력이 끝난 기준을 대체한다. 이 채팅의 운영 기준은 D032와 [인계 규칙](HANDOFF_PROTOCOL.md)이다.
+
+## 전투 연출과 이 채팅의 운영
+[전투 애니메이션](BATTLE_ANIMATION.md)의 D056–D061을 사건 기반 연출의 기준으로 사용한다. 이 채팅에서도 D054에 따라 후속 작업 전 최신 원격 기획을 읽고, 새 명시적 결정은 해당 분야·결정·작업·구현 기록에 반영한다.

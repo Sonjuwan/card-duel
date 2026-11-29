@@ -71,12 +71,22 @@
     {
       "id": "T006",
       "area": "전투",
-      "title": "사건 순서·비밀 인터럽트 애니메이션",
-      "status": "REVIEW_REQUIRED",
+      "title": "승인 사건 기반 전투 연출 및 비밀 인터럽트",
+      "status": "IN_PROGRESS",
       "doc": "BATTLE_ANIMATION.md",
-      "decisionId": null,
-      "acceptance": "기존 명령과 승인 범위 대조; 이벤트 및 판정 회귀",
-      "implementation": null
+      "decisionId": "D056",
+      "acceptance": "D056–D061 공통 연출, 사건 순서·공개 투영·복구와 규칙/RNG 회귀, 데스크톱·가로 전투 검증, 최신 통합·배포 확인",
+      "implementation": {
+        "branch": "codex/battle-presentation (로컬)",
+        "commit": "8fa38ec3bca52d98c5436ce72a948d246bb926f4",
+        "baseCommit": "303cf98ec007dd231c533360bcc383e8790c23c2",
+        "confirmation": "2026-11-29 KST 사용자 전투 연출 첨부 §§1–8-4",
+        "designRegistrationBase": "bfc2ebdc286b1c8cf39b339cbb1385851b5acbac",
+        "tests": "타입 검사 통과, 전체 테스트 1,123/1,123, 전투 기록·복구 집중 테스트 17/17, 데스크톱 및 780×360 Chromium 전투 6/6, 로컬 Socket.IO 양측 공개 및 거절 후 동기화 확인",
+        "build": "온라인 및 오프라인 빌드, 로컬 PWA 7913f589d166 무결성 검사 통과",
+        "deployment": "최신 원격 통합·공개 배포 미반영, 로컬 실행판 및 패치 제공",
+        "remaining": "최신 통합 브랜치 반영과 공개 배포·주소 검증, 물리 기기·실제 음향 청취·직접 file:// 실행 미검증"
+      }
     },
     {
       "id": "T007",
@@ -131,7 +141,8 @@
       "doc": "HANDOFF_PROTOCOL.md",
       "decisionId": null,
       "acceptance": "채팅별 원문/추가 결정 인계 수집",
-      "implementation": null
+      "implementation": null,
+      "notes": "2026-11-29 KST 전투 연출 채팅의 D056–D061 및 D054 등록. 다른 채팅의 승인 원문 및 이후 결정을 계속 확인."
     },
     {
       "id": "T012",

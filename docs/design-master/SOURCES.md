@@ -43,3 +43,10 @@
 | 튜토리얼 | [4경기 사용자 명세](sources/FOUR_BATTLE_TUTORIAL.md). 구체 덱·대사·안내·검증 기준 포함. |
 | 운영·배포 | 사용자의 GitHub 실제 커밋·공식 기획 기준 요청, 이전 통합·배포 및 실제 버전과 카드 포함 확인 요구. |
 | 현재 관측 | [구현 브랜치](https://github.com/Sonjuwan/card-duel/tree/d5aba7ced233a8e20c3d0e720452a136b2a568d5), [플레이테스트 버전](https://sonjuwan.github.io/card-duel/dawn-playtest/version.json), [정식 버전](https://sonjuwan.github.io/card-duel/ui-preview/version.json). |
+
+## 전투 연출 채팅의 사용자 근거 · 2026-11-29 KST
+
+- D056–D061의 근거는 사용자 첨부 `붙여넣은 텍스트.txt`의 §§1–8-4이다. 「엔진이 확정한 사건을 공통 연출 모듈로 표현」, 「코드 수정, 필요한 검증, 실행 가능한 결과물」 요청과 일반 공격 초기값·독립 잔여 효과·권위 판정 및 공개 기록 기준을 확인했다. §8-4 마지막 문장 뒤의 단편 이후는 확보되지 않았다.
+- 이전 [S09](sources/thread-2026-11-29/S09.md)의 공격 시간·복귀 좌표는 D060·D061의 대체 기록 참조. D041의 약 3초 독립 소환 카드 공개에는 변경 근거가 없다.
+- D054의 근거는 이 채팅의 후속 사용자 지시다. 최신 통합 기획을 공식 기준으로 사용하며 새 확정은 계속 문서에 반영한다. 이번 작업은 기획·결정·상태 기록의 GitHub 커밋 범위다.
+- 원격 통합 기준 [`d5aba7c`](https://github.com/Sonjuwan/card-duel/commit/d5aba7ced233a8e20c3d0e720452a136b2a568d5)은 이전 코드 기준에 지침 파일을 추가했다. 로컬 후보의 검증 증거는 [구현 상태](IMPLEMENTATION_STATUS.md)에 기록한다.
