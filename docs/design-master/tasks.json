@@ -49,7 +49,7 @@
       "status": "IN_PROGRESS",
       "doc": "AI_DESIGN.md",
       "decisionId": "D028",
-      "acceptance": "알고리즘·카드·연구·세션·기간 분리, 공통 예산 비교, 구형 기록 보존, Windows 실기",
+      "acceptance": "알고리즘·카드·연구·세션·기간 분리, 공통 예산 비교, 구형 기록 보존, Windows 실기; 실제 Windows V4 리비전, 카드 교차 필터, 연구 신규·계승·재사용·유효 데이터/CPU 및 사이클 617 귀속 확인",
       "implementation": {
         "branch": "feature/research-v4 (로컬 확인)",
         "commit": "2394a3ce64b3d6d1bc421e2488b592b72068012d",
@@ -177,7 +177,7 @@
       "status": "IN_PROGRESS",
       "doc": "AI_DESIGN.md",
       "decisionId": "D027",
-      "acceptance": "실제 Windows 저장 재개와 자원 계측, 동일 조건 독립 검증, 챔피언 보존",
+      "acceptance": "실제 Windows 저장 재개와 자원 계측, 동일 조건 독립 검증, 챔피언 보존; 기존 카드 반영 기능 보존, V4 시험값의 동일 CPU 시간 비교 및 챔피언 보호",
       "implementation": {
         "branch": "feature/research-v4 (로컬 확인)",
         "commit": "90e028a5e73af48ec4f950fad81d3d981f576e40",
@@ -321,6 +321,26 @@
         "tests": "docs/dawn-crossroads-progress.md의 캠페인 진행과 브라우저 이력. 이번 게임 재실행 없음.",
         "deployment": "dawn-playtest v0.359.0"
       }
+    },
+    {
+      "id": "T025",
+      "area": "AI/카드",
+      "title": "기본+오리지널 382종 연구 환경 확인",
+      "status": "REQUESTED",
+      "doc": "AI_DESIGN.md",
+      "decisionId": "D067",
+      "acceptance": "기존 가져오기 기능, 382 수집 ID·최신 해시·필수 토큰/효과 참조·덱 후보 검증, 535 환경과 연구 분리, 게임 카드/해금 불변",
+      "implementation": null
+    },
+    {
+      "id": "T026",
+      "area": "운영",
+      "title": "AI 분석 채팅 확정 기준과 관측 인계",
+      "status": "DOCUMENTED",
+      "doc": "AI_DESIGN.md",
+      "decisionId": "D054",
+      "acceptance": "기존 D014/D025~D031 보존, D065~D067 보강, 제안·대체·증거 분리, 문서 전용 커밋",
+      "implementation": null
     }
   ]
 }
