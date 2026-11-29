@@ -179,6 +179,23 @@
         "file:// 직접 실행",
         "최신 통합·공개 URL에서 이 연출의 동작"
       ]
+    },
+    {
+      "id": "I019",
+      "area": "UI",
+      "state": "UNKNOWN",
+      "task": "T005",
+      "evidence": "UI_DESIGN.md D062–D064; PENDING_DESIGN.md P013; SOURCES.md 콘텐츠 UI 검토 채팅",
+      "scope": "기존 UI 보존형 전체 화면 검토 기준 기록. v0.358 구조도 1·2차는 승인/구현 기준 아님.",
+      "observed": "2026-11-29",
+      "baselineRef": "integration/tutorial-v0.359@d5aba7ced233a8e20c3d0e720452a136b2a568d5",
+      "deployment": "gh-pages HEAD be0e8f65f8744e96b8edd480aa0a410cf39434a8 재조회; 신규 배포 없음",
+      "unverified": [
+        "최신 실제 전체 화면",
+        "물리 휴대폰 가로 가독성 및 터치",
+        "개별 후보 적용 및 게임 테스트"
+      ],
+      "notes": "문서 변경만. 과거 v0.358 캡처 원본과 구조도 렌더링 재검증 없음."
     }
   ]
 }

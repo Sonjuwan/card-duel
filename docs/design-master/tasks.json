@@ -61,12 +61,13 @@
     {
       "id": "T005",
       "area": "UI",
-      "title": "큰 UI/휴대폰 가로 독립 구조 및 모험 흐름",
-      "status": "REQUESTED",
+      "title": "기존 UI 보존형 전체 화면 가독성·모험 흐름 검토",
+      "status": "REVIEW_REQUIRED",
       "doc": "UI_DESIGN.md",
-      "decisionId": "D007",
-      "acceptance": "8장 고정, 화면 실제 검증",
-      "implementation": null
+      "decisionId": "D064",
+      "acceptance": "D019/D034–D044/D049/D052 보존, D062–D064 적용. 최신 실제 큰 UI·휴대폰 가로 화면별 현재 구조→문제→최소 변경 후보 검토. 2×4 8장 유지. 구조 변경 개별 승인 및 실제 기기/화면 검증 후 구현 상태 기록. P013.",
+      "implementation": null,
+      "notes": "v0.358 1·2차 전면 재설계 구조도는 기준에서 제외. 구체 개선 후보 미승인. 게임 코드 변경·실기 재검증 없음."
     },
     {
       "id": "T006",
@@ -142,7 +143,7 @@
       "decisionId": null,
       "acceptance": "채팅별 원문/추가 결정 인계 수집",
       "implementation": null,
-      "notes": "2026-11-29 KST 전투 연출 채팅의 D056–D061 및 D054 등록. 다른 채팅의 승인 원문 및 이후 결정을 계속 확인."
+      "notes": "2026-11-29 KST 전투 연출 채팅의 D056–D061 및 D054 등록. 다른 채팅의 승인 원문 및 이후 결정을 계속 확인. 2026-11-29 콘텐츠 UI 검토 채팅 D062–D064 및 D054 재확인 반영."
     },
     {
       "id": "T012",
@@ -293,7 +294,8 @@
       "doc": "HANDOFF_PROTOCOL.md",
       "decisionId": "D054",
       "acceptance": "확정·미확정·폐기 분리, 코드·데이터 변경 없이 원격 기획 브랜치 커밋",
-      "implementation": null
+      "implementation": null,
+      "notes": "콘텐츠 UI 검토 채팅에서도 D054 적용. D062–D064, P013 및 T005 갱신."
     },
     {
       "id": "T023",
