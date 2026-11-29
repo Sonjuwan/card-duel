@@ -32,7 +32,11 @@ test('all cards use known paintings and retain stable art when name, cost or des
   const all=Object.values(catalog),allowed=new Set<string>(PAINTED_ASSETS),used=new Set<string>();
   for(const card of all){const asset=paintedCardAsset(card);assert.ok(allowed.has(asset),card.id);used.add(asset);if(card.kind!=='coin')assert.equal(paintedCardAsset({...card,name:'new title',cost:9,description:'new text'}),asset);}
   assert.ok(used.size>=85,`used card art: ${used.size}`);
-  for(const heroClass of HERO_CLASSES){assert.ok(allowed.has(paintedHeroAsset(heroClass)));assert.ok(allowed.has(paintedPowerAsset(heroClass)));}
+  for(const heroClass of HERO_CLASSES){
+    const portrait=paintedHeroAsset(heroClass);
+    assert.ok(allowed.has(portrait)&&!used.has(portrait),`${portrait} belongs to the hero only`);
+    assert.ok(allowed.has(paintedPowerAsset(heroClass))&&paintedPowerAsset(heroClass)!==portrait);
+  }
   assert.equal(new Set(HERO_CLASSES.map(paintedHeroAsset)).size,9);
 });
 test('artwork classification targets distinct iconic minions and spells',()=>{

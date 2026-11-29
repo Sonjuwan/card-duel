@@ -16,7 +16,7 @@
 .quest-tile {min-height:min(55dvh,415px)}
 .quest-empty {place-content:center;padding:8px;color:#e8d3b4}
 .quest-portrait {position:relative;min-height:0;overflow:hidden}
-.quest-portrait .painted-art {background-size:cover;background-position:center 24%}
+.quest-portrait .painted-art {background-size:cover;background-position:center 7%}
 .quest-content {display:grid;gap:clamp(4px,1dvh,10px);min-width:0;padding:clamp(9px,1.8vw,22px)}
 .quest-hero {color:#ffde9b;font-weight:800;font-size:clamp(13px,2.2dvh,18px)}
 .quest-content h3 {margin:0;color:#fff;font-size:clamp(14px,3dvh,26px);line-height:1.19;overflow-wrap:anywhere}
