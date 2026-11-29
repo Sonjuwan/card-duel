@@ -1,7 +1,7 @@
 # 구현 상태
 기계 판독 기준은 [implementation-status.json](implementation-status.json). 기획 승인과 실제 코드 반영, 배포, 물리 기기 검증을 별개로 관리한다.
 - 통합 기준: `integration/battle-presentation-t006` @ `68c25eae24a51392921590eccf3d3be53ff93967`, 게임 v0.360.0, 카드 v0.31.0.
-- 공개 버전 응답 확인: [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.361.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 T005 소스는 codex/t005-card-ui의 dfacd0a이며 v0.360.0과 같은 저장 경로를 사용한다.
+- 공개 버전 응답 확인: [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.361.1](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-adventure-navigation@fc367b5`이며 v0.361.0과 같은 저장 경로를 사용한다.
 - 정식 v0.350 등급 XP·v0.352 소환 공개/덱 한도·v0.353 제1확장 제한·v0.354 교육·v0.355 설정 재진입·v0.356 영웅·v0.357 터치 교육의 구현 증거는 JSON 참조. 개별 UI 전체와 최신 통합 브랜치의 동작을 다시 검증한 것은 아니다.
 - 당시에 수행한 테스트와 배포는 각 기록의 근거로 보존한다. 최신 T006 통합 테스트와 배포는 I024에 연결했다.
 - T004·T014의 로컬 AI 연구 기준은 feature/research-v4의 2394a3c 및 90e028a. Linux에서 통계 27개 테스트와 원장 보존, 4→8경기 재개를 확인했다. 독립 Windows ZIP 제공 상태이며 실제 노트북 재부팅·장시간 안정성과 최신 게임 통합은 별도 검증한다.
@@ -77,3 +77,11 @@ T022 · I031은 D075의 통합 명령서 형식을 문서화한 기록이다. �
 T022 · I032에 D076의 문서 반영을 기록했다. 개별 게임 기능의 구현 여부는 각 작업의 커밋과 검증 기록을 따른다.
 
 T022 · I033에 D077의 여섯 팀 배정과 첫 명령서 작성을 기록했다. 팀별 수행 결과는 담당 작업에서 추적한다.
+
+## T005 · 여명의 길목 전투 복귀 (I034)
+
+- 명령 기준 `design/master@0fcf65b`. 공개 v0.361.0의 결과 버튼이 대전 준비로 표시되면서 실제로는 여정으로 돌아가고, 저장 후 나가기 및 결과 복귀에서 초점이 BODY에 떨어지는 것을 세 화면 크기에서 재현했다.
+- v0.361.1에서 ‘여명의 길목으로 돌아가기’ 및 ‘시험 설정으로 돌아가기’로 표시하고 여정·시험 제목으로 초점을 돌린다. 모험 카드 획득 창에서는 확인 버튼에 먼저 초점을 두고 닫은 뒤 지역 제목에 복귀한다. [구현 커밋](https://github.com/Sonjuwan/card-duel/commit/fc367b5e494bd13784947787084a1d87513a0356) · [6번 재현 인계](handoffs/2026-11-29-team-1-adventure-return.md)
+- 타입 검사 통과, npm test 1,113/1,113, 출시 데이터 기준 607 항목·AI 챔피언 2개·체크섬 6개 통과. 최종 v0.361.1의 Chromium 모험·저장·도감·덱메이커 8/8. 동일 UI 변경 후보의 튜토리얼 6/6(4경기 완주 포함). 1024×768의 큰 터치 UI와 1280×800 데스크톱에서 모험 복귀를 확인했고, 1024×768·1366×768의 도감·덱메이커 2×4 및 640×300·844×390의 1×4를 재검사했다.
+- 공개 v0.361.1에서 v0.361.0의 복제 저장을 같은 오리진에서 복원하고 전투·결과·여정·홈 복귀를 확인했다(640×300·844×390·1280×800 Chromium). 정식 v0.357.0 응답 확인. Pages의 dawn-playtest 아래 4개 파일만 갱신했다. [배포 커밋](https://github.com/Sonjuwan/card-duel/commit/e36df85415a36921139dfb212c1abb7e5aa99362) · [플레이 주소](https://sonjuwan.github.io/card-duel/dawn-playtest/)
+- 물리 단말과 6번의 독립 통합 후보 전 구간 검증은 미확인이다. T005 전체 검토 상태는 REVIEW_REQUIRED다.

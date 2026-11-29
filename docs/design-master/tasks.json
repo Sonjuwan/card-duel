@@ -82,7 +82,7 @@
         "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
         "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
       },
-      "notes": "T005 전체 검토는 REVIEW_REQUIRED. 카드 UI 구현과 검증은 I030, 구현 전 시안은 I027. P013 수량 비교 결과는 IMPLEMENTATION_STATUS.md."
+      "notes": "T005 전체 검토는 REVIEW_REQUIRED. 카드 UI 구현과 검증은 I030, 구현 전 시안은 I027. P013 수량 비교 결과는 IMPLEMENTATION_STATUS.md. 모험 전투 복귀 UI 구현·공개 검증은 I034, 6번 재현 인계는 handoffs/2026-11-29-team-1-adventure-return.md."
     },
     {
       "id": "T006",

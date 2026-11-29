@@ -377,6 +377,35 @@
       "observed": "2026-11-29",
       "evidence": "HANDOFF_PROTOCOL.md D077 및 orders/2026-11-29-six-teams.md",
       "scope": "여섯 쌍의 담당 및 명령서 작성. 개별 팀의 실행·배포는 별도 확인."
+    },
+    {
+      "id": "I034",
+      "task": "T005",
+      "area": "모험 전투 복귀 UI",
+      "state": "VERIFIED",
+      "decisionId": "D064",
+      "evidence": "handoffs/2026-11-29-team-1-adventure-return.md",
+      "scope": "모험·투기장·개발자 시험 결과의 목적지 라벨과 저장·결과·보상 뒤 지역 또는 시험 제목으로 돌아오는 키보드 초점. D049, D063·D064, D072 회귀.",
+      "tests": "타입 검사 통과, npm test 1,113/1,113, 출시 데이터 기준 607 항목·AI 챔피언 2개·체크섬 6개 통과. 최종 v0.361.1의 Chromium 모험·저장·도감·덱메이커 8/8. 동일 UI 변경 후보의 튜토리얼 6/6(4경기 완주 포함).",
+      "deployment": "공개 v0.361.1에서 v0.361.0의 복제 저장을 같은 오리진에서 복원하고 전투·결과·여정·홈 복귀를 확인했다(640×300·844×390·1280×800 Chromium). 정식 v0.357.0 응답 확인. Pages의 dawn-playtest 아래 4개 파일만 갱신했다.",
+      "implementation": {
+        "branch": "codex/t005-adventure-navigation",
+        "commit": "fc367b5e494bd13784947787084a1d87513a0356",
+        "baseCommit": "dfacd0a69bae5c590c71045f43542e9043061e18",
+        "designCommit": "0fcf65b6e2940664a6b72e197c37355028291b13",
+        "version": "v0.361.1",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 검사 통과, npm test 1,113/1,113, 출시 데이터 기준 607 항목·AI 챔피언 2개·체크섬 6개 통과. 최종 v0.361.1의 Chromium 모험·저장·도감·덱메이커 8/8. 동일 UI 변경 후보의 튜토리얼 6/6(4경기 완주 포함).",
+        "deployment": "공개 v0.361.1에서 v0.361.0의 복제 저장을 같은 오리진에서 복원하고 전투·결과·여정·홈 복귀를 확인했다(640×300·844×390·1280×800 Chromium). 정식 v0.357.0 응답 확인. Pages의 dawn-playtest 아래 4개 파일만 갱신했다.",
+        "deploymentCommit": "e36df85415a36921139dfb212c1abb7e5aa99362",
+        "release": "62c709151a4baa9f3fce214bbfa54b79c6c8c3b175edda1c02b3e9357936a3d7",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
+      },
+      "unverified": [
+        "물리 휴대폰·태블릿 실기",
+        "6번 독립 통합 후보의 전 구간 회귀"
+      ]
     }
   ]
 }
