@@ -426,6 +426,25 @@
       "observed": "2026-11-30",
       "evidence": "HANDOFF_PROTOCOL.md D079 및 SOURCES.md 사용자 발언",
       "scope": "통합방의 호출, 결과 취합, 판단 질문, 사용자 답변 확정 후 전체 명령 작성 절차."
+    },
+    {
+      "id": "I037",
+      "task": "T023",
+      "area": "6번 통합 검증",
+      "state": "BASELINE",
+      "decisionId": "D077",
+      "evidence": "handoffs/2026-11-29-team-6-save-regression.md",
+      "scope": "1번 복귀 변경이 포함된 공개 플레이테스트의 6단계 저장 경로. 정식 승격과 후속 팀 변경은 별도 검증.",
+      "tests": "Chromium 1366×768·844×390에서 v0.361.0 고정 배포본과 공개 v0.361.1 비교. 동일 저장 출발, 기존 덱 교체·전투 복원·격돌 1회·재접속 대조. 844×390 설치 실패 알림 겹침 양쪽에서 재현.",
+      "deployment": "v0.361.1 Pages e36df85415a36921139dfb212c1abb7e5aa99362 공개 검증. v0.361.0은 이전 Pages 2fc4169e5ca8070bb8e860a754db371f9fd0e06f 재현.",
+      "implementation": {
+        "branch": "codex/t005-adventure-navigation",
+        "commit": "fc367b5e494bd13784947787084a1d87513a0356",
+        "baseCommit": "dfacd0a69bae5c590c71045f43542e9043061e18",
+        "designCommit": "81eb440225d7eccac4c583b13031686f66f958a0",
+        "version": "v0.361.1",
+        "cardVersion": "v0.31.0"
+      }
     }
   ]
 }

@@ -1,0 +1,349 @@
+{
+  "fixture": "seed.json",
+  "fixtureSha256": "bc9f56c9bca5c7331b3d466344a8098df94b830155f39425624fdb4e39ab74bf",
+  "gameCardVersion": "v0.31.0",
+  "runs": [
+    {
+      "target": "archived-pages",
+      "game": "RUNEHALL v0.361.0 · 오프라인 솔로",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1366,
+        768
+      ],
+      "forcedServiceWorkerError": false,
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "c6ac0e4b748f681953650d8b184ed58457b1756d0328e2a9740d43292013cce2",
+        "deckVerified": true
+      },
+      "returnButton": "대전 준비로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "rewardDialogFocus": "확인",
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "obstructions": []
+    },
+    {
+      "target": "archived-pages",
+      "game": "RUNEHALL v0.361.0 · 오프라인 솔로",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "forcedServiceWorkerError": true,
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "d361ec93106030e645c51ce8ea3687c519c139bbcd4cf73e28d87a624f2aadcb",
+        "deckVerified": true
+      },
+      "returnButton": "대전 준비로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "rewardDialogFocus": "확인",
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "obstructions": [
+        {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            796.96875,
+            117.796875
+          ],
+          "covered": true,
+          "coverId": "solo-app-dismiss",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        }
+      ]
+    },
+    {
+      "target": "archived-pages",
+      "game": "RUNEHALL v0.361.0 · 오프라인 솔로",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "forcedServiceWorkerError": false,
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "e9651b2f0ee821469748af28ca6b037bde439558e8d8264e11dff822d1bb65ca",
+        "deckVerified": true
+      },
+      "returnButton": "대전 준비로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "rewardDialogFocus": "확인",
+      "afterCloseFocus": [
+        "BODY",
+        ""
+      ],
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "obstructions": []
+    },
+    {
+      "target": "public",
+      "game": "RUNEHALL v0.361.1 · 오프라인 솔로",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        1366,
+        768
+      ],
+      "forcedServiceWorkerError": false,
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "84b83f183072b222ef2909e12cab75cc8046f25e7e709cea8553301f1fdfa2b6",
+        "deckVerified": true
+      },
+      "returnButton": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "rewardDialogFocus": "확인",
+      "afterCloseFocus": [
+        "H2",
+        "초원의 갈림길"
+      ],
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "obstructions": []
+    },
+    {
+      "target": "public",
+      "game": "RUNEHALL v0.361.1 · 오프라인 솔로",
+      "browser": "158.0.8127.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "forcedServiceWorkerError": false,
+      "edit": {
+        "out": "fatal_finish",
+        "in": "blade_cyclone",
+        "total": 30,
+        "name": "6번 회귀 전사",
+        "class": "warrior",
+        "verifiedAfterReopen": true
+      },
+      "resume": {
+        "match": "1:1705022958:3",
+        "revision": 2,
+        "turn": 1,
+        "stateSha256": "0a3d1b933998c9023576a12de9bbde74e6c571a8a3fcf6b2cbbdab1ec87554bc",
+        "deckVerified": true
+      },
+      "returnButton": "여명의 길목으로 돌아가기",
+      "reward": {
+        "shown": 1,
+        "text": "격돌",
+        "ids": [
+          "test_of_steel"
+        ],
+        "totalOwned": 134,
+        "stage": 1,
+        "regularWins": 3,
+        "stageXp": 132,
+        "activityXp": 150,
+        "rewardedWins": 3,
+        "nextBattle": 4,
+        "battle": null,
+        "checkpoint": false
+      },
+      "rewardDialogFocus": "확인",
+      "afterCloseFocus": [
+        "H2",
+        "초원의 갈림길"
+      ],
+      "reopen": {
+        "rewardDialogs": 0,
+        "restored": {
+          "stage": 1,
+          "regularWins": 3,
+          "stageXp": 132,
+          "activityXp": 150,
+          "rewardedWins": 3,
+          "nextBattle": 4,
+          "battle": null,
+          "checkpoint": false
+        },
+        "generalDeckAndAdventureDeckMatched": true,
+        "owned": 134,
+        "resumeFinishedBattle": false
+      },
+      "obstructions": [
+        {
+          "target": "마무리 일격 한 장 제거",
+          "point": [
+            796.96875,
+            117.796875
+          ],
+          "covered": true,
+          "coverId": "solo-app-dismiss",
+          "banner": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다."
+        }
+      ]
+    }
+  ]
+}

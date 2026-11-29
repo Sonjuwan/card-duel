@@ -340,7 +340,8 @@
       "doc": "ADVENTURE_DESIGN.md",
       "decisionId": "D053",
       "acceptance": "중후반 난이도와 보스 검증, 실제 공개 버전 및 기능 대조",
-      "implementation": null
+      "implementation": null,
+      "notes": "6번은 I037에서 v0.361.0 배포본과 공개 v0.361.1의 덱·여정·보상·재접속을 같은 복제 저장으로 대조했다. 844×390 설치 상태 알림과 카드 제거 버튼 겹침을 1번에 인계했다."
     },
     {
       "id": "T024",
