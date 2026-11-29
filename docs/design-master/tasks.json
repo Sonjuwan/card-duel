@@ -110,7 +110,7 @@
       "status": "REQUESTED",
       "doc": "PROGRESSION_DESIGN.md",
       "decisionId": "D021",
-      "acceptance": "오리지널→제1확장, 기존 저장 유지",
+      "acceptance": "순차 경로·전설 원자적 묶음·현행 등급 XP·기존 저장 보존 및 확장 접근 제한을 대조",
       "implementation": null
     },
     {
@@ -136,7 +136,7 @@
     {
       "id": "T012",
       "area": "UI",
-      "title": "튜토리얼 탭 진행·실습 강조·전체 스킵",
+      "title": "구 정식판 튜토리얼 탭·실습 강조·스킵 검증 이력",
       "status": "VERIFIED",
       "doc": "UI_DESIGN.md",
       "decisionId": "D043",
@@ -247,6 +247,66 @@
         "commit": "a86b8f8af3c840c860c8023b45e0fad153f130aa",
         "tests": "v0.354.0 빌드 회귀 2086회와 대상 Chromium 5건, 공개 PWA 저장·이어하기 확인 기록",
         "deployment": "v0.354.0 정식 공개 배포 기록"
+      }
+    },
+    {
+      "id": "T020",
+      "area": "튜토리얼",
+      "title": "4경기 모험형 튜토리얼의 공개 검증",
+      "status": "VERIFIED",
+      "doc": "TUTORIAL_DESIGN.md",
+      "decisionId": "D052",
+      "acceptance": "4경기 정규 전투, 저장·재도전·스킵, 비차단 안내 및 PC/가로 휴대폰 검증. 개별 배경 제작과 물리 기기 검증은 별도.",
+      "implementation": {
+        "branch": "integration/tutorial-v0.359",
+        "commit": "303cf98ec007dd231c533360bcc383e8790c23c2",
+        "tests": "docs/tutorial-adventure-v0.359.md 기록. 4경기 브라우저 승리, 6개 엔진/13개 브라우저 검증, 회귀 1,107개 및 렌더 67개. 이번 문서 작업에서 게임 테스트 재실행 없음.",
+        "deployment": "dawn-playtest v0.359.0 · gh-pages be0e8f65f8744e96b8edd480aa0a410cf39434a8"
+      }
+    },
+    {
+      "id": "T021",
+      "area": "모험·AI",
+      "title": "중후반과 보스 난이도 및 변형별 독립 검증",
+      "status": "IN_PROGRESS",
+      "doc": "AI_DESIGN.md",
+      "decisionId": "D050",
+      "acceptance": "자기대전 및 실제 인간 플레이 근거 구분, 구간/덱/선후공·독립 시드별 확인, 승인 카드 유지",
+      "implementation": null
+    },
+    {
+      "id": "T022",
+      "area": "운영",
+      "title": "이 채팅의 확정 기준 동기화 및 이후 인계",
+      "status": "DOCUMENTED",
+      "doc": "HANDOFF_PROTOCOL.md",
+      "decisionId": "D054",
+      "acceptance": "확정·미확정·폐기 분리, 코드·데이터 변경 없이 원격 기획 브랜치 커밋",
+      "implementation": null
+    },
+    {
+      "id": "T023",
+      "area": "배포",
+      "title": "새 모험의 정식 승격 전 검증",
+      "status": "REVIEW_REQUIRED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "decisionId": "D053",
+      "acceptance": "중후반 난이도와 보스 검증, 실제 공개 버전 및 기능 대조",
+      "implementation": null
+    },
+    {
+      "id": "T024",
+      "area": "모험",
+      "title": "여명의 길목 진행·저장 및 공개 플레이테스트",
+      "status": "VERIFIED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "decisionId": "D049",
+      "acceptance": "공식 진행 구조, 모험·투기장, 전용 카드와 브라우저 저장. 난이도 및 개별 장소 아트 전수 검증은 별도",
+      "implementation": {
+        "branch": "integration/tutorial-v0.359",
+        "commit": "303cf98ec007dd231c533360bcc383e8790c23c2",
+        "tests": "docs/dawn-crossroads-progress.md의 캠페인 진행과 브라우저 이력. 이번 게임 재실행 없음.",
+        "deployment": "dawn-playtest v0.359.0"
       }
     }
   ]

@@ -3,7 +3,7 @@
   "observed": "2026-11-29",
   "baseline": {
     "branch": "integration/tutorial-v0.359",
-    "commit": "303cf98ec007dd231c533360bcc383e8790c23c2",
+    "commit": "d5aba7ced233a8e20c3d0e720452a136b2a568d5",
     "version": "v0.359.0",
     "cardVersion": "v0.31.0",
     "evidence": "docs/tutorial-adventure-v0.359.md"
@@ -127,6 +127,30 @@
       "scope": "5장 48단계 교육 최초 구현. v0.355.0 설정 진입 및 v0.357.0 조작 개편은 별도 기록.",
       "tests": "v0.354.0 빌드 회귀 2086회와 대상 Chromium 5건, 공개 PWA 저장·이어하기 확인 기록",
       "deployment": "v0.354.0 정식 공개 배포 기록"
+    },
+    {
+      "id": "I015",
+      "area": "튜토리얼",
+      "state": "VERIFIED",
+      "evidence": "docs/tutorial-adventure-v0.359.md",
+      "scope": "4경기 튜토리얼은 v0.359.0 플레이테스트에 배포. 데스크톱 4경기, 휴대폰 가로 조작, 기존 저장 업데이트 검사 기록. 장소별 신규 배경 및 물리 단말 전수 검증 미확인. 이번 게임 재실행 없음.",
+      "task": "T020",
+      "deployment": "gh-pages be0e8f65f8744e96b8edd480aa0a410cf39434a8, v0.359.0",
+      "tests": "docs/tutorial-adventure-v0.359.md"
+    },
+    {
+      "id": "I016",
+      "area": "모험·AI",
+      "state": "UNKNOWN",
+      "evidence": "docs/dawn-crossroads-progress.md",
+      "scope": "초반 덱·AI 조정과 자동 표본 보고 있음. 중후반/보스 독립 검증 및 실제 사람 대상 난이도 완료 근거 없음."
+    },
+    {
+      "id": "I017",
+      "area": "카드",
+      "state": "BASELINE",
+      "evidence": "packages/engine/test/t2250-confirmed.test.ts",
+      "scope": "v0.31.0에 T1100·T1150·T2250 확정·T2350 선택 명칭 반영. T2250 추가 19종은 제안. 여정·튜토리얼에 동일 승인 카드 사용."
     }
   ]
 }

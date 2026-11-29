@@ -32,3 +32,14 @@
 - [S10 · RUNEHALL — 공식 브랜드 통일 및 보상의 길 연동 라이브 메인 배경 제작](sources/thread-2026-11-29/S10.md)
 - [S11 · RUNEHALL — 신규 플레이어 전용 실전형 튜토리얼 개발](sources/thread-2026-11-29/S11.md)
 - [S12 · RUNEHALL 9직업 영웅 일러스트 독자화 개발 명령](sources/thread-2026-11-29/S12.md)
+
+## 이번 채팅의 사용자 원문 및 확인 근거
+
+| 항목 | 근거 |
+|---|---|
+| T1100 및 보상 | [최종 통합 명세](sources/T1100_INTEGRATION.md)와 본문의 「보상의 길 및 카드 해금 시스템 변경」. 100 XP, 전설 묶음, 저장 보호와 범위 제한을 재확인했다. |
+| 카드 패치 | T1150 첨부 후 “패치”, T2250 확정 12종과 추가 제안 19종의 구분 및 후속 “ㅇㅇ”, T2350 선택 명칭 첨부 후 “패치”. 개별 카드의 승인 범위는 [T2250 확정 패치](../../data/designs/t2250/confirmed-patch.json)와 [T2350 변경표](../../data/designs/t2350/changes.json) 등 실제 프로젝트 자료 참조. |
+| 모험·AI | [전환 명령](sources/DAWN_CAMPAIGN.md), 첨부 ZIP의 공식 명세·데이터, “초반부터 너무 고성능으로 만들면” 및 “초반 상대 덱이랑 AI부터 실제로 조정하고, 후반으로 갈수록 점점 강해지는지 검증”. |
+| 튜토리얼 | [4경기 사용자 명세](sources/FOUR_BATTLE_TUTORIAL.md). 구체 덱·대사·안내·검증 기준 포함. |
+| 운영·배포 | 사용자의 GitHub 실제 커밋·공식 기획 기준 요청, 이전 통합·배포 및 실제 버전과 카드 포함 확인 요구. |
+| 현재 관측 | [구현 브랜치](https://github.com/Sonjuwan/card-duel/tree/d5aba7ced233a8e20c3d0e720452a136b2a568d5), [플레이테스트 버전](https://sonjuwan.github.io/card-duel/dawn-playtest/version.json), [정식 버전](https://sonjuwan.github.io/card-duel/ui-preview/version.json). |

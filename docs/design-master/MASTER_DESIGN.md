@@ -17,10 +17,13 @@
 - SUPERSEDED: 후속 결정으로 폐기된 안.
 - UNKNOWN: 출처/현재 상태 미확인.
 ## 기준선
-2026-11-29 확인한 통합본 `integration/tutorial-v0.359` 커밋 `303cf98ec007dd231c533360bcc383e8790c23c2`, 활성 카드 v0.31.0. 기본 브랜치 main은 v0.91.0으로 오래됨. AI 연구는 별도 브랜치. 향후 작업 전 다시 조회할 것. 이 기획 브랜치는 배포 대상이 아니다.
+2026-11-29 확인한 통합본 `integration/tutorial-v0.359` 커밋 `d5aba7ced233a8e20c3d0e720452a136b2a568d5`, 활성 카드 v0.31.0. 기본 브랜치 main은 v0.91.0으로 오래됨. AI 연구는 별도 브랜치. 향후 작업 전 다시 조회할 것. 이 기획 브랜치는 배포 대상이 아니다.
 
 ## 통합 운영 v1.1
 작업 ID 및 구현 증거를 별도 관리한다. 모든 분야와 신규 확장팩에 동일한 승인·기록·검사 적용. 다른 채팅의 승인 원문 확보 우선. [인계 규칙](HANDOFF_PROTOCOL.md), [작업](TASKS.md), [구현 상태](IMPLEMENTATION_STATUS.md). 사용자가 요청한 정기적 문서화는 각 작업 시 실행하는 규칙이지 자동 백그라운드 동기화가 아니다.
 
 ## 이 채팅의 운영 기준 · D033
 공식 기준은 최신 원격 `design/master:docs/design-master`. 새 명시적 확정은 담당 문서와 결정·작업·구현 상태에 반영한다. 게임 패치의 완료 범위는 테스트, 공개 PWA 배포와 공개 주소 검증까지다. 문서 전용 변경에는 [인계 규칙](HANDOFF_PROTOCOL.md)을 적용한다.
+
+## 이 채팅에서 확정한 실행 범위
+[카드 통합](CARD_DESIGN.md), [전역 보상과 여정 해금](PROGRESSION_DESIGN.md), [여명의 길목](ADVENTURE_DESIGN.md), [모험 난이도](AI_DESIGN.md), [4경기 튜토리얼](TUTORIAL_DESIGN.md)은 D047~D031로 관리한다. 더 최근의 명시적 약정은 효력이 끝난 기준을 대체한다. 이 채팅의 운영 기준은 D032와 [인계 규칙](HANDOFF_PROTOCOL.md)이다.

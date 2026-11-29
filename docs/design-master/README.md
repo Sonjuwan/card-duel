@@ -8,7 +8,8 @@
 2. 해당 분야 문서: [WORLD](WORLD_DESIGN.md), [CARD](CARD_DESIGN.md), [AI](AI_DESIGN.md), [UI](UI_DESIGN.md), [ADVENTURE](ADVENTURE_DESIGN.md), [EXPANSION](EXPANSION_DESIGN.md)
 3. [DECISIONS](DECISIONS.md) — 사용자 결정 이력
 4. [PENDING](PENDING_DESIGN.md) — 승인 전 제안 및 불확실 사항
-5. [CHANGELOG](CHANGELOG.md) · [SOURCES](SOURCES.md) — 변경 및 근거
+5. [폐기된 설계](SUPERSEDED_DESIGN.md) · [튜토리얼](TUTORIAL_DESIGN.md)
+6. [CHANGELOG](CHANGELOG.md) · [SOURCES](SOURCES.md) — 변경 및 근거
 
 ## 새 채팅 시작 문구
 > Sonjuwan/card-duel의 design/master 브랜치 docs/design-master/README.md와 MASTER_DESIGN.md, DECISIONS.md, 관련 분야 문서, PENDING_DESIGN.md를 먼저 읽어. 최신 구현 브랜치와 카드 버전도 확인하고, 확정·미확정·구현 상태를 분리해 이어서 분석해. 내가 요청하기 전에는 코덱스 명령 작성이나 게임 코드 변경을 하지 마.
