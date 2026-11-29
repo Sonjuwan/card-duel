@@ -1,4 +1,4 @@
-import type { Effect, HeroClass, MinionCard, TargetRule } from './types.ts';
+import type { HeroPower, HeroClass, MinionCard } from './types.ts';
 
 function token(id: string, name: string, attack: number, health: number, extra: Partial<MinionCard> = {}): MinionCard {
   return { id,name,kind:'minion',cost:1,attack,health,rarity:'basic',class:'neutral',tribe:'none',description:'',collectible:false,...extra };
@@ -10,10 +10,10 @@ export const HERO_TOKENS: MinionCard[] = [
   token('__healing_totem','치유 토템',0,2,{tribe:'totem',description:'내 턴이 끝날 때 모든 아군 하수인의 생명력을 1 회복합니다.',endTurn:[{kind:'heal',target:'friendlyMinions',amount:1}]}),
   token('__magic_totem','마력 토템',0,2,{tribe:'totem',description:'주문 공격력 +1',spellDamage:1})
 ];
-export interface HeroPower { name: string; cost: number; targetRule?: TargetRule; effects: Effect[] }
-export function getHeroPower(player:{heroClass:HeroClass;shadowformLevel?:1|2;shadowformT1100?:boolean;heroForm?:'jaraxxus'}):HeroPower {
+export type {HeroPower} from './types.ts';
+export function getHeroPower(player:{heroClass:HeroClass;shadowformLevel?:1|2;shadowformT1100?:boolean;heroForm?:'jaraxxus';customPower?:HeroPower}):HeroPower {
   if(player.heroForm==='jaraxxus')return {name:'지옥불 소환',cost:2,effects:[{kind:'summon',cardId:'jaraxxus_infernal',count:1}]};
-  return player.shadowformLevel ? {name:player.shadowformLevel===1?'정신의 쐐기':'정신 분쇄',cost:2,targetRule:player.shadowformT1100?'enemyMinion':'anyCharacter',effects:[{kind:'damage',target:'chosen',amount:player.shadowformLevel+1}]} : HERO_POWERS[player.heroClass];
+  return player.shadowformLevel ? {name:player.shadowformLevel===1?'정신의 쐐기':'정신 분쇄',cost:2,targetRule:player.shadowformT1100?'enemyMinion':'anyCharacter',effects:[{kind:'damage',target:'chosen',amount:player.shadowformLevel+1}]} : player.customPower??HERO_POWERS[player.heroClass];
 }
 export const HERO_POWERS: Record<HeroClass, HeroPower> = {
   warrior:{name:'방어 태세',cost:2,effects:[{kind:'armor',amount:2}]},

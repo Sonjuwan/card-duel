@@ -3,7 +3,7 @@ import type {CombatCause,CombatSource} from './combat-observation.ts';
 import type { Card, CardInstance, Catalog, Deck, GameState, HeroClass, Minion, Player, PlayerId, PlayerView, PublicPlayer, SecretTrigger, Effect, Weapon, Target, Trigger } from './types.ts';
 import { RULES, HERO_CLASSES, TRIBES, RuleError, requireRule, record, integer, isClass, other, validPlayer, random, setRuntime, opaqueId, emitVisual,log,maxCardCopies } from './rules.ts';
 import type { RuntimeOptions } from './rules.ts';
-import { availableTargets, canAttackHeroOnEntry, chooseTarget, spellSelectsTwoTargets, isPart, effectiveTargetRule, hasDeathrattle, hasKeyword, hero, lookupTarget, resolveEffects, TARGET_RULES, KEYWORDS, validateEffects, minionDamageResult } from './effects.ts';
+import { availableTargets, canAttackHeroOnEntry, chooseTarget, discountHeldCard, largeHandCards, spellSelectsTwoTargets, isPart, effectiveTargetRule, hasDeathrattle, hasKeyword, hero, lookupTarget, resolveEffects, TARGET_RULES, KEYWORDS, validateEffects, minionDamageResult } from './effects.ts';
 import type { Character, EffectContext, EffectOps, DeathPlacement, DeathSlot } from './effects.ts';
 import { getHeroPower, HERO_TOKENS } from './hero-powers.ts';
 import { refreshAuras } from './auras.ts';
@@ -68,7 +68,7 @@ export function createCatalog(data: unknown): Catalog {
         requireRule(c.description.trim()===''||c.keywords!==undefined||c.battlecry!==undefined||c.deathrattle!==undefined||c.startTurn!==undefined||c.endTurn!==undefined||c.endAnyTurn!==undefined||c.spellAndPowerMultiplier!==undefined||c.attackPerOtherTribe!==undefined||c.turnTimeLimitSeconds!==undefined||c.spellDamage!==undefined||c.firstDamageBuffer!==undefined||c.combatBonus!==undefined||c.guardCombatMechs!==undefined||c.repeatAttackDeathrattle===true||c.allyDeathrattleCombatBonus!==undefined||c.allyBeastCombatBonus!==undefined||c.enrageAttack!==undefined||c.enrageWindfury||c.enrageWeaponAttack!==undefined||c.noAttack||c.chargeWithWeapon||c.untargetableBySpells||c.freezeOnCombatDamage===true||c.attackEqualsHealth===true||c.healingToDamage===true||c.healingToDamageEnemyOnly===true||c.discountWithWeapon!==undefined||c.chargeAuraTribe!==undefined||c.rushAuraTribe!==undefined||c.costAuras!==undefined||c.discountByWeaponAttack===true||c.discountBy!==undefined||c.auras!==undefined||c.triggers!==undefined||c.choices!==undefined,'설명에 대응하는 효과가 필요합니다.');
         break;
       case 'spell':requireRule((c.part===undefined||c.part===true&&c.collectible===false)&&(Array.isArray(c.effects)||Array.isArray(c.choices)),'주문 효과가 필요합니다.');break;
-      case 'weapon':for(const key of ['windfury','immuneWhileAttacking','attackLossVsMinion','attackLossOnMinionKill','immuneAgainstMinions','secretOncePerTurn'])requireRule(c[key]===undefined||typeof c[key]==='boolean','잘못된 무기 특수 규칙');requireRule((c.onPartPlayed===undefined||integer(c.onPartPlayed,1,20))&&(c.durabilityGainOnKill===undefined||integer(c.durabilityGainOnKill,1,20))&&integer(c.attack,0,100)&&integer(c.durability,1,100)&&(c.targetRule===undefined||Array.isArray(c.battlecry))&&[c.battlecry,c.beforeAttack,c.afterMinionAttack,c.afterMinionKill,c.secretRevealed,c.friendlySummon,c.friendlyDeathThisTurn,c.firstMinionPlayed].every(v=>v===undefined||Array.isArray(v))&&(c.secretRevealedSide===undefined||Array.isArray(c.secretRevealed)&&['friendly','both'].some(side=>side===c.secretRevealedSide)),'잘못된 무기 수치 또는 효과');break;
+      case 'weapon':for(const key of ['windfury','immuneWhileAttacking','attackLossVsMinion','attackLossOnMinionKill','immuneAgainstMinions','secretOncePerTurn'])requireRule(c[key]===undefined||typeof c[key]==='boolean','잘못된 무기 특수 규칙');requireRule((c.onPartPlayed===undefined||integer(c.onPartPlayed,1,20))&&(c.durabilityGainOnKill===undefined||integer(c.durabilityGainOnKill,1,20))&&integer(c.attack,0,100)&&integer(c.durability,1,100)&&(c.targetRule===undefined||Array.isArray(c.battlecry))&&[c.battlecry,c.beforeAttack,c.afterAttack,c.afterMinionAttack,c.afterMinionKill,c.secretRevealed,c.friendlySummon,c.friendlyDeathThisTurn,c.firstMinionPlayed].every(v=>v===undefined||Array.isArray(v))&&(c.secretRevealedSide===undefined||Array.isArray(c.secretRevealed)&&['friendly','both'].some(side=>side===c.secretRevealedSide)),'잘못된 무기 수치 또는 효과');break;
       case 'secret':requireRule(['enemyAttackHero','enemyAttackAny','enemyMinionAttack','enemyAttackFriendlyMinion','enemyPlayMinion','enemyCastSpell','enemyTargetMinionSpell','friendlyMinionDied','friendlyHeroDamaged','friendlyHeroLethal','friendlySpellDamage','friendlyHeroCombatDamage'].some(t=>t===c.trigger)&&(c.needsBoardSpace===undefined||typeof c.needsBoardSpace==='boolean')&&(c.onlyOncePerGame===undefined||typeof c.onlyOncePerGame==='boolean')&&(c.eventMinionMinCost===undefined||integer(c.eventMinionMinCost,0,30))&&(c.needsFriendlyMinion===undefined||typeof c.needsFriendlyMinion==='boolean')&&(c.needsMinionAttacker===undefined||typeof c.needsMinionAttacker==='boolean')&&c.targetRule===undefined&&Array.isArray(c.effects),'잘못된 비밀 발동 조건 또는 효과');break;
       default:throw new RuleError('지원하지 않는 카드 종류');
     }
@@ -88,7 +88,7 @@ export function createCatalog(data: unknown): Catalog {
     }else if(c.kind==='spell'&&c.effects)validateEffects(c.effects,refs,'spell',c.targetRule);
     else if(c.kind==='weapon'){
       if(c.battlecry)validateEffects(c.battlecry,refs,'weaponBattlecry',c.targetRule);
-      for(const list of [c.beforeAttack,c.afterMinionAttack,c.afterMinionKill,c.secretRevealed])if(list)validateEffects(list,refs,'weapon');
+      for(const list of [c.beforeAttack,c.afterAttack,c.afterMinionAttack,c.afterMinionKill,c.secretRevealed])if(list)validateEffects(list,refs,'weapon');
       for(const effects of [c.friendlySummon,c.friendlyDeathThisTurn,c.firstMinionPlayed])if(effects)validateEffects(effects,refs,'event');
     }
     else if(c.kind==='secret')validateEffects(c.effects,refs,'secret');
@@ -97,7 +97,7 @@ export function createCatalog(data: unknown): Catalog {
   }
   return catalog;
 }
-export function validateDeck(deck: Deck, catalog: Catalog): void {
+export function validateDeck(deck: Deck, catalog: Catalog, allowedExclusive:ReadonlySet<string>=new Set()): void {
   requireRule(record(deck) && isClass(deck.heroClass) && Array.isArray(deck.cards), '잘못된 덱 정보');
   requireRule(deck.cards.length === RULES.deckSize, '덱은 정확히 30장이어야 합니다.');
   const counts = new Map<string, number>();
@@ -105,10 +105,11 @@ export function validateDeck(deck: Deck, catalog: Catalog): void {
     requireRule(typeof id === 'string' && Object.hasOwn(catalog, id), '존재하지 않는 카드');
     const c = catalog[id];
     requireRule(c.kind !== 'coin', '동전은 덱에 넣을 수 없습니다.');
-    requireRule(c.collectible!==false,'토큰은 덱에 넣을 수 없습니다.');
+    const exclusive=c.collectible===false&&allowedExclusive.has(id);
+    requireRule(c.collectible!==false||exclusive,'토큰은 덱에 넣을 수 없습니다.');
     requireRule(c.class === 'neutral' || c.class === deck.heroClass, '다른 직업 카드입니다.');
     const count = (counts.get(id) ?? 0) + 1;
-    requireRule(count <= maxCardCopies(c), c.rarity==='legendary'?'동일 전설 카드는 최대 1장입니다.':'동일 카드는 최대 2장입니다.');
+    requireRule(count <= (exclusive?c.rarity==='legendary'?1:2:maxCardCopies(c)), c.rarity==='legendary'?'동일 전설 카드는 최대 1장입니다.':'동일 카드는 최대 2장입니다.');
     counts.set(id, count);
   }
 }
@@ -170,10 +171,16 @@ function startTurn(s: GameState, id: PlayerId): void {
   if(s.phase==='playing')turnEffects(s,id,'startTurn');
   if(s.phase==='playing')draw(s, id);
 }
-export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { seed: number; firstPlayer?: PlayerId; runtime?:RuntimeOptions }): GameState {
+export interface GameSeatOptions {
+  exclusiveDeckIds?:readonly string[];
+  startingHealth?:number;
+  power?:import('./types.ts').HeroPower;
+  generationPool?:readonly string[];
+}
+export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { seed: number; firstPlayer?: PlayerId; runtime?:RuntimeOptions;seats?:readonly [GameSeatOptions,GameSeatOptions] }): GameState {
   requireRule(integer(options.seed, 0, 0xffffffff), 'seed는 32비트 부호 없는 정수여야 합니다.');
   requireRule(options.firstPlayer === undefined || validPlayer(options.firstPlayer), '잘못된 선공 지정');
-  validateDeck(decks[0], catalog); validateDeck(decks[1], catalog);
+  for(const id of [0,1] as const)validateDeck(decks[id],catalog,new Set(options.seats?.[id].exclusiveDeckIds));
   const s: GameState = {
     phase: 'mulligan', firstPlayer: 0, activePlayer: 0, turn: 0,
     players: [blankPlayer(decks[0].heroClass), blankPlayer(decks[1].heroClass)],
@@ -184,6 +191,20 @@ export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { see
   s.activePlayer = s.firstPlayer;
   for (const id of [0, 1] as const) {
     const p = s.players[id];
+    const config=options.seats?.[id];
+    if(config?.startingHealth!==undefined){
+      requireRule(integer(config.startingHealth,1,100),'잘못된 시작 생명력');
+      p.health=p.maxHealth=config.startingHealth;
+    }
+    if(config?.power){
+      requireRule(typeof config.power.name==='string'&&integer(config.power.cost,0,10)&&(!config.power.targetRule||TARGET_RULES.some(rule=>rule===config.power!.targetRule)),'잘못된 영웅 능력');
+      validateEffects(config.power.effects,s.catalog,'spell',config.power.targetRule);
+      p.customPower=structuredClone(config.power);
+    }
+    if(config?.generationPool){
+      requireRule(config.generationPool.every(cardId=>{const card=s.catalog[cardId];return card&&card.kind!=='coin'&&card.collectible!==false;}),'잘못된 전투 생성 카드 목록');
+      p.generationPool=[...new Set(config.generationPool)];
+    }
     const startingLarge=decks[id].cards.filter(cardId=>catalog[cardId].kind==='minion'&&catalog[cardId].cost>=6).length;
     if(startingLarge)p.startingLargeMinions=startingLarge;
     p.deck = decks[id].cards.map(cardId=>({...instance(s,cardId),startDeckOwner:id}));
@@ -503,7 +524,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
     secondChosen=chooseTarget(s,id,rule,secondTarget,false,true);
     requireRule(chosen?.kind==='minion'&&secondChosen?.kind==='minion'&&chosen.minion!==secondChosen.minion,'서로 다른 적 하수인을 선택해야 합니다.');
   }else requireRule(secondTarget===undefined,'두 번째 대상을 지정할 수 없습니다.');
-  if(def.kind==='spell'){const reason=spellRequirementReason(effects,p,s.players[other(id)]);requireRule(!reason,reason??'주문을 사용할 수 없습니다.');}
+  if(def.kind==='spell'){const reason=spellRequirementReason(effects,p,s.players[other(id)],s.catalog);requireRule(!reason,reason??'주문을 사용할 수 없습니다.');}
   if(def.kind==='secret'){
     requireRule(p.secrets.length<RULES.maxSecrets,'비밀은 최대 5개입니다.');
     requireRule(!p.secrets.some(c=>c.cardId===def.id),'같은 비밀은 동시에 사용할 수 없습니다.');
@@ -641,6 +662,7 @@ function heroAttack(s:GameState,id:PlayerId,target:unknown):void {
   requireRule(p.heroAttacksRemaining>0&&(p.heroAttacksMadeThisTurn??0)<heroAttackLimit(s,id)&&p.heroAttack+(p.weapon?.attack??0)>0,'영웅이 공격할 수 없습니다.');
   requireRule(p.heroFrozenThroughTurn===undefined,'빙결된 영웅은 공격할 수 없습니다.');
   let d=attackTarget(s,id,target);const source=hero(id);p.heroAttacksRemaining--;p.heroAttacksMadeThisTurn=(p.heroAttacksMadeThisTurn??0)+1;
+  const attackWeapon=p.weapon?.cardId?s.catalog[p.weapon.cardId]:undefined;
   const hadImmunity=p.heroImmuneThisTurn;let immune=false;
   try {
   const attackEvent={target:d};if(triggerSecrets(s,other(id),'enemyAttackAny',d,source,attackEvent))return;d=attackEvent.target;
@@ -662,6 +684,7 @@ function heroAttack(s:GameState,id:PlayerId,target:unknown):void {
     else{weapon.durability--;p.weaponDurabilityUsed=(p.weaponDurabilityUsed??0)+1;if(weapon.durability<=0)p.weapon=null;}
     refreshAuras(s);
   }
+  if(s.phase==='playing'&&attackWeapon?.kind==='weapon'&&attackWeapon.afterAttack)runEffects(s,attackWeapon.afterAttack,{owner:id});
   if(d.kind==='minion'&&ability?.kind==='weapon'){
     if(ability.afterMinionAttack)runEffects(s,ability.afterMinionAttack,{owner:id});
     if(killed&&ability.afterMinionKill)runEffects(s,ability.afterMinionKill,{owner:id});
@@ -696,8 +719,17 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
       case 'chooseDeckCard':{
         const choice=s.pendingChoice;requireRule(choice?.owner===actor,'선택할 카드가 없습니다.');
         const card=choice.cards.find(c=>c.instanceId===action.instanceId);requireRule(card,'잘못된 카드 선택');
-        delete s.pendingChoice;const p=s.players[actor];if(choice.bottomOthers)p.deck.push(...choice.cards.filter(c=>c!==card));if(p.hand.length<RULES.maxHand)p.hand.push(card);
-        log(s,actor,'덱 카드 선택 완료');const ops=resolution(s);ops.event({kind:'spell',owner:actor});ops.settle();break;
+        delete s.pendingChoice;
+        const p=s.players[actor];
+        if(choice.handDiscount){
+          const item=largeHandCards(s.catalog,p.hand).find(c=>c.instanceId===card.instanceId);
+          requireRule(item,'선택한 카드가 손패에 없습니다.');
+          discountHeldCard(s,actor,item,choice.handDiscount);
+        }else{
+          if(choice.bottomOthers)p.deck.push(...choice.cards.filter(c=>c!==card));
+          if(p.hand.length<RULES.maxHand)p.hand.push(card);
+        }
+        log(s,actor,choice.handDiscount?'손패 카드 선택 완료':'덱 카드 선택 완료');const ops=resolution(s);ops.event({kind:'spell',owner:actor});ops.settle();break;
       }
       case 'playCard': playCard(s, actor, action.instanceId,action.target,action.position,action.choice,action.secondTarget); break;
       case 'attack': attack(s, actor, action.attackerId, action.target); break;
@@ -709,6 +741,7 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
         if(s.phase==='playing')for(const player of s.players)for(const m of player.board)if(m.destroyAtEndOf?.includes(actor))destroyTimed(s,m,actor);
         resolution(s).settle();
         for(const player of s.players)for(const m of player.board){
+          delete m.temporaryCharge;
           if(m.temporaryWindfury?.turn===s.turn){if(m.temporaryWindfury.grant)m.keywords=m.keywords?.filter(k=>k!=='windfury');delete m.temporaryWindfury;}
           if(m.armorOnKill?.turn===s.turn)delete m.armorOnKill;
           if(m.temporaryHealth){m.maxHealth=Math.max(1,m.maxHealth-m.temporaryHealth);m.health=Math.min(m.health,m.maxHealth);delete m.temporaryHealth;}
@@ -731,7 +764,7 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
   return s;
 }
 function publicPlayer(p: Player): PublicPlayer {
-  return { heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
+  return { heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,...(p.customPower?{customPower:structuredClone(p.customPower)}:{}),...(p.generationPool?{generationPool:[...p.generationPool]}:{}),shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
     ...(p.lastElementalPlayTurn!==undefined?{lastElementalPlayTurn:p.lastElementalPlayTurn}:{}),
     ...(p.elementalStreak!==undefined?{elementalStreak:p.elementalStreak}:{}),
     ...(p.printedSpellsThisTurn?{printedSpellsThisTurn:[...p.printedSpellsThisTurn]}:{}),
@@ -759,5 +792,5 @@ function privateBattleProgress(p:Player):Partial<PublicPlayer>{
 export function getPlayerView(s: GameState, viewer: PlayerId): PlayerView {
   requireRule(validPlayer(viewer), '잘못된 플레이어');
   const self = s.players[viewer];
-  return { phase: s.phase, activePlayer: s.activePlayer, firstPlayer: s.firstPlayer, turn: s.turn, winner: s.winner, reason: s.reason, revision: s.revision,history:s.history.map(({turn,player,message})=>({turn,player,message})), ...(s.pendingChoice?{choicePending:true}:{}), self: { ...publicPlayer(self), ...(self.startingLargeMinions!==undefined?{startingLargeMinions:self.startingLargeMinions}:{}), ...privateBattleProgress(self), hand: structuredClone(self.hand),secrets:structuredClone(self.secrets), ...(s.pendingChoice?.owner===viewer?{pendingChoice:structuredClone(s.pendingChoice.cards),...(s.pendingChoice.bottomOthers?{bottomChoiceOthers:true}:{})}:{}) }, opponent: publicPlayer(s.players[other(viewer)]) };
+  return { phase: s.phase, activePlayer: s.activePlayer, firstPlayer: s.firstPlayer, turn: s.turn, winner: s.winner, reason: s.reason, revision: s.revision,history:s.history.map(({turn,player,message})=>({turn,player,message})), ...(s.pendingChoice?{choicePending:true}:{}), self: { ...publicPlayer(self), ...(self.startingLargeMinions!==undefined?{startingLargeMinions:self.startingLargeMinions}:{}), ...privateBattleProgress(self), hand: structuredClone(self.hand),secrets:structuredClone(self.secrets), ...(s.pendingChoice?.owner===viewer?{pendingChoice:structuredClone(s.pendingChoice.cards),...(s.pendingChoice.bottomOthers?{bottomChoiceOthers:true}:{}),...(s.pendingChoice.handDiscount?{handChoice:true}:{})}:{}) }, opponent: publicPlayer(s.players[other(viewer)]) };
 }

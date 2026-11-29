@@ -23,7 +23,7 @@ function imagined(view:PlayerView,catalog:Catalog,actor:PlayerId):GameState{
   const unknown=(count:number,label:string):CardInstance[]=>Array.from({length:count},(_,i)=>({instanceId:`__bot_${label}_${i}`,cardId:placeholder}));
   const player=(p:PublicPlayer,side:string,hand:CardInstance[],secrets:CardInstance[]):Player=>({
     heroClass:p.heroClass,health:p.health,armor:p.armor,mana:p.mana,maxMana:p.maxMana,heroAttack:p.heroAttack,
-    heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,heroPowerUsed:p.heroPowerUsed,protectMinionsThisTurn:p.protectMinionsThisTurn,heroFrozenThroughTurn:p.heroFrozenThroughTurn,
+    heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,customPower:p.customPower,generationPool:p.generationPool,shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,heroPowerUsed:p.heroPowerUsed,protectMinionsThisTurn:p.protectMinionsThisTurn,heroFrozenThroughTurn:p.heroFrozenThroughTurn,
     pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,playedMinionTribes:p.playedMinionTribes,playedCosts:p.playedCosts,lastElementalPlayTurn:p.lastElementalPlayTurn,elementalStreak:p.elementalStreak,heroAttackedMinionThisTurn:p.heroAttackedMinionThisTurn,spellsPlayedThisTurn:p.spellsPlayedThisTurn,printedSpellsThisTurn:p.printedSpellsThisTurn,partsPlayedThisTurn:p.partsPlayedThisTurn,reservedCosts:p.reservedCosts,partIdsUsed:p.partIdsUsed,partIdsThisTurn:p.partIdsThisTurn,deployments:p.deployments,cheapOriginalSpells:p.cheapOriginalSpells,originalRemovalSpells:p.originalRemovalSpells,selfDamageHealth:p.selfDamageHealth,minionHealing:p.minionHealing,healedDeaths:p.healedDeaths,mechDeaths:p.mechDeaths,smallMechDeaths:p.smallMechDeaths,lifetimeCardUses:p.lifetimeCardUses,startingLargeMinions:p.startingLargeMinions,collectibleDeaths:p.collectibleDeaths,minionDeaths:p.minionDeaths,totalOverload:p.totalOverload,heroHealing:p.heroHealing,heroHealThisTurn:p.heroHealThisTurn,weaponDurabilityUsed:p.weaponDurabilityUsed,undeadDiedOwnTurn:p.undeadDiedOwnTurn,undeadDiedOpponentTurn:p.undeadDiedOpponentTurn,nextSecretFree:p.nextSecretFree,weapon:p.weapon,
     fatigue:p.fatigue,board:p.board,mulliganDone:p.mulliganDone,hand,secrets,deck:unknown(p.deckCount,`${side}_deck`),
   });
@@ -171,21 +171,23 @@ function legalResult(s:GameState,actor:PlayerId,a:Action):GameState|null{
 // All callers use the managed, deeply immutable battle catalog produced by
 // imagined(). Cache only deterministic practice-card IDs, never sampled hands,
 // RNG, game state or private opponent information.
-const sampleDeckCache=new WeakMap<Catalog,Map<HeroClass,readonly string[]>>();
-function sampledDeckCards(catalog:Catalog,heroClass:HeroClass):readonly string[]{
+const sampleDeckCache=new WeakMap<Catalog,Map<string,readonly string[]>>();
+function sampledDeckCards(catalog:Catalog,heroClass:HeroClass,pool?:readonly string[]):readonly string[]{
   let byClass=sampleDeckCache.get(catalog);
   if(!byClass){byClass=new Map();sampleDeckCache.set(catalog,byClass);}
-  const existing=byClass.get(heroClass);
+  const key=pool?`${heroClass}:${pool.join(',')}`:heroClass;
+  const existing=byClass.get(key);
   if(existing)return existing;
-  const cards=Object.freeze(practiceDeck(catalog,heroClass).cards);
-  byClass.set(heroClass,cards);
+  const eligible=pool?Object.fromEntries(pool.map(id=>[id,catalog[id]])):catalog;
+  const cards=Object.freeze(practiceDeck(eligible,heroClass).cards);
+  byClass.set(key,cards);
   return cards;
 }
 /** Sample a plausible opponent hand from its public class only. No actual
  * enemy hand/deck/secret or server random state can enter this function. */
 function sampleOpponent(s:GameState,actor:PlayerId,salt:number,pairedRevision=s.revision):GameState{
   const {catalog,...dynamic}=s,n={...structuredClone(dynamic),catalog} as GameState,enemy=(1-actor) as PlayerId,p=n.players[enemy];
-  const deck=sampledDeckCards(catalog,p.heroClass);let seed=(Math.imul(pairedRevision+1,2654435761)^salt)>>>0;
+  const deck=sampledDeckCards(catalog,p.heroClass,p.generationPool);let seed=(Math.imul(pairedRevision+1,2654435761)^salt)>>>0;
   const pick=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return deck[seed%deck.length];};
   p.hand=p.hand.map(h=>h.instanceId.startsWith('__bot_')?{...h,cardId:pick()}:h);
   p.deck=p.deck.map(h=>({...h,cardId:pick()}));return n;

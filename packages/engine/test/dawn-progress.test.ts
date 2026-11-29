@@ -132,10 +132,9 @@ test('the 22 design tokens validate as non-collectible engine definitions scoped
 test('implemented first-region exclusive cards validate without entering the player deck pool',async()=>{
   const {createCatalog,maxCardCopies}=await import('../src/index.ts');
   const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');
-  const {dawnFirstStageDefinitions,firstStagePendingCards}=await import('../../campaign/exclusive-cards.ts');
-  const specials=dawnFirstStageDefinitions();
-  assert.deepEqual(firstStagePendingCards,['adv_base_s01_c12','adv_base_s01_c17']);
-  assert.equal(specials.length,16);
+  const {dawnExclusiveDefinitions}=await import('../../campaign/exclusive-cards.ts');
+  const specials=dawnExclusiveDefinitions(1);
+  assert.equal(specials.length,18);
   const catalog=createCatalog([...specials,...dawnTokenDefinitions(1)]);
   assert.ok(specials.every(card=>maxCardCopies(catalog[card.id])===0));
 });
@@ -144,9 +143,9 @@ test('first-stage summon and combined damage resolve through the existing battle
   const {CardStore}=await import('../../../apps/server/card-store.ts');
   const {createCatalog,createGame,applyAction,starterDeck}=await import('../src/index.ts');
   const {dawnTokenDefinitions}=await import('../../campaign/tokens.ts');
-  const {dawnFirstStageDefinitions}=await import('../../campaign/exclusive-cards.ts');
+  const {dawnExclusiveDefinitions}=await import('../../campaign/exclusive-cards.ts');
   const {cards}=new CardStore().read();
-  const catalog=createCatalog([...cards,...dawnFirstStageDefinitions(),...dawnTokenDefinitions(1)]);
+  const catalog=createCatalog([...cards,...dawnExclusiveDefinitions(1),...dawnTokenDefinitions(1)]);
   const deck=starterDeck(catalog,'warrior');
   let game=createGame(catalog,[deck,deck],{seed:12,firstPlayer:0});
   game=applyAction(game,0,{type:'mulligan',replace:[]});

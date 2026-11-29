@@ -5,6 +5,7 @@ import exclusive from '../../data/designs/dawn-crossroads/02-ai-exclusive-cards.
 import {HERO_CLASSES,validateDeck} from '../engine/src/index.ts';
 import type {Catalog,Deck,HeroClass} from '../engine/src/index.ts';
 import {dawnCrossroads,dawnRewardIds,dawnStages} from './design.ts';
+import {isDawnArena} from './progress.ts';
 import type {DawnBattle} from './progress.ts';
 
 type SeedDeck={id:string;class:string;cards:Record<string,number>};
@@ -55,7 +56,7 @@ export function validateDawnPlayerDeck(deck:Deck,catalog:Catalog,unlockIndex:num
  * are recalculated from that ticket's ownership, never the latest ownership. */
 export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;deck:Deck;exclusiveIds:string[]}{
   const {mode,stage,playerUnlockIndex,deckId}=battle;
-  if(mode==='arena'){
+  if(isDawnArena(mode)){
     const seed=arenaSeed(playerUnlockIndex,deckId);
     const deck=namedDeck(seed);
     validateDawnPlayerDeck(deck,catalog,playerUnlockIndex);
@@ -77,4 +78,18 @@ export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;d
 function ordinaryCard(catalog:Catalog,id:string,heroClass:HeroClass){
   const card=catalog[id];
   return card&&card.kind!=='coin'&&card.collectible!==false&&(card.class==='neutral'||card.class===heroClass);
+}
+
+export function dawnTrainingTickets():DawnBattle[]{
+  const adventureTickets=[...adventure.decks,...adventure.bosses].map(seed=>{
+    const stage=dawnStages[seed.stage-1];
+    const boss=seed.id===stage.boss.deck_id;
+    return {mode:boss?'boss' as const:'adventure' as const,id:seed.id,deckId:seed.id,stage:seed.stage,
+      playerUnlockIndex:(boss?stage.end_owned_count:stage.start_owned_count)-133,aiLevel:seed.ai_level,seed:0};
+  });
+  return [...adventureTickets,...arena.decks.map(seed=>{
+    const level=dawnStages[Math.min(dawnStages.length-1,seed.snapshot_after_stage)].arena_rank_start_completed;
+    return {mode:'arena' as const,id:seed.id,deckId:arenaSlot(seed.id),stage:Math.min(dawnStages.length,seed.snapshot_after_stage+1),
+      playerUnlockIndex:seed.owned_count-133,aiLevel:1+Math.floor(14*level/24),seed:0};
+  })];
 }

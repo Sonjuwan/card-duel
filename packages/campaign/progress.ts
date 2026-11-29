@@ -2,7 +2,10 @@ import {dawnCrossroads,dawnRank,dawnStages,dawnRewardIds} from './design.ts';
 import {adventureOpponent,arenaOpponent} from './opponents.ts';
 
 export type DawnSlot=1|2|3;
-export type DawnMode='adventure'|'arena'|'boss';
+export type DawnMode='adventure'|'arena'|'boss'|'adventurePractice'|'arenaPractice';
+const modes:DawnMode[]=['adventure','arena','boss','adventurePractice','arenaPractice'];
+export const isDawnPractice=(mode:DawnMode)=>mode==='adventurePractice'||mode==='arenaPractice';
+export const isDawnArena=(mode:DawnMode)=>mode==='arena'||mode==='arenaPractice';
 export type DawnOutcome='win'|'loss'|'draw';
 export type DawnSpeed='fast'|'normal'|'slow';
 export interface DawnBattle {
@@ -58,36 +61,40 @@ export function dawnProgressView(state:DawnProgress){
   return {stage,complete,rank:dawnRank(state.rankPoints),rankLocked,missing,bossReady:!complete&&!missing.length,
     subarea:stage.subareas[Math.min(stage.subareas.length-1,Math.floor(state.regularWins/9))]};
 }
-function battleFor(state:DawnProgress,mode:DawnMode,serial:number):DawnBattle{
+function battleFor(state:DawnProgress,mode:DawnMode,serial:number,requestedStage=state.stage):DawnBattle{
   const view=dawnProgressView(state);
-  if(view.complete||mode==='adventure'&&state.regularWins===view.stage.general_required_wins||
-    mode==='arena'&&view.rankLocked||mode==='boss'&&!view.bossReady)throw new Error('현재 진행 상태에서는 이 전투를 시작할 수 없습니다.');
-  const s=String(state.stage).padStart(2,'0'),playerUnlockIndex=dawnUnlockIndex(state);
+  const practice=isDawnPractice(mode);
+  const stage=practice?requestedStage:state.stage;
+  if(!whole(stage,1,state.stage)||!practice&&requestedStage!==state.stage)throw new Error('잠긴 모험 지역입니다.');
+  if(!practice&&(view.complete||mode==='adventure'&&state.regularWins===view.stage.general_required_wins||
+    mode==='arena'&&view.rankLocked||mode==='boss'&&!view.bossReady))throw new Error('현재 진행 상태에서는 이 전투를 시작할 수 없습니다.');
+  const s=String(stage).padStart(2,'0'),playerUnlockIndex=dawnUnlockIndex(state);
   let deckId:string,aiLevel:number;
-  if(mode==='adventure'){
-    const ai=adventureOpponent(state.seed,state.stage,state.regularWins,state.regularAttempts);
+  if(mode==='adventure'||mode==='adventurePractice'){
+    const ai=adventureOpponent(state.seed,stage,practice?serial%36:state.regularWins,practice?0:state.regularAttempts);
     deckId=`adv_s${s}_${ai.slot}`;
-    aiLevel=view.stage.ai_level;
-  }else if(mode==='arena'){
-    deckId=arenaOpponent(state.seed,state.arenaAttempts).slot;
+    aiLevel=stageAt(stage).ai_level;
+  }else if(isDawnArena(mode)){
+    deckId=arenaOpponent(state.seed,practice?serial:state.arenaAttempts).slot;
     aiLevel=view.rank.ai_profile_level;
   }else{
     deckId=view.stage.boss.deck_id;
     aiLevel=view.stage.boss_ai_level;
   }
-  return {id:`${state.slot}:${state.seed}:${serial}`,mode,stage:state.stage,deckId,playerUnlockIndex,aiLevel,
+  return {id:`${state.slot}:${state.seed}:${serial}`,mode,stage,deckId,playerUnlockIndex,aiLevel,
     seed:(Math.imul(state.seed^0x9747b28c,1664525)+Math.imul(serial,1013904223))>>>0};
 }
-export function startDawnBattle(state:DawnProgress,mode:DawnMode):DawnProgress{
-  if(!['adventure','arena','boss'].includes(mode))throw new Error('잘못된 모험 전투 모드');
+export function startDawnBattle(state:DawnProgress,mode:DawnMode,stage?:number):DawnProgress{
+  if(!modes.includes(mode))throw new Error('잘못된 모험 전투 모드');
   if(state.battle)throw new Error('진행 중인 모험 전투가 있습니다.');
-  const battle=battleFor(state,mode,state.nextBattle);
+  const battle=battleFor(state,mode,state.nextBattle,stage);
   return {...state,battle,nextBattle:state.nextBattle+1};
 }
 export function finishDawnBattle(state:DawnProgress,id:string,outcome:DawnOutcome,questXp=0):DawnProgress{
   if(state.battle?.id!==id)return state;
   if(!['win','loss','draw'].includes(outcome)||!whole(questXp,0,1000000))throw new Error('잘못된 전투 결과');
   const {battle,...next}=state;
+  if(isDawnPractice(battle.mode))return next;
   const stage=stageAt(next.stage);
   if(battle.mode==='arena'){
     const points=outcome==='win'?dawnCrossroads.rules.arena_win_points:outcome==='loss'?dawnCrossroads.rules.arena_loss_points:0;
@@ -142,8 +149,8 @@ export function validateDawnProgress(raw:unknown,slot:DawnSlot):DawnProgress{
   if(view.complete&&view.missing.length)throw invalid();
   if(v.battle){
     try{
-      if(!['adventure','arena','boss'].includes(v.battle.mode)||v.nextBattle<2)throw invalid();
-      const expected=battleFor(v,v.battle.mode,v.nextBattle-1);
+      if(!modes.includes(v.battle.mode)||v.nextBattle<2)throw invalid();
+      const expected=battleFor(v,v.battle.mode,v.nextBattle-1,v.battle.stage);
       for(const key of Object.keys(expected) as (keyof DawnBattle)[])if(v.battle[key]!==expected[key])throw invalid();
     }catch{throw invalid();}
   }
