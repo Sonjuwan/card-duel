@@ -4,6 +4,7 @@ import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 import {TUTORIAL_KEY} from '../src/tutorial-progress.ts';
+import {lessons} from '../src/tutorial-lessons.ts';
 
 async function fixture(t,width,height,touch){
   const server=createSoloAppServer(process.env.CARD_DUEL_SOLO_APP_DIST_DIR);
@@ -142,4 +143,46 @@ test('an existing slot preference prevents a new welcome after an update',{timeo
   await button('튜토리얼 종료').click();
   await button('종료하고 메인으로').click();
   assert.match(await page.locator('.rh-slot').innerText(),/2/);
+});
+
+test('mobile reviews six real events, the battle settings and the folded hand before a tactical trade',{timeout:45000},async t=>{
+  const {page,url,button,guide,open,shot}=await fixture(t,780,360,true);
+  const progress={version:1,seen:true,started:true,current:lessons.findIndex(lesson=>lesson.id==='3-10'),completed:[],skipped:[],finished:false};
+  await page.addInitScript(({key,progress})=>localStorage.setItem(key,JSON.stringify(progress)),{key:TUTORIAL_KEY,progress});
+  await page.goto(url);
+  await open('이어서 진행');
+  await guide.getByRole('heading',{name:'기록 및 전투 편의 기능'}).waitFor();
+  const entries=page.locator('.impact-icon');
+  assert.equal(await entries.count(),6);
+  await entries.first().tap();
+  await guide.getByText(/이전 행동을 확인/).waitFor();
+  await page.locator('.impact-rail').evaluate(log=>{log.scrollTop=log.scrollHeight;});
+  await guide.getByText('인게임 설정을 여세요.',{exact:true}).waitFor();
+  await button('전투 설정').tap();
+  await page.locator('.battle-settings-display button').tap();
+  await guide.getByText('설정을 닫으세요.',{exact:true}).waitFor();
+  const settings=page.locator('.battle-settings-dialog');
+  await settings.getByRole('button',{name:'게임 계속하기'}).tap();
+  await guide.getByText('손패를 펼치세요.',{exact:true}).waitFor();
+  for(const instruction of ['손패를 접으세요.','손패를 다시 펼치세요.','오른쪽의 확대 마나 수정을 확인하세요.']){
+    await page.locator('.folded-hand').tap();
+    await guide.getByText(instruction,{exact:true}).waitFor();
+  }
+  await shot('history-mana');
+  await button('다음').tap();
+  await guide.getByRole('heading',{name:'유리한 하수인 교환'}).waitFor();
+  const source=await page.locator('.friendly-minions [data-preview-card=river_lizard]').boundingBox();
+  const target=await page.locator('.enemy-board [data-preview-card=reef_scout]').boundingBox();
+  const pointer=await page.context().newCDPSession(page);
+  const position=rect=>({x:Math.round(rect.x+rect.width/2),y:Math.round(rect.y+rect.height/2)});
+  const start=position(source),end=position(target);
+  await pointer.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]});
+  await pointer.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start.x,y:start.y-25}]});
+  await pointer.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[end]});
+  await page.locator('.duel-screen.is-dragging').waitFor();
+  await pointer.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await guide.getByText(/하수인을 살리면서 상대의 하수인을 없애는 교환/).waitFor();
+  assert.equal(await page.locator('.enemy-board .battle-minion').count(),0);
+  assert.equal(await page.locator('.friendly-minions .stat-health').innerText(),'1');
+  await shot('trade');
 });
