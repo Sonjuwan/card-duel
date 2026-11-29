@@ -60,3 +60,22 @@
 | 공통 필터·재개·내보내기 | 구현 리비전, 카드 해시, 연구 ID, 세션 ID, 기록 시각, 고유 경기·묶음·이벤트 ID 및 재사용 참조 | 복제 원장에서 정지 후 동일 연구를 재개하면 새 세션으로 기록된다. 동일 결과를 다시 읽어도 신규 집계는 유지되며 재사용은 별도로 센다. 같은 필터의 HTML·JSON·CSV에서 판정, 건수, 누락 사유가 일치해야 한다. |
 
 공개 엔진의 382/535 후보 집합 및 덱 검증은 위 완료 기록을 재사용한다. 제1회 점검에서 공개 원격 브랜치·릴리스와 실행 작업 공간을 다시 대조했으며, 대응 V4 코드/ZIP과 원장 사본의 접근 경로를 확보하지 못했다. 현재 가능한 판정-필드 인계 범위는 위 표다. 실제 원장 필드 대조, 연구 러너의 생성·교체, 원장 재개·내보내기, Windows 실기 검증은 대기 중이다. 필요한 자료는 실행본과 동일한 V4 소스 또는 ZIP, 사이클 638이 포함된 읽기 전용 원장·체크포인트 사본, 가능하면 게임의 실제 로드 모델 ID 기록이다.
+
+### 제1회 · 확인한 실제 필드
+
+| 자료 | 확인한 필드와 연결 방법 |
+|---|---|
+| 첨부 AI HTML | 보고서 시각·사이클·카드 파일명·판정은 본문에 표시된다. `/ai-verification.json`은 보고서의 독립 검증 연결 주소이며 해당 JSON 본문은 첨부에 없다. 최신 V4 후보별 경기 ID와 재사용 참조는 원장에서 대조해야 한다. |
+| 첨부 덱 HTML | 36행에 `data-hero`, `data-strategy`, `data-attempts`, `data-promotions`가 있고 최신 판정과 현재 30장은 표에 있다. 승격 이벤트, 이전 30장, 교체 카드 및 비교 조건 식별자는 HTML에서 확인되지 않았다. |
+| 첨부 카드 HTML | 382행 각각의 `data-metrics`에 종합·전략별 `score`, `samples`, `width`가 있고, 표에는 원시 효과·구간 양끝·계획 묶음·상태가 있다. 카드·모델·덱·평가 지문은 머리말에 있다. V4 원장과 맞출 대체 카드, 대응 묶음 ID, 신규·계승 구분은 추가 대조가 필요하다. |
+| 공개 연구 러너 `a8d303e`의 AI 체크포인트 | `catalogHash`, `protocol`, `seed`, `models[].games`, `pending.stage`, `pending.results`, `last.evidence.{gain,groups,p,alpha,passed}`, `promotions[].{attempt,evidence,at}`를 확인했다. 이 공개 스키마에서 사이클 638의 재사용 ID와 연구·세션 공통 필터는 확인되지 않았다. [타입과 검사](https://github.com/Sonjuwan/card-duel/blob/a8d303e51a827fef7879e283de89efffc945aeb5/apps/cli/matchup-checkpoint.ts) |
+| 공개 연구 러너 `a8d303e`의 카드 원장 | `cardId`, `fixtureHash`, `plannedPairs`, `pairs[].{replacement,seed,control,treatment,truncated}`가 대체 카드, 같은 대진 및 유효 표본의 근거다. 보고서는 `baseline.evaluatedBasicCards`, `rows[].{samples,rawDelta,raw95,currentScore,status}`로 계산한다. [관측값·보고서 타입](https://github.com/Sonjuwan/card-duel/blob/a8d303e51a827fef7879e283de89efffc945aeb5/apps/cli/card-value.ts) |
+
+### 제1회 · 공개 연구 러너 Linux 실행 검증
+
+2026-11-30 KST, 공개 연구 브랜치 `a8d303e51a827fef7879e283de89efffc945aeb5`, Node v24.22.3, 해당 브랜치의 카드 `v0.23.0.json`, 시드 638. 검증은 별도 출력 경로에서 수행했다.
+
+- `researchDeck`과 `substitutionDecks`에서 해당 버전 수집 후보 382종, 9직업 × 4전략 덱 36개 및 대응 교체 6,552건을 확인했다. 이 러너에 현재 v0.31.0의 공식 382종·535종 입력을 각각 넣으면 카드 스키마 검사에서 `[wolf] 지원하지 않는 카드 필드: detailDescription`으로 중단된다. 앞서 확인한 공개 게임 엔진 382/535 적법성 결과와 실제 Windows 연구 러너의 테스트를 구분한다.
+- `node apps/cli/train-matchups.ts --groups 1 --workers 1 --seed 638 --output <출력>`으로 신규 4경기를 저장한 뒤 폴더를 복제했고, 복제본에서 같은 명령으로 4경기를 이어서 실행했다. 연속 `--groups 2`의 8경기와 최종 체크포인트가 바이트 단위로 같으며, 복제본의 이전 체크포인트도 최초 4경기와 동일하다. 최종 SHA-256은 `3757f71fe22034b0763f1ba60f7f5a167c356c5daec3bbe66b92be37ed7abf61`이다.
+- `node apps/cli/benchmark-card-value.ts --card twin_cleave --seed 638 --samples-dir <표본> --format json`으로 16/16 유효 묶음을 기록했다. 같은 표본을 `--export-only --format json|csv|html`로 각각 내보내 382행의 유효·계획 표본, 원시 추정치·구간 및 판정이 일치함을 확인했다. 반복 출력은 바이트 단위로 같고 표본 해시는 유지됐다. 이 재현은 단일 카드 값의 내보내기를 확인하며 V4 공통 교차 필터 및 원장 집계는 대기 중이다.
+- `node --test apps/server/test/card-value.test.ts apps/server/test/matchup-evolution.test.ts` 10/10 통과. 현재 Windows V4 소스/ZIP과 실제 원장·체크포인트 복사본은 아직 확보되지 않았다. 이를 확보하면 사이클 638의 실제 필드 대조, 실제 생성·교체, 원장 저장·재개, 교차 필터 및 공통 내보내기를 이어간다.
