@@ -521,3 +521,21 @@
     padding:0 3px;min-width:30px;min-height:26px;font-size:9px;line-height:1;
   }
 }
+
+/* The compact deck book leaves space below the single row of cards.
+   Keep the urgent notice there, clear of the deck rail and page controls. */
+@media (orientation:landscape) and (max-height:540px){
+  body:has(.deck-builder.collection-workspace) #solo-app-banner[data-urgent="true"]{
+    inset:auto auto calc(env(safe-area-inset-bottom,0px) + 30px) 42%;
+    translate:-50% 0;
+    width:min(540px,60dvw);
+    min-height:50px;
+    padding-inline-end:56px;
+  }
+  body:has(.deck-builder.collection-workspace) #solo-app-banner[data-urgent="true"] #solo-app-dismiss{
+    position:absolute;
+    inset-block-start:0;
+    inset-inline-end:0;
+    float:none;
+  }
+}
