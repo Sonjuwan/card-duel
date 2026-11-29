@@ -1,7 +1,8 @@
 import { applyAction,createGame,getPlayerView,HERO_CLASSES,practiceDeck,starterDeck,strategicDeck,rankBotActions,RuleError } from '../../packages/engine/src/index.ts';
-import type { BotDifficulty,BotWeights,Catalog,GameState,HeroClass,PlayerId,DeckStyle } from '../../packages/engine/src/index.ts';
+import type { BotDifficulty,BotWeights,Catalog,GameState,Deck,GameSeatOptions,HeroClass,PlayerId,DeckStyle } from '../../packages/engine/src/index.ts';
 import {createTrainingScenarios,variedCatalog} from './ai-training-scenarios.ts';
 import type {OpponentTag,ScenarioOptions} from './ai-training-scenarios.ts';
+import type {CombatEvent} from '../../packages/engine/src/combat-observation.ts';
 export interface TrainingJob {
   seed:number; classes:[HeroClass,HeroClass]; styles:[boolean,boolean]; firstPlayer:PlayerId; candidateSeat:PlayerId;
   candidate:BotWeights; opponent:BotWeights; nodes:number; level:BotDifficulty;
@@ -27,13 +28,26 @@ export function pairedJobs(seed:number,pairs:number,candidate:BotWeights,opponen
 export function playTrainingMatch(catalog:Catalog,job:TrainingJob):TrainingResult{
   const environment=job.environmentSeed===undefined?catalog:variedCatalog(catalog,job.environmentSeed,job.variantVersion);
   const decks=job.classes.map((c,i)=>job.archetypes?strategicDeck(environment,c,job.archetypes[i],job.deckSeeds?.[i]??job.seed):job.styles[i]?practiceDeck(environment,c):starterDeck(environment,c)) as [ReturnType<typeof practiceDeck>,ReturnType<typeof practiceDeck>];
-  let s=createGame(environment,decks,{seed:job.seed,firstPlayer:job.firstPlayer}),moves=0,lastTurn=-1,turnActions=0;
+  return playConfiguredTrainingMatch(environment,decks,job);
+}
+/** Reuse the projected-view evaluator with explicitly supplied, already checked decks. */
+type SeatPolicy={level:BotDifficulty;nodes:number;responses:number};
+type MatchObserver=(event:CombatEvent,turn:number)=>void;
+export function playConfiguredTrainingMatch(catalog:Catalog,decks:[Deck,Deck],job:TrainingJob,seats?:[GameSeatOptions,GameSeatOptions],policies?:readonly [SeatPolicy,SeatPolicy],observe?:MatchObserver):TrainingResult{
+  let s=createGame(catalog,decks,{seed:job.seed,firstPlayer:job.firstPlayer,seats}),moves=0,lastTurn=-1,turnActions=0;
   while(s.phase!=='finished'&&moves<600){
     const actor:PlayerId=s.phase==='mulligan'?(s.players[0].mulliganDone?1:0):s.activePlayer;
     if(lastTurn!==s.turn){lastTurn=s.turn;turnActions=0;}
-    const actions=turnActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'} as const]:rankBotActions(getPlayerView(s,actor),s.catalog,actor,job.level,{weights:actor===job.candidateSeat?job.candidate:job.opponent,nodeLimit:job.nodes,responseLimit:job.level===25?2:0,policyVersion:job.policyVersion??1});
+    const policy=policies?.[actor]??{level:job.level,nodes:job.nodes,responses:job.level===25?2:0};
+    const actions=turnActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'} as const]:rankBotActions(getPlayerView(s,actor),s.catalog,actor,policy.level,{weights:actor===job.candidateSeat?job.candidate:job.opponent,nodeLimit:policy.nodes,responseLimit:policy.responses,policyVersion:job.policyVersion??1});
     let after:GameState|undefined;
-    for(const action of actions){try{after=applyAction(s,actor,action);break;}catch(e){if(!(e instanceof RuleError))throw e;}}
+    for(const action of actions){
+      const events:CombatEvent[]|undefined=observe?[]:undefined;
+      try{after=applyAction(s,actor,action,events?{combatEvent:event=>events.push(event)}:undefined);}
+      catch(e){if(!(e instanceof RuleError))throw e;continue;}
+      if(observe&&events)for(const event of events)observe(event,event.owner===s.activePlayer?Math.ceil(s.turn/2):Math.ceil(after.turn/2));
+      break;
+    }
     if(!after)throw Error('Training: no legal action at move '+moves);
     s=after;moves++;turnActions++;
   }
