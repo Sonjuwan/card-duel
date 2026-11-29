@@ -20,12 +20,13 @@ function validateRecord(raw:unknown,slot:DawnSlot):DawnJourneyRecord{
   return record;
 }
 const storeName='journeys';
+export const DAWN_DATABASE_NAME='runehall-dawn-crossroads-v1';
 
 /** The new journey uses its own store. Legacy matches, decks and growth stay
  * available under the existing slot keys until a player opts into a journey. */
 export class DawnSaveStore {
   private readonly databaseName:string;
-  constructor(databaseName='runehall-dawn-crossroads-v1'){this.databaseName=databaseName;}
+  constructor(databaseName=DAWN_DATABASE_NAME){this.databaseName=databaseName;}
 
   private open():Promise<IDBDatabase>{
     return new Promise((resolve,reject)=>{

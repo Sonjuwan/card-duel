@@ -1,14 +1,15 @@
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import type {PlayerId} from '../../../packages/engine/src/index.ts';
 import type {BattleAnimation} from '../../../packages/protocol.ts';
 import type {ImpactFeedback} from './battle-fx-model.ts';
 
 type HapticDevice={maxTouchPoints?:number;vibrate?:(pattern:number|number[])=>boolean};
 let enabled=false,lastAt=-Infinity;
-try{enabled=globalThis.localStorage?.getItem('card-duel-battle-haptics')==='on';}catch{}
+try{enabled=globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-battle-haptics'))==='on';}catch{}
 export const battleHapticsEnabled=()=>enabled;
 export function hapticSupported(device:HapticDevice|undefined=globalThis.navigator){return !!device&&typeof device.vibrate==='function'&&(device.maxTouchPoints??0)>0;}
 export function stopBattleHaptics(device:HapticDevice|undefined=globalThis.navigator){try{if(hapticSupported(device))device!.vibrate!(0);}catch{}}
-export function setBattleHaptics(value:boolean){enabled=value;lastAt=-Infinity;try{localStorage.setItem('card-duel-battle-haptics',value?'on':'off');}catch{}if(!value)stopBattleHaptics();}
+export function setBattleHaptics(value:boolean){enabled=value;lastAt=-Infinity;try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-battle-haptics'),value?'on':'off');}catch{}if(!value)stopBattleHaptics();}
 
 /** Short tactile cues encode real accepted outcomes rather than card stats or
  * a tentative target. Never vibrate through a whole turn or long combo. */

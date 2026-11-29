@@ -1,15 +1,16 @@
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import {approvedVoiceBytes,findVoiceClip} from './voice-clips.ts';
 import {playEmbeddedVoice} from './battle-sound.ts';
 import type {DialogueLine} from './battle-dialogue.ts';
 import {battleSoundEnabled,normalSoundVolume,dialogueOutput,setDialogueOutput} from './battle-sound.ts';
 
 let enabled=true,voiceVolume=90;
-try{enabled=globalThis.localStorage?.getItem('card-duel-dialogue-voice')!=='off';voiceVolume=normalSoundVolume(globalThis.localStorage?.getItem('card-duel-dialogue-volume')??90);}catch{}
+try{enabled=globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-dialogue-voice'))!=='off';voiceVolume=normalSoundVolume(globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-dialogue-volume'))??90);}catch{}
 export const dialogueVoiceEnabled=()=>enabled;
 export const dialogueVoiceVolume=()=>voiceVolume;
-export function setDialogueVoiceVolume(value:number){voiceVolume=normalSoundVolume(value);setDialogueOutput(voiceVolume);try{localStorage.setItem('card-duel-dialogue-volume',String(voiceVolume));}catch{}if(voiceVolume===0)stopDialogueVoice();}
+export function setDialogueVoiceVolume(value:number){voiceVolume=normalSoundVolume(value);setDialogueOutput(voiceVolume);try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-dialogue-volume'),String(voiceVolume));}catch{}if(voiceVolume===0)stopDialogueVoice();}
 export function setDialogueVoiceEnabled(value:boolean){
-  enabled=value;try{localStorage.setItem('card-duel-dialogue-voice',value?'on':'off');}catch{}
+  enabled=value;try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-dialogue-voice'),value?'on':'off');}catch{}
   if(!value)stopDialogueVoice();
 }
 /** Only installed Korean voices: never select a cloud voice in offline play. */

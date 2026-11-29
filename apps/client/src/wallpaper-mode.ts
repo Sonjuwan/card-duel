@@ -1,12 +1,13 @@
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import {useEffect,useRef,useState} from 'react';
 
 const animationKey='runehall-background-motion-v1';
 const historyKey='runehallWallpaper';
 export function readBackgroundMotion(){
-  try{return localStorage.getItem(animationKey)!=='off';}catch{return true;}
+  try{return localStorage.getItem(dawnPlaytestStorageKey(animationKey))!=='off';}catch{return true;}
 }
 export function saveBackgroundMotion(animated:boolean){
-  try{localStorage.setItem(animationKey,animated?'on':'off');return true;}catch{return false;}
+  try{localStorage.setItem(dawnPlaytestStorageKey(animationKey),animated?'on':'off');return true;}catch{return false;}
 }
 
 export function useWallpaperMode(){

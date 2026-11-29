@@ -1,3 +1,4 @@
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import {scaledBattleTiming} from '../../../packages/protocol.ts';
 import {arenaOpponent,adventureOpponent} from '../../../packages/campaign/opponents.ts';
 import {dawnCrossroads,dawnStages} from '../../../packages/campaign/design.ts';
@@ -8,12 +9,12 @@ import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
 import type {Action,BotDecision,Catalog} from '../../../packages/engine/src/index.ts';
 import type {DawnRequest,DawnResponse,DawnOverview} from './dawn-protocol.ts';
-import {DawnSaveStore} from './dawn-save.ts';
+import {DAWN_DATABASE_NAME,DawnSaveStore} from './dawn-save.ts';
 import type {DawnJourneyRecord} from './dawn-save.ts';
 import {dawnThinkingMs,newDawnDuel,newDawnTrial,restoreDawnDuel} from './dawn-duel.ts';
 import type {LocalDuel} from './local-duel.ts';
 
-const store=new DawnSaveStore();
+let store:DawnSaveStore;
 let slot:DawnSlot=1,hash='',catalog:Catalog;
 let record:DawnJourneyRecord|null=null,duel:LocalDuel|undefined;
 let battleDefinition:DawnBattle|undefined;
@@ -74,6 +75,7 @@ async function handle(message:DawnRequest){
   }
   if(message.type==='load'){
     slot=message.slot;hash=message.hash;catalog=message.catalog;trial=message.trial===true;
+    store=new DawnSaveStore(dawnPlaytestStorageKey(DAWN_DATABASE_NAME,message.playtest===true?'dawn-playtest':'main'));
     record=trial?null:await store.read(slot);update();return;
   }
   if(!catalog)throw new Error('모험을 불러오는 중입니다.');

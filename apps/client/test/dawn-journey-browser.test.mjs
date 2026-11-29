@@ -211,3 +211,66 @@ test('a real third adventure win reveals exactly the first reward card',{timeout
   assert.match(await page.locator('.dawn-objectives').innerText(),/일반 모험 3\/36 · 보유 134\/382종/);
   assert.equal(await reward.count(),0);
 });
+
+test('the public Dawn path starts fresh, saves a real match, and leaves the official path alone',{timeout:65000},async t=>{
+  const server=createSoloAppServer();
+  server.prependListener('request',req=>{
+    req.url=req.url.replace(/^\/(?:ui-preview|dawn-playtest)(?=\/)/,'');
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.closeAllConnections();server.close();});
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  const origin='http://127.0.0.1:'+server.address().port;
+  const stable=origin+'/ui-preview/',playtest=origin+'/dawn-playtest/';
+  const button=name=>page.getByRole('button',{name,exact:typeof name==='string'});
+  const campaign=()=>page.getByRole('region',{name:'여명의 길목'});
+  const hero=()=>campaign().getByRole('combobox',{name:'모험 덱 직업'});
+
+  await page.goto(stable);
+  await button('건너뛰기').click();
+  await button('모험').click();
+  await button('새 여행 시작').click();
+  await hero().selectOption('mage');
+  await page.getByText('전투 속도',{exact:false}).locator('select').selectOption('fast');
+  const readStable=()=>page.evaluate(async()=>{
+    const db=await new Promise((resolve,reject)=>{
+      const open=indexedDB.open('runehall-dawn-crossroads-v1');
+      open.onsuccess=()=>resolve(open.result);
+      open.onerror=()=>reject(open.error);
+    });
+    try{
+      const journey=await new Promise((resolve,reject)=>{
+        const read=db.transaction('journeys').objectStore('journeys').get(1);
+        read.onsuccess=()=>resolve(read.result);
+        read.onerror=()=>reject(read.error);
+      });
+      const keys=Object.fromEntries(Object.entries(localStorage).filter(([key])=>!key.startsWith('runehall-dawn-playtest:')));
+      return {keys,journey};
+    }finally{db.close();}
+  });
+  const stableBefore=await readStable();
+  assert.equal(stableBefore.journey.speed,'fast');
+  assert.equal(JSON.parse(stableBefore.keys['runehall-dawn-deck-1-adventure']).heroClass,'mage');
+
+  await page.goto(playtest);
+  await button('건너뛰기').click();
+  await page.getByText('● 여명의 길목 플레이테스트',{exact:true}).waitFor({state:'attached'});
+  await button('모험').click();
+  await button('새 여행 시작').click();
+  await page.getByRole('heading',{name:'초원의 갈림길'}).waitFor();
+  assert.equal(await hero().inputValue(),'warrior');
+  await hero().selectOption('paladin');
+  await button('모험 전투 시작').click();
+  await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+  await button(/^확정/).click();
+  await page.locator('.battle.phase-playing .battle-arena').waitFor();
+  await page.reload();
+  await button('모험').click();
+  await button('모험 이어하기').click();
+  await page.locator('.battle.phase-playing .battle-arena').waitFor();
+  assert.deepEqual(await readStable(),stableBefore);
+  assert.ok(await page.evaluate(async()=>(await indexedDB.databases()).some(db=>db.name==='runehall-dawn-playtest:runehall-dawn-crossroads-v1')));
+  assert.equal(await page.evaluate(()=>navigator.serviceWorker.ready.then(sw=>sw.scope)),playtest);
+});

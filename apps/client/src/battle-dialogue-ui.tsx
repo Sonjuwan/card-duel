@@ -1,3 +1,4 @@
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import {memo,useEffect,useRef,useState} from 'react';
 import type {Card,Catalog,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
 import type {RoomView} from '../../../packages/protocol.ts';
@@ -16,8 +17,8 @@ const kindLabel={play:'등장',attack:'공격',hit:'피격',death:'사망',emote
 type Caption=DialogueLine&{key:number;expires:number};
 export type CaptionMode='all'|'emotes'|'off';
 export function captionMode(raw:unknown):CaptionMode{return raw==='off'||raw==='emotes'?raw:'all';}
-export function readCaptionMode():CaptionMode{try{return captionMode(globalThis.localStorage?.getItem('card-duel-dialogue-captions'));}catch{return 'all';}}
-export function writeCaptionMode(value:CaptionMode){try{localStorage.setItem('card-duel-dialogue-captions',value);}catch{}}
+export function readCaptionMode():CaptionMode{try{return captionMode(globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-dialogue-captions')));}catch{return 'all';}}
+export function writeCaptionMode(value:CaptionMode){try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-dialogue-captions'),value);}catch{}}
 export function filterCaptions<T extends Pick<DialogueLine,'kind'|'side'>>(captions:readonly T[],side:PlayerId,mode:CaptionMode){return mode==='off'?[]:captions.filter(c=>c.side===side&&(mode==='all'||c.kind==='emote'));}
 export function unexpiredCaptions<T extends {expires:number}>(captions:readonly T[],now:number):T[]{return captions.filter(c=>c.expires>now);}
 /** A single timer tracks the earliest caption expiry, independent of hit count. */

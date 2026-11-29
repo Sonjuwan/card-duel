@@ -63,19 +63,19 @@ import {OfflineGrowthPanel,OfflineDeveloperPanel} from './OfflineGrowthPanel.tsx
 import {readDecks,saveNamedDeck,deleteNamedDeck,withDeckLibraryLock,deckLibraryAfterWriteFailure,checkedDeckLibrary} from './named-decks.ts';
 import {watchDeckLibraryChanges} from './deck-library-sync.ts';
 import type {NamedDeck} from './named-decks.ts';
-import {SOLO_SLOTS,readSelectedSlot,rememberSlot,soloSlotStorage,hasSlotLocalData,slotPreviewRefreshAction,currentSoloNamespace,readSlotReset,slotResetKey} from './solo-slots.ts';
+import {SOLO_SLOTS,readSelectedSlot,rememberSlot,soloSlotStorage,hasSlotLocalData,slotPreviewRefreshAction,currentSoloNamespace,readSlotReset,slotResetKey,dawnPlaytestStorageKey} from './solo-slots.ts';
 import {rankInfo} from '../../../packages/progression.ts';
 import type {SoloSlot,SlotStorage} from './solo-slots.ts';
 import project from '../../../package.json';
 
-const sessionKey='card-duel-session-v03';
+const sessionKey=dawnPlaytestStorageKey('card-duel-session-v03');
 const random32=()=>typeof globalThis.crypto!=='undefined'?crypto.getRandomValues(new Uint32Array(1))[0]:(Math.random()*4294967296)>>>0;
 function readSession():Session|null{try{const s:unknown=JSON.parse(sessionStorage.getItem(sessionKey)??'null');if(!s||typeof s!=='object')return null;const v=s as Session;return typeof v.code==='string'&&/^[A-Z2-9]{6}$/.test(v.code)&&typeof v.token==='string'&&/^[0-9a-f]{64}$/.test(v.token)&&(v.seat===0||v.seat===1)?v:null;}catch{return null;}}
 type DeckEditorProps={deck:Deck;setDeck:(deck:Deck)=>void;undo?:()=>void;undoAvailable?:boolean;draftStored?:boolean;initialSet?:CardSetFilter;workspaceMode?:boolean;hideExpansions?:boolean;initialName?:string;ownedCards?:readonly string[];forceOwned?:boolean;strategicPresets?:boolean;storage?:SlotStorage;onSaved?:(entry:NamedDeck)=>void};
 /** Keep the displayed named-deck list fresh when another tab updates the
  * same slot, while leaving local unsaved edits and stored bytes untouched. */
 function dawnDeckStorage(slot:SoloSlot):SlotStorage{
-  const prefix=`runehall-dawn-library-${slot}:`;
+  const prefix=dawnPlaytestStorageKey(`runehall-dawn-library-${slot}:`);
   return {
     get length(){return Object.keys(localStorage).filter(key=>key.startsWith(prefix)).length;},
     key:index=>Object.keys(localStorage).filter(key=>key.startsWith(prefix))[index]?.slice(prefix.length)??null,
@@ -343,13 +343,14 @@ export function App(props:AppProps={}){
 }
 function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
-  const lossOnExit=standalone&&currentSoloNamespace()==='ui-preview';
+  const namespace=currentSoloNamespace();
+  const lossOnExit=standalone&&namespace!=='main';
   const makeWorker=(target:SoloSlot,developerFree=false)=>{
     if(!baseWorkerFactory)throw Error('저장 슬롯 작업 스레드가 없습니다.');
-    const namespace=currentSoloNamespace(),generation=standalone?readSlotReset(target,namespace).generation:'';
+    const generation=standalone?readSlotReset(target,namespace).generation:'';
     const worker=baseWorkerFactory();
-    if(standalone&&(developerFree||target!==1||namespace==='ui-preview'||generation))
-      worker.postMessage({type:'selectSlot',slot:target,...(developerFree?{developerFree:true}:{}),...(namespace==='ui-preview'?{namespace}:{}),...(generation?{generation}:{})});
+    if(standalone&&(developerFree||target!==1||namespace!=='main'||generation))
+      worker.postMessage({type:'selectSlot',slot:target,...(developerFree?{developerFree:true}:{}),...(namespace!=='main'?{namespace}:{}),...(generation?{generation}:{})});
     return worker;
   };
   const workerFactory=baseWorkerFactory?()=>makeWorker(slot):undefined;
@@ -509,7 +510,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   useEffect(()=>{
     if(!standalone)return;
     try{
-      const key='card-duel-local-storage-intro';
+      const key=dawnPlaytestStorageKey('card-duel-local-storage-intro');
       if(!localStorage.getItem(key)){
         localStorage.setItem(key,'1');
         setToast({text:'경기와 덱은 이 브라우저의 선택한 슬롯에 저장됩니다.',kind:'info',homeOnly:true});
@@ -755,7 +756,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     {world&&<RunehallBackdrop key={world.id} world={world} animated={backgroundMotion}/>}
     {enjoyingWallpaper&&<button type="button" ref={wallpaper.exit} className="rh-close-wallpaper" data-revealed={wallpaper.revealed}
       onClick={wallpaper.leave}>메인 화면으로 돌아가기</button>}
-    <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?'● 오프라인 솔로':connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
+    <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?(namespace==='dawn-playtest'?'● 여명의 길목 플레이테스트':'● 오프라인 솔로'):connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
     <div className="screen-content" id="card-duel-screen" ref={screenScrollRef} inert={enjoyingWallpaper} aria-hidden={enjoyingWallpaper||undefined}>
     {!room&&!dawnPlaying&&<div className="lobby-settings-entry"><LobbyDialog label="설정" icon="⚙">{tutorialSettings}<AudioMixer/>
       <label className="rh-motion-setting"><input type="checkbox" checked={backgroundMotion} onChange={event=>changeBackgroundMotion(event.currentTarget.checked)}/>배경 애니메이션</label>

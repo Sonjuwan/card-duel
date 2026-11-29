@@ -1,3 +1,4 @@
+import {currentSoloNamespace,dawnPlaytestStorageKey} from './solo-slots.ts';
 import {chapterOf,chapterStart,lessons} from './tutorial-lessons.ts';
 
 export const TUTORIAL_KEY='runehall-tutorial-v1';
@@ -8,22 +9,24 @@ function validIndices(value:unknown):value is number[]{
 }
 export function readTutorial():TutorialProgress{
   try{
-    const p=JSON.parse(localStorage.getItem(TUTORIAL_KEY)??'null');
+    const p=JSON.parse(localStorage.getItem(dawnPlaytestStorageKey(TUTORIAL_KEY))??'null');
     if(p?.version===1&&typeof p.seen==='boolean'&&typeof p.started==='boolean'&&typeof p.finished==='boolean'&&
       Number.isInteger(p.current)&&p.current>=0&&p.current<lessons.length&&validIndices(p.completed)&&validIndices(p.skipped))return p;
   }catch{/* Storage can be unavailable in private browsing. */}
   return emptyTutorial();
 }
 export function writeTutorial(progress:TutorialProgress){
-  try{localStorage.setItem(TUTORIAL_KEY,JSON.stringify(progress));}catch{/* The current session remains usable. */}
+  try{localStorage.setItem(dawnPlaytestStorageKey(TUTORIAL_KEY),JSON.stringify(progress));}catch{/* The current session remains usable. */}
 }
 export async function isFirstTutorialLaunch(){
   try{
     if(readTutorial().seen)return false;
-    if(Object.keys(localStorage).some(key=>/^(?:card-duel-|runehall-slot-reset:)/.test(key)))return false;
+    const playtest=currentSoloNamespace()==='dawn-playtest';
+    const existingKeys=playtest?dawnPlaytestStorageKey('slot-'):undefined;
+    if(Object.keys(localStorage).some(key=>existingKeys?key.startsWith(existingKeys):/^(?:card-duel-|runehall-slot-reset:)/.test(key)))return false;
     if(typeof indexedDB.databases!=='function')return false;
     const databases=await indexedDB.databases();
-    return !databases.some(db=>db.name?.startsWith('card-duel-solo-saves-'));
+    return !databases.some(db=>db.name?.startsWith(dawnPlaytestStorageKey('card-duel-solo-saves-')));
   }catch{return false;}
 }
 export function chapterStatus(progress:TutorialProgress,chapter:number){

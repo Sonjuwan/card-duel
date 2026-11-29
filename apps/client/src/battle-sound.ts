@@ -1,3 +1,4 @@
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import type { BattleAnimation } from '../../../packages/protocol.ts';
 import type {GameState,PlayerId} from '../../../packages/engine/src/index.ts';
 import type { FxTheme,ImpactFeedback } from './battle-fx-model.ts';
@@ -26,11 +27,11 @@ export function normalSoundVolume(raw:unknown){
 let effectsEnabled=true;
 let volume=75,masterVolume=100,voiceBus:GainNode|undefined,voiceVolume=90;
 function storedVolume(key:string,fallback:number){
-  try{const value=globalThis.localStorage?.getItem(key);return value==null?fallback:normalSoundVolume(value);}catch{return fallback;}
+  try{const value=globalThis.localStorage?.getItem(dawnPlaytestStorageKey(key));return value==null?fallback:normalSoundVolume(value);}catch{return fallback;}
 }
 try{
-  muted=globalThis.localStorage?.getItem('card-duel-sound')==='off';
-  effectsEnabled=globalThis.localStorage?.getItem('card-duel-sound-effects')!=='off';
+  muted=globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-sound'))==='off';
+  effectsEnabled=globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-sound-effects'))!=='off';
 }catch{}
 volume=storedVolume('card-duel-sound-volume',75);
 masterVolume=storedVolume('card-duel-master-volume',100);
@@ -39,7 +40,7 @@ export const overallSoundVolume=()=>masterVolume;
 export const dialogueOutput=()=>muted?0:.8*masterVolume*voiceVolume/10000;
 export function setOverallSoundVolume(value:number){masterVolume=normalSoundVolume(value);storeVolume('card-duel-master-volume',masterVolume);updateGain();}
 export function setDialogueOutput(value:number){voiceVolume=normalSoundVolume(value);updateGain();}
-function storeVolume(key:string,value:number){try{localStorage.setItem(key,String(value));}catch{}}
+function storeVolume(key:string,value:number){try{localStorage.setItem(dawnPlaytestStorageKey(key),String(value));}catch{}}
 const muteListeners=new Set<()=>void>();
 export function subscribeBattleSound(listener:()=>void){
   muteListeners.add(listener);
@@ -49,7 +50,7 @@ export function battleSoundEnabled(){return !muted;}
 export function battleEffectsSoundEnabled(){return effectsEnabled;}
 export function setBattleEffectsSound(enabled:boolean){
   effectsEnabled=enabled;
-  try{localStorage.setItem('card-duel-sound-effects',enabled?'on':'off');}catch{}
+  try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-sound-effects'),enabled?'on':'off');}catch{}
   updateGain();
   if(!enabled)stopBattleSound();
 }
@@ -70,11 +71,11 @@ function updateGain(){
   }catch{}
 }
 export function setBattleSoundVolume(value:number){
-  const wasSilent=volume===0;volume=normalSoundVolume(value);try{localStorage.setItem('card-duel-sound-volume',String(volume));}catch{}updateGain();
+  const wasSilent=volume===0;volume=normalSoundVolume(value);try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-sound-volume'),String(volume));}catch{}updateGain();
   if(volume===0)stopBattleSound();else if(wasSilent&&!muted)unlockBattleSound();
 }
 export function setBattleSound(enabled:boolean){
-  muted=!enabled;for(const listener of muteListeners)listener();try{localStorage.setItem('card-duel-sound',enabled?'on':'off');}catch{}
+  muted=!enabled;for(const listener of muteListeners)listener();try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-sound'),enabled?'on':'off');}catch{}
   updateGain();
   if(enabled)unlockBattleSound();else stopBattleSound();
 }

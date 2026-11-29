@@ -11,8 +11,8 @@ scope.onmessage=({data})=>{
   if(message.type==='selectSlot'){
     const namespace=message.namespace;
     const generation=message.generation;
-    if(!validSoloSlot(message.slot)||namespace!==undefined&&namespace!=='ui-preview'||message.developerFree!==undefined&&message.developerFree!==true||generation!==undefined&&!validSlotGeneration(generation)){const reject=()=>scope.postMessage({type:'error',error:'잘못된 저장 슬롯'});scope.onmessage=reject;reject();return;}
-    attachLocalDuel(scope,new IndexedLocalSaveStore(message.slot,namespace==='ui-preview'?'ui-preview':'main',message.developerFree===true,generation),owner,message.developerFree===true);return;
+    if(!validSoloSlot(message.slot)||namespace!==undefined&&namespace!=='ui-preview'&&namespace!=='dawn-playtest'||message.developerFree!==undefined&&message.developerFree!==true||generation!==undefined&&!validSlotGeneration(generation)){const reject=()=>scope.postMessage({type:'error',error:'잘못된 저장 슬롯'});scope.onmessage=reject;reject();return;}
+    attachLocalDuel(scope,new IndexedLocalSaveStore(message.slot,namespace??'main',message.developerFree===true,generation),owner,message.developerFree===true);return;
   }
   attachLocalDuel(scope,new IndexedLocalSaveStore(),owner);scope.onmessage({data});
 };

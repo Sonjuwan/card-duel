@@ -7,23 +7,27 @@ export function slotPreviewRefreshAction(visible:boolean,active:boolean):'start'
   if(!visible)return active?'cancel':'skip';
   return active?'skip':'start';
 }
-/** GitHub Pages hosts live v0.298 and the v0.297 UI preview under ONE origin.
- * Separate the preview's saves without reading, migrating or deleting old data.
- * The live site's legacy keys/database names must remain byte-for-byte stable. */
-export type SoloNamespace='main'|'ui-preview';
-export const currentSoloNamespace=(pathname=typeof window==='undefined'?'':window.location.pathname):SoloNamespace=>/(?:^|\/)ui-preview(?:\/|$)/.test(pathname)?'ui-preview':'main';
+/** The public game and playtest share a GitHub Pages origin. Keep existing
+ * save addresses stable and give the playtest its own storage keys. */
+export type SoloNamespace='main'|'ui-preview'|'dawn-playtest';
+export const currentSoloNamespace=(pathname=typeof window==='undefined'?'':window.location.pathname):SoloNamespace=>{
+  if(/(?:^|\/)dawn-playtest(?:\/|$)/.test(pathname))return 'dawn-playtest';
+  return /(?:^|\/)ui-preview(?:\/|$)/.test(pathname)?'ui-preview':'main';
+};
+export const dawnPlaytestStorageKey=(key:string,namespace=currentSoloNamespace())=>
+  namespace==='dawn-playtest'?'runehall-dawn-playtest:'+key:key;
 export const validSlotGeneration=(value:unknown):value is string=>typeof value==='string'&&/^[a-f0-9]{32}$/.test(value);
 export const soloSlotDatabase=(slot:SoloSlot,namespace:SoloNamespace='main',developerFree=false,generation='')=>{
   if(!validSoloSlot(slot))throw Error('잘못된 저장 슬롯');
   const original=slot===1?'card-duel-solo-saves-v1':`card-duel-solo-saves-v1-slot-${slot}`;
-  const scoped=namespace==='ui-preview'?`${original}-ui-preview`:original;
+  const scoped=dawnPlaytestStorageKey(namespace==='ui-preview'?`${original}-ui-preview`:original,namespace);
   return scoped+(developerFree?'-developer-free':'')+(generation?'-generation-'+generation:'');
 };
 export type SlotStorage=Pick<Storage,'getItem'|'setItem'|'key'|'length'>;
 const selectedKey='card-duel-active-solo-slot-v1';
-const selectedSlotKey=(namespace:SoloNamespace)=>namespace==='ui-preview'?'card-duel-ui-preview-active-solo-slot-v1':selectedKey;
+const selectedSlotKey=(namespace:SoloNamespace)=>dawnPlaytestStorageKey(namespace==='ui-preview'?'card-duel-ui-preview-active-solo-slot-v1':selectedKey,namespace);
 const browserStorage=():SlotStorage|undefined=>{try{return globalThis.localStorage;}catch{return undefined;}};
-export const slotResetKey=(slot:SoloSlot,namespace:SoloNamespace)=>`runehall-slot-reset:${namespace}:${slot}`;
+export const slotResetKey=(slot:SoloSlot,namespace:SoloNamespace)=>dawnPlaytestStorageKey(`runehall-slot-reset:${namespace}:${slot}`,namespace);
 export function readSlotReset(slot:SoloSlot,namespace:SoloNamespace,storage=browserStorage()){
   const data=JSON.parse(storage?.getItem(slotResetKey(slot,namespace))??'null');
   if(data===null)return {generation:'',pending:[] as string[]};
@@ -32,7 +36,8 @@ export function readSlotReset(slot:SoloSlot,namespace:SoloNamespace,storage=brow
   return {generation:data.generation as string,pending:data.pending as string[]};
 }
 export function slotPrefix(slot:SoloSlot,namespace:SoloNamespace,generation:string){
-  if(generation)return `runehall-slot:${namespace}:${slot}:${generation}:`;
+  if(generation)return dawnPlaytestStorageKey(`runehall-slot:${namespace}:${slot}:${generation}:`,namespace);
+  if(namespace==='dawn-playtest')return dawnPlaytestStorageKey(`slot-${slot}:`,namespace);
   return namespace==='ui-preview'?`card-duel-ui-preview-slot-${slot}:`:slot===1?'':`card-duel-slot-${slot}:`;
 }
 export function readSelectedSlot(storage=browserStorage(),namespace:SoloNamespace=currentSoloNamespace()):SoloSlot{try{const value=Number(storage?.getItem(selectedSlotKey(namespace)));if(validSoloSlot(value))return value;}catch{}return 1;}
@@ -46,8 +51,8 @@ export function soloSlotStorage(slot:SoloSlot,storage=browserStorage(),namespace
     if(!storage)return [];
     return Array.from({length:storage.length},(_,i)=>storage.key(i)).filter((key):key is string=>typeof key==='string'&&(
       deckMode==='developer'?key.startsWith(prefix):
-      generation||namespace==='ui-preview'?key.startsWith(prefix)&&!key.startsWith(prefix+'developer:'):
-      slot===1?!key.startsWith('card-duel-slot-')&&!key.startsWith('card-duel-ui-preview-')&&!key.startsWith('developer:'):
+      generation||namespace!=='main'?key.startsWith(prefix)&&!key.startsWith(prefix+'developer:'):
+      slot===1?!key.startsWith('card-duel-slot-')&&!key.startsWith('card-duel-ui-preview-')&&!key.startsWith('developer:')&&!key.startsWith(dawnPlaytestStorageKey('','dawn-playtest')):
       key.startsWith(prefix)&&!key.startsWith(prefix+'developer:')
     )).map(key=>key.slice(prefix.length));
   };

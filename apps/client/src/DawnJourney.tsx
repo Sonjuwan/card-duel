@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import {currentSoloNamespace,dawnPlaytestStorageKey} from './solo-slots.ts';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnStages} from '../../../packages/campaign/design.ts';
@@ -47,7 +48,8 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   useEffect(()=>{if(inspected&&!inspectorDialog.current?.open)inspectorDialog.current?.showModal();},[inspected]);
   useEffect(()=>{if(!room&&rewards.length&&!rewardDialog.current?.open)rewardDialog.current?.showModal();},[room,rewards]);
   const [editing,setEditing]=useState(false),[questOpen,setQuestOpen]=useState(false);
-  const draftKey=`runehall-dawn-deck-${slot}`;
+  const playtest=currentSoloNamespace()==='dawn-playtest';
+  const draftKey=dawnPlaytestStorageKey(`runehall-dawn-deck-${slot}`);
   const [saved,setSaved]=useState<Partial<Record<JourneyMode,Deck>>>(()=>{
     const previous=storageDeck(draftKey);
     return {adventure:storageDeck(`${draftKey}-adventure`)??previous,arena:storageDeck(`${draftKey}-arena`)??previous};
@@ -96,10 +98,10 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     };
     connection.onerror=()=>{setBusy(false);setError('여명의 길목 전투 모듈을 시작할 수 없습니다.');};
     document.addEventListener('visibilitychange',onVisibility);
-    connection.postMessage({type:'load',slot,catalog,hash,trial} satisfies DawnRequest);
+    connection.postMessage({type:'load',slot,catalog,hash,trial,playtest} satisfies DawnRequest);
     if(document.hidden)onVisibility();
     return ()=>{stopTimer();document.removeEventListener('visibilitychange',onVisibility);connection.terminate();worker.current=null;onBattle(false);};
-  },[catalog,hash,slot,trial,onBattle]);
+  },[catalog,hash,slot,trial,playtest,onBattle]);
   const send=(message:DawnRequest)=>{setError('');setBusy(true);worker.current?.postMessage(message);};
   const scopedCatalog=useMemo(()=>{
     const pending=battleDefinition;
