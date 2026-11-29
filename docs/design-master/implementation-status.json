@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "observed": "2026-11-29",
+  "baseline": {
+    "branch": "integration/tutorial-v0.359",
+    "commit": "303cf98ec007dd231c533360bcc383e8790c23c2",
+    "version": "v0.359.0",
+    "cardVersion": "v0.31.0",
+    "evidence": "docs/tutorial-adventure-v0.359.md"
+  },
+  "records": [
+    {
+      "id": "I001",
+      "area": "모험",
+      "state": "BASELINE",
+      "evidence": "docs/dawn-crossroads-progress.md",
+      "scope": "13지역, 전용 카드, 모험/투기장 저장·보상 및 전투 통합; 기존 문서 보고, 이번에 재실행하지 않음"
+    },
+    {
+      "id": "I002",
+      "area": "튜토리얼",
+      "state": "BASELINE",
+      "evidence": "docs/tutorial-adventure-v0.359.md",
+      "scope": "4경기 튜토리얼, 공개 검증 기록; 이번 재실행 없음"
+    },
+    {
+      "id": "I003",
+      "area": "AI",
+      "state": "UNKNOWN",
+      "evidence": "ai-research-foundation@a8d303e51a827fef7879e283de89efffc945aeb5",
+      "scope": "실제 v4 연구 실행/최신 데이터 미확인"
+    },
+    {
+      "id": "I004",
+      "area": "카드",
+      "state": "BASELINE",
+      "evidence": "data/cards/v0.31.0.json",
+      "scope": "535 수집 및 72 생성, 신규 웨이룬 효과 미적용"
+    },
+    {
+      "id": "I005",
+      "area": "브랜드",
+      "state": "UNKNOWN",
+      "evidence": "D011",
+      "scope": "웨이룬 기획 승인, 실제 구현 미검증"
+    },
+    {
+      "id": "I006",
+      "area": "UI",
+      "state": "UNKNOWN",
+      "evidence": "UI_DESIGN.md",
+      "scope": "최신 개별 UI 요구 실제 반영 여부 미확인"
+    }
+  ]
+}

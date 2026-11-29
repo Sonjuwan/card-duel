@@ -1,0 +1,4733 @@
+[
+  {
+    "id": "crystal_sentinel",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "실버문 수호병",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "천상의 보호막.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "night_cat",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "늑대인간 침투요원",
+      "cost": 1,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "none",
+      "description": "은신",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "venom_snake",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "황제 코브라",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "beast",
+      "description": "독성",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "field_medic",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "대지 고리회 선견자",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 캐릭터 하나 생명력 3 회복.",
+      "detailDescription": "전투의 함성: 캐릭터 하나 생명력 3 회복."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "courier",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "망자의 수집가",
+      "cost": 2,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "undead",
+      "description": "죽메: 카드 1장 뽑기.",
+      "detailDescription": "죽음의 메아리: 카드 한 장 뽑기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tripwire",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "저격",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 적이 하수인을 직접 내고 전함 해결 후 그 하수인이 살아 있으면 피해 3.",
+      "detailDescription": "비밀: 적이 하수인을 직접 내고 전투의 함성 해결 후 그 하수인이 살아 있으면 피해 3."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "forest_blessing",
+    "set": "original",
+    "class": "druid",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "야생의 힘",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "선택: 다른 모든 아군 하수인 생명력 +1 및 이번 턴 공격력 +1 / 3/2 야성 표범 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "imp_scout",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "화염 임프",
+      "cost": 1,
+      "attack": 3,
+      "health": 2,
+      "durability": null,
+      "tribe": "demon",
+      "description": "전함: 내 영웅에게 피해 3.",
+      "detailDescription": "전투의 함성: 내 영웅에게 피해 3."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "arcane_barrier",
+    "set": "original",
+    "class": "mage",
+    "rarity": "rare",
+    "kind": "secret",
+    "current": {
+      "name": "마법 차단",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 적 주문 취소.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "silencing_rune",
+    "set": "original",
+    "class": "priest",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "침묵",
+      "cost": 0,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나 침묵.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "twin_strike",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "절개",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "캐릭터 하나에게 피해 2. 연계: 피해 4.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "lightning_debt",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "번개 화살",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "캐릭터 하나에게 피해 3. 과부하 (1).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "banner_captain",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "아르거스의 수호자",
+      "cost": 4,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 양옆 하수인 +1/+1 및 도발.",
+      "detailDescription": "전투의 함성: 양옆 하수인 +1/+1 및 도발."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "pack_wolf",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "광포한 늑대 우두머리",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "beast",
+      "description": "양옆 아군 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "battle_watcher",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "굶주린 식인 구울",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "undead",
+      "description": "내 턴에 다른 하수인이 전투로 사망할 때마다 공격력 +1. 그 하수인이 아군 언데드였다면 대신 +2(턴당 최대 2회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blood_veteran",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "방어구 제작자",
+      "cost": 2,
+      "attack": 1,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 다른 아군 하수인이 전투로 피해를 받고 살아남을 때마다 방어도 2 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "thunderstorm",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "번개 폭풍",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "모든 적 하수인에게 피해 2. 현재 잠긴 마나 수정이 2개 이상이면 대신 피해 3. 과부하 (2).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shadow_duelist",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "SI:7 요원",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "연계: 캐릭터 하나에게 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "fire_trap",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "폭발의 덫",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 내 영웅 공격 시 적 전체에 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "nature_wave",
+    "set": "original",
+    "class": "druid",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "별똥별",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "선택: 하수인 하나에게 피해 5 / 모든 적 하수인에게 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "nature_choice",
+    "set": "original",
+    "class": "druid",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "천벌",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "선택: 하수인에게 피해 3 / 피해 1 및 카드 1장 뽑기.",
+      "detailDescription": "선택: 하수인에게 피해 3 / 피해 1 및 카드 한 장 뽑기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ancient_warden",
+    "set": "original",
+    "class": "druid",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "숲의 수호령",
+      "cost": 4,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명 시 선택한 효과 해결 후 정령 1장 탐색.",
+      "detailDescription": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명: 선택한 효과 해결 후 정령 1장 탐색."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "grove_choice",
+    "set": "original",
+    "class": "druid",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "자연의 징표",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "thought_echo",
+    "set": "original",
+    "class": "priest",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "생각 훔치기",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "상대 덱의 무작위 서로 다른 수집 가능 카드 최대 2종의 기본 복사본 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "final_stand",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "지휘의 외침",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 1장 뽑기.",
+      "detailDescription": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "scarred_rager",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "아마니 광전사",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "격노: 공격력 +3.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "spell_tutor",
+    "set": "original",
+    "class": "mage",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "마술사의 수습생",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 처음 내는 기본 비용 2 이상 주문 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tax_collector",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "마나 망령",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "undead",
+      "description": "양쪽 하수인 비용 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blade_raider",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "공포의 해적",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "도발. 내 무기가 있으면 비용 1 감소.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "hunter_bow",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "rare",
+    "kind": "weapon",
+    "current": {
+      "name": "독수리뿔 장궁",
+      "cost": 3,
+      "attack": 3,
+      "health": null,
+      "durability": 2,
+      "tribe": null,
+      "description": "내 비밀이 발동할 때마다 내구도 +1(턴당 1회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "storm_mace",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "common",
+    "kind": "weapon",
+    "current": {
+      "name": "폭풍으로 벼려낸 도끼",
+      "cost": 2,
+      "attack": 2,
+      "health": null,
+      "durability": 3,
+      "tribe": null,
+      "description": "과부하 (1).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ambush_dagger",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "rare",
+    "kind": "weapon",
+    "current": {
+      "name": "전멸의 비수",
+      "cost": 3,
+      "attack": 2,
+      "health": null,
+      "durability": 2,
+      "tribe": null,
+      "description": "전함: 적 하수인에게 피해 1. 연계: 대신 피해 3.",
+      "detailDescription": "전투의 함성: 적 하수인에게 피해 1. 연계: 대신 피해 3."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "chaos_bomber",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "정신 나간 폭격수",
+      "cost": 2,
+      "attack": 3,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 자신 제외 무작위 캐릭터에게 피해 1씩 3회.",
+      "detailDescription": "전투의 함성: 자신 제외 무작위 캐릭터에게 피해 1씩 3회."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "test_of_steel",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "격돌",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나에게 피해 1. 아군이며 살아남았다면 카드 1장 뽑고 방어도 2 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shadow_lease",
+    "set": "original",
+    "class": "priest",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "암흑의 광기",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "공격력 3 이하 적 하수인을 이번 턴 동안 조종.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "crowd_recruiter",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "정신 지배 기술자",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 적 하수인이 4기 이상이면 무작위 적 하수인 하나의 공격력 2 감소 및 내 영웅 방어도 2 획득.",
+      "detailDescription": "전투의 함성: 적 하수인이 4기 이상이면 무작위 적 하수인 하나의 공격력 2 감소 및 내 영웅 방어도 2 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "hidden_arrow",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "치명적인 사격",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "inner_wrath",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "내면의 분노",
+      "cost": 0,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나에 피해 1 및 공격력 +2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "battle_frenzy",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "광란",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "battle_rage",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "전투 격노",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "부상당한 아군 캐릭터 2명당 카드 1장 뽑기(올림). 최대 3장.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "harsh_overseer",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "갑판 감독관",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 하수인 하나에게 피해 1, 공격력 +2.",
+      "detailDescription": "전투의 함성: 하수인 하나에게 피해 1, 공격력 +2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "war_smith",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "함선 대장장이",
+      "cost": 4,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득.",
+      "detailDescription": "전투의 함성: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "frenzy_fighter",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "거품 무는 광전사",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "하수인이 피해를 받을 때마다 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mortal_blow",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "필사의 일격",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "weapon_upgrade",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "강화!",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "무기에 +1/+1. 무기가 없으면 1/3 무기를 장착.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "return_to_earth",
+    "set": "original",
+    "class": "druid",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "자연화",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나를 처치하고 상대가 카드 2장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "forest_soul",
+    "set": "original",
+    "class": "druid",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "숲의 영혼",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽메: 2/2 나무 정령 소환 부여.",
+      "detailDescription": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽음의 메아리: 2/2 나무 정령 소환 부여."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shape_guardian",
+    "set": "original",
+    "class": "druid",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "발톱의 드루이드",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "선택: 발톱 야수 형태(4/4, 속공) / 수호 야수 형태(4/6, 도발). 두 형태 모두 야수.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "wild_surge",
+    "set": "original",
+    "class": "druid",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "야생성",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나에게 내 영웅 공격력만큼 피해.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "fanged_bite",
+    "set": "original",
+    "class": "druid",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "물기",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "fertile_land",
+    "set": "original",
+    "class": "druid",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "육성",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shadow_step",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "그림자 밟기",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나를 손으로 반환. 비용 2 감소, 최소 1마나. 같은 원본 개체에 이 효과의 할인 중첩 불가.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cold_blade",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "냉혈",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "이번 턴 아군 하수인 하나 공격력 +2. 연계: 대신 +4.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "smoke_veil",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "은폐",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 연계: 대신 서로 다른 아군 하수인 최대 2기(무작위).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "treachery",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "배신",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나가 양옆 하수인에게 공격력만큼 피해를 줍니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "bandit_leader",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "도적단 두목",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "연계: 2/1 도적단 선원 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blade_burst",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "폭풍의 칼날",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "내 무기를 파괴하고 그 공격력만큼 모든 적 하수인에게 피해.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "skull_strike",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "머리 후려치기",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외.",
+      "detailDescription": "적 하수인 하나에게 피해 3. 연계 또는 잔혼이면 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "masked_agent",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "가면 요원",
+      "cost": 4,
+      "attack": 4,
+      "health": 3,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1.",
+      "detailDescription": "전투의 함성: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "dust_wraith",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "먼지 악령",
+      "cost": 1,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "질풍. 과부하 (1).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "earth_shock",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "대지 충격",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나를 침묵시킨 뒤 피해 1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "forked_bolt",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "갈래 번개",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "storm_elemental",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "속박 풀린 정령",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "내 턴에 처음 과부하 카드 사용 시 +1/+1. 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "lava_burst",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "용암 폭발",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "캐릭터 하나에게 피해 5. 과부하 (2).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "spirit_pack",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "야수 정령",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "2/3 도발 늑대 둘 소환. 과부하 (2).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mana_tide",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "마나 해일 토템",
+      "cost": 3,
+      "attack": 0,
+      "health": 4,
+      "durability": null,
+      "tribe": "totem",
+      "description": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ancestor_spirit",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "고대의 영혼",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나에 죽메: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가.",
+      "detailDescription": "아군 하수인 하나에 죽음의 메아리: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blood_imp",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "피의 임프",
+      "cost": 1,
+      "attack": 0,
+      "health": 1,
+      "durability": null,
+      "tribe": "demon",
+      "description": "은신. 내 턴 종료마다 다른 무작위 아군 하수인 생명력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "overpower",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "압도적인 힘",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나에 이번 턴 +3/+3. 턴 종료 시 그 하수인 처치.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "demon_seek",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "악마 감지",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "demon_gate",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "묘역의 문지기",
+      "cost": 4,
+      "attack": 1,
+      "health": 4,
+      "durability": null,
+      "tribe": "undead",
+      "description": "내 턴에 처음 직접 내는 대형 악마의 비용 2 감소. 최소 2마나. 동일 효과 중첩 불가.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "infernal_fire",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "악마의 불꽃",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나에게 피해 2. 아군 악마이면 대신 +2/+2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "fel_guard",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "지옥수호병",
+      "cost": 3,
+      "attack": 3,
+      "health": 5,
+      "durability": null,
+      "tribe": "demon",
+      "description": "도발. 전함: 내 영웅에게 피해 3.",
+      "detailDescription": "도발. 전투의 함성: 내 영웅에게 피해 3."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "void_devourer",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "공허의 괴물",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "demon",
+      "description": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득.",
+      "detailDescription": "전투의 함성: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shadow_flame",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "암흑불길",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나를 처치하고 사망 직전 공격력만큼 모든 적 하수인에게 피해(최대 8).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "doom_guard",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "파멸수호병",
+      "cost": 5,
+      "attack": 5,
+      "health": 6,
+      "durability": null,
+      "tribe": "demon",
+      "description": "돌진. 전함: 무작위 손패 2장 버림.",
+      "detailDescription": "돌진. 전투의 함성: 무작위 손패 2장 버림."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "soul_drain",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "영혼 착취",
+      "cost": 6,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나 제거. 내 영웅 생명력 3 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "healing_circle",
+    "set": "original",
+    "class": "priest",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "치유의 마법진",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "모든 하수인 생명력 4 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "light_entity",
+    "set": "original",
+    "class": "priest",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "빛의 정령",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "temple_guardian",
+    "set": "original",
+    "class": "priest",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "성전의 치유룡",
+      "cost": 6,
+      "attack": 5,
+      "health": 7,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운 시 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3).",
+      "detailDescription": "전투의 함성: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운: 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "inner_light",
+    "set": "original",
+    "class": "priest",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "내면의 열정",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나 공격력 +1. 현재 생명력이 5 이상이면 공격력 +2 추가.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "light_well",
+    "set": "original",
+    "class": "priest",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "묘역의 치유등",
+      "cost": 2,
+      "attack": 0,
+      "health": 5,
+      "durability": null,
+      "tribe": "undead",
+      "description": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모 시 대신 4 회복. 동률 무작위.",
+      "detailDescription": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모: 대신 4 회복. 동률 무작위."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shadow_healer",
+    "set": "original",
+    "class": "priest",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "아키나이 영혼사제",
+      "cost": 4,
+      "attack": 3,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 적 캐릭터를 대상으로 하는 내 회복 효과는 대신 같은 양의 피해를 줌. 아군 회복은 정상 처리.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mass_dispel",
+    "set": "original",
+    "class": "priest",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "대규모 무효화",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 모두 침묵. 카드 1장 뽑기.",
+      "detailDescription": "적 하수인 모두 침묵. 카드 한 장 뽑기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "holy_flame",
+    "set": "original",
+    "class": "priest",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "신성한 불꽃",
+      "cost": 6,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "캐릭터 하나에게 피해 5. 내 영웅 생명력 5 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ice_lance",
+    "set": "original",
+    "class": "mage",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "얼음창",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나를 빙결. 이미 빙결 상태라면 대신 피해 4.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mana_wyrm",
+    "set": "original",
+    "class": "mage",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "마력 불씨",
+      "cost": 1,
+      "attack": 1,
+      "health": 3,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "내 턴에 처음 주문을 사용하면 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cold_cone",
+    "set": "original",
+    "class": "mage",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "냉기 돌풍",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나와 양옆 적 하수인을 빙결시키고 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ice_barrier",
+    "set": "original",
+    "class": "mage",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "얼음 보호막",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 내 영웅 공격 시 방어도 8.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mirror_entity",
+    "set": "original",
+    "class": "mage",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "거울상",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 상대가 하수인을 직접 내면 전함 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득.",
+      "detailDescription": "비밀: 상대가 하수인을 직접 내면 전투의 함성 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "vaporize",
+    "set": "original",
+    "class": "mage",
+    "rarity": "rare",
+    "kind": "secret",
+    "current": {
+      "name": "증발시키기",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 내 영웅 공격 하수인 제거.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ether_mage",
+    "set": "original",
+    "class": "mage",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "결계 정령",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명 시 대신 방어도 1 획득.",
+      "detailDescription": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명이면 대신 방어도 1 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blizzard",
+    "set": "original",
+    "class": "mage",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "눈보라",
+      "cost": 6,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 전부에게 피해 2와 빙결.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "scavenger",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "청소부 하이에나",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "beast",
+      "description": "다른 아군 야수가 전투로 사망할 때마다 +1/+1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "freeze_trap",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "빙결의 덫",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 적 하수인이 공격하면 손패로 돌려보내고 비용 +2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "hound_release",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "개들을 풀어라",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 수만큼 1/1 속공 사냥개 소환. 최대 5기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "misdirection",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "rare",
+    "kind": "secret",
+    "current": {
+      "name": "눈속임",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "highmane",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "사바나 사자",
+      "cost": 6,
+      "attack": 5,
+      "health": 6,
+      "durability": null,
+      "tribe": "beast",
+      "description": "죽메: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여.",
+      "detailDescription": "죽음의 메아리: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "explosive_shot",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "폭발 사격",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "flare",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "섬광",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 은신 해제 및 적 비밀 제거. 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "eye_for_eye",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "눈에는 눈",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 상대 턴 내 영웅이 공격 피해를 받으면 공격자에게 피해 2, 내 영웅 생명력 2 회복(영웅 생존 시).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "noble_sacrifice",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "고귀한 희생",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 적 공격 시 2/1 수호병을 소환하여 대신 공격받게 함.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "redemption",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "구원",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 아군 하수인이 사망하면 생명력 1로 다시 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "repentance",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "common",
+    "kind": "secret",
+    "current": {
+      "name": "참회",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전함 해결 후 살아 있는 그 하수인에게 피해 3.",
+      "detailDescription": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전투의 함성 해결 후 살아 있는 그 하수인에게 피해 3."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "wisdom_blessing",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "common",
+    "kind": "spell",
+    "current": {
+      "name": "지혜의 축복",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나에게 내 턴 첫 공격 완료 후 카드 1장 뽑는 능력 부여(턴당 1회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "silver_protector",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "은빛 새끼용",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여.",
+      "detailDescription": "전투의 함성: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "equality",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "평등",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "모든 하수인의 현재 및 최대 생명력을 2로 설정. 기존 1인 하수인은 변경하지 않음.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "divine_favor",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "신의 은총",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 수만큼 카드 뽑기. 최대 3장.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "peacekeeper",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "알도르 평화감시단",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경.",
+      "detailDescription": "전투의 함성: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blessed_champion",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "축복받은 용사",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "holy_wrath",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "rare",
+    "kind": "spell",
+    "current": {
+      "name": "신의 격노",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "fen_creeper",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "늪지 비룡",
+      "cost": 5,
+      "attack": 3,
+      "health": 6,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "도발",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "deckhand",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "남쪽바다 갑판원",
+      "cost": 1,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "무기를 장착한 동안 돌진.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "silver_knight",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "은빛 성기사단 기사",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 2/2 종자 소환.",
+      "detailDescription": "전투의 함성: 2/2 종자 소환."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "young_hawk",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "어린 용매",
+      "cost": 1,
+      "attack": 1,
+      "health": 1,
+      "durability": null,
+      "tribe": "beast",
+      "description": "질풍",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "harsh_sergeant",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "가혹한 하사관",
+      "cost": 1,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 하수인 하나 이번 턴 공격력 +2.",
+      "detailDescription": "전투의 함성: 하수인 하나 이번 턴 공격력 +2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "silent_owl",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "무쇠부리 올빼미",
+      "cost": 2,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "beast",
+      "description": "전함: 하수인 하나 침묵.",
+      "detailDescription": "전투의 함성: 하수인 하나 침묵."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "weapon_smith",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "원한 맺힌 대장장이",
+      "cost": 5,
+      "attack": 4,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 영웅이 하수인을 공격해 처치할 때마다 이 하수인 공격력 +1(턴당 1회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "venture_merc",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "투자개발회사 용병",
+      "cost": 5,
+      "attack": 7,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 하수인 비용 +3.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "wisp",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "위습",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "전함: 공명 시 다음 내 턴 종료까지 다음에 직접 내는 기본 비용 2 이상 정령에 예약 할인 1(최소 1마나, 동일 효과 중첩 불가).",
+      "detailDescription": "전투의 함성: 공명이면 다음 내 턴 종료까지 다음에 직접 내는 기본 비용 2 이상 정령에 예약 할인 1(최소 1마나, 동일 효과 중첩 불가)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "pain_scholar",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "고통의 수행사제",
+      "cost": 3,
+      "attack": 1,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 피해를 받고 살아남으면 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "silver_squire",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "은빛십자군 종자",
+      "cost": 1,
+      "attack": 1,
+      "health": 1,
+      "durability": null,
+      "tribe": "none",
+      "description": "천상의 보호막",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "jungle_cat",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "밀림 표범",
+      "cost": 3,
+      "attack": 4,
+      "health": 2,
+      "durability": null,
+      "tribe": "beast",
+      "description": "은신",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "scarlet_knight",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "진홍 비룡",
+      "cost": 3,
+      "attack": 3,
+      "health": 2,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "천상의 보호막.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "wind_farseer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "스랄마 선견자",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "질풍.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "jungle_tiger",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "가시덤불 호랑이",
+      "cost": 5,
+      "attack": 5,
+      "health": 5,
+      "durability": null,
+      "tribe": "beast",
+      "description": "은신",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "plague_gnome",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "역병 망자",
+      "cost": 1,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "undead",
+      "description": "죽메: 적 영웅 피해 2.",
+      "detailDescription": "죽음의 메아리: 적 영웅 피해 2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "wind_harpy",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "성난바람 하피",
+      "cost": 6,
+      "attack": 4,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "질풍. 내 턴에 첫 공격으로 적 하수인을 처치하면 생명력 2 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "iron_dwarf",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "검은무쇠 드워프",
+      "cost": 4,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 하수인 하나 이번 턴 공격력 +2.",
+      "detailDescription": "전투의 함성: 하수인 하나 이번 턴 공격력 +2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "spell_breaker",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "주문파괴자",
+      "cost": 4,
+      "attack": 4,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 하수인 하나 침묵.",
+      "detailDescription": "전투의 함성: 하수인 하나 침묵."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "young_brewer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "젊은 양조사",
+      "cost": 2,
+      "attack": 3,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다른 아군 기본 비용 3 이하 하수인 하나를 선택해 손으로 반환할 수 있음.",
+      "detailDescription": "전투의 함성: 다른 아군 기본 비용 3 이하 하수인 하나를 선택해 손으로 반환할 수 있음."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "old_brewer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "고대의 양조사",
+      "cost": 4,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다른 아군 대형 하수인 하나를 손으로 반환할 수 있음. 반환에 성공하면 내 영웅 생명력 3 회복.",
+      "detailDescription": "전투의 함성: 다른 아군 대형 하수인 하나를 손으로 반환할 수 있음. 반환에 성공하면 내 영웅 생명력 3 회복."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "frost_elemental",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "냉기 정령",
+      "cost": 6,
+      "attack": 5,
+      "health": 5,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "전함: 캐릭터 하나를 빙결. 공명 시 그 대상이 적 하수인이라면 피해 2도 줍니다.",
+      "detailDescription": "전투의 함성: 캐릭터 하나를 빙결. 공명: 그 대상이 적 하수인이라면 피해 2도 줍니다."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tauren_guard",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "타우렌 전사",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발. 격노: 공격력 +3.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "stone_warden",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "바위의 감시령",
+      "cost": 4,
+      "attack": 1,
+      "health": 7,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "도발. 전함: 공명 시 공격력 +1.",
+      "detailDescription": "도발. 전투의 함성: 공명이면 공격력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "heavy_shield",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "해골 방패병",
+      "cost": 1,
+      "attack": 0,
+      "health": 4,
+      "durability": null,
+      "tribe": "undead",
+      "description": "도발",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "raging_wolf",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "흉포한 늑대인간",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "격노: 공격력 +1 및 질풍.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "harvest_golem",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "허수아비골렘",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "mech",
+      "description": "죽메: 2/1 손상 골렘 소환.",
+      "detailDescription": "죽음의 메아리: 2/1 손상 골렘 소환."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "moon_priestess",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "엘룬의 여사제",
+      "cost": 6,
+      "attack": 5,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 내 영웅 생명력 4 회복.",
+      "detailDescription": "전투의 함성: 내 영웅 생명력 4 회복."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cult_master",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "이교도 지도자",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 다른 수집 가능 아군 하수인이 전투로 사망하면 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blood_raider",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "붉은해적단 약탈자",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 무기 공격력만큼 공격력 증가.",
+      "detailDescription": "전투의 함성: 무기 공격력만큼 공격력 증가."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "faerie_drake",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "common",
+    "kind": "minion",
+    "current": {
+      "name": "요정용",
+      "cost": 2,
+      "attack": 3,
+      "health": 2,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "주문과 영웅 능력으로 직접 지정할 수 없음.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "raven_assassin",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "라벤홀트 암살자",
+      "cost": 7,
+      "attack": 6,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "은신. 전함: 부상당한 적 하수인 하나에게 피해 2.",
+      "detailDescription": "은신. 전투의 함성: 부상당한 적 하수인 하나에게 피해 2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "injured_sword",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "부상당한 검귀",
+      "cost": 3,
+      "attack": 4,
+      "health": 7,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 자신에게 피해 4.",
+      "detailDescription": "전투의 함성: 자신에게 피해 4."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "light_warden",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "빛의 감시자",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 아군 캐릭터가 실제로 2 이상 회복되면 공격력 +2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "young_priestess",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "젊은 여사제",
+      "cost": 1,
+      "attack": 2,
+      "health": 1,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 종료 시 다른 무작위 아군 생명력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "alarm_bot",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "노움 자동경보기",
+      "cost": 3,
+      "attack": 0,
+      "health": 4,
+      "durability": null,
+      "tribe": "mech",
+      "description": "내 턴 시작 시 내 손의 무작위 대형 하수인 하나와 자리를 교환. 없으면 발동하지 않음.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "angry_chicken",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "화난 닭",
+      "cost": 1,
+      "attack": 1,
+      "health": 1,
+      "durability": null,
+      "tribe": "beast",
+      "description": "격노: 공격력 +5.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "sun_walker",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "태양길잡이",
+      "cost": 6,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발, 천상의 보호막.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "twilight_drake",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "황혼의 비룡",
+      "cost": 4,
+      "attack": 4,
+      "health": 1,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 내 손패 수만큼 생명력 증가.",
+      "detailDescription": "전투의 함성: 내 손패 수만큼 생명력 증가."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "quest_adventurer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "퀘스트 중인 모험가",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 기본 비용 3 이상 카드 사용 시 +1/+1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ancient_watcher",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "고대의 감시자",
+      "cost": 2,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "스스로 공격할 수 없음.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cold_oracle",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "시린빛 점쟁이",
+      "cost": 3,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "murloc",
+      "description": "전함: 양쪽 카드 2장씩 뽑기.",
+      "detailDescription": "전투의 함성: 양쪽 카드 2장씩 뽑기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mana_addict",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "마나 중독자",
+      "cost": 2,
+      "attack": 1,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 주문 사용 시 이번 턴 공격력 +2. 두 번째 기본 비용 2 이상 주문 사용 시 추가 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "sun_protector",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "성난태양 파수병",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 양옆 아군 도발 부여.",
+      "detailDescription": "전투의 함성: 양옆 아군 도발 부여."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mad_alchemist",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "광기의 연금술사",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 하수인 하나 공격력과 현재 생명력 맞교환.",
+      "detailDescription": "전투의 함성: 하수인 하나 공격력과 현재 생명력 맞교환."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "silver_champion",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "은빛십자군 부대장",
+      "cost": 6,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "속공. 천상의 보호막.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tiny_summoner",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "자그마한 소환사",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 처음 직접 내는 기본 비용 3 이상 하수인 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "secret_keeper",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "비밀지기",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "누구든 비밀을 설치하면 +1/+1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "arcane_golem",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "비전 골렘",
+      "cost": 3,
+      "attack": 4,
+      "health": 3,
+      "durability": null,
+      "tribe": "mech",
+      "description": "전함: 다음 상대 턴에 처음 상대가 직접 내는 하수인의 비용 1 감소(최소 1마나). 속공.",
+      "detailDescription": "전투의 함성: 다음 상대 턴에 처음 상대가 직접 내는 하수인의 비용 1 감소(최소 1마나). 속공."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "auctioneer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "가젯잔 경매인",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 기본 비용 2 이상 주문을 사용하면 카드 1장 뽑기. 세 번째 주문을 사용하면 카드 1장 추가 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "abomination",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "누더기골렘",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "undead",
+      "description": "도발. 죽메: 모든 캐릭터에게 피해 2.",
+      "detailDescription": "도발. 죽음의 메아리: 모든 캐릭터에게 피해 2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "demolisher",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "파괴전차",
+      "cost": 3,
+      "attack": 1,
+      "health": 4,
+      "durability": null,
+      "tribe": "mech",
+      "description": "내 턴 시작 시 무작위 적 하수인에게 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cold_seer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "시린빛 예언자",
+      "cost": 3,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "murloc",
+      "description": "전함: 다른 모든 아군 멀록 생명력 +1. 아군 멀록이 3기 이상이면 대신 +2.",
+      "detailDescription": "전투의 함성: 다른 모든 아군 멀록 생명력 +1. 아군 멀록이 3기 이상이면 대신 +2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "azure_drake",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "하늘빛 비룡",
+      "cost": 5,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "주문 공격력 +1. 전함: 카드 1장 뽑기.",
+      "detailDescription": "주문 공격력 +1. 전투의 함성: 카드 한 장 뽑기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tide_caller",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "멀록 파도술사",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "murloc",
+      "description": "내 턴에 처음 다른 아군 멀록을 소환하면 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ancient_mage",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "고대의 마법사",
+      "cost": 4,
+      "attack": 2,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 양옆 하수인 주문 공격력 +1.",
+      "detailDescription": "전투의 함성: 양옆 하수인 주문 공격력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "imp_master",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "임프 소환사",
+      "cost": 3,
+      "attack": 1,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 종료 시 자신에게 피해 1, 1/1 임프 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "knife_juggler",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "단검 곡예사",
+      "cost": 2,
+      "attack": 2,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 다른 아군 하수인이 소환될 때마다 무작위 적 하수인에게 피해 1(턴당 최대 3회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "wild_pyromancer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "광기의 화염술사",
+      "cost": 2,
+      "attack": 3,
+      "health": 2,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 기본 비용 2 이상 주문을 처음 사용한 후 모든 하수인에게 피해 1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blood_corsair",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "붉은해적단 바다사냥꾼",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 상대 무기가 있으면 내구도 1 감소. 없고 내 무기가 있으면 이번 턴 공격력 +1.",
+      "detailDescription": "전투의 함성: 상대 무기가 있으면 내구도 1 감소. 없고 내 무기가 있으면 이번 턴 공격력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "violet_teacher",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "보랏빛 여교사",
+      "cost": 4,
+      "attack": 3,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴에 처음 주문을 사용하면 1/1 수습생 소환. 기본 비용 3 이상이면 그 수습생 생명력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "master_smith",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "검 제작의 대가",
+      "cost": 2,
+      "attack": 1,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 종료 시 다른 무작위 아군 공격력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "stampede_kodo",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "날뛰는 코도",
+      "cost": 5,
+      "attack": 3,
+      "health": 5,
+      "durability": null,
+      "tribe": "beast",
+      "description": "전함: 공격력 2 이하 무작위 적 하수인 제거.",
+      "detailDescription": "전투의 함성: 공격력 2 이하 무작위 적 하수인 제거."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "kirin_mage",
+    "set": "original",
+    "class": "mage",
+    "rarity": "rare",
+    "kind": "minion",
+    "current": {
+      "name": "키린 토 마법사",
+      "cost": 3,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나).",
+      "detailDescription": "전투의 함성: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "brawl",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "난투",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "각 전장에서 공격력이 가장 높은 하수인 1기씩을 남기고 나머지를 처치. 동률은 무작위.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shield_slam",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "방패 밀쳐내기",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나에게 내 방어도만큼 피해. 최대 8.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "gorehowl",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "epic",
+    "kind": "weapon",
+    "current": {
+      "name": "피의 울음소리",
+      "cost": 7,
+      "attack": 6,
+      "health": null,
+      "durability": 2,
+      "tribe": null,
+      "description": "적 하수인을 공격해 처치하면 내구도 대신 공격력이 1 감소(공격력 최소 1, 1이면 내구도 소비).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "far_sight",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "천리안",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "카드 1장 뽑기. 현재 잠긴 마나 수정 수만큼 그 카드 비용 감소. 최소 1마나, 최대 감소 3.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "doomhammer",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "epic",
+    "kind": "weapon",
+    "current": {
+      "name": "둠해머",
+      "cost": 5,
+      "attack": 2,
+      "health": null,
+      "durability": 5,
+      "tribe": null,
+      "description": "질풍. 과부하 (2). 내 영웅이 하수인을 공격하여 처치할 때마다 무기 내구도 +1(턴당 1회).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "earth_elemental",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "대지의 정령",
+      "cost": 6,
+      "attack": 7,
+      "health": 8,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "도발. 과부하 (2). 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 생명력 2 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "preparation",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "마음가짐",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "이번 턴 다음 주문에 예약 할인 2(최소 0마나). 동일 효과 중첩 불가.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "patient_assassin",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "망령 암살자",
+      "cost": 2,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "undead",
+      "description": "은신. 독성.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "kidnapper",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "납치범",
+      "cost": 6,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소.",
+      "detailDescription": "전투의 함성: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "lay_on_hands",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "신의 축복",
+      "cost": 8,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "생명력을 8 회복하고 카드를 3장 뽑습니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "avenging_wrath",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "응징의 격노",
+      "cost": 6,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "모든 적에게 무작위로 피해를 8 줍니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "sword_of_justice",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "epic",
+    "kind": "weapon",
+    "current": {
+      "name": "정의의 칼날",
+      "cost": 3,
+      "attack": 1,
+      "health": null,
+      "durability": 4,
+      "tribe": null,
+      "description": "내 턴에 직접 낸 첫 하수인에게 +1/+2를 부여하고 내구도 1 소비.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "bestial_wrath",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "야수의 격노",
+      "cost": 1,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "snake_trap",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "epic",
+    "kind": "secret",
+    "current": {
+      "name": "뱀 덫",
+      "cost": 2,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 내 하수인이 공격받으면 1/1 뱀을 3마리 소환합니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "gladiators_longbow",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "epic",
+    "kind": "weapon",
+    "current": {
+      "name": "검투사의 장궁",
+      "cost": 7,
+      "attack": 5,
+      "health": null,
+      "durability": 2,
+      "tribe": null,
+      "description": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "force_of_nature",
+    "set": "original",
+    "class": "druid",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "자연의 군대",
+      "cost": 6,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "도발과 속공를 가진 2/2 나무정령 3기 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ancient_of_lore",
+    "set": "original",
+    "class": "druid",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "지식의 고대정령",
+      "cost": 7,
+      "attack": 5,
+      "health": 6,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ancient_of_war",
+    "set": "original",
+    "class": "druid",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "산림의 용",
+      "cost": 7,
+      "attack": 5,
+      "health": 5,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "twisting_nether",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "뒤틀린 황천",
+      "cost": 8,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "모든 하수인을 처치합니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "bane_of_doom",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "파멸의 저주",
+      "cost": 5,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "pit_lord",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "지옥의 군주",
+      "cost": 4,
+      "attack": 5,
+      "health": 6,
+      "durability": null,
+      "tribe": "demon",
+      "description": "전함: 내 영웅에게 피해 4. 죽메: 내 영웅 생명력 2 회복.",
+      "detailDescription": "전투의 함성: 내 영웅에게 피해 4. 죽음의 메아리: 내 영웅 생명력 2 회복."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "pyroblast",
+    "set": "original",
+    "class": "mage",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "불덩이 작렬",
+      "cost": 9,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "캐릭터 하나에게 피해 8. 대상이 하수인이면 양옆 적 하수인에게 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ice_block",
+    "set": "original",
+    "class": "mage",
+    "rarity": "epic",
+    "kind": "secret",
+    "current": {
+      "name": "얼음 방패",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 내 영웅이 치명적인 피해를 받기 직전 그 피해를 막고 이번 턴 영웅에게 면역 부여. 경기당 한 번만 효과 발동.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "spellbender",
+    "set": "original",
+    "class": "mage",
+    "rarity": "epic",
+    "kind": "secret",
+    "current": {
+      "name": "주문왜곡사",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "비밀: 적이 하수인에게 주문을 시전하면 1/3 하수인을 소환해 대신 주문의 대상으로 지정합니다.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "shadowform",
+    "set": "original",
+    "class": "priest",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "어둠의 형상",
+      "cost": 3,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cabal_shadow_priest",
+    "set": "original",
+    "class": "priest",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "망자의 집행자",
+      "cost": 6,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "undead",
+      "description": "전함: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능.",
+      "detailDescription": "전투의 함성: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mindgames",
+    "set": "original",
+    "class": "priest",
+    "rarity": "epic",
+    "kind": "spell",
+    "current": {
+      "name": "심리 조작",
+      "cost": 4,
+      "attack": null,
+      "health": null,
+      "durability": null,
+      "tribe": null,
+      "description": "상대 덱에서 무작위 수집 가능 하수인의 기본 복사본을 손에 추가. 기본 비용 6 이상이면 그 비용 2 감소.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "doomsayer",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "파멸의 예언자",
+      "cost": 2,
+      "attack": 0,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 시작 시 양쪽 전장의 다른 하수인 중 공격력 4 이하인 하수인을 모두 처치하고 자신도 처치.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "big_game_hunter",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "나 이런 사냥꾼이야",
+      "cost": 4,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 공격력 7 이상 적 하수인 하나 처치. 대상이 없으면 무작위 적 하수인에게 피해 2.",
+      "detailDescription": "전투의 함성: 공격력 7 이상 적 하수인 하나 처치. 대상이 없으면 무작위 적 하수인에게 피해 2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "blood_knight",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "혈기사",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 모든 하수인의 천상의 보호막 제거. 제거한 보호막마다 +1/+2(최대 4회).",
+      "detailDescription": "전투의 함성: 모든 하수인의 천상의 보호막 제거. 제거한 보호막마다 +1/+2(최대 4회)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "faceless_manipulator",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "얼굴 없는 배후자",
+      "cost": 5,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다른 하수인 하나의 기본 공격력·생명력을 자신의 능력치로 설정. 그 하수인의 효과는 복사하지 않음.",
+      "detailDescription": "전투의 함성: 다른 하수인 하나의 기본 공격력·생명력을 자신의 능력치로 설정. 그 하수인의 효과는 복사하지 않음."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "murloc_warleader",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "멀록 전투대장",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "murloc",
+      "description": "다른 아군 멀록 공격력 +1. 내 턴에 처음 다른 멀록을 직접 내면 그 하수인 생명력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "southsea_captain",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "남쪽바다 선장",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "다른 아군 해적 공격력 +1. 내가 무기를 장착할 때마다 무작위 다른 아군 해적 생명력 +1.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "hungry_crab",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "굶주린 게",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "beast",
+      "description": "전함: 적 멀록 하나 처치. 성공하면 +1/+2. 대상이 없으면 생명력 +1.",
+      "detailDescription": "전투의 함성: 적 멀록 하나 처치. 성공하면 +1/+2. 대상이 없으면 생명력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "sea_giant",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "바다 거인",
+      "cost": 10,
+      "attack": 8,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "전장의 다른 하수인 1기당 비용 1 감소. 최소 3마나.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "mountain_giant",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "산악 거인",
+      "cost": 10,
+      "attack": 8,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "손의 다른 카드 1장당 비용 1 감소. 최소 4마나.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "molten_giant",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "용암 거인",
+      "cost": 10,
+      "attack": 8,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 영웅이 잃은 현재 생명력 3당 비용 1 감소(내림). 최소 3마나.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "captains_parrot",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "epic",
+    "kind": "minion",
+    "current": {
+      "name": "선장의 앵무새",
+      "cost": 2,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "beast",
+      "description": "전함: 해적 1장 탐색. 실패하면 이번 턴 공격력 +1.",
+      "detailDescription": "전투의 함성: 해적 1장 탐색. 실패하면 이번 턴 공격력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "grommash_hellscream",
+    "set": "original",
+    "class": "warrior",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "그롬마쉬 헬스크림",
+      "cost": 8,
+      "attack": 5,
+      "health": 9,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전함: 방어도 5 획득.",
+      "detailDescription": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전투의 함성: 방어도 5 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "alakir",
+    "set": "original",
+    "class": "shaman",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "바람의 군주 알아키르",
+      "cost": 8,
+      "attack": 5,
+      "health": 7,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "도발. 전함: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여.",
+      "detailDescription": "도발. 전투의 함성: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "edwin_vancleef",
+    "set": "original",
+    "class": "rogue",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "밤길의 선장 베리스",
+      "cost": 5,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회).",
+      "detailDescription": "전투의 함성: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tirion_fordring",
+    "set": "original",
+    "class": "paladin",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "티리온 폴드링",
+      "cost": 8,
+      "attack": 5,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발. 천상의 보호막. 내 턴 종료 시 다른 보호막 없는 아군 하수인 중 생명력이 가장 낮은 하수인 하나에게 천상의 보호막 부여. 동률 무작위.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "king_krush",
+    "set": "original",
+    "class": "hunter",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "왕 크루쉬",
+      "cost": 9,
+      "attack": 8,
+      "health": 8,
+      "durability": null,
+      "tribe": "beast",
+      "description": "돌진.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cenarius",
+    "set": "original",
+    "class": "druid",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "세나리우스",
+      "cost": 9,
+      "attack": 5,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "선택: 손의 대형 하수인 최대 3장에 +2/+2 / 다른 모든 아군 하수인에게 +1/+2 및 도발.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "lord_jaraxxus",
+    "set": "original",
+    "class": "warlock",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "군주 자락서스",
+      "cost": 9,
+      "attack": 6,
+      "health": 9,
+      "durability": null,
+      "tribe": "demon",
+      "description": "도발. 전함: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환.",
+      "detailDescription": "도발. 전투의 함성: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "archmage_antonidas",
+    "set": "original",
+    "class": "mage",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "별빛의 용 아르키온",
+      "cost": 7,
+      "attack": 5,
+      "health": 7,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "내 턴에 기본 비용 3 이상 주문을 처음 사용한 후, 무작위 적 하수인에게 피해 3. 적 하수인이 없으면 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "prophet_velen",
+    "set": "original",
+    "class": "priest",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "예언자 벨렌",
+      "cost": 7,
+      "attack": 5,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전함: 내 영웅 생명력 5 회복.",
+      "detailDescription": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전투의 함성: 내 영웅 생명력 5 회복."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "bloodmage_thalnos",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "혈법사 탈노스",
+      "cost": 2,
+      "attack": 1,
+      "health": 2,
+      "durability": null,
+      "tribe": "undead",
+      "description": "주문 공격력 +1. 죽메: 주문 1장 탐색.",
+      "detailDescription": "주문 공격력 +1. 죽음의 메아리: 주문 1장 탐색."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "lorewalker_cho",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "전승지기 초",
+      "cost": 3,
+      "attack": 1,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "양쪽 플레이어는 자신의 턴에 처음 기본 비용 3 이상 주문을 사용하면 카드 1장 뽑기.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "millhouse_manastorm",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "밀하우스 마나스톰",
+      "cost": 3,
+      "attack": 4,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다음 상대 턴 처음 사용하는 주문의 비용 2 감소(최소 1마나).",
+      "detailDescription": "전투의 함성: 다음 상대 턴 처음 사용하는 주문의 비용 2 감소(최소 1마나)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "nat_pagle",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "내트 페이글",
+      "cost": 2,
+      "attack": 1,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 종료 시 이 하수인이 이번 턴 공격하지 않았다면 덱에서 기본 비용 1 이하 하수인 1장 탐색(경기당 최대 2회, 카드 개체 기준).",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "king_mukla",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "왕 무클라",
+      "cost": 4,
+      "attack": 5,
+      "health": 5,
+      "durability": null,
+      "tribe": "beast",
+      "description": "전함: 내 영웅과 상대 영웅의 생명력 3 회복. 내 턴에 처음 다른 아군 야수가 공격하면 해당 전투에서 전투 강화 2.",
+      "detailDescription": "전투의 함성: 내 영웅과 상대 영웅의 생명력 3 회복. 내 턴에 처음 다른 아군 야수가 공격하면 해당 전투에서 전투 강화 2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "tinkmaster_overspark",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "수석땜장이 오버스파크",
+      "cost": 3,
+      "attack": 3,
+      "health": 3,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다른 아군 하수인 하나를 3/3 기본 능력의 하수인으로 변신시킬 수 있음. 대상의 기본 비용이 5 이상이면 대신 5/5로 변신. 종족 없음, 추가 효과 없음.",
+      "detailDescription": "전투의 함성: 다른 아군 하수인 하나를 3/3 기본 능력의 하수인으로 변신시킬 수 있음. 대상의 기본 비용이 5 이상이면 대신 5/5로 변신. 종족 없음, 추가 효과 없음."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "old_murk_eye",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "늙은 거먹눈 멀록",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "durability": null,
+      "tribe": "murloc",
+      "description": "전함: 아군 다른 멀록이 2기 이상이면 다른 모든 아군 멀록에게 +1/+1. 자신은 속공.",
+      "detailDescription": "전투의 함성: 아군 다른 멀록이 2기 이상이면 다른 모든 아군 멀록에게 +1/+1. 자신은 속공."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "captain_greenskin",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "선장 그린스킨",
+      "cost": 5,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "pirate",
+      "description": "전함: 내 무기에 공격력 +1 및 내구도 +1. 내 무기가 없다면 2/2 무기 장착.",
+      "detailDescription": "전투의 함성: 내 무기에 공격력 +1 및 내구도 +1. 내 무기가 없다면 2/2 무기 장착."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "harrison_jones",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "해리슨 존스",
+      "cost": 5,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 상대 무기를 파괴하고 내구도만큼 방어도 획득(최대 5). 무기가 없으면 카드 1장 뽑기.",
+      "detailDescription": "전투의 함성: 상대 무기를 파괴하고 내구도만큼 방어도 획득(최대 5). 무기가 없으면 카드 1장 뽑기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "leeroy_jenkins",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "리로이 젠킨스",
+      "cost": 5,
+      "attack": 5,
+      "health": 4,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다른 아군 하수인이 있으면 속공. 전투로 적 하수인을 처치하고 살아남으면 천상의 보호막 획득.",
+      "detailDescription": "전투의 함성: 다른 아군 하수인이 있으면 속공. 전투로 적 하수인을 처치하고 살아남으면 천상의 보호막 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "cairne_bloodhoof",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "케른 블러드후프",
+      "cost": 6,
+      "attack": 4,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발. 죽메: 4/5 석벽 후계자 소환. 자신이 내 턴에 전투로 사망했다면 그 후계자에게 공격력 +1.",
+      "detailDescription": "도발. 죽음의 메아리: 4/5 석벽 후계자 소환. 자신이 내 턴에 전투로 사망했다면 그 후계자에게 공격력 +1."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "the_black_knight",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "흑기사",
+      "cost": 6,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 적 도발 하수인 하나에게 피해 6. 이 피해로 처치하면 자신이 도발 획득.",
+      "detailDescription": "전투의 함성: 적 도발 하수인 하나에게 피해 6. 이 피해로 처치하면 자신이 도발 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "sylvanas_windrunner",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "실바나스 윈드러너",
+      "cost": 6,
+      "attack": 4,
+      "health": 6,
+      "durability": null,
+      "tribe": "undead",
+      "description": "죽메: 공격력 3 이하 무작위 적 하수인 하나의 기본 복사본을 소환. 후보가 없으면 내 영웅 방어도 4 획득.",
+      "detailDescription": "죽음의 메아리: 공격력 3 이하 무작위 적 하수인 하나의 기본 복사본을 소환. 후보가 없으면 내 영웅 방어도 4 획득."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "hogger",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "들창코",
+      "cost": 6,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "내 턴 종료 시 다른 아군 하수인이 없으면 2/2 도발 놀 2기 소환. 있으면 1기 소환.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "illidan_stormrage",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "일리단 스톰레이지",
+      "cost": 6,
+      "attack": 6,
+      "health": 5,
+      "durability": null,
+      "tribe": "demon",
+      "description": "내 턴에 첫 번째로 내 카드 또는 영웅 능력으로 실제 영웅 생명력을 잃으면 2/1 심연의 불꽃 1기 소환하고 방어도 2 획득.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "baron_geddon",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "남작 게돈",
+      "cost": 7,
+      "attack": 6,
+      "health": 6,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "내 턴 종료 시 자신을 제외한 피해 입은 모든 하수인에게 피해 2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "gruul",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "그룰",
+      "cost": 8,
+      "attack": 7,
+      "health": 8,
+      "durability": null,
+      "tribe": "none",
+      "description": "도발. 적 턴에 처음 전투 피해를 받고 살아남으면 +1/+2.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ragnaros",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "불의 군주 라그나로스",
+      "cost": 8,
+      "attack": 7,
+      "health": 8,
+      "durability": null,
+      "tribe": "elemental",
+      "description": "공격할 수 없음. 내 턴 종료 시 가장 생명력이 높은 적 하수인에게 피해 4. 연속 공명 1당 피해 +1(최대 +3). 동률 무작위. 적 하수인이 없으면 적 영웅에게 피해 3.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "alexstrasza",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "알렉스트라자",
+      "cost": 9,
+      "attack": 7,
+      "health": 9,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 내 영웅 생명력 8 회복. 실제 회복량이 6 이상이면 모든 다른 아군 하수인 생명력 +2.",
+      "detailDescription": "전투의 함성: 내 영웅 생명력 8 회복. 실제 회복량이 6 이상이면 모든 다른 아군 하수인 생명력 +2."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "malygos",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "말리고스",
+      "cost": 9,
+      "attack": 5,
+      "health": 10,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "주문 공격력 +2. 내 턴에 처음 기본 비용 4 이상 주문을 사용하면 무작위 적 하수인에게 피해 3.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "nozdormu",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "노즈도르무",
+      "cost": 9,
+      "attack": 8,
+      "health": 8,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 상대 다음 턴에 처음 사용하는 기본 비용 4 이상 카드의 비용 2 증가.",
+      "detailDescription": "전투의 함성: 상대 다음 턴에 처음 사용하는 기본 비용 4 이상 카드의 비용 2 증가."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "onyxia",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "오닉시아",
+      "cost": 9,
+      "attack": 7,
+      "health": 8,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 전장 빈자리 중 최대 3곳에 1/1 폭풍 새끼용 소환. 용의 기운 시 소환된 새끼용에게 +1/+1 및 도발.",
+      "detailDescription": "전투의 함성: 전장 빈자리 중 최대 3곳에 1/1 폭풍 새끼용 소환. 용의 기운: 소환된 새끼용에게 +1/+1 및 도발."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "ysera",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "이세라",
+      "cost": 9,
+      "attack": 5,
+      "health": 10,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "내 턴 종료 시 덱에서 대형 하수인 1장 탐색. 실패하면 내 영웅 생명력 4 회복.",
+      "detailDescription": null
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "deathwing",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "데스윙",
+      "cost": 10,
+      "attack": 10,
+      "health": 10,
+      "durability": null,
+      "tribe": "dragon",
+      "description": "전함: 자신을 제외한 모든 하수인에게 피해 8. 내 손의 무작위 카드 최대 2장 버리기.",
+      "detailDescription": "전투의 함성: 자신을 제외한 모든 하수인에게 피해 8. 내 손의 무작위 카드 최대 2장 버리기."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "gelbin_mekkatorque",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "겔빈 멕카토크",
+      "cost": 6,
+      "attack": 5,
+      "health": 6,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 탐색 장치, 수리 로봇, 강화 로봇, 변환 장치 중 하나를 선택해 소환. 그 발명품은 다음 내 턴 시작까지 도발.",
+      "detailDescription": "전투의 함성: 탐색 장치, 수리 로봇, 강화 로봇, 변환 장치 중 하나를 선택해 소환. 그 발명품은 다음 내 턴 시작까지 도발."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "elite_tauren_chieftain",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "정예 타우렌 족장",
+      "cost": 5,
+      "attack": 4,
+      "health": 5,
+      "durability": null,
+      "tribe": "none",
+      "description": "전함: 다른 아군 하수인의 서로 다른 실제 종족 수만큼 카드 뽑기(최대 3장, 종족 없음 제외).",
+      "detailDescription": "전투의 함성: 다른 아군 하수인의 서로 다른 실제 종족 수만큼 카드 뽑기(최대 3장, 종족 없음 제외)."
+    },
+    "proposal": null,
+    "approval": null
+  },
+  {
+    "id": "the_beast",
+    "set": "original",
+    "class": "neutral",
+    "rarity": "legendary",
+    "kind": "minion",
+    "current": {
+      "name": "괴수",
+      "cost": 6,
+      "attack": 7,
+      "health": 7,
+      "durability": null,
+      "tribe": "beast",
+      "description": "죽메: 상대편에 3/3 협곡의 사냥꾼 소환. 내 턴에 전투로 사망했다면 대신 2/2로 소환.",
+      "detailDescription": "죽음의 메아리: 상대편에 3/3 협곡의 사냥꾼 소환. 내 턴에 전투로 사망했다면 대신 2/2로 소환."
+    },
+    "proposal": null,
+    "approval": null
+  }
+]

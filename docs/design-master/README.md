@@ -21,3 +21,7 @@
 - 충돌 시 더 최근의 명시적 사용자 결정 우선. 확인할 수 없는 최신 상태는 미확인으로 표시. 오래된 브랜치를 최신이라고 가정하지 않는다.
 - 기획 변경 시 게임 코드, 카드 카탈로그, AI 학습 기록, 배포 파일을 동시에 수정하지 않는다.
 - 이 저장소는 공개 상태로 확인됨. 개인 정보, 비밀 값, 계정 데이터는 기록하지 않는다.
+
+## v1.1 운영 자료
+[TASKS](TASKS.md) · [IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md) · [카드 DB](cards/README.md) · [채팅 인계](HANDOFF_PROTOCOL.md) · [성장](PROGRESSION_DESIGN.md) · [미술/사운드](ART_SOUND_DESIGN.md) · [전투 애니메이션](BATTLE_ANIMATION.md) · [확장 템플릿](EXPANSION_TEMPLATE.md).
+검사: 저장소 루트에서 `node docs/design-master/validate.mjs`. 후보 카드 JSON 검사: `node docs/design-master/validate.mjs --candidate <후보 파일>`. 승인되지 않은 실제 변경을 거부한다. 기획 의미 전체나 게임 동작을 자동 증명하지는 않는다.

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "baseline": {
+    "commit": "303cf98ec007dd231c533360bcc383e8790c23c2",
+    "catalog": "data/cards/v0.31.0.json",
+    "setSource": "apps/client/src/card-set-data.ts",
+    "expansionSource": "data/progression/t1100-expansion-rewards.json"
+  },
+  "counts": {
+    "basic": 133,
+    "original": 249,
+    "expansion-1": 153,
+    "token": 72
+  },
+  "collectible": 535,
+  "total": 607,
+  "sets": [
+    {
+      "id": "basic",
+      "name": "기본",
+      "count": 133,
+      "file": "basic.json"
+    },
+    {
+      "id": "original",
+      "name": "오리지널",
+      "count": 249,
+      "file": "original.json"
+    },
+    {
+      "id": "expansion-1",
+      "name": "강철과 잿더미",
+      "count": 153,
+      "file": "expansion-1.json"
+    },
+    {
+      "id": "token",
+      "name": "생성 카드",
+      "count": 72,
+      "file": "token.json"
+    }
+  ],
+  "futureSets": "새 확장팩은 고유 set ID, 기준 커밋/카탈로그, 수집·생성 카드 수, 사용자 승인 ID, 별도 설계/검증을 등록. 기존 ID 재사용 금지."
+}

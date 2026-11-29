@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "statuses": [
+    "DESIGN_PENDING",
+    "REQUESTED",
+    "REVIEW_REQUIRED",
+    "IN_PROGRESS",
+    "DOCUMENTED",
+    "IMPLEMENTING",
+    "VERIFIED",
+    "BLOCKED",
+    "SUPERSEDED"
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "area": "카드",
+      "title": "기본·오리지널 382종 명칭/효과 전수 개편",
+      "status": "DESIGN_PENDING",
+      "doc": "CARD_DESIGN.md",
+      "decisionId": "D013",
+      "acceptance": "현재/제안/이유/지원 전략/검증/승인 표",
+      "implementation": null
+    },
+    {
+      "id": "T002",
+      "area": "세계관",
+      "title": "웨이룬 이름·세계관 및 캐릭터 세부 검토",
+      "status": "DESIGN_PENDING",
+      "doc": "WORLD_DESIGN.md",
+      "decisionId": "D011",
+      "acceptance": "인물·스토리·이름 승인 및 저장 호환 명세",
+      "implementation": null
+    },
+    {
+      "id": "T003",
+      "area": "모험",
+      "title": "13개 지역·보스·튜토리얼 서사 재연결",
+      "status": "DESIGN_PENDING",
+      "doc": "ADVENTURE_DESIGN.md",
+      "decisionId": "D012",
+      "acceptance": "현재 덱/전용 카드/보상과 대조",
+      "implementation": null
+    },
+    {
+      "id": "T004",
+      "area": "AI",
+      "title": "v4 연구 데이터 버전별 통계 및 연구 단위 표본",
+      "status": "REQUESTED",
+      "doc": "AI_DESIGN.md",
+      "decisionId": "D014",
+      "acceptance": "정책/카탈로그 해시/경기 수/독립 검증",
+      "implementation": null
+    },
+    {
+      "id": "T005",
+      "area": "UI",
+      "title": "큰 UI/휴대폰 가로 독립 구조 및 모험 흐름",
+      "status": "REQUESTED",
+      "doc": "UI_DESIGN.md",
+      "decisionId": "D007",
+      "acceptance": "8장 고정, 화면 실제 검증",
+      "implementation": null
+    },
+    {
+      "id": "T006",
+      "area": "전투",
+      "title": "사건 순서·비밀 인터럽트 애니메이션",
+      "status": "REVIEW_REQUIRED",
+      "doc": "BATTLE_ANIMATION.md",
+      "decisionId": null,
+      "acceptance": "기존 명령과 승인 범위 대조; 이벤트 및 판정 회귀",
+      "implementation": null
+    },
+    {
+      "id": "T007",
+      "area": "아트",
+      "title": "9직업 독자 인간 영웅 및 카드 아트",
+      "status": "REQUESTED",
+      "doc": "ART_SOUND_DESIGN.md",
+      "decisionId": "D023",
+      "acceptance": "직업/능력/카드 데이터 불변; 화면 가독성",
+      "implementation": null
+    },
+    {
+      "id": "T008",
+      "area": "확장",
+      "title": "제1확장 153종 보존·통합 및 후속 기획",
+      "status": "REVIEW_REQUIRED",
+      "doc": "EXPANSION_DESIGN.md",
+      "decisionId": "D016",
+      "acceptance": "별도 세트/테마/검증/승인",
+      "implementation": null
+    },
+    {
+      "id": "T009",
+      "area": "진행",
+      "title": "보상의 길 순차 진행 및 보상 UI 확인",
+      "status": "REQUESTED",
+      "doc": "PROGRESSION_DESIGN.md",
+      "decisionId": "D021",
+      "acceptance": "오리지널→제1확장, 기존 저장 유지",
+      "implementation": null
+    },
+    {
+      "id": "T010",
+      "area": "운영",
+      "title": "기획 관리소와 원본 카드 DB 및 검사",
+      "status": "DOCUMENTED",
+      "doc": "README.md",
+      "decisionId": "D015",
+      "acceptance": "기획 브랜치 파일 검증",
+      "implementation": null
+    },
+    {
+      "id": "T011",
+      "area": "운영",
+      "title": "다른 채팅 확정 내용의 누락/충돌 점검",
+      "status": "IN_PROGRESS",
+      "doc": "HANDOFF_PROTOCOL.md",
+      "decisionId": null,
+      "acceptance": "채팅별 원문/추가 결정 인계 수집",
+      "implementation": null
+    },
+    {
+      "id": "T012",
+      "area": "UI",
+      "title": "튜토리얼 조작 및 강조 표시 개선",
+      "status": "REQUESTED",
+      "doc": "UI_DESIGN.md",
+      "decisionId": null,
+      "acceptance": "설명 탭/실습 구분; 스킵 버튼 분리",
+      "implementation": null
+    },
+    {
+      "id": "T013",
+      "area": "사운드",
+      "title": "효과음 방향·기존 요구 점검",
+      "status": "REVIEW_REQUIRED",
+      "doc": "ART_SOUND_DESIGN.md",
+      "decisionId": null,
+      "acceptance": "보류 여부 확인; 무음 선호 보존",
+      "implementation": null
+    }
+  ]
+}
