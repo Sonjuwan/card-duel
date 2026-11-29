@@ -81,12 +81,17 @@
     {
       "id": "T007",
       "area": "아트",
-      "title": "9직업 독자 인간 영웅 및 카드 아트",
-      "status": "REQUESTED",
+      "title": "9직업 독자 인간 영웅 적용",
+      "status": "VERIFIED",
       "doc": "ART_SOUND_DESIGN.md",
       "decisionId": "D023",
       "acceptance": "직업/능력/카드 데이터 불변; 화면 가독성",
-      "implementation": null
+      "implementation": {
+        "branch": "release/v0.356.0",
+        "commit": "bd11b9cb2b52b3aa61002e2788a330b79f1937d1",
+        "tests": "400×400 9종, PC/모바일 도감·양측 전투, 공개 PWA 확인",
+        "deployment": "v0.356.0 정식 공개 배포 기록"
+      }
     },
     {
       "id": "T008",
@@ -131,12 +136,17 @@
     {
       "id": "T012",
       "area": "UI",
-      "title": "튜토리얼 조작 및 강조 표시 개선",
-      "status": "REQUESTED",
+      "title": "튜토리얼 탭 진행·실습 강조·전체 스킵",
+      "status": "VERIFIED",
       "doc": "UI_DESIGN.md",
-      "decisionId": null,
+      "decisionId": "D043",
       "acceptance": "설명 탭/실습 구분; 스킵 버튼 분리",
-      "implementation": null
+      "implementation": {
+        "branch": "release/v0.357.0",
+        "commit": "cbce25677b2ed6cde34615d75fdda4528683ce13",
+        "tests": "배포 검증 2087회 및 공개 Chromium 5건, 저장 유지",
+        "deployment": "v0.357.0 정식 공개 배포 기록"
+      }
     },
     {
       "id": "T013",
@@ -162,6 +172,66 @@
         "tests": "Linux 저장 4→8경기, 동일 조건 연속 8경기와 일치",
         "deployment": "독립 Windows ZIP 제공; 게임 배포 미확인",
         "designBaseline": "24af796"
+      }
+    },
+    {
+      "id": "T015",
+      "area": "성장",
+      "acceptance": "이전 배포의 카드 등급별 해금·마이그레이션 검증 기록",
+      "title": "등급별 XP 및 저장 마이그레이션",
+      "doc": "PROGRESSION_DESIGN.md",
+      "decisionId": "D039",
+      "status": "VERIFIED",
+      "implementation": {
+        "branch": "release/v0.350.0",
+        "commit": "ab2a13b0cc14089851a3b4bf305edcaaf5165baf",
+        "tests": "이전 배포의 카드 등급별 해금·마이그레이션 검증 기록",
+        "deployment": "v0.350.0 정식 공개 배포 기록"
+      }
+    },
+    {
+      "id": "T016",
+      "area": "전투/UI",
+      "acceptance": "이전 배포의 완전 카드 공개 및 편입 한도 검증 기록",
+      "title": "소환 독립 공개 및 덱 한도 마크",
+      "doc": "BATTLE_ANIMATION.md",
+      "decisionId": "D041",
+      "status": "VERIFIED",
+      "implementation": {
+        "branch": "release/v0.352.0",
+        "commit": "b6537ba39cc83c52454ca9d5242a30bc68ea632f",
+        "tests": "이전 배포의 완전 카드 공개 및 편입 한도 검증 기록",
+        "deployment": "v0.352.0 정식 공개 배포 기록"
+      }
+    },
+    {
+      "id": "T017",
+      "area": "확장",
+      "acceptance": "이전 배포의 일반 모드 및 저장 보존 검증 기록",
+      "title": "제1확장 개발자 모드 접근 제한",
+      "doc": "EXPANSION_DESIGN.md",
+      "decisionId": "D040",
+      "status": "VERIFIED",
+      "implementation": {
+        "branch": "release/v0.353.0",
+        "commit": "e7a2685977f1b0b51f159eb47938eceada4f4eed",
+        "tests": "이전 배포의 일반 모드 및 저장 보존 검증 기록",
+        "deployment": "v0.353.0 정식 공개 배포 기록"
+      }
+    },
+    {
+      "id": "T018",
+      "area": "UI",
+      "acceptance": "PC/모바일 설정 창·이어하기·기존 저장 보존",
+      "title": "설정에서 튜토리얼 재진입",
+      "doc": "UI_DESIGN.md",
+      "decisionId": "D042",
+      "status": "VERIFIED",
+      "implementation": {
+        "branch": "release/v0.355.0",
+        "commit": "5e7ac3d96979ecf796cdbb3607dcac65058abf87",
+        "tests": "PC/모바일 설정 창·이어하기·기존 저장 보존",
+        "deployment": "v0.355.0 정식 공개 배포 기록"
       }
     }
   ]

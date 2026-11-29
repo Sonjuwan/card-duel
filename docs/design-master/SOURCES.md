@@ -16,3 +16,19 @@
 - 사용자 제출 [V4 명령](ai/V4_REQUIREMENTS.md), [통계 명령](ai/STATISTICS_REQUIREMENTS.md). [초기 명령](ai/FOUNDATION_HISTORY.md)과 [V2 명령](ai/V2_HISTORY.md)은 D025–D032에 따른 과거 출처다.
 - 첨부 외 원문 지시에서 전체 해금 연구, 단일 기본 카드 평균 100, 프로그램 자동화 우선, 실험·승격 범위, 연속 개발, 통합 ZIP, AI 담당 역할 유지 및 공식 문서 기준을 확인했다.
 - 구현 확인은 로컬 연구 브랜치의 90e028a, 11f89d0, 2394a3c와 실행 로그에 근거한다. 통합 게임 브랜치의 반영이나 실제 Windows 성공을 뜻하지 않는다.
+
+## 이 채팅의 첨부 원문
+과거 실행 명령의 증거다. 현재 효력은 DECISIONS와 담당 분야 문서의 최신 결정이 정한다. 예시·초기 목표·과거 명칭은 원문 보존으로 승인되지 않는다.
+
+- [S01 · Card Duel — UI·UX 완성도 개선 통합 개발](sources/thread-2026-11-29/S01.md)
+- [S02 · Card Duel — v0.333.0 기준 UI 통합 개선 및 안정화 개발](sources/thread-2026-11-29/S02.md)
+- [S03 · Card Duel — 전투 UI 대칭화 및 덱 선택 시스템 통합 개선](sources/thread-2026-11-29/S03.md)
+- [S04 · Card Duel — 퀘스트 시스템 통합 개발](sources/thread-2026-11-29/S04.md)
+- [S05 · RUNEHALL — 공식 명칭 변경, 전체 UI 리디자인 및 성장 시스템 통합 개발](sources/thread-2026-11-29/S05.md)
+- [S06 · RUNEHALL — 퀘스트 보상 개편 및 UI 그래픽 완성도 개선](sources/thread-2026-11-29/S06.md)
+- [S07 · RUNEHALL — 화면 시인성 및 카드·고유효과 가독성 개선](sources/thread-2026-11-29/S07.md)
+- [S08 · RUNEHALL — 카드 프레임 및 모바일 전투 UI 집중 개선](sources/thread-2026-11-29/S08.md)
+- [S09 · RUNEHALL — 전체 UI 화풍 개선, 등급 강조형 메인 화면, 슬롯 관리, 보상의 길 테마 및 공격 연출 개선](sources/thread-2026-11-29/S09.md)
+- [S10 · RUNEHALL — 공식 브랜드 통일 및 보상의 길 연동 라이브 메인 배경 제작](sources/thread-2026-11-29/S10.md)
+- [S11 · RUNEHALL — 신규 플레이어 전용 실전형 튜토리얼 개발](sources/thread-2026-11-29/S11.md)
+- [S12 · RUNEHALL 9직업 영웅 일러스트 독자화 개발 명령](sources/thread-2026-11-29/S12.md)

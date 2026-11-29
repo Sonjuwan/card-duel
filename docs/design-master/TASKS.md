@@ -6,14 +6,20 @@
 | T001 | 카드 | 기본·오리지널 382종 명칭/효과 전수 개편 | DESIGN_PENDING |
 | T002 | 세계관 | 웨이룬 이름·세계관 및 캐릭터 세부 검토 | DESIGN_PENDING |
 | T003 | 모험 | 13개 지역·보스·튜토리얼 서사 재연결 | DESIGN_PENDING |
-| T004 | AI | V4 연구 통계 및 Windows 실기 | IN_PROGRESS |
+| T004 | AI | v4 연구 데이터 버전별 통계 및 연구 단위 표본 | IN_PROGRESS |
 | T005 | UI | 큰 UI/휴대폰 가로 독립 구조 및 모험 흐름 | REQUESTED |
 | T006 | 전투 | 사건 순서·비밀 인터럽트 애니메이션 | REVIEW_REQUIRED |
-| T007 | 아트 | 9직업 독자 인간 영웅 및 카드 아트 | REQUESTED |
+| T007 | 아트 | 9직업 독자 인간 영웅 적용 | VERIFIED |
 | T008 | 확장 | 제1확장 153종 보존·통합 및 후속 기획 | REVIEW_REQUIRED |
 | T009 | 진행 | 보상의 길 순차 진행 및 보상 UI 확인 | REQUESTED |
 | T010 | 운영 | 기획 관리소와 원본 카드 DB 및 검사 | DOCUMENTED |
 | T011 | 운영 | 다른 채팅 확정 내용의 누락/충돌 점검 | IN_PROGRESS |
-| T012 | UI | 튜토리얼 조작 및 강조 표시 개선 | REQUESTED |
+| T012 | UI | 튜토리얼 탭 진행·실습 강조·전체 스킵 | VERIFIED |
 | T013 | 사운드 | 효과음 방향·기존 요구 점검 | REVIEW_REQUIRED |
 | T014 | AI | V4 독립 실행·독립 심사·재부팅 및 장시간 검증 | IN_PROGRESS |
+| T015 | 성장 | 등급별 XP 및 저장 마이그레이션 | VERIFIED |
+| T016 | 전투/UI | 소환 독립 공개 및 덱 한도 마크 | VERIFIED |
+| T017 | 확장 | 제1확장 개발자 모드 접근 제한 | VERIFIED |
+| T018 | UI | 설정에서 튜토리얼 재진입 | VERIFIED |
+
+T011 중 이 채팅의 확정 내용은 2026-11-29 반영. 다른 채팅의 추가 원문 확인은 별도 추적한다.
