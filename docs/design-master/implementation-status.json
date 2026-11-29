@@ -465,6 +465,16 @@
       "observed": "2026-11-30",
       "evidence": "v0.31.0 활성 카탈로그와 카드 DB의 기본·오리지널 ID를 대조. CARD_DESIGN.md D081, ADVENTURE_DESIGN.md D082",
       "scope": "수집 하수인 219종의 희귀도·비용 현황 및 카드 확정 후 스테이지 재개 순서 기록."
+    },
+    {
+      "id": "I040",
+      "task": "T022",
+      "area": "통합 운영",
+      "state": "BASELINE",
+      "decisionId": "D083",
+      "observed": "2026-11-30",
+      "evidence": "MAIN_INTEGRATION.md 및 HANDOFF_PROTOCOL.md D083",
+      "scope": "결과 요약, 안건별 두 개선안의 비교와 추천, 사용자 결정 후 전체 명령 작성의 보고 방식."
     }
   ]
 }
