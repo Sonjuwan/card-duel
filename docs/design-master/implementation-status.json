@@ -319,6 +319,34 @@
       "decisionId": "D074",
       "evidence": "IMPLEMENTATION_STATUS.md · T004/T025, 68c25ea v0.31.0",
       "scope": "공개 카탈로그 분류 및 집합 검사. 실제 V4 실행과 Windows 미검증."
+    },
+    {
+      "id": "I030",
+      "task": "T005",
+      "area": "카드도감·덱메이커",
+      "state": "VERIFIED",
+      "decisionId": "D072",
+      "evidence": "https://github.com/Sonjuwan/card-duel/commit/dfacd0a69bae5c590c71045f43542e9043061e18",
+      "scope": "카드 외곽 100:155 유지. 작은 UI의 일러스트 14%, 이름 9–15px와 단어 단위 줄바꿈, 효과 8–13px·줄높이 1.15, 작은 스탯·장식 정리. 640×300의 긴 오리지널 효과는 기존 상세에서 읽고 덱 수량은 유지.",
+      "tests": "640×300·844×390 Chromium 터치 1×4, 1024×768·1366×768 큰 UI 2×4. 회전베기·전쟁노래 사령관·수석땜장이 오버스파크·불의 군주 라그나로스. 수량 비겹침, 직업↔공용, 처음·마지막과 빈자리, 덱 목록 카드 찾기·리사이즈, 일반 2장·전설 1장·초과·제거·재추가와 상세 수량 유지. 타입 검사 통과, npm test 1,113/1,113, 카드 UI Chromium 회귀 1/1(네 크기·두 화면), PWA 빌드 및 릴리스 e334c575cfb8 무결성 확인.",
+      "deployment": "공개 여명의 길목 v0.361.0과 정식 v0.357.0 버전을 확인했다. 공개 플레이테스트의 도감·덱메이커에 진입했다. 배포 직전 실제 공개 v0.360.0의 덱 저장을 확인했고, 배포 직전 커밋의 PWA 자산을 같은 공개 오리진에서 재현하여 저장한 30장 덱을 실제 공개 v0.361.0에서 같은 브라우저로 다시 열었다.",
+      "implementation": {
+        "branch": "codex/t005-card-ui",
+        "commit": "dfacd0a69bae5c590c71045f43542e9043061e18",
+        "baseCommit": "68c25eae24a51392921590eccf3d3be53ff93967",
+        "designCommit": "b87ab5e070b6a6f3aee5b0bea1fe9b926d01dffd",
+        "version": "v0.361.0",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 검사 통과, npm test 1,113/1,113, 카드 UI Chromium 회귀 1/1(네 크기·두 화면), PWA 빌드 및 릴리스 e334c575cfb8 무결성 확인.",
+        "deployment": "공개 여명의 길목 v0.361.0과 정식 v0.357.0 버전을 확인했다. 공개 플레이테스트의 도감·덱메이커에 진입했다. 배포 직전 실제 공개 v0.360.0의 덱 저장을 확인했고, 배포 직전 커밋의 PWA 자산을 같은 공개 오리진에서 재현하여 저장한 30장 덱을 실제 공개 v0.361.0에서 같은 브라우저로 다시 열었다.",
+        "deploymentCommit": "2fc4169e5ca8070bb8e860a754db371f9fd0e06f",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
+      },
+      "unverified": [
+        "물리 휴대폰·태블릿 실기",
+        "Library PDF 원본 열람 (I027과 실제 공개 기준 화면 사용)"
+      ]
     }
   ]
 }

@@ -69,8 +69,20 @@
       "doc": "UI_DESIGN.md",
       "decisionId": "D064",
       "acceptance": "D072 휴대폰 가로 카드도감·덱메이커 1행×4장 및 D019 큰 UI 2행×4장. 카드 비율, 효과 가독성, 페이지 이동, 덱 추가·제거, 가로 터치 검증. 기존 D034–D044/D049/D052 및 D062–D064 적용. P013.",
-      "implementation": null,
-      "notes": "T005 전체 검토는 REVIEW_REQUIRED. D072 카드 페이지 확정, 게임 구현 대기. v0.360.0 공개 관측 및 브라우저 시안은 I027. 카드 아래 중앙의 수량 표식은 P013 후보. 물리 단말 미검증."
+      "implementation": {
+        "branch": "codex/t005-card-ui",
+        "commit": "dfacd0a69bae5c590c71045f43542e9043061e18",
+        "baseCommit": "68c25eae24a51392921590eccf3d3be53ff93967",
+        "designCommit": "b87ab5e070b6a6f3aee5b0bea1fe9b926d01dffd",
+        "version": "v0.361.0",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 검사 통과, npm test 1,113/1,113, 카드 UI Chromium 회귀 1/1(네 크기·두 화면), PWA 빌드 및 릴리스 e334c575cfb8 무결성 확인.",
+        "deployment": "공개 여명의 길목 v0.361.0과 정식 v0.357.0 버전을 확인했다. 공개 플레이테스트의 도감·덱메이커에 진입했다. 배포 직전 실제 공개 v0.360.0의 덱 저장을 확인했고, 배포 직전 커밋의 PWA 자산을 같은 공개 오리진에서 재현하여 저장한 30장 덱을 실제 공개 v0.361.0에서 같은 브라우저로 다시 열었다.",
+        "deploymentCommit": "2fc4169e5ca8070bb8e860a754db371f9fd0e06f",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
+      },
+      "notes": "T005 전체 검토는 REVIEW_REQUIRED. 카드 UI 구현과 검증은 I030, 구현 전 시안은 I027. P013 수량 비교 결과는 IMPLEMENTATION_STATUS.md."
     },
     {
       "id": "T006",
