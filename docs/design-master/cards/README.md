@@ -80,3 +80,5 @@ v0.31.0 실제 데이터 607개 항목을 기존 세트 분류 코드와 확장 
 [D166 귤 먹기 교체](d166-eat-tangerine.json)는 독립 시험전의 일반 1슬롯 변경을 기록한다.
 
 [D180 원본 효과 복귀](d180-source-effect-restoration.json)는 적용 범위와 제외 직업을 기록한다.
+
+[D181 피의 울음소리 역할](d181-warrior-gorehowl-role.json)은 전사 영웅 빅덱의 확정 슬롯을 기록한다.

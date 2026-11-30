@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "decisionId": "D181",
+  "status": "CONFIRMED",
+  "cardId": "gorehowl",
+  "class": "warrior",
+  "rarity": "epic",
+  "kind": "weapon",
+  "primaryRole": "big-deck",
+  "relatedDecisions": [
+    "D164",
+    "D180"
+  ]
+}
