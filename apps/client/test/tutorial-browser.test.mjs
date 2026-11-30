@@ -146,6 +146,28 @@ test('mobile hand drag plays a minion while the welcome dialogue is visible',{ti
   }
 });
 
+for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,false]]){
+  test(`tutorial notice leaves opponent controls and end turn clear at ${width}×${height}`,{timeout:45000},async t=>{
+    const {page,url,button}=await fixture(t,mobile);
+    await page.setViewportSize({width,height});
+    const activate=locator=>mobile?locator.tap():locator.click();
+    await page.goto(url);
+    await activate(button('모험 시작'));
+    const hint=page.locator('.adventure-training-hint');
+    await hint.waitFor();
+    const rect=await hint.boundingBox();
+    assert.ok(rect);
+    for(const selector of ['.enemy-hero-zone .hero-portrait','.enemy-hero-zone .hero-power','.turn-control']){
+      const area=await page.locator(selector).first().boundingBox();
+      assert.ok(area,selector);
+      assert.ok(rect.x+rect.width<=area.x||area.x+area.width<=rect.x||
+        rect.y+rect.height<=area.y||area.y+area.height<=rect.y,selector+' overlaps tutorial notice');
+    }
+    await activate(button('턴 종료'));
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2'))?.battle?.state.turn>=2);
+  });
+}
+
 test('the final opponent permits retry and requires a win',{timeout:60000},async t=>{
   const {page,url,button}=await fixture(t,false);
   await page.addInitScript(()=>{

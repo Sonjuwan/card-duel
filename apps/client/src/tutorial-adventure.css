@@ -31,3 +31,15 @@
   background:#fff0bd;outline:2px solid #6a7736;outline-offset:1px;
 }
 .adventure-training-stops button:disabled{background:#e1d7bc;color:#594b34}
+
+@media (orientation:landscape) and (max-height:540px){
+  .adventure-training-hint{
+    inset-block-start:max(4px,env(safe-area-inset-top));
+    inset-inline-start:max(13.5dvw,env(safe-area-inset-left));
+    transform:none;
+    max-width:21dvw;
+    padding:3px 5px;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
+}
