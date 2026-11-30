@@ -1,0 +1,28 @@
+{
+  "decisionId": "D164",
+  "status": "CONFIRMED",
+  "scope": "HEARTHSTONE_DERIVED_BASIC_AND_ORIGINAL",
+  "mechanicsBaseline": "SOURCE_PRINTING",
+  "retainedFields": [
+    "effect",
+    "cost",
+    "attack",
+    "health",
+    "durability",
+    "internalId"
+  ],
+  "editableFields": [
+    "displayName",
+    "worldConcept"
+  ],
+  "pending": [
+    "sourcePrintingAndCardMapping",
+    "runtimeDataReconciliation"
+  ],
+  "excludedDecisionScopes": [
+    "D112",
+    "D154",
+    "D162",
+    "D163"
+  ]
+}

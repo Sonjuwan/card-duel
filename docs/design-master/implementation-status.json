@@ -830,6 +830,20 @@
         "물리 휴대폰·태블릿",
         "6번 독립 후보 검증 결과"
       ]
+    },
+    {
+      "id": "I068",
+      "task": "T001",
+      "area": "원본 기반 카드",
+      "state": "BASELINE",
+      "decisionId": "D164",
+      "observed": "2026-12-01",
+      "evidence": "CARD_DESIGN.md D164; cards/d164-source-card-preservation.json",
+      "scope": "기존 원본 기반 카드의 효과·수치 보존 및 이름·콘셉트 개편 확정",
+      "unverified": [
+        "개별 원본 판본·ID·현행 차이",
+        "게임 데이터 적용"
+      ]
     }
   ]
 }
