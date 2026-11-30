@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lab-token" content="TOKEN_PLACEHOLDER">
+<title>웨이룬 AI 연구실</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;background:#10171c;color:#eef3ed}
+body{max-width:1100px;margin:auto;padding:32px 20px 64px}
+h1{font-size:2rem;margin:.1em 0 .6em}h2{font-size:1.3rem;margin:0 0 .5em}
+section{padding:20px;background:#192429;border:1px solid #36504f;border-radius:12px;margin:14px 0;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.grid section{margin:0}.muted{color:#b6c7bf}button,select,input{font:inherit;margin:4px;padding:7px 10px;border:1px solid #587975;border-radius:6px;background:#263a3b;color:inherit}
+button{cursor:pointer}button[disabled]{opacity:.55;cursor:default}#start{background:#c0e6b2;color:#14261a;font-weight:700}
+label{display:inline-flex;align-items:center;flex-wrap:wrap;margin-right:.6em}input[type=number]{width:5em}input[type=text]{width:7em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace}#error{color:#ffc7ae}summary{cursor:pointer}#cardHash{overflow-wrap:anywhere}
+</style></head><body>
+<header><h1>웨이룬 AI 연구실</h1></header>
+<section>
+<h2>카드 환경</h2><label>카드 JSON <input id="cards" type="file" accept=".json,application/json"></label>
+<div id="cardSummary">불러오는 중</div><small id="cardHash" class="muted"></small>
+</section>
+<div class="grid">
+<section><h2>AI가 강해졌나</h2><div id="ai">비교 자료 없음</div><details><summary>행동 차이와 판정 근거</summary><pre id="aiDetail"></pre></details></section>
+<section><h2>어떤 덱이 좋아졌나</h2><div id="deck">비교 자료 없음</div><details><summary>전후 30장과 교체 근거</summary><pre id="deckDetail"></pre></details></section>
+</div>
+<section>
+<h2>연구 실행</h2><button id="start">시작·재개</button><button id="pause">일시정지</button><button id="shutdown">저장 후 종료</button>
+<div id="status" aria-live="polite"></div><div id="counts" class="muted"></div><div id="error" role="alert"></div>
+<details><summary>연구 설정</summary><form id="settings">
+<label>작업자 <input name="workers" type="number" min="1" max="4" required></label>
+<label>CPU 가동 비율 (%) <input name="cpu" type="number" min="10" max="100" required></label>
+<label>시드 <input name="seed" type="number" min="0" max="4294967295" required></label>
+<label>탐색 노드 <input name="nodes" type="number" min="2" max="96" required></label>
+<label>단계별 후보 수 <input name="candidates" type="text" required></label>
+<label>단계별 누적 묶음 <input name="groups" type="text" required></label>
+<label>독립 심사 묶음 <input name="independent" type="number" min="1" max="5000" required></label>
+<button>설정 저장</button>
+<p class="muted">독립 검증 참고값은 신규 501묶음(2,004경기)입니다. 후보 5개를 각각 α=0.01로 심사하는 참고값은 약 812묶음입니다. 작은 기본 설정은 실행 검증용이며 이 프로그램은 반복 심사에 오류 예산을 배분합니다.</p>
+</form></details>
+</section>
+<section>
+<h2>같은 예산에서 비교</h2>
+<label>기준 <select id="budgetKind"><option value="played">신규 경기</option><option value="cpuMicros">실제 CPU 초</option></select></label>
+<label>상한 <input id="budget" type="number" min="0" placeholder="전체"></label>
+<pre id="history"></pre>
+</section>
+<script src="/dashboard.js"></script></body></html>
