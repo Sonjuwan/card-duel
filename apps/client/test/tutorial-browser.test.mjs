@@ -147,6 +147,28 @@ test('mobile hand drag plays a minion while the welcome dialogue is visible',{ti
   }
 });
 
+for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,false]]){
+  test(`tutorial notice leaves opponent controls and end turn clear at ${width}×${height}`,{timeout:45000},async t=>{
+    const {page,url,button}=await fixture(t,mobile);
+    await page.setViewportSize({width,height});
+    const activate=locator=>mobile?locator.tap():locator.click();
+    await page.goto(url);
+    await activate(button('모험 시작'));
+    const hint=page.locator('.adventure-training-hint');
+    await hint.waitFor();
+    const rect=await hint.boundingBox();
+    assert.ok(rect);
+    for(const selector of ['.enemy-hero-zone .hero-portrait','.enemy-hero-zone .hero-power','.turn-control']){
+      const area=await page.locator(selector).first().boundingBox();
+      assert.ok(area,selector);
+      assert.ok(rect.x+rect.width<=area.x||area.x+area.width<=rect.x||
+        rect.y+rect.height<=area.y||area.y+area.height<=rect.y,selector+' overlaps tutorial notice');
+    }
+    await activate(button('턴 종료'));
+    await page.waitForFunction(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2'))?.battle?.state.turn>=2);
+  });
+}
+
 test('the final opponent permits retry and requires a win',{timeout:60000},async t=>{
   const {page,url,button}=await fixture(t,false);
   await page.addInitScript(()=>{
@@ -195,5 +217,38 @@ test('tutorial replay map keeps exit and skip in the landscape viewport',{timeou
     }
     await button('메인 화면').tap();
     await button('대전').waitFor();
+    await page.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='설정');
   }
+});
+
+test('replay map keeps unlocked gates and the offline notice independently usable',{timeout:45000},async t=>{
+  const {page,url,button}=await fixture(t,true);
+  await page.setViewportSize({width:640,height:300});
+  await page.addInitScript(()=>{
+    navigator.serviceWorker.register=()=>Promise.reject(new Error('fixture: registration unavailable'));
+    localStorage.setItem('runehall-tutorial-v2',JSON.stringify({
+      version:2,seen:true,started:true,current:5,completed:[0,1,2,3,4,5],finished:true,skipped:false,
+    }));
+  });
+  await page.goto(url);
+  await button('설정').tap();
+  await button('튜토리얼 다시 보기').tap();
+  const notice=page.locator('.adventure-training-map #solo-app-banner');
+  const gate=page.getByRole('button',{name:/마을 밖 숲길/});
+  await notice.getByText(/오프라인 앱 준비 실패/).waitFor();
+  for(const target of [gate,button('상태 알림 닫기'),button('메인 화면')]){
+    assert.ok(await target.evaluate(el=>{
+      const box=el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+    }));
+  }
+  await gate.tap();
+  await page.locator('.battle.phase-playing').waitFor();
+  await page.reload();
+  await button('설정').tap();
+  await button('튜토리얼 다시 보기').tap();
+  await button('상태 알림 닫기').tap();
+  await notice.waitFor({state:'hidden'});
+  await gate.tap();
+  await page.locator('.battle.phase-playing').waitFor();
 });

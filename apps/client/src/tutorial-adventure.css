@@ -32,13 +32,29 @@
 }
 .adventure-training-stops button:disabled{background:#e1d7bc;color:#594b34}
 
+
+.adventure-training-map .inline-offline-notice #solo-app-banner{box-shadow:none;margin-block:.3rem!important}
+.adventure-training-map .inline-offline-notice #solo-app-banner #solo-app-banner-body{max-height:44px}
+
 @media (orientation:landscape) and (max-height:540px){
   .adventure-training-map>section{
+    display:flex;flex-direction:column;
     max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
     overflow:auto;overscroll-behavior:contain;padding:10px 12px;
   }
   .adventure-training-map h1{font-size:1.45rem}
-  .adventure-training-stops{margin:.5rem 0;gap:.35rem}
-  .adventure-training-stops button{padding:.35rem;gap:.15rem}
-  .adventure-training-controls{margin-top:.5rem;flex-wrap:wrap}
+  .adventure-training-stops{
+    min-height:44px;overflow:auto;overscroll-behavior:contain;margin:.5rem 0;gap:.35rem;
+  }
+  .adventure-training-stops button{padding:.3rem;gap:.1rem;font-size:.85rem;line-height:1.15}
+  .adventure-training-controls{flex:none;margin-top:.5rem;flex-wrap:wrap}
+  .adventure-training-hint{
+    inset-block-start:max(4px,env(safe-area-inset-top));
+    inset-inline-start:max(13.5dvw,env(safe-area-inset-left));
+    transform:none;
+    max-width:21dvw;
+    padding:3px 5px;
+    line-height:1.2;
+    overflow-wrap:anywhere;
+  }
 }

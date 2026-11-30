@@ -25,16 +25,16 @@ export function OfflineStatus(){
   </div>;
 }
 
-export function DeckOfflineNotice(){
+export function InlineOfflineNotice(){
   const slot=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
     const banner=document.getElementById('solo-app-banner');
     const parent=banner?.parentNode;
     if(!slot.current||!banner||!parent)return;
     const next=banner.nextSibling;
-    // Retain the shell's live status, buttons and listeners while the deck is open.
+    // Retain the shell's live status, buttons and listeners while a screen displays it inline.
     slot.current.append(banner);
     return ()=>{parent.insertBefore(banner,next);};
   },[]);
-  return <div className="deck-offline-notice" ref={slot}/>;
+  return <div className="inline-offline-notice" ref={slot}/>;
 }
