@@ -1,0 +1,104 @@
+{
+  "640x300": {
+    "adventure": {
+      "right": 1116.671875,
+      "scrollWidth": 1118,
+      "clientWidth": 1118,
+      "overlap": true
+    },
+    "arena": {
+      "right": 1116.671875,
+      "scrollWidth": 1118,
+      "clientWidth": 1118,
+      "overlap": true
+    },
+    "catalog": {
+      "id": "fatal_finish",
+      "grid": 477.65625,
+      "width": 112.40625,
+      "height": 174.21875,
+      "art": 22.703125,
+      "top": 40.390625,
+      "bottom": 214.609375,
+      "size": 4
+    },
+    "deck": {
+      "id": "fatal_finish",
+      "grid": 384.71875,
+      "width": 70.015625,
+      "height": 108.53125,
+      "art": 13.5,
+      "top": 16.96875,
+      "bottom": 125.5,
+      "size": 4
+    }
+  },
+  "844x390": {
+    "adventure": {
+      "right": 1119.125,
+      "scrollWidth": 1118,
+      "clientWidth": 1118,
+      "overlap": true
+    },
+    "arena": {
+      "right": 1119.125,
+      "scrollWidth": 1118,
+      "clientWidth": 1118,
+      "overlap": true
+    },
+    "catalog": {
+      "id": "fatal_finish",
+      "grid": 676.75,
+      "width": 162.1875,
+      "height": 251.390625,
+      "art": 33.5,
+      "top": 46.796875,
+      "bottom": 298.1875,
+      "size": 4
+    },
+    "deck": {
+      "id": "fatal_finish",
+      "grid": 539.703125,
+      "width": 97.546875,
+      "height": 151.203125,
+      "art": 19.484375,
+      "top": 19.296875,
+      "bottom": 170.5,
+      "size": 4
+    }
+  },
+  "1280x800": {
+    "adventure": {
+      "right": 1173.40625,
+      "scrollWidth": 1118,
+      "clientWidth": 1118,
+      "overlap": false
+    },
+    "arena": {
+      "right": 1173.40625,
+      "scrollWidth": 1118,
+      "clientWidth": 1118,
+      "overlap": false
+    },
+    "catalog": {
+      "id": "fatal_finish",
+      "grid": 887.28125,
+      "width": 207.734375,
+      "height": 322,
+      "art": 175.546875,
+      "top": 71.5,
+      "bottom": 393.5,
+      "size": 8
+    },
+    "deck": {
+      "id": "fatal_finish",
+      "grid": 873.578125,
+      "width": 206.15625,
+      "height": 319.546875,
+      "art": 174.15625,
+      "top": 74.453125,
+      "bottom": 394,
+      "size": 8
+    }
+  }
+}

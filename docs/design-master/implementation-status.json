@@ -1071,6 +1071,33 @@
         "이전 6경기 진행 중 저장 전환",
         "보상 중복 방지 및 초원길 진입"
       ]
+    },
+    {
+      "id": "I083",
+      "task": "T005",
+      "area": "휴대폰 가로 UI",
+      "state": "VERIFIED",
+      "decisionId": "D167",
+      "observed": "2026-12-01",
+      "evidence": "handoffs/2026-12-01-team-1-to-6-t005-mobile-layout.md",
+      "scope": "기존 모험·투기장 잘림과 제목 겹침, D157 지도 탐색, D143·D145·D167 도감·덱 편집 1×4 카드 확대. 640×300·844×390 Chromium 터치와 1280×800 전후 실측.",
+      "implementation": {
+        "branch": "codex/t005-mobile-layout",
+        "commit": "e122e24bf647f4d7a1b97fc988bca5cbb61c488f",
+        "baseCommit": "5b38af671f4148e5130a62fdfb9866b872480723",
+        "designCommit": "1d1bb999a15a74534112cf12044abafa8a09f499",
+        "version": "v0.366.0",
+        "cardVersion": "v0.31.0",
+        "deploymentCommit": "e1bad4ca0f1cfa56bb9583198aa97d3caf69c8cc",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "타입 검사, 저장·덱 회귀 31건과 Chromium UI 4건·모험 5건, PWA 빌드 및 무결성, 릴리스 데이터 검사 통과. v0.365.0 30장 덱 및 진행 중 모험 복제 저장을 공개 v0.366.0에서 복원했다."
+      },
+      "unverified": [
+        "물리 단말",
+        "작업장 6 독립 검증",
+        "D158 승인 배경 인계"
+      ]
     }
   ]
 }
