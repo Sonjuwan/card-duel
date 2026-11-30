@@ -589,7 +589,8 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   const chosen=chooseTarget(s,id,rule,target,def.kind==='minion'||def.kind==='weapon',def.kind==='spell',position as number|undefined);
   const needsSecond=spellSelectsTwoTargets(def,choiceIndex as number|undefined)&&rule!==undefined&&availableTargets(s,id,rule,true).length>1;
   let secondChosen:Character|undefined;
-  if(needsSecond){
+  const optionalSecond=def.id===pirateTrialId('grappling_hooks');
+  if(needsSecond&&(!optionalSecond||secondTarget!==undefined)){
     secondChosen=chooseTarget(s,id,rule,secondTarget,false,true);
     requireRule(chosen?.kind==='minion'&&secondChosen?.kind==='minion'&&chosen.minion!==secondChosen.minion,'서로 다른 적 하수인을 선택해야 합니다.');
   }else requireRule(secondTarget===undefined,'두 번째 대상을 지정할 수 없습니다.');

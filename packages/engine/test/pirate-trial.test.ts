@@ -98,6 +98,8 @@ test('grappling hooks freezes one or two minions and repeat freeze is not cumula
   const a=f.minion(1);
   f.play('grappling_hooks',f.aimed(a));
   const b=f.minion(1);
+  f.play('grappling_hooks',f.aimed(a));
+  assert.equal(f.state.players[1].board[1].frozenThroughTurn,undefined);
   f.play('grappling_hooks',f.aimed(a),f.aimed(b));
   assert.deepEqual(f.state.players[1].board.map(m=>m.frozenThroughTurn),[2,2]);
   f.round();
