@@ -350,6 +350,13 @@
         "distinctCardAppearance": true,
         "visualSpecStatus": "pending"
       }
+    },
+    "minorBosses": {
+      "decisionId": "D156",
+      "uniqueHeroPower": true,
+      "regionalExclusiveCardPoolSize": 36,
+      "randomSubset": true,
+      "selectionRulesStatus": "pending"
     }
   }
 }
