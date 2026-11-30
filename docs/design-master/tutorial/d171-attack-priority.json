@@ -1,0 +1,37 @@
+{
+  "decisionId": "D171",
+  "status": "CONFIRMED",
+  "moves": {
+    "scene": "ICE_SHARD_BEHIND_TAUNT",
+    "fromEncounter": 2,
+    "toEncounter": 3
+  },
+  "finisher": {
+    "encounter": 3,
+    "enemyMinion": {
+      "attack": 10,
+      "health": 10,
+      "taunt": false
+    },
+    "goal": "DIRECT_HERO_ATTACK"
+  },
+  "example": {
+    "status": "PROPOSED",
+    "playerHealth": 10,
+    "opponentHealth": 8,
+    "playerAttackers": [
+      {
+        "attack": 3,
+        "health": 2
+      },
+      {
+        "attack": 3,
+        "health": 2
+      },
+      {
+        "attack": 2,
+        "health": 3
+      }
+    ]
+  }
+}
