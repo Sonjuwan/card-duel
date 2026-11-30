@@ -1,0 +1,50 @@
+{
+  "decisionId": "D172",
+  "status": "CONFIRMED",
+  "encounter": 3,
+  "updates": "D171",
+  "rules": {
+    "turns": 2,
+    "enemyMinionRemovable": false,
+    "enemyMinionTaunt": false,
+    "goal": "DIRECT_HERO_ATTACK"
+  },
+  "example": {
+    "status": "PROPOSED",
+    "playerHeroHealth": 11,
+    "opponentHeroHealth": 8,
+    "enemyMinion": {
+      "attack": 10,
+      "health": 10,
+      "taunt": false,
+      "opponentAttacksHeroOnResponse": true
+    },
+    "playerAttackers": [
+      {
+        "attack": 2,
+        "health": 3
+      },
+      {
+        "attack": 2,
+        "health": 3
+      }
+    ],
+    "handAndDrawConstraints": [
+      "NO_EXTRA_DAMAGE",
+      "NO_REMOVAL",
+      "NO_FREEZE",
+      "NO_TAUNT",
+      "NO_HEAL_OR_ARMOR"
+    ],
+    "referenceCombat": [
+      {
+        "playerFaceDamage": 4,
+        "opponentFaceDamage": 10
+      },
+      {
+        "playerFaceDamage": 4,
+        "opponentFaceDamage": 0
+      }
+    ]
+  }
+}
