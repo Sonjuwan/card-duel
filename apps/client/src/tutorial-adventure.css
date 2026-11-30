@@ -31,3 +31,14 @@
   background:#fff0bd;outline:2px solid #6a7736;outline-offset:1px;
 }
 .adventure-training-stops button:disabled{background:#e1d7bc;color:#594b34}
+
+@media (orientation:landscape) and (max-height:540px){
+  .adventure-training-map>section{
+    max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+    overflow:auto;overscroll-behavior:contain;padding:10px 12px;
+  }
+  .adventure-training-map h1{font-size:1.45rem}
+  .adventure-training-stops{margin:.5rem 0;gap:.35rem}
+  .adventure-training-stops button{padding:.35rem;gap:.15rem}
+  .adventure-training-controls{margin-top:.5rem;flex-wrap:wrap}
+}
