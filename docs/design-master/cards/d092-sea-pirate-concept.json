@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "decisionId": "D092",
+  "status": "CONFIRMED_CONCEPT_DIRECTION",
+  "characterStatus": "DESIGN_PENDING",
+  "playable": true,
+  "theme": "중장갑을 갖춘 바다 해적",
+  "primaryWeapon": "원거리 포",
+  "defense": "방어도 활용",
+  "secondaryWeapon": "칼",
+  "primaryPlay": "준비 시간이 드는 강한 포격",
+  "source": "../SOURCES.md#d092--해상-해적-플레이어블-콘셉트",
+  "pendingDesign": "P018",
+  "effectExample": {
+    "status": "DESIGN_PENDING",
+    "cost": 3,
+    "timing": "다음 내 턴 시작",
+    "targets": "적 하수인 모두",
+    "damage": 2
+  }
+}
