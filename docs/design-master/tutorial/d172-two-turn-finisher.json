@@ -7,11 +7,13 @@
     "turns": 2,
     "enemyMinionRemovable": false,
     "enemyMinionTaunt": false,
-    "goal": "DIRECT_HERO_ATTACK"
+    "goal": "DIRECT_HERO_ATTACK",
+    "playerHeroHealth": 20,
+    "playerHeroHealthDecision": "D173"
   },
   "example": {
     "status": "PROPOSED",
-    "playerHeroHealth": 11,
+    "playerHeroHealth": 20,
     "opponentHeroHealth": 8,
     "enemyMinion": {
       "attack": 10,

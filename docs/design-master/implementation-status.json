@@ -973,6 +973,19 @@
         "엔진의 2턴 승리 및 두 번째 피격 패배",
         "앞 전투의 손패·드로우·보드 도달 경로"
       ]
+    },
+    {
+      "id": "I076",
+      "task": "T030",
+      "area": "튜토리얼 3경기 후반 생명력",
+      "state": "BASELINE",
+      "decisionId": "D173",
+      "observed": "2026-12-01",
+      "evidence": "TUTORIAL_DESIGN.md D173; tutorial/d172-two-turn-finisher.json",
+      "scope": "3경기 후반의 두 턴 마무리 장면 시작 시 플레이어 영웅의 생명력은 20이다. 10/10의 첫 공격 뒤 10이 남고 두 번째 공격을 받으면 생명력이 0이 된다.",
+      "unverified": [
+        "전투 도달 경로와 실제 게임 판정"
+      ]
     }
   ]
 }
