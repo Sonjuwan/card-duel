@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "decisionId": "D163",
+  "status": "CONFIRMED",
+  "scope": "isolated-playtest",
+  "base": "d112-pirate-playtest.json",
+  "cards": [
+    {
+      "id": "pirate_trial_loot_giant",
+      "action": "retainBaseline"
+    },
+    {
+      "id": "pirate_trial_ironclad_captain",
+      "rules": "전리품: 다른 아군 선원 모두에게 공격력 +1을 부여합니다."
+    },
+    {
+      "id": "pirate_trial_ironclad_assault",
+      "rules": "이 카드가 내 손에 있을 때 내 전리품이 발동할 때마다 이 카드의 비용이 1 감소합니다.\n전리품: 다음에 내가 내는 카드의 지연을 1 줄입니다."
+    }
+  ],
+  "pending": "선장의 6코스트 6/9 및 지원 +1은 검토안이다. 돌격대의 손패 비용 할인은 D112를 따르며, 지연이 없는 카드를 냈을 때와 보상 중첩·지연 0의 처리 순서는 검토한다."
+}
