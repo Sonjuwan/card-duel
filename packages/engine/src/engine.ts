@@ -677,6 +677,23 @@ function attackTarget(s:GameState,id:PlayerId,target:unknown):Character {
   requireRule(!taunts.length||(d.kind==='minion'&&taunts.includes(d.minion)),'도발 하수인을 먼저 공격해야 합니다.');
   return d;
 }
+function awardPirateLoot(s:GameState,source:Character,ops:Resolver):void {
+  const owner=source.player;
+  const id=source.kind==='minion'
+    ? source.minion.silenced?undefined:source.minion.cardId
+    : s.players[owner].weapon?.cardId;
+  const effects=id?pirateLootEffect(id):undefined;
+  if(!effects)return;
+  if(id===pirateTrialId('ironclad_assault')&&source.kind==='minion'&&source.minion.piratePaidDiscount){
+    source.minion.pirateLootDeathrattle=true;
+  }
+  for(const held of s.players[owner].hand){
+    if(held.cardId===pirateTrialId('loot_giant')||held.cardId===pirateTrialId('ironclad_assault')){
+      held.costDiscount=Math.min(s.catalog[held.cardId].cost,(held.costDiscount??0)+1);
+    }
+  }
+  if(effects.length)resolveEffects(s,effects,{owner,combatSource:'card'},{...ops,settle:()=>{}});
+}
 function combat(s:GameState,attacker:Character,defender:Character,attackValue:number,source:CombatSource,onContact:()=>void):boolean {
   onContact();
   emitVisual(s,{kind:'combat',target:visualTarget(defender),side:defender.player});
@@ -697,17 +714,8 @@ function combat(s:GameState,attacker:Character,defender:Character,attackValue:nu
   if(returned&&attacker.kind==='minion'&&attacker.minion.health<=0)markPirateTrialDeath(s,attacker.minion,defender.player);
   if(attacker.kind==='minion'&&attacker.minion.health<=0){attacker.minion.diedWhileAttacking=true;attacker.minion.diedInCombat=true;}
   if(defender.kind==='minion'&&defender.minion.health<=0)defender.minion.diedInCombat=true;
-  if(killed){
-    const id=attacker.kind==='minion'&&!attacker.minion.silenced?attacker.minion.cardId:attacker.kind==='hero'?s.players[attacker.player].weapon?.cardId:undefined;
-    const loot=id?pirateLootEffect(id):undefined;
-    if(loot){
-      if(attacker.kind==='minion'&&id===pirateTrialId('ironclad_assault')&&attacker.minion.piratePaidDiscount)attacker.minion.pirateLootDeathrattle=true;
-      for(const held of s.players[attacker.player].hand){
-        if(held.cardId===pirateTrialId('loot_giant')||held.cardId===pirateTrialId('ironclad_assault'))held.costDiscount=Math.min(s.catalog[held.cardId].cost,(held.costDiscount??0)+1);
-      }
-      if(loot.length)resolveEffects(s,loot,{owner:attacker.player,combatSource:'card'},{...ops,settle:()=>{}});
-    }
-  }
+  if(killed)awardPirateLoot(s,attacker,ops);
+  if(returned&&attacker.kind==='minion'&&attacker.minion.health<=0)awardPirateLoot(s,defender,ops);
   ops.settle();
   if(defender.kind==='hero'&&attacker.kind==='minion'&&s.phase==='playing'){
     for(const shield of s.players[defender.player].board)if(shield.cardId===pirateTrialId('deck_shield')&&!shield.silenced){shield.health++;shield.maxHealth++;}
