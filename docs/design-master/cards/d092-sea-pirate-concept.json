@@ -7,7 +7,7 @@
   "theme": "중장갑을 갖춘 바다 해적",
   "primaryWeapon": "원거리 포",
   "defense": "방어도 활용",
-  "secondaryWeapon": "칼",
+  "secondaryWeapon": "총과 칼",
   "primaryPlay": "준비 시간이 드는 강한 포격",
   "source": "../SOURCES.md#d092--해상-해적-플레이어블-콘셉트",
   "pendingDesign": "P018",
@@ -26,5 +26,23 @@
     "rewardFocus": "전리품 중심",
     "comparison": "전사는 무기 보너스, 해상 해적은 전리품 보상",
     "source": "../SOURCES.md#d093--해상-해적의-반응장갑과-선상-지원"
+  },
+  "weaponRoles": {
+    "decisionId": "D094",
+    "status": "CONFIRMED_CONCEPT_DIRECTION",
+    "shipCannon": {
+      "role": "준비 시간이 드는 강한 한 방",
+      "grantsLoot": false
+    },
+    "gun": {
+      "equipsInWeaponSlot": true,
+      "usesNormalHeroAttack": false,
+      "attack": "원거리 사격",
+      "grantsLoot": true
+    },
+    "sword": {
+      "grantsLoot": true
+    },
+    "source": "../SOURCES.md#d094--해상-해적의-포와-보조-무장"
   }
 }

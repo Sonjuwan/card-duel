@@ -449,7 +449,7 @@
       "status": "DESIGN_PENDING",
       "doc": "CARD_DESIGN.md",
       "decisionId": "D092",
-      "acceptance": "D092·D093에 따라 포격 대기·해결, 반응장갑의 반격, 선상 지원과 전리품 보상, 칼의 역할 및 전사와의 차이를 검토한다. 직업 편입과 개별 효과는 P018에서 관리.",
+      "acceptance": "D092–D094에 따라 포격과 반응장갑, 장착형 원거리 사격 및 칼의 역할, 총·칼의 전리품 조건을 검토한다. 직업 편입과 개별 효과는 P018에서 관리.",
       "implementation": null
     }
   ]
