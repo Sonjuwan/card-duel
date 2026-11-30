@@ -615,6 +615,16 @@
       "observed": "2026-11-30",
       "evidence": "CARD_DESIGN.md D095, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
       "scope": "해상 해적 후보의 하급 머스킷 영웅 능력에 2코스트, 무작위 적 하수인에게 피해 2를 기획 기준으로 기록했다."
+    },
+    {
+      "id": "I053",
+      "task": "T029",
+      "area": "직업·카드",
+      "state": "BASELINE",
+      "decisionId": "D096",
+      "observed": "2026-11-30",
+      "evidence": "CARD_DESIGN.md D096, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
+      "scope": "지연 하수인 도착과 선상 포격, 총격 후 칼 공격 순서의 콘셉트를 문서화했다."
     }
   ]
 }

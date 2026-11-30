@@ -55,5 +55,16 @@
     "target": "randomEnemyMinion",
     "targetBasis": "직전 영웅 능력 비교에서 사용한 적 하수인 범위",
     "source": "../SOURCES.md#d095--해상-해적의-영웅-능력"
+  },
+  "cardPacing": {
+    "decisionId": "D096",
+    "status": "CONFIRMED_CONCEPT_DIRECTION",
+    "minionArrival": "일정 턴 뒤 전장에 도착",
+    "shipCannon": "일정 턴 뒤 선상 포격 발동",
+    "combinedWeaponAttackPresentation": [
+      "총격",
+      "칼 공격"
+    ],
+    "source": "../SOURCES.md#d096--해상-해적의-증원과-포격-타이밍"
   }
 }
