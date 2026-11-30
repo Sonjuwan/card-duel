@@ -337,6 +337,14 @@
     "appliesTo": [
       "regularOpponentsAllStyles",
       "minorBosses"
-    ]
+    ],
+    "exclusiveCards": {
+      "decisionId": "D154",
+      "appliesTo": "regularOpponentsAllStyles",
+      "coveredDeckCombinations": 540,
+      "regionalTheme": true,
+      "powerTarget": "slightly-above-comparable-cards-in-role",
+      "sharingStatus": "pending"
+    }
   }
 }
