@@ -9,6 +9,7 @@ import {questDay,questTimeZone} from '../../../packages/quest-calendar.ts';
 import {PlayerGrowth,RunehallHome} from './RunehallHome.tsx';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {DawnJourney} from './DawnJourney.tsx';
+import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {homeTheme} from './world-themes.ts';
 import {readBackgroundMotion,saveBackgroundMotion,useWallpaperMode} from './wallpaper-mode.ts';
 import runehallMark from './assets/runehall-mark.svg';
@@ -277,9 +278,9 @@ function compatibleDeckEntry(entry:NamedDeck){
   }
 }
 
-export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=false,validateSelection,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,editBasicForTutorial,...props}:DeckEditorProps&{
+export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=false,validateSelection,developer=false,preview=false,pickerReady=true,pickerBlocked,startUnavailable,busy,profile,pending,editBasicForTutorial,...props}:DeckEditorProps&{
   initialScreen?:DeckScreen;integratedPicker?:boolean;validateSelection?:(deck:Deck)=>void;onPlay?:(deck:Deck)=>void;developer?:boolean;preview?:boolean;pickerReady?:boolean;
-  pickerBlocked?:boolean;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;editBasicForTutorial?:boolean;
+  pickerBlocked?:boolean;startUnavailable?:string;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;editBasicForTutorial?:boolean;
 }){
   const storage=useMemo(()=>props.storage??soloSlotStorage(1),[props.storage]);
   const [screen,setScreen]=useState(initialScreen);
@@ -302,7 +303,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
     </div>}
     {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker integratedPicker={integratedPicker} validateSelection={validateSelection} storage={storage} editBasicForTutorial={editBasicForTutorial}
       selection={selection} onSelect={setSelection} profile={profile} requireOwned={props.forceOwned}
-      ready={pickerReady} blocked={pickerBlocked} busy={busy} pending={pending} onStart={onPlay}
+      ready={pickerReady} blocked={pickerBlocked} busy={busy} pending={pending} onStart={onPlay} startUnavailable={startUnavailable}
       onBasic={()=>setScreen('basic')} onBuild={()=>setScreen('classes')}
       onEdit={entry=>{const valid=compatibleDeckEntry(entry);if(valid)build(valid);}}/></div>}
     {screen==='cards'&&<CardBrowser developer={developer}/>}
@@ -314,6 +315,13 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
     </div>}
   </section>;
 }
+function AdventureDeckSelection({slot,ownedCards}:{slot:SoloSlot;ownedCards:readonly string[]}){
+  const [draft,setDraft]=useState(()=>basicDeck(catalog,'warrior'));
+  const storage=useMemo(()=>dawnDeckStorage(slot),[slot]);
+  return <DeckWorkspace preview integratedPicker storage={storage} deck={draft} setDeck={setDraft}
+    ownedCards={ownedCards} forceOwned startUnavailable="모험 전투 준비 중"/>;
+}
+
 export { Battle } from './Battle.tsx';
 type OfflineMode='player'|'developer';
 type LobbyView='home'|'playMenu'|'more'|'play'|'decks'|'catalog'|'slots'|'rank'|'growth'|'quests'|'rewards'|'developer'|'dawn'|'dawnArena'|'dawnTest';
@@ -796,8 +804,9 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
         {standalone&&<><button type="button" data-lobby-tab="dawn" onClick={()=>openLobbyView('dawn',true)}><Sigil kind="neutral"/>모험</button>
         <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
       <div className="lobby-account" hidden={lobbyView!=='play'}>{!standalone&&!updateBlocked&&<LobbyDialog label="계정"><AccountPanel deck={deck} onLoad={editDeck} onAuthChange={reconnect} connected={connected&&!busy} maintenance={maintenance} syncEpoch={accountSync} growthEpoch={growthSync} roomEpoch={roomSync} onPlay={begin} onAccount={setAccount}/></LobbyDialog>}</div>
-      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
-        animationSpeed={animationSpeed} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:integratedUi&&lobbyView==='dawn'?
+        <PrairieStageMap animated={backgroundMotion} deckPicker={<AdventureDeckSelection key={slot} slot={slot} ownedCards={offlineProfile?.ownedCards??[]}/>}/>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
+        animationSpeed={animationSpeed} integratedUi={integratedUi} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
         picker={(draft,update,owned,launch,validate)=><DeckWorkspace preview integratedPicker storage={dawnDeckStorage(slot)} deck={draft} setDeck={update} ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch}/>}
         editor={(draft,update,owned)=><DeckEditor deck={draft} setDeck={update} hideExpansions ownedCards={owned} forceOwned storage={dawnDeckStorage(slot)}/>}/>
       :lobbyView==='play'?<div className="play-hub"><div className="play-support">

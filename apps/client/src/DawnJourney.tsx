@@ -1,4 +1,3 @@
-import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {RankCrest} from './RankCrest.tsx';
 /// <reference types="vite/client" />
 import {currentSoloNamespace,dawnPlaytestStorageKey} from './solo-slots.ts';
@@ -25,7 +24,7 @@ import {canDawnBotMove} from './dawn-duel.ts';
 import DawnWorker from './dawn.worker.ts?worker&inline';
 import './dawn-journey.css';
 
-type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;
+type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;
   picker?:(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
   onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;
   editor:(deck:Deck,update:(deck:Deck)=>void,owned:string[])=>ReactNode};
@@ -36,7 +35,7 @@ type JourneyMode='adventure'|'arena';
 function storageDeck(key:string):Deck|undefined{
   try{return JSON.parse(localStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
-export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,picker,onBattle,fullscreenMenu,editor}:Props){
+export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,picker,onBattle,fullscreenMenu,editor}:Props){
   const classicNames=useContext(ClassicNamesContext);
   const rewardCardName=({id,name}:{id:string;name:string})=>catalog[id]?displayCardName(catalog[id],classicNames):name;
   const worker=useRef<Worker|null>(null),timer=useRef<number|undefined>(undefined);
@@ -62,7 +61,6 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     returnFocusPending.current=false;
     hubHeading.current.focus();
   },[inBattle,rewards.length]);
-  const [existingJourney,setExistingJourney]=useState(false);
   const [launchMode,setLaunchMode]=useState<DawnMode>();
   const [pickerDraft,setPickerDraft]=useState<Deck>();
   const selectionDialog=useRef<HTMLDialogElement>(null);
@@ -161,8 +159,6 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       {error&&<p role="alert">{error}</p>}{cardPopup}
     </section>;
   }
-  if(integratedUi&&!trial&&initialMode==='adventure'&&!existingJourney&&!overview?.pending)
-    return <PrairieStageMap animated={backgroundMotion} onCurrentJourney={()=>setExistingJourney(true)}/>;
   if(overview===null)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
     <h2>{dawnCrossroads.name}</h2><p>모험가 마을</p>
     <button type="button" disabled={busy} onClick={()=>send({type:'journey',seed:crypto.getRandomValues(new Uint32Array(1))[0]})}>새 여행 시작</button>
@@ -175,7 +171,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const nextReward=stage.rewards.find(reward=>reward.stage_xp>rewardProgress);
   const floor=dawnStages[current.id-2]?.arena_cumulative_points_required??0;
   const target=current.arena_cumulative_points_required===360?dawnFinalTitle:dawnRank(current.arena_cumulative_points_required).name;
-  const locked=!!overview.pending;
+  const pending=overview.pending;
+  const locked=!!pending;
+  const adventurePending=integratedUi&&mode==='arena'&&pending&&pending.mode!=='arena'&&pending.mode!=='arenaPractice';
   const validate=(selected:Deck)=>validateDawnPlayerDeck(selected,catalog,owned.length-dawnCrossroads.initial_cards.length);
   const open=(next:DawnMode)=>{if(integratedUi&&picker){setPickerDraft(draft);setLaunchMode(next);}else if(legalDraft)send({type:'start',mode:next,stage:stage.id,deck:draft,animationSpeed});};
   const choose=(selected:Deck)=>{
@@ -193,7 +191,6 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const quests=Object.values(overview.quests?.active??{});
   return <section className="dawn-page" aria-label={dawnCrossroads.name} data-region={current.region}>
     <header className="dawn-heading"><div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
-      {integratedUi&&mode==='adventure'&&<button type="button" className="secondary" onClick={()=>setExistingJourney(false)}>스테이지 지도</button>}
       {!integratedUi&&<div className="dawn-tabs" role="group" aria-label="플레이 모드">
         {(['adventure','arena'] as const).map(tab=><button key={tab} type="button" aria-pressed={mode===tab} onClick={()=>{setMode(tab);setEditing(false);}}>{modes[tab]}</button>)}
       </div>}
@@ -257,7 +254,8 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       <button type="button" aria-expanded={questOpen} onClick={()=>setQuestOpen(!questOpen)}>여정 퀘스트</button>
       {!locked&&stage.id<=current.id&&(visiting||progress.complete||mode==='arena'&&progress.rankLocked||mode==='adventure'&&overview.regularWins===36)&&
         <button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open(mode==='arena'?'arenaPractice':'adventurePractice')}>{modes[mode]} 연습 시작</button>}
-      {locked?<button type="button" disabled={busy} onClick={()=>{setExistingJourney(true);send({type:'resume'});}}>{modes[overview.pending!.mode]} 이어하기</button>:!visiting&&<>
+      {pending?(adventurePending?<p role="status">저장된 모험 경기는 모험 전투가 재개될 때까지 보관됩니다.</p>:
+        <button type="button" disabled={busy} onClick={()=>send({type:'resume'})}>{modes[pending.mode]} 이어하기</button>):!visiting&&<>
         {mode==='adventure'&&overview.regularWins<36&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('adventure')}>{integratedUi?'덱 선택':'모험 전투 시작'}</button>}
         {mode==='arena'&&!progress.rankLocked&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('arena')}>{integratedUi?'덱 선택':'투기장 경기 시작'}</button>}
         {mode==='adventure'&&progress.bossReady&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('boss')}>{integratedUi?'보스 덱 선택':'보스 도전'}</button>}

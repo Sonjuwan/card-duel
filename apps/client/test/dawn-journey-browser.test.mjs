@@ -230,7 +230,7 @@ test('a real third adventure win reveals exactly the first reward card',{timeout
   assert.equal(await reward.count(),0);
 });
 
-test('the public Dawn path starts fresh, saves a real match, and leaves the official path alone',{timeout:65000},async t=>{
+test('the public Dawn map cannot start a match and leaves the official path alone',{timeout:65000},async t=>{
   const server=createSoloAppServer();
   server.prependListener('request',req=>{
     req.url=req.url.replace(/^\/(?:ui-preview|dawn-playtest)(?=\/)/,'');
@@ -277,23 +277,20 @@ test('the public Dawn path starts fresh, saves a real match, and leaves the offi
   await page.getByText('● 여명의 길목 플레이테스트',{exact:true}).waitFor({state:'attached'});
   await button('플레이').click();
   await button('모험').click();
-  await button('현재 플레이 가능한 여정').click();
-  await button('새 여행 시작').click();
-  await page.getByRole('heading',{name:'초원의 갈림길'}).waitFor();
+  const map=page.getByRole('region',{name:'모험 · 여명의 길목'});
+  await map.waitFor();
+  assert.equal(await button('현재 플레이 가능한 여정').count(),0);
   await button('덱 선택').click();
   const picker=page.getByRole('dialog',{name:'덱 선택'});
   await picker.getByRole('button',{name:'기본 덱',exact:true}).click();
   await picker.getByRole('button',{name:'성기사',exact:true}).click();
-  await picker.getByRole('button',{name:'시작',exact:true}).click();
-  await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
-  await button(/^확정/).click();
-  await page.locator('.battle.phase-playing .battle-arena').waitFor();
+  assert.ok(await picker.getByRole('button',{name:'시작',exact:true}).isDisabled());
   await page.reload();
   await button('플레이').click();
   await button('모험').click();
-  await button('모험 이어하기').click();
-  await page.locator('.battle.phase-playing .battle-arena').waitFor();
+  await map.waitFor();
+  assert.equal(await button('모험 이어하기').count(),0);
   assert.deepEqual(await readStable(),stableBefore);
-  assert.ok(await page.evaluate(async()=>(await indexedDB.databases()).some(db=>db.name==='runehall-dawn-playtest:runehall-dawn-crossroads-v1')));
+  assert.equal(await page.evaluate(async()=>(await indexedDB.databases()).some(db=>db.name==='runehall-dawn-playtest:runehall-dawn-crossroads-v1')),false);
   assert.equal(await page.evaluate(()=>navigator.serviceWorker.ready.then(sw=>sw.scope)),playtest);
 });

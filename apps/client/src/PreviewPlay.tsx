@@ -21,9 +21,9 @@ export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>
 export type DeckSelection={kind:'saved';name:string}|{kind:'basic';hero:HeroClass};
 type PickerProps={integratedPicker?:boolean;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
   profile?:AccountProfile;requireOwned?:boolean;ready?:boolean;blocked?:boolean;busy?:boolean;
-  pending?:PendingMatch;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
+  pending?:PendingMatch;startUnavailable?:string;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
 
-export function DeckPicker({integratedPicker=false,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
+export function DeckPicker({integratedPicker=false,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,startUnavailable,onStart,onBuild,onBasic,onEdit}:PickerProps){
   const [library,setLibrary]=useState(()=>checkedDeckLibrary([],storage));
   const saved=library.decks;
   const selected=selection?.kind==='saved'?saved.find(item=>item.name===selection.name):undefined;
@@ -96,13 +96,13 @@ export function DeckPicker({integratedPicker=false,validateSelection,editBasicFo
         <strong>{selected?.name??(basicHero?className[basicHero]+' 기본 덱':'덱을 선택하세요')}</strong>
         {active&&<span>{active.cards.length}/30장</span>}
       </div>}
-      {onStart&&<button type="button" className="slot-deck-primary"
-        disabled={pending?busy||pending.available!==true:!playable}
-        onClick={()=>{if(pending)pending.onRestart();else if(active)onStart(structuredClone(active));}}>
+      {(onStart||startUnavailable)&&<button type="button" className="slot-deck-primary"
+        disabled={!!startUnavailable||(pending?busy||pending.available!==true:!playable)}
+        onClick={()=>{if(pending)pending.onRestart();else if(active)onStart?.(structuredClone(active));}}>
         {pending?'새로운 게임 시작':integratedPicker?'시작':'선택한 덱으로 대전 시작'}
       </button>}
       <button type="button" className="secondary deck-delete" disabled={!selected||deleting||!!library.warning} onClick={()=>void remove()}>덱 삭제</button>
-      <small className="deck-selection-status" role="status">{library.warning||message||(blocked?'이전 버전 진행 중 경기 확인 필요':
+      <small className="deck-selection-status" role="status">{library.warning||message||startUnavailable||(blocked?'이전 버전 진행 중 경기 확인 필요':
         !ready?'저장소 확인 중…':active&&!valid?'사용할 수 없는 덱입니다.':'')}</small>
     </div>
   </section>;
