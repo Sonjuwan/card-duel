@@ -463,7 +463,8 @@
       "doc": "CARD_DESIGN.md",
       "decisionId": "D092",
       "acceptance": "D092–D097에 따라 지연 증원과 포격, 반응장갑, 장착형 사격과 총검, 전리품, 하급 머스킷을 검토한다. 총격 처치 시 칼 내구도 미소모를 기준으로 직업 편입과 개별 효과는 P018에서 관리.",
-      "implementation": null
+      "implementation": null,
+      "notes": "D103은 연계와 앞선 카드 수 조건이 없는 기본·오리지널 도적 카드 재사용 검토다. 카드별 후보는 cards/d103-pirate-reuse-candidates.json, 2·3·5·6번 인계와 1·4번 범위는 MAIN_INTEGRATION.md의 해적 검토 재개를 따른다."
     },
     {
       "id": "T030",

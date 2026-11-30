@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "decisionId": "D103",
+  "status": "DESIGN_PENDING",
+  "catalogVersion": "v0.31.0",
+  "sourceClass": "rogue",
+  "sets": ["basic", "original"],
+  "preserve": ["cardId", "effects", "cost", "stats", "rarity", "tribe"],
+  "excludedConditions": ["combo", "previousCards"],
+  "options": {
+    "A": ["masked_agent", "shadow_rapier", "needle_cut", "storm_retreat", "rapid_mission"],
+    "B": ["masked_agent", "shadow_rapier", "needle_cut", "storm_retreat", "rapid_mission", "knife_fan", "blade_burst"]
+  },
+  "recommendedOption": "A",
+  "cards": {
+    "masked_agent": {"currentName": "가면 요원", "nameProposal": "승선대 선봉", "role": "승선 교전과 아군 은신"},
+    "shadow_rapier": {"currentName": "암살자의 검", "nameProposal": "승선용 커틀러스", "role": "한 번 장착해 여러 차례 공격하는 칼"},
+    "needle_cut": {"currentName": "독칼", "nameProposal": "견제 사격", "role": "약한 피해와 카드 보급"},
+    "storm_retreat": {"currentName": "혼절시키기", "nameProposal": "갑판 밖으로", "role": "상대 전개를 늦춰 포격 준비 시간 확보"},
+    "rapid_mission": {"currentName": "전력 질주", "nameProposal": "해상 보급", "role": "장기전 손패 보충"},
+    "knife_fan": {"currentName": "칼날 부채", "nameProposal": "갑판 난전", "role": "소규모 즉발 광역 대응과 보급"},
+    "blade_burst": {"currentName": "폭풍의 칼날", "nameProposal": "무장 희생", "role": "무기를 소모하는 즉발 광역 대응"}
+  },
+  "excluded": {
+    "edwin_vancleef": "이번 턴에 앞서 다른 카드 두 장을 사용해야 하는 조건이 있음"
+  }
+}
