@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "decisionId": "D183",
+  "status": "CONFIRMED",
+  "class": "shaman",
+  "updates": "D182",
+  "primaryRoles": {
+    "elementals": "midrange",
+    "rituals": "big-deck"
+  },
+  "pending": [
+    "의식 발동과 보상",
+    "D133 애도와의 관계"
+  ]
+}
