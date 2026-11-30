@@ -605,6 +605,16 @@
       "observed": "2026-11-30",
       "evidence": "CARD_DESIGN.md D094, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
       "scope": "선상 포의 역할과 총·칼에 연결된 전리품, 총의 무기 칸 장착 및 원거리 사격 방향을 문서화했다."
+    },
+    {
+      "id": "I052",
+      "task": "T029",
+      "area": "직업·카드",
+      "state": "BASELINE",
+      "decisionId": "D095",
+      "observed": "2026-11-30",
+      "evidence": "CARD_DESIGN.md D095, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
+      "scope": "해상 해적 후보의 하급 머스킷 영웅 능력에 2코스트, 무작위 적 하수인에게 피해 2를 기획 기준으로 기록했다."
     }
   ]
 }

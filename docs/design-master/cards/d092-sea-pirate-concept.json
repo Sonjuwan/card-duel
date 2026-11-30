@@ -44,5 +44,16 @@
       "grantsLoot": true
     },
     "source": "../SOURCES.md#d094--해상-해적의-포와-보조-무장"
+  },
+  "heroPower": {
+    "decisionId": "D095",
+    "status": "CONFIRMED_CONCEPT_DIRECTION",
+    "name": "하급 머스킷",
+    "cost": 2,
+    "damage": 2,
+    "timing": "즉시",
+    "target": "randomEnemyMinion",
+    "targetBasis": "직전 영웅 능력 비교에서 사용한 적 하수인 범위",
+    "source": "../SOURCES.md#d095--해상-해적의-영웅-능력"
   }
 }
