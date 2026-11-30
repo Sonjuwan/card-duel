@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "decisionId": "D182",
+  "status": "CONFIRMED",
+  "class": "shaman",
+  "archetypes": {
+    "control": [
+      "주술",
+      "토템"
+    ],
+    "aggro": [
+      "질풍",
+      "과부하"
+    ],
+    "bigDeck": [
+      "정령",
+      "의식",
+      "애도(D133)"
+    ]
+  },
+  "pending": [
+    "의식 발동과 보상",
+    "개별 카드와 수치"
+  ]
+}

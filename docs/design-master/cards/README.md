@@ -82,3 +82,5 @@ v0.31.0 실제 데이터 607개 항목을 기존 세트 분류 코드와 확장 
 [D180 원본 효과 복귀](d180-source-effect-restoration.json)는 적용 범위와 제외 직업을 기록한다.
 
 [D181 피의 울음소리 역할](d181-warrior-gorehowl-role.json)은 전사 영웅 빅덱의 확정 슬롯을 기록한다.
+
+[D182 주술사 덱 전략](d182-shaman-archetypes.json)은 주술사 카드 후보의 전략 배치를 위한 기준이다.
