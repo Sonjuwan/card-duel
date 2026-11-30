@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "decisionId": "D091",
+  "status": "CONFIRMED",
+  "scope": {
+    "sets": ["basic", "original"],
+    "tribe": "pirate",
+    "catalogVersion": "v0.31.0"
+  },
+  "direction": "해적의 무기 외 플레이 방향은 약탈과 전리품이다.",
+  "source": "../SOURCES.md#d091--해적의-약탈과-전리품",
+  "pendingDesign": "P017",
+  "candidateEffects": [
+    {
+      "cardId": "blood_raider",
+      "status": "DESIGN_PENDING",
+      "trigger": "이 하수인이 공격으로 적 하수인을 처치하고 살아남았을 때",
+      "reward": "카드 1장 뽑기"
+    }
+  ]
+}

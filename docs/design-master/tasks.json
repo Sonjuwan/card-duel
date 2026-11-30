@@ -21,7 +21,8 @@
       "doc": "CARD_DESIGN.md",
       "decisionId": "D090",
       "acceptance": "활성 카드 ID 및 현행 효과 대조, 사용자가 작성한 새 효과를 카드별 입력란에 기록. 기존 카드명과 세계관을 기준으로 삼으며 실제 효과 변경은 확정된 카드별 범위를 적용.",
-      "implementation": null
+      "implementation": null,
+      "notes": "D091 해적 약탈·전리품 방향에 따라 기본·오리지널 해적의 적용 카드, 발동 조건과 보상 후보를 P017에서 검토."
     },
     {
       "id": "T002",

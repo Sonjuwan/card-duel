@@ -565,6 +565,16 @@
       "observed": "2026-11-30",
       "evidence": "DECISIONS.md D090 및 CARD_DESIGN.md",
       "scope": "사용자의 효과 입력과 기존 카드명·세계관 기준을 문서화했다."
+    },
+    {
+      "id": "I048",
+      "task": "T001",
+      "area": "카드",
+      "state": "BASELINE",
+      "decisionId": "D091",
+      "observed": "2026-11-30",
+      "evidence": "CARD_DESIGN.md D091, cards/d091-pirate-direction.json 및 PENDING_DESIGN.md P017",
+      "scope": "해적의 약탈·전리품 방향을 문서에 기록했다. 개별 카드 효과는 검토 단계다."
     }
   ]
 }
