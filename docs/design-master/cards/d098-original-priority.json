@@ -32,20 +32,37 @@
       "cost": 2,
       "rarity": "legendary",
       "class": "neutral",
-      "role": "초반 필드 교환에 쓰는 어그로 하수인"
+      "role": "초반 필드 교환에 쓰는 어그로 하수인",
+      "effectDirectionCandidate": "내 턴에 아군 하수인이 적 하수인을 처음 공격할 때, 그 전투에서 공격력 +1."
     },
     {
       "status": "DESIGN_PENDING",
       "cost": 8,
       "rarity": "common",
       "class": "neutral",
-      "role": "빅덱이 꺼내는 대형 하수인"
+      "role": "빅덱이 꺼내는 대형 하수인",
+      "effectDirectionCandidate": "속공으로 전장에 나온 턴에 적 하수인 하나와 교환."
     },
     {
       "status": "DESIGN_PENDING",
       "cost": 9,
-      "role": "추가 대형 하수인 비교 슬롯"
+      "role": "추가 대형 하수인 비교 슬롯",
+      "effectDirectionCandidate": "죽음의 메아리로 후속 하수인 하나 소환."
     }
   ],
-  "source": "../SOURCES.md#d098--오리지널-카드-보존과-우선-보강"
+  "source": "../SOURCES.md#d098--오리지널-카드-보존과-우선-보강",
+  "parallelReview": {
+    "decisionId": "D099",
+    "status": "CONFIRMED_REVIEW_SCOPE",
+    "optionA": [
+      2,
+      8
+    ],
+    "optionB": [
+      2,
+      8,
+      9
+    ],
+    "source": "../SOURCES.md#d099--오리지널-보강안의-병행-검토"
+  }
 }
