@@ -585,6 +585,16 @@
       "observed": "2026-11-30",
       "evidence": "CARD_DESIGN.md D092, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
       "scope": "플레이어블 캐릭터 후보의 포격·방어도·칼 방향을 문서에 기록했다. 직업 편입과 개별 효과는 검토 단계다."
+    },
+    {
+      "id": "I050",
+      "task": "T029",
+      "area": "직업·카드",
+      "state": "BASELINE",
+      "decisionId": "D093",
+      "observed": "2026-11-30",
+      "evidence": "CARD_DESIGN.md D093, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
+      "scope": "플레이어블 해상 해적 후보의 반응장갑, 선상 지원과 전리품 방향을 문서에 기록했다."
     }
   ]
 }

@@ -17,5 +17,14 @@
     "timing": "다음 내 턴 시작",
     "targets": "적 하수인 모두",
     "damage": 2
+  },
+  "refinement": {
+    "decisionId": "D093",
+    "status": "CONFIRMED_CONCEPT_DIRECTION",
+    "defense": "적의 공격에 반격하는 반응장갑",
+    "shipSupport": "배의 선상 포격이 전투를 지원",
+    "rewardFocus": "전리품 중심",
+    "comparison": "전사는 무기 보너스, 해상 해적은 전리품 보상",
+    "source": "../SOURCES.md#d093--해상-해적의-반응장갑과-선상-지원"
   }
 }
