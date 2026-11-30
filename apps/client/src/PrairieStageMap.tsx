@@ -4,7 +4,7 @@ import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog} from './data.ts';
 import {homeTheme} from './world-themes.ts';
 
-export function PrairieStageMap({animated,selected,setSelected,onCurrentJourney}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onCurrentJourney:()=>void}){
+export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJourney}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onCurrentJourney:()=>void}){
   const stage=layout.stages[selected-1];
   const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
@@ -14,7 +14,7 @@ export function PrairieStageMap({animated,selected,setSelected,onCurrentJourney}
     setSelected(layout.stages.find(item=>item.chapter===next)!.stage);
   };
   return <section className="prairie-map" aria-label="모험 · 여명의 길목">
-    <header><h2>모험 · 여명의 길목</h2><button type="button" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
+    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<h2>모험 · 여명의 길목</h2><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
     <div className="prairie-panels">
       <div className="prairie-map-left">
         <div className="prairie-landscape" aria-hidden="true"><RunehallBackdrop world={homeTheme()} animated={animated}/></div>
@@ -33,7 +33,7 @@ export function PrairieStageMap({animated,selected,setSelected,onCurrentJourney}
         <h3>{stage.stage} · {stage.name}</h3>
         <div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP 미연결" max={1} value={0}/><small>— / — XP · 전투 연결 대기</small></div>
         <button type="button" onClick={()=>rewards.current?.showModal()}>지역 보상 카드</button>
-        <button type="button" disabled>덱 선택</button>
+        <button type="button" className="secondary prairie-locked" disabled>덱 선택</button>
       </aside>
     </div>
     <dialog ref={rewards} className="lobby-dialog" aria-label="지역 보상 카드">
