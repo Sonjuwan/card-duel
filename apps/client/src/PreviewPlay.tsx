@@ -19,15 +19,16 @@ export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:Her
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
 export type DeckSelection={kind:'saved';name:string}|{kind:'basic';hero:HeroClass};
-type PickerProps={editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
+type PickerProps={integratedPicker?:boolean;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
   profile?:AccountProfile;requireOwned?:boolean;ready?:boolean;blocked?:boolean;busy?:boolean;
   pending?:PendingMatch;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
 
-export function DeckPicker({editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
+export function DeckPicker({integratedPicker=false,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
   const [library,setLibrary]=useState(()=>checkedDeckLibrary([],storage));
   const saved=library.decks;
   const selected=selection?.kind==='saved'?saved.find(item=>item.name===selection.name):undefined;
-  const [deckPage,setDeckPage]=useState(()=>Math.floor(Math.max(0,selected?saved.indexOf(selected):0)/9));
+  const pageSize=integratedPicker?8:9;
+  const [deckPage,setDeckPage]=useState(()=>Math.floor(Math.max(0,selected?saved.indexOf(selected):0)/pageSize));
   const [message,setMessage]=useState('');
   const [deleting,setDeleting]=useState(false);
   const currentLibrary=useRef(library.decks);
@@ -44,7 +45,8 @@ export function DeckPicker({editBasicForTutorial=false,storage,selection,onSelec
     try{
       validateDeck(active,catalog);
       if(requireOwned&&profile)ownedDeck(active,catalog,profile,true);
-      valid=!requireOwned||!!profile;
+      validateSelection?.(active);
+      valid=!!validateSelection||!requireOwned||!!profile;
     }catch{}
   }
   const playable=valid&&ready&&!blocked&&!busy&&!deleting&&!library.warning;
@@ -59,8 +61,8 @@ export function DeckPicker({editBasicForTutorial=false,storage,selection,onSelec
       setMessage(error instanceof Error?error.message:'저장 공간을 사용할 수 없습니다.');
     }finally{mutation.current=false;setDeleting(false);}
   };
-  const {items,page,pages}=collectionPage(saved,deckPage,9);
-  return <section className="preview-deck-select" aria-label="덱 선택">
+  const {items,page,pages}=collectionPage(saved,deckPage,pageSize);
+  return <section className={`preview-deck-select${integratedPicker?' wayrune-deck-picker':''}`} aria-label="덱 선택">
     <div className="preview-flow-heading">
       <h2>덱 선택</h2>
       {pending&&<button type="button" className="secondary deck-resume" disabled={busy||pending.available!==true}
@@ -74,7 +76,11 @@ export function DeckPicker({editBasicForTutorial=false,storage,selection,onSelec
           <span className="deck-slot-portrait" aria-hidden="true"><LocalHeroArt heroClass={item.deck.heroClass}/></span>
           <span className="deck-slot-copy"><strong>{item.name}</strong><small>{className[item.deck.heroClass]} · {item.deck.cards.length}/30장</small></span>
         </button>)}
-        {Array.from({length:9-items.length},(_,index)=><span key={index} className="preview-deck-empty" aria-hidden="true"/>)}
+        {Array.from({length:pageSize-items.length},(_,index)=><span key={index} className="preview-deck-empty" aria-hidden="true"/>)}
+        {integratedPicker&&<div className="wayrune-picker-tools">
+          <button type="button" onClick={onBuild}>새 덱 만들기</button>
+          <button type="button" disabled={!selected||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);}}>편집</button>
+        </div>}
       </div>
       <button type="button" className="secondary" aria-label="다음 덱 페이지" disabled={page+1===pages} onClick={()=>setDeckPage(page+1)}>▶</button>
       <small className="preview-deck-page-count">{page+1} / {pages}</small>
@@ -82,14 +88,18 @@ export function DeckPicker({editBasicForTutorial=false,storage,selection,onSelec
     <div className="preview-deck-shortcuts">
       <button type="button" className={`preview-deck-tile${basicHero?' chosen':''}`}
         aria-pressed={!!basicHero} onClick={onBasic}>기본 덱{basicHero&&<small>{className[basicHero]} · 30장</small>}</button>
-      <button type="button" className="preview-deck-tile" onClick={onBuild}>새 덱 만들기</button>
-      <button type="button" className="preview-deck-tile" disabled={(!selected&&!(editBasicForTutorial&&basicHero))||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);else if(editBasicForTutorial&&active)onEdit({name:'연습용 마법사 덱',deck:active});}}>편집</button>
+      {!integratedPicker&&<><button type="button" className="preview-deck-tile" onClick={onBuild}>새 덱 만들기</button>
+      <button type="button" className="preview-deck-tile" disabled={(!selected&&!(editBasicForTutorial&&basicHero))||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);else if(editBasicForTutorial&&active)onEdit({name:'연습용 마법사 덱',deck:active});}}>편집</button></>}
     </div>
     <div className="preview-deck-actions">
+      {integratedPicker&&<div className="wayrune-deck-selection">
+        <strong>{selected?.name??(basicHero?className[basicHero]+' 기본 덱':'덱을 선택하세요')}</strong>
+        {active&&<span>{active.cards.length}/30장</span>}
+      </div>}
       {onStart&&<button type="button" className="slot-deck-primary"
         disabled={pending?busy||pending.available!==true:!playable}
         onClick={()=>{if(pending)pending.onRestart();else if(active)onStart(structuredClone(active));}}>
-        {pending?'새로운 게임 시작':'선택한 덱으로 대전 시작'}
+        {pending?'새로운 게임 시작':integratedPicker?'시작':'선택한 덱으로 대전 시작'}
       </button>}
       <button type="button" className="secondary deck-delete" disabled={!selected||deleting||!!library.warning} onClick={()=>void remove()}>덱 삭제</button>
       <small className="deck-selection-status" role="status">{library.warning||message||(blocked?'이전 버전 진행 중 경기 확인 필요':

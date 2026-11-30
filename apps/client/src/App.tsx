@@ -1,3 +1,4 @@
+import {WayruneMenus} from './WayruneMenus.tsx';
 import {TutorialAdventure,readAdventure,writeAdventure} from './TutorialAdventure.tsx';
 import type {AdventureProgress} from './TutorialAdventure.tsx';
 import {isFirstTutorialLaunch} from './tutorial-progress.ts';
@@ -276,8 +277,8 @@ function compatibleDeckEntry(entry:NamedDeck){
   }
 }
 
-export function DeckWorkspace({initialScreen='select',onPlay,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,editBasicForTutorial,...props}:DeckEditorProps&{
-  initialScreen?:DeckScreen;onPlay?:(deck:Deck)=>void;developer?:boolean;preview?:boolean;pickerReady?:boolean;
+export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=false,validateSelection,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,editBasicForTutorial,...props}:DeckEditorProps&{
+  initialScreen?:DeckScreen;integratedPicker?:boolean;validateSelection?:(deck:Deck)=>void;onPlay?:(deck:Deck)=>void;developer?:boolean;preview?:boolean;pickerReady?:boolean;
   pickerBlocked?:boolean;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;editBasicForTutorial?:boolean;
 }){
   const storage=useMemo(()=>props.storage??soloSlotStorage(1),[props.storage]);
@@ -299,7 +300,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,developer=false,pre
         else build({name:'',deck:{heroClass:hero,cards:[]}});
       }}/>
     </div>}
-    {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker storage={storage} editBasicForTutorial={editBasicForTutorial}
+    {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker integratedPicker={integratedPicker} validateSelection={validateSelection} storage={storage} editBasicForTutorial={editBasicForTutorial}
       selection={selection} onSelect={setSelection} profile={profile} requireOwned={props.forceOwned}
       ready={pickerReady} blocked={pickerBlocked} busy={busy} pending={pending} onStart={onPlay}
       onBasic={()=>setScreen('basic')} onBuild={()=>setScreen('classes')}
@@ -315,7 +316,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,developer=false,pre
 }
 export { Battle } from './Battle.tsx';
 type OfflineMode='player'|'developer';
-type LobbyView='home'|'play'|'decks'|'catalog'|'slots'|'rank'|'growth'|'quests'|'rewards'|'developer'|'dawn'|'dawnArena'|'dawnTest';
+type LobbyView='home'|'playMenu'|'more'|'play'|'decks'|'catalog'|'slots'|'rank'|'growth'|'quests'|'rewards'|'developer'|'dawn'|'dawnArena'|'dawnTest';
 type AppProps={initialLobbyView?:LobbyView;standalone?:boolean;workerFactory?:()=>Worker;initialAiProfile?:import('../../../packages/protocol.ts').PublicAiProfile;initialOfflineMode?:OfflineMode};
 export function App(props:AppProps={}){
   const [slot,setSlot]=useState<SoloSlot>(()=>props.standalone?readSelectedSlot():1);
@@ -357,6 +358,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
+  const integratedUi=standalone&&namespace==='dawn-playtest';
   const makeWorker=(target:SoloSlot,developerFree=false)=>{
     if(!baseWorkerFactory)throw Error('저장 슬롯 작업 스레드가 없습니다.');
     const generation=standalone?readSlotReset(target,namespace).generation:'';
@@ -538,7 +540,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     const safety=(event:Event)=>{
       const {respond}=(event as CustomEvent<{respond:(reason:string|null)=>void}>).detail;
       respond(room||dawnPlaying||workerRef.current||busyRef.current?'진행 중인 대전을 저장하고 메인 메뉴로 돌아오세요.':
-        lobbyView!=='home'?'다른 게임 화면의 작업을 저장하고 메인 메뉴로 돌아오세요.':
+        lobbyView!=='home'&&!(integratedUi&&lobbyView==='more')?'다른 게임 화면의 작업을 저장하고 메인 메뉴로 돌아오세요.':
         saveRetryable||!draftStored||saveAvailable!==true||
           persistedDraft.current?.deck!==deck||persistedDraft.current.mode!==offlineMode||
           persistedSettings.current!==soloSettings?'저장 상태를 확인할 수 없습니다. 저장을 확인한 뒤 다시 시도하세요.':null);
@@ -547,9 +549,16 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     return ()=>window.removeEventListener('card-duel-update-safety',safety);
   },[standalone,room,dawnPlaying,saveRetryable,draftStored,saveAvailable,lobbyView,offlineMode,deck,soloSettings]);
   useEffect(()=>{
-    if(standalone&&lobbyView==='home'&&!room)window.dispatchEvent(new Event('card-duel-update-home'));
+    if(standalone&&(lobbyView==='home'||integratedUi&&lobbyView==='more')&&!room)window.dispatchEvent(new Event('card-duel-update-home'));
   },[standalone,lobbyView,room]);
+  const lobbyHistory=useRef<LobbyView[]>([]);
+  const backLobby=()=>{
+    const previous=lobbyHistory.current.pop()??'home';
+    setLobbyView(previous);
+    requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLElement>(`[data-lobby-tab="${lobbyView}"]`)?.focus());
+  };
   const openLobbyView=(next:Exclude<LobbyView,'home'>,restoreFocus=false,cardId?:string)=>{
+    if(integratedUi&&next!==lobbyView)lobbyHistory.current.push(lobbyView);
     setCatalogFocus(cardId);
     setLobbyView(next);screenScrollRef.current?.scrollTo(0,0);
     // A screen-switching action disappears when its old panel unmounts.
@@ -750,45 +759,46 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const activeProfile=standalone?offlineProfile:account?.profile;
   const onHome=!room&&lobbyView==='home';
   const wallpaper=useWallpaperMode();
-  const enjoyingWallpaper=onHome&&wallpaper.open;
+  const enjoyingWallpaper=(onHome||integratedUi&&lobbyView==='more')&&wallpaper.open;
   const [backgroundMotion,setBackgroundMotion]=useState(readBackgroundMotion);
   const [motionStored,setMotionStored]=useState(true);
   const changeBackgroundMotion=(enabled:boolean)=>{
     setBackgroundMotion(enabled);
     setMotionStored(saveBackgroundMotion(enabled));
   };
-  const world=onHome?homeTheme(activeProfile,localGrowth):undefined;
+  const world=integratedUi&&!room&&!dawnPlaying?homeTheme():onHome?homeTheme(activeProfile,localGrowth):undefined;
   const wallpaperButton=<button type="button" className="rh-open-wallpaper" onClick={event=>wallpaper.enter(event.currentTarget)}>배경화면 보기</button>;
 
   const playerHero=room?.state?.self.heroClass;
   const portraitMastery=activeProfile&&playerHero&&!room?.developerTest&&!room?.developerFree
     ?masteryTier(careerOf(activeProfile).heroes[playerHero]?.xp??0):0;
-  return <main className={room||dawnPlaying?'game-main':lossOnExit?'lobby-main preview-lobby':'lobby-main'} data-game-viewport="landscape" data-home-backdrop={onHome||undefined} data-wallpaper={enjoyingWallpaper||undefined}
+  return <main className={room||dawnPlaying?'game-main':lossOnExit?'lobby-main preview-lobby':'lobby-main'} data-game-viewport="landscape" data-home-backdrop={!!world||undefined} data-wayrune-outside={integratedUi&&!room&&!dawnPlaying||undefined} data-wallpaper={enjoyingWallpaper||undefined}
     onPointerMove={enjoyingWallpaper?wallpaper.reveal:undefined} onPointerDown={enjoyingWallpaper?wallpaper.reveal:undefined}>
     {world&&<RunehallBackdrop key={world.id} world={world} animated={backgroundMotion}/>}
     {enjoyingWallpaper&&<button type="button" ref={wallpaper.exit} className="rh-close-wallpaper" data-revealed={wallpaper.revealed}
-      onClick={wallpaper.leave}>메인 화면으로 돌아가기</button>}
+      onClick={wallpaper.leave}>{integratedUi?'배경 보기 닫기':'메인 화면으로 돌아가기'}</button>}
     <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?(namespace==='dawn-playtest'?'● 여명의 길목 플레이테스트':'● 오프라인 솔로'):connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
     <div className="screen-content" id="card-duel-screen" ref={screenScrollRef} inert={enjoyingWallpaper} aria-hidden={enjoyingWallpaper||undefined}>
-    {!room&&!dawnPlaying&&<div className="lobby-settings-entry" ref={settingsEntry}><LobbyDialog label="설정" icon="⚙">{tutorialSettings}<AudioMixer/>
+    {!room&&!dawnPlaying&&(!integratedUi||onHome)&&<div className="lobby-settings-entry" ref={settingsEntry}><LobbyDialog label="설정" icon="⚙">{tutorialSettings}<AudioMixer/>
       <label className="rh-motion-setting"><input type="checkbox" checked={backgroundMotion} onChange={event=>changeBackgroundMotion(event.currentTarget.checked)}/>배경 애니메이션</label>
-      {!motionStored&&<p role="status">현재 화면에 적용했습니다. 브라우저에 설정을 저장할 수 없습니다.</p>}{standalone&&<OfflineStatus/>}{standalone&&<SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/>}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
+      {!motionStored&&<p role="status">현재 화면에 적용했습니다. 브라우저에 설정을 저장할 수 없습니다.</p>}{standalone&&(integratedUi?<details><summary>저장 및 설치 관리</summary><OfflineStatus/><SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/></details>:<><OfflineStatus/><SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/></>)}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
     {toast&&!error&&!room&&(!toast.homeOnly||lobbyView==='home')&&<ToastNotice key={toast.text} kind={toast.kind}>{toast.text}</ToastNotice>}
     {(error||workerStalled)&&<div className="error game-error-toast" role="alert">{error||'기기 AI 작업 응답을 기다리는 중입니다.'}{workerStalled?<><small>응답을 기다리거나 마지막으로 저장된 상태를 복구할 수 있습니다.</small><button type="button" className="secondary" onClick={recoverStalledWorker}>마지막 저장으로 복구</button></>:<button className="secondary" onClick={()=>setError('')}>닫기</button>}</div>}
     {updatePending&&<div className="account-maintenance" role="status">서버에 새 게임 버전이 준비되었습니다. 지금 기기 AI 대전은 유지되며 로비로 돌아가면 최신 버전이 적용됩니다. 카드 설정이 달라진 경우 이전 저장 경기의 이어하기는 제한될 수 있으니 현재 경기를 마치는 것을 권장합니다.</div>}
     {updateBlocked&&!updatePending&&<div className="account-maintenance" role="alert">최신 서버와 화면 버전이 일치하지 않습니다. 반복 새로고침을 막기 위해 자동 갱신을 중단했습니다. 계정 대전은 최신 화면으로 갱신한 뒤 이용하세요. <button type="button" className="secondary" disabled={!!workerRef.current} onClick={()=>window.location.reload()}>최신 화면 다시 불러오기</button></div>}
     {!room&&(rewardPopup.length>0||promotion)&&<RewardReveal cards={rewardPopup} growth={localGrowth??offlineGrowth(catalog)} rank={promotion} onClose={closeRewardReveal}/>}
     {room?<Battle fullscreenMenu={setBattleLandscapeMenu} compactUi={lossOnExit} mastery={portraitMastery} key={room.code} room={room} send={send} leave={leave} intentEpoch={intentEpoch} connected={connected||onDevice} busy={busy} onRematch={onDevice&&!updatePending&&!room.ranked&&!saveRetryable?rematch:undefined} onPause={onDevice&&(battleSaveAvailable||saveRetryable)?()=>{if(updatePending&&room.status==='playing'&&releaseRef.current.catalog!==catalogHash&&!window.confirm('새 카드 버전에서는 이 저장 경기를 복원하지 못할 수 있습니다. 그래도 저장하고 업데이트할까요?'))return;localCommand('pause');}:room.ranked&&!onDevice?pauseAccount:undefined} onRetrySave={onDevice&&saveRetryable?()=>localCommand('retrySave'):undefined} saveRetryable={onDevice&&saveRetryable} savePending={onDevice&&busy} autoSaved={onDevice?!!battleSaveAvailable:room.ranked||room.ownedPvp||room.developerTest?true:undefined}/>:<>
-      {lobbyView==='home'?lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
+      {lobbyView==='home'?integratedUi?<WayruneMenus view="home" open={next=>{setEnterDeckEditor(false);openLobbyView(next,true);}} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
         fullscreenMenu={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton} onOpen={view=>{
           if(view==='play'){setEnterDeckEditor(false);openLobbyView('decks',true);}
           else openLobbyView(view,true);
         }}/>:<nav ref={setLandscapeMenu} className="lobby-tabs lobby-home" aria-label="게임 메뉴"><button type="button" data-lobby-tab="play" onClick={()=>{setEnterDeckEditor(false);openLobbyView('decks',true);}}><Sigil kind="warrior"/>대전</button>
         {standalone&&<><button type="button" data-lobby-tab="dawn" onClick={()=>openLobbyView('dawn',true)}><Sigil kind="neutral"/>모험</button>
-        <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label="메인으로">{lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
+        <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
       <div className="lobby-account" hidden={lobbyView!=='play'}>{!standalone&&!updateBlocked&&<LobbyDialog label="계정"><AccountPanel deck={deck} onLoad={editDeck} onAuthChange={reconnect} connected={connected&&!busy} maintenance={maintenance} syncEpoch={accountSync} growthEpoch={growthSync} roomEpoch={roomSync} onPlay={begin} onAccount={setAccount}/></LobbyDialog>}</div>
-      {standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
-        animationSpeed={animationSpeed} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
+        animationSpeed={animationSpeed} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+        picker={(draft,update,owned,launch,validate)=><DeckWorkspace preview integratedPicker storage={dawnDeckStorage(slot)} deck={draft} setDeck={update} ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch}/>}
         editor={(draft,update,owned)=><DeckEditor deck={draft} setDeck={update} hideExpansions ownedCards={owned} forceOwned storage={dawnDeckStorage(slot)}/>}/>
       :lobbyView==='play'?<div className="play-hub"><div className="play-support">
       {savedMatch&&!lossOnExit&&<button disabled={busy||saveAvailable===undefined} onClick={resumeLocal}>{savedMatch.phase==='finished'?'결과 보기':'이어하기'}</button>}
@@ -799,7 +809,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     :lobbyView==='rewards'&&lossOnExit?<PreviewRewards profile={offlineProfile} growth={developerGrowth??localGrowth}
       onCatalog={id=>openLobbyView('catalog',true,id)}/>
     :lobbyView==='developer'&&lossOnExit?<PreviewDeveloper mode={offlineMode} onMode={switchOfflineMode}>{offlineMode==='developer'&&<button type="button" className="secondary" onClick={()=>openLobbyView('dawnTest',true)}>여명의 길목 시험</button>}<button type="button" className="secondary" onClick={()=>openLobbyView('catalog',true)}>카드 도감</button><DeveloperFreePlay selection={freeSelection} onSelection={setFreeSelection} saved={readDecks(developerDeckStorage)} draft={deck} catalog={catalog} onEdit={hero=>{if(deck.heroClass!==hero)editDeck({heroClass:hero,cards:[]});setEnterDeckEditor(true);openLobbyView('decks',true);}} busy={busy} ready={freeSave?.available} onStart={beginDeveloperFree} onResume={freeSave?.save&&freeSave.save.phase!=='finished'?resumeDeveloperFree:undefined}/>{localGrowth&&<OfflineDeveloperPanel growth={localGrowth} deck={deck} busy={busy} onBuild={()=>{setEnterDeckEditor(false);openLobbyView('decks',true);}} onStart={(rank,experiment)=>beginLocal(resolveSolo(soloSettings,random32()),deck,false,rank,experiment)}/>}</PreviewDeveloper>
-    :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards.filter(id=>!isExpansionCardId(id)):[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit}
+    :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards.filter(id=>!isExpansionCardId(id)):[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit} integratedPicker={integratedUi}
         developer={standalone?offlineMode==='developer':account?.role==='developer'}
         storage={standalone&&offlineMode==='developer'?developerDeckStorage:storage}
         onPlay={current=>{

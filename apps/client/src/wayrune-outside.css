@@ -1,0 +1,80 @@
+[data-wayrune-outside]>.screen-content{position:relative}
+.wayrune-menu{max-width:min(460px,75vw);margin:auto;position:relative;display:grid;gap:8px;text-align:center}
+.wayrune-menu h1,.wayrune-menu h2{margin:0;color:#ffe9ba;text-shadow:0 2px 8px #21190f}
+.wayrune-menu h1{font-size:clamp(32px,7dvh,66px)}
+.wayrune-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.wayrune-menu button{min-height:36px}
+.prairie-map{display:flex;flex-direction:column;position:relative;min-height:0;height:100%;padding:6px 12px;gap:6px}
+.prairie-map>header{display:flex;gap:10px;align-items:center;justify-content:center;padding-inline:75px}
+.prairie-map h2{margin:0;font-size:clamp(15px,3dvh,26px)}
+.prairie-panels{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:8px;min-height:0;flex:1}
+.prairie-map-left,.prairie-progress{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+.prairie-landscape{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ab8954;border-radius:8px;flex:1}
+.prairie-chapters,.prairie-stages{display:flex;align-items:center;justify-content:center;gap:6px}
+.prairie-stages button{border-radius:50%;width:36px;height:36px;padding:0}
+.prairie-stages button[aria-pressed=true]{outline:2px solid #ffe0a0}
+.prairie-progress{padding:8px;overflow:auto;background:#261d16ed;border-radius:8px}
+.prairie-progress h3{border:1px solid #ad8954;margin:0;padding:7px}
+.prairie-progress progress{display:block;width:100%;accent-color:#f1c452}
+.wayrune-picker-tools{display:grid;gap:3px;align-content:center}
+.wayrune-picker-tools button{padding:3px;font-size:clamp(9px,2dvh,14px)}
+.wayrune-campaign-picker{width:min(96vw,1050px);height:min(96dvh,760px);max-width:none;max-height:none;overflow:auto;color:#ffe7b7;background:#29231d;border:1px solid #ae8952}
+.wayrune-campaign-picker .deck-workspace{min-height:calc(100% - 45px)}
+.wayrune-honor .rank-crest{width:48px;vertical-align:middle}
+.wayrune-honors>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.wayrune-honors figure{margin:0;text-align:center}
+.wayrune-honors .rank-crest{width:min(100%,75px)}
+@media (orientation:landscape){
+  [data-wayrune-outside].lobby-main .collection-workspace .collection-body .collection-book .collection-item{
+    --copy-badge-width:0px;
+    --cell-card-width:min(calc(100cqw - 2px),calc((100cqh - 15px)/1.55));
+  }
+  [data-wayrune-outside].lobby-main .collection-workspace .collection-body .collection-book .collection-item>.battle-card,
+  [data-wayrune-outside].lobby-main .collection-workspace .collection-body .collection-book .collection-item>.collection-blank,
+  [data-wayrune-outside].lobby-main .collection-workspace .collection-body .collection-book .collection-item>.collection-read-card{translate:0 -7px}
+  [data-wayrune-outside].lobby-main .collection-workspace .collection-body .collection-book .collection-item>.collection-copy-badge{
+    inset-inline-start:50%;top:calc(50% + var(--cell-card-width)*.775 - 6px);
+    transform:translateX(-50%);
+  }
+}
+
+[data-wayrune-outside][data-wallpaper] .wayrune-menu{visibility:hidden}
+[data-wayrune-outside] .dawn-objectives progress{accent-color:#f1c452}
+[data-wayrune-outside] .preview-deck-grid .wayrune-picker-tools{min-height:0;overflow:auto}
+[data-wayrune-outside] .wayrune-campaign-picker>.deck-workspace{height:calc(100% - 44px)}
+[data-wayrune-outside] .wayrune-campaign-picker .deck-builder.collection-workspace{min-height:225px}
+
+.lobby-main[data-wayrune-outside] .floating-home button{
+  width:auto;min-width:61px;font-size:13px;white-space:nowrap;padding-inline:6px;
+}
+.lobby-main[data-wayrune-outside] .preview-deck-select.wayrune-deck-picker{
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(105px,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto;
+}
+.wayrune-deck-picker>.preview-flow-heading{grid-column:1/-1}
+.wayrune-deck-picker>.preview-deck-pages{grid-area:2/1}
+.wayrune-deck-picker>.preview-deck-shortcuts{grid-area:3/1;grid-template-columns:1fr!important;max-width:220px}
+.lobby-main .wayrune-deck-picker>.preview-deck-actions{
+  grid-area:2/2/4;display:flex;flex-direction:column;justify-content:center;gap:6px;
+}
+.wayrune-deck-selection{display:grid;text-align:center;gap:3px;overflow-wrap:anywhere}
+@media (orientation:landscape) and (max-height:540px){
+  .lobby-main.preview-lobby[data-wayrune-outside] .integrated-browser .collection-body .book-with-tabs>.collection-spread{
+    grid-template-columns:38px minmax(0,1fr) 38px;grid-template-rows:minmax(0,1fr) 29px;
+  }
+  .lobby-main.preview-lobby[data-wayrune-outside] .integrated-browser .collection-body .collection-spread>.book-edge{
+    grid-area:2/1;width:100%;height:100%;min-height:0;inset:auto;position:static;
+  }
+  .lobby-main.preview-lobby[data-wayrune-outside] .integrated-browser .collection-body .collection-spread>.book-edge:nth-last-child(2){
+    grid-area:2/3;
+  }
+  .lobby-main.preview-lobby[data-wayrune-outside] .integrated-browser .collection-body .collection-book{
+    grid-area:1/1/2/4;
+  }
+}
+.lobby-main.preview-lobby[data-wayrune-outside] .floating-home{
+  right:auto;left:max(6px,env(safe-area-inset-left));
+}
+[data-wayrune-outside] .screen-content:has(.deck-workspace [data-deck-screen]:is([data-deck-screen=build],[data-deck-screen=classes],[data-deck-screen=basic]))>.floating-home{
+  display:none;
+}

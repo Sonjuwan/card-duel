@@ -1,0 +1,362 @@
+{
+  "decisionId": "D152",
+  "baselineCardVersion": "0.31.0",
+  "chapters": [
+    "교역로의 이상",
+    "사라진 마차",
+    "호송로 복구",
+    "화물 추적",
+    "마지막 회수"
+  ],
+  "regularOpponentsPerStage": 9,
+  "minorBossesPerStage": 1,
+  "classRewardCardsPerClassPerStage": 1,
+  "finalBosses": 1,
+  "stage15OpponentSlotsFromLegendaryPool": 10,
+  "finalBossSlotsFromLegendaryPool": 1,
+  "stages": [
+    {
+      "stage": 1,
+      "chapter": 1,
+      "name": "마을 밖 검문소",
+      "rewardRarity": "common",
+      "neutralRewardCardIds": [
+        "crystal_sentinel",
+        "field_medic",
+        "silver_knight",
+        "harsh_sergeant",
+        "silver_squire",
+        "young_brewer",
+        "moon_priestess"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "war_banner",
+        "junior_inventor",
+        "citadel_champion"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 2,
+      "chapter": 1,
+      "name": "바람의 목초지",
+      "rewardRarity": "common",
+      "neutralRewardCardIds": [
+        "night_cat",
+        "pack_wolf",
+        "young_hawk",
+        "silent_owl",
+        "jungle_cat",
+        "jungle_tiger",
+        "wind_harpy"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "wolf",
+        "wild_boar",
+        "iron_bear"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 3,
+      "chapter": 1,
+      "name": "버려진 야영지",
+      "rewardRarity": "common",
+      "neutralRewardCardIds": [
+        "courier",
+        "battle_watcher",
+        "pain_scholar",
+        "plague_gnome",
+        "tauren_guard",
+        "heavy_shield",
+        "cult_master"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "archer",
+        "citadel_knight",
+        "shadow_blade"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 4,
+      "chapter": 2,
+      "name": "강나루 화물창고",
+      "rewardRarity": "common",
+      "neutralRewardCardIds": [
+        "blade_raider",
+        "deckhand",
+        "weapon_smith",
+        "venture_merc",
+        "iron_dwarf",
+        "old_brewer",
+        "blood_raider"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "swift_horse",
+        "port_guard",
+        "rust_collector"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 5,
+      "chapter": 2,
+      "name": "끊어진 길표식",
+      "rewardRarity": "common",
+      "neutralRewardCardIds": [
+        "scarred_rager",
+        "chaos_bomber",
+        "wind_farseer",
+        "spell_breaker",
+        "harvest_golem",
+        "raging_wolf"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "boar_trapper",
+        "frost_commander",
+        "arena_berserker",
+        "arena_master"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 6,
+      "chapter": 2,
+      "name": "갈대 늪 건널목",
+      "rewardRarity": "common",
+      "neutralRewardCardIds": [
+        "fen_creeper",
+        "wisp",
+        "scarlet_knight",
+        "frost_elemental",
+        "stone_warden",
+        "faerie_drake"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "river_lizard",
+        "oasis_turtle",
+        "herb_doctor",
+        "frost_guard"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 7,
+      "chapter": 3,
+      "name": "호위대 집결지",
+      "rewardRarity": "rare",
+      "neutralRewardCardIds": [
+        "light_warden",
+        "young_priestess",
+        "sun_walker",
+        "sun_protector",
+        "silver_champion",
+        "crowd_recruiter",
+        "wild_pyromancer",
+        "master_smith"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "citadel_guard",
+        "dawn_cleric"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 8,
+      "chapter": 3,
+      "name": "마차 수리터",
+      "rewardRarity": "rare",
+      "neutralRewardCardIds": [
+        "tax_collector",
+        "alarm_bot",
+        "ancient_watcher",
+        "tiny_summoner",
+        "arcane_golem",
+        "abomination",
+        "demolisher"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "clockwork_smith",
+        "senior_inventor",
+        "war_construct"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 9,
+      "chapter": 3,
+      "name": "유랑 상단 집결지",
+      "rewardRarity": "rare",
+      "neutralRewardCardIds": [
+        "banner_captain",
+        "quest_adventurer",
+        "twilight_drake",
+        "mana_addict",
+        "azure_drake",
+        "ancient_mage",
+        "secret_keeper"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "tower_mage",
+        "cave_mage",
+        "high_mage"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 10,
+      "chapter": 4,
+      "name": "갈대나루 교섭",
+      "rewardRarity": "rare",
+      "neutralRewardCardIds": [
+        "venom_snake",
+        "injured_sword",
+        "cold_oracle",
+        "mad_alchemist",
+        "cold_seer",
+        "tide_caller",
+        "stampede_kodo"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "reef_scout",
+        "reef_guard",
+        "reef_charger"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 11,
+      "chapter": 4,
+      "name": "탈취 화물 창고",
+      "rewardRarity": "rare",
+      "neutralRewardCardIds": [
+        "raven_assassin",
+        "angry_chicken",
+        "auctioneer",
+        "imp_master",
+        "knife_juggler",
+        "blood_corsair",
+        "violet_teacher"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "rocket_raider",
+        "moon_healer",
+        "silver_gorilla"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    },
+    {
+      "stage": 12,
+      "chapter": 4,
+      "name": "범람한 나루",
+      "rewardRarity": "epic",
+      "neutralRewardCardIds": [
+        "murloc_warleader",
+        "hungry_crab",
+        "sea_giant"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "reef_oracle"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 6
+    },
+    {
+      "stage": 13,
+      "chapter": 5,
+      "name": "무너진 산길 초소",
+      "rewardRarity": "epic",
+      "neutralRewardCardIds": [
+        "doomsayer",
+        "blood_knight",
+        "faceless_manipulator",
+        "mountain_giant"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "ogre"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 5
+    },
+    {
+      "stage": 14,
+      "chapter": 5,
+      "name": "불탄 화물 야영지",
+      "rewardRarity": "epic",
+      "neutralRewardCardIds": [
+        "big_game_hunter",
+        "southsea_captain",
+        "molten_giant",
+        "captains_parrot"
+      ],
+      "temporaryBasicOpponentCardIds": [
+        "lava_rager"
+      ],
+      "additionalOpponentSlotsFromLegendaryPool": 5
+    },
+    {
+      "stage": 15,
+      "chapter": 5,
+      "name": "마지막 화물 인수장",
+      "rewardRarity": "legendary",
+      "neutralRewardCardIds": [
+        "bloodmage_thalnos",
+        "lorewalker_cho",
+        "millhouse_manastorm",
+        "nat_pagle",
+        "king_mukla",
+        "tinkmaster_overspark",
+        "old_murk_eye",
+        "captain_greenskin",
+        "harrison_jones",
+        "leeroy_jenkins",
+        "cairne_bloodhoof",
+        "the_black_knight",
+        "sylvanas_windrunner",
+        "hogger",
+        "illidan_stormrage",
+        "baron_geddon",
+        "gruul",
+        "ragnaros",
+        "alexstrasza",
+        "malygos",
+        "nozdormu",
+        "onyxia",
+        "ysera",
+        "deathwing",
+        "gelbin_mekkatorque",
+        "elite_tauren_chieftain",
+        "the_beast"
+      ],
+      "temporaryBasicOpponentCardIds": [],
+      "additionalOpponentSlotsFromLegendaryPool": 0
+    }
+  ],
+  "opponentDeckPolicy": {
+    "decisionId": "D153",
+    "prioritizeStageMinions": true,
+    "appliesTo": [
+      "regularOpponentsAllStyles",
+      "minorBosses"
+    ],
+    "exclusiveCards": {
+      "decisionId": "D154",
+      "appliesTo": "regularOpponentsAllStyles",
+      "coveredDeckCombinations": 540,
+      "regionalTheme": true,
+      "powerTarget": "slightly-above-comparable-cards-in-role",
+      "sharingStatus": "pending",
+      "presentation": {
+        "decisionId": "D155",
+        "distinctCardAppearance": true,
+        "visualSpecStatus": "pending"
+      }
+    },
+    "minorBosses": {
+      "decisionId": "D156",
+      "uniqueHeroPower": true,
+      "regionalExclusiveCardPoolSize": 36,
+      "randomSubset": true,
+      "selectionRulesStatus": "pending"
+    }
+  }
+}

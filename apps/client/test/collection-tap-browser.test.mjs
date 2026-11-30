@@ -48,7 +48,7 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
       const settings=document.querySelector('.lobby-settings-entry>button'),home=document.querySelector('.floating-home>button');
       const toolbar=workspace.querySelector('.collection-toolbar'),buttons=[...toolbar.querySelectorAll(':scope>button')];
       const back=document.querySelector('.preview-deck-back');
-      const left=[settings,...buttons],right=mode==='builder'?[back,home]:[home];
+      const left=[settings,...buttons].filter(Boolean),right=mode==='builder'?[back]:[home];
       const row=left.concat(right);
       const overlap=row.some((a,i)=>row.slice(i+1).some(b=>{const x=box(a),y=box(b);return x.left<y.right-.5&&x.right>y.left+.5&&x.top<y.bottom-.5&&x.bottom>y.top+.5;}));
       const badges=[...book.querySelectorAll('.collection-copy-badge')];
@@ -101,8 +101,8 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
   const detail=page.getByRole('dialog',{name:'카드 확대 상세'});
   assert.equal(await detail.count(),0);
   assert.ok(await cards.first().locator('.card-copy').isVisible());
-  await page.getByRole('button',{name:'메인으로',exact:true}).tap();
-  await page.getByRole('button',{name:'대전',exact:true}).tap();
+  await page.getByRole('button',{name:'뒤로',exact:true}).tap();
+  await page.getByRole('button',{name:'덱 편집',exact:true}).tap();
   await page.getByRole('button',{name:'새 덱 만들기',exact:true}).tap();
   await page.getByRole('button',{name:'전사',exact:true}).tap();
   const builder=page.locator('.deck-builder'),count=builder.locator('.deck-live-count');
@@ -171,7 +171,9 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
     assert.equal(occupied+empty,4);
   }
   await checkLastPage(builder);
-  await page.getByRole('button',{name:'메인으로',exact:true}).tap();
+  await page.getByRole('button',{name:'← 덱 목록',exact:true}).tap();
+  await page.getByRole('button',{name:'뒤로',exact:true}).tap();
+  await page.getByRole('button',{name:'기타',exact:true}).tap();
   await page.getByRole('button',{name:'개발자 모드',exact:true}).tap();
   await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).tap();
   await page.getByRole('button',{name:'시험 덱 구성',exact:true}).tap();
@@ -231,7 +233,8 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
   await builder.getByRole('button',{name:'카드 필터',exact:true}).tap();
   await filters.getByRole('button',{name:'필터 초기화',exact:true}).tap();
   await filters.getByRole('button',{name:'닫기',exact:true}).tap();
-  await page.getByRole('button',{name:'메인으로',exact:true}).tap();
+  await page.getByRole('button',{name:'← 덱 목록',exact:true}).tap();
+  await page.getByRole('button',{name:'뒤로',exact:true}).tap();
   await page.getByRole('button',{name:'카드 도감',exact:true}).tap();
   await catalog.getByRole('button',{name:'공용',exact:true}).tap();
   await checkLastPage(catalog);
