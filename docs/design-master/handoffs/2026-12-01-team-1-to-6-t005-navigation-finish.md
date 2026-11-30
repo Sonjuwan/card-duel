@@ -9,3 +9,6 @@
 - 물리 단말 미검증. 기존 카드·효과, 엔진, 저장·보상, AI 연구 및 확장팩 자료에는 변경이 없다.
 
 [640×300 지도](t005-navigation-finish-evidence/map-640x300.png) · [844×390 지도](t005-navigation-finish-evidence/map-844x390.png) · [1280×800 지도](t005-navigation-finish-evidence/map-1280x800.png) · [844×390 설치 알림과 덱 목록](t005-navigation-finish-evidence/banner-844x390.png)
+
+- 타입 검사, 관련 회귀 34/34, 튜토리얼 규칙 13/13, Chromium 통합·덱 알림·카드책 3/3, 모험·투기장 5/5, 튜토리얼 6/6(실제 브라우저 조작 6경기 완주 포함) 통과. 640×300·844×390·1024×768·1280×800, 알림 별도 1366×768. 릴리스 데이터 607 카드·챔피언 2개·체크섬 6개 및 PWA 패키지 313658b91532 무결성 통과.
+- 공개 v0.365.0에서 v0.364.0의 30장 복제 덱과 진행 중 모험 저장을 복원했다. 전투 진입·결과·복귀와 선택한 15번 스테이지로 뒤로가기를 확인했다. 정식 v0.357.0과 ui-preview 자산 보존 확인. [Pages](https://github.com/Sonjuwan/card-duel/commit/89f4acaf2b9e6fde7e2aa15989215a16a2f6bc5a)
