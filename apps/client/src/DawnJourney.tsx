@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import {currentSoloNamespace,dawnPlaytestStorageKey} from './solo-slots.ts';
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useContext,useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnMatchCatalog} from '../../../packages/campaign/match.ts';
@@ -17,6 +17,7 @@ import {Battle} from './Battle.tsx';
 import {BattleCard,CardInspector} from './battle-pieces.tsx';
 import {LocalHeroArt} from './local-art.tsx';
 import {className} from './data.ts';
+import {ClassicNamesContext,displayCardName} from './card-names.ts';
 import type {DawnOverview,DawnRequest,DawnResponse} from './dawn-protocol.ts';
 import {canDawnBotMove} from './dawn-duel.ts';
 import DawnWorker from './dawn.worker.ts?worker&inline';
@@ -33,6 +34,8 @@ function storageDeck(key:string):Deck|undefined{
   try{return JSON.parse(localStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
 export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,onBattle,fullscreenMenu,editor}:Props){
+  const classicNames=useContext(ClassicNamesContext);
+  const rewardCardName=({id,name}:{id:string;name:string})=>catalog[id]?displayCardName(catalog[id],classicNames):name;
   const worker=useRef<Worker|null>(null),timer=useRef<number|undefined>(undefined);
   const view=useRef<RoomView|undefined>(undefined);
   const [overview,setOverview]=useState<DawnOverview|null|undefined>(undefined);
@@ -206,10 +209,10 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </div>
     <details className="dawn-road">
       <summary>지역 카드 보상 · {Math.floor(rewardProgress/100)}/{stage.reward_count}종</summary>
-      {nextReward&&<p className="dawn-next-reward">다음 보상 {catalog[nextReward.id]?.name??nextReward.name} · {xp.format(nextReward.stage_xp-rewardProgress)} XP 남음</p>}
+      {nextReward&&<p className="dawn-next-reward">다음 보상 {rewardCardName(nextReward)} · {xp.format(nextReward.stage_xp-rewardProgress)} XP 남음</p>}
       <div className="dawn-cards" aria-label={stage.name+' 보상 카드'}>{stage.rewards.map(reward=><button type="button" key={reward.id}
         data-owned={rewardProgress>=reward.stage_xp||undefined} onClick={()=>inspect(catalog[reward.id])}>
-        {catalog[reward.id]?.name??reward.name} · {reward.stage_xp} XP
+        {rewardCardName(reward)} · {reward.stage_xp} XP
       </button>)}</div>
     </details>
     <div className="dawn-controls">

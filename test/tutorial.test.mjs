@@ -88,6 +88,23 @@ test('the training secret really triggers when the knight attacks the mage',()=>
   assert.equal(s.players[0].armor,7);
 });
 
+test('the ambush board can defeat a player who develops early but ignores the swarm',()=>{
+  const index=4;
+  let opening=startTutorialBattle(index,catalog);
+  opening=opponentTurn(end(play(opening,'reef_scout')),index);
+  opening=opponentTurn(end(play(opening,'river_lizard')),index);
+  assert.equal(opening.players[1].board.filter(unit=>unit.health===1).length,3);
+  let cleared=play(opening,'mana_burst');
+  let ignored=opening;
+  for(let i=0;i<3;i++){
+    cleared=opponentTurn(end(cleared),index);
+    ignored=opponentTurn(end(ignored),index);
+  }
+  assert.equal(cleared.phase,'playing');
+  assert.equal(ignored.winner,1);
+  assert.equal(ignored.reason,'health');
+});
+
 for(const [index,encounter] of encounters.entries())test('legal wins and defeats are both possible: '+encounter.title,()=>{
   for(const playNormally of [true,false]){
     let state=startTutorialBattle(index,catalog);

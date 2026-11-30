@@ -57,7 +57,7 @@ export const encounters: readonly Encounter[]=[
     intro:'길목 양쪽에 습격대가 숨어 있어. 한데 모이는 순간을 노려.',win:'한 번의 주문으로 전열을 걷어냈군.'},
   {title:'첫 여정의 관문',location:'변경 수비대 시험장',opponent:'변경 수비대장',hero:'warrior',health:25,playerDeck:finalDeck,normalMulligan:true,fallbackLevel:3,
     hand:cards('reef_scout river_lizard ice_shard ogre'),draw:cards('iron_bear flame_sphere arcane_notes citadel_knight ice_barrier sheep_hex flame_tide'),
-    enemyHand:cards('recruit iron_axe vanguard_elite'),enemyDraw:cards('river_lizard reef_guard charge_officer iron_bear ogre'),
+    enemyHand:cards('recruit iron_axe vanguard_elite'),enemyDraw:cards('river_lizard reef_guard iron_bear charge_officer ogre'),
     script:[['recruit'],['iron_axe'],['iron_bear'],['vanguard_elite'],['citadel_knight','reef_guard']],
     intro:'수비대를 뚫고 마지막 승리를 가져오게. 서두를 때와 버틸 때를 가려야 하네.',win:'첫 여정을 마쳤군. 이제 여명의 길목으로 가 보게.'},
 ];
