@@ -204,3 +204,11 @@ T005 · D120는 모험 XP 표시의 설계 확정이며 구현 전이다.
 T005 · D122는 메인에서 모험 전투까지의 화면 구조 설계 확정이다. 해당 통합 UI의 구현·공개 배포는 대기 상태다. [확정 화면 명세](UI_DESIGN.md#d122--메인에서-모험-전투까지)
 
 T005 · D123 스테이지 제목 구획은 설계 확정이며 게임 적용 전이다.
+
+## T032 · 오프라인 AI·덱 연구 첫 실행판
+
+- D106·D107 및 T032의 구현 기준 브랜치 `codex/t032-adaptive-ai@1a59ee5`, 작업 브랜치 `codex/t032-offline-research@60302a9`; 코드 `6f42c67cee2f5f86047483896f7bef752c9cdfaf`, 최신 기획 대조 `f24a970deaea0d5c1f3c4f6c8af6432bca7dab2f`. [소스](https://github.com/Sonjuwan/card-duel/commit/60302a93780c194e3bc703364e15cf2f1b22557f)
+- Linux Node 24.22.3, 카드 v0.31.0. `npm run typecheck`와 관련 엔진 회귀 19/19 통과. 두 세대(16상성×AI/덱×2)의 신규 경기 640, 재사용 128, 독립 유효 묶음 64. 복제본에서 2세대를 재개해 CPU 계측과 타임스탬프를 제외한 원장·모델·판정·경기 ID가 연속 실행과 일치했고 신규 경기 수와 고유 캐시 키 수가 같았다. 선택 변경 사례는 AI 판정 9건에서 기록했다. 독립 승점 2건 양수·2건 음수, 작은 검증 표본으로 강해졌다고 판정하지 않았다. [재현 테스트](https://github.com/Sonjuwan/card-duel/blob/60302a93780c194e3bc703364e15cf2f1b22557f/apps/cli/adaptive-lab/research.test.ts)
+- 별도 고정 시드 638의 ON/OFF 비교는 16개 유효 묶음·신규 64경기다. 적응 ON 32경기 중 10경기에서 동일 공개 상태의 첫 선택 차이, 평균 승점 −3.125%p를 확인했다. 한 시드의 결과다. 예시에서 시린빛 예언자를 먼저 공격에 사용했고 OFF는 망각의 문지기를 선택했다. [벤치마크](https://github.com/Sonjuwan/card-duel/blob/60302a93780c194e3bc703364e15cf2f1b22557f/apps/cli/benchmark-adaptive-ai.ts)
+- Linux Chromium에서 최초 카드 검증, 실패한 가져오기 후 기존 선택 유지, 새 파일 선택, 작업자 2개 설정, 시작·정지·재개·저장 후 종료를 확인했다. GitHub Windows x64에서 Node 24 내장 패키지의 초기 화면 응답, 첫 연구 묶음, 일시정지 저장 및 정상 종료를 확인하고 ZIP을 생성했다. 실제 사용자 노트북의 `start-windows.cmd`와 장시간 안정성, 같은 예산에서의 성능 우위는 미검증이다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/46462447237) · [Windows ZIP](https://github.com/Sonjuwan/card-duel/actions/runs/46462447237/artifacts/15398443063)
+- 첫 실행판의 모델 차원은 상대 유형 대응 강도이며 덱 대진은 마법사 대 사냥꾼으로 시작한다. 필수 전술 게이트는 즉시 승리 사례 한 종류를 검사한다. 예산 조회는 한 연구의 진행 기록을 두 기준으로 보는 방식이다. 기존판과의 별도 장시간 비교와 실제 게임 모델 교체는 대기다.

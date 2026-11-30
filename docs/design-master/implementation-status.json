@@ -697,6 +697,25 @@
       "tests": "최종 후보 타입 검사·웹 빌드·해적 집중 14건. 전체 회귀 1,128건 통과. 직전 후보 솔로 빌드 및 Chromium 저장·재접속·모험·보상 7건 통과. 합성 일반·모험 덱 각 30장 유지 및 활성 카탈로그 607개·AI 챔피언 2개·체크섬 6개 확인.",
       "deployment": "GitHub 독립 후보 브랜치. 공개 여명의 길목 v0.363.0 및 정식 v0.357.0 유지.",
       "limitations": "브라우저 해적 시험전 및 승인 삽화는 후속 범위. 물리 기기·6번 독립 재검증은 미확인."
+    },
+    {
+      "id": "I060",
+      "task": "T032",
+      "area": "AI",
+      "state": "BASELINE",
+      "decisionId": "D106",
+      "observed": "2026-12-01",
+      "branch": "codex/t032-offline-research",
+      "commit": "60302a93780c194e3bc703364e15cf2f1b22557f",
+      "designBaseline": "f24a970deaea0d5c1f3c4f6c8af6432bca7dab2f",
+      "evidence": "IMPLEMENTATION_STATUS.md · T032",
+      "tests": "Linux 타입/회귀 19/19, 2세대·640 신규/128 재사용, Chromium, Windows CI 46462447237",
+      "deployment": "https://github.com/Sonjuwan/card-duel/actions/runs/46462447237/artifacts/15398443063",
+      "unverified": [
+        "사용자 Windows 노트북에서 직접 실행 및 장시간 안정성",
+        "독립 대규모 검증과 동일 예산 성능 우위",
+        "실제 게임 모델 배포"
+      ]
     }
   ]
 }

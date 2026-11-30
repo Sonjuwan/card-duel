@@ -509,12 +509,18 @@
       "id": "T032",
       "area": "AI 설계",
       "title": "덱 전략 적응형 AI·덱 연구 재설계",
-      "status": "DESIGN_PENDING",
+      "status": "IN_PROGRESS",
       "doc": "AI_DESIGN.md",
       "decisionId": "D106",
       "acceptance": "네 덱 유형의 상대별 대응, 공개 정보 기반 상대 유형 예측, 단계 선별, 복수 모델의 공유·발전, 실용적인 독립 검증, 오프라인 노트북 UI의 제어·진척·카드풀 선택 설계. 신규 연구는 AI 지능 및 덱 평가로 한정.",
-      "implementation": null,
-      "notes": "단계별 표본·p값 기준·공유 방식의 세부값 미확정. 과거 카드 평가 자료 보존."
+      "implementation": {
+        "branch": "codex/t032-offline-research",
+        "commit": "60302a93780c194e3bc703364e15cf2f1b22557f",
+        "tests": "npm run typecheck, 엔진 19/19, 두 세대 640 신규·128 재사용, 저장본 재개, Linux Chromium 및 Windows CI 첫 연구 묶음",
+        "deployment": "독립 Windows x64 ZIP · Actions 46462447237 / 아티팩트 15398443063",
+        "designBaseline": "f24a970deaea0d5c1f3c4f6c8af6432bca7dab2f"
+      },
+      "notes": "단계별 표본·p값 기준·공유 방식의 세부값 미확정. 과거 카드 평가 자료 보존. 첫 실행판과 검증은 I060 참조."
     }
   ]
 }
