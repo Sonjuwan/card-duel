@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "decisionId": "D098",
+  "status": "CONFIRMED",
+  "catalogVersion": "v0.31.0",
+  "distributionScope": "original",
+  "originalPreservation": "기존 오리지널 카드의 역할과 플레이를 살린다.",
+  "firstPriorities": [
+    "저코스트 어그로 전설",
+    "고코스트 저등급 하수인"
+  ],
+  "baseline": {
+    "collectible": 249,
+    "minions": 160,
+    "legendaryMinionsCostZeroToTwo": [
+      "bloodmage_thalnos",
+      "nat_pagle"
+    ],
+    "commonMinionsCostSix": [
+      "temple_guardian",
+      "wind_harpy",
+      "frost_elemental",
+      "moon_priestess"
+    ],
+    "commonMinionsCostSevenPlus": 0,
+    "rareMinionsCostEightPlus": 0
+  },
+  "pendingDesign": "P016",
+  "candidateSlots": [
+    {
+      "status": "DESIGN_PENDING",
+      "cost": 2,
+      "rarity": "legendary",
+      "class": "neutral",
+      "role": "초반 필드 교환에 쓰는 어그로 하수인"
+    },
+    {
+      "status": "DESIGN_PENDING",
+      "cost": 8,
+      "rarity": "common",
+      "class": "neutral",
+      "role": "빅덱이 꺼내는 대형 하수인"
+    },
+    {
+      "status": "DESIGN_PENDING",
+      "cost": 9,
+      "role": "추가 대형 하수인 비교 슬롯"
+    }
+  ],
+  "source": "../SOURCES.md#d098--오리지널-카드-보존과-우선-보강"
+}
