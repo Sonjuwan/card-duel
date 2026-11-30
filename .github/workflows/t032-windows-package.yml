@@ -1,0 +1,87 @@
+name: T032 Windows research package
+on:
+  push:
+    branches: [codex/t032-offline-research]
+    paths:
+      - '.github/workflows/t032-windows-package.yml'
+      - 'apps/cli/**'
+      - 'packages/engine/src/**'
+      - 'data/cards/v0.31.0.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            apps/cli
+            packages/engine
+            data/cards
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Build portable folder
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'Wayrune-T032'
+          New-Item -ItemType Directory (Join-Path $root 'apps/cli/adaptive-lab') -Force | Out-Null
+          New-Item -ItemType Directory (Join-Path $root 'packages/engine') -Force | Out-Null
+          New-Item -ItemType Directory (Join-Path $root 'data/cards') -Force | Out-Null
+          Copy-Item packages/engine/src (Join-Path $root 'packages/engine/src') -Recurse
+          Copy-Item data/cards/v0.31.0.json (Join-Path $root 'data/cards/')
+          foreach ($file in @('adaptive-policy.ts','ai-training-match.ts','ai-training-scenarios.ts')) {
+            Copy-Item "apps/cli/$file" (Join-Path $root 'apps/cli/')
+          }
+          foreach ($file in @('server.ts','game.ts','research.ts','dashboard.html','dashboard.js')) {
+            Copy-Item "apps/cli/adaptive-lab/$file" (Join-Path $root 'apps/cli/adaptive-lab/')
+          }
+          Copy-Item apps/cli/adaptive-lab/start-windows.cmd,apps/cli/adaptive-lab/README.md $root
+          $node = (Get-Command node.exe).Source
+          Copy-Item $node (Join-Path $root 'node.exe')
+          Copy-Item (Join-Path (Split-Path $node) 'LICENSE') (Join-Path $root 'Node-LICENSE.txt')
+          '{"type":"module","private":true}' | Set-Content (Join-Path $root 'package.json')
+      - name: Test first launch and one saved research group
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP 'Wayrune-T032'
+          $out = Join-Path $env:RUNNER_TEMP 't032-stdout.txt'
+          $err = Join-Path $env:RUNNER_TEMP 't032-stderr.txt'
+          $env:WAYRUNE_LAB_DATA = Join-Path $env:RUNNER_TEMP 't032-smoke-data'
+          $process = Start-Process (Join-Path $root 'node.exe') -ArgumentList 'apps/cli/adaptive-lab/server.ts' -WorkingDirectory $root -RedirectStandardOutput $out -RedirectStandardError $err -PassThru
+          try {
+            $url = $null
+            for ($attempt=0; $attempt -lt 100 -and !$url; $attempt++) {
+              Start-Sleep -Milliseconds 150
+              $url = Get-Content $out -ErrorAction SilentlyContinue | Select-Object -First 1
+              if ($process.HasExited) { throw (Get-Content $err -Raw) }
+            }
+            if (!$url) { throw 'Windows launcher did not open the local server' }
+            $page = Invoke-WebRequest $url
+            $token = [regex]::Match($page.Content, 'name="lab-token" content="([a-f0-9]+)"').Groups[1].Value
+            $headers = @{'x-wayrune-token'=$token}
+            $state = Invoke-RestMethod "$url/status" -Headers $headers
+            if ($state.cards.version -ne 'v0.31.0' -or $state.ledger.played -ne 0) { throw 'First launch baseline mismatch' }
+            Invoke-RestMethod "$url/start" -Method Post -Headers $headers -Body '{}' | Out-Null
+            for ($attempt=0; $attempt -lt 100 -and $state.ledger.played -lt 4; $attempt++) {
+              Start-Sleep -Milliseconds 150
+              $state = Invoke-RestMethod "$url/status" -Headers $headers
+            }
+            if ($state.ledger.played -lt 4) { throw 'Research did not execute the first group' }
+            Invoke-RestMethod "$url/pause" -Method Post -Headers $headers -Body '{}' | Out-Null
+            $state = Invoke-RestMethod "$url/status" -Headers $headers
+            if ($state.running -or !$state.ledger.savedAt) { throw 'Pause did not save' }
+            Invoke-RestMethod "$url/shutdown" -Method Post -Headers $headers -Body '{}' | Out-Null
+            if (!$process.WaitForExit(15000)) { throw 'Safe shutdown did not exit' }
+          } finally {
+            if (!$process.HasExited) { Stop-Process $process.Id }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Wayrune-T032-Windows-x64
+          path: ${{ runner.temp }}/Wayrune-T032
+          if-no-files-found: error
+          retention-days: 30
