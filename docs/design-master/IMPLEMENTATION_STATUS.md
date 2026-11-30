@@ -317,3 +317,13 @@ T030 · D177. 첫 턴 조작 화살표와 핵심 행동 누락 시 정상 패배
 T030 · D178. 5경기 두 무기 사용을 설계로 확정했다. 양측 덱·턴별 상대 행동은 검토안이며 게임 적용·검증은 대기다.
 
 T033 · D179. 5경기 승리로 튜토리얼 완료와 초원길 진입을 연결하는 설계 확정. 게임 적용·배포와 기존 저장 전환은 대기다. T030의 공개 6경기 검증은 이전 구현 이력이다.
+
+## T029·T001·T005 · 해적 통합 준비와 에셋 인계
+
+- 설계 기준 `a20b2ccd106f02118798868820b89b222578443e`. 정식 v0.365.0 기준 `69c9b55`, 카드 v0.31.0. D112의 원격 `3704773`까지 세 커밋을 정식 기준에 이식했다. [원격 구현 후보](https://github.com/Sonjuwan/card-duel/commit/15180749e7bc4be38824df15b322ee4fec479739)
+- D162·D163·D165·D166의 독립 시험전 개정판은 기본 10/오리지널 15, 파생 토큰 3종이다. 하급 머스킷, 비상 수송, 선장과 돌격대의 전리품, 귤 먹기를 갱신했다. 다음 카드가 지연이 없을 때 소비, 반복 감소 합산, 지연 0 즉시 발동은 시험전 임시 판정이다. 본편 채택 근거로 쓰기 전 대조한다. [판정·카드 범위](https://github.com/Sonjuwan/card-duel/blob/15180749e7bc4be38824df15b322ee4fec479739/docs/playtests/d112-pirate.md)
+- 검증은 타입 검사, 기획 validator, 릴리스 데이터 607개·AI 챔피언 2개·체크섬 6개, 전체 회귀 1130/1130, 해적·저장 집중 64/64, 프로덕션 및 정식 UI 모드 PWA 빌드 `daa731c8146a`까지다. 활성 카탈로그와 제작 에셋, 기존 저장 스키마·보상·연구 데이터 파일은 수정 범위에 포함하지 않았다. 배포 기록은 없다.
+- D141 본편 활성화는 미구현이다. 기존 도적 덱/진행 중 전투용 클래스·카드·카탈로그 경로와 신규 해적 직업 선택·도감·덱 편집·추천·퀘스트·해금·모험 및 투기장 생성 경로를 구분해야 한다. 변경된 환경 기준의 30장 해적 덱 저장 및 기존 도적과 타 직업의 PC·휴대폰 가로 재접속은 미검증이다.
+- Library 다운로드 화면은 로그인 상태를 요구했고 공유 경로에 ZIP이 없었다. 해적 31종 묶음의 필요한 ID는 [시험 카드·토큰 데이터](https://github.com/Sonjuwan/card-duel/blob/15180749e7bc4be38824df15b322ee4fec479739/data/playtests/d112-pirate-playtest.json)와 영웅 초상 1장이다. `pirate_trial_eat_tangerine`은 초원길 87종 묶음, `pirate_trial_supply_deckhand`과 `pirate_trial_discount_token`은 이전 명세에 해당한다.
+- [초원길 콘셉트 검토표](prairie/prairie-card-concepts-review.json)의 382개 행은 콘셉트·이름 상태를 기록한다. 삽화 파일 및 적용 상태는 ZIP manifest가 필요하다. D136의 `crystal_sentinel`, `field_medic`, `harvest_golem`, `sword_of_justice`, `tirion_fordring`, `leeroy_jenkins`, `onyxia`는 승인 방향 확인, ZIP과 실제 렌더 연결 미확인이다.
+- D158 대챕터 정지 WebP 1개와 D152 스테이지 1–15 정지 WebP 매핑은 풍경 ZIP manifest 확보 대기다. [스테이지 원본](prairie/d152-stage-layout.json)
