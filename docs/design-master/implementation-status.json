@@ -931,6 +931,20 @@
         "게임 내 손패 및 상대 행동 재현",
         "승리·패배 및 재도전 검증"
       ]
+    },
+    {
+      "id": "I073",
+      "task": "T030",
+      "area": "튜토리얼 첫 턴 조작 안내",
+      "state": "BASELINE",
+      "decisionId": "D170",
+      "observed": "2026-12-01",
+      "evidence": "TUTORIAL_DESIGN.md D170; tutorial/d170-first-turn-arrows.json",
+      "scope": "유리한 교환 편의 플레이어 첫 턴에 화살표와 짧은 문구로 카드 사용법을 안내한다.",
+      "unverified": [
+        "첫 손패·화살표와 조작 연결",
+        "데스크톱·가로 터치 및 자유 플레이 검증"
+      ]
     }
   ]
 }

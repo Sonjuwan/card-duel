@@ -1,0 +1,13 @@
+{
+  "decisionId": "D170",
+  "status": "CONFIRMED",
+  "encounter": 2,
+  "playerTurn": 1,
+  "guide": "NONBLOCKING_ARROWS",
+  "exampleSteps": [
+    "OPEN_COLLAPSED_TOUCH_HAND",
+    "PLAY_AFFORDABLE_MINION",
+    "END_TURN"
+  ],
+  "alternativeLegalActions": true
+}
