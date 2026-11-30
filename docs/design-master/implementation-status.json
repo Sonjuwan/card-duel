@@ -625,6 +625,16 @@
       "observed": "2026-11-30",
       "evidence": "CARD_DESIGN.md D096, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
       "scope": "지연 하수인 도착과 선상 포격, 총격 후 칼 공격 순서의 콘셉트를 문서화했다."
+    },
+    {
+      "id": "I054",
+      "task": "T029",
+      "area": "직업·카드",
+      "state": "BASELINE",
+      "decisionId": "D097",
+      "observed": "2026-11-30",
+      "evidence": "CARD_DESIGN.md D097, cards/d092-sea-pirate-concept.json 및 PENDING_DESIGN.md P018",
+      "scope": "총검을 한 번 사용해 총격과 조건부 칼 공격을 처리하고, 총격 처치 시 칼 내구도를 소비하지 않는 규칙을 문서화했다."
     }
   ]
 }

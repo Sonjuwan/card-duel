@@ -66,5 +66,17 @@
       "칼 공격"
     ],
     "source": "../SOURCES.md#d096--해상-해적의-증원과-포격-타이밍"
+  },
+  "bayonet": {
+    "decisionId": "D097",
+    "status": "CONFIRMED_CONCEPT_DIRECTION",
+    "activationCount": 1,
+    "attackOrder": [
+      "약한 원거리 총격",
+      "칼 공격"
+    ],
+    "bladeAttackCondition": "표적이 총격 후 생존",
+    "bladeDurabilityCostWhenShotKills": 0,
+    "source": "../SOURCES.md#d097--해상-해적의-총검-공격"
   }
 }
