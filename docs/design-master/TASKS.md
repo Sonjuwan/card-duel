@@ -304,3 +304,5 @@ T030 · D177. 각 실습의 핵심 행동을 수행한 승리와 놓친 정상 �
 T030 · [5경기 턴별 카드 명세 검토안](drafts/tutorial-battle-five-weapon-turns.md). 양측 30장 덱·고정 드로우로 권장 전개, 도마뱀·늑대 방치 및 도끼 영웅 공격 경로를 검증한다.
 
 T030 · D178. 3/2 전쟁 도끼와 5/2 아케이나이트 도끼의 각 2회 사용과 위협 방치 경로를 검증한다. [5경기 턴별 카드 명세](drafts/tutorial-battle-five-weapon-turns.md).
+
+T030 · [1~5판 턴별 카드 검토안](drafts/tutorial-battles-one-to-five-turns.md)의 30장 덱, 권장 승리·핵심 행동 누락·우회 경로 및 저장 호환을 실제 엔진에서 검증한다.
