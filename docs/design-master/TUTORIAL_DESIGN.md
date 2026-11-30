@@ -158,3 +158,5 @@ D052 · [사용자 명세 원문과 카드 ID, 전체 덱, 드로우, 고정 상
 | 6 | 턴 종료 버튼 | ‘할 일을 마쳤다면 턴을 끝내세요.’ |
 
 [판별 핵심 행동과 패배 경로 검토안](drafts/tutorial-six-battle-turn-guide.md#핵심-행동을-놓쳤을-때).
+
+[5경기 고정 손패·턴별 카드·승패 명세 검토안](drafts/tutorial-battle-five-weapon-turns.md). D176의 두 번 정리와 마무리 흐름을 카드 ID 단위로 구체화한다.
