@@ -18,7 +18,7 @@ import {syncOwned} from '../../../packages/progression.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {useDeckEditMotion} from './deck-edit-motion.ts';
 import {ToastNotice} from './ToastNotice.tsx';
-import {DeckOfflineNotice,OfflineStatus} from './OfflineStatus.tsx';
+import {InlineOfflineNotice,OfflineStatus} from './OfflineStatus.tsx';
 import {AudioMixer} from './AudioMixer.tsx';
 import {LobbyDialog} from './lobby-dialog.tsx';
 import { deckManaCurveLabel } from './deck-curve-label.ts';
@@ -185,7 +185,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
       if(!strategicPresets)setDeckName('');
     }catch(e){setStorageMessage((e as Error).message);}
   };
-  const deckList=<div className="deck-list"><DeckOfflineNotice/><h3>내 덱 <span className="deck-live-count">{deck.cards.length}/30</span></h3><div className="deck-stats"><strong>평균 마나 {averageCost}</strong><span>하수인 {kindCounts.minion} · 주문 {kindCounts.spell}</span><span>무기 {kindCounts.weapon} · 비밀 {kindCounts.secret}</span></div><div className="mana-curve" role="img" aria-label={deckManaCurveLabel(curve)}>{curve.map((n,i)=><div key={i} data-recent={notice?.cardId&&Math.min(10,catalog[notice.cardId].cost)===i||undefined} aria-hidden="true" title={`${i===10?'10+':i}마나 ${n}장`}><small>{n||''}</small><span style={{height:`${Math.max(2,n/curveMax*48)}px`}}/><small>{i===10?'10+':i}</small></div>)}</div><div className="deck-list-scroll" ref={motion.list}>{lockedCopies>0&&<div><p>개발자 전용 확장팩 카드 {lockedCopies}장</p><button type="button" onClick={()=>setDeck({...deck,cards:deck.cards.filter(id=>!isExpansionCardId(id))})}>확장팩 카드 제거</button></div>}{deckRows.map(c=><div className="deck-entry" data-deck-card={c.id} data-recent={notice?.cardId===c.id||undefined} key={c.id}><button type="button" className="deck-inspect-row" aria-label={`${displayCardName(c,classicNames)} 카드 위치 보기 · ${counts.get(c.id)}장`} onClick={()=>locate(c.id)}><span className="local-deck-tile"><LocalCardArt card={c}/></span><span className="cost small">{c.cost}</span><span>{displayCardName(c,classicNames)}</span><b>×{counts.get(c.id)}</b></button><button type="button" className="deck-remove" aria-label={`${displayCardName(c,classicNames)} 한 장 제거`} title="한 장 제거" onClick={event=>remove(c.id,event.currentTarget.closest<HTMLElement>('.deck-entry')??event.currentTarget)}>−</button></div>)}{!deck.cards.length&&<p>카드를 눌러 덱에 추가하세요.</p>}</div><div className="controls saved-decks"><input placeholder="저장할 덱 이름" value={deckName} maxLength={40} onChange={e=>setDeckName(e.target.value)}/><button className="deck-save-primary" disabled={mutating||deck.cards.length!==30} onClick={save}>덱 저장</button>{!workspaceMode&&<><select value={savedIndex} onChange={e=>setSavedIndex(e.target.value)}><option value="">저장된 덱 ({saved.length})</option>{saved.map((d,i)=><option key={d.name} value={i}>{d.name} · {className[d.deck.heroClass]}</option>)}</select><button className="secondary" disabled={!savedIndex} onClick={load}>불러오기</button><button className="secondary" disabled={mutating||!savedIndex} onClick={removeSaved}>삭제</button></>}{storageMessage&&<small role="status">{storageMessage}</small>}</div></div>;
+  const deckList=<div className="deck-list"><InlineOfflineNotice/><h3>내 덱 <span className="deck-live-count">{deck.cards.length}/30</span></h3><div className="deck-stats"><strong>평균 마나 {averageCost}</strong><span>하수인 {kindCounts.minion} · 주문 {kindCounts.spell}</span><span>무기 {kindCounts.weapon} · 비밀 {kindCounts.secret}</span></div><div className="mana-curve" role="img" aria-label={deckManaCurveLabel(curve)}>{curve.map((n,i)=><div key={i} data-recent={notice?.cardId&&Math.min(10,catalog[notice.cardId].cost)===i||undefined} aria-hidden="true" title={`${i===10?'10+':i}마나 ${n}장`}><small>{n||''}</small><span style={{height:`${Math.max(2,n/curveMax*48)}px`}}/><small>{i===10?'10+':i}</small></div>)}</div><div className="deck-list-scroll" ref={motion.list}>{lockedCopies>0&&<div><p>개발자 전용 확장팩 카드 {lockedCopies}장</p><button type="button" onClick={()=>setDeck({...deck,cards:deck.cards.filter(id=>!isExpansionCardId(id))})}>확장팩 카드 제거</button></div>}{deckRows.map(c=><div className="deck-entry" data-deck-card={c.id} data-recent={notice?.cardId===c.id||undefined} key={c.id}><button type="button" className="deck-inspect-row" aria-label={`${displayCardName(c,classicNames)} 카드 위치 보기 · ${counts.get(c.id)}장`} onClick={()=>locate(c.id)}><span className="local-deck-tile"><LocalCardArt card={c}/></span><span className="cost small">{c.cost}</span><span>{displayCardName(c,classicNames)}</span><b>×{counts.get(c.id)}</b></button><button type="button" className="deck-remove" aria-label={`${displayCardName(c,classicNames)} 한 장 제거`} title="한 장 제거" onClick={event=>remove(c.id,event.currentTarget.closest<HTMLElement>('.deck-entry')??event.currentTarget)}>−</button></div>)}{!deck.cards.length&&<p>카드를 눌러 덱에 추가하세요.</p>}</div><div className="controls saved-decks"><input placeholder="저장할 덱 이름" value={deckName} maxLength={40} onChange={e=>setDeckName(e.target.value)}/><button className="deck-save-primary" disabled={mutating||deck.cards.length!==30} onClick={save}>덱 저장</button>{!workspaceMode&&<><select value={savedIndex} onChange={e=>setSavedIndex(e.target.value)}><option value="">저장된 덱 ({saved.length})</option>{saved.map((d,i)=><option key={d.name} value={i}>{d.name} · {className[d.deck.heroClass]}</option>)}</select><button className="secondary" disabled={!savedIndex} onClick={load}>불러오기</button><button className="secondary" disabled={mutating||!savedIndex} onClick={removeSaved}>삭제</button></>}{storageMessage&&<small role="status">{storageMessage}</small>}</div></div>;
   return <section className="panel deck-panel deck-builder collection-workspace">
     <div className="deck-editor-controls collection-toolbar">
     <LobbyDialog label="덱 관리" icon={compact?"⋯":undefined}>
@@ -324,6 +324,13 @@ export function App(props:AppProps={}){
   const [firstProbe]=useState(()=>props.standalone&&!progress.seen&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
   const [welcome,setWelcome]=useState(false);
   const [learning,setLearning]=useState<'first'|'map'>();
+  const restoreSettingsFocus=useRef(false);
+  const settingsEntry=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    if(learning||!restoreSettingsFocus.current)return;
+    restoreSettingsFocus.current=false;
+    settingsEntry.current?.querySelector('button')?.focus({preventScroll:true});
+  },[learning]);
   const welcomeDialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     let mounted=true;
@@ -337,8 +344,8 @@ export function App(props:AppProps={}){
   const skip=()=>{persist({...progress,seen:true,skipped:true});setWelcome(false);};
   if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>setLearning(undefined)}/>;
   return <>
-    <AppSession key={slot} {...props} slot={slot} onSlotChange={selectSlot} tutorialSettings={props.standalone?
-      <button className="secondary" onClick={()=>setLearning('map')}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 보기'}</button>:undefined}/>
+    <AppSession key={slot} {...props} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} tutorialSettings={props.standalone?
+      <button className="secondary" onClick={()=>{restoreSettingsFocus.current=true;setLearning('map');}}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 보기'}</button>:undefined}/>
     {welcome&&<dialog className="tutorial-welcome" aria-labelledby="adventure-welcome" ref={welcomeDialog} onCancel={skip}>
       <h2 id="adventure-welcome">룬홀에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>
       <button onClick={()=>{setWelcome(false);setLearning('first');}}>모험 시작</button>
@@ -346,7 +353,7 @@ export function App(props:AppProps={}){
     </dialog>}
   </>;
 }
-function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode}){
+function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
@@ -763,7 +770,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
       onClick={wallpaper.leave}>메인 화면으로 돌아가기</button>}
     <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?(namespace==='dawn-playtest'?'● 여명의 길목 플레이테스트':'● 오프라인 솔로'):connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
     <div className="screen-content" id="card-duel-screen" ref={screenScrollRef} inert={enjoyingWallpaper} aria-hidden={enjoyingWallpaper||undefined}>
-    {!room&&!dawnPlaying&&<div className="lobby-settings-entry"><LobbyDialog label="설정" icon="⚙">{tutorialSettings}<AudioMixer/>
+    {!room&&!dawnPlaying&&<div className="lobby-settings-entry" ref={settingsEntry}><LobbyDialog label="설정" icon="⚙">{tutorialSettings}<AudioMixer/>
       <label className="rh-motion-setting"><input type="checkbox" checked={backgroundMotion} onChange={event=>changeBackgroundMotion(event.currentTarget.checked)}/>배경 애니메이션</label>
       {!motionStored&&<p role="status">현재 화면에 적용했습니다. 브라우저에 설정을 저장할 수 없습니다.</p>}{standalone&&<OfflineStatus/>}{standalone&&<SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/>}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
     {toast&&!error&&!room&&(!toast.homeOnly||lobbyView==='home')&&<ToastNotice key={toast.text} kind={toast.kind}>{toast.text}</ToastNotice>}

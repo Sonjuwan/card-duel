@@ -2,6 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import {snapshotBattleCatalog} from '../../../packages/engine/src/catalog-snapshot.ts';
 import type {Action,GameState,PlayerId} from '../../../packages/engine/src/index.ts';
 import {scaledBattleTiming} from '../../../packages/protocol.ts';
+import {InlineOfflineNotice} from './OfflineStatus.tsx';
 import {Battle} from './Battle.tsx';
 import {LandscapeExperience} from './LandscapeExperience.tsx';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
@@ -155,6 +156,7 @@ export function TutorialAdventure({progress,save,leave,first}:{progress:Adventur
     <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
     <section aria-label="튜토리얼 모험 지도">
       <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{screen==='result'?match.title:'첫 모험'}</h1>
+      <InlineOfflineNotice/>
       {screen==='result'?<>
         <p>{state?.winner===0?match.win:'같은 경기에서 다시 도전할 수 있습니다.'}</p>
         {state?.winner===0&&index<lastEncounter&&<button onClick={()=>open(index+1)}>다음 경기</button>}
