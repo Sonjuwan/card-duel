@@ -1,0 +1,22 @@
+{
+  "decisionId": "D141",
+  "status": "confirmed",
+  "designRoster": [
+    "warrior",
+    "shaman",
+    "paladin",
+    "hunter",
+    "druid",
+    "warlock",
+    "mage",
+    "priest",
+    "pirate"
+  ],
+  "replaces": {
+    "rogue": "pirate"
+  },
+  "pirateCardSource": "d112-pirate-playtest.json",
+  "mainGameImplementation": "pending",
+  "opponentAssignment": "D139",
+  "rewardRule": "D138"
+}
