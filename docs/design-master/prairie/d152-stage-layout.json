@@ -344,7 +344,12 @@
       "coveredDeckCombinations": 540,
       "regionalTheme": true,
       "powerTarget": "slightly-above-comparable-cards-in-role",
-      "sharingStatus": "pending"
+      "sharingStatus": "pending",
+      "presentation": {
+        "decisionId": "D155",
+        "distinctCardAppearance": true,
+        "visualSpecStatus": "pending"
+      }
     }
   }
 }
