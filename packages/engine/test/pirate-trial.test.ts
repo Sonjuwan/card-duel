@@ -271,3 +271,15 @@ test('6-turn examples use the actual engine for each test deck',()=>{
   assert.equal(big.state.players[0].hand.find(c=>c.instanceId==='big-held')?.costDiscount,2);
   assert.equal(big.state.players[0].hand.find(c=>c.instanceId==='big-drawn')?.costDiscount,3);
 });
+
+test('a loot minion also gets credit for a direct kill by retaliation',()=>{
+  const f=fixture();
+  f.play('loot_striker');
+  const attacker=f.minion(1,3,3);
+  const defender=f.state.players[0].board[0];
+  f.end();
+  f.act({type:'attack',attackerId:attacker.instanceId,target:f.aimed(defender)});
+  assert.equal(f.state.players[1].health,27);
+  assert.equal(f.state.players[0].board.length,0);
+  assert.equal(f.state.players[1].board.length,0);
+});
