@@ -459,12 +459,18 @@
       "id": "T029",
       "area": "직업·카드",
       "title": "플레이어블 중장갑 바다 해적의 포격과 방어도 설계",
-      "status": "IN_PROGRESS",
+      "status": "REVIEW_REQUIRED",
       "doc": "CARD_DESIGN.md",
-      "decisionId": "D092",
+      "decisionId": "D112",
       "acceptance": "D112 승인 명세에 따른 격리 시험전 및 2·5·6번 검증 인계.",
-      "implementation": null,
-      "notes": "D103 재사용 후보는 이력이다. D104의 검토 범위는 신규 카드 아이디어이며 채택·카드 추가·밸런스 적용은 별도 결정이다. D107 핵심 5종과 독립 시험전 설계. 해상보급 밸런스는 별도 후보."
+      "implementation": {
+        "branch": "codex/t029-pirate-playtest",
+        "commit": "37047732bf4aa11b987083a6e12de81b051705f4",
+        "designCommit": "032a4557e292e933c7a0f1d531e5805b4ca31563",
+        "tests": "최종 후보 타입 검사·웹 빌드·해적 집중 14건. 전체 회귀 1,128건 통과. 직전 후보 솔로 빌드 및 Chromium 저장·재접속·모험·보상 7건 통과. 합성 일반·모험 덱 각 30장 유지 및 활성 카탈로그 607개·AI 챔피언 2개·체크섬 6개 확인.",
+        "deployment": "isolated CLI candidate"
+      },
+      "notes": "D103·D104·D107의 검토 이력은 담당 기획에 보존. D112의 독립 시험전 후보를 2·5·6번에 인계했다. 직업·본편 편입과 공개 배포는 별도 결정이다."
     },
     {
       "id": "T030",
