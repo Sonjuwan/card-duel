@@ -1,0 +1,24 @@
+{
+  "decisionId": "D177",
+  "status": "CONFIRMED",
+  "firstTurn": {
+    "encounters": [
+      1,
+      2
+    ],
+    "arrows": [
+      "OPEN_HAND",
+      "PLAY_CARD",
+      "ATTACK_STAT",
+      "HEALTH_STAT",
+      "ATTACK_GESTURE",
+      "END_TURN"
+    ],
+    "repeatAttackArrowWhenLegal": true
+  },
+  "failure": {
+    "scope": "GUIDED_LESSONS",
+    "outcomeSource": "NORMAL_COMBAT",
+    "validateMissedCoreActions": true
+  }
+}
