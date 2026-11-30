@@ -555,6 +555,16 @@
       "observed": "2026-11-30",
       "evidence": "DECISIONS.md D089 및 WORLD_DESIGN.md",
       "scope": "D088 이전 웨이룬 세계관과 작업 상태의 복구를 문서화했다."
+    },
+    {
+      "id": "I047",
+      "task": "T001",
+      "area": "카드",
+      "state": "BASELINE",
+      "decisionId": "D090",
+      "observed": "2026-11-30",
+      "evidence": "DECISIONS.md D090 및 CARD_DESIGN.md",
+      "scope": "사용자의 효과 입력과 기존 카드명·세계관 기준을 문서화했다."
     }
   ]
 }
