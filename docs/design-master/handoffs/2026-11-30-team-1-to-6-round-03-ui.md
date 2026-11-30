@@ -13,3 +13,5 @@
 
 - 타입 검사, 전체 회귀 1,114/1,114, 출시 데이터 기준 및 PWA 빌드 통과. 튜토리얼 집중 검사에는 메인 복귀 초점, 640×300 등록 실패를 주입한 상태에서 알림 닫기 전후의 관문 진입, 640×300·844×390·1280×800 안내 중 턴 종료, 모바일 드래그 및 패배 후 재도전이 포함된다.
 - 6번 재검증은 기존 합성 저장으로 640×300·844×390·1366×768의 화면을 비교한다. `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`에 Chromium 실행기를 지정하고 `node --test --test-concurrency=1 apps/client/test/tutorial-browser.test.mjs apps/client/test/solo-app-browser.test.mjs apps/client/test/dawn-journey-browser.test.mjs`를 실행한다. 공개 배포는 이 커밋의 독립 통과를 근거로 진행한다. 물리 기기는 별도다.
+
+- 코덱스 1 실행 결과. 최종 패키지 튜토리얼 집중 9/9, 덱·여정·PWA 묶음 8/8. 실패 주입 조건에서 여섯 관문과 하단 및 알림 닫기 중앙을 640×300·844×390·1366×768에서 확인했다. 6번의 c7624e6 독립 검증을 기다리며, 현재 공개 응답은 모험 0.363.0 및 정식 0.357.0이다.
