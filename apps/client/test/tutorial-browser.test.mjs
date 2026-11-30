@@ -111,7 +111,8 @@ test('all six tutorial battles can be won through the real desktop controls',{ti
     assert.equal((await read()).winner,0,'battle '+(i+1));
     const result=page.getByRole('dialog',{name:'대전 결과'});
     await result.getByText('대전 승리',{exact:true}).waitFor();
-    await result.getByRole('button',{name:'대전 준비로 돌아가기'}).click();
+    await result.getByRole('button',{name:'튜토리얼 결과로 이동'}).click();
+    await page.waitForFunction(()=>document.activeElement?.matches('.adventure-training-map h1'));
     t.diagnostic('Battle '+(i+1)+': '+Math.round((performance.now()-start)/1000)+' seconds via browser controls');
     if(i<5)await button('다음 경기').click();
   }
@@ -164,7 +165,8 @@ test('the final opponent permits retry and requires a win',{timeout:60000},async
     await button('항복하기').click();
     const result=page.getByRole('dialog',{name:'대전 결과'});
     await result.getByText('대전 패배',{exact:true}).waitFor();
-    await result.getByRole('button',{name:'대전 준비로 돌아가기'}).click();
+    await result.getByRole('button',{name:'튜토리얼 결과로 이동'}).click();
+    await page.waitForFunction(()=>document.activeElement?.matches('.adventure-training-map h1'));
   };
   await concede();
   await button('다시 도전').click();
@@ -172,4 +174,26 @@ test('the final opponent permits retry and requires a win',{timeout:60000},async
   await concede();
   assert.equal(await button('튜토리얼 마치기').count(),0);
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).finished),false);
+});
+
+test('tutorial replay map keeps exit and skip in the landscape viewport',{timeout:40000},async t=>{
+  const {page,url,button}=await fixture(t,true);
+  await page.addInitScript(()=>localStorage.setItem('runehall-tutorial-v2',JSON.stringify({
+    version:2,seen:true,started:true,current:5,completed:[0,1,2,3,4,5],finished:true,skipped:false,
+  })));
+  for(const [width,height] of [[640,300],[844,390],[1280,800]]){
+    await page.setViewportSize({width,height});
+    await page.goto(url);
+    await button('설정').tap();
+    await button('튜토리얼 다시 보기').tap();
+    for(const name of ['메인 화면','튜토리얼 건너뛰기']){
+      const hit=await button(name).evaluate(el=>{
+        const box=el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+      });
+      assert.ok(hit,`${name} is reachable at ${width}×${height}`);
+    }
+    await button('메인 화면').tap();
+    await button('대전').waitFor();
+  }
 });

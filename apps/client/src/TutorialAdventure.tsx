@@ -72,6 +72,8 @@ export function TutorialAdventure({progress,save,leave,first}:{progress:Adventur
   const [intro,setIntro]=useState(first?encounters[0].intro:'');
   const [error,setError]=useState('');
   const [fullscreen,setFullscreen]=useState<HTMLDivElement|null>(null);
+  const resultHeading=useRef<HTMLHeadingElement>(null);
+  useEffect(()=>{if(screen==='result')resultHeading.current?.focus();},[screen]);
   const shown=useRef(new Set<string>());
   const [trade,setTrade]=useState(false);
   const [attempt,setAttempt]=useState(0);
@@ -143,6 +145,7 @@ export function TutorialAdventure({progress,save,leave,first}:{progress:Adventur
   if(screen==='battle'&&room)return <main className="game-main tutorial-field adventure-training" data-game-viewport="landscape">
     <LandscapeExperience battleMenu={fullscreen}/>
     <div className="screen-content"><Battle key={attempt} room={room} opponentName={match.opponent} send={move} connected busy={false} compactUi
+      resultReturnLabel="튜토리얼 결과로 이동"
       leave={()=>state?.phase==='finished'?setScreen('result'):setScreen('map')} fullscreenMenu={setFullscreen}/></div>
     {state?.phase!=='finished'&&(intro||hint||error)&&<p role="status" className="adventure-training-hint">{error||intro||hint}</p>}
     <button type="button" className="secondary adventure-training-skip" onClick={skip}>튜토리얼 건너뛰기</button>
@@ -151,7 +154,7 @@ export function TutorialAdventure({progress,save,leave,first}:{progress:Adventur
   return <main className="lobby-main adventure-training-map" data-game-viewport="landscape">
     <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
     <section aria-label="튜토리얼 모험 지도">
-      <h1>{screen==='result'?match.title:'첫 모험'}</h1>
+      <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{screen==='result'?match.title:'첫 모험'}</h1>
       {screen==='result'?<>
         <p>{state?.winner===0?match.win:'같은 경기에서 다시 도전할 수 있습니다.'}</p>
         {state?.winner===0&&index<lastEncounter&&<button onClick={()=>open(index+1)}>다음 경기</button>}
