@@ -1,0 +1,23 @@
+{
+  "decisionId": "D175",
+  "status": "CONFIRMED",
+  "encounter": 3,
+  "encounterOrder": [
+    "basics",
+    "trades",
+    "coin",
+    "attackOrder",
+    "weapon",
+    "exam"
+  ],
+  "example": {
+    "status": "PROPOSED",
+    "playerGoesSecond": true,
+    "playerTurn": 2,
+    "playerHealth": 3,
+    "enemyMinionId": "wolf",
+    "rushMinionId": "arcane_golem",
+    "baseMana": 2,
+    "extraMana": 1
+  }
+}

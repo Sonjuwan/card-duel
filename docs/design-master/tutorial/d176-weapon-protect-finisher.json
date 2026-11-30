@@ -1,0 +1,18 @@
+{
+  "decisionId": "D176",
+  "status": "CONFIRMED",
+  "encounter": 5,
+  "extends": "D174",
+  "example": {
+    "status": "PROPOSED",
+    "playerHeroHealth": 18,
+    "enemyHeroHealth": 8,
+    "protectedFinisherId": "recruit",
+    "weaponId": "iron_axe",
+    "enemyThreatIds": [
+      "river_lizard",
+      "wolf"
+    ],
+    "buffId": "battle_cry"
+  }
+}
