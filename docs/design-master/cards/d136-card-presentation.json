@@ -1,0 +1,68 @@
+{
+  "decisionId": "D136",
+  "status": "confirmed",
+  "scope": "display-name-and-illustration-direction",
+  "stageSource": {
+    "libraryFileId": "libfile_4bcd87e1eaf481918e2d6c054986da94",
+    "name": "Wayrune_Prairie_249.html",
+    "status": "draft"
+  },
+  "cards": [
+    {
+      "cardId": "crystal_sentinel",
+      "currentDisplayName": "실버문 수호병",
+      "approvedDisplayName": "교역로 수호병",
+      "illustration": "마차 검문소에서 큰 방패로 통행로를 지키는 순회 경비병",
+      "stageContext": "초원길 1-3 길목 정찰",
+      "implementationStatus": "pending"
+    },
+    {
+      "cardId": "field_medic",
+      "currentDisplayName": "대지 고리회 선견자",
+      "approvedDisplayName": "길목 치유사",
+      "illustration": "길가에서 여행자의 상처를 돌보는 치유사. 손과 붕대를 중심에 둔다.",
+      "stageContext": "초원길 1-3 길목 정찰",
+      "implementationStatus": "pending"
+    },
+    {
+      "cardId": "harvest_golem",
+      "currentDisplayName": "허수아비골렘",
+      "approvedDisplayName": "허수아비골렘",
+      "illustration": "낡은 목재와 수레 부품으로 조립한 허수아비가 일어선다.",
+      "stageContext": "초원길 5-4 수리대 방어",
+      "implementationStatus": "pending"
+    },
+    {
+      "cardId": "sword_of_justice",
+      "currentDisplayName": "정의의 칼날",
+      "approvedDisplayName": "정의의 칼날",
+      "illustration": "신병 앞에서 아르델이 들어 보이는 검. 칼날을 중심에 두고 손잡이에 왕관 문양 하나를 넣는다.",
+      "stageContext": "D084의 9지역 아르델 연결과 11지역 204번 보상. 초원길 배정안은 11-2의 인수 기록으로 소개한다.",
+      "implementationStatus": "pending"
+    },
+    {
+      "cardId": "tirion_fordring",
+      "currentDisplayName": "티리온 폴드링",
+      "approvedDisplayName": "맹세의 기사",
+      "illustration": "큰 방패를 세우고 새벽빛이 비치는 검에 손을 얹은 순례 기사.",
+      "stageContext": "초원길 12-1 전승 수집",
+      "implementationStatus": "pending"
+    },
+    {
+      "cardId": "leeroy_jenkins",
+      "currentDisplayName": "리로이 젠킨스",
+      "approvedDisplayName": "성급한 호위병",
+      "illustration": "동료의 제지를 뿌리치고 화물 창고 문으로 돌진하는 호위병. 뒤에서 놀란 새끼용이 날아오른다.",
+      "stageContext": "초원길 13-2 화물 창고 탈환의 목격담",
+      "implementationStatus": "pending"
+    },
+    {
+      "cardId": "onyxia",
+      "currentDisplayName": "오닉시아",
+      "approvedDisplayName": "검은 용 어미",
+      "illustration": "바위 굴에서 날개를 펼쳐 새끼용을 감싸는 검은 용.",
+      "stageContext": "초원길 13-4 산적 야영지의 새끼용 우리와 비늘 흔적",
+      "implementationStatus": "pending"
+    }
+  ]
+}
