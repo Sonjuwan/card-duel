@@ -33,7 +33,18 @@
       "rarity": "legendary",
       "class": "neutral",
       "role": "초반 필드 교환에 쓰는 어그로 하수인",
-      "effectDirectionCandidate": "내 턴에 아군 하수인이 적 하수인을 처음 공격할 때, 그 전투에서 공격력 +1."
+      "effectDirectionCandidate": "내 턴에 아군 하수인이 적 하수인을 처음 공격할 때, 그 전투에서 공격력 +1.",
+      "draft": {
+        "status": "DESIGN_PENDING",
+        "attack": 2,
+        "health": 2,
+        "effectCandidate": "내 턴에 아군 하수인이 적 하수인을 처음 공격할 때, 그 전투에서 공격력 +1.",
+        "baselineReferences": [
+          "광포한 늑대 우두머리",
+          "혈법사 탈노스",
+          "내트 페이글"
+        ]
+      }
     },
     {
       "status": "DESIGN_PENDING",
@@ -41,13 +52,37 @@
       "rarity": "common",
       "class": "neutral",
       "role": "빅덱이 꺼내는 대형 하수인",
-      "effectDirectionCandidate": "속공으로 전장에 나온 턴에 적 하수인 하나와 교환."
+      "effectDirectionCandidate": "속공으로 전장에 나온 턴에 적 하수인 하나와 교환.",
+      "draft": {
+        "status": "DESIGN_PENDING",
+        "attack": 8,
+        "health": 7,
+        "effectCandidate": "속공.",
+        "baselineReferences": [
+          "심장부 사냥개",
+          "무쇠껍질 수호정령",
+          "그룰"
+        ]
+      }
     },
     {
       "status": "DESIGN_PENDING",
       "cost": 9,
       "role": "추가 대형 하수인 비교 슬롯",
-      "effectDirectionCandidate": "죽음의 메아리로 후속 하수인 하나 소환."
+      "effectDirectionCandidate": "죽음의 메아리로 후속 하수인 하나 소환.",
+      "draft": {
+        "status": "DESIGN_PENDING",
+        "classCandidate": "neutral",
+        "rarityCandidate": "common",
+        "attack": 8,
+        "health": 8,
+        "effectCandidate": "죽음의 메아리: 능력 없는 4/4 하수인 하나를 소환.",
+        "baselineReferences": [
+          "노즈도르무",
+          "오닉시아",
+          "사바나 사자"
+        ]
+      }
     }
   ],
   "source": "../SOURCES.md#d098--오리지널-카드-보존과-우선-보강",
@@ -64,5 +99,10 @@
       9
     ],
     "source": "../SOURCES.md#d099--오리지널-보강안의-병행-검토"
+  },
+  "effectDirectionReview": {
+    "decisionId": "D100",
+    "status": "CONFIRMED_EFFECT_DIRECTION",
+    "source": "../SOURCES.md#d100--오리지널-보강-하수인-세-장의-효과-방향"
   }
 }

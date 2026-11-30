@@ -655,6 +655,16 @@
       "observed": "2026-11-30",
       "evidence": "CARD_DESIGN.md D099, cards/d098-original-priority.json 및 PENDING_DESIGN.md P016",
       "scope": "공통 2장의 A안과 9코스트 후보를 더한 B안의 비교 범위를 기록했다."
+    },
+    {
+      "id": "I057",
+      "task": "T001",
+      "area": "카드",
+      "state": "BASELINE",
+      "decisionId": "D100",
+      "observed": "2026-11-30",
+      "evidence": "CARD_DESIGN.md D100, cards/d098-original-priority.json 및 PENDING_DESIGN.md P016",
+      "scope": "세 오리지널 보강 후보의 효과 방향과 검토용 스탯을 기록했다."
     }
   ]
 }
