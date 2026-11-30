@@ -99,7 +99,21 @@
         "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
         "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
       },
-      "notes": "I067 전투 밖 UI 공개 v0.364.0 검증. I030 카드 UI, I034 모험 복귀, I042 설치 알림의 기존 증거는 구현 상태에 보존. D158 대챕터 및 스테이지 1–15 승인 에셋 인계, 물리 단말 및 6번 독립 결과 대기. D152 실제 전투/보상 연결은 별도 작업. I069에서 계획 맵과 덱 선택 위치·초점 복원 v0.365.0 공개 검증. D158 인계·물리 실기·6번 독립 검증은 대기."
+      "notes": "I067 전투 밖 UI 공개 v0.364.0 검증. I030 카드 UI, I034 모험 복귀, I042 설치 알림의 기존 증거는 구현 상태에 보존. D158 대챕터 및 스테이지 1–15 승인 에셋 인계, 물리 단말 및 6번 독립 결과 대기. D152 실제 전투/보상 연결은 별도 작업. I069에서 계획 맵과 덱 선택 위치·초점 복원 v0.365.0 공개 검증. D158 인계·물리 실기·6번 독립 검증은 대기. I070에서 사용자 지시의 정식 v0.365.0 배포를 확인했다.",
+      "officialRelease": {
+        "branch": "codex/t005-official-release",
+        "commit": "69c9b55aceac20fcdef0eb626c99524b8e6f5b17",
+        "baseCommit": "5b38af671f4148e5130a62fdfb9866b872480723",
+        "designCommit": "30a0efff1dfc119873bc202b9bca186587547937",
+        "version": "v0.365.0",
+        "cardVersion": "v0.31.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "playtestUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "deployment": "정식 ui-preview v0.365.0. gh-pages의 ui-preview 파일 5개만 갱신. 공개 dawn-playtest v0.365.0 응답 및 배포 트리 유지 확인.",
+        "deploymentCommit": "a327bb32027ada719f92fd7292c8e75ff52b5ac0",
+        "tests": "타입 검사, 저장·덱·튜토리얼 회귀 42/42, 출시 데이터 검사 및 PWA 무결성 107307c87b2f 통과. 정식 v0.357.0 공개 주소에서 만든 복제 30장 덱과 진행 중 솔로 대전을 로컬 정식 후보 및 공개 v0.365.0에서 복원했다. 844×390 Chromium에서 대전 결과와 복귀, 새 모험 지도와 선택 스테이지 복귀를 확인했다.",
+        "build": "VITE_WAYRUNE_OFFICIAL_UI=1 npm run build:solo-app"
+      }
     },
     {
       "id": "T006",

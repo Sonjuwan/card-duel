@@ -1,7 +1,7 @@
 # 구현 상태
 기계 판독 기준은 [implementation-status.json](implementation-status.json). 기획 승인과 실제 코드 반영, 배포, 물리 기기 검증을 별개로 관리한다.
 - 통합 기준: `integration/battle-presentation-t006` @ `68c25eae24a51392921590eccf3d3be53ff93967`, 게임 v0.360.0, 카드 v0.31.0.
-- 공개 버전 응답 확인. [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.365.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-navigation-finish@5b38af6`이며 v0.364.0 진행 저장을 복원한다.
+- 공개 버전 응답 확인. [정식 v0.365.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.365.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-navigation-finish@5b38af6`이며 v0.364.0 진행 저장을 복원한다.
 - 정식 v0.350 등급 XP·v0.352 소환 공개/덱 한도·v0.353 제1확장 제한·v0.354 교육·v0.355 설정 재진입·v0.356 영웅·v0.357 터치 교육의 구현 증거는 JSON 참조. 개별 UI 전체와 최신 통합 브랜치의 동작을 다시 검증한 것은 아니다.
 - 당시에 수행한 테스트와 배포는 각 기록의 근거로 보존한다. 최신 T006 통합 테스트와 배포는 I024에 연결했다.
 - T004·T014의 로컬 AI 연구 기준은 feature/research-v4의 2394a3c 및 90e028a. Linux에서 통계 27개 테스트와 원장 보존, 4→8경기 재개를 확인했다. 독립 Windows ZIP 제공 상태이며 실제 노트북 재부팅·장시간 안정성과 최신 게임 통합은 별도 검증한다.
@@ -286,3 +286,10 @@ T029 · D166. 귤 먹기 교체를 설계로 승인했다. 독립 시험전 적�
 - 타입 검사, 관련 회귀 34/34, 튜토리얼 규칙 13/13, Chromium 통합·덱 알림·카드책 3/3, 모험·투기장 5/5, 튜토리얼 6/6(실제 브라우저 조작 6경기 완주 포함) 통과. 640×300·844×390·1024×768·1280×800, 알림 별도 1366×768. 릴리스 데이터 607 카드·챔피언 2개·체크섬 6개 및 PWA 패키지 313658b91532 무결성 통과.
 - 공개 v0.365.0에서 v0.364.0의 30장 복제 덱과 진행 중 모험 저장을 복원했다. 전투 진입·결과·복귀와 선택한 15번 스테이지로 뒤로가기를 확인했다. 정식 v0.357.0과 ui-preview 자산 보존 확인. [배포](https://github.com/Sonjuwan/card-duel/commit/89f4acaf2b9e6fde7e2aa15989215a16a2f6bc5a) · [6번 인계·캡처](handoffs/2026-12-01-team-1-to-6-t005-navigation-finish.md)
 - 남은 항목은 D158 여명의 길목 대챕터 배경 파일·동작 설정, D158 스테이지 1–15 승인 풍경·동작 파일, 6번 독립 실행 결과, 물리 단말 검증이다.
+
+
+## T005 · 정식 v0.365.0 승격 (I070)
+
+- 정식 ui-preview v0.365.0. gh-pages의 ui-preview 파일 5개만 갱신. 공개 dawn-playtest v0.365.0 응답 및 배포 트리 유지 확인. [구현](https://github.com/Sonjuwan/card-duel/commit/69c9b55aceac20fcdef0eb626c99524b8e6f5b17) · [배포](https://github.com/Sonjuwan/card-duel/commit/a327bb32027ada719f92fd7292c8e75ff52b5ac0)
+- 타입 검사, 저장·덱·튜토리얼 회귀 42/42, 출시 데이터 검사 및 PWA 무결성 107307c87b2f 통과. 정식 v0.357.0 공개 주소에서 만든 복제 30장 덱과 진행 중 솔로 대전을 로컬 정식 후보 및 공개 v0.365.0에서 복원했다. 844×390 Chromium에서 대전 결과와 복귀, 새 모험 지도와 선택 스테이지 복귀를 확인했다.
+- 정식 환경 빌드 명령은 VITE_WAYRUNE_OFFICIAL_UI=1 npm run build:solo-app이다. 기존 정식 저장 키와 플레이테스트 저장 분리를 유지했다. 물리 단말 및 D158 승인 에셋은 미검증이다.
