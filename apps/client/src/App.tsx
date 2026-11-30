@@ -366,7 +366,8 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
-  const integratedUi=standalone&&namespace==='dawn-playtest';
+  const integratedUi=standalone&&(namespace==='dawn-playtest'||
+    namespace==='ui-preview'&&import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
   const makeWorker=(target:SoloSlot,developerFree=false)=>{
     if(!baseWorkerFactory)throw Error('저장 슬롯 작업 스레드가 없습니다.');
     const generation=standalone?readSlotReset(target,namespace).generation:'';
