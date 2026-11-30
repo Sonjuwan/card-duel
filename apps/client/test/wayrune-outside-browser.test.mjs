@@ -50,6 +50,12 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       assert.equal(await map.locator('aside h3').innerText(),stage);
       if(process.env.T005_CAPTURE)await page.screenshot({path:`${process.env.T005_CAPTURE}/map-${width}x${height}.png`});
       await activate(button('현재 플레이 가능한 여정',map));
+      await button('새 여행 시작').waitFor();
+      await activate(button('뒤로'));
+      await map.waitFor();
+      assert.equal(await map.locator('aside h3').innerText(),stage);
+      await page.waitForFunction(()=>document.activeElement?.hasAttribute('data-current-journey'));
+      await activate(button('현재 플레이 가능한 여정',map));
       await activate(button('새 여행 시작'));
       await page.getByText('전투 속도',{exact:false}).locator('select').selectOption('fast');
       await activate(button('덱 선택'));
@@ -73,6 +79,8 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await activate(button('여명의 길목으로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
       await page.locator('.dawn-heading h2').waitFor();
       assert.equal(await page.locator('.dawn-heading h2').evaluate(el=>el===document.activeElement),true);
+      await activate(button('뒤로'));
+      await map.waitFor();
       await activate(button('뒤로'));
       await activate(button('투기장'));
       const honor=page.locator('.wayrune-honor');
@@ -98,6 +106,13 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await activate(button('뒤로'));
       await activate(button('덱 편집'));
       await activate(button('다음 덱 페이지'));
+      await activate(button('새 덱 만들기'));
+      await page.getByRole('heading',{name:'새 덱의 직업 선택'}).waitFor();
+      await activate(button('마법사'));
+      assert.equal(await page.locator('.deck-live-count').innerText(),'0/30');
+      await activate(button('← 덱 목록'));
+      assert.match(await page.locator('.preview-deck-page-count').innerText(),/^2 \/ 2$/);
+      await page.waitForFunction(()=>document.activeElement?.getAttribute('data-picker-action')==='build');
       const saved=page.getByRole('button',{name:/시험 덱 9/});
       await activate(saved);
       await activate(button('편집'));

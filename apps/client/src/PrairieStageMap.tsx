@@ -1,22 +1,20 @@
-import {useRef,useState} from 'react';
+import {useRef} from 'react';
 import layout from './d152-stage-layout.json' with {type:'json'};
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog} from './data.ts';
 import {homeTheme} from './world-themes.ts';
 
-export function PrairieStageMap({animated,onCurrentJourney}:{animated:boolean;onCurrentJourney:()=>void}){
-  const [selected,setSelected]=useState(1);
+export function PrairieStageMap({animated,selected,setSelected,onCurrentJourney}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onCurrentJourney:()=>void}){
   const stage=layout.stages[selected-1];
-  const [chapter,setChapter]=useState(stage.chapter);
+  const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
   const travel=(direction:number)=>{
     const next=chapter+direction;
     if(next<1||next>layout.chapters.length)return;
-    setChapter(next);
     setSelected(layout.stages.find(item=>item.chapter===next)!.stage);
   };
   return <section className="prairie-map" aria-label="모험 · 여명의 길목">
-    <header><h2>모험 · 여명의 길목</h2><button type="button" onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
+    <header><h2>모험 · 여명의 길목</h2><button type="button" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
     <div className="prairie-panels">
       <div className="prairie-map-left">
         <div className="prairie-landscape" aria-hidden="true"><RunehallBackdrop world={homeTheme()} animated={animated}/></div>

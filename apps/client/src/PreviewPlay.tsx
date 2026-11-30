@@ -19,16 +19,18 @@ export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:Her
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
 export type DeckSelection={kind:'saved';name:string}|{kind:'basic';hero:HeroClass};
-type PickerProps={integratedPicker?:boolean;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
+type PickerProps={integratedPicker?:boolean;savedPage?:number;onPage?:(page:number)=>void;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
   profile?:AccountProfile;requireOwned?:boolean;ready?:boolean;blocked?:boolean;busy?:boolean;
   pending?:PendingMatch;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
 
-export function DeckPicker({integratedPicker=false,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
+export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
   const [library,setLibrary]=useState(()=>checkedDeckLibrary([],storage));
   const saved=library.decks;
   const selected=selection?.kind==='saved'?saved.find(item=>item.name===selection.name):undefined;
   const pageSize=integratedPicker?8:9;
-  const [deckPage,setDeckPage]=useState(()=>Math.floor(Math.max(0,selected?saved.indexOf(selected):0)/pageSize));
+  const [localPage,setLocalPage]=useState(()=>Math.floor(Math.max(0,selected?saved.indexOf(selected):0)/pageSize));
+  const deckPage=savedPage??localPage;
+  const setDeckPage=onPage??setLocalPage;
   const [message,setMessage]=useState('');
   const [deleting,setDeleting]=useState(false);
   const currentLibrary=useRef(library.decks);
@@ -78,8 +80,8 @@ export function DeckPicker({integratedPicker=false,validateSelection,editBasicFo
         </button>)}
         {Array.from({length:pageSize-items.length},(_,index)=><span key={index} className="preview-deck-empty" aria-hidden="true"/>)}
         {integratedPicker&&<div className="wayrune-picker-tools">
-          <button type="button" onClick={onBuild}>새 덱 만들기</button>
-          <button type="button" disabled={!selected||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);}}>편집</button>
+          <button type="button" data-picker-action="build" onClick={onBuild}>새 덱 만들기</button>
+          <button type="button" data-picker-action="edit" disabled={!selected||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);}}>편집</button>
         </div>}
       </div>
       <button type="button" className="secondary" aria-label="다음 덱 페이지" disabled={page+1===pages} onClick={()=>setDeckPage(page+1)}>▶</button>
@@ -87,7 +89,7 @@ export function DeckPicker({integratedPicker=false,validateSelection,editBasicFo
     </nav>
     <div className="preview-deck-shortcuts">
       <button type="button" className={`preview-deck-tile${basicHero?' chosen':''}`}
-        aria-pressed={!!basicHero} onClick={onBasic}>기본 덱{basicHero&&<small>{className[basicHero]} · 30장</small>}</button>
+        data-picker-action="basic" aria-pressed={!!basicHero} onClick={onBasic}>기본 덱{basicHero&&<small>{className[basicHero]} · 30장</small>}</button>
       {!integratedPicker&&<><button type="button" className="preview-deck-tile" onClick={onBuild}>새 덱 만들기</button>
       <button type="button" className="preview-deck-tile" disabled={(!selected&&!(editBasicForTutorial&&basicHero))||deleting||!!library.warning} onClick={()=>{if(selected)onEdit(selected);else if(editBasicForTutorial&&active)onEdit({name:'연습용 마법사 덱',deck:active});}}>편집</button></>}
     </div>

@@ -284,12 +284,20 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
   const storage=useMemo(()=>props.storage??soloSlotStorage(1),[props.storage]);
   const [screen,setScreen]=useState(initialScreen);
   const [selection,setSelection]=useState<DeckSelection|null>(null);
+  const [deckPage,setDeckPage]=useState<number>();
   const [editName,setEditName]=useState(props.initialName??'');
-  const showList=()=>setScreen('select');
+  const workspace=useRef<HTMLElement>(null);
+  const returnTarget=useRef('build');
+  const showList=()=>{
+    setScreen('select');
+    if(integratedPicker)requestAnimationFrame(()=>workspace.current?.querySelector<HTMLElement>(
+      `[data-picker-action="${returnTarget.current}"]`
+    )?.focus());
+  };
   const build=(entry:NamedDeck)=>{
     props.setDeck(structuredClone(entry.deck));setEditName(entry.name);setScreen('build');
   };
-  return <section className={`deck-workspace${preview?' preview-workspace':''}`}>
+  return <section ref={workspace} className={`deck-workspace${preview?' preview-workspace':''}`}>
     {(screen==='classes'||screen==='basic')&&<div className="deck-class-page deck-class-choice" data-deck-screen={screen}>
       <div className="deck-class-heading">
         <button type="button" className="secondary" onClick={showList}>← 덱 목록</button>
@@ -300,16 +308,16 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
         else build({name:'',deck:{heroClass:hero,cards:[]}});
       }}/>
     </div>}
-    {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker integratedPicker={integratedPicker} validateSelection={validateSelection} storage={storage} editBasicForTutorial={editBasicForTutorial}
+    {screen==='select'&&<div className="deck-class-page" data-deck-screen="select"><DeckPicker integratedPicker={integratedPicker} savedPage={deckPage} onPage={integratedPicker?setDeckPage:undefined} validateSelection={validateSelection} storage={storage} editBasicForTutorial={editBasicForTutorial}
       selection={selection} onSelect={setSelection} profile={profile} requireOwned={props.forceOwned}
       ready={pickerReady} blocked={pickerBlocked} busy={busy} pending={pending} onStart={onPlay}
-      onBasic={()=>setScreen('basic')} onBuild={()=>setScreen('classes')}
-      onEdit={entry=>{const valid=compatibleDeckEntry(entry);if(valid)build(valid);}}/></div>}
+      onBasic={()=>{returnTarget.current='basic';setScreen('basic');}} onBuild={()=>{returnTarget.current='build';setScreen('classes');}}
+      onEdit={entry=>{returnTarget.current='edit';const valid=compatibleDeckEntry(entry);if(valid)build(valid);}}/></div>}
     {screen==='cards'&&<CardBrowser developer={developer}/>}
     {screen==='build'&&<div data-deck-screen="build">
       <button className={`secondary ${preview?'preview-deck-back':'workspace-deck-back'}`} type="button" onClick={showList}>← 덱 목록</button>
       <DeckEditor {...props} hideExpansions={!developer} workspaceMode initialName={editName} strategicPresets={developer} onSaved={entry=>{
-        props.onSaved?.(entry);setSelection({kind:'saved',name:entry.name});showList();
+        props.onSaved?.(entry);setSelection({kind:'saved',name:entry.name});setDeckPage(undefined);showList();
       }}/>
     </div>}
   </section>;
@@ -552,13 +560,22 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     if(standalone&&(lobbyView==='home'||integratedUi&&lobbyView==='more')&&!room)window.dispatchEvent(new Event('card-duel-update-home'));
   },[standalone,lobbyView,room]);
   const lobbyHistory=useRef<LobbyView[]>([]);
+  const [existingJourney,setExistingJourney]=useState<boolean>();
   const backLobby=()=>{
+    if(lobbyView==='dawn'&&existingJourney){
+      setExistingJourney(false);
+      requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLElement>('[data-current-journey]')?.focus());
+      return;
+    }
     const previous=lobbyHistory.current.pop()??'home';
     setLobbyView(previous);
     requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLElement>(`[data-lobby-tab="${lobbyView}"]`)?.focus());
   };
   const openLobbyView=(next:Exclude<LobbyView,'home'>,restoreFocus=false,cardId?:string)=>{
-    if(integratedUi&&next!==lobbyView)lobbyHistory.current.push(lobbyView);
+    if(integratedUi&&next!==lobbyView){
+      lobbyHistory.current.push(lobbyView);
+      if(next==='dawn')setExistingJourney(undefined);
+    }
     setCatalogFocus(cardId);
     setLobbyView(next);screenScrollRef.current?.scrollTo(0,0);
     // A screen-switching action disappears when its old panel unmounts.
@@ -797,7 +814,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
         <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
       <div className="lobby-account" hidden={lobbyView!=='play'}>{!standalone&&!updateBlocked&&<LobbyDialog label="계정"><AccountPanel deck={deck} onLoad={editDeck} onAuthChange={reconnect} connected={connected&&!busy} maintenance={maintenance} syncEpoch={accountSync} growthEpoch={growthSync} roomEpoch={roomSync} onPlay={begin} onAccount={setAccount}/></LobbyDialog>}</div>
       {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
-        animationSpeed={animationSpeed} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+        animationSpeed={animationSpeed} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
         picker={(draft,update,owned,launch,validate)=><DeckWorkspace preview integratedPicker storage={dawnDeckStorage(slot)} deck={draft} setDeck={update} ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch}/>}
         editor={(draft,update,owned)=><DeckEditor deck={draft} setDeck={update} hideExpansions ownedCards={owned} forceOwned storage={dawnDeckStorage(slot)}/>}/>
       :lobbyView==='play'?<div className="play-hub"><div className="play-support">
