@@ -535,6 +535,15 @@
         "designBaseline": "f24a970deaea0d5c1f3c4f6c8af6432bca7dab2f"
       },
       "notes": "단계별 표본·p값 기준·공유 방식의 세부값 미확정. 과거 카드 평가 자료 보존. 첫 실행판과 검증은 I060 참조."
+    },
+    {
+      "id": "T033",
+      "area": "튜토리얼·성장",
+      "title": "5경기 완료와 초원길 진입 연결",
+      "status": "REQUESTED",
+      "doc": "TUTORIAL_DESIGN.md",
+      "decisionId": "D179",
+      "acceptance": "5경기 승리 후 완료, 기본 카드 133장 소유, 초원길 진입, 5경기 패배 재도전, 기존 완료·스킵 보존 및 중복 지급 방지를 검증한다."
     }
   ]
 }

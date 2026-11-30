@@ -1,0 +1,28 @@
+{
+  "decisionId": "D179",
+  "status": "CONFIRMED",
+  "supersedes": {
+    "D102": [
+      "encounterCount",
+      "finalEncounter"
+    ],
+    "D175": [
+      "encounterCount",
+      "finalEncounter"
+    ]
+  },
+  "encounters": [
+    "첫걸음",
+    "유리한 교환",
+    "동전과 속공",
+    "도발과 공격 순서",
+    "무기로 전장 정리"
+  ],
+  "finalEncounter": 5,
+  "completionRequires": "VICTORY",
+  "baseCardEntitlement": 133,
+  "grantDeduplication": "CARD_ID",
+  "nextArea": "PRAIRIE",
+  "existingCompletedOrSkipped": "PRESERVE",
+  "legacyInProgressMigration": "PENDING_IMPLEMENTATION_REVIEW"
+}
