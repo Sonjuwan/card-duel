@@ -293,3 +293,5 @@ T029 · D166. 귤 먹기 교체를 설계로 승인했다. 독립 시험전 적�
 - 정식 ui-preview v0.365.0. gh-pages의 ui-preview 파일 5개만 갱신. 공개 dawn-playtest v0.365.0 응답 및 배포 트리 유지 확인. [구현](https://github.com/Sonjuwan/card-duel/commit/69c9b55aceac20fcdef0eb626c99524b8e6f5b17) · [배포](https://github.com/Sonjuwan/card-duel/commit/a327bb32027ada719f92fd7292c8e75ff52b5ac0)
 - 타입 검사, 저장·덱·튜토리얼 회귀 42/42, 출시 데이터 검사 및 PWA 무결성 107307c87b2f 통과. 정식 v0.357.0 공개 주소에서 만든 복제 30장 덱과 진행 중 솔로 대전을 로컬 정식 후보 및 공개 v0.365.0에서 복원했다. 844×390 Chromium에서 대전 결과와 복귀, 새 모험 지도와 선택 스테이지 복귀를 확인했다.
 - 정식 환경 빌드 명령은 VITE_WAYRUNE_OFFICIAL_UI=1 npm run build:solo-app이다. 기존 정식 저장 키와 플레이테스트 저장 분리를 유지했다. 물리 단말 및 D158 승인 에셋은 미검증이다.
+
+T005 · D167. 카드도감·덱 편집기의 휴대폰 가로 카드 영역 확대를 설계로 확정했다. 게임 적용·화면 크기별 실측·배포 검증 대기. [UI 기준](UI_DESIGN.md#d167--카드-영역의-가로-폭-확대)
