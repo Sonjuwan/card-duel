@@ -744,6 +744,20 @@
         "새 메인 진입 및 PC·휴대폰 가로 UI",
         "표시된 직업·행동·진행과 보상 XP의 실제 데이터 일치"
       ]
+    },
+    {
+      "id": "I063",
+      "task": "T005",
+      "area": "모험 UI",
+      "state": "BASELINE",
+      "decisionId": "D157",
+      "observed": "2026-12-01",
+      "evidence": "UI_DESIGN.md D157; prairie/d152-stage-layout.json",
+      "scope": "중간 챕터와 스테이지를 동시에 표시하는 기존 가로 구조의 설계 확정",
+      "unverified": [
+        "D152 데이터 연결 및 게임 적용",
+        "640×300·844×390 및 큰 UI에서 이동·표시·복귀"
+      ]
     }
   ]
 }

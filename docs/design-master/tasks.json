@@ -99,7 +99,7 @@
         "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
         "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
       },
-      "notes": "T005 전체 검토는 REVIEW_REQUIRED. 카드 UI 구현과 검증은 I030, 구현 전 시안은 I027. P013 수량 비교 결과는 IMPLEMENTATION_STATUS.md에 보존. D145 승인 배치는 구현·검증 대기. D147·D148 퀘스트 단일 목록, 기존 일러스트·3칸 화면 재사용, 표시·집계 대조는 새 메인 연결 및 검증 대기. 모험 전투 복귀 UI 구현·공개 검증은 I034, 6번 재현 인계는 handoffs/2026-11-29-team-1-adventure-return.md. 덱 편집 설치 실패 알림의 수정·공개 검증은 I042, 캡처와 6번 인계는 handoffs/2026-11-30-team-1-to-6-install-banner.md. D107 메인 UI부터 시작한 뒤 640×300 재생 지도 알림 겹침을 수정한다."
+      "notes": "T005 전체 검토는 REVIEW_REQUIRED. 카드 UI 구현과 검증은 I030, 구현 전 시안은 I027. P013 수량 비교 결과는 IMPLEMENTATION_STATUS.md에 보존. D145 승인 배치는 구현·검증 대기. D147·D148 퀘스트 단일 목록, 기존 일러스트·3칸 화면 재사용, 표시·집계 대조는 새 메인 연결 및 검증 대기. D157 모험 챕터·스테이지 동시 표시는 D152 데이터 연결 및 가로 UI 검증 대기. 모험 전투 복귀 UI 구현·공개 검증은 I034, 6번 재현 인계는 handoffs/2026-11-29-team-1-adventure-return.md. 덱 편집 설치 실패 알림의 수정·공개 검증은 I042, 캡처와 6번 인계는 handoffs/2026-11-30-team-1-to-6-install-banner.md. D107 메인 UI부터 시작한 뒤 640×300 재생 지도 알림 겹침을 수정한다."
     },
     {
       "id": "T006",
