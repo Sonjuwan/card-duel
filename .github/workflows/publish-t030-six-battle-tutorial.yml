@@ -1,0 +1,51 @@
+name: Publish verified six-battle tutorial and Original stage decks v0.363.0
+on:
+  push:
+    branches:
+      - ops/t030-six-battle-playtest
+permissions:
+  contents: write
+concurrency:
+  group: dawn-playtest-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: node --test test/tutorial.test.mjs packages/engine/test/dawn-progress.test.ts
+      - run: npm run verify:release-baseline
+      - run: npm run build:solo-app
+      - name: Verify the package against the tested release
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';
+          import {loadSoloRelease} from './apps/cli/serve-solo-app.mjs';
+          import {readFileSync} from 'node:fs';
+          assert.equal(loadSoloRelease().id,'34a47014faa4c0e9d5fd4622ca4e0cf3ef4f9aea94f7abe1c2370b0961f8bcea');
+          assert.equal(JSON.parse(readFileSync('dist/solo-app/version.json','utf8')).version,'0.363.0');
+          JS
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - name: Update the Dawn playtest path
+        run: |
+          test "$(git -C pages rev-parse HEAD)" = '3c1823f60f88177b7fa1cdcca1a877e173702f5f'
+          cp -a dist/solo-app/. pages/dawn-playtest/
+          git -C pages add -- dawn-playtest
+          git -C pages diff --cached --name-only | awk '!/^dawn-playtest\//{bad=1} END{exit bad}'
+          git -C pages config user.name 'github-actions[bot]'
+          git -C pages config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C pages commit -m 'Publish Wayrune v0.363.0 six battles and Original stage decks'
+          git -C pages push origin HEAD:gh-pages
