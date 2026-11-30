@@ -20,19 +20,19 @@
       "status": "DESIGN_PENDING",
       "doc": "CARD_DESIGN.md",
       "decisionId": "D087",
-      "acceptance": "D087의 현행 카드 스펙과 종족을 기준으로 한다. D088에 따라 독자 세계관으로 바꾸기 위한 이름·삽화 후보는 보류한다. 카드 스펙은 사용자가 결정한다.",
+      "acceptance": "현행 비용·능력치·효과·문구를 기준으로 사용. D084 승인 설정과 기존 종족을 기준으로 이름·삽화 콘셉트 후보만 검토. 스펙은 사용자가 결정.",
       "implementation": null
     },
     {
       "id": "T002",
       "area": "세계관",
       "title": "웨이룬 이름·세계관 및 캐릭터 세부 검토",
-      "status": "PAUSED",
+      "status": "IN_PROGRESS",
       "doc": "WORLD_DESIGN.md",
       "decisionId": "D011",
       "acceptance": "D069 다섯 원칙 기록 완료. 대표 조직명·문양·세부 출현 장소·인물·카드 연결과 기존 저장 호환 기준 대조. D070 여섯 기준 및 D071 Q2-1·Q3-1 확정. 개별 소유·소속과 조직명·문양 검토 D084 설정 DB의 승인 범위를 카드·인물·지역 ID로 인계.",
       "implementation": null,
-      "notes": "D088에 따라 독자 세계관과 미확정 개명 검토를 보류한다. D069–D071·D084의 작업과 근거는 보존한다."
+      "notes": "D089에 따라 D088 이전의 웨이룬 세계관 검토를 복구."
     },
     {
       "id": "T003",
