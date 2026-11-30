@@ -330,5 +330,13 @@
       "temporaryBasicOpponentCardIds": [],
       "additionalOpponentSlotsFromLegendaryPool": 0
     }
-  ]
+  ],
+  "opponentDeckPolicy": {
+    "decisionId": "D153",
+    "prioritizeStageMinions": true,
+    "appliesTo": [
+      "regularOpponentsAllStyles",
+      "minorBosses"
+    ]
+  }
 }
