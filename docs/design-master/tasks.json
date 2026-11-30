@@ -16,13 +16,13 @@
     {
       "id": "T001",
       "area": "카드",
-      "title": "기본·오리지널 카드 설계 및 효과 입력",
+      "title": "기본·오리지널 기존 카드 콘셉트·이름·삽화",
       "status": "DESIGN_PENDING",
       "doc": "CARD_DESIGN.md",
-      "decisionId": "D090",
-      "acceptance": "활성 카드 ID 및 현행 효과 대조, 사용자가 작성한 새 효과를 카드별 입력란에 기록. 기존 카드명과 세계관을 기준으로 삼으며 실제 효과 변경은 확정된 카드별 범위를 적용.",
+      "decisionId": "D101",
+      "acceptance": "기존 전투 스펙과 ID 보존. 콘셉트·이름·삽화 및 지역 연결을 검토하고 스테이지에 인계.",
       "implementation": null,
-      "notes": "D098–D100에 따라 2코스트 첫 교전 보조, 8코스트 속공, 9코스트 죽음의 메아리 후보의 능력치·효과 수치와 기존 카드 대체 관계를 P016에서 검토한다. 사용자 효과 입력은 D090, 해적 약탈·전리품은 D091/P017을 따른다."
+      "notes": "밸런스 변경과 카드 추가는 사용자 담당."
     },
     {
       "id": "T002",
@@ -41,8 +41,8 @@
       "title": "13개 지역·보스·튜토리얼 서사 재연결",
       "status": "DESIGN_PENDING",
       "doc": "ADVENTURE_DESIGN.md",
-      "decisionId": "D012",
-      "acceptance": "D069 모험 인물과 수집 카드 장비·주문 연결을 현재 덱/전용 카드/보상 및 D049 진행과 대조. D070에 따라 확정 연결의 플레이버 출처 및 삽화 단서 대조. D071 인물 직접 연결을 승인된 경우에만 카드별로 반영 D082에 따라 T001 기본·오리지널 카드 변경안 확정 후 스테이지 개편 재개.",
+      "decisionId": "D101",
+      "acceptance": "카드 표현과 스테이지의 연결, 일반 상대 덱의 오리지널 카드 사용 및 D049 진행·저장 보존 확인.",
       "implementation": null
     },
     {
@@ -450,6 +450,16 @@
       "doc": "CARD_DESIGN.md",
       "decisionId": "D092",
       "acceptance": "D092–D097에 따라 지연 증원과 포격, 반응장갑, 장착형 사격과 총검, 전리품, 하급 머스킷을 검토한다. 총격 처치 시 칼 내구도 미소모를 기준으로 직업 편입과 개별 효과는 P018에서 관리.",
+      "implementation": null
+    },
+    {
+      "id": "T030",
+      "area": "튜토리얼",
+      "title": "조작 강제 없는 6경기와 패배 후 재도전",
+      "status": "IN_PROGRESS",
+      "doc": "TUTORIAL_DESIGN.md",
+      "decisionId": "D102",
+      "acceptance": "6경기 승리 경로, 위협을 방치한 정상 패배 경로, 같은 경기 재도전, 완료 및 기존 저장 보존 검증.",
       "implementation": null
     }
   ]

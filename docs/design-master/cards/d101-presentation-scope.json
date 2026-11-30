@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "decisionId": "D101",
+  "setScope": [
+    "basic",
+    "original"
+  ],
+  "editable": [
+    "concept",
+    "displayName",
+    "illustration"
+  ],
+  "preserve": [
+    "cardId",
+    "cost",
+    "attack",
+    "health",
+    "durability",
+    "effects",
+    "rarity",
+    "tribe"
+  ],
+  "balanceAndNewCards": "user",
+  "newCardDrafts": "historical",
+  "stageOpponentSet": "original"
+}
