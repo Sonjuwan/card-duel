@@ -74,3 +74,5 @@ v0.31.0 실제 데이터 607개 항목을 기존 세트 분류 코드와 확장 
 [D162 해적 시험전 개정 DB](d162-pirate-playtest-revisions.json)를 D112 원본 위에 적용한다.
 
 [D163 해적 전리품 개정 DB](d163-pirate-loot-revisions.json)는 D112 원본에 적용하며 D162와 함께 사용한다.
+
+[D165 철갑선 선장](d165-ironclad-captain.json)은 D163의 선장 효과에 확정 능력치와 지연을 추가한다.

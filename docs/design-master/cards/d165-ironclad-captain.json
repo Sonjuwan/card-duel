@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "decisionId": "D165",
+  "status": "CONFIRMED",
+  "scope": "isolated-playtest",
+  "base": "d112-pirate-playtest.json",
+  "cards": [
+    {
+      "id": "pirate_trial_ironclad_captain",
+      "cost": 6,
+      "attack": 6,
+      "health": 7,
+      "delay": 1,
+      "rules": "지연 +1.\n전리품: 다른 아군 선원 모두에게 공격력 +1을 부여합니다."
+    }
+  ]
+}
