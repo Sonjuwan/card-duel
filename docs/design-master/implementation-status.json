@@ -1042,6 +1042,20 @@
         "6경기 덱과 정상 승패 경로",
         "PC·가로 휴대폰의 화살표 앵커와 입력"
       ]
+    },
+    {
+      "id": "I081",
+      "task": "T030",
+      "area": "튜토리얼 5경기 무기 교체",
+      "state": "BASELINE",
+      "decisionId": "D178",
+      "observed": "2026-12-01",
+      "evidence": "TUTORIAL_DESIGN.md D178; drafts/tutorial-battle-five-weapon-turns.md",
+      "scope": "5경기 무기 실습은 공격력 3·내구도 2 전쟁 도끼와 공격력 5·내구도 2 아케이나이트 도끼를 순서대로 사용한다. 첫 무기로 작은 적을, 둘째 무기로 생명력 4~5인 적을 정리해 마무리할 아군 하수인을 보호한다.",
+      "unverified": [
+        "실제 게임의 성공 및 누락 경로",
+        "PC·휴대폰 안내"
+      ]
     }
   ]
 }

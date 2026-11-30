@@ -4,12 +4,13 @@
   "sourceDecisions": [
     "D174",
     "D176",
-    "D177"
+    "D177",
+    "D178"
   ],
   "cardVersion": "0.31.0",
   "player": {
     "class": "warrior",
-    "health": 18,
+    "health": 26,
     "goesFirst": false,
     "opening": [
       "recruit",
@@ -23,9 +24,9 @@
       "malygos",
       "onyxia",
       "battle_cry",
+      "great_waraxe",
       "deathwing",
       "battle_cry",
-      "inner_wrath",
       "inner_wrath"
     ],
     "remaining": [
@@ -51,7 +52,7 @@
   },
   "opponent": {
     "class": "mage",
-    "health": 8,
+    "health": 21,
     "goesFirst": true,
     "opening": [
       "river_lizard",
@@ -63,10 +64,10 @@
       "malygos",
       "nozdormu",
       "flame_sphere",
+      "snow_brute",
+      "snow_brute",
       "ogre",
-      "ogre",
-      "onyxia",
-      "ysera"
+      "ogre"
     ],
     "remaining": [
       "ice_shard",
@@ -93,67 +94,91 @@
   "referenceTurns": [
     {
       "turn": 1,
+      "opponentDraw": "alexstrasza",
+      "playerDraw": "alexstrasza",
       "opponentAction": "카드 없이 턴 종료",
-      "playerAction": "비늘 견습룡(1마나, 1/2 도발) 소환",
-      "playerHeroHealth": 18,
-      "opponentHeroHealth": 8,
+      "playerAction": "비늘 견습룡 소환",
+      "playerHeroHealth": 26,
+      "opponentHeroHealth": 21,
       "weaponDurability": "—"
     },
     {
       "turn": 2,
-      "opponentAction": "강의 도마뱀(2마나, 2/3) 소환",
-      "playerAction": "전쟁 도끼(2마나, 3공격·2내구도) 장착 → 영웅으로 도마뱀 제거 → 견습룡으로 적 영웅 공격",
-      "playerHeroHealth": 16,
-      "opponentHeroHealth": 7,
-      "weaponDurability": "1"
+      "opponentDraw": "malygos",
+      "playerDraw": "malygos",
+      "opponentAction": "강의 도마뱀(2/3) 소환",
+      "playerAction": "3/2 전쟁 도끼 장착 → 도마뱀 제거 → 견습룡으로 적 영웅 공격",
+      "playerHeroHealth": 24,
+      "opponentHeroHealth": 20,
+      "weaponDurability": "전쟁 도끼 1"
     },
     {
       "turn": 3,
-      "opponentAction": "회색 늑대(2마나, 3/2) 소환",
-      "playerAction": "도끼로 늑대 제거 → 견습룡으로 적 영웅 공격",
-      "playerHeroHealth": 13,
-      "opponentHeroHealth": 6,
-      "weaponDurability": "0 · 파괴"
+      "opponentDraw": "nozdormu",
+      "playerDraw": "onyxia",
+      "opponentAction": "회색 늑대(3/2) 소환",
+      "playerAction": "전쟁 도끼로 늑대 제거 → 견습룡으로 적 영웅 공격",
+      "playerHeroHealth": 21,
+      "opponentHeroHealth": 19,
+      "weaponDurability": "전쟁 도끼 0"
     },
     {
       "turn": 4,
-      "opponentAction": "화염구(4마나)로 내 영웅에게 피해 6",
-      "playerAction": "이번 턴에 뽑은 돌진(3마나)을 견습룡에 사용 → 공격력 3 견습룡으로 적 영웅 공격",
-      "playerHeroHealth": 7,
-      "opponentHeroHealth": 3,
+      "opponentDraw": "flame_sphere",
+      "playerDraw": "battle_cry",
+      "opponentAction": "화염구로 내 영웅에게 피해 6",
+      "playerAction": "돌진을 견습룡에 사용 → 공격력 3으로 적 영웅 공격",
+      "playerHeroHealth": 15,
+      "opponentHeroHealth": 16,
       "weaponDurability": "—"
     },
     {
       "turn": 5,
-      "opponentAction": "두 번째 화염구로 내 영웅에게 피해 6",
-      "playerAction": "견습룡으로 적 영웅에게 피해 3을 줘 승리",
-      "playerHeroHealth": 1,
-      "opponentHeroHealth": 0,
-      "weaponDurability": "—"
+      "opponentDraw": "snow_brute",
+      "playerDraw": "great_waraxe",
+      "opponentAction": "설산 정령(4/5) 소환",
+      "playerAction": "5/2 아케이나이트 도끼 장착 → 설산 정령 제거 → 견습룡으로 적 영웅 공격",
+      "playerHeroHealth": 11,
+      "opponentHeroHealth": 13,
+      "weaponDurability": "아케이나이트 도끼 1"
     },
     {
       "turn": 6,
-      "opponentAction": "전투가 계속되면 동굴 거인(6마나, 6/7) 소환",
-      "playerAction": "두 번째 돌진 드로우. 아군 하수인이 없다면 대상으로 지정할 수 없음",
-      "playerHeroHealth": null,
-      "opponentHeroHealth": null,
-      "weaponDurability": "—"
+      "opponentDraw": "snow_brute",
+      "playerDraw": "deathwing",
+      "opponentAction": "두 번째 설산 정령(4/5) 소환",
+      "playerAction": "아케이나이트 도끼로 정령 제거 → 견습룡으로 적 영웅 공격",
+      "playerHeroHealth": 7,
+      "opponentHeroHealth": 10,
+      "weaponDurability": "아케이나이트 도끼 0"
     },
     {
       "turn": 7,
-      "opponentAction": "살아 있는 동굴 거인으로 공격한 뒤 두 번째 동굴 거인 소환",
-      "playerAction": "내면의 분노 드로우. 아군 하수인이 없다면 대상으로 지정할 수 없음",
-      "playerHeroHealth": null,
-      "opponentHeroHealth": null,
+      "opponentDraw": "ogre",
+      "playerDraw": "battle_cry",
+      "opponentAction": "두 번째 화염구로 내 영웅에게 피해 6",
+      "playerAction": "두 번째 돌진을 견습룡에 사용 → 공격력 5로 적 영웅 공격",
+      "playerHeroHealth": 1,
+      "opponentHeroHealth": 5,
       "weaponDurability": "—"
     },
     {
       "turn": 8,
-      "opponentAction": "살아 있는 동굴 거인들로 공격하고 필요하면 영웅 능력으로 마무리",
-      "playerAction": "두 번째 내면의 분노 드로우 예정",
-      "playerHeroHealth": null,
-      "opponentHeroHealth": null,
+      "opponentDraw": "ogre",
+      "playerDraw": "inner_wrath",
+      "opponentAction": "동굴 거인(6/7) 소환",
+      "playerAction": "견습룡으로 적 영웅에게 피해 5를 줘 승리",
+      "playerHeroHealth": 1,
+      "opponentHeroHealth": 0,
       "weaponDurability": "—"
     }
-  ]
+  ],
+  "followUpIfOngoing": {
+    "turn": 9,
+    "opponentActions": [
+      "ATTACK_WITH_OGRE_IF_POSSIBLE",
+      "PLAY_SECOND_OGRE_IF_POSSIBLE",
+      "USE_FIREBLAST_IF_POSSIBLE"
+    ]
+  }
 }
