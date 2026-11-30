@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "decisionId": "D166",
+  "status": "CONFIRMED",
+  "scope": "isolated-playtest",
+  "base": "d112-pirate-playtest.json",
+  "cards": [
+    {
+      "action": "replace",
+      "replaces": "pirate_trial_supply_deckhand",
+      "id": "pirate_trial_eat_tangerine",
+      "number": 15,
+      "name": "귤 먹기",
+      "rarity": "common",
+      "kind": "spell",
+      "role": "컨트롤",
+      "cost": 4,
+      "delay": 1,
+      "rules": "지연 +1: 내 영웅의 생명력을 12 회복합니다."
+    }
+  ]
+}
