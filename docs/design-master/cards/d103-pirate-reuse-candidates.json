@@ -1,7 +1,8 @@
 {
   "schema": 1,
   "decisionId": "D103",
-  "status": "DESIGN_PENDING",
+  "status": "SUPERSEDED",
+  "supersededBy": "D104",
   "catalogVersion": "v0.31.0",
   "sourceClass": "rogue",
   "sets": ["basic", "original"],
