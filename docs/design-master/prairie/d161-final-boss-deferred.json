@@ -1,0 +1,7 @@
+{
+  "decisionId": "D161",
+  "status": "CONFIRMED",
+  "scope": "FINAL_BOSS",
+  "implementation": "DEFERRED",
+  "designReference": "D142"
+}

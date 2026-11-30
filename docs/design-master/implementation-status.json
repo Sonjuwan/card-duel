@@ -786,6 +786,19 @@
         "개별 능력·덱·추첨안 승인",
         "게임 적용·보상 및 저장 회귀"
       ]
+    },
+    {
+      "id": "I066",
+      "task": "T003",
+      "area": "여명의 길목 최종 결전",
+      "state": "BASELINE",
+      "decisionId": "D161",
+      "observed": "2026-12-01",
+      "evidence": "ADVENTURE_DESIGN.md D161; prairie/d161-final-boss-deferred.json",
+      "scope": "최종 대보스 구현 추후 별도 작업으로 보류",
+      "unverified": [
+        "최종 대보스의 개별 설계 및 게임 적용"
+      ]
     }
   ]
 }
