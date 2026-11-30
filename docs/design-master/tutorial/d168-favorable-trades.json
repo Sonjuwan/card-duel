@@ -1,0 +1,26 @@
+{
+  "decisionId": "D168",
+  "status": "CONFIRMED",
+  "encounter": 2,
+  "goals": [
+    "FAVORABLE_TRADES",
+    "AREA_REMOVAL",
+    "SINGLE_TARGET_REMOVAL"
+  ],
+  "alternativeLegalWins": true,
+  "sceneExamples": {
+    "status": "PROPOSED",
+    "area": {
+      "spellId": "mana_burst",
+      "opposingMinionIds": [
+        "reef_scout",
+        "night_cat"
+      ]
+    },
+    "target": {
+      "spellId": "flame_sphere",
+      "opposingMinionId": "ogre",
+      "remainingHealth": 6
+    }
+  }
+}
