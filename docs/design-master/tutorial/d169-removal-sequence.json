@@ -1,0 +1,58 @@
+{
+  "decisionId": "D169",
+  "status": "CONFIRMED",
+  "encounter": 2,
+  "requirements": {
+    "turn3": {
+      "behindTaunt": true,
+      "targetHealth": 3,
+      "response": "ice_shard"
+    },
+    "area": {
+      "targetCount": 4,
+      "targetHealth": 1,
+      "highAttack": true,
+      "response": "mana_burst"
+    },
+    "largeMinionResponse": "sheep_hex",
+    "fireballScene": "D168"
+  },
+  "sceneExamples": {
+    "status": "PROPOSED",
+    "opponentFirst": true,
+    "turns": [
+      {
+        "turn": 3,
+        "opposingCardIds": [
+          "recruit",
+          "knife_juggler"
+        ],
+        "responseCardId": "ice_shard"
+      },
+      {
+        "turn": 4,
+        "opposingCardIds": [
+          "reef_scout",
+          "reef_scout",
+          "night_cat",
+          "night_cat"
+        ],
+        "responseCardId": "mana_burst"
+      },
+      {
+        "turn": 5,
+        "opposingCardIds": [
+          "arena_berserker"
+        ],
+        "responseCardId": "sheep_hex"
+      },
+      {
+        "turn": 6,
+        "opposingCardIds": [
+          "arena_master"
+        ],
+        "responseCardId": "flame_sphere"
+      }
+    ]
+  }
+}
