@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "decisionId": "D160",
+  "status": "CONFIRMED",
+  "class": "mage",
+  "archetype": "big-deck",
+  "direction": "마법사 빅덱은 D134의 사용한 주문 수에 따른 대형 하수인 할인과 고비용 주문을 핵심 전력으로 쓰는 빅스펠 방향을 함께 지원한다.",
+  "pending": "고비용 기준, 개별 카드 및 주문 지원 방식은 별도 검토한다.",
+  "cardChanges": []
+}
