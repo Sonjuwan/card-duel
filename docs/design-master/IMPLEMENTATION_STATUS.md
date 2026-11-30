@@ -1,7 +1,7 @@
 # 구현 상태
 기계 판독 기준은 [implementation-status.json](implementation-status.json). 기획 승인과 실제 코드 반영, 배포, 물리 기기 검증을 별개로 관리한다.
 - 통합 기준: `integration/battle-presentation-t006` @ `68c25eae24a51392921590eccf3d3be53ff93967`, 게임 v0.360.0, 카드 v0.31.0.
-- 공개 버전 응답 확인. [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.363.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t030-six-battle-tutorial@7f44183`이며 v0.362.0의 진행 저장을 사용한다.
+- 공개 버전 응답 확인. [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.364.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-outside-battle@ed6b54c`이며 v0.363.0 진행 저장을 복원한다.
 - 정식 v0.350 등급 XP·v0.352 소환 공개/덱 한도·v0.353 제1확장 제한·v0.354 교육·v0.355 설정 재진입·v0.356 영웅·v0.357 터치 교육의 구현 증거는 JSON 참조. 개별 UI 전체와 최신 통합 브랜치의 동작을 다시 검증한 것은 아니다.
 - 당시에 수행한 테스트와 배포는 각 기록의 근거로 보존한다. 최신 T006 통합 테스트와 배포는 I024에 연결했다.
 - T004·T014의 로컬 AI 연구 기준은 feature/research-v4의 2394a3c 및 90e028a. Linux에서 통계 27개 테스트와 원장 보존, 4→8경기 재개를 확인했다. 독립 Windows ZIP 제공 상태이며 실제 노트북 재부팅·장시간 안정성과 최신 게임 통합은 별도 검증한다.
@@ -260,3 +260,11 @@ T003 · D159. 일반 적 프로토타입과 소보스 독립 덱을 설계로 �
 T001 · D160. 마법사 빅스펠 방향은 설계 확정이다. 개별 카드, 게임 적용 및 검증은 대기다.
 
 T003 · 일반 적 135명과 네 덱 타입의 편성 방향은 [검토안](drafts/prairie-regular-opponents.md)이다. D161의 최종 대보스 구현은 보류 상태다.
+
+
+## T005 · 전투 밖 UI v0.364.0 (I067)
+
+- 전투 밖 메인·플레이·기타·설정, 기존 모험과 별도 D152 챕터/스테이지 탐색, 투기장 문장과 8+1 덱 선택, 카드책 수량 하단 및 퀘스트를 통합했다. a472d78·c7624e6의 실행되지 않은 승인 수정 포함. 카드·엔진·저장 스키마·보상 규칙 보존. [구현](https://github.com/Sonjuwan/card-duel/commit/ed6b54ca25424ea2c1d8a92977eb0d61655afe9c)
+- 타입 검사, 프로덕션·PWA 빌드 및 무결성 0fdcff0925f6, 출시 데이터 607 카드·챔피언 2개·체크섬 6개 통과. 전체 회귀 1,113 통과·시간 제한 1건, 동일 관리자 HTTP 검사 집중 재실행 5/5. Chromium 640×300·844×390·1024×768·1280×800 통합 UI, 카드책·편입·저장, 640×300 튜토리얼과 844×390 덱 제거 설치 알림, 모험·투기장 복귀, 보상 1회 및 정식 저장 격리 확인.
+- 공개 v0.364.0에서 메뉴, 기존 v0.363.0의 복제 30장 덱 및 모험 저장 복원, 전투 진입·결과·복귀를 확인했다. 정식 v0.357.0 응답과 ui-preview 트리 보존 확인. [배포](https://github.com/Sonjuwan/card-duel/commit/4d921de5cbcd2c6dae0f4407488bccacd9246b74) · [검증·캡처 인계](handoffs/2026-12-01-team-1-to-6-t005-outside-ui.md)
+- 남은 범위는 D158 웨이룬 여명의 길목 대챕터 승인 배경 및 움직임 파일 인계, D158 D152 스테이지 1–15 승인 풍경·움직임 파일 인계, D152 계획 스테이지 1–15 신규 전투·XP·보상 지급 연결 (이번 범위 밖), 물리 휴대폰·태블릿, 6번 독립 후보 검증 결과다.

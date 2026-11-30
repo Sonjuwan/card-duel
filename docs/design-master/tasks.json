@@ -87,19 +87,19 @@
       "decisionId": "D064",
       "acceptance": "D072 휴대폰 가로 카드도감·덱메이커 1행×4장 및 D019 큰 UI 2행×4장. 카드 비율, 효과 가독성, 페이지 이동, 덱 추가·제거, 가로 터치 검증. 기존 D034–D044/D049/D052 및 D062–D064 적용. D145 수량 하단 중앙과 카드 크기를 640×300·844×390 및 큰 UI에서 검증.",
       "implementation": {
-        "branch": "codex/t005-card-ui",
-        "commit": "dfacd0a69bae5c590c71045f43542e9043061e18",
-        "baseCommit": "68c25eae24a51392921590eccf3d3be53ff93967",
-        "designCommit": "b87ab5e070b6a6f3aee5b0bea1fe9b926d01dffd",
-        "version": "v0.361.0",
+        "branch": "codex/t005-outside-battle",
+        "commit": "ed6b54ca25424ea2c1d8a92977eb0d61655afe9c",
+        "baseCommit": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+        "designCommit": "c7707181447bb6044cadb6b80faf5f610d0b3356",
+        "version": "v0.364.0",
         "cardVersion": "v0.31.0",
-        "tests": "타입 검사 통과, npm test 1,113/1,113, 카드 UI Chromium 회귀 1/1(네 크기·두 화면), PWA 빌드 및 릴리스 e334c575cfb8 무결성 확인.",
-        "deployment": "공개 여명의 길목 v0.361.0과 정식 v0.357.0 버전을 확인했다. 공개 플레이테스트의 도감·덱메이커에 진입했다. 배포 직전 실제 공개 v0.360.0의 덱 저장을 확인했고, 배포 직전 커밋의 PWA 자산을 같은 공개 오리진에서 재현하여 저장한 30장 덱을 실제 공개 v0.361.0에서 같은 브라우저로 다시 열었다.",
-        "deploymentCommit": "2fc4169e5ca8070bb8e860a754db371f9fd0e06f",
+        "tests": "타입 검사, 프로덕션·PWA 빌드 및 무결성 0fdcff0925f6, 출시 데이터 607 카드·챔피언 2개·체크섬 6개 통과. 전체 회귀 1,113 통과·시간 제한 1건, 동일 관리자 HTTP 검사 집중 재실행 5/5. Chromium 640×300·844×390·1024×768·1280×800 통합 UI, 카드책·편입·저장, 640×300 튜토리얼과 844×390 덱 제거 설치 알림, 모험·투기장 복귀, 보상 1회 및 정식 저장 격리 확인.",
+        "deployment": "공개 v0.364.0에서 메뉴, 기존 v0.363.0의 복제 30장 덱 및 모험 저장 복원, 전투 진입·결과·복귀를 확인했다. 정식 v0.357.0 응답과 ui-preview 트리 보존 확인.",
+        "deploymentCommit": "4d921de5cbcd2c6dae0f4407488bccacd9246b74",
         "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
         "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
       },
-      "notes": "T005 전체 검토는 REVIEW_REQUIRED. 카드 UI 구현과 검증은 I030, 구현 전 시안은 I027. P013 수량 비교 결과는 IMPLEMENTATION_STATUS.md에 보존. D145 승인 배치는 구현·검증 대기. D147·D148 퀘스트 단일 목록, 기존 일러스트·3칸 화면 재사용, 표시·집계 대조는 새 메인 연결 및 검증 대기. D157 모험 챕터·스테이지 동시 표시 및 D158 주요 메뉴 대챕터 테마·모험 스테이지별 움직이는 풍경은 에셋·데이터 연결 및 가로 UI 검증 대기. 모험 전투 복귀 UI 구현·공개 검증은 I034, 6번 재현 인계는 handoffs/2026-11-29-team-1-adventure-return.md. 덱 편집 설치 실패 알림의 수정·공개 검증은 I042, 캡처와 6번 인계는 handoffs/2026-11-30-team-1-to-6-install-banner.md. D107 메인 UI부터 시작한 뒤 640×300 재생 지도 알림 겹침을 수정한다."
+      "notes": "I067 전투 밖 UI 공개 v0.364.0 검증. I030 카드 UI, I034 모험 복귀, I042 설치 알림의 기존 증거는 구현 상태에 보존. D158 대챕터 및 스테이지 1–15 승인 에셋 인계, 물리 단말 및 6번 독립 결과 대기. D152 실제 전투/보상 연결은 별도 작업."
     },
     {
       "id": "T006",

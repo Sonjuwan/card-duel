@@ -8,3 +8,5 @@
 - D152 신규 15개는 전투·XP 연결 대기다. 배정된 공용 카드와 현재 여정의 실제 보상은 구분했다. D158 대챕터 및 스테이지 1–15 전용 승인 파일 인계는 확인되지 않아 기존 움직이는 배경을 사용한다. 물리 단말은 미검증이다.
 
 [640×300 메인](t005-outside-evidence/home-640x300.png) · [640×300 모험 지도](t005-outside-evidence/final-map-640x300.png) · [844×390 메인](t005-outside-evidence/home-844x390.png) · [844×390 설치 알림 및 덱 제거](t005-outside-evidence/banner-844x390.png)
+
+공개 검증 · 공개 v0.364.0에서 메뉴, 기존 v0.363.0의 복제 30장 덱 및 모험 저장 복원, 전투 진입·결과·복귀를 확인했다. 정식 v0.357.0 응답과 ui-preview 트리 보존 확인. [Pages 커밋](https://github.com/Sonjuwan/card-duel/commit/4d921de5cbcd2c6dae0f4407488bccacd9246b74)

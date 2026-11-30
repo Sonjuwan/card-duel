@@ -799,6 +799,37 @@
       "unverified": [
         "최종 대보스의 개별 설계 및 게임 적용"
       ]
+    },
+    {
+      "id": "I067",
+      "task": "T005",
+      "area": "전투 밖 UI",
+      "state": "VERIFIED",
+      "decisionId": "D157",
+      "evidence": "https://github.com/Sonjuwan/card-duel/commit/ed6b54ca25424ea2c1d8a92977eb0d61655afe9c",
+      "scope": "전투 밖 메인·플레이·기타·설정, 기존 모험과 별도 D152 챕터/스테이지 탐색, 투기장 문장과 8+1 덱 선택, 카드책 수량 하단 및 퀘스트를 통합했다. a472d78·c7624e6의 실행되지 않은 승인 수정 포함. 카드·엔진·저장 스키마·보상 규칙 보존.",
+      "tests": "타입 검사, 프로덕션·PWA 빌드 및 무결성 0fdcff0925f6, 출시 데이터 607 카드·챔피언 2개·체크섬 6개 통과. 전체 회귀 1,113 통과·시간 제한 1건, 동일 관리자 HTTP 검사 집중 재실행 5/5. Chromium 640×300·844×390·1024×768·1280×800 통합 UI, 카드책·편입·저장, 640×300 튜토리얼과 844×390 덱 제거 설치 알림, 모험·투기장 복귀, 보상 1회 및 정식 저장 격리 확인.",
+      "deployment": "공개 v0.364.0에서 메뉴, 기존 v0.363.0의 복제 30장 덱 및 모험 저장 복원, 전투 진입·결과·복귀를 확인했다. 정식 v0.357.0 응답과 ui-preview 트리 보존 확인.",
+      "implementation": {
+        "branch": "codex/t005-outside-battle",
+        "commit": "ed6b54ca25424ea2c1d8a92977eb0d61655afe9c",
+        "baseCommit": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+        "designCommit": "c7707181447bb6044cadb6b80faf5f610d0b3356",
+        "version": "v0.364.0",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 검사, 프로덕션·PWA 빌드 및 무결성 0fdcff0925f6, 출시 데이터 607 카드·챔피언 2개·체크섬 6개 통과. 전체 회귀 1,113 통과·시간 제한 1건, 동일 관리자 HTTP 검사 집중 재실행 5/5. Chromium 640×300·844×390·1024×768·1280×800 통합 UI, 카드책·편입·저장, 640×300 튜토리얼과 844×390 덱 제거 설치 알림, 모험·투기장 복귀, 보상 1회 및 정식 저장 격리 확인.",
+        "deployment": "공개 v0.364.0에서 메뉴, 기존 v0.363.0의 복제 30장 덱 및 모험 저장 복원, 전투 진입·결과·복귀를 확인했다. 정식 v0.357.0 응답과 ui-preview 트리 보존 확인.",
+        "deploymentCommit": "4d921de5cbcd2c6dae0f4407488bccacd9246b74",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
+      },
+      "unverified": [
+        "D158 웨이룬 여명의 길목 대챕터 승인 배경 및 움직임 파일 인계",
+        "D158 D152 스테이지 1–15 승인 풍경·움직임 파일 인계",
+        "D152 계획 스테이지 1–15 신규 전투·XP·보상 지급 연결 (이번 범위 밖)",
+        "물리 휴대폰·태블릿",
+        "6번 독립 후보 검증 결과"
+      ]
     }
   ]
 }
