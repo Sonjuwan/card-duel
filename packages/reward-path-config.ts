@@ -129,6 +129,13 @@ export function buildRewardPaths(
     }
     const {groups,powerOrder} = orderCardGroups([...members],path);
     const powers = new Map(powerOrder.map((card,index)=>[card.id,Math.max(2,overrides[card.id]??2+Math.floor(index*24/powerOrder.length))]));
+    // Preserve all existing reward indices and costs. New Pirate rewards follow
+    // the established road until the campaign's separate allocation is applied.
+    const pirates=members.filter(card=>card.class==='pirate').sort((a,b)=>rarities.indexOf(a.rarity as typeof rarities[number])-rarities.indexOf(b.rarity as typeof rarities[number]));
+    for(const card of pirates){
+      groups.push([card]);
+      powers.set(card.id,overrides[card.id]??25);
+    }
     let xp = 0;
     const unlocks:CardUnlock[] = groups.flatMap(group=>{
       xp += group.reduce((cost,card)=>cost+REWARD_XP_BY_RARITY[card.rarity],0);

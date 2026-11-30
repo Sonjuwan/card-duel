@@ -1,5 +1,5 @@
 export type PlayerId = 0 | 1;
-export type HeroClass = 'warrior' | 'shaman' | 'rogue' | 'paladin' | 'hunter' | 'druid' | 'warlock' | 'mage' | 'priest';
+export type HeroClass = 'warrior' | 'shaman' | 'rogue' | 'pirate' | 'paladin' | 'hunter' | 'druid' | 'warlock' | 'mage' | 'priest';
 export type Rarity = 'basic' | 'common' | 'rare' | 'epic' | 'legendary';
 export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'mech' | 'undead' | 'elemental' | 'none';
 export type Keyword = 'taunt' | 'charge' | 'rush' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';

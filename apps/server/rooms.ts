@@ -134,7 +134,7 @@ export class RoomService {
     const r:Room={code,members:[{token:token(),socketId:null,deck:d}],state:null,lastActive:this.clock()};this.rooms.set(code,r);return this.bind(r,0,socketId);
   }
   createBot(socketId:string,input:unknown,collection?:{growth:GrowthView;profile:AccountProfile}|'basic'):Session{
-    this.ensureFree(socketId);assert(object(input)&&HERO_CLASSES.includes(input.heroClass as HeroClass),'잘못된 AI 직업입니다.');
+    this.ensureFree(socketId);assert(object(input)&&HERO_CLASSES.some(hero=>hero===input.heroClass),'잘못된 AI 직업입니다.');
     const difficulty=input.difficulty===undefined?3:input.difficulty;
     assert(isBotDifficulty(difficulty),'AI 난이도는 1~25 사이 정수여야 합니다.');
     const style=input.style===undefined?(difficulty>=16?'legendary':'practice'):input.style;
@@ -235,7 +235,7 @@ export class RoomService {
     const pending=new Map<string,RankedResult>();
     for(const result of snapshot.pending){
       const award=result?.award,mode=award?.mode??'ranked';
-      if(!result||result.code!==snapshot.code||!storedId(result.accountId)||!award||!storedId(award.matchId)||!['pvp','ranked'].includes(mode)||!['win','loss','draw'].includes(award.outcome)||!HERO_CLASSES.includes(award.heroClass)||typeof award.eligible!=='boolean'||!Number.isInteger(award.rank)||(mode==='ranked'?award.rank<1||award.rank>25:award.rank!==0)||award.turns!==undefined&&!storedInteger(award.turns)||award.completedAt!==undefined&&!storedInteger(award.completedAt)||award.opponentClass!==undefined&&!HERO_CLASSES.includes(award.opponentClass))throw new Error('Invalid pending account result');
+      if(!result||result.code!==snapshot.code||!storedId(result.accountId)||!award||!storedId(award.matchId)||!['pvp','ranked'].includes(mode)||!['win','loss','draw'].includes(award.outcome)||!HERO_CLASSES.some(hero=>hero===award.heroClass)||typeof award.eligible!=='boolean'||!Number.isInteger(award.rank)||(mode==='ranked'?award.rank<1||award.rank>25:award.rank!==0)||award.turns!==undefined&&!storedInteger(award.turns)||award.completedAt!==undefined&&!storedInteger(award.completedAt)||award.opponentClass!==undefined&&!HERO_CLASSES.some(hero=>hero===award.opponentClass))throw new Error('Invalid pending account result');
       const key=resultKey(result);if(this.rankedResults.has(key)||pending.has(key))throw new Error('Duplicate pending account result');pending.set(key,structuredClone(result));
     }
     const acceptPending=()=>{for(const [key,result]of pending)this.rankedResults.set(key,result);};

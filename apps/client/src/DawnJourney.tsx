@@ -6,13 +6,14 @@ import {useContext,useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnRankLevels,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnMatchCatalog} from '../../../packages/campaign/match.ts';
+import {PIRATE_BASIC_IDS} from '../../../packages/engine/src/pirate-cards.ts';
 import {dawnOwnedCards,dawnProgressView} from '../../../packages/campaign/progress.ts';
 import type {DawnMode,DawnSlot,DawnSpeed} from '../../../packages/campaign/progress.ts';
 import {adventureOrder} from '../../../packages/campaign/opponents.ts';
 import {dawnExclusiveDefinitions} from '../../../packages/campaign/exclusive-cards.ts';
 import {validateDawnPlayerDeck} from '../../../packages/campaign/decks.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
-import {BOT_DIFFICULTIES,HERO_CLASSES} from '../../../packages/engine/src/index.ts';
+import {BOT_DIFFICULTIES,HERO_CLASSES,PLAYABLE_HERO_CLASSES} from '../../../packages/engine/src/index.ts';
 import type {Card,Catalog,Deck,HeroClass} from '../../../packages/engine/src/index.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {Battle} from './Battle.tsx';
@@ -76,7 +77,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     const previous=storageDeck(draftKey);
     return {adventure:storageDeck(`${draftKey}-adventure`)??previous,arena:storageDeck(`${draftKey}-arena`)??previous};
   });
-  const owned=useMemo(()=>overview?dawnOwnedCards(overview):dawnCrossroads.initial_cards,[overview]);
+  const owned=useMemo(()=>[...(overview?dawnOwnedCards(overview):dawnCrossroads.initial_cards),...PIRATE_BASIC_IDS.filter(id=>catalog[id])],[overview,catalog]);
   const draft=saved[mode]??basicDeck(catalog,'warrior');
   let legalDraft=true;
   try{validateDawnPlayerDeck(draft,catalog,owned.length-dawnCrossroads.initial_cards.length);}catch{legalDraft=false;}
@@ -252,7 +253,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </details>}
     <div className="dawn-controls">
       <label>전투 속도 <select value={overview.speed} disabled={busy} onChange={e=>send({type:'speed',speed:e.target.value as DawnSpeed})}><option value="fast">빠름</option><option value="normal">보통</option><option value="slow">느림</option></select></label>
-      {!integratedUi&&<><label>직업 <select aria-label={`${modes[mode]} 덱 직업`} value={draft.heroClass} disabled={locked} onChange={e=>saveDeck(basicDeck(catalog,e.target.value as HeroClass))}>{HERO_CLASSES.map(hero=><option key={hero} value={hero}>{className[hero]}</option>)}</select></label>
+      {!integratedUi&&<><label>직업 <select aria-label={`${modes[mode]} 덱 직업`} value={draft.heroClass} disabled={locked} onChange={e=>saveDeck(basicDeck(catalog,e.target.value as HeroClass))}>{(catalog.pirate_trial_boarding_crew?PLAYABLE_HERO_CLASSES:HERO_CLASSES).map(hero=><option key={hero} value={hero}>{className[hero]}</option>)}</select></label>
       <button type="button" disabled={locked} onClick={()=>setEditing(!editing)}>{editing?'덱 편집 닫기':`${modes[mode]} 덱 편집`}</button></>}
       <button type="button" aria-expanded={questOpen} onClick={()=>setQuestOpen(!questOpen)}>여정 퀘스트</button>
       {!locked&&stage.id<=current.id&&(visiting||progress.complete||mode==='arena'&&progress.rankLocked||mode==='adventure'&&overview.regularWins===36)&&

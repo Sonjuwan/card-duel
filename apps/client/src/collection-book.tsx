@@ -4,18 +4,16 @@ import type { ReactNode, RefObject, KeyboardEvent } from 'react';
 import type { Card, Catalog } from '../../../packages/engine/src/index.ts';
 import { BattleCard, CardInspector } from './battle-pieces.tsx';
 import type { Inspectable } from './battle-pieces.tsx';
-import { HERO_CLASSES } from '../../../packages/engine/src/index.ts';
 import type { HeroClass } from '../../../packages/engine/src/index.ts';
-import { className } from './data.ts';
+import { className,selectableHeroes } from './data.ts';
 import {cardSetLabel} from './card-sets.ts';
 import { collectionNavigation } from './table-visuals.ts';
 
-export const bookClasses=[...HERO_CLASSES,'neutral'] as const;
-const initials=['전','주','도','성','냥','드','흑','마','사','공'];
+export const bookClasses=()=>[...selectableHeroes(),'neutral'] as const;
 type BookClass=HeroClass|'neutral';
-export function BookTabs({classes=bookClasses,active,onClass}:{classes?:readonly BookClass[];active?:string;onClass:(key:BookClass)=>void}){
+export function BookTabs({classes=bookClasses(),active,onClass}:{classes?:readonly BookClass[];active?:string;onClass:(key:BookClass)=>void}){
   return <nav className="book-class-tabs" aria-label="카드 직업">{classes.map(key=>
-    <button type="button" key={key} className={`faction-${key}`} aria-label={key==='neutral'?'공용':className[key]} aria-pressed={active===key} onClick={()=>onClass(key)}>{initials[bookClasses.indexOf(key)]}</button>
+    <button type="button" key={key} className={`faction-${key}`} aria-label={key==='neutral'?'공용':className[key]} aria-pressed={active===key} onClick={()=>onClass(key)}>{key==='neutral'?'공':className[key][0]}</button>
   )}</nav>;
 }
 export function ManaFilter({value,onChange}:{value:string;onChange:(value:string)=>void}){

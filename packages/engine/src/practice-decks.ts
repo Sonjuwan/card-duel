@@ -9,6 +9,7 @@ import { RULES, requireRule,maxCardCopies } from './rules.ts';
 const PRESETS:Record<HeroClass,readonly string[]>={
   warrior:['iron_axe','blood_veteran','test_of_steel','harsh_overseer','shield_wall','vanguard_elite','mortal_blow','great_waraxe','recruit','plague_gnome','river_lizard','harvest_golem','snow_brute','pain_scholar','ogre'],
   shaman:['lightning_debt','stone_edge','ember_totem','storm_elemental','spirit_pack','toad_curse','thunderstorm','flame_spirit','recruit','silver_squire','river_lizard','pack_wolf','harvest_golem','snow_brute','port_guard'],
+  pirate:['pirate_trial_boarding_crew','pirate_trial_muster','pirate_trial_deck_cannon','pirate_trial_grappling_hooks','pirate_trial_musket_volley','pirate_trial_deck_shield','pirate_trial_cargo_hound','pirate_trial_sea_supplies','recruit','river_lizard','harvest_golem','snow_brute','ogre'],
   rogue:['precise_stab','weapon_hone','twin_strike','needle_cut','bandit_leader','shadow_duelist','ambush_dagger','silent_execution','recruit','plague_gnome','river_lizard','blood_raider','harvest_golem','snow_brute','ogre'],
   paladin:['light_guard','valor_blessing','noble_sacrifice','silver_protector','peacekeeper','healing_hammer','hallowed_ground','sovereign_blessing','silver_squire','recruit','river_lizard','pack_wolf','harvest_golem','snow_brute','silver_knight'],
   hunter:['arcane_arrow','forest_wolf','wild_tracker','fire_trap','companion_call','wild_arrow','beast_tamer','highmane','night_cat','river_lizard','wolf','boar_trapper','harvest_golem','snow_brute','jungle_tiger'],

@@ -15,9 +15,9 @@ export const ART_PALETTES:Readonly<Record<ArtTheme,readonly [string,string,strin
   violet:['#1d234c','#534a92','#9da1fa','#efebfb','#6656ad'],
   earth:['#32282a','#856044','#cf9a63','#eee0b7','#a17c50'],
 };
-const CLASS_THEME:Record<HeroClass|'neutral',ArtTheme>={warrior:'ember',shaman:'ocean',rogue:'steel',paladin:'gold',hunter:'forest',druid:'forest',warlock:'abyss',mage:'violet',priest:'gold',neutral:'earth'};
-const CLASS_SUBJECT:Record<HeroClass,ArtSubject>={warrior:'knight',shaman:'mage',rogue:'rogue',paladin:'knight',hunter:'archer',druid:'priest',warlock:'demon',mage:'mage',priest:'priest'};
-const POWER_SUBJECT:Record<HeroClass,ArtSubject>={warrior:'shield',shaman:'totem',rogue:'dagger',paladin:'knight',hunter:'arrow',druid:'nature',warlock:'book',mage:'fire',priest:'holy'};
+const CLASS_THEME:Record<HeroClass|'neutral',ArtTheme>={pirate:'ocean',warrior:'ember',shaman:'ocean',rogue:'steel',paladin:'gold',hunter:'forest',druid:'forest',warlock:'abyss',mage:'violet',priest:'gold',neutral:'earth'};
+const CLASS_SUBJECT:Record<HeroClass,ArtSubject>={pirate:'pirate',warrior:'knight',shaman:'mage',rogue:'rogue',paladin:'knight',hunter:'archer',druid:'priest',warlock:'demon',mage:'mage',priest:'priest'};
+const POWER_SUBJECT:Record<HeroClass,ArtSubject>={pirate:'dagger',warrior:'shield',shaman:'totem',rogue:'dagger',paladin:'knight',hunter:'arrow',druid:'nature',warlock:'book',mage:'fire',priest:'holy'};
 // A few old development names differ from the historical display name.
 // Correct their visual subjects explicitly rather than drawing the literal id.
 export const ART_OVERRIDES:Readonly<Record<string,readonly [ArtSubject,ArtTheme]>>={

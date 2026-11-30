@@ -3,7 +3,7 @@ import {completePracticeDeck, validateDeck} from './engine/src/index.ts';
 import type {Catalog, Deck, HeroClass} from './engine/src/index.ts';
 
 export function basicDeck(catalog: Catalog, heroClass: HeroClass): Deck {
-  const cards = presets[heroClass].filter(id=>{
+  const cards = (heroClass==='pirate'?[]:presets[heroClass]).filter(id=>{
     const card = catalog[id];
     return card && card.kind !== 'coin' && card.rarity === 'basic' && card.collectible !== false
       && (card.class === heroClass || card.class === 'neutral');

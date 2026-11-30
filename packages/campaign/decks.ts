@@ -7,6 +7,8 @@ import type {Catalog,Deck,HeroClass} from '../engine/src/index.ts';
 import {dawnCrossroads,dawnRewardIds,dawnStages} from './design.ts';
 import {isDawnArena} from './progress.ts';
 import type {DawnBattle} from './progress.ts';
+import {requireRule} from '../engine/src/rules.ts';
+import {PIRATE_BASIC_IDS} from '../engine/src/pirate-cards.ts';
 import {dawnIntroDeck} from './intro-decks.ts';
 import {hasDawnOpponentTuning} from './opponent-ai.ts';
 
@@ -60,23 +62,36 @@ function namedDeck(seed:SeedDeck):Deck{
   if(!heroClass)throw new Error('모험 덱의 직업이 올바르지 않습니다.');
   return {heroClass,cards:Object.entries(seed.cards).flatMap(([id,copies])=>Array<string>(copies).fill(id))};
 }
-export function dawnDeckPool(unlockIndex:number):string[]{
+export function dawnDeckPool(unlockIndex:number,catalog?:Catalog):string[]{
   if(!Number.isInteger(unlockIndex)||unlockIndex<0||unlockIndex>dawnRewardIds.length)throw new Error('잘못된 카드 해금 범위');
-  return journeyCards.slice(0,dawnCrossroads.initial_cards.length+unlockIndex);
+  return [...journeyCards.slice(0,dawnCrossroads.initial_cards.length+unlockIndex),...PIRATE_BASIC_IDS.filter(id=>catalog?.[id])];
 }
 export function validateDawnPlayerDeck(deck:Deck,catalog:Catalog,unlockIndex:number):void{
   validateDeck(deck,catalog);
-  const allowed=new Set(dawnDeckPool(unlockIndex));
+  const allowed=new Set(dawnDeckPool(unlockIndex,catalog));
   if(deck.cards.some(id=>!allowed.has(id)))throw new Error('여명의 길목에서 아직 사용할 수 없는 카드입니다.');
 }
 
 /** Resolve a frozen battle ticket to its exact design candidate. Arena cards
  * are recalculated from that ticket's ownership, never the latest ownership. */
+function pirateOpponent(deck:Deck,catalog:Catalog,offset:number):Deck{
+  const options=PIRATE_BASIC_IDS.filter(id=>catalog[id]);
+  requireRule(options.length===PIRATE_BASIC_IDS.length,'해적 기본 카드가 누락되었습니다.');
+  const replacements=[...options.slice(offset),...options.slice(0,offset)].flatMap(id=>[id,id]);
+  let next=0;
+  const cards=deck.cards.map(id=>{
+    const card=catalog[id];
+    return card&&card.kind!=='coin'&&card.class==='rogue'?replacements[next++]:id;
+  });
+  requireRule(cards.every(Boolean),'해적 덱 교체 카드가 부족합니다.');
+  return {heroClass:'pirate',cards};
+}
 export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;deck:Deck;exclusiveIds:string[]}{
   const {mode,stage,playerUnlockIndex,deckId}=battle;
   if(isDawnArena(mode)){
     const seed=arenaSeed(playerUnlockIndex,deckId);
-    const deck=namedDeck(seed);
+    const base=namedDeck(seed);
+    const deck=battle.opponentRevision===3?pirateOpponent(base,catalog,battle.seed%PIRATE_BASIC_IDS.length):base;
     validateDawnPlayerDeck(deck,catalog,playerUnlockIndex);
     return {id:seed.id,deck,exclusiveIds:[]};
   }
@@ -86,14 +101,16 @@ export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;d
   const limit=mode==='boss'?data.end_owned_count:data.start_owned_count;
   const pool=new Set(journeyCards.slice(0,limit));
   const original=namedDeck(seed);
-  const tuned=mode!=='boss'&&(battle.opponentRevision===1||battle.opponentRevision===2&&hasDawnOpponentTuning(stage));
+  const tuned=mode!=='boss'&&(battle.opponentRevision===1||(battle.opponentRevision===2||battle.opponentRevision===3)&&hasDawnOpponentTuning(stage));
   const base=tuned?dawnIntroDeck(original,catalog,stage,pool):original;
   const themes=regionalOriginals[stage-1];
-  if(battle.opponentRevision===2){
+  if(battle.opponentRevision===2||battle.opponentRevision===3){
     for(const id of themes)if(originalIds.has(id))pool.add(id);
     if(seed.id==='adv_s09_boss')pool.add('sword_of_justice');
   }
-  const deck=battle.opponentRevision===2?stageOriginals(base,catalog,stage,seed.id,themes):base;
+  const themed=(battle.opponentRevision===2||battle.opponentRevision===3)?stageOriginals(base,catalog,stage,seed.id,themes):base;
+  const deck=battle.opponentRevision===3?pirateOpponent(themed,catalog,battle.seed%PIRATE_BASIC_IDS.length):themed;
+  if(battle.opponentRevision===3)for(const id of PIRATE_BASIC_IDS)pool.add(id);
   const special=deck.cards.filter(id=>exclusiveCards.has(id));
   if(deck.cards.length!==30||special.some(id=>!allowedExclusive.has(id))||
     special.length!==(mode==='boss'?data.boss_ai_op_copies:data.ordinary_ai_op_copies)||

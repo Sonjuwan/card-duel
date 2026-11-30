@@ -37,8 +37,8 @@ export function dawnMatchSetup(catalog:Catalog,battle:DawnBattle,deck:Deck){
   if(!stage)throw new Error('잘못된 모험 지역');
   validateDawnPlayerDeck(deck,catalog,battle.playerUnlockIndex);
   const {deck:opponent,exclusiveIds}=dawnOpponentDeck(battle,catalog);
-  const playerPool=dawnDeckPool(battle.playerUnlockIndex);
-  const opponentPool=isDawnArena(battle.mode)?playerPool:dawnDeckPool(
+  const playerPool=dawnDeckPool(battle.playerUnlockIndex,catalog);
+  const opponentPool=isDawnArena(battle.mode)?dawnDeckPool(battle.playerUnlockIndex,battle.opponentRevision===3?catalog:undefined):dawnDeckPool(
     (battle.mode==='boss'?stage.end_owned_count:stage.start_owned_count)-dawnCrossroads.initial_cards.length);
   const seats:[GameSeatOptions,GameSeatOptions]=[
     {generationPool:playerPool},

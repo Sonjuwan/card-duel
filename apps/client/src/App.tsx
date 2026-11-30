@@ -26,10 +26,10 @@ import { deckManaCurveLabel } from './deck-curve-label.ts';
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import type { Socket } from 'socket.io-client';
-import { HERO_CLASSES,HERO_POWERS,DECK_STYLES,deckCards,practiceDeck,strategicDeck,completePracticeDeck,validateDeck,repairDeck,manaCurve,exportDeckCode,importDeckCode,maxCardCopies } from '../../../packages/engine/src/index.ts';
+import { HERO_POWERS,DECK_STYLES,deckCards,practiceDeck,strategicDeck,completePracticeDeck,validateDeck,repairDeck,manaCurve,exportDeckCode,importDeckCode,maxCardCopies } from '../../../packages/engine/src/index.ts';
 import type { Action,Card,Deck,HeroClass,BotDifficulty,DeckStyle } from '../../../packages/engine/src/index.ts';
 import type { ClientEvents, ServerEvents, Session, RoomView, Result,AnimationSpeed } from '../../../packages/protocol.ts';
-import { catalog,catalogHash,className,heroPowerDescription,tribes as tribeNames } from './data.ts';
+import { catalog,catalogHash,className,selectableHeroes,heroPowerDescription,tribes as tribeNames } from './data.ts';
 import { readDraft,saveDraft,readDeveloperDraft,saveDeveloperDraft,mergeRoomView } from './storage.ts';
 import { Battle } from './Battle.tsx';
 import { BattleCard, Sigil } from './battle-pieces.tsx';
@@ -191,7 +191,7 @@ function DeckEditorView({deck,setDeck,undo,undoAvailable=false,draftStored=true,
     <div className="deck-editor-controls collection-toolbar">
     <LobbyDialog label="덱 관리" icon={compact?"⋯":undefined}>
     {owned&&<div className="controls">{forceOwned?<strong>유저 모드 · 보유 카드만 사용</strong>:<label><input type="checkbox" checked={ownedOnly} onChange={e=>setOwnedOnly(e.target.checked)}/> 보유 카드만 보기·추천하기</label>}<small>{restricted?'랭크/계정 대전용 덱':'전체 카드 연습 모드'}</small>{deck.cards.some(id=>!owned.has(id))&&<button className="secondary" onClick={()=>setDeck({...deck,cards:deck.cards.filter(id=>owned.has(id))})}>미보유 카드 제거</button>}</div>}
-    <div className="controls">{workspaceMode?<strong>직업 · {className[deck.heroClass]}</strong>:<label>직업<select value={deck.heroClass} onChange={e=>setDeck(practiceDeck(catalog,e.target.value as HeroClass))}>{HERO_CLASSES.map(c=><option key={c} value={c}>{className[c]}</option>)}</select></label>}{strategicPresets&&<label>추천 덱 유형<select value={recommendStyle} onChange={e=>setRecommendStyle(e.target.value as DeckStyle)}>{DECK_STYLES.map(s=><option key={s} value={s}>{DECK_STYLE_LABELS[s]}</option>)}</select></label>}<button onClick={loadPreset}>{strategicPresets?'추천 덱':'기본 덱 복제'}</button><button className="secondary" disabled={deck.cards.length===30} onClick={fill} title="현재 카드를 그대로 유지하고 빈칸만 채웁니다">빈칸 자동 채우기</button><button className="secondary" onClick={()=>setDeck({...deck,cards:[]})}>비우기</button><button className="secondary" disabled={!undoAvailable} onClick={undo}>되돌리기</button><small>{draftStored?'편집 중인 덱 자동 저장':'임시 덱 저장 공간을 사용할 수 없습니다.'}</small></div>
+    <div className="controls">{workspaceMode?<strong>직업 · {className[deck.heroClass]}</strong>:<label>직업<select value={deck.heroClass} onChange={e=>setDeck(practiceDeck(catalog,e.target.value as HeroClass))}>{selectableHeroes().map(c=><option key={c} value={c}>{className[c]}</option>)}</select></label>}{strategicPresets&&<label>추천 덱 유형<select value={recommendStyle} onChange={e=>setRecommendStyle(e.target.value as DeckStyle)}>{DECK_STYLES.map(s=><option key={s} value={s}>{DECK_STYLE_LABELS[s]}</option>)}</select></label>}<button onClick={loadPreset}>{strategicPresets?'추천 덱':'기본 덱 복제'}</button><button className="secondary" disabled={deck.cards.length===30} onClick={fill} title="현재 카드를 그대로 유지하고 빈칸만 채웁니다">빈칸 자동 채우기</button><button className="secondary" onClick={()=>setDeck({...deck,cards:[]})}>비우기</button><button className="secondary" disabled={!undoAvailable} onClick={undo}>되돌리기</button><small>{draftStored?'편집 중인 덱 자동 저장':'임시 덱 저장 공간을 사용할 수 없습니다.'}</small></div>
     <div className="power-note">영웅 능력 · {HERO_POWERS[deck.heroClass].name} (2마나) <span>{heroPowerDescription[deck.heroClass]}</span></div>
     <details className="deck-share"><summary>친구와 덱 공유하기</summary><p>공유 코드를 생성해 복사하거나 친구의 코드를 붙여넣어 불러오세요. 완성된 30장 덱만 공유할 수 있습니다.</p><textarea ref={shareRef} aria-label="덱 공유 코드" value={shareCode} onChange={e=>setShareCode(e.target.value)} placeholder="덱 공유 코드를 붙여넣으세요" maxLength={8192}/><div className="controls"><button disabled={deck.cards.length!==30} onClick={()=>{try{setShareCode(exportDeckCode(catalog,deck));setStorageMessage('덱 공유 코드 생성 완료');}catch(e){setStorageMessage((e as Error).message);}}}>공유 코드 만들기</button><button className="secondary" disabled={!shareCode.trim()} onClick={copyShare}>복사</button><button className="secondary" disabled={!shareCode.trim()} onClick={()=>{try{const next=importDeckCode(catalog,shareCode);setDeck(next);setStorageMessage('공유 덱 불러오기 완료');}catch(e){setStorageMessage((e as Error).message);}}}>공유 코드 불러오기</button></div></details>
     </LobbyDialog>
@@ -238,7 +238,7 @@ function CardBrowser({initialClass='all',focusCardId,unreadIds=EMPTY_UNREAD_IDS,
   const shown=useMemo(()=>{const terms=cardSearchTerms(query);return all.filter(c=>matchesCardSet(c,set)&&(rarity==='all'||(c.kind==='coin'?'basic':c.rarity)===rarity)&&(kind==='all'||c.kind===kind)&&(tribe==='all'||c.kind==='minion'&&c.tribe===tribe)&&(cost==='all'||(cost==='10plus'?c.cost>=10:c.cost===Number(cost)))&&(!newOnly||unread.has(c.id))&&matchesCardSearch(c,terms));},[all,set,rarity,kind,tribe,cost,query,newOnly,unread]);
   const compactFilters=useCompactCollection();
   const size=compactFilters?4:8;
-  const groups=useMemo(()=>bookClasses.map(key=>({key,items:shown.filter(card=>(card.kind==='coin'?'neutral':card.class)===key)})),[shown]);
+  const groups=useMemo(()=>bookClasses().map(key=>({key,items:shown.filter(card=>(card.kind==='coin'?'neutral':card.class)===key)})),[shown]);
   const collectibleCount=useMemo(()=>all.filter(card=>maxCardCopies(card)>0).length,[all]);
   const filteredCount=scope==='all'?shown.length:groups.find(group=>group.key===scope)?.items.length??0;
   const spread=useMemo(()=>groupedCollection(groups,0,size),[groups,size]);

@@ -48,7 +48,7 @@ export function buildGrowth(catalog:Catalog,overrides:Readonly<Record<string,num
     if(!collectible.some(c=>c.id===id)||!Number.isInteger(power)||power<1||power>25||starter.has(id)&&power!==1)throw new Error(`Invalid card power override: ${id}`);
   }
   const expansionIds=new Set(definitions.slice(1).flatMap(path=>path.cardIds??path.previewCards?.map(card=>card.id)??[]));
-  const originalCards=collectible.filter(card=>!expansionIds.has(card.id));
+  const originalCards=collectible.filter(card=>card.class!=='pirate'&&!expansionIds.has(card.id));
   const originalCatalog=expansionIds.size?Object.fromEntries(Object.entries(catalog).filter(([id])=>!expansionIds.has(id))):catalog;
   const legacy=legacyUnlocks(originalCatalog,originalCards,overrides,unlockXp);
   const paths=buildRewardPaths(collectible,starter,overrides,definitions);

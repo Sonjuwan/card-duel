@@ -18,6 +18,7 @@ export function getHeroPower(player:{heroClass:HeroClass;shadowformLevel?:1|2;sh
 export const HERO_POWERS: Record<HeroClass, HeroPower> = {
   warrior:{name:'방어 태세',cost:2,effects:[{kind:'armor',amount:2}]},
   shaman:{name:'토템 소환',cost:2,effects:[{kind:'summonUniqueRandom',cardIds:HERO_TOKENS.slice(1).map(c=>c.id)}]},
+  pirate:{name:'하급 머스킷',cost:2,description:'무작위 캐릭터 하나에게 즉시 피해를 2 줍니다.',effects:[{kind:'damage',target:'randomCharacter',amount:2}]},
   rogue:{name:'단검 장착',cost:2,effects:[{kind:'equip',attack:1,durability:2}]},
   paladin:{name:'지원군 소집',cost:2,effects:[{kind:'summon',cardId:'__squire',count:1}]},
   hunter:{name:'정조준',cost:2,effects:[{kind:'damage',target:'enemyHero',amount:2}]},

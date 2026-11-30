@@ -17,7 +17,7 @@ export interface DawnBattle {
   playerUnlockIndex:number;
   aiLevel:number;
   seed:number;
-  opponentRevision?:1|2;
+  opponentRevision?:1|2|3;
 }
 export interface DawnProgress {
   schema:1;
@@ -88,10 +88,11 @@ function battleFor(state:DawnProgress,mode:DawnMode,serial:number,requestedStage
     seed:(Math.imul(state.seed^0x9747b28c,1664525)+Math.imul(serial,1013904223))>>>0,
     ...(revised?{opponentRevision:2 as const}:{})};
 }
-export function startDawnBattle(state:DawnProgress,mode:DawnMode,stage?:number):DawnProgress{
+export function startDawnBattle(state:DawnProgress,mode:DawnMode,stage?:number,pirate=false):DawnProgress{
   if(!modes.includes(mode))throw new Error('잘못된 모험 전투 모드');
   if(state.battle)throw new Error('진행 중인 모험 전투가 있습니다.');
   const battle=battleFor(state,mode,state.nextBattle,stage);
+  if(pirate&&/(?:^|_)c3_a/.test(battle.deckId))battle.opponentRevision=3;
   return {...state,battle,nextBattle:state.nextBattle+1};
 }
 export function finishDawnBattle(state:DawnProgress,id:string,outcome:DawnOutcome,questXp=0):DawnProgress{
@@ -157,7 +158,8 @@ export function validateDawnProgress(raw:unknown,slot:DawnSlot):DawnProgress{
       const expected=battleFor(v,v.battle.mode,v.nextBattle-1,v.battle.stage);
       const revision=v.battle.opponentRevision;
       const legacyTuning=revision===1&&(expected.mode==='adventure'||expected.mode==='adventurePractice')&&hasDawnOpponentTuning(expected.stage);
-      if(revision!==undefined&&revision!==expected.opponentRevision&&!legacyTuning)throw invalid();
+      const pirateRevision=revision===3&&/(?:^|_)c3_a/.test(expected.deckId);
+      if(revision!==undefined&&revision!==expected.opponentRevision&&!legacyTuning&&!pirateRevision)throw invalid();
       for(const key of Object.keys(expected) as (keyof DawnBattle)[]){
         if(key!=='opponentRevision'&&v.battle[key]!==expected[key])throw invalid();
       }

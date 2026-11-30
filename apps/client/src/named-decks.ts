@@ -1,4 +1,4 @@
-import {HERO_CLASSES} from '../../../packages/engine/src/index.ts';
+import {isClass} from '../../../packages/engine/src/index.ts';
 import type {Deck} from '../../../packages/engine/src/index.ts';
 
 export const decksKey='card-duel-saved-decks';
@@ -6,7 +6,7 @@ export const isDeckLibraryStorageEvent=(key:string|null)=>key===null||key===deck
 export const MAX_SAVED_DECKS=20;
 export type NamedDeck={name:string;deck:Deck};
 type DeckStorage=Pick<Storage,'getItem'|'setItem'>;
-const valid=(item:unknown):item is NamedDeck=>{if(!item||typeof item!=='object')return false;const v=item as NamedDeck;return typeof v.name==='string'&&v.name.trim()===v.name&&v.name.length>0&&v.name.length<=40&&HERO_CLASSES.includes(v.deck?.heroClass)&&Array.isArray(v.deck?.cards)&&v.deck.cards.length===30&&v.deck.cards.every(id=>typeof id==='string'&&id.length>0&&id.length<=128);};
+const valid=(item:unknown):item is NamedDeck=>{if(!item||typeof item!=='object')return false;const v=item as NamedDeck;return typeof v.name==='string'&&v.name.trim()===v.name&&v.name.length>0&&v.name.length<=40&&isClass(v.deck?.heroClass)&&Array.isArray(v.deck?.cards)&&v.deck.cards.length===30&&v.deck.cards.every(id=>typeof id==='string'&&id.length>0&&id.length<=128);};
 const storage=():DeckStorage|undefined=>{try{return globalThis.localStorage;}catch{return undefined;}};
 const browserLocks=():Pick<LockManager,'request'>|undefined=>{try{return globalThis.navigator?.locks;}catch{return undefined;}};
 

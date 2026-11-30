@@ -43,7 +43,7 @@ export function fxAutoAdaptation(previousUntil:number,now:number,pressure:number
 export function fxCanvasGeometryChanged(width:number,height:number,nextWidth:number,nextHeight:number):boolean{
   return ![width,height,nextWidth,nextHeight].every(n=>Number.isFinite(n)&&n>0)||Math.abs(width-nextWidth)>1||Math.abs(height-nextHeight)>1;
 }
-const powerTheme:Record<HeroClass,FxTheme>={warrior:'steel',shaman:'lightning',rogue:'steel',paladin:'holy',hunter:'nature',druid:'nature',warlock:'shadow',mage:'fire',priest:'holy'};
+const powerTheme:Record<HeroClass,FxTheme>={pirate:'steel',warrior:'steel',shaman:'lightning',rogue:'steel',paladin:'holy',hunter:'nature',druid:'nature',warlock:'shadow',mage:'fire',priest:'holy'};
 export function animationTheme(animation:BattleAnimation,card?:Card,heroClass?:HeroClass):FxTheme{
   if(animation.kind==='attack'||animation.kind==='heroAttack'||animation.kind==='weapon')return 'steel';
   // Summons inherit the card's visual identity; generic dust is only a fallback.

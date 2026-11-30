@@ -16,7 +16,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockBatt
 try{
   // Validate the exact bundled catalog before rendering. A failed validation
   // must be visible and recoverable rather than a blank standalone/PWA screen.
-  loadPublicCatalog(__OFFLINE_CARDS__,__OFFLINE_PROFILE__.catalogHash);
+  loadPublicCatalog(__OFFLINE_CARDS__,__OFFLINE_PROFILE__.catalogHash,true);
   createRoot(document.getElementById('root')!).render(<App standalone workerFactory={()=>new InlineWorker()} initialAiProfile={__OFFLINE_PROFILE__}/>);
 }catch{
   const host=document.getElementById('root');

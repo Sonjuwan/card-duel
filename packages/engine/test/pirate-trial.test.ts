@@ -35,7 +35,7 @@ test('trial IDs and decks are isolated from the original catalog',()=>{
     const first=state.players[0],second=state.players[1];
     assert.equal(first.deck.length+first.hand.length,30);
     assert.equal(second.deck.length+second.hand.filter(c=>c.cardId!=='__coin').length,30);
-    assert.equal(first.customPower?.name,'하급 머스킷');
+    assert.equal(first.heroClass,'pirate');
     assert.ok(!second.customPower);
     assert.equal(Object.keys(state.catalog).filter(k=>k.startsWith('pirate_trial_')).length,28);
     const cards=[...first.deck,...first.hand].map(c=>c.cardId);
@@ -319,4 +319,29 @@ test('a loot minion also gets credit for a direct kill by retaliation',()=>{
   assert.equal(f.state.players[1].health,27);
   assert.equal(f.state.players[0].board.length,0);
   assert.equal(f.state.players[1].board.length,0);
+});
+
+test('playable pirate and pre-upgrade rogue checkpoints keep their own deck IDs',async()=>{
+  const {PIRATE_CARDS,PIRATE_TOKENS}=await import('../src/pirate-cards.ts');
+  const {createCatalog,PLAYABLE_HERO_CLASSES,HERO_POWERS}=await import('../src/index.ts');
+  const {basicDeck}=await import('../../basic-decks.ts');
+  const {LocalDuel}=await import('../../../apps/client/src/local-duel.ts');
+  const {cards,catalog:legacy}=new CardStore().read();
+  const candidate=createCatalog([...cards,...PIRATE_CARDS,...PIRATE_TOKENS]);
+  const hash='a'.repeat(64);
+  assert.equal(PLAYABLE_HERO_CLASSES.length,9);
+  assert.ok(PLAYABLE_HERO_CLASSES.includes('pirate'));
+  assert.ok(!PLAYABLE_HERO_CLASSES.includes('rogue'));
+  assert.equal(HERO_POWERS.pirate.effects[0].kind,'damage');
+  for(const heroClass of ['rogue','pirate','mage'] as const){
+    const catalog=heroClass==='pirate'?candidate:legacy;
+    const deck=basicDeck(catalog,heroClass);
+    assert.equal(deck.cards.length,30);
+    if(heroClass==='pirate')assert.ok(deck.cards.some(id=>PIRATE_CARDS.some(card=>card.id===id)));
+    const duel=new LocalDuel({catalog,catalogHash:hash,deck,heroClass:'mage',difficulty:3,seed:1,code:'PIRATE-COMPAT'});
+    const saved=duel.checkpoint()!;
+    const restored=LocalDuel.restore(JSON.parse(JSON.stringify(saved)),candidate,hash);
+    assert.deepEqual(restored.checkpoint()?.input.deck,deck);
+    assert.equal(restored.checkpoint()?.summary.heroClass,heroClass);
+  }
 });

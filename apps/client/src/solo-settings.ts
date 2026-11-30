@@ -1,4 +1,4 @@
-import {DECK_STYLES,HERO_CLASSES,isBotDifficulty} from '../../../packages/engine/src/index.ts';
+import {DECK_STYLES,isClass,HERO_CLASSES,isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {BotDifficulty,DeckStyle,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
 import {ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
 import type {RoomView,AnimationSpeed} from '../../../packages/protocol.ts';
@@ -16,7 +16,7 @@ function store():Store|undefined{try{return globalThis.localStorage;}catch{retur
 export function parseSoloSettings(raw:unknown):SoloSettings{
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return {...DEFAULT_SOLO_SETTINGS};
   const s=raw as Record<string,unknown>;
-  return {heroClass:s.heroClass==='random'||HERO_CLASSES.includes(s.heroClass as HeroClass)?s.heroClass as SoloClass:'mage',difficulty:isBotDifficulty(s.difficulty)?s.difficulty:3,style:s.style==='random'||s.style==='auto'||DECK_STYLES.includes(s.style as DeckStyle)?s.style as SoloStyle:'auto',first:s.first==='first'||s.first==='second'?s.first:'random',engine:s.engine==='server'?'server':'device',deviceMode:DEVICE_MODES.includes(s.deviceMode as DeviceMode)?s.deviceMode as DeviceMode:'auto',animationSpeed:ANIMATION_SPEEDS.includes(s.animationSpeed as AnimationSpeed)?s.animationSpeed as AnimationSpeed:'normal'};
+  return {heroClass:s.heroClass==='random'||isClass(s.heroClass as HeroClass)?s.heroClass as SoloClass:'mage',difficulty:isBotDifficulty(s.difficulty)?s.difficulty:3,style:s.style==='random'||s.style==='auto'||DECK_STYLES.includes(s.style as DeckStyle)?s.style as SoloStyle:'auto',first:s.first==='first'||s.first==='second'?s.first:'random',engine:s.engine==='server'?'server':'device',deviceMode:DEVICE_MODES.includes(s.deviceMode as DeviceMode)?s.deviceMode as DeviceMode:'auto',animationSpeed:ANIMATION_SPEEDS.includes(s.animationSpeed as AnimationSpeed)?s.animationSpeed as AnimationSpeed:'normal'};
 }
 export function readSoloSettings(storage=store()):SoloSettings{try{return parseSoloSettings(JSON.parse(storage?.getItem(settingsKey)??'null'));}catch{return {...DEFAULT_SOLO_SETTINGS};}}
 export function saveSoloSettings(s:SoloSettings,storage=store()):boolean{try{if(!storage)return false;storage.setItem(settingsKey,JSON.stringify(parseSoloSettings(s)));return true;}catch{return false;}}
@@ -31,7 +31,7 @@ export function resolveSolo(s:SoloSettings,seed:number):ResolvedSolo{
 export interface SoloResult{code:string;date:string;heroClass:HeroClass;opponent:HeroClass;difficulty:BotDifficulty;style?:DeckStyle;result:'win'|'loss'|'draw';turns:number;generation:number;catalogHash:string;}
 function validResult(v:unknown):v is SoloResult{
   if(!v||typeof v!=='object')return false;const r=v as SoloResult;
-  return typeof r.code==='string'&&r.code.length<=80&&typeof r.date==='string'&&Number.isFinite(Date.parse(r.date))&&HERO_CLASSES.includes(r.heroClass)&&HERO_CLASSES.includes(r.opponent)&&isBotDifficulty(r.difficulty)&&(r.style===undefined||DECK_STYLES.includes(r.style))&&['win','loss','draw'].includes(r.result)&&Number.isInteger(r.turns)&&r.turns>=0&&Number.isInteger(r.generation)&&r.generation>=0&&typeof r.catalogHash==='string';
+  return typeof r.code==='string'&&r.code.length<=80&&typeof r.date==='string'&&Number.isFinite(Date.parse(r.date))&&isClass(r.heroClass)&&isClass(r.opponent)&&isBotDifficulty(r.difficulty)&&(r.style===undefined||DECK_STYLES.includes(r.style))&&['win','loss','draw'].includes(r.result)&&Number.isInteger(r.turns)&&r.turns>=0&&Number.isInteger(r.generation)&&r.generation>=0&&typeof r.catalogHash==='string';
 }
 export function readSoloHistory(storage=store()):SoloResult[]{try{const raw=JSON.parse(storage?.getItem(historyKey)??'[]');return Array.isArray(raw)?raw.filter(validResult).slice(0,100):[];}catch{return [];}}
 /** Record only finished practice matches. Ranked history belongs to the account. */

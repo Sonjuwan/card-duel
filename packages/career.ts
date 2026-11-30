@@ -1,6 +1,6 @@
 import settings from '../data/progression/levels.json' with {type:'json'};
 import type {AccountProfile,MatchHistoryEntry,MatchStats} from './account-protocol.ts';
-import {HERO_CLASSES} from './engine/src/rules.ts';
+import {isClass} from './engine/src/rules.ts';
 import type {HeroClass} from './engine/src/types.ts';
 
 export interface HeroCareer extends MatchStats {xp:number;streak:number;bestStreak:number;quests:number}
@@ -31,7 +31,7 @@ export function masteryTier(xp:number){
 }
 export const totalMatches=({wins,losses,draws}:MatchStats)=>wins+losses+draws;
 export const winPercentage=({wins,losses,draws}:MatchStats)=>wins+losses+draws?Math.round(100*wins/(wins+losses+draws)):null;
-const knownHero=(hero:unknown):hero is HeroClass=>HERO_CLASSES.includes(hero as HeroClass);
+const knownHero=(hero:unknown):hero is HeroClass=>isClass(hero as HeroClass);
 
 export function advanceCareer(career:Career,receipt:MatchHistoryEntry):Career{
   if(!receipt.eligible)return career;

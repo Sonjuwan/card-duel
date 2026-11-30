@@ -28,15 +28,17 @@ function overview():DawnOverview|null{
   const {checkpoint:_,matchQuestSerial:__,battle,...progress}=record;
   const stage=dawnStages[progress.stage-1];
   const arena=arenaOpponent(progress.seed,progress.arenaAttempts);
+  const pirate=!!catalog.pirate_trial_boarding_crew;
+  const arenaName=`${pirate&&arena.heroClass==='rogue'?'해적':dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`;
   const result:DawnOverview={...progress};
   if(battle)result.pending={id:battle.id,mode:battle.mode,stage:battle.stage};
   if(progress.regularWins<36){
     const ai=adventureOpponent(progress.seed,progress.stage,progress.regularWins,progress.regularAttempts);
     const id=`adv_s${String(stage.id).padStart(2,'0')}_${ai.slot}`;
-    const chosen=dawnOpponentDeck({id:'preview',mode:'adventure',stage:stage.id,deckId:id,playerUnlockIndex:0,aiLevel:1,seed:0,opponentRevision:2},catalog);
+    const chosen=dawnOpponentDeck({id:'preview',mode:'adventure',stage:stage.id,deckId:id,playerUnlockIndex:0,aiLevel:1,seed:0,opponentRevision:pirate&&ai.heroClass==='rogue'?3:2},catalog);
     result.rival={name:`${stage.encounter_titles[ai.classIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[ai.archetype as keyof typeof dawnCrossroads.rules.npc_archetype_suffix]}`,
-      heroClass:ai.heroClass,archetype:ai.archetype,representative:chosen.exclusiveIds[0],arenaName:`${dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`};
-  }else result.rival={name:stage.boss.name,heroClass:'',archetype:stage.boss.archetype,arenaName:`${dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`};
+      heroClass:chosen.deck.heroClass,archetype:ai.archetype,representative:chosen.exclusiveIds[0],arenaName};
+  }else result.rival={name:stage.boss.name,heroClass:'',archetype:stage.boss.archetype,arenaName};
   return result;
 }
 function update(rewards?:string[]){
@@ -46,7 +48,7 @@ function update(rewards?:string[]){
   const heroIndex=Number(pair?.[1])-1,typeIndex=Number(pair?.[2])-1;
   const style=dawnCrossroads.archetypes[typeIndex] as keyof typeof dawnCrossroads.rules.npc_archetype_suffix;
   const opponentName=ticket?.mode==='boss'?stage!.boss.name:
-    pair&&ticket&&(isDawnArena(ticket.mode)?`${dawnCrossroads.classes[heroIndex]} · ${style}`:
+    pair&&ticket&&(isDawnArena(ticket.mode)?`${ticket.opponentRevision===3?'해적':dawnCrossroads.classes[heroIndex]} · ${style}`:
       `${stage!.encounter_titles[heroIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[style]}`)||'AI';
   send({type:'update',overview:overview(),room:duel?.view(),battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName}:undefined,...(rewards?.length?{rewards}:{})});
 }

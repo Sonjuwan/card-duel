@@ -88,7 +88,7 @@ export function createCatalog(data: unknown): Catalog {
       for(const list of [c.deathrattle,c.startTurn,c.endTurn,c.endAnyTurn])if(list!==undefined)validateEffects(list,refs,'trigger');
       for(const trigger of c.triggers??[])validateEffects(trigger.effects,refs,'event');
     }else if(c.kind==='spell'&&c.effects){
-      const reservedOnly=pirateTrialSchedule(c.id)&&c.collectible===false&&c.effects.length===1&&c.effects[0].kind==='noEffect';
+      const reservedOnly=pirateTrialSchedule(c.id)&&(c.collectible===false||c.class==='pirate')&&c.effects.length===1&&c.effects[0].kind==='noEffect';
       validateEffects(c.effects,refs,reservedOnly?'battlecry':'spell',c.targetRule);
     }
     else if(c.kind==='weapon'){

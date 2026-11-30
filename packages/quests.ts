@@ -1,5 +1,5 @@
 import definitions from '../data/quests/catalog.json' with {type:'json'};
-import {HERO_CLASSES,HERO_POWERS,HERO_TOKENS,maxCardCopies,RULES} from './engine/src/index.ts';
+import {HERO_CLASSES,PLAYABLE_HERO_CLASSES,isClass,HERO_POWERS,HERO_TOKENS,maxCardCopies,RULES} from './engine/src/index.ts';
 import type {Card,Catalog,Effect,HeroClass,TargetRule} from './engine/src/types.ts';
 import {questDay,questTimeZone} from './quest-calendar.ts';
 import {QUEST_SLOTS} from './quest-types.ts';
@@ -175,10 +175,11 @@ export function fillQuests(state:QuestProgress,catalog:Catalog,ownedCards:readon
   const vacancies=QUEST_SLOTS.filter(slot=>!next.active[slot]).slice(0,days);
   if(!vacancies.length)return next;
   const owned=new Set(ownedCards);
-  const candidates=HERO_CLASSES.flatMap(hero=>questCandidates(catalog,owned,hero).map(def=>({hero,def})));
+  const heroes:readonly HeroClass[]=catalog.pirate_trial_boarding_crew?PLAYABLE_HERO_CLASSES:HERO_CLASSES;
+  const candidates=heroes.flatMap(hero=>questCandidates(catalog,owned,hero).map(def=>({hero,def})));
   for(const slot of vacancies){
     const current=Object.values(next.active);
-    const basicHero=HERO_CLASSES[next.basicCompleted%HERO_CLASSES.length];
+    const basicHero=heroes[next.basicCompleted%heroes.length];
     let options=candidates.filter(({def,hero})=>def.slot!=='basic'||hero===basicHero);
     if(first&&slot===vacancies[0]){
       const basic=options.filter(({def})=>def.slot==='basic');
@@ -200,7 +201,7 @@ export function fillQuests(state:QuestProgress,catalog:Catalog,ownedCards:readon
         recent.filter(q=>q.hero===hero||family(q.metric)===family(def.metric)).length*35;
     };
     options.sort((a,b)=>score(a)-score(b)||
-      (HERO_CLASSES.indexOf(a.hero)+9-next.serial%9)%9-(HERO_CLASSES.indexOf(b.hero)+9-next.serial%9)%9||
+      (heroes.indexOf(a.hero)+9-next.serial%9)%9-(heroes.indexOf(b.hero)+9-next.serial%9)%9||
       a.def.id.localeCompare(b.def.id));
     if(!options.length)break;
     const {hero,def}=options[0],progress=first&&def.metric==='games'?Math.min(starterOffset,def.target-1):0;
@@ -240,7 +241,7 @@ export function advanceQuests(state:QuestProgress,hero:HeroClass,metrics:QuestCo
 
 const object=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const int=(x:unknown,min=0,max=Number.MAX_SAFE_INTEGER):x is number=>typeof x==='number'&&Number.isSafeInteger(x)&&x>=min&&x<=max;
-const heroValid=(x:unknown)=>HERO_CLASSES.some(h=>x===h);
+const heroValid=(x:unknown)=>isClass(x);
 function validCalendar(value:unknown,serial:number){
   if(value===undefined)return true;
   if(!object(value)||typeof value.zone!=='string'||value.zone.length>100||

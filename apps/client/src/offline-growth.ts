@@ -6,7 +6,7 @@ import {collectionBotDeck} from '../../../packages/collection-bot-deck.ts';
 import {decodeAccountProfile} from '../../../packages/account-profile.ts';
 import {awardMatch,buildGrowth,ownedDeck,rankInfo,rankedBotDeck,syncOwned} from '../../../packages/progression.ts';
 import type {BotDifficulty,Catalog,Deck,HeroClass} from '../../../packages/engine/src/index.ts';
-import {HERO_CLASSES} from '../../../packages/engine/src/index.ts';
+import {HERO_CLASSES,PLAYABLE_HERO_CLASSES} from '../../../packages/engine/src/index.ts';
 import growthConfig from '../../../data/progression/online.json' with {type:'json'};
 import type {LocalDuelInput} from './local-duel.ts';
 
@@ -86,7 +86,8 @@ export function createOfflineDeveloperInput(input:LocalDuelInput,growth:GrowthVi
 }
 
 function tierInput(input:LocalDuelInput,tier:ReturnType<typeof rankInfo>,opponent:(hero:HeroClass,seed:number)=>Deck){
-  const seed=input.deckSeed??((input.seed^0x9ef1672)>>>0),heroClass=HERO_CLASSES[(input.seed>>>0)%HERO_CLASSES.length];
+  const heroes=input.catalog.pirate_trial_boarding_crew?PLAYABLE_HERO_CLASSES:HERO_CLASSES;
+  const seed=input.deckSeed??((input.seed^0x9ef1672)>>>0),heroClass=heroes[(input.seed>>>0)%heroes.length];
   const intelligence=tier.intelligence as BotDifficulty;
   const style=tier.deckPower<6?'starter':tier.deckPower<13?'practice':tier.deckPower<19?'synergy':'legendary';
   const {ranked:_,developerTest:__,...base}=input;

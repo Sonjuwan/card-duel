@@ -11,7 +11,7 @@ function dawnInput(battle:DawnBattle|undefined,base:Catalog,deck:Deck,catalogHas
   const {catalog,opponent,seats}=dawnMatchSetup(base,battle,deck);
   return {catalog,deck,catalogHash,animationSpeed,code:battle.id,seed:battle.seed,difficulty:battle.aiLevel as BotDifficulty,
     heroClass:opponent.heroClass,practiceOpponentDeck:opponent,campaignSeats:seats,
-    ...((battle.opponentRevision===1||battle.opponentRevision===2&&(battle.mode==='adventure'||battle.mode==='adventurePractice')&&hasDawnOpponentTuning(battle.stage))?{dawnOpponentRevision:1 as const}:{})};
+    ...((battle.opponentRevision===1||(battle.opponentRevision===2||battle.opponentRevision===3)&&(battle.mode==='adventure'||battle.mode==='adventurePractice')&&hasDawnOpponentTuning(battle.stage))?{dawnOpponentRevision:1 as const}:{})};
 }
 export function newDawnDuel(progress:DawnProgress,base:Catalog,deck:Deck,hash:string,speed:AnimationSpeed){
   return new LocalDuel(dawnInput(progress.battle,base,deck,hash,speed));

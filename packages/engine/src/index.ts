@@ -2,7 +2,7 @@ export * from './types.ts';
 export * from './engine.ts';
 export { HERO_POWERS, HERO_TOKENS, getHeroPower } from './hero-powers.ts';
 export type { RuntimeOptions } from './rules.ts';
-export {maxCardCopies,turnTimeLimitSeconds} from './rules.ts';
+export {isClass,maxCardCopies,turnTimeLimitSeconds,PLAYABLE_HERO_CLASSES} from './rules.ts';
 export * from './decks.ts';
 export * from './practice-decks.ts';
 export * from './deck-strategies.ts';

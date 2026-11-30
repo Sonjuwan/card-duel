@@ -1,6 +1,6 @@
 import type { Card, Catalog, Deck, HeroClass } from './types.ts';
 import { validateDeck } from './engine.ts';
-import { HERO_CLASSES, RULES, requireRule, record,maxCardCopies } from './rules.ts';
+import { isClass, RULES, requireRule, record,maxCardCopies } from './rules.ts';
 export function deckCards(catalog:Catalog,heroClass:HeroClass):Exclude<Card,{kind:'coin'}>[] {
   return Object.values(catalog).filter((c):c is Exclude<Card,{kind:'coin'}>=>c.kind!=='coin'&&c.collectible!==false&&(c.class==='neutral'||c.class===heroClass)).sort((a,b)=>a.cost-b.cost||a.id.localeCompare(b.id));
 }
@@ -18,7 +18,7 @@ export function starterDeck(catalog:Catalog,heroClass:HeroClass):Deck {
 /** Preserve saved decks from old catalog versions. Repair is explicit and never
  * mutates the input; the user can fill the remaining slots in the editor. */
 export function repairDeck(catalog:Catalog,raw:unknown):{deck:Deck;discarded:string[]} {
-  requireRule(record(raw)&&HERO_CLASSES.some(c=>c===raw.heroClass)&&Array.isArray(raw.cards)&&raw.cards.length<=RULES.deckSize&&raw.cards.every(id=>typeof id==='string'),'잘못된 덱 정보');
+  requireRule(record(raw)&&isClass(raw.heroClass)&&Array.isArray(raw.cards)&&raw.cards.length<=RULES.deckSize&&raw.cards.every(id=>typeof id==='string'),'잘못된 덱 정보');
   const heroClass=raw.heroClass as HeroClass,legal=new Set(deckCards(catalog,heroClass).map(c=>c.id));
   const cards:string[]=[],discarded:string[]=[],counts=new Map<string,number>();
   for(const id of raw.cards as string[]){const count=counts.get(id)??0;if(!legal.has(id)||count>=maxCardCopies(catalog[id])){discarded.push(id);continue;}cards.push(id);counts.set(id,count+1);}

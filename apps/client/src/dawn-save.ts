@@ -1,4 +1,5 @@
-import {dawnOwnedCards,isDawnPractice,finishDawnBattle,newDawnProgress,startDawnBattle,validateDawnProgress} from '../../../packages/campaign/progress.ts';
+import {dawnDeckPool} from '../../../packages/campaign/decks.ts';
+import {dawnUnlockIndex,isDawnPractice,finishDawnBattle,newDawnProgress,startDawnBattle,validateDawnProgress} from '../../../packages/campaign/progress.ts';
 import type {DawnMode,DawnOutcome,DawnProgress,DawnSlot,DawnSpeed} from '../../../packages/campaign/progress.ts';
 
 import {advanceQuests,fillQuests,initialQuests,validQuestProgress} from '../../../packages/quests.ts';
@@ -86,8 +87,8 @@ export class DawnSaveStore {
   }
   openMatch(slot:DawnSlot,mode:DawnMode,catalog:Catalog,create:(progress:DawnProgress)=>LocalDuelCheckpoint,stage?:number){
     return this.change(slot,progress=>{
-      const next=startDawnBattle(progress,mode,stage);
-      const quests=fillQuests(progress.quests??initialQuests(0,10),catalog,dawnOwnedCards(next),
+      const next=startDawnBattle(progress,mode,stage,!!catalog.pirate_trial_boarding_crew);
+      const quests=fillQuests(progress.quests??initialQuests(0,10),catalog,dawnDeckPool(dawnUnlockIndex(next),catalog),
         progress.quests?{}:{starterOffset:next.seed%97});
       return {...next,quests,matchQuestSerial:quests.serial,checkpoint:create(next)};
     });

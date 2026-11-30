@@ -17,7 +17,9 @@ export class RuleError extends Error { constructor(message: string) { super(mess
 export function requireRule(condition: unknown, message: string): asserts condition { if (!condition) throw new RuleError(message); }
 export function record(value: unknown): value is Record<string, unknown> { return typeof value === 'object' && value !== null && !Array.isArray(value); }
 export function integer(value: unknown, min: number, max = Number.MAX_SAFE_INTEGER): value is number { return typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max; }
-export function isClass(value: unknown): value is HeroClass { return HERO_CLASSES.some(c => c === value); }
+// The original order still indexes campaign tickets, research data and legacy saves.
+export const PLAYABLE_HERO_CLASSES:readonly HeroClass[]=HERO_CLASSES.map(hero=>hero==='rogue'?'pirate':hero);
+export function isClass(value: unknown): value is HeroClass { return value==='pirate'||HERO_CLASSES.some(c => c === value); }
 export function other(id: PlayerId): PlayerId { return id === 0 ? 1 : 0; }
 export function validPlayer(id: unknown): id is PlayerId { return id === 0 || id === 1; }
 export interface RuntimeOptions { random?:()=>number; instanceId?:()=>string; visualEvent?:(event:BattleVisualEvent)=>void; visualFrame?:(event:BattleVisualObservation,state:GameState)=>void; combatEvent?:(event:CombatEvent)=>void }

@@ -1,11 +1,11 @@
 import {useEffect,useRef,useState} from 'react';
 import type {Deck,HeroClass} from '../../../packages/engine/src/index.ts';
-import {HERO_CLASSES,validateDeck} from '../../../packages/engine/src/index.ts';
+import {validateDeck} from '../../../packages/engine/src/index.ts';
 import type {AccountProfile} from '../../../packages/account-protocol.ts';
 import type {SlotStorage} from './solo-slots.ts';
 import {checkedDeckLibrary,deckLibraryAfterWriteFailure,deleteNamedDeck,withDeckLibraryLock,type NamedDeck} from './named-decks.ts';
 import {watchDeckLibraryChanges} from './deck-library-sync.ts';
-import {catalog,className} from './data.ts';
+import {catalog,className,selectableHeroes} from './data.ts';
 import {LocalHeroArt} from './local-art.tsx';
 import {collectionPage} from './table-visuals.ts';
 import type {LocalSaveSummary} from './local-duel.ts';
@@ -14,7 +14,7 @@ import {ownedDeck} from '../../../packages/progression.ts';
 
 export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:HeroClass)=>void;label?:string}){
   return <section className="preview-hero-choice" aria-label={label}><div className="preview-hero-grid">
-    {HERO_CLASSES.map(hero=><button type="button" key={hero} className={`preview-hero-tile faction-${hero}`} onClick={()=>onChoose(hero)}><span className="preview-hero-art"><LocalHeroArt heroClass={hero}/></span><strong>{className[hero]}</strong></button>)}
+    {selectableHeroes().map(hero=><button type="button" key={hero} className={`preview-hero-tile faction-${hero}`} onClick={()=>onChoose(hero)}><span className="preview-hero-art"><LocalHeroArt heroClass={hero}/></span><strong>{className[hero]}</strong></button>)}
   </div></section>;
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
