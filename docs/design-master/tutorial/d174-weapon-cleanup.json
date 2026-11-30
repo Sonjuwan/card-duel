@@ -1,0 +1,33 @@
+{
+  "decisionId": "D174",
+  "status": "CONFIRMED",
+  "encounter": 4,
+  "goals": [
+    "PLAYER_EQUIPS_WEAPON",
+    "PLAYER_HERO_ATTACKS_ENEMY_MINIONS",
+    "RETALIATION_AND_DURABILITY"
+  ],
+  "example": {
+    "status": "PROPOSED",
+    "playerClass": "warrior",
+    "weaponId": "iron_axe",
+    "turns": [
+      {
+        "turn": 1,
+        "playerMinionId": "recruit"
+      },
+      {
+        "turn": 2,
+        "enemyMinionId": "river_lizard",
+        "heroRetaliationDamage": 2,
+        "remainingDurability": 1
+      },
+      {
+        "turn": 3,
+        "enemyMinionId": "wolf",
+        "heroRetaliationDamage": 3,
+        "remainingDurability": 0
+      }
+    ]
+  }
+}

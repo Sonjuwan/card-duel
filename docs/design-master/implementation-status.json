@@ -986,6 +986,20 @@
       "unverified": [
         "전투 도달 경로와 실제 게임 판정"
       ]
+    },
+    {
+      "id": "I077",
+      "task": "T030",
+      "area": "튜토리얼 4경기 무기 교환",
+      "state": "BASELINE",
+      "decisionId": "D174",
+      "observed": "2026-12-01",
+      "evidence": "TUTORIAL_DESIGN.md D174; tutorial/d174-weapon-cleanup.json",
+      "scope": "4경기는 플레이어가 직접 무기를 장착하고 영웅의 공격으로 적 하수인을 정리하는 법을 가르친다. 무기의 공격력과 내구도, 하수인을 공격할 때 영웅이 받는 반격 피해를 실제 교환에 연결한다.",
+      "unverified": [
+        "플레이어 전사 덱과 상대 전개 재현",
+        "무기 장착·영웅 피해·내구도·마무리 검증"
+      ]
     }
   ]
 }
