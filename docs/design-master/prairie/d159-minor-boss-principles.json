@@ -1,0 +1,20 @@
+{
+  "decisionId": "D159",
+  "status": "CONFIRMED",
+  "layout": "d152-stage-layout.json",
+  "regularOpponents": {
+    "classes": 9,
+    "deckTypes": 4,
+    "source": "CLASS_PROTOTYPE"
+  },
+  "minorBosses": {
+    "deckSource": "INDEPENDENT_REGIONAL_DECK",
+    "usesClassPrototype": false,
+    "usesRegularDeckType": false,
+    "uniqueHeroPower": true,
+    "localExclusiveCardPoolSize": 36,
+    "selection": "RANDOM_SUBSET",
+    "stageCount": 15
+  },
+  "draft": "../drafts/prairie-minor-bosses.md"
+}

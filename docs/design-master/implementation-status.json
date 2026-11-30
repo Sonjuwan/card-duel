@@ -772,6 +772,20 @@
         "풍경·메뉴 에셋 제작 및 게임 적용",
         "PC·휴대폰 가로의 선택 전환·애니메이션·가독성"
       ]
+    },
+    {
+      "id": "I065",
+      "task": "T003",
+      "area": "초원길 일반 적·소보스",
+      "state": "BASELINE",
+      "decisionId": "D159",
+      "observed": "2026-12-01",
+      "evidence": "ADVENTURE_DESIGN.md D159; prairie/d159-minor-boss-principles.json",
+      "scope": "일반 적 프로토타입과 소보스 독립 덱 설계 확정",
+      "unverified": [
+        "개별 능력·덱·추첨안 승인",
+        "게임 적용·보상 및 저장 회귀"
+      ]
     }
   ]
 }
