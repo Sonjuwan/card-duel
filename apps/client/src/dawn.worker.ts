@@ -4,7 +4,6 @@ import {arenaOpponent,adventureOpponent} from '../../../packages/campaign/oppone
 import {dawnCrossroads,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnOwnedCards,isDawnArena} from '../../../packages/campaign/progress.ts';
 import {dawnOpponentDeck} from '../../../packages/campaign/decks.ts';
-import {hasDawnOpponentTuning} from '../../../packages/campaign/opponent-ai.ts';
 import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
 import type {Action,BotDecision,Catalog} from '../../../packages/engine/src/index.ts';
@@ -34,7 +33,7 @@ function overview():DawnOverview|null{
   if(progress.regularWins<36){
     const ai=adventureOpponent(progress.seed,progress.stage,progress.regularWins,progress.regularAttempts);
     const id=`adv_s${String(stage.id).padStart(2,'0')}_${ai.slot}`;
-    const chosen=dawnOpponentDeck({id:'preview',mode:'adventure',stage:stage.id,deckId:id,playerUnlockIndex:0,aiLevel:1,seed:0},catalog);
+    const chosen=dawnOpponentDeck({id:'preview',mode:'adventure',stage:stage.id,deckId:id,playerUnlockIndex:0,aiLevel:1,seed:0,opponentRevision:2},catalog);
     result.rival={name:`${stage.encounter_titles[ai.classIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[ai.archetype as keyof typeof dawnCrossroads.rules.npc_archetype_suffix]}`,
       heroClass:ai.heroClass,archetype:ai.archetype,representative:chosen.exclusiveIds[0],arenaName:`${dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`};
   }else result.rival={name:stage.boss.name,heroClass:'',archetype:stage.boss.archetype,arenaName:`${dawnCrossroads.classes[arena.classIndex]} · ${arena.archetype}`};
@@ -99,7 +98,7 @@ async function handle(message:DawnRequest){
       const boss=message.candidate==='boss',unlock=boss?stage.end_owned_count:stage.start_owned_count;
       const ticket:DawnBattle={id:`dawn-test:${message.seed}`,mode:boss?'boss':'adventure',stage:stage.id,seed:message.seed,aiLevel:message.level,
         deckId:boss?stage.boss.deck_id:`adv_s${String(stage.id).padStart(2,'0')}_${message.candidate}`,playerUnlockIndex:unlock-dawnCrossroads.initial_cards.length,
-        ...(!boss&&hasDawnOpponentTuning(stage.id)?{opponentRevision:1 as const}:{})};
+        opponentRevision:2};
       duel=newDawnTrial(ticket,catalog,message.deck,message.animationSpeed);battleDefinition=ticket;planned=undefined;update();return;
     }
     case 'resume':

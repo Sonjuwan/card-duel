@@ -155,11 +155,12 @@ test('a saved early battle retains its original deck and AI after the introducti
   const {newDawnDuel,restoreDawnDuel}=await import('../../../apps/client/src/dawn-duel.ts');
   const {catalog}=new CardStore().read();
   const hash='a'.repeat(64),player=basicDeck(catalog,'warrior');
-  const revised=startDawnBattle(ready(),'adventure');
-  assert.equal(revised.battle?.opponentRevision,1);
+  const newest=startDawnBattle(ready(),'adventure');
+  assert.equal(newest.battle?.opponentRevision,2);
+  const revised:typeof newest={...newest,battle:{...newest.battle!,opponentRevision:1}};
   const {opponentRevision:_,...oldTicket}=revised.battle!;
   const old:typeof revised={...revised,battle:oldTicket};
-  for(const progress of [old,revised]){
+  for(const progress of [old,revised,newest]){
     assert.equal(validateDawnProgress(progress,progress.slot),progress);
     const duel=newDawnDuel(progress,catalog,player,hash,'normal');
     duel.act(duel.view().state!.revision,{type:'mulligan',replace:[]});
@@ -167,7 +168,7 @@ test('a saved early battle retains its original deck and AI after the introducti
     const restored=restoreDawnDuel(progress,catalog,checkpoint,hash);
     assert.deepEqual(restored.checkpoint(0),checkpoint);
     assert.deepEqual(restored.planBotActions(),duel.planBotActions());
-    assert.equal(checkpoint.input.dawnOpponentRevision,progress.battle?.opponentRevision);
+    assert.equal(checkpoint.input.dawnOpponentRevision,progress===old?undefined:1);
     const other=progress===old?revised:old;
     assert.throws(()=>restoreDawnDuel(other,catalog,checkpoint,hash),/현재|변경/);
   }
@@ -234,4 +235,25 @@ test('first-stage summon and combined damage resolve through the existing battle
   game=applyAction(game,0,{type:'playCard',instanceId:'damage',target:{kind:'minion',instanceId:'target'}});
   assert.equal(game.players[1].board[0].health,1);
   assert.equal(game.players[0].armor,1);
+});
+
+test('new adventure opponents use original cards through all thirteen regions',async()=>{
+  const {CardStore}=await import('../../../apps/server/card-store.ts');
+  const {dawnOpponentDeck,dawnTrainingTickets}=await import('../../campaign/decks.ts');
+  const {dawnMatchCatalog}=await import('../../campaign/match.ts');
+  const {dawnRewardIds}=await import('../../campaign/design.ts');
+  const {validateDeck}=await import('../src/index.ts');
+  const {catalog}=new CardStore().read();
+  const originalIds=new Set(dawnRewardIds);
+  const tickets=dawnTrainingTickets().filter(ticket=>ticket.mode==='adventure'||ticket.mode==='boss');
+  assert.equal(tickets.length,2353);
+  for(const ticket of tickets){
+    const next={...ticket,opponentRevision:2 as const};
+    const legacy=dawnOpponentDeck(ticket,catalog);
+    const {deck,exclusiveIds}=dawnOpponentDeck(next,catalog);
+    validateDeck(deck,dawnMatchCatalog(catalog,next),new Set(exclusiveIds));
+    assert.deepEqual(exclusiveIds,legacy.exclusiveIds);
+    assert.ok(deck.cards.some(id=>originalIds.has(id)),ticket.id);
+    if(ticket.deckId==='adv_s09_boss')assert.ok(deck.cards.includes('sword_of_justice'));
+  }
 });

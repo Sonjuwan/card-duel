@@ -10,7 +10,10 @@ const pairs=(list:string[])=>list.flatMap(id=>[id,id]);
 const common=cards('reef_scout river_lizard wolf snow_brute ogre recruit frost_guard iron_bear archer reef_guard wild_boar reef_charger citadel_knight junior_inventor port_guard');
 const spell=cards('reef_scout river_lizard wolf snow_brute ogre frost_guard archer reef_guard junior_inventor ice_shard flame_sphere arcane_notes mana_burst sheep_hex iron_bear');
 const skills=spell.map(id=>({wolf:'reef_charger',junior_inventor:'citadel_knight',sheep_hex:'wild_boar'})[id]??id);
-const final=[...pairs(cards('starlight_barrage mirage_patrol ice_shard arcane_notes flame_sphere sheep_hex flame_tide reef_scout river_lizard reef_guard tower_mage iron_bear cave_mage citadel_knight')),'ogre','ice_barrier'];
+const knightDeck=[...pairs(cards('starlight_barrage mirage_patrol ice_shard arcane_notes flame_sphere sheep_hex flame_tide reef_scout river_lizard reef_guard tower_mage iron_bear cave_mage citadel_knight')),'ogre','ice_barrier'];
+
+const militia=pairs(cards('young_hawk deckhand harsh_sergeant night_cat courier silent_owl pack_wolf scarred_rager harvest_golem jungle_cat wind_farseer iron_dwarf weapon_smith moon_priestess frost_elemental'));
+const finalDeck=pairs(cards('reef_scout archer river_lizard wolf ice_shard mana_burst frost_guard iron_bear arcane_notes citadel_knight ice_barrier flame_sphere sheep_hex ogre flame_tide'));
 
 interface Encounter {
   title:string;
@@ -18,6 +21,9 @@ interface Encounter {
   opponent:string;
   hero:HeroClass;
   health:number;
+  enemyDeck?:string[];
+  normalMulligan?:boolean;
+  fallbackLevel?:1|2|3;
   playerDeck:string[];
   hand:string[];
   draw:string[];
@@ -40,26 +46,37 @@ export const encounters: readonly Encounter[]=[
     hand:cards('reef_scout river_lizard archer'),draw:cards('citadel_knight frost_guard reef_charger mana_burst wild_boar flame_sphere'),
     enemyHand:cards('frost_guard reef_guard reef_scout snow_brute'),enemyDraw:cards('ogre river_lizard reef_scout snow_brute iron_bear reef_guard'),
     script:[[],['frost_guard'],['reef_guard','reef_scout'],['river_lizard'],['iron_bear']],intro:'왕국에 들어가려면 네가 어떤 모험가인지 증명해 보아라.',win:'훌륭하다. 이제 왕국으로 들어갈 자격이 있다.'},
-  {title:'모험가의 자격',location:'왕국 기사단 경기장',opponent:'왕국의 정예 기사',hero:'warrior',health:30,playerDeck:final,
+  {title:'기사단의 시험',location:'왕국 기사단 경기장',opponent:'왕국의 정예 기사',hero:'warrior',health:30,playerDeck:knightDeck,normalMulligan:true,
     hand:cards('river_lizard ice_shard ice_barrier ogre'),draw:[],
     enemyHand:cards('iron_axe river_lizard ogre'),enemyDraw:['recruit'],script:[['recruit'],['iron_axe']],
-    intro:'지금까지 배운 것을 모두 보여주게. 이번에는 봐주지 않겠네.',win:'이제 너는 진정한 모험가다. 넓은 세계가 너를 기다리고 있다.'},
+    intro:'첫 손패를 살펴봐. 무기를 든 상대는 직접 공격할 수 있네.',win:'무기와 비밀을 잘 읽었군. 이제 길목을 지켜보게.'},
+  {title:'갈림길의 매복',location:'초원의 갈림길',opponent:'길목의 습격대',hero:'hunter',health:21,playerDeck:finalDeck,enemyDeck:militia,fallbackLevel:2,
+    hand:cards('reef_scout river_lizard mana_burst'),draw:cards('ice_shard iron_bear flame_sphere mana_burst citadel_knight arcane_notes flame_tide'),
+    enemyHand:cards('young_hawk deckhand night_cat courier'),enemyDraw:cards('harsh_sergeant silent_owl harvest_golem iron_dwarf weapon_smith frost_elemental'),
+    script:[['young_hawk'],['deckhand','night_cat'],['courier','harsh_sergeant'],['harvest_golem','harsh_sergeant'],['iron_dwarf']],
+    intro:'길목 양쪽에 습격대가 숨어 있어. 한데 모이는 순간을 노려.',win:'한 번의 주문으로 전열을 걷어냈군.'},
+  {title:'첫 여정의 관문',location:'변경 수비대 시험장',opponent:'변경 수비대장',hero:'warrior',health:25,playerDeck:finalDeck,normalMulligan:true,fallbackLevel:3,
+    hand:cards('reef_scout river_lizard ice_shard ogre'),draw:cards('iron_bear flame_sphere arcane_notes citadel_knight ice_barrier sheep_hex flame_tide'),
+    enemyHand:cards('recruit iron_axe vanguard_elite'),enemyDraw:cards('river_lizard reef_guard charge_officer iron_bear ogre'),
+    script:[['recruit'],['iron_axe'],['iron_bear'],['vanguard_elite'],['citadel_knight','reef_guard']],
+    intro:'수비대를 뚫고 마지막 승리를 가져오게. 서두를 때와 버틸 때를 가려야 하네.',win:'첫 여정을 마쳤군. 이제 여명의 길목으로 가 보게.'},
 ];
 
 export function startTutorialBattle(index:number,catalog:Catalog){
-  const match=encounters[index],last=index===encounters.length-1;
-  const opponent:Deck=last?basicDeck(catalog,'warrior'):{heroClass:match.hero,cards:pairs(common)};
+  const match=encounters[index];
+  const opponent:Deck={heroClass:match.hero,cards:match.enemyDeck??(match.normalMulligan?basicDeck(catalog,match.hero).cards:pairs(common))};
   let state=createGame(catalog,[{heroClass:'mage',cards:match.playerDeck},opponent],{
-    seed:35800+index,firstPlayer:last?1:0,
+    seed:35800+index,firstPlayer:match.normalMulligan?1:0,
     seats:[{openingOrder:[...match.hand,...match.draw]},
       {startingHealth:match.health,openingOrder:[...match.enemyHand,...match.enemyDraw]}],
   });
   state=applyAction(state,1,{type:'mulligan',replace:[]});
-  return last?state:applyAction(state,0,{type:'mulligan',replace:[]});
+  return match.normalMulligan?state:applyAction(state,0,{type:'mulligan',replace:[]});
 }
 
 export function tutorialOpponentAction(state:GameState,index:number):Action{
-  const scripted=encounters[index].script[Math.ceil(state.turn/2)-1];
+  const match=encounters[index];
+  const scripted=match.script[Math.ceil(state.turn/2)-1];
   const end:Action={type:'endTurn'};
   if(index===0&&scripted?.length===0)return end;
   const legal=candidates(state,1);
@@ -67,7 +84,7 @@ export function tutorialOpponentAction(state:GameState,index:number):Action{
     ?state.players[1].hand.find(card=>card.instanceId===action.instanceId)?.cardId:undefined;
   const choices:Action[]=[];
   if(state.pendingChoice)choices.push(...legal);
-  else if(!scripted&&index!==0)choices.push(...rankBotActions(getPlayerView(state,1),state.catalog,1,1));
+  else if(!scripted&&index!==0)choices.push(...rankBotActions(getPlayerView(state,1),state.catalog,1,match.fallbackLevel??1));
   else{
     for(const id of scripted??[]){
       const played=state.history.some(entry=>entry.turn===state.turn&&entry.player===1&&entry.message===state.catalog[id].name+' 사용');

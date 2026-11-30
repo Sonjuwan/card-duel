@@ -6,6 +6,7 @@ import './classic-table.css';
 import './local-cards.css';
 import './painted-art.css';
 import './t1100-card-art.css';
+import './wayrune-card-art.css';
 import './hover-preview.css';
 import './battle-fx.css';
 import './landscape-combat.css';

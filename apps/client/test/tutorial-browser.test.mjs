@@ -29,8 +29,8 @@ for(const mobile of [false,true])test('starts a real match, saves a turn and res
   await button('튜토리얼 이어하기').click();
   const map=page.getByRole('region',{name:'튜토리얼 모험 지도'});
   await map.waitFor();
-  assert.equal(await map.locator('li').count(),4);
-  assert.equal(await map.locator('li button:disabled').count(),3);
+  assert.equal(await map.locator('li').count(),6);
+  assert.equal(await map.locator('li button:disabled').count(),5);
   await map.getByRole('button',{name:/모험가 마을 훈련장.*이어하기/}).click();
   await page.locator('.battle.phase-playing').waitFor();
   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).battle.state.turn>=3));
@@ -53,7 +53,7 @@ test('legacy completion suppresses a new first-run prompt and leaves replay avai
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v1')).finished),true);
 });
 
-test('all four tutorial battles can be won through the real desktop controls',{timeout:400000},async t=>{
+test('all six tutorial battles can be won through the real desktop controls',{timeout:520000},async t=>{
   const {CardStore}=await import('../../server/card-store.ts');
   const {applyAction,rankBotActions,getPlayerView,RuleError}=await import('../../../packages/engine/src/index.ts');
   const {catalog}=new CardStore().read();
@@ -75,7 +75,7 @@ test('all four tutorial battles can be won through the real desktop controls',{t
   };
   await page.goto(url);
   await button('모험 시작').click();
-  for(let i=0;i<4;i++){
+  for(let i=0;i<6;i++){
     const start=performance.now();
     for(let attempt=0;attempt<150;attempt++){
       await page.waitForFunction(()=>{
@@ -113,10 +113,10 @@ test('all four tutorial battles can be won through the real desktop controls',{t
     await result.getByText('대전 승리',{exact:true}).waitFor();
     await result.getByRole('button',{name:'대전 준비로 돌아가기'}).click();
     t.diagnostic('Battle '+(i+1)+': '+Math.round((performance.now()-start)/1000)+' seconds via browser controls');
-    if(i<3)await button('다음 경기').click();
+    if(i<5)await button('다음 경기').click();
   }
   await button('튜토리얼 마치기').click();
-  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).completed),[0,1,2,3]);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).completed),[0,1,2,3,4,5]);
   assert.deepEqual(errors,[]);
 });
 
@@ -146,17 +146,17 @@ test('mobile hand drag plays a minion while the welcome dialogue is visible',{ti
   }
 });
 
-test('the final opponent permits retry and finishing after a loss',{timeout:60000},async t=>{
+test('the final opponent permits retry and requires a win',{timeout:60000},async t=>{
   const {page,url,button}=await fixture(t,false);
   await page.addInitScript(()=>{
     if(!localStorage.getItem('runehall-tutorial-v2'))localStorage.setItem('runehall-tutorial-v2',JSON.stringify({
-      version:2,seen:true,started:true,current:3,completed:[0,1,2],finished:false,skipped:false,
+      version:2,seen:true,started:true,current:5,completed:[0,1,2,3,4],finished:false,skipped:false,
     }));
   });
   await page.goto(url);
   await button('설정').click();
   await button('튜토리얼 이어하기').click();
-  await page.getByRole('button',{name:/왕국 기사단 경기장/}).click();
+  await page.getByRole('button',{name:/변경 수비대 시험장/}).click();
   const concede=async()=>{
     await page.getByRole('button',{name:/^확정/}).click();
     await button('전투 설정').click();
@@ -170,6 +170,6 @@ test('the final opponent permits retry and finishing after a loss',{timeout:6000
   await button('다시 도전').click();
   await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
   await concede();
-  await button('튜토리얼 마치기').click();
-  assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).finished));
+  assert.equal(await button('튜토리얼 마치기').count(),0);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('runehall-tutorial-v2')).finished),false);
 });

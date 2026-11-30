@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {CardStore} from '../apps/server/card-store.ts';
 import {encounters,startTutorialBattle,tutorialOpponentAction} from '../apps/client/src/tutorial-adventure.ts';
-import {applyAction,candidates} from '../packages/engine/src/index.ts';
+import {applyAction,candidates,getPlayerView,rankBotActions,RuleError} from '../packages/engine/src/index.ts';
 
 const {catalog}=new CardStore().read();
 const hand=(s,seat)=>s.players[seat].hand.map(x=>x.cardId);
@@ -28,14 +28,14 @@ function attackFace(s){
   }
   return s;
 }
-test('all four matches have legal decks and preserve the specified opening order',()=>{
-  assert.equal(encounters.length,4);
+test('all six matches have legal decks and preserve the specified opening order',()=>{
+  assert.equal(encounters.length,6);
   for(const [i,info] of encounters.entries()){
     const s=startTutorialBattle(i,catalog);
     assert.equal(s.players[0].health,30);
     assert.equal(s.players[1].health,info.health);
-    assert.deepEqual(hand(s,0),i===3?info.hand:[...info.hand,info.draw[0]]);
-    assert.deepEqual(s.players[0].deck.slice(0,i===3?0:5).map(x=>x.cardId),info.draw.slice(1));
+    assert.deepEqual(hand(s,0),info.normalMulligan?info.hand:[...info.hand,info.draw[0]]);
+    assert.deepEqual(s.players[0].deck.slice(0,info.normalMulligan?info.draw.length:Math.max(0,info.draw.length-1)).map(x=>x.cardId),info.normalMulligan?info.draw:info.draw.slice(1));
   }
 });
 test('the instructor can be defeated through four ordinary turns',()=>{
@@ -86,4 +86,24 @@ test('the training secret really triggers when the knight attacks the mage',()=>
   s=applyAction(s,1,{type:'attack',attackerId:recruit.instanceId,target:{kind:'hero',player:0}});
   assert.equal(s.players[0].secrets.length,0);
   assert.equal(s.players[0].armor,7);
+});
+
+for(const [index,encounter] of encounters.entries())test('legal wins and defeats are both possible: '+encounter.title,()=>{
+  for(const playNormally of [true,false]){
+    let state=startTutorialBattle(index,catalog);
+    if(state.phase==='mulligan'){
+      const replace=playNormally?state.players[0].hand.filter(card=>catalog[card.cardId].cost>3).map(card=>card.instanceId):[];
+      state=applyAction(state,0,{type:'mulligan',replace});
+    }
+    for(let i=0;i<240&&state.phase==='playing';i++){
+      const actor=state.activePlayer;
+      const actions=actor===1?[tutorialOpponentAction(state,index)]:playNormally?rankBotActions(getPlayerView(state,0),catalog,0,4):[{type:'endTurn'}];
+      for(const action of actions){
+        try{state=applyAction(state,actor,action);break;}catch(error){if(!(error instanceof RuleError))throw error;}
+      }
+    }
+    assert.equal(state.phase,'finished');
+    assert.equal(state.winner,playNormally?0:1);
+    assert.equal(state.reason,'health');
+  }
 });

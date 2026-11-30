@@ -2,16 +2,33 @@ import adventure from '../../data/designs/dawn-crossroads/03-adventure-deck-seed
 import arena from '../../data/designs/dawn-crossroads/04-arena-deck-seeds.json' with {type:'json'};
 import updates from '../../data/designs/dawn-crossroads/07-arena-prefix-updates.json' with {type:'json'};
 import exclusive from '../../data/designs/dawn-crossroads/02-ai-exclusive-cards.json' with {type:'json'};
-import {HERO_CLASSES,validateDeck} from '../engine/src/index.ts';
+import {HERO_CLASSES,maxCardCopies,validateDeck} from '../engine/src/index.ts';
 import type {Catalog,Deck,HeroClass} from '../engine/src/index.ts';
 import {dawnCrossroads,dawnRewardIds,dawnStages} from './design.ts';
 import {isDawnArena} from './progress.ts';
 import type {DawnBattle} from './progress.ts';
 import {dawnIntroDeck} from './intro-decks.ts';
+import {hasDawnOpponentTuning} from './opponent-ai.ts';
 
 type SeedDeck={id:string;class:string;cards:Record<string,number>};
 const classIds=new Map(dawnCrossroads.classes.map((name,index)=>[name,HERO_CLASSES[index]]));
 const journeyCards=[...dawnCrossroads.initial_cards,...dawnRewardIds];
+const originalIds=new Set(dawnRewardIds);
+const regionalOriginals:ReadonlyArray<readonly string[]>=[
+  ['young_hawk','scarred_rager','harvest_golem','courier','harsh_sergeant'],
+  ['jungle_cat','pack_wolf','jungle_tiger','silent_owl'],
+  ['tide_caller','cold_seer','murloc_warleader'],
+  ['venom_snake','jungle_tiger','ancient_of_war'],
+  ['iron_dwarf','banner_captain','master_smith','crowd_recruiter'],
+  ['scarred_rager','silver_champion','venture_merc'],
+  ['night_cat','silent_owl','raven_assassin'],
+  ['mana_addict','violet_teacher','ancient_mage'],
+  ['silver_squire','sun_protector','sun_walker','banner_captain'],
+  ['plague_gnome','battle_watcher','cult_master'],
+  ['wisp','frost_elemental','wind_harpy'],
+  ['faerie_drake','twilight_drake','azure_drake','frost_elemental'],
+  ['stone_warden','sun_walker','big_game_hunter'],
+];
 const namedAdventureDecks=new Map([...adventure.decks,...adventure.bosses].map(row=>[row.id,row]));
 const exclusiveCards=new Map(exclusive.cards.map(row=>[row.id,row]));
 const snapshots=Array.from({length:dawnStages.length+1},()=>new Map<string,SeedDeck>());
@@ -69,7 +86,14 @@ export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;d
   const limit=mode==='boss'?data.end_owned_count:data.start_owned_count;
   const pool=new Set(journeyCards.slice(0,limit));
   const original=namedDeck(seed);
-  const deck=battle.opponentRevision===1&&mode!=='boss'?dawnIntroDeck(original,catalog,stage,pool):original;
+  const tuned=mode!=='boss'&&(battle.opponentRevision===1||battle.opponentRevision===2&&hasDawnOpponentTuning(stage));
+  const base=tuned?dawnIntroDeck(original,catalog,stage,pool):original;
+  const themes=regionalOriginals[stage-1];
+  if(battle.opponentRevision===2){
+    for(const id of themes)if(originalIds.has(id))pool.add(id);
+    if(seed.id==='adv_s09_boss')pool.add('sword_of_justice');
+  }
+  const deck=battle.opponentRevision===2?stageOriginals(base,catalog,stage,seed.id,themes):base;
   const special=deck.cards.filter(id=>exclusiveCards.has(id));
   if(deck.cards.length!==30||special.some(id=>!allowedExclusive.has(id))||
     special.length!==(mode==='boss'?data.boss_ai_op_copies:data.ordinary_ai_op_copies)||
@@ -77,9 +101,34 @@ export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;d
   if(mode==='boss'&&!data.boss_card_ids.every(id=>special.filter(card=>card===id).length===2))throw new Error('보스 전용 카드가 정확하지 않습니다.');
   return {id:seed.id,deck,exclusiveIds:special};
 }
-function ordinaryCard(catalog:Catalog,id:string,heroClass:HeroClass){
+function stageOriginals(deck:Deck,catalog:Catalog,stage:number,deckId:string,themes:readonly string[]):Deck{
+  const cards=[...deck.cards];
+  const counts=new Map<string,number>();
+  for(const id of cards)counts.set(id,(counts.get(id)??0)+1);
+  let featured=0;
+  for(const id of themes){
+    const card=catalog[id];
+    if(!card||card.kind==='coin'||!originalIds.has(id)||!ordinaryCard(catalog,id,deck.heroClass)||(counts.get(id)??0)>=maxCardCopies(card))continue;
+    const at=cards.findIndex(old=>{
+      const current=catalog[old];
+      return current&&current.kind!=='coin'&&current.rarity==='basic'&&!themes.includes(old)&&current.kind===card.kind&&current.cost===card.cost&&
+        (current.class===card.class||current.class==='neutral'&&card.class===deck.heroClass);
+    });
+    if(at<0)continue;
+    cards[at]=id;
+    counts.set(id,(counts.get(id)??0)+1);
+    if(++featured>=(stage===1?2:1))break;
+  }
+  if(deckId==='adv_s09_boss'&&catalog.sword_of_justice&&!cards.includes('sword_of_justice')){
+    const at=cards.indexOf('arena_master');
+    if(at>=0)cards[at]='sword_of_justice';
+  }
+  return {...deck,cards};
+}
+
+function ordinaryCard(catalog:Catalog,id:string,heroClass:HeroClass):boolean{
   const card=catalog[id];
-  return card&&card.kind!=='coin'&&card.collectible!==false&&(card.class==='neutral'||card.class===heroClass);
+  return Boolean(card)&&card.kind!=='coin'&&card.collectible!==false&&(card.class==='neutral'||card.class===heroClass);
 }
 
 export function dawnTrainingTickets():DawnBattle[]{

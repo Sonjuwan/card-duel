@@ -6,11 +6,19 @@ import {REFERENCE_CARDS} from './reference-art-data.ts';
 import {keywords,tribes} from './data.ts';
 
 const t2350Names:Readonly<Record<string,string>>=selectedNames;
+const wayruneNames:Readonly<Partial<Record<string,string>>>={
+  clockwork_smith:'태엽 장치 정비사',
+  rocket_raider:'로켓 돌격병',
+  crowd_recruiter:'전열 교란병',
+  big_game_hunter:'거인 사냥꾼',
+};
 const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));
 
-/** Active T2350 cards follow the selective name policy, including its original-name exceptions. */
+/** Prefer the Wayrune presentation labels, then the existing T2350 name policy. */
 export const ClassicNamesContext=createContext(true);
 export function displayCardName(card:Card,classic:boolean):string{
+  const name=wayruneNames[card.id];
+  if(name)return name;
   if(t2350Names[card.id]===card.name)return card.name;
   return classic?(REFERENCE_CARDS[card.id]?.name??card.name):card.name;
 }
