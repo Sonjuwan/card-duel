@@ -4,7 +4,7 @@ export type Rarity = 'basic' | 'common' | 'rare' | 'epic' | 'legendary';
 export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'mech' | 'undead' | 'elemental' | 'none';
 export type Keyword = 'taunt' | 'charge' | 'rush' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';
 export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion' | 'enemyUndamagedMinion' | 'friendlyMechMinion' | 'friendlyTauntOrMechMinion' | 'friendlyLargeMechMinion' | 'friendlyDemonOrUndeadMinion' | 'enemyGiantMinion' | 'enemyWeakPointMinion' | 'enemyHighAttackMinion' | 'enemyMurlocMinion' | 'friendlySmallMinion' | 'friendlyLargeMinion' | 'friendlyDamagedMinion' | 'friendlyAdjacentMinion';
-export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen';
+export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomCharacter' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen';
 export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number}
   | {kind:'all'|'any';conditions:EffectCondition[]} | {kind:'not';condition:EffectCondition}
   | {kind:'heroAttacked';minionOnly?:boolean} | {kind:'hasWeapon'|'enemyWeapon'}
@@ -192,8 +192,6 @@ export interface Deck {
 }
 export interface CardInstance { instanceId: string; cardId: string; costDiscount?:number; handAttack?:number; handHealth?:number; handKeywords?:Keyword[]; noPartRecursion?:boolean; startDeckOwner?:PlayerId; lineage?:string; noDelayedReturn?:boolean }
 export interface Minion extends CardInstance {
-  piratePaidDiscount?: number;
-  pirateLootDeathrattle?: boolean;
   originalOwner?: PlayerId;
   transformedBaseAttack?:number;
   transformedBaseHealth?:number;
@@ -351,6 +349,7 @@ export type Action =
   | { type: 'chooseDeckCard'; instanceId:string }
   | { type: 'concede' };
 export interface GameState {
+  pirateDelayReduction?: [number, number];
   pirateReservations?: import('./pirate-trial.ts').PirateReservation[];
   phase: 'mulligan' | 'playing' | 'finished';
   firstPlayer: PlayerId;

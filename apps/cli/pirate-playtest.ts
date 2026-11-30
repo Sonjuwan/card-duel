@@ -25,8 +25,6 @@ function trialCard(entry: typeof approval.cards[number]): Definition {
         ...base, kind: 'minion', attack: entry.attack!, health: entry.health!, tribe: entry.tribeId as Tribe, battlecry: noEffect,
       };
       if (entry.id === id('armored_boarders') || entry.id === id('advance_boarder')) card.keywords = ['charge'];
-      if (entry.id === id('supply_deckhand')) card.battlecry = [{ kind: 'armor', amount: 2 }];
-      if (entry.id === id('ironclad_captain')) card.endTurn = [{ kind: 'buff', target: 'otherFriendlyMinions', tribe: 'pirate', attack: 1, health: 0 }];
       if (entry.id === id('hook_sailor')) {
         card.targetRule = 'enemyMinion';
         card.battlecry = [
@@ -48,7 +46,7 @@ function trialCard(entry: typeof approval.cards[number]): Definition {
     case 'secret':
       if (entry.id === id('deck_ambush')) return { ...base, kind: 'secret', trigger: 'enemyAttackHero', needsMinionAttacker: true, effects:[{kind:'damage',target:'eventAttacker',amount:6}] };
       if (entry.id === id('hidden_reinforcements')) return { ...base, kind: 'secret', trigger: 'friendlyMinionDied', needsBoardSpace:true, effects:[{kind:'summon',cardId:id('hidden_sailor'),count:1}] };
-      return { ...base, kind: 'secret', trigger: 'enemyPlayMinion', effects:[{kind:'modifyLargeHand',mode:'random',discount:2}] };
+      return { ...base, kind: 'secret', trigger: 'enemyPlayMinion', effects:[{kind:'modifyLargeHand',mode:'random',discount:3}] };
     default:
       throw new Error(`Unknown trial kind: ${entry.kind}`);
   }
@@ -60,7 +58,7 @@ export function createPirateTrial(role: TrialRole, seed = 112): GameState {
   const tokens: Definition[] = approval.tokens.map(token => ({
     id: token.id, name: token.tribeId === 'pirate' ? '선원' : '보급 증원',
     kind: 'minion', class: 'warrior', cost: 0, rarity: 'basic', collectible: false,
-    description: '', attack: token.attack ?? 1, health: token.health ?? 1, tribe: token.tribeId as Tribe,
+    description: '', attack: token.attack, health: token.health, tribe: token.tribeId as Tribe,
   }));
   const catalog = createCatalog([...cards, ...exclusive, ...tokens]);
   const expansionIds = new Set(expansion.map(card => card.id));
@@ -72,8 +70,8 @@ export function createPirateTrial(role: TrialRole, seed = 112): GameState {
   const publicPool = cards.filter(card=>card.collectible!==false&&!expansionIds.has(card.id)).map(card=>card.id);
   const power: HeroPower = {
     name: approval.heroPower.name, cost: approval.heroPower.cost,
-    description: '무작위 적 하수인 하나에게 피해를 2 줍니다.',
-    effects: [{kind:'damage',target:'randomEnemyMinion',amount:approval.heroPower.damage}],
+    description: approval.heroPower.rules,
+    effects: [{kind:'damage',target:'randomCharacter',amount:approval.heroPower.damage}],
   };
   return createGame(catalog,[deck,starterDeck(createCatalog(cards.filter(card=>!expansionIds.has(card.id))),'mage')],{
     seed, firstPlayer:0, seats:[

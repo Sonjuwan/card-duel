@@ -37,7 +37,7 @@ test('trial IDs and decks are isolated from the original catalog',()=>{
     assert.equal(second.deck.length+second.hand.filter(c=>c.cardId!=='__coin').length,30);
     assert.equal(first.customPower?.name,'하급 머스킷');
     assert.ok(!second.customPower);
-    assert.equal(Object.keys(state.catalog).filter(k=>k.startsWith('pirate_trial_')).length,29);
+    assert.equal(Object.keys(state.catalog).filter(k=>k.startsWith('pirate_trial_')).length,28);
     const cards=[...first.deck,...first.hand].map(c=>c.cardId);
     assert.throws(()=>validateDeck({heroClass:'warrior',cards},original));
     assert.ok(cards.some(k=>original[k]?.kind==='minion'));
@@ -141,16 +141,52 @@ test('ranged shots suppress retaliation and fire loot only for direct kills',()=
   assert.equal(f.state.players[1].health,28);
 });
 
-test('assault records paid discount and summons on a mutual lethal trade only after earning loot',()=>{
-  for(const discount of [0,3]){
-    const f=fixture('big');
-    f.play('ironclad_assault',undefined,undefined,discount);
-    const enemy=f.minion(1,4,7);
-    f.round();
-    const a=f.state.players[0].board[0];
-    f.act({type:'attack',attackerId:a.instanceId,target:f.aimed(enemy)});
-    assert.deepEqual(f.state.players[0].board.map(m=>[m.cardId,m.attack,m.health]),discount?[[id('discount_token'),3,3]]:[]);
+test('assault loot reduces the next delay after a mutual lethal trade',()=>{
+  const f=fixture('big');
+  f.play('ironclad_assault',undefined,undefined,3);
+  const enemy=f.minion(1,4,7);
+  f.round();
+  const assault=f.state.players[0].board[0];
+  f.act({type:'attack',attackerId:assault.instanceId,target:f.aimed(enemy)});
+  assert.equal(f.state.players[0].board.length,0);
+  assert.equal(f.state.pirateDelayReduction?.[0],1);
+  f.state.players[0].health=12;
+  f.play('eat_tangerine');
+  assert.equal(f.state.players[0].health,24);
+  assert.equal(f.state.pirateDelayReduction?.[0],0);
+});
+
+test('tangerine heals at the next friendly turn and captain buffs other sailors on loot only',()=>{
+  const f=fixture('control');
+  f.state.players[0].health=10;
+  const sailor=f.minion(0,6,2,'muster_sailor');
+  const other=f.minion(0,6,2);
+  f.play('eat_tangerine');
+  f.play('ironclad_captain');
+  assert.equal(f.state.players[0].health,10);
+  f.round();
+  assert.equal(f.state.players[0].health,22);
+  const captain=f.state.players[0].board.find(m=>m.cardId===id('ironclad_captain'))!;
+  assert.deepEqual([captain.attack,captain.health],[6,7]);
+  assert.equal(f.state.players[0].board[0].attack,2);
+  f.round();
+  f.act({type:'attack',attackerId:captain.instanceId,target:f.aimed(f.minion(1,4,1))});
+  assert.equal(f.state.players[0].board.find(m=>m.instanceId===sailor.instanceId)?.attack,3);
+  assert.equal(f.state.players[0].board.find(m=>m.instanceId===other.instanceId)?.attack,2);
+});
+
+test('lesser musket costs two and can hit either hero on an empty board',()=>{
+  const targets=new Set<number>();
+  for(let seed=1;seed<=60;seed++){
+    let state=createPirateTrial('control',seed);
+    for(const seat of [0,1] as const)state=applyAction(state,seat,{type:'mulligan',replace:[]});
+    state.players[0].mana=2;
+    state=applyAction(state,0,{type:'heroPower'});
+    assert.equal(state.players[0].mana,0);
+    assert.equal(state.players[0].health+state.players[1].health,58);
+    targets.add(state.players[0].health===28?0:1);
   }
+  assert.equal(targets.size,2);
 });
 
 test('emergency transport waits for a big minion and stacks with transport using printed cost',()=>{
@@ -160,17 +196,17 @@ test('emergency transport waits for a big minion and stacks with transport using
   f.play('emergency_transport');
   f.play('heavy_transport');
   f.end();
-  f.play('supply_deckhand');
+  f.play('loot_striker');
   assert.equal(f.state.players[0].secrets.length,1);
-  f.state.players[0].deck.unshift({instanceId:'filler',cardId:id('supply_deckhand')});
+  f.state.players[0].deck.unshift({instanceId:'filler',cardId:id('loot_striker')});
   f.end();
   f.round();
   let big=f.state.players[0].hand.find(c=>c.instanceId==='big-from-deck');
   assert.equal(big?.costDiscount,3);
   f.end();
-  f.play('supply_deckhand');
+  f.play('loot_striker');
   big=f.state.players[0].hand.find(c=>c.instanceId==='big-from-deck');
-  assert.equal(big?.costDiscount,5);
+  assert.equal(big?.costDiscount,6);
   assert.equal(f.state.players[0].secrets.length,0);
 });
 
@@ -201,7 +237,7 @@ test('sea supplies resolves after two own starts and burns excess draws',()=>{
   const f=fixture();
   f.play('sea_supplies');
   for(let i=f.state.players[0].hand.length;i<10;i++){
-    f.state.players[0].hand.push({instanceId:'fill-'+i,cardId:id('supply_deckhand')});
+    f.state.players[0].hand.push({instanceId:'fill-'+i,cardId:id('loot_striker')});
   }
   const remaining=f.state.players[0].deck.length;
   f.round();
@@ -212,23 +248,22 @@ test('sea supplies resolves after two own starts and burns excess draws',()=>{
   assert.equal(f.state.players[0].board[0].cardId,id('supply_token'));
 });
 
-test('one direct kill grants the assault deathrattle once; a summoned copy has no paid discount',()=>{
+test('successive assault loot reductions stack for the next card only',()=>{
   const f=fixture('big');
-  f.play('ironclad_assault',undefined,undefined,3);
+  const assault=f.minion(0,10,7,'ironclad_assault');
+  f.minion(1,3,1);
+  f.minion(1,3,1);
+  f.end();
   for(let i=0;i<2;i++){
-    const enemy=f.minion(1,3,0);
-    f.round();
-    f.act({type:'attack',attackerId:f.state.players[0].board[0].instanceId,target:f.aimed(enemy)});
+    const enemy=f.state.players[1].board[0];
+    f.act({type:'attack',attackerId:enemy.instanceId,target:f.aimed(assault)});
   }
-  const final=f.minion(1,3,7);
-  f.round();
-  f.act({type:'attack',attackerId:f.state.players[0].board[0].instanceId,target:f.aimed(final)});
-  assert.equal(f.state.players[0].board.length,1);
-  assert.equal(f.state.players[0].board[0].attack,3);
-  const g=fixture();
-  const summoned=g.minion(0,7,7,'ironclad_assault');
-  g.act({type:'attack',attackerId:summoned.instanceId,target:g.aimed(g.minion(1,3,7))});
-  assert.equal(g.state.players[0].board.length,0);
+  assert.equal(f.state.pirateDelayReduction?.[0],2);
+  f.end();
+  f.play('loot_striker');
+  assert.equal(f.state.pirateDelayReduction?.[0],0);
+  f.play('boarding_crew');
+  assert.equal(f.state.pirateReservations?.length,1);
 });
 
 test('6-turn examples use the actual engine for each test deck',()=>{
@@ -261,16 +296,16 @@ test('6-turn examples use the actual engine for each test deck',()=>{
   big.round();
   big.play('emergency_transport');
   big.end();
-  big.play('supply_deckhand');
+  big.play('loot_striker');
   big.end();
   big.round();
-  big.state.players[0].deck=['one','two','three'].map(instanceId=>({instanceId,cardId:id('supply_deckhand')}));
+  big.state.players[0].deck=['one','two','three'].map(instanceId=>({instanceId,cardId:id('loot_striker')}));
   big.state.players[0].deck.push({instanceId:'big-drawn',cardId:id('ironclad_captain')});
   big.play('heavy_transport');
   big.round();
   big.round();
   assert.equal(big.state.turn,11);
-  assert.equal(big.state.players[0].hand.find(c=>c.instanceId==='big-held')?.costDiscount,2);
+  assert.equal(big.state.players[0].hand.find(c=>c.instanceId==='big-held')?.costDiscount,3);
   assert.equal(big.state.players[0].hand.find(c=>c.instanceId==='big-drawn')?.costDiscount,3);
 });
 

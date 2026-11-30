@@ -11,7 +11,8 @@
     "name": "하급 머스킷",
     "cost": 2,
     "damage": 2,
-    "target": "randomEnemyMinion"
+    "target": "randomCharacter",
+    "rules": "무작위 캐릭터 하나에게 즉시 피해를 2 줍니다."
   },
   "cards": [
     {
@@ -111,7 +112,7 @@
       "cost": 2,
       "kind": "secret",
       "role": "빅덱",
-      "rules": "상대가 하수인을 낸 후, 내 손의 무작위 빅하수인 하나의 비용을 2 감소시킵니다.",
+      "rules": "상대가 하수인을 낸 후, 내 손의 무작위 빅하수인 하나의 비용을 3 감소시킵니다.",
       "artStatus": "placeholder"
     },
     {
@@ -193,19 +194,15 @@
       "tribeId": "mech"
     },
     {
-      "id": "pirate_trial_supply_deckhand",
+      "id": "pirate_trial_eat_tangerine",
       "number": 15,
-      "name": "보급 갑판원",
+      "name": "귤 먹기",
       "rarity": "common",
-      "cost": 1,
-      "kind": "minion",
-      "role": "범용",
-      "rules": "전투의 함성: 내 영웅이 방어도를 2 얻습니다.",
-      "artStatus": "placeholder",
-      "attack": 1,
-      "health": 2,
-      "tribeLabel": "무종족",
-      "tribeId": "none"
+      "kind": "spell",
+      "role": "컨트롤",
+      "cost": 4,
+      "rules": "지연 +1: 내 영웅의 생명력을 12 회복합니다.",
+      "artStatus": "pending"
     },
     {
       "id": "pirate_trial_armored_boarders",
@@ -263,13 +260,13 @@
       "number": 20,
       "name": "철갑선 선장",
       "rarity": "rare",
-      "cost": 8,
+      "cost": 6,
       "kind": "minion",
       "role": "빅덱",
-      "rules": "내 턴이 끝날 때, 다른 아군 선원 모두에게 공격력 +1을 부여합니다.",
+      "rules": "지연 +1.\n전리품: 다른 아군 선원 모두에게 공격력 +1을 부여합니다.",
       "artStatus": "placeholder",
-      "attack": 7,
-      "health": 8,
+      "attack": 6,
+      "health": 7,
       "tribeLabel": "무종족",
       "tribeId": "none"
     },
@@ -322,7 +319,7 @@
       "cost": 9,
       "kind": "minion",
       "role": "빅덱",
-      "rules": "이 카드가 내 손에 있을 때 내 전리품이 발동할 때마다 이 카드의 비용이 1 감소합니다.\n전리품: 이 카드를 낼 때 적용된 총 할인량만큼의 공격력과 체력을 가진 무종족 하수인 하나를 소환하는 죽음의 메아리를 얻습니다.\n비용을 낼 때 총 할인량을 기록합니다. 대형 수송선 등 다른 카드의 할인도 포함합니다. 돌격대가 직접 적 하수인을 처치해야 죽음의 메아리를 얻으며, 여러 번 처치해도 한 번만 획득합니다. 예를 들어 3코 할인받아 6코로 낸 뒤 직접 처치하면 죽을 때 3/3 한 기를 소환합니다.",
+      "rules": "이 카드가 내 손에 있을 때 내 전리품이 발동할 때마다 이 카드의 비용이 1 감소합니다.\n전리품: 다음에 내가 내는 카드의 지연을 1 줄입니다.",
       "artStatus": "placeholder",
       "attack": 7,
       "health": 7,
@@ -363,11 +360,12 @@
       "attack": 1,
       "health": 1,
       "tribeId": "none"
-    },
-    {
-      "id": "pirate_trial_discount_token",
-      "tribeId": "none",
-      "stats": "recordedDiscount"
     }
+  ],
+  "revisions": [
+    "D162",
+    "D163",
+    "D165",
+    "D166"
   ]
 }
