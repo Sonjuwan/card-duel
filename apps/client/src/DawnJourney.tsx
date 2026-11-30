@@ -26,7 +26,7 @@ import {canDawnBotMove} from './dawn-duel.ts';
 import DawnWorker from './dawn.worker.ts?worker&inline';
 import './dawn-journey.css';
 
-type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
+type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
   picker?:(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
   onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;
   editor:(deck:Deck,update:(deck:Deck)=>void,owned:string[])=>ReactNode};
@@ -37,7 +37,7 @@ type JourneyMode='adventure'|'arena';
 function storageDeck(key:string):Deck|undefined{
   try{return JSON.parse(localStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
-export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
+export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,onBack,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
   const classicNames=useContext(ClassicNamesContext);
   const rewardCardName=({id,name}:{id:string;name:string})=>catalog[id]?displayCardName(catalog[id],classicNames):name;
   const worker=useRef<Worker|null>(null),timer=useRef<number|undefined>(undefined);
@@ -147,6 +147,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     return <section className="dawn-page" aria-label="여명의 길목 시험" data-region={stage.region}>
       <h2 ref={hubHeading} tabIndex={-1}>여명의 길목 시험</h2>
       <div className="dawn-controls">
+      {integratedUi&&<button type="button" onClick={()=>cardsDialog.current?.showModal()}>지역 보상 카드</button>}
         <label>장소 <select value={stage.id} onChange={event=>{const id=Number(event.target.value);setPreview(id);setTrialLevel(trialBoss?dawnStages[id-1].boss_ai_level:dawnStages[id-1].ai_level);}}>{dawnStages.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <label>상대 <select value={trialBoss?'boss':'regular'} onChange={event=>{const boss=event.target.value==='boss';setTrialBoss(boss);setTrialLevel(boss?stage.boss_ai_level:stage.ai_level);}}><option value="regular">일반 모험</option><option value="boss">{stage.boss.name}</option></select></label>
         {!trialBoss&&<>
@@ -163,7 +164,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </section>;
   }
   if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending)))
-    return <PrairieStageMap animated={backgroundMotion} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
+    return <PrairieStageMap animated={backgroundMotion} onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
   if(overview===null)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
     <h2>{dawnCrossroads.name}</h2><p>모험가 마을</p>
     <button type="button" disabled={busy} onClick={()=>send({type:'journey',seed:crypto.getRandomValues(new Uint32Array(1))[0]})}>새 여행 시작</button>
@@ -192,13 +193,14 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   });
   const representative=overview.rival?.representative&&dawnExclusiveDefinitions(current.id).find(c=>c.id===overview.rival?.representative);
   const quests=Object.values(overview.quests?.active??{});
-  return <section className="dawn-page" aria-label={dawnCrossroads.name} data-region={current.region}>
-    <header className="dawn-heading"><div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
+  return <section className={`dawn-page${integratedUi?' dawn-integrated':''}`} aria-label={dawnCrossroads.name} data-region={current.region}>
+    <header className="dawn-heading">{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
       {integratedUi&&mode==='adventure'&&<button type="button" className="secondary" onClick={()=>setExistingJourney?.(false)}>스테이지 지도</button>}
       {!integratedUi&&<div className="dawn-tabs" role="group" aria-label="플레이 모드">
         {(['adventure','arena'] as const).map(tab=><button key={tab} type="button" aria-pressed={mode===tab} onClick={()=>{setMode(tab);setEditing(false);}}>{modes[tab]}</button>)}
       </div>}
     </header>
+    <div className="dawn-content">
     <nav ref={route} className="dawn-route" aria-label="여정 지도">
       {dawnStages.map(item=><button type="button" key={item.id} data-current={item.id===current.id||undefined}
         aria-current={item.id===current.id?'step':undefined} aria-pressed={item.id===stage.id} onClick={()=>setPreview(item.id)}>
@@ -208,13 +210,13 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     <div className="dawn-body">
       <article className="dawn-summary">
         {integratedUi&&mode==='arena'?<button type="button" className="wayrune-honor" onClick={()=>rankDialog.current?.showModal()}>
-          <RankCrest rank={honor(progress.rank)}/>{progress.rank.name}
+          <span aria-hidden="true"><RankCrest rank={honor(progress.rank)}/></span>{progress.rank.name}
         </button>:<p>{stage.region}</p>}
-        <h3>{visiting?stage.environment:mode==='arena'?progress.rank.name:progress.subarea.name}</h3>
+        {(!integratedUi||mode!=='arena'||visiting)&&<h3>{visiting?stage.environment:mode==='arena'?progress.rank.name:progress.subarea.name}</h3>}
         <p>{visiting?stage.story:mode==='arena'?overview.rival?.arenaName:overview.rival?.name}</p>
         {!visiting&&mode==='adventure'&&<>
-          {overview.rival?.heroClass&&<span className="dawn-rival"><LocalHeroArt heroClass={overview.rival.heroClass as HeroClass}/>{overview.rival.archetype}</span>}
-          {representative&&<button type="button" className="secondary" onClick={()=>inspect(representative)}>상대 전용 카드 · {representative.name}</button>}
+          <div className="dawn-rival-actions">{overview.rival?.heroClass&&<span className="dawn-rival"><LocalHeroArt heroClass={overview.rival.heroClass as HeroClass}/>{overview.rival.archetype}</span>}
+          {representative&&<button type="button" className="secondary" onClick={()=>inspect(representative)}>상대 전용 카드 · {representative.name}</button>}</div>
           <div className="dawn-subareas">{current.subareas.map((area,index)=><span key={area.name} data-active={area===progress.subarea||undefined}>{area.name}<progress aria-label={area.name} max={9} value={Math.max(0,Math.min(9,overview.regularWins-index*9))}/></span>)}</div>
           <details className="dawn-encounters"><summary>36조합 진행 상세</summary><ol>{adventureOrder(overview.seed,current.id).map((combo,index)=><li key={`${combo.classIndex}-${combo.typeIndex}`}>
             {dawnCrossroads.classes[combo.classIndex]} · {dawnCrossroads.archetypes[combo.typeIndex]} · {index<overview.regularWins?'승리':index===overview.regularWins?'현재 상대':'대기'}
@@ -235,7 +237,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         </>}
       </aside>
     </div>
-    {integratedUi?<><button type="button" onClick={()=>cardsDialog.current?.showModal()}>지역 보상 카드</button>
+    {integratedUi?<>
       <dialog ref={cardsDialog} className="lobby-dialog" aria-label="지역 보상 카드">
         <form method="dialog"><button autoFocus>뒤로</button></form>
         <h3>{stage.name}</h3>
@@ -252,6 +254,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       </button>)}</div>
     </details>}
     <div className="dawn-controls">
+      {integratedUi&&<button type="button" onClick={()=>cardsDialog.current?.showModal()}>지역 보상 카드</button>}
       <label>전투 속도 <select value={overview.speed} disabled={busy} onChange={e=>send({type:'speed',speed:e.target.value as DawnSpeed})}><option value="fast">빠름</option><option value="normal">보통</option><option value="slow">느림</option></select></label>
       {!integratedUi&&<><label>직업 <select aria-label={`${modes[mode]} 덱 직업`} value={draft.heroClass} disabled={locked} onChange={e=>saveDeck(basicDeck(catalog,e.target.value as HeroClass))}>{(catalog.pirate_trial_boarding_crew?PLAYABLE_HERO_CLASSES:HERO_CLASSES).map(hero=><option key={hero} value={hero}>{className[hero]}</option>)}</select></label>
       <button type="button" disabled={locked} onClick={()=>setEditing(!editing)}>{editing?'덱 편집 닫기':`${modes[mode]} 덱 편집`}</button></>}
@@ -269,10 +272,11 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     {!legalDraft&&<p role="status">{modes[mode]} 덱을 보유 카드 30장으로 맞춰 주세요.</p>}
     {editing&&editor(draft,saveDeck,owned)}
     {questOpen&&<section className="dawn-quests" aria-label="여정 퀘스트 목록">{quests.length?quests.map(quest=><p key={quest.id}>{quest.title} · {quest.progress}/{quest.target} · {quest.xp} XP</p>):<p>현재 활성 퀘스트가 없습니다.</p>}</section>}
+    </div>
     {integratedUi&&mode==='arena'&&<dialog ref={rankDialog} className="lobby-dialog wayrune-honors" aria-label="투기장 명예 등급">
       <form method="dialog"><button autoFocus>닫기</button></form>
       <div>{dawnRankLevels.filter(level=>level.index%5===0).map(level=><figure key={level.index}>
-        <RankCrest rank={honor(level)}/><figcaption>{honor(level).league}</figcaption>
+        <span aria-hidden="true"><RankCrest rank={honor(level)}/></span><figcaption>{honor(level).league}</figcaption>
       </figure>)}</div>
     </dialog>}
     {launchMode&&picker&&<dialog ref={selectionDialog} className="wayrune-campaign-picker" aria-label="덱 선택" onClose={()=>setLaunchMode(undefined)}>
