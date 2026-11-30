@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "decisionId": "D162",
+  "status": "CONFIRMED",
+  "scope": "isolated-playtest",
+  "base": "d112-pirate-playtest.json",
+  "heroPower": {
+    "id": "pirate_trial_lesser_musket",
+    "cost": 2,
+    "damage": 2,
+    "target": "randomCharacter",
+    "rules": "무작위 캐릭터 하나에게 즉시 피해를 2 줍니다."
+  },
+  "cards": [
+    {
+      "id": "pirate_trial_emergency_transport",
+      "rules": "상대가 하수인을 낸 후, 내 손의 무작위 빅하수인 하나의 비용을 3 감소시킵니다."
+    }
+  ]
+}
