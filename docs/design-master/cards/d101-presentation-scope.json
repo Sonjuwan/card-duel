@@ -22,5 +22,17 @@
   ],
   "balanceAndNewCards": "user",
   "newCardDrafts": "historical",
-  "stageOpponentSet": "original"
+  "stageOpponentSet": "original",
+  "appliedPresentation": {
+    "version": "v0.363.0",
+    "source": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+    "cards": {
+      "clockwork_smith": { "displayName": "태엽 장치 정비사", "concept": "장비를 수리하는 태엽 기술자", "illustration": "clockwork_smith.webp" },
+      "rocket_raider": { "displayName": "로켓 돌격병", "concept": "로켓으로 전열에 돌입하는 병사", "illustration": "rocket_raider.webp" },
+      "crowd_recruiter": { "displayName": "전열 교란병", "concept": "대열을 흩뜨리는 교란병", "illustration": "crowd_recruiter.webp" },
+      "big_game_hunter": { "displayName": "거인 사냥꾼", "concept": "거대한 적을 겨누는 사냥꾼", "illustration": "big_game_hunter.webp" },
+      "ancient_of_war": { "concept": "수피처럼 비늘이 단단한 산림의 용", "illustration": "ancient_of_war.webp" },
+      "sword_of_justice": { "concept": "아르델이 사용하는 정의의 칼날", "illustration": "sword_of_justice.webp" }
+    }
+  }
 }

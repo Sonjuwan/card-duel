@@ -17,12 +17,18 @@
       "id": "T001",
       "area": "카드",
       "title": "기본·오리지널 기존 카드 콘셉트·이름·삽화",
-      "status": "DESIGN_PENDING",
+      "status": "REVIEW_REQUIRED",
       "doc": "CARD_DESIGN.md",
       "decisionId": "D101",
       "acceptance": "기존 전투 스펙과 ID 보존. 콘셉트·이름·삽화 및 지역 연결을 검토하고 스테이지에 인계.",
-      "implementation": null,
-      "notes": "밸런스 변경과 카드 추가는 사용자 담당."
+      "implementation": {
+        "branch": "codex/t030-six-battle-tutorial",
+        "commit": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+        "tests": "카탈로그 607장, AI 챔피언 2개, 체크섬 6개 일치",
+        "deployment": "v0.363.0 dawn-playtest · gh-pages@c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4",
+        "designBaseline": "c54a6232e7fae641389633c243b319c7c3372f86"
+      },
+      "notes": "D101 표현 변경 1차분 이름 4장·삽화 6장 적용. 나머지 카드 표현 검토는 별도 추적한다. 밸런스와 신규 카드는 사용자 담당."
     },
     {
       "id": "T002",
@@ -39,11 +45,18 @@
       "id": "T003",
       "area": "모험",
       "title": "13개 지역·보스·튜토리얼 서사 재연결",
-      "status": "DESIGN_PENDING",
+      "status": "REVIEW_REQUIRED",
       "doc": "ADVENTURE_DESIGN.md",
       "decisionId": "D101",
       "acceptance": "카드 표현과 스테이지의 연결, 일반 상대 덱의 오리지널 카드 사용 및 D049 진행·저장 보존 확인.",
-      "implementation": null
+      "implementation": {
+        "branch": "codex/t030-six-battle-tutorial",
+        "commit": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+        "tests": "일반 모험 2,340개·보스 13개 덱 및 진행·저장 회귀",
+        "deployment": "v0.363.0 dawn-playtest · gh-pages@c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4",
+        "designBaseline": "c54a6232e7fae641389633c243b319c7c3372f86"
+      },
+      "notes": "오리지널 카드 배치와 아르델 무기 연계 구현. 중후반·보스의 실제 난이도는 T021에서 확인한다."
     },
     {
       "id": "T004",
@@ -456,11 +469,18 @@
       "id": "T030",
       "area": "튜토리얼",
       "title": "조작 강제 없는 6경기와 패배 후 재도전",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "TUTORIAL_DESIGN.md",
       "decisionId": "D102",
       "acceptance": "6경기 승리 경로, 위협을 방치한 정상 패배 경로, 같은 경기 재도전, 완료 및 기존 저장 보존 검증.",
-      "implementation": null
+      "implementation": {
+        "branch": "codex/t030-six-battle-tutorial",
+        "commit": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+        "tests": "엔진의 6경기 승리·패배와 브라우저 실제 조작 완주·저장 복구·최종 패배 재도전",
+        "deployment": "v0.363.0 dawn-playtest · gh-pages@c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4",
+        "designBaseline": "c54a6232e7fae641389633c243b319c7c3372f86"
+      },
+      "notes": "기존 완료 저장은 보존한다. 설정에서 여섯 경기 튜토리얼을 새로 플레이할 수 있다."
     }
   ]
 }

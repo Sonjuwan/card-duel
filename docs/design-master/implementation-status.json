@@ -665,6 +665,24 @@
       "observed": "2026-11-30",
       "evidence": "CARD_DESIGN.md D100, cards/d098-original-priority.json 및 PENDING_DESIGN.md P016",
       "scope": "세 오리지널 보강 후보의 효과 방향과 검토용 스탯을 기록했다."
+    },
+    {
+      "id": "I058",
+      "task": "T030",
+      "relatedTasks": [
+        "T001",
+        "T003"
+      ],
+      "area": "튜토리얼·모험·카드",
+      "state": "VERIFIED",
+      "decisionId": "D102",
+      "observed": "2026-11-30",
+      "evidence": "codex/t030-six-battle-tutorial@7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+      "designBaseline": "c54a6232e7fae641389633c243b319c7c3372f86",
+      "scope": "실제 전투 여섯 경기, 전 경기 승리 시 완료, 패배 재도전, 일반 모험과 보스의 오리지널 카드 편입, 이름 4장과 삽화 6장의 1차 표현 변경.",
+      "tests": "타입 검사, 회귀 1,114건, 집중 검사 24건, Chromium 전 경기 완주·최종 패배 재도전 및 모험 저장, 607장·챔피언 2개·체크섬 6개 및 배포 빌드 검증.",
+      "deployment": "v0.363.0 dawn-playtest · gh-pages@c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4",
+      "limitations": "전체 카드 표현 교체, 중후반·보스 체감 난이도, 물리 기기 검증은 별도."
     }
   ]
 }

@@ -1,7 +1,7 @@
 # 구현 상태
 기계 판독 기준은 [implementation-status.json](implementation-status.json). 기획 승인과 실제 코드 반영, 배포, 물리 기기 검증을 별개로 관리한다.
 - 통합 기준: `integration/battle-presentation-t006` @ `68c25eae24a51392921590eccf3d3be53ff93967`, 게임 v0.360.0, 카드 v0.31.0.
-- 공개 버전 응답 확인: [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.362.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t005-deck-install-notice@750d577`이며 v0.361.1의 저장을 사용한다.
+- 공개 버전 응답 확인. [정식 v0.357.0](https://sonjuwan.github.io/card-duel/ui-preview/)과 [모험 플레이테스트 v0.363.0](https://sonjuwan.github.io/card-duel/dawn-playtest/). 플레이테스트 소스는 `codex/t030-six-battle-tutorial@7f44183`이며 v0.362.0의 진행 저장을 사용한다.
 - 정식 v0.350 등급 XP·v0.352 소환 공개/덱 한도·v0.353 제1확장 제한·v0.354 교육·v0.355 설정 재진입·v0.356 영웅·v0.357 터치 교육의 구현 증거는 JSON 참조. 개별 UI 전체와 최신 통합 브랜치의 동작을 다시 검증한 것은 아니다.
 - 당시에 수행한 테스트와 배포는 각 기록의 근거로 보존한다. 최신 T006 통합 테스트와 배포는 I024에 연결했다.
 - T004·T014의 로컬 AI 연구 기준은 feature/research-v4의 2394a3c 및 90e028a. Linux에서 통계 27개 테스트와 원장 보존, 4→8경기 재개를 확인했다. 독립 Windows ZIP 제공 상태이며 실제 노트북 재부팅·장시간 안정성과 최신 게임 통합은 별도 검증한다.
@@ -145,4 +145,8 @@ T001 · I056에 D099의 오리지널 보강안 비교 범위를 문서화했다.
 
 T001 · I057에 D100의 세 효과 방향과 수치안을 기록했다. 능력치와 토큰, 이름과 카탈로그 편입은 P016 검토 단계다.
 
-D101·D102는 기획 확정으로 기록한다. 기존 공개판의 4경기 기록은 유지하며 6경기와 상대 덱은 실제 적용 및 검증 후 갱신한다.
+## T001·T003·T030 · v0.363.0 모험 플레이테스트
+
+- D101·D102의 기획 기준은 `c54a623`. 6경기 튜토리얼의 정상 승패, 같은 경기 재도전, 완료 기록 보존을 구현했다. 일반 모험 2,340개와 보스 13개 덱에 오리지널을 편입하고 아르델 덱에 정의의 칼날을 넣었다. 기존 카드 4장의 표시 이름과 6장의 삽화를 갱신했다. [구현 커밋](https://github.com/Sonjuwan/card-duel/commit/7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac)
+- 타입 검사, 전체 회귀 1,114/1,114, 튜토리얼·모험 집중 검사 24/24 통과. Chromium에서 6경기 실제 조작 완주, 휴대폰 크기 드래그·재접속, 마지막 판 패배 후 재도전 및 모험 진행·저장을 검증했다. 카드 카탈로그 607장, 챔피언 2개, 체크섬 6개가 출시 기준과 일치한다.
+- 공개 v0.363.0의 파일 5개가 로컬 빌드 `34a47014faa4`와 일치한다. 공개 주소의 1280×800·844×390 Chromium에서 튜토리얼 진입과 실제 한 턴 진행을 확인했다. 정식 주소는 v0.357.0이다. 다른 카드 표현, 중후반·보스 체감 난이도, 물리 기기는 별도 검증한다. [Pages 배포](https://github.com/Sonjuwan/card-duel/commit/c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4) · [플레이 주소](https://sonjuwan.github.io/card-duel/dawn-playtest/)
