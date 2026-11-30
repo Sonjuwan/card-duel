@@ -192,6 +192,8 @@ export interface Deck {
 }
 export interface CardInstance { instanceId: string; cardId: string; costDiscount?:number; handAttack?:number; handHealth?:number; handKeywords?:Keyword[]; noPartRecursion?:boolean; startDeckOwner?:PlayerId; lineage?:string; noDelayedReturn?:boolean }
 export interface Minion extends CardInstance {
+  piratePaidDiscount?: number;
+  pirateLootDeathrattle?: boolean;
   originalOwner?: PlayerId;
   transformedBaseAttack?:number;
   transformedBaseHealth?:number;
@@ -349,6 +351,7 @@ export type Action =
   | { type: 'chooseDeckCard'; instanceId:string }
   | { type: 'concede' };
 export interface GameState {
+  pirateReservations?: import('./pirate-trial.ts').PirateReservation[];
   phase: 'mulligan' | 'playing' | 'finished';
   firstPlayer: PlayerId;
   activePlayer: PlayerId;
