@@ -1,0 +1,13 @@
+{
+  "decisionId": "D198",
+  "status": "CONFIRMED",
+  "scope": "TUTORIAL_EXPLANATION",
+  "autoAdvance": false,
+  "advanceOn": [
+    "SCREEN_TAP",
+    "SCREEN_CLICK"
+  ],
+  "stepsPerGesture": 1,
+  "forwardGestureToBattle": false,
+  "practiceSteps": "PROGRESS_ON_PLAYER_ACTION"
+}
