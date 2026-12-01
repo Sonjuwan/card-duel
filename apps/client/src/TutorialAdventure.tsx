@@ -83,7 +83,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
   };
   if(screen==='battle'&&room)return <main className="game-main tutorial-field adventure-training" data-game-viewport="landscape">
     <LandscapeExperience battleMenu={fullscreen}/>
-    <div className="screen-content" ref={attachField}><Battle key={attempt} battleCatalog={state?.catalog} room={room} opponentName={match.opponent} send={move} connected busy={false} compactUi
+    <div className="screen-content" ref={attachField}><Battle key={attempt} battleCatalog={state?.catalog} room={room} opponentName={match.opponent} send={move} connected busy={false} compactUi tutorialControls
       resultReturnLabel="튜토리얼 결과로 이동"
       leave={()=>state?.phase==='finished'?setScreen('result'):setScreen('map')} fullscreenMenu={setFullscreen}/></div>
     {state&&field&&<TutorialGuide key={attempt} field={field} state={state} index={index} shown={shown.current}/>}

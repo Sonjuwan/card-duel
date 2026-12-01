@@ -43,7 +43,7 @@ import {secondsUntilDeadline,watchDeadlineSeconds} from './battle-clock.ts';
 import {TurnCountdown} from './battle-countdown.tsx';
 
 
-type BattleProps={battleCatalog?:Catalog;opponentName?:string;dawnRegion?:string;resultReturnLabel?:string;tutorialHistory?:readonly ImpactHistoryEntry[];room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
+type BattleProps={battleCatalog?:Catalog;opponentName?:string;dawnRegion?:string;resultReturnLabel?:string;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
 function handCardFace(card:Card,instance:CardInstance):Card {
   if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
   return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
@@ -118,7 +118,7 @@ export function Battle(props:BattleProps){
     <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing} effects={playback.effects} attackMotion={playback.motion} secretPhase={playback.secret}/>
   </HoverPreviewProvider>;
 }
-function BattleView({battleCatalog,opponentName,dawnRegion,resultReturnLabel,tutorialHistory,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing,effects,attackMotion,secretPhase}:BattleProps&{effects:readonly {id:number;cue:PlaybackCue}[];attackMotion?:PresentationFrame['motion'];secretPhase?:PresentationFrame['secret'];cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
+function BattleView({battleCatalog,opponentName,dawnRegion,resultReturnLabel,tutorialHistory,tutorialControls,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing,effects,attackMotion,secretPhase}:BattleProps&{effects:readonly {id:number;cue:PlaybackCue}[];attackMotion?:PresentationFrame['motion'];secretPhase?:PresentationFrame['secret'];cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
   const catalog=battleCatalog??defaultCatalog;
   const classicNames=useContext(ClassicNamesContext);
   const [selected,setSelected]=useState<Selection|null>(null);
@@ -154,6 +154,24 @@ function BattleView({battleCatalog,opponentName,dawnRegion,resultReturnLabel,tut
   const effectPress=useRef<{id:number;choice:number;x:number;y:number}|null>(null);
   const [drag,setDrag]=useState<DragState|null>(null),dragRef=useRef<DragState|null>(null);
   const dragGrip=useRef<{x:number;y:number}|null>(null);
+  const tutorialPress=useRef<{button:HTMLButtonElement;pointer:number;x:number;y:number}|null>(null);
+  const touchTutorialControl=(activate:()=>void)=>tutorialControls?{
+    onPointerDown:(event:PointerEvent<HTMLButtonElement>)=>{
+      if(event.isPrimary&&event.pointerType==='touch')
+        tutorialPress.current={button:event.currentTarget,pointer:event.pointerId,x:event.clientX,y:event.clientY};
+    },
+    onPointerCancel:()=>{tutorialPress.current=null;},
+    onPointerUp:(event:PointerEvent<HTMLButtonElement>)=>{
+      const press=tutorialPress.current;
+      tutorialPress.current=null;
+      if(!press||press.button!==event.currentTarget||press.pointer!==event.pointerId||
+        Math.hypot(event.clientX-press.x,event.clientY-press.y)>12)return;
+      // A separate touch may receive no click immediately after a battle drag.
+      suppressClick.current=Date.now()+250;
+      event.preventDefault();
+      activate();
+    },
+  }:undefined;
   const touchRef=useRef<TouchGesture|null>(null),cancelledPointer=useRef<number|null>(null),suppressClick=useRef(0);
   const [handOpen,setHandOpen]=useState(false);
   const handRef=useRef<HTMLDivElement|null>(null);
@@ -816,7 +834,7 @@ function BattleView({battleCatalog,opponentName,dawnRegion,resultReturnLabel,tut
       <div className="battle-mana own-mana own-resources"><ManaDisplay player={rules.self} charging={visual?.turn==='own'} previewCost={dragManaCost}/></div>
       <aside className="arena-right" inert={ownChoiceOpen||!!inspectedOverlay} aria-label="마나, 덱, 턴 종료">
         <div className="resource-block opponent-resources"><span className="rail-heading">상대 자원</span><DeckPile player={s.opponent} label="상대"/></div>
-        <div className="turn-control"><small>TURN {s.turn}</small>{deadline!==undefined&&<TurnCountdown deadline={deadline}/>}<button type="button" className={`end-turn${active?' your-turn':''}${readyToEnd?' all-actions-done':''}`} disabled={!active} onClick={e=>perform({type:'endTurn'},e.detail===0)}>턴 종료</button><span className="turn-owner">{turnLabel}</span></div>
+        <div className="turn-control"><small>TURN {s.turn}</small>{deadline!==undefined&&<TurnCountdown deadline={deadline}/>}<button type="button" className={`end-turn${active?' your-turn':''}${readyToEnd?' all-actions-done':''}`} disabled={!active} {...touchTutorialControl(()=>perform({type:'endTurn'}))} onClick={e=>perform({type:'endTurn'},e.detail===0)}>턴 종료</button><span className="turn-owner">{turnLabel}</span></div>
         <div className="resource-block own-resources"><DeckPile player={s.self} label="내"/>{s.self.nextSecretFree&&<small className="resource-buff">다음 비밀 무료</small>}{s.self.protectMinionsThisTurn&&<small className="resource-buff">하수인 피해 보호</small>}</div>
 
       </aside>
@@ -839,7 +857,7 @@ function BattleView({battleCatalog,opponentName,dawnRegion,resultReturnLabel,tut
           }}
           onClick={event=>activate(event.detail===0)}>{option.label}{reason&&<small>{reason}</small>}</button>;
       })}</div><button className="secondary" onClick={cancelCardChoice}>취소</button></div></div>}
-      {presentingResult&&<div className="battle-overlay result-overlay"><div className={`result-window ${s.winner===seat?'victory':s.winner===null?'draw':'defeat'}`} role="dialog" aria-modal="true" aria-label="대전 결과" tabIndex={-1} ref={resultRef} onKeyDownCapture={resultKeys}><Sigil kind={s.winner===seat?'paladin':s.winner===null?'neutral':'shield'}/><h3>{result}</h3><p>{resultReason} · {s.turn}턴</p>{room.developerTest&&<p>개발자 시험 완료 · {room.botEngine==='device'?'로컬':'계정'} 성장 및 전적 변경 없음</p>}{room.ranked&&<p>{room.ranked.reward==='saved'?room.botEngine==='device'?'기기 XP·퀘스트 기록 저장 완료':'계정 XP·퀘스트 기록 저장 완료':room.ranked.reward==='notEligible'?'조기 항복은 XP 보상에 포함되지 않습니다.':room.botEngine==='device'?(autoSaved?'기기에서 랭크 대전 결과 저장 중…':'성장 기록 저장에 실패했습니다. 저장 경기를 다시 열어 확인하세요.'):'서버에서 랭크 대전 결과 저장 중…'}</p>}{room.ranked?.reward==='saved'&&room.ranked.rewardDetails&&<section className="ranked-reward" aria-label="대전 보상"><strong>+{room.ranked.rewardDetails.xp.toLocaleString('ko-KR')} XP</strong>{(levelUps?.account||levelUps?.hero)&&<p className="result-levels" aria-label="레벨 상승">{levelUps.account&&<span>계정 Lv. {levelUps.account.before} → {levelUps.account.after}</span>}{levelUps.hero&&<span>{className[levelUps.hero.hero]} Lv. {levelUps.hero.before} → {levelUps.hero.after}</span>}</p>}{room.ranked.rewardDetails.completedQuests?.length?<ul className="quest-completions" aria-label="완료한 퀘스트">{room.ranked.rewardDetails.completedQuests.map(quest=><li key={quest.id}><span>✓ {quest.title} ({quest.target}/{quest.target})</span><b>+{quest.xp} XP</b></li>)}</ul>:room.ranked.rewardDetails.questAdvanced&&<p>{room.ranked.rewardDetails.completedQuests?'퀘스트 진행도 반영':room.ranked.rewardDetails.questCompleted?`직업 퀘스트 완료 · 보너스 +${room.ranked.rewardDetails.questBonusXp??0} XP 포함`:'직업 퀘스트 +1판'}</p>}{(room.ranked.rewardDetails.rankAfter??0)>room.ranked.rank&&<p>승급! {rankInfo(room.ranked.rewardDetails.rankAfter!).name}</p>}{!!room.ranked.rewardDetails.unlockedCards?.length&&<p>새 카드 {room.ranked.rewardDetails.unlockedCards.length}종 해금: {room.ranked.rewardDetails.unlockedCards.slice(0,4).map(id=>catalog[id]?.name??id).join(', ')}{room.ranked.rewardDetails.unlockedCards.length>4&&' 외'}</p>}</section>}{room.pvpReward&&<p>{room.pvpReward==='saved'?'계정 PvP 전적 저장 완료':'서버에서 유저 대전 결과 저장 중…'}</p>}{onRematch&&<button onClick={onRematch}>{room.developerFree?'같은 설정으로 재대전':'같은 상대와 재대전'}</button>}<button className="secondary" onClick={leave}>{resultReturnLabel??(room.mode==='bot'?'대전 준비로 돌아가기':'덱 편집으로 돌아가기')}</button></div></div>}
+      {presentingResult&&<div className="battle-overlay result-overlay"><div className={`result-window ${s.winner===seat?'victory':s.winner===null?'draw':'defeat'}`} role="dialog" aria-modal="true" aria-label="대전 결과" tabIndex={-1} ref={resultRef} onKeyDownCapture={resultKeys}><Sigil kind={s.winner===seat?'paladin':s.winner===null?'neutral':'shield'}/><h3>{result}</h3><p>{resultReason} · {s.turn}턴</p>{room.developerTest&&<p>개발자 시험 완료 · {room.botEngine==='device'?'로컬':'계정'} 성장 및 전적 변경 없음</p>}{room.ranked&&<p>{room.ranked.reward==='saved'?room.botEngine==='device'?'기기 XP·퀘스트 기록 저장 완료':'계정 XP·퀘스트 기록 저장 완료':room.ranked.reward==='notEligible'?'조기 항복은 XP 보상에 포함되지 않습니다.':room.botEngine==='device'?(autoSaved?'기기에서 랭크 대전 결과 저장 중…':'성장 기록 저장에 실패했습니다. 저장 경기를 다시 열어 확인하세요.'):'서버에서 랭크 대전 결과 저장 중…'}</p>}{room.ranked?.reward==='saved'&&room.ranked.rewardDetails&&<section className="ranked-reward" aria-label="대전 보상"><strong>+{room.ranked.rewardDetails.xp.toLocaleString('ko-KR')} XP</strong>{(levelUps?.account||levelUps?.hero)&&<p className="result-levels" aria-label="레벨 상승">{levelUps.account&&<span>계정 Lv. {levelUps.account.before} → {levelUps.account.after}</span>}{levelUps.hero&&<span>{className[levelUps.hero.hero]} Lv. {levelUps.hero.before} → {levelUps.hero.after}</span>}</p>}{room.ranked.rewardDetails.completedQuests?.length?<ul className="quest-completions" aria-label="완료한 퀘스트">{room.ranked.rewardDetails.completedQuests.map(quest=><li key={quest.id}><span>✓ {quest.title} ({quest.target}/{quest.target})</span><b>+{quest.xp} XP</b></li>)}</ul>:room.ranked.rewardDetails.questAdvanced&&<p>{room.ranked.rewardDetails.completedQuests?'퀘스트 진행도 반영':room.ranked.rewardDetails.questCompleted?`직업 퀘스트 완료 · 보너스 +${room.ranked.rewardDetails.questBonusXp??0} XP 포함`:'직업 퀘스트 +1판'}</p>}{(room.ranked.rewardDetails.rankAfter??0)>room.ranked.rank&&<p>승급! {rankInfo(room.ranked.rewardDetails.rankAfter!).name}</p>}{!!room.ranked.rewardDetails.unlockedCards?.length&&<p>새 카드 {room.ranked.rewardDetails.unlockedCards.length}종 해금: {room.ranked.rewardDetails.unlockedCards.slice(0,4).map(id=>catalog[id]?.name??id).join(', ')}{room.ranked.rewardDetails.unlockedCards.length>4&&' 외'}</p>}</section>}{room.pvpReward&&<p>{room.pvpReward==='saved'?'계정 PvP 전적 저장 완료':'서버에서 유저 대전 결과 저장 중…'}</p>}{onRematch&&<button onClick={onRematch}>{room.developerFree?'같은 설정으로 재대전':'같은 상대와 재대전'}</button>}<button className="secondary" {...touchTutorialControl(leave)} onClick={leave}>{resultReturnLabel??(room.mode==='bot'?'대전 준비로 돌아가기':'덱 편집으로 돌아가기')}</button></div></div>}
     </div>
 
   </section>;

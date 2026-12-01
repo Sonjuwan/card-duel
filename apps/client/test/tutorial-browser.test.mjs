@@ -34,14 +34,7 @@ async function fixture(t,width,height,mobile,prepare){
     const box=await locator.boundingBox();
     return {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2)};
   };
-  let lastDragEnded=0;
-  const activate=async locator=>{
-    if(!mobile)return locator.click();
-    // Keep emulated taps out of Chromium's post-drag touch sequence.
-    const delay=350-(Date.now()-lastDragEnded);
-    if(delay>0)await new Promise(resolve=>setTimeout(resolve,delay));
-    await locator.tap();
-  };
+  const activate=locator=>mobile?locator.tap():locator.click();
   const read=(from=key)=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),from);
   const turn=()=>page.locator('.end-turn:enabled').waitFor();
   const advance=async expected=>{
@@ -65,7 +58,6 @@ async function fixture(t,width,height,mobile,prepare){
     await touch('touchMove',end);
     await page.locator('.duel-screen.is-dragging').waitFor();
     await touch('touchEnd');
-    lastDragEnded=Date.now();
 
   };
   await page.goto(url);
