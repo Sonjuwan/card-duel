@@ -1,0 +1,36 @@
+{
+  "decisionId": "D231",
+  "status": "CONFIRMED",
+  "baseline": "D050",
+  "animation": "D229",
+  "normalMs": {
+    "noActionEnd": [
+      1000,
+      2000
+    ],
+    "simple": [
+      3000,
+      6000
+    ],
+    "ordinary": [
+      7000,
+      12000
+    ],
+    "complex": [
+      10000,
+      18000
+    ],
+    "decisive": [
+      15000,
+      25000
+    ],
+    "betweenActions": [
+      800,
+      2000
+    ]
+  },
+  "countActualThinkingTime": true,
+  "countPreviousAnimationTime": true,
+  "keepChainEffectsTogether": true,
+  "implementationStatus": "pending"
+}
