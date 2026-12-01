@@ -1759,6 +1759,30 @@
       "observed": "2026-12-01",
       "evidence": "IMPLEMENTATION_STATUS.md · I112–I113",
       "scope": "총검 카드·무기 판정·전용 연출 개발 보류"
+    },
+    {
+      "id": "I114",
+      "task": "T033",
+      "area": "6경기 튜토리얼 개편",
+      "state": "VERIFIED",
+      "decisionId": "D221",
+      "observed": "2026-12-02",
+      "evidence": "IMPLEMENTATION_STATUS.md · I114",
+      "scope": "D214–D221 안내, 2·3·4탄 조정, 6탄 멀리건·자유 경기와 완료 화면, 이전 저장 복원",
+      "implementation": {
+        "branch": "codex/d214-d221-tutorial",
+        "commit": "8f39ae11c5962ff67cd3e83592cf40c3e6e007c7",
+        "baseCommit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+        "designCommit": "f8c264cf006e3ae0df4967f7b2de14fe05e84757",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "70463429b1c27ed83a02bec08a0a34246b522b93f7c5ce1c76d2e181f9b5f6da",
+        "deployment": "로컬 검증 후보. 기존 공개 경로 v0.371.0."
+      },
+      "unverified": [
+        "물리 단말",
+        "공개 배포"
+      ]
     }
   ]
 }

@@ -689,11 +689,21 @@
     {
       "id": "T033",
       "area": "튜토리얼·성장",
-      "title": "5경기 완료와 초원길 진입 연결",
+      "title": "6경기 튜토리얼 완료와 초원길 진입",
       "status": "VERIFIED",
       "doc": "TUTORIAL_DESIGN.md",
-      "decisionId": "D179",
-      "acceptance": "5경기 승리 후 완료, 기본 카드 133장 소유, 초원길 진입, 5경기 패배 재도전, 기존 완료·스킵 보존 및 중복 지급 방지를 검증한다.",
+      "decisionId": "D221",
+      "acceptance": "6경기 승리 후 완료, 기본 카드 133장 소유와 초원길 진입, 6경기 패배 재도전, 기존 진행·완료·스킵 보존 및 중복 지급 방지를 검증한다.",
+      "sixLessonCandidate": {
+        "branch": "codex/d214-d221-tutorial",
+        "commit": "8f39ae11c5962ff67cd3e83592cf40c3e6e007c7",
+        "baseCommit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+        "designCommit": "f8c264cf006e3ae0df4967f7b2de14fe05e84757",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "70463429b1c27ed83a02bec08a0a34246b522b93f7c5ce1c76d2e181f9b5f6da",
+        "deployment": "로컬 검증 후보. 기존 공개 경로 v0.371.0."
+      },
       "implementation": {
         "branch": "codex/t033-five-battle-tutorial",
         "commit": "987a6697a694dcf5dad1ea2e09e757687a3a665b",
