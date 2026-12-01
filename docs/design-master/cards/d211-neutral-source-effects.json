@@ -33,5 +33,19 @@
     "runtime_effect",
     "preserved_fields_and_class_cards"
   ],
-  "implementation": "pending"
+  "implementation": {
+    "branch": "codex/d209-d211-integration",
+    "commit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+    "designCommit": "48e0d5f554407b8b5814aaea96a49abd64bb4437",
+    "baseCommit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+    "version": "v0.372.0",
+    "cardVersion": "v0.32.0",
+    "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
+    "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
+    "deployment": "플레이테스트 로컬 검증 후보"
+  },
+  "audit": "d211-neutral-source-audit.json",
+  "restored": 79,
+  "matching": 110,
+  "sourceUnverified": 89
 }

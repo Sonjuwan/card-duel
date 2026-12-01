@@ -28,7 +28,18 @@
         "deployment": "v0.363.0 dawn-playtest · gh-pages@c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4",
         "designBaseline": "c54a6232e7fae641389633c243b319c7c3372f86"
       },
-      "notes": "D101 표현 변경 1차분 이름 4장·삽화 6장 적용. 나머지 카드 표현 검토는 별도 추적한다. 밸런스와 신규 카드는 사용자 담당. D160: 마법사 빅덱에서 주문 누적과 고비용 주문의 역할을 검토한다. D164: 하스스톤 원본 기반 카드의 효과·수치를 유지하고 이름·세계관 콘셉트만 개편한다. D211: 공용 카드만 원본 효과 복구. 출처 판본·ID와 실제 판정 대조 대기. D180의 적용 범위 대체. D181: 피의 울음소리(gorehowl)를 전사 영웅 빅덱의 주 역할로 배정. D182: 주술사 수비·어그로·빅덱 방향 확정, 의식 및 카드 스펙 검토. D183: 정령 미드레인지, 의식 빅덱. 의식 세부 설계 검토."
+      "notes": "D101 표현 변경 1차분 이름 4장·삽화 6장 적용. 나머지 카드 표현 검토는 별도 추적한다. 밸런스와 신규 카드는 사용자 담당. D160: 마법사 빅덱에서 주문 누적과 고비용 주문의 역할을 검토한다. D164: 하스스톤 원본 기반 카드의 효과·수치를 유지하고 이름·세계관 콘셉트만 개편한다. D211: 공용 카드만 원본 효과 복구. 출처 판본·ID와 실제 판정 대조 대기. D180의 적용 범위 대체. D181: 피의 울음소리(gorehowl)를 전사 영웅 빅덱의 주 역할로 배정. D182: 주술사 수비·어그로·빅덱 방향 확정, 의식 및 카드 스펙 검토. D183: 정령 미드레인지, 의식 빅덱. 의식 세부 설계 검토.",
+      "d209ToD211Candidate": {
+        "branch": "codex/d209-d211-integration",
+        "commit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+        "designCommit": "48e0d5f554407b8b5814aaea96a49abd64bb4437",
+        "baseCommit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
+        "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
+        "deployment": "플레이테스트 로컬 검증 후보"
+      }
     },
     {
       "id": "T002",
@@ -156,6 +167,17 @@
           "D198"
         ],
         "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      },
+      "d209ToD211Candidate": {
+        "branch": "codex/d209-d211-integration",
+        "commit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+        "designCommit": "48e0d5f554407b8b5814aaea96a49abd64bb4437",
+        "baseCommit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
+        "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
+        "deployment": "플레이테스트 로컬 검증 후보"
       }
     },
     {
@@ -206,6 +228,17 @@
         ],
         "pending": "D191 총검 실제 판정",
         "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      },
+      "d209ToD211Candidate": {
+        "branch": "codex/d209-d211-integration",
+        "commit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+        "designCommit": "48e0d5f554407b8b5814aaea96a49abd64bb4437",
+        "baseCommit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
+        "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
+        "deployment": "플레이테스트 로컬 검증 후보"
       }
     },
     {
@@ -589,6 +622,17 @@
         ],
         "pending": "D191 총검 실제 판정",
         "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      },
+      "d209ToD211Candidate": {
+        "branch": "codex/d209-d211-integration",
+        "commit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+        "designCommit": "48e0d5f554407b8b5814aaea96a49abd64bb4437",
+        "baseCommit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
+        "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
+        "deployment": "플레이테스트 로컬 검증 후보"
       }
     },
     {

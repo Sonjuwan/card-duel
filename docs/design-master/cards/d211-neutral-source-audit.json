@@ -1,0 +1,2281 @@
+{
+  "schema": 1,
+  "decisionId": "D211",
+  "before": "v0.31.0",
+  "after": "v0.32.0",
+  "catalogSource": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+  "sourceSnapshotSha256": "6246806e84755d85d764508d92dba76dd3c332bd7e5ceaee19a20f64d8cdb81f",
+  "printingNotice": "https://hearthstone.blizzard.com/en-us/news/23620129",
+  "stats": {
+    "basic": {
+      "matching": 34,
+      "restored": 9
+    },
+    "original": {
+      "matching": 48,
+      "restored": 66
+    },
+    "token": {
+      "matching": 28,
+      "restored": 4,
+      "unverified": 17
+    },
+    "잿빛 성채": {
+      "unverified": 21
+    },
+    "강철 공방": {
+      "unverified": 51
+    }
+  },
+  "rows": [
+    {
+      "id": "recruit",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS1_042",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "wolf",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_172",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "ogre",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_200",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "swift_horse",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_124",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "crystal_sentinel",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_023",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "night_cat",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_010",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "venom_snake",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_170",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "field_medic",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_117",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "courier",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_096",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "archer",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_189",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "forest_sheep",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_CS2_tk1",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "banner_captain",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_093",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "war_banner",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_CS2_122",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "auras"
+      ]
+    },
+    {
+      "id": "pack_wolf",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_162",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "reef_scout",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_168",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "reef_guard",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_EX1_506",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "battle_watcher",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_tt_004",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "rust_collector",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_EX1_066",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "scarred_rager",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_393",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "tax_collector",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_616",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "blade_raider",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_022",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "discountByWeaponAttack",
+        "discountWithWeapon"
+      ]
+    },
+    {
+      "id": "chaos_bomber",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_082",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "crowd_recruiter",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_085",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "reef_oracle",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_EX1_508",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "auras"
+      ]
+    },
+    {
+      "id": "wild_boar",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_171",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "herb_doctor",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_EX1_011",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "targetRule"
+      ]
+    },
+    {
+      "id": "reef_charger",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_173",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "frost_guard",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_121",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "earth_mage",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_142",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "junior_inventor",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_EX1_015",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "river_lizard",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_120",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "tower_mage",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_EX1_582",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "mountain_rifleman",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_CS2_141",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "targetRule"
+      ]
+    },
+    {
+      "id": "iron_bear",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_125",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "lava_rager",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_118",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "boar_trapper",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_196",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "dawn_cleric",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_EX1_019",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "silver_gorilla",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_127",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "snow_brute",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_182",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "clockwork_smith",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_EX1_025",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "senior_inventor",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_147",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "oasis_turtle",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_119",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "cave_mage",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_197",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "citadel_guard",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_179",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "citadel_knight",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_CS2_131",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "port_guard",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_187",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "moon_healer",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_DS1_055",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "frost_commander",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_226",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "arena_berserker",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_EX1_399",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "shadow_blade",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_EX1_593",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "peak_commando",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_150",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "high_mage",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_155",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "arena_master",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_162",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "rocket_raider",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_213",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "core_hound",
+      "set": "basic",
+      "status": "matching",
+      "sourceId": "VAN_CS2_201",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "citadel_champion",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_CS2_222",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "auras"
+      ]
+    },
+    {
+      "id": "war_construct",
+      "set": "basic",
+      "status": "restored",
+      "sourceId": "VAN_CS2_186",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "reef_token",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_EX1_506a",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "boar_token",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_CS2_boar",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "clockwork_token",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "EX1_025t",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "fen_creeper",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS1_069",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "deckhand",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_146",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "silver_knight",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_151",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "young_hawk",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_169",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "harsh_sergeant",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_188",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "silent_owl",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_203",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "weapon_smith",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_CS2_221",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "enrageWeaponAttack",
+        "triggers"
+      ]
+    },
+    {
+      "id": "venture_merc",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_227",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "wisp",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_CS2_231",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "pain_scholar",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_007",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "silver_squire",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_008",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "jungle_cat",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_017",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "scarlet_knight",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_020",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "wind_farseer",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_021",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "jungle_tiger",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_028",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "plague_gnome",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_029",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "wind_harpy",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_033",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "iron_dwarf",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_046",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "spell_breaker",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_048",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "young_brewer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_049",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "choices",
+        "targetRule"
+      ]
+    },
+    {
+      "id": "old_brewer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_057",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "choices",
+        "targetRule"
+      ]
+    },
+    {
+      "id": "frost_elemental",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_283",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "tauren_guard",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_390",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "stone_warden",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_396",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "heavy_shield",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_405",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "raging_wolf",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_412",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "harvest_golem",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_556",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "moon_priestess",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_583",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "cult_master",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_595",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "blood_raider",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_NEW1_018",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "faerie_drake",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_NEW1_023",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "raven_assassin",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_CS2_161",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "targetRule"
+      ]
+    },
+    {
+      "id": "injured_sword",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_CS2_181",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "light_warden",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_001",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "young_priestess",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_004",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "alarm_bot",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_006",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "startTurn"
+      ]
+    },
+    {
+      "id": "angry_chicken",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_009",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "sun_walker",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_032",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "twilight_drake",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_043",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "quest_adventurer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_044",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "ancient_watcher",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_045",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "cold_oracle",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_050",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "mana_addict",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_055",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "sun_protector",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_058",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "mad_alchemist",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_059",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "silver_champion",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_067",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "tiny_summoner",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_076",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "costAuras"
+      ]
+    },
+    {
+      "id": "secret_keeper",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_080",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "arcane_golem",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_089",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "keywords"
+      ]
+    },
+    {
+      "id": "auctioneer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_095",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "abomination",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_097",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "demolisher",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_102",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "startTurn"
+      ]
+    },
+    {
+      "id": "cold_seer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_103",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "azure_drake",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_284",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "tide_caller",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_509",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "ancient_mage",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_584",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "imp_master",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_EX1_597",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "knife_juggler",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_019",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "wild_pyromancer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_020",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "blood_corsair",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_025",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "violet_teacher",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_026",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "master_smith",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_NEW1_037",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "stampede_kodo",
+      "set": "original",
+      "status": "matching",
+      "sourceId": "VAN_NEW1_041",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "squire_token",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_CS2_152",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "broken_golem",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_skele21",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "master_imp",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_EX1_598",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "apprentice_token",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_NEW1_026t",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "doomsayer",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_021",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "startTurn"
+      ]
+    },
+    {
+      "id": "big_game_hunter",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_005",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "targetRule"
+      ]
+    },
+    {
+      "id": "blood_knight",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_590",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "faceless_manipulator",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_564",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "murloc_warleader",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_507",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "auras",
+        "triggers"
+      ]
+    },
+    {
+      "id": "southsea_captain",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_027",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "auras",
+        "triggers"
+      ]
+    },
+    {
+      "id": "hungry_crab",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_017",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "targetRule"
+      ]
+    },
+    {
+      "id": "sea_giant",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_586",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "ownDiscountMin"
+      ]
+    },
+    {
+      "id": "mountain_giant",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_105",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "ownDiscountMin"
+      ]
+    },
+    {
+      "id": "molten_giant",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_620",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "ownDiscountMin",
+        "ownHealthDiscountDivisor"
+      ]
+    },
+    {
+      "id": "captains_parrot",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_016",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_012",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "deathrattle"
+      ]
+    },
+    {
+      "id": "lorewalker_cho",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_100",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "millhouse_manastorm",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_029",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "nat_pagle",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_557",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "endTurn",
+        "startTurn"
+      ]
+    },
+    {
+      "id": "king_mukla",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_014",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "allyBeastCombatBonus",
+        "battlecry"
+      ]
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_083",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "choices"
+      ]
+    },
+    {
+      "id": "old_murk_eye",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_062",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "attackPerOtherTribe",
+        "battlecry",
+        "keywords"
+      ]
+    },
+    {
+      "id": "captain_greenskin",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_024",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "harrison_jones",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_558",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "leeroy_jenkins",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_116",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "keywords",
+        "triggers"
+      ]
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_110",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "deathrattle",
+        "keywords"
+      ]
+    },
+    {
+      "id": "the_black_knight",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_002",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_016",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "deathrattle"
+      ]
+    },
+    {
+      "id": "hogger",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_040",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "endTurn"
+      ]
+    },
+    {
+      "id": "illidan_stormrage",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_614",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "triggers"
+      ]
+    },
+    {
+      "id": "baron_geddon",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_249",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "endTurn"
+      ]
+    },
+    {
+      "id": "gruul",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_038",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "endAnyTurn",
+        "keywords",
+        "triggers"
+      ]
+    },
+    {
+      "id": "ragnaros",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_298",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "endTurn"
+      ]
+    },
+    {
+      "id": "alexstrasza",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_561",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "targetRule"
+      ]
+    },
+    {
+      "id": "malygos",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_563",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "spellDamage",
+        "triggers"
+      ]
+    },
+    {
+      "id": "nozdormu",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_560",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "turnTimeLimitSeconds"
+      ]
+    },
+    {
+      "id": "onyxia",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_562",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "ysera",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_572",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "endTurn"
+      ]
+    },
+    {
+      "id": "deathwing",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_NEW1_030",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_112",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry",
+        "choices"
+      ]
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_PRO_001",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "battlecry"
+      ]
+    },
+    {
+      "id": "the_beast",
+      "set": "original",
+      "status": "restored",
+      "sourceId": "VAN_EX1_577",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": [
+        "deathrattle"
+      ]
+    },
+    {
+      "id": "cenarius_treant",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "EX1_573t",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "mukla_banana",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "EX1_014t",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "tink_devil",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_EX1_tk29",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "tink_squirrel",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_EX1_tk28",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "leeroy_whelp",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "EX1_116t",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "baine_bloodhoof",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_EX1_110t",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "hogger_gnoll",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "NEW1_040t",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "illidan_flame",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_TU4e_002t",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "onyxia_whelp",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "ds1_whelptoken",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "dream",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_DREAM_04",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "nightmare",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_DREAM_05",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "ysera_awakens",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_DREAM_02",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "laughing_sister",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_DREAM_01",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "emerald_drake",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_DREAM_03",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "homing_chicken",
+      "set": "token",
+      "status": "restored",
+      "sourceId": "Mekka1",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": [
+        "startTurn"
+      ]
+    },
+    {
+      "id": "repair_bot",
+      "set": "token",
+      "status": "restored",
+      "sourceId": "Mekka2",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": [
+        "endTurn"
+      ]
+    },
+    {
+      "id": "emboldener",
+      "set": "token",
+      "status": "restored",
+      "sourceId": "Mekka3",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": [
+        "endTurn"
+      ]
+    },
+    {
+      "id": "poultryizer",
+      "set": "token",
+      "status": "restored",
+      "sourceId": "Mekka4",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": [
+        "startTurn"
+      ],
+      "sourceCorrection": "Mekka4는 대상 편과 비용을 제한하지 않으며 텍스트에서 변환기 자신을 제외하지 않는다."
+    },
+    {
+      "id": "poultry_chicken",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "Mekka4t",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "power_of_the_horde",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_PRO_001c",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "i_am_murloc",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "PRO_001a",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "rogues_do_it",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "PRO_001b",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "concert_murloc",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "PRO_001at",
+      "sourcePrinting": "Legacy token linked from Classic parent",
+      "changedFields": []
+    },
+    {
+      "id": "finkle_einhorn",
+      "set": "token",
+      "status": "matching",
+      "sourceId": "VAN_EX1_finkle",
+      "sourcePrinting": "2014-06 / 1.0.0.5832 Classic",
+      "changedFields": []
+    },
+    {
+      "id": "exp1_c_0065",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0067",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0068",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0070",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0072",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0390",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0391",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0395",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0397",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0409",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0410",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0412",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0414",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0424",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0584",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0589",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0590",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0101",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0089",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0117",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0422",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0423",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0435",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0437",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0508",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0069",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0071",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0073",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0079",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0080",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0082",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0088",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0125",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0389",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0392",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0393",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0394",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0398",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0400",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0408",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0411",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0417",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0418",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0419",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0420",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0421",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0432",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0433",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0444",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0460",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0468",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0484",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0516",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0524",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0570",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0571",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0572",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0573",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0574",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0575",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0585",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0586",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0587",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0588",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0593",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0066",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0081",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0093",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0436",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0452",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0396",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0399",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0401",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0407",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0413",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0415",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0416",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0476",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0431",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0434",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0583",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0109",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0133",
+      "set": "잿빛 성채",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0425",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0438",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0492",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_c_0500",
+      "set": "강철 공방",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0591",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    },
+    {
+      "id": "exp1_t_0592",
+      "set": "token",
+      "status": "unverified",
+      "reason": "T1100/T1150 웨이룬 설계에 원본 인쇄 ID가 연결되어 있지 않음"
+    }
+  ],
+  "implementation": {
+    "branch": "codex/d209-d211-integration",
+    "commit": "7b81284dfce9d39a869b004d1dd963125563c37c",
+    "designCommit": "48e0d5f554407b8b5814aaea96a49abd64bb4437",
+    "baseCommit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+    "version": "v0.372.0",
+    "cardVersion": "v0.32.0",
+    "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
+    "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
+    "deployment": "플레이테스트 로컬 검증 후보"
+  },
+  "sourceNotes": [
+    "VAN_은 블리자드가 2014년 6월 1.0.0.5832로 특정한 Classic 인쇄본이다. VAN_ 항목이 따로 제공되지 않은 비수집 토큰은 부모 카드가 가리키는 토큰 ID로 확인했다.",
+    "닭 변환기 Mekka4는 v0.23.0의 자신 제외를 따르지 않고 자신을 포함한 전장의 무작위 하수인을 대상으로 한다.",
+    "보존 필드는 ID, 이름, 직업, 유형, 희귀도, 종족, 인쇄 비용, 공격력, 생명력, 내구도 및 수집 가능 여부다. 카드 삽화와 세계관 애셋은 소스 변경 범위에 포함되지 않았다.",
+    "확장 공용은 T1100/T1150 원문과 확장 보상 ID를 확인했다. 명시적인 외부 인쇄본 연결을 확인할 수 없는 ID의 정의는 유지했다."
+  ]
+}
