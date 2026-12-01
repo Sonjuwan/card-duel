@@ -4,7 +4,7 @@ import type {QuestProgress} from '../../../packages/quest-types.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 
 export type DawnRequest={type:'load';catalog:Catalog;hash:string;slot:DawnSlot;trial?:boolean;playtest?:boolean}
-  |{type:'journey';seed:number}|{type:'start';mode:DawnMode;stage?:number;deck:Deck;animationSpeed:AnimationSpeed}
+  |{type:'journey';seed:number}|{type:'start';mode:DawnMode;stage?:number;deck:Deck;animationSpeed:AnimationSpeed;journeySeed?:number}
   |{type:'trial';stage:number;candidate:string;level:number;seed:number;deck:Deck;animationSpeed:AnimationSpeed}
   |{type:'resume'}|{type:'act';revision:number;action:Action}|{type:'plan';revision:number}|{type:'bot';revision:number}
   |{type:'pause'}|{type:'speed';speed:DawnSpeed}|{type:'visibility';visible:boolean;at:number};
@@ -13,5 +13,5 @@ export type DawnOverview=Omit<DawnProgress,'battle'>&{
   quests?:QuestProgress;
   rival?:{name:string;heroClass:string;archetype:string;representative?:string;arenaName?:string};
 };
-export type DawnResponse={type:'update';overview:DawnOverview|null;room?:RoomView;battleDefinition?:{mode:DawnMode;stage:number;opponentName:string};rewards?:string[]}
+export type DawnResponse={type:'update';overview:DawnOverview|null;room?:RoomView;battleDefinition?:{mode:DawnMode;stage:number;opponentName:string;arenaPoints?:{before:number;after:number}};rewards?:string[]}
   |{type:'planned';revision:number;wait:number}|{type:'error';message:string};

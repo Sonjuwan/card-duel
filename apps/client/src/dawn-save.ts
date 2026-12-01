@@ -85,8 +85,10 @@ export class DawnSaveStore {
   setSpeed(slot:DawnSlot,speed:DawnSpeed){
     return this.change(slot,progress=>({...progress,speed}));
   }
-  openMatch(slot:DawnSlot,mode:DawnMode,catalog:Catalog,create:(progress:DawnProgress)=>LocalDuelCheckpoint,stage?:number){
-    return this.change(slot,progress=>{
+  openMatch(slot:DawnSlot,mode:DawnMode,catalog:Catalog,create:(progress:DawnProgress)=>LocalDuelCheckpoint,stage?:number,journeySeed?:number){
+    return this.update(slot,previous=>{
+      const progress:DawnJourneyRecord|null=previous??(journeySeed===undefined?null:newDawnProgress(slot,journeySeed));
+      if(!progress)throw new Error('이 슬롯에서 먼저 새 여행을 시작하세요.');
       const next=startDawnBattle(progress,mode,stage,!!catalog.pirate_trial_boarding_crew);
       const quests=fillQuests(progress.quests??initialQuests(0,10),catalog,dawnDeckPool(dawnUnlockIndex(next),catalog),
         progress.quests?{}:{starterOffset:next.seed%97});

@@ -8,7 +8,7 @@ import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnRankLevels,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnMatchCatalog} from '../../../packages/campaign/match.ts';
 import {PIRATE_BASIC_IDS} from '../../../packages/engine/src/pirate-cards.ts';
-import {dawnOwnedCards,dawnProgressView} from '../../../packages/campaign/progress.ts';
+import {dawnOwnedCards,dawnProgressView,dawnUnlockIndex,newDawnProgress} from '../../../packages/campaign/progress.ts';
 import type {DawnMode,DawnSlot,DawnSpeed} from '../../../packages/campaign/progress.ts';
 import {adventureOrder} from '../../../packages/campaign/opponents.ts';
 import {dawnExclusiveDefinitions} from '../../../packages/campaign/exclusive-cards.ts';
@@ -68,6 +68,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const [launchMode,setLaunchMode]=useState<DawnMode>();
   const [pickerDraft,setPickerDraft]=useState<Deck>();
   const selectionDialog=useRef<HTMLDialogElement>(null);
+  const honorButton=useRef<HTMLButtonElement>(null);
   const rankDialog=useRef<HTMLDialogElement>(null);
   const cardsDialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{if(launchMode&&!selectionDialog.current?.open)selectionDialog.current?.showModal();},[launchMode]);
@@ -86,9 +87,12 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     return {adventure:storageDeck(`${draftKey}-adventure`)??previous,arena:storageDeck(`${draftKey}-arena`)??previous};
   });
   const owned=useMemo(()=>[...(overview?dawnOwnedCards(overview):dawnCrossroads.initial_cards),...PIRATE_BASIC_IDS.filter(id=>catalog[id])],[overview,catalog]);
+  const arenaEntry=integratedUi&&mode==='arena';
+  const journey:DawnOverview|null=overview??(arenaEntry?newDawnProgress(slot,0):null);
+  const unlockIndex=journey?dawnUnlockIndex(journey):0;
   const draft=saved[mode]??basicDeck(catalog,'warrior');
   let legalDraft=true;
-  try{validateDawnPlayerDeck(draft,catalog,owned.length-dawnCrossroads.initial_cards.length);}catch{legalDraft=false;}
+  try{validateDawnPlayerDeck(draft,catalog,unlockIndex);}catch{legalDraft=false;}
   const saveDeck=(next:Deck)=>{
     setSaved(previous=>({...previous,[mode]:next}));
     try{localStorage.setItem(`${draftKey}-${mode}`,JSON.stringify(next));}catch{setError(`${modes[mode]} 덱을 저장할 수 없습니다.`);}
@@ -142,7 +146,11 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   if(room)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
     <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} dawnRegion={dawnStages[(battleDefinition?.stage??1)-1].region} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
-      resultReturnLabel={trial?'시험 설정으로 돌아가기':'여명의 길목으로 돌아가기'}
+      resultReturnLabel={trial?'시험 설정으로 돌아가기':arenaEntry?'투기장으로 돌아가기':'여명의 길목으로 돌아가기'}
+      resultDetails={battleDefinition?.mode==='arenaPractice'?<p>연습전 · 명예 점수 및 여정 XP 변동 없음</p>:battleDefinition?.arenaPoints&&(()=>{
+        const {before,after}=battleDefinition.arenaPoints,previous=dawnRank(before),next=dawnRank(after);
+        return <p aria-label="투기장 정산">명예 점수 {before} → {after}{previous.index!==next.index&&<> · {next.index>previous.index?'승급':'강등'} · {next.name}</>}</p>;
+      })()}
       autoSaved={trial?undefined:true} savePending={!trial&&busy}
       send={action=>{if(room.state)send({type:'act',revision:room.state.revision,action});}}
       leave={()=>send({type:'pause'})} onPause={trial?undefined:()=>send({type:'pause'})}/>
@@ -176,34 +184,83 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}
       onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
       <PrairieStageMap animated={backgroundMotion} onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
-  if(overview===null)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
+  if(!journey)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
     <h2>{dawnCrossroads.name}</h2><p>모험가 마을</p>
     <button type="button" disabled={busy} onClick={()=>send({type:'journey',seed:crypto.getRandomValues(new Uint32Array(1))[0]})}>새 여행 시작</button>
     {error&&<p role="alert">{error}</p>}
   </section>;
-  const progress=dawnProgressView(overview),current=progress.stage;
+  const progress=dawnProgressView(journey),current=progress.stage;
   const stage=dawnStages[(stagePreview??current.id)-1];
   const visiting=stage.id!==current.id;
-  const rewardProgress=overview.conquered.includes(stage.id)?stage.xp_required:visiting?0:overview.stageXp;
+  const rewardProgress=journey.conquered.includes(stage.id)?stage.xp_required:visiting?0:journey.stageXp;
   const nextReward=stage.rewards.find(reward=>reward.stage_xp>rewardProgress);
   const floor=dawnStages[current.id-2]?.arena_cumulative_points_required??0;
   const target=current.arena_cumulative_points_required===360?dawnFinalTitle:dawnRank(current.arena_cumulative_points_required).name;
-  const locked=!!overview.pending;
-  const validate=(selected:Deck)=>validateDawnPlayerDeck(selected,catalog,owned.length-dawnCrossroads.initial_cards.length);
+  const locked=!!overview?.pending;
+  const validate=(selected:Deck)=>validateDawnPlayerDeck(selected,catalog,unlockIndex);
   const open=(next:DawnMode)=>{if(integratedUi&&picker){setPickerDraft(draft);setLaunchMode(next);}else if(legalDraft)send({type:'start',mode:next,stage:stage.id,deck:draft,animationSpeed});};
   const choose=(selected:Deck)=>{
     if(!launchMode)return;
     try{validate(selected);}catch(error){setError((error as Error).message);return;}
     selectionDialog.current?.close();
     saveDeck(selected);
-    send({type:'start',mode:launchMode,stage:stage.id,deck:selected,animationSpeed});
+    send({type:'start',mode:launchMode,stage:stage.id,deck:selected,animationSpeed,...(!overview&&arenaEntry?{journeySeed:crypto.getRandomValues(new Uint32Array(1))[0]}:{})});
   };
   const honor=(level:(typeof dawnRankLevels)[number])=>({
     rank:level.index+1,division:5-level.index%5,league:level.name.replace(/ [1-5]$/,''),
     name:level.name,deckPower:0,intelligence:0,
   });
-  const representative=overview.rival?.representative&&dawnExclusiveDefinitions(current.id).find(c=>c.id===overview.rival?.representative);
-  const quests=Object.values(overview.quests?.active??{});
+  const deckPicker=launchMode&&picker&&<dialog ref={selectionDialog} className="wayrune-campaign-picker" aria-label="덱 선택" onClose={event=>{
+    if(event.target===event.currentTarget&&!event.currentTarget.open)setLaunchMode(undefined);
+  }}>
+    <form method="dialog"><button autoFocus>뒤로</button></form>
+    {arenaEntry&&<strong className="wayrune-arena-match-mode">{launchMode==='arena'?'랭크전':'연습전'}</strong>}
+    {picker(pickerDraft??draft,setPickerDraft,owned,choose,validate)}
+  </dialog>;
+  if(arenaEntry)return <section className="dawn-page dawn-integrated wayrune-arena" aria-label="투기장" data-region={current.region}>
+    <header className="dawn-heading wayrune-arena-heading">
+      {onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}
+      <h2 ref={hubHeading} tabIndex={-1}>투기장</h2>
+    </header>
+    <div className="dawn-content wayrune-arena-content">
+      <div className="wayrune-arena-panels">
+        <div className="wayrune-arena-rank">
+          <button ref={honorButton} type="button" className="wayrune-honor" aria-haspopup="dialog" onClick={()=>rankDialog.current?.showModal()}>
+            <span aria-hidden="true"><RankCrest rank={honor(progress.rank)} artwork="arena"/></span>
+            {progress.rank.name}
+          </button>
+          <div className="wayrune-arena-progress">
+            <progress aria-label="명예 점수" max={current.arena_cumulative_points_required-floor} value={journey.rankPoints-floor}/>
+            <small>현재 단계 {progress.rank.points} / {progress.rank.points_required}점</small>
+            <small>명예 {journey.rankPoints} / {current.arena_cumulative_points_required}점 · 목표 {target}</small>
+            <small>해금 카드풀 {owned.length}종</small>
+          </div>
+        </div>
+        <div className="wayrune-arena-actions">
+          <h3>투기장 입장</h3>
+          {overview?.pending?
+            <button type="button" disabled={busy} onClick={()=>send({type:'resume'})}>{modes[overview.pending.mode]} 이어하기</button>:
+            <>
+              <button type="button" disabled={busy} onClick={()=>open(progress.rankLocked?'arenaPractice':'arena')}>덱 선택</button>
+              {progress.rankLocked?<small>지역 랭크 목표 달성 · 연습전</small>:
+                <button type="button" className="secondary" disabled={busy} onClick={()=>open('arenaPractice')}>연습전 덱 선택</button>}
+            </>}
+        </div>
+      </div>
+      {error&&<p role="alert" className="error">{error}</p>}
+    </div>
+    <dialog ref={rankDialog} className="lobby-dialog wayrune-honors" aria-label="명예 등급" onClose={()=>honorButton.current?.focus()}>
+      <form method="dialog"><h3>명예 등급</h3><button autoFocus>닫기</button></form>
+      <div>{dawnRankLevels.filter(level=>level.index%5===0).map(level=><figure key={level.index}>
+        <span aria-hidden="true"><RankCrest rank={honor(level)} artwork="arena" showDivision={false}/></span><figcaption>{honor(level).league}</figcaption>
+      </figure>)}</div>
+    </dialog>
+    {deckPicker}
+    {rewards.length>0&&<dialog className="dawn-popup" ref={rewardDialog} aria-label="모험 카드 획득" onClose={()=>setRewards([])}><h3>새 카드 획득</h3><button type="button" autoFocus onClick={()=>rewardDialog.current?.close()}>확인</button>
+      <div className="dawn-reveal">{rewards.map(id=><BattleCard key={id} card={catalog[id]} enabled={false}/>)}</div></dialog>}
+  </section>;
+  const representative=journey.rival?.representative&&dawnExclusiveDefinitions(current.id).find(c=>c.id===journey.rival?.representative);
+  const quests=Object.values(journey.quests?.active??{});
   return <section className={`dawn-page${integratedUi?' dawn-integrated':''}`} aria-label={dawnCrossroads.name} data-region={current.region}>
     <header className="dawn-heading">{onBack&&<button type="button" className="secondary dawn-back" onClick={()=>{
       if(prairieEnabled&&integratedUi&&initialMode==='adventure'&&setExistingJourney){
@@ -220,35 +277,33 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     <nav ref={route} className="dawn-route" aria-label="여정 지도">
       {dawnStages.map(item=><button type="button" key={item.id} data-current={item.id===current.id||undefined}
         aria-current={item.id===current.id?'step':undefined} aria-pressed={item.id===stage.id} onClick={()=>setPreview(item.id)}>
-        {overview.conquered.includes(item.id)?'✓ ':item.id>current.id?'🔒 ':''}{item.name}
+        {journey.conquered.includes(item.id)?'✓ ':item.id>current.id?'🔒 ':''}{item.name}
       </button>)}
     </nav>
     <div className="dawn-body">
       <article className="dawn-summary">
-        {integratedUi&&mode==='arena'?<button type="button" className="wayrune-honor" onClick={()=>rankDialog.current?.showModal()}>
-          <span aria-hidden="true"><RankCrest rank={honor(progress.rank)}/></span>{progress.rank.name}
-        </button>:<p>{stage.region}</p>}
-        {(!integratedUi||mode!=='arena'||visiting)&&<h3>{visiting?stage.environment:mode==='arena'?progress.rank.name:progress.subarea.name}</h3>}
-        <p>{visiting?stage.story:mode==='arena'?overview.rival?.arenaName:overview.rival?.name}</p>
+        <p>{stage.region}</p>
+        <h3>{visiting?stage.environment:mode==='arena'?progress.rank.name:progress.subarea.name}</h3>
+        <p>{visiting?stage.story:mode==='arena'?journey.rival?.arenaName:journey.rival?.name}</p>
         {!visiting&&mode==='adventure'&&<>
-          <div className="dawn-rival-actions">{overview.rival?.heroClass&&<span className="dawn-rival"><LocalHeroArt heroClass={overview.rival.heroClass as HeroClass}/>{overview.rival.archetype}</span>}
+          <div className="dawn-rival-actions">{journey.rival?.heroClass&&<span className="dawn-rival"><LocalHeroArt heroClass={journey.rival.heroClass as HeroClass}/>{journey.rival.archetype}</span>}
           {representative&&<button type="button" className="secondary" onClick={()=>inspect(representative)}>상대 전용 카드 · {representative.name}</button>}</div>
-          <div className="dawn-subareas">{current.subareas.map((area,index)=><span key={area.name} data-active={area===progress.subarea||undefined}>{area.name}<progress aria-label={area.name} max={9} value={Math.max(0,Math.min(9,overview.regularWins-index*9))}/></span>)}</div>
-          <details className="dawn-encounters"><summary>36조합 진행 상세</summary><ol>{adventureOrder(overview.seed,current.id).map((combo,index)=><li key={`${combo.classIndex}-${combo.typeIndex}`}>
-            {dawnCrossroads.classes[combo.classIndex]} · {dawnCrossroads.archetypes[combo.typeIndex]} · {index<overview.regularWins?'승리':index===overview.regularWins?'현재 상대':'대기'}
+          <div className="dawn-subareas">{current.subareas.map((area,index)=><span key={area.name} data-active={area===progress.subarea||undefined}>{area.name}<progress aria-label={area.name} max={9} value={Math.max(0,Math.min(9,journey.regularWins-index*9))}/></span>)}</div>
+          <details className="dawn-encounters"><summary>36조합 진행 상세</summary><ol>{adventureOrder(journey.seed,current.id).map((combo,index)=><li key={`${combo.classIndex}-${combo.typeIndex}`}>
+            {dawnCrossroads.classes[combo.classIndex]} · {dawnCrossroads.archetypes[combo.typeIndex]} · {index<journey.regularWins?'승리':index===journey.regularWins?'현재 상대':'대기'}
           </li>)}</ol></details>
         </>}
-        {!visiting&&mode==='arena'&&<><progress aria-label="명예 점수" max={current.arena_cumulative_points_required-floor} value={overview.rankPoints-floor}/><p>{target} · {Math.max(0,current.arena_cumulative_points_required-overview.rankPoints)}점 남음</p></>}
+        {!visiting&&mode==='arena'&&<><progress aria-label="명예 점수" max={current.arena_cumulative_points_required-floor} value={journey.rankPoints-floor}/><p>{target} · {Math.max(0,current.arena_cumulative_points_required-journey.rankPoints)}점 남음</p></>}
         {visiting&&<p>{stage.id>current.id?'이전 지역의 보스를 격파하면 열립니다.':'정복한 장소'}</p>}
       </article>
       <aside className="dawn-objectives">
         <h3>{stage.boss.name}</h3>
         <p>생명력 {stage.boss.health} · {stage.boss.hero_power}</p>
-        {overview.conquered.includes(stage.id)&&<p>획득 칭호 · {stage.boss.reward_title}</p>}
+        {journey.conquered.includes(stage.id)&&<p>획득 칭호 · {stage.boss.reward_title}</p>}
         {!visiting&&<>
-          <span>일반 모험 {overview.regularWins}/36 · 보유 {owned.length}/382종</span>
-          <progress aria-label={integratedUi?"소보스 개방 XP":"지역 보상 카드 XP"} max={current.xp_required} value={overview.stageXp}/>
-          <span>{xp.format(overview.stageXp)} / {xp.format(current.xp_required)} XP</span>
+          <span>일반 모험 {journey.regularWins}/36 · 보유 {owned.length}/382종</span>
+          <progress aria-label={integratedUi?"소보스 개방 XP":"지역 보상 카드 XP"} max={current.xp_required} value={journey.stageXp}/>
+          <span>{xp.format(journey.stageXp)} / {xp.format(current.xp_required)} XP</span>
           {progress.missing.length>0&&<p>보스 개방 조건 · {progress.missing.map(key=>gating[key]).join(' · ')}</p>}
         </>}
       </aside>
@@ -271,14 +326,14 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </details>}
     <div className="dawn-controls">
       {integratedUi&&<button type="button" onClick={()=>cardsDialog.current?.showModal()}>지역 보상 카드</button>}
-      <label>전투 속도 <select value={overview.speed} disabled={busy} onChange={e=>send({type:'speed',speed:e.target.value as DawnSpeed})}><option value="fast">빠름</option><option value="normal">보통</option><option value="slow">느림</option></select></label>
+      <label>전투 속도 <select value={journey.speed} disabled={busy} onChange={e=>send({type:'speed',speed:e.target.value as DawnSpeed})}><option value="fast">빠름</option><option value="normal">보통</option><option value="slow">느림</option></select></label>
       {!integratedUi&&<><label>직업 <select aria-label={`${modes[mode]} 덱 직업`} value={draft.heroClass} disabled={locked} onChange={e=>saveDeck(basicDeck(catalog,e.target.value as HeroClass))}>{(catalog.pirate_trial_boarding_crew?PLAYABLE_HERO_CLASSES:HERO_CLASSES).map(hero=><option key={hero} value={hero}>{className[hero]}</option>)}</select></label>
       <button type="button" disabled={locked} onClick={()=>setEditing(!editing)}>{editing?'덱 편집 닫기':`${modes[mode]} 덱 편집`}</button></>}
       <button type="button" aria-expanded={questOpen} onClick={()=>setQuestOpen(!questOpen)}>여정 퀘스트</button>
-      {!locked&&stage.id<=current.id&&(visiting||progress.complete||mode==='arena'&&progress.rankLocked||mode==='adventure'&&overview.regularWins===36)&&
+      {!locked&&stage.id<=current.id&&(visiting||progress.complete||mode==='arena'&&progress.rankLocked||mode==='adventure'&&journey.regularWins===36)&&
         <button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open(mode==='arena'?'arenaPractice':'adventurePractice')}>{modes[mode]} 연습 시작</button>}
-      {locked?<button type="button" disabled={busy} onClick={()=>{setExistingJourney?.(true);send({type:'resume'});}}>{modes[overview.pending!.mode]} 이어하기</button>:!visiting&&<>
-        {mode==='adventure'&&overview.regularWins<36&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('adventure')}>{integratedUi?'덱 선택':'모험 전투 시작'}</button>}
+      {locked?<button type="button" disabled={busy} onClick={()=>{setExistingJourney?.(true);send({type:'resume'});}}>{modes[journey.pending!.mode]} 이어하기</button>:!visiting&&<>
+        {mode==='adventure'&&journey.regularWins<36&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('adventure')}>{integratedUi?'덱 선택':'모험 전투 시작'}</button>}
         {mode==='arena'&&!progress.rankLocked&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('arena')}>{integratedUi?'덱 선택':'투기장 경기 시작'}</button>}
         {mode==='adventure'&&progress.bossReady&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('boss')}>{integratedUi?'보스 덱 선택':'보스 도전'}</button>}
         {progress.complete&&<strong>{dawnFinalTitle}</strong>}
@@ -289,18 +344,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     {editing&&editor(draft,saveDeck,owned)}
     {questOpen&&<section className="dawn-quests" aria-label="여정 퀘스트 목록">{quests.length?quests.map(quest=><p key={quest.id}>{quest.title} · {quest.progress}/{quest.target} · {quest.xp} XP</p>):<p>현재 활성 퀘스트가 없습니다.</p>}</section>}
     </div>
-    {integratedUi&&mode==='arena'&&<dialog ref={rankDialog} className="lobby-dialog wayrune-honors" aria-label="투기장 명예 등급">
-      <form method="dialog"><button autoFocus>닫기</button></form>
-      <div>{dawnRankLevels.filter(level=>level.index%5===0).map(level=><figure key={level.index}>
-        <span aria-hidden="true"><RankCrest rank={honor(level)}/></span><figcaption>{honor(level).league}</figcaption>
-      </figure>)}</div>
-    </dialog>}
-    {launchMode&&picker&&<dialog ref={selectionDialog} className="wayrune-campaign-picker" aria-label="덱 선택" onClose={event=>{
-      if(event.target===event.currentTarget&&!event.currentTarget.open)setLaunchMode(undefined);
-    }}>
-      <form method="dialog"><button autoFocus>뒤로</button></form>
-      {picker(pickerDraft??draft,setPickerDraft,owned,choose,validate)}
-    </dialog>}
+    {deckPicker}
     {cardPopup}
     {rewards.length>0&&<dialog className="dawn-popup" ref={rewardDialog} aria-label="모험 카드 획득" onClose={()=>setRewards([])}><h3>새 카드 획득</h3><button type="button" autoFocus onClick={()=>rewardDialog.current?.close()}>확인</button>
       <div className="dawn-reveal">{rewards.map(id=><BattleCard key={id} card={catalog[id]} enabled={false}/>)}</div></dialog>}

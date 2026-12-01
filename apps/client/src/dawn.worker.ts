@@ -18,6 +18,7 @@ let slot:DawnSlot=1,hash='',catalog:Catalog;
 let record:DawnJourneyRecord|null=null,duel:LocalDuel|undefined;
 let battleDefinition:DawnBattle|undefined;
 let trial=false;
+let arenaPoints:{before:number;after:number}|undefined;
 let planned:{revision:number;actions:Action[];startedAt:number;readyAt:number}|undefined;
 let hiddenAt:number|undefined;
 let queue=Promise.resolve();
@@ -50,13 +51,14 @@ function update(rewards?:string[]){
   const opponentName=ticket?.mode==='boss'?stage!.boss.name:
     pair&&ticket&&(isDawnArena(ticket.mode)?`${ticket.opponentRevision===3?'해적':dawnCrossroads.classes[heroIndex]} · ${style}`:
       `${stage!.encounter_titles[heroIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[style]}`)||'AI';
-  send({type:'update',overview:overview(),room:duel?.view(),battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName}:undefined,...(rewards?.length?{rewards}:{})});
+  send({type:'update',overview:overview(),room:duel?.view(),battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName,arenaPoints}:undefined,...(rewards?.length?{rewards}:{})});
 }
 async function saveTurn(previous:number){
   if(trial){planned=undefined;update();return;}
   const checkpoint=duel?.checkpoint();
   if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
   const before=new Set(dawnOwnedCards(record!));
+  const rankBefore=record!.rankPoints;
   try{
     record=await store.saveTurn(slot,previous,checkpoint);
   }catch(error){
@@ -65,6 +67,8 @@ async function saveTurn(previous:number){
     update();
     throw error;
   }
+  if(checkpoint.state.phase==='finished'&&battleDefinition?.mode==='arena')
+    arenaPoints={before:rankBefore,after:record.rankPoints};
   planned=undefined;
   update(dawnOwnedCards(record).filter(id=>!before.has(id)));
 }
@@ -91,8 +95,8 @@ async function handle(message:DawnRequest){
         const checkpoint=started.checkpoint();
         if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
         return checkpoint;
-      },message.stage);
-      duel=started;battleDefinition=record.battle;planned=undefined;update();return;
+      },message.stage,message.journeySeed);
+      duel=started;battleDefinition=record.battle;arenaPoints=undefined;planned=undefined;update();return;
     }
     case 'trial':{
       const stage=dawnStages[message.stage-1];
@@ -107,7 +111,7 @@ async function handle(message:DawnRequest){
       record=await store.read(slot);
       if(!record?.checkpoint)throw new Error('저장된 경기가 없습니다.');
       duel=restoreDawnDuel(record,catalog,record.checkpoint,hash);battleDefinition=record.battle;planned=undefined;update();return;
-    case 'pause':duel=undefined;battleDefinition=undefined;planned=undefined;update();return;
+    case 'pause':duel=undefined;battleDefinition=undefined;arenaPoints=undefined;planned=undefined;update();return;
   }
   const room=duel?.view();
   if(!duel||!room?.state||room.state.revision!==message.revision)throw new Error('이전 경기 화면입니다.');

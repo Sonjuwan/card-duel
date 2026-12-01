@@ -156,3 +156,27 @@
     min-width:26px;min-height:23px;font-size:8px;
   }
 }
+
+.dawn-integrated>.wayrune-arena-heading{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.wayrune-arena-heading .dawn-back{justify-self:start}
+.wayrune-arena-heading h2{grid-column:2;margin:0;text-align:center}
+.wayrune-arena-content{display:grid;align-content:center;gap:6px}
+.wayrune-arena-panels{
+  width:min(100%,820px);margin-inline:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(8px,2vw,24px);padding:4px;box-sizing:border-box;
+}
+.wayrune-arena-rank,.wayrune-arena-actions{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  padding:clamp(8px,2dvh,20px);text-align:center;background:#2b211aee;border:1px solid #92744d;border-radius:10px;
+}
+.wayrune-arena .wayrune-honor{display:grid;justify-items:center;gap:3px;font-size:clamp(16px,4.5dvh,28px)}
+.wayrune-arena .wayrune-honor .rank-crest{width:clamp(64px,24dvh,140px);max-width:100%;height:auto}
+.wayrune-arena-progress{display:grid;gap:3px;justify-items:center;color:#e0cba6}
+.wayrune-arena-progress progress{width:min(100%,140px);height:7px}
+.wayrune-arena-actions h3{margin:0}
+.wayrune-arena-actions button{min-height:36px}
+.lobby-dialog.wayrune-honors{box-sizing:border-box;width:min(94vw,560px);padding:10px}
+.wayrune-honors>form{align-items:center;justify-content:space-between;gap:8px}
+.wayrune-honors h3{margin:0}
+.wayrune-honors figcaption{font-size:clamp(11px,2.7vw,15px);overflow-wrap:anywhere}
+.wayrune-arena-match-mode{position:absolute;inset-block-start:12px;inset-inline-start:40%;pointer-events:none}

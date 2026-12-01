@@ -42,14 +42,14 @@ export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSele
     onRecovered:()=>setLibrary(current=>({...current,warning:null}))}),[storage,deleting]);
   const basicHero=selection?.kind==='basic'?selection.hero:undefined;
   const active=selected?.deck??(basicHero?basicDeck(catalog,basicHero):undefined);
-  let valid=false;
+  let valid=false,invalidReason='';
   if(active){
     try{
       validateDeck(active,catalog);
       if(requireOwned&&profile)ownedDeck(active,catalog,profile,true);
       validateSelection?.(active);
       valid=!!validateSelection||!requireOwned||!!profile;
-    }catch{}
+    }catch(error){invalidReason=error instanceof Error?error.message:String(error);}
   }
   const playable=valid&&ready&&!blocked&&!busy&&!deleting&&!library.warning;
   const remove=async()=>{
@@ -105,7 +105,7 @@ export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSele
       </button>}
       <button type="button" className="secondary deck-delete" disabled={!selected||deleting||!!library.warning} onClick={()=>void remove()}>덱 삭제</button>
       <small className="deck-selection-status" role="status">{library.warning||message||(blocked?'이전 버전 진행 중 경기 확인 필요':
-        !ready?'저장소 확인 중…':active&&!valid?'사용할 수 없는 덱입니다.':'')}</small>
+        !ready?'저장소 확인 중…':active&&!valid?(invalidReason||'사용할 수 없는 덱입니다.'):'')}</small>
     </div>
   </section>;
 }
