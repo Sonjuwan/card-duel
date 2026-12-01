@@ -1252,6 +1252,20 @@
         "물리 단말",
         "iOS Safari"
       ]
+    },
+    {
+      "id": "I091",
+      "task": "T029",
+      "area": "해적 하급 머스킷 대상",
+      "state": "BASELINE",
+      "decisionId": "D188",
+      "observed": "2026-12-01",
+      "evidence": "CARD_DESIGN.md D188; cards/d188-pirate-musket-target.json; codex/t029-pirate-mainline@5813604",
+      "scope": "해적 영웅 능력 하급 머스킷은 2마나로 무작위 적 하나에게 즉시 피해 2를 준다. 대상 후보는 상대 영웅과 상대 하수인이다. 아군 영웅과 아군 하수인은 대상에서 제외한다. 적 하수인이 없으면 상대 영웅에게 피해를 준다.",
+      "unverified": [
+        "게임 적용·배포",
+        "적 전장 유무 및 아군 제외 회귀"
+      ]
     }
   ]
 }

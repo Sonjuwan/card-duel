@@ -395,3 +395,5 @@ T003 · D184. 현행 카드로 15스테이지 구체화를 먼저 진행하기�
 - D187의 배포 지시를 반영했다. 직전 정식 v0.367.0 `dd0b046`, 승인된 플레이테스트의 소스 `987a669`, 설계 기준 `4a29a2d`, 카드 v0.31.0. 같은 소스에서 정식 경로 설정을 적용했고 정식 저장 위치를 사용한다. [구현](https://github.com/Sonjuwan/card-duel/commit/987a6697a694dcf5dad1ea2e09e757687a3a665b)
 - Chromium 1280×800·640×300·844×390에서 안내·드래그·공격을 확인했다. 5판 패배 재도전과 승리 후 기본 133종·초원길 진입, 6판 복제 체크포인트 보존과 새 1판 전환을 검증했다. 직전 정식 빌드에서 복제한 도적 덱과 기존 여정 전투를 복원했다. 초원길 일반전 재도전, 소보스 저장 복원과 첫 격파 보상의 중복 방지도 확인했다. 타입 검사·집중 엔진 7건·정식 빌드·PWA 20건을 통과했다.
 - 정식 릴리스 `f2ec36720e50056e75e5f55acc3dda4f98869696459d0e1d370c2e2a6c7eedb1`의 공개 파일 9개가 검증 패키지와 일치하고 플레이테스트 릴리스가 유지됨을 확인했다. 물리 단말과 iOS Safari는 미검증이다. [정식판](https://sonjuwan.github.io/card-duel/ui-preview/) · [배포](https://github.com/Sonjuwan/card-duel/commit/b81eb79cb3beeab9cd1697776e4a5d19e01e1b07) · [Pages 실행](https://github.com/Sonjuwan/card-duel/actions/runs/46580446125)
+
+T029 · D188. 해적 통합 후보 `5813604`에서 기존 `randomCharacter` 판정과 문구를 확인했다. 적만 대상으로 하는 새 판정의 적용과 배포는 대기다.
