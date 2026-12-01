@@ -1336,6 +1336,48 @@
         "한 칸·복수 칸 및 전장 한도",
         "지연 종료·저장 복원·상대 표시"
       ]
+    },
+    {
+      "id": "I097",
+      "task": "T033",
+      "area": "튜토리얼 다시 하기와 설명 가독성",
+      "state": "BASELINE",
+      "decisionId": "D194",
+      "observed": "2026-12-01",
+      "evidence": "tutorial/d194-replay-and-reading.json",
+      "scope": "튜토리얼을 완료한 뒤에도 다시 시작할 수 있게 한다. 전투 설명은 충분히 읽을 수 있도록 표시를 유지하고, 연속 진행의 간격을 늘리며 높은 대비의 읽기 쉬운 텍스트 영역을 사용한다.",
+      "unverified": [
+        "실제 게임 적용",
+        "PC·가로 휴대폰에서 확인"
+      ]
+    },
+    {
+      "id": "I098",
+      "task": "T029",
+      "area": "하급 머스킷 이미지",
+      "state": "BASELINE",
+      "decisionId": "D195",
+      "observed": "2026-12-01",
+      "evidence": "cards/d195-musket-art.json",
+      "scope": "해적 영웅 능력 하급 머스킷의 이미지를 낡은 머스킷이 알아보기 쉽게 보이는 전용 이미지로 교체한다.",
+      "unverified": [
+        "실제 게임 적용",
+        "PC·가로 휴대폰에서 확인"
+      ]
+    },
+    {
+      "id": "I099",
+      "task": "T006",
+      "area": "전투 비밀 표시",
+      "state": "BASELINE",
+      "decisionId": "D196",
+      "observed": "2026-12-01",
+      "evidence": "battle/d196-secret-readability.json",
+      "scope": "비밀이 걸려 있는 동안 전투 화면에서 어느 쪽의 비밀인지와 활성 개수를 한눈에 확인할 수 있게 표시한다. 자기 비밀은 상세를 확인할 수 있고 상대 비밀은 정체를 공개하지 않는다.",
+      "unverified": [
+        "실제 게임 적용",
+        "PC·가로 휴대폰에서 확인"
+      ]
     }
   ]
 }

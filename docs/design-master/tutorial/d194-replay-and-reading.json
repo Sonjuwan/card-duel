@@ -1,0 +1,12 @@
+{
+  "decisionId": "D194",
+  "status": "CONFIRMED",
+  "replayAfterCompletion": true,
+  "replayPreservesProgressAndEntitlements": true,
+  "reading": {
+    "keepGuideVisible": true,
+    "readableHighContrastPanel": true,
+    "slowerTutorialPacing": true
+  },
+  "tuning": "VERIFY_DESKTOP_AND_LANDSCAPE_MOBILE"
+}
