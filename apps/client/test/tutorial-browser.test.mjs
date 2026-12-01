@@ -80,6 +80,8 @@ test('D179 first-turn arrows and actual play at three landscape sizes',{timeout:
       }
       await guide('play-card').waitFor();
       assert.equal(await guide('open-hand').count(),0);
+      assert.deepEqual((await read()).battle.state.players[0].hand.map(card=>card.cardId),['reef_scout']);
+      assert.equal(await page.locator('.self-hero-zone .hero-power').getAttribute('aria-disabled'),'true');
       await drag(scout,page.locator('.friendly-board'));
       await unit.waitFor();
       for(const id of ['attack-stat','health-stat','attack-demo','end-turn']){
@@ -110,6 +112,17 @@ test('D179 first-turn arrows and actual play at three landscape sizes',{timeout:
       }
       await guide('play-card').waitFor();
       assert.deepEqual((await read()).completed,[0]);
+      await drag(scout,page.locator('.friendly-board'));
+      await guide('attack-stat').waitFor();
+      const explanation=page.locator('[data-tutorial-explanation="attack-stat"]');
+      const toggle=page.locator('.own-hand .folded-hand');
+      await activate(toggle);
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      assert.equal(await page.locator('.battle-hand').isVisible(),false);
+      assert.equal(await explanation.isVisible(),true);
+      await activate(toggle);
+      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+      assert.equal(await explanation.isVisible(),true);
     });
 });
 
@@ -230,13 +243,15 @@ for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,tru
   b.opponent().advance();
   const {catalog:_,...state}=b.state;
   state.players[0].heroClass='pirate';
+  delete state.players[0].heroPowerDisabled;
+  delete state.players[1].heroPowerDisabled;
   const mana=width===640?1:2;
   state.players[0].mana=mana;
   state.players[0].secrets=[{instanceId:'own-secret',cardId:'pirate_trial_emergency_transport'}];
   state.players[1].secrets=[{instanceId:'enemy-secret',cardId:'ice_block'}];
   state.pirateReservations=[{owner:0,turn:state.turn+2,timing:'start',card:{instanceId:'waiting-minion',cardId:'pirate_trial_boarding_crew'},
     slots:[{id:'waiting-minion:0',slot:0,cardId:'pirate_trial_boarding_crew'}]}];
-  const {page,button,read,activate}=await fixture(t,width,height,mobile,{key,value:{...fresh,battle:{hash,index:0,state,shown:[]}}});
+  const {page,button,read,activate}=await fixture(t,width,height,mobile,{key,value:{...fresh,battle:{firstLessonRevision:1,hash,index:0,state,shown:[]}}});
   await activate(button('설정'));
   await activate(button('튜토리얼 이어하기'));
   await activate(button(/모험가 마을 훈련장/));

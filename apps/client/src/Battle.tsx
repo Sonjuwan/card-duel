@@ -180,7 +180,9 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
     },
   }:undefined;
   const touchRef=useRef<TouchGesture|null>(null),cancelledPointer=useRef<number|null>(null),suppressClick=useRef(0);
-  const [handOpen,setHandOpen]=useState(false);
+  const defaultHandOpen=()=>Boolean(tutorialControls&&typeof matchMedia==='function'&&
+    matchMedia('(orientation:landscape) and (min-height:541px)').matches);
+  const [handOpen,setHandOpen]=useState(defaultHandOpen);
   const handRef=useRef<HTMLDivElement|null>(null);
   const [compactHand,setCompactHand]=useState(false);
   useLayoutEffect(()=>{
@@ -286,7 +288,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
   const [motion,setMotion]=useState<TableMotion|null>(null);
   useEffect(()=>{if(!connected||!s){previousView.current=undefined;setMotion(null);return;}const next=deriveTableMotion(previousView.current,s,seat);previousView.current=s;if(document.hidden){setMotion(null);return;}setMotion(next);const timer=setTimeout(()=>setMotion(null),2000);return()=>clearTimeout(timer);},[s?.revision,connected,seat]);
   const visual=room.animationSpeed!=='instant'&&motion?.revision===s?.revision&&(!room.animation||cue?.animation.revision===motion?.revision)?motion:null;
-  useEffect(()=>{setHandOpen(false);},[acceptedPhase,room.code]);
+  useEffect(()=>{setHandOpen(defaultHandOpen());},[acceptedPhase,room.code]);
   const active=!!s&&s.phase==='playing'&&!s.choicePending&&s.activePlayer===seat&&connected&&opponentReady&&!inputBlocked;
   const ownChoiceOpen=!!s&&s.phase==='playing'&&((!playing&&!!s.choicePending&&!!s.self.pendingChoice?.length&&connected&&opponentReady)||selected?.kind==='cardChoice');
   // End-of-match results are a genuine modal. The next/new game controls

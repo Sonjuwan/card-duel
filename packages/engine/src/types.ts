@@ -249,6 +249,9 @@ export interface ReservedCost { cardKind:'spell'|'minion'|'secret'|'any'; tribe?
 export interface PlayedCosts {spell?:number;minion?:number;byTribe?:Partial<Record<Tribe,number>>}
 export interface HeroPower {prairieStage?:number;name:string;cost:number;description?:string;targetRule?:TargetRule;effects:Effect[]}
 export interface Player {
+  skipOpeningCoin?:true;
+  skipDrawRounds?:number[];
+  heroPowerDisabled?:true;
   prairieFirstMinionCost?:number;
   prairieMark?:{id:string;entry?:number};
   customPower?:HeroPower;
@@ -371,6 +374,7 @@ export interface GameState {
 }
 export interface PublicEvent {turn:number;player:PlayerId;message:string}
 export interface PublicPlayer {
+  heroPowerDisabled?:true;
   boardReservations?:import('./pirate-trial.ts').BoardReservation[];
   customPower?:HeroPower;
   generationPool?:string[];

@@ -35,11 +35,11 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
   const match=encounters[index];
   const snapshot=(current:GameState,stage:number)=>{
     const {catalog:_,...data}=current;
-    return {hash:catalogHash,index:stage,state:data,shown:[...shown.current]};
+    return {firstLessonRevision:1 as const,hash:catalogHash,index:stage,state:data,shown:[...shown.current]};
   };
   const open=(stage:number,resume=false)=>{
     const pending=progress.battle;
-    const saved=resume&&pending?.hash===catalogHash&&pending.index===stage?pending:undefined;
+    const saved=resume&&pending?.hash===catalogHash&&pending.index===stage&&(stage!==0||pending.state.phase==='finished'||pending.firstLessonRevision===1)?pending:undefined;
     const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(catalog))}:stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});

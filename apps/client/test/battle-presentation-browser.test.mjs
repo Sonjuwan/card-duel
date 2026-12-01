@@ -21,7 +21,7 @@ function saved(secret,behind,ranged){
   if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
   return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
-    battle:{hash,index:0,state,shown:['0','1','2','3']}};
+    battle:{firstLessonRevision:1,hash,index:0,state,shown:['0','1','2','3']}};
 }
 async function open(t,secret,mobile,behind=false,ranged=false){
   const server=createSoloAppServer();

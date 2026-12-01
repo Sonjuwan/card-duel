@@ -102,7 +102,7 @@ export function createCatalog(data: unknown): Catalog {
   }
   return catalog;
 }
-export function validateDeck(deck: Deck, catalog: Catalog, allowedExclusive:ReadonlySet<string>=new Set()): void {
+export function validateDeck(deck: Deck, catalog: Catalog, allowedExclusive:ReadonlySet<string>=new Set(),practiceFiller?:string): void {
   requireRule(record(deck) && isClass(deck.heroClass) && Array.isArray(deck.cards), '잘못된 덱 정보');
   requireRule(deck.cards.length === RULES.deckSize, '덱은 정확히 30장이어야 합니다.');
   const counts = new Map<string, number>();
@@ -114,7 +114,9 @@ export function validateDeck(deck: Deck, catalog: Catalog, allowedExclusive:Read
     requireRule(c.collectible!==false||exclusive,'토큰은 덱에 넣을 수 없습니다.');
     requireRule(c.class === 'neutral' || c.class === deck.heroClass, '다른 직업 카드입니다.');
     const count = (counts.get(id) ?? 0) + 1;
-    requireRule(count <= (exclusive?c.rarity==='legendary'?1:2:maxCardCopies(c)), c.rarity==='legendary'?'동일 전설 카드는 최대 1장입니다.':'동일 카드는 최대 2장입니다.');
+    const filler=id===practiceFiller&&exclusive&&c.kind==='spell'&&c.cost===0&&
+      !c.targetRule&&!c.choices&&c.effects?.length===1&&c.effects[0].kind==='noEffect';
+    requireRule(filler||count <= (exclusive?c.rarity==='legendary'?1:2:maxCardCopies(c)), c.rarity==='legendary'?'동일 전설 카드는 최대 1장입니다.':'동일 카드는 최대 2장입니다.');
     counts.set(id, count);
   }
 }
@@ -186,11 +188,16 @@ function startTurn(s: GameState, id: PlayerId): void {
   }
   if(s.phase==='playing')turnEffects(s,id,'startTurn');
   if(s.phase==='playing')resolvePirateReservations(s,id,'start');
-  if(s.phase==='playing')draw(s, id);
+  if(s.phase==='playing'&&!p.skipDrawRounds?.includes(Math.ceil(s.turn/2)))draw(s, id);
 }
 export interface GameSeatOptions {
   exclusiveDeckIds?:readonly string[];
   startingHealth?:number;
+  openingHandSize?:number;
+  skipOpeningCoin?:true;
+  disableHeroPower?:true;
+  skipDrawRounds?:readonly number[];
+  practiceFiller?:string;
   openingOrder?:readonly string[];
   power?:import('./types.ts').HeroPower;
   generationPool?:readonly string[];
@@ -198,7 +205,7 @@ export interface GameSeatOptions {
 export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { seed: number; firstPlayer?: PlayerId; runtime?:RuntimeOptions;seats?:readonly [GameSeatOptions,GameSeatOptions] }): GameState {
   requireRule(integer(options.seed, 0, 0xffffffff), 'seed는 32비트 부호 없는 정수여야 합니다.');
   requireRule(options.firstPlayer === undefined || validPlayer(options.firstPlayer), '잘못된 선공 지정');
-  for(const id of [0,1] as const)validateDeck(decks[id],catalog,new Set(options.seats?.[id].exclusiveDeckIds));
+  for(const id of [0,1] as const)validateDeck(decks[id],catalog,new Set(options.seats?.[id].exclusiveDeckIds),options.seats?.[id].practiceFiller);
   const s: GameState = {
     phase: 'mulligan', firstPlayer: 0, activePlayer: 0, turn: 0,
     players: [blankPlayer(decks[0].heroClass), blankPlayer(decks[1].heroClass)],
@@ -210,6 +217,9 @@ export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { see
   for (const id of [0, 1] as const) {
     const p = s.players[id];
     const config=options.seats?.[id];
+    if(config?.skipOpeningCoin)p.skipOpeningCoin=true;
+    if(config?.disableHeroPower)p.heroPowerDisabled=true;
+    if(config?.skipDrawRounds)p.skipDrawRounds=[...config.skipDrawRounds];
     if(config?.startingHealth!==undefined){
       requireRule(integer(config.startingHealth,1,100),'잘못된 시작 생명력');
       p.health=p.maxHealth=config.startingHealth;
@@ -236,7 +246,9 @@ export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { see
       p.deck.unshift(...prefix);
       p.keepOpeningOrder=true;
     }else shuffle(s, p.deck);
-    for (let i = 0; i < (id === s.firstPlayer ? 3 : 4); i++) draw(s, id);
+    const openingSize=config?.openingHandSize??(id===s.firstPlayer?3:4);
+    requireRule(integer(openingSize,0,RULES.maxHand),'잘못된 시작 손패 수');
+    for(let i=0;i<openingSize;i++)draw(s,id);
   }
   return s;
 }
@@ -255,7 +267,8 @@ function mulligan(s: GameState, id: PlayerId, replacement: unknown): void {
   p.mulliganDone = true;
   log(s,id,'시작 카드 선택 완료');
   if (s.players.every(player => player.mulliganDone)) {
-    s.players[other(s.firstPlayer)].hand.push(instance(s, '__coin'));
+    const second=s.players[other(s.firstPlayer)];
+    if(!second.skipOpeningCoin)second.hand.push(instance(s,'__coin'));
     s.phase = 'playing';
     startTurn(s, s.firstPlayer);
   }
@@ -935,7 +948,7 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
   return s;
 }
 function publicPlayer(p: Player): PublicPlayer {
-  return { heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,...(p.customPower?{customPower:structuredClone(p.customPower)}:{}),...(p.generationPool?{generationPool:[...p.generationPool]}:{}),shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
+  return { ...(p.heroPowerDisabled?{heroPowerDisabled:true as const}:{}), heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,...(p.customPower?{customPower:structuredClone(p.customPower)}:{}),...(p.generationPool?{generationPool:[...p.generationPool]}:{}),shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
     ...(p.lastElementalPlayTurn!==undefined?{lastElementalPlayTurn:p.lastElementalPlayTurn}:{}),
     ...(p.elementalStreak!==undefined?{elementalStreak:p.elementalStreak}:{}),
     ...(p.printedSpellsThisTurn?{printedSpellsThisTurn:[...p.printedSpellsThisTurn]}:{}),

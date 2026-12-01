@@ -6,8 +6,10 @@ import type {Action,Catalog,GameState,HeroClass,PlayerId} from '../../../package
 import manifest from '../../../data/tutorial/d179.json' with {type:'json'};
 
 const titan='tutorial_training_titan';
+const filler='tutorial_blank_spell';
 export function tutorialCatalog(catalog:Catalog):Catalog{
-  return {...catalog,[titan]:{id:titan,name:'훈련용 거인',class:'neutral',cost:5,rarity:'basic',
+  return {...catalog,[filler]:{id:filler,name:'빈 연습 주문',class:'neutral',cost:0,rarity:'basic',
+    kind:'spell',collectible:false,description:'효과 없음.',effects:[{kind:'noEffect'}]},[titan]:{id:titan,name:'훈련용 거인',class:'neutral',cost:5,rarity:'basic',
     kind:'minion',tribe:'none',attack:10,health:10,collectible:false,description:'효과 없음.'}};
 }
 const scenes=[
@@ -21,12 +23,19 @@ export const encounters=manifest.encounters.map((entry,index)=>({...entry,...sce
 
 export function startTutorialBattle(index:number,catalog:Catalog){
   const match=encounters[index];
-  const decks=match.seats.map(seat=>({heroClass:seat.hero as HeroClass,cards:[...seat.opening,...seat.draws,...seat.remaining]}));
+  const decks=match.seats.map(seat=>{
+    const cards=[...seat.opening,...seat.draws,...seat.remaining];
+    if(index===0)while(cards.length<30)cards.push(filler);
+    return {heroClass:seat.hero as HeroClass,cards};
+  });
+  const lessonOne={exclusiveDeckIds:[filler],practiceFiller:filler,disableHeroPower:true as const};
   let state=createGame(tutorialCatalog(catalog),[decks[0],decks[1]],{
     seed:36800+index,firstPlayer:1,
     seats:[
-      {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws]},
-      {startingHealth:match.seats[1].health,openingOrder:[...match.seats[1].opening,...match.seats[1].draws],exclusiveDeckIds:index===3?[titan]:[]},
+      {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws],
+        ...(index===0?{...lessonOne,openingHandSize:0,skipOpeningCoin:true,skipDrawRounds:[2,3]}:{})},
+      {startingHealth:match.seats[1].health,openingOrder:[...match.seats[1].opening,...match.seats[1].draws],exclusiveDeckIds:index===3?[titan]:[],
+        ...(index===0?{...lessonOne,openingHandSize:2,skipDrawRounds:[1,2,3]}:{})},
     ],
   });
   state=applyAction(state,1,{type:'mulligan',replace:[]});

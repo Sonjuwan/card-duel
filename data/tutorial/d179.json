@@ -6,84 +6,18 @@
       "title": "첫걸음",
       "seats": [
         {
-          "hero": "warrior",
+          "hero": "mage",
           "health": 3,
-          "opening": [
-            "reef_scout",
-            "alexstrasza",
-            "malygos",
-            "ysera"
-          ],
-          "draws": [
-            "nozdormu",
-            "onyxia",
-            "deathwing",
-            "arena_master",
-            "stone_warden"
-          ],
-          "remaining": [
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "wolf",
-            "recruit",
-            "recruit",
-            "ogre",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "mountain_rifleman",
-            "mountain_rifleman",
-            "snow_brute",
-            "snow_brute",
-            "arena_master",
-            "arena_berserker",
-            "arena_berserker",
-            "swift_horse"
-          ]
+          "opening": [],
+          "draws": ["reef_scout"],
+          "remaining": []
         },
         {
           "hero": "warrior",
           "health": 4,
-          "opening": [
-            "wolf",
-            "wolf",
-            "ogre"
-          ],
-          "draws": [
-            "alexstrasza",
-            "malygos",
-            "ysera",
-            "nozdormu",
-            "onyxia"
-          ],
-          "remaining": [
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "recruit",
-            "recruit",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "stone_warden",
-            "mountain_rifleman",
-            "mountain_rifleman",
-            "snow_brute",
-            "snow_brute",
-            "arena_master",
-            "arena_master",
-            "arena_berserker",
-            "arena_berserker",
-            "swift_horse",
-            "swift_horse",
-            "wind_harpy"
-          ]
+          "opening": ["wolf", "wolf"],
+          "draws": [],
+          "remaining": []
         }
       ]
     },

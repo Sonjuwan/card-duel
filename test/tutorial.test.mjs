@@ -7,24 +7,44 @@ import {readAdventure,recordTutorialVictory,tutorialStarterIds} from '../apps/cl
 
 const {catalog}=new CardStore().read();
 
-test('D179 provides five battles, two legal 30-card decks per battle and one normal coin',()=>{
+test('D179 provides five battles, two legal 30-card decks per battle and the expected coin',()=>{
   assert.equal(encounters.length,5);
   for(const [index,entry] of encounters.entries()){
     const battle=runner(catalog,index);
     const game=startTutorialBattle(index,catalog);
     for(const [seat,spec] of entry.seats.entries()){
       const player=game.players[seat];
-      const drawnOnStart=seat===1&&index!==2?1:0;
+      const drawnOnStart=seat===1&&index!==0&&index!==2?1:0;
       assert.equal(player.health,spec.health);
       assert.equal(player.hand.filter(card=>card.cardId!=='__coin').length+player.deck.length,30);
       assert.deepEqual(player.hand.slice(0,spec.opening.length).map(card=>card.cardId),spec.opening);
       assert.deepEqual(player.deck.slice(0,spec.draws.length-drawnOnStart).map(card=>card.cardId),spec.draws.slice(drawnOnStart));
     }
     assert.equal(battle.state.firstPlayer,1);
+    if(index===0)assert.equal(game.players[0].hand.length,0);
     if(index===2)battle.move({type:'mulligan',replace:[]});
-    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,1);
+    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index===0?0:1);
   }
   assert.equal(catalog.tutorial_training_titan,undefined);
+});
+
+test('the first lesson draws only the scout before the planned win and disables mage power',()=>{
+  const battle=runner(catalog,0);
+  battle.opponent();
+  assert.equal(battle.state.players[0].heroClass,'mage');
+  assert.deepEqual(battle.state.players[0].hand.map(card=>card.cardId),['reef_scout']);
+  battle.play('reef_scout').advance();
+  assert.equal(battle.state.players[0].hand.length,0);
+  assert.throws(()=>battle.power(hero(1)),/영웅 능력을 사용할 수 없습니다/);
+  battle.advance();
+  assert.equal(battle.state.players[0].hand.length,0);
+  for(const player of battle.state.players)for(const item of player.deck){
+    const card=battle.state.catalog[item.cardId];
+    assert.equal(card.kind,'spell');
+    assert.equal(card.cost,0);
+    assert.equal(card.collectible,false);
+    assert.deepEqual(card.effects,[{kind:'noEffect'}]);
+  }
 });
 
 function first(omit){

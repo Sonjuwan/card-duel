@@ -80,3 +80,13 @@
 @media (orientation:landscape) and (max-height:540px){
   .adventure-training-hint{inset-inline-start:8px;max-width:21dvw;font-size:clamp(13px,1.8vw,16px);}
 }
+
+@media (orientation:landscape) and (min-height:541px){
+  .game-main.tutorial-field .duel-screen .arena-field .own-hand .folded-hand{
+    display:flex!important;position:absolute;right:8px;bottom:6px;align-items:center;justify-content:center;
+    gap:4px;width:58px;min-height:44px;padding:3px;z-index:3;touch-action:manipulation;
+  }
+  .game-main.tutorial-field .duel-screen .arena-field .own-hand[data-hand-open=false] .battle-hand{
+    display:none!important;
+  }
+}

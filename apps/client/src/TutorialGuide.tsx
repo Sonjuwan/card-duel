@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react';
+import {useEffect,useLayoutEffect,useState} from 'react';
 import type {GameState} from '../../../packages/engine/src/index.ts';
 
 interface Step {id:string; text:string; from:string; to?:string; reading?:boolean}
@@ -118,7 +118,7 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
     const timer=setInterval(update,100);
     return()=>clearInterval(timer);
   },[field,state,index,shown]);
-  if(intro&&!field.querySelector('.battle-opening'))return <Explanation id="intro" text={intro} advance={dismissIntro}/>;
+  if(intro&&!field.querySelector('.battle-opening'))return <Explanation field={field} id="intro" text={intro} advance={dismissIntro}/>;
   if(!frame)return null;
   const {step,from,to}=frame;
   const length=Math.hypot(to.x-from.x,to.y-from.y);
@@ -126,7 +126,7 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
   const stop=length>36?1-18/length:1;
   const at=(fraction:number)=>({x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction});
   return <div className="tutorial-guide" data-tutorial-guide={step.id}>
-    {step.reading?<Explanation key={step.id} id={step.id} text={step.text} advance={()=>{
+    {step.reading?<Explanation field={field} key={step.id} id={step.id} text={step.text} advance={()=>{
       if(shown.has(step.id))return;
       shown.add(step.id);
       setFrame(measureGuide(state,index,field,shown));
@@ -141,8 +141,25 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
   </div>;
 }
 
-function Explanation({id,text,advance}:{id:string;text:string;advance:()=>void}){
-  return <button type="button" autoFocus className="tutorial-explanation" data-tutorial-explanation={id}
+function Explanation({field,id,text,advance}:{field:HTMLElement;id:string;text:string;advance:()=>void}){
+  const [clipPath,setClipPath]=useState<string>();
+  useLayoutEffect(()=>{
+    const toggle=field.querySelector<HTMLButtonElement>(hand);
+    if(!toggle||toggle.disabled||!visible(toggle))return;
+    const update=()=>{
+      const {left,top,right,bottom}=toggle.getBoundingClientRect();
+      // Leave the real hand toggle reachable without forwarding the reading gesture.
+      setClipPath(`polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+        ${left}px ${top}px, ${right}px ${top}px, ${right}px ${bottom}px, ${left}px ${bottom}px, ${left}px ${top}px, 0 0)`);
+    };
+    update();
+    const observer=new ResizeObserver(update);
+    observer.observe(field);observer.observe(toggle);
+    window.addEventListener('resize',update);
+    return()=>{observer.disconnect();window.removeEventListener('resize',update);};
+  },[field]);
+
+  return <button type="button" autoFocus className="tutorial-explanation" data-tutorial-explanation={id} style={{clipPath}}
     onClick={event=>{event.stopPropagation();advance();}}>
     <span className="adventure-training-hint">{text}<small>눌러서 계속</small></span>
   </button>;

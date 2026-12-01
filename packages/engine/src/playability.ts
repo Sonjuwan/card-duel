@@ -16,8 +16,9 @@ export function spellRequirementReason(effects:Effect[]|undefined, own:{board:Mi
   if(effects?.some(e=>(e.kind==='control'||e.kind==='temporaryControl')&&e.target==='chosen'&&!e.condition)&&publicBoardSize(own)>=RULES.maxBoard)return '전장이 가득 차 정신 지배할 수 없습니다.';
 }
 
-export function heroPowerReason(p:Pick<PublicPlayer,'heroClass'|'heroPowerUsed'|'mana'|'board'|'boardReservations'|'shadowformLevel'|'heroForm'|'customPower'>):string|undefined {
+export function heroPowerReason(p:Pick<PublicPlayer,'heroClass'|'heroPowerDisabled'|'heroPowerUsed'|'mana'|'board'|'boardReservations'|'shadowformLevel'|'heroForm'|'customPower'>):string|undefined {
   const power=getHeroPower(p);
+  if(p.heroPowerDisabled)return '이 실습에서는 영웅 능력을 사용할 수 없습니다.';
   if(p.heroPowerUsed)return '영웅 능력은 턴당 한 번입니다.';
   if(p.mana<power.cost)return '마나가 부족합니다.';
   if(power.effects.every(e=>e.kind==='summon'||e.kind==='summonUniqueRandom')&&publicBoardSize(p)>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';

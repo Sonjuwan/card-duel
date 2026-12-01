@@ -37,7 +37,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
     if(choices)for(const [choice] of choices.entries())addCardActions(card,h.instanceId,position,choice);
     else addCardActions(card,h.instanceId,position);
   }
-  const power=getHeroPower(p);if(!p.heroPowerUsed&&p.mana>=power.cost)for(const target of targets(s,actor,power.targetRule,false,true))list.push({type:'heroPower',target});
+  const power=getHeroPower(p);if(!p.heroPowerDisabled&&!p.heroPowerUsed&&p.mana>=power.cost)for(const target of targets(s,actor,power.targetRule,false,true))list.push({type:'heroPower',target});
   return list;
 }
 /** Noncompetitive test agent. Tries actions through the same engine as a human. */
