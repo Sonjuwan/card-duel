@@ -1,0 +1,12 @@
+{
+  "decisionId": "D197",
+  "status": "CONFIRMED",
+  "scope": "PUBLIC_HERO_POWERS_IN_BATTLE",
+  "gesture": "LONG_PRESS",
+  "display": [
+    "NAME",
+    "RULES_TEXT"
+  ],
+  "consumesActivation": false,
+  "shortPress": "EXISTING_INTERACTION"
+}
