@@ -1,0 +1,61 @@
+{
+  "decisionId": "D201",
+  "taskId": "T033",
+  "status": "CONFIRMED",
+  "encounter": 2,
+  "partiallySupersedes": "D179",
+  "player": {
+    "health": 2,
+    "openingHand": [
+      "reef_scout",
+      "mana_burst",
+      "river_lizard",
+      "sheep_hex"
+    ],
+    "openingCoin": false,
+    "highCostMinions": false,
+    "skipDrawRounds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "draws": {
+      "6": "flame_sphere",
+      "7": "flame_sphere"
+    }
+  },
+  "opponentPlays": {
+    "2": [
+      "night_cat",
+      "night_cat"
+    ],
+    "5": [
+      "arena_berserker"
+    ],
+    "6": [
+      "arena_master"
+    ],
+    "7": [
+      "ogre"
+    ]
+  },
+  "choice": {
+    "round": 2,
+    "playHint": false,
+    "scriptedSpellDraw": false,
+    "untargetedDamageCanClearStealth": true,
+    "minionOnlyLeavesLethal": true
+  },
+  "polymorph": {
+    "cardId": "sheep_hex",
+    "targetId": "arena_berserker",
+    "leftAliveHeroDamage": [
+      1,
+      1
+    ],
+    "resolution": "NORMAL_MINION_ATTACKS"
+  },
+  "priorActiveSecondLesson": "RESTART_SAME_LESSON"
+}
