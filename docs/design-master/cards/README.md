@@ -86,3 +86,5 @@ v0.31.0 실제 데이터 607개 항목을 기존 세트 분류 코드와 확장 
 [D182 주술사 덱 전략](d182-shaman-archetypes.json)은 주술사 카드 후보의 전략 배치를 위한 기준이다.
 
 [D183 주술사 정령과 의식](d183-shaman-elemental-ritual.json)은 D182의 정령 배정을 갱신한다.
+
+[D205 해적 직업과 선원 종족](d205-crew-tribe.json)은 기존 `pirate` 종족의 표시명과 직업명을 구분한다.

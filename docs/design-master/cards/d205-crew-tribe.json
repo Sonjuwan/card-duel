@@ -1,0 +1,25 @@
+{
+  "decisionId": "D205",
+  "status": "confirmed",
+  "class": {
+    "id": "pirate",
+    "labelKo": "해적"
+  },
+  "tribe": {
+    "id": "pirate",
+    "previousLabelKo": "해적",
+    "labelKo": "선원"
+  },
+  "scope": [
+    "card-and-token-tribe-labels",
+    "tribe-filters",
+    "tribe-references-in-card-text"
+  ],
+  "preserve": [
+    "class-id",
+    "tribe-id",
+    "card-and-token-ids",
+    "existing-tribe-matching",
+    "save-compatibility"
+  ]
+}
