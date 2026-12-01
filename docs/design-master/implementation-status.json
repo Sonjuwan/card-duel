@@ -1406,6 +1406,31 @@
         "시간이 지나도 문구가 유지되는지 확인",
         "터치·클릭 한 번당 한 단계 및 전투 입력 중복 방지"
       ]
+    },
+    {
+      "id": "I102",
+      "task": "T005",
+      "area": "투기장 입장 및 경기",
+      "state": "VERIFIED",
+      "decisionId": "D140",
+      "observed": "2026-12-01",
+      "evidence": "handoffs/2026-12-01-team-1-to-6-t005-arena-entry.md",
+      "scope": "D049·D108·D118·D137·D140 투기장 2분할 입장, 명예 등급 팝업, 기존 덱 선택 및 랭크전·연습전",
+      "implementation": {
+        "branch": "codex/t005-arena-entry",
+        "commit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "baseCommit": "987a6697a694dcf5dad1ea2e09e757687a3a665b",
+        "designCommit": "3291d102ccfdbb755c775f9c8b18d01a21122f20",
+        "deploymentCommit": "efb5e5d453cf2fe71ac1b871a33e1ca3469393ac",
+        "version": "v0.369.0",
+        "cardVersion": "v0.31.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "tests": "타입 검사, 릴리스 데이터, PWA 무결성, 엔진 22건과 Chromium 4건, 640×300·844×390·1280×800 검증."
+      },
+      "unverified": [
+        "물리 단말",
+        "작업장 6 독립 실행"
+      ]
     }
   ]
 }
