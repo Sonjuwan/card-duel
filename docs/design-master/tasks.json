@@ -684,6 +684,18 @@
         "deployment": "독립 Windows x64 ZIP · Actions 46462447237 / 아티팩트 15398443063",
         "designBaseline": "f24a970deaea0d5c1f3c4f6c8af6432bca7dab2f"
       },
+      "nineProfessionCandidate": {
+        "decisionId": "D222",
+        "branch": "codex/t032-nine-professions",
+        "commit": "c8adba86cd25b4c96e63ace2b3f23b88362fd0fc",
+        "designBaseline": "f68f591bef27f609f3eea88fcd01e73149038690",
+        "cardVersion": "v0.32.0",
+        "collectible": 382,
+        "professions": 9,
+        "windowsRun": 46686679670,
+        "windowsArtifact": 15508747155,
+        "tests": "타입 검사, 엔진 615건, 36합법 덱, 9직업 실경기 180건, 해적 저장·재개, 기존 원장 보존"
+      },
       "notes": "단계별 표본·p값 기준·공유 방식의 세부값 미확정. 과거 카드 평가 자료 보존. 첫 실행판과 검증은 I060 참조."
     },
     {
