@@ -351,10 +351,19 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
     assert.deepEqual((await read()).battle.state,state);
 
     if(width===844){
-      await activate(button('전투 설정'));
-      page.once('dialog',dialog=>void dialog.accept());
-      await button('항복하기').click();
+      const losing=runner(catalog,5);
+      losing.move({type:'mulligan',replace:[]});
+      let beforeLoss;
+      for(let n=0;n<30&&losing.state.phase==='playing';n++){
+        beforeLoss=losing.state;
+        losing.advance();
+      }
+      assert.equal(losing.state.winner,1);
+      await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key,value:save(beforeLoss)});
+      await page.reload();await open();
+      await activate(button('턴 종료'));
       await activate(button('튜토리얼 결과로 이동'));
+      assert.equal((await read()).battle.state.reason,'health');
       await activate(button('다시 도전'));
       await page.locator('.phase-mulligan').waitFor();
       assert.equal((await read()).finished,false);
