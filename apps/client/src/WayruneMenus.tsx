@@ -26,3 +26,11 @@ export function WayruneMenus({view,open,fullscreen,update,wallpaper}:{
     </div>
   </section>;
 }
+
+export function AdventureChapterChoices({select}:{select:(chapter:'tutorial'|'dawn')=>void}){
+  return <div className="wayrune-chapter-choices">
+    <button type="button" onClick={()=>select('tutorial')}>튜토리얼</button>
+    <button type="button" onClick={()=>select('dawn')}>여명의 길목</button>
+    <button type="button" disabled>미정 확장팩 · 잠김</button>
+  </div>;
+}

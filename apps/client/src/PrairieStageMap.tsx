@@ -8,9 +8,9 @@ import {catalog,className} from './data.ts';
 import {dawnLandscape} from './world-themes.ts';
 
 type Preview={rival?:{name:string;regionalMinionId:string;heroClass:HeroClass};xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
-  canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:()=>void;onResume:()=>void};
+  canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:(opener:HTMLButtonElement)=>void;onResume:()=>void};
 
-export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onChapterSelect?:()=>void;onCurrentJourney:()=>void;playtest?:Preview}){
+export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;playtest?:Preview}){
   const stage=layout.stages[selected-1];
   const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
@@ -20,7 +20,7 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
     setSelected(layout.stages.find(item=>item.chapter===next)!.stage);
   };
   return <section className="prairie-map" aria-label="모험 · 여명의 길목">
-    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div className="dawn-chapter-heading"><h2>모험 · 여명의 길목</h2>{onChapterSelect&&<button type="button" className="secondary" onClick={onChapterSelect}>챕터 선택</button>}</div><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
+    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div className="dawn-chapter-heading"><h2>모험 · 여명의 길목</h2>{onChapterSelect&&<button type="button" className="secondary" aria-haspopup="dialog" onClick={event=>onChapterSelect(event.currentTarget)}>챕터 선택</button>}</div><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
     <div className="prairie-panels">
       <div className="prairie-map-left">
         <div className="prairie-landscape" aria-hidden="true"><RunehallBackdrop key={selected} world={dawnLandscape(selected)} animated={animated}/></div>
@@ -46,7 +46,7 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
         <div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP 미연결" max={1} value={0}/><small>— / — XP · 전투 연결 대기</small></div>}
         <button type="button" onClick={()=>rewards.current?.showModal()}>지역 보상 카드</button>
         {playtest?.pending?<button type="button" onClick={playtest.onResume} disabled={playtest.busy}>초원길 이어하기</button>:
-        <button type="button" className="secondary" onClick={playtest?.onPick} disabled={!playtest?.canStart||playtest.busy}>{playtest?.bossReady?'소보스 · 덱 선택':'덱 선택'}</button>}
+        <button type="button" className="secondary" onClick={event=>playtest?.onPick(event.currentTarget)} disabled={!playtest?.canStart||playtest.busy}>{playtest?.bossReady?'소보스 · 덱 선택':'덱 선택'}</button>}
       </aside>
     </div>
     <dialog ref={rewards} className="lobby-dialog" aria-label="지역 보상 카드">

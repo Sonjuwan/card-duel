@@ -28,7 +28,7 @@ import {canDawnBotMove} from './dawn-duel.ts';
 import DawnWorker from './dawn.worker.ts?worker&inline';
 import './dawn-journey.css';
 
-type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;onChapterSelect?:()=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
+type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
   picker?:(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
   onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;
   editor:(deck:Deck,update:(deck:Deck)=>void,owned:string[])=>ReactNode};
@@ -69,6 +69,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const [plannedStage,setPlannedStage]=useState(1);
   const [launchMode,setLaunchMode]=useState<DawnMode>();
   const [pickerDraft,setPickerDraft]=useState<Deck>();
+  const pickerOpener=useRef<HTMLButtonElement>(null);
   const selectionDialog=useRef<HTMLDialogElement>(null);
   const honorButton=useRef<HTMLButtonElement>(null);
   const rankDialog=useRef<HTMLDialogElement>(null);
@@ -201,7 +202,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const target=current.arena_cumulative_points_required===360?dawnFinalTitle:dawnRank(current.arena_cumulative_points_required).name;
   const locked=!!overview?.pending;
   const validate=(selected:Deck)=>validateDawnPlayerDeck(selected,catalog,unlockIndex);
-  const open=(next:DawnMode)=>{if(integratedUi&&picker){setPickerDraft(draft);setLaunchMode(next);}else if(legalDraft)send({type:'start',mode:next,stage:stage.id,deck:draft,animationSpeed});};
+  const open=(next:DawnMode,opener:HTMLButtonElement)=>{if(integratedUi&&picker){pickerOpener.current=opener;setPickerDraft(draft);setLaunchMode(next);}else if(legalDraft)send({type:'start',mode:next,stage:stage.id,deck:draft,animationSpeed});};
   const choose=(selected:Deck)=>{
     if(!launchMode)return;
     try{validate(selected);}catch(error){setError((error as Error).message);return;}
@@ -214,9 +215,11 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     name:level.name,deckPower:0,intelligence:0,
   });
   const deckPicker=launchMode&&picker&&<dialog ref={selectionDialog} className="wayrune-campaign-picker" aria-label="덱 선택" onClose={event=>{
-    if(event.target===event.currentTarget&&!event.currentTarget.open)setLaunchMode(undefined);
+    if(event.target!==event.currentTarget||event.currentTarget.open)return;
+    setLaunchMode(undefined);
+    pickerOpener.current?.focus({preventScroll:true});
   }}>
-    <form method="dialog"><button autoFocus>뒤로</button></form>
+    <form method="dialog"><button className="secondary" autoFocus>뒤로</button></form>
     {arenaEntry&&<strong className="wayrune-arena-match-mode">{launchMode==='arena'?'랭크전':'연습전'}</strong>}
     {picker(pickerDraft??draft,setPickerDraft,owned,choose,validate)}
   </dialog>;
@@ -244,9 +247,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
           {overview?.pending?
             <button type="button" disabled={busy} onClick={()=>send({type:'resume'})}>{modes[overview.pending.mode]} 이어하기</button>:
             <>
-              <button type="button" disabled={busy} onClick={()=>open(progress.rankLocked?'arenaPractice':'arena')}>덱 선택</button>
+              <button type="button" disabled={busy} onClick={event=>open(progress.rankLocked?'arenaPractice':'arena',event.currentTarget)}>덱 선택</button>
               {progress.rankLocked?<small>지역 랭크 목표 달성 · 연습전</small>:
-                <button type="button" className="secondary" disabled={busy} onClick={()=>open('arenaPractice')}>연습전 덱 선택</button>}
+                <button type="button" className="secondary" disabled={busy} onClick={event=>open('arenaPractice',event.currentTarget)}>연습전 덱 선택</button>}
             </>}
         </div>
       </div>
@@ -270,7 +273,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         setExistingJourney(false);
         requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-current-journey]')?.focus());
       }else onBack();
-    }}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2>{initialMode==='adventure'&&onChapterSelect&&<button type="button" className="secondary" onClick={onChapterSelect}>챕터 선택</button>}</div>
+    }}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2>{initialMode==='adventure'&&onChapterSelect&&<button type="button" className="secondary" aria-haspopup="dialog" onClick={event=>onChapterSelect(event.currentTarget)}>챕터 선택</button>}</div>
       {integratedUi&&mode==='adventure'&&<button type="button" className="secondary" onClick={()=>setExistingJourney?.(false)}>스테이지 지도</button>}
       {!integratedUi&&<div className="dawn-tabs" role="group" aria-label="플레이 모드">
         {(['adventure','arena'] as const).map(tab=><button key={tab} type="button" aria-pressed={mode===tab} onClick={()=>{setMode(tab);setEditing(false);}}>{modes[tab]}</button>)}
@@ -334,11 +337,11 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       <button type="button" disabled={locked} onClick={()=>setEditing(!editing)}>{editing?'덱 편집 닫기':`${modes[mode]} 덱 편집`}</button></>}
       <button type="button" aria-expanded={questOpen} onClick={()=>setQuestOpen(!questOpen)}>여정 퀘스트</button>
       {!locked&&stage.id<=current.id&&(visiting||progress.complete||mode==='arena'&&progress.rankLocked||mode==='adventure'&&journey.regularWins===36)&&
-        <button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open(mode==='arena'?'arenaPractice':'adventurePractice')}>{modes[mode]} 연습 시작</button>}
+        <button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={event=>open(mode==='arena'?'arenaPractice':'adventurePractice',event.currentTarget)}>{modes[mode]} 연습 시작</button>}
       {locked?<button type="button" disabled={busy} onClick={()=>{setExistingJourney?.(true);send({type:'resume'});}}>{modes[journey.pending!.mode]} 이어하기</button>:!visiting&&<>
-        {mode==='adventure'&&journey.regularWins<36&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('adventure')}>{integratedUi?'덱 선택':'모험 전투 시작'}</button>}
-        {mode==='arena'&&!progress.rankLocked&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('arena')}>{integratedUi?'덱 선택':'투기장 경기 시작'}</button>}
-        {mode==='adventure'&&progress.bossReady&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={()=>open('boss')}>{integratedUi?'보스 덱 선택':'보스 도전'}</button>}
+        {mode==='adventure'&&journey.regularWins<36&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={event=>open('adventure',event.currentTarget)}>{integratedUi?'덱 선택':'모험 전투 시작'}</button>}
+        {mode==='arena'&&!progress.rankLocked&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={event=>open('arena',event.currentTarget)}>{integratedUi?'덱 선택':'투기장 경기 시작'}</button>}
+        {mode==='adventure'&&progress.bossReady&&<button type="button" disabled={busy||!integratedUi&&!legalDraft} onClick={event=>open('boss',event.currentTarget)}>{integratedUi?'보스 덱 선택':'보스 도전'}</button>}
         {progress.complete&&<strong>{dawnFinalTitle}</strong>}
       </>}
     </div>

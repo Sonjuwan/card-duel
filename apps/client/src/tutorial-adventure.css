@@ -102,3 +102,10 @@
 .tutorial-completion-award{margin:0;font-size:clamp(17px,4.4dvh,26px);font-weight:700}
 .tutorial-completion .tutorial-completion-primary{min-height:44px;padding-inline:1.7rem}
 .tutorial-completion .adventure-training-controls{margin-top:0;justify-content:center}
+
+.tutorial-map-header{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;gap:6px;
+}
+.tutorial-map-header .tutorial-map-back{justify-self:start;min-height:34px;padding:4px 8px}
+.tutorial-map-header h1{margin:0}

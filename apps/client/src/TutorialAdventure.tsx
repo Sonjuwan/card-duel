@@ -15,11 +15,12 @@ import {recordTutorialVictory,tutorialStarterIds} from './tutorial-progress.ts';
 import type {AdventureProgress} from './tutorial-progress.ts';
 import {TutorialGuide} from './TutorialGuide.tsx';
 
+import {AdventureChapterChoices} from './WayruneMenus.tsx';
 import './tutorial-adventure.css';
 
 const lastEncounter=encounters.length-1;
 
-export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSelect,first}:{progress:AdventureProgress;save:(value:AdventureProgress)=>void;leave:()=>void;enterPrairie:()=>void;onChapterSelect?:()=>void;first:boolean}){
+export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPickerEnabled,first}:{progress:AdventureProgress;save:(value:AdventureProgress)=>void;leave:()=>void;enterPrairie:()=>void;chapterPickerEnabled?:boolean;first:boolean}){
   const stateFor=(index:number)=>startTutorialBattle(index,catalog);
   const [index,setIndex]=useState(first?0:progress.current);
   const [screen,setScreen]=useState<'map'|'battle'|'result'>(first?'battle':'map');
@@ -28,6 +29,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSel
   const [intro,setIntro]=useState(first?encounters[0].intro:'');
   const [error,setError]=useState('');
   const [fullscreen,setFullscreen]=useState<HTMLDivElement|null>(null);
+  const chapterPicker=useRef<HTMLDialogElement>(null);
+  const chapterButton=useRef<HTMLButtonElement>(null);
   const resultHeading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{if(screen==='result')resultHeading.current?.focus();},[screen]);
   const shown=useRef(new Set<string>());
@@ -97,8 +100,21 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSel
   return <main className="lobby-main adventure-training-map" data-game-viewport="landscape">
     <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
     <section aria-label="튜토리얼 모험 지도" className={completedFinal?"tutorial-completion":undefined}>
-      <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{completedFinal?'튜토리얼 완료':screen==='result'?match.title:'튜토리얼'}</h1>
-      {screen==='map'&&onChapterSelect&&<button type="button" className="secondary tutorial-chapter-select" onClick={onChapterSelect}>챕터 선택</button>}
+      {screen==='map'&&chapterPickerEnabled?<header className="tutorial-map-header">
+        <button type="button" className="secondary tutorial-map-back" onClick={leave}>뒤로</button>
+        <div className="dawn-chapter-heading">
+          <h1>튜토리얼</h1>
+          <button ref={chapterButton} type="button" className="secondary" aria-haspopup="dialog" onClick={()=>chapterPicker.current?.showModal()}>챕터 선택</button>
+        </div>
+      </header>:<h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{completedFinal?'튜토리얼 완료':screen==='result'?match.title:'튜토리얼'}</h1>}
+      {screen==='map'&&chapterPickerEnabled&&<dialog ref={chapterPicker} className="lobby-dialog wayrune-chapter-picker" aria-label="모험 챕터 선택" onClose={()=>chapterButton.current?.focus()}>
+        <form method="dialog"><button className="secondary" autoFocus>뒤로</button></form>
+        <h2>모험 · 챕터 선택</h2>
+        <AdventureChapterChoices select={chapter=>{
+          chapterPicker.current?.close();
+          if(chapter==='dawn')enterPrairie();
+        }}/>
+      </dialog>}
       {!completedFinal&&<InlineOfflineNotice/>}
       {screen==='result'?<>
         {!completedFinal&&<p>{state?.winner===0?match.win:'같은 경기에서 다시 도전할 수 있습니다.'}</p>}
@@ -113,7 +129,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSel
           <strong>{entry.location}</strong><span>{entry.title}</span>
           <small>{progress.battle?.index===i?'이어하기':progress.completed.includes(i)?'다시 플레이':unlocked(i)?'도전':'잠김'}</small>
         </button></li>)}</ol></>}
-      <div className="adventure-training-controls"><button className="secondary" onClick={leave}>메인 화면</button>
+      <div className="adventure-training-controls">{(screen!=='map'||!chapterPickerEnabled)&&
+        <button className="secondary" onClick={leave}>{chapterPickerEnabled?'뒤로':'메인 화면'}</button>}
       <button className="secondary" onClick={skip}>튜토리얼 건너뛰기</button></div>
       {completedFinal&&<InlineOfflineNotice/>}
     </section>

@@ -2,10 +2,9 @@ import {useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import type {AccountProfile} from '../../../packages/account-protocol.ts';
 import {careerOf,emptyHeroCareer,emptyRecord,levelProgress,masteryTier,totalMatches,winPercentage} from '../../../packages/career.ts';
-import {HERO_CLASSES} from '../../../packages/engine/src/rules.ts';
 import type {HeroClass} from '../../../packages/engine/src/types.ts';
 import {rankInfo} from '../../../packages/progression.ts';
-import {catalog,className} from './data.ts';
+import {catalog,className,selectableHeroes} from './data.ts';
 import {Sigil} from './battle-pieces.tsx';
 import {LocalHeroArt} from './local-art.tsx';
 import {RankCrest,rankTitle} from './RankCrest.tsx';
@@ -75,7 +74,7 @@ export function PlayerGrowth({profile}:{profile?:AccountProfile}){
   return <section className="rh-class-growth" aria-labelledby="rh-growth-title">
     <h2 id="rh-growth-title">직업별 성장</h2>
     <div className="rh-class-grid">
-      {HERO_CLASSES.map(id=>{
+      {selectableHeroes().map(id=>{
         const stats=career?.heroes[id]??emptyHeroCareer(),level=levelProgress(stats.xp,'hero'),mastery=masteryTier(stats.xp);
         return <button key={id} type="button" className={'rh-class-tile faction-'+id} aria-label={className[id]+' 성장 상세'}
           onClick={()=>{setSelected(id);dialog.current?.showModal();}}>
