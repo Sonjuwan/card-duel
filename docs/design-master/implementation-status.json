@@ -1739,6 +1739,26 @@
         "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
         "deployment": "플레이테스트 로컬 검증 후보"
       }
+    },
+    {
+      "id": "I112",
+      "task": "T008",
+      "area": "작업 범위",
+      "state": "PAUSED",
+      "decisionId": "D212",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I112–I113",
+      "scope": "확장팩 사용·개발과 관련 공용 효과 복구 후속 작업 보류"
+    },
+    {
+      "id": "I113",
+      "task": "T029",
+      "area": "작업 범위",
+      "state": "PAUSED",
+      "decisionId": "D213",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I112–I113",
+      "scope": "총검 카드·무기 판정·전용 연출 개발 보류"
     }
   ]
 }

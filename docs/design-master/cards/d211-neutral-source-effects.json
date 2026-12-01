@@ -47,5 +47,9 @@
   "audit": "d211-neutral-source-audit.json",
   "restored": 79,
   "matching": 110,
-  "sourceUnverified": 89
+  "sourceUnverified": 89,
+  "expansionFollowup": {
+    "state": "PAUSED",
+    "decisionId": "D212"
+  }
 }

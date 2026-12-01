@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "holds": [
+    {
+      "decisionId": "D212",
+      "state": "PAUSED",
+      "scope": [
+        "all_expansions",
+        "use",
+        "design_and_development",
+        "release",
+        "D211_expansion_origin_followup"
+      ],
+      "preserve": [
+        "existing_data",
+        "design",
+        "art",
+        "save_compatibility"
+      ],
+      "resume": "explicit_user_instruction"
+    },
+    {
+      "decisionId": "D213",
+      "state": "PAUSED",
+      "scope": [
+        "bayonet_cards",
+        "bayonet_mechanics",
+        "bayonet_presentation"
+      ],
+      "extends": "D206",
+      "resume": "explicit_user_instruction"
+    }
+  ]
+}
