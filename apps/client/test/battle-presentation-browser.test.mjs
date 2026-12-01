@@ -13,16 +13,17 @@ const {catalog,version}=new CardStore().read();
 const cardData=JSON.parse(readFileSync('data/cards/'+version,'utf8'));
 const hash=createHash('sha256').update(JSON.stringify(cardData)).digest('hex');
 
-function saved(secret,behind){
+function saved(secret,behind,ranged){
   const {catalog:_,...state}=applyAction(startTutorialBattle(0,catalog),1,{type:'endTurn'});
   state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
     attacksRemaining:1,keywords:['windfury']},
     ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
+  if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
   return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
     battle:{hash,index:0,state,shown:['0','1','2','3']}};
 }
-async function open(t,secret,mobile,behind=false){
+async function open(t,secret,mobile,behind=false,ranged=false){
   const server=createSoloAppServer();
   server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -33,7 +34,7 @@ async function open(t,secret,mobile,behind=false){
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   t.after(()=>assert.deepEqual(errors,[]));
-  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind)});
+  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind,ranged)});
   await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
   const resume=async()=>{
     await page.getByRole('button',{name:'설정',exact:true}).click();
@@ -46,9 +47,15 @@ async function open(t,secret,mobile,behind=false){
     const seen=new Set();
     window.battleBeats=[];
     window.lungeTarget=undefined;
+    window.ranged={};
     const scan=()=>{
       const phase=document.querySelector('.presentation-motion');
       const secret=document.querySelector('[data-secret-phase]');
+      const projectile=document.querySelector('.battle-ranged-projectile');
+      if(projectile&&window.ranged.during===undefined){
+        window.ranged.during=document.querySelector('.enemy-hero-zone .hero-health')?.textContent;
+        window.ranged.actorMoved=Boolean(document.querySelector('.presentation-actor'));
+      }
       if(phase?.dataset.motion==='lunge')window.lungeTarget=phase.dataset.motionTarget;
       const next=[
         phase&&'motion:'+phase.dataset.motion,
@@ -121,4 +128,15 @@ test('an input during the reveal waits for handoff and reaches the engine once',
   assert.equal(await rev(),accepted);
   await page.waitForFunction(({key,accepted})=>JSON.parse(localStorage.getItem(key)).battle.state.revision>accepted,{key,accepted});
   assert.ok((await page.evaluate(()=>window.battleBeats)).includes('motion:return'));
+});
+
+test('the pistol shows a stationary projectile before changing the displayed hero health',{timeout:40000},async t=>{
+  const {page}=await open(t,undefined,true,false,true);
+  const hero=page.locator('.self-hero-zone .hero-portrait');
+  await hero.press('Enter');
+  await page.locator('.enemy-hero-zone .hero-portrait.is-targeted').press('Enter');
+  await page.waitForFunction(()=>window.ranged?.during!==undefined);
+  await page.getByRole('button',{name:/훈련 교관.*생명력 2/}).waitFor();
+  assert.deepEqual(await page.evaluate(()=>window.ranged),{during:'4',actorMoved:false});
+  assert.equal(await page.locator('.hero-immune').count(),0);
 });
