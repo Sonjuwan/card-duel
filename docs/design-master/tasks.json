@@ -552,10 +552,25 @@
       "id": "T033",
       "area": "튜토리얼·성장",
       "title": "5경기 완료와 초원길 진입 연결",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "TUTORIAL_DESIGN.md",
       "decisionId": "D179",
-      "acceptance": "5경기 승리 후 완료, 기본 카드 133장 소유, 초원길 진입, 5경기 패배 재도전, 기존 완료·스킵 보존 및 중복 지급 방지를 검증한다."
+      "acceptance": "5경기 승리 후 완료, 기본 카드 133장 소유, 초원길 진입, 5경기 패배 재도전, 기존 완료·스킵 보존 및 중복 지급 방지를 검증한다.",
+      "implementation": {
+        "branch": "codex/t033-five-battle-tutorial",
+        "commit": "987a6697a694dcf5dad1ea2e09e757687a3a665b",
+        "baseCommit": "55813db52bf8977379091416def743b1d75b999c",
+        "previousPublicSource": "aa0314634eae18a7a41d9492967eb8a04706bef2",
+        "designCommit": "3e27aa083d94deecc1b160779a5bea6c031ca5c9",
+        "version": "v0.368.0",
+        "cardVersion": "v0.31.0",
+        "deploymentCommit": "d57597c578b5146654a491bc290fe8cd7007f510",
+        "release": "9d833ea8e68c9791914dc3f7d56b93248c9c20f4260e6e61196211a4bb08cc1b",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46579869924",
+        "tests": "타입 검사, 승인 카탈로그·AI 체크섬, 회귀 1,141건(5판 집중 7건 포함), 프로덕션·PWA 빌드, 직전 배포 캐시 전환 포함 PWA 20건, 로컬 Chromium 1280×800·640×300·844×390, 공개 파일 9개 바이트 확인"
+      },
+      "notes": "I089. 플레이테스트 검증 완료. 6경기 체크포인트는 원문 보존 후 새 1경기 시작. 구 완료·건너뛰기 기록과 다른 게임 저장 보존. 정식 승격·물리 단말·iOS Safari 미확인."
     }
   ]
 }
