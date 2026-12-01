@@ -92,83 +92,27 @@
       "seats": [
         {
           "hero": "mage",
-          "health": 20,
+          "health": 10,
           "opening": [
-            "river_lizard",
+            "wolf",
             "ice_shard",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell"
+            "river_lizard"
           ],
           "draws": [
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "river_lizard",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell"
+            "river_lizard"
           ],
-          "remaining": [
-            "ice_shard",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell"
-          ]
+          "remaining": []
         },
         {
           "hero": "warrior",
-          "health": 10,
+          "health": 6,
           "opening": [
-            "recruit",
-            "knife_juggler",
-            "tutorial_training_titan"
+            "tutorial_gate_guard",
+            "tutorial_growing_guard",
+            "tutorial_late_giant"
           ],
-          "draws": [
-            "reef_scout",
-            "reef_scout",
-            "night_cat",
-            "night_cat",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell"
-          ],
-          "remaining": [
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "recruit",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell"
-          ]
+          "draws": [],
+          "remaining": []
         }
       ]
     },
@@ -254,6 +198,32 @@
             "tutorial_blank_spell",
             "tutorial_blank_spell"
           ]
+        }
+      ]
+    },
+    {
+      "title": "시작 카드 교체와 자유 경기",
+      "seats": [
+        {
+          "hero": "mage",
+          "health": 20,
+          "opening": [
+            "reef_scout",
+            "sea_giant",
+            "mountain_giant"
+          ],
+          "draws": [
+            "river_lizard",
+            "iron_bear"
+          ],
+          "remaining": []
+        },
+        {
+          "hero": "warrior",
+          "health": 20,
+          "opening": [],
+          "draws": [],
+          "remaining": []
         }
       ]
     }

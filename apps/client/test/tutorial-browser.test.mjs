@@ -5,7 +5,10 @@ import {chromium} from 'playwright';
 import legacyCheckpoint from "./fixtures/tutorial-v2-in-progress.json" with {type:"json"};
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 import {CardStore} from '../../server/card-store.ts';
-import {runner} from '../../../test/tutorial-paths.mjs';
+import {getPlayerView,rankBotActions} from '../../../packages/engine/src/index.ts';
+import {runner,hero} from '../../../test/tutorial-paths.mjs';
+
+import previousFourth from './fixtures/tutorial-v371-fourth-in-progress.json' with {type:'json'};
 
 const key='runehall-dawn-playtest:runehall-tutorial-v3';
 const oldKey='runehall-dawn-playtest:runehall-tutorial-v2';
@@ -130,18 +133,32 @@ test('First-turn arrows and the unguided second-lesson choice at three sizes',{t
       assert.equal(checkpoint.battle.state.players[0].health,2);
       assert.deepEqual(checkpoint.battle.state.players[0].hand.map(card=>card.cardId),['reef_scout','mana_burst','river_lizard','sheep_hex']);
       await drag(scout,page.locator('.friendly-board'));
-      await guide('attack-stat').waitFor();
       const explanation=page.locator('[data-tutorial-explanation="attack-stat"]');
+      const waiting=page.locator('[data-tutorial-guide-waiting="attack-stat"]');
       const toggle=page.locator('.own-hand .folded-hand');
-      await activate(toggle);
-      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      await explanation.or(waiting).waitFor();
+      const shown=(await read()).battle.shown;
+      if(await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
+      await explanation.waitFor();
       assert.equal(await page.locator('.battle-hand').isVisible(),false);
-      assert.equal(await explanation.isVisible(),true);
+      const stat=page.locator('.friendly-board .stat-attack');
+      const box=await stat.boundingBox();
+      const gap=await guide('attack-stat').locator('svg circle').evaluate(circle=>({
+        x:Number(circle.getAttribute('cx')),r:Number(circle.getAttribute('r')),
+      }));
+      assert.ok(gap.x-gap.r<box.x&&gap.x+gap.r>box.x+box.width);
       await activate(toggle);
-      assert.equal(await toggle.getAttribute('aria-expanded'),'true');
-      assert.equal(await explanation.isVisible(),true);
+      await explanation.or(waiting).waitFor();
+      assert.deepEqual((await read()).battle.shown,shown);
+      if(mobile&&await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
+      await explanation.waitFor();
       for(const id of ['attack-stat','health-stat','attack-demo']){
-        await guide(id).waitFor();
+        const blocked=page.locator(`[data-tutorial-guide-waiting="${id}"]`);
+        await guide(id).or(blocked).waitFor();
+        if(await blocked.isVisible()){
+          await activate(toggle);
+          await guide(id).waitFor();
+        }
         await activate(page.locator(`[data-tutorial-explanation="${id}"]`));
       }
       await guide('end-turn').waitFor();
@@ -195,8 +212,8 @@ test('migrates a copied six-game save, preserves its old key, and keeps a new ch
   const {openTutorial,page,button,read,turn}=await fixture(t,1280,800,false,{key:oldKey,value:old});
   await openTutorial();
   const map=page.getByRole('region',{name:'튜토리얼 모험 지도'});
-  assert.equal(await map.locator('li').count(),5);
-  assert.equal(await map.locator('li button:disabled').count(),4);
+  assert.equal(await map.locator('li').count(),6);
+  assert.equal(await map.locator('li button:disabled').count(),5);
   await button(/모험가 마을 훈련장/).click();
   await page.locator('[data-tutorial-explanation=intro]').click();
   await turn();
@@ -211,7 +228,56 @@ test('migrates a copied six-game save, preserves its old key, and keeps a new ch
   assert.deepEqual(await read(oldKey),old);
 });
 
-test('game five normal loss retries; a real final swing saves 133 IDs and opens Prairie',{timeout:100000},async t=>{
+test('the v0.371 fourth lesson resumes the same checkpoint and original opponents',{timeout:35000},async t=>{
+  const {openTutorial,page,button,activate,read}=await fixture(t,844,390,true,{key,value:previousFourth});
+  await openTutorial();
+  await activate(button(/왕국 관문/));
+  await page.locator('.phase-playing').waitFor();
+  assert.equal((await read()).battle.hash,previousFourth.battle.hash);
+  assert.deepEqual((await read()).battle.state,previousFourth.battle.state);
+  assert.ok(await page.locator('.enemy-board [data-preview-card="knife_juggler"]').isVisible());
+  assert.ok(await page.locator('.enemy-board [data-preview-card="recruit"]').isVisible());
+});
+
+test('fourth lesson: remove growth through taunt and win after surviving eight damage',{timeout:65000},async t=>{
+  const b=runner(catalog,3);
+  b.opponent().advance().play('wolf').advance();
+  const {catalog:_,...state}=b.state;
+  const checkpoint={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[]}};
+  const {openTutorial,page,button,activate,read,openHand,drag,advance}=await fixture(t,1280,800,false,{key,value:checkpoint});
+  await openTutorial();
+  await activate(button(/왕국 관문/));
+  const own=id=>page.locator(`.friendly-board [data-preview-card="${id}"]`);
+  const enemy=id=>page.locator(`.enemy-board [data-preview-card="${id}"]`);
+  const hand=id=>page.locator(`.battle-hand [data-preview-card="${id}"]`).first();
+  const face=page.locator('.enemy-hero-zone .hero-portrait');
+  await openHand();
+  await drag(hand('ice_shard'),enemy('tutorial_growing_guard'));
+  await enemy('tutorial_growing_guard').waitFor({state:'hidden'});
+  await drag(own('wolf'),enemy('tutorial_gate_guard'));
+  await enemy('tutorial_gate_guard').waitFor({state:'hidden'});
+  await advance(8);
+  await openHand();
+  await drag(hand('river_lizard'),page.locator('.friendly-board'));
+  await own('river_lizard').waitFor();
+  await advance(10);
+  await activate(page.locator('[data-tutorial-explanation="two-turns-5"]'));
+  await drag(own('river_lizard'),face);
+  await openHand();
+  await drag(hand('river_lizard'),page.locator('.friendly-board'));
+  await page.waitForFunction(()=>document.querySelectorAll('.friendly-board [data-preview-card="river_lizard"]').length===2);
+  await advance(12);
+  assert.equal((await read()).battle.state.players[0].health,2);
+  await activate(page.locator('[data-tutorial-explanation="two-turns-6"]'));
+  for(let i=0;i<2;i++){
+    await drag(own('river_lizard').and(page.locator('.is-ready')).first(),face);
+    await page.locator('.battle:not(.is-playing-fx)').waitFor();
+  }
+  await activate(button('튜토리얼 결과로 이동'));
+  assert.equal((await read()).battle.state.winner,0);
+});
+
+test('game five normal loss retries; a real final swing opens the sixth mulligan',{timeout:100000},async t=>{
   const lost=runner(catalog,4);
   lost.opponent().play('recruit').advance().advance().advance().advance().advance();
   const save=(state)=>{
@@ -257,23 +323,76 @@ test('game five normal loss retries; a real final swing saves 133 IDs and opens 
   await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.phase==='finished',key);
   assert.equal((await read()).battle.state.winner,0);
   await activate(button('튜토리얼 결과로 이동'));
-  await page.getByText('튜토리얼 완료 · 기본 카드 133종 보유').waitFor();
-  const completed=await read();
-  assert.equal(completed.finished,true);
-  assert.deepEqual(completed.completed,[0,1,2,3,4]);
-  assert.equal(new Set(completed.starterIds).size,133);
-  await activate(button('초원길로 가기'));
-  await page.getByRole('region',{name:'모험 · 여명의 길목'}).waitFor();
-  await button('덱 선택').waitFor();
-  await page.reload();
-  assert.deepEqual((await read()).starterIds,completed.starterIds);
-  await openTutorial();
-  assert.equal(await page.getByRole('region',{name:'튜토리얼 모험 지도'}).locator('li button:enabled').count(),5);
-  await activate(button('1판부터 다시 하기'));
-  await page.locator('[data-tutorial-explanation=intro]').waitFor();
-  assert.deepEqual((await read()).starterIds,completed.starterIds);
-  assert.deepEqual((await read()).completed,completed.completed);
+  assert.equal((await read()).finished,false);
+  await activate(button('다음 경기'));
+  await page.locator('.mulligan-confirm').waitFor();
+  assert.deepEqual((await read()).battle.state.players[0].hand.map(card=>catalog[card.cardId].cost),[1,10,10]);
 });
+
+for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,false]])test(
+  `sixth mulligan, resume and complete on ${width}×${height}`,{timeout:90000},async t=>{
+    const b=runner(catalog,5);
+    const save=(state)=>{
+      const {catalog:_,...copy}=state;
+      return {...fresh,current:5,completed:[0,1,2,3,4],battle:{hash,index:5,state:copy,shown:[]}};
+    };
+    const {openTutorial,page,button,activate,read,drag}=await fixture(t,width,height,mobile,{key,value:save(b.state)});
+    const open=async()=>{await openTutorial();await activate(button(/시작 카드 교체와 자유 경기/));};
+    await open();
+    await page.getByText(/1마나 카드를 남기면/).waitFor();
+    for(const id of ['sea_giant','mountain_giant'])await activate(page.locator(`.mulligan-arena [data-preview-card="${id}"]`));
+    await activate(button('확정 (2장 교체)'));
+    await page.locator('.phase-playing').waitFor();
+    const state=(await read()).battle.state;
+    assert.deepEqual(state.players[0].hand.map(card=>catalog[card.cardId].cost),[1,2,3]);
+    assert.deepEqual(state.players.map(player=>player.health),[20,20]);
+    assert.equal(await page.locator('[data-tutorial-guide]').count(),0);
+    await page.reload();await open();await page.locator('.phase-playing').waitFor();
+    assert.deepEqual((await read()).battle.state,state);
+
+    if(width===844){
+      await activate(button('전투 설정'));
+      page.once('dialog',dialog=>void dialog.accept());
+      await button('항복하기').click();
+      await activate(button('튜토리얼 결과로 이동'));
+      await activate(button('다시 도전'));
+      await page.locator('.phase-mulligan').waitFor();
+      assert.equal((await read()).finished,false);
+    }
+
+    b.move({type:'mulligan',replace:b.state.players[0].hand.slice(1).map(card=>card.instanceId)});
+    let lethal;
+    for(let n=0;n<500&&b.state.phase==='playing';n++){
+      if(b.state.activePlayer===1){b.opponent();continue;}
+      const action=rankBotActions(getPlayerView(b.state,0),b.state.catalog,0,6)[0]??{type:'endTurn'};
+      const before=b.state;
+      b.move(action);
+      if(b.state.winner===0)lethal={action,before};
+    }
+    assert.ok(lethal);
+    assert.equal(lethal.action.type,'attack');
+    assert.deepEqual(lethal.action.target,hero(1));
+    await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key,value:save(lethal.before)});
+    await page.reload();await open();
+    await drag(page.locator(`[data-preview-minion="${lethal.action.attackerId}"]`),page.locator('.enemy-hero-zone .hero-portrait'));
+    await activate(button('튜토리얼 결과로 이동'));
+    const complete=page.getByRole('heading',{name:'튜토리얼 완료'});
+    await complete.waitFor();
+    const award=page.getByText('기본 카드 133장 보유');
+    const next=button('초원길로 가기');
+    for(const item of [complete,award,next]){
+      const rect=await item.boundingBox();
+      assert.ok(rect&&rect.x>=0&&rect.y>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=height);
+    }
+    const done=await read();
+    assert.equal(done.finished,true);
+    assert.deepEqual(done.completed,[0,1,2,3,4,5]);
+    assert.equal(new Set(done.starterIds).size,133);
+    await activate(next);
+    await page.getByRole('region',{name:'모험 · 여명의 길목'}).waitFor();
+    await page.reload();
+    assert.deepEqual((await read()).starterIds,done.starterIds);
+  });
 
 test('lesson three skips the mulligan and restores a compatible opening', {timeout:35000},async t=>{
   const {openTutorial,page,button,read}=await fixture(t,1280,800,false,{key,value:{...fresh,current:2,completed:[0,1]}});
@@ -292,6 +411,19 @@ test('lesson three skips the mulligan and restores a compatible opening', {timeo
   await throughMap();
   await page.locator('.phase-playing').waitFor();
   assert.deepEqual((await read()).battle.state,checkpoint.state);
+  const third=runner(catalog,2);
+  third.advance().play('__coin').play('swift_horse').attack('swift_horse',third.enemy('tutorial_roadblock')).advance();
+  const {catalog:_,...state}=third.state;
+  await page.evaluate(({key,state})=>{
+    const p=JSON.parse(localStorage.getItem(key));
+    p.battle.state=state;
+    localStorage.setItem(key,JSON.stringify(p));
+  },{key,state});
+  await page.reload();await throughMap();
+  await page.locator('.phase-playing.my-turn').waitFor();
+  await page.waitForTimeout(200);
+  assert.equal(await page.locator('[data-tutorial-guide]').count(),0);
+
 });
 
 for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,true]])test(

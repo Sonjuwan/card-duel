@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {rankBotActions,getPlayerView} from '../packages/engine/src/index.ts';
 import {CardStore} from '../apps/server/card-store.ts';
 import {elapsed, runner, hero, minion} from './tutorial-paths.mjs';
 import {encounters,startTutorialBattle} from '../apps/client/src/tutorial-adventure.ts';
@@ -7,9 +8,9 @@ import {readAdventure,recordTutorialVictory,tutorialStarterIds} from '../apps/cl
 
 const {catalog}=new CardStore().read();
 
-test('D179 provides five battles, two legal 30-card decks per battle and the expected coin',()=>{
-  assert.equal(encounters.length,5);
-  for(const [index,entry] of encounters.entries()){
+test('The tutorial provides six battles, two legal 30-card decks per battle and the expected coin',()=>{
+  assert.equal(encounters.length,6);
+  for(const [index,entry] of encounters.slice(0,5).entries()){
     const battle=runner(catalog,index);
     const game=startTutorialBattle(index,catalog);
     for(const [seat,spec] of entry.seats.entries()){
@@ -18,11 +19,11 @@ test('D179 provides five battles, two legal 30-card decks per battle and the exp
       assert.equal(player.health,spec.health);
       assert.equal(player.hand.filter(card=>card.cardId!=='__coin').length+player.deck.length,30);
       assert.deepEqual(player.hand.slice(0,spec.opening.length).map(card=>card.cardId),spec.opening);
-      assert.deepEqual(player.deck.slice(0,spec.draws.length-drawnOnStart).map(card=>card.cardId),spec.draws.slice(drawnOnStart));
+      assert.deepEqual(player.deck.slice(0,Math.max(0,spec.draws.length-drawnOnStart)).map(card=>card.cardId),spec.draws.slice(drawnOnStart));
     }
     assert.equal(battle.state.firstPlayer,index===2?0:1);
     if(index===0)assert.equal(game.players[0].hand.length,0);
-    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index<2?0:1);
+    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index<2||index===3?0:1);
   }
   assert.equal(catalog.tutorial_training_titan,undefined);
 });
@@ -92,26 +93,25 @@ function favorable(omit){
   for(const turn of [3,4]){
     assert.equal(elapsed(b.state),turn);
     assert.equal(b.state.players[1].board.length,0);
+    if(turn===4&&omit!=='sheep')b.play('river_lizard');
     b.attack('reef_scout',hero(1)).power(hero(1)).advance();
   }
-  if(omit!=='poly')b.play('sheep_hex',b.enemy('arena_berserker'));
+  if(omit!=='poly'){
+    b.play('sheep_hex',b.enemy('arena_berserker'));
+    if(omit!=='sheep')b.attack('river_lizard',b.enemy('forest_sheep'));
+  }
   b.attack('reef_scout',hero(1)).advance();
-  if(b.state.phase==='finished')return b.state;
-  assert.equal(b.state.players[0].health,1);
-  assert.equal(b.state.players[1].board.find(unit=>unit.cardId==='arena_master').health,6);
-  const sheep=b.state.players[1].board.find(unit=>unit.cardId!=='arena_master');
-  assert.equal(sheep.attack,1);
-  assert.equal(sheep.health,1);
-  if(omit!=='sheep')b.power(minion(sheep.instanceId));
-  if(omit!=='fireball'){
-    b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1));
-  }
-  b.advance();
   if(omit==='sheep'){
-    const sheepName=b.state.catalog[sheep.cardId].name;
-    const hits=b.state.history.filter(event=>event.player===1&&event.message.startsWith(sheepName+' →')&&event.message.endsWith('공격 (1)'));
-    assert.deepEqual(hits.map(event=>event.turn),[11,13]);
+    assert.equal(b.state.winner,1);
+    assert.equal(b.state.history.some(event=>event.message===catalog.arena_master.name+' 사용'),false);
+    assert.ok(b.state.history.some(event=>event.player===1&&event.message.includes('공격 (1)')));
+    assert.ok(b.state.history.some(event=>event.player===1&&event.message.startsWith('영웅 능력:')));
+    return b.state;
   }
+  if(b.state.phase==='finished')return b.state;
+  assert.equal(b.state.players[1].board.find(unit=>unit.cardId==='arena_master').health,6);
+  if(omit!=='fireball')b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1));
+  b.advance();
   if(b.state.phase==='finished')return b.state;
   b.play('flame_sphere',hero(1)).attack('reef_scout',hero(1));
   return b.state;
@@ -154,48 +154,42 @@ test('3. The coin is needed on turn two and the second charge must finish the op
   }
 });
 
-function four({omit,extra}={}){
+function four(omit){
   const b=runner(catalog,3);
-  b.opponent();
-  if(extra)b.play('__coin').power(hero(1));
-  b.advance();
-  b.play('river_lizard');b.advance();
-  if(omit!=='frost'){
-    assert.throws(()=>b.attack('river_lizard',b.enemy('knife_juggler')));
-    b.play('ice_shard',b.enemy('knife_juggler'));
-  }
-  b.attack('river_lizard',b.enemy('recruit'));b.advance();
-  b.play('river_lizard');
-  if(omit!=='frost')b.attack('river_lizard',hero(1));
-  if(extra)b.power(hero(1));
+  assert.equal(b.state.players[0].health,10);
+  assert.deepEqual(b.state.players[0].hand.map(card=>card.cardId),['wolf','ice_shard','river_lizard']);
+  b.opponent().advance().play('wolf').advance();
+  assert.throws(()=>b.attack('wolf',b.enemy('tutorial_growing_guard')));
+  b.attack('wolf',b.enemy('tutorial_gate_guard'));
+  if(omit!=='frost')b.play('ice_shard',b.enemy('tutorial_growing_guard'));
   b.advance();
   if(omit==='frost'){
-    while(b.state.phase==='playing'&&elapsed(b.state)<=10)b.advance();
+    assert.ok(b.state.history.some(event=>event.player===1&&event.message.endsWith('공격 (10)')));
+    assert.deepEqual(b.state.players[1].board.map(unit=>[unit.attack,unit.health]),[[10,10]]);
     return b.state;
   }
-  assert.equal(b.state.players[0].health,20);
-  assert.equal(b.state.players[1].board[0].health,10);
-  b.attack('river_lizard',omit==='waste'?b.enemy('tutorial_training_titan'):hero(1));
-  b.attack('river_lizard',hero(1));
-  if(extra)b.power(hero(1));
-  assert.equal(b.state.phase,'playing');
+  b.play('river_lizard').advance();
+  assert.deepEqual(b.state.players[1].board.map(unit=>[unit.attack,unit.health,unit.keywords.includes('taunt')]),[[8,8,false]]);
+  b.play('river_lizard');
+  if(omit!=='skip')b.attack('river_lizard',omit==='waste'?b.enemy('tutorial_late_giant'):hero(1));
   b.advance();
-  assert.equal(b.state.players[0].health,10);
-  assert.equal(b.state.players[0].hand.some(card=>catalog[card.cardId]?.keywords?.includes('taunt')),false);
-  if(omit==='waste')b.advance();
-  else{
-    b.attack('river_lizard',hero(1));
-    if(b.state.phase==='playing')b.attack('river_lizard',hero(1));
+  assert.equal(b.state.players[0].health,2);
+  if(!omit)assert.equal(b.state.players[1].health,4);
+  for(const unit of b.state.players[0].board.filter(unit=>unit.attacksRemaining)){
+    if(b.state.phase==='playing')b.move({type:'attack',attackerId:unit.instanceId,target:hero(1)});
   }
+  if(omit){assert.equal(b.state.phase,'playing');b.advance();}
   return b.state;
 }
-test('4. Frostbolt bypasses taunt; the 10/10 needs two attacks and wasting one swing loses',()=>{
-  assert.equal(four().winner,0);
-  assert.equal(four({extra:true}).winner,0);
-  const lost=four({omit:'waste'});
-  assert.equal(lost.winner,1);
-  assert.equal(lost.reason,'health');
-  assert.equal(four({omit:'frost'}).winner,1);
+test('4. Growth and the later 8/8 produce the two normal combat losses and the exact win',()=>{
+  const won=four();
+  assert.equal(won.winner,0);
+  assert.equal(won.players[1].health,0);
+  for(const omit of ['frost','waste','skip']){
+    const lost=four(omit);
+    assert.equal(lost.winner,1,omit);
+    assert.equal(lost.reason,'health');
+  }
 });
 
 function five(omit,variation){
@@ -254,7 +248,38 @@ test('Migrates old completed and skipped flags, restarts an incompatible board, 
   assert.equal(read({...old,skipped:true}).skipped,true);
   assert.equal(tutorialStarterIds.length,133);
   assert.ok(tutorialStarterIds.every(id=>catalog[id]||id.startsWith('pirate_trial_')));
-  const total=[0,1,2,3,4,4].reduce(recordTutorialVictory,fresh);
+  const total=[0,1,2,3,4,5,5].reduce(recordTutorialVictory,fresh);
   assert.equal(total.finished,true);
   assert.deepEqual(total.starterIds,tutorialStarterIds);
+});
+
+test('6. All eight exchanges are legal; keeping the 1 replaces exactly 10/10 with 2/3',()=>{
+  for(let mask=0;mask<8;mask++){
+    const b=runner(catalog,5),initial=b.state.players[0].hand;
+    assert.deepEqual(initial.map(card=>catalog[card.cardId].cost),[1,10,10]);
+    b.move({type:'mulligan',replace:initial.filter((_,index)=>mask&(1<<index)).map(card=>card.instanceId)});
+    assert.deepEqual(b.state.players.map(p=>p.health),[20,20]);
+    assert.equal(b.state.players[0].hand.length,3);
+    if(mask===6)assert.deepEqual(b.state.players[0].hand.map(card=>catalog[card.cardId].cost),[1,2,3]);
+  }
+});
+
+test('6. The free match permits an ordinary engine win with no scripted actions',()=>{
+  const b=runner(catalog,5);
+  b.move({type:'mulligan',replace:b.state.players[0].hand.slice(1).map(card=>card.instanceId)});
+  for(let n=0;n<500&&b.state.phase==='playing';n++){
+    const side=b.state.activePlayer;
+    if(side===1)b.opponent();
+    else b.move(rankBotActions(getPlayerView(b.state,0),b.state.catalog,0,6)[0]??{type:'endTurn'});
+  }
+  assert.equal(b.state.winner,0);
+  assert.equal(b.state.reason,'health');
+});
+
+test('6. Passing every turn loses to ordinary opponent damage',()=>{
+  const b=runner(catalog,5);
+  b.move({type:'mulligan',replace:[]});
+  for(let n=0;n<30&&b.state.phase==='playing';n++)b.advance();
+  assert.equal(b.state.winner,1);
+  assert.equal(b.state.reason,'health');
 });

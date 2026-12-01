@@ -53,16 +53,12 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
       if(playable('swift_horse'))return {id:'charge',from:showCard('swift_horse'),to:board,text:'해안의 습격자를 전장에 내세요.'};
       if(playable('__coin'))return {id:'coin',from:showCard('__coin'),text:'동전으로 이번 턴 마나를 3으로 늘리세요.'};
     }
-    if(turn===3){
-      if(charger)return {id:'charge-finish',from:minion(charger.instanceId),to:foe,text:'상대 영웅을 공격해 전투를 끝내세요.'};
-      if(playable('swift_horse'))return {id:'charge',from:showCard('swift_horse'),to:board,text:'두 번째 해안의 습격자를 전장에 내세요.'};
-    }
   }
   if(index===3){
-    const juggler=enemy.board.find(unit=>unit.cardId==='knife_juggler');
-    if(turn===3&&juggler&&playable('ice_shard'))
-      return {id:'frostbolt',from:showCard('ice_shard'),to:minion(juggler.instanceId),text:'주문은 도발 뒤도 겨눌 수 있어요. 얼음 화살로 곡예사를 잡으세요.'};
-    if(!seen.has('two-turns-'+turn)&&(turn===5&&own.health+own.armor>10||turn===6)&&enemy.board.some(unit=>unit.cardId==='tutorial_training_titan'))
+    const growth=enemy.board.find(unit=>unit.cardId==='tutorial_growing_guard'||unit.cardId==='knife_juggler');
+    if(turn===3&&growth&&playable('ice_shard'))
+      return {id:'frostbolt',from:showCard('ice_shard'),to:minion(growth.instanceId),text:'주문은 도발 뒤도 겨눌 수 있어요. 얼음 화살로 뒤의 위협을 제거하세요.'};
+    if(!seen.has('two-turns-'+turn)&&[5,6].includes(turn)&&enemy.board.some(unit=>['tutorial_late_giant','tutorial_training_titan'].includes(unit.cardId)))
       return {id:'two-turns-'+turn,from:foe,reading:true,text:turn===5?'거인의 공격은 한 번 버틸 수 있어요. 두 턴에 나눠 적 영웅을 공격하세요.':'이번 턴에 남은 공격을 모아 적 영웅을 마무리하세요.'};
   }
   if(index===4){
@@ -81,22 +77,39 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
 }
 
 type Point={x:number;y:number};
-type GuideFrame={step:Step;from:Point;to:Point};
-function center(field:HTMLElement,selector:string):Point|undefined{
-  const node=field.querySelector(selector);
-  const rect=node?.getBoundingClientRect();
-  if(!rect?.width||!rect.height||!visible(node))return;
-  return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+type GuideFrame={step:Step;from?:Point;to?:Point;radius:number;waiting?:boolean};
+function targetRect(field:HTMLElement,selector:string){
+  const node=field.querySelector(selector),rect=node?.getBoundingClientRect();
+  return rect?.width&&rect.height&&visible(node)?rect:undefined;
+}
+const middle=(rect:DOMRect):Point=>({x:rect.left+rect.width/2,y:rect.top+rect.height/2});
+function overlaps(a:DOMRect,b:DOMRect){
+  return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;
 }
 
 function measureGuide(state:GameState,index:number,field:HTMLElement,shown:Set<string>):GuideFrame|undefined{
   const step=nextStep(state,index,field,shown);
-  const from=step&&center(field,step.from);
-  if(!step||!from)return;
-  const tip=step.to?center(field,step.to):from;
-  if(!tip)return;
-  const origin=step.to?from:{x:from.x,y:Math.max(3,from.y-29)};
-  return {step,from:origin,to:tip};
+  if(!step)return;
+  const source=targetRect(field,step.from),target=step.to?targetRect(field,step.to):source;
+  if(!source||!target)return;
+  const stat=step.id==='attack-stat'||step.id==='health-stat';
+  const compact=window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches;
+  if(index===1&&stat&&compact){
+    const cards=field.querySelectorAll('.own-hand[data-hand-open=true] .battle-hand .battle-card');
+    if([...cards].some(card=>visible(card)&&overlaps(card.getBoundingClientRect(),target)))
+      return {step,radius:0,waiting:true};
+  }
+  const radius=stat?Math.hypot(target.width,target.height)/2+4:Math.min(34,Math.max(22,Math.min(target.width,target.height)*.45));
+  const to=middle(target);
+  if(stat){
+    const side=step.id==='attack-stat'?-1:1;
+    return {step,from:{x:to.x+side*(radius+36),y:to.y-radius-30},to,radius};
+  }
+  const origin=middle(source);
+  const center={x:window.innerWidth/2,y:window.innerHeight*.46};
+  const from=step.to&&Math.hypot(origin.x-to.x,origin.y-to.y)>radius+30?origin:
+    Math.hypot(center.x-to.x,center.y-to.y)>radius+35?center:{x:to.x,y:to.y-65};
+  return {step,from,to,radius};
 }
 
 export function TutorialGuide({field,state,index,shown,intro,dismissIntro,remember}:{field:HTMLElement;state:GameState;index:number;shown:Set<string>;intro:string;dismissIntro:()=>void;remember:()=>void}){
@@ -105,18 +118,22 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
     const update=()=>{
       const frame=measureGuide(state,index,field,shown);
       setFrame(old=>old&&frame&&old.step.id===frame.step.id&&old.step.text===frame.step.text&&
-        old.from.x===frame.from.x&&old.from.y===frame.from.y&&old.to.x===frame.to.x&&old.to.y===frame.to.y?old:frame);
+        old.from?.x===frame.from?.x&&old.from?.y===frame.from?.y&&old.to?.x===frame.to?.x&&old.to?.y===frame.to?.y&&old.radius===frame.radius&&old.waiting===frame.waiting?old:frame);
     };
     update();
     const timer=setInterval(update,100);
     return()=>clearInterval(timer);
   },[field,state,index,shown]);
   if(intro&&!field.querySelector('.battle-opening'))return <Explanation field={field} id="intro" text={intro} advance={dismissIntro}/>;
+  if(index===5&&state.phase==='mulligan')
+    return <p role="status" className="adventure-training-hint tutorial-mulligan-hint">바꿀 카드를 누른 뒤 확정을 누르세요. 1마나 카드를 남기면 첫 턴부터 움직일 수 있어요.</p>;
   if(!frame)return null;
-  const {step,from,to}=frame;
+  const {step,from,to,radius}=frame;
+  if(frame.waiting)return <p role="status" className="adventure-training-hint" data-tutorial-guide-waiting={step.id}>손패를 접으면 수치 설명을 이어 볼 수 있어요.</p>;
+  if(!from||!to)return null;
   const length=Math.hypot(to.x-from.x,to.y-from.y);
   const start=length>36?18/length:0;
-  const stop=length>36?1-18/length:1;
+  const stop=Math.max(start,1-(radius+2)/Math.max(1,length));
   const at=(fraction:number)=>({x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction});
   return <div className="tutorial-guide" data-tutorial-guide={step.id}>
     {step.reading?<Explanation field={field} key={step.id} id={step.id} text={step.text} advance={()=>{
@@ -129,6 +146,7 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
       <defs><marker id="tutorial-guide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
         <path d="M0 0 10 5 0 10Z" fill="currentColor"/>
       </marker></defs>
+      <circle cx={to.x} cy={to.y} r={radius} fill="none"/>
       <line x1={at(start).x} y1={at(start).y} x2={at(stop).x} y2={at(stop).y} markerEnd="url(#tutorial-guide-arrow)"/>
     </svg>
   </div>;

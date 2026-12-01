@@ -92,19 +92,20 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSel
     {error&&<p role="status" className="adventure-training-hint">{error}</p>}
     <button type="button" className="secondary adventure-training-skip" onClick={skip}>튜토리얼 건너뛰기</button>
   </main>;
+  const completedFinal=screen==='result'&&index===lastEncounter&&state?.winner===0;
   const unlocked=(i:number)=>i===0||progress.completed.includes(i-1);
   return <main className="lobby-main adventure-training-map" data-game-viewport="landscape">
     <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
-    <section aria-label="튜토리얼 모험 지도">
-      <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{screen==='result'?match.title:'튜토리얼'}</h1>
+    <section aria-label="튜토리얼 모험 지도" className={completedFinal?"tutorial-completion":undefined}>
+      <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{completedFinal?'튜토리얼 완료':screen==='result'?match.title:'튜토리얼'}</h1>
       {screen==='map'&&onChapterSelect&&<button type="button" className="secondary tutorial-chapter-select" onClick={onChapterSelect}>챕터 선택</button>}
-      <InlineOfflineNotice/>
+      {!completedFinal&&<InlineOfflineNotice/>}
       {screen==='result'?<>
-        <p>{state?.winner===0?match.win:'같은 경기에서 다시 도전할 수 있습니다.'}</p>
+        {!completedFinal&&<p>{state?.winner===0?match.win:'같은 경기에서 다시 도전할 수 있습니다.'}</p>}
         {state?.winner===0&&index<lastEncounter&&<button onClick={()=>open(index+1)}>다음 경기</button>}
         {state?.winner!==0&&<button onClick={()=>open(index)}>다시 도전</button>}
-        {index===lastEncounter&&state?.winner===0&&<p>튜토리얼 완료 · 기본 카드 {progress.starterIds?.length??tutorialStarterIds.length}종 보유</p>}
-        {index===lastEncounter&&state?.winner===0&&<button onClick={finish}>초원길로 가기</button>}
+        {completedFinal&&<p className="tutorial-completion-award">기본 카드 {tutorialStarterIds.length}장 보유</p>}
+        {completedFinal&&<button className="tutorial-completion-primary" onClick={finish}>초원길로 가기</button>}
         <button className="secondary" onClick={()=>setScreen('map')}>모험 지도</button>
       </>:<>{progress.finished&&<button onClick={()=>open(0)}>1판부터 다시 하기</button>}<ol className="adventure-training-stops">{encounters.map((entry,i)=><li key={entry.title}>
         <button disabled={!unlocked(i)} aria-current={i===progress.current?'step':undefined}
@@ -114,6 +115,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSel
         </button></li>)}</ol></>}
       <div className="adventure-training-controls"><button className="secondary" onClick={leave}>메인 화면</button>
       <button className="secondary" onClick={skip}>튜토리얼 건너뛰기</button></div>
+      {completedFinal&&<InlineOfflineNotice/>}
     </section>
   </main>;
 }

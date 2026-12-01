@@ -20,7 +20,7 @@ export type SavedTutorialBattle={firstLessonRevision?:1;secondLessonRevision?:1;
 export type AdventureProgress={version:3;seen:boolean;started:boolean;current:number;completed:number[];finished:boolean;skipped:boolean;
   battle?:SavedTutorialBattle;starterIds?:string[]};
 const key=()=>dawnPlaytestStorageKey('runehall-tutorial-v3');
-const encounters=[0,1,2,3,4];
+const encounters=[0,1,2,3,4,5];
 
 export function readAdventure(storage?:Pick<Storage,'getItem'>):AdventureProgress{
   const initial:AdventureProgress={version,seen:false,started:false,current:0,completed:[],finished:false,skipped:false};
@@ -35,7 +35,7 @@ export function readAdventure(storage?:Pick<Storage,'getItem'>):AdventureProgres
   const finished=legacy.finished===true;
   const skipped=legacy.skipped===true||Array.isArray(legacy.skipped)&&legacy.skipped.length>0||legacy.version===1&&!legacy.started;
   // Legacy boards use different hands, health, and turn scripts. Keep the old key intact and start the new lessons at game one.
-  return {...initial,seen:true,started:legacy.started===true,current:finished?4:0,completed:finished?[...encounters]:[],finished,skipped};
+  return {...initial,seen:true,started:legacy.started===true,current:finished?4:0,completed:finished?encounters.slice(0,5):[],finished,skipped};
 }
 export function writeAdventure(progress:AdventureProgress){
   try{localStorage.setItem(key(),JSON.stringify(progress));}catch{}
@@ -43,6 +43,6 @@ export function writeAdventure(progress:AdventureProgress){
 
 export function recordTutorialVictory(progress:AdventureProgress,index:number):AdventureProgress{
   const completed=[...new Set([...progress.completed,index])].sort((a,b)=>a-b);
-  if(index!==4||!encounters.every(value=>completed.includes(value)))return {...progress,completed};
+  if(index!==5||!encounters.every(value=>completed.includes(value)))return {...progress,completed};
   return {...progress,completed,finished:true,starterIds:[...new Set([...(progress.starterIds??[]),...tutorialStarterIds])]};
 }
