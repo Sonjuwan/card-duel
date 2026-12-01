@@ -16,14 +16,14 @@ const {catalog,cards}=new CardStore().read();
 const hash=createHash('sha256').update(JSON.stringify(cards)).digest('hex');
 const fresh={version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false};
 
-async function fixture(t,width,height,mobile,prepare){
+async function fixture(t,width,height,mobile,prepare,reducedMotion='reduce'){
   const server=createSoloAppServer();
   server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
-  const context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,reducedMotion});
   if(prepare)await context.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(value));},prepare);
   const page=await context.newPage();
   const errors=[];
@@ -330,7 +330,7 @@ test('game five normal loss retries; a real final swing opens the sixth mulligan
 });
 
 for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,false]])test(
-  `sixth mulligan, resume and complete on ${width}×${height}`,{timeout:90000},async t=>{
+  `sixth mulligan, resume and complete on ${width}×${height}`,{timeout:130000},async t=>{
     const b=runner(catalog,5);
     const save=(state)=>{
       const {catalog:_,...copy}=state;
@@ -351,9 +351,18 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
     assert.deepEqual((await read()).battle.state,state);
 
     if(width===844){
-      await activate(button('전투 설정'));
-      page.once('dialog',dialog=>void dialog.accept());
-      await button('항복하기').click();
+      // Lose through ordinary combat from the real mulligan screen.
+      for(let n=0;n<12&&(await read()).battle.state.phase==='playing';n++){
+        const prior=(await read()).battle.state.turn;
+        await activate(button('턴 종료'));
+        await page.waitForFunction(({key,prior})=>{
+          const s=JSON.parse(localStorage.getItem(key)).battle.state;
+          return s.phase==='finished'||s.turn>prior&&s.activePlayer===0;
+        },{key,prior});
+      }
+      const lost=(await read()).battle.state;
+      assert.equal(lost.winner,1);
+      assert.equal(lost.reason,'health');
       await activate(button('튜토리얼 결과로 이동'));
       await activate(button('다시 도전'));
       await page.locator('.phase-mulligan').waitFor();
@@ -483,4 +492,109 @@ for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,tru
     assert.equal((await read()).battle.state.players[1].health,2);
   }
   await pointer?.detach();
+});
+
+test('folded hand guides the tap before showing the charge-card drag', {timeout:45000},async t=>{
+  const b=runner(catalog,2).advance().play('__coin');
+  const {catalog:_,...state}=b.state;
+  const saved={...fresh,current:2,completed:[0,1],battle:{hash,index:2,state,shown:[],thirdLessonRevision:1}};
+  const {openTutorial,page,button,activate}=await fixture(t,640,300,true,{key,value:saved});
+  await openTutorial();
+  await activate(button(/초원의 갈림길/));
+  const guide=page.locator('.tutorial-guide svg circle').last();
+  await guide.waitFor();
+  const hand=page.locator('.folded-hand[aria-expanded=false]');
+  const capture=process.env.WAYRUNE_AUDIT_CAPTURE;
+  if(capture)await page.screenshot({path:`${capture}/folded-hand-after.png`});
+  const ringAt=async locator=>{
+    const box=await locator.boundingBox();
+    const [x,y]=await guide.evaluate(ring=>['cx','cy'].map(k=>Number(ring.getAttribute(k))));
+    assert.ok(Math.abs(x-box.x-box.width/2)<1&&Math.abs(y-box.y-box.height/2)<1,`ring (${x}, ${y}) matches ${JSON.stringify(box)}`);
+  };
+  await ringAt(hand);
+  await activate(hand);
+  await page.locator('[data-tutorial-guide=charge]').waitFor();
+  await ringAt(page.locator('.friendly-board .minion-row'));
+});
+
+test('a lethal tutorial attack keeps its size and renders impact before death and input handoff', {timeout:45000},async t=>{
+  const b=runner(catalog,3).opponent().advance().play('wolf').advance();
+  const {catalog:_,...state}=b.state;
+  const saved={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[]}};
+  const {openTutorial,page,button,activate,drag,openHand,read,turn}=await fixture(t,844,390,true,{key,value:saved},'no-preference');
+  await openTutorial();
+  await activate(button(/왕국 관문/));
+  await turn();
+  const enemy=page.locator('[data-preview-card=tutorial_gate_guard]');
+  const wolf=page.locator('.friendly-board [data-preview-card=wolf]');
+  const id=await enemy.getAttribute('data-preview-minion');
+  await page.evaluate(id=>{
+    const trace=window.tutorialImpact={steps:[],sizes:[]};
+    const record=label=>{if(!trace.steps.includes(label))trace.steps.push(label);};
+    const fill=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(text,...args){
+      if(this.canvas.matches('.battle-fx-canvas')&&/^[−-]3$/.test(text))record('damage');
+      return fill.call(this,text,...args);
+    };
+    const observer=new MutationObserver(()=>{
+      const motion=document.querySelector('.presentation-motion')?.dataset.motion;
+      const target=document.querySelector(`[data-preview-minion="${id}"]`);
+      if(motion)record(motion);
+      if(target?.querySelector('.motion-delta.damage')||document.querySelector('.motion-delta.damage'))record('damage');
+      if(!target)record('removed');
+    });
+    observer.observe(document.querySelector('.battle-arena'),{subtree:true,childList:true,attributes:true});
+    const sample=()=>{
+      const actor=document.querySelector('.presentation-actor');
+      if(actor){
+        const {width,height}=actor.getBoundingClientRect();
+        trace.sizes.push([width,height]);
+      }
+      if(!trace.steps.includes('removed')||actor)requestAnimationFrame(sample);
+      else{
+        observer.disconnect();
+        CanvasRenderingContext2D.prototype.fillText=fill;
+      }
+    };
+    requestAnimationFrame(sample);
+  },id);
+  await drag(wolf,enemy);
+  await enemy.waitFor({state:'detached'});
+  await page.locator('.presentation-motion').waitFor({state:'detached'});
+  const trace=await page.evaluate(()=>window.tutorialImpact);
+  assert.ok(trace.steps.indexOf('lunge')>=0&&trace.steps.indexOf('contact')>trace.steps.indexOf('lunge'),JSON.stringify(trace.steps));
+  assert.ok(trace.steps.indexOf('damage')>=0&&trace.steps.indexOf('removed')>trace.steps.indexOf('damage'),JSON.stringify(trace.steps));
+  assert.ok(trace.sizes.length>4);
+  assert.ok(trace.sizes.every(([w,h])=>Math.abs(w-trace.sizes[0][0])<1&&Math.abs(h-trace.sizes[0][1])<1));
+  const combat=(await read()).battle.state;
+  await openHand();
+  await drag(page.locator('.battle-hand [data-preview-card=ice_shard]'),page.locator('[data-preview-card=tutorial_growing_guard]'));
+  await page.waitForFunction(({key,revision})=>JSON.parse(localStorage.getItem(key)).battle.state.revision===revision+1,{key,revision:combat.revision});
+  await page.locator('[data-preview-card=tutorial_growing_guard]').waitFor({state:'detached'});
+  assert.equal((await read()).battle.state.players[1].board.length,0);
+});
+
+test('one mobile result tap stops on the second lesson result', {timeout:45000},async t=>{
+  const b=runner(catalog,1).opponent().play('reef_scout').advance();
+  b.play('mana_burst').attack('reef_scout',hero(1)).advance();
+  b.attack('reef_scout',hero(1)).power(hero(1)).advance();
+  b.play('river_lizard').attack('reef_scout',hero(1)).power(hero(1)).advance();
+  b.play('sheep_hex',b.enemy('arena_berserker')).attack('river_lizard',b.enemy('forest_sheep')).attack('reef_scout',hero(1)).advance();
+  b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1)).advance();
+  b.play('flame_sphere',hero(1));
+  const {catalog:_,...state}=b.state;
+  const saved={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:['first-attack'],secondLessonRevision:1}};
+  const {openTutorial,page,button,activate,drag,read}=await fixture(t,640,300,true,{key,value:saved});
+  await openTutorial();
+  await activate(button(/유리한 교환/));
+  await drag(page.locator('.friendly-board [data-preview-card=reef_scout]'),page.locator('.enemy-hero-zone .hero-portrait'));
+  await activate(button('튜토리얼 결과로 이동'));
+  const next=button('다음 경기');
+  await next.waitFor();
+  assert.equal((await read()).current,1);
+  assert.equal((await read()).battle.state.winner,0);
+  if(process.env.WAYRUNE_AUDIT_CAPTURE)await page.screenshot({path:`${process.env.WAYRUNE_AUDIT_CAPTURE}/result-after-640.png`});
+  await activate(next);
+  await page.locator('[data-tutorial-explanation=intro]').waitFor();
+  assert.equal((await read()).current,2);
 });
