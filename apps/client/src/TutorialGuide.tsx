@@ -88,15 +88,23 @@ function overlaps(a:DOMRect,b:DOMRect){
 }
 
 function measureGuide(state:GameState,index:number,field:HTMLElement,shown:Set<string>):GuideFrame|undefined{
-  const step=nextStep(state,index,field,shown);
-  if(!step)return;
-  const source=targetRect(field,step.from),target=step.to?targetRect(field,step.to):source;
+  const next=nextStep(state,index,field,shown);
+  if(!next)return;
+  const covers=(rect:DOMRect)=>[...field.querySelectorAll(
+    '.own-hand[data-hand-open=true]:not([data-hand-obscured=true]) .battle-hand .battle-card',
+  )].some(card=>visible(card)&&overlaps(card.getBoundingClientRect(),rect));
+  const sourceRect=targetRect(field,next.from);
+  const mustFold=Boolean(sourceRect&&['first-attack','charge-clear','weapon-attack'].includes(next.id)&&covers(sourceRect));
+  const step=mustFold?{...next,from:hand,text:'손패를 접은 뒤 공격하세요.'}
+    :next.from===hand?{...next,text:'손패를 눌러 카드를 펼쳐 보세요.'}:next;
+  // A folded hand is a tap target. A card's drag destination only makes sense once it is visible.
+  const dragTarget=step.from===hand?undefined:step.to;
+  const source=mustFold?targetRect(field,hand):sourceRect,target=dragTarget?targetRect(field,dragTarget):source;
   if(!source||!target)return;
   const stat=step.id==='attack-stat'||step.id==='health-stat';
   const compact=window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches;
   if(index===1&&stat&&compact){
-    const cards=field.querySelectorAll('.own-hand[data-hand-open=true] .battle-hand .battle-card');
-    if([...cards].some(card=>visible(card)&&overlaps(card.getBoundingClientRect(),target)))
+    if(covers(target))
       return {step,radius:0,waiting:true};
   }
   const radius=stat?Math.hypot(target.width,target.height)/2+4:Math.min(34,Math.max(22,Math.min(target.width,target.height)*.45));
@@ -107,7 +115,7 @@ function measureGuide(state:GameState,index:number,field:HTMLElement,shown:Set<s
   }
   const origin=middle(source);
   const center={x:window.innerWidth/2,y:window.innerHeight*.46};
-  const from=step.to&&Math.hypot(origin.x-to.x,origin.y-to.y)>radius+30?origin:
+  const from=dragTarget&&Math.hypot(origin.x-to.x,origin.y-to.y)>radius+30?origin:
     Math.hypot(center.x-to.x,center.y-to.y)>radius+35?center:{x:to.x,y:to.y-65};
   return {step,from,to,radius};
 }
@@ -121,8 +129,10 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
         old.from?.x===frame.from?.x&&old.from?.y===frame.from?.y&&old.to?.x===frame.to?.x&&old.to?.y===frame.to?.y&&old.radius===frame.radius&&old.waiting===frame.waiting?old:frame);
     };
     update();
+    const handObserver=new MutationObserver(update);
+    handObserver.observe(field,{subtree:true,attributes:true,attributeFilter:['data-hand-open','data-hand-obscured']});
     const timer=setInterval(update,100);
-    return()=>clearInterval(timer);
+    return()=>{handObserver.disconnect();clearInterval(timer);};
   },[field,state,index,shown]);
   if(intro&&!field.querySelector('.battle-opening'))return <Explanation field={field} id="intro" text={intro} advance={dismissIntro}/>;
   if(index===5&&state.phase==='mulligan')
