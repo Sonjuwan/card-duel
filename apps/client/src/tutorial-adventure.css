@@ -109,3 +109,6 @@
 }
 .tutorial-map-header .tutorial-map-back{justify-self:start;min-height:34px;padding:4px 8px}
 .tutorial-map-header h1{margin:0}
+.adventure-training-map>section:has(.tutorial-map-header){
+  align-self:start;margin-block:clamp(6px,2dvh,16px) auto;
+}
