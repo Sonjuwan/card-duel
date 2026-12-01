@@ -1,7 +1,7 @@
 import {WayruneMenus} from './WayruneMenus.tsx';
-import {TutorialAdventure,readAdventure,writeAdventure} from './TutorialAdventure.tsx';
-import type {AdventureProgress} from './TutorialAdventure.tsx';
-import {isFirstTutorialLaunch} from './tutorial-progress.ts';
+import {TutorialAdventure} from './TutorialAdventure.tsx';
+import {isFirstTutorialLaunch,readAdventure,writeAdventure} from './tutorial-progress.ts';
+import type {AdventureProgress} from './tutorial-progress.ts';
 import {assertPlayerDeck,isExpansionCardId} from '../../../packages/reward-path-config.ts';
 import {SlotManagement} from './SlotManagement.tsx';
 import {holdSlotWhilePlaying,retrySlotCleanup} from './slot-reset.ts';
@@ -329,10 +329,11 @@ type AppProps={initialLobbyView?:LobbyView;standalone?:boolean;workerFactory?:()
 export function App(props:AppProps={}){
   const [slot,setSlot]=useState<SoloSlot>(()=>props.standalone?readSelectedSlot():1);
   const selectSlot=(next:SoloSlot)=>{rememberSlot(next);setSlot(next);};
-  const [progress,setProgress]=useState(readAdventure);
+  const [progress,setProgress]=useState(()=>readAdventure());
   const [firstProbe]=useState(()=>props.standalone&&!progress.seen&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
   const [welcome,setWelcome]=useState(false);
   const [learning,setLearning]=useState<'first'|'map'>();
+  const [arrival,setArrival]=useState<LobbyView>(props.initialLobbyView??'home');
   const restoreSettingsFocus=useRef(false);
   const settingsEntry=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -351,9 +352,10 @@ export function App(props:AppProps={}){
   useEffect(()=>{if(welcome&&!welcomeDialog.current?.open)welcomeDialog.current?.showModal();},[welcome]);
   const persist=(next:AdventureProgress)=>{setProgress(next);writeAdventure(next);};
   const skip=()=>{persist({...progress,seen:true,skipped:true});setWelcome(false);};
-  if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>setLearning(undefined)}/>;
+  if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>{setArrival('home');setLearning(undefined);}}
+    enterPrairie={()=>{restoreSettingsFocus.current=false;setArrival('dawn');setLearning(undefined);}}/>;
   return <>
-    <AppSession key={slot} {...props} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} tutorialSettings={props.standalone?
+    <AppSession key={slot} {...props} initialLobbyView={arrival} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} tutorialSettings={props.standalone?
       <button className="secondary" onClick={()=>{restoreSettingsFocus.current=true;setLearning('map');}}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 보기'}</button>:undefined}/>
     {welcome&&<dialog className="tutorial-welcome" aria-labelledby="adventure-welcome" ref={welcomeDialog} onCancel={skip}>
       <h2 id="adventure-welcome">룬홀에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>

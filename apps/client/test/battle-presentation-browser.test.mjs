@@ -6,19 +6,20 @@ import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 import {CardStore} from '../../server/card-store.ts';
 import {startTutorialBattle} from '../src/tutorial-adventure.ts';
+import {applyAction} from '../../../packages/engine/src/index.ts';
 
-const key='runehall-dawn-playtest:runehall-tutorial-v2';
+const key='runehall-dawn-playtest:runehall-tutorial-v3';
 const {catalog,version}=new CardStore().read();
 const cardData=JSON.parse(readFileSync('data/cards/'+version,'utf8'));
 const hash=createHash('sha256').update(JSON.stringify(cardData)).digest('hex');
 
 function saved(secret,behind){
-  const {catalog:_,...state}=startTutorialBattle(0,catalog);
+  const {catalog:_,...state}=applyAction(startTutorialBattle(0,catalog),1,{type:'endTurn'});
   state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
     attacksRemaining:1,keywords:['windfury']},
     ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
-  return {version:2,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
+  return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
     battle:{hash,index:0,state,shown:['0','1','2','3']}};
 }
 async function open(t,secret,mobile,behind=false){

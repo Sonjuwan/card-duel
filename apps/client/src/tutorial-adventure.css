@@ -58,3 +58,10 @@
     overflow-wrap:anywhere;
   }
 }
+
+.tutorial-guide,.tutorial-guide svg{
+  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.tutorial-guide{z-index:19}
+.tutorial-guide svg{color:#ffd963;filter:drop-shadow(0 1px 2px #181b20)}
+.tutorial-guide line{stroke:currentColor;stroke-width:4;stroke-linecap:round}

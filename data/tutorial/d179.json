@@ -1,0 +1,431 @@
+{
+  "designCommit": "3e27aa083d94deecc1b160779a5bea6c031ca5c9",
+  "cardVersion": "0.31.0",
+  "encounters": [
+    {
+      "title": "첫걸음",
+      "seats": [
+        {
+          "hero": "warrior",
+          "health": 3,
+          "opening": [
+            "reef_scout",
+            "alexstrasza",
+            "malygos",
+            "ysera"
+          ],
+          "draws": [
+            "nozdormu",
+            "onyxia",
+            "deathwing",
+            "arena_master",
+            "stone_warden"
+          ],
+          "remaining": [
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "wolf",
+            "recruit",
+            "recruit",
+            "ogre",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "mountain_rifleman",
+            "mountain_rifleman",
+            "snow_brute",
+            "snow_brute",
+            "arena_master",
+            "arena_berserker",
+            "arena_berserker",
+            "swift_horse"
+          ]
+        },
+        {
+          "hero": "warrior",
+          "health": 4,
+          "opening": [
+            "wolf",
+            "wolf",
+            "ogre"
+          ],
+          "draws": [
+            "alexstrasza",
+            "malygos",
+            "ysera",
+            "nozdormu",
+            "onyxia"
+          ],
+          "remaining": [
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "recruit",
+            "recruit",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "stone_warden",
+            "mountain_rifleman",
+            "mountain_rifleman",
+            "snow_brute",
+            "snow_brute",
+            "arena_master",
+            "arena_master",
+            "arena_berserker",
+            "arena_berserker",
+            "swift_horse",
+            "swift_horse",
+            "wind_harpy"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "유리한 교환",
+      "seats": [
+        {
+          "hero": "mage",
+          "health": 5,
+          "opening": [
+            "reef_scout",
+            "mana_burst",
+            "sheep_hex",
+            "flame_sphere"
+          ],
+          "draws": [
+            "alexstrasza",
+            "malygos",
+            "ysera",
+            "nozdormu",
+            "onyxia",
+            "deathwing",
+            "flame_sphere",
+            "arena_master"
+          ],
+          "remaining": [
+            "ice_shard",
+            "ice_shard",
+            "mana_burst",
+            "sheep_hex",
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "wolf",
+            "recruit",
+            "recruit",
+            "ogre",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "stone_warden"
+          ]
+        },
+        {
+          "hero": "mage",
+          "health": 20,
+          "opening": [
+            "reef_scout",
+            "ice_shard",
+            "night_cat"
+          ],
+          "draws": [
+            "reef_scout",
+            "arena_berserker",
+            "night_cat",
+            "deckhand",
+            "arena_master",
+            "ogre",
+            "snow_brute",
+            "stone_warden"
+          ],
+          "remaining": [
+            "ice_shard",
+            "mana_burst",
+            "mana_burst",
+            "sheep_hex",
+            "sheep_hex",
+            "flame_sphere",
+            "flame_sphere",
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "wolf",
+            "recruit",
+            "recruit",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "동전과 속공",
+      "seats": [
+        {
+          "hero": "mage",
+          "health": 3,
+          "opening": [
+            "arcane_golem",
+            "alexstrasza",
+            "malygos",
+            "ysera"
+          ],
+          "draws": [
+            "nozdormu",
+            "onyxia",
+            "swift_horse",
+            "deathwing"
+          ],
+          "remaining": [
+            "ice_shard",
+            "ice_shard",
+            "mana_burst",
+            "mana_burst",
+            "sheep_hex",
+            "sheep_hex",
+            "flame_sphere",
+            "flame_sphere",
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "wolf",
+            "recruit",
+            "recruit",
+            "ogre",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "stone_warden"
+          ]
+        },
+        {
+          "hero": "warrior",
+          "health": 3,
+          "opening": [
+            "wolf",
+            "ogre",
+            "alexstrasza"
+          ],
+          "draws": [
+            "malygos",
+            "ysera",
+            "nozdormu",
+            "onyxia"
+          ],
+          "remaining": [
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "recruit",
+            "recruit",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "stone_warden",
+            "mountain_rifleman",
+            "mountain_rifleman",
+            "snow_brute",
+            "snow_brute",
+            "arena_master",
+            "arena_master",
+            "arena_berserker",
+            "arena_berserker",
+            "swift_horse",
+            "swift_horse",
+            "wind_harpy"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "도발과 공격 순서",
+      "seats": [
+        {
+          "hero": "mage",
+          "health": 20,
+          "opening": [
+            "river_lizard",
+            "ice_shard",
+            "alexstrasza",
+            "malygos"
+          ],
+          "draws": [
+            "ysera",
+            "nozdormu",
+            "onyxia",
+            "river_lizard",
+            "deathwing",
+            "ogre",
+            "stone_warden"
+          ],
+          "remaining": [
+            "ice_shard",
+            "mana_burst",
+            "mana_burst",
+            "sheep_hex",
+            "sheep_hex",
+            "flame_sphere",
+            "flame_sphere",
+            "frost_guard",
+            "frost_guard",
+            "wolf",
+            "wolf",
+            "recruit",
+            "recruit",
+            "arena_master",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "mountain_rifleman"
+          ]
+        },
+        {
+          "hero": "warrior",
+          "health": 10,
+          "opening": [
+            "recruit",
+            "knife_juggler",
+            "tutorial_training_titan"
+          ],
+          "draws": [
+            "reef_scout",
+            "reef_scout",
+            "night_cat",
+            "night_cat",
+            "alexstrasza",
+            "ysera",
+            "nozdormu"
+          ],
+          "remaining": [
+            "frost_guard",
+            "frost_guard",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "wolf",
+            "recruit",
+            "ogre",
+            "ogre",
+            "iron_bear",
+            "iron_bear",
+            "stone_warden",
+            "stone_warden",
+            "mountain_rifleman",
+            "mountain_rifleman",
+            "snow_brute",
+            "snow_brute",
+            "arena_master",
+            "arena_master",
+            "arena_berserker"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "무기로 전장 정리",
+      "seats": [
+        {
+          "hero": "warrior",
+          "health": 26,
+          "opening": [
+            "recruit",
+            "iron_axe",
+            "ysera",
+            "nozdormu"
+          ],
+          "draws": [
+            "alexstrasza",
+            "malygos",
+            "onyxia",
+            "battle_cry",
+            "great_waraxe",
+            "deathwing",
+            "battle_cry",
+            "inner_wrath"
+          ],
+          "remaining": [
+            "shield_wall",
+            "shield_wall",
+            "fatal_finish",
+            "fatal_finish",
+            "test_of_steel",
+            "test_of_steel",
+            "blood_veteran",
+            "blood_veteran",
+            "vanguard_elite",
+            "vanguard_elite",
+            "river_lizard",
+            "river_lizard",
+            "wolf",
+            "wolf",
+            "ogre",
+            "ogre",
+            "frost_guard",
+            "frost_guard"
+          ]
+        },
+        {
+          "hero": "mage",
+          "health": 21,
+          "opening": [
+            "river_lizard",
+            "wolf",
+            "flame_sphere"
+          ],
+          "draws": [
+            "alexstrasza",
+            "malygos",
+            "nozdormu",
+            "flame_sphere",
+            "snow_brute",
+            "snow_brute",
+            "ogre",
+            "ogre"
+          ],
+          "remaining": [
+            "ice_shard",
+            "ice_shard",
+            "sheep_hex",
+            "sheep_hex",
+            "mana_burst",
+            "mana_burst",
+            "arcane_notes",
+            "arcane_notes",
+            "flame_tide",
+            "flame_tide",
+            "ice_barrier",
+            "ice_barrier",
+            "glacial_construct",
+            "glacial_construct",
+            "frost_guard",
+            "frost_guard",
+            "reef_scout",
+            "reef_scout",
+            "recruit"
+          ]
+        }
+      ]
+    }
+  ]
+}

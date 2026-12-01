@@ -1,107 +1,92 @@
 import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import type {RoomView} from '../../../packages/protocol.ts';
-import {applyAction,candidates,createGame,getPlayerView,rankBotActions,RuleError} from '../../../packages/engine/src/index.ts';
-import type {Action,Catalog,Deck,GameState,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
-import {basicDeck} from '../../../packages/basic-decks.ts';
+import {applyAction,candidates,createGame,getPlayerView} from '../../../packages/engine/src/index.ts';
+import type {Action,Catalog,GameState,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
+import manifest from '../../../data/tutorial/d179.json' with {type:'json'};
 
-const cards=(list:string)=>list.split(' ');
-const pairs=(list:string[])=>list.flatMap(id=>[id,id]);
-const common=cards('reef_scout river_lizard wolf snow_brute ogre recruit frost_guard iron_bear archer reef_guard wild_boar reef_charger citadel_knight junior_inventor port_guard');
-const spell=cards('reef_scout river_lizard wolf snow_brute ogre frost_guard archer reef_guard junior_inventor ice_shard flame_sphere arcane_notes mana_burst sheep_hex iron_bear');
-const skills=spell.map(id=>({wolf:'reef_charger',junior_inventor:'citadel_knight',sheep_hex:'wild_boar'})[id]??id);
-const knightDeck=[...pairs(cards('starlight_barrage mirage_patrol ice_shard arcane_notes flame_sphere sheep_hex flame_tide reef_scout river_lizard reef_guard tower_mage iron_bear cave_mage citadel_knight')),'ogre','ice_barrier'];
-
-const militia=pairs(cards('young_hawk deckhand harsh_sergeant night_cat courier silent_owl pack_wolf scarred_rager harvest_golem jungle_cat wind_farseer iron_dwarf weapon_smith moon_priestess frost_elemental'));
-const finalDeck=pairs(cards('reef_scout archer river_lizard wolf ice_shard mana_burst frost_guard iron_bear arcane_notes citadel_knight ice_barrier flame_sphere sheep_hex ogre flame_tide'));
-
-interface Encounter {
-  title:string;
-  location:string;
-  opponent:string;
-  hero:HeroClass;
-  health:number;
-  enemyDeck?:string[];
-  normalMulligan?:boolean;
-  fallbackLevel?:1|2|3;
-  playerDeck:string[];
-  hand:string[];
-  draw:string[];
-  enemyHand:string[];
-  enemyDraw:string[];
-  script:string[][];
-  intro:string;
-  win:string;
+const titan='tutorial_training_titan';
+export function tutorialCatalog(catalog:Catalog):Catalog{
+  return {...catalog,[titan]:{id:titan,name:'훈련용 거인',class:'neutral',cost:5,rarity:'basic',
+    kind:'minion',tribe:'none',attack:10,health:10,collectible:false,description:'효과 없음.'}};
 }
-export const encounters: readonly Encounter[]=[
-  {title:'모험가의 첫걸음',location:'모험가 마을 훈련장',opponent:'훈련 교관',hero:'warrior',health:10,playerDeck:pairs(common),
-    hand:cards('reef_scout river_lizard ogre'),draw:cards('snow_brute wolf reef_scout snow_brute iron_bear ogre'),
-    enemyHand:cards('river_lizard wolf snow_brute ogre'),enemyDraw:cards('reef_scout river_lizard wolf snow_brute iron_bear ogre'),
-    script:[[],[],[],['river_lizard']],intro:'모험을 떠나기 전에 네 실력을 한번 보여주겠나?',win:'좋아! 이제 첫 모험을 떠날 준비가 되었군.'},
-  {title:'숲속의 습격',location:'마을 밖 숲길',opponent:'숲의 약탈자',hero:'rogue',health:15,playerDeck:pairs(spell),
-    hand:cards('reef_scout river_lizard ice_shard'),draw:cards('ogre wolf reef_scout flame_sphere arcane_notes flame_sphere'),
-    enemyHand:cards('reef_scout river_lizard wolf snow_brute'),enemyDraw:cards('ogre wolf reef_scout snow_brute iron_bear port_guard'),
-    script:[['reef_scout'],['river_lizard'],['wolf'],['snow_brute']],intro:'이 길을 지나려면 가진 것을 전부 내놓아야 할 거다!',win:'제법이군… 이번에는 네가 이겼다.'},
-  {title:'변경의 관문',location:'왕국 관문',opponent:'관문의 수호자',hero:'paladin',health:20,playerDeck:pairs(skills),
-    hand:cards('reef_scout river_lizard archer'),draw:cards('citadel_knight frost_guard reef_charger mana_burst wild_boar flame_sphere'),
-    enemyHand:cards('frost_guard reef_guard reef_scout snow_brute'),enemyDraw:cards('ogre river_lizard reef_scout snow_brute iron_bear reef_guard'),
-    script:[[],['frost_guard'],['reef_guard','reef_scout'],['river_lizard'],['iron_bear']],intro:'왕국에 들어가려면 네가 어떤 모험가인지 증명해 보아라.',win:'훌륭하다. 이제 왕국으로 들어갈 자격이 있다.'},
-  {title:'기사단의 시험',location:'왕국 기사단 경기장',opponent:'왕국의 정예 기사',hero:'warrior',health:30,playerDeck:knightDeck,normalMulligan:true,
-    hand:cards('river_lizard ice_shard ice_barrier ogre'),draw:[],
-    enemyHand:cards('iron_axe river_lizard ogre'),enemyDraw:['recruit'],script:[['recruit'],['iron_axe']],
-    intro:'첫 손패를 살펴봐. 무기를 든 상대는 직접 공격할 수 있네.',win:'무기와 비밀을 잘 읽었군. 이제 길목을 지켜보게.'},
-  {title:'갈림길의 매복',location:'초원의 갈림길',opponent:'길목의 습격대',hero:'hunter',health:21,playerDeck:finalDeck,enemyDeck:militia,fallbackLevel:2,
-    hand:cards('reef_scout river_lizard mana_burst'),draw:cards('ice_shard iron_bear flame_sphere mana_burst citadel_knight arcane_notes flame_tide'),
-    enemyHand:cards('young_hawk deckhand night_cat courier'),enemyDraw:cards('harsh_sergeant silent_owl harvest_golem iron_dwarf weapon_smith frost_elemental'),
-    script:[['young_hawk'],['deckhand','night_cat'],['courier','harsh_sergeant'],['harvest_golem','harsh_sergeant'],['iron_dwarf']],
-    intro:'길목 양쪽에 습격대가 숨어 있어. 한데 모이는 순간을 노려.',win:'한 번의 주문으로 전열을 걷어냈군.'},
-  {title:'첫 여정의 관문',location:'변경 수비대 시험장',opponent:'변경 수비대장',hero:'warrior',health:25,playerDeck:finalDeck,normalMulligan:true,fallbackLevel:3,
-    hand:cards('reef_scout river_lizard ice_shard ogre'),draw:cards('iron_bear flame_sphere arcane_notes citadel_knight ice_barrier sheep_hex flame_tide'),
-    enemyHand:cards('recruit iron_axe vanguard_elite'),enemyDraw:cards('river_lizard reef_guard iron_bear charge_officer ogre'),
-    script:[['recruit'],['iron_axe'],['iron_bear'],['vanguard_elite'],['citadel_knight','reef_guard']],
-    intro:'수비대를 뚫고 마지막 승리를 가져오게. 서두를 때와 버틸 때를 가려야 하네.',win:'첫 여정을 마쳤군. 이제 여명의 길목으로 가 보게.'},
+const scenes=[
+  {location:'모험가 마을 훈련장',opponent:'훈련 교관',intro:'하수인을 내고 두 번 공격해 보세요.',win:'하수인을 제때 내고 공격해 승리했습니다.'},
+  {location:'마을 밖 숲길',opponent:'숲길의 마법사',intro:'적의 위협에 맞춰 제거 수단을 골라 보세요.',win:'위협에 맞는 주문으로 전장을 지켰습니다.'},
+  {location:'초원의 갈림길',opponent:'길목의 훈련 교관',intro:'첫 손패를 고르세요. 후공은 동전을 받습니다.',win:'동전과 속공으로 늑대를 막았습니다.'},
+  {location:'왕국 관문',opponent:'관문의 수호자',intro:'도발 뒤의 위협과 상대 영웅의 생명력을 살펴보세요.',win:'두 턴에 걸쳐 마무리했습니다.'},
+  {location:'변경 수비대 시험장',opponent:'변경 수비대 마법사',intro:'무기로 위협을 정리해 비늘 견습룡을 지키세요.',win:'첫 여정을 마쳤습니다. 이제 초원길로 갈 수 있습니다.'},
 ];
+export const encounters=manifest.encounters.map((entry,index)=>({...entry,...scenes[index]}));
 
 export function startTutorialBattle(index:number,catalog:Catalog){
   const match=encounters[index];
-  const opponent:Deck={heroClass:match.hero,cards:match.enemyDeck??(match.normalMulligan?basicDeck(catalog,match.hero).cards:pairs(common))};
-  let state=createGame(catalog,[{heroClass:'mage',cards:match.playerDeck},opponent],{
-    seed:35800+index,firstPlayer:match.normalMulligan?1:0,
-    seats:[{openingOrder:[...match.hand,...match.draw]},
-      {startingHealth:match.health,openingOrder:[...match.enemyHand,...match.enemyDraw]}],
+  const decks=match.seats.map(seat=>({heroClass:seat.hero as HeroClass,cards:[...seat.opening,...seat.draws,...seat.remaining]}));
+  let state=createGame(tutorialCatalog(catalog),[decks[0],decks[1]],{
+    seed:36800+index,firstPlayer:1,
+    seats:[
+      {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws]},
+      {startingHealth:match.seats[1].health,openingOrder:[...match.seats[1].opening,...match.seats[1].draws],exclusiveDeckIds:index===3?[titan]:[]},
+    ],
   });
   state=applyAction(state,1,{type:'mulligan',replace:[]});
-  return match.normalMulligan?state:applyAction(state,0,{type:'mulligan',replace:[]});
+  return index===2?state:applyAction(state,0,{type:'mulligan',replace:[]});
 }
 
+function tutorialMulligan(state:GameState,action:Extract<Action,{type:'mulligan'}>,record:ReturnType<typeof recordBattlePresentation>){
+  const own=state.players[0];
+  const reserved=own.deck.slice(0,3);
+  const golem=own.hand.find(card=>card.cardId==='arcane_golem')!;
+  if(action.replace.length===0)return applyAction(state,0,action,record);
+  // Keep early removal and taunt out of the redraws so the wolf still tests the coin and rush.
+  const pool=own.deck.slice(3);
+  const replacements=pool.filter(card=>state.catalog[card.cardId].cost>=4).slice(0,4);
+  const replacementIds=new Set(replacements.map(card=>card.instanceId));
+  const deck=[...replacements,...pool.filter(card=>!replacementIds.has(card.instanceId)),...reserved];
+  const next=applyAction({...state,players:[{...own,deck},state.players[1]]},0,action,record);
+  const lessonDraws=[reserved[0],action.replace.includes(golem.instanceId)?golem:reserved[1],reserved[2]];
+  const lessonIds=new Set(lessonDraws.map(card=>card.instanceId));
+  next.players[0].deck=[...lessonDraws,...next.players[0].deck.filter(card=>!lessonIds.has(card.instanceId))];
+  return next;
+}
+
+const opponentPlays:readonly (readonly (readonly string[])[])[]=[
+  [[],[],['wolf'],['wolf']],
+  [[],['reef_scout'],['ice_shard'],['reef_scout','night_cat','night_cat','deckhand'],
+    ['arena_berserker'],['arena_master'],['ogre']],
+  [[],['wolf']],
+  [[],[],['recruit','knife_juggler'],['reef_scout','reef_scout','night_cat','night_cat'],[titan]],
+  [[],['river_lizard'],['wolf'],['flame_sphere'],['snow_brute'],['snow_brute'],['flame_sphere'],['ogre'],['ogre']],
+];
+
 export function tutorialOpponentAction(state:GameState,index:number):Action{
-  const match=encounters[index];
-  const scripted=match.script[Math.ceil(state.turn/2)-1];
-  const end:Action={type:'endTurn'};
-  if(index===0&&scripted?.length===0)return end;
+  const turn=Math.ceil(state.turn/2);
+  const enemy=state.players[1];
   const legal=candidates(state,1);
-  const inHand=(action:Action)=>action.type==='playCard'
-    ?state.players[1].hand.find(card=>card.instanceId===action.instanceId)?.cardId:undefined;
-  const choices:Action[]=[];
-  if(state.pendingChoice)choices.push(...legal);
-  else if(!scripted&&index!==0)choices.push(...rankBotActions(getPlayerView(state,1),state.catalog,1,match.fallbackLevel??1));
-  else{
-    for(const id of scripted??[]){
-      const played=state.history.some(entry=>entry.turn===state.turn&&entry.player===1&&entry.message===state.catalog[id].name+' 사용');
-      if(!played)choices.push(...legal.filter(action=>inHand(action)===id));
-    }
-    if(!scripted)choices.push(...legal.filter(action=>{
-      const id=inHand(action);
-      return id&&state.catalog[id].kind==='minion'&&state.catalog[id].cost<=3;
-    }));
-    const attacks=legal.filter(action=>action.type==='attack'||action.type==='heroAttack');
-    choices.push(...attacks.filter(action=>action.target.kind==='hero'),...attacks.filter(action=>action.target.kind!=='hero'));
+  const aimsAtPlayer=(action:Action)=>'target' in action&&action.target?.kind==='hero'&&action.target.player===0;
+  // Living threats attack before new cards are played. Legal attacks still obey taunt.
+  const taunts=state.players[0].board.filter(unit=>unit.keywords?.includes('taunt')&&!unit.keywords.includes('stealth'));
+  const attacks=legal.filter(action=>(action.type==='attack'||action.type==='heroAttack')&&
+    (taunts.length===0||taunts.some(unit=>action.target.kind==='minion'&&unit.instanceId===action.target.instanceId)));
+  const attack=attacks.find(aimsAtPlayer)??attacks[0];
+  if(attack)return attack;
+  const script=index===3&&turn===4&&!enemy.board.some(unit=>unit.cardId==='knife_juggler')
+    ? [] : opponentPlays[index][turn-1]??[];
+  const occurrences=new Map<string,number>();
+  for(const id of script){
+    const count=(occurrences.get(id)??0)+1;
+    occurrences.set(id,count);
+    const alreadyPlayed=state.history.filter(event=>event.turn===state.turn&&event.player===1&&event.message===state.catalog[id].name+' 사용').length;
+    if(alreadyPlayed>=count)continue;
+    const plays=legal.filter(action=>action.type==='playCard'&&enemy.hand.some(card=>card.instanceId===action.instanceId&&card.cardId===id));
+    const play=plays.find(aimsAtPlayer)??plays[0];
+    if(play)return play;
   }
-  for(const action of choices){
-    try{applyAction(state,1,action);return action;}
-    catch(e){if(!(e instanceof RuleError))throw e;}
+  if(index===4&&turn>=9){
+    const power=legal.find(action=>action.type==='heroPower'&&aimsAtPlayer(action));
+    if(power)return power;
   }
-  return end;
+  return {type:'endTurn'};
 }
 
 export function tutorialRoom(state:GameState,code:string,animation?:RoomView['animation']):RoomView{
@@ -109,7 +94,9 @@ export function tutorialRoom(state:GameState,code:string,animation?:RoomView['an
 }
 export function tutorialMove(state:GameState,actor:PlayerId,action:Action,code:string){
   const record=recordBattlePresentation(state,code);
-  const next=applyAction(state,actor,action,{visualEvent:record.visualEvent,visualFrame:record.visualFrame});
+  const next=action.type==='mulligan'&&actor===0&&state.players[0].hand.some(card=>card.cardId==='arcane_golem')
+    ? tutorialMulligan(state,action,record)
+    : applyAction(state,actor,action,{visualEvent:record.visualEvent,visualFrame:record.visualFrame});
   const {events,presentation}=record.finish(next);
   return {state:next,room:tutorialRoom(next,code,describeAcceptedAction(state,next,actor,action,events,presentation))};
 }
