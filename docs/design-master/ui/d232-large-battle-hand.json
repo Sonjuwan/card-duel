@@ -1,0 +1,14 @@
+{
+  "decisionId": "D232",
+  "status": "CONFIRMED",
+  "scope": "large-battle-ui",
+  "ownHand": {
+    "alwaysExpanded": true,
+    "showFoldControl": false,
+    "hoverPreview": "larger-than-existing",
+    "preserveAspectRatio": true,
+    "fitViewport": true
+  },
+  "smallBattleUi": "existing-fold-and-touch-behavior",
+  "exactHoverScale": "implementation-review"
+}
