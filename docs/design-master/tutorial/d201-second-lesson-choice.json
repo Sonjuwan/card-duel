@@ -57,5 +57,13 @@
     ],
     "resolution": "NORMAL_MINION_ATTACKS"
   },
-  "priorActiveSecondLesson": "RESTART_SAME_LESSON"
+  "priorActiveSecondLesson": "RESTART_SAME_LESSON",
+  "implementation": {
+    "branch": "codex/t033-second-lesson-choice",
+    "commit": "817cffaa0face64cc1cd7da90bdbefe87876ddb8",
+    "baseCommit": "567335278840b7aa2b8b661f012ea2d534855243",
+    "designCommit": "a524335dbb1424de0869634974e8f177190a5858",
+    "cardVersion": "v0.31.0",
+    "tests": "타입 검사, 집중 엔진 8건, 전체 회귀 1,147건, Chromium 11건, 프로덕션·PWA 빌드, 기획 검증기와 릴리스 데이터 무결성"
+  }
 }
