@@ -1,0 +1,16 @@
+{
+  "decisionId": "D233",
+  "status": "CONFIRMED",
+  "lesson": 3,
+  "chargeGuide": {
+    "message": "돌진 하수인은 낸 턴에 바로 공격할 수 있어요.",
+    "showPlayTimingHint": false,
+    "highlightCardToPlay": false,
+    "showAttackTargetHint": false,
+    "highlightAttackTarget": false
+  },
+  "preserve": [
+    "D202 coin exercise and combat rules",
+    "D217 unprompted player turn three"
+  ]
+}
