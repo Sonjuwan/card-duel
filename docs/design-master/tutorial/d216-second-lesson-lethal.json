@@ -1,0 +1,21 @@
+{
+  "decisionId": "D216",
+  "status": "confirmed",
+  "encounter": 2,
+  "partiallySupersedes": "D201",
+  "scene": {
+    "polymorphTargetId": "arena_berserker",
+    "scriptedTauntId": "arena_master"
+  },
+  "priority": {
+    "when": "legal-sheep-attack-and-hero-power-end-match-this-turn",
+    "first": "resolve-actual-combat-actions",
+    "otherwise": "continue-existing-script"
+  },
+  "verify": [
+    "sheep-left-alive-lethal",
+    "no-scripted-taunt-before-lethal",
+    "no-false-lethal",
+    "normal-player-win-after-clearing-sheep"
+  ]
+}
