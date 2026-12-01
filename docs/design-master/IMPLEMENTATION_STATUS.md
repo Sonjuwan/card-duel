@@ -470,3 +470,5 @@ T001·T029·T005 · D205. 해적 직업과 선원 종족의 표시 기준을 확
 - [구현](https://github.com/Sonjuwan/card-duel/commit/42536eed1e026a9170aee6bcc73faaabb31939e8) · [배포](https://github.com/Sonjuwan/card-duel/commit/68b0b7a213d581dfa902f655deae89ad10801b0a) · [공개 플레이테스트](https://sonjuwan.github.io/card-duel/dawn-playtest/) · [작업장 6 인계·캡처](handoffs/2026-12-01-team-1-to-6-wayrune-v0371.md). 정식 v0.370.0 파일과 릴리스 ID 유지 확인. 실물 단말·iOS Safari·정식 승격은 별도다.
 
 D206 · 총검 후속 근접 연출은 보류다. 현재 배포·검증의 완료 조건에서 제외하고, 기술 상태는 D191 및 I109의 이력에 보존한다.
+
+T005 · D207 일러스트 우선 배치는 기획 확정이다. 시안·게임 구현·배포는 후속 작업이다.
