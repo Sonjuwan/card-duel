@@ -5,6 +5,8 @@ let current;
 let settingsKey;
 let closed = false;
 let pending = false;
+let archiveKey;
+let syncKey;
 const pp = delta => delta === null ? '비교 자료 없음' : (100 * delta).toFixed(2) + '%p';
 const heroes = {warrior:'전사',shaman:'주술사',pirate:'해적',paladin:'성기사',hunter:'사냥꾼',druid:'드루이드',warlock:'흑마법사',mage:'마법사',priest:'사제'};
 const matchup = row => `${heroes[row.ownHero]} ${labels[row.own]} 대 ${heroes[row.opponentHero]} ${labels[row.opponent]}`;
@@ -70,7 +72,7 @@ async function refresh() {
   try {
     current = await call('/status');
     if (closed) return;
-    const {cards, professions, casesPerGeneration, ledger, phase, notice, running, modelCount, names, recent} = current;
+    const {history, sync, windows, cards, professions, casesPerGeneration, ledger, phase, notice, running, modelCount, names, recent} = current;
     $('cardSummary').textContent = `${cards.filename} · ${cards.version} · ${cards.count}종 수집 · 생성 ${cards.tokens}종 · 검증 통과`;
     $('professions').textContent = `${professions.map(hero => heroes[hero]).join(' · ')} | ${professions.length * 4}개 직업·덱 유형`;
     $('cardHash').textContent = 'SHA-256 ' + cards.hash;
@@ -85,6 +87,49 @@ async function refresh() {
     $('start').disabled = running || pending;
     $('pause').disabled = !running || pending;
     $('cards').disabled = running || pending;
+    $('historyCounts').textContent = `이전 누적 ${history.previous}경기 · 이번 신규 ${history.newGames}경기 · 이번 재사용 ${history.reused}건 · 충돌 ${history.conflicts}경기`;
+    const archiveIds=history.entries.map(entry=>entry.id).join(',');
+    if(archiveKey!==archiveIds) {
+      archiveKey=archiveIds;
+      $('historyList').replaceChildren(...history.entries.map(entry=>{
+        const item=document.createElement('li');
+        item.textContent=entry.id+' · 출처 '+entry.origin+' · '+entry.files.map(file=>
+          (file.played??'미확인')+'경기 · '+(file.compatible?'재개 호환':'조회용')).join(', ')+' ';
+        const exportFile=document.createElement('button');
+        exportFile.textContent='기록 JSON 받기';
+        exportFile.onclick=()=>perform(async()=>{
+          const response=await fetch('/history/'+entry.id,{headers:{'x-wayrune-token':token}});
+          if(!response.ok) throw Error('이력을 내려받지 못했습니다.');
+          const url=URL.createObjectURL(await response.blob());
+          const a=document.createElement('a');
+          a.href=url;
+          a.download='wayrune-history-'+entry.id+'.json';
+          a.click();
+          setTimeout(()=>URL.revokeObjectURL(url),1000);
+        });
+        item.append(exportFile);
+        return item;
+      }));
+    }
+    const remoteKey=sync.slug+':'+sync.interval;
+    if(syncKey!==remoteKey) {
+      syncKey=remoteKey;
+      if(sync.slug) $('syncRepo').value=$('restoreRepo').value=sync.slug;
+      $('syncInterval').value=sync.interval;
+    }
+    $('syncState').textContent = [
+      sync.enabled ? '자동 등록 · '+sync.slug : '로컬 모드',
+      '미전송 '+sync.pending+'건',
+      sync.otherPending ? '이전 대상 대기 '+sync.otherPending+'건' : '',
+      sync.lastSuccess ? '마지막 성공 '+new Date(sync.lastSuccess).toLocaleString() : '전송 성공 기록 없음',
+      sync.active ? '전송 중' : '', sync.failure, sync.queueFailure,
+    ].filter(Boolean).join(' · ');
+    $('chooseFolder').hidden=!windows;
+    for(const id of ['importHistory','resumeHistory','syncConfig','restoreSync']) {
+      for(const child of $(id).elements) child.disabled=running||pending;
+    }
+    $('retrySync').disabled=!sync.enabled||sync.active||pending;
+    $('disableSync').disabled=!sync.enabled||pending;
     showResult('ai', recent.findLast(row => row.arm === 'ai'), names);
     showResult('deck', recent.findLast(row => row.arm === 'deck'), names);
     renderHistory();
@@ -117,6 +162,28 @@ $('settings').onsubmit = event => {
   perform(() => call('/settings', Object.fromEntries([...new FormData(event.target)].map(([key,value]) =>
     [key, ['groups','candidates'].includes(key) ? value.split(',').map(Number) : Number(value)]))));
 };
+$('chooseFolder').onclick=()=>perform(async()=>{
+  const result=await call('/history/choose',{});
+  if(result.folder) $('historyFolder').value=result.folder;
+});
+$('importHistory').onsubmit=event=>{
+  event.preventDefault();
+  perform(()=>call('/history/import',{folder:$('historyFolder').value}));
+};
+$('resumeHistory').onsubmit=event=>{
+  event.preventDefault();
+  perform(()=>call('/history/resume',{id:$('resumeId').value.trim()}));
+};
+$('syncConfig').onsubmit=event=>{
+  event.preventDefault();
+  perform(()=>call('/sync/configure',{slug:$('syncRepo').value.trim(),interval:Number($('syncInterval').value)}));
+};
+$('restoreSync').onsubmit=event=>{
+  event.preventDefault();
+  perform(()=>call('/sync/restore',{slug:$('restoreRepo').value.trim(),id:$('restoreId').value.trim()}));
+};
+$('retrySync').onclick=()=>perform(()=>call('/sync/retry',{}));
+$('disableSync').onclick=()=>perform(()=>call('/sync/disable',{}));
 $('budget').oninput = $('budgetKind').onchange = renderHistory;
 refresh();
 setInterval(refresh, 1200);

@@ -32,12 +32,17 @@ type Result = Matchup & {
   minimumGroups: number | null; tactics: boolean | null; verdict: string; change?: GameResult['change'];
   played: number; reused: number; cpuMicros: number;
 };
-type Ledger = {
+type Session = {id:string;origin:string;startedAt:string;savedAt:string;
+  playedBefore:number;reusedBefore:number;playedAfter:number;reusedAfter:number};
+export type Ledger = {
   protocol: string; settings: Settings; generation: number; cursor: number;
-  cells: Record<string, Cell>; cache: Record<string, GameResult>; results: Result[];
-  played: number; reused: number; cpuMicros: number; savedAt: string | null; active: Active | null;
+  cells: Record<string, Cell>; cache: Record<string, GameResult>; inheritedGames?: Record<string, GameResult>; results: Result[];
+  played: number; reused: number; cpuMicros: number; savedAt: string | null; active: Active | null; sessions?:Session[];
 };
-const hash = (input: string) => createHash('sha256').update(input).digest('hex');
+export function gameKey(cardHash:string, independent:boolean, job:GameJob, revision=protocol) {
+  return createHash('sha256').update(JSON.stringify([revision, cardHash, independent,
+    job.decks, job.own, job.strength, job.seed, job.seat, job.nodes, job.trace])).digest('hex');
+}
 const matchups = professions.flatMap((ownHero, heroIndex) =>
   strategies.flatMap(own => strategies.map(opponent => ({ownHero, heroIndex, own, opponent}))));
 export const casesPerGeneration = matchups.length * 2;
@@ -66,7 +71,7 @@ export function settingsFrom(input: Settings): Settings {
 
 export function atomicJson(path: string, value: unknown) {
   const temporary = path + '.tmp';
-  writeFileSync(temporary, JSON.stringify(value));
+  writeFileSync(temporary, JSON.stringify(value), {flush:true});
   renameSync(temporary, path);
 }
 
@@ -75,6 +80,8 @@ export class Research {
   readonly path: string;
 
   readonly cards: CardInput;
+  inheritedLookup?: (key:string)=>GameResult|undefined;
+  session?: Omit<Session,'savedAt'|'playedAfter'|'reusedAfter'>;
 
   constructor(cards: CardInput, settings: Settings, directory: string) {
     this.cards = cards;
@@ -91,6 +98,12 @@ export class Research {
 
   save() {
     this.ledger.savedAt = new Date().toISOString();
+    if(this.session) {
+      const sessions=this.ledger.sessions??=[];
+      const current={...this.session,savedAt:this.ledger.savedAt,playedAfter:this.ledger.played,reusedAfter:this.ledger.reused};
+      if(sessions.at(-1)?.id===this.session.id) sessions[sessions.length-1]=current;
+      else sessions.push(current);
+    }
     atomicJson(this.path, this.ledger);
   }
 
@@ -153,11 +166,16 @@ export class Research {
       decks: [policy.deck, opponent], own: active.own, strength: policy.strength, seed, seat,
       nodes: ledger.settings.nodes, trace: arm === 1 && active.arm === 'ai',
     })));
-    const keys = jobs.map(job => hash(JSON.stringify([protocol, cards.hash, independent,
-      job.decks, job.own, job.strength, job.seed, job.seat, job.nodes, job.trace])));
+    const keys = jobs.map(job => gameKey(cards.hash,independent,job));
     const missing = new Map<string, GameJob>();
     jobs.forEach((job, i) => {
-      if (!ledger.cache[keys[i]] && !missing.has(keys[i])) missing.set(keys[i], job);
+      const key=keys[i];
+      if (Object.hasOwn(ledger.cache,key) || missing.has(key)) return;
+      // Imported results can assist development only. An independent sample is
+      // either already in the resumed checkpoint or executed in this run.
+      const prior=independent?undefined:this.inheritedLookup?.(key) ?? ledger.inheritedGames?.[key];
+      if(prior) (ledger.inheritedGames??={})[key]=prior;
+      else missing.set(key,job);
     });
     // Stage and candidate comparisons share only identical engine inputs within the same split.
     const results = await this.run([...missing.values()]);
@@ -165,7 +183,7 @@ export class Research {
     ledger.played += results.length;
     ledger.reused += jobs.length - results.length;
     ledger.cpuMicros += results.reduce((sum, result) => sum + result.cpuMicros, 0);
-    const [a, b, c, d] = keys.map(key => ledger.cache[key]);
+    const [a, b, c, d] = keys.map(key => ledger.cache[key] ?? ledger.inheritedGames?.[key]!);
     return {seed, games:keys, delta: [a,b,c,d].some(result => result.truncated) ? null : (b.score + d.score - a.score - c.score) / 2,
       change: b.change ?? d.change};
   }

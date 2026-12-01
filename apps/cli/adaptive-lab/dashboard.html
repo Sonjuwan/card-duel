@@ -39,6 +39,26 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monos
 </form></details>
 </section>
 <section>
+<h2>기존 연구와 백업</h2>
+<p id="historyCounts"></p>
+<form id="importHistory"><label>이전 연구 폴더 <input id="historyFolder" type="text" placeholder="…/wayrune-t032-data" required></label>
+<button id="chooseFolder" type="button">폴더 선택</button><button>읽기 전용으로 가져오기</button></form>
+<details><summary>가져온 기록</summary><ul id="historyList"></ul>
+<form id="resumeHistory"><label>재개할 백업 ID <input id="resumeId" type="text" required></label><button>호환 체크포인트 열기</button></form></details>
+<p id="syncState"></p>
+<form id="syncConfig">
+<label>비공개 GitHub 저장소 <input id="syncRepo" type="text" placeholder="owner/repo" required></label>
+<label>신규 경기마다 백업 <input id="syncInterval" type="number" min="1" max="100000" value="50" required></label>
+<button>자동 등록 켜기</button>
+</form>
+<button type="button" id="retrySync">전송 재시도</button><button type="button" id="disableSync">자동 등록 끄기</button>
+<details><summary>GitHub에서 복원</summary><form id="restoreSync">
+<label>비공개 저장소 <input id="restoreRepo" type="text" placeholder="owner/repo" required></label>
+<label>백업 ID (선택) <input id="restoreId" type="text"></label><button>백업 검사 및 복원</button>
+</form></details>
+<p class="muted">기본값은 로컬입니다. GitHub에는 운영체제에 설정된 기존 Git 자격 증명을 사용합니다.</p>
+</section>
+<section>
 <h2>같은 예산에서 비교</h2>
 <label>기준 <select id="budgetKind"><option value="played">신규 경기</option><option value="cpuMicros">실제 CPU 초</option></select></label>
 <label>상한 <input id="budget" type="number" min="0" placeholder="전체"></label>

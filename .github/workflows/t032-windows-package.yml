@@ -1,7 +1,7 @@
 name: T032 Windows research package
 on:
   push:
-    branches: [codex/t032-nine-professions]
+    branches: [codex/t032-research-sync]
     paths:
       - '.github/workflows/t032-windows-package.yml'
       - 'apps/cli/**'
@@ -19,6 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           sparse-checkout: |
             apps/cli
             packages/engine
@@ -28,6 +29,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24.22.3
+      - name: Validate local Git backup and restore
+        run: node --test apps/cli/adaptive-lab/sync.test.ts
+      - name: Make a checkpoint with the original c8adba8 runner
+        shell: pwsh
+        run: |
+          git fetch --depth=1 origin c8adba86cd25b4c96e63ace2b3f23b88362fd0fc
+          git show c8adba86cd25b4c96e63ace2b3f23b88362fd0fc:apps/cli/adaptive-lab/research.ts |
+            Set-Content -Encoding utf8 apps/cli/adaptive-lab/legacy-checkpoint-runner.ts
+          $env:WAYRUNE_TEST_ORIGINAL = Join-Path $env:RUNNER_TEMP 'wayrune-t032-data'
+          @'
+          import { Research, defaults } from './apps/cli/adaptive-lab/legacy-checkpoint-runner.ts';
+          import { loadBundledCards } from './apps/cli/adaptive-lab/cards.ts';
+          const research = new Research(loadBundledCards(), {...defaults,nodes:2}, process.env.WAYRUNE_TEST_ORIGINAL);
+          await research.step();
+          if (research.ledger.played !== 4) throw Error('Original sample did not save four games');
+          '@ | node --input-type=module
+          if ($LASTEXITCODE -ne 0) { throw 'Original checkpoint generation failed' }
       - name: Build portable folder
         shell: pwsh
         run: |
@@ -43,7 +61,7 @@ jobs:
           foreach ($file in @('adaptive-policy.ts','ai-training-match.ts','ai-training-scenarios.ts')) {
             Copy-Item "apps/cli/$file" (Join-Path $root 'apps/cli/')
           }
-          foreach ($file in @('server.ts','game.ts','research.ts','cards.ts','dashboard.html','dashboard.js')) {
+          foreach ($file in @('server.ts','game.ts','research.ts','cards.ts','history.ts','sync.ts','dashboard.html','dashboard.js')) {
             Copy-Item "apps/cli/adaptive-lab/$file" (Join-Path $root 'apps/cli/adaptive-lab/')
           }
           Copy-Item apps/cli/adaptive-lab/start-windows.cmd,apps/cli/adaptive-lab/README.md $root
@@ -51,7 +69,7 @@ jobs:
           Copy-Item $node (Join-Path $root 'node.exe')
           Copy-Item (Join-Path (Split-Path $node) 'LICENSE') (Join-Path $root 'Node-LICENSE.txt')
           '{"type":"module","private":true}' | Set-Content (Join-Path $root 'package.json')
-      - name: Test first launch and one saved research group
+      - name: Test packaged first launch, legacy import, continuation and safe shutdown
         shell: pwsh
         run: |
           $root = Join-Path $env:RUNNER_TEMP 'Wayrune-T032'
@@ -72,12 +90,23 @@ jobs:
             $headers = @{'x-wayrune-token'=$token}
             $state = Invoke-RestMethod "$url/status" -Headers $headers
             if ($state.cards.version -ne 'v0.32.0' -or $state.cards.count -ne 382 -or $state.professions.Count -ne 9 -or $state.professions -notcontains 'pirate' -or $state.professions -contains 'rogue' -or $state.ledger.played -ne 0) { throw 'First launch baseline mismatch' }
+            if ($state.sync.enabled) { throw 'Expected local mode by default' }
+            $original = Join-Path $env:RUNNER_TEMP 'wayrune-t032-data'
+            $originalFile = Get-ChildItem $original -Filter '*.json' | Select-Object -First 1
+            $originalHash = (Get-FileHash $originalFile.FullName).Hash
+            $request = @{folder=$original} | ConvertTo-Json
+            $loaded = Invoke-RestMethod "$url/history/import" -Method Post -Headers $headers -ContentType application/json -Body $request
+            if ($loaded.resumed.Count -ne 1) { throw 'Legacy checkpoint was not resumed' }
+            Invoke-RestMethod "$url/history/import" -Method Post -Headers $headers -ContentType application/json -Body $request | Out-Null
+            $state = Invoke-RestMethod "$url/status" -Headers $headers
+            if ($state.history.previous -ne 4 -or $state.history.newGames -ne 0 -or $state.history.archives -ne 1) { throw 'Legacy counts or duplicate import check failed' }
             Invoke-RestMethod "$url/start" -Method Post -Headers $headers -Body '{}' | Out-Null
-            for ($attempt=0; $attempt -lt 100 -and $state.ledger.played -lt 4; $attempt++) {
+            for ($attempt=0; $attempt -lt 100 -and $state.history.newGames -lt 2; $attempt++) {
               Start-Sleep -Milliseconds 150
               $state = Invoke-RestMethod "$url/status" -Headers $headers
             }
-            if ($state.ledger.played -lt 4) { throw 'Research did not execute the first group' }
+            if ($state.history.newGames -lt 2) { throw 'Research did not continue from the imported checkpoint' }
+            if ((Get-FileHash $originalFile.FullName).Hash -ne $originalHash) { throw 'Original checkpoint was modified' }
             Invoke-RestMethod "$url/pause" -Method Post -Headers $headers -Body '{}' | Out-Null
             $state = Invoke-RestMethod "$url/status" -Headers $headers
             if ($state.running -or !$state.ledger.savedAt) { throw 'Pause did not save' }
@@ -88,7 +117,7 @@ jobs:
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: Wayrune-T032-9-Classes-Windows-x64
+          name: Wayrune-T032-Research-Sync-Windows-x64
           path: ${{ runner.temp }}/Wayrune-T032
           if-no-files-found: error
           retention-days: 30
