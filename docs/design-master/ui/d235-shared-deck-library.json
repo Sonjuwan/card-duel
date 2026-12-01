@@ -1,0 +1,20 @@
+{
+  "decisionId": "D235",
+  "status": "CONFIRMED",
+  "scope": "slot",
+  "sharedEntryPoints": [
+    "mainDeckEditor",
+    "adventureDeckPicker",
+    "arenaDeckPicker"
+  ],
+  "entryActions": {
+    "mainDeckEditor": "manage",
+    "adventureDeckPicker": "selectForAdventure",
+    "arenaDeckPicker": "selectForArena"
+  },
+  "validateAgainstActiveMode": true,
+  "preserveExistingDecks": true,
+  "preserveModeSelections": true,
+  "preserveInProgressBattles": true,
+  "implementationStatus": "pending"
+}
