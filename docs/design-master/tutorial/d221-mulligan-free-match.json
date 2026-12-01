@@ -1,0 +1,40 @@
+{
+  "decisionId": "D221",
+  "status": "confirmed",
+  "lesson": 6,
+  "partiallySupersedes": [
+    "D179",
+    "D220"
+  ],
+  "unlocksAfterWinningLesson": 5,
+  "mulligan": {
+    "openingCosts": [
+      1,
+      10,
+      10
+    ],
+    "keepCosts": [
+      1
+    ],
+    "replaceCosts": [
+      10,
+      10
+    ],
+    "fixedReplacementCosts": [
+      2,
+      3
+    ]
+  },
+  "startingHealth": {
+    "player": 20,
+    "opponent": 20
+  },
+  "afterMulligan": "free-standard-battle",
+  "completion": {
+    "requiresWin": true,
+    "starterCardCount": 133,
+    "completionScreen": "D220",
+    "next": "prairie",
+    "preserveExistingCompletion": true
+  }
+}

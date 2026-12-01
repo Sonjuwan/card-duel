@@ -2,7 +2,7 @@
   "decisionId": "D220",
   "status": "confirmed",
   "extends": "D179",
-  "showAfterLesson": 5,
+  "showAfterLesson": 6,
   "visibleContent": [
     "튜토리얼 완료",
     "기본 카드 133장",
@@ -12,5 +12,6 @@
     "640x300",
     "844x390",
     "desktop"
-  ]
+  ],
+  "completionDecisionId": "D221"
 }
