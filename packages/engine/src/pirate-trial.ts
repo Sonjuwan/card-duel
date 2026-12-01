@@ -11,6 +11,7 @@ export interface PirateReservation {
   card: CardInstance;
   targetId?: string;
   targetEntry?: number;
+  slots?: {id:string;slot:number;cardId:string}[];
 }
 
 export function pirateTrialSchedule(id: string): { turns: number; timing: 'start' | 'end' } | undefined {
@@ -36,3 +37,63 @@ export function markPirateTrialDeath(state: GameState, minion: Minion, owner: Pl
   if (state.catalog.pirate_trial_hidden_reinforcements) lethalOwner.set(minion,owner);
 }
 export const pirateTrialDeathOwner = (minion: Minion) => lethalOwner.get(minion);
+
+export interface BoardReservation {id:string;slot:number;cardId:string;turns:number}
+export function boardReservations(state:GameState,owner:PlayerId):BoardReservation[]{
+  return (state.pirateReservations??[]).filter(r=>r.owner===owner).flatMap(r=>
+    (r.slots??[]).map(({id,slot,cardId})=>({id,slot,cardId,turns:Math.max(0,Math.ceil((r.turn-state.turn)/2))})))
+    .sort((a,b)=>a.slot-b.slot);
+}
+export function boardSize(state:GameState,owner:PlayerId):number{
+  return state.players[owner].board.length+boardReservations(state,owner).length;
+}
+export function boardIndexForSlot(state:GameState,owner:PlayerId,slot:number):number{
+  return slot-boardReservations(state,owner).filter(r=>r.slot<slot).length;
+}
+export function boardSlotForIndex(state:GameState,owner:PlayerId,index:number):number{
+  let slot=index;
+  for(const reservation of boardReservations(state,owner))if(reservation.slot<=slot)slot++;
+  return slot;
+}
+function shiftReservations(state:GameState,owner:PlayerId,slot:number,amount:number):void{
+  for(const r of state.pirateReservations??[])if(r.owner===owner)
+    for(const marker of r.slots??[])if(marker.slot>=slot)marker.slot+=amount;
+}
+export function insertBoardMinion(state:GameState,owner:PlayerId,slot:number,minion:Minion):void{
+  const index=boardIndexForSlot(state,owner,slot);
+  shiftReservations(state,owner,slot,1);
+  state.players[owner].board.splice(index,0,minion);
+}
+export function removeBoardMinions(state:GameState,owner:PlayerId,keep:(minion:Minion)=>boolean):void{
+  const board=state.players[owner].board;
+  const removed=board.flatMap((minion,index)=>keep(minion)?[]:[index]);
+  for(const index of removed.reverse()){
+    const slot=boardSlotForIndex(state,owner,index);
+    board.splice(index,1);
+    shiftReservations(state,owner,slot+1,-1);
+  }
+}
+export function addBoardReservation(state:GameState,reservation:PirateReservation,slot:number,id:string,cardId:string):void{
+  shiftReservations(state,reservation.owner,slot,1);
+  (reservation.slots??=[]).push({slot,id,cardId});
+}
+export function freeBoardReservation(state:GameState,reservation:PirateReservation):number|undefined{
+  const marker=reservation.slots?.shift();
+  if(marker)shiftReservations(state,reservation.owner,marker.slot+1,-1);
+  return marker?.slot;
+}
+export const isPirateMuster=(cardId:string)=>cardId===pirateTrialId('muster');
+
+export const isPirateRangedWeapon=(id?:string)=>id===pirateTrialId('twin_pistols')||id===pirateTrialId('deck_pistol');
+
+export function publicBoardSize(player:{board:readonly Minion[];boardReservations?:readonly BoardReservation[]}):number{
+  return player.board.length+(player.boardReservations?.length??0);
+}
+export function publicBoardIndex(player:{boardReservations?:readonly BoardReservation[]},slot:number):number{
+  return slot-(player.boardReservations?.filter(marker=>marker.slot<slot).length??0);
+}
+export function publicBoardSlots({board,boardReservations}: {board:readonly Minion[];boardReservations?:readonly BoardReservation[]}):(Minion|BoardReservation)[]{
+  const entries:(Minion|BoardReservation)[]=[...board];
+  for(const marker of boardReservations??[])entries.splice(marker.slot,0,marker);
+  return entries;
+}

@@ -111,3 +111,26 @@ test('rejected action, invalid record and disconnect cannot leave presentation c
   const malformed={...animation,presentation:{...animation.presentation!,complete:false}};
   assert.equal(makePresentationPlan(origin,destination,malformed,0),null);
 });
+
+test('pirate shots reach the target before public damage without moving or marking the shooter immune',async()=>{
+  const {PIRATE_CARDS}=await import('../../../packages/engine/src/pirate-cards.ts');
+  const state=fixture();
+  const pistol=PIRATE_CARDS.find(card=>card.id==='pirate_trial_deck_pistol')!;
+  state.catalog={...state.catalog,[pistol.id]:pistol};
+  state.players[0].weapon={cardId:pistol.id,attack:2,durability:1};
+  state.players[0].heroAttacksRemaining=1;
+  state.players[1].board=[{cardId:'wolf',instanceId:'target-wolf',attack:3,health:2,maxHealth:2,attacksRemaining:1}];
+  const play=run(state,{type:'heroAttack',target:{kind:'minion',instanceId:'target-wolf'}});
+  assert.equal(play.animation.ranged,true);
+  for(const seat of [0,1] as const){
+    const frames=play.plan(seat).frames;
+    assert.deepEqual(frames.flatMap(frame=>frame.motion?[frame.motion.kind]:[]),['projectile','contact']);
+    const shot=frames.find(frame=>frame.motion?.kind==='projectile')!;
+    const damage=frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='damage'&&event.target.kind==='minion'))!;
+    assert.ok(shot.at+shot.motion!.duration<=damage.at);
+    assert.equal(frames.some(frame=>frame.fx?.prevention?.includes('면역')),false);
+  }
+  assert.equal(play.next.players[0].health,state.players[0].health);
+  assert.equal(play.next.players[0].weapon,null);
+  assert.equal(play.next.players[1].health,state.players[1].health-2);
+});

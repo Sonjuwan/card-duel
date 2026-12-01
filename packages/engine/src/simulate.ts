@@ -1,3 +1,4 @@
+import {boardSize,boardSlotForIndex} from './pirate-trial.ts';
 import { applyAction, createGame, RuleError } from './engine.ts';
 import { canAttackHeroOnEntry, availableTargets, hasKeyword, effectiveTargetRule, spellSelectsTwoTargets } from './effects.ts';
 import type { Character } from './effects.ts';
@@ -21,7 +22,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
     const legal=targets(s,actor,rule,card.kind==='minion'||card.kind==='weapon',card.kind==='spell',position);
     const paired=legal.length>1&&spellSelectsTwoTargets(card,choice);
     for(const [index,target] of legal.entries()){
-      const action={type:'playCard' as const,instanceId,target,position,...(choice===undefined?{}:{choice})};
+      const action={type:'playCard' as const,instanceId,target,position:position===undefined?undefined:boardSlotForIndex(s,actor,position),...(choice===undefined?{}:{choice})};
       if(paired){
         for(const secondTarget of legal.slice(index+1))list.push({...action,secondTarget});
       }else list.push(action);
@@ -30,7 +31,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   for(const h of p.hand){
     const card=s.catalog[h.cardId];
     if(currentCost(card,s.catalog,actor,[s.players[0].board,s.players[1].board],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{handCount:p.hand.length,health:p.health,nextSpellDiscount:p.nextSpellDiscount,freeSpellsThisTurn:p.freeSpellsThisTurn,maxHealth:p.maxHealth,reservedCosts:p.reservedCosts,deployments:p.deployments,playedMinionTribes:p.playedMinionTribes,playedCosts:p.playedCosts,turn:s.turn})>p.mana)continue;
-    if(card.kind==='minion'&&p.board.length>=7)continue;
+    if(card.kind==='minion'&&boardSize(s,actor)>=7)continue;
     const choices=card.kind==='spell'||card.kind==='minion'?card.choices:undefined;
     const position=card.kind==='minion'?Math.floor(p.board.length/2):undefined;
     if(choices)for(const [choice] of choices.entries())addCardActions(card,h.instanceId,position,choice);

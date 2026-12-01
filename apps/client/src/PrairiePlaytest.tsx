@@ -4,7 +4,7 @@ import {Battle} from './Battle.tsx';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import type {Action,BotDifficulty,Catalog,Deck} from '../../../packages/engine/src/index.ts';
-import {prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
+import {prairieRival,prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
 import type {PrairieProgress,PrairieTicket} from '../../../packages/campaign/prairie.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
@@ -46,7 +46,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   const key=storageKey(slot);
   const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
   const [loadFailed,setLoadFailed]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
-  const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;catalog:Catalog;ticket:PrairieTicket}>();
+  const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;portraitId?:string;catalog:Catalog;ticket:PrairieTicket}>();
   const [draft,setDraft]=useState<Deck>();
   const dialog=useRef<HTMLDialogElement>(null),duel=useRef<LocalDuel|null>(null),inFlight=useRef(false);
   const mounted=useRef(false),battleCallback=useRef(onBattle);
@@ -78,11 +78,12 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   const stage=prairieStage(selected);
   const canStart=!loadFailed&&!save?.pending&&progress.cleared<15&&selected===progress.stage;
   const bossReady=canStart&&progress.xp>=stage.xp;
+  const [prospectSeed]=useState(()=>crypto.getRandomValues(new Uint32Array(1))[0]);
 
   function show(next:LocalDuel,setup:ReturnType<typeof setupPrairie>,ticket:PrairieTicket){
     duel.current=next;
     if(!mounted.current)return;
-    setActive({catalog:setup.catalog,name:setup.name,ticket});
+    setActive({catalog:setup.catalog,name:setup.name,portraitId:setup.portraitId,ticket});
     setRoom(next.view());battleCallback.current(true);
   }
   function open(){
@@ -96,7 +97,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
     void run(async()=>{
       const previous=current.current;
       if(!canStart||previous?.pending)throw Error('현재 스테이지를 선택해 주세요.');
-      const origin=previous?.progress??{...progress,seed:crypto.getRandomValues(new Uint32Array(1))[0]};
+      const origin=previous?.progress??{...progress,seed:prospectSeed};
       const ticket=prairieTicket(origin),setup=setupPrairie(catalog,origin,deck,ticket);
       const next=new LocalDuel({catalog:setup.catalog,catalogHash:hash,code:ticket.id,seed:ticket.seed,
         difficulty:Math.min(15,2+ticket.stage+(ticket.kind==='boss'?2:0)) as BotDifficulty,deck,heroClass:setup.opponent.heroClass,
@@ -150,16 +151,18 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   if(room&&active)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
     {error&&duel.current?.botReady()&&<button type="button" onClick={()=>act()}>상대 턴 다시 시도</button>}
-    <Battle key={room.code} room={room} battleCatalog={active.catalog} opponentName={active.name} connected busy={busy}
+    <Battle key={room.code} room={room} battleCatalog={active.catalog} opponentName={active.name} opponentPortraitId={active.portraitId} connected busy={busy}
       compactUi fullscreenMenu={fullscreenMenu} autoSaved={!error} savePending={busy}
       resultReturnLabel="초원길로 돌아가기" send={act} leave={pause} onPause={pause}/>
   </>;
+  const upcoming=selected===progress.stage&&progress.cleared<15?(save?.pending?.ticket??prairieTicket({...progress,seed:save?progress.seed:prospectSeed})):undefined;
+  const rival=upcoming?prairieRival(upcoming):undefined;
   return <>
     <PrairieStageMap animated={animated} selected={selected} setSelected={setSelected} onBack={onBack}
       onCurrentJourney={onCurrentJourney} playtest={{xp:progress.cleared>=selected?stage.xp:progress.stage===selected?progress.xp:0,
         target:stage.xp,rewardIds:stage.rewards,cleared:progress.cleared>=selected,boss:stage.boss.name,
         current:progress.stage,bossReady,canStart,locked:progress.stage<selected,
-        onPick:()=>void run(open),busy,pending:!!save?.pending,onResume:resume}}/>
+        rival,onPick:()=>void run(open),busy,pending:!!save?.pending,onResume:resume}}/>
     {error&&!draft&&<p role="alert" className="error">{error}</p>}
     <dialog ref={dialog} className="wayrune-campaign-picker" aria-label="초원길 덱 선택" onClose={event=>{
       // React propagates close events from dialogs nested inside the deck editor.

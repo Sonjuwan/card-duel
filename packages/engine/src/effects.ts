@@ -1,4 +1,4 @@
-import { markPirateTrialDeath } from './pirate-trial.ts';
+import { boardSize, insertBoardMinion, markPirateTrialDeath, removeBoardMinions } from './pirate-trial.ts';
 import {clearMortal,emitCombat,markMortal,observedSummon,observingCombat} from './combat-observation.ts';
 import type {CombatCause,CombatSource} from './combat-observation.ts';
 import type { Card, Catalog, CardInstance, Effect, EffectCondition, GameState, Keyword, Minion, Player, PlayerId, Selector, TargetRule, Tribe } from './types.ts';
@@ -551,7 +551,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         }
         if(e.summonOnKill&&directKills){
           ops.settle();
-          for(let i=0;i<directKills&&(s as GameState).phase!=='finished'&&p.board.length<RULES.maxBoard;i++)summonNear(e.summonOnKill);
+          for(let i=0;i<directKills&&(s as GameState).phase!=='finished'&&boardSize(s,ctx.owner)<RULES.maxBoard;i++)summonNear(e.summonOnKill);
         }
         break;
       }
@@ -612,7 +612,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       case 'setHeroHealth':if(ctx.chosen?.kind==='hero'){const h=s.players[ctx.chosen.player];h.health=Math.min(h.maxHealth??RULES.heroHealth,e.amount);}break;
       case 'replaceHero':if(ctx.source?.kind==='minion'&&p.board.includes(ctx.source.minion)){
         const w=s.catalog[e.weaponCardId];if(w.kind!=='weapon')break;
-        const source=ctx.source.minion;p.board=p.board.filter(m=>m!==source);p.heroForm=e.form;p.maxHealth=e.health;p.health=e.health;p.armor=0;delete p.shadowformLevel;delete p.heroFrozenThroughTurn;p.heroAttack=0;p.heroPowerUsed=false;p.weapon={attack:w.attack,durability:w.durability,cardId:w.id};
+        const source=ctx.source.minion;removeBoardMinions(s,ctx.owner,m=>m!==source);p.heroForm=e.form;p.maxHealth=e.health;p.health=e.health;p.armor=0;delete p.shadowformLevel;delete p.heroFrozenThroughTurn;p.heroAttack=0;p.heroPowerUsed=false;p.weapon={attack:w.attack,durability:w.durability,cardId:w.id};
       }break;
       case 'drawOpponentDiscounted':case 'drawDiscounted':{
         const side=e.kind==='drawDiscounted'?ctx.owner:other(ctx.owner),player=s.players[side],card=player.deck[0];
@@ -699,7 +699,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       case 'sacrificeBlast':if(ctx.chosen?.kind==='minion'){const n=Math.min(ctx.chosen.minion.attack,e.cap??Infinity);destroy(ctx.chosen.minion);if(e.bonus!==undefined)ops.settle();if((s as GameState).phase!=='finished')for(const c of select(s,ctx,'enemyMinions'))dealDamage(c,n+(e.bonus??0)+(ctx.spellDamage??0));}break;
       case 'grantSpellDamage':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion')c.minion.bonusSpellDamage=(c.minion.bonusSpellDamage??0)+e.amount;break;
       case 'swapStats':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){const m=c.minion,a=m.attack,h=m.health;m.attack=h+(m.auraAttack??0);m.health=a+(m.auraHealth??0);m.maxHealth=m.health;m.temporaryAttack=0;}break;
-      case 'swapHandMinion':if(ctx.source?.kind==='minion'){const m=ctx.source.minion,i=p.board.indexOf(m),options=p.hand.filter(x=>s.catalog[x.cardId].kind==='minion'&&s.catalog[x.cardId].cost>=(e.minCost??0));if(i>=0&&options.length){const card=options[Math.floor(random(s)*options.length)];p.hand=p.hand.filter(x=>x!==card);p.board.splice(i,1);p.hand.push({instanceId:m.instanceId,cardId:m.cardId,...(m.startDeckOwner!==undefined?{startDeckOwner:m.startDeckOwner}:{}),...(m.lineage?{lineage:m.lineage}:{})});ops.summon(ctx.owner,card.cardId,card,i);}}break;
+      case 'swapHandMinion':if(ctx.source?.kind==='minion'){const m=ctx.source.minion,i=p.board.indexOf(m),options=p.hand.filter(x=>s.catalog[x.cardId].kind==='minion'&&s.catalog[x.cardId].cost>=(e.minCost??0));if(i>=0&&options.length){const card=options[Math.floor(random(s)*options.length)];p.hand=p.hand.filter(x=>x!==card);removeBoardMinions(s,ctx.owner,x=>x!==m);p.hand.push({instanceId:m.instanceId,cardId:m.cardId,...(m.startDeckOwner!==undefined?{startDeckOwner:m.startDeckOwner}:{}),...(m.lineage?{lineage:m.lineage}:{})});ops.summon(ctx.owner,card.cardId,card,i);}}break;
       case 'damageWeapon':{const t=s.players[e.side==='friendly'?ctx.owner:other(ctx.owner)],w=t.weapon;if(w){w.durability-=e.amount;if(w.durability<=0)t.weapon=null;}break;}
       case 'doubleAttack':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion')c.minion.attack*=2;break;
       case 'drawOnAttack':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){const key=e.afterFirst?'drawAfterFirstAttackOwners':'drawOnAttackOwners';c.minion[key]=[...(c.minion[key]??[]),ctx.owner];};break;
@@ -758,7 +758,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
           emitCombat(s,{kind:'silence',owner:ctx.owner});
         m.silenced=true;m.keywords=[];delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.temporaryCharge;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;m.temporaryAttack=0;m.attack=(m.transformedBaseAttack??def.attack)+(m.auraAttack??0);const oldMax=m.maxHealth;m.maxHealth=(m.transformedBaseHealth??def.health)+(m.auraHealth??0);m.health=Math.min(m.health+Math.max(0,m.maxHealth-oldMax),m.maxHealth);m.attacksRemaining=m.summonedTurn===s.turn||((m.attacksMadeThisTurn??0)>0)?0:Math.min(m.attacksRemaining,1);
         const former=m.returnController;delete m.returnController;
-        if(former!==undefined&&former!==c.player){const destination=s.players[former];if(destination.board.length>=RULES.maxBoard)destroy(m);else{s.players[c.player].board=s.players[c.player].board.filter(x=>x!==m);m.attacksRemaining=0;destination.board.push(m);}}
+        if(former!==undefined&&former!==c.player){if(boardSize(s,former)>=RULES.maxBoard)destroy(m);else{removeBoardMinions(s,c.player,x=>x!==m);m.attacksRemaining=0;insertBoardMinion(s,former,boardSize(s,former),m);}}
       }break;
       case 'markPrey':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion')c.minion.preyMark={owner:ctx.owner,turn:s.turn};break;
       case 'copyPrintedStats':if(ctx.chosen?.kind==='minion'&&ctx.source?.kind==='minion'){const t=ctx.chosen.minion,def=s.catalog[t.cardId],m=ctx.source.minion;if(def.kind==='minion'){m.attack=(t.transformedBaseAttack??def.attack)+(m.auraAttack??0);m.health=m.maxHealth=(t.transformedBaseHealth??def.health)+(m.auraHealth??0);}}break;
@@ -769,14 +769,14 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         const all=select(s,ctx,'allMinions').sort((a,b)=>(a.kind==='minion'?a.minion.enteredOrder??0:0)-(b.kind==='minion'?b.minion.enteredOrder??0:0));
         for(const c of all)if(c.kind==='minion'){
           const player=s.players[c.player],m=c.minion;if(player.hand.length>=RULES.maxHand){destroy(m);continue;}
-          player.board=player.board.filter(x=>x!==m);const {instanceId,cardId,startDeckOwner,lineage}=m;
+          removeBoardMinions(s,c.player,x=>x!==m);const {instanceId,cardId,startDeckOwner,lineage}=m;
           const copy={instanceId,cardId,startDeckOwner,lineage};player.hand.push(copy);if(c.player===ctx.owner)returned.push(copy);
         }
         if(returned.length&&e.discountFriendly)returned[Math.floor(random(s)*returned.length)].costDiscount=e.discountFriendly;
         break;
       }
       case 'bounce':for(const c of select(s,ctx,e.target,e.tribe,e).sort((a,b)=>(a.kind==='minion'?a.minion.enteredOrder??0:0)-(b.kind==='minion'?b.minion.enteredOrder??0:0)))if(c.kind==='minion'){
-        comboApplied=true;const p=s.players[c.player];if(p.hand.length<RULES.maxHand){p.board=p.board.filter(m=>m!==c.minion);successfulBounce=true;
+        comboApplied=true;const p=s.players[c.player];if(p.hand.length<RULES.maxHand){removeBoardMinions(s,c.player,m=>m!==c.minion);successfulBounce=true;
           const discount=e.perMech?Math.min(Math.max(0,s.catalog[c.minion.cardId].cost-(e.minimum??0)),p.board.filter(m=>{const d=s.catalog[m.cardId];return m.health>0&&d.kind==='minion'&&d.tribe==='mech';}).length):e.discount===undefined?undefined:e.minimum===undefined?e.discount:Math.min(e.discount,Math.max(0,s.catalog[c.minion.cardId].cost-e.minimum));
           p.hand.push({instanceId:c.minion.instanceId,cardId:c.minion.cardId,...(c.minion.startDeckOwner!==undefined?{startDeckOwner:c.minion.startDeckOwner}:{}),...(c.minion.lineage?{lineage:c.minion.lineage}:{}),...(discount?{costDiscount:discount}:{})});}else if(!e.preserveOnOverflow)destroy(c.minion);
       }break;
@@ -793,10 +793,10 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         // minion stays on its current controller's side.
         delete m.returnController;delete m.startDeckOwner;delete m.preyMark;delete m.attackBlockedThrough;delete m.minionSpellBoost;delete m.healedByOwnSide;m.originalOwner=c.player;
       }break;
-      case 'control':case 'temporaryControl':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'&&c.player!==ctx.owner&&p.board.length<RULES.maxBoard){const old=s.players[c.player],m=c.minion;old.board=old.board.filter(x=>x!==m);m.originalOwner??=c.player;
+      case 'control':case 'temporaryControl':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'&&c.player!==ctx.owner&&boardSize(s,ctx.owner)<RULES.maxBoard){const m=c.minion;removeBoardMinions(s,c.player,x=>x!==m);m.originalOwner??=c.player;
         if(e.kind==='temporaryControl'){m.returnController=c.player;m.attacksRemaining=s.activePlayer===ctx.owner?(hasKeyword(m,'windfury')?2:1):0;}
         else{delete m.returnController;m.attacksRemaining=(hasKeyword(m,'charge')||hasKeyword(m,'rush'))&&s.activePlayer===ctx.owner?(hasKeyword(m,'windfury')?2:1):0;}
-        m.summonedTurn=s.turn;m.attacksMadeThisTurn=0;p.board.push(m);}break;
+        m.summonedTurn=s.turn;m.attacksMadeThisTurn=0;insertBoardMinion(s,ctx.owner,boardSize(s,ctx.owner),m);}break;
       case 'setStats':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){const m=c.minion;if(e.attack!==undefined){m.attack=e.attack+(m.auraAttack??0);m.temporaryAttack=0;}if(e.health!==undefined){m.maxHealth=e.health+(m.auraHealth??0);m.health=m.maxHealth;}}break;
       case 'limitedWindfury':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){
         const m=c.minion,previous=m.temporaryWindfury;
@@ -909,7 +909,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       }
       case 'deployFromZone':{
         const list=p[e.zone],seen=new Set<string>();
-        for(let i=0;i<e.count&&p.board.length<RULES.maxBoard;i++){
+        for(let i=0;i<e.count&&boardSize(s,ctx.owner)<RULES.maxBoard;i++){
           const options=list.filter(item=>{const card=s.catalog[item.cardId];return card.kind==='minion'&&card.cost>=e.minCost&&card.cost<=(e.maxCost??Infinity)&&(!e.tribe||card.tribe===e.tribe)&&!seen.has(card.id);});
           if(!options.length)break;
           const item=options[Math.floor(random(s)*options.length)];
@@ -926,7 +926,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         const pool=deployedTypes(p.deployments,s.catalog,ctx.source?.kind==='minion'?ctx.source.minion.cardId:'',{tribe:e.tribe,deceased:true});
         if(e.mode==='copy'){for(const id of pool)ops.addCard(ctx.owner,id,false,e.discount);break;}
         const count=(e.count??1)+(e.extraAt!==undefined&&pool.length>=e.extraAt?1:0);
-        for(let i=0;i<count&&pool.length&&p.board.length<RULES.maxBoard;i++){
+        for(let i=0;i<count&&pool.length&&boardSize(s,ctx.owner)<RULES.maxBoard;i++){
           const id=pool.splice(Math.floor(random(s)*pool.length),1)[0],m=summonNear(id);
           if(m){m.revivedTurn=s.turn;m.lineage=p.deployments?.find(d=>d.cardId===id&&d.died)?.instanceId;}
         }
@@ -945,12 +945,12 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         const ownId=ctx.source?.kind==='minion'?ctx.source.minion.cardId:undefined;
         const pool=(p.healedDeaths??[]).filter(id=>id!==ownId);
         const count=Math.floor((p.minionHealing??0)/6);
-        for(let i=0;i<count&&pool.length&&p.board.length<RULES.maxBoard;i++)summonNear(pool.splice(Math.floor(random(s)*pool.length),1)[0]);
+        for(let i=0;i<count&&pool.length&&boardSize(s,ctx.owner)<RULES.maxBoard;i++)summonNear(pool.splice(Math.floor(random(s)*pool.length),1)[0]);
         break;
       }
       case 'recoverSmallMechs':{
         const pool=(p.smallMechDeaths??[]).filter(d=>d.turn===s.turn&&!d.revived);
-        while(pool.length&&p.board.length<RULES.maxBoard){
+        while(pool.length&&boardSize(s,ctx.owner)<RULES.maxBoard){
           const d=pool.splice(Math.floor(random(s)*pool.length),1)[0],m=summonNear(d.cardId);
           if(m){m.lineage=d.lineage;m.revivedTurn=s.turn;d.revived=true;}
         }break;

@@ -43,7 +43,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
     const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(catalog))}:stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});
-    setIndex(stage);setState(next);setRoom(tutorialRoom(next,'TUTORIAL-'+stage));
+    setIndex(stage);setState(next);setRoom({...tutorialRoom(next,'TUTORIAL-'+stage),restored:Boolean(saved)});
     setIntro(saved?'':encounters[stage].intro);
     setError('');setAttempt(value=>value+1);setScreen(next.phase==='finished'?'result':'battle');
   };
@@ -51,6 +51,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
     if(!state||state.phase==='finished')return;
     try{
       const next=tutorialMove(state,actor,action,'TUTORIAL-'+index);
+      if(actor===0&&index<2&&action.type==='attack'&&state.players[0].board.some(unit=>unit.instanceId===action.attackerId&&unit.cardId==='reef_scout'))
+        shown.current.add('first-attack');
       const won=next.state.phase==='finished'&&next.state.winner===0;
       const updated=won?recordTutorialVictory(progress,index):progress;
       save({...updated,seen:true,started:true,current:index,battle:snapshot(next.state,index)});
@@ -62,20 +64,15 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
     save({...progress,seen:true,started:true,current:0,battle:snapshot(state,0)});
   },[]);
   useEffect(()=>{
-    if(!intro)return;
-    const timer=setTimeout(()=>setIntro(''),3200);
-    return()=>clearTimeout(timer);
-  },[intro]);
-  useEffect(()=>{
-    if(screen!=='battle'||!state||state.phase!=='playing'||
+    if(screen!=='battle'||intro||!state||state.phase!=='playing'||
       (state.pendingChoice?state.pendingChoice.owner!==1:state.activePlayer!==1))return;
-    const delay=room?.animation?scaledBattleTiming(room.animation,'normal').duration+180:350;
+    const delay=room?.animation?scaledBattleTiming(room.animation,'normal').duration+510:650;
     const timer=setTimeout(()=>move(tutorialOpponentAction(state,index),1),delay);
     return()=>clearTimeout(timer);
-  },[screen,state,room,index]);
+  },[screen,state,room,index,intro]);
   const skip=()=>{
     if(!window.confirm('튜토리얼을 건너뛰고 메인 화면으로 돌아갈까요?'))return;
-    save({...progress,seen:true,skipped:true,battle:undefined});leave();
+    save({...progress,seen:true,skipped:progress.finished?progress.skipped:true,battle:undefined});leave();
   };
   const finish=()=>{
     if(index!==lastEncounter||state?.winner!==0||!encounters.every((_,i)=>progress.completed.includes(i)))return;
@@ -86,8 +83,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
     <div className="screen-content" ref={attachField}><Battle key={attempt} battleCatalog={state?.catalog} room={room} opponentName={match.opponent} send={move} connected busy={false} compactUi tutorialControls
       resultReturnLabel="튜토리얼 결과로 이동"
       leave={()=>state?.phase==='finished'?setScreen('result'):setScreen('map')} fullscreenMenu={setFullscreen}/></div>
-    {state&&field&&<TutorialGuide key={attempt} field={field} state={state} index={index} shown={shown.current}/>}
-    {state?.phase!=='finished'&&(error||intro&&state?.activePlayer===1)&&<p role="status" className="adventure-training-hint">{error||intro}</p>}
+    {state&&field&&<TutorialGuide key={attempt} field={field} state={state} index={index} shown={shown.current} intro={intro} dismissIntro={()=>setIntro('')} remember={()=>save({...progress,battle:snapshot(state,index)})}/>}
+    {error&&<p role="status" className="adventure-training-hint">{error}</p>}
     <button type="button" className="secondary adventure-training-skip" onClick={skip}>튜토리얼 건너뛰기</button>
   </main>;
   const unlocked=(i:number)=>i===0||progress.completed.includes(i-1);
@@ -103,12 +100,12 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
         {index===lastEncounter&&state?.winner===0&&<p>튜토리얼 완료 · 기본 카드 {progress.starterIds?.length??tutorialStarterIds.length}종 보유</p>}
         {index===lastEncounter&&state?.winner===0&&<button onClick={finish}>초원길로 가기</button>}
         <button className="secondary" onClick={()=>setScreen('map')}>모험 지도</button>
-      </>:<ol className="adventure-training-stops">{encounters.map((entry,i)=><li key={entry.title}>
+      </>:<>{progress.finished&&<button onClick={()=>open(0)}>1판부터 다시 하기</button>}<ol className="adventure-training-stops">{encounters.map((entry,i)=><li key={entry.title}>
         <button disabled={!unlocked(i)} aria-current={i===progress.current?'step':undefined}
           onClick={()=>open(i,progress.battle?.index===i)}>
           <strong>{entry.location}</strong><span>{entry.title}</span>
           <small>{progress.battle?.index===i?'이어하기':progress.completed.includes(i)?'다시 플레이':unlocked(i)?'도전':'잠김'}</small>
-        </button></li>)}</ol>}
+        </button></li>)}</ol></>}
       <div className="adventure-training-controls"><button className="secondary" onClick={leave}>메인 화면</button>
       <button className="secondary" onClick={skip}>튜토리얼 건너뛰기</button></div>
     </section>

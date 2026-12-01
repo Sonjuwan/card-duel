@@ -1,6 +1,7 @@
+import type {BoardReservation} from '../../../packages/engine/src/pirate-trial.ts';
 import {minionVisualState} from './minion-visual-state.ts';
-import {BATTLE_HOLD_DELAY} from './hover-timing.ts';
-import { memo, useContext, useRef } from 'react';
+import {BATTLE_HOLD_DELAY,independentActivation} from './hover-timing.ts';
+import { memo, useContext, useEffect, useRef } from 'react';
 import type { DragEvent, KeyboardEvent, ReactNode } from 'react';
 import { canAttackMinion, getHeroPower } from '../../../packages/engine/src/index.ts';
 import type { Card, Catalog, HeroClass, Minion, PlayerId, PlayerView, PublicPlayer, Rarity, Target } from '../../../packages/engine/src/index.ts';
@@ -203,24 +204,58 @@ export function BattleMinion({card,minion,catalog,ownTurn,turn,enabled=false,rea
     <span className="minion-statline" aria-hidden="true"><span className="stat stat-attack" data-stat-tone={attackTone} data-stat-changed={attackChanged||undefined}>{minion.attack}</span><span className={`stat stat-health${minion.health<minion.maxHealth?' damaged':''}`} data-stat-tone={healthTone} data-stat-changed={delta!==0||undefined}>{minion.health}</span></span>{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
   </button>;
 }
-export function HeroPortrait({player,label,mastery=0,shatter=false,enabled=false,ready=false,selected=false,targeted=false,dropTarget=false,onClick,onDragStart,onDragEnd,onDragOver,onDrop,sourceId,delta=0,blocked=false,preparing=false}:Interactive&{blocked?:boolean;preparing?:boolean;player:PublicPlayer;label:string;delta?:number;shatter?:boolean;mastery?:number}){
+export function HeroPortrait({player,label,portrait,suppressImmune,mastery=0,shatter=false,enabled=false,ready=false,selected=false,targeted=false,dropTarget=false,onClick,onDragStart,onDragEnd,onDragOver,onDrop,sourceId,delta=0,blocked=false,preparing=false}:Interactive&{blocked?:boolean;preparing?:boolean;player:PublicPlayer;label:string;portrait?:Card;suppressImmune?:boolean;delta?:number;shatter?:boolean;mastery?:number}){
   const attack=player.heroAttack+(player.weapon?.attack??0);
   return <button type="button" className={`hero-portrait faction-${player.heroClass}${ready?' is-ready':''}${selected?' is-selected':''}${targeted?' is-targeted':''}${dropTarget?' is-drop-target':''}${player.heroFrozenThroughTurn!==undefined?' is-frozen':''}${blocked?' is-attack-blocked':''}${preparing?' is-preparing':''}${delta<0?' is-hit':delta>0?' is-healed':''}`} data-mastery={mastery||undefined} data-shattered={shatter||undefined} data-action-source={sourceId} aria-disabled={!enabled} aria-pressed={sourceId&&!targeted?selected:undefined} aria-description={targeted?'선택 가능한 대상':selected?'공격 선택 중, 다시 누르면 취소':ready?'공격 가능':undefined} aria-label={`${label} · ${(player.heroForm==='jaraxxus'?'군주 자락서스':className[player.heroClass])}, 생명력 ${player.health}, 방어도 ${player.armor}, 공격력 ${attack}${player.heroFrozenThroughTurn!==undefined?', 빙결':''}`} title={`${label} · ${(player.heroForm==='jaraxxus'?'군주 자락서스':className[player.heroClass])} · 생명력 ${player.health}${player.armor?` · 방어도 ${player.armor}`:''} · 공격력 ${attack}${player.heroFrozenThroughTurn!==undefined?' · 빙결':''}${player.heroImmuneThisTurn?' · 면역':''}`} onClick={e=>{if(enabled)onClick?.(e.detail===0);}} draggable={enabled&&!!onDragStart} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragOver={onDragOver} onDrop={onDrop}>
-    <span className="hero-emblem"><LocalHeroArt heroClass={player.heroClass} heroForm={player.heroForm}/></span>
+    <span className={'hero-emblem'+(portrait?' prairie-battle-portrait':'')}>{portrait?<LocalCardArt card={portrait}/>:<LocalHeroArt heroClass={player.heroClass} heroForm={player.heroForm}/>}</span>
+    {portrait&&<span className="prairie-class-mark" aria-label={className[player.heroClass]}><Sigil kind={player.heroClass}/></span>}
     {shatter&&<span className="hero-break" aria-hidden="true">{[0,1,2,3,4,5].map(i=><span key={i} className="hero-shard"><LocalHeroArt heroClass={player.heroClass} heroForm={player.heroForm}/></span>)}<span className="hero-crack"/>{Array.from({length:8},(_,i)=><i key={i} style={{'--ray':`${i*45}deg`} as React.CSSProperties}/>)}</span>}
     {mastery>0&&<span className="mastery-ring" aria-hidden="true"/>}
     <span className="hero-label">{label} · {(player.heroForm==='jaraxxus'?'군주 자락서스':className[player.heroClass])}</span>
     {attack>0&&<span className="stat stat-attack hero-attack">{attack}</span>}
     {player.armor>0&&<span className="hero-armor"><Sigil kind="shield"/>{player.armor}</span>}
     <span className={`stat stat-health hero-health${player.health<(player.maxHealth??30)?' damaged':''}`}>{player.health}</span>
-    {player.heroFrozenThroughTurn!==undefined&&<span className="hero-freeze">빙결</span>}{player.heroImmuneThisTurn&&<span className="hero-freeze hero-immune">면역</span>}{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
+    {player.heroFrozenThroughTurn!==undefined&&<span className="hero-freeze">빙결</span>}{player.heroImmuneThisTurn&&!suppressImmune&&<span className="hero-freeze hero-immune">면역</span>}{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
   </button>;
 }
 export function HeroPower({player,onClick,enabled=false,ready=false,selected=false,reason,sourceId,onDragStart,onDragEnd}:Interactive&{player:PublicPlayer;reason?:string}){
   const power=getHeroPower(player);
-  return <button type="button" className={`hero-power faction-${player.heroClass}${ready?' is-ready':''}${selected?' is-selected':''}${player.heroPowerUsed?' spent':''}`} data-action-source={sourceId} aria-disabled={!enabled} aria-pressed={sourceId&&power.targetRule?selected:undefined} aria-description={selected?'능력 선택 중, 다시 누르면 취소':ready?'사용 가능':undefined} aria-label={`${power.name} (${power.cost}마나)${reason?', '+reason:''}`} title={`${power.name} (${power.cost}마나) · ${(player.heroForm==='jaraxxus'?'6/6 지옥불정령을 소환합니다.':player.shadowformLevel?'캐릭터 하나에게 피해 '+(player.shadowformLevel+1)+'를 줍니다.':power.description??heroPowerDescription[player.heroClass])}${reason?' · '+reason:''}`} onClick={e=>{if(enabled)onClick?.(e.detail===0);}} draggable={enabled&&!!onDragStart} onDragStart={onDragStart} onDragEnd={onDragEnd}>
-    <span className="power-medallion"><LocalPowerArt heroClass={player.heroClass} shadowformLevel={player.shadowformLevel} heroForm={player.heroForm}/><span className="power-mana">{power.cost}</span></span><span className="power-label">{player.heroPowerUsed?'사용 완료':power.name}</span>
-  </button>;
+  const description=player.heroForm==='jaraxxus'?'6/6 지옥불정령을 소환합니다.':player.shadowformLevel
+    ?'캐릭터 하나에게 피해 '+(player.shadowformLevel+1)+'를 줍니다.':power.description??heroPowerDescription[player.heroClass];
+  const detail=useRef<HTMLDialogElement>(null);
+  const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
+  const press=useRef<{id:number;x:number;y:number}|undefined>(undefined);
+  const held=useRef(false);
+  const cancel=()=>{clearTimeout(timer.current);press.current=undefined;};
+  useEffect(()=>cancel,[]);
+  const art=<LocalPowerArt heroClass={player.heroClass} shadowformLevel={player.shadowformLevel} heroForm={player.heroForm}/>;
+  return <>
+    <button type="button" className={`hero-power faction-${player.heroClass}${ready?' is-ready':''}${selected?' is-selected':''}${player.heroPowerUsed?' spent':''}`}
+      data-action-source={sourceId} aria-disabled={!enabled} aria-pressed={sourceId&&power.targetRule?selected:undefined}
+      aria-description={selected?'능력 선택 중, 다시 누르면 취소':ready?'사용 가능':undefined}
+      aria-label={`${power.name} (${power.cost}마나)${reason?', '+reason:''}`}
+      title={`${power.name} (${power.cost}마나) · ${description}${reason?' · '+reason:''}`}
+      onPointerDown={event=>{
+        if(!event.isPrimary||event.button!==0)return;
+        cancel();held.current=false;press.current={id:event.pointerId,x:event.clientX,y:event.clientY};
+        timer.current=setTimeout(()=>{held.current=true;detail.current?.showModal();},550);
+      }}
+      onPointerMove={event=>{const start=press.current;if(start?.id===event.pointerId&&Math.hypot(event.clientX-start.x,event.clientY-start.y)>9)cancel();}}
+      onPointerUp={cancel} onPointerCancel={cancel} onPointerLeave={cancel}
+      onContextMenu={event=>event.preventDefault()}
+      onKeyDown={event=>{if(event.key==='F1'){event.preventDefault();detail.current?.showModal();}}}
+      onClick={event=>{if(held.current&&!independentActivation(event.nativeEvent)){event.stopPropagation();return;}if(enabled)onClick?.(event.detail===0);}}
+      draggable={enabled&&!!onDragStart}
+      onDragStart={event=>{cancel();if(held.current)event.preventDefault();else onDragStart?.(event);}} onDragEnd={onDragEnd}>
+      <span className="power-medallion">{art}<span className="power-mana">{power.cost}</span></span>
+      <span className="power-label">{player.heroPowerUsed?'사용 완료':power.name}</span>
+    </button>
+    <dialog ref={detail} className="battle-public-detail" aria-label={power.name} onClick={event=>event.stopPropagation()}>
+      <span className="battle-power-detail-art">{art}</span>
+      <h3>{power.name} · {power.cost}마나</h3><p>{description}</p>
+      <button type="button" autoFocus onClick={()=>detail.current?.close()}>닫기</button>
+    </dialog>
+  </>;
 }
 export function WeaponSlot({player,catalog,onInspect}:{player:PublicPlayer;catalog:Catalog;onInspect?:(item:Inspectable)=>void}){
   const classicNames=useContext(ClassicNamesContext);
@@ -255,12 +290,19 @@ export function DeckPile({player,label}:{player:PublicPlayer;label:string}){
 const DeckReadout=memo(function DeckReadout({deckCount,fatigue,label}:Pick<PublicPlayer,'deckCount'|'fatigue'>&{label:string}){
   return <div className={`deck-pile${!deckCount?' empty':''}`} aria-label={`${label} 덱 ${deckCount}장${fatigue?`, 탈진 ${fatigue}`:''}`} title={`${label} 덱 ${deckCount}장${fatigue?` · 탈진 ${fatigue}`:''}`}><span className="deck-stack" aria-hidden="true" style={{'--deck-depth':Math.min(9,Math.ceil(deckCount/4)) + 'px'} as React.CSSProperties}>{deckCount>0&&<LocalCardBack/>}</span><span className="deck-number">{deckCount}</span><small>{fatigue?`탈진 ${fatigue}`:`${label} 덱`}</small></div>;
 });
-function SecretGem({card,name}:{card?:Card;name?:string}){
-  const hover=useCardHover(card?{card}:null);
-  return <span className="secret-gem" title={name??'비공개 비밀'} tabIndex={card?0:undefined} onPointerEnter={e=>{if(card&&e.pointerType!=='touch')hover.start(e.currentTarget);}} onPointerLeave={hover.leave} onPointerCancel={hover.clear} onFocus={e=>{if(card)hover.start(e.currentTarget);}} onBlur={hover.leave}>?</span>;
-}
 export function Secrets({count,names,cards,reacting}:{count:number;names?:string[];cards?:Card[];reacting?:boolean}){
-  return <div className="secret-row" data-secret-reacting={reacting||undefined} aria-label={`${names?'내 비밀':'상대 비밀'} ${count}개${names?.length?', '+names.join(', '):''}`} title={names?`내 비밀: ${names.join(', ')||'없음'}`:`상대 비밀 ${count}개 (이름 비공개)`}>{Array.from({length:count},(_,i)=><SecretGem key={i} card={cards?.[i]} name={names?.[i]}/>)}{count===0&&<small>비밀 없음</small>}</div>;
+  const detail=useRef<HTMLDialogElement>(null);
+  const label=`${names?'내 비밀':'상대 비밀'} ${count}개`;
+  if(!count&&!reacting)return <span className="secret-row" aria-hidden="true"/>;
+  const icon=<><Sigil kind="secret"/><strong>{count}</strong></>;
+  return <div className="secret-row" data-secret-reacting={reacting||undefined}>
+    {names?<button type="button" className="secret-counter" aria-label={label} onClick={()=>detail.current?.showModal()}>{icon}</button>
+      :<span className="secret-counter" aria-label={label} role="img">{icon}</span>}
+    {names&&<dialog ref={detail} className="battle-public-detail" aria-label="내 비밀 상세" onClick={event=>event.stopPropagation()}>
+      <h3>{label}</h3><ul>{cards?.map((card,index)=><li key={card.id}><b>{names[index]??card.name}</b><p>{cardDescription(card)}</p></li>)}</ul>
+      <button type="button" autoFocus onClick={()=>detail.current?.close()}>닫기</button>
+    </dialog>}
+  </div>;
 }
 export function CardInspector({item,catalog}:{item:Inspectable|null;catalog:Catalog}){
   if(!item)return <div className="card-inspector empty"><Sigil kind="deck"/><b>카드 확인</b><p>카드를 가리키거나 터치하면 능력과 상태가 표시됩니다.</p></div>;
@@ -269,4 +311,10 @@ export function CardInspector({item,catalog}:{item:Inspectable|null;catalog:Cata
 function InspectedCard({item,catalog}:{item:Inspectable;catalog:Catalog}){
   const {card,minion,weapon,cost,reason}=item;const displayName=useCardName(card),printedTags=minion?[]:printedCardTags(card);
   return <div className={`card-inspector faction-${cardFaction(card)}`} role="group" aria-label="카드 상세"><div className="inspect-heading"><span className="inspect-sigil"><LocalCardArt card={card}/></span><div><strong>{displayName}</strong><small>{factionLabel(card)} · {cardKindLabel[card.kind]}{isDawnExclusive(card)?' · AI 전용':card.kind!=='coin'?` · ${rarityLabel[card.rarity]}`:''}</small></div></div><div className="inspect-stats"><span>마나 <b>{cost??card.cost}</b></span>{card.kind==='minion'&&<><span>공격 <b>{minion?.attack??card.attack}</b></span><span>체력 <b>{minion?.health??card.health}</b>{minion&&<small> / {minion.maxHealth}</small>}</span></>}{card.kind==='weapon'&&<><span>공격 <b>{weapon?.attack??card.attack}</b></span><span>내구 <b>{weapon?.durability??card.durability}</b></span></>}</div><p>{minion?.silenced?'침묵 (효과 제거)':cardDetailDescription(card)}</p>{printedTags.length>0&&<ul className="inspect-ability-tags" aria-label="기본 능력">{printedTags.map(tag=><li key={tag}>{tag}</li>)}</ul>}{minion&&card.kind==='minion'&&(minion.attack!==card.attack||minion.maxHealth!==card.health)&&<small className="inspect-status">기본 공격/체력 {card.attack}/{card.health}</small>}{minion&&!minion.silenced&&card.kind==='minion'&&!!((card.spellDamage??0)+(minion.bonusSpellDamage??0))&&<small>주문 공격력 +{(card.spellDamage??0)+(minion.bonusSpellDamage??0)}</small>}{minion&&<small className="inspect-status">{minionTags(minion).join(' · ')||'추가 상태 없음'}</small>}{weapon&&<small className="inspect-status">현재 장착 중 · 기본 {card.kind==='weapon'?`${card.attack}/${card.durability}`:'—'}</small>}{reason&&<small className="inspect-reason">{reason}</small>}{card.kind==='minion'&&card.tribe!=='none'&&<small>{tribes[card.tribe]}</small>}{minion&&canAttackMinion(minion,catalog)&&<small>남은 공격 {minion.attacksRemaining}회</small>}</div>;
+}
+
+export function ReservationMarker({marker,card}:{marker:BoardReservation;card?:Card}){
+  return <div className="board-reservation" data-board-reservation={marker.id} aria-label={`${card?.name??'하수인'} 예약 · ${marker.turns}턴`}>
+    {card&&<LocalCardArt card={card}/>}<strong>{marker.turns}턴</strong>
+  </div>;
 }

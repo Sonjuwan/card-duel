@@ -1,10 +1,13 @@
+import {LocalCardArt} from './local-art.tsx';
+import {Sigil} from './battle-pieces.tsx';
+import type {HeroClass} from '../../../packages/engine/src/index.ts';
 import {useRef} from 'react';
 import layout from './d152-stage-layout.json' with {type:'json'};
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
-import {catalog} from './data.ts';
+import {catalog,className} from './data.ts';
 import {homeTheme} from './world-themes.ts';
 
-type Preview={xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
+type Preview={rival?:{name:string;regionalMinionId:string;heroClass:HeroClass};xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
   canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:()=>void;onResume:()=>void};
 
 export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onCurrentJourney:()=>void;playtest?:Preview}){
@@ -34,6 +37,10 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJ
       </div>
       <aside className="prairie-progress">
         <h3>{stage.stage} · {stage.name}</h3>
+        {playtest?.rival&&catalog[playtest.rival.regionalMinionId]&&<div className="prairie-opponent">
+          <div className="prairie-opponent-art"><LocalCardArt card={catalog[playtest.rival.regionalMinionId]}/></div>
+          <span><Sigil kind={playtest.rival.heroClass}/>{playtest.rival.name} · {className[playtest.rival.heroClass]}</span>
+        </div>}
         {playtest?<div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP" max={playtest.target} value={playtest.xp}/>
           <small>{playtest.xp} / {playtest.target} XP · {playtest.cleared?'격파 완료':playtest.locked?'잠김':playtest.bossReady?playtest.boss:'일반전'}</small></div>:
         <div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP 미연결" max={1} value={0}/><small>— / — XP · 전투 연결 대기</small></div>}

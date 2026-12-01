@@ -1,3 +1,4 @@
+import lesserMusketArt from './assets/hero-powers/pirate-lesser-musket.webp';
 import {memo,useId} from 'react';
 import type {Card,HeroClass} from '../../../packages/engine/src/index.ts';
 import {ART_PALETTES,cardArtRecipe,heroArtRecipe,powerArtRecipe} from './local-art-model.ts';
@@ -155,7 +156,7 @@ export function LocalVectorCardArt({card}:{card:Card}){return <ArtFrame recipe={
 export function LocalVectorHeroArt({heroClass}:{heroClass:HeroClass}){return <ArtFrame recipe={heroArtRecipe(heroClass)}/>;}
 export const LocalCardArt=memo(function LocalCardArt({card}:{card:Card}){const recipe=cardArtRecipe(card);return <PaintedArt recipe={recipe} asset={paintedCardAsset(card,recipe)} cardId={card.id}/>;});
 export const LocalHeroArt=memo(function LocalHeroArt({heroClass,heroForm}:{heroClass:HeroClass;heroForm?:'jaraxxus'}){return <PaintedArt recipe={heroArtRecipe(heroClass)} asset={heroForm==='jaraxxus'?'legend-lord-jaraxxus':paintedHeroAsset(heroClass)}/>;});
-export const LocalPowerArt=memo(function LocalPowerArt({heroClass,shadowformLevel,heroForm}:{heroClass:HeroClass;shadowformLevel?:1|2;heroForm?:'jaraxxus'}){return <PaintedArt recipe={powerArtRecipe(heroClass)} asset={heroForm==='jaraxxus'?'legend-jaraxxus-infernal':shadowformLevel?'epic-shadowform':paintedPowerAsset(heroClass)}/>;});
+export const LocalPowerArt=memo(function LocalPowerArt({heroClass,shadowformLevel,heroForm}:{heroClass:HeroClass;shadowformLevel?:1|2;heroForm?:'jaraxxus'}){if(heroClass==='pirate'&&!shadowformLevel&&!heroForm)return <img className="musket-power-art" src={lesserMusketArt} alt=""/>;return <PaintedArt recipe={powerArtRecipe(heroClass)} asset={heroForm==='jaraxxus'?'legend-jaraxxus-infernal':shadowformLevel?'epic-shadowform':paintedPowerAsset(heroClass)}/>;});
 
 /** One uniform back for every hidden card. The emblem deliberately uses a
  * compass and diamond rather than the original game's card-back mark. */

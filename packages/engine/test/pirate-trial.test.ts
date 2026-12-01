@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createPirateTrial } from '../../../apps/cli/pirate-playtest.ts';
 import { CardStore } from '../../../apps/server/card-store.ts';
-import { applyAction, validateDeck } from '../src/engine.ts';
-import { pirateTrialId as id } from '../src/pirate-trial.ts';
+import { applyAction, getPlayerView, validateDeck } from '../src/engine.ts';
+import { boardReservations, publicBoardSlots, pirateTrialId as id } from '../src/pirate-trial.ts';
 import type { Action, GameState, Minion, PlayerId, Target } from '../src/types.ts';
 
 function fixture(role: 'aggro'|'control'|'big' = 'aggro') {
@@ -12,11 +12,11 @@ function fixture(role: 'aggro'|'control'|'big' = 'aggro') {
   const act=(action:Action)=>{state=applyAction(state,state.activePlayer,action);};
   const end=()=>act({type:'endTurn'});
   const round=()=>{end();end();};
-  const play=(key:string,target?:Target,secondTarget?:Target,discount=0)=>{
+  const play=(key:string,target?:Target,secondTarget?:Target,discount=0,position?:number)=>{
     const p=state.players[state.activePlayer],instanceId='trial-'+state.nextId++;
     p.mana=10;
     p.hand.push({cardId:id(key),instanceId,costDiscount:discount});
-    act({type:'playCard',instanceId,target,secondTarget});
+    act({type:'playCard',instanceId,target,secondTarget,position});
   };
   const minion=(seat:PlayerId,health=5,attack=2,key?:string):Minion=>{
     const m={cardId:key?id(key):'pirate_trial_supply_token',instanceId:'target-'+state.nextId++,enteredOrder:state.nextEntryOrder??1,attack,health,maxHealth:health,attacksRemaining:1,summonedTurn:0};
@@ -44,20 +44,39 @@ test('trial IDs and decks are isolated from the original catalog',()=>{
   }
 });
 
-test('delayed arrivals charge correctly; full board does not stop reservations and resolves in FIFO order',()=>{
+test('delayed arrivals occupy their chosen slots through deaths and checkpoint cloning',()=>{
   const f=fixture();
-  for(let i=0;i<6;i++)f.minion(0);
-  f.play('muster');
-  f.play('armored_boarders');
-  assert.equal(f.state.players[0].board.length,6);
-  f.round();
-  assert.equal(f.state.players[0].board.length,7);
-  assert.equal(f.state.players[0].board.at(-1)?.cardId,id('muster_sailor'));
-  assert.ok(!f.state.pirateReservations?.length);
-  f.state.players[0].board=[];
-  f.play('armored_boarders');
-  f.round();
-  assert.equal(f.state.players[0].board[0].attacksRemaining,1);
+  const left=f.minion(0,1);
+  const right=f.minion(0);
+  f.play('boarding_crew',undefined,undefined,0,1);
+  f.play('armored_boarders',undefined,undefined,0,0);
+  const initial=getPlayerView(f.state,0);
+  assert.deepEqual(publicBoardSlots(initial.self).map(m=>m.cardId),[id('armored_boarders'),left.cardId,id('boarding_crew'),right.cardId]);
+  assert.deepEqual(initial.self.boardReservations?.map(m=>m.turns),[1,1]);
+  assert.deepEqual(getPlayerView(f.state,1).opponent.boardReservations,initial.self.boardReservations);
+  const enemy=f.minion(1,5,3);
+  f.end();
+  const marker=initial.self.boardReservations![0];
+  assert.throws(()=>f.act({type:'attack',attackerId:enemy.instanceId,target:{kind:'minion',instanceId:marker.id}}));
+  f.act({type:'attack',attackerId:enemy.instanceId,target:f.aimed(left)});
+  const restored=JSON.parse(JSON.stringify(f.state));
+  assert.deepEqual(boardReservations(restored,0).map(m=>m.slot),[0,1]);
+  const next=applyAction(restored,1,{type:'endTurn'});
+  assert.deepEqual(next.players[0].board.map(m=>m.cardId),[id('armored_boarders'),id('boarding_crew'),right.cardId]);
+  assert.equal(next.players[0].board[0].attacksRemaining,1);
+});
+test('muster claims up to three free slots at play, then cannot be displaced by later summons',()=>{
+  for(let free=0;free<=3;free++){
+    const f=fixture();
+    for(let i=0;i<7-free;i++)f.minion(0);
+    f.play('muster');
+    assert.equal(boardReservations(f.state,0).length,free);
+    assert.throws(()=>f.play('armored_boarders'));
+    f.round();
+    assert.equal(f.state.players[0].board.length,7);
+    assert.equal(f.state.players[0].board.filter(m=>m.cardId===id('muster_sailor')).length,free);
+    assert.ok(!f.state.pirateReservations?.length);
+  }
 });
 
 test('cannon targets never reacquire a minion which has left the board; broadside is an end-turn reservation',()=>{
@@ -175,18 +194,22 @@ test('tangerine heals at the next friendly turn and captain buffs other sailors 
   assert.equal(f.state.players[0].board.find(m=>m.instanceId===other.instanceId)?.attack,2);
 });
 
-test('lesser musket costs two and can hit either hero on an empty board',()=>{
-  const targets=new Set<number>();
-  for(let seed=1;seed<=60;seed++){
-    let state=createPirateTrial('control',seed);
-    for(const seat of [0,1] as const)state=applyAction(state,seat,{type:'mulligan',replace:[]});
-    state.players[0].mana=2;
-    state=applyAction(state,0,{type:'heroPower'});
-    assert.equal(state.players[0].mana,0);
-    assert.equal(state.players[0].health+state.players[1].health,58);
-    targets.add(state.players[0].health===28?0:1);
+test('lesser musket hits the enemy hero on an empty board and samples only enemies otherwise',()=>{
+  const targets=new Set<string>();
+  for(let seed=1;seed<=80;seed++){
+    const f=fixture();
+    f.state.rng=seed*83409;
+    const ally=f.minion(0,6);
+    const enemy=seed===1?undefined:f.minion(1,6);
+    f.state.players[0].mana=2;
+    f.act({type:'heroPower'});
+    assert.equal(f.state.players[0].mana,0);
+    assert.equal(f.state.players[0].health,30);
+    assert.equal(f.state.players[0].board.find(m=>m.instanceId===ally.instanceId)?.health,6);
+    if(!enemy)assert.equal(f.state.players[1].health,28);
+    else targets.add(f.state.players[1].health===28?'hero':'minion');
   }
-  assert.equal(targets.size,2);
+  assert.deepEqual([...targets].sort(),['hero','minion']);
 });
 
 test('emergency transport waits for a big minion and stacks with transport using printed cost',()=>{
@@ -344,4 +367,52 @@ test('playable pirate and pre-upgrade rogue checkpoints keep their own deck IDs'
     assert.deepEqual(restored.checkpoint()?.input.deck,deck);
     assert.equal(restored.checkpoint()?.summary.heroClass,heroClass);
   }
+});
+
+test('emergency transport consumes once and discounts exactly one of multiple printed big minions',()=>{
+  const f=fixture('big');
+  f.state.players[0].hand=[
+    {instanceId:'big-a',cardId:id('ironclad_assault')},
+    {instanceId:'big-b',cardId:id('ironclad_captain')},
+    {instanceId:'small',cardId:id('loot_striker')},
+  ];
+  f.play('emergency_transport');
+  f.end();
+  f.play('boarding_crew');
+  assert.equal(f.state.players[0].secrets.length,0);
+  assert.deepEqual(f.state.players[0].hand.map(c=>c.costDiscount??0).sort(),[0,0,3]);
+  assert.equal(f.state.players[0].hand.find(c=>c.instanceId==='small')?.costDiscount,undefined);
+});
+
+test('a local checkpoint restores reserved slots and secret visibility together and accepts legacy reservations',async()=>{
+  const {LocalDuel}=await import('../../../apps/client/src/local-duel.ts');
+  const {basicDeck}=await import('../../basic-decks.ts');
+  const f=fixture();
+  f.minion(0);
+  f.play('boarding_crew',undefined,undefined,0,0);
+  f.play('emergency_transport');
+  const {catalog,...state}=f.state;
+  const hash='a'.repeat(64);
+  const duel=new LocalDuel({catalog,catalogHash:hash,deck:basicDeck(catalog,'pirate'),heroClass:'warrior',difficulty:3,seed:1,code:'SAVED-RESERVATION'});
+  const previous=duel.checkpoint()!;
+  const checkpoint={...previous,state,summary:{...previous.summary,phase:state.phase,turn:state.turn,revision:state.revision,opponent:state.players[1].heroClass},
+    input:{...previous.input,heroClass:state.players[1].heroClass}};
+  const restored=LocalDuel.restore(JSON.parse(JSON.stringify(checkpoint)),catalog,hash);
+  assert.deepEqual(restored.view().state?.self.boardReservations,boardReservations(f.state,0));
+  assert.equal(restored.view().state?.self.secrets[0].cardId,id('emergency_transport'));
+  const legacy=structuredClone(checkpoint);
+  for(const reservation of legacy.state.pirateReservations??[])delete reservation.slots;
+  assert.equal(LocalDuel.restore(legacy,catalog,hash).view().state?.self.boardReservations,undefined);
+});
+
+test('transferring a real minion between boards preserves the other slots in order',()=>{
+  const f=fixture();
+  const moved=f.minion(0),stays=f.minion(0);
+  f.play('boarding_crew',undefined,undefined,0,1);
+  f.end();
+  f.state.players[1].hand.push({instanceId:'steal',cardId:'mind_claim'});
+  f.state.players[1].mana=10;
+  f.act({type:'playCard',instanceId:'steal',target:f.aimed(moved)});
+  assert.equal(f.state.players[1].board.at(-1)?.instanceId,moved.instanceId);
+  assert.deepEqual(publicBoardSlots(getPlayerView(f.state,0).self).map(item=>item.cardId),[id('boarding_crew'),stays.cardId]);
 });

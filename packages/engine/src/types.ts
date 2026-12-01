@@ -371,6 +371,7 @@ export interface GameState {
 }
 export interface PublicEvent {turn:number;player:PlayerId;message:string}
 export interface PublicPlayer {
+  boardReservations?:import('./pirate-trial.ts').BoardReservation[];
   customPower?:HeroPower;
   generationPool?:string[];
   heroAttacksMadeThisTurn?:number;

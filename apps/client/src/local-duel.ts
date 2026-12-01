@@ -45,6 +45,23 @@ function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
     for(const c of [...p.hand,...p.deck,...p.secrets,...p.board])card(c);for(const m of p.board)if(catalog[m.cardId].kind!=='minion'||!integer(m.attack,0)||!integer(m.health,1,m.maxHealth)||!integer(m.attacksRemaining,0,2))throw new RuleError('저장 경기의 하수인 상태가 손상되었습니다.');
     if(p.weapon&&(!integer(p.weapon.attack,0)||!integer(p.weapon.durability,1)||p.weapon.cardId&&!Object.hasOwn(catalog,p.weapon.cardId)))throw new RuleError('저장 경기의 무기 상태가 손상되었습니다.');if(p.secrets.some(c=>catalog[c.cardId].kind!=='secret'))throw new RuleError('저장 경기의 비밀 카드가 올바르지 않습니다.');
   }
+  const reservedSlots=[new Set<number>(),new Set<number>()];
+  for(const reservation of s.pirateReservations??[]){
+    if(![0,1].includes(reservation.owner)||!integer(reservation.turn,0,RULES.maxTurns+4)||
+      !['start','end'].includes(reservation.timing)||reservation.slots!==undefined&&(!Array.isArray(reservation.slots)||reservation.slots.length>3))
+      throw new RuleError('저장 경기의 예약이 손상되었습니다.');
+    card(reservation.card);
+    for(const marker of reservation.slots??[]){
+      const slots=reservedSlots[reservation.owner];
+      if(typeof marker.id!=='string'||ids.has(marker.id)||!integer(marker.slot,0,6)||slots.has(marker.slot)||catalog[marker.cardId]?.kind!=='minion')
+        throw new RuleError('저장 경기의 예약 위치가 손상되었습니다.');
+      ids.add(marker.id);slots.add(marker.slot);
+    }
+  }
+  for(const side of [0,1] as const){
+    const size=s.players[side].board.length+reservedSlots[side].size;
+    if(size>7||[...reservedSlots[side]].some(slot=>slot>=size))throw new RuleError('저장 경기의 전장 한도를 초과했습니다.');
+  }
   if(s.pendingChoice){if(s.phase!=='playing'||s.pendingChoice.owner!==s.activePlayer||!Array.isArray(s.pendingChoice.cards)||!s.pendingChoice.cards.length||s.pendingChoice.cards.length>10)throw new RuleError('저장 경기의 선택 상태가 손상되었습니다.');if(s.pendingChoice.handDiscount){
     if(!integer(s.pendingChoice.handDiscount,1,10)||s.pendingChoice.bottomOthers||new Set(s.pendingChoice.cards.map(c=>c.instanceId)).size!==s.pendingChoice.cards.length||
       s.pendingChoice.cards.some(c=>!s.players[s.pendingChoice!.owner].hand.some(h=>h.instanceId===c.instanceId&&h.cardId===c.cardId)))throw new RuleError('저장 경기의 손패 선택이 손상되었습니다.');
@@ -56,6 +73,7 @@ function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
 export class LocalDuel{
   private state:GameState;
   private animation?:BattleAnimation;
+  private restored=false;
   private deadline?:number;
   private timedTurn?:number;
   private limit?:number;
@@ -95,7 +113,7 @@ export class LocalDuel{
     if(!/^[a-f0-9]{64}$/.test(hash)||saved.input?.catalogHash!==hash||saved.summary.code!==saved.input.code||saved.summary.difficulty!==saved.input.difficulty||!integer(saved.input.seed,0,0xffffffff)||!integer(saved.input.deckSeed,0,0xffffffff)||!integer(saved.input.generation??0,0)||saved.input.firstPlayer!==undefined&&![0,1].includes(saved.input.firstPlayer)||saved.input.deviceMode!==undefined&&!['auto','fast','strong'].includes(saved.input.deviceMode)||!integer(saved.botTurn,-1,RULES.maxTurns)||!integer(saved.botActions,0,600)||saved.input.weights&&!validateBotWeights(saved.input.weights))throw new RuleError('현재 카드 버전과 일치하지 않거나 손상된 저장 경기입니다.');
     const duel=new LocalDuel({...saved.input,catalog,device});const state=structuredClone(saved.state);checkSavedState(state,duel.state.catalog);
     if(saved.summary.revision!==state.revision||saved.summary.phase!==state.phase||saved.summary.turn!==state.turn||saved.summary.heroClass!==state.players[0].heroClass||saved.summary.opponent!==state.players[1].heroClass||saved.input.deck.heroClass!==state.players[0].heroClass||saved.input.heroClass!==state.players[1].heroClass)throw new RuleError('저장 경기의 요약이 일치하지 않습니다.');
-    duel.state={...state,catalog:duel.state.catalog};duel.botTurn=saved.botTurn;duel.botActions=saved.botActions;duel.questCounters={...saved.questCounters};duel.updateClock(now);
+    duel.restored=true;duel.state={...state,catalog:duel.state.catalog};duel.botTurn=saved.botTurn;duel.botActions=saved.botActions;duel.questCounters={...saved.questCounters};duel.updateClock(now);
     if(duel.deadline!==undefined){if(!integer(saved.remainingMs,0,duel.limit!*1000))throw new RuleError('저장 경기의 남은 시간이 손상되었습니다.');duel.deadline=now+saved.remainingMs!;}else if(saved.remainingMs!==undefined)throw new RuleError('저장 경기의 시간 제한이 일치하지 않습니다.');
     return duel;
   }
@@ -113,7 +131,7 @@ export class LocalDuel{
   }
   view():RoomView{
     const ranked=this.input.ranked;
-    return {code:this.input.code,seat:0,mode:'bot',botEngine:'device',botDifficulty:this.input.difficulty,botTrainingGeneration:this.input.generation??0,botDeckStyle:this.style,animationSpeed:this.input.animationSpeed??'normal',status:this.state.phase==='finished'?'finished':'playing',opponentConnected:true,state:getPlayerView(this.state,0),...(ranked?{ranked:{rank:ranked.rank,deckPower:ranked.deckPower,intelligence:ranked.intelligence,reward:'pending' as const}}:{}),...(this.input.developerFree?{developerFree:true as const}:{}),...(this.input.developerTest?{developerTest:{rank:this.input.developerTest.rank,deckPower:this.input.developerTest.deckPower,intelligence:this.input.developerTest.intelligence,...(this.input.developerTest.experiment?{experiment:this.input.developerTest.experiment}:{})}}:{}),...(this.animation?{animation:structuredClone(this.animation)}:{}),...(this.deadline!==undefined?{turnDeadlineMs:this.deadline}:{})};
+    return {code:this.input.code,...(this.restored?{restored:true}:{}),seat:0,mode:'bot',botEngine:'device',botDifficulty:this.input.difficulty,botTrainingGeneration:this.input.generation??0,botDeckStyle:this.style,animationSpeed:this.input.animationSpeed??'normal',status:this.state.phase==='finished'?'finished':'playing',opponentConnected:true,state:getPlayerView(this.state,0),...(ranked?{ranked:{rank:ranked.rank,deckPower:ranked.deckPower,intelligence:ranked.intelligence,reward:'pending' as const}}:{}),...(this.input.developerFree?{developerFree:true as const}:{}),...(this.input.developerTest?{developerTest:{rank:this.input.developerTest.rank,deckPower:this.input.developerTest.deckPower,intelligence:this.input.developerTest.intelligence,...(this.input.developerTest.experiment?{experiment:this.input.developerTest.experiment}:{})}}:{}),...(this.animation?{animation:structuredClone(this.animation)}:{}),...(this.deadline!==undefined?{turnDeadlineMs:this.deadline}:{})};
   }
   private apply(actor:PlayerId,action:Action,now=Date.now()){
     const before=this.state,record=recordBattlePresentation(before,this.input.code);

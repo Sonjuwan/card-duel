@@ -217,3 +217,35 @@
 }
 .fx-prevention{position:absolute;inset:38% auto auto 50%;translate:-50% 0;color:#fff2c3;
   padding:.2em .6em;background:#2c2034;border:1px solid #f7dba6;border-radius:.45em;z-index:27}
+
+.board-reservation {position:relative;display:grid;place-items:center;flex:none;width:clamp(26px,6vw,82px);height:clamp(27px,11dvh,87px);overflow:hidden;border:2px dashed #f1ce80;border-radius:12px;background:#211f24;color:#fff2be}
+.board-reservation>.original-art {position:absolute;inset:0;opacity:.32}
+.board-reservation strong {position:relative;background:#212025;padding:2px 4px;border-radius:3px;font-size:clamp(10px,1.35vw,16px)}
+.prairie-opponent {display:flex;align-items:center;gap:.5em}
+.prairie-opponent-art,.prairie-battle-portrait {position:relative;overflow:hidden;border-radius:10px}
+.prairie-opponent-art {width:clamp(30px,7dvh,68px);aspect-ratio:1;flex:none}
+.prairie-opponent .sigil,.prairie-class-mark .sigil {width:1em;height:1em}
+.prairie-class-mark {position:absolute;left:2px;top:1px;color:#ffda85}
+.musket-power-art {width:100%;height:100%;object-fit:contain;border-radius:50%;display:block}
+.battle-power-detail-art {display:block;width:min(24dvh,135px);aspect-ratio:1;margin:auto}
+.battle-public-detail {max-width:min(85vw,420px);max-height:90dvh;overflow:auto;background:#1d272a;color:#fff3d2;border:2px solid #b89558;border-radius:10px;padding:14px}
+.battle-public-detail:modal::backdrop {background:#090d12b0}
+.battle-public-detail p {line-height:1.4}
+.secret-counter {display:inline-flex;align-items:center;gap:3px;background:#261344;border:1px solid #efcef5;color:#fff3fe;border-radius:12px;padding:1px 5px;min-height:18px;font:700 13px/1 system-ui}
+.secret-counter .sigil {width:14px;height:14px}
+.secret-row[data-secret-reacting] .secret-counter {box-shadow:0 0 12px 3px #d77fee}
+.battle-ranged-projectile {position:absolute;top:0;left:0;width:24px;height:4px;background:linear-gradient(90deg,#c48b0000,#fff4b1);border-radius:50%;filter:drop-shadow(0 0 5px #ffad38);pointer-events:none}
+
+.battle-opening {display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;position:relative;isolation:isolate;min-height:100dvh;background:radial-gradient(ellipse,#303c42,#111a20 74%);color:#fff6df;padding:5dvh 8vw;box-sizing:border-box}
+.battle-opening-seat {width:min(41vw,270px);min-height:65dvh;position:relative;display:grid;place-items:center;align-content:center;gap:10px}
+.battle-opening-portrait {position:relative;width:clamp(62px,31dvh,152px);aspect-ratio:1;border-radius:50%;overflow:hidden;filter:brightness(.45)}
+.battle-opening-seat[data-spotlight=true] .battle-opening-portrait {filter:none;box-shadow:0 0 28px 9px #f1cc8177}
+.battle-opening-seat p {margin:0;min-height:2em;padding:.2em .5em;border-radius:6px;background:#192023;font-weight:700;text-align:center}
+.battle-opening-deck {position:relative;width:32px;height:45px}
+.battle-opening-deck>span {position:absolute;inset:0;transform:translate(calc(var(--card,0) * 2px),calc(var(--card,0) * -2px))}
+.battle-opening-deck>span:nth-child(2) {--card:1}
+.battle-opening-deck>span:nth-child(3) {--card:2}
+.battle-opening-deck>span:nth-child(4) {--card:3}
+.battle-opening[data-opening-stage=decks] .battle-opening-deck>span {animation:opening-deck-gather .45s calc(var(--card,0) * 65ms) both}
+@keyframes opening-deck-gather {from{transform:translate(calc(10vw - var(--card,0) * 7vw),-28dvh) rotate(-20deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.battle-opening[data-opening-stage=decks] .battle-opening-deck>span {animation:none}}

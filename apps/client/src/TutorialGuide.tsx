@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import type {GameState} from '../../../packages/engine/src/index.ts';
 
-interface Step {id:string; text:string; from:string; to?:string; timed?:boolean}
+interface Step {id:string; text:string; from:string; to?:string; reading?:boolean}
 const hand='.folded-hand';
 const board='.friendly-board .minion-row';
 const enemyBoard='.enemy-board .minion-row';
@@ -34,9 +34,9 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
     }
     const source=minion(scout.instanceId);
     const steps:Step[]=[
-      {id:'attack-stat',from:source+' .stat-attack',text:'공격력은 이 하수인이 공격할 때 주는 피해예요.',timed:true},
-      {id:'health-stat',from:source+' .stat-health',text:'생명력이 0이 되면 하수인이 쓰러져요.',timed:true},
-      {id:'attack-demo',from:source,to:foe,text:'다음 턴에 공격할 수 있어요. 하수인을 대상에게 끌어 놓으세요.',timed:true},
+      {id:'attack-stat',from:source+' .stat-attack',text:'공격력은 이 하수인이 공격할 때 주는 피해예요.',reading:true},
+      {id:'health-stat',from:source+' .stat-health',text:'생명력이 0이 되면 하수인이 쓰러져요.',reading:true},
+      {id:'attack-demo',from:source,to:foe,text:'다음 턴에 공격할 수 있어요. 하수인을 대상에게 끌어 놓으세요.',reading:true},
       {id:'end-turn',from:end,text:'할 일을 마쳤다면 턴을 끝내세요.'},
     ];
     return steps.find(step=>!seen.has(step.id));
@@ -53,9 +53,9 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
     if(turn===6&&taunt&&playable('flame_sphere'))return {id:'fireball',from:showCard('flame_sphere'),to:minion(taunt.instanceId),text:'화염구의 피해 6으로 생명력이 6인 도발을 제거하세요.'};
   }
   if(index<2&&scout&&field.querySelector(minion(scout.instanceId)+'.is-ready')&&!seen.has('first-attack'))
-    return {id:'first-attack',from:minion(scout.instanceId),to:foe,text:'약탈꾼을 상대 영웅에게 끌어 놓아 공격하세요.',timed:true};
+    return {id:'first-attack',from:minion(scout.instanceId),to:foe,text:'약탈꾼을 상대 영웅에게 끌어 놓아 공격하세요.'};
   if(index===2){
-    if(turn===1&&playable('__coin'))return {id:'keep-coin',from:showCard('__coin'),text:'동전은 이번 턴 마나를 1 늘려요. 늑대가 나오면 써 보세요.'};
+    if(turn===1&&playable('__coin')&&!seen.has('keep-coin'))return {id:'keep-coin',from:showCard('__coin'),text:'동전은 이번 턴 마나를 1 늘려요. 늑대가 나오면 써 보세요.',reading:true};
     const wolf=enemy.board.find(unit=>unit.cardId==='wolf');
     if(turn===2&&wolf){
       const golem=own.board.find(unit=>unit.cardId==='arcane_golem');
@@ -69,8 +69,8 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
     const juggler=enemy.board.find(unit=>unit.cardId==='knife_juggler');
     if(turn===3&&juggler&&playable('ice_shard'))
       return {id:'frostbolt',from:showCard('ice_shard'),to:minion(juggler.instanceId),text:'주문은 도발 뒤도 겨눌 수 있어요. 얼음 화살로 곡예사를 잡으세요.'};
-    if((turn===5&&own.health+own.armor>10||turn===6)&&enemy.board.some(unit=>unit.cardId==='tutorial_training_titan'))
-      return {id:'two-turns',from:foe,text:turn===5?'거인의 공격은 한 번 버틸 수 있어요. 두 턴에 나눠 적 영웅을 공격하세요.':'이번 턴에 남은 공격을 모아 적 영웅을 마무리하세요.'};
+    if(!seen.has('two-turns-'+turn)&&(turn===5&&own.health+own.armor>10||turn===6)&&enemy.board.some(unit=>unit.cardId==='tutorial_training_titan'))
+      return {id:'two-turns-'+turn,from:foe,reading:true,text:turn===5?'거인의 공격은 한 번 버틸 수 있어요. 두 턴에 나눠 적 영웅을 공격하세요.':'이번 턴에 남은 공격을 모아 적 영웅을 마무리하세요.'};
   }
   if(index===4){
     if(turn===1&&!own.board.some(unit=>unit.cardId==='recruit'))
@@ -96,17 +96,15 @@ function center(field:HTMLElement,selector:string):Point|undefined{
   return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
 }
 
-export function TutorialGuide({field,state,index,shown}:{field:HTMLElement;state:GameState;index:number;shown:Set<string>}){
+export function TutorialGuide({field,state,index,shown,intro,dismissIntro,remember}:{field:HTMLElement;state:GameState;index:number;shown:Set<string>;intro:string;dismissIntro:()=>void;remember:()=>void}){
   const [frame,setFrame]=useState<GuideFrame>();
   useEffect(()=>{
-    let start=0,active='';
     const update=()=>{
       const step=nextStep(state,index,field,shown);
       const from=step&&center(field,step.from);
       const to=step?.to?center(field,step.to):from?{x:from.x,y:from.y+12}:undefined;
       if(!step||!from||!to){setFrame(undefined);return;}
-      if(step.id!==active){active=step.id;start=Date.now();}
-      if(step.timed&&Date.now()-start>=1500){shown.add(step.id);active='';return;}
+
       const origin=!step.to?{x:from.x,y:Math.max(3,from.y-29)}:from;
       const tip=step.to?to:from;
       setFrame(old=>old?.step.id===step.id&&old.step.text===step.text&&old.from.x===origin.x&&old.from.y===origin.y&&old.to.x===tip.x&&old.to.y===tip.y
@@ -116,6 +114,7 @@ export function TutorialGuide({field,state,index,shown}:{field:HTMLElement;state
     const timer=setInterval(update,100);
     return()=>clearInterval(timer);
   },[field,state,index,shown]);
+  if(intro&&!field.querySelector('.battle-opening'))return <Explanation id="intro" text={intro} advance={dismissIntro}/>;
   if(!frame)return null;
   const {step,from,to}=frame;
   const length=Math.hypot(to.x-from.x,to.y-from.y);
@@ -123,7 +122,12 @@ export function TutorialGuide({field,state,index,shown}:{field:HTMLElement;state
   const stop=length>36?1-18/length:1;
   const at=(fraction:number)=>({x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction});
   return <div className="tutorial-guide" data-tutorial-guide={step.id}>
-    <p role="status" className="adventure-training-hint">{step.text}</p>
+    {step.reading?<Explanation key={step.id} id={step.id} text={step.text} advance={()=>{
+      if(shown.has(step.id))return;
+      shown.add(step.id);
+      setFrame(undefined);
+      remember();
+    }}/>:<p role="status" className="adventure-training-hint">{step.text}</p>}
     <svg aria-hidden="true">
       <defs><marker id="tutorial-guide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
         <path d="M0 0 10 5 0 10Z" fill="currentColor"/>
@@ -131,4 +135,11 @@ export function TutorialGuide({field,state,index,shown}:{field:HTMLElement;state
       <line x1={at(start).x} y1={at(start).y} x2={at(stop).x} y2={at(stop).y} markerEnd="url(#tutorial-guide-arrow)"/>
     </svg>
   </div>;
+}
+
+function Explanation({id,text,advance}:{id:string;text:string;advance:()=>void}){
+  return <button type="button" autoFocus className="tutorial-explanation" data-tutorial-explanation={id}
+    onClick={event=>{event.stopPropagation();advance();}}>
+    <span className="adventure-training-hint">{text}<small>눌러서 계속</small></span>
+  </button>;
 }

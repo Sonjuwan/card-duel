@@ -1,3 +1,4 @@
+import {boardReservations} from './engine/src/pirate-trial.ts';
 import type {
   BattleVisualEvent, BattleVisualObservation, BattleVisualSource, GameState, Minion,
   PlayerId, PublicPlayer, RuntimeOptions,
@@ -7,6 +8,7 @@ type PublicBoard = {
   board?: Minion[];
   hero?: Pick<PublicPlayer,'health'|'armor'|'heroAttack'|'heroImmuneThisTurn'|'heroFrozenThroughTurn'|'heroForm'|'maxHealth'|'weapon'>;
   secretCount?: number;
+  boardReservations?: PublicPlayer['boardReservations'];
 };
 export interface PresentationStep {
   id: number;
@@ -35,7 +37,7 @@ function boardFace(m:Minion):Minion {
 function publicBoard(s:GameState,side:PlayerId):Required<PublicBoard>{
   const {board,health,armor,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,weapon,secrets}=s.players[side];
   return {board:board.map(boardFace),hero:{health,armor,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,
-    weapon:weapon?{attack:weapon.attack,durability:weapon.durability,cardId:weapon.cardId}:null},secretCount:secrets.length};
+    weapon:weapon?{attack:weapon.attack,durability:weapon.durability,cardId:weapon.cardId}:null},secretCount:secrets.length,boardReservations:boardReservations(s,side)};
 }
 
 const limit=192;
@@ -60,6 +62,7 @@ export function recordBattlePresentation(before:GameState,match:string){
         if(JSON.stringify(old.board)!==JSON.stringify(now.board))change[side].board=now.board;
         if(JSON.stringify(old.hero)!==JSON.stringify(now.hero))change[side].hero=now.hero;
         if(old.secretCount!==now.secretCount)change[side].secretCount=now.secretCount;
+        if(JSON.stringify(old.boardReservations)!==JSON.stringify(now.boardReservations))change[side].boardReservations=now.boardReservations;
         for(const m of now.board){
           const faces=known.get(m.instanceId)??new Set<string>();
           faces.add(m.cardId);

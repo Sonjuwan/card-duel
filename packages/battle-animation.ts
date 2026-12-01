@@ -1,3 +1,4 @@
+import {isPirateRangedWeapon} from './engine/src/pirate-trial.ts';
 import type { BattleVisualEvent, GameState, PlayerId, Target } from './engine/src/index.ts';
 import type {BattlePresentation} from './battle-presentation.ts';
 import type { BattleAnimation } from './protocol.ts';
@@ -34,7 +35,7 @@ export function describeAcceptedAction(before:GameState,after:GameState,actor:Pl
       const m=p.board.find(m=>m.instanceId===a.attackerId);
       return m?{...base,kind:'attack',attackerId:m.instanceId,...strike,heavy:m.attack>=5}:undefined;
     }
-    case 'heroAttack':return {...base,kind:'heroAttack',...strike,heavy:p.heroAttack+(p.weapon?.attack??0)>=5};
+    case 'heroAttack':return {...base,kind:'heroAttack',...strike,...(isPirateRangedWeapon(p.weapon?.cardId)?{ranged:true}:{}),heavy:p.heroAttack+(p.weapon?.attack??0)>=5};
     case 'heroPower':return {...base,kind:'power',...aimed};
     case 'endTurn':return {...base,kind:'turn'};
     case 'chooseDeckCard':return {...base,kind:'choice'};

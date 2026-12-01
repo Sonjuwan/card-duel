@@ -18,6 +18,26 @@ function center(element:HTMLElement,arena:DOMRect):Point{
   return {x:box.left+box.width/2-arena.left,y:box.top+box.height/2-arena.top,scale:1};
 }
 
+export function RangedProjectile({cue,motion,arena}:{cue:PlaybackCue;motion:NonNullable<PresentationFrame['motion']>;arena:Arena}){
+  const shot=useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    const node=shot.current,field=arena.current;
+    if(!node||!field||!motion.target)return;
+    const source=elementFor(field,{kind:'hero',player:cue.animation.actor},cue.before.seat);
+    const target=elementFor(field,motion.target,cue.before.seat);
+    if(!source||!target)return;
+    const bounds=field.getBoundingClientRect(),a=center(source,bounds),b=center(target,bounds);
+    const angle=Math.atan2(b.y-a.y,b.x-a.x);
+    const travel=node.animate([
+      {transform:`translate(${a.x}px,${a.y}px) rotate(${angle}rad)`,opacity:1},
+      {transform:`translate(${b.x}px,${b.y}px) rotate(${angle}rad)`,opacity:1}
+    ],{duration:motion.duration,fill:'both'});
+    return()=>travel.cancel();
+  },[cue,motion,arena]);
+  if(motion.kind!=='projectile')return null;
+  return <div className="battle-fx-layer"><div ref={shot} className="battle-ranged-projectile" aria-hidden="true"/></div>;
+}
+
 /** One clone owns the attacking visual until the live board card takes it back. */
 export function PresentationAttack({cue,motion,arena}:{
   cue:PlaybackCue;motion:NonNullable<PresentationFrame['motion']>;arena:Arena;

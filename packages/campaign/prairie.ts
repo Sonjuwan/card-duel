@@ -1,3 +1,4 @@
+import portraits from '../../data/prairie/d190-portraits.json' with {type:'json'};
 import manifest from '../../data/prairie/d184.json' with {type:'json'};
 import {createCatalog,HERO_TOKENS,validateDeck} from '../engine/src/index.ts';
 import type {Card,Catalog,Deck,Effect,HeroClass,HeroPower,TargetRule} from '../engine/src/index.ts';
@@ -81,6 +82,12 @@ export function prairiePower(stage:Stage):HeroPower{
   return {name:stage.boss.ability.name,cost:2,description:stage.boss.ability.description,
     targetRule:targetRules[stage.id],effects:effects[stage.id],prairieStage:stage.id};
 }
+export function prairieRival(ticket:PrairieTicket){
+  if(ticket.kind!=='regular')return;
+  const rival=prairieStage(ticket.stage).opponents.find(item=>item.id===ticket.opponentId);
+  if(rival)return {...rival,heroClass:rival.heroClass as HeroClass,
+    regionalMinionId:(portraits as Record<string,string>)[rival.id.slice(0,-rival.style.length-1)]};
+}
 export function setupPrairie(base:Catalog,progress:PrairieProgress,deck:Deck,ticket:PrairieTicket){
   const stage=prairieStage(ticket.stage);
   validatePrairieDeck(base,deck,progress);
@@ -102,5 +109,5 @@ export function setupPrairie(base:Catalog,progress:PrairieProgress,deck:Deck,tic
   const pool=prairieOwned(progress);
   const seats:[GameSeatOptions,GameSeatOptions]=[{generationPool:pool},
     {exclusiveDeckIds:allowed,generationPool:pool,...(boss?{power:prairiePower(stage)}:{})}];
-  return {catalog,opponent,seats,name:candidate.name};
+  return {catalog,opponent,seats,name:candidate.name,portraitId:prairieRival(ticket)?.regionalMinionId};
 }

@@ -28,7 +28,6 @@ export function nextCaptionDelay(captions:readonly {expires:number}[],now:number
 }
 export function useBattleDialogue(room:RoomView,cue:PlaybackCue|null,connected:boolean,catalog:Catalog,name:(card:Card)=>string){
   const [captions,setCaptions]=useState<Caption[]>([]),[emoteCooldown,setEmoteCooldown]=useState(false);
-  const greeted=useRef(''),sawMulligan=useRef('');
   const serial=useRef(0),timers=useRef<ReturnType<typeof setTimeout>[]>([]),before=useRef<RoomView|null>(null),lastCue=useRef('');
   const reset=()=>{for(const timer of timers.current)clearTimeout(timer);timers.current=[];setCaptions([]);setEmoteCooldown(false);lastCue.current='';before.current=null;stopDialogueVoice();};
   useEffect(()=>{reset();return()=>{for(const timer of timers.current)clearTimeout(timer);timers.current=[];stopDialogueVoice();};},[room.code,connected]);
@@ -40,13 +39,6 @@ export function useBattleDialogue(room:RoomView,cue:PlaybackCue|null,connected:b
     setCaptions(old=>[...unexpiredCaptions(old,now),...newLines].slice(-16));
     speakDialogue(lines);
   };
-  useEffect(()=>{
-    if(connected&&room.state?.phase==='mulligan')sawMulligan.current=room.code;
-    if(!connected||!room.state||room.state.phase!=='playing'||room.state.turn>1||sawMulligan.current!==room.code||greeted.current===room.code||document.hidden)return;
-    greeted.current=room.code;
-    const {self,opponent}=room.state;
-    show([heroEmote(self.heroClass,room.seat,'greet'),heroEmote(opponent.heroClass,room.seat===0?1:0,'greet')]);
-  },[room.code,room.state?.phase,connected]);
   const showPlan=(plan:ReturnType<typeof dialoguePlan>)=>show(plan.start);
   useEffect(()=>{
     if(!connected||!room.state)return;

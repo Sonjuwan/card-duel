@@ -52,7 +52,11 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       };
       await page.goto(target);
       await reach();
+      const art=map.locator('.prairie-opponent-art [data-card-art-id]');
+      const previewId=await art.getAttribute('data-card-art-id');
+      assert.ok(previewId);
       await choose('덱 선택');
+      assert.equal(await page.locator('.mulligan-opponent .prairie-battle-portrait [data-card-art-id]').getAttribute('data-card-art-id'),previewId);
       const first=await read();
       assert.equal(first.pending.ticket.kind,'regular');
       assert.equal(first.pending.checkpoint.input.deck.cards.length,30);
@@ -63,6 +67,7 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       assert.deepEqual((await read()).pending.ticket,first.pending.ticket);
       await activate(page.getByRole('button',{name:/^확정/}));
       await page.locator('.battle.phase-playing').waitFor();
+      assert.equal(await page.locator('.enemy-hero-zone .prairie-battle-portrait [data-card-art-id]').getAttribute('data-card-art-id'),previewId);
       await activate(button('전투 설정'));
       page.once('dialog',dialog=>void dialog.accept());
       await button('항복하기').click();

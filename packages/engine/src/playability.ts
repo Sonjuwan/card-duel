@@ -1,3 +1,4 @@
+import {publicBoardSize,publicBoardIndex} from './pirate-trial.ts';
 import { adjacentAt, canAttackHeroOnEntry, hasKeyword, largeHandCards, targetMatchesRule, effectiveTargetRule } from './effects.ts';
 import { getHeroPower } from './hero-powers.ts';
 import { RULES, other } from './rules.ts';
@@ -5,21 +6,21 @@ import { currentCost } from './costs.ts';
 import type { Card, CardInstance, Catalog, Effect, Minion, PlayerId, PlayerView, PublicPlayer, Target, TargetRule, Weapon } from './types.ts';
 
 /** Common, public prerequisites. These never replace authoritative validation. */
-export function spellRequirementReason(effects:Effect[]|undefined, own:{board:Minion[];weapon:Weapon|null;hand?:CardInstance[]}, foe:{board:Minion[]},catalog?:Catalog):string|undefined {
+export function spellRequirementReason(effects:Effect[]|undefined, own:{board:Minion[];weapon:Weapon|null;hand?:CardInstance[];boardReservations?:PublicPlayer['boardReservations']}, foe:{board:Minion[]},catalog?:Catalog):string|undefined {
   if(catalog&&effects?.some(e=>e.kind==='modifyLargeHand'&&e.mode==='choose')&&!largeHandCards(catalog,own.hand??[]).length)return '손패에 선택할 대형 하수인이 없습니다.';
   if(effects?.some(e=>e.kind==='brawl')&&own.board.length+foe.board.length<2)return '난투에는 하수인이 2개 이상 필요합니다.';
-  if(own.board.length>=RULES.maxBoard&&effects?.length&&effects.every(e=>e.kind==='summon'||e.kind==='summonRandom'||e.kind==='summonUniqueRandom'||e.kind==='summonEnemyDeckMinion'))return '전장이 가득 차 하수인을 소환할 수 없습니다.';
+  if(publicBoardSize(own)>=RULES.maxBoard&&effects?.length&&effects.every(e=>e.kind==='summon'||e.kind==='summonRandom'||e.kind==='summonUniqueRandom'||e.kind==='summonEnemyDeckMinion'))return '전장이 가득 차 하수인을 소환할 수 없습니다.';
   if(effects?.some(e=>e.kind==='weaponBurst')&&!own.weapon)return '장착한 무기가 없습니다.';
   if(effects?.some(e=>e.kind==='buffWeapon'&&!e.condition&&!e.equipIfMissing)&&!own.weapon)return '강화할 무기가 없습니다.';
   for(const e of effects??[])if(e.kind==='damageDistinct'&&!e.condition&&foe.board.length<e.count)return '무작위 피해에 필요한 적 하수인이 부족합니다.';
-  if(effects?.some(e=>(e.kind==='control'||e.kind==='temporaryControl')&&e.target==='chosen'&&!e.condition)&&own.board.length>=RULES.maxBoard)return '전장이 가득 차 정신 지배할 수 없습니다.';
+  if(effects?.some(e=>(e.kind==='control'||e.kind==='temporaryControl')&&e.target==='chosen'&&!e.condition)&&publicBoardSize(own)>=RULES.maxBoard)return '전장이 가득 차 정신 지배할 수 없습니다.';
 }
 
-export function heroPowerReason(p:Pick<PublicPlayer,'heroClass'|'heroPowerUsed'|'mana'|'board'|'shadowformLevel'|'heroForm'|'customPower'>):string|undefined {
+export function heroPowerReason(p:Pick<PublicPlayer,'heroClass'|'heroPowerUsed'|'mana'|'board'|'boardReservations'|'shadowformLevel'|'heroForm'|'customPower'>):string|undefined {
   const power=getHeroPower(p);
   if(p.heroPowerUsed)return '영웅 능력은 턴당 한 번입니다.';
   if(p.mana<power.cost)return '마나가 부족합니다.';
-  if(power.effects.every(e=>e.kind==='summon'||e.kind==='summonUniqueRandom')&&p.board.length>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
+  if(power.effects.every(e=>e.kind==='summon'||e.kind==='summonUniqueRandom')&&publicBoardSize(p)>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
   if(!p.heroForm&&!p.shadowformLevel){
     const e=power.effects[0];if(e.kind==='summonUniqueRandom'&&e.cardIds.every(id=>p.board.some(m=>m.cardId===id)))return '이미 모든 종류의 토템이 있습니다.';
   }
@@ -38,7 +39,7 @@ export function legalPublicTargets(view:PlayerView,seat:PlayerId,rule:TargetRule
   for(const owner of [seat,other(seat)]){
     const p=owner===seat?view.self:view.opponent;
     if(!(owner!==seat&&p.heroImmuneThisTurn)&&targetMatchesRule(rule,seat,owner,undefined,catalog,spellOrPower,p.heroForm))targets.push({kind:'hero',player:owner});
-    for(const m of p.board)if(m.health>0&&(rule!=='friendlyAdjacentMinion'||owner===seat&&adjacentAt(p.board,position).includes(m))&&targetMatchesRule(rule,seat,owner,m,catalog,spellOrPower))targets.push({kind:'minion',instanceId:m.instanceId});
+    for(const m of p.board)if(m.health>0&&(rule!=='friendlyAdjacentMinion'||owner===seat&&adjacentAt(p.board,position===undefined?undefined:publicBoardIndex(p,position)).includes(m))&&targetMatchesRule(rule,seat,owner,m,catalog,spellOrPower))targets.push({kind:'minion',instanceId:m.instanceId});
   }
   return targets;
 }
@@ -65,7 +66,7 @@ export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog
 export function publicCardReason(view:PlayerView,seat:PlayerId,instance:CardInstance,catalog:Catalog):string|undefined {
   const card=catalog[instance.cardId];if(!card)return '카드 정의가 없습니다.';
   if(publicCardCost(view,seat,card,catalog,instance.costDiscount)>view.self.mana)return '마나가 부족합니다.';
-  if(card.kind==='minion'&&view.self.board.length>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
+  if(card.kind==='minion'&&publicBoardSize(view.self)>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
   if(card.kind==='secret'){
     if(view.self.secrets.length>=RULES.maxSecrets)return '비밀은 최대 5개입니다.';
     if(view.self.secrets.some(c=>c.cardId===card.id))return '같은 비밀은 동시에 사용할 수 없습니다.';

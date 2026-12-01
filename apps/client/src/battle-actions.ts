@@ -1,3 +1,4 @@
+import {publicBoardSize,publicBoardSlots} from '../../../packages/engine/src/pirate-trial.ts';
 import { cardChoiceReason, canAttackHero, canAttackMinion, effectiveTargetRule, getHeroPower, heroPowerReason, legalPublicTargets, publicAttackTargets, publicCardReason, sameTarget, spellSelectsTwoTargets } from '../../../packages/engine/src/index.ts';
 import type { Action, Card, Catalog, HeroClass, PlayerId, PlayerView, Target } from '../../../packages/engine/src/index.ts';
 
@@ -29,13 +30,13 @@ export function selectionCard(view:PlayerView,catalog:Catalog,selection:Selectio
  * Keep the visible gap and the eventual command in sync if it is changed. */
 export function repositionSelection(view:PlayerView,catalog:Catalog,selection:Selection|null,position:number):Selection|null{
   if((selection?.kind!=='card'&&selection?.kind!=='cardChoice')||selectionCard(view,catalog,selection)?.kind!=='minion')return selection;
-  return {...selection,position:Math.max(0,Math.min(position,view.self.board.length))};
+  return {...selection,position:Math.max(0,Math.min(position,publicBoardSize(view.self)))};
 }
 /** Number insertion gaps from left to right, never offer a full board or
  * a non-minion selection. A picker change is not a play action. */
 export function placementOptions(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null){
   if(!ownTurn(view,seat)||(selection?.kind!=='held'&&selection?.kind!=='card')||selectionCard(view,catalog,selection)?.kind!=='minion'||!planCard(view,seat,catalog,selection.id))return [];
-  const board=view.self.board;if(board.length>=7)return [];
+  const board=publicBoardSlots(view.self);if(board.length>=7)return [];
   return Array.from({length:board.length+1},(_,position)=>({position,leftCardId:board[position-1]?.cardId,rightCardId:board[position]?.cardId}));
 }
 /** A second press on the same attack/power source cancels its targeting
@@ -104,7 +105,7 @@ export function planCard(view:PlayerView,seat:PlayerId,catalog:Catalog,id:string
   const held=cardInHand(view,catalog,id);
   if(!held?.card||publicCardReason(view,seat,held.instance,catalog))return null;
   const card=held.card;
-  const pos=card.kind==='minion'?Math.max(0,Math.min(position??view.self.board.length,view.self.board.length)):undefined;
+  const pos=card.kind==='minion'?Math.max(0,Math.min(position??publicBoardSize(view.self),publicBoardSize(view.self))):undefined;
   if((card.kind==='minion'||card.kind==='spell')&&card.choices){
     if(choice===undefined)return {selection:{kind:'cardChoice',id,position:pos}};
     if(!card.choices[choice]||cardChoiceReason(view,seat,card,catalog,choice))return null;

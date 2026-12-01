@@ -4,7 +4,7 @@ import type {BattleAnimation, RoomView} from '../../../packages/protocol.ts';
 import {scaledBattleTiming} from '../../../packages/protocol.ts';
 import type {PlaybackCue} from './battle-playback.ts';
 
-type Motion = {kind:'prepare'|'lunge'|'contact'|'return'|'cancel';target?:Target;duration:number};
+type Motion = {kind:'prepare'|'lunge'|'projectile'|'contact'|'return'|'cancel';target?:Target;duration:number};
 type Secret = {kind:'icon'|'card'|'effect';side:PlayerId;cardId:string};
 export interface PresentationFrame{
   at:number;
@@ -38,12 +38,12 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     if(!step.change||!room.state)return room;
     const st=room.state,enemy=before.seat===0?1:0;
     const own=step.change[before.seat],opp=step.change[enemy];
-    const {board,hero,secretCount}=own;
+    const {board,hero,secretCount,boardReservations}=own;
     return {...room,state:{...st,self:{...st.self,...hero,board:board??st.self.board,
-      secretCount:secretCount??st.self.secretCount,
+      secretCount:secretCount??st.self.secretCount,boardReservations:boardReservations??st.self.boardReservations,
       secrets:visibleSecret?.side===before.seat&&visibleSecret.kind==='effect'
         ?st.self.secrets.filter(card=>card.cardId!==visibleSecret?.cardId):st.self.secrets},
-      opponent:{...st.opponent,...opp.hero,board:opp.board??st.opponent.board,secretCount:opp.secretCount??st.opponent.secretCount}}};
+      opponent:{...st.opponent,...opp.hero,board:opp.board??st.opponent.board,boardReservations:opp.boardReservations??st.opponent.boardReservations,secretCount:opp.secretCount??st.opponent.secretCount}}};
   };
   const actor=animation.actor===before.seat?before.state?.self:before.state?.opponent;
   const power=animation.attackerId?actor?.board.find(card=>card.instanceId===animation.attackerId)?.attack:
@@ -62,6 +62,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
         case 'damage':case 'heal':case 'shield':case 'death':case 'deathrattle':case 'draw':case 'fatigue':case 'discard':
           events.push(step.event);break;
         case 'prevented':
+          if(animation.ranged&&step.event.reason==='immune'&&step.event.target.kind==='hero'&&step.event.target.player===animation.actor)break;
           prevention.push(step.event.reason==='immune'?'면역':step.event.reason==='protected'?'생명력 보호':'피해 방지');break;
       }
     }
@@ -74,9 +75,11 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     return fx;
   };
   if(attack){
+    if(!animation.ranged){
     const duration=Math.max(0,ms(400)-Math.max(0,Math.min(ms(400),credit)));
     frame({motion:{kind:'prepare',target:intended,duration}});
     at+=duration;
+    }
   }else{
     const timing=scaledBattleTiming({...animation,events:[]},after.animationSpeed);
     const lead=animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
@@ -115,7 +118,8 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       continue;
     }
     if(e.kind==='combat'){
-      frame({motion:{kind:'lunge',target:e.target,duration:ms(100)}});at+=ms(100);
+      const travel=ms(animation.ranged?230:100);
+      frame({motion:{kind:animation.ranged?'projectile':'lunge',target:e.target,duration:travel}});at+=travel;
       frame({motion:{kind:'contact',target:e.target,duration:ms(30)}});
       const group=[step];
       while(steps[i+1]?.simultaneous===step.id)group.push(steps[++i]);
@@ -127,7 +131,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       const duration=ms(150);
       const next=stateRoom(step);
       if(next!==room){room=next;frame({room});}
-      frame({motion:{kind:e.kind==='attackCanceled'?'cancel':'return',duration}});
+      frame(animation.ranged?{motion:undefined}:{motion:{kind:e.kind==='attackCanceled'?'cancel':'return',duration}});
       // Keep the remaining effects in engine order while the ghost hands
       // ownership back. They need not wait for the return animation.
       returnDeadline=at+duration;
