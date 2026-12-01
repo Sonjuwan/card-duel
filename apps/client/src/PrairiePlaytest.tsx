@@ -8,14 +8,21 @@ import {prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,set
 import type {PrairieProgress,PrairieTicket} from '../../../packages/campaign/prairie.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
+import {currentSoloNamespace,readSlotReset,slotPrefix} from './solo-slots.ts';
+import type {SoloSlot} from './solo-slots.ts';
 import type {LocalDuelCheckpoint} from './local-duel.ts';
 
 type Save={schema:1;version:string;revision:number;progress:PrairieProgress;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
 type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
-type Props={slot:number;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
+type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
   onBack?:()=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
-const storageKey=(slot:number)=>`wayrune-dawn-playtest-prairie-v1:${slot}`;
-export function hasPendingPrairie(slot:number){
+function storageKey(slot:SoloSlot){
+  const namespace=currentSoloNamespace();
+  if(namespace==='ui-preview')
+    return slotPrefix(slot,namespace,readSlotReset(slot,namespace).generation)+'card-duel-prairie-v1';
+  return `wayrune-${namespace}-prairie-v1:${slot}`;
+}
+export function hasPendingPrairie(slot:SoloSlot){
   try{return !!readSave(storageKey(slot))?.pending;}catch{return false;}
 }
 const errorText=(error:unknown)=>error instanceof Error?error.message:String(error);
@@ -52,6 +59,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   useEffect(()=>{if(draft&&!dialog.current?.open)dialog.current?.showModal();},[draft]);
   async function persist(expected:Save|null,next:Save){
     const write=()=>{
+      if(storageKey(slot)!==key)throw Error('저장 슬롯이 닫혔습니다.');
       const stored=readSave(key);
       if(JSON.stringify(stored)!==JSON.stringify(expected))throw Error('다른 창에서 진행이 바뀌었습니다. 새로고침해 최신 기록을 불러오세요.');
       localStorage.setItem(key,JSON.stringify(next));

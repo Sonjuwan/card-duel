@@ -72,12 +72,14 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const cardsDialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{if(launchMode&&!selectionDialog.current?.open)selectionDialog.current?.showModal();},[launchMode]);
   const [editing,setEditing]=useState(false),[questOpen,setQuestOpen]=useState(false);
-  const playtest=currentSoloNamespace()==='dawn-playtest';
-  const [preferPrairie]=useState(()=>playtest&&hasPendingPrairie(slot));
+  const namespace=currentSoloNamespace();
+  const playtest=namespace==='dawn-playtest';
+  const prairieEnabled=playtest||namespace==='ui-preview'&&import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1';
+  const [preferPrairie]=useState(()=>prairieEnabled&&hasPendingPrairie(slot));
   useEffect(()=>{
-    if(playtest&&integratedUi&&initialMode==='adventure'&&!trial&&!preferPrairie&&existingJourney===undefined&&overview?.pending)
+    if(prairieEnabled&&integratedUi&&initialMode==='adventure'&&!trial&&!preferPrairie&&existingJourney===undefined&&overview?.pending)
       setExistingJourney?.(true);
-  },[playtest,integratedUi,initialMode,trial,preferPrairie,existingJourney,overview?.pending,setExistingJourney]);
+  },[prairieEnabled,integratedUi,initialMode,trial,preferPrairie,existingJourney,overview?.pending,setExistingJourney]);
   const draftKey=dawnPlaytestStorageKey(`runehall-dawn-deck-${slot}`);
   const [saved,setSaved]=useState<Partial<Record<JourneyMode,Deck>>>(()=>{
     const previous=storageDeck(draftKey);
@@ -170,7 +172,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </section>;
   }
   if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending&&!preferPrairie)))
-    return playtest?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
+    return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
       onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}
       onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
       <PrairieStageMap animated={backgroundMotion} onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
@@ -203,7 +205,12 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const representative=overview.rival?.representative&&dawnExclusiveDefinitions(current.id).find(c=>c.id===overview.rival?.representative);
   const quests=Object.values(overview.quests?.active??{});
   return <section className={`dawn-page${integratedUi?' dawn-integrated':''}`} aria-label={dawnCrossroads.name} data-region={current.region}>
-    <header className="dawn-heading">{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
+    <header className="dawn-heading">{onBack&&<button type="button" className="secondary dawn-back" onClick={()=>{
+      if(prairieEnabled&&integratedUi&&initialMode==='adventure'&&setExistingJourney){
+        setExistingJourney(false);
+        requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-current-journey]')?.focus());
+      }else onBack();
+    }}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
       {integratedUi&&mode==='adventure'&&<button type="button" className="secondary" onClick={()=>setExistingJourney?.(false)}>스테이지 지도</button>}
       {!integratedUi&&<div className="dawn-tabs" role="group" aria-label="플레이 모드">
         {(['adventure','arena'] as const).map(tab=><button key={tab} type="button" aria-pressed={mode===tab} onClick={()=>{setMode(tab);setEditing(false);}}>{modes[tab]}</button>)}

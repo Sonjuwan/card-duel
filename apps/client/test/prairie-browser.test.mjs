@@ -3,25 +3,30 @@ import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 
-const storageKey='wayrune-dawn-playtest-prairie-v1:1';
 const local=process.env.PRAIRIE_PUBLIC_URL;
+const namespace=process.env.PRAIRIE_ROUTE==='ui-preview'||local&&new URL(local).pathname.includes('/ui-preview/')?'ui-preview':'dawn-playtest';
+const officialKey='card-duel-ui-preview-slot-1:card-duel-prairie-v1';
+const playtestKey='wayrune-dawn-playtest-prairie-v1:1';
+const storageKey=namespace==='ui-preview'?officialKey:playtestKey;
+const otherStorageKey=namespace==='ui-preview'?playtestKey:officialKey;
 test('Prairie regular retry, boss restore and first-clear reward survive reload on desktop and landscape',{timeout:120000},async t=>{
   const server=local?null:createSoloAppServer();
   if(server){
-    server.prependListener('request',(req)=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
+    server.prependListener('request',(req)=>{req.url=req.url.replace(/^\/(?:dawn-playtest|ui-preview)(?=\/)/,'');});
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     t.after(()=>{server.closeAllConnections();server.close();});
   }
-  const target=local??'http://127.0.0.1:'+server.address().port+'/dawn-playtest/';
+  const target=local??'http://127.0.0.1:'+server.address().port+'/'+namespace+'/';
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
   for(const [width,height,touch] of [[1280,800,false],[844,390,true]]){
     const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
     try{
-      await context.addInitScript(()=>{
-        const key='runehall-dawn-playtest:runehall-tutorial-v2';
+      await context.addInitScript(({namespace,otherStorageKey})=>{
+        const key=(namespace==='dawn-playtest'?'runehall-dawn-playtest:':'')+'runehall-tutorial-v2';
+        if(!localStorage.getItem(otherStorageKey))localStorage.setItem(otherStorageKey,'other-route-sentinel');
         if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({version:2,seen:true,started:false,current:0,completed:[],skipped:[],finished:false}));
-      });
+      },{namespace,otherStorageKey});
       const page=await context.newPage(),errors=[];
       page.setDefaultTimeout(10000);
       page.on('pageerror',error=>errors.push(error.message));
@@ -101,6 +106,7 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       await reloadMap();
       assert.deepEqual(await read(),cleared);
       await map.getByRole('heading',{name:/^2 ·/}).waitFor();
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),otherStorageKey),'other-route-sentinel');
       assert.equal(errors.length,0,errors.join('\n'));
     }finally{await context.close();}
   }
