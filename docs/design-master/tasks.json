@@ -432,7 +432,21 @@
       "decisionId": "D053",
       "acceptance": "중후반 난이도와 보스 검증, 실제 공개 버전 및 기능 대조",
       "implementation": null,
-      "notes": "6번은 I037에서 v0.361.0 배포본과 공개 v0.361.1의 덱·여정·보상·재접속을 같은 복제 저장으로 대조했다. 844×390 설치 상태 알림과 카드 제거 버튼 겹침을 1번에 인계했다. D107 메인 UI와 후속 튜토리얼 후보를 순서대로 독립 회귀 및 공개 검증한다."
+      "notes": "6번은 I037에서 v0.361.0 배포본과 공개 v0.361.1의 덱·여정·보상·재접속을 같은 복제 저장으로 대조했다. 844×390 설치 상태 알림과 카드 제거 버튼 겹침을 1번에 인계했다. D107 메인 UI와 후속 튜토리얼 후보를 순서대로 독립 회귀 및 공개 검증한다.",
+      "officialV0370": {
+        "decisionId": "D199",
+        "record": "I103",
+        "branch": "release/v0.370.0",
+        "commit": "ce990cdd390c4b08e7c1e1c6d3f6351b7400364d",
+        "designCommit": "844dfbbe2eaae6aa83f33088a0782e25a3dfad4a",
+        "deploymentCommit": "598f90d042c0a6ca151115827e28528b10cbe140",
+        "version": "v0.370.0",
+        "cardVersion": "v0.31.0",
+        "release": "896a9a015f326331a115a162da80b2278028f80a9ccb6e0fee300fe8674fd269",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "타입, 출시 데이터, 회귀 1,146건, 빌드·PWA 무결성, Chromium 집중·정식 업데이트 및 HTTPS 파일 9개 대조",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46588871934"
+      }
     },
     {
       "id": "T024",

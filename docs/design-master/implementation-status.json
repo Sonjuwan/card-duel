@@ -1542,6 +1542,33 @@
         "물리 단말",
         "작업장 6 독립 실행"
       ]
+    },
+    {
+      "id": "I103",
+      "task": "T023",
+      "area": "통합 정식 배포",
+      "state": "VERIFIED",
+      "decisionId": "D199",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I103",
+      "scope": "투기장 입장 및 D188–D198 구현분 정식 배포",
+      "implementation": {
+        "branch": "release/v0.370.0",
+        "commit": "ce990cdd390c4b08e7c1e1c6d3f6351b7400364d",
+        "designCommit": "844dfbbe2eaae6aa83f33088a0782e25a3dfad4a",
+        "deploymentCommit": "598f90d042c0a6ca151115827e28528b10cbe140",
+        "version": "v0.370.0",
+        "cardVersion": "v0.31.0",
+        "release": "896a9a015f326331a115a162da80b2278028f80a9ccb6e0fee300fe8674fd269",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "타입, 출시 데이터, 회귀 1,146건, 빌드·PWA 무결성, Chromium 집중·정식 업데이트 및 HTTPS 파일 9개 대조",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46588871934"
+      },
+      "unverified": [
+        "D191 총검 후속 근접 연출",
+        "물리 단말",
+        "iOS Safari"
+      ]
     }
   ]
 }
