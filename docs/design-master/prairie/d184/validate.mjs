@@ -41,6 +41,45 @@ const unique=xs=>new Set(xs);
 const classRoster=pirate.engine.PLAYABLE_HERO_CLASSES;
 let publicDecks=0,pirateDecks=0,cumulative=0,controlledExclusivePlays=0;
 const mage=live.engine.strategicDeck(publicCatalog,'mage','practice',184);
+const regularResults=new Map(evidence.simulations.map(row=>[row.deckId,row]));
+const bossResults=new Map(evidence.bossDeckSmokes.map(row=>[row.bossId,row]));
+const recordedRegularCount=regularResults.size,recordedBossCount=bossResults.size;
+assert.equal(recordedRegularCount,75);
+assert.equal(recordedBossCount,15);
+
+function replay(engine,catalog,deck,enemy,seed,exclusive,featured){
+  let state=engine.createGame(catalog,[deck,enemy],{seed,seats:[{exclusiveDeckIds:exclusive},{}]});
+  let rng=seed^0x12345678;
+  let actionsTaken=0,observedExclusivePlay=false;
+  while(state.phase!=='finished'&&actionsTaken<600){
+    const actor=state.phase==='mulligan'?(state.players[0].mulliganDone?1:0):state.activePlayer;
+    const actions=engine.candidates(state,actor);
+    for(let i=actions.length-1;i>0;i--){
+      rng=(Math.imul(rng,1664525)+1013904223)>>>0;
+      const j=rng%(i+1);
+      [actions[i],actions[j]]=[actions[j],actions[i]];
+    }
+    if(state.phase==='playing')actions.push({type:'endTurn'});
+    const previous=state;
+    for(const action of actions){
+      const played=action.type==='playCard'&&state.players[actor].hand.find(card=>card.instanceId===action.instanceId)?.cardId;
+      try{
+        state=engine.applyAction(state,actor,action);
+      }catch(error){
+        if(!(error instanceof engine.RuleError))throw error;
+        continue;
+      }
+      if(featured&&played===featured)observedExclusivePlay=true;
+      actionsTaken++;
+      break;
+    }
+    assert.notEqual(state,previous,'No legal replay action');
+  }
+  assert.equal(state.phase,'finished');
+  return {actions:actionsTaken,turn:state.turn,winner:state.winner,reason:state.reason,
+    ...(featured?{observedExclusivePlay}:{})};
+}
+
 function exerciseExclusive(engine,catalog,heroClass,deck,candidate){
   const card=candidate.definition;
   let game=engine.createGame(catalog,[{heroClass,cards:deck},mage],
@@ -109,7 +148,9 @@ for(const [i,row] of nextStages.entries()){
   const extra=[...declared.values()].map(candidate=>candidate.definition);
   const localPublic=live.engine.createCatalog([...live.base,...extra]);
   const localPirate=pirate.engine.createCatalog([...pirate.base,...PIRATE_CARDS,...PIRATE_TOKENS,...extra]);
+  const enemy=live.engine.strategicDeck(publicCatalog,'mage','practice',stage);
   const included=new Set(),localIds=new Set(),legendaryIdentities=new Set();
+  const meanCurve=deck=>deck.curve.reduce((total,copies,cost)=>total+copies*cost,0)/30;
   assert.equal(row.regularOpponents.length,9);
   assert.deepEqual(unique(row.regularOpponents.map(opponent=>opponent.heroClass)),unique(classRoster));
   for(const opponent of row.regularOpponents){
@@ -121,6 +162,10 @@ for(const [i,row] of nextStages.entries()){
     if(representative.rarity==='legendary')legendaryIdentities.add(representative.id);
     assert.deepEqual(unique(opponent.decks.map(deck=>deck.style)),unique(['aggro','midrange','control','big']));
     assert.equal(opponent.decks.length,4);
+    const aggro=opponent.decks.find(deck=>deck.style==='aggro');
+    const big=opponent.decks.find(deck=>deck.style==='big');
+    assert.ok(meanCurve(aggro)<meanCurve(big));
+    assert.ok(big.curve[6]+big.curve[7]>=5);
     assert.equal(unique(opponent.decks.map(deck=>JSON.stringify(Object.entries(deck.cards)
       .filter(([id])=>id!==deck.exclusiveCardId).sort()))).size,4);
     for(const deck of opponent.decks){
@@ -140,6 +185,13 @@ for(const [i,row] of nextStages.entries()){
       const engine=isPirate?pirate.engine:live.engine;
       engine.validateDeck({heroClass:deck.heroClass,cards:ids},catalog,new Set([deck.exclusiveCardId]));
       exerciseExclusive(engine,catalog,deck.heroClass,ids,card);
+      if(regularResults.has(deck.id)){
+        const {deckId,seed,source,...recorded}=regularResults.get(deck.id);
+        assert.equal(source,deck.source);
+        assert.deepEqual(replay(engine,catalog,{heroClass:deck.heroClass,cards:ids},enemy,seed,
+          [deck.exclusiveCardId],deck.exclusiveCardId),recorded,deckId);
+        regularResults.delete(deckId);
+      }
       assert.deepEqual(deck.curve,Array.from({length:8},(_,b)=>ids.filter(id=>Math.min(7,catalog[id].cost)===b).length));
       if(isPirate){
         pirateDecks++;
@@ -182,6 +234,11 @@ for(const [i,row] of nextStages.entries()){
     const four=[id,...other];
     live.engine.validateDeck({heroClass:boss.heroClass,cards:[...fixed,...four]},localPublic,unique(four));
   }
+  const {bossId,power,seed,...recorded}=bossResults.get(boss.id);
+  assert.equal(power,'standardClassPowerProxy');
+  assert.deepEqual(replay(live.engine,localPublic,{heroClass:boss.heroClass,cards:[...fixed,...draw.sample]},
+    enemy,seed,draw.sample),recorded,bossId);
+  bossResults.delete(bossId);
   fixed.forEach(id=>{
     included.add(id);
     if(publicCatalog[id].rarity==='legendary')legendaryIdentities.add(id);
@@ -218,6 +275,6 @@ assert.equal(endLegends.size,10);
 assert.deepEqual(unique([...earlyLegendIds,...endLegends,evidence.deferredFinalBossLegendarySlot]),
   unique(layout.stages[14].neutralRewardCardIds));
 assert.equal(sum([publicDecks,pirateDecks]),540);
-assert.equal(evidence.simulations.length,75);
-assert.equal(evidence.bossDeckSmokes.length,15);
-console.log('PASS: 15 stages, 135 opponents, 540 decks and controlled exclusive plays, 15 bosses, 249 rewards, 37 temporary Basic cards');
+assert.equal(regularResults.size,0);
+assert.equal(bossResults.size,0);
+console.log('PASS: 15 stages, 135 opponents, 540 decks and controlled exclusive plays, 15 bosses, 249 rewards, 37 temporary Basic cards, 90 battle replays');
