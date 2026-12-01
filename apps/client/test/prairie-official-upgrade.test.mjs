@@ -66,8 +66,8 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
   assert.deepEqual(await grabDeck(),[{name:'정식 도적 보존 덱',deck}]);
   await page.reload();
   await enter();
-  await button('뒤로').tap();
-  await page.getByRole('region',{name:'모험 · 여명의 길목'}).getByRole('progressbar',{name:'소보스 개방 XP'}).waitFor();
+  await button('뒤로',page.locator('.dawn-heading')).tap();
+  await page.getByRole('region',{name:'모험 · 여명의 길목'}).getByRole('progressbar',{name:'소보스 개방 XP'}).waitFor().catch(async error=>{throw Error((await page.locator('body').innerText()).slice(-1500),{cause:error});});
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prairieKey),null);
   assert.equal(errors.length,0,errors.join('\n'));
 });
