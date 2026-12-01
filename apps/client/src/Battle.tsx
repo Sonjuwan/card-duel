@@ -162,7 +162,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
   const [drag,setDrag]=useState<DragState|null>(null),dragRef=useRef<DragState|null>(null);
   const dragGrip=useRef<{x:number;y:number}|null>(null);
   const tutorialPress=useRef<{button:HTMLButtonElement;pointer:number;x:number;y:number}|null>(null);
-  const touchTutorialControl=(activate:()=>void)=>tutorialControls?{
+  const touchTutorialControl=(activate:()=>void,handoff=false)=>tutorialControls?{
     onPointerDown:(event:PointerEvent<HTMLButtonElement>)=>{
       if(event.isPrimary&&event.pointerType==='touch')
         tutorialPress.current={button:event.currentTarget,pointer:event.pointerId,x:event.clientX,y:event.clientY};
@@ -176,6 +176,24 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
       // A separate touch may receive no click immediately after a battle drag.
       suppressClick.current=Date.now()+250;
       event.preventDefault();
+      if(handoff){
+        // The result screen can mount before this touch's compatibility click
+        // arrives. Consume that click but leave the next physical press alone.
+        const cleanup=()=>{
+          document.removeEventListener('click',ignoreRelease,true);
+          document.removeEventListener('pointerdown',cleanup,true);
+          clearTimeout(timeout);
+        };
+        const ignoreRelease=(click:globalThis.MouseEvent)=>{
+          if(click.detail===0)return;
+          click.preventDefault();
+          click.stopImmediatePropagation();
+          cleanup();
+        };
+        const timeout=window.setTimeout(cleanup,400);
+        document.addEventListener('click',ignoreRelease,true);
+        document.addEventListener('pointerdown',cleanup,true);
+      }
       activate();
     },
   }:undefined;
@@ -868,7 +886,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
           }}
           onClick={event=>activate(event.detail===0)}>{option.label}{reason&&<small>{reason}</small>}</button>;
       })}</div><button className="secondary" onClick={cancelCardChoice}>취소</button></div></div>}
-      {presentingResult&&<div className="battle-overlay result-overlay"><div className={`result-window ${s.winner===seat?'victory':s.winner===null?'draw':'defeat'}`} role="dialog" aria-modal="true" aria-label="대전 결과" tabIndex={-1} ref={resultRef} onKeyDownCapture={resultKeys}><Sigil kind={s.winner===seat?'paladin':s.winner===null?'neutral':'shield'}/><h3>{result}</h3><p>{resultReason} · {s.turn}턴</p>{resultDetails}{room.developerTest&&<p>개발자 시험 완료 · {room.botEngine==='device'?'로컬':'계정'} 성장 및 전적 변경 없음</p>}{room.ranked&&<p>{room.ranked.reward==='saved'?room.botEngine==='device'?'기기 XP·퀘스트 기록 저장 완료':'계정 XP·퀘스트 기록 저장 완료':room.ranked.reward==='notEligible'?'조기 항복은 XP 보상에 포함되지 않습니다.':room.botEngine==='device'?(autoSaved?'기기에서 랭크 대전 결과 저장 중…':'성장 기록 저장에 실패했습니다. 저장 경기를 다시 열어 확인하세요.'):'서버에서 랭크 대전 결과 저장 중…'}</p>}{room.ranked?.reward==='saved'&&room.ranked.rewardDetails&&<section className="ranked-reward" aria-label="대전 보상"><strong>+{room.ranked.rewardDetails.xp.toLocaleString('ko-KR')} XP</strong>{(levelUps?.account||levelUps?.hero)&&<p className="result-levels" aria-label="레벨 상승">{levelUps.account&&<span>계정 Lv. {levelUps.account.before} → {levelUps.account.after}</span>}{levelUps.hero&&<span>{className[levelUps.hero.hero]} Lv. {levelUps.hero.before} → {levelUps.hero.after}</span>}</p>}{room.ranked.rewardDetails.completedQuests?.length?<ul className="quest-completions" aria-label="완료한 퀘스트">{room.ranked.rewardDetails.completedQuests.map(quest=><li key={quest.id}><span>✓ {quest.title} ({quest.target}/{quest.target})</span><b>+{quest.xp} XP</b></li>)}</ul>:room.ranked.rewardDetails.questAdvanced&&<p>{room.ranked.rewardDetails.completedQuests?'퀘스트 진행도 반영':room.ranked.rewardDetails.questCompleted?`직업 퀘스트 완료 · 보너스 +${room.ranked.rewardDetails.questBonusXp??0} XP 포함`:'직업 퀘스트 +1판'}</p>}{(room.ranked.rewardDetails.rankAfter??0)>room.ranked.rank&&<p>승급! {rankInfo(room.ranked.rewardDetails.rankAfter!).name}</p>}{!!room.ranked.rewardDetails.unlockedCards?.length&&<p>새 카드 {room.ranked.rewardDetails.unlockedCards.length}종 해금: {room.ranked.rewardDetails.unlockedCards.slice(0,4).map(id=>catalog[id]?.name??id).join(', ')}{room.ranked.rewardDetails.unlockedCards.length>4&&' 외'}</p>}</section>}{room.pvpReward&&<p>{room.pvpReward==='saved'?'계정 PvP 전적 저장 완료':'서버에서 유저 대전 결과 저장 중…'}</p>}{onRematch&&<button onClick={onRematch}>{room.developerFree?'같은 설정으로 재대전':'같은 상대와 재대전'}</button>}<button className="secondary" onClick={leave}>{resultReturnLabel??(room.mode==='bot'?'대전 준비로 돌아가기':'덱 편집으로 돌아가기')}</button></div></div>}
+      {presentingResult&&<div className="battle-overlay result-overlay"><div className={`result-window ${s.winner===seat?'victory':s.winner===null?'draw':'defeat'}`} role="dialog" aria-modal="true" aria-label="대전 결과" tabIndex={-1} ref={resultRef} onKeyDownCapture={resultKeys}><Sigil kind={s.winner===seat?'paladin':s.winner===null?'neutral':'shield'}/><h3>{result}</h3><p>{resultReason} · {s.turn}턴</p>{resultDetails}{room.developerTest&&<p>개발자 시험 완료 · {room.botEngine==='device'?'로컬':'계정'} 성장 및 전적 변경 없음</p>}{room.ranked&&<p>{room.ranked.reward==='saved'?room.botEngine==='device'?'기기 XP·퀘스트 기록 저장 완료':'계정 XP·퀘스트 기록 저장 완료':room.ranked.reward==='notEligible'?'조기 항복은 XP 보상에 포함되지 않습니다.':room.botEngine==='device'?(autoSaved?'기기에서 랭크 대전 결과 저장 중…':'성장 기록 저장에 실패했습니다. 저장 경기를 다시 열어 확인하세요.'):'서버에서 랭크 대전 결과 저장 중…'}</p>}{room.ranked?.reward==='saved'&&room.ranked.rewardDetails&&<section className="ranked-reward" aria-label="대전 보상"><strong>+{room.ranked.rewardDetails.xp.toLocaleString('ko-KR')} XP</strong>{(levelUps?.account||levelUps?.hero)&&<p className="result-levels" aria-label="레벨 상승">{levelUps.account&&<span>계정 Lv. {levelUps.account.before} → {levelUps.account.after}</span>}{levelUps.hero&&<span>{className[levelUps.hero.hero]} Lv. {levelUps.hero.before} → {levelUps.hero.after}</span>}</p>}{room.ranked.rewardDetails.completedQuests?.length?<ul className="quest-completions" aria-label="완료한 퀘스트">{room.ranked.rewardDetails.completedQuests.map(quest=><li key={quest.id}><span>✓ {quest.title} ({quest.target}/{quest.target})</span><b>+{quest.xp} XP</b></li>)}</ul>:room.ranked.rewardDetails.questAdvanced&&<p>{room.ranked.rewardDetails.completedQuests?'퀘스트 진행도 반영':room.ranked.rewardDetails.questCompleted?`직업 퀘스트 완료 · 보너스 +${room.ranked.rewardDetails.questBonusXp??0} XP 포함`:'직업 퀘스트 +1판'}</p>}{(room.ranked.rewardDetails.rankAfter??0)>room.ranked.rank&&<p>승급! {rankInfo(room.ranked.rewardDetails.rankAfter!).name}</p>}{!!room.ranked.rewardDetails.unlockedCards?.length&&<p>새 카드 {room.ranked.rewardDetails.unlockedCards.length}종 해금: {room.ranked.rewardDetails.unlockedCards.slice(0,4).map(id=>catalog[id]?.name??id).join(', ')}{room.ranked.rewardDetails.unlockedCards.length>4&&' 외'}</p>}</section>}{room.pvpReward&&<p>{room.pvpReward==='saved'?'계정 PvP 전적 저장 완료':'서버에서 유저 대전 결과 저장 중…'}</p>}{onRematch&&<button onClick={onRematch}>{room.developerFree?'같은 설정으로 재대전':'같은 상대와 재대전'}</button>}<button className="secondary" {...touchTutorialControl(()=>requestAnimationFrame(leave),true)} onClick={leave}>{resultReturnLabel??(room.mode==='bot'?'대전 준비로 돌아가기':'덱 편집으로 돌아가기')}</button></div></div>}
     </div>
 
   </section>;
