@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "decisionId": "D225",
+  "status": "CONFIRMED",
+  "principle": "현재의 대표 전략을 중심으로 지원하면서 키워드를 다른 덱 전략에서도 활용할 여지를 둔다. 향후 확장팩마다 키워드의 역할과 지원 비중을 바꿀 수 있다.",
+  "example": {
+    "class": "warrior",
+    "keyword": "격노",
+    "currentFocus": "aggro",
+    "futureOptions": [
+      "big-deck",
+      "control"
+    ]
+  },
+  "expansionHold": "D212"
+}
