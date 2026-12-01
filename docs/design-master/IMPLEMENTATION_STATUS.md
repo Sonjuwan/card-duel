@@ -397,3 +397,5 @@ T003 · D184. 현행 카드로 15스테이지 구체화를 먼저 진행하기�
 - 정식 릴리스 `f2ec36720e50056e75e5f55acc3dda4f98869696459d0e1d370c2e2a6c7eedb1`의 공개 파일 9개가 검증 패키지와 일치하고 플레이테스트 릴리스가 유지됨을 확인했다. 물리 단말과 iOS Safari는 미검증이다. [정식판](https://sonjuwan.github.io/card-duel/ui-preview/) · [배포](https://github.com/Sonjuwan/card-duel/commit/b81eb79cb3beeab9cd1697776e4a5d19e01e1b07) · [Pages 실행](https://github.com/Sonjuwan/card-duel/actions/runs/46580446125)
 
 T029 · D188. 해적 통합 후보 `5813604`에서 기존 `randomCharacter` 판정과 문구를 확인했다. 적만 대상으로 하는 새 판정의 적용과 배포는 대기다.
+
+T029 · D189. 비상 수송의 빅하수인 손패 조건을 확정했다. 본편·시험전 게임 적용과 검증은 대기다.

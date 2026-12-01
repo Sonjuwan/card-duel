@@ -1,0 +1,18 @@
+{
+  "decisionId": "D189",
+  "status": "CONFIRMED",
+  "base": "d162-pirate-playtest-revisions.json",
+  "card": {
+    "id": "pirate_trial_emergency_transport",
+    "trigger": {
+      "event": "AFTER_ENEMY_PLAYS_MINION",
+      "requiredHandCandidates": "BIG_MINION",
+      "retainSecretWhenConditionFails": true
+    },
+    "effect": {
+      "target": "RANDOM_BIG_MINION_IN_OWN_HAND",
+      "costReduction": 3
+    },
+    "rules": "비밀: 내 손에 빅하수인이 있을 때 상대가 하수인을 내면, 내 손의 무작위 빅하수인 하나의 비용을 3 감소시킵니다."
+  }
+}
