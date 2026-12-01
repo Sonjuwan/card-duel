@@ -1180,6 +1180,27 @@
         "물리 휴대폰",
         "D161 최종 대보스"
       ]
+    },
+    {
+      "id": "I088",
+      "task": "T005",
+      "area": "모험 덱 편집기 상세 닫기",
+      "state": "VERIFIED",
+      "decisionId": "D167",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I088",
+      "scope": "초원길과 기존 여정 덱 선택창의 중첩 상세 닫기 수정 후보. 공개 배포 대기.",
+      "implementation": {
+        "branch": "codex/t005-detail-close",
+        "commit": "55813db52bf8977379091416def743b1d75b999c",
+        "baseCommit": "dd0b046853dd7768630e477310fed73f509dc487",
+        "designCommit": "7634aefa774b097f3fa44be20eb21e71b2fc6971",
+        "tests": "v0.367.0 공개 정식·플레이테스트 파일 양쪽 재현. 두 후보에서 Chromium 640×300·844×390 터치 및 1280×800 클릭, 이름·수량·페이지·필터, 덱 편집·저장 및 복귀 검증. 타입 검사, 릴리스 데이터, PWA 무결성 통과."
+      },
+      "unverified": [
+        "물리 단말",
+        "수정 후보의 공개 배포"
+      ]
     }
   ]
 }
