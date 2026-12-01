@@ -1129,6 +1129,32 @@
         "실기 밸런스",
         "본편 적용"
       ]
+    },
+    {
+      "id": "I086",
+      "task": "T003",
+      "area": "초원길 15스테이지 공개 플레이테스트",
+      "state": "VERIFIED",
+      "decisionId": "D185",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I086",
+      "scope": "공개 플레이테스트 배포. 15스테이지·540덱·15소보스·249장 첫 격파 보상과 별도 저장.",
+      "implementation": {
+        "branch": "codex/t003-prairie-playtest",
+        "commit": "aa0314634eae18a7a41d9492967eb8a04706bef2",
+        "baseCommit": "e122e24bf647f4d7a1b97fc988bca5cbb61c488f",
+        "designCommit": "f6272475ef10b4125bed64028741265eefa48b63",
+        "version": "v0.367.0",
+        "cardVersion": "v0.31.0",
+        "deploymentCommit": "dde181c12b28feec5e726590a562632727909a32",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "tests": "타입 검사, 릴리스 데이터, 전체 1134, 소보스 집중 검사, 프로덕션/PWA 빌드, 로컬 Chromium 2개 화면과 기존 여정 3건, HTTPS 공개 파일 9개 일치"
+      },
+      "unverified": [
+        "공개 주소의 직접 Chromium 실행: Cloud 인증서 신뢰 오류",
+        "물리 단말과 실제 사람의 15스테이지 완주",
+        "정식 승격 및 D161 최종 대보스"
+      ]
     }
   ]
 }
