@@ -1155,6 +1155,31 @@
         "물리 단말과 실제 사람의 15스테이지 완주",
         "정식 승격 및 D161 최종 대보스"
       ]
+    },
+    {
+      "id": "I087",
+      "task": "T003",
+      "area": "초원길 정식 PWA",
+      "state": "VERIFIED",
+      "decisionId": "D186",
+      "observed": "2026-12-01",
+      "scope": "공개 플레이테스트의 15스테이지 정식 승격과 기존 정식 덱 및 13지역 여정 복원. 초원길 저장을 플레이테스트와 분리.",
+      "evidence": "IMPLEMENTATION_STATUS.md · I087",
+      "implementation": {
+        "branch": "codex/t003-prairie-official",
+        "commit": "dd0b046853dd7768630e477310fed73f509dc487",
+        "baseCommit": "aa0314634eae18a7a41d9492967eb8a04706bef2",
+        "designCommit": "c4651022d9fd28032d58a2f512eb3ee8ab44a917",
+        "version": "v0.367.0",
+        "cardVersion": "v0.31.0",
+        "deploymentCommit": "73bd5701718f05263608be3ae78b86ecdc2a20c4",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "타입 검사, 1,134 회귀, 정식 패키지 검증, 기존 정식 Chrome 복원과 PC·가로 터치 초원길, HTTPS 공개 파일"
+      },
+      "unverified": [
+        "물리 휴대폰",
+        "D161 최종 대보스"
+      ]
     }
   ]
 }
