@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "decisionId": "D210",
+  "status": "CONFIRMED",
+  "cardId": "pirate_trial_deck_cannon",
+  "target": "enemy_character",
+  "damage": 5,
+  "delayOwnerTurns": 1,
+  "invalidTargetResolution": "unchanged",
+  "showFizzleInCardText": false,
+  "implementation": "pending"
+}

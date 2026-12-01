@@ -10,5 +10,6 @@
   "restoredField": "effect",
   "baseline": "SOURCE_PRINTING",
   "relatedDecision": "D164",
-  "implementation": "pending"
+  "implementation": "pending",
+  "supersededScopeBy": "D211"
 }

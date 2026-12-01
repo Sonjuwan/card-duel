@@ -1709,6 +1709,24 @@
         "물리 단말",
         "iOS Safari"
       ]
+    },
+    {
+      "id": "I111",
+      "task": "T001",
+      "area": "카드·UI·전투",
+      "state": "PENDING",
+      "decisionIds": [
+        "D209",
+        "D210",
+        "D211"
+      ],
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I111",
+      "scope": "WAYRUNE 앱 표기·카드 표현, 함포사격, 공용 카드 원본 효과",
+      "unverified": [
+        "구현과 배포",
+        "공용 카드 원본 판본·ID와 실제 효과 전수 대조"
+      ]
     }
   ]
 }

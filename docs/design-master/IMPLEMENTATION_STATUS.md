@@ -478,3 +478,7 @@ T005 · D207 일러스트 우선 배치는 기획 확정이다. 시안·게임 �
 - D208. 공개 플레이테스트 I109의 소스 `42536ee`를 정식 PWA 설정으로 빌드했다. 해적 카드 25장·토큰 3종 삽화, 선원 표시, 대챕터·초원길 풍경, 장면별 튜토리얼 개정, 기존 카드책 개선을 포함한다. 카드 v0.31.0.
 - 전체 회귀 1,147건, 타입 검사, 출시 기준 데이터, PWA 무결성, Chromium 640×300·844×390·1280×800 통합 화면 및 직전 정식 패키지의 30장 덱·여정 전투와 PWA 업데이트 회귀를 확인했다.
 - 정식 릴리스 `2a1a47c8a4f799d69c220eb54160212695ca26d7d900f9c7abc8f91964f7e0b2`의 공개 파일 9개가 로컬 검증 빌드와 일치했다. 별도 여명의 길목 플레이테스트 v0.371.0과 기존 저장 경로를 보존한다. 실물 단말·iOS Safari 미검증. [정식판](https://sonjuwan.github.io/card-duel/ui-preview/) · [소스](https://github.com/Sonjuwan/card-duel/commit/42536eed1e026a9170aee6bcc73faaabb31939e8) · [배포 커밋](https://github.com/Sonjuwan/card-duel/commit/1a761bb65083724c52a9b1bb6aea0d65cf20cd83) · [Pages 실행](https://github.com/Sonjuwan/card-duel/actions/runs/46624183302)
+
+## I111 · D209–D211 구현 대기
+
+공식 기준은 정식 v0.371.0과 카드 v0.31.0이다. 앱 정체성, 카드 표시와 공격 연출, 함포사격, 공용 카드 효과 복구가 승인되었다. 공용 카드의 원본 판본·ID 및 실제 효과 판정 대조와 후보 검증은 후속 상태로 기록한다.

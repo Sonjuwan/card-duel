@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "decisionId": "D211",
+  "status": "CONFIRMED",
+  "supersedesScopeOf": "D180",
+  "scope": "HEARTHSTONE_MAPPED_NEUTRAL_CARDS",
+  "sets": [
+    "basic",
+    "original",
+    "expansion"
+  ],
+  "baseline": "SOURCE_PRINTING",
+  "restoredFields": [
+    "effect"
+  ],
+  "retainedFields": [
+    "id",
+    "displayName",
+    "art",
+    "worldConcept",
+    "cost",
+    "attack",
+    "health",
+    "durability"
+  ],
+  "exclude": [
+    "class_cards",
+    "unmapped_wayrune_originals"
+  ],
+  "verification": [
+    "source_card_id_and_printing",
+    "card_description",
+    "runtime_effect",
+    "preserved_fields_and_class_cards"
+  ],
+  "implementation": "pending"
+}
