@@ -1257,43 +1257,73 @@
       "id": "I091",
       "task": "T029",
       "area": "해적 하급 머스킷 대상",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D188",
       "observed": "2026-12-01",
       "evidence": "CARD_DESIGN.md D188; cards/d188-pirate-musket-target.json; codex/t029-pirate-mainline@5813604",
       "scope": "해적 영웅 능력 하급 머스킷은 2마나로 무작위 적 하나에게 즉시 피해 2를 준다. 대상 후보는 상대 영웅과 상대 하수인이다. 아군 영웅과 아군 하수인은 대상에서 제외한다. 적 하수인이 없으면 상대 영웅에게 피해를 준다.",
       "unverified": [
-        "게임 적용·배포",
-        "적 전장 유무 및 아군 제외 회귀"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "하급 머스킷의 2마나 피해 2는 상대 영웅과 상대 하수인만 후보로 사용한다. 빈 적 전장과 복수 후보 및 아군 피해 배제를 검증했다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I092",
       "task": "T029",
       "area": "비상 수송 발동 조건",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D189",
       "observed": "2026-12-01",
       "evidence": "CARD_DESIGN.md D189; cards/d189-emergency-transport-trigger.json",
       "scope": "비상 수송은 상대가 하수인을 낸 후 내 손에 빅하수인이 있을 때만 발동한다. 조건을 충족하면 내 손의 무작위 빅하수인 하나의 비용을 3 감소시킨다. 내 손에 빅하수인이 없으면 비밀을 유지한다.",
       "unverified": [
-        "본편·시험전 게임 적용",
-        "빅하수인 0·1·복수 및 발동 후 비용 검증"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "비상 수송은 인쇄 비용 6 이상 하수인이 있을 때만 소비한다. 대상 0장·1장·복수와 지연 하수인 사용을 검사했다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I093",
       "task": "T003",
       "area": "초원길 일반 적 초상",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D190",
       "observed": "2026-12-01",
       "evidence": "prairie/d190-opponent-portrait.json",
       "scope": "초원길 일반 적의 초상은 상대마다 지정된 대표 지역 하수인의 카드 일러스트를 사용한다. 직업은 별도 표식으로 표시한다.",
       "unverified": [
-        "대표 하수인별 카드 이미지 로딩",
-        "모험 화면과 전투 상대 초상 검증"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "D184의 상대 135명과 덱 변형 540개를 regionalMinionId로 대조했다. 초원길 지도·멀리건·전투에 같은 카드 그림, 직업은 별도 아이콘을 표시한다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I094",
@@ -1305,107 +1335,188 @@
       "evidence": "cards/d191-ranged-weapon-presentation.json",
       "scope": "원거리 무기의 사격은 공격자가 제자리에서 투사체를 발사하고, 대상에 명중한 뒤 피해가 표시되는 연출을 사용한다. 총검에서 사격 뒤 칼 공격이 발생하면 칼 공격에만 근접 이동을 적용한다.",
       "unverified": [
-        "원거리 무기·총검 실제 표시",
-        "투사체 명중과 피해 타이밍"
-      ]
+        "총검 사격 뒤 칼 공격의 실제 판정과 연출",
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "쌍총과 갑판 권총은 제자리 사격과 투사체 도착 시 피해를 표시한다. 기존 전리품·내구도·반격 판정을 검사했다. 활성 카탈로그에서 장착 가능한 총검과 사격 뒤 근접 판정을 확인할 수 없어 총검 연출은 연결하지 않았다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I095",
       "task": "T006",
       "area": "멀리건 전 전투 인트로",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D192",
       "observed": "2026-12-01",
       "evidence": "battle/d192-opening-intro.json",
       "scope": "새 전투에서는 카드가 양쪽 덱으로 모이는 연출을 보여주고, 조명으로 양쪽 인물을 비추며 시작 대사를 주고받은 뒤 멀리건 화면을 연다.",
       "unverified": [
-        "실제 덱·조명·대사 타이밍",
-        "멀리건 인계 및 복원"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "신규 멀리건 전 덱 뒷면 집결→자기·상대 조명과 대사→멀리건을 표시한다. 복원한 멀리건은 바로 연다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I096",
       "task": "T029",
       "area": "해적 지연 전장 예약",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D193",
       "observed": "2026-12-01",
       "evidence": "cards/d193-delayed-board-reservations.json",
       "scope": "해적 지연 하수인은 사용한 순간 지정한 전장 위치에 예약 표시를 놓고 한 칸을 차지한다. 선원소집의 지연 소환에도 같은 원칙을 적용하여 예약한 선원 수만큼 전장 칸을 차지한다. 지연이 끝나면 각 예약 위치에 해당 하수인이 들어온다.",
       "unverified": [
-        "한 칸·복수 칸 및 전장 한도",
-        "지연 종료·저장 복원·상대 표시"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "지연 하수인과 선원소집은 시전 즉시 전장 자리를 차지한다. 선원소집은 시전 때의 빈칸을 최대 3개 예약한다. 0칸일 때는 기존대로 시전 가능하며 후속 빈칸을 소급 사용하지 않는다. 다중 예약·사망·이동·비밀과의 동시 복원 및 이전 예약 형식을 검사했다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I097",
       "task": "T033",
       "area": "튜토리얼 다시 하기와 설명 가독성",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D194",
       "observed": "2026-12-01",
       "evidence": "tutorial/d194-replay-and-reading.json",
       "scope": "튜토리얼을 완료한 뒤에도 다시 시작할 수 있게 한다. 전투 설명은 충분히 읽을 수 있도록 표시를 유지하고, 연속 진행의 간격을 늘리며 높은 대비의 읽기 쉬운 텍스트 영역을 사용한다.",
       "unverified": [
-        "실제 게임 적용",
-        "PC·가로 휴대폰에서 확인"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "설정의 튜토리얼 다시 하기와 지도에서 1판부터 또는 완료한 판을 고를 수 있다. 기존 완료·건너뛰기·기본 카드 보유 기록을 보존하며 상대 행동 간격을 늘렸다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I098",
       "task": "T029",
       "area": "하급 머스킷 이미지",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D195",
       "observed": "2026-12-01",
       "evidence": "cards/d195-musket-art.json",
       "scope": "해적 영웅 능력 하급 머스킷의 이미지를 낡은 머스킷이 알아보기 쉽게 보이는 전용 이미지로 교체한다.",
       "unverified": [
-        "실제 게임 적용",
-        "PC·가로 휴대폰에서 확인"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "새 ImageGen 원본을 320×320 WebP로 변환해 하급 머스킷 버튼과 상세에 적용했다. 총열과 개머리판을 포함한 정방형 원본을 버튼에서 여백을 두고 비례 축소한다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I099",
       "task": "T006",
       "area": "전투 비밀 표시",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D196",
       "observed": "2026-12-01",
       "evidence": "battle/d196-secret-readability.json",
       "scope": "비밀이 걸려 있는 동안 전투 화면에서 어느 쪽의 비밀인지와 활성 개수를 한눈에 확인할 수 있게 표시한다. 자기 비밀은 상세를 확인할 수 있고 상대 비밀은 정체를 공개하지 않는다.",
       "unverified": [
-        "실제 게임 적용",
-        "PC·가로 휴대폰에서 확인"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "양쪽 비밀 아이콘과 활성 수를 표시한다. 자기 비밀 상세와 상대 비밀 비공개 및 발동 연출을 검사했다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I100",
       "task": "T005",
       "area": "영웅 능력 길게 누르기",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D197",
       "observed": "2026-12-01",
       "evidence": "battle/d197-hero-power-long-press.json",
       "scope": "전투 중 영웅 능력 버튼을 길게 누르면 해당 능력의 이름과 효과 설명을 표시한다. 길게 누르는 동작은 능력을 발동하지 않는다.",
       "unverified": [
-        "마우스·터치 상세 표시",
-        "발동·대상 선택·마나 소비와의 입력 충돌"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "양쪽 공개 영웅 능력 이름과 설명을 길게 눌러 확인한다. 마나 부족 상태, 발동 없는 놓기·닫기, 사용 가능한 능력의 짧은 누르기를 검사했다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I101",
       "task": "T033",
       "area": "튜토리얼 설명 터치 진행",
-      "state": "BASELINE",
+      "state": "VERIFIED",
       "decisionId": "D198",
       "observed": "2026-12-01",
       "evidence": "tutorial/d198-tap-to-advance.json",
       "scope": "튜토리얼 설명은 자동으로 넘어가지 않는다. 화면을 터치하거나 마우스로 클릭할 때마다 설명을 한 단계씩 넘긴다.",
       "unverified": [
-        "시간이 지나도 문구가 유지되는지 확인",
-        "터치·클릭 한 번당 한 단계 및 전투 입력 중복 방지"
-      ]
+        "공개 배포 및 물리 단말"
+      ],
+      "candidate": {
+        "branch": "codex/d188-d198-combat-tutorial",
+        "commit": "6688158e9c02982c862966c107b72c6ff1402cc2",
+        "baseCommit": "318c7f6820c70db0f3beb3f55376e575e0bb9d87",
+        "designCommit": "551e176",
+        "cardVersion": "v0.31.0",
+        "deployment": "후보 소스 커밋. 정식 v0.368.0, 투기장 플레이테스트 v0.369.0.",
+        "tests": "타입 및 릴리스 데이터, 전체 회귀 1,146건, 엔진 집중 21건, Chromium 19건, 프로덕션 및 PWA 빌드",
+        "result": "설명은 시간이 지나도 남으며 터치·클릭 하나로 한 단계만 진행한다. 마지막 설명 입력은 전투에 전달되지 않고, 실습은 실제 조작으로 진행한다.",
+        "candidateRelease": "3fa15284708b88dc3aa5824d789b3021b544de99ef24d1e28e72b12afac3f233"
+      }
     },
     {
       "id": "I102",

@@ -3,5 +3,14 @@
   "status": "CONFIRMED",
   "heroPowerId": "pirate_trial_lesser_musket",
   "presentation": "DEDICATED_MUSKET_ILLUSTRATION",
-  "assetStatus": "PENDING_SELECTION_AND_INTEGRATION"
+  "assetStatus": "INTEGRATED_CANDIDATE",
+  "asset": {
+    "path": "apps/client/src/assets/hero-powers/pirate-lesser-musket.webp",
+    "source": "OpenAI ImageGen · D195 작업을 위해 생성한 전용 일러스트",
+    "format": "WebP",
+    "width": 320,
+    "height": 320,
+    "sizing": "object-fit: contain",
+    "commit": "6688158e9c02982c862966c107b72c6ff1402cc2"
+  }
 }
