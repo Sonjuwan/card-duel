@@ -1,0 +1,108 @@
+import { DEFAULT_BOT_WEIGHTS, rankBotActions } from '../../packages/engine/src/index.ts';
+import type { Action, BotWeights, DeckStyle, PlayerId, Catalog, Deck, PlayerView } from '../../packages/engine/src/index.ts';
+import { cardRoles } from '../../packages/engine/src/deck-strategies.ts';
+import { playConfiguredTrainingMatch } from './ai-training-match.ts';
+
+export const strategies = ['aggro', 'midrange', 'control', 'big'] as const;
+export type Strategy = typeof strategies[number];
+
+export const styles: Record<Strategy, DeckStyle> = {
+  aggro: 'aggression', midrange: 'practice', control: 'control', big: 'legendary',
+};
+
+// Starting policies for the experiment. Deck lists and card IDs are input data.
+const ownPlan: Record<Strategy, Partial<BotWeights>> = {
+  aggro: { face: 1.5, pressure: 1.25 },
+  midrange: { initiative: 1.2, trade: 1.2 },
+  control: { hand: 1.2, fatigue: 1.2 },
+  big: { handQuality: 1.3, lowHealth: 1.15 },
+};
+const response: Record<Strategy, Partial<BotWeights>> = {
+  aggro: { criticalHealth: 1.35, trade: 1.3, face: .75 },
+  midrange: { initiative: 1.15, trade: 1.15 },
+  control: { hand: 1.2, face: 1.2 },
+  big: { face: 1.35, pressure: 1.2 },
+};
+
+export function responseWeights(own: Strategy, estimated: Record<Strategy, number>, strength: number) {
+  const weights: BotWeights = { ...DEFAULT_BOT_WEIGHTS };
+  for (const key of Object.keys(weights) as Array<keyof BotWeights>) {
+    const responseMix = strategies.reduce((sum, strategy) =>
+      sum + estimated[strategy] * (response[strategy][key] ?? 1), 0);
+    weights[key] *= (ownPlan[own][key] ?? 1) * (1 + strength * (responseMix - 1));
+  }
+  return weights;
+}
+
+function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
+  const instances = [...view.self.board, ...view.opponent.board, ...view.self.hand];
+  const name = (id: string) => {
+    const card = instances.find(instance => instance.instanceId === id);
+    return card ? catalog[card.cardId]?.name ?? card.cardId : id;
+  };
+  const target = 'target' in action && action.target;
+  const targetName = target ? target.kind === 'hero' ? '영웅' : name(target.instanceId) : null;
+  if (action.type === 'attack') return {action: '공격', card: name(action.attackerId), target: targetName};
+  if (action.type === 'heroAttack') return {action: '영웅 공격', target: targetName};
+  if (action.type === 'playCard') {
+    const card = view.self.hand.find(instance => instance.instanceId === action.instanceId);
+    const removal = card && cardRoles(catalog[card.cardId], catalog).removal > 0;
+    return {action: removal ? '제압 카드 사용' : '카드 사용', card: name(action.instanceId), target: targetName};
+  }
+  return {action: action.type === 'endTurn' ? '턴 종료' : action.type, target: targetName};
+}
+
+export function adaptiveMatch(
+  catalog: Catalog, decks: readonly [Deck, Deck], ownStrategy: Strategy, seed: number,
+  candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
+) {
+  let change: {
+    turn: number; baseline: ReturnType<typeof rankBotActions>[number];
+    adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
+    baselineWeights: BotWeights; adaptiveWeights: BotWeights;
+    choices: ReturnType<typeof describeChoice>[]; revision: number;
+  } | undefined;
+  const evidence: Record<Strategy, number> = { aggro: 1, midrange: 1, control: 1, big: 1 };
+  const probabilities = () => {
+    const sum = strategies.reduce((total, key) => total + evidence[key], 0);
+    return Object.fromEntries(strategies.map(key => [key, evidence[key] / sum])) as Record<Strategy, number>;
+  };
+  const rank: typeof rankBotActions = (view, cards, actor, level, options) => {
+    const estimated = probabilities();
+    const adaptiveWeights = responseWeights(ownStrategy, estimated, strength);
+    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights});
+    if (trace && !change && strength && ranked.length) {
+      const baselineWeights = responseWeights(ownStrategy, estimated, 0);
+      const [baseline] = rankBotActions(view, cards, actor, level, {...options, weights: baselineWeights});
+      if (baseline && JSON.stringify(baseline) !== JSON.stringify(ranked[0])) {
+        change = {turn: view.turn, revision: view.revision, baseline, adaptive: ranked[0],
+          probabilities: estimated, baselineWeights, adaptiveWeights,
+          choices: [describeChoice(baseline, view, cards), describeChoice(ranked[0], view, cards)]};
+      }
+    }
+    return ranked;
+  };
+  const seating = candidateSeat === 0 ? [decks[0], decks[1]] as const : [decks[1], decks[0]] as const;
+  const result = playConfiguredTrainingMatch(catalog,[...seating],{
+    seed, classes: [seating[0].heroClass,seating[1].heroClass], styles: [false,false],
+    firstPlayer: 0, candidateSeat, candidate: DEFAULT_BOT_WEIGHTS, opponent: DEFAULT_BOT_WEIGHTS,
+    nodes, level: 6,
+  },undefined,undefined,event => {
+    // Play events may contain the identity of an unrevealed secret.
+    if (event.owner === candidateSeat) return;
+    if (event.kind === 'attack') {
+      if (event.target === 'hero') evidence.aggro += .12;
+      else evidence.midrange += .12;
+      return;
+    }
+    if (event.kind !== 'play' || event.card.kind === 'secret') return;
+    const { card } = event;
+    const roles = cardRoles(card,catalog);
+    evidence.aggro += (card.cost <= 2 ? .7 : 0) + Math.min(roles.reach,.8) * .4;
+    evidence.midrange += card.kind === 'minion' && card.cost >= 3 && card.cost <= 5 ? .9 : 0;
+    evidence.control += Math.min(roles.removal + roles.sustain,.9) * .8;
+    evidence.big += card.kind === 'minion' && card.cost >= 6 ? 1 : 0;
+    if (card.kind === 'spell' && card.effects?.some(effect => effect.kind === 'gainCrystal')) evidence.big += .8;
+  },rank);
+  return { candidateSeat, adaptive: strength !== 0, ...result, change, opponentEvidenceShares: probabilities() };
+}
