@@ -1,0 +1,20 @@
+{
+  "decisionId": "D193",
+  "status": "CONFIRMED",
+  "slots": {
+    "reserveAt": "PLAY",
+    "occupancy": "ONE_PER_RESERVED_MINION",
+    "countsTowardBoardLimit": true,
+    "targetableBeforeArrival": false,
+    "previewRemainingTurns": true,
+    "arrival": "REPLACE_MARKER_AT_RESERVED_POSITION"
+  },
+  "appliesTo": [
+    "PIRATE_DELAYED_MINIONS",
+    "pirate_trial_muster"
+  ],
+  "muster": {
+    "summons": 3
+  },
+  "insufficientSpace": "CHECK_CURRENT_BOARD_LIMIT_RULES"
+}

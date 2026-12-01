@@ -1,0 +1,12 @@
+{
+  "decisionId": "D192",
+  "status": "CONFIRMED",
+  "scope": "NEW_BATTLE_PRE_MULLIGAN",
+  "sequence": [
+    "CARDS_FLY_INTO_DECKS",
+    "SPOTLIGHT_DIALOGUE_EXCHANGE",
+    "SHOW_MULLIGAN"
+  ],
+  "showHiddenCardFaces": false,
+  "replayOnRestore": false
+}
