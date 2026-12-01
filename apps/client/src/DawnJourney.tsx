@@ -295,7 +295,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         <span aria-hidden="true"><RankCrest rank={honor(level)}/></span><figcaption>{honor(level).league}</figcaption>
       </figure>)}</div>
     </dialog>}
-    {launchMode&&picker&&<dialog ref={selectionDialog} className="wayrune-campaign-picker" aria-label="덱 선택" onClose={()=>setLaunchMode(undefined)}>
+    {launchMode&&picker&&<dialog ref={selectionDialog} className="wayrune-campaign-picker" aria-label="덱 선택" onClose={event=>{
+      if(event.target===event.currentTarget&&!event.currentTarget.open)setLaunchMode(undefined);
+    }}>
       <form method="dialog"><button autoFocus>뒤로</button></form>
       {picker(pickerDraft??draft,setPickerDraft,owned,choose,validate)}
     </dialog>}

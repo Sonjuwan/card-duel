@@ -161,7 +161,10 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
         current:progress.stage,bossReady,canStart,locked:progress.stage<selected,
         onPick:()=>void run(open),busy,pending:!!save?.pending,onResume:resume}}/>
     {error&&!draft&&<p role="alert" className="error">{error}</p>}
-    <dialog ref={dialog} className="wayrune-campaign-picker" aria-label="초원길 덱 선택" onClose={()=>setDraft(undefined)}>
+    <dialog ref={dialog} className="wayrune-campaign-picker" aria-label="초원길 덱 선택" onClose={event=>{
+      // React propagates close events from dialogs nested inside the deck editor.
+      if(event.target===event.currentTarget&&!event.currentTarget.open)setDraft(undefined);
+    }}>
       <form method="dialog"><button autoFocus>닫기</button></form>
       {error&&draft&&<p role="alert" className="error">{error}</p>}
       {draft&&(picker?picker(draft,setDraft,owns(progress),start,d=>validatePrairieDeck(catalog,d,progress)):
