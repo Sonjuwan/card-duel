@@ -1,0 +1,20 @@
+{
+  "decisionId": "D219",
+  "status": "confirmed",
+  "lesson": 4,
+  "extends": "D218",
+  "scene": "late-two-turn-finish",
+  "enemyMinion": {
+    "attack": 8,
+    "health": 8,
+    "taunt": false,
+    "attackTarget": "player-hero",
+    "consecutiveEligibleTurns": 2
+  },
+  "intendedPath": [
+    "send-required-minion-attacks-to-enemy-hero",
+    "survive-first-eight-damage-attack",
+    "deal-exact-lethal-to-enemy-hero-next-player-turn"
+  ],
+  "failure": "miss-lethal-and-lose-to-second-normal-attack"
+}
