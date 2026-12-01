@@ -1,0 +1,18 @@
+{
+  "decisionId": "D191",
+  "status": "CONFIRMED",
+  "scope": "RANGED_WEAPON_PRESENTATION",
+  "shooterMovement": "STATIONARY",
+  "sequence": [
+    "FIRE",
+    "PROJECTILE_TRAVEL",
+    "IMPACT",
+    "DISPLAY_DAMAGE"
+  ],
+  "rangedImmunityCue": false,
+  "bayonetMeleeAnimation": "ONLY_WHEN_MELEE_PHASE_RESOLVES",
+  "ruleDecisions": [
+    "D094",
+    "D097"
+  ]
+}

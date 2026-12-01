@@ -1,0 +1,9 @@
+{
+  "decisionId": "D190",
+  "status": "CONFIRMED",
+  "scope": "PRAIRIE_REGULAR_OPPONENTS",
+  "sourceField": "regularOpponents.regionalMinionId",
+  "asset": "CARD_ILLUSTRATION",
+  "stableAcrossDeckStyles": true,
+  "classDisplay": "SEPARATE_MARK"
+}

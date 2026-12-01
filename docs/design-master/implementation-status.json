@@ -1280,6 +1280,34 @@
         "본편·시험전 게임 적용",
         "빅하수인 0·1·복수 및 발동 후 비용 검증"
       ]
+    },
+    {
+      "id": "I093",
+      "task": "T003",
+      "area": "초원길 일반 적 초상",
+      "state": "BASELINE",
+      "decisionId": "D190",
+      "observed": "2026-12-01",
+      "evidence": "prairie/d190-opponent-portrait.json",
+      "scope": "초원길 일반 적의 초상은 상대마다 지정된 대표 지역 하수인의 카드 일러스트를 사용한다. 직업은 별도 표식으로 표시한다.",
+      "unverified": [
+        "대표 하수인별 카드 이미지 로딩",
+        "모험 화면과 전투 상대 초상 검증"
+      ]
+    },
+    {
+      "id": "I094",
+      "task": "T029",
+      "area": "원거리 무기 투사체 연출",
+      "state": "BASELINE",
+      "decisionId": "D191",
+      "observed": "2026-12-01",
+      "evidence": "cards/d191-ranged-weapon-presentation.json",
+      "scope": "원거리 무기의 사격은 공격자가 제자리에서 투사체를 발사하고, 대상에 명중한 뒤 피해가 표시되는 연출을 사용한다. 총검에서 사격 뒤 칼 공격이 발생하면 칼 공격에만 근접 이동을 적용한다.",
+      "unverified": [
+        "원거리 무기·총검 실제 표시",
+        "투사체 명중과 피해 타이밍"
+      ]
     }
   ]
 }
