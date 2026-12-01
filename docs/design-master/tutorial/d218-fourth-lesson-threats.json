@@ -1,0 +1,34 @@
+{
+  "decisionId": "D218",
+  "status": "confirmed",
+  "lesson": 4,
+  "startingPlayerHealth": 10,
+  "openingHand": {
+    "requiredLessonCardsOnly": true,
+    "exclude": [
+      "__coin",
+      "tutorial_blank_spell"
+    ]
+  },
+  "opponentTurn": 3,
+  "opponentMinions": [
+    {
+      "attack": 3,
+      "health": 3,
+      "taunt": true
+    },
+    {
+      "attack": 3,
+      "health": 3,
+      "trigger": "controller-turn-start",
+      "buff": {
+        "attack": 7,
+        "health": 7
+      }
+    }
+  ],
+  "verify": [
+    "normal-player-win",
+    "normal-combat-loss-when-threat-survives"
+  ]
+}
