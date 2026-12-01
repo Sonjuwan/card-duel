@@ -565,3 +565,5 @@ T001 · D225. 키워드 교차 활용 원칙을 확정했다. 개별 카드 설�
 - GitHub Pages에서 정식 v0.373.0 `67be19a8c28cad6900e8cee2dbf89e298270f8fd314e636c66f7a69d1e1fcb72`의 공개 파일 9개 일치를 확인했다. 공개 주소에서 844×390 6탄 복원·완료와 모바일 결과 터치 2건도 통과했다. 별도 공개 플레이테스트는 v0.371.0이다. 물리 기기·iOS Safari 미검증. [정식판](https://sonjuwan.github.io/card-duel/ui-preview/) · [소스](https://github.com/Sonjuwan/card-duel/commit/69a8e6ce19f580cfce12f283d67d13c6e272f7a0) · [배포 커밋](https://github.com/Sonjuwan/card-duel/commit/94762415a18ba18df78390e0d91e5b080bd24901) · [Pages 실행](https://github.com/Sonjuwan/card-duel/actions/runs/46694342916)
 
 T001 · D227. 플레이어 콤보 설계 원칙을 승인했다. 개별 카드 채택과 AI 운용 검증은 후속 작업이다.
+
+T003 · D228. 고난이도 PvE 설계 방향을 승인했다. 개별 전투 구성, 게임 적용 및 검증은 대기다.

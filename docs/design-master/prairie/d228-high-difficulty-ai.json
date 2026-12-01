@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "decisionId": "D228",
+  "status": "CONFIRMED",
+  "scope": "high-difficulty-pve",
+  "tools": [
+    "simple strong AI cards",
+    "opponent battle advantages"
+  ],
+  "pending": [
+    "encounters",
+    "card definitions",
+    "advantage rules and values"
+  ],
+  "relatedDecision": "D227"
+}
