@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "decisionId": "D227",
+  "status": "CONFIRMED",
+  "principle": "플레이어가 카드 간 시너지를 발견하고 콤보를 이어가는 재미를 위해, 위험 부담이 크거나 발동 조건이 까다로운 고시너지·고보상 카드를 설계하고 출시 후보에 포함한다. 기존 두 장 연계와 마무리 조합의 실제 사용 가능성도 검토한다. AI의 콤보 운용 능력은 별도로 검증하며 카드 채택의 필수 조건으로 두지 않는다.",
+  "aiExecutionRequiredForCardSelection": false
+}
