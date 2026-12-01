@@ -174,6 +174,22 @@ test('a saved early battle retains its original deck and AI after the introducti
   }
 });
 
+test('D211 resumes an active Dawn journey with its original card printing and unchanged ticket',async()=>{
+  const {CardStore}=await import('../../../apps/server/card-store.ts');
+  const {basicDeck}=await import('../../basic-decks.ts');
+  const {PREVIOUS_CARD_HASH}=await import('../../../apps/client/src/saved-battle-catalog.ts');
+  const {newDawnDuel,restoreDawnDuel}=await import('../../../apps/client/src/dawn-duel.ts');
+  const store=new CardStore();
+  const previous=store.read('v0.31.0.json').catalog,current=store.read().catalog;
+  const progress=startDawnBattle(ready(),'adventure');
+  const old=newDawnDuel(progress,previous,basicDeck(previous,'warrior'),PREVIOUS_CARD_HASH,'normal');
+  old.act(old.view().state!.revision,{type:'mulligan',replace:[]});
+  const saved=old.checkpoint(0)!;
+  const restored=restoreDawnDuel(progress,current,structuredClone(saved),'a'.repeat(64));
+  assert.deepEqual(restored.checkpoint(0),saved);
+  assert.deepEqual(restored.planBotActions(),old.planBotActions());
+});
+
 test('campaign thinking time follows the situation and keeps speed separate from game state',async()=>{
   const {dawnThinkingMs}=await import('../../../apps/client/src/dawn-duel.ts');
   const turn={phase:'playing' as const,turn:3,acted:false,boardCount:2,danger:false};

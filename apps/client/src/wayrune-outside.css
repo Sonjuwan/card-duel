@@ -149,9 +149,6 @@
   .lobby-main.preview-lobby[data-wayrune-outside] .collection-workspace .collection-body .collection-book[data-book-size="4"] .collection-item{
     --copy-badge-width:0px;
   }
-  .lobby-main.preview-lobby[data-wayrune-outside] .collection-book[data-book-size="4"] .battle-card .card-art{
-    flex:0 0 34%;height:34%;
-  }
   .lobby-main.preview-lobby[data-wayrune-outside] .collection-book[data-book-size="4"] .collection-read-card{
     min-width:26px;min-height:23px;font-size:8px;
   }

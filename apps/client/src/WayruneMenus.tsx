@@ -12,7 +12,7 @@ export function WayruneMenus({view,open,fullscreen,update,wallpaper}:{
   const entries=(items:readonly (readonly [WayruneMenuDestination,string])[])=>items.map(([id,label])=>
     <button key={id} type="button" data-lobby-tab={id} onClick={()=>open(id)}>{label}</button>);
   if(view==='home')return <nav className="wayrune-menu wayrune-home" aria-label="게임 메뉴">
-    <h1>웨이룬</h1>
+    <h1>WAYRUNE</h1>
     {entries([['playMenu','플레이']])}
     <div className="wayrune-menu-grid">{entries([['catalog','카드 도감'],['decks','덱 편집'],['quests','퀘스트'],['more','기타']])}</div>
   </nav>;

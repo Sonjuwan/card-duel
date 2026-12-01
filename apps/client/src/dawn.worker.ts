@@ -22,8 +22,22 @@ let arenaPoints:{before:number;after:number}|undefined;
 let planned:{revision:number;actions:Action[];startedAt:number;readyAt:number}|undefined;
 let hiddenAt:number|undefined;
 let queue=Promise.resolve();
+let expiryTimer:ReturnType<typeof setTimeout>|undefined;
 
 const send=(message:DawnResponse)=>globalThis.postMessage(message);
+const enqueue=(act:()=>Promise<void>)=>{
+  queue=queue.then(act).catch(error=>send({type:'error',message:error instanceof Error?error.message:'모험 경기 요청을 처리할 수 없습니다.'}));
+};
+function scheduleExpiry(){
+  clearTimeout(expiryTimer);
+  const active=duel,deadline=active?.turnDeadline();
+  if(!active||deadline===undefined)return;
+  expiryTimer=setTimeout(()=>enqueue(async()=>{
+    if(duel!==active||active.turnDeadline()!==deadline)return;
+    const revision=active.view().state?.revision;
+    if(revision!==undefined&&active.expireTurn())await saveTurn(revision,true);
+  }),Math.max(1,deadline-Date.now()+1));
+}
 function overview():DawnOverview|null{
   if(!record)return null;
   const {checkpoint:_,matchQuestSerial:__,battle,...progress}=record;
@@ -43,6 +57,7 @@ function overview():DawnOverview|null{
   return result;
 }
 function update(rewards?:string[]){
+  scheduleExpiry();
   const ticket=battleDefinition;
   const stage=ticket&&dawnStages[ticket.stage-1];
   const pair=ticket?.deckId.match(/c([1-9])_a([1-4])_v[1-5]$/);
@@ -51,16 +66,16 @@ function update(rewards?:string[]){
   const opponentName=ticket?.mode==='boss'?stage!.boss.name:
     pair&&ticket&&(isDawnArena(ticket.mode)?`${ticket.opponentRevision===3?'해적':dawnCrossroads.classes[heroIndex]} · ${style}`:
       `${stage!.encounter_titles[heroIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[style]}`)||'AI';
-  send({type:'update',overview:overview(),room:duel?.view(),battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName,arenaPoints}:undefined,...(rewards?.length?{rewards}:{})});
+  send({type:'update',overview:overview(),room:duel?.view(),battleCardHash:duel?record?.checkpoint?.catalogHash:undefined,battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName,arenaPoints}:undefined,...(rewards?.length?{rewards}:{})});
 }
-async function saveTurn(previous:number){
+async function saveTurn(previous:number,expired=false){
   if(trial){planned=undefined;update();return;}
   const checkpoint=duel?.checkpoint();
   if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
   const before=new Set(dawnOwnedCards(record!));
   const rankBefore=record!.rankPoints;
   try{
-    record=await store.saveTurn(slot,previous,checkpoint);
+    record=await store.saveTurn(slot,previous,checkpoint,expired);
   }catch(error){
     record=await store.read(slot);
     duel=record?.checkpoint?restoreDawnDuel(record,catalog,record.checkpoint,hash):undefined;
@@ -117,7 +132,10 @@ async function handle(message:DawnRequest){
   if(!duel||!room?.state||room.state.revision!==message.revision)throw new Error('이전 경기 화면입니다.');
   const revision=room.state.revision;
   switch(message.type){
-    case 'act':duel.act(revision,message.action);await saveTurn(revision);return;
+    case 'act':
+      if(duel.expireTurn())await saveTurn(revision,true);
+      else{duel.act(revision,message.action);await saveTurn(revision);}
+      return;
     case 'plan':{
       if(hiddenAt!==undefined||!duel.botReady())return;
       if(planned?.revision!==revision){
@@ -135,10 +153,10 @@ async function handle(message:DawnRequest){
     case 'bot':
       if(hiddenAt!==undefined||!planned||!duel.botReady()||planned.revision!==revision)return;
       if(performance.now()+2<planned.readyAt){send({type:'planned',revision,wait:planned.readyAt-performance.now()});return;}
-      if(duel.botStep(planned.actions))await saveTurn(revision);
+      if(duel.botStep(planned.actions))await saveTurn(revision,true);
       return;
   }
 }
 globalThis.addEventListener('message',(event:MessageEvent<DawnRequest>)=>{
-  queue=queue.then(()=>handle(event.data)).catch(error=>send({type:'error',message:error instanceof Error?error.message:'모험 경기 요청을 처리할 수 없습니다.'}));
+  enqueue(()=>handle(event.data));
 });

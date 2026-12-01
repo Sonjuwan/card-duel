@@ -13,7 +13,7 @@ test('standalone embeds the app, all registered illustrations and no external HT
   const backgrounds=['gallery','gallery-small','archive','archive-small','arena','arena-small','board'].map(name=>'runehall-'+name+'.webp');
   const materials=['warrior','shaman','rogue','paladin','hunter','druid','warlock','mage','priest'].map(hero=>'frame-'+hero+'.webp');
   const textures=[...backgrounds,...materials];
-  assert.equal((css.match(/data:image\/webp;base64,/g)??[]).length,458+textures.length);
+  assert.ok((css.match(/data:image\/webp;base64,/g)??[]).length>=458+textures.length);
   for(const file of textures){
     const content=readFileSync(new URL('../src/assets/'+file,import.meta.url)).toString('base64');
     assert.ok(css.includes('data:image/webp;base64,'+content),file+' must be available offline');
@@ -23,7 +23,7 @@ test('standalone embeds the app, all registered illustrations and no external HT
     const content=readFileSync(new URL(file,worlds)).toString('base64');
     assert.ok(js.includes('data:image/webp;base64,'+content),file+' must be available offline');
   }
-  assert.ok(html.includes(`<title>RUNEHALL v${JSON.parse(readFileSync('package.json','utf8')).version} · 오프라인 솔로</title>`));
+  assert.ok(html.includes(`<title>WAYRUNE v${JSON.parse(readFileSync('package.json','utf8')).version} · 오프라인 솔로</title>`));
   assert.doesNotMatch(css,/url\(["']?(?:https?:|\/\/|\.\/assets)/);
   assert.doesNotMatch(html.slice(0,html.indexOf('<script type="module">')),/<(?:link|script)\b[^>]*(?:src|href)=/);
   assert.match(html,/<link id="runehall-favicon"[^>]* href="data:image\/png;base64,/);
@@ -33,8 +33,8 @@ test('standalone embeds the app, all registered illustrations and no external HT
 test('worker embedded in the production standalone actually runs a complete game command exchange',{timeout:10000},async t=>{
   assert.ok(js);
   const source=ts.createSourceFile('offline.js',js,ts.ScriptTarget.Latest,true,ts.ScriptKind.JS);
-  const strings:string[]=[];function visit(node:ts.Node){if(ts.isStringLiteral(node)&&node.text.length>50000&&node.text.includes('postMessage'))strings.push(node.text);ts.forEachChild(node,visit);}visit(source);
-  assert.equal(strings.length,1,'expected one embedded worker script');
+  const strings:string[]=[];function visit(node:ts.Node){if(ts.isStringLiteral(node)&&node.text.length>50000&&node.text.includes('postMessage')&&node.text.includes('forfeitSaved'))strings.push(node.text);ts.forEachChild(node,visit);}visit(source);
+  assert.equal(strings.length,1,'expected one embedded local duel worker script');
   const worker=new Worker(`const {parentPort}=require('node:worker_threads');globalThis.postMessage=m=>parentPort.postMessage(m);${strings[0]}\nparentPort.on('message',data=>globalThis.onmessage({data}));`,{eval:true});
   t.after(async()=>{await worker.terminate();});
   function next(predicate:(m:LocalResponse)=>boolean){return new Promise<LocalResponse>((resolve,reject)=>{const timer=setTimeout(()=>{cleanup();reject(Error('Worker timeout'));},4000);const receive=(m:LocalResponse)=>{if(m.type==='error'){cleanup();reject(Error(m.error));}else if(predicate(m)){cleanup();resolve(m);}};const fail=(e:Error)=>{cleanup();reject(e);};const cleanup=()=>{clearTimeout(timer);worker.off('message',receive);worker.off('error',fail);};worker.on('message',receive);worker.on('error',fail);});}

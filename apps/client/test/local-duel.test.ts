@@ -1,3 +1,4 @@
+import {PREVIOUS_CARD_HASH,savedBattleCatalog} from '../src/saved-battle-catalog.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -241,16 +242,28 @@ test('checkpoint preserves mulligan, private deck order, RNG and AI configuratio
   assert.equal('state' in publicSaveSummary(saved,hash),false);
   const contaminated=structuredClone(saved);Object.assign(contaminated.summary,{hidden:contaminated.state});assert.equal('hidden' in publicSaveSummary(contaminated,hash),false);
 });
-test('timed turn and private choice survive pausing and resolve on expiration',()=>{
-  const duel=new LocalDuel(savedInput);duel.act(0,{type:'mulligan',replace:[]});duel.botStep();
-  const saved=duel.checkpoint(1000)!;const p=saved.state.players[0];
-  p.board.push({cardId:'nozdormu',instanceId:'time-dragon',attack:8,health:8,maxHealth:8,attacksRemaining:0});
-  saved.state.pendingChoice={owner:0,cards:p.deck.splice(0,3)};saved.remainingMs=4200;
-  const restored=LocalDuel.restore(saved,catalog,hash,undefined,10000);
-  assert.equal(restored.turnDeadline(),14200);assert.equal(restored.checkpoint(12000)?.remainingMs,2200);
-  assert.deepEqual(restored.view().state!.self.pendingChoice,saved.state.pendingChoice.cards);
-  assert.equal(restored.expireTurn(14199),false);assert.equal(restored.expireTurn(14200),true);
-  assert.equal(restored.view().state!.self.pendingChoice,undefined);assert.equal(restored.view().state!.activePlayer,1);
+test('timed turns and private choices resume and expire in standard and campaign battles',()=>{
+  const campaign:Partial<LocalDuelInput>={
+    campaignSeats:[{},{}],practiceOpponentDeck:basicDeck(catalog,'warrior'),
+  };
+  for(const mode of [{},campaign]){
+    const duel=new LocalDuel({...savedInput,...mode});
+    duel.act(0,{type:'mulligan',replace:[]});
+    duel.botStep();
+    const saved=duel.checkpoint(1000)!;
+    const p=saved.state.players[0];
+    p.board.push({cardId:'nozdormu',instanceId:'time-dragon',attack:8,health:8,maxHealth:8,attacksRemaining:0});
+    saved.state.pendingChoice={owner:0,cards:p.deck.splice(0,3)};
+    saved.remainingMs=4200;
+    const restored=LocalDuel.restore(saved,catalog,hash,undefined,10000);
+    assert.equal(restored.turnDeadline(),14200);
+    assert.equal(restored.checkpoint(12000)?.remainingMs,2200);
+    assert.deepEqual(restored.view().state!.self.pendingChoice,saved.state.pendingChoice.cards);
+    assert.equal(restored.expireTurn(14199),false);
+    assert.equal(restored.expireTurn(14200),true);
+    assert.equal(restored.view().state!.self.pendingChoice,undefined);
+    assert.equal(restored.view().state!.activePlayer,1);
+  }
 });
 test('restore rejects corrupted or mismatched snapshots and does not mutate the source',()=>{
   const snapshot=new LocalDuel(savedInput).checkpoint()!;
@@ -597,4 +610,34 @@ test('a failed ranked result write does not pay its quest receipt until the fenc
   await send({type:'retrySave',requestId:3});
   assert.equal(record,paid);
   assert.deepEqual(record.settledMatchIds,[ranked.code]);
+});
+
+
+test('the current build discovers and resumes the previous card version at its own save address',async t=>{
+  const oldCatalog=savedBattleCatalog(catalog,PREVIOUS_CARD_HASH);
+  const previous=new LocalDuel({...savedInput,catalog:oldCatalog,catalogHash:PREVIOUS_CARD_HASH}).checkpoint()!;
+  let entry:Entry={hash:PREVIOUS_CARD_HASH,owner:'previous',snapshot:previous};
+  const store:LocalSaveStore={
+    async read(requested){return requested===entry.hash?structuredClone(entry.snapshot):null;},
+    async write(snapshot,owner,claim,expected){
+      assert.equal(snapshot.catalogHash,PREVIOUS_CARD_HASH);
+      if(!saveWriteAllowed(entry,owner,claim,expected))return false;
+      entry={...entry,owner,snapshot};
+      return true;
+    },
+    async remove(){return false;},
+  };
+  let receive:(event:LocalResponse)=>void=()=>{};
+  const scope:LocalDuelScope={postMessage:event=>receive(event),onmessage:()=>{}};
+  t.after(attachLocalDuel(scope,store,'new-worker'));
+  const request=(data:LocalRequest)=>new Promise<LocalResponse>(resolve=>{receive=resolve;scope.onmessage({data});});
+  const found=await request({type:'inspectSave',catalogHash:hash});
+  assert.equal(found.type,'saveInfo');
+  if(found.type!=='saveInfo')return;
+  assert.equal(found.save?.catalogHash,PREVIOUS_CARD_HASH);
+  assert.equal(found.save?.code,previous.summary.code);
+  const view=await request({type:'resume',catalog,catalogHash:PREVIOUS_CARD_HASH,expectedCode:previous.summary.code});
+  assert.equal(view.type,'view');
+  assert.deepEqual(entry.snapshot.input.deck,previous.input.deck);
+  assert.equal(await store.read(hash),null);
 });

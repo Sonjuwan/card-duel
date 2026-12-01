@@ -1,3 +1,4 @@
+import {savedBattleCatalog} from './saved-battle-catalog.ts';
 import {hasPendingPrairie,PrairiePlaytest} from './PrairiePlaytest.tsx';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {RankCrest} from './RankCrest.tsx';
@@ -45,6 +46,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const view=useRef<RoomView|undefined>(undefined);
   const [overview,setOverview]=useState<DawnOverview|null|undefined>(undefined);
   const [room,setRoom]=useState<RoomView>();
+  const [battleCardHash,setBattleCardHash]=useState<string>();
   const [battleDefinition,setBattleDefinition]=useState<Extract<DawnResponse,{type:'update'}>['battleDefinition']>();
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
   const [mode,setMode]=useState(initialMode),[stagePreview,setPreview]=useState<number>();
@@ -126,7 +128,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         return;
       }
       stopTimer();
-      view.current=data.room;setRoom(data.room);setBattleDefinition(data.battleDefinition);setOverview(data.overview);setBusy(false);
+      view.current=data.room;setRoom(data.room);setBattleCardHash(data.battleCardHash);setBattleDefinition(data.battleDefinition);setOverview(data.overview);setBusy(false);
       onBattle(!!data.room);
       if(data.rewards?.length)setRewards(data.rewards);
       if(!document.hidden&&data.room?.state&&canDawnBotMove(data.room))connection.postMessage({type:'plan',revision:data.room.state.revision} satisfies DawnRequest);
@@ -140,8 +142,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const send=(message:DawnRequest)=>{setError('');setBusy(true);worker.current?.postMessage(message);};
   const scopedCatalog=useMemo(()=>{
     const pending=battleDefinition;
-    return pending?dawnMatchCatalog(catalog,{...pending,id:'ui',deckId:'ui',playerUnlockIndex:0,aiLevel:1,seed:0}):catalog;
-  },[catalog,battleDefinition?.stage,battleDefinition?.mode]);
+    const base=battleCardHash?savedBattleCatalog(catalog,battleCardHash):catalog;
+    return pending?dawnMatchCatalog(base,{...pending,id:'ui',deckId:'ui',playerUnlockIndex:0,aiLevel:1,seed:0}):base;
+  },[catalog,battleCardHash,battleDefinition?.stage,battleDefinition?.mode]);
 
   if(room)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}

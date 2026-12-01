@@ -40,8 +40,6 @@
 .battle-card .stat-attack{border-radius:43% 50% 44% 50%;background:radial-gradient(circle at 30% 20%,#fdf0a0,#d29629 42%,#93601f)}
 .battle-card .stat-health{border-radius:48% 48% 40% 40%;background:radial-gradient(circle at 33% 14%,#ffaea6,#cf4a37 48%,#821b20)}
 .battle-card .card-statline.no-stats{min-height:9px;margin-bottom:0}
-.battle-card .rarity-gem{flex:none;height:9px;width:9px;transform:rotate(45deg);border-radius:1px}
-.battle-card.rarity-basic .rarity-gem{height:5px;width:5px;opacity:.6}
 .battle-card.is-disabled .card-art{opacity:1}
 .battle-card.is-ready{outline:2px solid #a6ef7a;box-shadow:0 0 12px #7fe45d9c,inset 0 0 0 2px var(--frame-shine)}
 .battle-card.is-selected{outline:3px solid #ffe2a3;box-shadow:0 0 11px #ffce75bd}
@@ -148,7 +146,6 @@
 @media(prefers-reduced-motion:reduce){
   .classic-table .hand-card-slot:hover>.battle-card,.classic-table .hand-card-slot:focus-within>.battle-card{transform:none}
 }
-.rarity-legendary .rarity-gem{background:#f09833;border-color:#9d4e13;box-shadow:0 0 5px #ffd38c}
 .rarity-legendary.battle-card{border-color:#b98032}
 .turn-countdown{font-size:12px;color:#ffe0a0;text-align:center;font-variant-numeric:tabular-nums}
 .turn-countdown[data-urgent=true]{color:#ff8659}
@@ -205,15 +202,8 @@
 /* Card Duel detailed card: name-mounted rarity, bottom tribe, sword and blood drop.
    This applies only to printed cards; BattleMinion keeps its separate field UI. */
 .battle-card .card-rarity-anchor{position:relative;display:flex;justify-content:center;align-items:flex-start;flex:0 0 0;height:0;z-index:5;pointer-events:none}
-.battle-card .card-rarity-anchor .rarity-gem{display:block;position:absolute;top:-2px;left:50%;width:clamp(8px,9cqi,13px);height:clamp(8px,9cqi,13px);margin-left:0;transform:translateX(-50%) rotate(45deg);border:1px solid #e9f4ff;border-radius:2px;box-shadow:0 1px 2px #372516,0 0 0 1px #704c29;background:linear-gradient(135deg,#e5e8ea,#7b858f);z-index:5}
-.battle-card.rarity-basic .card-rarity-anchor .rarity-gem{display:none}
-.battle-card.rarity-common .card-rarity-anchor .rarity-gem{background:linear-gradient(135deg,#fff,#bfc4c9 55%,#707b83)}
-.battle-card.rarity-rare .card-rarity-anchor .rarity-gem{background:linear-gradient(135deg,#d9f5ff,#328ce0 55%,#124aa8)}
-.battle-card.rarity-epic .card-rarity-anchor .rarity-gem{background:linear-gradient(135deg,#edd4ff,#9b4ccc 55%,#55228f)}
-.battle-card.rarity-legendary .card-rarity-anchor .rarity-gem{background:linear-gradient(135deg,#fff1ad,#ed9a22 55%,#aa490d)}
 .battle-card .card-name{z-index:4}
-.battle-card .card-copy{padding-top:clamp(7px,7cqi,12px)}
-.battle-card.rarity-basic .card-copy{padding-top:2px}
+.battle-card .card-copy{padding-top:2px}
 .battle-card .card-statline{
   display:grid;grid-template-columns:27% 46% 27%;column-gap:0;align-items:center;
 }

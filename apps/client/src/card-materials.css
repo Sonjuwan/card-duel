@@ -20,7 +20,7 @@
   box-shadow:0 3px 6px #131d21a3,inset 0 0 0 1px #fcf9ec;
 }
 .battle-card.faction-neutral .card-name{
-  background:#515a59;color:#fff5e8;padding-inline:4%;
+  padding-inline:4%;
 }
 .battle-card.faction-neutral .card-faction-mark{display:none}
 .battle-card:not(.faction-neutral,.faction-coin){
@@ -51,13 +51,12 @@
   background:linear-gradient(140deg,var(--paper),color-mix(in srgb,var(--paper) 92%,white));
   border-radius:0 0 3px 3px;
 }
-.battle-card:not(.faction-neutral,.faction-coin) .card-name,
 .compact-hand-thumbnail:not(.faction-neutral,.faction-coin) .card-name{
   background-image:linear-gradient(110deg,#1a142799,#120f1bad),var(--frame-material);
   background-size:cover;background-position:center 39%;
   color:#fff8ea;text-shadow:0 1px 2px #0c1222;
 }
-.battle-card.faction-priest .card-name,.compact-hand-thumbnail.faction-priest .card-name{
+.compact-hand-thumbnail.faction-priest .card-name{
   background-image:linear-gradient(#fbedd68f,#e5dac379),var(--frame-material);
   color:#30291d;text-shadow:0 1px 1px #faf3e4;
 }

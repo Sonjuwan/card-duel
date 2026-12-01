@@ -1,3 +1,4 @@
+import {canResumeCardVersion,savedBattleCatalog} from './saved-battle-catalog.ts';
 import {useEffect,useRef,useState} from 'react';
 import {snapshotBattleCatalog} from '../../../packages/engine/src/catalog-snapshot.ts';
 import type {Action,GameState,PlayerId} from '../../../packages/engine/src/index.ts';
@@ -33,16 +34,18 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSel
   const [field,attachField]=useState<HTMLDivElement|null>(null);
   const [attempt,setAttempt]=useState(0);
   const match=encounters[index];
+  const activeCardHash=useRef(catalogHash);
   const snapshot=(current:GameState,stage:number)=>{
     const {catalog:_,...data}=current;
-    return {firstLessonRevision:1 as const,secondLessonRevision:1 as const,thirdLessonRevision:1 as const,hash:catalogHash,index:stage,state:data,shown:[...shown.current]};
+    return {firstLessonRevision:1 as const,secondLessonRevision:1 as const,thirdLessonRevision:1 as const,hash:activeCardHash.current,index:stage,state:data,shown:[...shown.current]};
   };
   const open=(stage:number,resume=false)=>{
     const pending=progress.battle;
     const currentRevision=stage===0?pending?.firstLessonRevision===1:stage===1?pending?.secondLessonRevision===1:stage===2?pending?.thirdLessonRevision===1:true;
-    const saved=resume&&pending?.hash===catalogHash&&pending.index===stage&&
+    const saved=resume&&pending&&canResumeCardVersion(pending.hash,catalogHash)&&pending.index===stage&&
       (currentRevision||pending.state.phase==='finished')?pending:undefined;
-    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(catalog))}:stateFor(stage);
+    activeCardHash.current=saved?.hash??catalogHash;
+    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current)))}:stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});
     setIndex(stage);setState(next);setRoom({...tutorialRoom(next,'TUTORIAL-'+stage),restored:Boolean(saved)});

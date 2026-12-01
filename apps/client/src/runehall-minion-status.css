@@ -10,7 +10,7 @@
 }
 .minion-taunt-frame>svg{width:100%;height:100%;overflow:visible}
 .minion-taunt-frame>svg path{
-  fill:none;stroke:var(--taunt-metal);stroke-width:4.8;
+  fill:none;stroke:var(--taunt-metal);stroke-width:5.8;
   paint-order:stroke fill;filter:drop-shadow(0 1px 1px #152335);
 }
 .taunt-medal{

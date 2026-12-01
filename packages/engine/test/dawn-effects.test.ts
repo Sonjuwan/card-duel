@@ -159,7 +159,7 @@ test('campaign minions support baseline copy, control and silence without becomi
   assert.equal(copied.players[0].board.length,1);
   const printed=game.catalog[cardId];
   assert.equal(printed.kind,'minion');
-  assert.equal(copied.players[0].board[0].attack,printed.attack);
+  assert.equal(copied.players[0].board[0].attack,game.players[1].board[0].attack);
   hold(game,'mind_claim');
   game=play(game,'exclusive');
   assert.equal(game.players[1].board.length,0);

@@ -24,9 +24,13 @@ function pirateCard(entry: typeof approval.cards[number]): Definition {
     }
     case 'spell': {
       const card: Extract<Definition, {kind:'spell'}> = { ...base, kind: 'spell', effects: noEffect };
-      if ([id('deck_cannon'), id('grappling_hooks'), id('towing_harpoon')].includes(entry.id)) card.targetRule = 'enemyMinion';
-      if (entry.id !== id('deck_cannon') && card.targetRule) card.effects = [{ kind: 'freeze', target: 'chosen' }];
-      if (entry.id === id('deck_cannon')) card.effects = [{kind:'damage',target:'chosen',amount:5}];
+      if (entry.id === id('deck_cannon')) {
+        card.targetRule = 'enemyCharacter';
+        card.effects = [{kind:'damage',target:'chosen',amount:5}];
+      } else if ([id('grappling_hooks'), id('towing_harpoon')].includes(entry.id)) {
+        card.targetRule = 'enemyMinion';
+        card.effects = [{kind:'freeze',target:'chosen'}];
+      }
       return card;
     }
     case 'weapon':

@@ -95,11 +95,11 @@ export class DawnSaveStore {
       return {...next,quests,matchQuestSerial:quests.serial,checkpoint:create(next)};
     });
   }
-  saveTurn(slot:DawnSlot,expectedRevision:number,current:LocalDuelCheckpoint){
+  saveTurn(slot:DawnSlot,expectedRevision:number,current:LocalDuelCheckpoint,expired=false){
     return this.change(slot,progress=>{
       const previous=progress.checkpoint;
       if(!previous||progress.battle?.id!==current.summary.code||previous.summary.revision!==expectedRevision||
-        current.state.revision!==expectedRevision+1||current.catalogHash!==previous.catalogHash)throw new Error('다른 창에서 경기 상태가 변경되었습니다.');
+        (current.state.revision!==expectedRevision+1&&(!expired||current.state.revision!==expectedRevision+2))||current.catalogHash!==previous.catalogHash)throw new Error('다른 창에서 경기 상태가 변경되었습니다.');
       if(current.state.phase!=='finished')return {...progress,checkpoint:current};
       const winner=current.state.winner,achieved=winner===0?'win':winner===1?'loss':'draw';
       const {checkpoint:_,matchQuestSerial,...journey}=progress;

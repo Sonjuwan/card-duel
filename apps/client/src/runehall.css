@@ -46,8 +46,11 @@
   margin:auto;padding:clamp(8px,2.3dvh,23px) clamp(7px,2.6dvw,34px);
   background:none;border:0;color:var(--rh-ink);
 }
-.rh-brand{margin:0;justify-self:center;width:min(72%,570px);line-height:0}
-.rh-brand img{width:100%;height:min(19dvh,150px);object-fit:contain}
+.rh-brand{
+  margin:0;justify-self:center;align-content:center;min-height:min(19dvh,150px);
+  font:700 clamp(32px,8dvh,88px)/1 Georgia,"Times New Roman",serif;letter-spacing:.12em;text-align:center;
+  color:#f4d6a0;text-shadow:0 2px #643d22,0 4px #312124,0 6px 18px #111828;
+}
 .rh-home-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(9px,2.2dvw,30px);align-items:stretch}
 .rh-home-account,.rh-home-tools{
   display:flex;min-width:0;flex-direction:column;justify-content:space-between;gap:clamp(6px,1.3dvh,11px);
@@ -114,8 +117,7 @@
 .rh-class-detail dd{margin:0;text-align:right;color:var(--rh-ink)}
 @media(orientation:landscape) and (max-height:540px){
   .lobby-main.preview-lobby>.screen-content>.lobby-tabs.runehall-home[aria-label="게임 메뉴"]{gap:4px;padding:4px 3px}
-  .rh-brand{width:min(50%,380px)}
-  .rh-brand img{height:clamp(44px,17dvh,87px)}
+  .rh-brand{min-height:clamp(44px,17dvh,87px);font-size:clamp(25px,9dvh,44px)}
   .rh-home-columns{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.12fr);gap:5px}
   .rh-home-account,.rh-home-tools{padding:5px;gap:4px}
   .rh-main-actions{gap:4px}

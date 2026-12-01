@@ -7,10 +7,6 @@
   padding-inline:13% 4%;
 }
 .battle-card .card-name .card-faction-mark{position:absolute;inline-size:9%;block-size:80%;inset:10% auto auto 2%;color:var(--card-edge)}
-.battle-card .card-rarity-anchor .rarity-gem{
-  display:block;width:clamp(3px,5cqi,8px);height:clamp(3px,5cqi,8px);transform:translate(-50%,-35%) rotate(45deg);
-}
-.battle-card.rarity-basic .card-rarity-anchor .rarity-gem{display:block}
 .battle-card .card-statline .stat-health{margin-inline-start:auto}
 .battle-minion .stat[data-stat-tone="normal"]{color:white}
 .battle-minion .stat[data-stat-tone="increased"]{color:#b3ff90}
@@ -1392,3 +1388,40 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
 .reward-bundle-dialog h3{margin:.15em 0}
 .reward-bundle-dialog ul,.reward-bundle-award{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.45rem 0;padding:0}
 .reward-bundle-dialog li,.reward-bundle-award li{display:grid;align-content:center;padding:.28rem;overflow-wrap:anywhere;font-size:clamp(11px,3.1dvh,16px);background:#302734;border:1px solid #705a47;border-radius:.3rem}
+
+/* Collection cards share the in-battle name treatment, but reserve space for art and three effect lines. */
+.battle-card .card-name[data-rarity] {
+  color:#fff9ed;
+  background:var(--rarity-name,linear-gradient(#5e5043,#352a24));
+  border-color:var(--rarity-trim,#998777);
+  text-shadow:0 1px 2px #131019;
+}
+.battle-card .card-name[data-rarity="common"] { --rarity-name:linear-gradient(#505b64,#2e353d);--rarity-trim:#a2aab0 }
+.battle-card .card-name[data-rarity="rare"] { --rarity-name:linear-gradient(#235787,#142a4e);--rarity-trim:#79b3ed }
+.battle-card .card-name[data-rarity="epic"] {
+  --rarity-name:linear-gradient(110deg,#572981,#39204f 55%,#572981);
+  --rarity-trim:#c18fe4;box-shadow:inset 0 0 0 1px #c18fe44d;
+}
+.battle-card .card-name[data-rarity="legendary"] {
+  --rarity-name:linear-gradient(115deg,#8a5422,#4a270e 50%,#79431a);
+  --rarity-trim:#eac17c;box-shadow:inset 0 0 0 1px #eac17c7a,0 1px 3px #261607aa;
+}
+.lobby-main .collection-book .battle-card .card-art {
+  flex:7 1 0;
+  height:auto;
+}
+.lobby-main .collection-book .battle-card .card-copy {
+  flex:3 1 0;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  align-content:start;
+  overflow:hidden;
+  padding:1px 2px 0;
+  font-size:clamp(8px,9.1cqi,14px);
+  line-height:1.13;
+}
+.lobby-main .book-with-tabs .collection-book .battle-card .card-name {
+  font-size:clamp(9px,10cqi,15px);
+  line-height:1.08;
+}

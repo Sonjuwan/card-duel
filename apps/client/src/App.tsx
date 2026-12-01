@@ -1,3 +1,4 @@
+import {savedBattleCatalog} from './saved-battle-catalog.ts';
 import {WayruneMenus} from './WayruneMenus.tsx';
 import {TutorialAdventure} from './TutorialAdventure.tsx';
 import {isFirstTutorialLaunch,readAdventure,writeAdventure} from './tutorial-progress.ts';
@@ -363,7 +364,7 @@ export function App(props:AppProps={}){
     <AppSession key={slot} {...props} initialLobbyView={arrival??props.initialLobbyView} initialExistingJourney={arrival==='dawn'?false:undefined} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} onTutorial={chaptersEnabled?()=>setLearning('map'):undefined} tutorialSettings={props.standalone&&!chaptersEnabled?
       <button className="secondary" onClick={()=>{restoreSettingsFocus.current=true;setLearning('map');}}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 하기'}</button>:undefined}/>
     {welcome&&<dialog className="tutorial-welcome" aria-labelledby="adventure-welcome" ref={welcomeDialog} onCancel={skip}>
-      <h2 id="adventure-welcome">룬홀에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>
+      <h2 id="adventure-welcome">웨이룬에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>
       <button onClick={()=>{setWelcome(false);setLearning('first');}}>모험 시작</button>
       <button className="secondary" onClick={skip}>건너뛰기</button>
     </dialog>}
@@ -391,6 +392,8 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const workerWatchdog=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   const clearWatchdog=()=>{if(workerWatchdog.current!==undefined){clearTimeout(workerWatchdog.current);workerWatchdog.current=undefined;}};
   const busyRef=useRef(false);
+  const [localBattleHash,setLocalBattleHash]=useState<string>();
+  const localBattleCatalog=useMemo(()=>localBattleHash?savedBattleCatalog(catalog,localBattleHash):undefined,[localBattleHash]);
   const [connected,setConnected]=useState(false),[room,setRoom]=useState<RoomView|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[code,setCode]=useState('');
   const [workerStalled,setWorkerStalled]=useState(false),workerStalledRef=useRef(false);
   const markWorkerStalled=(message:string)=>{if(workerRef.current){workerStalledRef.current=true;setWorkerStalled(true);setError(message);}};
@@ -717,6 +720,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
         const firstView=!hasView;hasView=true;
         if(firstView)onFirstView?.();
         updateSave(data.save,data.saveAvailable);
+        setLocalBattleHash(data.save?.catalogHash??catalogHash);
         setRoom(previous=>mergeRoomView(previous,data.view));if(localViewAcknowledges(data.requestId,localRequestId.current,firstView,data.view.state?.revision,data.resumed)){acknowledgeWorker(true);changeBusy(false);}
       };
       worker.onerror=()=>fail(standalone?'이 기기에서 AI 작업이 중단되었습니다. 확인되지 않은 최신 행동은 복구되지 않을 수 있습니다.':'이 기기에서 AI 작업이 중단되었습니다.');
@@ -746,7 +750,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     if(saved&&saved.phase!=='finished'&&!window.confirm('새 대전을 시작하면 저장된 진행 중인 경기가 교체됩니다. 새 대전을 시작할까요?'))return;
     startLocalWorker(worker=>{void (initialAiProfile?Promise.resolve(initialAiProfile):localAiProfile(catalogHash)).then(profile=>{
         if(workerRef.current!==worker)return;
-        const request:LocalRequest={type:'start',replaceSave:saved,ranked,developerRank,...(developerExperiment?{developerExperiment:true}:{}),input:{catalog,catalogHash,...(free?{developerFree:true as const,developerOpponentDeck:free.opponentDeck}:{}),deck:structuredClone(matchDeck),heroClass:config.heroClass,difficulty:config.difficulty,seed:config.seed,code:newLocalCode(),...(practiceOpponent?{practiceOpponentDeck:practiceOpponent}:{}),style:practiceOpponent?(account?'practice':'starter'):config.style,firstPlayer:config.firstPlayer,deckSeed:config.deckSeed,weights:profile.weights,generation:profile.generation,deviceMode:config.deviceMode,animationSpeed:config.animationSpeed,device:deviceInfo()}};
+        const request:LocalRequest={type:'start',replaceSave:saved?.catalogHash===catalogHash?saved:null,ranked,developerRank,...(developerExperiment?{developerExperiment:true}:{}),input:{catalog,catalogHash,...(free?{developerFree:true as const,developerOpponentDeck:free.opponentDeck}:{}),deck:structuredClone(matchDeck),heroClass:config.heroClass,difficulty:config.difficulty,seed:config.seed,code:newLocalCode(),...(practiceOpponent?{practiceOpponentDeck:practiceOpponent}:{}),style:practiceOpponent?(account?'practice':'starter'):config.style,firstPlayer:config.firstPlayer,deckSeed:config.deckSeed,weights:profile.weights,generation:profile.generation,deviceMode:config.deviceMode,animationSpeed:config.animationSpeed,device:deviceInfo()}};
         worker.postMessage(request);
       }).catch(()=>{if(workerRef.current===worker)recoverLocalWorker('기기 AI를 시작하지 못했습니다.');});},developerFree,free?()=>{
       if(!rememberFreeMatchSelection(developerDeckStorage,free.selection))
@@ -765,12 +769,12 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const resumeDeveloperFree=()=>{
     const save=freeSave?.save;
     if(offlineMode!=='developer'||!save||!freeSave?.available)return;
-    startLocalWorker(worker=>worker.postMessage({type:'resume',catalog,catalogHash,device:deviceInfo(),expectedCode:save.code} satisfies LocalRequest),true);
+    startLocalWorker(worker=>worker.postMessage({type:'resume',catalog,catalogHash:save.catalogHash,device:deviceInfo(),expectedCode:save.code} satisfies LocalRequest),true);
   };
-  const forfeitSaved=()=>{if(!savedMatch||savedMatch.phase==='finished'||saveAvailable!==true||busyRef.current)return;if(!window.confirm('저장된 기존 경기를 패배로 기록하고 새로운 게임을 시작하시겠습니까?'))return;startLocalWorker(worker=>worker.postMessage({type:'forfeitSaved',requestId:localRequestId.current,catalog,catalogHash,expected:savedMatch} satisfies LocalRequest));};
-  const resumeLocal=()=>{if(!savedMatch||saveAvailable!==true)return;if(standalone&&(savedMatch.testRank!==undefined&&offlineMode!=='developer'||savedMatch.rank!==undefined&&offlineMode!=='player')){setError('이 저장 경기는 '+(savedMatch.testRank!==undefined?'개발자':'유저')+' 모드에서 이어할 수 있습니다.');return;}startLocalWorker(worker=>worker.postMessage({type:'resume',catalog,catalogHash,device:deviceInfo(),expectedCode:savedMatch.code} satisfies LocalRequest));};
-  const localCommand=(type:'pause'|'retrySave'|'discard'|'forfeit')=>{const worker=workerRef.current;if(!worker||busyRef.current)return;changeBusy(true);setError('');clearWatchdog();const requestId=++localRequestId.current;workerWatchdog.current=setTimeout(()=>markWorkerStalled('경기 저장소 응답이 지연되고 있습니다.'),12000);try{worker.postMessage(type==='discard'?{type,requestId,catalogHash}:{type,requestId} satisfies LocalRequest);}catch{recoverLocalWorker('경기 저장 요청을 전달하지 못했습니다.');}};
-  const discardSaved=()=>{if(saveAvailable!==true||!savedMatch||savedMatch.rank!==undefined&&savedMatch.phase!=='finished'||busyRef.current||!window.confirm('저장된 경기만 제거할까요? 완료한 대전 기록은 유지됩니다.'))return;startLocalWorker(worker=>worker.postMessage({type:'discard',catalogHash,requestId:++localRequestId.current,expected:savedMatch} satisfies LocalRequest));};
+  const forfeitSaved=()=>{if(!savedMatch||savedMatch.phase==='finished'||saveAvailable!==true||busyRef.current)return;if(!window.confirm('저장된 기존 경기를 패배로 기록하고 새로운 게임을 시작하시겠습니까?'))return;startLocalWorker(worker=>worker.postMessage({type:'forfeitSaved',requestId:localRequestId.current,catalog,catalogHash:savedMatch.catalogHash,expected:savedMatch} satisfies LocalRequest));};
+  const resumeLocal=()=>{if(!savedMatch||saveAvailable!==true)return;if(standalone&&(savedMatch.testRank!==undefined&&offlineMode!=='developer'||savedMatch.rank!==undefined&&offlineMode!=='player')){setError('이 저장 경기는 '+(savedMatch.testRank!==undefined?'개발자':'유저')+' 모드에서 이어할 수 있습니다.');return;}startLocalWorker(worker=>worker.postMessage({type:'resume',catalog,catalogHash:savedMatch.catalogHash,device:deviceInfo(),expectedCode:savedMatch.code} satisfies LocalRequest));};
+  const localCommand=(type:'pause'|'retrySave'|'discard'|'forfeit')=>{const worker=workerRef.current;if(!worker||busyRef.current)return;changeBusy(true);setError('');clearWatchdog();const requestId=++localRequestId.current;workerWatchdog.current=setTimeout(()=>markWorkerStalled('경기 저장소 응답이 지연되고 있습니다.'),12000);try{worker.postMessage(type==='discard'?{type,requestId,catalogHash:savedMatch?.catalogHash??catalogHash}:{type,requestId} satisfies LocalRequest);}catch{recoverLocalWorker('경기 저장 요청을 전달하지 못했습니다.');}};
+  const discardSaved=()=>{if(saveAvailable!==true||!savedMatch||savedMatch.rank!==undefined&&savedMatch.phase!=='finished'||busyRef.current||!window.confirm('저장된 경기만 제거할까요? 완료한 대전 기록은 유지됩니다.'))return;startLocalWorker(worker=>worker.postMessage({type:'discard',catalogHash:savedMatch.catalogHash,requestId:++localRequestId.current,expected:savedMatch} satisfies LocalRequest));};
   const begin=(mode:'create'|'join'|'bot'|AccountPlayMode,accountCode?:string,expectedAccountId?:string)=>{
     const accountMode=mode!=='create'&&mode!=='join'&&mode!=='bot';
     if(accountMode&&!expectedAccountId){setError('로그인 계정을 다시 확인하세요.');return;}
@@ -823,11 +827,11 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     {world&&<RunehallBackdrop key={world.id} world={world} animated={backgroundMotion}/>}
     {enjoyingWallpaper&&<button type="button" ref={wallpaper.exit} className="rh-close-wallpaper" data-revealed={wallpaper.revealed}
       onClick={wallpaper.leave}>{integratedUi?'배경 보기 닫기':'메인 화면으로 돌아가기'}</button>}
-    <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>RUNEHALL</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?(namespace==='dawn-playtest'?'● 여명의 길목 플레이테스트':'● 오프라인 솔로'):connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
+    <header className="app-header" inert={enjoyingWallpaper}><div className="brand"><span className="brand-emblem"><img src={runehallMark} alt=""/></span><div><h1>WAYRUNE</h1></div></div><div className="connection"><span className={connected||onDevice||standalone?'good':'warn'}>{onDevice?'● 기기 AI 실행 중':standalone?(namespace==='dawn-playtest'?'● 여명의 길목 플레이테스트':'● 오프라인 솔로'):connected?'● 서버 연결됨':'● 연결 대기'}</span>{!standalone&&!onDevice&&!connected&&!busy&&<button className="secondary" onClick={reconnect}>연결 재시도</button>}</div></header><LandscapeExperience menu={landscapeMenu} battleMenu={battleLandscapeMenu} wallpaper={enjoyingWallpaper}/>
     <div className="screen-content" id="card-duel-screen" ref={screenScrollRef} inert={enjoyingWallpaper} aria-hidden={enjoyingWallpaper||undefined}>
     {!room&&!dawnPlaying&&(!integratedUi||onHome)&&<div className="lobby-settings-entry" ref={settingsEntry}><LobbyDialog label="설정" icon="⚙">{tutorialSettings}<AudioMixer/>
       <label className="rh-motion-setting"><input type="checkbox" checked={backgroundMotion} onChange={event=>changeBackgroundMotion(event.currentTarget.checked)}/>배경 애니메이션</label>
-      {!motionStored&&<p role="status">현재 화면에 적용했습니다. 브라우저에 설정을 저장할 수 없습니다.</p>}{standalone&&(integratedUi?<details><summary>저장 및 설치 관리</summary><OfflineStatus/><SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/></details>:<><OfflineStatus/><SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/></>)}<small>RUNEHALL v{project.version}</small></LobbyDialog></div>}
+      {!motionStored&&<p role="status">현재 화면에 적용했습니다. 브라우저에 설정을 저장할 수 없습니다.</p>}{standalone&&(integratedUi?<details><summary>저장 및 설치 관리</summary><OfflineStatus/><SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/></details>:<><OfflineStatus/><SlotManagement current={slot} makeWorker={makeWorker} canReset={()=>!room&&!busyRef.current&&!workerRef.current}/></>)}<small>WAYRUNE v{project.version}</small></LobbyDialog></div>}
     {toast&&!error&&!room&&(!toast.homeOnly||lobbyView==='home')&&<ToastNotice key={toast.text} kind={toast.kind}>{toast.text}</ToastNotice>}
     {(error||workerStalled)&&<div className="error game-error-toast" role="alert">{error||'기기 AI 작업 응답을 기다리는 중입니다.'}{workerStalled?<><small>응답을 기다리거나 마지막으로 저장된 상태를 복구할 수 있습니다.</small><button type="button" className="secondary" onClick={recoverStalledWorker}>마지막 저장으로 복구</button></>:<button className="secondary" onClick={()=>setError('')}>닫기</button>}</div>}
     {updatePending&&<div className="account-maintenance" role="status">서버에 새 게임 버전이 준비되었습니다. 지금 기기 AI 대전은 유지되며 로비로 돌아가면 최신 버전이 적용됩니다. 카드 설정이 달라진 경우 이전 저장 경기의 이어하기는 제한될 수 있으니 현재 경기를 마치는 것을 권장합니다.</div>}
@@ -838,7 +842,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
       <h2>모험 · 챕터 선택</h2>
       {chapterChoices}
     </dialog>}
-    {room?<Battle fullscreenMenu={setBattleLandscapeMenu} compactUi={lossOnExit} mastery={portraitMastery} key={room.code} room={room} send={send} leave={leave} intentEpoch={intentEpoch} connected={connected||onDevice} busy={busy} onRematch={onDevice&&!updatePending&&!room.ranked&&!saveRetryable?rematch:undefined} onPause={onDevice&&(battleSaveAvailable||saveRetryable)?()=>{if(updatePending&&room.status==='playing'&&releaseRef.current.catalog!==catalogHash&&!window.confirm('새 카드 버전에서는 이 저장 경기를 복원하지 못할 수 있습니다. 그래도 저장하고 업데이트할까요?'))return;localCommand('pause');}:room.ranked&&!onDevice?pauseAccount:undefined} onRetrySave={onDevice&&saveRetryable?()=>localCommand('retrySave'):undefined} saveRetryable={onDevice&&saveRetryable} savePending={onDevice&&busy} autoSaved={onDevice?!!battleSaveAvailable:room.ranked||room.ownedPvp||room.developerTest?true:undefined}/>:<>
+    {room?<Battle battleCatalog={onDevice?localBattleCatalog:undefined} fullscreenMenu={setBattleLandscapeMenu} compactUi={lossOnExit} mastery={portraitMastery} key={room.code} room={room} send={send} leave={leave} intentEpoch={intentEpoch} connected={connected||onDevice} busy={busy} onRematch={onDevice&&!updatePending&&!room.ranked&&!saveRetryable?rematch:undefined} onPause={onDevice&&(battleSaveAvailable||saveRetryable)?()=>{if(updatePending&&room.status==='playing'&&releaseRef.current.catalog!==catalogHash&&!window.confirm('새 카드 버전에서는 이 저장 경기를 복원하지 못할 수 있습니다. 그래도 저장하고 업데이트할까요?'))return;localCommand('pause');}:room.ranked&&!onDevice?pauseAccount:undefined} onRetrySave={onDevice&&saveRetryable?()=>localCommand('retrySave'):undefined} saveRetryable={onDevice&&saveRetryable} savePending={onDevice&&busy} autoSaved={onDevice?!!battleSaveAvailable:room.ranked||room.ownedPvp||room.developerTest?true:undefined}/>:<>
       {lobbyView==='home'?integratedUi?<WayruneMenus view="home" open={next=>{setEnterDeckEditor(false);openLobbyView(next,true);}} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
         fullscreenMenu={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton} onOpen={view=>{
           if(view==='play'){setEnterDeckEditor(false);openLobbyView('decks',true);}

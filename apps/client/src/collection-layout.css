@@ -108,7 +108,7 @@
     white-space:normal;overflow-wrap:anywhere;
   }
   .lobby-main .collection-workspace .collection-body .collection-book .card-copy{
-    font-size:clamp(7px,8cqi,13px);line-height:1.1;padding:1px;flex:1 1 0;overflow:auto;
+    font-size:clamp(7px,8cqi,13px);line-height:1.1;padding:1px;
   }
   .lobby-main .collection-workspace .collection-body .collection-book .card-type{display:none}
   .lobby-main .collection-workspace .collection-body .collection-book .card-statline{margin-top:auto}
@@ -151,7 +151,6 @@
   .lobby-main .collection-workspace{gap:2px}
   .lobby-main .collection-workspace .collection-body .collection-book .card-name{font-size:clamp(8px,10cqi,13px)}
   .lobby-main .collection-workspace .collection-body .collection-book .collection-item>.battle-card{padding:3px 2px}
-  .lobby-main .collection-workspace .collection-body .collection-book .battle-card .card-art{height:53cqh}
   .lobby-main .collection-workspace .collection-body .collection-book .card-copy{font-size:clamp(6.5px,8cqi,10px);padding-inline:0}
 }
 
@@ -493,9 +492,6 @@
   }
   .lobby-main .collection-workspace .collection-body .collection-book[data-book-size="4"] .battle-card{
     padding:3px;gap:1px;
-  }
-  .lobby-main .collection-workspace .collection-body .collection-book[data-book-size="4"] .card-art{
-    flex:0 0 14%;height:14%;min-height:0;
   }
   .lobby-main .collection-workspace .collection-body .collection-book[data-book-size="4"] .card-name{
     flex:none;padding:1px;min-height:0;font-size:clamp(9px,10cqi,15px);

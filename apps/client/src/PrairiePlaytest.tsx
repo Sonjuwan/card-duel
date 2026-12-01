@@ -1,3 +1,4 @@
+import {canResumeCardVersion,savedBattleCatalog} from './saved-battle-catalog.ts';
 import {useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {Battle} from './Battle.tsx';
@@ -115,19 +116,24 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
       const previous=current.current,pending=previous?.pending;
       if(!previous||!pending)throw Error('이어서 할 초원길 전투가 없습니다.');
       const {ticket,checkpoint}=pending;
-      const setup=setupPrairie(catalog,previous.progress,checkpoint.input.deck,ticket);
+      if(!canResumeCardVersion(checkpoint.catalogHash,hash))throw Error('이 경기의 카드 버전을 복원할 수 없습니다.');
+      const setup=setupPrairie(savedBattleCatalog(catalog,checkpoint.catalogHash),previous.progress,checkpoint.input.deck,ticket);
       if(JSON.stringify(checkpoint.input.practiceOpponentDeck)!==JSON.stringify(setup.opponent))
         throw Error('저장된 상대 덱과 현재 초원길 명세가 다릅니다.');
-      show(LocalDuel.restore(checkpoint,setup.catalog,hash),setup,ticket);
+      show(LocalDuel.restore(checkpoint,setup.catalog,checkpoint.catalogHash),setup,ticket);
     });
   }
   function act(action?:Action){
     void run(async()=>{
       const previous=current.current,pending=previous?.pending;
       if(!previous||!pending||!active||!duel.current)return;
-      const next=LocalDuel.restore(pending.checkpoint,active.catalog,hash);
-      if(action)next.act(pending.checkpoint.state.revision,action);
-      else if(!next.botStep())return;
+      const deadline=duel.current.turnDeadline();
+      const savedAt=deadline===undefined?undefined:deadline-(pending.checkpoint.remainingMs??0);
+      const next=LocalDuel.restore(pending.checkpoint,active.catalog,pending.checkpoint.catalogHash,undefined,savedAt);
+      if(!next.expireTurn()){
+        if(action)next.act(pending.checkpoint.state.revision,action);
+        else if(!next.botStep())return;
+      }
       const checkpoint=next.checkpoint()!;
       const finished=checkpoint.state.phase==='finished';
       const p=finished?settlePrairie(previous.progress,pending.ticket,checkpoint.state.winner):previous.progress;
@@ -138,8 +144,13 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
     });
   }
   useEffect(()=>{
-    if(!room||busy||error||!duel.current?.botReady())return;
-    const timer=window.setTimeout(()=>act(),Math.max(160,duel.current!.botDelay()));
+    const match=duel.current;
+    if(!room||busy||error||!match)return;
+    const deadline=match.turnDeadline();
+    const timeout=deadline===undefined?Infinity:Math.max(1,deadline-Date.now()+1);
+    const delay=Math.min(timeout,match.botReady()?Math.max(160,match.botDelay()):Infinity);
+    if(!Number.isFinite(delay))return;
+    const timer=window.setTimeout(()=>act(),delay);
     return ()=>window.clearTimeout(timer);
   },[room,busy,error]);
 

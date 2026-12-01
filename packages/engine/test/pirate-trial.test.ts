@@ -79,6 +79,25 @@ test('muster claims up to three free slots at play, then cannot be displaced by 
   }
 });
 
+test('cannon stores an enemy hero target and resolves for five only on the next owner turn',()=>{
+  const f=fixture();
+  const health=f.state.players[1].health;
+  assert.throws(()=>f.play('deck_cannon',{kind:'hero',player:0}));
+  assert.throws(()=>f.play('deck_cannon',f.aimed(f.minion(0))));
+  f.play('deck_cannon',{kind:'hero',player:1});
+  assert.equal(f.state.players[1].health,health);
+  assert.equal(f.state.pirateReservations?.[0].targetHero,1);
+  f.end();
+  const saved:GameState=JSON.parse(JSON.stringify(f.state));
+  assert.equal(saved.players[1].health,health);
+  const next=applyAction(saved,1,{type:'endTurn'});
+  assert.equal(next.players[1].health,health-5);
+  assert.equal(next.pirateReservations?.length,0);
+  const cannon=next.catalog[id('deck_cannon')];
+  assert.ok(cannon.kind==='spell');
+  assert.equal(cannon.description,'지연 +1: 적 캐릭터 하나에게 피해를 5 줍니다.');
+});
+
 test('cannon targets never reacquire a minion which has left the board; broadside is an end-turn reservation',()=>{
   const f=fixture();
   const m=f.minion(1,8);
@@ -391,6 +410,7 @@ test('a local checkpoint restores reserved slots and secret visibility together 
   f.minion(0);
   f.play('boarding_crew',undefined,undefined,0,0);
   f.play('emergency_transport');
+  f.play('deck_cannon',{kind:'hero',player:1});
   const {catalog,...state}=f.state;
   const hash='a'.repeat(64);
   const duel=new LocalDuel({catalog,catalogHash:hash,deck:basicDeck(catalog,'pirate'),heroClass:'warrior',difficulty:3,seed:1,code:'SAVED-RESERVATION'});
@@ -400,7 +420,14 @@ test('a local checkpoint restores reserved slots and secret visibility together 
   const restored=LocalDuel.restore(JSON.parse(JSON.stringify(checkpoint)),catalog,hash);
   assert.deepEqual(restored.view().state?.self.boardReservations,boardReservations(f.state,0));
   assert.equal(restored.view().state?.self.secrets[0].cardId,id('emergency_transport'));
+  assert.equal(restored.checkpoint()?.state.pirateReservations?.find(r=>r.card.cardId===id('deck_cannon'))?.targetHero,1);
+  assert.equal(restored.view().state?.opponent.health,30);
+  restored.act(restored.view().state!.revision,{type:'endTurn'});
+  for(let step=0;restored.botReady()&&step<16;step++)restored.botStep();
+  assert.equal(restored.view().state?.activePlayer,0);
+  assert.equal(restored.view().state?.opponent.health,25);
   const legacy=structuredClone(checkpoint);
+  legacy.state.pirateReservations=legacy.state.pirateReservations?.filter(r=>r.targetHero===undefined);
   for(const reservation of legacy.state.pirateReservations??[])delete reservation.slots;
   assert.equal(LocalDuel.restore(legacy,catalog,hash).view().state?.self.boardReservations,undefined);
 });

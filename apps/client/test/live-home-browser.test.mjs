@@ -28,6 +28,8 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     await page.goto(endpoint);
     await button('건너뛰기').click();
     await restored();
+    assert.equal(await page.locator('.rh-brand').textContent(),'WAYRUNE');
+    assert.match(await page.title(),/^WAYRUNE/);
     await page.locator('.rh-rank-link .rank-crest').waitFor();
     assert.equal(await page.locator('#runehall-boot').isVisible(),false);
     assert.equal(await scene.getAttribute('data-home-world'),'original');
@@ -38,8 +40,8 @@ test('installed home uses the active reward route, isolates slots and keeps wall
     const manifest=await cdp.send('Page.getAppManifest');
     assert.equal(manifest.errors.length,0);
     const identity=JSON.parse(manifest.data);
-    assert.deepEqual([identity.name,identity.short_name,identity.id,identity.scope,identity.start_url],['룬홀','룬홀','./','./','./']);
-    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'룬홀');
+    assert.deepEqual([identity.name,identity.short_name,identity.id,identity.scope,identity.start_url],['WAYRUNE','WAYRUNE','./','./','./']);
+    assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute('content'),'WAYRUNE');
     for(const size of [192,512]){
       const icon=await page.evaluate(size=>new Promise((resolve,reject)=>{
         const image=new Image();image.onload=()=>resolve([image.naturalWidth,image.naturalHeight]);image.onerror=reject;

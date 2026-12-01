@@ -44,7 +44,7 @@ function command(program,args){
 /** Verify all outputs before the report names them playable. */
 function verifyOutputs(version,out){
   const index=readFileSync(join(project,'dist/solo-app/index.html'),'utf8');
-  if(!['RUNEHALL','Card Duel'].some(name=>index.includes(`${name} v${version}`)))fail('Compiled PWA displays the wrong release version.');
+  if(!['WAYRUNE','RUNEHALL','Card Duel'].some(name=>index.includes(`${name} v${version}`)))fail('Compiled PWA displays the wrong release version.');
   const standalone=join(project,'solo-offline.html');
   const html=readFileSync(standalone,'utf8');
   if(!html.includes(restoreSoloMusic(readFileSync(join(project,'dist/solo-app/game.js'),'utf8'),name=>readFileSync(join(project,'dist/solo-app',name))))||

@@ -25,7 +25,6 @@
 .battle-card .stat{font-size:clamp(14px,2.2vh,21px);width:clamp(25px,3.7vh,36px);height:clamp(25px,3.7vh,36px);border:2px solid #efd8a8}
 .battle-card .stat-attack{border-radius:50% 40% 50% 40%;background:radial-gradient(circle at 30% 15%,#f2dc83,#ba872a 45%,#8a4918)}
 .battle-card .stat-health{border-radius:46% 46% 48% 48%;background:radial-gradient(circle at 32% 17%,#ee817b,#b62d29 50%,#661a18)}
-.battle-card .rarity-gem{width:10px;height:10px;border-radius:2px;transform:rotate(45deg);box-shadow:0 1px 2px #623e;position:relative}
 .battle-card.is-ready{outline:2px solid #84ef5f;box-shadow:0 0 13px #70f34bbd,inset 0 0 0 2px #7a6a3d,0 3px 7px #150e0a}
 .battle-card.is-disabled{filter:saturate(.83)}
 

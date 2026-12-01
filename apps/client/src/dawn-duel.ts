@@ -1,3 +1,4 @@
+import {canResumeCardVersion,savedBattleCatalog} from './saved-battle-catalog.ts';
 import {hasDawnOpponentTuning} from '../../../packages/campaign/opponent-ai.ts';
 import {dawnMatchSetup} from '../../../packages/campaign/match.ts';
 import type {DawnBattle,DawnProgress,DawnSpeed} from '../../../packages/campaign/progress.ts';
@@ -20,13 +21,13 @@ export function newDawnTrial(battle:DawnBattle,base:Catalog,deck:Deck,speed:Anim
   return new LocalDuel(dawnInput(battle,base,deck,'',speed));
 }
 export function restoreDawnDuel(progress:DawnProgress,base:Catalog,saved:LocalDuelCheckpoint,hash:string){
-  const {catalog,...input}=dawnInput(progress.battle,base,saved.input.deck,hash,saved.input.animationSpeed??'normal');
-  if(saved.catalogHash!==hash||saved.summary.code!==input.code||saved.input.seed!==input.seed||
+  const {catalog,...input}=dawnInput(progress.battle,savedBattleCatalog(base,saved.catalogHash),saved.input.deck,saved.catalogHash,saved.input.animationSpeed??'normal');
+  if(!canResumeCardVersion(saved.catalogHash,hash)||saved.summary.code!==input.code||saved.input.seed!==input.seed||
     saved.input.dawnOpponentRevision!==input.dawnOpponentRevision||
     saved.input.difficulty!==input.difficulty||JSON.stringify(saved.input.practiceOpponentDeck)!==JSON.stringify(input.practiceOpponentDeck)){
     throw new Error('이 경기의 카드 데이터나 상대 후보가 변경됐습니다. 원본 저장을 보존했습니다.');
   }
-  return LocalDuel.restore({...saved,input:{...saved.input,...input}},catalog,hash);
+  return LocalDuel.restore({...saved,input:{...saved.input,...input}},catalog,saved.catalogHash);
 }
 type Situation=ReturnType<LocalDuel['campaignBotSituation']>;
 export function dawnThinkingMs(s:Situation,decision:BotDecision,endsTurn:boolean,speed:DawnSpeed,seed:number,revision:number){

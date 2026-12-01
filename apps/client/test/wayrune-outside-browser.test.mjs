@@ -28,7 +28,7 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       const button=(name,scope=page)=>scope.getByRole('button',{name,exact:true});
       const activate=locator=>touch?locator.tap():locator.click();
       await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
-      await page.getByRole('heading',{name:'웨이룬',exact:true}).waitFor();
+      await page.getByRole('heading',{name:'WAYRUNE',exact:true}).waitFor();
       assert.equal(await button('대전').count(),0);
       assert.equal(await button('보상의 길').count(),0);
       await activate(button('설정'));

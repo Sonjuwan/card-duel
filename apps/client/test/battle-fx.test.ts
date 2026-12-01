@@ -9,7 +9,7 @@ import {describeAcceptedAction} from '../../server/battle-animation.ts';
 import {animationTheme,impactChanges,impactFeedback,defenseImpactLabel,fxRenderBudget,fxFramePressure,fxAutoAdaptation,FX_AUTO_RECOVERY_MS,fxCanvasGeometryChanged,layoutImpactLabels,departureVisual,departureSoundKind,summonVisuals,projectedSummonX,clipBoardFxAnchor,offscreenFxMarkers,createImpactLabelCache,createParticleCache,fxRandom} from '../src/battle-fx-model.ts';
 import {battleFxQuality,normalizeFxQuality,setBattleFxQuality} from '../src/battle-fx-quality.ts';
 import type {FxImpact} from '../src/battle-fx-model.ts';
-import {nextPlayback,PlaybackTimeline,freshAcceptedAnimation} from '../src/battle-playback.ts';
+import {nextPlayback,PlaybackTimeline,freshAcceptedAnimation,discardRevealDuration} from '../src/battle-playback.ts';
 import {battleSoundEnabled,battleSoundVolume,normalSoundVolume,setBattleSound,setBattleSoundVolume,unlockBattleSound,resultSoundTransition,playBattleSound,playBattleResultSound,stopBattleSound,summonSoundLayers,departureSoundLayers} from '../src/battle-sound.ts';
 import type {ResultSoundState} from '../src/battle-sound.ts';
 import {fixture,kinds,scenarioAction} from './animation-preview-model.ts';
@@ -592,8 +592,8 @@ test('accepted discards reveal only removed card definitions to both seats and q
   const after=applyAction(state,0,action,{visualEvent:event=>events.push(event)});
   const animation=describeAcceptedAction(state,after,0,action,events)!;
   const discarded=animation.events!.filter(event=>event.kind==='discard');
-  assert.equal(discarded.length,2);
-  assert.equal(after.players[0].hand.length,1);
+  assert.equal(discarded.length,3);
+  assert.equal(after.players[0].hand.length,0);
   for(const event of discarded){
     assert.deepEqual(Object.keys(event).sort(),['cardId','kind','side']);
     assert.ok(!after.players[0].hand.some(card=>card.cardId===event.cardId));
@@ -601,12 +601,12 @@ test('accepted discards reveal only removed card definitions to both seats and q
   for(const seat of [0,1] as const){
     const before=room(state,seat),next=room(after,seat,animation);
     const history=advanceImpactHistory(before,next,[],catalog,card=>card.name);
-    assert.equal(history[0].lines.filter(line=>line.endsWith('버림')).length,2);
+    assert.equal(history[0].lines.filter(line=>line.endsWith('버림')).length,3);
     const scheduled:number[]=[];
     new PlaybackTimeline(before,()=>{},()=>{},{
       schedule:(_fn,delay)=>{scheduled.push(delay);return 1 as unknown as ReturnType<typeof setTimeout>;},
       cancel:()=>{},
     }).receive(next,true);
-    assert.deepEqual(scheduled,[1,1].map(()=>scaledBattleTiming(animation,next.animationSpeed).duration+(next.animationSpeed==='fast'?2750:5000)));
+    assert.deepEqual(scheduled,[1,1].map(()=>scaledBattleTiming(animation,next.animationSpeed).duration+discarded.length*discardRevealDuration(next.animationSpeed)));
   }
 });

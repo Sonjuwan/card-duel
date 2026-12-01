@@ -48,7 +48,10 @@ function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
   const reservedSlots=[new Set<number>(),new Set<number>()];
   for(const reservation of s.pirateReservations??[]){
     if(![0,1].includes(reservation.owner)||!integer(reservation.turn,0,RULES.maxTurns+4)||
-      !['start','end'].includes(reservation.timing)||reservation.slots!==undefined&&(!Array.isArray(reservation.slots)||reservation.slots.length>3))
+      !['start','end'].includes(reservation.timing)||
+      reservation.targetHero!==undefined&&(reservation.targetHero!==1-reservation.owner||
+        reservation.card?.cardId!=='pirate_trial_deck_cannon'||reservation.targetId!==undefined||reservation.targetEntry!==undefined)||
+      reservation.slots!==undefined&&(!Array.isArray(reservation.slots)||reservation.slots.length>3))
       throw new RuleError('저장 경기의 예약이 손상되었습니다.');
     card(reservation.card);
     for(const marker of reservation.slots??[]){
@@ -146,7 +149,7 @@ export class LocalDuel{
     this.updateClock(now);
   }
   private updateClock(now:number){
-    const limit=this.input.campaignSeats?undefined:turnTimeLimitSeconds(this.state);
+    const limit=turnTimeLimitSeconds(this.state);
     if(limit===undefined){this.deadline=undefined;this.timedTurn=undefined;this.limit=undefined;return;}
     if(this.deadline===undefined||this.timedTurn!==this.state.turn){this.timedTurn=this.state.turn;this.deadline=now+limit*1000;}
     else if(this.limit!==undefined&&limit<this.limit)this.deadline=Math.min(this.deadline,now+limit*1000);

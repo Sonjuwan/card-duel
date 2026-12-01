@@ -62,7 +62,11 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
       const save=workspace.querySelector('.deck-save-primary');
       let saveTextFits=true;
       if(save?.getBoundingClientRect().width){const range=document.createRange();range.selectNodeContents(save);const t=range.getBoundingClientRect(),b=box(save);saveTextFits=t.left>=b.left&&t.right<=b.right&&t.top>=b.top&&t.bottom<=b.bottom&&Math.abs((t.left+t.right-b.left-b.right)/2)<3;}
-      return {fullDescriptions:cards.every(card=>{
+      return {artShares:cards.map(card=>{
+        const art=box(card.querySelector('.card-art')).height;
+        return art/(art+box(card.querySelector('.card-copy')).height);
+      }),rarities:cards.every(card=>card.querySelector('.card-name')?.dataset.rarity&&!card.querySelector('.rarity-gem')),
+        lines:cards.map(card=>getComputedStyle(card.querySelector('.card-copy')).webkitLineClamp),fullDescriptions:cards.every(card=>{
         const copy=card.querySelector('.card-copy');
         return getComputedStyle(copy).display!=='none'&&getComputedStyle(copy).visibility==='visible'&&copy.getBoundingClientRect().height>0;
       }),badBadges,badgeCount:badges.length,badMana,pageStatusVisible:visible(status),saveTextFits,count:cards.length,book:rect(book),workspace:rect(workspace),cardRects:cards.map(rect),badCards:cards.map((c,i)=>visible(c)?null:i).filter(i=>i!==null),badTabs:tabs.filter(t=>!visible(t)).map(t=>t.textContent),badEdges:edges.filter(t=>!visible(t)).map(t=>t.textContent),badControls:row.filter(t=>!visible(t)).map(t=>t.textContent),controls:row.map(rect),overlap,toolbarAbove:row.every(el=>cards.every(card=>{const r=box(el),b=box(card);return r.bottom<=b.top+1||r.top>=b.bottom-1||r.right<=b.left+1||r.left>=b.right-1;})),order:(innerHeight<=540||left.every((el,i)=>!i||box(left[i-1]).right<=box(el).left+.5))&&right.every((el,i)=>!i||box(right[i-1]).right<=box(el).left+.5),duplicateCount:!!toolbar.querySelector(':scope>strong'),documentWidth:document.documentElement.scrollWidth,documentHeight:document.documentElement.scrollHeight};
@@ -70,6 +74,9 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
     const msg=JSON.stringify({mode,width,height,...geometry});
     await page.screenshot({path:'ui-evidence/'+mode+'-'+width+'x'+height+'.png'});
     assert.equal(geometry.fullDescriptions,true,msg);
+    assert.ok(geometry.artShares.every(share=>share>=.65&&share<=.74),msg);
+    assert.ok(geometry.lines.every(lines=>lines==='3'),msg);
+    assert.equal(geometry.rarities,true,msg);
     const expected=height<=540?4:8;
     assert.deepEqual(geometry.badBadges,[],msg);assert.equal(geometry.badgeCount,expected,msg);
     assert.equal(geometry.count,expected,msg);assert.ok(geometry.book.height>100,msg);

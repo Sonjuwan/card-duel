@@ -5,6 +5,7 @@ import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 import {CardStore} from '../../server/card-store.ts';
+import {PREVIOUS_CARD_HASH} from '../src/saved-battle-catalog.ts';
 import {startTutorialBattle} from '../src/tutorial-adventure.ts';
 import {applyAction} from '../../../packages/engine/src/index.ts';
 
@@ -13,7 +14,7 @@ const {catalog,version}=new CardStore().read();
 const cardData=JSON.parse(readFileSync('data/cards/'+version,'utf8'));
 const hash=createHash('sha256').update(JSON.stringify(cardData)).digest('hex');
 
-function saved(secret,behind,ranged){
+function saved(secret,behind,ranged,version=hash){
   const {catalog:_,...state}=applyAction(startTutorialBattle(0,catalog),1,{type:'endTurn'});
   state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
     attacksRemaining:1,keywords:['windfury']},
@@ -21,24 +22,26 @@ function saved(secret,behind,ranged){
   if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
   return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
-    battle:{firstLessonRevision:1,hash,index:0,state,shown:['0','1','2','3']}};
+    battle:{firstLessonRevision:1,hash:version,index:0,state,shown:['0','1','2','3']}};
 }
-async function open(t,secret,mobile,behind=false,ranged=false){
+async function open(t,secret,mobile,behind=false,ranged=false,version=hash){
   const server=createSoloAppServer();
   server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
   t.after(()=>browser.close());
-  const page=await browser.newPage({viewport:mobile?{width:844,height:390}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile});
+  const page=await browser.newPage({viewport:mobile?{width:640,height:300}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile});
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   t.after(()=>assert.deepEqual(errors,[]));
-  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind,ranged)});
+  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind,ranged,version)});
   await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
   const resume=async()=>{
-    await page.getByRole('button',{name:'설정',exact:true}).click();
-    await page.getByRole('button',{name:'튜토리얼 이어하기',exact:true}).click();
+    await page.getByRole('button',{name:'플레이',exact:true}).click();
+    await page.getByRole('button',{name:'모험',exact:true}).click();
+    const choose=page.getByRole('button',{name:'튜토리얼',exact:true});
+    if(await choose.isVisible())await choose.click();
     await page.getByRole('button',{name:/모험가 마을 훈련장.*이어하기/}).click();
     await page.locator('.battle.phase-playing').waitFor();
   };
@@ -48,6 +51,17 @@ async function open(t,secret,mobile,behind=false,ranged=false){
     window.battleBeats=[];
     window.lungeTarget=undefined;
     window.ranged={};
+    window.minionMotionSizes=[];
+    const sample=()=>{
+      const ghost=document.querySelector('.presentation-actor.battle-minion');
+      if(ghost){
+        const art=ghost.querySelector('.minion-medallion');
+        const rect=art.getBoundingClientRect();
+        window.minionMotionSizes.push([rect.width,rect.height]);
+      }
+      requestAnimationFrame(sample);
+    };
+    sample();
     const scan=()=>{
       const phase=document.querySelector('.presentation-motion');
       const secret=document.querySelector('[data-secret-phase]');
@@ -101,13 +115,19 @@ for(const mobile of [false,true]){
     assert.ok(beats.indexOf('secret:effect')<beats.indexOf('defender'));
     assert.ok(beats.indexOf('defender')<beats.indexOf('motion:lunge'));
     assert.ok(beats.includes('motion:contact'));
+    const sizes=await page.evaluate(()=>window.minionMotionSizes);
+    assert.ok(sizes.length>5);
+    for(const [width,height] of sizes){
+      assert.ok(Math.abs(width-sizes[0][0])<1,'minion art width stays fixed');
+      assert.ok(Math.abs(height-sizes[0][1])<1,'minion art height stays fixed');
+    }
     await page.locator('.presentation-motion').waitFor({state:'detached'});
     assert.equal(await page.locator('[data-fx-owned]').count(),0);
   });
 }
 
 test('reload during the secret reveal uses saved results and clears the old playback',{timeout:60000},async t=>{
-  const {page,resume,attack}=await open(t,'freeze_trap',false);
+  const {page,resume,attack}=await open(t,'freeze_trap',false,false,false,PREVIOUS_CARD_HASH);
   await attack();
   await page.locator('[data-secret-phase="card"]').waitFor();
   const revision=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state.revision,key);
@@ -116,6 +136,7 @@ test('reload during the secret reveal uses saved results and clears the old play
   assert.equal(await page.locator('.presentation-motion, [data-secret-phase], [data-fx-owned]').count(),0);
   assert.equal(await page.locator('[data-preview-minion="t006-attacker"]').count(),0);
   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state.revision,key),revision);
+  assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.hash,key),PREVIOUS_CARD_HASH);
 });
 
 test('an input during the reveal waits for handoff and reaches the engine once',{timeout:60000},async t=>{

@@ -16,7 +16,7 @@ export function inspectPlayablePwa(dist=join(project,'dist/solo-app')){
   const read=name=>readFileSync(join(dist,name));
   const html=read('index.html').toString();
   const version=JSON.parse(readFileSync(join(project,'package.json'),'utf8')).version;
-  assert(['RUNEHALL','Card Duel'].some(name=>html.includes(`${name} v${version}`)),'Installable game version must match compiled binary, never candidate source version');
+  assert(['WAYRUNE','RUNEHALL','Card Duel'].some(name=>html.includes(`${name} v${version}`)),'Installable game version must match compiled binary, never candidate source version');
   const standalone=readFileSync(join(project,'solo-offline.html'),'utf8');
   assert(standalone.includes(restoreSoloMusic(read('game.js').toString(),read)),'Compiled script differs from verified standalone binary');
   assert(standalone.includes(read('game.css').toString()),'Compiled card graphics differ from verified standalone binary');

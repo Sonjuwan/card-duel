@@ -6,7 +6,7 @@ const directory=resolve('dist/offline');
 let html=readFileSync(resolve(directory,'offline.html'),'utf8');
 const version=JSON.parse(readFileSync('package.json','utf8')).version;
 if(typeof version!=='string'||!/^\d+\.\d+\.\d+$/.test(version))throw Error('Invalid release version');
-html=html.replace('<title>RUNEHALL · 오프라인 솔로</title>',`<title>RUNEHALL v${version} · 오프라인 솔로</title>`);
+html=html.replace('<title>WAYRUNE · 오프라인 솔로</title>',`<title>WAYRUNE v${version} · 오프라인 솔로</title>`);
 let scripts=0,styles=0;
 html=html.replace(/<script\b[^>]*\bsrc="([^"\r\n]+)"[^>]*><\/script>/g,(_,src)=>{
   if(!/^\.\/assets\/[\w.-]+\.js$/.test(src))throw Error(`Unexpected script: ${src}`);
@@ -28,6 +28,6 @@ if(version==='0.343.0'){
 }
 const icon='data:image/png;base64,'+readFileSync('apps/client/solo-app/icon-192.png').toString('base64');
 html=html.replace('</head>',`<link id="runehall-favicon" rel="icon" type="image/png" href="${icon}"></head>`)
-    .replace('<body>',`<body><div id="runehall-boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#121722;color:#f7e4ba;font:600 16px system-ui"><img width="76" height="76" src="${icon}" alt="">룬홀을 불러오는 중</div>`);
+    .replace('<body>',`<body><div id="runehall-boot" role="status" style="position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#121722;color:#f7e4ba;font:600 16px system-ui"><img width="76" height="76" src="${icon}" alt="">WAYRUNE 불러오는 중</div>`);
 writeFileSync('solo-offline.html',html);
 console.log(`Offline solo game written (${(Buffer.byteLength(html)/1024/1024).toFixed(2)} MiB): solo-offline.html`);

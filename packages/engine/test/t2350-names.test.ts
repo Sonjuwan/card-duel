@@ -9,7 +9,7 @@ import {basicDeck} from '../../basic-decks.ts';
 
 test('T2350 applies the entire chosen name map with identical IDs and combat data',()=>{
   const store=new CardStore();
-  const {cards,catalog,version}=store.read();
+  const {cards,catalog,version}=store.read('v0.31.0.json');
   const previous=store.read('v0.30.0.json').catalog;
   const selected:Readonly<Record<string,string>>=names;
   assert.equal(version,'v0.31.0.json');

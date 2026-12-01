@@ -91,10 +91,10 @@ export function PresentationAttack({cue,motion,arena}:{
       const returning=state.kind==='return'||state.kind==='cancel';
       let dest=lastHome,amount=progress;
       if(state.kind==='prepare'){
-        dest={x:distance(lastHome.x,aim.x,-.095),y:distance(lastHome.y,aim.y,-.095),scale:1.08};
+        dest={x:distance(lastHome.x,aim.x,-.095),y:distance(lastHome.y,aim.y,-.095),scale:a.attackerId?1:1.08};
         amount=Math.min(1,progress/.38);
       }else if(state.kind==='lunge'||state.kind==='contact'){
-        dest={x:distance(lastHome.x,aim.x,.91),y:distance(lastHome.y,aim.y,.91),scale:1.13};
+        dest={x:distance(lastHome.x,aim.x,.91),y:distance(lastHome.y,aim.y,.91),scale:a.attackerId?1:1.13};
         amount=state.kind==='contact'?1:progress*progress;
       }else amount=1-(1-progress)*(1-progress);
       pos={x:distance(from.x,dest.x,amount),y:distance(from.y,dest.y,amount),scale:distance(from.scale,dest.scale,amount)};

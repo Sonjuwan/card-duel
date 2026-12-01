@@ -13,5 +13,5 @@ export type DawnOverview=Omit<DawnProgress,'battle'>&{
   quests?:QuestProgress;
   rival?:{name:string;heroClass:string;archetype:string;representative?:string;arenaName?:string};
 };
-export type DawnResponse={type:'update';overview:DawnOverview|null;room?:RoomView;battleDefinition?:{mode:DawnMode;stage:number;opponentName:string;arenaPoints?:{before:number;after:number}};rewards?:string[]}
+export type DawnResponse={type:'update';overview:DawnOverview|null;room?:RoomView;battleCardHash?:string;battleDefinition?:{mode:DawnMode;stage:number;opponentName:string;arenaPoints?:{before:number;after:number}};rewards?:string[]}
   |{type:'planned';revision:number;wait:number}|{type:'error';message:string};

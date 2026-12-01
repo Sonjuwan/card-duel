@@ -9,6 +9,7 @@ export interface PirateReservation {
   turn: number;
   timing: 'start' | 'end';
   card: CardInstance;
+  targetHero?: PlayerId;
   targetId?: string;
   targetEntry?: number;
   slots?: {id:string;slot:number;cardId:string}[];

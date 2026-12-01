@@ -9,7 +9,6 @@ import {catalog,className} from './data.ts';
 import {Sigil} from './battle-pieces.tsx';
 import {LocalHeroArt} from './local-art.tsx';
 import {RankCrest,rankTitle} from './RankCrest.tsx';
-import logo from './assets/runehall-logo.svg';
 
 export type HomeDestination='play'|'catalog'|'rewards'|'quests'|'rank'|'slots'|'growth'|'developer'|'dawn'|'dawnArena';
 type HomeProps={profile?:AccountProfile;slot:number;developer:boolean;onOpen:(view:HomeDestination)=>void;fullscreenMenu:(menu:HTMLElement|null)=>void;update:ReactNode;wallpaper?:ReactNode};
@@ -30,7 +29,7 @@ export function RunehallHome({profile,slot,developer,onOpen,fullscreenMenu,updat
   const record=profile?careerOf(profile).record:emptyRecord();
   const level=levelProgress(profile?.xp??0,'account');
   return <nav className="lobby-tabs lobby-home runehall-home" aria-label="게임 메뉴">
-    <h1 className="rh-brand"><img src={logo} alt="RUNEHALL 룬홀" draggable={false}/></h1>
+    <h1 className="rh-brand">WAYRUNE</h1>
     <div className="rh-home-columns">
       <section className="rh-home-account" aria-label="계정 성장">
         <button type="button" className="rh-rank-link" aria-label="등급" data-lobby-tab="rank" onClick={()=>onOpen('rank')}>
