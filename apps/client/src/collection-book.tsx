@@ -11,9 +11,9 @@ import { collectionNavigation } from './table-visuals.ts';
 
 export const bookClasses=()=>[...selectableHeroes(),'neutral'] as const;
 type BookClass=HeroClass|'neutral';
-export function BookTabs({classes=bookClasses(),active,onClass}:{classes?:readonly BookClass[];active?:string;onClass:(key:BookClass)=>void}){
+export function BookTabs({classes=bookClasses(),active,onClass,mobileCatalog=false}:{classes?:readonly BookClass[];active?:string;onClass:(key:BookClass)=>void;mobileCatalog?:boolean}){
   return <nav className="book-class-tabs" aria-label="카드 직업">{classes.map(key=>
-    <button type="button" key={key} className={`faction-${key}`} aria-label={key==='neutral'?'공용':className[key]} aria-pressed={active===key} onClick={()=>onClass(key)}>{key==='neutral'?'공':className[key][0]}</button>
+    <button type="button" key={key} className={`faction-${key}`} aria-label={key==='neutral'?'공용':className[key]} aria-pressed={active===key} onClick={()=>onClass(key)}>{key==='neutral'?'공':mobileCatalog&&key==='hunter'?'냥':className[key][0]}</button>
   )}</nav>;
 }
 export function ManaFilter({value,onChange}:{value:string;onChange:(value:string)=>void}){

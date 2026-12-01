@@ -16,7 +16,7 @@ import type {LocalDuelCheckpoint} from './local-duel.ts';
 type Save={schema:1;version:string;revision:number;progress:PrairieProgress;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
 type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
 type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
-  onBack?:()=>void;onChapterSelect?:()=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
+  onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
 function storageKey(slot:SoloSlot){
   const namespace=currentSoloNamespace();
   if(namespace==='ui-preview')
@@ -50,6 +50,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;portraitId?:string;catalog:Catalog;ticket:PrairieTicket}>();
   const [draft,setDraft]=useState<Deck>();
   const dialog=useRef<HTMLDialogElement>(null),duel=useRef<LocalDuel|null>(null),inFlight=useRef(false);
+  const pickerOpener=useRef<HTMLButtonElement>(null);
   const mounted=useRef(false),battleCallback=useRef(onBattle);
   battleCallback.current=onBattle;
   useEffect(()=>{
@@ -173,13 +174,15 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
       onCurrentJourney={onCurrentJourney} playtest={{xp:progress.cleared>=selected?stage.xp:progress.stage===selected?progress.xp:0,
         target:stage.xp,rewardIds:stage.rewards,cleared:progress.cleared>=selected,boss:stage.boss.name,
         current:progress.stage,bossReady,canStart,locked:progress.stage<selected,
-        rival,onPick:()=>void run(open),busy,pending:!!save?.pending,onResume:resume}}/>
+        rival,onPick:opener=>{pickerOpener.current=opener;void run(open);},busy,pending:!!save?.pending,onResume:resume}}/>
     {error&&!draft&&<p role="alert" className="error">{error}</p>}
     <dialog ref={dialog} className="wayrune-campaign-picker" aria-label="초원길 덱 선택" onClose={event=>{
       // React propagates close events from dialogs nested inside the deck editor.
-      if(event.target===event.currentTarget&&!event.currentTarget.open)setDraft(undefined);
+      if(event.target!==event.currentTarget||event.currentTarget.open)return;
+      setDraft(undefined);
+      pickerOpener.current?.focus({preventScroll:true});
     }}>
-      <form method="dialog"><button autoFocus>닫기</button></form>
+      <form method="dialog"><button className="secondary" autoFocus>뒤로</button></form>
       {error&&draft&&<p role="alert" className="error">{error}</p>}
       {draft&&(picker?picker(draft,setDraft,owns(progress),start,d=>validatePrairieDeck(catalog,d,progress)):
         <button type="button" disabled={busy} onClick={()=>start(draft)}>기본 덱으로 시작</button>)}

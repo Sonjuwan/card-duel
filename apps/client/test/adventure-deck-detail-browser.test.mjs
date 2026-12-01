@@ -86,7 +86,7 @@ test('closing card detail preserves the adventure deck editor and its draft',{ti
       assert.equal(await count.textContent(),'30/30');
       await activate(button('← 덱 목록',picker));
       await picker.getByRole('button',{name:/초원길 승선조 회귀/}).waitFor();
-      await activate(button('닫기',picker));
+      await activate(button('뒤로',picker));
       await picker.waitFor({state:'hidden'});
       await button('덱 선택',map).waitFor();
       await activate(button('뒤로',map));
