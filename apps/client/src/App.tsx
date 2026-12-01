@@ -333,7 +333,7 @@ export function App(props:AppProps={}){
   const [firstProbe]=useState(()=>props.standalone&&!progress.seen&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
   const [welcome,setWelcome]=useState(false);
   const [learning,setLearning]=useState<'first'|'map'>();
-  const [arrival,setArrival]=useState<LobbyView>(props.initialLobbyView??'home');
+  const [arrival,setArrival]=useState<LobbyView>();
   const restoreSettingsFocus=useRef(false);
   const settingsEntry=useRef<HTMLDivElement>(null);
   useEffect(()=>{
@@ -355,7 +355,7 @@ export function App(props:AppProps={}){
   if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>{setArrival('home');setLearning(undefined);}}
     enterPrairie={()=>{restoreSettingsFocus.current=false;setArrival('dawn');setLearning(undefined);}}/>;
   return <>
-    <AppSession key={slot} {...props} initialLobbyView={arrival} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} tutorialSettings={props.standalone?
+    <AppSession key={slot} {...props} initialLobbyView={arrival??props.initialLobbyView} initialExistingJourney={arrival==='dawn'?false:undefined} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} tutorialSettings={props.standalone?
       <button className="secondary" onClick={()=>{restoreSettingsFocus.current=true;setLearning('map');}}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 보기'}</button>:undefined}/>
     {welcome&&<dialog className="tutorial-welcome" aria-labelledby="adventure-welcome" ref={welcomeDialog} onCancel={skip}>
       <h2 id="adventure-welcome">룬홀에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>
@@ -364,7 +364,7 @@ export function App(props:AppProps={}){
     </dialog>}
   </>;
 }
-function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry}:AppProps&{slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
+function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry,initialExistingJourney}:AppProps&{initialExistingJourney?:boolean;slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
@@ -563,7 +563,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     if(standalone&&(lobbyView==='home'||integratedUi&&lobbyView==='more')&&!room)window.dispatchEvent(new Event('card-duel-update-home'));
   },[standalone,lobbyView,room]);
   const lobbyHistory=useRef<LobbyView[]>([]);
-  const [existingJourney,setExistingJourney]=useState<boolean>();
+  const [existingJourney,setExistingJourney]=useState(initialExistingJourney);
   const backLobby=()=>{
     if(lobbyView==='dawn'&&existingJourney){
       setExistingJourney(false);
