@@ -71,7 +71,7 @@ function attach(hash:string) {
 function enqueue(force=false) {
   if(!existsSync(research.path)) return;
   try {
-    sync.enqueue(selected.hash,research.ledger.played,()=>JSON.stringify(history.snapshot(selected,research.path,research.ledger)),force);
+    sync.enqueue(selected.hash,research.ledger.played,()=>JSON.stringify(history.snapshot(selected,research.path)),force);
   } catch(error) {
     syncFailure=error instanceof Error?error.message:'대기열 저장 실패';
     return;

@@ -34,9 +34,7 @@ jobs:
       - name: Make a checkpoint with the original c8adba8 runner
         shell: pwsh
         run: |
-          git fetch --depth=1 origin c8adba86cd25b4c96e63ace2b3f23b88362fd0fc
-          git show c8adba86cd25b4c96e63ace2b3f23b88362fd0fc:apps/cli/adaptive-lab/research.ts |
-            Set-Content -Encoding utf8 apps/cli/adaptive-lab/legacy-checkpoint-runner.ts
+          Invoke-WebRequest 'https://raw.githubusercontent.com/Sonjuwan/card-duel/c8adba86cd25b4c96e63ace2b3f23b88362fd0fc/apps/cli/adaptive-lab/research.ts' -OutFile apps/cli/adaptive-lab/legacy-checkpoint-runner.ts
           $env:WAYRUNE_TEST_ORIGINAL = Join-Path $env:RUNNER_TEMP 'wayrune-t032-data'
           @'
           import { Research, defaults } from './apps/cli/adaptive-lab/legacy-checkpoint-runner.ts';

@@ -159,10 +159,12 @@ export class History {
   private inspect(snapshot:Snapshot) {
     const bundled=this.bundled;
     const loaded=new Map([[bundled.hash,bundled]]);
+    const preference=snapshot.files.find(file=>file.name==='selected.t032-v2.json');
+    const selected=preference?JSON.parse(preference.text):null;
     for (const file of snapshot.files) {
       if (!file.name.endsWith('.t032-v2.cards.json')) continue;
       try {
-        const cards=loadCards(file.text,file.name);
+        const cards=loadCards(file.text,selected?.hash===file.name.slice(0,64) && typeof selected?.filename==='string' ? selected.filename : file.name);
         if (file.name===cards.hash+'.t032-v2.cards.json') loaded.set(cards.hash,cards);
       } catch { /* A previous card environment remains in archive. */ }
     }
@@ -234,7 +236,10 @@ export class History {
         if (readFileSync(destination,'utf8')!==file.text) held.push(cards.hash);
         continue;
       }
-      if (!existsSync(cardFile)) durableFile(cardFile,sourceCard.text);
+      if (!existsSync(cardFile)) {
+        const data=JSON.parse(sourceCard.text);
+        durableFile(cardFile,Array.isArray(data)?JSON.stringify({version:cards.version,cards:data}):sourceCard.text);
+      }
       durableFile(destination,file.text);
       resumed.push(cards.hash);
     }
@@ -283,11 +288,14 @@ export class History {
     return {resumed,held,...(multiple?{multiple:true as const}:{})};
   }
 
-  snapshot(cards:CardInput,path:string,ledger:Ledger) {
+  snapshot(cards:CardInput,path:string) {
+    const saved=readFileSync(path,'utf8');
+    const ledger:Ledger=JSON.parse(saved);
     const filename=cards.hash+'.t032-v2.cards.json';
     const file=join(this.directory,filename);
     const cardEntry=existsSync(file)?{name:filename,text:readFileSync(file,'utf8')}:bundledEntry(cards);
-    return makeSnapshot(this.origin,[cardEntry,{name:basename(path),text:readFileSync(path,'utf8')}],{
+    return makeSnapshot(this.origin,[cardEntry,{name:basename(path),text:saved},
+      {name:'selected.t032-v2.json',text:JSON.stringify({hash:cards.hash,filename:cards.filename})}],{
       researchId:digest(this.origin+':'+protocol+':'+cards.hash), cardVersion:cards.version,cardHash:cards.hash,
       programVersion:'t032-research-sync-1',engine:protocol, savedAt:ledger.savedAt,played:ledger.played,reused:ledger.reused,
       cpuMicros:ledger.cpuMicros, generation:ledger.generation,cursor:ledger.cursor,

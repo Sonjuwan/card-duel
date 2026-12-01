@@ -11,7 +11,7 @@ import { loadBundledCards } from './cards.ts';
 import { digest, folderSnapshot, History, makeSnapshot } from './history.ts';
 import { defaults, gameKey, matchupAt, Research } from './research.ts';
 import type { GameJob } from './game.ts';
-import { download, publish, SyncQueue } from './sync.ts';
+import { download, githubRepository, publish, SyncQueue } from './sync.ts';
 
 const tiny={...defaults,candidates:[2,1,1],groups:[1,1,1],nodes:2,independent:1,cpu:100};
 const comparable=(value:unknown)=>JSON.stringify(value,(key,item)=>['cpuMicros','savedAt'].includes(key)?undefined:item);
@@ -113,12 +113,14 @@ test('reuse requires every keyed condition, and imported independent samples sta
 test('local Git simulates offline queue, restart, duplicate delivery, concurrent PCs, corruption and empty restore',async()=>{
   const sandboxed=sandbox();
   try {
+    await assert.rejects(githubRepository(sandboxed.base,'Sonjuwan/card-duel',true),/별개/);
+    await assert.rejects(githubRepository(sandboxed.base,'https://github.com/example/research',true),/별개/);
     const cards=loadBundledCards();
     const folder=join(sandboxed.base,'pc-a');
     const history=new History(folder);
     const research=new Research(cards,tiny,folder);
     await research.step();
-    const first=JSON.stringify(history.snapshot(cards,research.path,research.ledger));
+    const first=JSON.stringify(history.snapshot(cards,research.path));
     const bare=join(sandboxed.base,'research.git');
     mkdirSync(bare);
     localGit(bare,'init','--bare','-q');
@@ -172,9 +174,9 @@ test('local Git simulates offline queue, restart, duplicate delivery, concurrent
     const other=new History(join(sandboxed.base,'pc-b'));
     const divergent=new Research(cards,{...tiny,seed:872},other.directory);
     await divergent.step();
-    const second=JSON.stringify(other.snapshot(cards,divergent.path,divergent.ledger));
+    const second=JSON.stringify(other.snapshot(cards,divergent.path));
     await research.step();
-    const third=JSON.stringify(history.snapshot(cards,research.path,research.ledger));
+    const third=JSON.stringify(history.snapshot(cards,research.path));
     const b=new SyncQueue(other.directory,{id:22,remote});
     await b.configure('example/private',1);
     b.enqueue(cards.hash,divergent.ledger.played,()=>second,true);
