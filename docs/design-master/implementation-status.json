@@ -1569,6 +1569,28 @@
         "물리 단말",
         "iOS Safari"
       ]
+    },
+    {
+      "id": "I104",
+      "task": "T033",
+      "area": "첫걸음 손패와 설명 중 손패 접기",
+      "state": "VERIFIED",
+      "decisionId": "D200",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I104",
+      "scope": "첫걸음은 마법사로 빈 손패에서 시작한다. 첫 자기 턴에 멀록 약탈꾼 한 장을 뽑고 동전과 영웅 능력은 비활성화한다. 3턴 승리 경로가 끝날 때까지 추가 카드를 뽑지 않으며, 연습에 필요한 카드를 제외한 양측 덱은 0마나 무효과 주문으로 채운다. 설명 중 손패 토글은 설명 단계를 넘기지 않는다.",
+      "implementation": {
+        "branch": "codex/t033-first-lesson-hand",
+        "commit": "567335278840b7aa2b8b661f012ea2d534855243",
+        "baseCommit": "ce990cdd390c4b08e7c1e1c6d3f6351b7400364d",
+        "designCommit": "96836c4",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 검사, 집중 엔진 8건, 전체 회귀 1147건, Chromium 17건, 프로덕션·PWA 빌드"
+      },
+      "unverified": [
+        "공개 배포",
+        "물리 단말과 iOS Safari"
+      ]
     }
   ]
 }

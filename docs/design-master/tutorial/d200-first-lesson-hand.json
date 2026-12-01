@@ -1,0 +1,31 @@
+{
+  "decisionId": "D200",
+  "status": "CONFIRMED",
+  "encounter": 1,
+  "hero": "mage",
+  "openingHand": [],
+  "openingCoin": false,
+  "heroPowerDisabled": true,
+  "draws": {
+    "1": "reef_scout",
+    "2": null,
+    "3": null
+  },
+  "filler": {
+    "id": "tutorial_blank_spell",
+    "cost": 0,
+    "kind": "spell",
+    "effect": "NO_EFFECT",
+    "collectible": false
+  },
+  "allowHandToggleDuringExplanation": true,
+  "handToggleAdvancesExplanation": false,
+  "implementation": {
+    "branch": "codex/t033-first-lesson-hand",
+    "commit": "567335278840b7aa2b8b661f012ea2d534855243",
+    "baseCommit": "ce990cdd390c4b08e7c1e1c6d3f6351b7400364d",
+    "designCommit": "96836c4",
+    "cardVersion": "v0.31.0",
+    "tests": "타입 검사, 집중 엔진 8건, 전체 회귀 1147건, Chromium 17건, 프로덕션·PWA 빌드"
+  }
+}
