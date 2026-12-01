@@ -35,6 +35,19 @@ async function fixture(t,width,height,mobile,prepare){
     return {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2)};
   };
   const activate=locator=>mobile?locator.tap():locator.click();
+  const openTutorial=async()=>{
+    await activate(button('플레이'));
+    await activate(button('모험'));
+    const chapter=button('튜토리얼');
+    if(await chapter.isVisible())await activate(chapter);
+    const selector=button('챕터 선택');
+    const map=page.getByRole('region',{name:'튜토리얼 모험 지도'});
+    if(!await map.isVisible()){
+      if(await selector.isVisible())await activate(selector);
+      if(await chapter.isVisible())await activate(chapter);
+    }
+    await map.waitFor();
+  };
   const read=(from=key)=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),from);
   const turn=()=>page.locator('.end-turn:enabled').waitFor();
   const advance=async expected=>{
@@ -61,17 +74,18 @@ async function fixture(t,width,height,mobile,prepare){
 
   };
   await page.goto(url);
-  return {page,button,activate,read,turn,openHand,drag,advance};
+  return {openTutorial,page,button,activate,read,turn,openHand,drag,advance};
 }
 
 test('First-turn arrows and the unguided second-lesson choice at three sizes',{timeout:160000},async t=>{
   for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,true]])
     await t.test(`${width}×${height}`,async t=>{
-      const {page,button,activate,read,turn,openHand,drag,advance}=await fixture(t,width,height,mobile);
+      const {openTutorial,page,button,activate,read,turn,openHand,drag,advance}=await fixture(t,width,height,mobile);
       const guide=id=>page.locator(`[data-tutorial-guide="${id}"]`);
       const scout=page.locator('.battle-hand [data-preview-card="reef_scout"]');
       const unit=page.locator('.friendly-board [data-preview-card="reef_scout"]');
-      await activate(button('모험 시작'));
+      await openTutorial();
+      await activate(button(/모험가 마을 훈련장/));
       await activate(page.locator('[data-tutorial-explanation=intro]'));
       await turn();
       if(mobile){
@@ -157,9 +171,8 @@ test('an old in-progress second lesson restarts at the new opening and then resu
   state.players[0].health=5;
   state.players[0].hand.push({cardId:'__coin',instanceId:'legacy-coin'});
   const checkpoint={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:[]}};
-  const {page,button,read,turn}=await fixture(t,1280,800,false,{key,value:checkpoint});
-  await button('설정').click();
-  await button('튜토리얼 이어하기').click();
+  const {openTutorial,page,button,read,turn}=await fixture(t,1280,800,false,{key,value:checkpoint});
+  await openTutorial();
   await button(/유리한 교환/).click();
   await page.locator('[data-tutorial-explanation=intro]').click();
   await turn();
@@ -170,8 +183,7 @@ test('an old in-progress second lesson restarts at the new opening and then resu
   assert.equal(restarted.battle.state.players[0].health,2);
   assert.ok(!restarted.battle.state.players[0].hand.some(card=>card.cardId==='__coin'));
   await page.reload();
-  await button('설정').click();
-  await button('튜토리얼 이어하기').click();
+  await openTutorial();
   await button(/유리한 교환/).click();
   await turn();
   assert.equal(await page.locator('[data-tutorial-explanation=intro]').count(),0);
@@ -180,9 +192,8 @@ test('an old in-progress second lesson restarts at the new opening and then resu
 
 test('migrates a copied six-game save, preserves its old key, and keeps a new checkpoint after reload',{timeout:45000},async t=>{
   const old=legacyCheckpoint;
-  const {page,button,read,turn}=await fixture(t,1280,800,false,{key:oldKey,value:old});
-  await button('설정').click();
-  await button('튜토리얼 이어하기').click();
+  const {openTutorial,page,button,read,turn}=await fixture(t,1280,800,false,{key:oldKey,value:old});
+  await openTutorial();
   const map=page.getByRole('region',{name:'튜토리얼 모험 지도'});
   assert.equal(await map.locator('li').count(),5);
   assert.equal(await map.locator('li button:disabled').count(),4);
@@ -193,8 +204,7 @@ test('migrates a copied six-game save, preserves its old key, and keeps a new ch
   await turn();
   const checkpoint=(await read()).battle.state.turn;
   await page.reload();
-  await button('설정').click();
-  await button('튜토리얼 이어하기').click();
+  await openTutorial();
   await button(/모험가 마을 훈련장.*이어하기/).click();
   await turn();
   assert.equal((await read()).battle.state.turn,checkpoint);
@@ -208,10 +218,9 @@ test('game five normal loss retries; a real final swing saves 133 IDs and opens 
     const {catalog:_,...copy}=state;
     return {...fresh,current:4,completed:[0,1,2,3],battle:{hash,index:4,state:copy,shown:[]}};
   };
-  const {page,button,activate,read,turn,drag}=await fixture(t,844,390,true,{key,value:save(lost.state)});
+  const {openTutorial,page,button,activate,read,turn,drag}=await fixture(t,844,390,true,{key,value:save(lost.state)});
   const open=async()=>{
-    await activate(button('설정'));
-    await activate(button(/튜토리얼 이어하기|튜토리얼 다시 하기/));
+    await openTutorial();
     await activate(button(/변경 수비대 시험장/));
   };
   await open();
@@ -258,8 +267,7 @@ test('game five normal loss retries; a real final swing saves 133 IDs and opens 
   await button('덱 선택').waitFor();
   await page.reload();
   assert.deepEqual((await read()).starterIds,completed.starterIds);
-  await activate(button('설정'));
-  await activate(button('튜토리얼 다시 하기'));
+  await openTutorial();
   assert.equal(await page.getByRole('region',{name:'튜토리얼 모험 지도'}).locator('li button:enabled').count(),5);
   await activate(button('1판부터 다시 하기'));
   await page.locator('[data-tutorial-explanation=intro]').waitFor();
@@ -267,25 +275,23 @@ test('game five normal loss retries; a real final swing saves 133 IDs and opens 
   assert.deepEqual((await read()).completed,completed.completed);
 });
 
-test('a fresh mulligan follows the opening and a restored mulligan skips it',{timeout:35000},async t=>{
-  const {page,button}=await fixture(t,1280,800,false,{key,value:{...fresh,current:2,completed:[0,1]}});
+test('lesson three skips the mulligan and restores a compatible opening', {timeout:35000},async t=>{
+  const {openTutorial,page,button,read}=await fixture(t,1280,800,false,{key,value:{...fresh,current:2,completed:[0,1]}});
   const throughMap=async()=>{
-    await button('설정').click();
-    await button('튜토리얼 이어하기').click();
+    await openTutorial();
     await button(/초원의 갈림길/).click();
   };
   await throughMap();
-  for(const stage of ['decks','self-dialogue','opponent-dialogue']){
-    const frame=page.locator(`[data-opening-stage="${stage}"]`);
-    await frame.waitFor();
-    assert.equal(await frame.locator('[data-preview-card]').count(),0);
-    assert.equal(await page.locator('.mulligan-confirm').count(),0);
-  }
   await page.locator('[data-tutorial-explanation=intro]').click();
-  await page.locator('.mulligan-confirm').waitFor();
-  await page.reload();await throughMap();
-  await page.locator('.mulligan-confirm').waitFor();
-  assert.equal(await page.locator('.battle-opening').count(),0);
+  await page.locator('.phase-playing').waitFor();
+  assert.equal(await page.locator('.mulligan-confirm').count(),0);
+  const checkpoint=(await read()).battle;
+  assert.equal(checkpoint.thirdLessonRevision,1);
+  assert.deepEqual(checkpoint.state.players[0].hand.map(card=>card.cardId),['__coin','master_smith']);
+  await page.reload();
+  await throughMap();
+  await page.locator('.phase-playing').waitFor();
+  assert.deepEqual((await read()).battle.state,checkpoint.state);
 });
 
 for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,true]])test(
@@ -303,9 +309,8 @@ for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,tru
   state.players[1].secrets=[{instanceId:'enemy-secret',cardId:'ice_block'}];
   state.pirateReservations=[{owner:0,turn:state.turn+2,timing:'start',card:{instanceId:'waiting-minion',cardId:'pirate_trial_boarding_crew'},
     slots:[{id:'waiting-minion:0',slot:0,cardId:'pirate_trial_boarding_crew'}]}];
-  const {page,button,read,activate}=await fixture(t,width,height,mobile,{key,value:{...fresh,battle:{firstLessonRevision:1,hash,index:0,state,shown:[]}}});
-  await activate(button('설정'));
-  await activate(button('튜토리얼 이어하기'));
+  const {openTutorial,page,button,read,activate}=await fixture(t,width,height,mobile,{key,value:{...fresh,battle:{firstLessonRevision:1,hash,index:0,state,shown:[]}}});
+  await openTutorial();
   await activate(button(/모험가 마을 훈련장/));
   await page.locator('.phase-playing').waitFor();
   assert.equal(await page.locator('.enemy-hero-zone [aria-label="상대 비밀 1개"]').count(),1);

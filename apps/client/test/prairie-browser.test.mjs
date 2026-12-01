@@ -37,6 +37,7 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       const reach=async()=>{
         await activate(button('플레이'));
         await activate(button('모험'));
+      if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
         await map.waitFor();
       };
       const reloadMap=async()=>{await page.reload();await reach();};

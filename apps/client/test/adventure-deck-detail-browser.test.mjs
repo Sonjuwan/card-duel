@@ -32,6 +32,7 @@ test('closing card detail preserves the adventure deck editor and its draft',{ti
       await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
       await activate(button('플레이'));
       await activate(button('모험'));
+      if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
       const map=page.getByRole('region',{name:'모험 · 여명의 길목'});
       await activate(button('덱 선택',map));
       const picker=page.getByRole('dialog',{name:'초원길 덱 선택'});

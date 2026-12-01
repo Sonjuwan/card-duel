@@ -87,10 +87,13 @@ const glyphs:Record<Glyph,ReactNode>={
 export const Sigil=memo(function Sigil({kind,className:extra=''}:{kind:Glyph;className?:string}){
   return <svg className={`sigil sigil-${kind} ${extra}`} viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{glyphs[kind]}</svg>;
 });
-export function cardDescription(card:Card){return card.kind==='coin'?coinDescription:card.description||'효과 없음';}
+function tribeEffectText(card:Card,text:string){
+  return card.id==='southsea_captain'||card.id==='captains_parrot'?text.replaceAll('해적','선원'):text;
+}
+export function cardDescription(card:Card){return card.kind==='coin'?coinDescription:tribeEffectText(card,card.description||'효과 없음');}
 export function cardDetailDescription(card:Card){
   if(card.kind==='coin')return coinDescription;
-  return card.detailDescription||card.description||'효과 없음';
+  return tribeEffectText(card,card.detailDescription||card.description||'효과 없음');
 }
 export const cardKindLabel:Record<Card['kind'],string>={coin:'동전',minion:'하수인',spell:'주문',weapon:'무기',secret:'비밀'};
 const rarityLabel:Record<Rarity,string>={basic:'기본',common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'};
@@ -126,6 +129,7 @@ export function minionTags(m:Minion):string[]{return [
   ...((m.destroyAtStartOf?.length||m.destroyAtEndOf?.length)?['파멸 예정']:[])];}
 export type Inspectable={card:Card;minion?:Minion;weapon?:{attack:number;durability:number};cost?:number;reason?:string;title?:string};
 type Interactive={enabled?:boolean;ready?:boolean;selected?:boolean;targeted?:boolean;dropTarget?:boolean;sourceId?:string;onClick?:(keyboard:boolean)=>void;onInspect?:(item:Inspectable)=>void;onDragStart?:(event:DragEvent<HTMLButtonElement>)=>void;onDragEnd?:()=>void;onDragOver?:(event:DragEvent<HTMLButtonElement>)=>void;onDrop?:(event:DragEvent<HTMLButtonElement>)=>void;};
+const dawnExclusiveLabel=(card:Card)=>card.id.startsWith('prairie_s')?'모험 전용':'AI 전용';
 const isDawnExclusive=(card:Card)=>/^(?:adv_base_s\d{2}_c\d{2}|prairie_s\d{2}_[a-z]+_(?:aggro|midrange|control|big))$/.test(card.id);
 
 export function CardFace({card,name,cost=card.cost,attack,health,compact=false}:{
@@ -137,10 +141,10 @@ export function CardFace({card,name,cost=card.cost,attack,health,compact=false}:
   return <>
     <span className={`card-mana${cost<card.cost?' discounted':cost>card.cost?' increased':''}`}>{cost}</span>
     <span className="card-art"><LocalCardArt card={card}/></span>
-    {!compact&&isDawnExclusive(card)&&<span className="dawn-exclusive-mark">AI 전용</span>}
+    {isDawnExclusive(card)&&<span className="dawn-exclusive-mark">{dawnExclusiveLabel(card)}</span>}
     <span className="card-name">{!compact&&<Sigil kind={cardFaction(card)} className="card-faction-mark"/>}{name}</span>
     {!compact&&<><span className="card-rarity-anchor" aria-label={rarity==='legendary'?'전설 등급':rarity==='epic'?'영웅 등급':rarity==='rare'?'희귀 등급':rarity==='common'?'일반 등급':'기본 카드'}><span className="rarity-gem" aria-hidden="true"/></span>
-    <span className="card-copy">{card.kind==='coin'?coinDescription:card.description}</span></>}
+    <span className="card-copy">{card.kind==='coin'?coinDescription:tribeEffectText(card,card.description??'')}</span></>}
     {stats&&<span className="card-statline">
       <span className="stat stat-attack" data-wide-stat={String(stats.attack).length>1||undefined}>{stats.attack}</span>
       {!compact&&card.kind==='minion'&&tribes[card.tribe]&&<span className="card-tribe">{tribes[card.tribe]}</span>}
@@ -310,7 +314,7 @@ export function CardInspector({item,catalog}:{item:Inspectable|null;catalog:Cata
 }
 function InspectedCard({item,catalog}:{item:Inspectable;catalog:Catalog}){
   const {card,minion,weapon,cost,reason}=item;const displayName=useCardName(card),printedTags=minion?[]:printedCardTags(card);
-  return <div className={`card-inspector faction-${cardFaction(card)}`} role="group" aria-label="카드 상세"><div className="inspect-heading"><span className="inspect-sigil"><LocalCardArt card={card}/></span><div><strong>{displayName}</strong><small>{factionLabel(card)} · {cardKindLabel[card.kind]}{isDawnExclusive(card)?' · AI 전용':card.kind!=='coin'?` · ${rarityLabel[card.rarity]}`:''}</small></div></div><div className="inspect-stats"><span>마나 <b>{cost??card.cost}</b></span>{card.kind==='minion'&&<><span>공격 <b>{minion?.attack??card.attack}</b></span><span>체력 <b>{minion?.health??card.health}</b>{minion&&<small> / {minion.maxHealth}</small>}</span></>}{card.kind==='weapon'&&<><span>공격 <b>{weapon?.attack??card.attack}</b></span><span>내구 <b>{weapon?.durability??card.durability}</b></span></>}</div><p>{minion?.silenced?'침묵 (효과 제거)':cardDetailDescription(card)}</p>{printedTags.length>0&&<ul className="inspect-ability-tags" aria-label="기본 능력">{printedTags.map(tag=><li key={tag}>{tag}</li>)}</ul>}{minion&&card.kind==='minion'&&(minion.attack!==card.attack||minion.maxHealth!==card.health)&&<small className="inspect-status">기본 공격/체력 {card.attack}/{card.health}</small>}{minion&&!minion.silenced&&card.kind==='minion'&&!!((card.spellDamage??0)+(minion.bonusSpellDamage??0))&&<small>주문 공격력 +{(card.spellDamage??0)+(minion.bonusSpellDamage??0)}</small>}{minion&&<small className="inspect-status">{minionTags(minion).join(' · ')||'추가 상태 없음'}</small>}{weapon&&<small className="inspect-status">현재 장착 중 · 기본 {card.kind==='weapon'?`${card.attack}/${card.durability}`:'—'}</small>}{reason&&<small className="inspect-reason">{reason}</small>}{card.kind==='minion'&&card.tribe!=='none'&&<small>{tribes[card.tribe]}</small>}{minion&&canAttackMinion(minion,catalog)&&<small>남은 공격 {minion.attacksRemaining}회</small>}</div>;
+  return <div className={`card-inspector faction-${cardFaction(card)}`} role="group" aria-label="카드 상세"><div className="inspect-heading"><span className="inspect-sigil"><LocalCardArt card={card}/></span><div><strong>{displayName}</strong><small>{factionLabel(card)} · {cardKindLabel[card.kind]}{isDawnExclusive(card)?' · '+dawnExclusiveLabel(card):card.kind!=='coin'?` · ${rarityLabel[card.rarity]}`:''}</small></div></div><div className="inspect-stats"><span>마나 <b>{cost??card.cost}</b></span>{card.kind==='minion'&&<><span>공격 <b>{minion?.attack??card.attack}</b></span><span>체력 <b>{minion?.health??card.health}</b>{minion&&<small> / {minion.maxHealth}</small>}</span></>}{card.kind==='weapon'&&<><span>공격 <b>{weapon?.attack??card.attack}</b></span><span>내구 <b>{weapon?.durability??card.durability}</b></span></>}</div><p>{minion?.silenced?'침묵 (효과 제거)':cardDetailDescription(card)}</p>{printedTags.length>0&&<ul className="inspect-ability-tags" aria-label="기본 능력">{printedTags.map(tag=><li key={tag}>{tag}</li>)}</ul>}{minion&&card.kind==='minion'&&(minion.attack!==card.attack||minion.maxHealth!==card.health)&&<small className="inspect-status">기본 공격/체력 {card.attack}/{card.health}</small>}{minion&&!minion.silenced&&card.kind==='minion'&&!!((card.spellDamage??0)+(minion.bonusSpellDamage??0))&&<small>주문 공격력 +{(card.spellDamage??0)+(minion.bonusSpellDamage??0)}</small>}{minion&&<small className="inspect-status">{minionTags(minion).join(' · ')||'추가 상태 없음'}</small>}{weapon&&<small className="inspect-status">현재 장착 중 · 기본 {card.kind==='weapon'?`${card.attack}/${card.durability}`:'—'}</small>}{reason&&<small className="inspect-reason">{reason}</small>}{card.kind==='minion'&&card.tribe!=='none'&&<small>{tribes[card.tribe]}</small>}{minion&&canAttackMinion(minion,catalog)&&<small>남은 공격 {minion.attacksRemaining}회</small>}</div>;
 }
 
 export function ReservationMarker({marker,card}:{marker:BoardReservation;card?:Card}){

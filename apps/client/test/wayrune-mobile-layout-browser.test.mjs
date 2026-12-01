@@ -26,6 +26,7 @@ test('Wayrune landscape journey and collection fit the viewport',{timeout:150000
       const capture=async name=>{if(evidence)await page.screenshot({path:`${evidence}/${name}-${width}x${height}.png`});};
       await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
       await click('플레이');await click('모험');
+      if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
       await page.locator('.prairie-map').waitFor();
       await capture('map');
       await click('현재 플레이 가능한 여정');await click('새 여행 시작');

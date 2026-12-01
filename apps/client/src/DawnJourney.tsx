@@ -27,7 +27,7 @@ import {canDawnBotMove} from './dawn-duel.ts';
 import DawnWorker from './dawn.worker.ts?worker&inline';
 import './dawn-journey.css';
 
-type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
+type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;onChapterSelect?:()=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
   picker?:(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
   onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;
   editor:(deck:Deck,update:(deck:Deck)=>void,owned:string[])=>ReactNode};
@@ -38,7 +38,7 @@ type JourneyMode='adventure'|'arena';
 function storageDeck(key:string):Deck|undefined{
   try{return JSON.parse(localStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
-export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,onBack,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
+export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,onBack,onChapterSelect,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
   const classicNames=useContext(ClassicNamesContext);
   const rewardCardName=({id,name}:{id:string;name:string})=>catalog[id]?displayCardName(catalog[id],classicNames):name;
   const worker=useRef<Worker|null>(null),timer=useRef<number|undefined>(undefined);
@@ -181,9 +181,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   }
   if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending&&!preferPrairie)))
     return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
-      onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}
+      onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}
       onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
-      <PrairieStageMap animated={backgroundMotion} onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
+      <PrairieStageMap animated={backgroundMotion} onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
   if(!journey)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
     <h2>{dawnCrossroads.name}</h2><p>모험가 마을</p>
     <button type="button" disabled={busy} onClick={()=>send({type:'journey',seed:crypto.getRandomValues(new Uint32Array(1))[0]})}>새 여행 시작</button>
@@ -267,7 +267,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         setExistingJourney(false);
         requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-current-journey]')?.focus());
       }else onBack();
-    }}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2></div>
+    }}>뒤로</button>}<div><p>{dawnCrossroads.name} · 슬롯 {slot}</p><h2 ref={hubHeading} tabIndex={-1}>{stage.name}</h2>{initialMode==='adventure'&&onChapterSelect&&<button type="button" className="secondary" onClick={onChapterSelect}>챕터 선택</button>}</div>
       {integratedUi&&mode==='adventure'&&<button type="button" className="secondary" onClick={()=>setExistingJourney?.(false)}>스테이지 지도</button>}
       {!integratedUi&&<div className="dawn-tabs" role="group" aria-label="플레이 모드">
         {(['adventure','arena'] as const).map(tab=><button key={tab} type="button" aria-pressed={mode===tab} onClick={()=>{setMode(tab);setEditing(false);}}>{modes[tab]}</button>)}

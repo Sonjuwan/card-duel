@@ -15,7 +15,7 @@ import type {LocalDuelCheckpoint} from './local-duel.ts';
 type Save={schema:1;version:string;revision:number;progress:PrairieProgress;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
 type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
 type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
-  onBack?:()=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
+  onBack?:()=>void;onChapterSelect?:()=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
 function storageKey(slot:SoloSlot){
   const namespace=currentSoloNamespace();
   if(namespace==='ui-preview')
@@ -42,7 +42,7 @@ function readSave(key:string):Save|null{
 }
 const owns=(progress:PrairieProgress)=>prairieOwned(progress);
 
-export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onCurrentJourney,onBattle,fullscreenMenu,picker}:Props){
+export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,onBattle,fullscreenMenu,picker}:Props){
   const key=storageKey(slot);
   const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
   const [loadFailed,setLoadFailed]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
@@ -158,7 +158,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   const upcoming=selected===progress.stage&&progress.cleared<15?(save?.pending?.ticket??prairieTicket({...progress,seed:save?progress.seed:prospectSeed})):undefined;
   const rival=upcoming?prairieRival(upcoming):undefined;
   return <>
-    <PrairieStageMap animated={animated} selected={selected} setSelected={setSelected} onBack={onBack}
+    <PrairieStageMap animated={animated} selected={selected} setSelected={setSelected} onBack={onBack} onChapterSelect={onChapterSelect}
       onCurrentJourney={onCurrentJourney} playtest={{xp:progress.cleared>=selected?stage.xp:progress.stage===selected?progress.xp:0,
         target:stage.xp,rewardIds:stage.rewards,cleared:progress.cleared>=selected,boss:stage.boss.name,
         current:progress.stage,bossReady,canStart,locked:progress.stage<selected,

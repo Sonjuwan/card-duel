@@ -5,12 +5,12 @@ import {useRef} from 'react';
 import layout from './d152-stage-layout.json' with {type:'json'};
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog,className} from './data.ts';
-import {homeTheme} from './world-themes.ts';
+import {dawnLandscape} from './world-themes.ts';
 
 type Preview={rival?:{name:string;regionalMinionId:string;heroClass:HeroClass};xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
   canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:()=>void;onResume:()=>void};
 
-export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onCurrentJourney:()=>void;playtest?:Preview}){
+export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onChapterSelect?:()=>void;onCurrentJourney:()=>void;playtest?:Preview}){
   const stage=layout.stages[selected-1];
   const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
@@ -20,10 +20,10 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJ
     setSelected(layout.stages.find(item=>item.chapter===next)!.stage);
   };
   return <section className="prairie-map" aria-label="모험 · 여명의 길목">
-    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<h2>모험 · 여명의 길목</h2><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
+    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div className="dawn-chapter-heading"><h2>모험 · 여명의 길목</h2>{onChapterSelect&&<button type="button" className="secondary" onClick={onChapterSelect}>챕터 선택</button>}</div><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
     <div className="prairie-panels">
       <div className="prairie-map-left">
-        <div className="prairie-landscape" aria-hidden="true"><RunehallBackdrop world={homeTheme()} animated={animated}/></div>
+        <div className="prairie-landscape" aria-hidden="true"><RunehallBackdrop key={selected} world={dawnLandscape(selected)} animated={animated}/></div>
         <nav aria-label="챕터 탐색" className="prairie-chapters">
           <button type="button" aria-label="이전 챕터" disabled={chapter===1} onClick={()=>travel(-1)}>‹</button>
           <strong>{chapter}장 · {layout.chapters[chapter-1]}</strong>

@@ -36,6 +36,7 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await activate(button('닫기',page.getByRole('dialog',{name:'설정'})));
       await activate(button('플레이'));
       await activate(button('모험'));
+      if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
       const map=page.getByRole('region',{name:'모험 · 여명의 길목'});
       await map.waitFor();
       assert.equal(await map.locator('.rh-live-backdrop').getAttribute('data-motion'),'paused');
@@ -69,6 +70,7 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await page.reload();
       await activate(button('플레이'));
       await activate(button('모험'));
+      if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
       await activate(button('모험 이어하기'));
       await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
       await activate(page.getByRole('button',{name:/^확정/}));

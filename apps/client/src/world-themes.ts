@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import type {CSSProperties} from 'react';
+import landscapes from './dawn-landscapes.json' with {type:'json'};
 import definitions from '../../../data/progression/reward-road-themes.json';
 import {activeRewardPath,ORIGINAL_REWARD_PATH} from '../../../packages/reward-road.ts';
 import type {AccountProfile,GrowthView} from '../../../packages/account-protocol.ts';
@@ -27,6 +28,21 @@ export function homeTheme(profile?:AccountProfile,growth?:GrowthView):HomeWorld{
   const theme=getTheme(id),picture=theme?.home&&art(theme.home);
   if(picture&&theme?.home)return {id,theme:theme.theme,name:theme.name,scene:theme.home,picture};
   return {id:ORIGINAL_REWARD_PATH,theme:base.theme,name:base.name,scene:base.home,picture:art(base.home)};
+}
+
+const dawnLandscapes=import.meta.glob<string>('./assets/dawn-landscapes/*.webp',{eager:true,import:'default',query:'?inline'});
+const dawnLayerKinds:Record<string,string>={mist:'mist',smoke:'mist',grass:'ash',cloth:'ash',lights:'torch',embers:'kiln',water:'reflection'};
+export function dawnLandscape(stage=0):HomeWorld{
+  const entry=landscapes.scenes.find(scene=>scene.stage===stage);
+  if(!entry)return homeTheme();
+  const desktop=dawnLandscapes['./assets/dawn-landscapes/'+entry.image.split('/').at(-1)];
+  if(!desktop)return homeTheme();
+  return {id:entry.id,theme:base.theme,name:entry.name,picture:{desktop,mobile:desktop},scene:{
+    desktop,shade:base.home.shade,layers:entry.layers.map(({type,x,y,rx,ry},index)=>({
+      kind:dawnLayerKinds[type],x:x*100,y:y*100,width:rx*200,height:ry*200,
+      seconds:landscapes.loopMs/1000,phase:index*.7,
+    })),
+  }};
 }
 
 export function baseHomeArtwork(){return art(base.home);}

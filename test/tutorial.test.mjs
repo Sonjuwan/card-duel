@@ -14,15 +14,14 @@ test('D179 provides five battles, two legal 30-card decks per battle and the exp
     const game=startTutorialBattle(index,catalog);
     for(const [seat,spec] of entry.seats.entries()){
       const player=game.players[seat];
-      const drawnOnStart=seat===1&&index!==0&&index!==2?1:0;
+      const drawnOnStart=index===2?Number(seat===0):Number(seat===1&&index!==0);
       assert.equal(player.health,spec.health);
       assert.equal(player.hand.filter(card=>card.cardId!=='__coin').length+player.deck.length,30);
       assert.deepEqual(player.hand.slice(0,spec.opening.length).map(card=>card.cardId),spec.opening);
       assert.deepEqual(player.deck.slice(0,spec.draws.length-drawnOnStart).map(card=>card.cardId),spec.draws.slice(drawnOnStart));
     }
-    assert.equal(battle.state.firstPlayer,1);
+    assert.equal(battle.state.firstPlayer,index===2?0:1);
     if(index===0)assert.equal(game.players[0].hand.length,0);
-    if(index===2)battle.move({type:'mulligan',replace:[]});
     assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index<2?0:1);
   }
   assert.equal(catalog.tutorial_training_titan,undefined);
@@ -128,44 +127,30 @@ test('2. Clearing both stealth minions wins; choosing a minion, skipping removal
   }
 });
 
-function coin({change=[],omit}={}){
-  const b=runner(catalog,2);
-  const hand=b.state.players[0].hand;
-  const golem=hand[0];
-  b.move({type:'mulligan',replace:change.map(index=>hand[index].instanceId)});
-  b.opponent();
-  b.advance();
-  const own=b.state.players[0];
-  const instances=[...own.hand,...own.deck];
-  assert.equal(instances.length,31);
-  assert.equal(new Set(instances.map(item=>item.instanceId)).size,31);
-  assert.equal(own.hand.filter(item=>item.cardId==='__coin').length,1);
-  assert.equal(own.hand.filter(item=>item.cardId==='arcane_golem').length,1);
-  assert.equal(own.hand.find(item=>item.cardId==='arcane_golem').instanceId,golem.instanceId);
-  assert.ok(own.hand.filter(item=>!['__coin','arcane_golem'].includes(item.cardId)).every(item=>catalog[item.cardId].cost>=4));
-  if(omit!=='coin'){
-    b.play('__coin');
-    assert.equal(b.state.players[0].mana,3);
-    b.play('arcane_golem');
-    if(!omit)b.attack('arcane_golem',b.enemy('wolf'));
-  }
-  b.advance();
-  if(b.state.phase==='playing'){
+test('3. The coin is needed on turn two and the second charge must finish the opposing hero',()=>{
+  for(const miss of [undefined,'early coin','skip coin','skip attack','attack reinforcement','miss lethal']){
+    const b=runner(catalog,2);
+    assert.equal(b.state.phase,'playing');
     assert.equal(b.state.players[0].health,3);
-    assert.equal(b.state.players[1].board.length,0);
-    b.play('swift_horse');b.attack('swift_horse',hero(1));
-  }
-  return b.state;
-}
-test('3. Keeping, swapping, or fully replacing the hand keeps one coin and the same golem instance',()=>{
-  for(let mask=0;mask<16;mask++){
-    const change=[0,1,2,3].filter(index=>mask&(1<<index));
-    assert.equal(coin({change}).winner,0,String(change));
-  }
-  for(const omit of ['coin','attack']){
-    const state=coin({omit});
-    assert.equal(state.winner,1);
-    assert.equal(state.reason,'health');
+    assert.deepEqual(b.state.players[0].hand.map(card=>card.cardId),['__coin','master_smith']);
+    if(miss==='early coin')b.play('__coin').play('master_smith');
+    b.advance();
+    assert.ok(b.enemy('tutorial_roadblock'));
+    if(miss!=='early coin'&&miss!=='skip coin'){
+      b.play('__coin').play('swift_horse');
+      if(miss!=='skip attack')b.attack('swift_horse',b.enemy('tutorial_roadblock'));
+    }
+    b.advance();
+    if(b.state.phase==='playing'){
+      assert.equal(b.state.players[0].health,3);
+      assert.ok(b.enemy('tutorial_reinforcement'));
+      b.play('swift_horse');
+      if(miss==='attack reinforcement')b.attack('swift_horse',b.enemy('tutorial_reinforcement'));
+      else if(miss!=='miss lethal')b.attack('swift_horse',hero(1));
+      if(b.state.phase==='playing')b.advance();
+    }
+    assert.equal(b.state.winner,miss?1:0,miss);
+    assert.equal(b.state.reason,'health',miss);
   }
 });
 

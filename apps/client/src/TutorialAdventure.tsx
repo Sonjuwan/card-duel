@@ -18,7 +18,7 @@ import './tutorial-adventure.css';
 
 const lastEncounter=encounters.length-1;
 
-export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{progress:AdventureProgress;save:(value:AdventureProgress)=>void;leave:()=>void;enterPrairie:()=>void;first:boolean}){
+export function TutorialAdventure({progress,save,leave,enterPrairie,onChapterSelect,first}:{progress:AdventureProgress;save:(value:AdventureProgress)=>void;leave:()=>void;enterPrairie:()=>void;onChapterSelect?:()=>void;first:boolean}){
   const stateFor=(index:number)=>startTutorialBattle(index,catalog);
   const [index,setIndex]=useState(first?0:progress.current);
   const [screen,setScreen]=useState<'map'|'battle'|'result'>(first?'battle':'map');
@@ -35,11 +35,11 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
   const match=encounters[index];
   const snapshot=(current:GameState,stage:number)=>{
     const {catalog:_,...data}=current;
-    return {firstLessonRevision:1 as const,secondLessonRevision:1 as const,hash:catalogHash,index:stage,state:data,shown:[...shown.current]};
+    return {firstLessonRevision:1 as const,secondLessonRevision:1 as const,thirdLessonRevision:1 as const,hash:catalogHash,index:stage,state:data,shown:[...shown.current]};
   };
   const open=(stage:number,resume=false)=>{
     const pending=progress.battle;
-    const currentRevision=stage===0?pending?.firstLessonRevision===1:stage===1?pending?.secondLessonRevision===1:true;
+    const currentRevision=stage===0?pending?.firstLessonRevision===1:stage===1?pending?.secondLessonRevision===1:stage===2?pending?.thirdLessonRevision===1:true;
     const saved=resume&&pending?.hash===catalogHash&&pending.index===stage&&
       (currentRevision||pending.state.phase==='finished')?pending:undefined;
     const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(catalog))}:stateFor(stage);
@@ -93,7 +93,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,first}:{prog
   return <main className="lobby-main adventure-training-map" data-game-viewport="landscape">
     <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
     <section aria-label="튜토리얼 모험 지도">
-      <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{screen==='result'?match.title:'첫 모험'}</h1>
+      <h1 ref={screen==='result'?resultHeading:undefined} tabIndex={screen==='result'?-1:undefined}>{screen==='result'?match.title:'튜토리얼'}</h1>
+      {screen==='map'&&onChapterSelect&&<button type="button" className="secondary tutorial-chapter-select" onClick={onChapterSelect}>챕터 선택</button>}
       <InlineOfflineNotice/>
       {screen==='result'?<>
         <p>{state?.winner===0?match.win:'같은 경기에서 다시 도전할 수 있습니다.'}</p>

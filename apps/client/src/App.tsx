@@ -9,7 +9,7 @@ import {questDay,questTimeZone} from '../../../packages/quest-calendar.ts';
 import {PlayerGrowth,RunehallHome} from './RunehallHome.tsx';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {DawnJourney} from './DawnJourney.tsx';
-import {homeTheme} from './world-themes.ts';
+import {dawnLandscape,homeTheme} from './world-themes.ts';
 import {readBackgroundMotion,saveBackgroundMotion,useWallpaperMode} from './wallpaper-mode.ts';
 import runehallMark from './assets/runehall-mark.svg';
 import {careerOf,masteryTier} from '../../../packages/career.ts';
@@ -324,13 +324,17 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
 }
 export { Battle } from './Battle.tsx';
 type OfflineMode='player'|'developer';
-type LobbyView='home'|'playMenu'|'more'|'play'|'decks'|'catalog'|'slots'|'rank'|'growth'|'quests'|'rewards'|'developer'|'dawn'|'dawnArena'|'dawnTest';
+type LobbyView='home'|'playMenu'|'more'|'play'|'decks'|'catalog'|'slots'|'rank'|'growth'|'quests'|'rewards'|'developer'|'dawn'|'dawnArena'|'dawnTest'|'adventureChapters';
+const adventureChapterKey='card-duel-adventure-chapter-v1';
 type AppProps={initialLobbyView?:LobbyView;standalone?:boolean;workerFactory?:()=>Worker;initialAiProfile?:import('../../../packages/protocol.ts').PublicAiProfile;initialOfflineMode?:OfflineMode};
 export function App(props:AppProps={}){
   const [slot,setSlot]=useState<SoloSlot>(()=>props.standalone?readSelectedSlot():1);
   const selectSlot=(next:SoloSlot)=>{rememberSlot(next);setSlot(next);};
+  const namespace=currentSoloNamespace();
+  const chaptersEnabled=props.standalone&&(namespace==='dawn-playtest'||namespace==='ui-preview'&&import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
+  const adventureStorage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const [progress,setProgress]=useState(()=>readAdventure());
-  const [firstProbe]=useState(()=>props.standalone&&!progress.seen&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
+  const [firstProbe]=useState(()=>props.standalone&&!chaptersEnabled&&!progress.seen&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
   const [welcome,setWelcome]=useState(false);
   const [learning,setLearning]=useState<'first'|'map'>();
   const [arrival,setArrival]=useState<LobbyView>();
@@ -352,10 +356,11 @@ export function App(props:AppProps={}){
   useEffect(()=>{if(welcome&&!welcomeDialog.current?.open)welcomeDialog.current?.showModal();},[welcome]);
   const persist=(next:AdventureProgress)=>{setProgress(next);writeAdventure(next);};
   const skip=()=>{persist({...progress,seen:true,skipped:true});setWelcome(false);};
-  if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>{setArrival('home');setLearning(undefined);}}
-    enterPrairie={()=>{restoreSettingsFocus.current=false;setArrival('dawn');setLearning(undefined);}}/>;
+  if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>{setArrival(chaptersEnabled?'playMenu':'home');setLearning(undefined);}}
+    onChapterSelect={chaptersEnabled?()=>{setArrival('adventureChapters');setLearning(undefined);}:undefined}
+    enterPrairie={()=>{if(chaptersEnabled)try{adventureStorage.setItem(adventureChapterKey,'dawn');}catch{/* The selected chapter still opens. */}restoreSettingsFocus.current=false;setArrival('dawn');setLearning(undefined);}}/>;
   return <>
-    <AppSession key={slot} {...props} initialLobbyView={arrival??props.initialLobbyView} initialExistingJourney={arrival==='dawn'?false:undefined} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} tutorialSettings={props.standalone?
+    <AppSession key={slot} {...props} initialLobbyView={arrival??props.initialLobbyView} initialExistingJourney={arrival==='dawn'?false:undefined} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} onTutorial={chaptersEnabled?()=>setLearning('map'):undefined} tutorialSettings={props.standalone&&!chaptersEnabled?
       <button className="secondary" onClick={()=>{restoreSettingsFocus.current=true;setLearning('map');}}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 하기'}</button>:undefined}/>
     {welcome&&<dialog className="tutorial-welcome" aria-labelledby="adventure-welcome" ref={welcomeDialog} onCancel={skip}>
       <h2 id="adventure-welcome">룬홀에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>
@@ -364,7 +369,7 @@ export function App(props:AppProps={}){
     </dialog>}
   </>;
 }
-function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry,initialExistingJourney}:AppProps&{initialExistingJourney?:boolean;slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
+function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry,initialExistingJourney,onTutorial}:AppProps&{initialExistingJourney?:boolean;onTutorial?:()=>void;slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
@@ -562,8 +567,24 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   useEffect(()=>{
     if(standalone&&(lobbyView==='home'||integratedUi&&lobbyView==='more')&&!room)window.dispatchEvent(new Event('card-duel-update-home'));
   },[standalone,lobbyView,room]);
-  const lobbyHistory=useRef<LobbyView[]>([]);
+  const lobbyHistory=useRef<LobbyView[]>(initialLobbyView==='dawn'||initialLobbyView==='adventureChapters'?['playMenu']:[]);
   const [existingJourney,setExistingJourney]=useState(initialExistingJourney);
+  const [lastChapter,setLastChapter]=useState(()=>{try{return storage.getItem(adventureChapterKey);}catch{return null;}});
+  const chapterPicker=useRef<HTMLDialogElement>(null);
+  const chooseChapter=(chapter:'tutorial'|'dawn')=>{
+    setLastChapter(chapter);
+    try{storage.setItem(adventureChapterKey,chapter);}catch{/* The current session still remembers the selection. */}
+    const fromMap=chapterPicker.current?.open;
+    if(fromMap)chapterPicker.current?.close();
+    if(chapter==='tutorial'){onTutorial?.();return;}
+    if(!fromMap)setExistingJourney(undefined);
+    setLobbyView('dawn');
+  };
+  const chapterChoices=<div className="wayrune-chapter-choices">
+    <button type="button" onClick={()=>chooseChapter('tutorial')}>튜토리얼</button>
+    <button type="button" onClick={()=>chooseChapter('dawn')}>여명의 길목</button>
+    <button type="button" disabled>미정 확장팩 · 잠김</button>
+  </div>;
   const backLobby=()=>{
     if(lobbyView==='dawn'&&existingJourney){
       setExistingJourney(false);
@@ -575,6 +596,10 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLElement>(`[data-lobby-tab="${lobbyView}"]`)?.focus());
   };
   const openLobbyView=(next:Exclude<LobbyView,'home'>,restoreFocus=false,cardId?:string)=>{
+    if(next==='dawn'&&integratedUi&&onTutorial){
+      if(lastChapter==='tutorial'){onTutorial();return;}
+      if(lastChapter!=='dawn')next='adventureChapters';
+    }
     if(integratedUi&&next!==lobbyView){
       lobbyHistory.current.push(lobbyView);
       if(next==='dawn')setExistingJourney(undefined);
@@ -787,7 +812,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     setBackgroundMotion(enabled);
     setMotionStored(saveBackgroundMotion(enabled));
   };
-  const world=integratedUi&&!room&&!dawnPlaying?homeTheme():onHome?homeTheme(activeProfile,localGrowth):undefined;
+  const world=integratedUi&&!room&&!dawnPlaying?dawnLandscape():onHome?homeTheme(activeProfile,localGrowth):undefined;
   const wallpaperButton=<button type="button" className="rh-open-wallpaper" onClick={event=>wallpaper.enter(event.currentTarget)}>배경화면 보기</button>;
 
   const playerHero=room?.state?.self.heroClass;
@@ -808,6 +833,11 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     {updatePending&&<div className="account-maintenance" role="status">서버에 새 게임 버전이 준비되었습니다. 지금 기기 AI 대전은 유지되며 로비로 돌아가면 최신 버전이 적용됩니다. 카드 설정이 달라진 경우 이전 저장 경기의 이어하기는 제한될 수 있으니 현재 경기를 마치는 것을 권장합니다.</div>}
     {updateBlocked&&!updatePending&&<div className="account-maintenance" role="alert">최신 서버와 화면 버전이 일치하지 않습니다. 반복 새로고침을 막기 위해 자동 갱신을 중단했습니다. 계정 대전은 최신 화면으로 갱신한 뒤 이용하세요. <button type="button" className="secondary" disabled={!!workerRef.current} onClick={()=>window.location.reload()}>최신 화면 다시 불러오기</button></div>}
     {!room&&(rewardPopup.length>0||promotion)&&<RewardReveal cards={rewardPopup} growth={localGrowth??offlineGrowth(catalog)} rank={promotion} onClose={closeRewardReveal}/>}
+    {integratedUi&&onTutorial&&lobbyView==='dawn'&&!dawnPlaying&&<dialog className="lobby-dialog wayrune-chapter-picker" aria-label="모험 챕터 선택" ref={chapterPicker}>
+      <form method="dialog"><button className="secondary">뒤로</button></form>
+      <h2>모험 · 챕터 선택</h2>
+      {chapterChoices}
+    </dialog>}
     {room?<Battle fullscreenMenu={setBattleLandscapeMenu} compactUi={lossOnExit} mastery={portraitMastery} key={room.code} room={room} send={send} leave={leave} intentEpoch={intentEpoch} connected={connected||onDevice} busy={busy} onRematch={onDevice&&!updatePending&&!room.ranked&&!saveRetryable?rematch:undefined} onPause={onDevice&&(battleSaveAvailable||saveRetryable)?()=>{if(updatePending&&room.status==='playing'&&releaseRef.current.catalog!==catalogHash&&!window.confirm('새 카드 버전에서는 이 저장 경기를 복원하지 못할 수 있습니다. 그래도 저장하고 업데이트할까요?'))return;localCommand('pause');}:room.ranked&&!onDevice?pauseAccount:undefined} onRetrySave={onDevice&&saveRetryable?()=>localCommand('retrySave'):undefined} saveRetryable={onDevice&&saveRetryable} savePending={onDevice&&busy} autoSaved={onDevice?!!battleSaveAvailable:room.ranked||room.ownedPvp||room.developerTest?true:undefined}/>:<>
       {lobbyView==='home'?integratedUi?<WayruneMenus view="home" open={next=>{setEnterDeckEditor(false);openLobbyView(next,true);}} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
         fullscreenMenu={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton} onOpen={view=>{
@@ -817,8 +847,12 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
         {standalone&&<><button type="button" data-lobby-tab="dawn" onClick={()=>openLobbyView('dawn',true)}><Sigil kind="neutral"/>모험</button>
         <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
       <div className="lobby-account" hidden={lobbyView!=='play'}>{!standalone&&!updateBlocked&&<LobbyDialog label="계정"><AccountPanel deck={deck} onLoad={editDeck} onAuthChange={reconnect} connected={connected&&!busy} maintenance={maintenance} syncEpoch={accountSync} growthEpoch={growthSync} roomEpoch={roomSync} onPlay={begin} onAccount={setAccount}/></LobbyDialog>}</div>
-      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
-        animationSpeed={animationSpeed} onBack={integratedUi?backLobby:undefined} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lobbyView==='adventureChapters'?
+      <section className="wayrune-chapter-picker" aria-label="모험 챕터 선택">
+        <h2>모험 · 챕터 선택</h2>
+        {chapterChoices}
+      </section>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
+        animationSpeed={animationSpeed} onBack={integratedUi?backLobby:undefined} onChapterSelect={integratedUi&&onTutorial?()=>chapterPicker.current?.showModal():undefined} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
         picker={(draft,update,owned,launch,validate)=><DeckWorkspace preview integratedPicker storage={dawnDeckStorage(slot)} deck={draft} setDeck={update} ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch}/>}
         editor={(draft,update,owned)=><DeckEditor deck={draft} setDeck={update} hideExpansions ownedCards={owned} forceOwned storage={dawnDeckStorage(slot)}/>}/>
       :lobbyView==='play'?<div className="play-hub"><div className="play-support">

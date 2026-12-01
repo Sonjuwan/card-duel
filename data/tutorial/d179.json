@@ -9,13 +9,18 @@
           "hero": "mage",
           "health": 3,
           "opening": [],
-          "draws": ["reef_scout"],
+          "draws": [
+            "reef_scout"
+          ],
           "remaining": []
         },
         {
           "hero": "warrior",
           "health": 4,
-          "opening": ["wolf", "wolf"],
+          "opening": [
+            "wolf",
+            "wolf"
+          ],
           "draws": [],
           "remaining": []
         }
@@ -27,101 +32,58 @@
         {
           "hero": "mage",
           "health": 2,
-          "opening": ["reef_scout", "mana_burst", "river_lizard", "sheep_hex"],
-          "draws": ["flame_sphere", "flame_sphere"],
+          "opening": [
+            "reef_scout",
+            "mana_burst",
+            "river_lizard",
+            "sheep_hex"
+          ],
+          "draws": [
+            "flame_sphere",
+            "flame_sphere"
+          ],
           "remaining": []
         },
         {
           "hero": "mage",
           "health": 20,
-          "opening": ["night_cat", "night_cat", "arena_berserker"],
-          "draws": ["arena_master", "ogre"],
+          "opening": [
+            "night_cat",
+            "night_cat",
+            "arena_berserker"
+          ],
+          "draws": [
+            "arena_master",
+            "ogre"
+          ],
           "remaining": []
         }
       ]
     },
     {
-      "title": "동전과 속공",
+      "title": "동전과 돌진",
       "seats": [
         {
           "hero": "mage",
           "health": 3,
-          "opening": [
-            "arcane_golem",
-            "alexstrasza",
-            "malygos",
-            "ysera"
-          ],
+          "opening": [],
           "draws": [
-            "nozdormu",
-            "onyxia",
+            "master_smith",
             "swift_horse",
-            "deathwing"
+            "swift_horse"
           ],
-          "remaining": [
-            "ice_shard",
-            "ice_shard",
-            "mana_burst",
-            "mana_burst",
-            "sheep_hex",
-            "sheep_hex",
-            "flame_sphere",
-            "flame_sphere",
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "wolf",
-            "recruit",
-            "recruit",
-            "ogre",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "stone_warden"
-          ]
+          "remaining": []
         },
         {
           "hero": "warrior",
           "health": 3,
           "opening": [
-            "wolf",
-            "ogre",
-            "alexstrasza"
+            "tutorial_roadblock",
+            "tutorial_reinforcement",
+            "swift_horse"
           ],
-          "draws": [
-            "malygos",
-            "ysera",
-            "nozdormu",
-            "onyxia"
-          ],
-          "remaining": [
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "recruit",
-            "recruit",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "stone_warden",
-            "mountain_rifleman",
-            "mountain_rifleman",
-            "snow_brute",
-            "snow_brute",
-            "arena_master",
-            "arena_master",
-            "arena_berserker",
-            "arena_berserker",
-            "swift_horse",
-            "swift_horse",
-            "wind_harpy"
-          ]
+          "draws": [],
+          "remaining": []
         }
       ]
     },
@@ -134,38 +96,38 @@
           "opening": [
             "river_lizard",
             "ice_shard",
-            "alexstrasza",
-            "malygos"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ],
           "draws": [
-            "ysera",
-            "nozdormu",
-            "onyxia",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
             "river_lizard",
-            "deathwing",
-            "ogre",
-            "stone_warden"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ],
           "remaining": [
             "ice_shard",
-            "mana_burst",
-            "mana_burst",
-            "sheep_hex",
-            "sheep_hex",
-            "flame_sphere",
-            "flame_sphere",
-            "frost_guard",
-            "frost_guard",
-            "wolf",
-            "wolf",
-            "recruit",
-            "recruit",
-            "arena_master",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "mountain_rifleman"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ]
         },
         {
@@ -181,31 +143,31 @@
             "reef_scout",
             "night_cat",
             "night_cat",
-            "alexstrasza",
-            "ysera",
-            "nozdormu"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ],
           "remaining": [
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "wolf",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
             "recruit",
-            "ogre",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "stone_warden",
-            "mountain_rifleman",
-            "mountain_rifleman",
-            "snow_brute",
-            "snow_brute",
-            "arena_master",
-            "arena_master",
-            "arena_berserker"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ]
         }
       ]
@@ -219,38 +181,38 @@
           "opening": [
             "recruit",
             "iron_axe",
-            "ysera",
-            "nozdormu"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ],
           "draws": [
-            "alexstrasza",
-            "malygos",
-            "onyxia",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
             "battle_cry",
             "great_waraxe",
-            "deathwing",
+            "tutorial_blank_spell",
             "battle_cry",
-            "inner_wrath"
+            "tutorial_blank_spell"
           ],
           "remaining": [
-            "shield_wall",
-            "shield_wall",
-            "fatal_finish",
-            "fatal_finish",
-            "test_of_steel",
-            "test_of_steel",
-            "blood_veteran",
-            "blood_veteran",
-            "vanguard_elite",
-            "vanguard_elite",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "wolf",
-            "ogre",
-            "ogre",
-            "frost_guard",
-            "frost_guard"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ]
         },
         {
@@ -262,9 +224,9 @@
             "flame_sphere"
           ],
           "draws": [
-            "alexstrasza",
-            "malygos",
-            "nozdormu",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
             "flame_sphere",
             "snow_brute",
             "snow_brute",
@@ -272,25 +234,25 @@
             "ogre"
           ],
           "remaining": [
-            "ice_shard",
-            "ice_shard",
-            "sheep_hex",
-            "sheep_hex",
-            "mana_burst",
-            "mana_burst",
-            "arcane_notes",
-            "arcane_notes",
-            "flame_tide",
-            "flame_tide",
-            "ice_barrier",
-            "ice_barrier",
-            "glacial_construct",
-            "glacial_construct",
-            "frost_guard",
-            "frost_guard",
-            "reef_scout",
-            "reef_scout",
-            "recruit"
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell",
+            "tutorial_blank_spell"
           ]
         }
       ]

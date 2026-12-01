@@ -19,8 +19,6 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
   const playable=(id:string)=>own.hand.some(item=>item.cardId===id&&state.catalog[id].cost<=own.mana);
   const handOpen=Boolean(field.querySelector('.own-hand[data-hand-open=true]'))||!visible(field.querySelector(hand));
   const showCard=(id:string)=>handOpen?card(id):hand;
-  if(state.phase==='mulligan'&&index===2)
-    return {id:'mulligan',from:'.mulligan-confirm',text:'첫 몇 턴에 낼 수 있는 카드를 남겨 보세요. 후공은 동전을 받습니다.'};
   if(state.phase!=='playing'||state.activePlayer!==0||
     !field.querySelector('.battle.my-turn')||field.querySelector('.battle.is-playing-fx, .battle.is-dragging, .battle.has-selection'))return;
   const turn=own.maxMana;
@@ -48,14 +46,16 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
   if((index===0||index===1&&turn>2)&&scout&&field.querySelector(minion(scout.instanceId)+'.is-ready')&&!seen.has('first-attack'))
     return {id:'first-attack',from:minion(scout.instanceId),to:foe,text:'약탈꾼을 상대 영웅에게 끌어 놓아 공격하세요.'};
   if(index===2){
-    if(turn===1&&playable('__coin')&&!seen.has('keep-coin'))return {id:'keep-coin',from:showCard('__coin'),text:'동전은 이번 턴 마나를 1 늘려요. 늑대가 나오면 써 보세요.',reading:true};
-    const wolf=enemy.board.find(unit=>unit.cardId==='wolf');
-    if(turn===2&&wolf){
-      const golem=own.board.find(unit=>unit.cardId==='arcane_golem');
-      if(golem)return {id:'rush',from:minion(golem.instanceId),to:minion(wolf.instanceId),text:'속공은 나온 턴에도 하수인을 공격할 수 있어요. 늑대를 잡으세요.'};
-      if(own.hand.some(item=>item.cardId==='__coin')&&own.mana===2)
-        return {id:'coin',from:showCard('__coin'),text:'동전으로 마나를 3으로 늘리세요.'};
-      if(playable('arcane_golem'))return {id:'golem',from:showCard('arcane_golem'),to:board,text:'비전 골렘을 내서 늑대를 막으세요.'};
+    const threat=enemy.board.find(unit=>unit.cardId==='tutorial_roadblock');
+    const charger=own.board.find(unit=>unit.cardId==='swift_horse');
+    if(turn===2&&threat){
+      if(charger)return {id:'charge-clear',from:minion(charger.instanceId),to:minion(threat.instanceId),text:'돌진은 나온 턴에 공격할 수 있어요. 길목의 방패병을 제거하세요.'};
+      if(playable('swift_horse'))return {id:'charge',from:showCard('swift_horse'),to:board,text:'해안의 습격자를 전장에 내세요.'};
+      if(playable('__coin'))return {id:'coin',from:showCard('__coin'),text:'동전으로 이번 턴 마나를 3으로 늘리세요.'};
+    }
+    if(turn===3){
+      if(charger)return {id:'charge-finish',from:minion(charger.instanceId),to:foe,text:'상대 영웅을 공격해 전투를 끝내세요.'};
+      if(playable('swift_horse'))return {id:'charge',from:showCard('swift_horse'),to:board,text:'두 번째 해안의 습격자를 전장에 내세요.'};
     }
   }
   if(index===3){
