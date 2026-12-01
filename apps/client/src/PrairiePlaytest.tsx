@@ -1,0 +1,163 @@
+import {useEffect,useRef,useState} from 'react';
+import type {ReactNode} from 'react';
+import {Battle} from './Battle.tsx';
+import {PrairieStageMap} from './PrairieStageMap.tsx';
+import {basicDeck} from '../../../packages/basic-decks.ts';
+import type {Action,BotDifficulty,Catalog,Deck} from '../../../packages/engine/src/index.ts';
+import {prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
+import type {PrairieProgress,PrairieTicket} from '../../../packages/campaign/prairie.ts';
+import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
+import {LocalDuel} from './local-duel.ts';
+import type {LocalDuelCheckpoint} from './local-duel.ts';
+
+type Save={schema:1;version:string;revision:number;progress:PrairieProgress;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
+type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
+type Props={slot:number;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
+  onBack?:()=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
+const storageKey=(slot:number)=>`wayrune-dawn-playtest-prairie-v1:${slot}`;
+export function hasPendingPrairie(slot:number){
+  try{return !!readSave(storageKey(slot))?.pending;}catch{return false;}
+}
+const errorText=(error:unknown)=>error instanceof Error?error.message:String(error);
+function readSave(key:string):Save|null{
+  const raw=localStorage.getItem(key);
+  if(!raw)return null;
+  const save=JSON.parse(raw) as Save;
+  const p=save?.progress;
+  if(save?.schema!==1||save.version!==prairieVersion||!Number.isSafeInteger(save.revision)||save.revision<0||
+    !p||!Number.isSafeInteger(p.cleared)||p.cleared<0||p.cleared>15||p.stage!==Math.min(15,p.cleared+1)||
+    !Number.isSafeInteger(p.xp)||p.xp<0||p.xp>prairieStage(p.stage).xp||
+    !Number.isSafeInteger(p.attempt)||p.attempt<0||!Number.isSafeInteger(p.seed)||p.seed<0||p.seed>0xffffffff||
+    save.pending&&(save.pending.ticket.attempt!==p.attempt||save.pending.ticket.stage!==p.stage||
+      save.pending.checkpoint.summary.code!==save.pending.ticket.id||save.pending.checkpoint.state.phase==='finished'))
+    throw Error('초원길 저장을 읽을 수 없습니다. 기존 기록을 보존했습니다.');
+  return save;
+}
+const owns=(progress:PrairieProgress)=>prairieOwned(progress);
+
+export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onCurrentJourney,onBattle,fullscreenMenu,picker}:Props){
+  const key=storageKey(slot);
+  const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
+  const [loadFailed,setLoadFailed]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
+  const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;catalog:Catalog;ticket:PrairieTicket}>();
+  const [draft,setDraft]=useState<Deck>();
+  const dialog=useRef<HTMLDialogElement>(null),duel=useRef<LocalDuel|null>(null),inFlight=useRef(false);
+  const mounted=useRef(false),battleCallback=useRef(onBattle);
+  battleCallback.current=onBattle;
+  useEffect(()=>{
+    mounted.current=true;
+    try{const restored=readSave(key);current.current=restored;setSave(restored);if(restored&&selected===1)setSelected(restored.progress.stage);}catch(e){setLoadFailed(true);setError(errorText(e));}
+    return ()=>{mounted.current=false;duel.current=null;battleCallback.current(false);};
+  },[key]);
+  useEffect(()=>{if(draft&&!dialog.current?.open)dialog.current?.showModal();},[draft]);
+  async function persist(expected:Save|null,next:Save){
+    const write=()=>{
+      const stored=readSave(key);
+      if(JSON.stringify(stored)!==JSON.stringify(expected))throw Error('다른 창에서 진행이 바뀌었습니다. 새로고침해 최신 기록을 불러오세요.');
+      localStorage.setItem(key,JSON.stringify(next));
+    };
+    if(navigator.locks)await navigator.locks.request(key,write);else write();
+    current.current=next;
+    if(mounted.current)setSave(next);
+  }
+  async function run(job:()=>void|Promise<void>){
+    if(inFlight.current)return;
+    inFlight.current=true;setBusy(true);setError('');
+    try{await job();}catch(e){if(mounted.current)setError(errorText(e));}
+    finally{inFlight.current=false;if(mounted.current)setBusy(false);}
+  }
+  const progress=save?.progress??{stage:1,xp:0,cleared:0,attempt:0,seed:0};
+  const stage=prairieStage(selected);
+  const canStart=!loadFailed&&!save?.pending&&progress.cleared<15&&selected===progress.stage;
+  const bossReady=canStart&&progress.xp>=stage.xp;
+
+  function show(next:LocalDuel,setup:ReturnType<typeof setupPrairie>,ticket:PrairieTicket){
+    duel.current=next;
+    if(!mounted.current)return;
+    setActive({catalog:setup.catalog,name:setup.name,ticket});
+    setRoom(next.view());battleCallback.current(true);
+  }
+  function open(){
+    const saved=(()=>{try{return JSON.parse(localStorage.getItem(key+':deck')??'null') as Deck|null;}catch{return null;}})();
+    const permitted=new Set(owns(progress));
+    const available=Object.fromEntries(Object.entries(catalog).filter(([id])=>permitted.has(id)));
+    if(saved)try{validatePrairieDeck(catalog,saved,progress);setDraft(saved);return;}catch{}
+    setDraft(basicDeck(available,'warrior'));
+  }
+  function start(deck:Deck){
+    void run(async()=>{
+      const previous=current.current;
+      if(!canStart||previous?.pending)throw Error('현재 스테이지를 선택해 주세요.');
+      const origin=previous?.progress??{...progress,seed:crypto.getRandomValues(new Uint32Array(1))[0]};
+      const ticket=prairieTicket(origin),setup=setupPrairie(catalog,origin,deck,ticket);
+      const next=new LocalDuel({catalog:setup.catalog,catalogHash:hash,code:ticket.id,seed:ticket.seed,
+        difficulty:Math.min(15,2+ticket.stage+(ticket.kind==='boss'?2:0)) as BotDifficulty,deck,heroClass:setup.opponent.heroClass,
+        practiceOpponentDeck:setup.opponent,campaignSeats:setup.seats,animationSpeed});
+      const checkpoint=next.checkpoint();
+      if(!checkpoint)throw Error('초원길 전투를 저장할 수 없습니다.');
+      await persist(previous,{schema:1,version:prairieVersion,revision:(previous?.revision??0)+1,
+        progress:{...origin,attempt:ticket.attempt},pending:{ticket,checkpoint}});
+      try{localStorage.setItem(key+':deck',JSON.stringify(deck));}catch{}
+      dialog.current?.close();setDraft(undefined);show(next,setup,ticket);
+    });
+  }
+  function resume(){
+    void run(()=>{
+      const previous=current.current,pending=previous?.pending;
+      if(!previous||!pending)throw Error('이어서 할 초원길 전투가 없습니다.');
+      const {ticket,checkpoint}=pending;
+      const setup=setupPrairie(catalog,previous.progress,checkpoint.input.deck,ticket);
+      if(JSON.stringify(checkpoint.input.practiceOpponentDeck)!==JSON.stringify(setup.opponent))
+        throw Error('저장된 상대 덱과 현재 초원길 명세가 다릅니다.');
+      show(LocalDuel.restore(checkpoint,setup.catalog,hash),setup,ticket);
+    });
+  }
+  function act(action?:Action){
+    void run(async()=>{
+      const previous=current.current,pending=previous?.pending;
+      if(!previous||!pending||!active||!duel.current)return;
+      const next=LocalDuel.restore(pending.checkpoint,active.catalog,hash);
+      if(action)next.act(pending.checkpoint.state.revision,action);
+      else if(!next.botStep())return;
+      const checkpoint=next.checkpoint()!;
+      const finished=checkpoint.state.phase==='finished';
+      const p=finished?settlePrairie(previous.progress,pending.ticket,checkpoint.state.winner):previous.progress;
+      await persist(previous,{...previous,revision:previous.revision+1,progress:p,
+        pending:finished?undefined:{ticket:pending.ticket,checkpoint}});
+      duel.current=next;
+      if(mounted.current)setRoom(next.view());
+    });
+  }
+  useEffect(()=>{
+    if(!room||busy||error||!duel.current?.botReady())return;
+    const timer=window.setTimeout(()=>act(),Math.max(160,duel.current!.botDelay()));
+    return ()=>window.clearTimeout(timer);
+  },[room,busy,error]);
+
+  function pause(){
+    if(inFlight.current)return;
+    duel.current=null;setRoom(undefined);setActive(undefined);setSelected(current.current?.progress.stage??1);
+    battleCallback.current(false);
+  }
+  if(room&&active)return <>
+    {error&&<p role="alert" className="error game-error-toast">{error}</p>}
+    {error&&duel.current?.botReady()&&<button type="button" onClick={()=>act()}>상대 턴 다시 시도</button>}
+    <Battle key={room.code} room={room} battleCatalog={active.catalog} opponentName={active.name} connected busy={busy}
+      compactUi fullscreenMenu={fullscreenMenu} autoSaved={!error} savePending={busy}
+      resultReturnLabel="초원길로 돌아가기" send={act} leave={pause} onPause={pause}/>
+  </>;
+  return <>
+    <PrairieStageMap animated={animated} selected={selected} setSelected={setSelected} onBack={onBack}
+      onCurrentJourney={onCurrentJourney} playtest={{xp:progress.cleared>=selected?stage.xp:progress.stage===selected?progress.xp:0,
+        target:stage.xp,rewardIds:stage.rewards,cleared:progress.cleared>=selected,boss:stage.boss.name,
+        current:progress.stage,bossReady,canStart,locked:progress.stage<selected,
+        onPick:()=>void run(open),busy,pending:!!save?.pending,onResume:resume}}/>
+    {error&&!draft&&<p role="alert" className="error">{error}</p>}
+    <dialog ref={dialog} className="wayrune-campaign-picker" aria-label="초원길 덱 선택" onClose={()=>setDraft(undefined)}>
+      <form method="dialog"><button autoFocus>닫기</button></form>
+      {error&&draft&&<p role="alert" className="error">{error}</p>}
+      {draft&&(picker?picker(draft,setDraft,owns(progress),start,d=>validatePrairieDeck(catalog,d,progress)):
+        <button type="button" disabled={busy} onClick={()=>start(draft)}>기본 덱으로 시작</button>)}
+    </dialog>
+  </>;
+}

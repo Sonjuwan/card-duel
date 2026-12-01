@@ -173,6 +173,17 @@ function startTurn(s: GameState, id: PlayerId): void {
   resolution(s).settle();if(s.phase==='finished')return;
   for(const cardId of p.nextTurnCards??[])if(p.hand.length<RULES.maxHand)p.hand.push(instance(s,cardId));delete p.nextTurnCards;
   for(const cardId of p.nextTurnNonReturningCards??[])if(p.hand.length<RULES.maxHand)p.hand.push({...instance(s,cardId),noDelayedReturn:true});delete p.nextTurnNonReturningCards;
+  delete p.prairieFirstMinionCost;
+  if(p.prairieMark){
+    const {id:instanceId,entry}=p.prairieMark;
+    delete p.prairieMark;
+    const target=s.players[other(id)].board.find(m=>m.instanceId===instanceId&&m.enteredOrder===entry);
+    if(target)runEffects(s,[{kind:'damage',target:'chosen',amount:3}],{owner:id,combatSource:'power',chosen:{kind:'minion',player:other(id),minion:target}});
+  }
+  for(const m of p.board)if(m.cardId==='prairie_s08_boss_device'&&!m.silenced&&!m.prairieDeviceActivated){
+    m.prairieDeviceActivated=true;
+    runEffects(s,[{kind:'buff',target:'chosen',attack:2,health:1}],{owner:id,chosen:{kind:'minion',player:id,minion:m}});
+  }
   if(s.phase==='playing')turnEffects(s,id,'startTurn');
   if(s.phase==='playing')resolvePirateReservations(s,id,'start');
   if(s.phase==='playing')draw(s, id);
@@ -629,6 +640,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
     const w=p.weapon,d=w?.cardId?s.catalog[w.cardId]:undefined;
     if(w&&d?.kind==='weapon'&&d.onPartPlayed){w.attack+=d.onPartPlayed;w.temporaryAttack=(w.temporaryAttack??0)+d.onPartPlayed;}
   }
+  if(def.kind==='minion'&&p.customPower?.prairieStage===15)p.prairieFirstMinionCost??=cost;
   const delayReduction=s.pirateDelayReduction?.[id]??0;
   if(s.pirateDelayReduction)s.pirateDelayReduction[id]=0;
   const overloadCard=effects?.reduce((n,e)=>n+(e.kind==='overload'?e.amount:0),0)??0;
@@ -806,10 +818,37 @@ function heroAttack(s:GameState,id:PlayerId,target:unknown):void {
 function heroPower(s:GameState,id:PlayerId,target:unknown):void {
   const p=s.players[id],power=getHeroPower(p);
   const reason=heroPowerReason(p);requireRule(!reason,reason??'영웅 능력을 사용할 수 없습니다.');
-  const chosen=chooseTarget(s,id,power.targetRule,target,false,true);p.heroPowerUsed=true;p.mana-=power.cost;
+  const chosen=chooseTarget(s,id,power.targetRule,target,false,true);
+  let second:Character|undefined;
+  switch(power.prairieStage){
+    case 3: requireRule(p.minionDeaths?.turn===s.turn&&p.board.length<RULES.maxBoard,'아군 사망과 빈 전장 칸이 필요합니다.');break;
+    case 4: requireRule(!p.weapon,'무기 칸이 비어 있어야 합니다.');break;
+    case 8: requireRule(p.board.length<RULES.maxBoard&&!p.board.some(m=>m.cardId==='prairie_s08_boss_device'),'시운전 장치가 없는 빈 전장 칸이 필요합니다.');break;
+    case 9: requireRule(p.hand.length<7,'손패가 7장 미만이어야 합니다.');break;
+    case 11: requireRule((p.spellsPlayedThisTurn??0)>0&&p.board.length<RULES.maxBoard,'이번 턴 주문 사용과 빈 전장 칸이 필요합니다.');break;
+    case 12:{
+      const m=p.board.find(m=>chosen?.kind==='minion'&&m!==chosen.minion);
+      requireRule(m,'서로 다른 아군 하수인 둘이 필요합니다.');
+      second={kind:'minion',player:id,minion:m};
+      break;
+    }
+    case 13: requireRule(!p.prairieMark,'이미 낙석 표식이 있습니다.');break;
+    case 14: requireRule(s.players.some(player=>player.board.some(m=>m.health<m.maxHealth)),'피해를 입은 하수인이 필요합니다.');break;
+    case 15: requireRule((p.prairieFirstMinionCost??0)>=5,'이번 턴 첫 하수인에 마나를 5 이상 지불해야 합니다.');break;
+  }
+  p.heroPowerUsed=true;p.mana-=power.cost;
+  if((power.prairieStage===1||power.prairieStage===7)&&chosen?.kind==='minion'&&!hasKeyword(chosen.minion,'taunt'))
+    chosen.minion.tauntUntilStartOf=id;
+  if(power.prairieStage===13&&chosen?.kind==='minion'){
+    p.prairieMark={id:chosen.minion.instanceId,entry:chosen.minion.enteredOrder};
+    log(s,id,'낙석 표식: '+s.catalog[chosen.minion.cardId].name);
+  }
   log(s,id,`영웅 능력: ${power.name}`);
   if(observingCombat(s))emitCombat(s,{kind:'power',owner:id});
-  runEffects(s,power.effects,{owner:id,combatSource:'power',chosen,spellPowerMultiplier:spellPowerMultiplier(s,id)});
+  if(power.prairieStage!==13){
+    runEffects(s,power.effects,{owner:id,combatSource:'power',chosen,spellPowerMultiplier:spellPowerMultiplier(s,id)});
+    if(second)runEffects(s,power.effects,{owner:id,combatSource:'power',chosen:second});
+  }
 }
 /** Pure transaction: all invalid actions throw without altering the input state. */
 export function applyAction(state: GameState, actor: PlayerId, action: unknown, runtime?:RuntimeOptions): GameState {

@@ -228,6 +228,7 @@ export interface Minion extends CardInstance {
   armorOnKill?:{turn:number;amount:number};
   drawAfterFirstAttackOwners?:PlayerId[];
   tauntUntilStartOf?:PlayerId;
+  prairieDeviceActivated?:boolean;
   startTurnAttackBonus?:{player:PlayerId;amount:number};
   buffer?:{amount:number;until:PlayerId};
   usedDamageBufferTurn?:number;
@@ -246,8 +247,10 @@ export interface Weapon { attack: number; auraAttack?:number; durability: number
 export interface Deployment {instanceId:string;cardId:string;died?:boolean}
 export interface ReservedCost { cardKind:'spell'|'minion'|'secret'|'any'; tribe?:Tribe; minCost?:number; amount:number; bonusAtCost?:number; minimum?:number; from:number; until:number; dynamic?:'distinctParts'|'largeInHand' }
 export interface PlayedCosts {spell?:number;minion?:number;byTribe?:Partial<Record<Tribe,number>>}
-export interface HeroPower {name:string;cost:number;description?:string;targetRule?:TargetRule;effects:Effect[]}
+export interface HeroPower {prairieStage?:number;name:string;cost:number;description?:string;targetRule?:TargetRule;effects:Effect[]}
 export interface Player {
+  prairieFirstMinionCost?:number;
+  prairieMark?:{id:string;entry?:number};
   customPower?:HeroPower;
   generationPool?:string[];
   heroClass: HeroClass;

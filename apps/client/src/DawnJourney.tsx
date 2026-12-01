@@ -1,3 +1,4 @@
+import {hasPendingPrairie,PrairiePlaytest} from './PrairiePlaytest.tsx';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {RankCrest} from './RankCrest.tsx';
 /// <reference types="vite/client" />
@@ -72,6 +73,11 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   useEffect(()=>{if(launchMode&&!selectionDialog.current?.open)selectionDialog.current?.showModal();},[launchMode]);
   const [editing,setEditing]=useState(false),[questOpen,setQuestOpen]=useState(false);
   const playtest=currentSoloNamespace()==='dawn-playtest';
+  const [preferPrairie]=useState(()=>playtest&&hasPendingPrairie(slot));
+  useEffect(()=>{
+    if(playtest&&integratedUi&&initialMode==='adventure'&&!trial&&!preferPrairie&&existingJourney===undefined&&overview?.pending)
+      setExistingJourney?.(true);
+  },[playtest,integratedUi,initialMode,trial,preferPrairie,existingJourney,overview?.pending,setExistingJourney]);
   const draftKey=dawnPlaytestStorageKey(`runehall-dawn-deck-${slot}`);
   const [saved,setSaved]=useState<Partial<Record<JourneyMode,Deck>>>(()=>{
     const previous=storageDeck(draftKey);
@@ -163,8 +169,11 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       {error&&<p role="alert">{error}</p>}{cardPopup}
     </section>;
   }
-  if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending)))
-    return <PrairieStageMap animated={backgroundMotion} onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
+  if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending&&!preferPrairie)))
+    return playtest?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
+      onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}
+      onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
+      <PrairieStageMap animated={backgroundMotion} onBack={onBack} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
   if(overview===null)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
     <h2>{dawnCrossroads.name}</h2><p>모험가 마을</p>
     <button type="button" disabled={busy} onClick={()=>send({type:'journey',seed:crypto.getRandomValues(new Uint32Array(1))[0]})}>새 여행 시작</button>

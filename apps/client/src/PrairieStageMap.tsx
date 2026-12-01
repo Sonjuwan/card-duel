@@ -4,7 +4,10 @@ import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog} from './data.ts';
 import {homeTheme} from './world-themes.ts';
 
-export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJourney}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onCurrentJourney:()=>void}){
+type Preview={xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
+  canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:()=>void;onResume:()=>void};
+
+export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onCurrentJourney:()=>void;playtest?:Preview}){
   const stage=layout.stages[selected-1];
   const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
@@ -31,16 +34,19 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onCurrentJ
       </div>
       <aside className="prairie-progress">
         <h3>{stage.stage} · {stage.name}</h3>
-        <div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP 미연결" max={1} value={0}/><small>— / — XP · 전투 연결 대기</small></div>
+        {playtest?<div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP" max={playtest.target} value={playtest.xp}/>
+          <small>{playtest.xp} / {playtest.target} XP · {playtest.cleared?'격파 완료':playtest.locked?'잠김':playtest.bossReady?playtest.boss:'일반전'}</small></div>:
+        <div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP 미연결" max={1} value={0}/><small>— / — XP · 전투 연결 대기</small></div>}
         <button type="button" onClick={()=>rewards.current?.showModal()}>지역 보상 카드</button>
-        <button type="button" className="secondary prairie-locked" disabled>덱 선택</button>
+        {playtest?.pending?<button type="button" onClick={playtest.onResume} disabled={playtest.busy}>초원길 이어하기</button>:
+        <button type="button" className="secondary" onClick={playtest?.onPick} disabled={!playtest?.canStart||playtest.busy}>{playtest?.bossReady?'소보스 · 덱 선택':'덱 선택'}</button>}
       </aside>
     </div>
     <dialog ref={rewards} className="lobby-dialog" aria-label="지역 보상 카드">
       <form method="dialog"><button autoFocus>뒤로</button></form>
       <h3>{stage.stage} · {stage.name}</h3>
-      <p>배정된 공용 카드 · 지급 연결 대기</p>
-      <ul>{stage.neutralRewardCardIds.map(id=><li key={id}>{catalog[id]?.name??id}</li>)}</ul>
+      <p>{playtest?'소보스 첫 격파 보상':'배정된 공용 카드 · 지급 연결 대기'}</p>
+      <ul>{(playtest?.rewardIds??stage.neutralRewardCardIds).map(id=><li key={id}>{catalog[id]?.name??id}</li>)}</ul>
     </dialog>
   </section>;
 }
