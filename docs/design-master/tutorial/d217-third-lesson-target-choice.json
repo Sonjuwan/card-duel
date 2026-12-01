@@ -6,5 +6,7 @@
   "playerTurn": 3,
   "showWinningAttackTargetHint": false,
   "showWinningAttackTargetHighlight": false,
-  "preserveBattleRules": true
+  "preserveBattleRules": true,
+  "showChargeMinionPlayHint": false,
+  "showChargeMinionPlayHighlight": false
 }
