@@ -1,0 +1,65 @@
+{
+  "decisionId": "D202",
+  "status": "CONFIRMED",
+  "encounter": 3,
+  "updates": [
+    "D175"
+  ],
+  "mulligan": false,
+  "openingHand": [
+    "COIN"
+  ],
+  "playerHealth": 3,
+  "turns": [
+    {
+      "turn": 1,
+      "playerDraw": {
+        "cost": 2,
+        "role": "COIN_BAIT"
+      },
+      "opponentMinion": {
+        "attack": 4,
+        "health": 3
+      }
+    },
+    {
+      "turn": 2,
+      "playerDraw": {
+        "cost": 3,
+        "attack": 3,
+        "health": 1,
+        "keyword": "charge"
+      },
+      "opponentNextMinion": {
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "turn": 3,
+      "playerDraw": {
+        "cost": 3,
+        "attack": 3,
+        "health": 1,
+        "keyword": "charge"
+      },
+      "opponentHeroHealth": 3,
+      "opponentFinisher": {
+        "attack": 3,
+        "health": 1,
+        "keyword": "charge"
+      }
+    }
+  ],
+  "setupCandidate": {
+    "playerActsFirst": true,
+    "openingCoinCount": 1,
+    "baitId": "master_smith",
+    "chargeId": "swift_horse",
+    "earlyThreat": {
+      "cost": 1,
+      "taunt": true,
+      "tutorialOnly": true
+    }
+  }
+}

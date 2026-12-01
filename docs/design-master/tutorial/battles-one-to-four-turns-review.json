@@ -387,7 +387,8 @@
         },
         "ifKept": "USE_FIXED_DRAWS",
         "verifyNoDuplication": true
-      }
+      },
+      "supersededBy": "d202-coin-charge.json"
     },
     {
       "number": 4,

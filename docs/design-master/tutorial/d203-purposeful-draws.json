@@ -1,0 +1,16 @@
+{
+  "decisionId": "D203",
+  "status": "CONFIRMED",
+  "scope": "TUTORIAL",
+  "startingHandPolicy": "ONLY_REQUIRED_SCENE_CARDS",
+  "failure": [
+    "LETHAL_FROM_EXISTING_THREAT",
+    "FILLER_DRAWS_UNTIL_NORMAL_LOSS"
+  ],
+  "filler": {
+    "id": "tutorial_blank_spell",
+    "cost": 0,
+    "kind": "spell",
+    "rules": "이 카드는 아무런 효과가 없습니다."
+  }
+}
