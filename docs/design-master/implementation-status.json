@@ -1834,6 +1834,24 @@
         "Safari",
         "정식 승격"
       ]
+    },
+    {
+      "id": "I119",
+      "task": "T032",
+      "area": "AI",
+      "state": "BASELINE",
+      "decisionId": "D222",
+      "observed": "2026-12-02",
+      "branch": "codex/t032-research-sync",
+      "commit": "d3ed126c51f9c918cc457c99843610d222863b0e",
+      "designBaseline": "397fb3f0071c5fc28142d087645b816002215858",
+      "evidence": "IMPLEMENTATION_STATUS.md · I119",
+      "tests": "Linux 23/23 및 Chromium, 격리 Git 원격, Windows CI 46693805444",
+      "deployment": "https://github.com/Sonjuwan/card-duel/actions/runs/46693805444/artifacts/15511687350",
+      "unverified": [
+        "사용자 지정 비공개 GitHub 저장소 실제 전송 및 인증 만료",
+        "사용자 Windows 노트북의 폴더 선택창과 Git Credential Manager"
+      ]
     }
   ]
 }
