@@ -1683,6 +1683,32 @@
         "물리 단말과 iOS Safari",
         "정식 승격"
       ]
+    },
+    {
+      "id": "I110",
+      "task": "T023",
+      "area": "통합 정식 배포",
+      "state": "VERIFIED",
+      "decisionId": "D208",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I110",
+      "scope": "I109의 v0.371.0 정식 승격",
+      "implementation": {
+        "branch": "release/v0.371.0",
+        "commit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+        "designCommit": "12a7f1c04f05f956a55cc0105dc2cd6f4e27e651",
+        "version": "v0.371.0",
+        "cardVersion": "v0.31.0",
+        "deploymentCommit": "1a761bb65083724c52a9b1bb6aea0d65cf20cd83",
+        "release": "2a1a47c8a4f799d69c220eb54160212695ca26d7d900f9c7abc8f91964f7e0b2",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,147건, 타입 및 출시 기준 데이터, PWA 무결성, Chromium 통합 및 기존 정식 PWA 업데이트, 공개 파일 9개 대조",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46624183302"
+      },
+      "unverified": [
+        "물리 단말",
+        "iOS Safari"
+      ]
     }
   ]
 }
