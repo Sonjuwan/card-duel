@@ -1,0 +1,31 @@
+{
+  "decisionId": "D229",
+  "status": "CONFIRMED",
+  "updates": "D060",
+  "speed": "normal",
+  "minionMelee": {
+    "prepareMs": 450,
+    "preserveArtDimensions": true
+  },
+  "heroMeleeWeapon": {
+    "prepareMs": {
+      "min": 550,
+      "max": 650
+    },
+    "highlightWeaponSlot": true,
+    "keepPortraitMovingThroughLatePreparation": true
+  },
+  "contactPoseMs": 30,
+  "damageNumberMs": {
+    "min": 700,
+    "max": 900,
+    "blocksNextInput": false
+  },
+  "firstComparison": "hero-melee-weapon",
+  "references": [
+    "D059",
+    "D191",
+    "D209",
+    "D213"
+  ]
+}
