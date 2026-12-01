@@ -1,0 +1,44 @@
+name: Promote Wayrune v0.368.0
+on:
+  push:
+    branches: [ops/t033-official-v0368]
+permissions:
+  contents: write
+concurrency:
+  group: wayrune-official-pages
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VITE_WAYRUNE_OFFICIAL_UI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: pages
+      - run: npm ci
+      - run: npm run typecheck && npm run verify:release-baseline && npm test
+      - run: npm run build:solo-app && node apps/cli/serve-solo-app.mjs --verify dist/solo-app
+      - run: npx playwright install --with-deps chromium
+      - name: Verify the update against the existing official package
+        run: |
+          node -e 'const v=require("./pages/ui-preview/version.json"); if(v.version!=="0.367.0") process.exit(1)'
+          sed -i -e "s/'0.365.0'/'0.367.0'/" -e "61s/'0.367.0'/'0.368.0'/" apps/client/test/prairie-official-upgrade.test.mjs
+          export PRAIRIE_PRIOR_OFFICIAL_DIR="$PWD/pages/ui-preview"
+          export CARD_DUEL_PREVIOUS_PWA="$PWD/pages/ui-preview"
+          node --test --test-concurrency=1 apps/client/test/prairie-official-upgrade.test.mjs apps/client/test/update-browser.test.mjs apps/client/test/tutorial-browser.test.mjs
+      - name: Publish official files only
+        run: |
+          set -euo pipefail
+          cp dist/solo-app/{index.html,game.js,game.css,register.js,sw.js,manifest.webmanifest,icon-192.png,icon-512.png,version.json} pages/ui-preview/
+          cd pages
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- ui-preview/
+          git commit -m 'Publish official Wayrune v0.368.0'
+          git push origin HEAD:gh-pages
