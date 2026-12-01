@@ -1809,6 +1809,31 @@
         "물리 단말",
         "iOS Safari"
       ]
+    },
+    {
+      "id": "I118",
+      "task": "T005",
+      "area": "모험·성장·덱 선택·도감 UI 일관성",
+      "state": "VERIFIED",
+      "decisionId": "D224",
+      "observed": "2026-12-02",
+      "evidence": "IMPLEMENTATION_STATUS.md · I118",
+      "scope": "D118·D204·D224. 지도 복귀, 해적 성장, 덱 선택과 중첩 상세, 작은 가로 책갈피.",
+      "implementation": {
+        "branch": "codex/t005-ui-consistency",
+        "commit": "b6b7c64bd264bb22f246b79fe2079cba8d190544",
+        "baseCommit": "8f39ae11c5962ff67cd3e83592cf40c3e6e007c7",
+        "designCommit": "397fb3f0071c5fc28142d087645b816002215858",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "e067a7d1478e991d3e7ca96f0eb9af245b0e77e6158aafec9214fb8676cf8812",
+        "deployment": "후보. 정식 승격 대기."
+      },
+      "unverified": [
+        "물리 단말",
+        "Safari",
+        "정식 승격"
+      ]
     }
   ]
 }

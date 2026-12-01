@@ -110,6 +110,16 @@
       "doc": "UI_DESIGN.md",
       "decisionId": "D064",
       "acceptance": "D072 휴대폰 가로 카드도감·덱메이커 1행×4장 및 D019 큰 UI 2행×4장. 카드 비율, 효과 가독성, 페이지 이동, 덱 추가·제거, 가로 터치 검증. 기존 D034–D044/D049/D052 및 D062–D064 적용. D145 수량 하단 중앙과 카드 크기를 640×300·844×390 및 큰 UI에서 검증.",
+      "uiConsistencyCandidate": {
+        "branch": "codex/t005-ui-consistency",
+        "commit": "b6b7c64bd264bb22f246b79fe2079cba8d190544",
+        "baseCommit": "8f39ae11c5962ff67cd3e83592cf40c3e6e007c7",
+        "designCommit": "397fb3f0071c5fc28142d087645b816002215858",
+        "version": "v0.372.0",
+        "cardVersion": "v0.32.0",
+        "release": "e067a7d1478e991d3e7ca96f0eb9af245b0e77e6158aafec9214fb8676cf8812",
+        "deployment": "후보. 정식 승격 대기."
+      },
       "implementation": {
         "branch": "codex/t005-navigation-finish",
         "commit": "5b38af671f4148e5130a62fdfb9866b872480723",
