@@ -23,19 +23,20 @@ export const encounters=manifest.encounters.map((entry,index)=>({...entry,...sce
 
 export function startTutorialBattle(index:number,catalog:Catalog){
   const match=encounters[index];
+  const practice=index<2?{exclusiveDeckIds:[filler],practiceFiller:filler}:{};
   const decks=match.seats.map(seat=>{
     const cards=[...seat.opening,...seat.draws,...seat.remaining];
-    if(index===0)while(cards.length<30)cards.push(filler);
+    if(index<2)while(cards.length<30)cards.push(filler);
     return {heroClass:seat.hero as HeroClass,cards};
   });
-  const lessonOne={exclusiveDeckIds:[filler],practiceFiller:filler,disableHeroPower:true as const};
+  const lessonOne={...practice,disableHeroPower:true as const};
   let state=createGame(tutorialCatalog(catalog),[decks[0],decks[1]],{
     seed:36800+index,firstPlayer:1,
     seats:[
       {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws],
-        ...(index===0?{...lessonOne,openingHandSize:0,skipOpeningCoin:true,skipDrawRounds:[2,3]}:{})},
+        ...(index===0?{...lessonOne,openingHandSize:0,skipOpeningCoin:true,skipDrawRounds:[2,3]}:index===1?{...practice,skipOpeningCoin:true,skipDrawRounds:[1,2,3,4,5]}:{})},
       {startingHealth:match.seats[1].health,openingOrder:[...match.seats[1].opening,...match.seats[1].draws],exclusiveDeckIds:index===3?[titan]:[],
-        ...(index===0?{...lessonOne,openingHandSize:2,skipDrawRounds:[1,2,3]}:{})},
+        ...(index===0?{...lessonOne,openingHandSize:2,skipDrawRounds:[1,2,3]}:practice)},
     ],
   });
   state=applyAction(state,1,{type:'mulligan',replace:[]});
@@ -61,7 +62,7 @@ function tutorialMulligan(state:GameState,action:Extract<Action,{type:'mulligan'
 
 const opponentPlays:readonly (readonly (readonly string[])[])[]=[
   [[],[],['wolf'],['wolf']],
-  [[],['reef_scout'],['ice_shard'],['reef_scout','night_cat','night_cat','deckhand'],
+  [[],['night_cat','night_cat'],[],[],
     ['arena_berserker'],['arena_master'],['ogre']],
   [[],['wolf']],
   [[],[],['recruit','knife_juggler'],['reef_scout','reef_scout','night_cat','night_cat'],[titan]],

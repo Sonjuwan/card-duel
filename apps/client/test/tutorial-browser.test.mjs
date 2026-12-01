@@ -64,7 +64,7 @@ async function fixture(t,width,height,mobile,prepare){
   return {page,button,activate,read,turn,openHand,drag,advance};
 }
 
-test('D179 first-turn arrows and actual play at three landscape sizes',{timeout:160000},async t=>{
+test('First-turn arrows and the unguided second-lesson choice at three sizes',{timeout:160000},async t=>{
   for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,true]])
     await t.test(`${width}×${height}`,async t=>{
       const {page,button,activate,read,turn,openHand,drag,advance}=await fixture(t,width,height,mobile);
@@ -111,7 +111,10 @@ test('D179 first-turn arrows and actual play at three landscape sizes',{timeout:
         await openHand();
       }
       await guide('play-card').waitFor();
-      assert.deepEqual((await read()).completed,[0]);
+      const checkpoint=await read();
+      assert.deepEqual(checkpoint.completed,[0]);
+      assert.equal(checkpoint.battle.state.players[0].health,2);
+      assert.deepEqual(checkpoint.battle.state.players[0].hand.map(card=>card.cardId),['reef_scout','mana_burst','river_lizard','sheep_hex']);
       await drag(scout,page.locator('.friendly-board'));
       await guide('attack-stat').waitFor();
       const explanation=page.locator('[data-tutorial-explanation="attack-stat"]');
@@ -123,7 +126,56 @@ test('D179 first-turn arrows and actual play at three landscape sizes',{timeout:
       await activate(toggle);
       assert.equal(await toggle.getAttribute('aria-expanded'),'true');
       assert.equal(await explanation.isVisible(),true);
+      for(const id of ['attack-stat','health-stat','attack-demo']){
+        await guide(id).waitFor();
+        await activate(page.locator(`[data-tutorial-explanation="${id}"]`));
+      }
+      await guide('end-turn').waitFor();
+      await advance(4);
+      const choice=(await read()).battle.state;
+      assert.deepEqual(choice.players[1].board.map(unit=>unit.cardId),['night_cat','night_cat']);
+      assert.deepEqual(choice.players[0].hand.map(card=>card.cardId),['mana_burst','river_lizard','sheep_hex']);
+      assert.equal(await page.locator('[data-tutorial-guide]').count(),0);
+      await openHand();
+      const answer=width===640?'river_lizard':'mana_burst';
+      await drag(page.locator(`.battle-hand [data-preview-card="${answer}"]`),page.locator('.friendly-board'));
+      await page.waitForFunction(({key,answer})=>!JSON.parse(localStorage.getItem(key)).battle.state.players[0].hand.some(card=>card.cardId===answer),{key,answer});
+      if(width===640){
+        await page.locator('.battle:not(.is-playing-fx) .end-turn:enabled').waitFor();
+        await activate(button('턴 종료'));
+        await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.winner===1,key);
+        assert.equal((await read()).battle.state.players[0].health,0);
+      }else{
+        assert.deepEqual((await read()).battle.state.players[1].board,[]);
+      }
     });
+});
+
+test('an old in-progress second lesson restarts at the new opening and then resumes normally',{timeout:45000},async t=>{
+  const old=runner(catalog,1).opponent().play('reef_scout').advance().state;
+  const {catalog:_,...state}=old;
+  state.players[0].health=5;
+  state.players[0].hand.push({cardId:'__coin',instanceId:'legacy-coin'});
+  const checkpoint={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:[]}};
+  const {page,button,read,turn}=await fixture(t,1280,800,false,{key,value:checkpoint});
+  await button('설정').click();
+  await button('튜토리얼 이어하기').click();
+  await button(/유리한 교환/).click();
+  await page.locator('[data-tutorial-explanation=intro]').click();
+  await turn();
+  const restarted=await read();
+  assert.deepEqual(restarted.completed,[0]);
+  assert.equal(restarted.battle.secondLessonRevision,1);
+  assert.equal(restarted.battle.state.turn,2);
+  assert.equal(restarted.battle.state.players[0].health,2);
+  assert.ok(!restarted.battle.state.players[0].hand.some(card=>card.cardId==='__coin'));
+  await page.reload();
+  await button('설정').click();
+  await button('튜토리얼 이어하기').click();
+  await button(/유리한 교환/).click();
+  await turn();
+  assert.equal(await page.locator('[data-tutorial-explanation=intro]').count(),0);
+  assert.deepEqual((await read()).battle.state,restarted.battle.state);
 });
 
 test('migrates a copied six-game save, preserves its old key, and keeps a new checkpoint after reload',{timeout:45000},async t=>{

@@ -23,7 +23,7 @@ test('D179 provides five battles, two legal 30-card decks per battle and the exp
     assert.equal(battle.state.firstPlayer,1);
     if(index===0)assert.equal(game.players[0].hand.length,0);
     if(index===2)battle.move({type:'mulligan',replace:[]});
-    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index===0?0:1);
+    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index<2?0:1);
   }
   assert.equal(catalog.tutorial_training_titan,undefined);
 });
@@ -71,45 +71,60 @@ test('1. Early summon and two attacks win; delaying either loses to the wolf',()
 
 function favorable(omit){
   const b=runner(catalog,1);
-  b.opponent();
-  b.play('reef_scout');
-  b.advance();
-  if(omit!=='ping')b.power(b.enemy('reef_scout'));
-  b.attack('reef_scout',hero(1));
-  b.advance();
-  if(b.state.phase==='finished')return b.state;
+  const opening=b.state.players[0].hand.map(card=>card.cardId);
+  assert.deepEqual(opening,['reef_scout','mana_burst','river_lizard','sheep_hex']);
   assert.equal(b.state.players[0].health,2);
-  b.attack('reef_scout',hero(1));b.power(hero(1));
-  b.advance();
-  assert.equal(b.state.players[1].board.length,4);
-  assert.equal(b.state.players[1].board.filter(unit=>unit.keywords?.includes('stealth')).length,2);
-  if(omit!=='area'){
-    b.play('mana_burst');
+  b.opponent().play('reef_scout').advance();
+  assert.equal(elapsed(b.state),2);
+  assert.deepEqual(b.state.players[0].hand.map(card=>card.cardId),opening.slice(1));
+  assert.deepEqual(b.state.players[1].board.map(unit=>[
+    unit.cardId,unit.attack,unit.health,unit.keywords.includes('stealth'),
+  ]),[['night_cat',2,1,true],['night_cat',2,1,true]]);
+  if(omit==='area'||omit==='minion'){
+    if(omit==='minion')b.play('river_lizard');
+    b.attack('reef_scout',hero(1)).advance();
+    assert.match(b.state.history.at(-3).message,/공격 \(2\)$/);
+    return b.state;
+  }
+
+  b.play('mana_burst');
+  assert.equal(b.state.players[1].board.length,0);
+  b.attack('reef_scout',hero(1)).advance();
+  for(const turn of [3,4]){
+    assert.equal(elapsed(b.state),turn);
     assert.equal(b.state.players[1].board.length,0);
+    b.attack('reef_scout',hero(1)).power(hero(1)).advance();
   }
-  b.attack('reef_scout',hero(1));b.advance();
-  if(b.state.phase==='finished')return b.state;
   if(omit!=='poly')b.play('sheep_hex',b.enemy('arena_berserker'));
-  b.attack('reef_scout',hero(1));b.advance();
+  b.attack('reef_scout',hero(1)).advance();
   if(b.state.phase==='finished')return b.state;
+  assert.equal(b.state.players[0].health,1);
   assert.equal(b.state.players[1].board.find(unit=>unit.cardId==='arena_master').health,6);
+  const sheep=b.state.players[1].board.find(unit=>unit.cardId!=='arena_master');
+  assert.equal(sheep.attack,1);
+  assert.equal(sheep.health,1);
+  if(omit!=='sheep')b.power(minion(sheep.instanceId));
   if(omit!=='fireball'){
-    b.play('flame_sphere',b.enemy('arena_master'));
-    const sheep=b.state.players[1].board[0];
-    if(sheep)b.power(minion(sheep.instanceId));
-    b.attack('reef_scout',hero(1));
+    b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1));
   }
   b.advance();
+  if(omit==='sheep'){
+    const sheepName=b.state.catalog[sheep.cardId].name;
+    const hits=b.state.history.filter(event=>event.player===1&&event.message.startsWith(sheepName+' →')&&event.message.endsWith('공격 (1)'));
+    assert.deepEqual(hits.map(event=>event.turn),[11,13]);
+  }
   if(b.state.phase==='finished')return b.state;
-  b.play('flame_sphere',hero(1));b.power(hero(1));b.attack('reef_scout',hero(1));
+  b.play('flame_sphere',hero(1)).attack('reef_scout',hero(1));
   return b.state;
 }
-test('2. Mage tools win and omitting each tool causes a normal separate defeat',()=>{
+
+test('2. Clearing both stealth minions wins; choosing a minion, skipping removal or leaving the sheep loses to attacks',()=>{
   assert.equal(favorable().winner,0);
-  for(const omit of ['ping','area','poly','fireball']){
+  for(const omit of ['area','minion','poly','sheep','fireball']){
     const state=favorable(omit);
     assert.equal(state.winner,1,omit);
-    assert.equal(state.reason,'health');
+    assert.equal(state.reason,'health',omit);
+    assert.equal(state.players[0].health,0,omit);
   }
 });
 

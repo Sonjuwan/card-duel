@@ -26,83 +26,17 @@
       "seats": [
         {
           "hero": "mage",
-          "health": 5,
-          "opening": [
-            "reef_scout",
-            "mana_burst",
-            "sheep_hex",
-            "flame_sphere"
-          ],
-          "draws": [
-            "alexstrasza",
-            "malygos",
-            "ysera",
-            "nozdormu",
-            "onyxia",
-            "deathwing",
-            "flame_sphere",
-            "arena_master"
-          ],
-          "remaining": [
-            "ice_shard",
-            "ice_shard",
-            "mana_burst",
-            "sheep_hex",
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "wolf",
-            "recruit",
-            "recruit",
-            "ogre",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden",
-            "stone_warden"
-          ]
+          "health": 2,
+          "opening": ["reef_scout", "mana_burst", "river_lizard", "sheep_hex"],
+          "draws": ["flame_sphere", "flame_sphere"],
+          "remaining": []
         },
         {
           "hero": "mage",
           "health": 20,
-          "opening": [
-            "reef_scout",
-            "ice_shard",
-            "night_cat"
-          ],
-          "draws": [
-            "reef_scout",
-            "arena_berserker",
-            "night_cat",
-            "deckhand",
-            "arena_master",
-            "ogre",
-            "snow_brute",
-            "stone_warden"
-          ],
-          "remaining": [
-            "ice_shard",
-            "mana_burst",
-            "mana_burst",
-            "sheep_hex",
-            "sheep_hex",
-            "flame_sphere",
-            "flame_sphere",
-            "frost_guard",
-            "frost_guard",
-            "river_lizard",
-            "river_lizard",
-            "wolf",
-            "wolf",
-            "recruit",
-            "recruit",
-            "ogre",
-            "iron_bear",
-            "iron_bear",
-            "stone_warden"
-          ]
+          "opening": ["night_cat", "night_cat", "arena_berserker"],
+          "draws": ["arena_master", "ogre"],
+          "remaining": []
         }
       ]
     },

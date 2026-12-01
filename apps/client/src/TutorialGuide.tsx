@@ -4,11 +4,9 @@ import type {GameState} from '../../../packages/engine/src/index.ts';
 interface Step {id:string; text:string; from:string; to?:string; reading?:boolean}
 const hand='.folded-hand';
 const board='.friendly-board .minion-row';
-const enemyBoard='.enemy-board .minion-row';
 const foe='.enemy-hero-zone .hero-portrait';
 const ownHero='.self-hero-zone .hero-portrait';
 const end='.end-turn:not(:disabled)';
-const power='[data-action-source="power"]';
 const minion=(id:string)=>`[data-preview-minion="${id}"]`;
 const visible=(node:Element|null)=>Boolean(node?.getClientRects().length&&getComputedStyle(node).visibility==='visible');
 
@@ -42,17 +40,12 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
     return steps.find(step=>!seen.has(step.id));
   }
   if(index===1){
-    const ping=enemy.board.find(unit=>unit.cardId==='reef_scout'&&unit.health===1);
-    if(turn===2&&ping&&!own.heroPowerUsed&&own.mana>=2)
-      return {id:'fireblast',from:power,to:minion(ping.instanceId),text:'영웅 능력으로 생명력이 1인 적 하수인을 제거하세요.'};
-    if(turn===4&&playable('mana_burst')&&enemy.board.length===4&&enemy.board.every(unit=>unit.health===1))
-      return {id:'area',from:showCard('mana_burst'),to:enemyBoard,text:'신비한 폭발로 은신한 적까지 한꺼번에 제거하세요.'};
     const berserker=enemy.board.find(unit=>unit.cardId==='arena_berserker');
     if(turn===5&&berserker&&playable('sheep_hex'))return {id:'polymorph',from:showCard('sheep_hex'),to:minion(berserker.instanceId),text:'광전사는 피해를 받고 살아남으면 강해져요. 변이로 1/1 양으로 바꾸세요.'};
     const taunt=enemy.board.find(unit=>unit.cardId==='arena_master');
     if(turn===6&&taunt&&playable('flame_sphere'))return {id:'fireball',from:showCard('flame_sphere'),to:minion(taunt.instanceId),text:'화염구의 피해 6으로 생명력이 6인 도발을 제거하세요.'};
   }
-  if(index<2&&scout&&field.querySelector(minion(scout.instanceId)+'.is-ready')&&!seen.has('first-attack'))
+  if((index===0||index===1&&turn>2)&&scout&&field.querySelector(minion(scout.instanceId)+'.is-ready')&&!seen.has('first-attack'))
     return {id:'first-attack',from:minion(scout.instanceId),to:foe,text:'약탈꾼을 상대 영웅에게 끌어 놓아 공격하세요.'};
   if(index===2){
     if(turn===1&&playable('__coin')&&!seen.has('keep-coin'))return {id:'keep-coin',from:showCard('__coin'),text:'동전은 이번 턴 마나를 1 늘려요. 늑대가 나오면 써 보세요.',reading:true};
