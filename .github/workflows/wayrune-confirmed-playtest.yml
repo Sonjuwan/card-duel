@@ -1,0 +1,40 @@
+name: Deploy verified Wayrune v0.371.0 to Dawn playtest
+on:
+  push:
+    branches: [ops/wayrune-confirmed-playtest]
+permissions:
+  contents: write
+concurrency:
+  group: wayrune-dawn-playtest-publication
+  cancel-in-progress: false
+jobs:
+  validate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run verify:release-baseline
+      - run: npm run build:solo-app
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          node --test test/tutorial.test.mjs apps/client/test/solo-app.test.mjs
+          node --test apps/client/test/wayrune-confirmed-browser.test.mjs apps/client/test/adventure-deck-detail-browser.test.mjs apps/client/test/arena-entry-browser.test.mjs
+      - name: Publish only the dawn-playtest build
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin gh-pages
+          test "$(git rev-parse FETCH_HEAD)" = 598f90d042c0a6ca151115827e28528b10cbe140
+          git worktree add --detach "$RUNNER_TEMP/wayrune-pages" FETCH_HEAD
+          cp -a dist/solo-app/. "$RUNNER_TEMP/wayrune-pages/dawn-playtest/"
+          cd "$RUNNER_TEMP/wayrune-pages"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- dawn-playtest/
+          git diff --cached --name-only | awk '!/^dawn-playtest\// { invalid=1 } END { exit invalid }'
+          git commit -m "Publish Wayrune v0.371.0 to Dawn playtest from 42536ee"
+          git push origin HEAD:refs/heads/gh-pages
