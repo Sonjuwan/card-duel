@@ -1,0 +1,20 @@
+{
+  "decisionId": "D215",
+  "extends": "D214",
+  "status": "confirmed",
+  "scope": {
+    "lesson": 2,
+    "layout": "mobile-landscape"
+  },
+  "whenHandCoversStat": "wait-at-current-step",
+  "resume": "when-stat-is-visible",
+  "handToggleAdvancesExplanation": false,
+  "statTargets": [
+    "attack",
+    "health"
+  ],
+  "viewports": [
+    "640x300",
+    "844x390"
+  ]
+}
