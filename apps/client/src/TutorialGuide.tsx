@@ -96,19 +96,23 @@ function center(field:HTMLElement,selector:string):Point|undefined{
   return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
 }
 
+function measureGuide(state:GameState,index:number,field:HTMLElement,shown:Set<string>):GuideFrame|undefined{
+  const step=nextStep(state,index,field,shown);
+  const from=step&&center(field,step.from);
+  if(!step||!from)return;
+  const tip=step.to?center(field,step.to):from;
+  if(!tip)return;
+  const origin=step.to?from:{x:from.x,y:Math.max(3,from.y-29)};
+  return {step,from:origin,to:tip};
+}
+
 export function TutorialGuide({field,state,index,shown,intro,dismissIntro,remember}:{field:HTMLElement;state:GameState;index:number;shown:Set<string>;intro:string;dismissIntro:()=>void;remember:()=>void}){
   const [frame,setFrame]=useState<GuideFrame>();
   useEffect(()=>{
     const update=()=>{
-      const step=nextStep(state,index,field,shown);
-      const from=step&&center(field,step.from);
-      const to=step?.to?center(field,step.to):from?{x:from.x,y:from.y+12}:undefined;
-      if(!step||!from||!to){setFrame(undefined);return;}
-
-      const origin=!step.to?{x:from.x,y:Math.max(3,from.y-29)}:from;
-      const tip=step.to?to:from;
-      setFrame(old=>old?.step.id===step.id&&old.step.text===step.text&&old.from.x===origin.x&&old.from.y===origin.y&&old.to.x===tip.x&&old.to.y===tip.y
-        ?old:{step,from:origin,to:tip});
+      const frame=measureGuide(state,index,field,shown);
+      setFrame(old=>old&&frame&&old.step.id===frame.step.id&&old.step.text===frame.step.text&&
+        old.from.x===frame.from.x&&old.from.y===frame.from.y&&old.to.x===frame.to.x&&old.to.y===frame.to.y?old:frame);
     };
     update();
     const timer=setInterval(update,100);
@@ -125,7 +129,7 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
     {step.reading?<Explanation key={step.id} id={step.id} text={step.text} advance={()=>{
       if(shown.has(step.id))return;
       shown.add(step.id);
-      setFrame(undefined);
+      setFrame(measureGuide(state,index,field,shown));
       remember();
     }}/>:<p role="status" className="adventure-training-hint">{step.text}</p>}
     <svg aria-hidden="true">
