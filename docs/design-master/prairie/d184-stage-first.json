@@ -1,0 +1,11 @@
+{
+  "decisionId": "D184",
+  "status": "CONFIRMED",
+  "taskId": "T003",
+  "stageCount": 15,
+  "stageDetailWaitsForClassRedesign": false,
+  "cardBaseline": "VERIFIABLE_RUNTIME_CATALOGUE",
+  "provisionalAssignments": true,
+  "reconcileLaterBy": "CARD_ID",
+  "finalBossImplementation": "DEFERRED_D161"
+}
