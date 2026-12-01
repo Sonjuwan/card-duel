@@ -33,7 +33,7 @@ test('Wayrune landscape journey and collection fit the viewport',{timeout:150000
       await page.locator('.dawn-objectives progress').waitFor();
       const measureJourney=()=>page.evaluate(()=>{
         const page=document.querySelector('.dawn-page'),body=page.querySelector('.dawn-content')??page;
-        const boss=page.querySelector('.dawn-objectives').getBoundingClientRect();
+        const boss=page.querySelector('.dawn-objectives, .wayrune-arena-actions').getBoundingClientRect();
         const button=page.querySelector('.dawn-heading .dawn-back')??document.querySelector('.floating-home button');
         const title=page.querySelector('.dawn-heading h2').getBoundingClientRect(),back=button.getBoundingClientRect();
         return {right:boss.right,scrollWidth:body.scrollWidth,clientWidth:body.clientWidth,
@@ -56,7 +56,7 @@ test('Wayrune landscape journey and collection fit the viewport',{timeout:150000
       if(!baseline){
         assert.ok(arena.right<=width&&arena.scrollWidth<=arena.clientWidth+1&&!arena.overlap,JSON.stringify(arena));
         await page.locator('.wayrune-honor').click();
-        await page.getByRole('dialog',{name:'투기장 명예 등급'}).getByRole('button',{name:'닫기'}).click();
+        await page.getByRole('dialog',{name:/명예 등급/}).getByRole('button',{name:'닫기'}).click();
       }
       await click('뒤로');await click('뒤로');await click('카드 도감');
       const measureBook=()=>page.locator('.collection-book').evaluate(book=>{

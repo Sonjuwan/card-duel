@@ -39,13 +39,11 @@ async function fixture(t,width,height,mobile,prepare){
     await activate(button('플레이'));
     await activate(button('모험'));
     const chapter=button('튜토리얼');
-    if(await chapter.isVisible())await activate(chapter);
-    const selector=button('챕터 선택');
+    const prairieSelector=page.getByRole('region',{name:'모험 · 여명의 길목'}).getByRole('button',{name:'챕터 선택'});
     const map=page.getByRole('region',{name:'튜토리얼 모험 지도'});
-    if(!await map.isVisible()){
-      if(await selector.isVisible())await activate(selector);
-      if(await chapter.isVisible())await activate(chapter);
-    }
+    await chapter.or(prairieSelector).or(map).first().waitFor();
+    if(await prairieSelector.isVisible())await activate(prairieSelector);
+    if(await chapter.isVisible())await activate(chapter);
     await map.waitFor();
   };
   const read=(from=key)=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),from);

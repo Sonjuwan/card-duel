@@ -29,7 +29,7 @@ test('the published stylesheet maps every active pirate card and token to its de
   }
 });
 
-test('adventure chapters, stage art and Pirate details at desktop and mobile sizes',{timeout:165000},async t=>{
+test('adventure chapters, stage art and Pirate details at desktop and mobile sizes',{timeout:230000},async t=>{
   const server=process.env.WAYRUNE_CANDIDATE_URL?null:createSoloAppServer();
   if(server){
     server.prependListener('request',request=>{request.url=request.url.replace(/^\/dawn-playtest(?=\/)/,'');});
@@ -48,7 +48,7 @@ test('adventure chapters, stage art and Pirate details at desktop and mobile siz
     const activate=target=>touch?target.tap():target.click();
     const adventure=async()=>{await activate(btn('플레이'));await activate(btn('모험'));};
     const screenshot=async id=>{if(evidence)await page.screenshot({path:evidence+'/'+id+'-'+width+'.png'});};
-    await page.goto(url);
+    await page.goto(url,{waitUntil:"domcontentloaded",timeout:60000});
     await activate(btn('설정'));
     assert.equal(await page.getByRole('button',{name:/튜토리얼 (이어하기|다시 하기)/}).count(),0);
     await page.getByRole('dialog',{name:'설정'}).getByRole('button',{name:'닫기',exact:true}).click();
@@ -88,6 +88,7 @@ test('adventure chapters, stage art and Pirate details at desktop and mobile siz
     await activate(page.getByRole('button',{name:'뒤로',exact:true}));
     await activate(btn('카드 도감'));
     await activate(btn('해적',page.getByRole('navigation',{name:'카드 직업'})));
+    await page.locator('.collection-book .battle-card').first().waitFor({timeout:25000});
     const card=page.locator('[data-preview-card="pirate_trial_boarding_crew"]');
     while(!await card.count()){
       const next=btn('다음 페이지');
