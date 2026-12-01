@@ -1,0 +1,916 @@
+{
+  "decision": "D184",
+  "designCommit": "2ced6c55b117b6cbe154026f7a51b709ef29dd25",
+  "version": "v0.31.0",
+  "catalogSha256": "260d708c6c3ed2fa2a691e882be66891706653ab10f994a758674f3e226b0732",
+  "publicCommit": "e122e24bf647f4d7a1b97fc988bca5cbb61c488f",
+  "pirateCommit": "5813604314003503f8510c27867b53cbbd265846",
+  "regular": 540,
+  "publicBaseline": 480,
+  "pirateCandidate": 60,
+  "minorBosses": 15,
+  "exclusive": 540,
+  "temporaryBasics": 37,
+  "rewards": {
+    "class": 135,
+    "neutral": 114,
+    "unique": 249
+  },
+  "deferredFinalBossLegendarySlot": "deathwing",
+  "validationMode": "isolated engine harness with noncollectible, seat-scoped exclusive cards; no game assets, save or deployment modified",
+  "simulations": [
+    {
+      "deckId": "prairie_s01_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18010,
+      "actions": 112,
+      "turn": 27,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s01_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18011,
+      "actions": 128,
+      "turn": 31,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s01_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18012,
+      "actions": 91,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s01_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18013,
+      "actions": 60,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s01_pirate_aggro",
+      "source": "pirateOfflineCandidate",
+      "seed": 18018,
+      "actions": 78,
+      "turn": 20,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s02_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18020,
+      "actions": 98,
+      "turn": 22,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s02_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18021,
+      "actions": 175,
+      "turn": 43,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s02_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18022,
+      "actions": 86,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s02_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18023,
+      "actions": 59,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s02_pirate_midrange",
+      "source": "pirateOfflineCandidate",
+      "seed": 18028,
+      "actions": 129,
+      "turn": 29,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s03_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18030,
+      "actions": 179,
+      "turn": 44,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s03_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18031,
+      "actions": 140,
+      "turn": 31,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s03_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18032,
+      "actions": 122,
+      "turn": 29,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s03_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18033,
+      "actions": 74,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s03_pirate_control",
+      "source": "pirateOfflineCandidate",
+      "seed": 18038,
+      "actions": 155,
+      "turn": 38,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s04_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18040,
+      "actions": 92,
+      "turn": 22,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s04_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18041,
+      "actions": 95,
+      "turn": 25,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s04_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18042,
+      "actions": 63,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s04_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18043,
+      "actions": 71,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s04_pirate_big",
+      "source": "pirateOfflineCandidate",
+      "seed": 18048,
+      "actions": 104,
+      "turn": 27,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s05_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18050,
+      "actions": 62,
+      "turn": 15,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s05_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18051,
+      "actions": 129,
+      "turn": 30,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s05_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18052,
+      "actions": 46,
+      "turn": 13,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s05_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18053,
+      "actions": 68,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s05_pirate_aggro",
+      "source": "pirateOfflineCandidate",
+      "seed": 18058,
+      "actions": 59,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s06_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18060,
+      "actions": 160,
+      "turn": 41,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s06_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18061,
+      "actions": 110,
+      "turn": 25,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s06_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18062,
+      "actions": 113,
+      "turn": 27,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s06_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18063,
+      "actions": 76,
+      "turn": 20,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s06_pirate_midrange",
+      "source": "pirateOfflineCandidate",
+      "seed": 18068,
+      "actions": 73,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s07_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18070,
+      "actions": 86,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s07_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18071,
+      "actions": 75,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s07_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18072,
+      "actions": 81,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s07_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18073,
+      "actions": 86,
+      "turn": 23,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s07_pirate_control",
+      "source": "pirateOfflineCandidate",
+      "seed": 18078,
+      "actions": 103,
+      "turn": 25,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s08_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18080,
+      "actions": 45,
+      "turn": 12,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s08_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18081,
+      "actions": 71,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s08_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18082,
+      "actions": 119,
+      "turn": 29,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s08_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18083,
+      "actions": 90,
+      "turn": 25,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s08_pirate_big",
+      "source": "pirateOfflineCandidate",
+      "seed": 18088,
+      "actions": 100,
+      "turn": 27,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s09_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18090,
+      "actions": 55,
+      "turn": 13,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s09_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18091,
+      "actions": 96,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s09_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18092,
+      "actions": 62,
+      "turn": 15,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s09_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18093,
+      "actions": 94,
+      "turn": 25,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s09_pirate_aggro",
+      "source": "pirateOfflineCandidate",
+      "seed": 18098,
+      "actions": 129,
+      "turn": 31,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s10_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18100,
+      "actions": 66,
+      "turn": 15,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s10_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18101,
+      "actions": 76,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s10_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18102,
+      "actions": 54,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s10_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18103,
+      "actions": 86,
+      "turn": 23,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s10_pirate_midrange",
+      "source": "pirateOfflineCandidate",
+      "seed": 18108,
+      "actions": 80,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s11_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18110,
+      "actions": 66,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s11_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18111,
+      "actions": 82,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s11_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18112,
+      "actions": 132,
+      "turn": 33,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s11_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18113,
+      "actions": 76,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s11_pirate_control",
+      "source": "pirateOfflineCandidate",
+      "seed": 18118,
+      "actions": 113,
+      "turn": 29,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s12_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18120,
+      "actions": 189,
+      "turn": 46,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s12_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18121,
+      "actions": 162,
+      "turn": 39,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s12_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18122,
+      "actions": 89,
+      "turn": 24,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s12_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18123,
+      "actions": 68,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s12_pirate_big",
+      "source": "pirateOfflineCandidate",
+      "seed": 18128,
+      "actions": 91,
+      "turn": 23,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s13_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18130,
+      "actions": 96,
+      "turn": 22,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s13_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18131,
+      "actions": 58,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s13_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18132,
+      "actions": 72,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s13_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18133,
+      "actions": 77,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s13_pirate_aggro",
+      "source": "pirateOfflineCandidate",
+      "seed": 18138,
+      "actions": 86,
+      "turn": 22,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s14_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18140,
+      "actions": 70,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s14_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18141,
+      "actions": 85,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s14_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18142,
+      "actions": 71,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s14_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18143,
+      "actions": 57,
+      "turn": 17,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s14_pirate_midrange",
+      "source": "pirateOfflineCandidate",
+      "seed": 18148,
+      "actions": 77,
+      "turn": 19,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": true
+    },
+    {
+      "deckId": "prairie_s15_warrior_aggro",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18150,
+      "actions": 131,
+      "turn": 30,
+      "winner": 1,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s15_shaman_midrange",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18151,
+      "actions": 108,
+      "turn": 23,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s15_paladin_control",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18152,
+      "actions": 87,
+      "turn": 23,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s15_hunter_big",
+      "source": "publicBasePlusProposedExclusive",
+      "seed": 18153,
+      "actions": 74,
+      "turn": 21,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    },
+    {
+      "deckId": "prairie_s15_pirate_control",
+      "source": "pirateOfflineCandidate",
+      "seed": 18158,
+      "actions": 93,
+      "turn": 24,
+      "winner": 0,
+      "reason": "health",
+      "observedExclusivePlay": false
+    }
+  ],
+  "bossDeckSmokes": [
+    {
+      "bossId": "prairie_s01_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19001,
+      "actions": 66,
+      "turn": 16,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s02_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19002,
+      "actions": 110,
+      "turn": 28,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s03_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19003,
+      "actions": 59,
+      "turn": 16,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s04_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19004,
+      "actions": 93,
+      "turn": 21,
+      "winner": 1,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s05_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19005,
+      "actions": 94,
+      "turn": 24,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s06_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19006,
+      "actions": 111,
+      "turn": 28,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s07_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19007,
+      "actions": 71,
+      "turn": 18,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s08_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19008,
+      "actions": 124,
+      "turn": 30,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s09_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19009,
+      "actions": 94,
+      "turn": 24,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s10_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19010,
+      "actions": 62,
+      "turn": 16,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s11_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19011,
+      "actions": 117,
+      "turn": 29,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s12_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19012,
+      "actions": 84,
+      "turn": 20,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s13_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19013,
+      "actions": 119,
+      "turn": 30,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s14_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19014,
+      "actions": 131,
+      "turn": 30,
+      "winner": 0,
+      "reason": "health"
+    },
+    {
+      "bossId": "prairie_s15_boss",
+      "power": "standardClassPowerProxy",
+      "seed": 19015,
+      "actions": 76,
+      "turn": 20,
+      "winner": 0,
+      "reason": "health"
+    }
+  ],
+  "controlledExclusivePlays": 540,
+  "lowerAggroCurveThanBig": 135,
+  "bigDecksWithAtLeastFiveCost6Plus": 135,
+  "publicVersion": "v0.366.0",
+  "stableVersion": "v0.365.0",
+  "stableCommit": "69c9b55aceac20fcdef0eb626c99524b8e6f5b17"
+}

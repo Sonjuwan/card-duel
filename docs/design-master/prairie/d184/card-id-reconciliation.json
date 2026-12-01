@@ -1,0 +1,35 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "baseline": "v0.31.0",
+  "replacements": [
+    {
+      "previousId": "pirate_trial_supply_deckhand",
+      "currentId": "pirate_trial_eat_tangerine",
+      "decision": "D166",
+      "stageId": "prairie_s01",
+      "deckImpact": "1코 1/2 방어도 하수인이 4코 지연 회복 주문으로 바뀐다. 저비용 전개에 재사용할 수 없으며 현재 편성은 새 후보 정의에 맞춰 생성했다.",
+      "rewardImpact": "해적 일반 지급 자리 한 개를 교체한다. 구형 ID는 저장 변환 대상으로 취급하지 않는다."
+    }
+  ],
+  "sameId": {
+    "policy": "같은 ID의 런타임 정의를 다시 로드해 비용·유형·등급·직업·효과 변경을 비교한다.",
+    "checks": [
+      "곡선 버킷",
+      "초반/마무리 카드와 템포",
+      "조건·대상·생성 토큰",
+      "편입 한도",
+      "보상 등급 및 249 집합 검산"
+    ]
+  },
+  "removedId": {
+    "policy": "덱·전용 카드·소보스·보상에서 ID 검색 후 승인 대체 ID와 영향을 기록하고 미해결 참조는 실패 처리한다.",
+    "required": [
+      "previousId",
+      "currentId",
+      "decision",
+      "stageId",
+      "deckImpact",
+      "rewardImpact"
+    ]
+  }
+}
