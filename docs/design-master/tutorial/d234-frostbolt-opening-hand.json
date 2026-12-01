@@ -1,0 +1,16 @@
+{
+  "decisionId": "D234",
+  "status": "CONFIRMED",
+  "lesson": 4,
+  "scene": "opponent-turn-three-taunt-and-growth",
+  "removeFromPlayerOpeningHand": [
+    "wolf"
+  ],
+  "practice": "target-growth-behind-taunt-with-ice-shard",
+  "validate": [
+    "respond-to-taunt-and-growth",
+    "survive-first-eight-damage-hit",
+    "exact-lethal-on-next-player-turn"
+  ],
+  "replacementLine": "pending-validation"
+}
