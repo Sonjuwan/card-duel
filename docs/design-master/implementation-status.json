@@ -1656,6 +1656,33 @@
         "완료한 튜토리얼 재생과 기존 기록·카드 보존",
         "가로 휴대폰 중앙 상단 버튼"
       ]
+    },
+    {
+      "id": "I109",
+      "task": "T005",
+      "area": "해적 삽화와 모험·튜토리얼 통합 공개 플레이테스트",
+      "state": "VERIFIED",
+      "decisionId": "D204",
+      "observed": "2026-12-01",
+      "evidence": "handoffs/2026-12-01-team-1-to-6-wayrune-v0371.md",
+      "scope": "D155·D158·D200–D205; 해적 수집 카드 25장·토큰 3종 전용 삽화와 장면 WebP 16개, 종족·모험 표시, 모험 대챕터 선택과 튜토리얼 개정",
+      "implementation": {
+        "branch": "codex/wayrune-confirmed-integration",
+        "commit": "42536eed1e026a9170aee6bcc73faaabb31939e8",
+        "designCommit": "3950adc673060534b8a6a4a8e3dc940bfd5a98b7",
+        "deploymentCommit": "68b0b7a213d581dfa902f655deae89ad10801b0a",
+        "version": "v0.371.0",
+        "cardVersion": "v0.31.0",
+        "release": "106136d85efd06c4f701956bc3377c2985ecb22a8efb5a1dcb01bd0ce462fe92",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "tests": "타입·기획·고정 데이터 검사, 전체 회귀 1,147건, PWA 20건, Chromium 3크기 및 복제 정식 저장",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46614790659"
+      },
+      "unverified": [
+        "D191 총검 후속 근접 연출",
+        "물리 단말과 iOS Safari",
+        "정식 승격"
+      ]
     }
   ]
 }
