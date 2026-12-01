@@ -518,6 +518,20 @@
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "tests": "전체 회귀 1,151건과 개발자 성장 HTTP 단독 1건, 타입 및 출시 기준 데이터, PWA 무결성, Chromium 통합 및 기존 정식 PWA 업데이트, 공개 파일 9개 대조",
         "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46688272995"
+      },
+      "officialV0373": {
+        "decisionId": "D226",
+        "record": "I120",
+        "branch": "release/v0.373.0",
+        "commit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "5f6abf42f5ecefef7d6f7f10250ac7cf864e0a55",
+        "version": "v0.373.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "94762415a18ba18df78390e0d91e5b080bd24901",
+        "release": "67be19a8c28cad6900e8cee2dbf89e298270f8fd314e636c66f7a69d1e1fcb72",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46694342916",
+        "tests": "전체 회귀 1,152건, Chromium 집중 8건, 타입, 출시·후보 카드 검사, PWA 빌드·무결성·직전 정식 업데이트, 공개 파일 9개 대조"
       }
     },
     {

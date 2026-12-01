@@ -1852,6 +1852,32 @@
         "사용자 지정 비공개 GitHub 저장소 실제 전송 및 인증 만료",
         "사용자 Windows 노트북의 폴더 선택창과 Git Credential Manager"
       ]
+    },
+    {
+      "id": "I120",
+      "task": "T023",
+      "area": "통합 정식 배포",
+      "state": "VERIFIED",
+      "decisionId": "D226",
+      "observed": "2026-12-02",
+      "evidence": "IMPLEMENTATION_STATUS.md · I120",
+      "scope": "I116·I118 통합 v0.373.0 정식 승격",
+      "implementation": {
+        "branch": "release/v0.373.0",
+        "commit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "5f6abf42f5ecefef7d6f7f10250ac7cf864e0a55",
+        "version": "v0.373.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "94762415a18ba18df78390e0d91e5b080bd24901",
+        "release": "67be19a8c28cad6900e8cee2dbf89e298270f8fd314e636c66f7a69d1e1fcb72",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46694342916",
+        "tests": "전체 회귀 1,152건, Chromium 집중 8건, 타입, 출시·후보 카드 검사, PWA 빌드·무결성·직전 정식 업데이트, 공개 파일 9개 대조"
+      },
+      "unverified": [
+        "물리 단말",
+        "iOS Safari"
+      ]
     }
   ]
 }

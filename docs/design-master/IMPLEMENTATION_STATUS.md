@@ -557,3 +557,9 @@ T005 · D224. 정식 v0.372.0의 가로 UI에서 사제와 사냥꾼이 둘 다 
 - Windows x64 CI에서 원래 `c8adba8`로 만든 경기 사본을 패키지에 가져와 중복 없이 이어서 실행하고 저장·종료했다. 실제 사용자 노트북의 폴더 선택창·Git Credential Manager 연결은 미검증이다. [Windows 검증](https://github.com/Sonjuwan/card-duel/actions/runs/46693805444) · [ZIP](https://github.com/Sonjuwan/card-duel/actions/runs/46693805444/artifacts/15511687350)
 
 T001 · D225. 키워드 교차 활용 원칙을 확정했다. 개별 카드 설계와 적용은 별도 승인 범위다.
+
+## T023 · I120 · 통합 v0.373.0 정식 배포
+
+- 기획 `5f6abf4`. [I116 모바일 튜토리얼 후보](https://github.com/Sonjuwan/card-duel/commit/462dc567e1aee1f773b373c9994666a0085c1313)와 [I118 UI 후보](https://github.com/Sonjuwan/card-duel/commit/b6b7c64bd264bb22f246b79fe2079cba8d190544)를 기존 정식 소스 위에 통합했다. 6탄의 기존 일반 피해 패배·재도전 회귀를 유지했다. 카드 v0.32.0.
+- 타입·출시 데이터·기획 후보 카드 검사, 전체 회귀 1,152건, 정식 설정 PWA 빌드와 무결성, 집중 Chromium 8건 통과. v0.372.0 PWA 업데이트에서 기존 도적 30장 덱과 진행 중 여정 첫 손패를 복원했다. 640×300·844×390·1280×800에서 모험·덱 선택·성장·카드도감과 6탄을 검증했다.
+- GitHub Pages에서 정식 v0.373.0 `67be19a8c28cad6900e8cee2dbf89e298270f8fd314e636c66f7a69d1e1fcb72`의 공개 파일 9개 일치를 확인했다. 공개 주소에서 844×390 6탄 복원·완료와 모바일 결과 터치 2건도 통과했다. 별도 공개 플레이테스트는 v0.371.0이다. 물리 기기·iOS Safari 미검증. [정식판](https://sonjuwan.github.io/card-duel/ui-preview/) · [소스](https://github.com/Sonjuwan/card-duel/commit/69a8e6ce19f580cfce12f283d67d13c6e272f7a0) · [배포 커밋](https://github.com/Sonjuwan/card-duel/commit/94762415a18ba18df78390e0d91e5b080bd24901) · [Pages 실행](https://github.com/Sonjuwan/card-duel/actions/runs/46694342916)
