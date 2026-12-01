@@ -1224,6 +1224,34 @@
         "물리 휴대폰과 iOS Safari",
         "정식 승격"
       ]
+    },
+    {
+      "id": "I090",
+      "task": "T033",
+      "area": "5경기 튜토리얼 정식 배포",
+      "state": "VERIFIED",
+      "decisionId": "D187",
+      "observed": "2026-12-01",
+      "evidence": "IMPLEMENTATION_STATUS.md · I090",
+      "scope": "정식 v0.368.0 배포 및 직전 정식판 덱·여정 복원. D179의 5판과 완료·초원길 진입 검증.",
+      "implementation": {
+        "branch": "codex/t033-five-battle-tutorial",
+        "commit": "987a6697a694dcf5dad1ea2e09e757687a3a665b",
+        "designCommit": "4a29a2dd5673f95760225975b28d24d387e5a3c0",
+        "previousOfficialSource": "dd0b046853dd7768630e477310fed73f509dc487",
+        "previousOfficialDeployment": "73bd5701718f05263608be3ae78b86ecdc2a20c4",
+        "version": "v0.368.0",
+        "cardVersion": "v0.31.0",
+        "deploymentCommit": "b81eb79cb3beeab9cd1697776e4a5d19e01e1b07",
+        "release": "f2ec36720e50056e75e5f55acc3dda4f98869696459d0e1d370c2e2a6c7eedb1",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46580446125",
+        "tests": "타입 검사, 승인 카드·AI 데이터, 튜토리얼 엔진 7건, 정식 프로덕션·PWA 빌드, PWA 캐시 20건, Chromium 정식 튜토리얼과 직전 정식판 복제 저장, 공개 파일 9개 바이트 대조"
+      },
+      "unverified": [
+        "물리 단말",
+        "iOS Safari"
+      ]
     }
   ]
 }

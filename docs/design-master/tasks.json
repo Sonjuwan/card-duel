@@ -568,9 +568,23 @@
         "release": "9d833ea8e68c9791914dc3f7d56b93248c9c20f4260e6e61196211a4bb08cc1b",
         "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
         "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46579869924",
-        "tests": "타입 검사, 승인 카탈로그·AI 체크섬, 회귀 1,141건(5판 집중 7건 포함), 프로덕션·PWA 빌드, 직전 배포 캐시 전환 포함 PWA 20건, 로컬 Chromium 1280×800·640×300·844×390, 공개 파일 9개 바이트 확인"
+        "tests": "타입 검사, 승인 카탈로그·AI 체크섬, 회귀 1,141건(5판 집중 7건 포함), 프로덕션·PWA 빌드, 직전 배포 캐시 전환 포함 PWA 20건, 로컬 Chromium 1280×800·640×300·844×390, 공개 파일 9개 바이트 확인",
+        "official": {
+          "branch": "codex/t033-five-battle-tutorial",
+          "commit": "987a6697a694dcf5dad1ea2e09e757687a3a665b",
+          "designCommit": "4a29a2dd5673f95760225975b28d24d387e5a3c0",
+          "previousOfficialSource": "dd0b046853dd7768630e477310fed73f509dc487",
+          "previousOfficialDeployment": "73bd5701718f05263608be3ae78b86ecdc2a20c4",
+          "version": "v0.368.0",
+          "cardVersion": "v0.31.0",
+          "deploymentCommit": "b81eb79cb3beeab9cd1697776e4a5d19e01e1b07",
+          "release": "f2ec36720e50056e75e5f55acc3dda4f98869696459d0e1d370c2e2a6c7eedb1",
+          "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+          "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46580446125",
+          "tests": "타입 검사, 승인 카드·AI 데이터, 튜토리얼 엔진 7건, 정식 프로덕션·PWA 빌드, PWA 캐시 20건, Chromium 정식 튜토리얼과 직전 정식판 복제 저장, 공개 파일 9개 바이트 대조"
+        }
       },
-      "notes": "I089. 플레이테스트 검증 완료. 6경기 체크포인트는 원문 보존 후 새 1경기 시작. 구 완료·건너뛰기 기록과 다른 게임 저장 보존. 정식 승격·물리 단말·iOS Safari 미확인."
+      "notes": "I089 공개 플레이테스트, I090 정식 배포 검증. 구 6경기 원문과 기존 완료·건너뛰기를 보존하며 진행 중 튜토리얼은 새 1경기 시작. 물리 단말·iOS Safari 미확인."
     }
   ]
 }
