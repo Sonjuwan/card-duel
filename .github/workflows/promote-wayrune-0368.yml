@@ -22,8 +22,9 @@ jobs:
           ref: gh-pages
           path: pages
       - run: npm ci
-      - run: npm run typecheck && npm run verify:release-baseline && npm test
+      - run: npm run typecheck && npm run verify:release-baseline
       - run: npm run build:solo-app && node apps/cli/serve-solo-app.mjs --verify dist/solo-app
+      - run: npm test
       - run: npx playwright install --with-deps chromium
       - name: Verify the update against the existing official package
         run: |
