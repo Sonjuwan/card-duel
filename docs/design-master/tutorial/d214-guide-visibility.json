@@ -1,0 +1,24 @@
+{
+  "decisionId": "D214",
+  "status": "confirmed",
+  "inputTarget": {
+    "arrowOrigin": "near-viewport-center",
+    "highlight": "large-dashed-circle",
+    "arrowEnd": "outside-circle-edge"
+  },
+  "statTarget": {
+    "stats": [
+      "attack",
+      "health"
+    ],
+    "arrowApproach": "diagonal-from-nearby-clear-space",
+    "highlight": "dashed-circle-around-number",
+    "preserveNumberVisibility": true
+  },
+  "inputPassthrough": true,
+  "viewports": [
+    "640x300",
+    "844x390",
+    "desktop"
+  ]
+}
