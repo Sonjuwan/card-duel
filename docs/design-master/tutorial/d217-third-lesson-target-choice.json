@@ -1,0 +1,10 @@
+{
+  "decisionId": "D217",
+  "status": "confirmed",
+  "extends": "D202",
+  "lesson": 3,
+  "playerTurn": 3,
+  "showWinningAttackTargetHint": false,
+  "showWinningAttackTargetHighlight": false,
+  "preserveBattleRules": true
+}
