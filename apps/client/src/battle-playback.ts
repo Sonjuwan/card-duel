@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import {flushSync} from 'react-dom';
 import { scaledBattleTiming } from '../../../packages/protocol.ts';
 import {stopBattleHaptics} from './battle-haptics.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
@@ -147,7 +148,12 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
       fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);
       return;
     }
-    if('motion' in frame)setMotion(frame.motion);
+    if('motion' in frame){
+      // Commit each timed pose independently when the browser has overdue
+      // callbacks. React must not batch the 160 ms lunge into contact.
+      if(frame.at>0&&frame.motion)flushSync(()=>setMotion(frame.motion));
+      else setMotion(frame.motion);
+    }
     if('secret' in frame)setSecret(frame.secret);
     if(frame.fx){
       const effect={id:++nextEffect.current,cue:frame.fx};
