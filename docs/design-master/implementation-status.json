@@ -2171,6 +2171,22 @@
       "state": "DOCUMENTED",
       "area": "튜토리얼 UI",
       "evidence": "IMPLEMENTATION_STATUS.md · I126"
+    },
+    {
+      "id": "I127",
+      "taskId": "T039",
+      "decisionId": "D254",
+      "state": "DOCUMENTED",
+      "area": "전투 투사체",
+      "evidence": "IMPLEMENTATION_STATUS.md · I127"
+    },
+    {
+      "id": "I128",
+      "taskId": "T040",
+      "decisionId": "D255",
+      "state": "DOCUMENTED",
+      "area": "튜토리얼 재시작",
+      "evidence": "IMPLEMENTATION_STATUS.md · I128"
     }
   ]
 }

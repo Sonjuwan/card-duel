@@ -1,0 +1,6 @@
+{
+  "decisionId": "D255",
+  "status": "CONFIRMED",
+  "scope": "튜토리얼 전투 중 ‘다시 시작하기’ 버튼으로 현재 경기를 시작 상태부터 다시 진행할 수 있게 한다. 이전 경기 완료 기록과 보유 카드·보상을 보존한다.",
+  "implementationStatus": "pending"
+}
