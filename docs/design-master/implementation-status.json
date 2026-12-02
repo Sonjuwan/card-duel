@@ -2251,6 +2251,20 @@
       "area": "카드",
       "state": "DOCUMENTED",
       "evidence": "IMPLEMENTATION_STATUS.md · I136"
+    },
+    {
+      "id": "I137",
+      "taskId": "T049",
+      "area": "턴 전환과 무기·영능 조준",
+      "state": "DOCUMENTED",
+      "decisionId": "D264",
+      "decisions": [
+        "D264",
+        "D265",
+        "D266",
+        "D267"
+      ],
+      "evidence": "IMPLEMENTATION_STATUS.md · I137"
     }
   ]
 }
