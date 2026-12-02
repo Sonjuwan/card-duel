@@ -188,6 +188,20 @@
         "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
         "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
         "deployment": "플레이테스트 로컬 검증 후보"
+      },
+      "v0374Release": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233",
+        "evidence": "IMPLEMENTATION_STATUS.md · I123"
       }
     },
     {
@@ -249,6 +263,20 @@
         "release": "e5a1f70752e8c71cd1c9143fe89293e8dab2f66cc7fcb6690922d9922b3af7be",
         "tests": "타입 검사, 기획 및 출시 데이터 검증, 전체 회귀 1,149건, Chromium 10건, PWA·독립 실행 22건, 프로덕션·PWA 빌드",
         "deployment": "플레이테스트 로컬 검증 후보"
+      },
+      "v0374Release": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233",
+        "evidence": "IMPLEMENTATION_STATUS.md · I123"
       }
     },
     {
@@ -532,6 +560,20 @@
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46694342916",
         "tests": "전체 회귀 1,152건, Chromium 집중 8건, 타입, 출시·후보 카드 검사, PWA 빌드·무결성·직전 정식 업데이트, 공개 파일 9개 대조"
+      },
+      "v0374Release": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233",
+        "evidence": "IMPLEMENTATION_STATUS.md · I123"
       }
     },
     {
@@ -812,13 +854,27 @@
         "designCommit": "a524335dbb1424de0869634974e8f177190a5858",
         "cardVersion": "v0.31.0",
         "tests": "타입 검사, 집중 엔진 8건, 전체 회귀 1,147건, Chromium 11건, 프로덕션·PWA 빌드, 기획 검증기와 릴리스 데이터 무결성"
+      },
+      "v0374Release": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233",
+        "evidence": "IMPLEMENTATION_STATUS.md · I123"
       }
     },
     {
       "id": "T034",
       "area": "튜토리얼·전투 UI",
       "title": "튜토리얼 장면 개편과 전투 손패 주문 공격력 표시",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "doc": "TUTORIAL_DESIGN.md",
       "decisionId": "D241",
       "decisions": [
@@ -836,17 +892,29 @@
       ],
       "acceptance": "1탄 가로 결과의 라벨·대비·버튼 경계 입력. 2탄 전장 정리와 8/8 및 화염구 마무리. 4탄 두 위협 정리·8/8 표시·정확한 승리와 재도전. 5탄 손패와 모든 튜토리얼의 빈 주문 10마나. 6탄 멀리건·드로우·손패 표식·완료·기존 저장. 공통 주문력 연출과 모바일 실기 검색 패널 재현. 새 저장 1~6탄과 기존 완료·카드 보유 기록을 검증한다.",
       "pending": [
-        "게임 코드 반영",
-        "브라우저 검증",
-        "모바일 실기 확인",
-        "정식 배포"
-      ]
+        "D243 실제 Android Chrome의 텍스트 선택과 Google 검색 패널 재현 및 수정. 물리 기기와 iOS Safari는 별도 검증 대기.",
+        "D231 실제 CPU 시간과 AI 독립 행동 간격의 상황별 기기 측정 및 각 속도에서 같은 상태·시드의 경기 재생 비교. 기존 로컬 AI는 앞 연출 대기를 적용했다."
+      ],
+      "v0374Release": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233",
+        "evidence": "IMPLEMENTATION_STATUS.md · I123"
+      }
     },
     {
       "id": "T035",
       "area": "전투 연출",
       "title": "전투 준비·타격 시간과 연속 카드 재생",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "doc": "BATTLE_ANIMATION.md",
       "decisionId": "D245",
       "decisions": [
@@ -860,10 +928,23 @@
       ],
       "acceptance": "PC와 640×300·844×390에서 카드 공개 3.8초 이상과 A→B→C→턴 종료 검증. 도발·돌진 표식 획득과 사운드 동기 확인. 공격 준비·투사체·광역기·피격 흔들림·사망과 후속 효과의 실제 프레임 순서 확인. 신비한 화살 기본 3발 약 5.2초, 반복 대상과 처치·주문력 조건, 비밀 인터럽트·AI 연속 행동 검증. 기존 저장 복원과 조작·튜토리얼 회귀.",
       "pending": [
-        "게임 코드 반영",
-        "브라우저 프레임 검증",
-        "정식 배포"
-      ]
+        "D231 실제 CPU 시간과 AI 독립 행동 간격의 상황별 기기 측정 및 각 속도에서 같은 상태·시드의 경기 재생 비교. 기존 로컬 AI는 앞 연출 대기를 적용했다.",
+        "도발·돌진과 개별 전투 효과 전부의 시청각 동기 실기 측정."
+      ],
+      "v0374Release": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233",
+        "evidence": "IMPLEMENTATION_STATUS.md · I123"
+      }
     }
   ]
 }

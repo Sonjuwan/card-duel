@@ -1904,7 +1904,8 @@
         "승인 변경의 실제 반영과 브라우저 검증",
         "모바일 검색 패널 발생 조작과 기종",
         "신규 편성·손패 연출의 정식 배포"
-      ]
+      ],
+      "followUp": "I123"
     },
     {
       "id": "I122",
@@ -1927,6 +1928,63 @@
         "새 큐와 시간 기준의 게임 반영",
         "PC·가로 브라우저 프레임과 모바일 실기",
         "정식 배포"
+      ],
+      "followUp": "I123"
+    },
+    {
+      "id": "I123",
+      "task": "T023",
+      "relatedTasks": [
+        "T005",
+        "T006",
+        "T033",
+        "T034",
+        "T035"
+      ],
+      "area": "전투·튜토리얼·공용 덱 정식 배포",
+      "state": "VERIFIED",
+      "decisionId": "D236",
+      "decisions": [
+        "D229",
+        "D231",
+        "D232",
+        "D233",
+        "D234",
+        "D235",
+        "D236",
+        "D237",
+        "D238",
+        "D239",
+        "D240",
+        "D241",
+        "D242",
+        "D243",
+        "D244",
+        "D245",
+        "D246"
+      ],
+      "observed": "2026-12-02",
+      "scope": "D229·D231–D235·D237–D242·D244–D246의 전투 연출, 공용 덱 및 튜토리얼 개편을 D236에 따라 정식 PWA에 반영",
+      "evidence": "IMPLEMENTATION_STATUS.md · I123",
+      "implementation": {
+        "branch": "release/v0.374.0",
+        "commit": "c5da48e69277595f4cd2df580dba399ee991504f",
+        "baseCommit": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+        "designCommit": "1633fe7678764ce3918769dded4718fc8bfc3ae1",
+        "version": "v0.374.0",
+        "cardVersion": "v0.32.0",
+        "deploymentCommit": "b26035fa483f1ca289e0c644de7256862d8223dc",
+        "release": "8a01adea624a74a54ff35181c53a933d42810c1910dfe2700a079b0398ee816a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "전체 회귀 1,155/1,155, 최종 집중 회귀 91/91, 정식 PWA·실제 이전 빌드 캐시 검증 20/20, 타입·기획·릴리스 데이터 검사 통과. 최종 빌드에서 PC와 가로 Chromium의 비밀 방어자→돌진→명중→복귀, 공개 카드→공격 두 번→턴 종료 및 PC 10장 손패 가장자리 확대를 확인",
+        "deploymentRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46816318233"
+      },
+      "publicVerification": "공개 v0.374.0 및 배포 작업 성공을 확인했다. 공개 파일 9개가 빌드와 일치하고 공개 주소에서 v0.373.0 재현 저장의 모험 전투를 이어 열 때 같은 멀리건을 보존했다. 공용 덱의 동일 이름 구분, 메인 편집, 투기장 선택 복원, 모험 전투 진입을 공개 주소에서 확인했다.",
+      "continuousTutorial": "통합 후보의 새 저장으로 Chromium 1280×800 PC 및 640×300·844×390 가로 터치에서 1~6탄 완주, 기본 카드 133장과 초원길 진입을 확인했다. 6탄 멀리건 복원 및 844×390 패배 후 재도전, D241 주문력 2피해와 4탄 권장 승리를 별도로 검증했다.",
+      "unverified": [
+        "D243 실제 Android Chrome의 텍스트 선택과 Google 검색 패널 재현 및 수정. 물리 기기와 iOS Safari는 별도 검증 대기.",
+        "D231 실제 CPU 시간과 AI 독립 행동 간격의 상황별 기기 측정 및 각 속도에서 같은 상태·시드의 경기 재생 비교. 기존 로컬 AI는 앞 연출 대기를 적용했다.",
+        "도발·돌진과 개별 전투 효과 전부의 시청각 동기 실기 측정."
       ]
     }
   ]
