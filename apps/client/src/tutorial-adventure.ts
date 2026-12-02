@@ -1,4 +1,4 @@
-import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
+import {presentationForSeat,recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import type {RoomView} from '../../../packages/protocol.ts';
 import {applyAction,candidates,createGame,getPlayerView,rankBotActions} from '../../../packages/engine/src/index.ts';
@@ -156,5 +156,5 @@ export function tutorialMove(state:GameState,actor:PlayerId,action:Action,code:s
     if(index>=0)deck.splice(2,0,...deck.splice(index,1));
   }
   const {events,presentation}=record.finish(next);
-  return {state:next,room:tutorialRoom(next,code,describeAcceptedAction(state,next,actor,action,events,presentation))};
+  return {state:next,room:tutorialRoom(next,code,describeAcceptedAction(state,next,actor,action,events,presentationForSeat(presentation,0)))};
 }
