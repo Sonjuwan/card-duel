@@ -21,7 +21,7 @@ function saved(secret,behind,ranged,version=hash,queueDemo=false){
     ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
   if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
   if(queueDemo){
-    state.players[0].hand=[{cardId:'wisp',instanceId:'queued-summon'}];
+    state.players[0].hand=Array.from({length:queueDemo===10?10:1},(_,i)=>({cardId:'wisp',instanceId:i?'dense-'+i:'queued-summon'}));
     state.players[1].health=30;
   }
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
@@ -189,4 +189,34 @@ test('public card playback accepts two attacks and end turn in order',{timeout:9
   const result=await after.jsonValue();
   assert.equal(result.players[1].health,21);
   assert.match(result.history.findLast(event=>event.player===0&&event.message.includes('공격')).message,/공격 \(6\)/);
+});
+
+
+test('the desktop hand stays unfolded at ten cards and enlarges its edge cards within the viewport',{timeout:60000},async t=>{
+  const {page}=await open(t,undefined,false,true,false,hash,10);
+  const cards=page.locator('.own-hand .battle-hand .battle-card');
+  assert.equal(await cards.count(),10);
+  assert.equal(await page.locator('.folded-hand').count(),0);
+  for(const card of [cards.first(),cards.last()]){
+    await page.mouse.move(0,0);
+    await card.evaluate(element=>Promise.all(element.getAnimations().map(animation=>animation.finished)).catch(()=>{}));
+    const before=await card.boundingBox();
+    const exposed=await card.evaluate(element=>{
+      const rect=element.getBoundingClientRect();
+      for(const fx of [.08,.16,.28,.5,.65,.82,.92]){
+        const x=rect.left+rect.width*fx,y=rect.top+rect.height*.45;
+        if(element.contains(document.elementFromPoint(x,y)))return {x,y};
+      }
+    });
+    assert.ok(exposed,'the edge card has a reachable area');
+    await page.mouse.move(exposed.x,exposed.y);
+    await page.waitForFunction(()=>[...document.querySelectorAll('.hand-card-slot:hover > .battle-card')].some(card=>{
+      const matrix=new DOMMatrix(getComputedStyle(card).transform);
+      return matrix.a>=1.4;
+    }));
+    const after=await card.boundingBox();
+    assert.ok(before&&after&&after.width>=1.4*before.width&&after.height>=1.4*before.height);
+    assert.ok(after.x>=0&&after.y>=0&&after.x+after.width<=1280&&after.y+after.height<=800);
+  }
+  assert.ok(await page.getByRole('button',{name:'턴 종료',exact:true}).isEnabled());
 });
