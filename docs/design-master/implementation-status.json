@@ -2203,6 +2203,22 @@
       "area": "튜토리얼",
       "state": "DOCUMENTED",
       "evidence": "IMPLEMENTATION_STATUS.md · I130"
+    },
+    {
+      "id": "I131",
+      "taskId": "T043",
+      "decisionId": "D258",
+      "state": "DOCUMENTED",
+      "area": "4탄 신비한 화살 제외",
+      "evidence": "IMPLEMENTATION_STATUS.md · I131"
+    },
+    {
+      "id": "I132",
+      "taskId": "T044",
+      "decisionId": "D259",
+      "state": "DOCUMENTED",
+      "area": "영웅 근접 무기 준비 동작",
+      "evidence": "IMPLEMENTATION_STATUS.md · I132"
     }
   ]
 }
