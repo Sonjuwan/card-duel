@@ -2235,6 +2235,14 @@
       "area": "전투 시작 대사",
       "state": "DOCUMENTED",
       "evidence": "IMPLEMENTATION_STATUS.md · I134"
+    },
+    {
+      "id": "I135",
+      "taskId": "T047",
+      "decisionId": "D262",
+      "area": "튜토리얼 보상",
+      "state": "DOCUMENTED",
+      "evidence": "IMPLEMENTATION_STATUS.md · I135"
     }
   ]
 }
