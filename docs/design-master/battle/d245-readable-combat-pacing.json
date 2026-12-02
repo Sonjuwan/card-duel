@@ -1,0 +1,75 @@
+{
+  "decisionId": "D245",
+  "status": "CONFIRMED",
+  "speed": "normal",
+  "partiallySupersedes": [
+    "D060",
+    "D229"
+  ],
+  "timingMs": {
+    "minionMelee": {
+      "prepare": 900,
+      "lunge": 160,
+      "resultRead": 1100
+    },
+    "heroMeleeWeapon": {
+      "prepare": 1150,
+      "lunge": 160,
+      "resultRead": 1100
+    },
+    "contactPose": 30,
+    "targetMinionShake": 200,
+    "rangedAndSingleTargetSpell": {
+      "prepare": [
+        900,
+        1150
+      ],
+      "flight": 600,
+      "resultRead": 1100
+    },
+    "area": {
+      "telegraph": 1000,
+      "spread": 700,
+      "resultRead": 1200
+    },
+    "summon": [
+      1000,
+      1200
+    ],
+    "keywordGain": [
+      800,
+      1000
+    ],
+    "statusResultRead": 1000,
+    "drawPerCard": [
+      600,
+      800
+    ],
+    "publicDiscard": [
+      1200,
+      1500
+    ],
+    "turnChange": 1000,
+    "secretIcon": 350
+  },
+  "keywordPresentation": {
+    "taunt": "shield-frame-forms-with-metal-sound",
+    "charge": "forward-light-with-charge-sound"
+  },
+  "rules": [
+    "actual-hit-feedback-only",
+    "impact-and-number-synchronized",
+    "damage-reaction-before-death",
+    "follow-up-in-engine-order"
+  ],
+  "references": [
+    "D059",
+    "D191",
+    "D209",
+    "D213",
+    "D242",
+    "D244",
+    "D246"
+  ],
+  "implementationStatus": "pending"
+}

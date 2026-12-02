@@ -1,0 +1,23 @@
+{
+  "decisionId": "D244",
+  "status": "CONFIRMED",
+  "speed": "normal",
+  "readableHoldMinimumMs": 3800,
+  "revealEntranceApproxMs": 200,
+  "revealExitApproxMs": 200,
+  "extendThroughMainAnimation": true,
+  "order": "accepted-action-order",
+  "presentationGate": [
+    "previous-main-animation-complete",
+    "previous-card-exit-complete"
+  ],
+  "acceptAndMarkNextValidInput": true,
+  "queuedTurnEndAfterPriorActions": true,
+  "applyToOpponent": true,
+  "linkedEffectsStayInSameAction": true,
+  "publicInformationOnly": true,
+  "partiallySupersedes": [
+    "D041"
+  ],
+  "implementationStatus": "pending"
+}

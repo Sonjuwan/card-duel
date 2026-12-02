@@ -2,7 +2,7 @@
   "decisionId": "D231",
   "status": "CONFIRMED",
   "baseline": "D050",
-  "animation": "D229",
+  "animation": "D245",
   "normalMs": {
     "noActionEnd": [
       1000,
@@ -32,5 +32,6 @@
   "countActualThinkingTime": true,
   "countPreviousAnimationTime": true,
   "keepChainEffectsTogether": true,
-  "implementationStatus": "pending"
+  "implementationStatus": "pending",
+  "presentationOrder": "D244"
 }

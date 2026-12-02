@@ -27,5 +27,7 @@
     "D191",
     "D209",
     "D213"
-  ]
+  ],
+  "timingsSupersededBy": "D245",
+  "inputAndPlaybackOrdering": "D244"
 }

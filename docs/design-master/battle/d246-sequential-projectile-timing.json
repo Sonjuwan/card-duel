@@ -1,0 +1,26 @@
+{
+  "decisionId": "D246",
+  "status": "CONFIRMED",
+  "speed": "normal",
+  "scope": "spells-with-separately-resolved-projectiles",
+  "exampleCard": "starlight_barrage",
+  "timingMs": {
+    "prepare": 1100,
+    "flightPerProjectile": 650,
+    "readPerImpact": 550,
+    "finish": 500,
+    "threeProjectiles": 5200
+  },
+  "playOnlyResolvedHits": true,
+  "oneImpactPerProjectile": true,
+  "sameTargetNumbersOffset": true,
+  "deathVisibleBeforeDependentNextProjectile": true,
+  "showActualSpellPowerPerHit": true,
+  "revealThroughMainAnimation": true,
+  "references": [
+    "D059",
+    "D244",
+    "D245"
+  ],
+  "implementationStatus": "pending"
+}

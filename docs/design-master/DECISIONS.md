@@ -598,3 +598,9 @@ AI 분석 채팅: 기존 D014/D025/D027/D028/D031/D054와 일치하는 요구는
 | D242 | 12-02 | 전투 UI·연출 | CONFIRMED | 일반 전투와 튜토리얼에서 주문 공격력 하수인과 강화된 손패 주문을 보라색 연출로 연결하고, 강화 표식과 유효 피해를 갱신한다. [기획](UI_DESIGN.md#d242--손패-주문-공격력-표시와-연출) · [설계 DB](ui/d242-spell-damage-hand-cues.json) · [승인 발언](SOURCES.md#d237d243--튜토리얼과-주문력-ui-확정) |
 
 | D243 | 12-02 | 전투 UI | CONFIRMED | 모바일 전투에서 Google 검색 패널이 영웅·손패를 가리는 조작을 재현하고, 해당 전투 텍스트의 선택을 막으면서 기존 카드 상세를 보존한다. [기획](UI_DESIGN.md#d243--모바일-전투-검색-패널-가림) · [설계 DB](ui/d243-mobile-battle-context-search.json) · [승인 발언](SOURCES.md#d237d243--튜토리얼과-주문력-ui-확정) |
+
+| D244 | 12-02 | 전투 UI·연출 | CONFIRMED | 공개 카드 정보를 최소 3.8초 읽을 수 있게 유지한다. 다음 행동 입력은 즉시 예약하고, 앞 행동의 주요 연출과 카드 퇴장이 끝난 뒤 순서대로 재생한다. [기획](BATTLE_ANIMATION.md#d244--왼쪽-카드-공개와-순차-재생) · [설계 DB](battle/d244-card-reveal-action-queue.json) · [승인 발언](SOURCES.md#d244d246--전투-타이밍과-카드-공개-확정) |
+
+| D245 | 12-02 | 전투 UI·연출 | CONFIRMED | 보통 속도의 근접 준비를 하수인 0.9초·영웅 근접 무기 1.15초로 늘린다. 빠른 돌진과 타격감을 유지하고 도발·돌진 획득, 원거리 투사체, 광역 피해와 전투 결과를 구분해 보여 준다. [기획](BATTLE_ANIMATION.md#d245--전투-준비와-명중-연출-시간) · [설계 DB](battle/d245-readable-combat-pacing.json) · [승인 발언](SOURCES.md#d244d246--전투-타이밍과-카드-공개-확정) |
+
+| D246 | 12-02 | 전투 UI·연출 | CONFIRMED | 신비한 화살 같은 연속 타격은 주문 시작, 각 발의 비행·명중, 주문 종료로 재생한다. 신비한 화살 3발의 보통 속도 기준은 5.2초다. [기획](BATTLE_ANIMATION.md#d246--연속-투사체의-한-발씩-표시) · [설계 DB](battle/d246-sequential-projectile-timing.json) · [승인 발언](SOURCES.md#d244d246--전투-타이밍과-카드-공개-확정) |

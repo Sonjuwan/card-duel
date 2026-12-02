@@ -1905,6 +1905,29 @@
         "모바일 검색 패널 발생 조작과 기종",
         "신규 편성·손패 연출의 정식 배포"
       ]
+    },
+    {
+      "id": "I122",
+      "task": "T035",
+      "area": "전투 연출",
+      "state": "UNKNOWN",
+      "decisionId": "D245",
+      "decisions": [
+        "D244",
+        "D245",
+        "D246"
+      ],
+      "observed": "2026-12-02",
+      "designStatus": "CONFIRMED",
+      "implementationStatus": "PENDING",
+      "baselineVersion": "v0.373.0",
+      "baselineSource": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+      "evidence": "IMPLEMENTATION_STATUS.md · I122",
+      "unverified": [
+        "새 큐와 시간 기준의 게임 반영",
+        "PC·가로 브라우저 프레임과 모바일 실기",
+        "정식 배포"
+      ]
     }
   ]
 }
