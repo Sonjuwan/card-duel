@@ -2059,6 +2059,22 @@
         "viewport": "844×390",
         "representativeRevealSettingMs": 2000
       }
+    },
+    {
+      "id": "I125",
+      "taskId": "T037",
+      "area": "근접 복귀, 전체 주문 연출, 4탄 안내와 비밀 개수",
+      "state": "DOCUMENTED",
+      "decisionId": "D249",
+      "decisions": [
+        "D249",
+        "D250",
+        "D251",
+        "D252"
+      ],
+      "observed": "2026-12-02",
+      "scope": "근접 복귀, 전체 주문 연출, 4탄 안내와 비밀 개수",
+      "evidence": "IMPLEMENTATION_STATUS.md · I125"
     }
   ]
 }
