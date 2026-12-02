@@ -288,8 +288,8 @@ test('accepted attack metadata is public, mirrored on both seats, and uses exact
   const {after,animation}=action(s,{type:'attack',attackerId:'public-wolf',target:{kind:'hero'}});
   assert.deepEqual(animation,{revision:after.revision,actor:0,kind:'attack',attackerId:'public-wolf',target:enemyHero,heavy:true});
   const own=nextPlayback(room(s,0),room(after,0,animation))!,opponent=nextPlayback(room(s,1),room(after,1,animation))!;
-  assert.equal(own.duration,1140);assert.equal(own.windup,650);assert.equal(own.impact,810);
-  assert.equal(own.contact,840);assert.equal(own.returnAt,960);assert.equal(opponent.impact,own.impact);
+  assert.equal(own.duration,990);assert.equal(own.windup,650);assert.equal(own.impact,810);
+  assert.equal(own.contact,840);assert.equal(own.returnAt,990);assert.equal(opponent.impact,own.impact);
   assert.deepEqual(impactChanges(own.before.state!,own.after.state!,0),[{side:1,target:enemyHero,kind:'damage',amount:5}]);
   assert.deepEqual(impactChanges(opponent.before.state!,opponent.after.state!,1),[{side:1,target:enemyHero,kind:'damage',amount:5}]);
 });
@@ -352,8 +352,8 @@ test('ordinary summons have time to transform and land and retain fast and insta
 test('D247 reports normalized melee, ranged, targeted spell, area and turn timing',()=>{
   const cue=(kind:BattleAnimation['kind'],extra:Partial<BattleAnimation>={})=>
     battleAnimationTiming({kind,actor:0,revision:5,...extra});
-  assert.deepEqual(cue('attack'),{duration:1140,impact:810});
-  assert.deepEqual(cue('heroAttack'),{duration:1340,impact:1010});
+  assert.deepEqual(cue('attack'),{duration:990,impact:810});
+  assert.deepEqual(cue('heroAttack'),{duration:1190,impact:1010});
   assert.deepEqual(cue('heroAttack',{ranged:true}),{duration:2850,impact:1750});
   assert.deepEqual(cue('spell',{cardId:'flame_sphere',heavy:true}),{duration:2000,impact:1750});
   assert.deepEqual(cue('spell',{cardId:'flame_tide',area:true}),{duration:2900,impact:1700});
@@ -371,7 +371,7 @@ test('all spells have a sound and particle theme, including fire, frost and heal
 test('hero attack produces a distinct cue and the correct damage on the public snapshot',()=>{
   const s=ready();s.players[0].weapon={attack:3,durability:2};s.players[0].heroAttacksRemaining=1;
   const {after,animation}=action(s,{type:'heroAttack',target:enemyHero});
-  assert.equal(animation.kind,'heroAttack');assert.equal(battleAnimationTiming(animation).duration,1340);
+  assert.equal(animation.kind,'heroAttack');assert.equal(battleAnimationTiming(animation).duration,1190);
   assert.equal(after.players[1].health,27);
 });
 test('actual engine trace preserves overkill and retaliation, including dead characters, without changing rules',()=>{
@@ -520,8 +520,8 @@ test('reserved windup credit leaves the travel, contact and return intact',()=>{
   timeline.receive(end,true);
   assert.equal(cues[0].windup,0);
   assert.equal(cues[0].impact,160);
-  assert.equal(cues[0].duration,490);
-  assert.deepEqual(delays,[160,490]);
+  assert.equal(cues[0].duration,340);
+  assert.deepEqual(delays,[160,340]);
 });
 
 test('Cruel Taskmaster uses the same valid minion targets on either side',()=>{

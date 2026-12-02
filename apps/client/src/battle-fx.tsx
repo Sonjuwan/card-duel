@@ -90,7 +90,8 @@ function drawEdgeMarker(ctx:CanvasRenderingContext2D,marker:FxEdgeMarker,t:numbe
 export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{cue:PlaybackCue|null;arenaRef:RefObject<HTMLDivElement|null>;catalog:Catalog}){
   const canvas=useRef<HTMLCanvasElement>(null),cardReveal=useRef<HTMLDivElement>(null);
   const adaptiveUntil=useRef(0);
-  const card=cue?.animation.cardId?catalog[cue.animation.cardId]:undefined;
+  const cardId=cue?.animation.cardId??cue?.effectCardId;
+  const card=cardId?catalog[cardId]:undefined;
   useLayoutEffect(()=>{
     const arena=arenaRef.current,layer=canvas.current;
     if(!cue||!arena||!layer||!cue.before.state||!cue.after.state||document.hidden)return;
@@ -117,7 +118,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     const spellEffects=card?.kind==='spell'?(card.choices?.[a.choice??-1]?.effects??card.effects??[]):[];
     const areaSpell=spellEffects.some(effect=>effect.kind==='damageSplash'||effect.kind==='brawl'||
       'target' in effect&&/(?:Minions|Characters)$|adjacent/i.test(effect.target));
-    const anchoredSpell=a.kind==='spell'&&!areaSpell&&(['holy','nature'].includes(theme)||
+    const anchoredSpell=a.kind==='spell'&&a.spellMotion!=='projectile'&&!areaSpell&&(['holy','nature'].includes(theme)||
       impacts.some(event=>event.kind==='buff')&&!impacts.some(event=>event.kind==='damage'));
     const summons=summonVisuals(cue.before.state,cue.after.state,seat,catalog);
     const summonPosition=(id:string):FxAnchor|undefined=>{
@@ -332,6 +333,17 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       if(ctx&&(now-lastPaint>=budget.frameInterval-1||elapsed>=cue.duration)){lastPaint=now;
         refreshScrolledAnchors();
         ctx.clearRect(0,0,rect.width,rect.height);
+        if(!reduced&&!spatialInvalid&&cue.opening&&elapsed<cue.impact&&a.spellMotion&&a.spellMotion!=='projectile'){
+          const mark=intended??from;
+          if(a.spellMotion==='alteration'){
+            ring(ctx,mark,34-16*p,FX_COLORS[theme][0],.8*p,3,.75);
+          }else if(a.spellMotion==='blessing'){
+            radial(ctx,mark,16+36*p,FX_COLORS[theme],.56*p);
+          }else if(a.spellMotion==='mana'||a.spellMotion==='delayed'||a.spellMotion==='summon'){
+            const location=a.spellMotion==='summon'?boardCenter:from;
+            ring(ctx,location,18+25*p,FX_COLORS[theme][1],.6*p,3,.7);
+          }
+        }
         if(!reduced&&!spatialInvalid&&elapsed<cue.impact&&(!cue.opening||summon)){
           if(cue.projectileCharge){
             radial(ctx,from,20+45*p,FX_COLORS[theme],p*.7);
@@ -366,6 +378,14 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         }
         if(elapsed>=cue.impact){
           resolveNewPositions();
+          if(!reduced&&!spatialInvalid&&cue.residual&&a.area&&impacts.length>1){
+            const anchors=impacts.map(event=>impactPosition(event.target)).filter((value):value is FxAnchor=>!!value);
+            if(anchors.length>1){
+              const middle={x:anchors.reduce((sum,pos)=>sum+pos.x,0)/anchors.length,y:anchors.reduce((sum,pos)=>sum+pos.y,0)/anchors.length};
+              const radius=Math.max(...anchors.map(pos=>Math.hypot(pos.x-middle.x,pos.y-middle.y)));
+              ring(ctx,middle,Math.max(28,radius+18*u),FX_COLORS[theme][1],.8*(1-u),3,.58);
+            }
+          }
           if(!reduced&&!spatialInvalid&&(!cue.opening||summon)&&a.kind!=='turn'&&a.kind!=='choice')burst(ctx,to,u,a.blocked||feedback.kind==='armor'?'gold':theme,attack?.7+impactTier*.28:a.heavy&&feedback.kind!=='armor'?1.65:1.0,a.revision,budget.particleDensity,particlesFor);
           if(!reduced)for(const [index,event] of trace.entries()){
             if(event.kind!=='fatigue'&&event.kind!=='deathrattle')continue;
@@ -428,7 +448,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     const after=side===cue.before.seat?cue.after.state?.self:cue.after.state?.opponent;
     if(before&&after&&after.deckCount>before.deckCount)transfers.push({side,burned:false,direction:'into'});
   }
-  return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-draw-flight={cue.drawFlight?cue.duration:undefined} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
+  return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-spell-motion={a.spellMotion} data-draw-flight={cue.drawFlight?cue.duration:undefined} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
     {transfers.map((transfer,index)=><span key={index} className="fx-deck-transfer" data-side={transfer.side} data-recipient={transfer.side===cue.before.seat?"own":"enemy"} data-direction={transfer.direction} data-burned={transfer.burned}><LocalCardBack/>{transfer.burned&&<span className="fx-draw-burn">소실</span>}</span>)}
     <canvas ref={canvas} className="battle-fx-canvas"/>
     {cue.prevention&&<span className="fx-prevention">{cue.prevention}</span>}

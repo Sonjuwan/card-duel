@@ -9,7 +9,7 @@ import type { BattleAnimation, RoomView } from '../../../packages/protocol.ts';
 
 export const discardRevealDuration=(speed:RoomView['animationSpeed'])=>speed==='fast'?743:1350;
 export type KeywordGain={instanceId:string;keyword:'taunt'|'charge'};
-export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;projectileCharge?:boolean;drawArrivalId?:string;drawFlight?:boolean;labelOffset?:number;prevention?:string;keywords?:KeywordGain[];source?:BattleVisualSource};
+export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;projectileCharge?:boolean;effectCardId?:string;drawArrivalId?:string;drawFlight?:boolean;labelOffset?:number;prevention?:string;keywords?:KeywordGain[];source?:BattleVisualSource};
 export function freshAcceptedAnimation(before:RoomView,after:RoomView):BattleAnimation|null{
   if(before.code!==after.code||before.seat!==after.seat||before.state?.phase!=='playing'||!after.state||after.state.revision!==before.state.revision+1||after.animation?.revision!==after.state.revision)return null;
   return after.animation;
@@ -22,7 +22,7 @@ export function nextPlayback(before:RoomView,after:RoomView):PlaybackCue|null{
     const effect=animation.events?.some(event=>event.kind==='death'||event.kind==='deathrattle'||event.kind==='secretTriggered');
     const prepare=animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare;
     const hit=prepare+(animation.ranged?600:MELEE_TIMING.travel);
-    return {animation,before,after,windup:beat(prepare),impact:beat(hit),contact:beat(hit+30),returnAt:beat(hit+150),duration:beat(hit+(animation.ranged?1100:MELEE_TIMING.settle+150)+(effect?200:0))};
+    return {animation,before,after,windup:beat(prepare),impact:beat(hit),contact:beat(hit+MELEE_TIMING.contact),returnAt:beat(hit+(animation.ranged?150:MELEE_TIMING.contact+MELEE_TIMING.return)),duration:beat(hit+(animation.ranged?1100:MELEE_TIMING.contact+MELEE_TIMING.return)+(effect?200:0))};
   }
   return {animation,before,after,...scaledBattleTiming(animation,after.animationSpeed)};
 }

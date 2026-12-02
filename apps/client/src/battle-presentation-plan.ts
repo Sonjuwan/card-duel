@@ -76,12 +76,14 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       ?{animation:{...animation,kind:strike?animation.kind:'choice' as const,cardId:undefined,blocked:false,
         target:target??(events[0]&&'target' in events[0]?events[0].target:undefined),
         events,presentation:undefined},before:prior,after:room,duration:events.some(event=>event.kind==='discard')?(ms(1350)):ms(strike?1100:keywords.length?900:450),impact:0,
-        residual:true,labelOffset,keywords,prevention:prevention.join(' · '),source}:undefined;
+        residual:true,effectCardId:animation.kind==='spell'&&sourceId===undefined?animation.cardId:undefined,labelOffset,keywords,prevention:prevention.join(' · '),source}:undefined;
     frame({...(room!==prior?{room}:{}),...(fx?{fx}:{})});
     return fx;
   };
   const shotCounts=new Map<string,number>();
   const missiles=animation.cardId==='starlight_barrage'&&animation.kind==='spell';
+  const spellProjectile=animation.kind==='spell'&&animation.spellMotion==='projectile';
+  const frostbolt=animation.cardId==='ice_shard'&&spellProjectile;
   if(attack){
     const prepare=ms(animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare);
     const duration=animation.ranged?prepare:Math.max(0,prepare-Math.max(0,Math.min(prepare,credit)));
@@ -94,7 +96,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     at+=prepare;
   }else{
     const timing=scaledBattleTiming({...animation,events:[]},after.animationSpeed);
-    const lead=animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
+    const lead=spellProjectile?ms(400):animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
     const landing=animation.kind==='summon'?record.steps.find(step=>step.event.kind==='summoned'):undefined;
     const opening={animation:{...animation,events:[],presentation:undefined},before,after:landing?stateRoom(landing):before,opening:true,duration:Math.max(lead+ms(120),timing.duration),impact:lead,residual:false};
     frame({fx:opening});
@@ -156,22 +158,37 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     if(e.kind==='combat'){
       const travel=ms(animation.ranged?600:MELEE_TIMING.travel);
       frame({motion:{kind:animation.ranged?'projectile':'lunge',target:e.target,duration:travel}});at+=travel;
-      frame({motion:{kind:'contact',target:e.target,duration:ms(30)}});
+      frame({motion:{kind:'contact',target:e.target,duration:ms(MELEE_TIMING.contact)}});
       const group=[step];
       while(steps[i+1]?.simultaneous===step.id)group.push(steps[++i]);
       visual(group,true,e.target);
-      at+=ms(animation.ranged?1100:MELEE_TIMING.settle);
+      at+=ms(animation.ranged?1100:MELEE_TIMING.contact);
+      if(!animation.ranged){
+        const duration=ms(MELEE_TIMING.return);
+        frame({motion:{kind:'return',duration}});
+        returnDeadline=at+duration;
+      }
       continue;
     }
     if(e.kind==='combatResolved'||e.kind==='attackCanceled'){
-      const duration=ms(150);
+      const duration=ms(MELEE_TIMING.return);
       const next=stateRoom(step);
       if(next!==room){room=next;frame({room});}
-      frame(animation.ranged?{motion:undefined}:{motion:{kind:e.kind==='attackCanceled'?'cancel':'return',duration}});
+      if(animation.ranged)frame({motion:undefined});
+      else if(e.kind==='attackCanceled')frame({motion:{kind:'cancel',duration}});
       // Keep the remaining effects in engine order while the ghost hands
       // ownership back. They need not wait for the return animation.
-      returnDeadline=at+duration;
+      if(e.kind==='attackCanceled')returnDeadline=at+duration;
       if(e.kind==='attackCanceled')at=returnDeadline;
+      continue;
+    }
+    if(spellProjectile&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')&&step.cause===undefined){
+      const flight=ms(480);
+      frame({fx:{animation:{...animation,target:e.target,events:[],presentation:undefined},before:room,after:room,
+        residual:true,duration:flight,impact:flight}});
+      at+=flight;
+      visual([step],false,e.target);
+      if(!frostbolt)at+=ms(240);
       continue;
     }
     if(missiles&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')){

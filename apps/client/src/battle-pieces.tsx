@@ -297,8 +297,8 @@ const DeckReadout=memo(function DeckReadout({deckCount,fatigue,label}:Pick<Publi
 export function Secrets({count,names,cards,reacting}:{count:number;names?:string[];cards?:Card[];reacting?:boolean}){
   const detail=useRef<HTMLDialogElement>(null);
   const label=`${names?'내 비밀':'상대 비밀'} ${count}개`;
-  if(!count&&!reacting)return <span className="secret-row" aria-hidden="true"/>;
-  const icon=<><Sigil kind="secret"/><strong>{count}</strong></>;
+  if(!count)return <span className="secret-row" aria-hidden="true"/>;
+  const icon=<><Sigil kind="secret"/><strong>x{count}</strong></>;
   return <div className="secret-row" data-secret-reacting={reacting||undefined}>
     {names?<button type="button" className="secret-counter" aria-label={label} onClick={()=>detail.current?.showModal()}>{icon}</button>
       :<span className="secret-counter" aria-label={label} role="img">{icon}</span>}

@@ -7,11 +7,11 @@ export interface BattleAnimation {
   revision:number; actor:PlayerId; kind:BattleAnimationKind;
   cardId?:string; attackerId?:string; target?:Target; heavy?:boolean; choice?:number;
   blocked?:boolean; ranged?:boolean; area?:boolean; events?:BattleVisualEvent[];
-  originalTarget?:Target; presentation?:BattlePresentation;
+  originalTarget?:Target; spellMotion?:string; presentation?:BattlePresentation;
 }
 export const REVEAL_EDGE_MS=200,REVEAL_HOLD_MS=1600, SECRET_REVEAL_HOLD_MS=3800;
 export const MISSILE_TIMING={prepare:800,flight:500,read:450,finish:350} as const;
-export const MELEE_TIMING={minionPrepare:650,weaponPrepare:850,travel:160,settle:180} as const;
+export const MELEE_TIMING={minionPrepare:650,weaponPrepare:850,travel:160,contact:30,return:150} as const;
 export const DRAW_TIMING={readable:540,accelerated:280} as const;
 export function hasPublicFace(animation:BattleAnimation){
   return !!animation.cardId&&['summon','spell','weapon'].includes(animation.kind);
@@ -28,7 +28,7 @@ export function battleAnimationTiming(animation:BattleAnimation):{duration:numbe
   switch(animation.kind){
     case 'attack':case 'heroAttack':
       impact=animation.ranged?1150+600:(animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare)+MELEE_TIMING.travel;
-      main=impact+(animation.ranged?1100:MELEE_TIMING.settle+150);break;
+      main=impact+(animation.ranged?1100:MELEE_TIMING.contact+MELEE_TIMING.return);break;
     case 'spell':{
       const {prepare,flight,read,finish}=MISSILE_TIMING;
       const projectiles=events.filter(event=>['damage','shield','prevented'].includes(event.kind)).length;

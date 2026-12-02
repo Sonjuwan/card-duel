@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useState} from 'react';
 import type {GameState} from '../../../packages/engine/src/index.ts';
 
-interface Step {id:string; text:string; from:string; to?:string; reading?:boolean}
+interface Step {id:string; text?:string; from:string; to?:string; reading?:boolean}
 const hand='.folded-hand';
 const board='.friendly-board .minion-row';
 const foe='.enemy-hero-zone .hero-portrait';
@@ -54,7 +54,7 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
   if(index===3){
     const growth=enemy.board.find(unit=>unit.cardId==='tutorial_growing_guard'||unit.cardId==='knife_juggler');
     if(turn===3&&growth&&playable('ice_shard'))
-      return {id:'frostbolt',from:showCard('ice_shard'),to:minion(growth.instanceId),text:'주문은 도발 뒤도 겨눌 수 있어요. 얼음 화살로 뒤의 위협을 제거하세요.'};
+      return {id:'frostbolt',from:showCard('ice_shard'),to:minion(growth.instanceId)};
 
   }
   if(index===4){
@@ -145,12 +145,12 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
   const stop=Math.max(start,1-(radius+2)/Math.max(1,length));
   const at=(fraction:number)=>({x:from.x+(to.x-from.x)*fraction,y:from.y+(to.y-from.y)*fraction});
   return <div className="tutorial-guide" data-tutorial-guide={step.id}>
-    {step.reading?<Explanation field={field} key={step.id} id={step.id} text={step.text} advance={()=>{
+    {step.text&&(step.reading?<Explanation field={field} key={step.id} id={step.id} text={step.text} advance={()=>{
       if(shown.has(step.id))return;
       shown.add(step.id);
       setFrame(measureGuide(state,index,field,shown));
       remember();
-    }}/>:<p role="status" className="adventure-training-hint">{step.text}</p>}
+    }}/>:<p role="status" className="adventure-training-hint">{step.text}</p>)}
     <svg aria-hidden="true">
       <defs><marker id="tutorial-guide-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
         <path d="M0 0 10 5 0 10Z" fill="currentColor"/>

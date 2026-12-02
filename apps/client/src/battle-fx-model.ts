@@ -62,7 +62,7 @@ export function animationTheme(animation:BattleAnimation,card?:Card,heroClass?:H
   if(recipe.theme==='gold'||recipe.subject==='holy')return 'holy';
   return recipe.theme==='steel'?'steel':'arcane';
 }
-export type ImpactKind='damage'|'heal'|'leave'|'summon'|'shield'|'shieldGain'|'armorGain'|'armorHit'|'buff'|'freeze'|'transform';
+export type ImpactKind='damage'|'heal'|'leave'|'summon'|'shield'|'shieldGain'|'armorGain'|'armorHit'|'buff'|'freeze'|'transform'|'silence';
 export interface FxImpact{target:Target;kind:ImpactKind;amount?:number;side:PlayerId;death?:boolean;hitCount?:number;}
 export type ImpactFeedback={kind:'damage'|'armor'|'blocked'|'shield'|'protect'|'heal'|'neutral';strength:number;shake:number;armor?:boolean;extraHits?:number;attackPower?:number};
 /** Use the accepted public outcomes, not the printed attack value, for impact
@@ -97,6 +97,8 @@ export function defenseImpactLabel(impact:FxImpact):string|null{
   if(impact.kind==='armorGain')return `방어도 +${impact.amount??0}`;
   if(impact.kind==='shieldGain')return '보호막 획득';
   if(impact.kind==='shield')return '보호막 소모';
+  if(impact.kind==='freeze')return '빙결';
+  if(impact.kind==='silence')return '침묵';
   return null;
 }
 export type FxLabelGroup={key:string;position:{x:number;y:number};impacts:readonly FxImpact[]};
@@ -149,7 +151,7 @@ export function layoutImpactLabels(groups:readonly FxLabelGroup[],width:number,h
     const small=Math.max(10,Math.min(compact?14:18,maxWidth/3)),large=Math.max(14,Math.min(compact?30:39,maxWidth*.64));
     if(repeats>1)labels.push({kind:'repeat',text:`${repeats}연타`,fontSize:small});
     for(const kind of ['damage','heal'] as const)for(const impact of group.impacts)if(impact.kind===kind&&(impact.amount??0)>0)labels.push({kind,text:(kind==='damage'?'−':'+')+impact.amount,fontSize:large});
-    for(const impact of group.impacts){const text=defenseImpactLabel(impact);if(text)labels.push({kind:'defense',text:maxWidth<65&&impact.kind==='shield'?'보호막−':maxWidth<65&&impact.kind==='shieldGain'?'보호막+':text,fontSize:small});}
+    for(const impact of group.impacts){const text=impact.kind==='transform'?'변이':defenseImpactLabel(impact);if(text)labels.push({kind:'defense',text:maxWidth<65&&impact.kind==='shield'?'보호막−':maxWidth<65&&impact.kind==='shieldGain'?'보호막+':text,fontSize:small});}
     let total=labels.reduce((n,label)=>n+label.fontSize+7,0);const factor=Math.min(1,(height-8)/Math.max(1,total));total*=factor;
     let top=Math.max(4,Math.min(height-total-4,p.y-total/2-6));const floatUp=Math.min(10,top-4);
     for(const label of labels){const row=(label.fontSize+7)*factor;result.push({...label,x,y:top+row/2,fontSize:label.fontSize*factor,maxWidth,floatUp});top+=row;}
@@ -166,6 +168,7 @@ export function impactChanges(before:PlayerView,after:PlayerView,seat:PlayerId,e
   for(const [side,prior,now] of [[seat,before.self,after.self],[enemy,before.opponent,after.opponent]] as const){
     const target:Target={kind:'hero',player:side},delta=now.health-prior.health;
     if(delta&&!events)result.push({side,target,kind:delta<0?'damage':'heal',amount:Math.abs(delta)});
+    if(prior.heroFrozenThroughTurn===undefined&&now.heroFrozenThroughTurn!==undefined)result.push({side,target,kind:'freeze'});
     if(now.armor>prior.armor)result.push({side,target,kind:'armorGain',amount:now.armor-prior.armor});
     // Older traces lack armor metadata. Only use observed armor loss if the
     // hero did not change form (a transformation can clear armor without a hit).
@@ -173,6 +176,7 @@ export function impactChanges(before:PlayerView,after:PlayerView,seat:PlayerId,e
     for(const m of prior.board){
       const target:Target={kind:'minion',instanceId:m.instanceId},n=next.get(m.instanceId);
       if(!n){result.push({side,target,kind:'leave',...(events?{death:events.some(e=>e.kind==='death'&&key(e.target)===key(target))}:{})});continue;}
+      if(!m.silenced&&n.silenced)result.push({side,target,kind:'silence'});
       if(m.cardId!==n.cardId){result.push({side,target,kind:'transform'});continue;}
       if(m.health!==n.health&&!events)result.push({side,target,kind:n.health<m.health?'damage':'heal',amount:Math.abs(n.health-m.health)});
       const hadShield=!!m.keywords?.includes('divineShield'),hasShield=!!n.keywords?.includes('divineShield');

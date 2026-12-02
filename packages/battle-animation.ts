@@ -1,3 +1,4 @@
+import {spellMotion} from "./spell-motion.ts";
 import {isPirateRangedWeapon} from './engine/src/pirate-trial.ts';
 import type { BattleVisualEvent, GameState, PlayerId, Target } from './engine/src/index.ts';
 import type {BattlePresentation} from './battle-presentation.ts';
@@ -31,7 +32,7 @@ export function describeAcceptedAction(before:GameState,after:GameState,actor:Pl
       const heavy=card.cost>=7||effects.some(e=>e.kind==='damage'&&e.amount>=6||e.kind==='brawl'||e.kind==='damageDistinct'&&e.count>=4);
       const area=effects.some(effect=>effect.kind==='damageSplash'||effect.kind==='brawl'||
         'target' in effect&&/^(?:all|enemy|friendly)(?:Minions|Characters)$/.test(effect.target));
-      return {...base,kind,cardId:card.id,...aimed,heavy,...(area?{area:true}:{}),...(Number.isInteger(a.choice)?{choice:a.choice as number}:{})};
+      return {...base,kind,cardId:card.id,...(kind==='spell'?{spellMotion:spellMotion(card,Number.isInteger(a.choice)?a.choice as number:undefined)}:{}),...aimed,heavy,...(area?{area:true}:{}),...(Number.isInteger(a.choice)?{choice:a.choice as number}:{})};
     }
     case 'attack':{
       const m=p.board.find(m=>m.instanceId===a.attackerId);

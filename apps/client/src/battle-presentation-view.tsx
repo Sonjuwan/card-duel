@@ -72,8 +72,8 @@ export function PresentationAttack({cue,motion,arena}:{
   cue:PlaybackCue;motion:NonNullable<PresentationFrame['motion']>;arena:Arena;
 }){
   const layer=useRef<HTMLDivElement>(null);
-  const phase=useRef(motion);
-  useLayoutEffect(()=>{phase.current=motion;},[motion]);
+  const phase=useRef({motion,started:performance.now()});
+  useLayoutEffect(()=>{phase.current={motion,started:performance.now()};},[motion]);
   useLayoutEffect(()=>{
     const board=arena.current,overlay=layer.current;
     if(!board||!overlay)return;
@@ -99,7 +99,7 @@ export function PresentationAttack({cue,motion,arena}:{
       done=true;
     };
     const paint=(now:number)=>{
-      const state=phase.current,rect=board.getBoundingClientRect();
+      const {motion:state,started}=phase.current,rect=board.getBoundingClientRect();
       const live=elementFor(board,actor,seat);
       if(live!==actual){
         actual?.removeAttribute('data-fx-owned');
@@ -108,7 +108,7 @@ export function PresentationAttack({cue,motion,arena}:{
       }
       if(live)lastHome=center(live,rect);
       if(current!==state){
-        current=state;start=now;from=pos;
+        current=state;start=started;from=pos;
         if(state.kind==='lunge'){
           const owner=a.actor===seat?cue.before.state?.self:cue.before.state?.opponent;
           playBattleSound(a,animationTheme(a,undefined,owner?.heroClass),'lunge');
@@ -121,9 +121,9 @@ export function PresentationAttack({cue,motion,arena}:{
       let dest=lastHome,amount=progress;
       if(state.kind==='prepare'){
         dest={x:distance(lastHome.x,aim.x,-.095),y:distance(lastHome.y,aim.y,-.095),scale:a.attackerId?1:1.08};
-        amount=Math.min(1,progress/.38);
+        amount=progress*(2-progress);
       }else if(state.kind==='lunge'||state.kind==='contact'){
-        dest={x:distance(lastHome.x,aim.x,.91),y:distance(lastHome.y,aim.y,.91),scale:a.attackerId?1:1.13};
+        dest={x:distance(lastHome.x,aim.x,.96),y:distance(lastHome.y,aim.y,.96),scale:a.attackerId?1:1.13};
         amount=state.kind==='contact'?1:progress*progress;
       }else amount=1-(1-progress)*(1-progress);
       pos={x:distance(from.x,dest.x,amount),y:distance(from.y,dest.y,amount),scale:distance(from.scale,dest.scale,amount)};

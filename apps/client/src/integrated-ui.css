@@ -544,7 +544,7 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   .game-main .duel-screen .arena-field .hero-zone :is(.hero-label,.weapon-label,.power-label),
   .game-main .duel-screen .arena-field .secret-row small,
   .game-main .duel-screen .arena-field :is(.empty-board,.zone-caption,.hand-count,.empty-hand) { display:none!important }
-  .game-main .duel-screen .arena-field .secret-row { position:absolute;top:0;left:100%;height:auto;display:flex }
+  .game-main .duel-screen .arena-field .secret-row { position:absolute;top:0;left:50%;translate:-50% -75%;height:auto;display:flex }
   .game-main .duel-screen .arena-field .arena-board {
     min-height:0!important;height:100%!important;max-height:none!important;margin:0!important;
     padding:0 46px 0 28px!important;overflow:visible!important;display:flex!important;
@@ -1432,3 +1432,11 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   .hand-card-slot[data-draw-in-flight],
   .battle-arena:has([data-draw-flight] .fx-deck-transfer[data-burned=false][data-recipient=enemy]) .opponent-card-slot:last-child { visibility:visible }
 }
+
+.spell-cast-anchor[data-frost] {
+  border-color:#d8faff;
+  background:repeating-conic-gradient(from 15deg,#dffaffb0 0deg 7deg,transparent 9deg 58deg),radial-gradient(circle,#a8eaffc0,transparent 68%);
+  box-shadow:0 0 18px #6bdfff,inset 0 0 9px #ddfbff;
+}
+.frost-aim line { stroke:#a7e9ff;filter:drop-shadow(0 0 4px #45bcff) }
+.frost-aim marker path { fill:#e1faff }

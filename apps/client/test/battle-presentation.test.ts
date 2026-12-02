@@ -40,9 +40,9 @@ function run(state:GameState,action=attack){
 test('ordinary contact follows the full windup and lunge and stays readable',()=>{
   const state=fixture(),play=run(state),plan=play.plan(0);
   assert.deepEqual(plan.frames.filter(f=>f.motion).map(f=>[f.at,f.motion?.kind,f.motion?.duration]),[
-    [0,'prepare',650],[650,'lunge',160],[810,'contact',30],[990,'return',150],
+    [0,'prepare',650],[650,'lunge',160],[810,'contact',30],[840,'return',150],
   ]);
-  assert.equal(plan.duration,1140);
+  assert.equal(plan.duration,990);
   const impact=plan.frames.find(f=>f.fx?.animation.kind==='attack');
   assert.equal(impact?.fx?.duration,1100);
   assert.equal(impact?.at,810);
@@ -194,4 +194,24 @@ test('burned deck cards remain distinct from fatigue and do not increase hand si
   const fatigue=run(state,{type:'heroPower'}).plan(0).frames;
   assert.ok(fatigue.some(frame=>frame.fx?.animation.events?.some(event=>event.kind==='fatigue')));
   assert.ok(!fatigue.some(frame=>frame.fx?.drawFlight));
+});
+
+test('D250 Frostbolt flies toward the recorded target before applying damage and freeze together',()=>{
+  const state=fixture();
+  state.players[0].mana=10;
+  state.players[0].hand=[{cardId:'ice_shard',instanceId:'frostbolt'}];
+  state.players[1].board=[{cardId:'wolf',instanceId:'target',attack:3,health:6,maxHealth:6,attacksRemaining:1}];
+  const target={kind:'minion',instanceId:'target'} as const;
+  const result=run(state,{type:'playCard',instanceId:'frostbolt',target});
+  const plan=result.plan(0);
+  const flight=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.spellMotion==='projectile');
+  assert.ok(flight);
+  assert.deepEqual(flight.fx?.animation.target,target);
+  assert.equal(flight.fx?.duration,480);
+  const hit=plan.frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='damage'));
+  const frozen=plan.frames.find(frame=>frame.room?.state?.opponent.board[0]?.frozenThroughTurn!==undefined);
+  assert.equal(hit?.at,flight.at+480);
+  assert.equal(frozen?.at,hit?.at);
+  assert.equal(result.next.players[1].board[0].health,3);
+  assert.equal(plan.duration,2000);
 });
