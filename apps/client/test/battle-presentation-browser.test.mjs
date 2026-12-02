@@ -14,17 +14,21 @@ const {catalog,version}=new CardStore().read();
 const cardData=JSON.parse(readFileSync('data/cards/'+version,'utf8'));
 const hash=createHash('sha256').update(JSON.stringify(cardData)).digest('hex');
 
-function saved(secret,behind,ranged,version=hash){
+function saved(secret,behind,ranged,version=hash,queueDemo=false){
   const {catalog:_,...state}=applyAction(startTutorialBattle(0,catalog),1,{type:'endTurn'});
   state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
     attacksRemaining:1,keywords:['windfury']},
     ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
   if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
+  if(queueDemo){
+    state.players[0].hand=[{cardId:'wisp',instanceId:'queued-summon'}];
+    state.players[1].health=30;
+  }
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
   return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
     battle:{firstLessonRevision:1,hash:version,index:0,state,shown:['0','1','2','3']}};
 }
-async function open(t,secret,mobile,behind=false,ranged=false,version=hash){
+async function open(t,secret,mobile,behind=false,ranged=false,version=hash,queueDemo=false){
   const server=createSoloAppServer();
   server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -35,7 +39,7 @@ async function open(t,secret,mobile,behind=false,ranged=false,version=hash){
   const errors=[];
   page.on('pageerror',e=>errors.push(String(e)));
   t.after(()=>assert.deepEqual(errors,[]));
-  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind,ranged,version)});
+  await page.addInitScript(({key,data})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(data));},{key,data:saved(secret,behind,ranged,version,queueDemo)});
   await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
   const resume=async()=>{
     await page.getByRole('button',{name:'플레이',exact:true}).click();
@@ -107,7 +111,7 @@ for(const mobile of [false,true]){
     const {page,attack}=await open(t,'noble_sacrifice',mobile);
     await attack();
     await page.locator('[data-secret-phase="card"] [data-preview-card="noble_sacrifice"]').waitFor();
-    await page.locator('.presentation-motion').waitFor({state:'detached',timeout:5000});
+    await page.locator('.presentation-motion').waitFor({state:'detached',timeout:12000});
     const {beats,lungeTarget}=await page.evaluate(()=>({beats:window.battleBeats,lungeTarget:window.lungeTarget}));
     t.diagnostic(JSON.stringify({beats,lungeTarget}));
     assert.ok(beats.includes('motion:return'));
@@ -160,4 +164,29 @@ test('the pistol shows a stationary projectile before changing the displayed her
   await page.getByRole('button',{name:/훈련 교관.*생명력 2/}).waitFor();
   assert.deepEqual(await page.evaluate(()=>window.ranged),{during:'4',actorMoved:false});
   assert.equal(await page.locator('.hero-immune').count(),0);
+});
+
+
+test('public card playback accepts two attacks and end turn in order',{timeout:90000},async t=>{
+  const {page,attack}=await open(t,undefined,false,true,false,hash,true);
+  const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state,key);
+  await page.locator('[data-action-source="card:queued-summon"]').press('Enter');
+  const reveal=page.locator('.summon-reveal [data-preview-card=wisp]');
+  await reveal.waitFor();
+  const opened=Date.now();
+  const accepted=(await saved()).revision;
+  await attack();
+  await attack('t006-second');
+  await page.getByRole('button',{name:'턴 종료',exact:true}).click();
+  await page.getByRole('button',{name:'예약 3개 취소'}).waitFor();
+  assert.equal((await saved()).revision,accepted);
+  await reveal.waitFor({state:'hidden'});
+  assert.ok(Date.now()-opened>=3700,'queue does not cut the minimum card hold');
+  const after=await page.waitForFunction(({key,accepted})=>{
+    const state=JSON.parse(localStorage.getItem(key)).battle.state;
+    return state.revision>=accepted+3&&state;
+  },{key,accepted});
+  const result=await after.jsonValue();
+  assert.equal(result.players[1].health,21);
+  assert.match(result.history.findLast(event=>event.player===0&&event.message.includes('공격')).message,/공격 \(6\)/);
 });

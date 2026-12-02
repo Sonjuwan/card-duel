@@ -113,6 +113,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       frame({secret:visibleSecret});
       const next=stateRoom(step);
       if(next!==room){room=next;frame({room});}
+      at+=ms(150);
       continue;
     }
     if(e.kind==='causeOpened'){
@@ -184,6 +185,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       if(e.kind==='draw')at+=ms(700);
       else if(e.kind==='heal'||e.kind==='shield'||e.kind==='prevented')at+=ms(1000);
       else if(e.kind==='damage')at+=ms(1100);
+      else if(e.kind==='summoned'&&animation.kind!=='summon')at+=ms(1000);
       else if(effect.keywords.length)at+=ms(900);
     }
   }
