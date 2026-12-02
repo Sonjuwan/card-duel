@@ -3,7 +3,7 @@ import {validQuestCounters} from '../../../packages/quests.ts';
 import type {QuestCounters} from '../../../packages/quest-types.ts';
 import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,strategicDeck,DECK_STYLES,validateDeck,turnTimeLimitSeconds,RuleError,validateBotWeights,isClass,RULES} from '../../../packages/engine/src/index.ts';
 import type {Action,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
-import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
+import {presentationForSeat,recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
@@ -135,7 +135,7 @@ export class LocalDuel{
   }
   view():RoomView{
     const ranked=this.input.ranked;
-    return {code:this.input.code,...(this.restored?{restored:true}:{}),seat:0,mode:'bot',botEngine:'device',botDifficulty:this.input.difficulty,botTrainingGeneration:this.input.generation??0,botDeckStyle:this.style,animationSpeed:this.input.animationSpeed??'normal',status:this.state.phase==='finished'?'finished':'playing',opponentConnected:true,state:getPlayerView(this.state,0),...(ranked?{ranked:{rank:ranked.rank,deckPower:ranked.deckPower,intelligence:ranked.intelligence,reward:'pending' as const}}:{}),...(this.input.developerFree?{developerFree:true as const}:{}),...(this.input.developerTest?{developerTest:{rank:this.input.developerTest.rank,deckPower:this.input.developerTest.deckPower,intelligence:this.input.developerTest.intelligence,...(this.input.developerTest.experiment?{experiment:this.input.developerTest.experiment}:{})}}:{}),...(this.animation?{animation:structuredClone(this.animation)}:{}),...(this.deadline!==undefined?{turnDeadlineMs:this.deadline}:{})};
+    return {code:this.input.code,...(this.restored?{restored:true}:{}),seat:0,mode:'bot',botEngine:'device',botDifficulty:this.input.difficulty,botTrainingGeneration:this.input.generation??0,botDeckStyle:this.style,animationSpeed:this.input.animationSpeed??'normal',status:this.state.phase==='finished'?'finished':'playing',opponentConnected:true,state:getPlayerView(this.state,0),...(ranked?{ranked:{rank:ranked.rank,deckPower:ranked.deckPower,intelligence:ranked.intelligence,reward:'pending' as const}}:{}),...(this.input.developerFree?{developerFree:true as const}:{}),...(this.input.developerTest?{developerTest:{rank:this.input.developerTest.rank,deckPower:this.input.developerTest.deckPower,intelligence:this.input.developerTest.intelligence,...(this.input.developerTest.experiment?{experiment:this.input.developerTest.experiment}:{})}}:{}),...(this.animation?{animation:structuredClone({...this.animation,presentation:presentationForSeat(this.animation.presentation,0)})}:{}),...(this.deadline!==undefined?{turnDeadlineMs:this.deadline}:{})};
   }
   private previousPresentation?:RoomView;
   private apply(actor:PlayerId,action:Action,now=Date.now()){

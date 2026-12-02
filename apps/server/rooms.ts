@@ -7,7 +7,7 @@ import type { Action, BotWeights, Catalog, Deck, GameState, HeroClass, PlayerId,
 import type { RoomView, Session,FailureCode } from '../../packages/protocol.ts';
 import { battleAnimationTiming } from '../../packages/protocol.ts';
 import type { BattleAnimation } from '../../packages/protocol.ts';
-import {recordBattlePresentation} from '../../packages/battle-presentation.ts';
+import {presentationForSeat,recordBattlePresentation} from '../../packages/battle-presentation.ts';
 import { describeAcceptedAction } from './battle-animation.ts';
 import { aiCatalogHash,readGameChampion } from './ai-profile-store.ts';
 import type {AccountActiveRoom,AccountRole,AccountView,AccountProfile,GrowthView,MatchAward,RankInfo,RankedRewardSummary} from '../../packages/account-protocol.ts';
@@ -367,7 +367,7 @@ export class RoomService {
     this.applyRoomAction(r,seat,input.action);r.lastActive=this.clock();return r.code;
   }
   view(socketId:string):RoomView{
-    const {room:r,seat}=this.membership(socketId),opponent=r.members[seat===0?1:0],reconnect=!r.bot&&r.state&&r.state.phase!=='finished'&&!opponent?.socketId&&opponent?.disconnectedAt!==undefined?opponent.disconnectedAt+this.grace:undefined;return{code:r.code,seat,mode:r.bot?'bot':'human',botDifficulty:r.bot?.difficulty,botTrainingGeneration:r.bot?.generation,botEngine:r.bot?'server':undefined,botDeckStyle:r.bot?.style,status:!r.state?'waiting':r.state.phase==='finished'?'finished':'playing',opponentConnected:!!r.bot||!!opponent?.socketId,state:r.state?getPlayerView(r.state,seat):null,turnDeadlineMs:r.turnDeadlineMs,opponentReconnectDeadlineMs:reconnect,...(r.ranked?{ranked:{rank:r.ranked.rank,deckPower:r.ranked.deckPower,intelligence:r.ranked.intelligence,reward:r.ranked.reward,rewardDetails:r.ranked.rewardDetails}}:{}),...(r.developerTest?{developerTest:{...r.developerTest}}:{}),...(r.ownedPvp?{ownedPvp:true}:{}),...(r.pvpMatch&&r.state?.phase==='finished'?{pvpReward:r.pvpMatch.savedAccounts.includes(r.members[seat]?.accountId??'')?'saved':'pending'}:{}),...(r.animation?.revision===r.state?.revision&&r.animation?{animation:structuredClone(r.animation)}:{})};
+    const {room:r,seat}=this.membership(socketId),opponent=r.members[seat===0?1:0],reconnect=!r.bot&&r.state&&r.state.phase!=='finished'&&!opponent?.socketId&&opponent?.disconnectedAt!==undefined?opponent.disconnectedAt+this.grace:undefined;return{code:r.code,seat,mode:r.bot?'bot':'human',botDifficulty:r.bot?.difficulty,botTrainingGeneration:r.bot?.generation,botEngine:r.bot?'server':undefined,botDeckStyle:r.bot?.style,status:!r.state?'waiting':r.state.phase==='finished'?'finished':'playing',opponentConnected:!!r.bot||!!opponent?.socketId,state:r.state?getPlayerView(r.state,seat):null,turnDeadlineMs:r.turnDeadlineMs,opponentReconnectDeadlineMs:reconnect,...(r.ranked?{ranked:{rank:r.ranked.rank,deckPower:r.ranked.deckPower,intelligence:r.ranked.intelligence,reward:r.ranked.reward,rewardDetails:r.ranked.rewardDetails}}:{}),...(r.developerTest?{developerTest:{...r.developerTest}}:{}),...(r.ownedPvp?{ownedPvp:true}:{}),...(r.pvpMatch&&r.state?.phase==='finished'?{pvpReward:r.pvpMatch.savedAccounts.includes(r.members[seat]?.accountId??'')?'saved':'pending'}:{}),...(r.animation?.revision===r.state?.revision&&r.animation?{animation:structuredClone({...r.animation,presentation:presentationForSeat(r.animation.presentation,seat)})}:{})};
   }
   socketsFor(code:string):string[]{return this.rooms.get(code)?.members.flatMap(m=>m?.socketId?[m.socketId]:[])??[];}
   disconnect(socketId:string):string|undefined{

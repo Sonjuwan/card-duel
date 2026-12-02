@@ -219,7 +219,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         {opacity:.1,transform:`translate(${source.x-r.x}px,${source.y-r.y}px) scale(.38) rotate(${side==='self'?9:-9}deg)`,offset:0},
         {opacity:1,transform:'translate(0,0) scale(1) rotate(0)',offset:.23,easing:'ease-in-out'},
         {opacity:1,transform:'translate(0,0) scale(1)',offset:Math.max(.25,impactOffset-.12)},
-        {opacity:0,transform:`translate(${end.x-r.x}px,${end.y-r.y}px) scale(.28)`,offset:Math.min(.85,impactOffset+.13)},
+        {opacity:0,transform:`translate(${end.x-r.x}px,${end.y-r.y}px) scale(.28)`,offset:Math.max(.26,Math.min(.98,impactOffset+.13))},
         {opacity:0,transform:`translate(${end.x-r.x}px,${end.y-r.y}px) scale(.2)`,offset:1},
       ],{duration:cue.duration,fill:'both'}));
     }
@@ -263,18 +263,22 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         const self=Number(node.dataset.side)===seat;
         const deck=center(arena.querySelector(self?'.arena-right .own-resources .deck-stack':'.arena-right .opponent-resources .deck-stack'));
         const hand=center(arena.querySelector(self?'.folded-hand':'.hidden-hand'));
-        const home=hand&&hand.x>0?hand:center(arena.querySelector(self?'.battle-hand':'.hidden-hand'));
+        const folded=arena.querySelector('.battle-hand')?.hasAttribute('inert');
+        const slot=self&&cue.drawArrivalId?Array.from(arena.querySelectorAll<HTMLElement>('[data-hand-reflow-id]'))
+          .find(element=>element.dataset.handReflowId===cue.drawArrivalId):undefined;
+        const opponentSlot=arena.querySelector('.opponent-card-slot:last-child');
+        const home=self?(folded?hand:center(slot)??center(arena.querySelector('.battle-hand'))):center(opponentSlot)??hand;
         if(!deck||!home)continue;
         const reverse=node.dataset.direction==='into';
         const from=reverse?home:deck,to=node.dataset.burned==='true'?{x:deck.x-38,y:deck.y}:reverse?deck:home;
         const position=(p:Point)=>`translate(${p.x}px,${p.y}px) translate(-50%,-50%)`;
-        const duration=Math.max(1,Math.min(840,cue.duration-120));
-        const delay=Math.min(Math.max(0,cue.duration-duration-50),Math.max(0,cue.impact-duration*.62)+index*85);
+        const duration=cue.drawFlight?cue.duration:Math.max(1,Math.min(840,cue.duration-120));
+        const delay=cue.drawFlight?0:Math.min(Math.max(0,cue.duration-duration-50),Math.max(0,cue.impact-duration*.62)+index*85);
         animations.push(node.animate([
           {transform:position(from)+' scale(.52)',opacity:0},
           {transform:position(from)+' scale(.82)',opacity:1,offset:.13},
           {transform:position(to)+' scale(1)',opacity:1,offset:.82},
-          {transform:position(to)+' scale(.55)',opacity:0}
+          {transform:position(to)+' scale(.55)',opacity:node.dataset.burned==='true'?0:1}
         ],{duration,delay,easing:'ease-in-out',fill:'both'}));
       }
     }
@@ -417,15 +421,15 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     return()=>{if(!cue.residual)stopBattleHaptics();cancelAnimationFrame(frame);for(const t of timeouts)clearTimeout(t);for(const animation of animations)animation.cancel();for(const ghost of ghosts)ghost.remove();for(const boardRow of rows)boardRow.removeEventListener('scroll',onBoardScroll);window.removeEventListener('resize',onResize);resizeObserver?.disconnect();if(reveal)reveal.style.removeProperty('visibility');ctx?.clearRect(0,0,rect.width,rect.height);};
   },[cue,arenaRef,card,catalog]);
   if(!cue)return null;
-  const a=cue.animation,own=a.actor===cue.before.seat,showCard=!!card||a.kind==='secret';
+  const a=cue.animation,own=a.actor===cue.before.seat,showCard=!cue.residual&&(!!card||a.kind==='secret');
   const transfers=(a.events??[]).flatMap(event=>event.kind==='draw'?[{side:event.side,burned:event.burned,direction:'out'}]:[]);
   for(const side of [0,1] as const){
     const before=side===cue.before.seat?cue.before.state?.self:cue.before.state?.opponent;
     const after=side===cue.before.seat?cue.after.state?.self:cue.after.state?.opponent;
     if(before&&after&&after.deckCount>before.deckCount)transfers.push({side,burned:false,direction:'into'});
   }
-  return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
-    {transfers.map((transfer,index)=><span key={index} className="fx-deck-transfer" data-side={transfer.side} data-direction={transfer.direction} data-burned={transfer.burned}><LocalCardBack/></span>)}
+  return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-draw-flight={cue.drawFlight?cue.duration:undefined} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
+    {transfers.map((transfer,index)=><span key={index} className="fx-deck-transfer" data-side={transfer.side} data-recipient={transfer.side===cue.before.seat?"own":"enemy"} data-direction={transfer.direction} data-burned={transfer.burned}><LocalCardBack/>{transfer.burned&&<span className="fx-draw-burn">소실</span>}</span>)}
     <canvas ref={canvas} className="battle-fx-canvas"/>
     {cue.prevention&&<span className="fx-prevention">{cue.prevention}</span>}
     {showCard&&<div className={a.kind==='summon'?'fx-summon-origin':'fx-play-card'} ref={cardReveal}>

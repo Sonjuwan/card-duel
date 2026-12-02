@@ -32,7 +32,11 @@ test('room acts only as authenticated seat, rejects out-of-turn and stale action
   assert.equal(presentation?.afterRevision,3);
   assert.equal(presentation?.complete,true);
   assert.doesNotMatch(JSON.stringify(presentation),new RegExp(r.view(second).state!.self.hand.at(-1)!.instanceId));
-  assert.deepEqual(r.view(second).animation,r.view(first).animation);
+  const {presentation:receivingPresentation,...receivingAnimation}=r.view(second).animation!;
+  const {ownDrawHands,...publicPresentation}=receivingPresentation!;
+  assert.deepEqual(receivingAnimation,animation);
+  assert.deepEqual(publicPresentation,presentation);
+  assert.deepEqual(Object.values(ownDrawHands??{}),[r.view(second).state!.self.hand]);
   assert.equal(r.botDelay(a.code),1170);
   assert.throws(()=>r.act(first,{revision:2,action:{type:'endTurn'}}),/오래된/);
 });

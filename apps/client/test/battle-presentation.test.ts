@@ -4,7 +4,7 @@ import {CardStore} from '../../server/card-store.ts';
 import {applyAction,createGame,getPlayerView,practiceDeck} from '../../../packages/engine/src/index.ts';
 import type {Action,GameState,PlayerId} from '../../../packages/engine/src/index.ts';
 import type {BattleAnimation,RoomView} from '../../../packages/protocol.ts';
-import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
+import {presentationForSeat,recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {makePresentationPlan} from '../src/battle-presentation-plan.ts';
 import {PlaybackTimeline} from '../src/battle-playback.ts';
@@ -30,7 +30,8 @@ function run(state:GameState,action=attack){
   const animation=describeAcceptedAction(state,next,0,action,events,presentation)!;
   assert.equal(presentation.complete,true);
   return {animation,next,plan:(seat:PlayerId)=>{
-    const result=makePresentationPlan(view(state,seat),view(next,seat,animation),animation,0);
+    const projected={...animation,presentation:presentationForSeat(presentation,seat)};
+    const result=makePresentationPlan(view(state,seat),view(next,seat,projected),projected,0);
     assert.ok(result);
     return result;
   }};
@@ -39,12 +40,12 @@ function run(state:GameState,action=attack){
 test('ordinary contact follows the full windup and lunge and stays readable',()=>{
   const state=fixture(),play=run(state),plan=play.plan(0);
   assert.deepEqual(plan.frames.filter(f=>f.motion).map(f=>[f.at,f.motion?.kind,f.motion?.duration]),[
-    [0,'prepare',900],[900,'lunge',160],[1060,'contact',30],[2160,'return',150],
+    [0,'prepare',650],[650,'lunge',160],[810,'contact',30],[990,'return',150],
   ]);
-  assert.equal(plan.duration,2310);
+  assert.equal(plan.duration,1140);
   const impact=plan.frames.find(f=>f.fx?.animation.kind==='attack');
   assert.equal(impact?.fx?.duration,1100);
-  assert.equal(impact?.at,1060);
+  assert.equal(impact?.at,810);
 });
 
 test('freeze trap reveals only the triggered secret, shows the bounce and cancels without contact for either seat',()=>{
@@ -146,10 +147,51 @@ test('D246 advances each actual projectile and death before the next shot, holdi
   const hits=plan.frames.filter(f=>f.fx?.animation.events?.some(e=>e.kind==='damage'));
   assert.equal(flights.length,3);
   assert.equal(hits.length,3);
-  assert.equal(flights[0].at,1100);
-  for(const [i,flight] of flights.entries())assert.equal(hits[i].at-flight.at,650);
+  assert.equal(flights[0].at,800);
+  for(const [i,flight] of flights.entries())assert.equal(hits[i].at-flight.at,500);
   const death=plan.frames.find(f=>f.fx?.animation.events?.some(e=>e.kind==='death'));
   assert.ok(death);
-  assert.ok(plan.duration>=5400&&plan.duration<=5600);
+  assert.ok(plan.duration>=4000&&plan.duration<=4130);
   assert.ok(hits.some(frame=>frame.fx?.labelOffset));
+});
+
+test('draws accelerate within one effect, reset for the next, and keep hand identities private',()=>{
+  const state=fixture();
+  const spell={id:'presentation_draw',name:'드로우',kind:'spell',class:'mage',rarity:'basic',cost:0,
+    description:'',effects:[{kind:'draw',amount:4},{kind:'draw',amount:2},{kind:'draw',amount:1,side:'enemy'}]} as const;
+  state.catalog={...state.catalog,[spell.id]:{...spell,effects:[...spell.effects]}};
+  state.players[0].hand=[{cardId:spell.id,instanceId:'draw-spell'}];
+  state.players[0].deck=Array.from({length:6},(_,i)=>({cardId:'wolf',instanceId:'OWN_DRAW_'+i}));
+  state.players[1].deck=[{cardId:'wolf',instanceId:'ENEMY_DRAW'}];
+  const play=run(state,{type:'playCard',instanceId:'draw-spell'});
+  assert.doesNotMatch(JSON.stringify(play.animation),/OWN_DRAW|ENEMY_DRAW/);
+  const owner=play.plan(0).frames.filter(frame=>frame.fx?.drawFlight);
+  assert.deepEqual(owner.map(frame=>frame.fx!.duration),[540,540,540,280,540,540,540]);
+  assert.deepEqual(owner.slice(0,6).map(frame=>frame.room?.state?.self.deckCount),[5,4,3,2,1,0]);
+  assert.deepEqual(owner.slice(0,6).map(frame=>frame.room?.state?.self.hand.length),[1,2,3,4,5,6]);
+  assert.equal(owner[3].at-owner[2].at,540);
+  assert.equal(owner[4].at-owner[3].at,280);
+  assert.equal(owner[6].fx?.drawArrivalId,undefined);
+  const opponent=play.plan(1).frames.filter(frame=>frame.fx?.drawFlight);
+  assert.ok(opponent.slice(0,6).every(frame=>!frame.fx?.drawArrivalId));
+  assert.equal(opponent[6].fx?.drawArrivalId,'ENEMY_DRAW');
+});
+
+test('burned deck cards remain distinct from fatigue and do not increase hand size',()=>{
+  const state=fixture();
+  state.players[0].heroClass='warlock';
+  state.players[0].mana=10;
+  state.players[0].hand=Array.from({length:10},(_,i)=>({cardId:'wolf',instanceId:'HELD_'+i}));
+  state.players[0].deck=[{cardId:'wolf',instanceId:'BURNED'}];
+  const play=run(state,{type:'heroPower'});
+  const draw=play.plan(0).frames.find(frame=>frame.fx?.drawFlight);
+  assert.equal(draw?.room?.state?.self.hand.length,10);
+  assert.equal(draw?.room?.state?.self.deckCount,0);
+  assert.equal(draw?.fx?.drawArrivalId,undefined);
+  assert.ok(draw?.fx?.animation.events?.some(event=>event.kind==='draw'&&event.burned));
+  assert.doesNotMatch(JSON.stringify(play.animation),/BURNED/);
+  state.players[0].deck=[];
+  const fatigue=run(state,{type:'heroPower'}).plan(0).frames;
+  assert.ok(fatigue.some(frame=>frame.fx?.animation.events?.some(event=>event.kind==='fatigue')));
+  assert.ok(!fatigue.some(frame=>frame.fx?.drawFlight));
 });

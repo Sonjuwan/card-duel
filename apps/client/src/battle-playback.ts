@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {flushSync} from 'react-dom';
-import { scaledBattleTiming } from '../../../packages/protocol.ts';
+import { MELEE_TIMING, scaledBattleTiming } from '../../../packages/protocol.ts';
 import {stopBattleHaptics} from './battle-haptics.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import type {BattleVisualSource} from '../../../packages/engine/src/index.ts';
@@ -9,7 +9,7 @@ import type { BattleAnimation, RoomView } from '../../../packages/protocol.ts';
 
 export const discardRevealDuration=(speed:RoomView['animationSpeed'])=>speed==='fast'?743:1350;
 export type KeywordGain={instanceId:string;keyword:'taunt'|'charge'};
-export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;projectileCharge?:boolean;labelOffset?:number;prevention?:string;keywords?:KeywordGain[];source?:BattleVisualSource};
+export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;projectileCharge?:boolean;drawArrivalId?:string;drawFlight?:boolean;labelOffset?:number;prevention?:string;keywords?:KeywordGain[];source?:BattleVisualSource};
 export function freshAcceptedAnimation(before:RoomView,after:RoomView):BattleAnimation|null{
   if(before.code!==after.code||before.seat!==after.seat||before.state?.phase!=='playing'||!after.state||after.state.revision!==before.state.revision+1||after.animation?.revision!==after.state.revision)return null;
   return after.animation;
@@ -20,9 +20,9 @@ export function nextPlayback(before:RoomView,after:RoomView):PlaybackCue|null{
     const scale=after.animationSpeed==='fast'?.55:1;
     const beat=(ms:number)=>Math.round(ms*scale);
     const effect=animation.events?.some(event=>event.kind==='death'||event.kind==='deathrattle'||event.kind==='secretTriggered');
-    const prepare=animation.kind==='heroAttack'||animation.ranged?1150:900;
-    const hit=prepare+(animation.ranged?600:160);
-    return {animation,before,after,windup:beat(prepare),impact:beat(hit),contact:beat(hit+30),returnAt:beat(hit+150),duration:beat(hit+1100+(effect?200:0))};
+    const prepare=animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare;
+    const hit=prepare+(animation.ranged?600:MELEE_TIMING.travel);
+    return {animation,before,after,windup:beat(prepare),impact:beat(hit),contact:beat(hit+30),returnAt:beat(hit+150),duration:beat(hit+(animation.ranged?1100:MELEE_TIMING.settle+150)+(effect?200:0))};
   }
   return {animation,before,after,...scaledBattleTiming(animation,after.animationSpeed)};
 }
@@ -83,8 +83,14 @@ export class PlaybackTimeline {
       for(const [at,frames] of groups){
         const present=()=>{
           for(const frame of frames){
-            this.onFrame(frame);
-            if(frame.room)this.show(frame.room);
+            const apply=()=>{
+              this.onFrame(frame);
+              if(frame.room)this.show(frame.room);
+            };
+            // Mount the reserved hand slot and flight together, even when the
+            // following draw timer is overdue on a busy browser.
+            if(frame.fx?.drawFlight)flushSync(apply);
+            else apply();
           }
         };
         if(at===0)present();
@@ -151,7 +157,7 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
     if('motion' in frame){
       // Commit each timed pose independently when the browser has overdue
       // callbacks. React must not batch the 160 ms lunge into contact.
-      if(frame.at>0&&frame.motion)flushSync(()=>setMotion(frame.motion));
+      if(frame.at>0&&frame.motion&&!frame.fx?.drawFlight)flushSync(()=>setMotion(frame.motion));
       else setMotion(frame.motion);
     }
     if('secret' in frame)setSecret(frame.secret);

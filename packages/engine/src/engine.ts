@@ -143,9 +143,10 @@ function draw(s: GameState, id: PlayerId, deferLethal=false,resolver?:Resolver,s
     return;
   }
   // Full hand burns the drawn card; no fatigue while deck still has cards.
-  emitVisual(s,{kind:'draw',side:id,burned:p.hand.length>=RULES.maxHand});
-  if (p.hand.length < RULES.maxHand){
-    p.hand.push(card);
+  const burned=p.hand.length>=RULES.maxHand;
+  if(!burned)p.hand.push(card);
+  emitVisual(s,{kind:'draw',side:id,burned});
+  if(!burned){
     if(s.phase==='playing'&&source===id&&observingCombat(s))emitCombat(s,{kind:'draw',owner:id});
   }else log(s,id,'손패가 가득 차 카드 1장 소실');
   return card.cardId;

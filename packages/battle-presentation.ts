@@ -1,6 +1,6 @@
 import {boardReservations} from './engine/src/pirate-trial.ts';
 import type {
-  BattleVisualEvent, BattleVisualObservation, BattleVisualSource, GameState, Minion,
+  CardInstance, BattleVisualEvent, BattleVisualObservation, BattleVisualSource, GameState, Minion,
   PlayerId, PublicPlayer, RuntimeOptions,
 } from './engine/src/index.ts';
 
@@ -16,6 +16,7 @@ export interface PresentationStep {
   simultaneous?: number;
   event: BattleVisualObservation;
   change?: [PublicBoard, PublicBoard];
+  draw?: {batch:number;deckCount:number;handCount:number};
 }
 export interface BattlePresentation {
   match: string;
@@ -24,6 +25,7 @@ export interface BattlePresentation {
   afterRevision: number;
   complete: boolean;
   steps: PresentationStep[];
+  ownDrawHands?: Record<number,CardInstance[]>;
 }
 
 function boardFace(m:Minion):Minion {
@@ -41,6 +43,13 @@ function publicBoard(s:GameState,side:PlayerId):Required<PublicBoard>{
 }
 
 const limit=192;
+const privateDrawHands=new WeakMap<BattlePresentation,[Record<number,CardInstance[]>,Record<number,CardInstance[]>]>();
+
+export function presentationForSeat(presentation:BattlePresentation|undefined,seat:PlayerId){
+  if(!presentation)return undefined;
+  const ownDrawHands=privateDrawHands.get(presentation)?.[seat];
+  return ownDrawHands&&Object.keys(ownDrawHands).length?{...presentation,ownDrawHands}:presentation;
+}
 
 /** Capture only board faces and public hero values. Neither history strings nor
  * the authoritative deck, hand, RNG or unresolved secret identities enter the record. */
@@ -48,7 +57,8 @@ export function recordBattlePresentation(before:GameState,match:string){
   let last=[publicBoard(before,0),publicBoard(before,1)] as const;
   const known=new Map(last.flatMap(frame=>frame.board).map(m=>[m.instanceId,new Set([m.cardId])]));
   const steps:PresentationStep[]=[],events:BattleVisualEvent[]=[],causes:number[]=[];
-  let complete=true,contact:number|undefined;
+  const hands:[Record<number,CardInstance[]>,Record<number,CardInstance[]>]=[{},{}];
+  let complete=true,contact:number|undefined,batch=0;
   const publicSource=(source:BattleVisualSource):BattleVisualSource=>
     source.kind==='minion'&&!known.get(source.instanceId)?.has(source.cardId)?{kind:'anonymous',side:source.side}:source;
   const visualFrame:NonNullable<RuntimeOptions['visualFrame']>=(event,state)=>{
@@ -75,10 +85,17 @@ export function recordBattlePresentation(before:GameState,match:string){
       }
       if(event.kind==='causeOpened')event={...event,source:publicSource(event.source)};
       const changed=change.some(p=>Object.keys(p).length>0);
-      if(event.kind==='effectSettled'&&!changed)return;
+      if(event.kind==='effectSettled'){batch++;if(!changed)return;}
+      if(event.kind==='causeOpened'||event.kind==='causeClosed')batch++;
       if(event.kind==='combat')contact=steps.length;
       const id=steps.length;
-      steps.push({id,cause:causes.at(-1),simultaneous:causes.length===0&&['damage','shield','prevented'].includes(event.kind)?contact:undefined,event,...(changed?{change}:{})});
+      let draw:PresentationStep['draw'];
+      if(event.kind==='draw'){
+        const player=state.players[event.side];
+        draw={batch,deckCount:player.deck.length,handCount:player.hand.length};
+        hands[event.side][id]=structuredClone(player.hand);
+      }
+      steps.push({id,draw,cause:causes.at(-1),simultaneous:causes.length===0&&['damage','shield','prevented'].includes(event.kind)?contact:undefined,event,...(changed?{change}:{})});
       if(event.kind==='combatResolved')contact=undefined;
       if(event.kind==='causeOpened')causes.push(id);
       else if(event.kind==='causeClosed'&&causes.pop()===undefined)complete=false;
@@ -90,7 +107,9 @@ export function recordBattlePresentation(before:GameState,match:string){
   };
   return {visualFrame,visualEvent,finish(after:GameState){
     const valid=complete&&causes.length===0&&contact===undefined;
-    return {events:valid?events:undefined,presentation:{match,actionId:match+':'+after.revision,beforeRevision:before.revision,
-      afterRevision:after.revision,complete:valid,steps:valid?steps:[]} satisfies BattlePresentation};
+    const presentation:BattlePresentation={match,actionId:match+':'+after.revision,beforeRevision:before.revision,
+      afterRevision:after.revision,complete:valid,steps:valid?steps:[]};
+    if(valid)privateDrawHands.set(presentation,hands);
+    return {events:valid?events:undefined,presentation};
   }};
 }

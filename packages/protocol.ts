@@ -9,13 +9,15 @@ export interface BattleAnimation {
   blocked?:boolean; ranged?:boolean; area?:boolean; events?:BattleVisualEvent[];
   originalTarget?:Target; presentation?:BattlePresentation;
 }
-export const REVEAL_EDGE_MS=200,REVEAL_HOLD_MS=3800;
-export const MISSILE_TIMING={prepare:1100,flight:650,read:550,finish:500} as const;
+export const REVEAL_EDGE_MS=200,REVEAL_HOLD_MS=1600, SECRET_REVEAL_HOLD_MS=3800;
+export const MISSILE_TIMING={prepare:800,flight:500,read:450,finish:350} as const;
+export const MELEE_TIMING={minionPrepare:650,weaponPrepare:850,travel:160,settle:180} as const;
+export const DRAW_TIMING={readable:540,accelerated:280} as const;
 export function hasPublicFace(animation:BattleAnimation){
   return !!animation.cardId&&['summon','spell','weapon'].includes(animation.kind);
 }
 export function presentationWithReveal(animation:BattleAnimation,main:number,scale=1){
-  return hasPublicFace(animation)?Math.max(main,Math.round((REVEAL_EDGE_MS+REVEAL_HOLD_MS)*scale))+Math.round(REVEAL_EDGE_MS*scale):main;
+  return hasPublicFace(animation)?Math.max(main,Math.round((2*REVEAL_EDGE_MS+REVEAL_HOLD_MS)*scale)):main;
 }
 /** Read time belongs to presentation only; game turns and RNG are unchanged. */
 export function battleAnimationTiming(animation:BattleAnimation):{duration:number;impact:number}{
@@ -25,13 +27,13 @@ export function battleAnimationTiming(animation:BattleAnimation):{duration:numbe
   let impact:number,main:number;
   switch(animation.kind){
     case 'attack':case 'heroAttack':
-      impact=animation.ranged?1150+600:(animation.kind==='heroAttack'?1150:900)+160;
-      main=impact+1100;break;
+      impact=animation.ranged?1150+600:(animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare)+MELEE_TIMING.travel;
+      main=impact+(animation.ranged?1100:MELEE_TIMING.settle+150);break;
     case 'spell':{
       const {prepare,flight,read,finish}=MISSILE_TIMING;
       const projectiles=events.filter(event=>['damage','shield','prevented'].includes(event.kind)).length;
       impact=animation.cardId==='starlight_barrage'?prepare+flight:animation.area?1700:(animation.heavy?1150:900)+600;
-      main=animation.cardId==='starlight_barrage'?prepare+projectiles*(flight+read)+finish:impact+(animation.area?1200:1100);
+      main=animation.cardId==='starlight_barrage'?prepare+projectiles*(flight+read)+finish:impact+(animation.area?1200:240);
       break;
     }
     case 'summon':impact=animation.heavy?1200:1000;main=impact;break;
@@ -40,8 +42,9 @@ export function battleAnimationTiming(animation:BattleAnimation):{duration:numbe
     case 'turn':impact=180;main=1000;break;
     case 'choice':impact=240;main=1000;break;
   }
-  const recovery=secrets*(350+REVEAL_HOLD_MS+2*REVEAL_EDGE_MS)+discards*1350;
-  return {duration:presentationWithReveal(animation,main)+recovery,impact};
+  const recovery=secrets*(350+SECRET_REVEAL_HOLD_MS+2*REVEAL_EDGE_MS)+discards*1350;
+  const draws=events.filter(event=>event.kind==='draw').length;
+  return {duration:presentationWithReveal(animation,Math.max(main,impact+draws*DRAW_TIMING.readable))+recovery,impact};
 }
 export const ANIMATION_SPEEDS=['normal','fast','instant'] as const;
 export type AnimationSpeed=typeof ANIMATION_SPEEDS[number];

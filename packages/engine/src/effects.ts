@@ -898,10 +898,12 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
           seen?.add(card.cardId);lastSearch++;
           if(e.kind==='searchDeck'&&e.halveCost)card.costDiscount=Math.max(card.costDiscount??0,Math.floor(s.catalog[card.cardId].cost/2));
           const burned=p.hand.length>=RULES.maxHand;
-          emitVisual(s,{kind:'draw',side:ctx.owner,burned});
           if(!burned){
             p.hand.push(card);
             if(e.kind==='searchDeck'&&e.discount)discountHeldCard(s,ctx.owner,card,e.discount);
+          }
+          emitVisual(s,{kind:'draw',side:ctx.owner,burned});
+          if(!burned){
             if(tracking)emitCombat(s,{kind:'draw',owner:ctx.owner});
           }
         }

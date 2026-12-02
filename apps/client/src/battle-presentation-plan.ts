@@ -1,7 +1,7 @@
 import type {PresentationStep} from '../../../packages/battle-presentation.ts';
 import type {BattleVisualEvent, PlayerId, Target} from '../../../packages/engine/src/index.ts';
 import type {BattleAnimation, RoomView} from '../../../packages/protocol.ts';
-import {MISSILE_TIMING,presentationWithReveal,REVEAL_EDGE_MS,REVEAL_HOLD_MS,scaledBattleTiming} from '../../../packages/protocol.ts';
+import {DRAW_TIMING,MELEE_TIMING,MISSILE_TIMING,presentationWithReveal,REVEAL_EDGE_MS,SECRET_REVEAL_HOLD_MS,scaledBattleTiming} from '../../../packages/protocol.ts';
 import type {KeywordGain,PlaybackCue} from './battle-playback.ts';
 
 type Motion = {kind:'prepare'|'lunge'|'projectile'|'contact'|'return'|'cancel';target?:Target;duration:number};
@@ -83,7 +83,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   const shotCounts=new Map<string,number>();
   const missiles=animation.cardId==='starlight_barrage'&&animation.kind==='spell';
   if(attack){
-    const prepare=ms(animation.kind==='heroAttack'||animation.ranged?1150:900);
+    const prepare=ms(animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare);
     const duration=animation.ranged?prepare:Math.max(0,prepare-Math.max(0,Math.min(prepare,credit)));
     frame({motion:{kind:'prepare',target:intended,duration}});
     at+=duration;
@@ -102,13 +102,36 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   }
   const activeSecrets:Secret[]=[];
   const steps=record.steps;
+  let drawBatch=-1,drawIndex=0;
   for(let i=0;i<steps.length;i++){
     const step=steps[i],e=step.event;
+    if(e.kind==='draw'){
+      const beforeDraw=room;
+      const own=e.side===before.seat;
+      const hand=own?record.ownDrawHands?.[step.id]:undefined;
+      const arriving=hand&&!e.burned?hand.at(-1):undefined;
+      const counts=step.draw;
+      if(!counts||counts.batch!==drawBatch){drawBatch=counts?.batch??-1;drawIndex=0;}
+      const duration=ms(++drawIndex<=3?DRAW_TIMING.readable:DRAW_TIMING.accelerated);
+      room=stateRoom(step);
+      if(room.state&&counts){
+        const state=room.state;
+        const publicCounts={deckCount:counts.deckCount,handCount:counts.handCount};
+        room={...room,state:{...state,
+          self:own?{...state.self,...publicCounts,hand:hand??state.self.hand}:state.self,
+          opponent:own?state.opponent:{...state.opponent,...publicCounts},
+        }};
+      }
+      frame({room,fx:{animation:{...animation,kind:'choice',cardId:undefined,presentation:undefined,events:[e]},
+        before:beforeDraw,after:room,duration,impact:duration,residual:true,drawFlight:true,drawArrivalId:arriving?.instanceId}});
+      at+=duration;
+      continue;
+    }
     if(e.kind==='secretTriggered'){
       visibleSecret={kind:'icon',side:e.side,cardId:e.cardId};
       frame({secret:visibleSecret});at+=ms(350);
-      visibleSecret={...visibleSecret,kind:'card',revealMs:ms(REVEAL_HOLD_MS+2*REVEAL_EDGE_MS),edgeMs:ms(REVEAL_EDGE_MS)};
-      frame({secret:visibleSecret});at+=ms(REVEAL_HOLD_MS+2*REVEAL_EDGE_MS);
+      visibleSecret={...visibleSecret,kind:'card',revealMs:ms(SECRET_REVEAL_HOLD_MS+2*REVEAL_EDGE_MS),edgeMs:ms(REVEAL_EDGE_MS)};
+      frame({secret:visibleSecret});at+=ms(SECRET_REVEAL_HOLD_MS+2*REVEAL_EDGE_MS);
       visibleSecret={...visibleSecret,kind:'effect'};
       frame({secret:visibleSecret});
       const next=stateRoom(step);
@@ -131,13 +154,13 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       continue;
     }
     if(e.kind==='combat'){
-      const travel=ms(animation.ranged?600:160);
+      const travel=ms(animation.ranged?600:MELEE_TIMING.travel);
       frame({motion:{kind:animation.ranged?'projectile':'lunge',target:e.target,duration:travel}});at+=travel;
       frame({motion:{kind:'contact',target:e.target,duration:ms(30)}});
       const group=[step];
       while(steps[i+1]?.simultaneous===step.id)group.push(steps[++i]);
       visual(group,true,e.target);
-      at+=ms(1100);
+      at+=ms(animation.ranged?1100:MELEE_TIMING.settle);
       continue;
     }
     if(e.kind==='combatResolved'||e.kind==='attackCanceled'){
@@ -182,9 +205,8 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     }
     const effect=visual([step],false);
     if(effect&&!missiles){
-      if(e.kind==='draw')at+=ms(700);
-      else if(e.kind==='heal'||e.kind==='shield'||e.kind==='prevented')at+=ms(1000);
-      else if(e.kind==='damage')at+=ms(1100);
+      if(e.kind==='heal'||e.kind==='shield'||e.kind==='prevented')at+=ms(1000);
+      else if(e.kind==='damage')at+=ms(240);
       else if(e.kind==='summoned'&&animation.kind!=='summon')at+=ms(1000);
       else if(effect.keywords.length)at+=ms(900);
     }
