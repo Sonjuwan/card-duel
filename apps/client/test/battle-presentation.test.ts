@@ -70,8 +70,8 @@ test('noble sacrifice exposes the temporary defender and redirects the resumed a
     assert.ok(lunge);
     assert.equal(lunge.motion?.target?.kind,'minion');
     assert.ok(lunge.at>plan.frames.find(f=>f.secret?.kind==='effect')!.at);
-    const faces=plan.frames.flatMap(f=>(seat===0?f.room?.state?.opponent.board:f.room?.state?.self.board)??[]);
-    assert.ok(faces.some(card=>card.cardId==='defender_token'));
+    const defender=plan.frames.find(f=>(seat===0?f.room?.state?.opponent.board:f.room?.state?.self.board)?.some(card=>card.cardId==='defender_token'));
+    assert.ok(defender&&defender.at<lunge.at,'the defender must appear before the attack redirects');
     const contact=plan.frames.find(f=>f.fx?.animation.kind==='attack');
     assert.ok(contact?.fx?.animation.events?.some(event=>event.kind==='damage'&&event.target.kind==='minion'));
     assert.equal(play.next.players[1].board.length,0);
