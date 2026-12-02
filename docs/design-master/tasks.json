@@ -950,7 +950,7 @@
       "id": "T036",
       "area": "전투 연출",
       "title": "전투 재생 대기 조정과 드로우 가속",
-      "status": "DOCUMENTED",
+      "status": "VERIFIED",
       "doc": "BATTLE_ANIMATION.md",
       "decisionId": "D247",
       "decisions": [
@@ -962,10 +962,15 @@
       ],
       "acceptance": "일반 카드 A→B→C 순차 공개와 예약 입력·턴 종료. 근접 명중·피해 잔상 중 다음 행동과 신비한 화살 기본 3발 4초. 단일·3장·대량 드로우 이동과 장수. 상대 손패 비공개, 접힌 모바일 손패, 손패 가득 참·탈진과 후속 발동. PC·가로 640×300·844×390 재생과 기존 저장.",
       "pending": [
-        "게임 코드 반영",
-        "브라우저 프레임 검증",
-        "정식 배포"
-      ]
+        "물리 Android·iOS Safari에서 터치·음향·프레임 측정"
+      ],
+      "evidence": "IMPLEMENTATION_STATUS.md · I124",
+      "implementation": {
+        "branch": "release/v0.375.0",
+        "commit": "6cbe0c9e09639037c5d3dea9604fef57426f0412",
+        "tests": "전체 회귀 1,157건, Chromium 전투·PWA 캐시 갱신 및 기존 저장 복원, PWA 패키지 2건",
+        "deployment": "v0.375.0 ui-preview · gh-pages@649d6f7dd4cfa936736dcc2f51d94dd605edc6fb"
+      }
     }
   ]
 }

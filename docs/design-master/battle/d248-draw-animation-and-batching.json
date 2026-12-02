@@ -16,5 +16,10 @@
   "partiallySupersedes": [
     "D245"
   ],
-  "implementationStatus": "pending"
+  "implementationStatus": "deployed",
+  "implementationRecord": "I124",
+  "appliedNormalTimePerCardMs": {
+    "firstThree": 540,
+    "fourthOnward": 280
+  }
 }

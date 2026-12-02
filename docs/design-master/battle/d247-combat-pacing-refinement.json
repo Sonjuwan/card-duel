@@ -27,5 +27,6 @@
     "threeProjectiles": 4000
   },
   "keepAcceptedActionOrder": true,
-  "implementationStatus": "pending"
+  "implementationStatus": "deployed",
+  "implementationRecord": "I124"
 }
