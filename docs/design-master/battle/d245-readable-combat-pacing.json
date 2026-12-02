@@ -71,5 +71,7 @@
     "D244",
     "D246"
   ],
-  "implementationStatus": "pending"
+  "implementationStatus": "pending",
+  "meleeAndResidualTimingSupersededBy": "D247",
+  "drawPacingSupersededBy": "D248"
 }

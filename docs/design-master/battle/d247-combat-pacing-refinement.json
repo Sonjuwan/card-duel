@@ -1,0 +1,31 @@
+{
+  "decisionId": "D247",
+  "status": "CONFIRMED",
+  "scope": "normal-speed-battle-presentation",
+  "updates": [
+    "D244",
+    "D245",
+    "D246"
+  ],
+  "publicCardRevealApproxMs": 2000,
+  "includesRevealTransitions": true,
+  "retainThroughLongerCoreAnimation": true,
+  "canLingerWhenNoNextReveal": true,
+  "readingTailBlocksPlayback": false,
+  "melee": {
+    "minionPrepareMs": 650,
+    "heroWeaponPrepareMs": 850,
+    "lungeMs": 160
+  },
+  "damageNumberTailBlocksPlayback": false,
+  "keepImpactSync": true,
+  "missileTimingMs": {
+    "prepare": 800,
+    "flightPerProjectile": 500,
+    "readPerImpact": 450,
+    "finish": 350,
+    "threeProjectiles": 4000
+  },
+  "keepAcceptedActionOrder": true,
+  "implementationStatus": "pending"
+}

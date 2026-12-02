@@ -604,3 +604,7 @@ AI 분석 채팅: 기존 D014/D025/D027/D028/D031/D054와 일치하는 요구는
 | D245 | 12-02 | 전투 UI·연출 | CONFIRMED | 보통 속도의 근접 준비를 하수인 0.9초·영웅 근접 무기 1.15초로 늘린다. 빠른 돌진과 타격감을 유지하고 도발·돌진 획득, 원거리 투사체, 광역 피해와 전투 결과를 구분해 보여 준다. [기획](BATTLE_ANIMATION.md#d245--전투-준비와-명중-연출-시간) · [설계 DB](battle/d245-readable-combat-pacing.json) · [승인 발언](SOURCES.md#d244d246--전투-타이밍과-카드-공개-확정) |
 
 | D246 | 12-02 | 전투 UI·연출 | CONFIRMED | 신비한 화살 같은 연속 타격은 주문 시작, 각 발의 비행·명중, 주문 종료로 재생한다. 신비한 화살 3발의 보통 속도 기준은 5.2초다. [기획](BATTLE_ANIMATION.md#d246--연속-투사체의-한-발씩-표시) · [설계 DB](battle/d246-sequential-projectile-timing.json) · [승인 발언](SOURCES.md#d244d246--전투-타이밍과-카드-공개-확정) |
+
+| D247 | 12-02 | 전투 UI·연출 | CONFIRMED | 왼쪽 일반 카드 공개를 약 2초로 조정한다. 근접 준비는 하수인 650ms·영웅 무기 850ms로, 신비한 화살 3발은 4초로 조정하고 명중 연출과 예약 입력 순서를 유지한다. [기획](BATTLE_ANIMATION.md#d247--전투-재생-속도와-카드-공개-대기-조정) · [설계 DB](battle/d247-combat-pacing-refinement.json) · [승인 발언](SOURCES.md#d247d248--전투-속도-조정과-드로우-확정) |
+
+| D248 | 12-02 | 전투 UI·연출 | CONFIRMED | 드로우 카드를 덱에서 손패로 이동시킨다. 같은 효과의 연속 드로우에서 첫 세 장은 눈으로 셀 수 있게 보여 주고 네 번째부터 템포를 높인다. [기획](BATTLE_ANIMATION.md#d248--카드-드로우-이동과-대량-드로우-가속) · [설계 DB](battle/d248-draw-animation-and-batching.json) · [승인 발언](SOURCES.md#d247d248--전투-속도-조정과-드로우-확정) |

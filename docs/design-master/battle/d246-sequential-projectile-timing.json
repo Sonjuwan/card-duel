@@ -22,5 +22,6 @@
     "D244",
     "D245"
   ],
-  "implementationStatus": "pending"
+  "implementationStatus": "pending",
+  "timingSupersededBy": "D247"
 }

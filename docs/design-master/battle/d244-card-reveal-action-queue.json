@@ -19,5 +19,6 @@
   "partiallySupersedes": [
     "D041"
   ],
-  "implementationStatus": "pending"
+  "implementationStatus": "pending",
+  "publicRevealTimingSupersededBy": "D247"
 }

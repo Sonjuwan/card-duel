@@ -1,0 +1,20 @@
+{
+  "decisionId": "D248",
+  "status": "CONFIRMED",
+  "scope": "card-draw-presentation",
+  "firstIndividuallyReadableCount": 3,
+  "speedUpStartingFrom": 4,
+  "sequenceScope": "consecutive-draws-from-one-resolved-effect",
+  "timePerCard": "tune-during-implementation",
+  "path": "deck-to-hand",
+  "compactClosedHandDestination": "hand-control-without-opening",
+  "opponentFace": "back-only",
+  "ownFace": "existing-hand-visibility-on-arrival",
+  "showActualCounts": true,
+  "preserveDistinctBurnAndFatigue": true,
+  "preserveEventOrder": true,
+  "partiallySupersedes": [
+    "D245"
+  ],
+  "implementationStatus": "pending"
+}

@@ -1986,6 +1986,28 @@
         "D231 실제 CPU 시간과 AI 독립 행동 간격의 상황별 기기 측정 및 각 속도에서 같은 상태·시드의 경기 재생 비교. 기존 로컬 AI는 앞 연출 대기를 적용했다.",
         "도발·돌진과 개별 전투 효과 전부의 시청각 동기 실기 측정."
       ]
+    },
+    {
+      "id": "I124",
+      "task": "T036",
+      "area": "전투 연출",
+      "state": "UNKNOWN",
+      "decisionId": "D247",
+      "decisions": [
+        "D247",
+        "D248"
+      ],
+      "observed": "2026-12-02",
+      "designStatus": "CONFIRMED",
+      "implementationStatus": "PENDING",
+      "baselineVersion": "v0.374.0",
+      "baselineSource": "c5da48e69277595f4cd2df580dba399ee991504f",
+      "evidence": "IMPLEMENTATION_STATUS.md · I124",
+      "unverified": [
+        "새 시간과 드로우 이동·가속의 게임 반영",
+        "PC·가로 브라우저 프레임과 모바일 실기",
+        "정식 배포"
+      ]
     }
   ]
 }
