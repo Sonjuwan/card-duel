@@ -11,5 +11,8 @@
     "min": 120,
     "max": 160
   },
-  "implementationStatus": "pending"
+  "implementationStatus": "deployed",
+  "implementationRecord": "I125",
+  "appliedMeleeReturnMs": 150,
+  "spellAudit": "d250-spell-audit.json"
 }

@@ -2064,7 +2064,7 @@
       "id": "I125",
       "taskId": "T037",
       "area": "근접 복귀, 전체 주문 연출, 4탄 안내와 비밀 개수",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "decisionId": "D249",
       "decisions": [
         "D249",
@@ -2074,7 +2074,95 @@
       ],
       "observed": "2026-12-02",
       "scope": "근접 복귀, 전체 주문 연출, 4탄 안내와 비밀 개수",
-      "evidence": "IMPLEMENTATION_STATUS.md · I125"
+      "evidence": "IMPLEMENTATION_STATUS.md · I125",
+      "implementationStatus": "DEPLOYED",
+      "sourceCommit": "6f4ce2d0ceceb3c2d8a555acabf25def5809c196",
+      "deploymentCommit": "ea995ecb006133d3973eeb59c457be0d79fa1996",
+      "releaseId": "7831b793793742617bf4337d2338ec7604ca1d301c4a677c4995b85493a23ba1",
+      "gameVersion": "v0.376.0",
+      "cardVersion": "v0.32.0",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "meleeTimingMs": {
+        "minionPrepare": 650,
+        "heroWeaponPrepare": 850,
+        "lunge": 160,
+        "contact": 30,
+        "return": 150
+      },
+      "spellAudit": {
+        "path": "battle/d250-spell-audit.json",
+        "ids": 410,
+        "spells": 391,
+        "secrets": 18,
+        "coins": 1,
+        "existingReferences": 160,
+        "externalIdMatches": 153,
+        "originalFootageVerified": 0,
+        "withoutDirectReference": 250
+      },
+      "unverified": [
+        "하스스톤 대응 카드 160종 원본 재생 장면 확인",
+        "전체 주문 개별 화면 재생",
+        "물리 Android·iOS Safari 실제 조작·음향 측정"
+      ],
+      "chromiumMeleeFramesMs": [
+        {
+          "viewport": "1280×800",
+          "minion": [
+            667,
+            167,
+            17,
+            150
+          ],
+          "heroWeapon": [
+            867,
+            167,
+            33,
+            150
+          ]
+        },
+        {
+          "viewport": "640×300",
+          "minion": [
+            650,
+            167,
+            33,
+            150
+          ],
+          "heroWeapon": [
+            867,
+            150,
+            33,
+            150
+          ]
+        },
+        {
+          "viewport": "844×390",
+          "minion": [
+            667,
+            167,
+            33,
+            167
+          ],
+          "heroWeapon": [
+            867,
+            150,
+            33,
+            150
+          ]
+        }
+      ],
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/46883621384",
+      "publicVerification": {
+        "matchingReleaseFiles": 9,
+        "previousOfflineCache": "v0.375.0",
+        "restoredTutorialRevision": 3,
+        "fourthLessonRevisionTransition": [
+          9,
+          10
+        ],
+        "viewport": "844×390"
+      }
     }
   ]
 }
