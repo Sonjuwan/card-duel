@@ -1,0 +1,32 @@
+{
+  "decisionId": "D242",
+  "status": "CONFIRMED",
+  "scope": [
+    "standard-battles",
+    "tutorial"
+  ],
+  "target": "own-hand-cards-affected-by-active-spell-damage",
+  "marker": {
+    "label": "✦ +N",
+    "color": "purple",
+    "position": "opposite-mana-cost"
+  },
+  "expandedDamage": "effective-when-deterministic",
+  "playableGlow": "independent",
+  "animation": {
+    "onGain": [
+      "board-source-icon-glow",
+      "purple-light-to-hand",
+      "affected-card-art-edge-sweep"
+    ],
+    "durationApproxMs": 1000,
+    "blocksInput": false,
+    "onDraw": "new-affected-card-only"
+  },
+  "changes": [
+    "refresh-on-power-change",
+    "remove-at-zero"
+  ],
+  "tutorial": "D241",
+  "implementationStatus": "pending"
+}

@@ -1,0 +1,53 @@
+{
+  "decisionId": "D241",
+  "status": "CONFIRMED",
+  "lesson": 6,
+  "unlocksAfterWinningLesson": 5,
+  "partiallySupersedes": [
+    "D221"
+  ],
+  "mulligan": {
+    "openingCosts": [
+      1,
+      10,
+      10
+    ],
+    "keepCosts": [
+      1
+    ],
+    "replaceCosts": [
+      10,
+      10
+    ],
+    "fixedReplacementIds": [
+      "river_lizard",
+      "tower_mage"
+    ],
+    "otherLegalExchanges": true
+  },
+  "startingHealth": {
+    "player": 20,
+    "opponent": 20
+  },
+  "practice": {
+    "source": "tower_mage",
+    "spellPower": 1,
+    "opponentMinions": {
+      "count": 2,
+      "healthEach": 2
+    },
+    "nextPlayerTurnFirstDraw": "mana_burst",
+    "damagePerEnemyWithBonus": 2,
+    "guide": "mechanic-only"
+  },
+  "handDisplay": "D242",
+  "completion": {
+    "requiresWin": true,
+    "retryOnLoss": true,
+    "starterCardCount": 133,
+    "next": "prairie",
+    "preserveExistingProgress": true,
+    "preventDuplicateRewards": true
+  },
+  "implementationStatus": "pending"
+}

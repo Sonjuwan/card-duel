@@ -1878,6 +1878,33 @@
         "물리 단말",
         "iOS Safari"
       ]
+    },
+    {
+      "id": "I121",
+      "task": "T034",
+      "area": "튜토리얼·전투 UI",
+      "state": "UNKNOWN",
+      "decisionId": "D241",
+      "decisions": [
+        "D237",
+        "D238",
+        "D239",
+        "D240",
+        "D241",
+        "D242",
+        "D243"
+      ],
+      "observed": "2026-12-02",
+      "designStatus": "CONFIRMED",
+      "implementationStatus": "PENDING",
+      "baselineSource": "69a8e6ce19f580cfce12f283d67d13c6e272f7a0",
+      "baselineVersion": "v0.373.0",
+      "evidence": "IMPLEMENTATION_STATUS.md · I121",
+      "unverified": [
+        "승인 변경의 실제 반영과 브라우저 검증",
+        "모바일 검색 패널 발생 조작과 기종",
+        "신규 편성·손패 연출의 정식 배포"
+      ]
     }
   ]
 }

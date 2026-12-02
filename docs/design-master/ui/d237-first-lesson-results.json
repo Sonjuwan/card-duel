@@ -1,0 +1,21 @@
+{
+  "decisionId": "D237",
+  "status": "CONFIRMED",
+  "lesson": 1,
+  "screen": "result",
+  "contrast": "dark-on-light",
+  "primaryAction": "next-lesson",
+  "secondaryActions": [
+    "tutorial-map",
+    "return-to-entry"
+  ],
+  "skipSeparated": true,
+  "skipRequiresConfirmation": true,
+  "hitAreaMatchesVisibleButton": true,
+  "verifyViewports": [
+    "640x300",
+    "844x390",
+    "desktop"
+  ],
+  "implementationStatus": "pending"
+}

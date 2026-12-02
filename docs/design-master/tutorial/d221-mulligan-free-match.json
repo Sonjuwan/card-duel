@@ -36,5 +36,6 @@
     "completionScreen": "D220",
     "next": "prairie",
     "preserveExistingCompletion": true
-  }
+  },
+  "afterMulliganSupersededBy": "D241"
 }

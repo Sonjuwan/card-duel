@@ -11,6 +11,7 @@
     "id": "tutorial_blank_spell",
     "cost": 0,
     "kind": "spell",
-    "rules": "이 카드는 아무런 효과가 없습니다."
+    "rules": "이 카드는 아무런 효과가 없습니다.",
+    "costSupersededBy": "D240"
   }
 }

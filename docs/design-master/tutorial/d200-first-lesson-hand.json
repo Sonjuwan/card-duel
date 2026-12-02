@@ -16,7 +16,8 @@
     "cost": 0,
     "kind": "spell",
     "effect": "NO_EFFECT",
-    "collectible": false
+    "collectible": false,
+    "costSupersededBy": "D240"
   },
   "allowHandToggleDuringExplanation": true,
   "handToggleAdvancesExplanation": false,

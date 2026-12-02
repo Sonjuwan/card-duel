@@ -1,0 +1,22 @@
+{
+  "decisionId": "D239",
+  "status": "CONFIRMED",
+  "lesson": 4,
+  "completes": "D234",
+  "turnThreeDraw": "starlight_barrage",
+  "intendedEarlyOrder": [
+    "ice_shard:grower",
+    "starlight_barrage:remaining-taunt"
+  ],
+  "playerHealthBeforeFirstGiantAttack": 10,
+  "playerHealthAfterFirstGiantAttack": 2,
+  "noAnswerDirectedHints": [
+    "first-player-turn-after-giant-deployment",
+    "first-player-turn-after-first-giant-hit"
+  ],
+  "validation": [
+    "exact-lethal",
+    "missing-lethal-loses-to-second-normal-hit"
+  ],
+  "implementationStatus": "pending"
+}

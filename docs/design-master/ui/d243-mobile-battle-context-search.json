@@ -1,0 +1,17 @@
+{
+  "decisionId": "D243",
+  "status": "CONFIRMED",
+  "scope": "mobile-battle",
+  "observed": "Google contextual search panel obscures hero and hand",
+  "reportedDuringLesson": 6,
+  "triggerStatus": "pending-physical-device-reproduction",
+  "correction": "limit-text-selection-to-prevent-context-search-in-confirmed-battle-area",
+  "preserve": [
+    "card-long-press",
+    "hero-power-long-press",
+    "hand-drag",
+    "targeting",
+    "buttons"
+  ],
+  "implementationStatus": "pending"
+}

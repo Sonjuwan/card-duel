@@ -16,5 +16,6 @@
     "survive-first-eight-damage-attack",
     "deal-exact-lethal-to-enemy-hero-next-player-turn"
   ],
-  "failure": "miss-lethal-and-lose-to-second-normal-attack"
+  "failure": "miss-lethal-and-lose-to-second-normal-attack",
+  "playerTargetingGuidanceDecision": "D239"
 }

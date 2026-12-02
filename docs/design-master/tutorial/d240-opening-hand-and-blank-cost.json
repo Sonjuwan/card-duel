@@ -1,0 +1,31 @@
+{
+  "decisionId": "D240",
+  "status": "CONFIRMED",
+  "scope": "all-tutorial-lessons",
+  "filler": {
+    "id": "tutorial_blank_spell",
+    "cost": 10,
+    "kind": "spell",
+    "effect": "NO_EFFECT",
+    "collectible": false,
+    "automaticallyEndsTurn": false
+  },
+  "lessonFive": {
+    "openingHand": [
+      "recruit",
+      "iron_axe"
+    ],
+    "openingCoin": false,
+    "firstPlayerTurnFillerDraw": false,
+    "requiredDraws": {
+      "4": "battle_cry",
+      "5": "great_waraxe",
+      "7": "battle_cry"
+    }
+  },
+  "partiallySupersedes": [
+    "D200",
+    "D203"
+  ],
+  "implementationStatus": "pending"
+}

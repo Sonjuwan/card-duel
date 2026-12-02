@@ -12,5 +12,6 @@
     "survive-first-eight-damage-hit",
     "exact-lethal-on-next-player-turn"
   ],
-  "replacementLine": "pending-validation"
+  "replacementLine": "confirmed-design-implementation-pending",
+  "replacementLineDecision": "D239"
 }

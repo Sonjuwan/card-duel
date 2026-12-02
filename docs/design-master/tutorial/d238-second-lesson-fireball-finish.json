@@ -1,0 +1,29 @@
+{
+  "decisionId": "D238",
+  "status": "CONFIRMED",
+  "lesson": 2,
+  "opponentTurn": 7,
+  "intendedOpponentHealth": 4,
+  "firstFireballTarget": "6/6 taunt",
+  "opponentActions": [
+    {
+      "cardId": "flame_tide",
+      "cost": 7,
+      "result": "clear-player-board"
+    },
+    {
+      "cardId": "molten_giant",
+      "costOnIntendedPath": 0,
+      "attack": 8,
+      "health": 8
+    }
+  ],
+  "finishingCard": "flame_sphere",
+  "validation": [
+    "use-frontal-finish",
+    "fireball-plus-hero-power-cannot-kill-giant",
+    "normal-result-and-retry",
+    "retain-early-lessons"
+  ],
+  "implementationStatus": "pending"
+}
