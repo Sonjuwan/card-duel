@@ -2195,6 +2195,14 @@
       "area": "튜토리얼",
       "state": "DOCUMENTED",
       "evidence": "IMPLEMENTATION_STATUS.md · I129"
+    },
+    {
+      "id": "I130",
+      "taskId": "T042",
+      "decisionId": "D257",
+      "area": "튜토리얼",
+      "state": "DOCUMENTED",
+      "evidence": "IMPLEMENTATION_STATUS.md · I130"
     }
   ]
 }
