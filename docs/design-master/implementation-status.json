@@ -2219,6 +2219,14 @@
       "state": "DOCUMENTED",
       "area": "영웅 근접 무기 준비 동작",
       "evidence": "IMPLEMENTATION_STATUS.md · I132"
+    },
+    {
+      "id": "I133",
+      "taskId": "T045",
+      "decisionId": "D260",
+      "area": "전투 연출",
+      "state": "DOCUMENTED",
+      "evidence": "IMPLEMENTATION_STATUS.md · I133"
     }
   ]
 }
