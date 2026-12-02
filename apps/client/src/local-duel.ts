@@ -5,6 +5,7 @@ import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,stra
 import type {Action,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
 import {recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
+import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
 import type {BattleAnimation,RoomView,AnimationSpeed} from '../../../packages/protocol.ts';
 import {deviceBudget} from './device-budget.ts';
@@ -136,7 +137,9 @@ export class LocalDuel{
     const ranked=this.input.ranked;
     return {code:this.input.code,...(this.restored?{restored:true}:{}),seat:0,mode:'bot',botEngine:'device',botDifficulty:this.input.difficulty,botTrainingGeneration:this.input.generation??0,botDeckStyle:this.style,animationSpeed:this.input.animationSpeed??'normal',status:this.state.phase==='finished'?'finished':'playing',opponentConnected:true,state:getPlayerView(this.state,0),...(ranked?{ranked:{rank:ranked.rank,deckPower:ranked.deckPower,intelligence:ranked.intelligence,reward:'pending' as const}}:{}),...(this.input.developerFree?{developerFree:true as const}:{}),...(this.input.developerTest?{developerTest:{rank:this.input.developerTest.rank,deckPower:this.input.developerTest.deckPower,intelligence:this.input.developerTest.intelligence,...(this.input.developerTest.experiment?{experiment:this.input.developerTest.experiment}:{})}}:{}),...(this.animation?{animation:structuredClone(this.animation)}:{}),...(this.deadline!==undefined?{turnDeadlineMs:this.deadline}:{})};
   }
+  private previousPresentation?:RoomView;
   private apply(actor:PlayerId,action:Action,now=Date.now()){
+    this.previousPresentation=this.view();
     const before=this.state,record=recordBattlePresentation(before,this.input.code);
     const counts=this.input.ranked||this.input.campaignSeats?{...this.questCounters}:undefined;
     this.state=applyAction(before,actor,action,{
@@ -172,7 +175,12 @@ export class LocalDuel{
     const s=this.state;
     return s.phase==='mulligan'&&s.players[0].mulliganDone&&!s.players[1].mulliganDone||s.phase==='playing'&&s.activePlayer===1;
   }
-  botDelay():number{return this.input.animationSpeed==='instant'?35:this.animation?scaledBattleTiming(this.animation,this.input.animationSpeed).duration+(this.input.animationSpeed==='fast'?90:170):350;}
+  lastPresentationMs(){
+    if(!this.animation||this.input.animationSpeed==='instant')return 0;
+    const plan=this.previousPresentation&&makePresentationPlan(this.previousPresentation,this.view(),this.animation,0);
+    return plan?.duration??scaledBattleTiming(this.animation,this.input.animationSpeed).duration;
+  }
+  botDelay():number{return this.input.animationSpeed==='instant'?35:Math.max(this.lastPresentationMs(),350);}
   campaignBotSituation(){
     const s=this.state;
     const view=getPlayerView(s,1);

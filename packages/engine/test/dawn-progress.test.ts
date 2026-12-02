@@ -200,7 +200,7 @@ test('campaign thinking time follows the situation and keeps speed separate from
     {situation:turn,legalActions:12,lethal:false,ends:false,low:10000,high:18000},
     {situation:turn,legalActions:1,lethal:true,ends:false,low:15000,high:25000},
     {situation:{...turn,acted:true},legalActions:4,lethal:false,ends:false,low:800,high:2000},
-    {situation:{...turn,acted:true},legalActions:0,lethal:false,ends:true,low:600,high:1000},
+    {situation:{...turn,acted:true},legalActions:0,lethal:false,ends:true,low:800,high:2000},
   ]){
     const decision={legalActions,lethal},normal=dawnThinkingMs(situation,decision,ends,'normal',91,4);
     assert.ok(normal>=low&&normal<=high);

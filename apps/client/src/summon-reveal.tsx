@@ -1,46 +1,23 @@
-import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useLayoutEffect,useRef} from 'react';
 import type {RefObject} from 'react';
-import type {Card,Catalog,PlayerId} from '../../../packages/engine/src/index.ts';
+import type {Catalog,PlayerId} from '../../../packages/engine/src/index.ts';
 import type {PlaybackCue} from './battle-playback.ts';
+import {hasPublicFace,REVEAL_EDGE_MS} from '../../../packages/protocol.ts';
 import {BattleCard} from './battle-pieces.tsx';
-
-const SUMMON_REVEAL_MS=3000;
-type SummonFace={card:Extract<Card,{kind:'minion'}>;actor:PlayerId;revision:number};
 
 export function SummonReveal({cue,catalog,seat,arena,enabled}:{
   cue:PlaybackCue|null;catalog:Catalog;seat:PlayerId;arena:RefObject<HTMLDivElement|null>;enabled:boolean;
 }){
-  const [face,setFace]=useState<SummonFace>();
   const overlay=useRef<HTMLDivElement>(null);
-  useLayoutEffect(()=>{
-    if(!enabled){setFace(undefined);return;}
-    const action=cue?.animation;
-    if(!action||document.hidden)return;
-    if(action.kind==='summon'){
-      const card=action.cardId?catalog[action.cardId]:undefined;
-      setFace(card?.kind==='minion'?{card,actor:action.actor,revision:action.revision}:undefined);
-    }else if(action.kind==='spell'||action.kind==='weapon'||action.kind==='secret'||action.kind==='coin'){
-      setFace(undefined);
-    }
-  },[cue,catalog,enabled]);
-
-  useEffect(()=>{
-    if(!face)return;
-    const timeout=setTimeout(()=>setFace(undefined),SUMMON_REVEAL_MS);
-    return()=>clearTimeout(timeout);
-  },[face]);
-  useEffect(()=>{
-    const hide=()=>{if(document.hidden)setFace(undefined);};
-    document.addEventListener('visibilitychange',hide);
-    return()=>document.removeEventListener('visibilitychange',hide);
-  },[]);
-
-  useLeftRevealPosition(arena,overlay,face);
-
-  if(!face||!enabled)return null;
-  return <div key={face.revision} ref={overlay} className="summon-reveal" data-summon-side={face.actor===seat?'own':'enemy'} data-summon-revision={face.revision}
-    style={{'--summon-reveal-time':SUMMON_REVEAL_MS+'ms'} as React.CSSProperties} inert aria-hidden="true">
-    <BattleCard card={face.card} displayOnly/>
+  const action=cue?.animation;
+  const card=enabled&&action&&hasPublicFace(action)?catalog[action.cardId!]:undefined;
+  useLeftRevealPosition(arena,overlay,card&&action?.revision);
+  if(!card||!action||!cue)return null;
+  const edge=Math.round(REVEAL_EDGE_MS*(cue.after.animationSpeed==='fast'?.55:1));
+  const duration=cue.duration;
+  return <div key={action.revision} ref={overlay} className="summon-reveal" data-summon-side={action.actor===seat?'own':'enemy'} data-summon-revision={action.revision}
+    style={{'--summon-reveal-time':duration+'ms','--summon-reveal-edge':edge+'ms'} as React.CSSProperties} inert aria-hidden="true">
+    <BattleCard card={card} displayOnly/>
   </div>;
 }
 

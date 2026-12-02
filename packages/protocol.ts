@@ -6,31 +6,42 @@ export type BattleAnimationKind='summon'|'spell'|'weapon'|'secret'|'coin'|'attac
 export interface BattleAnimation {
   revision:number; actor:PlayerId; kind:BattleAnimationKind;
   cardId?:string; attackerId?:string; target?:Target; heavy?:boolean; choice?:number;
-  blocked?:boolean; ranged?:boolean; events?:BattleVisualEvent[];
+  blocked?:boolean; ranged?:boolean; area?:boolean; events?:BattleVisualEvent[];
   originalTarget?:Target; presentation?:BattlePresentation;
 }
-/** The same timing controls the client playback and the default AI pacing. */
-export function battleAnimationTiming(animation:BattleAnimation):{duration:number;impact:number}{
-  const timing=baseBattleAnimationTiming(animation);
-  const events=animation.events??[];
-  const recovery=events.some(event=>event.kind==='death')?1700:events.some(event=>event.kind==='secretTriggered')?1500:0;
-  const scale=animation.kind==='attack'||animation.kind==='heroAttack'?1:2;
-  const impact=timing.impact*scale;
-  return {duration:Math.max(timing.duration*scale,impact+recovery),impact};
+export const REVEAL_EDGE_MS=200,REVEAL_HOLD_MS=3800;
+export const MISSILE_TIMING={prepare:1100,flight:650,read:550,finish:500} as const;
+export function hasPublicFace(animation:BattleAnimation){
+  return !!animation.cardId&&['summon','spell','weapon'].includes(animation.kind);
 }
-function baseBattleAnimationTiming(animation:BattleAnimation):{duration:number;impact:number}{
+export function presentationWithReveal(animation:BattleAnimation,main:number,scale=1){
+  return hasPublicFace(animation)?Math.max(main,Math.round((REVEAL_EDGE_MS+REVEAL_HOLD_MS)*scale))+Math.round(REVEAL_EDGE_MS*scale):main;
+}
+/** Read time belongs to presentation only; game turns and RNG are unchanged. */
+export function battleAnimationTiming(animation:BattleAnimation):{duration:number;impact:number}{
+  const events=animation.events??[];
+  const secrets=events.filter(event=>event.kind==='secretTriggered').length;
+  const discards=events.filter(event=>event.kind==='discard').length;
+  let impact:number,main:number;
   switch(animation.kind){
-    case 'attack':
-    case 'heroAttack':return {duration:1300,impact:820};
-    case 'spell':return {duration:animation.heavy?1900:1250,impact:animation.heavy?850:550};
-    case 'summon':return animation.heavy?{duration:1800,impact:1350}:{duration:1400,impact:1050};
-    case 'weapon':return {duration:1050,impact:530};
-    case 'secret':return {duration:1050,impact:540};
-    case 'coin':return {duration:900,impact:420};
-    case 'power':return {duration:1100,impact:500};
-    case 'turn':return {duration:800,impact:180};
-    case 'choice':return {duration:650,impact:240};
+    case 'attack':case 'heroAttack':
+      impact=animation.ranged?1150+600:(animation.kind==='heroAttack'?1150:900)+160;
+      main=impact+1100;break;
+    case 'spell':{
+      const {prepare,flight,read,finish}=MISSILE_TIMING;
+      const projectiles=events.filter(event=>['damage','shield','prevented'].includes(event.kind)).length;
+      impact=animation.cardId==='starlight_barrage'?prepare+flight:animation.area?1700:(animation.heavy?1150:900)+600;
+      main=animation.cardId==='starlight_barrage'?prepare+projectiles*(flight+read)+finish:impact+(animation.area?1200:1100);
+      break;
+    }
+    case 'summon':impact=animation.heavy?1200:1000;main=impact;break;
+    case 'weapon':case 'power':impact=900;main=1900;break;
+    case 'secret':case 'coin':impact=400;main=1000;break;
+    case 'turn':impact=180;main=1000;break;
+    case 'choice':impact=240;main=1000;break;
   }
+  const recovery=secrets*(350+REVEAL_HOLD_MS+2*REVEAL_EDGE_MS)+discards*1350;
+  return {duration:presentationWithReveal(animation,main)+recovery,impact};
 }
 export const ANIMATION_SPEEDS=['normal','fast','instant'] as const;
 export type AnimationSpeed=typeof ANIMATION_SPEEDS[number];

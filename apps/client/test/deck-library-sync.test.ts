@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {watchDeckLibraryChanges} from '../src/deck-library-sync.ts';
 import type {DeckLibraryEventEnvironment} from '../src/deck-library-sync.ts';
-import {decksKey} from '../src/named-decks.ts';
+import {decksKey,deleteNamedDeck,migrateSharedDecks,readDecks,saveNamedDeck} from '../src/named-decks.ts';
 import type {NamedDeck} from '../src/named-decks.ts';
 
 const one:NamedDeck={name:'첫 덱',deck:{heroClass:'mage',cards:Array(30).fill('wolf')}};
@@ -87,4 +87,22 @@ test('storage recovery with an actual deck change takes the normal change path',
   f.store.setItem(decksKey,JSON.stringify([two]));f.focus();
   assert.equal(errors.length,1);assert.equal(changes,1);assert.deepEqual(current,[two]);assert.deepEqual(recoveries,[],'the existing changed-row announcement is kept');
   stop();
+});
+
+test('the shared library migration keeps distinct same-name decks and never reinstates a removed deck',()=>{
+  const main=fixture(),journey=fixture(),anotherSlot=fixture();
+  const source=[{...two,name:one.name}];
+  journey.store.setItem(decksKey,JSON.stringify(source));
+  main.store.setItem(decksKey,JSON.stringify([one]));
+  migrateSharedDecks(main.store,journey.store);
+  const [existing,imported]=readDecks(main.store);
+  assert.deepEqual(existing,{...one,id:'main:0'});
+  assert.deepEqual(imported,{...two,name:one.name,id:'journey:0'});
+  const edited={...imported,name:'편집한 덱'};
+  saveNamedDeck(edited,imported,main.store);
+  deleteNamedDeck(existing,main.store);
+  migrateSharedDecks(main.store,journey.store);
+  assert.deepEqual(readDecks(main.store),[edited]);
+  assert.deepEqual(readDecks(journey.store),source);
+  assert.deepEqual(readDecks(anotherSlot.store),[]);
 });

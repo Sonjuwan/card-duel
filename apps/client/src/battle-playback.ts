@@ -6,8 +6,9 @@ import type {BattleVisualSource} from '../../../packages/engine/src/index.ts';
 import type {PresentationFrame} from './battle-presentation-plan.ts';
 import type { BattleAnimation, RoomView } from '../../../packages/protocol.ts';
 
-export const discardRevealDuration=(speed:RoomView['animationSpeed'])=>speed==='fast'?1375:2500;
-export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;prevention?:string;source?:BattleVisualSource};
+export const discardRevealDuration=(speed:RoomView['animationSpeed'])=>speed==='fast'?743:1350;
+export type KeywordGain={instanceId:string;keyword:'taunt'|'charge'};
+export type PlaybackCue={windup?:number;contact?:number;returnAt?:number;animation:BattleAnimation;before:RoomView;after:RoomView;duration:number;impact:number;deathAt?:number;residual?:boolean;opening?:boolean;projectileCharge?:boolean;labelOffset?:number;prevention?:string;keywords?:KeywordGain[];source?:BattleVisualSource};
 export function freshAcceptedAnimation(before:RoomView,after:RoomView):BattleAnimation|null{
   if(before.code!==after.code||before.seat!==after.seat||before.state?.phase!=='playing'||!after.state||after.state.revision!==before.state.revision+1||after.animation?.revision!==after.state.revision)return null;
   return after.animation;
@@ -18,7 +19,9 @@ export function nextPlayback(before:RoomView,after:RoomView):PlaybackCue|null{
     const scale=after.animationSpeed==='fast'?.55:1;
     const beat=(ms:number)=>Math.round(ms*scale);
     const effect=animation.events?.some(event=>event.kind==='death'||event.kind==='deathrattle'||event.kind==='secretTriggered');
-    return {animation,before,after,windup:beat(400),impact:beat(500),contact:beat(665),returnAt:beat(790),duration:beat(effect?1100:790)};
+    const prepare=animation.kind==='heroAttack'||animation.ranged?1150:900;
+    const hit=prepare+(animation.ranged?600:160);
+    return {animation,before,after,windup:beat(prepare),impact:beat(hit),contact:beat(hit+30),returnAt:beat(hit+150),duration:beat(hit+1100+(effect?200:0))};
   }
   return {animation,before,after,...scaledBattleTiming(animation,after.animationSpeed)};
 }
@@ -103,7 +106,7 @@ export class PlaybackTimeline {
     }
     this.running=true;this.onCue(playback);
     const discardCount=playback.animation.events?.filter(event=>event.kind==='discard').length??0;
-    const end=playback.duration+discardCount*discardRevealDuration(next.animationSpeed);
+    const end=playback.duration;
     this.timers.push(this.clock.schedule(()=>this.show(next),discardCount?end:playback.impact));
     this.timers.push(this.clock.schedule(()=>{
       this.onCue(null);this.timers=[];this.running=false;this.process();

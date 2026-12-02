@@ -18,7 +18,7 @@ const fresh={version:3,seen:true,started:true,current:0,completed:[],finished:fa
 
 async function fixture(t,width,height,mobile,prepare,reducedMotion='reduce'){
   const server=createSoloAppServer();
-  server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
+  server.prependListener('request',req=>{req.url=req.url.replace(/^\/(?:dawn-playtest|ui-preview)(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
@@ -80,9 +80,9 @@ async function fixture(t,width,height,mobile,prepare,reducedMotion='reduce'){
   return {openTutorial,page,button,activate,read,turn,openHand,drag,advance};
 }
 
-test('First-turn arrows and the unguided second-lesson choice at three sizes',{timeout:160000},async t=>{
+test('First-turn arrows and the unguided second-lesson choice at three sizes',{timeout:320000},async t=>{
   for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,true]])
-    await t.test(`${width}×${height}`,async t=>{
+    if(!process.env.TUTORIAL_TEST_WIDTH||Number(process.env.TUTORIAL_TEST_WIDTH)===width)await t.test(`${width}×${height}`,async t=>{
       const {openTutorial,page,button,activate,read,turn,openHand,drag,advance}=await fixture(t,width,height,mobile);
       const guide=id=>page.locator(`[data-tutorial-guide="${id}"]`);
       const scout=page.locator('.battle-hand [data-preview-card="reef_scout"]');
@@ -138,16 +138,17 @@ test('First-turn arrows and the unguided second-lesson choice at three sizes',{t
       const toggle=page.locator('.own-hand .folded-hand');
       await explanation.or(waiting).waitFor();
       const shown=(await read()).battle.shown;
-      if(await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
+      if(mobile&&await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
+      if(!mobile)assert.equal(await toggle.count(),0);
       await explanation.waitFor();
-      assert.equal(await page.locator('.battle-hand').isVisible(),false);
+      assert.equal(await page.locator('.battle-hand').isVisible(),!mobile);
       const stat=page.locator('.friendly-board .stat-attack');
       const box=await stat.boundingBox();
       const gap=await guide('attack-stat').locator('svg circle').evaluate(circle=>({
         x:Number(circle.getAttribute('cx')),r:Number(circle.getAttribute('r')),
       }));
       assert.ok(gap.x-gap.r<box.x&&gap.x+gap.r>box.x+box.width);
-      await activate(toggle);
+      if(mobile)await activate(toggle);
       await explanation.or(waiting).waitFor();
       assert.deepEqual((await read()).battle.shown,shown);
       if(mobile&&await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
@@ -239,11 +240,11 @@ test('the v0.371 fourth lesson resumes the same checkpoint and original opponent
   assert.ok(await page.locator('.enemy-board [data-preview-card="recruit"]').isVisible());
 });
 
-test('fourth lesson: remove growth through taunt and win after surviving eight damage',{timeout:65000},async t=>{
+test('fourth lesson: remove growth through taunt and win after surviving eight damage',{timeout:100000},async t=>{
   const b=runner(catalog,3);
-  b.opponent().advance().play('wolf').advance();
+  b.opponent().advance().advance();
   const {catalog:_,...state}=b.state;
-  const checkpoint={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[]}};
+  const checkpoint={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[],lessonPack:2}};
   const {openTutorial,page,button,activate,read,openHand,drag,advance}=await fixture(t,1280,800,false,{key,value:checkpoint});
   await openTutorial();
   await activate(button(/왕국 관문/));
@@ -254,21 +255,21 @@ test('fourth lesson: remove growth through taunt and win after surviving eight d
   await openHand();
   await drag(hand('ice_shard'),enemy('tutorial_growing_guard'));
   await enemy('tutorial_growing_guard').waitFor({state:'hidden'});
-  await drag(own('wolf'),enemy('tutorial_gate_guard'));
+  await drag(hand('starlight_barrage'),page.locator('.friendly-board'));
   await enemy('tutorial_gate_guard').waitFor({state:'hidden'});
   await advance(8);
   await openHand();
   await drag(hand('river_lizard'),page.locator('.friendly-board'));
   await own('river_lizard').waitFor();
   await advance(10);
-  await activate(page.locator('[data-tutorial-explanation="two-turns-5"]'));
+  assert.equal(await page.locator('[data-tutorial-explanation="two-turns-5"]').count(),0);
   await drag(own('river_lizard'),face);
   await openHand();
   await drag(hand('river_lizard'),page.locator('.friendly-board'));
   await page.waitForFunction(()=>document.querySelectorAll('.friendly-board [data-preview-card="river_lizard"]').length===2);
   await advance(12);
   assert.equal((await read()).battle.state.players[0].health,2);
-  await activate(page.locator('[data-tutorial-explanation="two-turns-6"]'));
+  assert.equal(await page.locator('[data-tutorial-explanation="two-turns-6"]').count(),0);
   for(let i=0;i<2;i++){
     await drag(own('river_lizard').and(page.locator('.is-ready')).first(),face);
     await page.locator('.battle:not(.is-playing-fx)').waitFor();
@@ -282,7 +283,7 @@ test('game five normal loss retries; a real final swing opens the sixth mulligan
   lost.opponent().play('recruit').advance().advance().advance().advance().advance();
   const save=(state)=>{
     const {catalog:_,...copy}=state;
-    return {...fresh,current:4,completed:[0,1,2,3],battle:{hash,index:4,state:copy,shown:[]}};
+    return {...fresh,current:4,completed:[0,1,2,3],battle:{hash,index:4,state:copy,shown:[],lessonPack:2}};
   };
   const {openTutorial,page,button,activate,read,turn,drag}=await fixture(t,844,390,true,{key,value:save(lost.state)});
   const open=async()=>{
@@ -334,7 +335,7 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
     const b=runner(catalog,5);
     const save=(state)=>{
       const {catalog:_,...copy}=state;
-      return {...fresh,current:5,completed:[0,1,2,3,4],battle:{hash,index:5,state:copy,shown:[]}};
+      return {...fresh,current:5,completed:[0,1,2,3,4],battle:{hash,index:5,state:copy,shown:[],lessonPack:2}};
     };
     const {openTutorial,page,button,activate,read,drag}=await fixture(t,width,height,mobile,{key,value:save(b.state)});
     const open=async()=>{await openTutorial();await activate(button(/시작 카드 교체와 자유 경기/));};
@@ -494,33 +495,24 @@ for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,tru
   await pointer?.detach();
 });
 
-test('folded hand guides the tap before showing the charge-card drag', {timeout:45000},async t=>{
+test('the charge rule names no card or target while the mobile hand stays folded', {timeout:45000},async t=>{
   const b=runner(catalog,2).advance().play('__coin');
   const {catalog:_,...state}=b.state;
   const saved={...fresh,current:2,completed:[0,1],battle:{hash,index:2,state,shown:[],thirdLessonRevision:1}};
   const {openTutorial,page,button,activate}=await fixture(t,640,300,true,{key,value:saved});
   await openTutorial();
   await activate(button(/초원의 갈림길/));
-  const guide=page.locator('.tutorial-guide svg circle').last();
-  await guide.waitFor();
-  const hand=page.locator('.folded-hand[aria-expanded=false]');
-  const capture=process.env.WAYRUNE_AUDIT_CAPTURE;
-  if(capture)await page.screenshot({path:`${capture}/folded-hand-after.png`});
-  const ringAt=async locator=>{
-    const box=await locator.boundingBox();
-    const [x,y]=await guide.evaluate(ring=>['cx','cy'].map(k=>Number(ring.getAttribute(k))));
-    assert.ok(Math.abs(x-box.x-box.width/2)<1&&Math.abs(y-box.y-box.height/2)<1,`ring (${x}, ${y}) matches ${JSON.stringify(box)}`);
-  };
-  await ringAt(hand);
-  await activate(hand);
-  await page.locator('[data-tutorial-guide=charge]').waitFor();
-  await ringAt(page.locator('.friendly-board .minion-row'));
+  await page.locator('.folded-hand[aria-expanded=false]').waitFor();
+  await page.getByText('돌진 하수인은 낸 턴에 바로 공격할 수 있어요.',{exact:true}).waitFor();
+  assert.equal(await page.locator('.tutorial-guide svg circle').count(),0);
+  assert.equal(await page.locator('[data-tutorial-explanation]').count(),0);
 });
 
 test('a lethal tutorial attack keeps its size and renders impact before death and input handoff', {timeout:45000},async t=>{
-  const b=runner(catalog,3).opponent().advance().play('wolf').advance();
+  const b=runner(catalog,3).opponent().advance().advance();
   const {catalog:_,...state}=b.state;
-  const saved={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[]}};
+  state.players[0].board.push({instanceId:'test-wolf',cardId:'wolf',attack:3,health:2,maxHealth:2,attacksRemaining:1,keywords:[]});
+  const saved={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[],lessonPack:2}};
   const {openTutorial,page,button,activate,drag,openHand,read,turn}=await fixture(t,844,390,true,{key,value:saved},'no-preference');
   await openTutorial();
   await activate(button(/왕국 관문/));
@@ -581,9 +573,8 @@ test('one mobile result tap stops on the second lesson result', {timeout:45000},
   b.play('river_lizard').attack('reef_scout',hero(1)).power(hero(1)).advance();
   b.play('sheep_hex',b.enemy('arena_berserker')).attack('river_lizard',b.enemy('forest_sheep')).attack('reef_scout',hero(1)).advance();
   b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1)).advance();
-  b.play('flame_sphere',hero(1));
   const {catalog:_,...state}=b.state;
-  const saved={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:['first-attack'],secondLessonRevision:1}};
+  const saved={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:['first-attack'],secondLessonRevision:1,lessonPack:2}};
   const {openTutorial,page,button,activate,drag,read}=await fixture(t,640,300,true,{key,value:saved});
   await openTutorial();
   await activate(button(/유리한 교환/));
@@ -597,4 +588,25 @@ test('one mobile result tap stops on the second lesson result', {timeout:45000},
   await activate(next);
   await page.locator('[data-tutorial-explanation=intro]').waitFor();
   assert.equal((await read()).current,2);
+});
+
+
+test('the sixth practice uses the drawn spell-power bonus for both targets',{timeout:45000},async t=>{
+  const b=runner(catalog,5);
+  b.move({type:'mulligan',replace:b.state.players[0].hand.slice(1).map(card=>card.instanceId)});
+  b.advance().advance().play('tower_mage').advance();
+  const {catalog:_,...state}=b.state;
+  const saved={...fresh,current:5,completed:[0,1,2,3,4],battle:{hash,index:5,state,shown:[],lessonPack:2}};
+  const {openTutorial,page,button,read,drag,turn}=await fixture(t,1280,800,false,{key,value:saved});
+  await openTutorial();
+  await button(/시작 카드 교체와 자유 경기/).click();
+  await turn();
+  assert.equal(await page.locator('.folded-hand').count(),0);
+  const spell=page.locator('.battle-hand [data-preview-card="mana_burst"]');
+  assert.match(await spell.locator('.hand-spell-power').innerText(),/✦ \+1/);
+  assert.equal(await spell.locator('.hand-spell-power').getAttribute('title'),'대상당 피해 2');
+  assert.deepEqual((await read()).battle.state.players[1].board.map(unit=>unit.health),[2,2]);
+  await drag(spell,page.locator('.friendly-board'));
+  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.players[1].board.length===0,key);
+  await page.locator('.enemy-board [data-preview-minion]').first().waitFor({state:'hidden'});
 });

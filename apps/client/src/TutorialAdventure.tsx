@@ -5,6 +5,7 @@ import type {Action,GameState,PlayerId} from '../../../packages/engine/src/index
 import {scaledBattleTiming} from '../../../packages/protocol.ts';
 import {InlineOfflineNotice} from './OfflineStatus.tsx';
 import {Battle} from './Battle.tsx';
+import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {LandscapeExperience} from './LandscapeExperience.tsx';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {homeTheme} from './world-themes.ts';
@@ -26,6 +27,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const [screen,setScreen]=useState<'map'|'battle'|'result'>(first?'battle':'map');
   const [state,setState]=useState(()=>first?stateFor(0):undefined);
   const [room,setRoom]=useState(()=>state&&tutorialRoom(state,'TUTORIAL-0'));
+  const presentationMs=useRef(0);
   const [intro,setIntro]=useState(first?encounters[0].intro:'');
   const [error,setError]=useState('');
   const [fullscreen,setFullscreen]=useState<HTMLDivElement|null>(null);
@@ -37,10 +39,11 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const [field,attachField]=useState<HTMLDivElement|null>(null);
   const [attempt,setAttempt]=useState(0);
   const match=encounters[index];
+  const legacyLesson=useRef(false);
   const activeCardHash=useRef(catalogHash);
   const snapshot=(current:GameState,stage:number)=>{
     const {catalog:_,...data}=current;
-    return {firstLessonRevision:1 as const,secondLessonRevision:1 as const,thirdLessonRevision:1 as const,hash:activeCardHash.current,index:stage,state:data,shown:[...shown.current]};
+    return {...(!legacyLesson.current?{lessonPack:2 as const}:{}),firstLessonRevision:1 as const,secondLessonRevision:1 as const,thirdLessonRevision:1 as const,hash:activeCardHash.current,index:stage,state:data,shown:[...shown.current]};
   };
   const open=(stage:number,resume=false)=>{
     const pending=progress.battle;
@@ -48,9 +51,11 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
     const saved=resume&&pending&&canResumeCardVersion(pending.hash,catalogHash)&&pending.index===stage&&
       (currentRevision||pending.state.phase==='finished')?pending:undefined;
     activeCardHash.current=saved?.hash??catalogHash;
-    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current)))}:stateFor(stage);
+    legacyLesson.current=Boolean(saved&&saved.lessonPack!==2);
+    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current),legacyLesson.current))}:stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});
+    presentationMs.current=0;
     setIndex(stage);setState(next);setRoom({...tutorialRoom(next,'TUTORIAL-'+stage),restored:Boolean(saved)});
     setIntro(saved?'':encounters[stage].intro);
     setError('');setAttempt(value=>value+1);setScreen(next.phase==='finished'?'result':'battle');
@@ -58,12 +63,15 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const move=(action:Action,actor:PlayerId=0)=>{
     if(!state||state.phase==='finished')return;
     try{
-      const next=tutorialMove(state,actor,action,'TUTORIAL-'+index);
+      const next=tutorialMove(state,actor,action,'TUTORIAL-'+index,legacyLesson.current);
       if(actor===0&&index<2&&action.type==='attack'&&state.players[0].board.some(unit=>unit.instanceId===action.attackerId&&unit.cardId==='reef_scout'))
         shown.current.add('first-attack');
       const won=next.state.phase==='finished'&&next.state.winner===0;
       const updated=won?recordTutorialVictory(progress,index):progress;
       save({...updated,seen:true,started:true,current:index,battle:snapshot(next.state,index)});
+      const animation=next.room.animation;
+      presentationMs.current=animation?(room&&makePresentationPlan(room,next.room,animation,0)?.duration)
+        ||scaledBattleTiming(animation,'normal').duration:0;
       setState(next.state);setRoom(next.room);setError('');
     }catch(e){setError(e instanceof Error?e.message:'행동을 처리할 수 없습니다.');}
   };
@@ -74,8 +82,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   useEffect(()=>{
     if(screen!=='battle'||intro||!state||state.phase!=='playing'||
       (state.pendingChoice?state.pendingChoice.owner!==1:state.activePlayer!==1))return;
-    const delay=room?.animation?scaledBattleTiming(room.animation,'normal').duration+510:650;
-    const timer=setTimeout(()=>move(tutorialOpponentAction(state,index),1),delay);
+    const delay=room?.animation?presentationMs.current+510:650;
+    const timer=setTimeout(()=>move(tutorialOpponentAction(state,index,legacyLesson.current),1),delay);
     return()=>clearTimeout(timer);
   },[screen,state,room,index,intro]);
   const skip=()=>{
@@ -99,7 +107,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const unlocked=(i:number)=>i===0||progress.completed.includes(i-1);
   return <main className="lobby-main adventure-training-map" data-game-viewport="landscape">
     <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
-    <section aria-label="튜토리얼 모험 지도" className={completedFinal?"tutorial-completion":undefined}>
+    <section aria-label="튜토리얼 모험 지도" className={completedFinal?"tutorial-completion":screen==='result'&&index===0?"tutorial-first-result":undefined}>
       {screen==='map'&&chapterPickerEnabled?<header className="tutorial-map-header">
         <button type="button" className="secondary tutorial-map-back" onClick={leave}>뒤로</button>
         <div className="dawn-chapter-heading">
@@ -130,7 +138,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
           <small>{progress.battle?.index===i?'이어하기':progress.completed.includes(i)?'다시 플레이':unlocked(i)?'도전':'잠김'}</small>
         </button></li>)}</ol></>}
       <div className="adventure-training-controls">{(screen!=='map'||!chapterPickerEnabled)&&
-        <button className="secondary" onClick={leave}>{chapterPickerEnabled?'뒤로':'메인 화면'}</button>}
+        <button className="secondary" onClick={leave}>{chapterPickerEnabled?(screen==='result'&&index===0?'플레이로 돌아가기':'뒤로'):'메인 화면'}</button>}
       <button className="secondary" onClick={skip}>튜토리얼 건너뛰기</button></div>
       {completedFinal&&<InlineOfflineNotice/>}
     </section>

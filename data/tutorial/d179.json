@@ -46,7 +46,7 @@
         },
         {
           "hero": "mage",
-          "health": 20,
+          "health": 16,
           "opening": [
             "night_cat",
             "night_cat",
@@ -54,7 +54,9 @@
           ],
           "draws": [
             "arena_master",
-            "ogre"
+            "ogre",
+            "flame_tide",
+            "molten_giant"
           ],
           "remaining": []
         }
@@ -94,12 +96,12 @@
           "hero": "mage",
           "health": 10,
           "opening": [
-            "wolf",
             "ice_shard",
             "river_lizard"
           ],
           "draws": [
-            "river_lizard"
+            "river_lizard",
+            "starlight_barrage"
           ],
           "remaining": []
         },
@@ -124,12 +126,9 @@
           "health": 26,
           "opening": [
             "recruit",
-            "iron_axe",
-            "tutorial_blank_spell",
-            "tutorial_blank_spell"
+            "iron_axe"
           ],
           "draws": [
-            "tutorial_blank_spell",
             "tutorial_blank_spell",
             "tutorial_blank_spell",
             "battle_cry",
@@ -214,7 +213,7 @@
           ],
           "draws": [
             "river_lizard",
-            "iron_bear"
+            "tower_mage"
           ],
           "remaining": []
         },

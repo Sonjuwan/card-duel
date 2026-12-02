@@ -28,12 +28,19 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
   t.after(()=>context.close());
   const prairieKey='card-duel-ui-preview-slot-1:card-duel-prairie-v1';
   const saveKey='card-duel-ui-preview-slot-1:card-duel-saved-decks';
-  const deck=basicDeck(new CardStore().read().catalog,'rogue');
-  await context.addInitScript(({deck,saveKey})=>{
+  const catalog=new CardStore().read().catalog;
+  const deck=basicDeck(catalog,'rogue');
+  const extra=basicDeck(catalog,'mage');
+  const journeyDeckKey='runehall-dawn-library-1:card-duel-saved-decks';
+  const oldVersion=process.env.PRAIRIE_PRIOR_OFFICIAL_VERSION??'0.365.0';
+  const candidateVersion=process.env.PRAIRIE_CANDIDATE_OFFICIAL_VERSION??'0.367.0';
+  const shared=process.env.PRAIRIE_VERIFY_SHARED_DECKS==='1';
+  await context.addInitScript(({deck,saveKey,extra,journeyDeckKey,shared})=>{
     const tutorial='runehall-tutorial-v2';
     if(!localStorage.getItem(tutorial))localStorage.setItem(tutorial,JSON.stringify({version:2,seen:true,started:false,current:0,completed:[],skipped:[],finished:false}));
     if(!localStorage.getItem(saveKey))localStorage.setItem(saveKey,JSON.stringify([{name:'정식 도적 보존 덱',deck}]));
-  },{deck,saveKey});
+    if(shared&&!localStorage.getItem(journeyDeckKey))localStorage.setItem(journeyDeckKey,JSON.stringify([{name:'정식 도적 보존 덱',deck:extra}]));
+  },{deck,saveKey,extra,journeyDeckKey,shared});
   const page=await context.newPage(),url='http://127.0.0.1:'+server.address().port+'/ui-preview/';
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -42,7 +49,7 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
   const enter=async()=>{await button('플레이').tap();await button('모험').tap();};
   const grabDeck=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
   await page.goto(url);
-  assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),'0.365.0');
+  assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),oldVersion);
   await enter();
   await button('현재 플레이 가능한 여정').tap();
   await button('새 여행 시작').tap();
@@ -58,12 +65,15 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
 
   release=candidate;
   await page.reload();
-  assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),'0.367.0');
+  assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),candidateVersion);
   await enter();
   await button('모험 이어하기').tap();
   await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
   assert.deepEqual(await page.locator('.mulligan-cards [data-preview-card]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-preview-card'))),hand);
-  assert.deepEqual(await grabDeck(),[{name:'정식 도적 보존 덱',deck}]);
+  if(shared){
+    const rows=await grabDeck();
+    assert.deepEqual(rows,[{id:'main:0',name:'정식 도적 보존 덱',deck},{id:'journey:0',name:'정식 도적 보존 덱',deck:extra}]);
+  }else assert.deepEqual(await grabDeck(),[{name:'정식 도적 보존 덱',deck}]);
   await page.reload();
   await enter();
   await button('뒤로',page.locator('.dawn-heading')).tap();

@@ -6,7 +6,7 @@ import type {PresentationFrame} from './battle-presentation-plan.ts';
 import {BattleCard} from './battle-pieces.tsx';
 import {elementFor} from './battle-fx.tsx';
 import {prepareFxGhost} from './battle-fx-ghost.ts';
-import {playBattleSound} from './battle-sound.ts';
+import {playBattleSound,playKeywordSound} from './battle-sound.ts';
 import {animationTheme} from './battle-fx-model.ts';
 import {useLeftRevealPosition} from './summon-reveal.tsx';
 
@@ -16,6 +16,28 @@ const distance=(a:number,b:number,p:number)=>a+(b-a)*p;
 function center(element:HTMLElement,arena:DOMRect):Point{
   const box=element.getBoundingClientRect();
   return {x:box.left+box.width/2-arena.left,y:box.top+box.height/2-arena.top,scale:1};
+}
+
+export function KeywordGains({cue,arena}:{cue:PlaybackCue;arena:Arena}){
+  useLayoutEffect(()=>{
+    const field=arena.current;
+    if(!field)return;
+    const animations:Animation[]=[];
+    for(const {instanceId,keyword} of cue.keywords??[]){
+      const unit=elementFor(field,{kind:'minion',instanceId},cue.after.seat);
+      if(!unit)continue;
+      playKeywordSound(keyword);
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)continue;
+      const glow=keyword==='taunt'?'#fbdf99':'#c2f6ff';
+      animations.push(unit.animate([
+        {outline:`1px solid ${glow}`,outlineOffset:'5px',filter:'brightness(1)'},
+        {outline:`3px solid ${glow}`,outlineOffset:keyword==='taunt'?'0px':'-3px',filter:'brightness(1.45)',offset:.25},
+        {outline:'1px solid transparent',outlineOffset:'0px',filter:'brightness(1)'}
+      ],{duration:cue.duration}));
+    }
+    return()=>{for(const animation of animations)animation.cancel();};
+  },[cue,arena]);
+  return null;
 }
 
 export function RangedProjectile({cue,motion,arena}:{cue:PlaybackCue;motion:NonNullable<PresentationFrame['motion']>;arena:Arena}){
@@ -28,13 +50,20 @@ export function RangedProjectile({cue,motion,arena}:{cue:PlaybackCue;motion:NonN
     if(!source||!target)return;
     const bounds=field.getBoundingClientRect(),a=center(source,bounds),b=center(target,bounds);
     const angle=Math.atan2(b.y-a.y,b.x-a.x);
+    if(motion.kind==='prepare'){
+      const aim=node.animate([
+        {transform:`translate(${a.x}px,${a.y}px) rotate(${angle}rad) scale(.5)`,opacity:.15},
+        {transform:`translate(${a.x}px,${a.y}px) rotate(${angle}rad) scale(1.2)`,opacity:.9}
+      ],{duration:motion.duration,fill:'both'});
+      return()=>aim.cancel();
+    }
     const travel=node.animate([
       {transform:`translate(${a.x}px,${a.y}px) rotate(${angle}rad)`,opacity:1},
       {transform:`translate(${b.x}px,${b.y}px) rotate(${angle}rad)`,opacity:1}
     ],{duration:motion.duration,fill:'both'});
     return()=>travel.cancel();
   },[cue,motion,arena]);
-  if(motion.kind!=='projectile')return null;
+  if(motion.kind!=='projectile'&&motion.kind!=='prepare')return null;
   return <div className="battle-fx-layer"><div ref={shot} className="battle-ranged-projectile" aria-hidden="true"/></div>;
 }
 
@@ -123,6 +152,7 @@ export function PresentationSecret({secret,arena,catalog,seat}:{
   // The live secret icon handles the first beat; no card face appears there.
   if(secret.kind==='icon')return null;
   return <div ref={overlay} className="summon-reveal triggered-secret-card"
+    style={{'--summon-reveal-time':`${secret.revealMs??4200}ms`,'--summon-reveal-edge':`${secret.edgeMs??200}ms`} as React.CSSProperties}
     data-secret-phase={secret.kind} data-secret-side={secret.side===seat?'own':'enemy'} inert aria-hidden="true">
     {card?.kind==='secret'?<BattleCard card={card} displayOnly/>:<strong>비밀 발동</strong>}
   </div>;

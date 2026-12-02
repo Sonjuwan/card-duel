@@ -25,13 +25,15 @@ export function DiscardReveal({cue,catalog,seat,arena}:{cue:PlaybackCue;catalog:
     return()=>window.removeEventListener('resize',measure);
   },[cue,arena]);
   const beat=discardRevealDuration(cue.after.animationSpeed);
+  const discarded=cue.animation.events?.filter(event=>event.kind==='discard')??[];
+  const start=cue.residual?0:Math.max(0,cue.duration-discarded.length*beat);
   return <div className="discard-reveals" ref={root} inert>
-    {cue.animation.events?.filter(event=>event.kind==='discard').map((event,index)=>{
+    {discarded.map((event,index)=>{
       const card=catalog[event.cardId];
       if(!card)return null;
       const own=event.side===seat;
       return <article key={index} className="discard-reveal" data-discard-side={own?'own':'opponent'}
-        style={{animationDelay:`${(cue.residual?0:cue.duration)+index*beat}ms`,animationDuration:`${beat}ms`}}>
+        style={{animationDelay:`${start+index*beat}ms`,animationDuration:`${beat}ms`}}>
         <BattleCard card={card}/>
         <strong>{own?'내 카드 버림':'상대 카드 버림'}</strong>
       </article>;

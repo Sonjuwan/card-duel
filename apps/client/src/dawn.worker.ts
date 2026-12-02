@@ -1,5 +1,4 @@
 import {dawnPlaytestStorageKey} from './solo-slots.ts';
-import {scaledBattleTiming} from '../../../packages/protocol.ts';
 import {arenaOpponent,adventureOpponent} from '../../../packages/campaign/opponents.ts';
 import {dawnCrossroads,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnOwnedCards,isDawnArena} from '../../../packages/campaign/progress.ts';
@@ -144,7 +143,7 @@ async function handle(message:DawnRequest){
         const decision:BotDecision={legalActions:0,lethal:false};
         const actions=duel.planBotActions(decision);
         const target=dawnThinkingMs(situation,decision,actions[0]?.type==='endTurn',trial?'fast':record!.speed,battleDefinition!.seed,revision);
-        const animation=room.animation?scaledBattleTiming(room.animation,room.animationSpeed).duration:0;
+        const animation=duel.lastPresentationMs();
         planned={revision,actions,startedAt:performance.timeOrigin+start,readyAt:start+Math.max(target,animation)};
       }
       send({type:'planned',revision,wait:Math.max(0,planned.readyAt-performance.now())});

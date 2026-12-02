@@ -23,7 +23,7 @@ test('The tutorial provides six battles, two legal 30-card decks per battle and 
     }
     assert.equal(battle.state.firstPlayer,index===2?0:1);
     if(index===0)assert.equal(game.players[0].hand.length,0);
-    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index<2||index===3?0:1);
+    assert.equal(battle.state.players[0].hand.filter(card=>card.cardId==='__coin').length,index===2?1:0);
   }
   assert.equal(catalog.tutorial_training_titan,undefined);
 });
@@ -41,7 +41,7 @@ test('the first lesson draws only the scout before the planned win and disables 
   for(const player of battle.state.players)for(const item of player.deck){
     const card=battle.state.catalog[item.cardId];
     assert.equal(card.kind,'spell');
-    assert.equal(card.cost,0);
+    assert.equal(card.cost,10);
     assert.equal(card.collectible,false);
     assert.deepEqual(card.effects,[{kind:'noEffect'}]);
   }
@@ -113,13 +113,19 @@ function favorable(omit){
   if(omit!=='fireball')b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1));
   b.advance();
   if(b.state.phase==='finished')return b.state;
-  b.play('flame_sphere',hero(1)).attack('reef_scout',hero(1));
+  assert.equal(b.state.players[1].health,4);
+  assert.equal(b.state.players[0].board.length,0);
+  assert.equal(b.state.players[1].board[0].cardId,'molten_giant');
+  assert.equal(b.state.players[1].board[0].health,8);
+  if(omit==='giant'){
+    b.play('flame_sphere',b.enemy('molten_giant')).power(b.enemy('molten_giant')).advance();
+  }else b.play('flame_sphere',hero(1));
   return b.state;
 }
 
 test('2. Clearing both stealth minions wins; choosing a minion, skipping removal or leaving the sheep loses to attacks',()=>{
   assert.equal(favorable().winner,0);
-  for(const omit of ['area','minion','poly','sheep','fireball']){
+  for(const omit of ['area','minion','poly','sheep','fireball','giant']){
     const state=favorable(omit);
     assert.equal(state.winner,1,omit);
     assert.equal(state.reason,'health',omit);
@@ -157,15 +163,13 @@ test('3. The coin is needed on turn two and the second charge must finish the op
 function four(omit){
   const b=runner(catalog,3);
   assert.equal(b.state.players[0].health,10);
-  assert.deepEqual(b.state.players[0].hand.map(card=>card.cardId),['wolf','ice_shard','river_lizard']);
-  b.opponent().advance().play('wolf').advance();
-  assert.throws(()=>b.attack('wolf',b.enemy('tutorial_growing_guard')));
-  b.attack('wolf',b.enemy('tutorial_gate_guard'));
-  if(omit!=='frost')b.play('ice_shard',b.enemy('tutorial_growing_guard'));
+  assert.deepEqual(b.state.players[0].hand.map(card=>card.cardId),['ice_shard','river_lizard']);
+  b.opponent().advance().advance();
+  if(omit!=='frost')b.play('ice_shard',b.enemy('tutorial_growing_guard')).play('starlight_barrage');
   b.advance();
   if(omit==='frost'){
     assert.ok(b.state.history.some(event=>event.player===1&&event.message.endsWith('공격 (10)')));
-    assert.deepEqual(b.state.players[1].board.map(unit=>[unit.attack,unit.health]),[[10,10]]);
+    assert.deepEqual(b.state.players[1].board.map(unit=>[unit.attack,unit.health]),[[10,10],[3,3]]);
     return b.state;
   }
   b.play('river_lizard').advance();
@@ -282,4 +286,14 @@ test('6. Passing every turn loses to ordinary opponent damage',()=>{
   for(let n=0;n<30&&b.state.phase==='playing';n++)b.advance();
   assert.equal(b.state.winner,1);
   assert.equal(b.state.reason,'health');
+});
+
+test('6. Dalaran Mage buffs both two-health targets using the fixed turn-four Explosion',()=>{
+  const b=runner(catalog,5);
+  b.move({type:'mulligan',replace:b.state.players[0].hand.slice(1).map(card=>card.instanceId)});
+  b.advance().advance().play('tower_mage').advance();
+  assert.equal(b.state.players[0].hand.at(-1).cardId,'mana_burst');
+  assert.deepEqual(b.state.players[1].board.map(unit=>unit.health),[2,2]);
+  b.play('mana_burst');
+  assert.equal(b.state.players[1].board.length,0);
 });

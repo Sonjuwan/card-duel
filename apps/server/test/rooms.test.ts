@@ -33,7 +33,7 @@ test('room acts only as authenticated seat, rejects out-of-turn and stale action
   assert.equal(presentation?.complete,true);
   assert.doesNotMatch(JSON.stringify(presentation),new RegExp(r.view(second).state!.self.hand.at(-1)!.instanceId));
   assert.deepEqual(r.view(second).animation,r.view(first).animation);
-  assert.equal(r.botDelay(a.code),1770);
+  assert.equal(r.botDelay(a.code),1170);
   assert.throws(()=>r.act(first,{revision:2,action:{type:'endTurn'}}),/오래된/);
 });
 test('reconnect restores exact state, rejects invalid token and invalidates old socket',()=>{

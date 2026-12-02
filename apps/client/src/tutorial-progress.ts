@@ -16,7 +16,7 @@ export async function isFirstTutorialLaunch(){
 
 const version=3;
 export const tutorialStarterIds=[...new Set(prairieOwned({stage:1,xp:0,cleared:0,attempt:0,seed:0}))];
-export type SavedTutorialBattle={firstLessonRevision?:1;secondLessonRevision?:1;thirdLessonRevision?:1;hash:string;index:number;state:Omit<GameState,'catalog'>;shown:string[]};
+export type SavedTutorialBattle={lessonPack?:2;firstLessonRevision?:1;secondLessonRevision?:1;thirdLessonRevision?:1;hash:string;index:number;state:Omit<GameState,'catalog'>;shown:string[]};
 export type AdventureProgress={version:3;seen:boolean;started:boolean;current:number;completed:number[];finished:boolean;skipped:boolean;
   battle?:SavedTutorialBattle;starterIds?:string[]};
 const key=()=>dawnPlaytestStorageKey('runehall-tutorial-v3');

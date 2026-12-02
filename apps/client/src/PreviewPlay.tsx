@@ -3,7 +3,7 @@ import type {Deck,HeroClass} from '../../../packages/engine/src/index.ts';
 import {validateDeck} from '../../../packages/engine/src/index.ts';
 import type {AccountProfile} from '../../../packages/account-protocol.ts';
 import type {SlotStorage} from './solo-slots.ts';
-import {checkedDeckLibrary,deckLibraryAfterWriteFailure,deleteNamedDeck,withDeckLibraryLock,type NamedDeck} from './named-decks.ts';
+import {checkedDeckLibrary,deckLibraryAfterWriteFailure,deleteNamedDeck,withDeckLibraryLock,deckIdentity,type NamedDeck} from './named-decks.ts';
 import {watchDeckLibraryChanges} from './deck-library-sync.ts';
 import {catalog,className,selectableHeroes} from './data.ts';
 import {LocalHeroArt} from './local-art.tsx';
@@ -18,7 +18,7 @@ export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:Her
   </div></section>;
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
-export type DeckSelection={kind:'saved';name:string}|{kind:'basic';hero:HeroClass};
+export type DeckSelection={kind:'saved';name:string;identity?:string}|{kind:'basic';hero:HeroClass};
 type PickerProps={integratedPicker?:boolean;savedPage?:number;onPage?:(page:number)=>void;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
   profile?:AccountProfile;requireOwned?:boolean;ready?:boolean;blocked?:boolean;busy?:boolean;
   pending?:PendingMatch;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
@@ -26,7 +26,7 @@ type PickerProps={integratedPicker?:boolean;savedPage?:number;onPage?:(page:numb
 export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
   const [library,setLibrary]=useState(()=>checkedDeckLibrary([],storage));
   const saved=library.decks;
-  const selected=selection?.kind==='saved'?saved.find(item=>item.name===selection.name):undefined;
+  const selected=selection?.kind==='saved'?saved.find(item=>selection.identity?deckIdentity(item)===selection.identity:item.name===selection.name):undefined;
   const pageSize=integratedPicker?8:9;
   const [localPage,setLocalPage]=useState(()=>Math.floor(Math.max(0,selected?saved.indexOf(selected):0)/pageSize));
   const deckPage=savedPage??localPage;
@@ -73,8 +73,8 @@ export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSele
     <nav className="preview-deck-pages" aria-label="덱 페이지">
       <button type="button" className="secondary" aria-label="이전 덱 페이지" disabled={page===0} onClick={()=>setDeckPage(page-1)}>◀</button>
       <div className="preview-deck-grid" aria-label="저장한 덱">
-        {items.map(item=><button type="button" key={item.name} className={`preview-deck-tile saved-deck-tile faction-${item.deck.heroClass}${selected?.name===item.name?' chosen':''}`}
-          aria-pressed={selected?.name===item.name} onClick={()=>{onSelect({kind:'saved',name:item.name});setMessage('');}}>
+        {items.map(item=><button type="button" key={deckIdentity(item)} className={`preview-deck-tile saved-deck-tile faction-${item.deck.heroClass}${selected===item?' chosen':''}`}
+          aria-pressed={selected===item} onClick={()=>{onSelect({kind:'saved',name:item.name,identity:deckIdentity(item)});setMessage('');}}>
           <span className="deck-slot-portrait" aria-hidden="true"><LocalHeroArt heroClass={item.deck.heroClass}/></span>
           <span className="deck-slot-copy"><strong>{item.name}</strong><small>{className[item.deck.heroClass]} · {item.deck.cards.length}/30장</small></span>
         </button>)}

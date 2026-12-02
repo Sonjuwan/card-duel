@@ -9,7 +9,7 @@ import {describeAcceptedAction} from '../../server/battle-animation.ts';
 import {animationTheme,impactChanges,impactFeedback,defenseImpactLabel,fxRenderBudget,fxFramePressure,fxAutoAdaptation,FX_AUTO_RECOVERY_MS,fxCanvasGeometryChanged,layoutImpactLabels,departureVisual,departureSoundKind,summonVisuals,projectedSummonX,clipBoardFxAnchor,offscreenFxMarkers,createImpactLabelCache,createParticleCache,fxRandom} from '../src/battle-fx-model.ts';
 import {battleFxQuality,normalizeFxQuality,setBattleFxQuality} from '../src/battle-fx-quality.ts';
 import type {FxImpact} from '../src/battle-fx-model.ts';
-import {nextPlayback,PlaybackTimeline,freshAcceptedAnimation,discardRevealDuration} from '../src/battle-playback.ts';
+import {nextPlayback,PlaybackTimeline,freshAcceptedAnimation} from '../src/battle-playback.ts';
 import {battleSoundEnabled,battleSoundVolume,normalSoundVolume,setBattleSound,setBattleSoundVolume,unlockBattleSound,resultSoundTransition,playBattleSound,playBattleResultSound,stopBattleSound,summonSoundLayers,departureSoundLayers} from '../src/battle-sound.ts';
 import type {ResultSoundState} from '../src/battle-sound.ts';
 import {fixture,kinds,scenarioAction} from './animation-preview-model.ts';
@@ -288,8 +288,8 @@ test('accepted attack metadata is public, mirrored on both seats, and uses exact
   const {after,animation}=action(s,{type:'attack',attackerId:'public-wolf',target:{kind:'hero'}});
   assert.deepEqual(animation,{revision:after.revision,actor:0,kind:'attack',attackerId:'public-wolf',target:enemyHero,heavy:true});
   const own=nextPlayback(room(s,0),room(after,0,animation))!,opponent=nextPlayback(room(s,1),room(after,1,animation))!;
-  assert.equal(own.duration,790);assert.equal(own.windup,400);assert.equal(own.impact,500);
-  assert.equal(own.contact,665);assert.equal(own.returnAt,790);assert.equal(opponent.impact,own.impact);
+  assert.equal(own.duration,2160);assert.equal(own.windup,900);assert.equal(own.impact,1060);
+  assert.equal(own.contact,1090);assert.equal(own.returnAt,1210);assert.equal(opponent.impact,own.impact);
   assert.deepEqual(impactChanges(own.before.state!,own.after.state!,0),[{side:1,target:enemyHero,kind:'damage',amount:5}]);
   assert.deepEqual(impactChanges(opponent.before.state!,opponent.after.state!,1),[{side:1,target:enemyHero,kind:'damage',amount:5}]);
 });
@@ -341,31 +341,23 @@ test('duplication, skipped revisions, initial connection and mismatched events c
   assert.equal(nextPlayback(before,{...next,code:'OTHER1'}),null);
 });
 test('ordinary summons have time to transform and land and retain fast and instant modes',()=>{
-  const summon={kind:'summon',actor:0,revision:1} as const;
-  assert.deepEqual(battleAnimationTiming(summon),{duration:2800,impact:2100});
+  const summon={kind:'summon',actor:0,revision:1,cardId:'wolf'} as const;
+  assert.deepEqual(battleAnimationTiming(summon),{duration:4200,impact:1000});
   const before=room(ready(),0);
   const after={...before,state:{...before.state!,revision:before.state!.revision+1},animation:{...summon,revision:before.state!.revision+1}};
-  assert.equal(nextPlayback(before,after)?.duration,2800);
-  assert.equal(nextPlayback(before,{...after,animationSpeed:'fast'})?.duration,1540);
+  assert.equal(nextPlayback(before,after)?.duration,4200);
+  assert.equal(nextPlayback(before,{...after,animationSpeed:'fast'})?.duration,2310);
   assert.equal(nextPlayback(before,{...after,animationSpeed:'instant'}),null);
 });
-test('direct strikes use the new cadence while other cues retain doubled timing',()=>{
-  const previous={
-    attack:[1000,430],heroAttack:[1250,520],spell:[1250,550],summon:[1400,1050],
-    weapon:[1050,530],secret:[1050,540],coin:[900,420],power:[1100,500],turn:[800,180],choice:[650,240],
-  } as const;
-  for(const kind of Object.keys(previous) as (keyof typeof previous)[]){
-    const cue:BattleAnimation={kind,actor:0,revision:5};
-    const [duration,impact]=previous[kind];
-    if(kind==='attack'||kind==='heroAttack'){
-      assert.deepEqual(battleAnimationTiming(cue),{duration:1300,impact:820});
-      assert.equal(battleAnimationTiming({...cue,events:[{kind:'death',side:1,target:{kind:'minion',instanceId:'victim'}}]}).duration,2520);
-      continue;
-    }
-    assert.deepEqual(battleAnimationTiming(cue),{duration:duration*2,impact:impact*2});
-    assert.ok(battleAnimationTiming({...cue,heavy:true}).duration>=duration*2);
-  }
-  assert.deepEqual(battleAnimationTiming({kind:'spell',actor:0,revision:9,heavy:true}),{duration:3800,impact:1700});
+test('D245 reports normalized melee, ranged, targeted spell, area and turn timing',()=>{
+  const cue=(kind:BattleAnimation['kind'],extra:Partial<BattleAnimation>={})=>
+    battleAnimationTiming({kind,actor:0,revision:5,...extra});
+  assert.deepEqual(cue('attack'),{duration:2160,impact:1060});
+  assert.deepEqual(cue('heroAttack'),{duration:2410,impact:1310});
+  assert.deepEqual(cue('heroAttack',{ranged:true}),{duration:2850,impact:1750});
+  assert.deepEqual(cue('spell',{cardId:'flame_sphere',heavy:true}),{duration:4200,impact:1750});
+  assert.deepEqual(cue('spell',{cardId:'flame_tide',area:true}),{duration:4200,impact:1700});
+  assert.deepEqual(cue('turn'),{duration:1000,impact:180});
 });
 test('all spells have a sound and particle theme, including fire, frost and healing',()=>{
   const all=Object.values(catalog).filter(c=>c.kind==='spell');
@@ -379,7 +371,7 @@ test('all spells have a sound and particle theme, including fire, frost and heal
 test('hero attack produces a distinct cue and the correct damage on the public snapshot',()=>{
   const s=ready();s.players[0].weapon={attack:3,durability:2};s.players[0].heroAttacksRemaining=1;
   const {after,animation}=action(s,{type:'heroAttack',target:enemyHero});
-  assert.equal(animation.kind,'heroAttack');assert.equal(battleAnimationTiming(animation).duration,1300);
+  assert.equal(animation.kind,'heroAttack');assert.equal(battleAnimationTiming(animation).duration,2410);
   assert.equal(after.players[1].health,27);
 });
 test('actual engine trace preserves overkill and retaliation, including dead characters, without changing rules',()=>{
@@ -420,9 +412,9 @@ test('playback waits until impact, serializes rapid opponent updates, and ignore
   const timeline=new PlaybackTimeline(before,v=>{visible=v.state!.revision;},cue=>{if(cue)cues.push(cue.animation.revision);},clock);
   timeline.receive(one,true);timeline.receive(one,true);timeline.receive(two,true);
   assert.deepEqual(cues,[first.after.revision]);assert.equal(visible,s.revision);
-  advance(359);assert.equal(visible,s.revision);advance(1);assert.equal(visible,first.after.revision);
-  advance(1240);assert.deepEqual(cues,[first.after.revision,second.after.revision]);assert.equal(visible,first.after.revision);
-  advance(360);assert.equal(visible,second.after.revision);
+  advance(179);assert.equal(visible,s.revision);advance(1);assert.equal(visible,first.after.revision);
+  advance(820);assert.deepEqual(cues,[first.after.revision,second.after.revision]);assert.equal(visible,first.after.revision);
+  advance(180);assert.equal(visible,second.after.revision);
   timeline.receive(two,false);assert.equal(timers.size,0);timeline.dispose();
 });
 test('all 22 offline animation demonstrations use legal actions and produce matching accepted cues',()=>{
@@ -527,9 +519,9 @@ test('reserved windup credit leaves the travel, contact and return intact',()=>{
   },()=>900);
   timeline.receive(end,true);
   assert.equal(cues[0].windup,0);
-  assert.equal(cues[0].impact,100);
-  assert.equal(cues[0].duration,390);
-  assert.deepEqual(delays,[100,390]);
+  assert.equal(cues[0].impact,160);
+  assert.equal(cues[0].duration,1260);
+  assert.deepEqual(delays,[160,1260]);
 });
 
 test('Cruel Taskmaster uses the same valid minion targets on either side',()=>{
@@ -607,6 +599,6 @@ test('accepted discards reveal only removed card definitions to both seats and q
       schedule:(_fn,delay)=>{scheduled.push(delay);return 1 as unknown as ReturnType<typeof setTimeout>;},
       cancel:()=>{},
     }).receive(next,true);
-    assert.deepEqual(scheduled,[1,1].map(()=>scaledBattleTiming(animation,next.animationSpeed).duration+discarded.length*discardRevealDuration(next.animationSpeed)));
+    assert.deepEqual(scheduled,[1,1].map(()=>scaledBattleTiming(animation,next.animationSpeed).duration));
   }
 });

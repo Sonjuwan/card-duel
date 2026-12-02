@@ -14,7 +14,7 @@ test('navigation from unmounted panels returns focus to the matching persistent 
   assert.match(app,/const openLobbyView=\(next:Exclude<LobbyView,'home'>,restoreFocus=false,cardId\?:string\)=>\{/);
   assert.match(app,/if\(restoreFocus\)requestAnimationFrame\(\(\)=>screenScrollRef\.current\?\.querySelector<HTMLButtonElement>/);
   assert.match(app,/onEdit=\{\(\)=>\{setEnterDeckEditor\(false\);openLobbyView\('decks',true\);\}\}/);
-  assert.match(app,/onPlay=\{current=>\{\s*editDeck\(current\);setEnterDeckEditor\(false\);/);
+  assert.match(app,/onPlay=\{integratedUi\?undefined:current=>\{\s*editDeck\(current\);setEnterDeckEditor\(false\);/);
   assert.match(app,/lobbyView==='decks'\?'play':lobbyView/);
 });
 

@@ -114,7 +114,7 @@ export function validateDeck(deck: Deck, catalog: Catalog, allowedExclusive:Read
     requireRule(c.collectible!==false||exclusive,'토큰은 덱에 넣을 수 없습니다.');
     requireRule(c.class === 'neutral' || c.class === deck.heroClass, '다른 직업 카드입니다.');
     const count = (counts.get(id) ?? 0) + 1;
-    const filler=id===practiceFiller&&exclusive&&c.kind==='spell'&&c.cost===0&&
+    const filler=id===practiceFiller&&exclusive&&c.kind==='spell'&&(c.cost===0||id==='tutorial_blank_spell'&&c.cost===10)&&
       !c.targetRule&&!c.choices&&c.effects?.length===1&&c.effects[0].kind==='noEffect';
     requireRule(filler||count <= (exclusive?c.rarity==='legendary'?1:2:maxCardCopies(c)), c.rarity==='legendary'?'동일 전설 카드는 최대 1장입니다.':'동일 카드는 최대 2장입니다.');
     counts.set(id, count);

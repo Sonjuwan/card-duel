@@ -29,7 +29,9 @@ export function describeAcceptedAction(before:GameState,after:GameState,actor:Pl
       const kind=card.kind==='minion'?'summon':card.kind;
       const effects=card.kind==='spell'?(card.choices?.[a.choice as number]?.effects??card.effects??[]):[];
       const heavy=card.cost>=7||effects.some(e=>e.kind==='damage'&&e.amount>=6||e.kind==='brawl'||e.kind==='damageDistinct'&&e.count>=4);
-      return {...base,kind,cardId:card.id,...aimed,heavy,...(Number.isInteger(a.choice)?{choice:a.choice as number}:{})};
+      const area=effects.some(effect=>effect.kind==='damageSplash'||effect.kind==='brawl'||
+        'target' in effect&&/^(?:all|enemy|friendly)(?:Minions|Characters)$/.test(effect.target));
+      return {...base,kind,cardId:card.id,...aimed,heavy,...(area?{area:true}:{}),...(Number.isInteger(a.choice)?{choice:a.choice as number}:{})};
     }
     case 'attack':{
       const m=p.board.find(m=>m.instanceId===a.attackerId);

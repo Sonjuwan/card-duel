@@ -1,11 +1,11 @@
 import type {PresentationStep} from '../../../packages/battle-presentation.ts';
 import type {BattleVisualEvent, PlayerId, Target} from '../../../packages/engine/src/index.ts';
 import type {BattleAnimation, RoomView} from '../../../packages/protocol.ts';
-import {scaledBattleTiming} from '../../../packages/protocol.ts';
-import type {PlaybackCue} from './battle-playback.ts';
+import {MISSILE_TIMING,presentationWithReveal,REVEAL_EDGE_MS,REVEAL_HOLD_MS,scaledBattleTiming} from '../../../packages/protocol.ts';
+import type {KeywordGain,PlaybackCue} from './battle-playback.ts';
 
 type Motion = {kind:'prepare'|'lunge'|'projectile'|'contact'|'return'|'cancel';target?:Target;duration:number};
-type Secret = {kind:'icon'|'card'|'effect';side:PlayerId;cardId:string};
+type Secret = {kind:'icon'|'card'|'effect';side:PlayerId;cardId:string;revealMs?:number;edgeMs?:number};
 export interface PresentationFrame{
   at:number;
   room?:RoomView;
@@ -45,11 +45,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
         ?st.self.secrets.filter(card=>card.cardId!==visibleSecret?.cardId):st.self.secrets},
       opponent:{...st.opponent,...opp.hero,board:opp.board??st.opponent.board,boardReservations:opp.boardReservations??st.opponent.boardReservations,secretCount:opp.secretCount??st.opponent.secretCount}}};
   };
-  const actor=animation.actor===before.seat?before.state?.self:before.state?.opponent;
-  const power=animation.attackerId?actor?.board.find(card=>card.instanceId===animation.attackerId)?.attack:
-    (actor?.heroAttack??0)+(actor?.weapon?.attack??0);
-  const strengthFx=(power??0)>=10?1200:(power??0)>=6?900:(power??0)>=3?600:400;
-  const visual=(steps:PresentationStep[],strike:boolean,target?:Target)=>{
+  const visual=(steps:PresentationStep[],strike:boolean,target?:Target,labelOffset=0)=>{
     const prior=room;
     const events:BattleVisualEvent[]=[];
     const prevention:string[]=[];
@@ -66,20 +62,36 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
           prevention.push(step.event.reason==='immune'?'면역':step.event.reason==='protected'?'생명력 보호':'피해 방지');break;
       }
     }
+    const keywords:KeywordGain[]=[];
+    if(room!==prior&&room.state&&prior.state){
+      const beforeBoard=new Map([...prior.state.self.board,...prior.state.opponent.board].map(unit=>[unit.instanceId,unit]));
+      for(const unit of [...room.state.self.board,...room.state.opponent.board]){
+        for(const keyword of ['taunt','charge'] as const){
+          if(unit.keywords?.includes(keyword)&&!beforeBoard.get(unit.instanceId)?.keywords?.includes(keyword))
+            keywords.push({instanceId:unit.instanceId,keyword});
+        }
+      }
+    }
     const fx=strike||events.length||room!==prior||prevention.length
       ?{animation:{...animation,kind:strike?animation.kind:'choice' as const,cardId:undefined,blocked:false,
         target:target??(events[0]&&'target' in events[0]?events[0].target:undefined),
-        events,presentation:undefined},before:prior,after:room,duration:events.some(event=>event.kind==='discard')?(after.animationSpeed==='fast'?1375:2500):ms(strike?strengthFx:450),impact:0,
-        residual:true,prevention:prevention.join(' · '),source}:undefined;
+        events,presentation:undefined},before:prior,after:room,duration:events.some(event=>event.kind==='discard')?(ms(1350)):ms(strike?1100:keywords.length?900:450),impact:0,
+        residual:true,labelOffset,keywords,prevention:prevention.join(' · '),source}:undefined;
     frame({...(room!==prior?{room}:{}),...(fx?{fx}:{})});
     return fx;
   };
+  const shotCounts=new Map<string,number>();
+  const missiles=animation.cardId==='starlight_barrage'&&animation.kind==='spell';
   if(attack){
-    if(!animation.ranged){
-    const duration=Math.max(0,ms(400)-Math.max(0,Math.min(ms(400),credit)));
+    const prepare=ms(animation.kind==='heroAttack'||animation.ranged?1150:900);
+    const duration=animation.ranged?prepare:Math.max(0,prepare-Math.max(0,Math.min(prepare,credit)));
     frame({motion:{kind:'prepare',target:intended,duration}});
     at+=duration;
-    }
+  }else if(missiles){
+    const prepare=ms(MISSILE_TIMING.prepare);
+    frame({fx:{animation:{...animation,events:[],presentation:undefined},before,after:before,
+      projectileCharge:true,residual:true,duration:prepare,impact:prepare}});
+    at+=prepare;
   }else{
     const timing=scaledBattleTiming({...animation,events:[]},after.animationSpeed);
     const lead=animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
@@ -94,9 +106,9 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     const step=steps[i],e=step.event;
     if(e.kind==='secretTriggered'){
       visibleSecret={kind:'icon',side:e.side,cardId:e.cardId};
-      frame({secret:visibleSecret});at+=ms(220);
-      visibleSecret={...visibleSecret,kind:'card'};
-      frame({secret:visibleSecret});at+=ms(720);
+      frame({secret:visibleSecret});at+=ms(350);
+      visibleSecret={...visibleSecret,kind:'card',revealMs:ms(REVEAL_HOLD_MS+2*REVEAL_EDGE_MS),edgeMs:ms(REVEAL_EDGE_MS)};
+      frame({secret:visibleSecret});at+=ms(REVEAL_HOLD_MS+2*REVEAL_EDGE_MS);
       visibleSecret={...visibleSecret,kind:'effect'};
       frame({secret:visibleSecret});
       const next=stateRoom(step);
@@ -118,13 +130,13 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       continue;
     }
     if(e.kind==='combat'){
-      const travel=ms(animation.ranged?230:100);
+      const travel=ms(animation.ranged?600:160);
       frame({motion:{kind:animation.ranged?'projectile':'lunge',target:e.target,duration:travel}});at+=travel;
       frame({motion:{kind:'contact',target:e.target,duration:ms(30)}});
       const group=[step];
       while(steps[i+1]?.simultaneous===step.id)group.push(steps[++i]);
       visual(group,true,e.target);
-      at+=ms(30);
+      at+=ms(1100);
       continue;
     }
     if(e.kind==='combatResolved'||e.kind==='attackCanceled'){
@@ -138,6 +150,24 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       if(e.kind==='attackCanceled')at=returnDeadline;
       continue;
     }
+    if(missiles&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')){
+      const flight=ms(MISSILE_TIMING.flight);
+      frame({fx:{animation:{...animation,target:e.target,events:[],presentation:undefined},before:room,after:room,
+        residual:true,duration:flight,impact:flight}});
+      at+=flight;
+      const key=e.target.kind==='hero'?String(e.target.player):e.target.instanceId;
+      const sequence=shotCounts.get(key)??0;
+      shotCounts.set(key,sequence+1);
+      visual([step],false,e.target,sequence===0?0:(sequence%2?1:-1)*Math.ceil(sequence/2)*10);
+      at+=ms(MISSILE_TIMING.read);
+      continue;
+    }
+    if(animation.area&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')){
+      const group=[step];
+      while(['damage','shield','prevented'].includes(steps[i+1]?.event.kind??''))group.push(steps[++i]);
+      if(visual(group,false))at+=ms(1200);
+      continue;
+    }
     if(e.kind==='death'){
       const group=[step];
       // The engine removes consecutive deaths in the same wave before deathrattles.
@@ -146,10 +176,18 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       continue;
     }
     if(e.kind==='discard'){
-      if(visual([step],false))at+=after.animationSpeed==='fast'?1375:2500;
+      if(visual([step],false))at+=ms(1350);
       continue;
     }
-    if(visual([step],false)&&e.kind!=='summoned')at+=ms(e.kind==='effectSettled'?100:145);
+    const effect=visual([step],false);
+    if(effect&&!missiles){
+      if(e.kind==='draw')at+=ms(700);
+      else if(e.kind==='heal'||e.kind==='shield'||e.kind==='prevented')at+=ms(1000);
+      else if(e.kind==='damage')at+=ms(1100);
+      else if(effect.keywords.length)at+=ms(900);
+    }
   }
-  return {frames:frames.sort((a,b)=>a.at-b.at),duration:Math.max(at,returnDeadline,attack?0:ms(200))};
+  if(missiles)at+=ms(MISSILE_TIMING.finish);
+  if(animation.kind==='turn')at=Math.max(at,ms(1000));
+  return {frames:frames.sort((a,b)=>a.at-b.at),duration:presentationWithReveal(animation,Math.max(at,returnDeadline,ms(200)),speed)};
 }

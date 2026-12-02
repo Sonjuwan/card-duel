@@ -136,6 +136,13 @@ export function playBattleDepartureSound(kind:'death'|'exit'|null){
   if(!kind||muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
   try{playLayers(departureSoundLayers(kind),.12);}catch{/* Optional audio never interrupts the game. */}
 }
+export function playKeywordSound(keyword:'taunt'|'charge'){
+  if(muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
+  try{
+    if(keyword==='taunt')playLayers(summonAccents.steel);
+    else playLayers([textured(500,4200,.22,.16,'bandpass'),voiced(260,780,.24,.12,'triangle')]);
+  }catch{/* Optional audio never interrupts the game. */}
+}
 export function playBattleResultSound(result:ResultSound){
   if(muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
   try{

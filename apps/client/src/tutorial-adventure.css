@@ -112,3 +112,10 @@
 .adventure-training-map>section:has(.tutorial-map-header){
   align-self:start;margin-block:clamp(6px,2dvh,16px) auto;
 }
+
+.adventure-training-map>section.tutorial-first-result{
+  color:#19251c;background:#fff3d2;display:flex;flex-direction:column;gap:8px
+}
+.tutorial-first-result h1{margin:0;color:#19251c}
+.tutorial-first-result p{margin:0 0 4px}
+.tutorial-first-result button{min-height:36px}

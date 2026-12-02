@@ -33,8 +33,8 @@ type Situation=ReturnType<LocalDuel['campaignBotSituation']>;
 export function dawnThinkingMs(s:Situation,decision:BotDecision,endsTurn:boolean,speed:DawnSpeed,seed:number,revision:number){
   if(s.phase==='mulligan')return 250;
   const count=decision.legalActions;
-  const [low,high]=s.acted?(endsTurn?[600,1000]:[800,2000])
-    :count===0?[1000,2000]:s.danger||decision.lethal?[15000,25000]
+  const [low,high]=s.acted?[800,2000]
+    :count===0||endsTurn?[1000,2000]:s.danger||decision.lethal?[15000,25000]
     :count>=12||s.boardCount>=8?[10000,18000]:Math.ceil(s.turn/2)<=3&&count<=3?[3000,6000]:[7000,12000];
   const value=(Math.imul(seed^0x6eb67175,3266489917)+Math.imul(revision+1,2246822519))>>>0;
   return Math.round((low+(high-low)*(value/4294967296))*(speed==='fast'?.2:speed==='slow'?2:1));

@@ -36,15 +36,15 @@ function run(state:GameState,action=attack){
   }};
 }
 
-test('ordinary contact and handoff take 680 ms; impact continues after the next action may begin',()=>{
+test('ordinary contact follows the full windup and lunge and stays readable',()=>{
   const state=fixture(),play=run(state),plan=play.plan(0);
   assert.deepEqual(plan.frames.filter(f=>f.motion).map(f=>[f.at,f.motion?.kind,f.motion?.duration]),[
-    [0,'prepare',400],[400,'lunge',100],[500,'contact',30],[530,'return',150],
+    [0,'prepare',900],[900,'lunge',160],[1060,'contact',30],[2160,'return',150],
   ]);
-  assert.equal(plan.duration,680);
+  assert.equal(plan.duration,2310);
   const impact=plan.frames.find(f=>f.fx?.animation.kind==='attack');
-  assert.equal(impact?.fx?.duration,600);
-  assert.ok(impact!.at+impact!.fx!.duration>plan.duration);
+  assert.equal(impact?.fx?.duration,1100);
+  assert.equal(impact?.at,1060);
 });
 
 test('freeze trap reveals only the triggered secret, shows the bounce and cancels without contact for either seat',()=>{
@@ -124,7 +124,7 @@ test('pirate shots reach the target before public damage without moving or marki
   assert.equal(play.animation.ranged,true);
   for(const seat of [0,1] as const){
     const frames=play.plan(seat).frames;
-    assert.deepEqual(frames.flatMap(frame=>frame.motion?[frame.motion.kind]:[]),['projectile','contact']);
+    assert.deepEqual(frames.flatMap(frame=>frame.motion?[frame.motion.kind]:[]),['prepare','projectile','contact']);
     const shot=frames.find(frame=>frame.motion?.kind==='projectile')!;
     const damage=frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='damage'&&event.target.kind==='minion'))!;
     assert.ok(shot.at+shot.motion!.duration<=damage.at);
@@ -133,4 +133,23 @@ test('pirate shots reach the target before public damage without moving or marki
   assert.equal(play.next.players[0].health,state.players[0].health);
   assert.equal(play.next.players[0].weapon,null);
   assert.equal(play.next.players[1].health,state.players[1].health-2);
+});
+
+test('D246 advances each actual projectile and death before the next shot, holding the card through exit',()=>{
+  const state=fixture();
+  state.players[0].mana=10;
+  state.players[0].hand=[{cardId:'starlight_barrage',instanceId:'missiles'}];
+  state.players[1].board=[{cardId:'wolf',instanceId:'first',attack:3,health:1,maxHealth:2,attacksRemaining:1},
+    {cardId:'wolf',instanceId:'second',attack:3,health:3,maxHealth:3,attacksRemaining:1}];
+  const play=run(state,{type:'playCard',instanceId:'missiles'}),plan=play.plan(0);
+  const flights=plan.frames.filter(f=>f.fx?.animation.kind==='spell'&&f.fx.animation.target);
+  const hits=plan.frames.filter(f=>f.fx?.animation.events?.some(e=>e.kind==='damage'));
+  assert.equal(flights.length,3);
+  assert.equal(hits.length,3);
+  assert.equal(flights[0].at,1100);
+  for(const [i,flight] of flights.entries())assert.equal(hits[i].at-flight.at,650);
+  const death=plan.frames.find(f=>f.fx?.animation.events?.some(e=>e.kind==='death'));
+  assert.ok(death);
+  assert.ok(plan.duration>=5400&&plan.duration<=5600);
+  assert.ok(hits.some(frame=>frame.fx?.labelOffset));
 });

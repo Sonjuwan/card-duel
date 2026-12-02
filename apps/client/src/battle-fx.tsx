@@ -299,7 +299,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         for(const change of impacts.filter(change=>change.kind==='damage'||change.kind==='shield')){
           const struck=elementFor(arena,change.target,seat)?.querySelector('.minion-medallion,.hero-emblem');
           const shift=attack?Math.round(2+impactTier*1.5):5;
-          if(struck)animations.push(struck.animate([{translate:'0'},{translate:`${-shift}px 2px`},{translate:`${shift-1}px -2px`},{translate:'0'}],{duration:attack?140+impactTier*12:270,easing:'ease-out'}));
+          if(struck)animations.push(struck.animate([{translate:'0'},{translate:`${-shift}px 2px`},{translate:`${shift-1}px -2px`},{translate:'0'}],{duration:change.target.kind==='minion'?200:270,easing:'ease-out'}));
         }
       }
       const departureSound=departureSoundKind(impacts);
@@ -329,7 +329,10 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         refreshScrolledAnchors();
         ctx.clearRect(0,0,rect.width,rect.height);
         if(!reduced&&!spatialInvalid&&elapsed<cue.impact&&(!cue.opening||summon)){
-          if(anchoredSpell||a.kind==='power'&&!powerProjectile){
+          if(cue.projectileCharge){
+            radial(ctx,from,20+45*p,FX_COLORS[theme],p*.7);
+            ring(ctx,from,18+30*p,FX_COLORS[theme][1],p*.7,3);
+          }else if(anchoredSpell||a.kind==='power'&&!powerProjectile){
             radial(ctx,to,18+30*p,FX_COLORS[theme],.55*(1-p));
             ring(ctx,to,14+36*p,FX_COLORS[theme][1],p*.7,3);
             if(powerSummon)ring(ctx,to,12+32*p,FX_COLORS[theme][0],p*.75,2,.45);
@@ -391,7 +394,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
               ctx.restore();
             }
           }
-          for(const label of labelForFrame(target=>{const p=impactPosition(target);return p?.edge?undefined:p;}))drawImpactLabel(ctx,label,u,reduced);
+          for(const label of labelForFrame(target=>{const p=impactPosition(target);return p?.edge?undefined:p;}))drawImpactLabel(ctx,{...label,x:label.x+(cue.labelOffset??0)},u,reduced);
           if(markersDirty){cachedMarkers=offscreenFxMarkers(impacts,impactPosition);markersDirty=false;}
           for(const marker of cachedMarkers)drawEdgeMarker(ctx,marker,u,rect.width,rect.height,seat);
           if(a.blocked||elapsed-cue.impact>=secretBeat&&trace.some(e=>e.kind==='secretTriggered')){
