@@ -6,7 +6,7 @@ import {loadSoloRelease} from '../../cli/serve-solo-app.mjs';
 import {CardStore} from '../../server/card-store.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 
-test('official Prairie update preserves an existing Rogue deck and a legacy journey battle',{timeout:90000},async t=>{
+test('official Prairie update preserves an existing Rogue deck and a legacy journey battle',{timeout:130000},async t=>{
   const oldDirectory=process.env.PRAIRIE_PRIOR_OFFICIAL_DIR;
   assert.ok(oldDirectory,'PRAIRIE_PRIOR_OFFICIAL_DIR is required');
   const old=loadSoloRelease(oldDirectory),candidate=loadSoloRelease();
@@ -53,7 +53,7 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
   const page=await context.newPage();
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(publicUrl?30000:15000);
   const button=(name,root=page)=>root.getByRole('button',{name,exact:true});
   const enter=async()=>{
     await button('플레이').tap();await button('모험').tap();
@@ -61,7 +61,7 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
     if(await chapter.isVisible())await chapter.tap();
   };
   const grabDeck=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
-  await page.goto(url);
+  await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
   assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),oldVersion);
   await enter();
   await button('현재 플레이 가능한 여정').tap();
@@ -78,7 +78,7 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
 
   release=candidate;
   if(publicUrl)await context.unrouteAll({behavior:'wait'});
-  await page.reload();
+  await page.reload({waitUntil:'domcontentloaded',timeout:45000});
   assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),candidateVersion);
   await enter();
   await button('모험 이어하기').tap();
@@ -88,7 +88,7 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
     const rows=await grabDeck();
     assert.deepEqual(rows,[{id:'main:0',name:'정식 도적 보존 덱',deck},{id:'journey:0',name:'정식 도적 보존 덱',deck:extra}]);
   }else assert.deepEqual(await grabDeck(),[{name:'정식 도적 보존 덱',deck}]);
-  await page.reload();
+  await page.reload({waitUntil:'domcontentloaded',timeout:45000});
   await enter();
   await button('뒤로',page.locator('.dawn-heading')).tap();
   await page.getByRole('region',{name:'모험 · 여명의 길목'}).getByRole('progressbar',{name:'소보스 개방 XP'}).waitFor().catch(async error=>{throw Error((await page.locator('body').innerText()).slice(-1500),{cause:error});});

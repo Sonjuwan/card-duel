@@ -338,7 +338,7 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
       const {catalog:_,...copy}=state;
       return {...fresh,current:5,completed:[0,1,2,3,4],battle:{hash,index:5,state:copy,shown:[],lessonPack:2}};
     };
-    const {openTutorial,page,button,activate,read,drag,openHand}=await fixture(t,width,height,mobile,{key,value:save(b.state)});
+    const {openTutorial,page,button,activate,read,drag,turn,openHand}=await fixture(t,width,height,mobile,{key,value:save(b.state)});
     const open=async()=>{await openTutorial();await activate(button(/시작 카드 교체와 자유 경기/));};
     await open();
     await page.getByText(/1마나 카드를 남기면/).waitFor();
@@ -383,7 +383,7 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
     assert.ok(lethal);
     assert.deepEqual(lethal.action.target,hero(1));
     await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key,value:save(lethal.before)});
-    await page.reload();await open();
+    await page.reload();await open();await turn();
     const face=page.locator('.enemy-hero-zone .hero-portrait');
     if(lethal.action.type==='attack')await drag(page.locator(`[data-preview-minion="${lethal.action.attackerId}"]`),face);
     else {
