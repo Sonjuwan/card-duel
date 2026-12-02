@@ -2163,6 +2163,14 @@
         ],
         "viewport": "844×390"
       }
+    },
+    {
+      "id": "I126",
+      "taskId": "T038",
+      "decisionId": "D253",
+      "state": "DOCUMENTED",
+      "area": "튜토리얼 UI",
+      "evidence": "IMPLEMENTATION_STATUS.md · I126"
     }
   ]
 }

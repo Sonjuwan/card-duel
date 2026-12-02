@@ -1,0 +1,6 @@
+{
+  "decisionId": "D253",
+  "status": "CONFIRMED",
+  "scope": "튜토리얼 1탄 ‘첫걸음’ 결과창을 좌우로 나누고 패널의 세로 공간을 늘린다. 하단의 ‘플레이로 돌아가기’와 ‘튜토리얼 건너뛰기’에 별도 공간을 확보한다. D237의 가독성과 네 버튼의 역할을 유지한다.",
+  "implementationStatus": "pending"
+}
