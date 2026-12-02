@@ -255,7 +255,8 @@ test('fourth lesson: remove growth through taunt and win after surviving eight d
   await openHand();
   await drag(hand('ice_shard'),enemy('tutorial_growing_guard'));
   await enemy('tutorial_growing_guard').waitFor({state:'hidden'});
-  await drag(hand('starlight_barrage'),page.locator('.friendly-board'));
+  await page.locator('.battle:not(.is-playing-fx)').waitFor();
+  await hand('starlight_barrage').press('Enter');
   await enemy('tutorial_gate_guard').waitFor({state:'hidden'});
   await advance(8);
   await openHand();
@@ -337,7 +338,7 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
       const {catalog:_,...copy}=state;
       return {...fresh,current:5,completed:[0,1,2,3,4],battle:{hash,index:5,state:copy,shown:[],lessonPack:2}};
     };
-    const {openTutorial,page,button,activate,read,drag}=await fixture(t,width,height,mobile,{key,value:save(b.state)});
+    const {openTutorial,page,button,activate,read,drag,openHand}=await fixture(t,width,height,mobile,{key,value:save(b.state)});
     const open=async()=>{await openTutorial();await activate(button(/시작 카드 교체와 자유 경기/));};
     await open();
     await page.getByText(/1마나 카드를 남기면/).waitFor();
@@ -380,11 +381,16 @@ for(const [width,height,mobile] of [[640,300,true],[844,390,true],[1280,800,fals
       if(b.state.winner===0)lethal={action,before};
     }
     assert.ok(lethal);
-    assert.equal(lethal.action.type,'attack');
     assert.deepEqual(lethal.action.target,hero(1));
     await page.evaluate(({key,value})=>localStorage.setItem(key,JSON.stringify(value)),{key,value:save(lethal.before)});
     await page.reload();await open();
-    await drag(page.locator(`[data-preview-minion="${lethal.action.attackerId}"]`),page.locator('.enemy-hero-zone .hero-portrait'));
+    const face=page.locator('.enemy-hero-zone .hero-portrait');
+    if(lethal.action.type==='attack')await drag(page.locator(`[data-preview-minion="${lethal.action.attackerId}"]`),face);
+    else {
+      assert.equal(lethal.action.type,'playCard');
+      await openHand();
+      await drag(page.locator(`[data-action-source="card:${lethal.action.instanceId}"]`),face);
+    }
     await activate(button('튜토리얼 결과로 이동'));
     const complete=page.getByRole('heading',{name:'튜토리얼 완료'});
     await complete.waitFor();

@@ -46,7 +46,11 @@ test('official Prairie update preserves an existing Rogue deck and a legacy jour
   page.on('pageerror',e=>errors.push(e.message));
   page.setDefaultTimeout(15000);
   const button=(name,root=page)=>root.getByRole('button',{name,exact:true});
-  const enter=async()=>{await button('플레이').tap();await button('모험').tap();};
+  const enter=async()=>{
+    await button('플레이').tap();await button('모험').tap();
+    const chapter=button('여명의 길목');
+    if(await chapter.isVisible())await chapter.tap();
+  };
   const grabDeck=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),saveKey);
   await page.goto(url);
   assert.equal(await page.locator('meta[name="card-duel-build"]').getAttribute('content'),oldVersion);
