@@ -33,6 +33,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-big-midrange-holdout'
   || experiment === 'opening-next-turn-actions-v033-screen'
   || experiment === 'opening-next-turn-and-clear-v033-screen'
+  || experiment === 'opening-next-turn-and-clear-v033-big-holdout'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -294,6 +295,11 @@ const replyModes = {
   'opening-next-turn-and-clear-v033-screen': {...integratedComparison, seed: 0x90ab0000, repetitions: 4,
     ownHeroes: ['warrior','shaman','priest'], ownStrategies: ['aggro'], opponentStrategies: ['midrange','big'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true, forecastNextTurnActions: true}},
+  'opening-next-turn-and-clear-v033-big-holdout': {...integratedComparison, seed: 0x90ad0000, repetitions: 120,
+    ownHeroes: ['warrior','shaman','priest'], ownStrategies: ['aggro'], opponentStrategies: ['big'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 20, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true, forecastNextTurnActions: true}},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
