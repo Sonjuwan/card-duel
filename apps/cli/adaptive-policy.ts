@@ -74,6 +74,8 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     centerOpponentEvidence?: boolean;
     publicDeckEvidence?: PublicDeckEvidence;
     forecastRemoval?: boolean;
+    diagnosticOpponentType?: Strategy;
+    diagnosticTradeInsteadOfFace?: boolean;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -82,7 +84,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, forecastRemoval, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -100,10 +102,14 @@ export function adaptiveMatch(
     return Object.fromEntries(strategies.map((key,index) => [key, values[index] / sum])) as Record<Strategy, number>;
   };
   let confidentDecisions = 0;
+  let forcedTrade: {turn:number; choices:ReturnType<typeof describeChoice>[]} | undefined;
   let openingEvidenceShares: ReturnType<typeof probabilities> | undefined;
   const rank: typeof rankBotActions = (view, cards, actor, level, options) => {
-    const estimated = probabilities();
-    if(trackOpeningEvidence && !openingEvidenceShares && view.turn>=7) openingEvidenceShares=estimated;
+    const observed=probabilities();
+    const estimated=diagnosticOpponentType&&view.turn<=8
+      ? Object.fromEntries(strategies.map(key=>[key,Number(key===diagnosticOpponentType)])) as Record<Strategy,number>
+      : observed;
+    if(trackOpeningEvidence && !openingEvidenceShares && view.turn>=7) openingEvidenceShares=observed;
     // The four initial pseudocounts carry no observed opponent evidence.
     const evidenceTotal = strategies.reduce((sum, strategy) => sum + evidence[strategy], 0);
     const sorted=confidentResponse&&view.turn<=12?Object.values(estimated).sort((a,b)=>b-a):[];
@@ -140,6 +146,23 @@ export function adaptiveMatch(
       }},
     });
     const first = ranked[0];
+    if(diagnosticTradeInsteadOfFace&&!forcedTrade&&view.turn<=8
+        &&first?.type==='attack'&&first.target.kind==='hero'){
+      const attacker=view.self.board.find(card=>card.instanceId===first.attackerId);
+      if(attacker){
+        const alternate=ranked.find(action=>{
+          if(action.type!=='attack'||action.attackerId!==first.attackerId||action.target.kind!=='minion')return false;
+          const targetId=action.target.instanceId;
+          const target=view.opponent.board.find(card=>card.instanceId===targetId);
+          return target&&attacker.attack>=target.health&&attacker.health>target.attack
+            &&!target.keywords?.includes('divineShield')&&!target.keywords?.includes('poisonous');
+        });
+        if(alternate){
+          forcedTrade={turn:view.turn,choices:[describeChoice(first,view,cards),describeChoice(alternate,view,cards)]};
+          return [alternate,...ranked.filter(action=>action!==alternate)];
+        }
+      }
+    }
     if(first?.type==='mulligan'&&ownStrategy==='aggro'&&(seekOpeningMinion||replaceSpareTwo)){
       const hand=view.self.hand;
       const hasMinionAtCost=(cost:number)=>hand.some(({cardId})=>
@@ -169,8 +192,8 @@ export function adaptiveMatch(
         return [{...first,replace:[...new Set([...first.replace,...extras])]}];
       }
     }
-    if (trace && !change && (appliedStrength !== referenceStrength || pressure || rankVersion || centerOpponentEvidence) && ranked.length) {
-      const baselineWeights = responseWeights(ownStrategy, estimated, referenceStrength);
+    if (trace && !change && (appliedStrength !== referenceStrength || pressure || rankVersion || centerOpponentEvidence || diagnosticOpponentType) && ranked.length) {
+      const baselineWeights = responseWeights(ownStrategy, observed, referenceStrength);
       const [baseline] = rankBotActions(view, cards, actor, level, {...options, weights: baselineWeights});
       if (baseline && JSON.stringify(baseline) !== JSON.stringify(ranked[0])) {
         change = {turn: view.turn, revision: view.revision, baseline, adaptive: ranked[0],
@@ -216,5 +239,5 @@ export function adaptiveMatch(
     if (card.kind === 'spell' && card.effects?.some(effect => effect.kind === 'gainCrystal')) evidence.big += .8;
   },rank);
   return { candidateSeat, adaptive: strength !== 0, ...result, change, ...(trackTrades && {earlyTrades}),
-    ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), opponentEvidenceShares: probabilities() };
+    ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), ...(forcedTrade && {forcedTrade}), opponentEvidenceShares: probabilities() };
 }
