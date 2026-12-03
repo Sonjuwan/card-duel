@@ -6,6 +6,8 @@
 ## 메인 통합기획방
 채팅을 옮길 때는 [메인 통합기획방](MAIN_INTEGRATION.md)의 시작 문구와 마지막 재개 지점을 사용한다.
 
+코덱스 개발장 1·2는 시작할 때 [D287 코덱스 개발장 지침](CODEX_WORKFLOW.md)을 사용한다.
+
 ## 읽는 순서
 1. [MASTER_DESIGN](MASTER_DESIGN.md) — 절대 원칙 및 상태 구분
 2. 해당 분야 문서: [WORLD](WORLD_DESIGN.md), [CARD](CARD_DESIGN.md), [AI](AI_DESIGN.md), [UI](UI_DESIGN.md), [전투 애니메이션](BATTLE_ANIMATION.md), [ADVENTURE](ADVENTURE_DESIGN.md), [EXPANSION](EXPANSION_DESIGN.md)

@@ -1,6 +1,6 @@
 # 채팅 간 인계 규칙
 
-현재 작업장 지시와 통합 구현 명령의 발행 기준은 [D230](#d230--작업장-직접-지시와-통합-코덱스-명령)이다.
+현재 운영은 [D287 코덱스 개발장 지침](CODEX_WORKFLOW.md)을 따른다. 작업장 네 곳이 승인안을 기록하고 두 개발장이 직접 조회·실행한다. 아래 번호별 인계 기록은 해당 결정 당시 절차다.
 공식 위치: Sonjuwan/card-duel / design/master / docs/design-master.
 1. 새 채팅/코덱스 작업 시작 전 최신 README, MASTER_DESIGN, DECISIONS, 관련 분야, PENDING, tasks, implementation-status를 읽는다.
 2. 같은 채팅이나 다른 채팅의 새 명시적 결정은 사용자 발언·날짜·범위와 변경 전후를 확인하여 해당 분야와 DECISIONS에 기록한다. 기억·이전 답변만으로 정확한 효과를 확정하지 않는다.

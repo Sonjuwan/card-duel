@@ -2627,6 +2627,16 @@
       "area": "카드·세계관",
       "scope": "나가 채택 철회. 열 번째 종족은 미정",
       "evidence": "cards/d282-base-tribes.json"
+    },
+    {
+      "id": "I156",
+      "taskId": "T022",
+      "decisionId": "D287",
+      "state": "BASELINE",
+      "observed": "2026-12-03",
+      "area": "운영",
+      "evidence": "CODEX_WORKFLOW.md",
+      "scope": "코덱스 직접 조회·실행 공통 지침 및 운영 문서 등록"
     }
   ]
 }
