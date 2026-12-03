@@ -2746,6 +2746,15 @@
       "area": "전투 UI",
       "scope": "손패·전장 설명창의 현재/원본 설계 확정. 정식 v0.381.0 소스 대조, 구현·실제 화면 검증 대기.",
       "evidence": "ui/d299-battle-card-inspection.json"
+    },
+    {
+      "id": "I168",
+      "taskId": "T063",
+      "decisionId": "D300",
+      "state": "REQUESTED",
+      "area": "전투 UI",
+      "scope": "손패의 사용 가능 녹색을 카드별로 식별하도록 경계와 짧은 광택으로 표시한다. 왼쪽 행동 기록은 내 행동과 상대 행동을 색과 명칭으로 구분하고 원인 카드·영웅 능력에서 실제 대상별 결과로 읽는다. 다중 대상 및 공개 범위를 보존한다.",
+      "evidence": "ui/d300-hand-and-history.json"
     }
   ]
 }

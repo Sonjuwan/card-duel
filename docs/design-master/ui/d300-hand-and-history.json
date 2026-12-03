@@ -1,0 +1,22 @@
+{
+  "decisionId": "D300",
+  "taskId": "T063",
+  "design": "손패의 사용 가능 녹색을 카드별로 식별하도록 경계와 짧은 광택으로 표시한다. 왼쪽 행동 기록은 내 행동과 상대 행동을 색과 명칭으로 구분하고 원인 카드·영웅 능력에서 실제 대상별 결과로 읽는다. 다중 대상 및 공개 범위를 보존한다.",
+  "related": [
+    "D036",
+    "D037",
+    "D058",
+    "D280",
+    "D292",
+    "D299"
+  ],
+  "scope": [
+    "전투 중 내 손패",
+    "전투 행동 기록"
+  ],
+  "reference": [
+    "https://hearthstone.wiki.gg/wiki/Hand",
+    "https://hearthstone.wiki.gg/wiki/History",
+    "https://hs.inven.co.kr/dataninfo/guide/?idx=90948"
+  ]
+}

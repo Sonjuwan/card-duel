@@ -848,3 +848,7 @@ I158의 [4탄 후보](tutorial/d289-fourth-lesson-candidate.json)에서 승리·
 ## I167 · T062 · 전투 카드 상세 현재·원본 분리
 
 정식 v0.381.0의 PC 확대는 왼쪽 카드에 현재 수치를 사용하고 오른쪽에서 원문과 전장 능력치·상태를 함께 보여 준다. 전장 상세창도 현재 수치·상태와 일부 기본 수치를 함께 보여 준다. D299 설계 확정, 두 열 분리의 구현과 실제 화면 검증은 대기다. [PC 확대](https://github.com/Sonjuwan/card-duel/blob/ae02018bbd60f367b7f7f97809b1ab2619ae3480/apps/client/src/hover-preview.tsx) · [전장 상세](https://github.com/Sonjuwan/card-duel/blob/ae02018bbd60f367b7f7f97809b1ab2619ae3480/apps/client/src/battle-pieces.tsx)
+
+## I168 · T062·T063 · 카드 상세·손패·행동 기록
+
+정식 v0.381.0을 기준으로 D299·D300의 구현과 브라우저 검증을 시작했다.
