@@ -1,0 +1,152 @@
+[
+  {
+    "stage": 1,
+    "name": "마을 밖 검문소",
+    "file": "stage-01.webp",
+    "source": "새벽 마을길 판타지 전장.png",
+    "size": [
+      1671,
+      941
+    ]
+  },
+  {
+    "stage": 2,
+    "name": "바람의 목초지",
+    "file": "stage-02.webp",
+    "source": "바람 부는 초원 판타지 전장.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "stage": 3,
+    "name": "버려진 야영지",
+    "file": "stage-03.webp",
+    "source": "잿빛 버려진 야영지 전장.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "stage": 4,
+    "name": "강나루 화물창고",
+    "file": "stage-04.webp",
+    "source": "강변 화물부두 판타지 보드.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "stage": 5,
+    "name": "끊어진 길표식",
+    "file": "stage-05.webp",
+    "source": "야생화가 핀 석회암 전장.png",
+    "size": [
+      1671,
+      941
+    ]
+  },
+  {
+    "stage": 6,
+    "name": "갈대 늪 건널목",
+    "file": "stage-06.webp",
+    "source": "갈대 습지의 판타지 전장.png",
+    "size": [
+      1671,
+      941
+    ]
+  },
+  {
+    "stage": 7,
+    "name": "호위대 집결지",
+    "file": "stage-07.webp",
+    "source": "기마 소집 황금 초원 전장.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "stage": 8,
+    "name": "마차 수리터",
+    "file": "stage-08.webp",
+    "source": "왜건 수리장의 판타지 보드.png",
+    "size": [
+      1670,
+      941
+    ]
+  },
+  {
+    "stage": 9,
+    "name": "유랑 상단 집결지",
+    "file": "stage-09.webp",
+    "source": "사막 카라반의 판타지 전장.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "stage": 10,
+    "name": "갈대나루 교섭",
+    "file": "stage-10.webp",
+    "source": "갈대 나루터의 환상 전장.png",
+    "size": [
+      1670,
+      941
+    ]
+  },
+  {
+    "stage": 11,
+    "name": "탈취 화물 창고",
+    "file": "stage-11.webp",
+    "source": "압수된 화물창고 전장.png",
+    "size": [
+      1670,
+      941
+    ]
+  },
+  {
+    "stage": 12,
+    "name": "범람한 나루",
+    "file": "stage-12.webp",
+    "source": "침수된 페리 전장.png",
+    "size": [
+      1671,
+      941
+    ]
+  },
+  {
+    "stage": 13,
+    "name": "무너진 산길 초소",
+    "file": "stage-13.webp",
+    "source": "슬레이트 절벽의 산악 전초기지.png",
+    "size": [
+      1670,
+      941
+    ]
+  },
+  {
+    "stage": 14,
+    "name": "불탄 화물 야영지",
+    "file": "stage-14.webp",
+    "source": "재와 불씨의 화물 캠프 보드.png",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  {
+    "stage": 15,
+    "name": "마지막 화물 인수장",
+    "file": "stage-15.webp",
+    "source": "꿀빛 석회암 화물 야드 전장.png",
+    "size": [
+      1672,
+      941
+    ]
+  }
+]
