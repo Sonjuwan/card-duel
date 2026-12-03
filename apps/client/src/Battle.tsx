@@ -20,6 +20,7 @@ import type { Inspectable } from './battle-pieces.tsx';
 import { ClassicNamesContext, displayCardName } from './card-names.ts';
 import { fanSlot, deriveTableMotion } from './table-visuals.ts';
 import type { TableMotion } from './table-visuals.ts';
+import {InlineOfflineNotice} from './OfflineStatus.tsx';
 import { TableDecor } from './table-decor.tsx';
 import type { PlayerView } from '../../../packages/engine/src/index.ts';
 import { HoverPreviewProvider } from './hover-preview.tsx';
@@ -139,6 +140,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
   const [mulliganInspectId,setMulliganInspectId]=useState<string|null>(null);
   const settingsRef=useRef<HTMLDialogElement>(null);
   const [settingsOpen,setSettingsOpen]=useState(false);
+  const [urgentInstallNotice,setUrgentInstallNotice]=useState(false);
   const openSettings=()=>{settingsRef.current?.showModal();setSettingsOpen(true);};
   const closeSettings=()=>{settingsRef.current?.close();setSettingsOpen(false);};
   const [position,setPosition]=useState<number|null>(null);
@@ -557,13 +559,6 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
     if(stagedAim||!active||!planDrag(rules,seat,catalog,intent,boardPosition)){event.preventDefault();return;}
     event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain','card-duel-action');
     const next={intent,revision:rules.revision};dragRef.current=next;setDrag(next);setSelected(null);setDropNotice('');
-    if(intent.kind==='card'){
-      const image=document.createElement('canvas');image.width=image.height=1;
-      event.dataTransfer.setDragImage(image,0,0);
-      dragGrip.current={x:event.clientX,y:event.clientY};
-      setTouchGhost(intent.id);
-      dragPointer(event.clientX,event.clientY,next);
-    }
   };
   const touchDown=(e:PointerEvent<HTMLDivElement>)=>{
     if(stagedAim&&e.isPrimary&&e.button===0&&e.target instanceof Element&&e.target.closest('.battlecry-anchor,.chosen-spell-anchor')){
@@ -582,11 +577,14 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
       if(target)stagedPress.current={id:e.pointerId,x:e.clientX,y:e.clientY,target,selection:selected};
       return;
     }
-    if(stagedAim||!active||e.pointerType==='mouse'||!e.isPrimary||!(e.target instanceof Element))return;
+    if(stagedAim||!active||e.button!==0||!e.isPrimary||!(e.target instanceof Element))return;
     const source=e.target.closest<HTMLElement>('[data-action-source]'),intent=intentFromSource(source?.dataset.actionSource);
-    if(!intent||!planDrag(rules,seat,catalog,intent,boardPosition))return;
+    const mouse=e.pointerType==='mouse';
+    if(!intent||(mouse&&intent.kind!=='card')||!planDrag(rules,seat,catalog,intent,boardPosition))return;
+    // Keep the release even when the mouse exits the arena before crossing the drag threshold.
+    if(mouse)source?.setPointerCapture(e.pointerId);
     const handToggle=intent.kind==='card'?source?.closest('.own-hand')?.querySelector('.folded-hand'):null;
-    const allowHandPan=!handToggle||getComputedStyle(handToggle).display==='none';
+    const allowHandPan=!mouse&&(!handToggle||getComputedStyle(handToggle).display==='none');
     touchRef.current={pointerId:e.pointerId,originX:e.clientX,originY:e.clientY,drag:{intent,revision:rules.revision},phase:'pending',allowHandPan,canPanBoard:intent.kind==='attack'&&source?.closest<HTMLElement>('.friendly-minions')?.dataset.scrollable==='true'};
   };
   const pointerSlotAt=(hit:Element|null,x:number,intent:DragIntent):number|undefined=>{
@@ -687,8 +685,9 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
     }
     dragPointer(e.clientX,e.clientY,next.drag);
     const hit=document.elementFromPoint(e.clientX,e.clientY);
-    updatePointerFeedback(hit,e.clientX,e.clientY,next.drag,true);
-    queueEdgePan(e.clientX,e.clientY,next.drag,hit);
+    const touch=e.pointerType!=='mouse';
+    updatePointerFeedback(hit,e.clientX,e.clientY,next.drag,touch);
+    if(touch)queueEdgePan(e.clientX,e.clientY,next.drag,hit);
     e.preventDefault();
   };
   const returnTouchCard=(arena:HTMLDivElement,intent:DragIntent)=>{
@@ -730,7 +729,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
     suppressClick.current=Date.now()+250;
     if(outcome==='cancel'){clearDrag();return;}
     try{e.currentTarget.releasePointerCapture(e.pointerId);}catch{}
-    const plan=pointerPlan(document.elementFromPoint(e.clientX,e.clientY),e.clientX,e.clientY,g.drag,true);
+    const plan=pointerPlan(document.elementFromPoint(e.clientX,e.clientY),e.clientX,e.clientY,g.drag,e.pointerType!=='mouse');
     if(!plan.intent)returnTouchCard(e.currentTarget,g.drag.intent);
     clearDrag();if(plan.intent)applyIntent(plan.intent);else setDropNotice(dropFeedbackText(plan.feedback));e.preventDefault();
   };
@@ -773,7 +772,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
   const title=<>
     <div className={`duel-title${compactUi?' compact-title':''}`} inert={ownChoiceOpen||!!inspectedOverlay}>
       <button className="compact-settings-trigger secondary" type="button" aria-label="전투 설정"
-        aria-haspopup="dialog" aria-expanded={settingsOpen} onClick={openSettings}>⚙</button>
+        aria-haspopup="dialog" aria-expanded={settingsOpen} aria-description={urgentInstallNotice?'오프라인 설치 알림이 있습니다':undefined} data-install-alert={urgentInstallNotice||undefined} onClick={openSettings}>⚙</button>
       <div className="duel-summary">
         <p className="eyebrow">{tier?`${room.developerTest?.experiment?'실험 AI · ':room.developerTest?'개발자 시험 · ':''}${rankInfo(tier.rank).name} · 랭크 AI ${tier.intelligence}단계`:room.mode==='bot'?`${room.developerFree?'개발자 자유 대전':'AI 대전'} · ${room.botDifficulty??3}단계 ${BOT_DIFFICULTY_NAMES[room.botDifficulty??3]}`:room.ownedPvp?'계정 PvP':`ROOM ${room.code}`} · TURN {s.turn}</p>
         <h2>{label}</h2>
@@ -787,6 +786,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
         </small>}
         <button type="button" className="settings-primary" autoFocus onClick={closeSettings}>게임 계속하기</button>
       </header>
+      <InlineOfflineNotice onUrgentChange={setUrgentInstallNotice}/>
       <DialogueSettings hero={s.self.heroClass} mode={captionMode} onMode={changeCaptionMode} disabled={playing}/>
       {fullscreenMenu&&settingsOpen&&<div className="battle-settings-display" ref={fullscreenMenu}/>}
       <section className="battle-setting-group battle-settings-management" aria-label="게임 관리">
@@ -836,6 +836,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
       {touchGhost&&!casting&&<div className="touch-drag-ghost" ref={attachDragGhost} aria-hidden="true"><BattleCard card={catalog[s.self.hand.find(h=>h.instanceId===touchGhost)?.cardId??'']??catalog.__coin}/></div>}
       </div>}
       {boardArt ? <div className="prairie-battle-scenery" aria-hidden="true"/> : <TableDecor/>}
+      <div className="battle-floor-tone" aria-hidden="true"/>
       <BattleEffects cue={cue?.animation.presentation?null:cue} arenaRef={arenaRef} catalog={catalog}/>
       {effects.map(fx=>fx.cue.animation.events?.some(event=>event.kind==='discard')
         ?<DiscardReveal key={fx.id} cue={fx.cue} catalog={catalog} seat={seat} arena={arenaRef}/>
@@ -884,7 +885,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
             onClick={toggleHand}>
             <span className="folded-cards" aria-hidden="true">{hand.slice(0,3).map(({instanceId,cardId,costDiscount})=><i key={instanceId}>{compactUi?<CompactHandThumbnail card={catalog[cardId]} cost={publicCardCost(rules,seat,catalog[cardId],catalog,costDiscount)}/>:<LocalCardArt card={catalog[cardId]}/>}</i>)}</span>
             <b>{hand.length}</b>
-          </button>}<div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);const boost=spellPowerCue(catalog[c.cardId],spellPower.bonus,spellPower.multiplier);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)&&!cue?.animation.presentation&&!room.animation?.presentation?' card-drawn':''}`} key={c.instanceId} data-draw-in-flight={effects.some(fx=>fx.cue.drawArrivalId===c.instanceId)||undefined} data-hand-reflow-id={c.instanceId} data-spell-powered={boost?true:undefined} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard spellPower={boost} inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={handCardFace(catalog[c.cardId],c)} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}} onDragStart={e=>beginDrag(e,{kind:'card',id:c.instanceId})} onDragEnd={nativeDragEnd}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
+          </button>}<div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);const boost=spellPowerCue(catalog[c.cardId],spellPower.bonus,spellPower.multiplier);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)&&!cue?.animation.presentation&&!room.animation?.presentation?' card-drawn':''}`} key={c.instanceId} data-draw-in-flight={effects.some(fx=>fx.cue.drawArrivalId===c.instanceId)||undefined} data-hand-reflow-id={c.instanceId} data-spell-powered={boost?true:undefined} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard spellPower={boost} inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={handCardFace(catalog[c.cardId],c)} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
       </div>
       <div className="battle-mana enemy-mana"><ManaDisplay player={s.opponent} charging={visual?.turn==='enemy'}/></div>
       <div className="battle-mana own-mana own-resources"><ManaDisplay player={rules.self} charging={visual?.turn==='own'} previewCost={dragManaCost}/></div>

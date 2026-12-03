@@ -25,7 +25,7 @@ export function OfflineStatus(){
   </div>;
 }
 
-export function InlineOfflineNotice(){
+export function InlineOfflineNotice({onUrgentChange}:{onUrgentChange?:(urgent:boolean)=>void}={}){
   const slot=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
     const banner=document.getElementById('solo-app-banner');
@@ -34,7 +34,14 @@ export function InlineOfflineNotice(){
     const next=banner.nextSibling;
     // Retain the shell's live status, buttons and listeners while a screen displays it inline.
     slot.current.append(banner);
-    return ()=>{parent.insertBefore(banner,next);};
-  },[]);
+    const sync=()=>onUrgentChange?.(!banner.hidden&&banner.dataset.urgent==='true');
+    sync();
+    const observer=onUrgentChange?new MutationObserver(sync):null;
+    observer?.observe(banner,{attributes:true,attributeFilter:['hidden','data-urgent']});
+    return ()=>{
+      observer?.disconnect();
+      parent.insertBefore(banner,next?.parentNode===parent?next:null);
+    };
+  },[onUrgentChange]);
   return <div className="inline-offline-notice" ref={slot}/>;
 }
