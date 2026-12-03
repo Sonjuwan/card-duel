@@ -551,7 +551,7 @@ function developmentDeniedByClear(
 
 function forecastStartOfTurnClear(
   position: GameState, actor: PlayerId, value: (state: GameState) => number,
-  apply: typeof applyAction, expired: () => boolean, accountForDevelopment = false,
+  apply: typeof applyAction, expired: () => boolean, accountForDevelopment?: boolean | 'early-empty',
 ): number {
   if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice || expired()) return 0;
   const enemy = (1 - actor) as PlayerId;
@@ -576,7 +576,11 @@ function forecastStartOfTurnClear(
     const reply = after;
     after = legalResult(reply, enemy, {type:'endTurn'}, apply);
     if (after?.phase !== 'playing' || after.rng !== position.rng || after.pendingChoice) return 0;
-    if (accountForDevelopment) deniedDevelopment = developmentDeniedByClear(reply, after, enemy, value, apply, expired);
+    const earlyEmptyBoard = accountForDevelopment === 'early-empty' && position.turn <= 4
+      && opponent.board.length === 0 && reply.players[actor].board.length <= ownSources.length + 1;
+    if (accountForDevelopment === true || earlyEmptyBoard) {
+      deniedDevelopment = developmentDeniedByClear(reply, after, enemy, value, apply, expired);
+    }
   }
   return discount * (valueWithProjectedBoards(position, after, value) - value(position) + deniedDevelopment);
 }
