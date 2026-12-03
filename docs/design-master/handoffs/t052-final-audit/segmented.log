@@ -1,0 +1,60 @@
+deck 1280 [{"label":"상대 덱 26장","text":"26","rect":[1096.4140625,202.765625,30.203125,36],"stack":["deck-number","deck-stack","deck-pile","arena-board enemy-board","arena-field","battle-arena classic-table"],"parents":[["deck-pile","1","visible","auto"],["resource-block opponent-resources","1","visible","auto"],["arena-right","1","visible","none"]],"display":"block","color":"rgb(255, 255, 255)"},{"label":"내 덱 26장","text":"26","rect":[1096.4140625,463.96875,30.203125,36],"stack":["deck-number","deck-stack","deck-pile","arena-board friendly-board","arena-field","battle-arena classic-table"],"parents":[["deck-pile","1","visible","auto"],["resource-block own-resources","1","visible","auto"],["arena-right","1","visible","none"]],"display":"block","color":"rgb(255, 255, 255)"}]
+checked 1280 {"baseline":[["26",true],["26",true]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+segmented 1280 1 {"scales":[1,1.758],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 1280 2 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 3 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 4 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 5 {"scales":[1,1.758],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 6 {"scales":[1,1.758],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 7 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 8 {"scales":[1,1.756],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 9 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 10 {"scales":[1,1.756],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 11 {"scales":[1,1.756],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 12 {"scales":[1,1.758],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 13 {"scales":[1,1.756],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 14 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 1280 15 {"scales":[1.001,1.767],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+deck 844 [{"label":"상대 덱 26장","text":"26","rect":[808.5,98.1875,19,16],"stack":["arena-board enemy-board","arena-field","battle-arena classic-table","battle duel-screen phase-playing preview-compact my-turn","screen-content","game-main"],"parents":[["deck-pile","1","visible","auto"],["resource-block opponent-resources","1","hidden","auto"],["arena-right","1","hidden","auto"]],"display":"block","color":"rgb(255, 255, 255)"},{"label":"내 덱 26장","text":"26","rect":[808.5,263.703125,19,16],"stack":["arena-board friendly-board","arena-field","battle-arena classic-table","battle duel-screen phase-playing preview-compact my-turn","screen-content","game-main"],"parents":[["deck-pile","1","visible","auto"],["resource-block own-resources","1","hidden","auto"],["arena-right","1","hidden","auto"]],"display":"block","color":"rgb(255, 255, 255)"}]
+checked 844 {"baseline":[["26",false],["26",false]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+segmented 844 1 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 2 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 3 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 4 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 5 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 6 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 7 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 8 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 9 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 10 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 11 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 12 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 13 {"scales":[1.543,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 14 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 844 15 {"scales":[1.536,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+deck 640 [{"label":"상대 덱 26장","text":"26","rect":[604.5,76.5,19,16],"stack":["deck-number","deck-pile","arena-board enemy-board","arena-field","battle-arena classic-table","battle duel-screen phase-playing preview-compact is-playing-fx"],"parents":[["deck-pile","1","visible","auto"],["resource-block opponent-resources","1","visible","auto"],["arena-right","1","hidden auto","auto"]],"display":"block","color":"rgb(255, 255, 255)"},{"label":"내 덱 26장","text":"26","rect":[604.5,210.5,19,16],"stack":["deck-number","deck-pile","arena-board friendly-board","arena-field","battle-arena classic-table","battle duel-screen phase-playing preview-compact is-playing-fx"],"parents":[["deck-pile","1","visible","auto"],["resource-block own-resources","1","visible","auto"],["arena-right","1","hidden auto","auto"]],"display":"block","color":"rgb(255, 255, 255)"}]
+checked 640 {"baseline":[["26",true],["26",true]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+segmented 640 1 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["26",true]]
+segmented 640 2 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 3 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 4 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 5 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 6 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 7 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 8 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 9 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 10 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 11 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 12 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 13 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 14 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+segmented 640 15 {"scales":[1.505,1.002],"cornerAlpha":[255,255,255,255]} [["26",true],["25",true]]
+✔ Prairie regular retry, boss restore and first-clear reward survive reload on desktop and landscape (47324.194ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47329.986431

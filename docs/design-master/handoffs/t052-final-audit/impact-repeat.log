@@ -1,0 +1,55 @@
+impact [ 'prepare', 'lunge', 'contact', 'damage', 'return', 'removed' ] frames 56
+damage-before-removal true
+✔ a lethal tutorial attack keeps its size and renders impact before death and input handoff (4649.551278ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5175.113115
+impact [ 'prepare', 'lunge', 'contact', 'damage', 'return', 'removed' ] frames 54
+damage-before-removal true
+✔ a lethal tutorial attack keeps its size and renders impact before death and input handoff (5034.480831ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5604.053961
+impact [ 'prepare', 'lunge', 'contact', 'damage', 'return', 'removed' ] frames 58
+damage-before-removal true
+✔ a lethal tutorial attack keeps its size and renders impact before death and input handoff (4722.656268ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5247.761026
+impact [ 'prepare', 'lunge', 'contact', 'damage', 'return', 'removed' ] frames 56
+damage-before-removal true
+✔ a lethal tutorial attack keeps its size and renders impact before death and input handoff (5030.946334ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5626.523278
+impact [ 'prepare', 'lunge', 'contact', 'damage', 'return', 'removed' ] frames 58
+damage-before-removal true
+✔ a lethal tutorial attack keeps its size and renders impact before death and input handoff (4564.835428ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5078.397613

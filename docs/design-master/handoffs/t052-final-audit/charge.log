@@ -1,0 +1,10 @@
+EP3 hint [ '돌진은 낸 턴에 바로 공격할 수 있어요.' ]
+✔ the charge rule names no card or target while the mobile hand stays folded (3085.516668ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3838.58941

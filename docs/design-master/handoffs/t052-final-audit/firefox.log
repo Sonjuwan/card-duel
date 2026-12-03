@@ -1,0 +1,10 @@
+anchors 844 {".deck-stack":[[798,95,16,23],[798,260,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[764,338,71,44]],".battle-arena":[[3,2,838,386]]}
+before 844 [{"pos":[796,89.69999694824219,43,29],"masked":false,"conflicts":[]},{"pos":[796,255.1999969482422,43.30000305175781,29],"masked":false,"conflicts":[]}]
+after 844 [{"pos":[795,105,43,29],"masked":false,"conflicts":[]},{"pos":[794,230,43.30000305175781,29],"masked":false,"conflicts":[]}]
+opened 844 [{"pos":[795,105,43,29],"masked":false,"conflicts":[]},{"pos":[794,230,43.30000305175781,29],"masked":false,"conflicts":["mana-display"]}]
+open-reflow 844 [{"pos":[795,105,43,29],"masked":false,"conflicts":[]},{"pos":[731,230,43.30000305175781,29],"masked":false,"conflicts":[]}]
+anchors 640 {".deck-stack":[[596,73,16,23],[596,207,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[560,248,71,44]],".battle-arena":[[3,2,634,296]]}
+before 640 [{"pos":[592,69,43,29],"masked":false,"conflicts":["mana-display"]},{"pos":[592,203,43.30000305175781,29],"masked":false,"conflicts":["mana-display"]}]
+after 640 [{"pos":[591,84,43,29],"masked":false,"conflicts":[]},{"pos":[590,177,43.30000305175781,29],"masked":false,"conflicts":[]}]
+opened 640 [{"pos":[591,84,43,29],"masked":false,"conflicts":[]},{"pos":[590,177,43.30000305175781,29],"masked":false,"conflicts":["mana-display"]}]
+open-reflow 640 [{"pos":[591,84,43,29],"masked":false,"conflicts":[]},{"pos":[527,177,43.30000305175781,29],"masked":false,"conflicts":[]}]

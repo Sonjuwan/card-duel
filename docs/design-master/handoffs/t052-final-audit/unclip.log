@@ -1,0 +1,7 @@
+checked 1280 {"baseline":[["26",true],["26",true]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+checked 844 {"baseline":[["26",false],["26",false]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+checked 640 {"baseline":[["26",true],["26",true]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+checked 932 {"baseline":[["26",false],["26",false]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+checked 740 {"baseline":[["26",true],["26",true]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+checked 568 {"baseline":[["26",true],["26",true]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+checked 960 {"baseline":[["26",false],["26",false]],"fixed":[["26",true],["26",true]],"turnHit":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}

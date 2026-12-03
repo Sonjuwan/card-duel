@@ -1,0 +1,12 @@
+actor/target/hero rects [{"x":424.109375,"y":101.421875,"width":72.140625,"height":91.640625},{"x":385.921875,"y":196.921875,"width":72.140625,"height":91.640625},{"x":368.546875,"y":292.953125,"width":106.90625,"height":90.59375},{"x":368.546875,"y":6.453125,"width":106.90625,"height":90.59375}]
+impact [ 'prepare', 'lunge', 'contact', 'damage', 'return', 'removed' ] frames 56
+damage-before-removal true
+✔ a lethal tutorial attack keeps its size and renders impact before death and input handoff (5456.908139ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6068.646
