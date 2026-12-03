@@ -195,6 +195,9 @@ flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$
 더 사용했다. 첫 시드 `121111166`, 마지막 시드
 `116013095`, 체크포인트 SHA-256
 `1d4d3c90cef43aabfbd28291f15d123afcd4db3b4799996ca5e30eea2ed3d25c`.
+시드 `1578794967`의 드루이드 상대 후공 2턴을 재생했다.
+전개 예측을 켜자 정신 나간 폭격수가 은빛십자군 종자 대신
+영웅을 공격했고 해당 좌석의 승점은 0에서 1로 바뀌었다.
 
 ## 전장 정리와 임시 공격력 두 항목의 직접 비교
 
@@ -209,4 +212,29 @@ flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$
 ```bash
 mode=opening-start-clear-v033-midrange-shaman-opponent90-screen
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 378 '' "$mode" "$private/wayrune-v0.33.0.json"
+```
+
+실행 코드 `3a6470e`. 신규 1,512경기, 재사용 0건, 유효
+378묶음에서 두 항목 후보는 현행 연구 정책보다 **+5.29%p**였다.
+개발용 95% 근사 구간은 **+2.33~+8.25%p**로, 관측값
++7.5%p 이상이라는 다음 독립 검증 검토 기준에는 미달했다.
+CPU는 대조군 288.779초, 후보 313.646초다. 756좌석의
+행동열 쌍 중 594쌍이 달랐다. 첫 시드 `2162754174`, 마지막
+시드 `2157656103`, 체크포인트 SHA-256
+`8a9f55f9f535dcecaaaf5881ec817393d3238f1d1b22857080ef63bff0c2d99e`.
+
+## 주술사 어그로 덱 구성 변경 대진
+
+두 항목 후보의 마지막 대진은 아군 덱을 고정했다. 주술사 어그로의
+기존 합법 덱 생성기를 묶음마다 다른 시드로 실행해 카드 구성을 바꾼다.
+같은 묶음의 대조군과 후보에 동일한 새 덱을 준다. 양쪽의 상대,
+카드 버전, 엔진, 90노드 예산, 선후공 교대는 위 비교와 같다.
+검증 21과의 직업 범위도 같다. 새로운 시드 슬롯 `0x90ba0000`으로
+직업당 28묶음, 252묶음을 배정한다. 각 덱의 카드 구성 해시를
+저장해 실제 변화 건수를 확인한다. 관측값과 개발용 근사 구간을
+기록하며, 고정 덱 검증과 표본을 합치지 않는다.
+
+```bash
+mode=opening-start-clear-v033-midrange-shaman-varied-own-deck-screen
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 252 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```

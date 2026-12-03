@@ -38,10 +38,11 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-clear-development-v033-midrange-shaman-opponent90-holdout'
   || experiment === 'opening-clear-development-v033-midrange-shaman-opponent90-ablation'
   || experiment === 'opening-start-clear-v033-midrange-shaman-opponent90-screen'
+  || experiment === 'opening-start-clear-v033-midrange-shaman-varied-own-deck-screen'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownHeroes?: readonly HeroClass[]; ownDecks?: readonly (readonly [HeroClass, Strategy])[]; excludeOwnHero?: HeroClass; ownStrategies?: readonly Strategy[]; opponentStrategies?: readonly Strategy[]; opponentHeroes?: readonly HeroClass[]; opponentNodes?: number; currentPortfolio?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownHeroes?: readonly HeroClass[]; ownDecks?: readonly (readonly [HeroClass, Strategy])[]; excludeOwnHero?: HeroClass; ownStrategies?: readonly Strategy[]; opponentStrategies?: readonly Strategy[]; opponentHeroes?: readonly HeroClass[]; opponentNodes?: number; currentPortfolio?: boolean; reseedOwnDeck?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const fastOpeningReference = {nodes:96, depth:4, positionCopy:'plain'} as const;
 const strategyGates = {curve:['aggro','control','big'], reply:['aggro','midrange','control']} as const;
 const integratedOpening = {...fastOpeningReference, visibleReply: true} as const;
@@ -316,6 +317,9 @@ const replyModes = {
   'opening-start-clear-v033-midrange-shaman-opponent90-screen': {...clearDevelopmentMidrangeComparison,
     seed: 0x90b90000, repetitions: 42, ownHeroes: ['shaman'], opponentNodes: 90,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
+  'opening-start-clear-v033-midrange-shaman-varied-own-deck-screen': {...clearDevelopmentMidrangeComparison,
+    seed: 0x90ba0000, repetitions: 28, ownHeroes: ['shaman'], opponentNodes: 90, reseedOwnDeck: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
@@ -338,7 +342,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
 if (transfer && (ledgerPath || !inputPath)) {
   throw Error('V0.33 transfer expects an empty ledger argument and the public v0.33.0 JSON as its final argument.');
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownHeroes, ownDecks, excludeOwnHero, ownStrategies, opponentStrategies, opponentHeroes, opponentNodes, currentPortfolio, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownHeroes, ownDecks, excludeOwnHero, ownStrategies, opponentStrategies, opponentHeroes, opponentNodes, currentPortfolio, reseedOwnDeck, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -437,6 +441,7 @@ const plan = {
   ...(opponentStrategies && {opponentStrategies}),
   ...(opponentHeroes && {opponentHeroes}),
   ...(currentPortfolio && {currentPortfolio: {pirate: scheduledBoardDecks, boardTriggers: boardTriggerDecks}}),
+  ...(reseedOwnDeck && {ownDeckSampling: {kind: 'strategic-seed-xor', salt: 0xad99db9a}}),
   ...(horizon !== undefined && {openingHorizon: horizon}),
   ...(pressure && {openingPressure: true}),
   ...(coin && {openingCoinFollowup: true}),
@@ -490,6 +495,7 @@ type Group = {
   forcedLosses?: number;
   firstForcedTrade?: GameResult['forcedTrade'];
   changedDeckSlots?: number;
+  ownDeckHash?: string;
   confidentDecisions?: number;
   classifierBigPairs?: number;
   classifierBigBaselineHits?: number;
@@ -578,7 +584,10 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const seed = (plan.seed + Math.imul(plan.seedOrdinalStart + index, 0x9e3779b1)) >>> 0;
   const cell = cells[iidAttempt === undefined || balancedAllClassPairs ? index % cells.length : uniformFixtureIndex(seed, cells.length)];
   const opponent = opponentDeck(cell.opponent, cell.their, seed);
-  const decks = [cell.deck, opponent.deck] as const;
+  const own = plan.ownDeckSampling
+    ? strategicDeck(cards.catalog, cell.deck.heroClass, styles[cell.own], (seed ^ plan.ownDeckSampling.salt) >>> 0)
+    : cell.deck;
+  const decks = [own, opponent.deck] as const;
   const specialization = currentPortfolio ? portfolioSearch(cell.deck.heroClass, cell.own) : {};
   const baselineSearch = referenceTurnSearch && {...referenceTurnSearch, ...specialization};
   const candidateSearch = turnSearch && {...turnSearch, ...specialization};
@@ -601,7 +610,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
     const candidate = {...job,
       openingRollout: rollout ? rolloutRule ?? "probe" as const : undefined,
       ...(candidateBudget !== undefined && {nodes: candidateBudget, opponentNodes: opponentNodes ?? plan.nodes}),
-      decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
+      decks: [cell.restoredDeck ?? own, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
       publicDeckEvidence: deckEvidence.get(cell.opponent), forecastRemoval: forecast, openingPassEvidence: passEvidence, openingPassFaceOnly: passFaceOnly,
       diagnosticOpponentType: oracle ? cell.their : undefined, diagnosticTradeInsteadOfFace: tradeCounterfactual, diagnosticFaceInsteadOfTrade: faceCounterfactual, faceOnlyAgainstInferredBig: inferredBigFace, faceWhenBigRanksFirst: bigTop,
@@ -649,6 +658,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
       firstForcedTrade: scores.find(({candidate})=>candidate.forcedTrade)?.candidate.forcedTrade,
     }),
     ...(variantOpponents && {changedDeckSlots: opponent.changed}),
+    ...(reseedOwnDeck && {ownDeckHash: digest(JSON.stringify(own.cards.toSorted()))}),
     delta: valid ? scores.reduce((sum, {baseline, candidate}) => sum + candidate.score - baseline.score, 0) / 2 : null,
     cpuMicros: scores.reduce((sum, {baseline, candidate}) => sum + baseline.cpuMicros + (baseline===candidate ? 0 : candidate.cpuMicros), 0),
     ...((candidateBudget !== undefined || turnSearch) && {
