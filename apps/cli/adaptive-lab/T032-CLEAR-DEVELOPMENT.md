@@ -31,3 +31,31 @@
 ```bash
 node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-screen.json" 252 '' opening-clear-development-v033-screen "$private/wayrune-v0.33.0.json"
 ```
+
+## 새 대진의 개발 결과
+
+실행 코드 `709abfb`. 유효 252묶음, 신규 1,008경기, 재사용
+0건이다. 기존 전장 정리 예측 대비 승점은 **+1.59%p**였고,
+미드레인지 +2.78%p, 빅 +0.40%p였다. 대조군 CPU는 120.096초,
+후보는 129.676초로 7.98% 증가했다. 504개 좌석 쌍에서 행동이
+달라진 쌍은 98개다.
+
+이 표본은 전장 정리 예측에 대한 한 가지 변경의 개발 비교다.
+미드레인지 상대에서 방향이 양수였고, 앞선 개발 비교에서 기존
+전장 정리·임시 공격력 평가도 미드레인지 상대 +3.97%p였다.
+두 변경을 함께 적용해 현행 연구 포트폴리오를 대조군으로 두는
+새 개발 대진을 구성한다. 양쪽의 어그로 7직업과 상대 미드레인지
+9직업은 같고, 6노드 상대에는 `0x90b40000`에서 4묶음씩,
+90노드 상대에는 `0x90b50000`에서 2묶음씩 배정한다. 더 높은
+상대 예산은 두 정책에 동시에 적용한다. 6과 90노드는 각각
+별도로 산출한다.
+
+정식 v0.387.0 공개 패키지의 실제 카탈로그 607개 항목은 연구의
+v0.33.0과 일치했다. D305 전사 카드 사양은 아직 배포 전이다.
+v0.383.0부터 확인한 엔진 소스 트리도 일치한다.
+[최신 통합 기획과 배포 기록](https://github.com/Sonjuwan/card-duel/blob/2b416ddc084db72e0212c6949012acd29e105345/docs/design-master/verification/2026-12-04/v0387-training-frame/README.md)
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-midrange-direct-screen.json" 252 '' opening-clear-development-v033-midrange-direct-screen "$private/wayrune-v0.33.0.json"
+node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-midrange-opponent90-screen.json" 126 '' opening-clear-development-v033-midrange-opponent90-screen "$private/wayrune-v0.33.0.json"
+```
