@@ -90,3 +90,79 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-public-replies-v033-scre
 node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-big-midrange-holdout.json" 1440 '' opening-aggro-persistent-v033-big-midrange-holdout "$private/wayrune-v0.33.0.json"
 node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-big-midrange-holdout.json" 1440 '' opening-aggro-persistent-v033-big-midrange-holdout "$private/wayrune-v0.33.0.json"
 ```
+
+## 재생과 추가 개발 결과
+
+공개 영웅 반격 비교의 첫 72묶음 144좌석 쌍을 재생했다. 행동이
+같은 경우 80쌍, 행동만 바뀌고 승점이 같은 경우 53쌍, 승점 상승
+6쌍, 하락 5쌍이었다. 시드 `3160404325`의 드루이드 어그로 선공 대
+마법사 빅에서 기존 정책은 부상당한 검귀로 설산 정령을 공격했다.
+공개 영웅 반격 후보는 같은 검귀로 영웅을 공격했고 승점이 0에서 1로
+바뀌었다. 별도 시드에서는 같은 방향의 선택 변경으로 승점이 내렸다.
+
+같은 108경기에서 자기 2~5턴에 빈 전장으로 시작해 공격할 수 없었던
+미드레인지 상대 패배 27개 턴 중 21개는 직전 자기 턴에 하수인을
+남겼다. 상대 턴이 지나며 마지막 하수인이 사라진 원인은 카드 사용
+8회, 공개 공격 7회, 턴 경계 효과 6회였다. 빅 상대 패배에서도
+자기 다음 턴에 빈 전장을 보인 25개 해당 턴 중 21개는 직전 자기
+턴 종료 뒤 하수인이 제거됐다.
+
+| 추가 개발 후보 | 신규 경기 | 재사용 | 유효 묶음 | 승점 차이 | 대조군 → 후보 CPU |
+|---|---:|---:|---:|---:|---:|
+| 전장 정리·임시 공격력과 공개 영웅 반격 결합 | 896 | 0 | 224 | +2.90%p | 124.086 → 148.257초 |
+| 다음 턴에 낼 공격 하수인 한 장을 남기는 손패 평가 | 648 | 0 | 162 | −0.93%p | 91.981 → 92.901초 |
+
+결합 후보의 관측 차이는 미드레인지 +6.70%p, 빅 −0.89%p였다.
+손패 보존 후보는 미드레인지 −1.23%p, 빅 −0.62%p였다.
+재생에서 빈 손패로 끝난 턴은 58회에서 56회, 공격 하수인 전개는
+557기에서 552기가 됐다. 실행 코드 `e900d1c`를 격리 트리에 보존했다.
+
+전개 후 상대의 공개 공격을 반영했을 때 다음 턴에 공격할 수 있는
+하수인을 하나 이상 남기는 가치를 추가한 격리 후보는 `382d5d3`이다.
+직전 전개를 늘리는 효과와 구분하기 위해 공개 반격이 있는 후보
+비교에서만 적용한다. 시드 `0x90a80000`의 어그로 9직업 대
+빅·미드레인지 9직업을 교차한 162묶음으로 개발 비교한다.
+
+공개 공격 뒤 공격 하수인을 남기는 후보는 신규 648경기·162묶음,
+재사용 0건에서 **−0.31%p**였다. 빅 −1.23%p, 미드레인지 +0.62%p.
+CPU는 97.017초에서 99.125초로 바뀌었고 324좌석 쌍 중 42쌍에서
+행동열이 달랐다. 이 조건에서 비교를 마쳤다.
+
+## 상대 탐색 예산을 높인 대진
+
+기존 비교의 상대 노드 예산 6을 두 정책에서 같은 32노드로 바꾼
+별도 개발 대진을 실행했다. `0x90a70000` 시드의 주술사·성기사
+어그로 × 상대 9직업의 빅·미드레인지 36조건을 각각 6묶음씩
+실행했다. v0.33.0 신규 864경기, 유효 216묶음, 재사용 0건.
+전체 **+4.63%p**, 빅 +3.24%p, 미드레인지 +6.02%p였다.
+직업별로 주술사 +7.87%p, 성기사 +1.39%p였다. 주술사의 빅
++7.41%p, 미드레인지 +8.33%p는 각 54묶음의 관측값이다.
+CPU는 156.239초에서 169.972초로 8.79% 증가했다.
+
+시드 `3201907993`의 주술사 어그로 후공 대 드루이드 빅을 재생했다.
+기존 AI는 세 번째 자기 턴에 영웅으로 회색 늑대를 공격했고,
+후보는 붉은해적단 약탈자로 상대 영웅을 먼저 공격했다.
+승점은 0에서 1로 바뀌었다. 실행 코드 `d9d12ea`.
+
+### 32노드 상대 독립 검증 사전 고정
+
+주술사 어그로는 6노드 상대 두 개발 표본에서 각각 +8.33%p였고,
+32노드 상대 개발 표본에서 빅·미드레인지 모두 양수였다. 이 직업을
+새 시드로 판정할 범위로 고정한다. 주술사 어그로 대 상대 9직업의
+빅·미드레인지 18조건에 각 140묶음, 총 2,520묶음의 신규
+10,080경기다. 시드 슬롯 `0x90a90000`, 첫 시드 `3856204414`,
+마지막 시드 `3115806501`이다.
+
+시도 19의 알파는 `0.05/(19×20)`이며 양측 고정 혼합 베팅
+구간 하한 **+5%p 초과**를 통과로 정한다. 개발 짝차이의
+표준편차는 0.283이다. 개발 분포 평균을 약 +8%p로 조정한
+고정 예산의 예상 하한은 약 +5.43%p였다. 504묶음과
+2,016묶음으로 같은 체크포인트에 누적한다. 코드와 상대 탐색
+설정은 두 실행에서 고정한다.
+[32노드 실행 코드 `0bb139b`](https://github.com/Sonjuwan/card-duel/commit/0bb139b521450f99ca929a75d18d347b91413010)
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-big-midrange-opponent32-screen.json" 216 '' opening-aggro-persistent-v033-big-midrange-opponent32-screen "$private/wayrune-v0.33.0.json"
+node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-big-midrange-opponent32-holdout.json" 504 '' opening-aggro-persistent-v033-big-midrange-opponent32-holdout "$private/wayrune-v0.33.0.json"
+node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-big-midrange-opponent32-holdout.json" 2016 '' opening-aggro-persistent-v033-big-midrange-opponent32-holdout "$private/wayrune-v0.33.0.json"
+```
