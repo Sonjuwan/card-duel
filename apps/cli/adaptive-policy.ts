@@ -66,6 +66,7 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     openingRankVersion?: 2 | 3;
     aggroEvidenceScale?: number;
     trackOpeningEvidence?: boolean;
+    confidentResponse?: boolean;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -74,7 +75,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -88,13 +89,18 @@ export function adaptiveMatch(
     const sum = strategies.reduce((total, key) => total + evidence[key], 0);
     return Object.fromEntries(strategies.map(key => [key, evidence[key] / sum])) as Record<Strategy, number>;
   };
+  let confidentDecisions = 0;
   let openingEvidenceShares: ReturnType<typeof probabilities> | undefined;
   const rank: typeof rankBotActions = (view, cards, actor, level, options) => {
     const estimated = probabilities();
     if(trackOpeningEvidence && !openingEvidenceShares && view.turn>=7) openingEvidenceShares=estimated;
     // The four initial pseudocounts carry no observed opponent evidence.
     const evidenceTotal = strategies.reduce((sum, strategy) => sum + evidence[strategy], 0);
-    const appliedStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
+    const sorted=confidentResponse&&view.turn<=12?Object.values(estimated).sort((a,b)=>b-a):[];
+    const confident=sorted.length>1&&sorted[0]-sorted[1]>=.20;
+    if(confident)confidentDecisions++;
+    const baseStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
+    const appliedStrength = confident ? Math.min(2.5,baseStrength*1.5) : baseStrength;
     const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength);
     const attack = (board: PlayerView['self']['board']) => board.reduce((sum,minion)=>sum+minion.attack,0);
     const pressure = openingPressure&&ownStrategy==='aggro'&&view.turn<=12
@@ -183,5 +189,5 @@ export function adaptiveMatch(
     if (card.kind === 'spell' && card.effects?.some(effect => effect.kind === 'gainCrystal')) evidence.big += .8;
   },rank);
   return { candidateSeat, adaptive: strength !== 0, ...result, change, ...(trackTrades && {earlyTrades}),
-    ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), opponentEvidenceShares: probabilities() };
+    ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), opponentEvidenceShares: probabilities() };
 }

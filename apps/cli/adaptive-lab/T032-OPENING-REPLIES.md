@@ -276,3 +276,16 @@ CPU 243.851초였다. 짝지은 초반 관측 616건에서 기존 추정 230건
 node apps/cli/adaptive-lab/compare.ts "$private/evidence-scale-holdout.json" 616 "$ledger" evidence-scale-holdout
 node apps/cli/adaptive-lab/compare.ts "$private/evidence-scale-holdout.json" 616 "$ledger" evidence-scale-holdout
 ```
+
+어그로 증거 0.75 후보는 별도 개발 308묶음, 신규 1,232경기,
+재사용 0, CPU 294.431초였다. 초반 추정 정답은 228/616(37.01%)에서
+251/616(40.75%)로, 평균 로그 손실은 1.3909에서 1.3703으로 바뀌었다.
+승점 차이는 +0.16%p였으며, 정확도 개선을 승점 개선으로 해석하지
+않는다. 다음 후보는 두 정책 모두 0.75 보정을 써서 추정 규칙을
+고정한 뒤, 첫 6턴에서 상위 두 유형 확률 차가 20%p 이상인 때만
+복원 대응 강도의 1.5배를 적용한다. 해당 선택 수와 승점을 기록한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-light-screen.json" 308 "$ledger" evidence-light-screen
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-confidence-screen.json" 308 "$ledger" evidence-confidence-screen
+```

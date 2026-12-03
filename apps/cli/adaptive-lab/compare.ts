@@ -12,7 +12,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -49,6 +49,9 @@ const replyModes = {
   'coin-holdout': {seed: 0xfc000000, repetitions: 8, nativeNodes: true, coin: true},
   'evidence-scale-screen': {seed: 0xe1000000, repetitions: 4, nativeNodes: true, evidenceScale: .5},
   'evidence-scale-holdout': {seed: 0xe5000000, repetitions: 16, nativeNodes: true, evidenceScale: .5},
+  'evidence-light-screen': {seed: 0xe3000000, repetitions: 4, nativeNodes: true, evidenceScale: .75},
+  'evidence-light-holdout': {seed: 0xe7000000, repetitions: 16, nativeNodes: true, evidenceScale: .75},
+  'evidence-confidence-screen': {seed: 0xe9000000, repetitions: 4, nativeNodes: true, evidenceScale: .75, confidence: true},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -58,7 +61,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined};
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined, confidence: false};
 const openingReply = reply && !balanced && !mulligan && !pressure && !coin && evidenceScale === undefined && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = evidenceScale !== undefined || coin || pressure || rankVersion !== undefined || candidateBudget !== undefined || balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
@@ -101,6 +104,7 @@ const plan = {
   ...(pressure && {openingPressure: true}),
   ...(coin && {openingCoinFollowup: true}),
   ...(evidenceScale !== undefined && {aggroEvidenceScale: evidenceScale}),
+  ...(confidence && {confidentResponse: true, referenceAggroEvidenceScale: evidenceScale}),
   ...(rankVersion !== undefined && {openingRankVersion: rankVersion}),
   ...(openingReply && {openingReply}),
   ...(balanced && {openingBalancedBeam: true}),
@@ -122,9 +126,12 @@ type Group = {
   tradeDelta?: number;
   baselineCpuMicros?: number;
   candidateCpuMicros?: number;
+  confidentDecisions?: number;
   classifierPairs?: number;
   classifierBaselineHits?: number;
   classifierCandidateHits?: number;
+  classifierBaselineLogLoss?: number;
+  classifierCandidateLogLoss?: number;
   openingMinionDelta?: number;
   openingMinionDeltaOnPlay?: number;
   changedMulligans?: number;
@@ -168,13 +175,14 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const jobs = ([0, 1] as const).flatMap(seat => {
     const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes};
     const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
-    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades, trackOpeningEvidence: evidenceScale !== undefined, trackOpeningMinion: mulligan};
+    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades, trackOpeningEvidence: evidenceScale !== undefined, trackOpeningMinion: mulligan,
+      aggroEvidenceScale: confidence ? evidenceScale : undefined};
     const candidate = {...job,
       ...(candidateBudget !== undefined && {nodes: candidateBudget, opponentNodes: plan.nodes}),
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
       openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, openingHorizon: horizon, openingPressure: pressure, openingRankVersion: rankVersion, openingCoinFollowup: coin, trackTrades,
-      trackOpeningEvidence: evidenceScale !== undefined, aggroEvidenceScale: evidenceScale, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, retainStrongerTwo: retainStronger, evidenceGate: experiment === 'gate', referenceStrength,
+      trackOpeningEvidence: evidenceScale !== undefined, aggroEvidenceScale: evidenceScale, confidentResponse: confidence, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, retainStrongerTwo: retainStronger, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });
@@ -193,10 +201,15 @@ async function group(index: number, worker: Worker): Promise<Group> {
       baselineCpuMicros: a.cpuMicros + c.cpuMicros,
       candidateCpuMicros: b.cpuMicros + d.cpuMicros,
     }),
+    ...(confidence && {confidentDecisions: (b.confidentDecisions??0)+(d.confidentDecisions??0)}),
     ...(evidenceScale !== undefined && {
       classifierPairs: classified.length,
       classifierBaselineHits: classified.filter(({baseline})=>isCorrect(baseline.openingEvidenceShares!)).length,
       classifierCandidateHits: classified.filter(({candidate})=>isCorrect(candidate.openingEvidenceShares!)).length,
+      ...(evidenceScale === .75 && {
+        classifierBaselineLogLoss: classified.reduce((sum,{baseline})=>sum-Math.log(baseline.openingEvidenceShares![cell.their]),0),
+        classifierCandidateLogLoss: classified.reduce((sum,{candidate})=>sum-Math.log(candidate.openingEvidenceShares![cell.their]),0),
+      }),
     }),
     ...(mulligan && {
       openingMinionDelta: scores.reduce((sum, {baseline, candidate}) =>
@@ -252,10 +265,17 @@ console.log(JSON.stringify({
     baselineCpuSeconds: rows.reduce((sum,row)=>sum+(row.baselineCpuMicros??0),0)/1e6,
     candidateCpuSeconds: rows.reduce((sum,row)=>sum+(row.candidateCpuMicros??0),0)/1e6,
   }),
+  ...(confidence && {confidentDecisions: rows.reduce((sum,row)=>sum+(row.confidentDecisions??0),0)}),
   ...(evidenceScale !== undefined && {
     classifierPairs: rows.reduce((sum,row)=>sum+(row.classifierPairs??0),0),
     classifierBaselineHits: rows.reduce((sum,row)=>sum+(row.classifierBaselineHits??0),0),
     classifierCandidateHits: rows.reduce((sum,row)=>sum+(row.classifierCandidateHits??0),0),
+    ...(evidenceScale === .75 && {
+      classifierBaselineLogLoss: rows.reduce((sum,row)=>sum+(row.classifierBaselineLogLoss??0),0)
+        / rows.reduce((sum,row)=>sum+(row.classifierPairs??0),0),
+      classifierCandidateLogLoss: rows.reduce((sum,row)=>sum+(row.classifierCandidateLogLoss??0),0)
+        / rows.reduce((sum,row)=>sum+(row.classifierPairs??0),0),
+    }),
   }),
   ...(mulligan && {
     firstTurnMinionDelta: rows.reduce((sum, row) => sum + (row.openingMinionDelta ?? 0), 0) / rows.length,
