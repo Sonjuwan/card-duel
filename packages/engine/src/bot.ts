@@ -304,6 +304,22 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const ownLimit=tryReply?rootLimit-replyCost:rootLimit;
   frontier=breadth(frontier);
   function* continuations(layer:SearchNode[]):Generator<[SearchNode,Action]>{
+    if(settings.openingCoinFollowup&&inOpening){
+      const coinId=s.players[actor].hand.find(card=>s.catalog[card.cardId]?.kind==='coin')?.instanceId;
+      const branch=coinId&&layer.find(({first})=>first.type==='playCard'&&first.instanceId===coinId);
+      if(branch){
+        const affordable=new Set(starts.flatMap(action=>action.type==='playCard'?[action.instanceId]:[]));
+        const options=getOptions(branch.state);
+        const unlocked=options.find(action=>action.type==='playCard'&&!affordable.has(action.instanceId)&&known.has(action.instanceId));
+        if(unlocked){
+          yield [branch,unlocked];
+          for(const node of layer)for(const action of node===branch?options:getOptions(node.state)){
+            if(action!==unlocked)yield [node,action];
+          }
+          return;
+        }
+      }
+    }
     if(!settings.openingBalancedBeam||!inOpening){
       for(const node of layer)for(const action of getOptions(node.state))yield [node,action];
       return;

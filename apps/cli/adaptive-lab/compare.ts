@@ -12,7 +12,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -41,6 +41,14 @@ const replyModes = {
   'budget-holdout': {seed: 0xee000000, repetitions: 8, nativeNodes: true, candidateBudget: 16},
   'extended-screen': {seed: 0xea000000, repetitions: 1, balanced: true, prune: true, roots: true, nativeNodes: true, horizon: 12},
   'extended-holdout': {seed: 0xf0000000, repetitions: 8, balanced: true, prune: true, roots: true, nativeNodes: true, horizon: 12},
+  'pressure-screen': {seed: 0xf2000000, repetitions: 8, nativeNodes: true, pressure: true},
+  'pressure-holdout': {seed: 0xf4000000, repetitions: 32, nativeNodes: true, pressure: true},
+  'version-screen': {seed: 0xf6000000, repetitions: 1, nativeNodes: true, rankVersion: 2},
+  'version-holdout': {seed: 0xf8000000, repetitions: 8, nativeNodes: true, rankVersion: 2},
+  'coin-screen': {seed: 0xfa000000, repetitions: 2, nativeNodes: true, coin: true},
+  'coin-holdout': {seed: 0xfc000000, repetitions: 8, nativeNodes: true, coin: true},
+  'evidence-scale-screen': {seed: 0xe1000000, repetitions: 4, nativeNodes: true, evidenceScale: .5},
+  'evidence-scale-holdout': {seed: 0xe5000000, repetitions: 16, nativeNodes: true, evidenceScale: .5},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -50,9 +58,9 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined};
-const openingReply = reply && !balanced && !mulligan && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
-const trackTrades = candidateBudget !== undefined || balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined};
+const openingReply = reply && !balanced && !mulligan && !pressure && !coin && evidenceScale === undefined && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
+const trackTrades = evidenceScale !== undefined || coin || pressure || rankVersion !== undefined || candidateBudget !== undefined || balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
 const cards = loadBundledCards();
 const fixture = ledgerPath ? readFileSync(ledgerPath) : undefined;
@@ -63,8 +71,8 @@ const source: Ledger | undefined = fixture ? JSON.parse(fixture.toString('utf8')
 if (source && source.protocol !== protocol) throw Error('Source engine revision mismatch.');
 const settings = settingsFrom(source?.settings ?? defaults);
 const cells = professions.flatMap((hero, index) => {
-  const opponent = professions[(index + 1) % professions.length];
-  return strategies.flatMap(own => strategies.map(their => {
+  const opponents = evidenceScale === undefined ? [professions[(index + 1) % professions.length]] : professions;
+  return opponents.flatMap(opponent => strategies.flatMap(own => strategies.map(their => {
     const key = `${hero}:${own}:${opponent}:${their}`;
     const strength = source ? source.cells[key]?.models[0] : 0;
     if (!Number.isFinite(strength)) throw Error(`Missing saved lead model: ${key}`);
@@ -73,8 +81,8 @@ const cells = professions.flatMap((hero, index) => {
     const restoredDeck = experiment === 'deck' ? source!.cells[key].deck : undefined;
     if (restoredDeck) validateDeck(restoredDeck, cards.catalog);
     return {...{key, opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
-  }));
-}).filter(cell => (experiment !== 'gate' || cell.strength !== 0) && (!mulligan || cell.own === 'aggro'));
+  })));
+}).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure) || cell.own === 'aggro'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
@@ -90,6 +98,10 @@ const plan = {
   nodes: reply && !nativeNodes ? 16 : settings.nodes,
   ...(candidateBudget !== undefined && {candidateBudget}),
   ...(horizon !== undefined && {openingHorizon: horizon}),
+  ...(pressure && {openingPressure: true}),
+  ...(coin && {openingCoinFollowup: true}),
+  ...(evidenceScale !== undefined && {aggroEvidenceScale: evidenceScale}),
+  ...(rankVersion !== undefined && {openingRankVersion: rankVersion}),
   ...(openingReply && {openingReply}),
   ...(balanced && {openingBalancedBeam: true}),
   ...(prune && {openingPruneOptions: true}),
@@ -110,6 +122,9 @@ type Group = {
   tradeDelta?: number;
   baselineCpuMicros?: number;
   candidateCpuMicros?: number;
+  classifierPairs?: number;
+  classifierBaselineHits?: number;
+  classifierCandidateHits?: number;
   openingMinionDelta?: number;
   openingMinionDeltaOnPlay?: number;
   changedMulligans?: number;
@@ -153,18 +168,22 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const jobs = ([0, 1] as const).flatMap(seat => {
     const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes};
     const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
-    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades, trackOpeningMinion: mulligan};
+    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades, trackOpeningEvidence: evidenceScale !== undefined, trackOpeningMinion: mulligan};
     const candidate = {...job,
       ...(candidateBudget !== undefined && {nodes: candidateBudget, opponentNodes: plan.nodes}),
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
-      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, openingHorizon: horizon, trackTrades, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, retainStrongerTwo: retainStronger, evidenceGate: experiment === 'gate', referenceStrength,
+      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, openingHorizon: horizon, openingPressure: pressure, openingRankVersion: rankVersion, openingCoinFollowup: coin, trackTrades,
+      trackOpeningEvidence: evidenceScale !== undefined, aggroEvidenceScale: evidenceScale, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, retainStrongerTwo: retainStronger, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });
   const results = await execute(worker, jobs);
   const [a, b, c, d] = same ? [results[0], results[0], results[1], results[1]] : results;
   const scores = [{baseline: a, candidate: b}, {baseline: c, candidate: d}];
+  const classified = scores.filter(({baseline,candidate})=>baseline.openingEvidenceShares&&candidate.openingEvidenceShares);
+  const isCorrect = (p: NonNullable<GameResult['openingEvidenceShares']>) =>
+    strategies.reduce((best, strategy)=>p[best]>=p[strategy]?best:strategy) === cell.their;
   const valid = scores.every(({baseline, candidate}) => !baseline.truncated && !candidate.truncated);
   return {
     fixture: cell.key, seed, reused: same ? 2 : 0,
@@ -173,6 +192,11 @@ async function group(index: number, worker: Worker): Promise<Group> {
     ...(candidateBudget !== undefined && {
       baselineCpuMicros: a.cpuMicros + c.cpuMicros,
       candidateCpuMicros: b.cpuMicros + d.cpuMicros,
+    }),
+    ...(evidenceScale !== undefined && {
+      classifierPairs: classified.length,
+      classifierBaselineHits: classified.filter(({baseline})=>isCorrect(baseline.openingEvidenceShares!)).length,
+      classifierCandidateHits: classified.filter(({candidate})=>isCorrect(candidate.openingEvidenceShares!)).length,
     }),
     ...(mulligan && {
       openingMinionDelta: scores.reduce((sum, {baseline, candidate}) =>
@@ -228,6 +252,11 @@ console.log(JSON.stringify({
     baselineCpuSeconds: rows.reduce((sum,row)=>sum+(row.baselineCpuMicros??0),0)/1e6,
     candidateCpuSeconds: rows.reduce((sum,row)=>sum+(row.candidateCpuMicros??0),0)/1e6,
   }),
+  ...(evidenceScale !== undefined && {
+    classifierPairs: rows.reduce((sum,row)=>sum+(row.classifierPairs??0),0),
+    classifierBaselineHits: rows.reduce((sum,row)=>sum+(row.classifierBaselineHits??0),0),
+    classifierCandidateHits: rows.reduce((sum,row)=>sum+(row.classifierCandidateHits??0),0),
+  }),
   ...(mulligan && {
     firstTurnMinionDelta: rows.reduce((sum, row) => sum + (row.openingMinionDelta ?? 0), 0) / rows.length,
     firstTurnMinionDeltaOnPlay: rows.reduce((sum, row) => sum + (row.openingMinionDeltaOnPlay ?? 0), 0) / rows.length,
@@ -239,7 +268,7 @@ console.log(JSON.stringify({
     switches: rows.reduce((sum, row) => sum + (row.switches ?? 0), 0),
     gains: rows.reduce((sum, row) => sum + (row.gains ?? 0), 0),
   }),
-  ...(!reply && {
+  ...((!reply || pressure || rankVersion !== undefined) && {
     differences: rows.reduce((sum, row) => sum + row.differences, 0),
     differencesWithChangedScore: rows.reduce((sum, row) => sum + row.differencesWithChangedScore, 0),
   }),

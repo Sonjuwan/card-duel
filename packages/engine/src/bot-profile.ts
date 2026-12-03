@@ -35,6 +35,7 @@ export interface BotOptions{
   openingPruneRoots?:boolean;
   openingTradeFirst?:boolean;
   openingHorizon?:number;
+  openingCoinFollowup?:boolean;
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
