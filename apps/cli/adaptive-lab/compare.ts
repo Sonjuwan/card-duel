@@ -12,9 +12,13 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
+const selective = experiment === 'selective-screen' || experiment === 'selective-holdout';
+const reply = experiment === 'reply-screen' || experiment === 'reply-holdout' || selective;
+const screen = experiment.endsWith('-screen');
+const openingReply = reply ? {margin: .75, nodesPerMove: 2, ...(selective && {closeRootsOnly: true})} : undefined;
 if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
-    || !['policy', 'gate', 'deck'].includes(experiment) || (!ledgerPath && experiment !== 'policy')) {
-  throw Error('Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [policy|gate|deck]');
+    || !['policy', 'gate', 'deck', 'reply-screen', 'reply-holdout', 'selective-screen', 'selective-holdout'].includes(experiment) || (!ledgerPath && experiment !== 'policy')) {
+  throw Error('Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [policy|gate|deck|reply-screen|reply-holdout|selective-screen|selective-holdout]');
 }
 
 const cards = loadBundledCards();
@@ -43,18 +47,23 @@ if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 const plan = {
   revision: 1, engine: protocol, cardVersion: cards.version, cardHash: cards.hash,
-  mode: experiment === 'gate' ? 'evidence-gate-vs-restored'
+  mode: reply ? experiment : experiment === 'gate' ? 'evidence-gate-vs-restored'
     : experiment === 'deck' ? 'restored-deck-vs-original-deck'
     : source ? 'restored-vs-original' : 'original-reproduction',
   ledgerHash: fixture ? digest(fixture) : null,
-  seed: settings.seed, seedOrdinalStart: experiment === 'gate' ? 0xa0000000 : experiment === 'deck' ? 0xb0000000
-    : source ? 0x90000000 : 0x80000000, nodes: settings.nodes,
-  groups: cells.length * (experiment === 'gate' ? Math.ceil(1152 / cells.length) : experiment === 'deck' ? 4 : source ? 32 : 1), effect: .02, alpha: .05,
+  seed: settings.seed, seedOrdinalStart: reply ? (selective ? (screen ? 0xc2000000 : 0xd2000000) : (screen ? 0xc0000000 : 0xd0000000)) : experiment === 'gate' ? 0xa0000000 : experiment === 'deck' ? 0xb0000000
+    : source ? 0x90000000 : 0x80000000, nodes: reply ? 16 : settings.nodes,
+  ...(openingReply && {openingReply}),
+  groups: cells.length * (reply ? (screen ? 1 : 8) : experiment === 'gate' ? Math.ceil(1152 / cells.length) : experiment === 'deck' ? 4 : source ? 32 : 1), effect: .02, alpha: .05,
   coverage: cells.map(cell => cell.key), inputs: digest(JSON.stringify(cells)),
 };
 type Group = {
   fixture: string; seed: number; delta: number | null; cpuMicros: number;
   reused?: number;
+  examined?: number;
+  switches?: number;
+  gains?: number;
+  tradeDelta?: number;
   differences: number; differencesWithChangedScore: number;
   firstDifference?: NonNullable<ReturnType<typeof runGame>['change']>;
 };
@@ -94,12 +103,12 @@ async function group(index: number, worker: Worker): Promise<Group> {
     && JSON.stringify(cell.deck) === JSON.stringify(cell.restoredDeck));
   const jobs = ([0, 1] as const).flatMap(seat => {
     const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes};
-    const referenceStrength = experiment === 'gate' ? cell.strength : 0;
-    const baseline = {...job, strength: referenceStrength, trace: false};
+    const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
+    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades: selective};
     const candidate = {...job,
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
-      evidenceGate: experiment === 'gate', referenceStrength,
+      openingReply, trackTrades: selective, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });
@@ -111,6 +120,13 @@ async function group(index: number, worker: Worker): Promise<Group> {
     fixture: cell.key, seed, reused: same ? 2 : 0,
     delta: valid ? scores.reduce((sum, {baseline, candidate}) => sum + candidate.score - baseline.score, 0) / 2 : null,
     cpuMicros: scores.reduce((sum, {baseline, candidate}) => sum + baseline.cpuMicros + (same ? 0 : candidate.cpuMicros), 0),
+    ...(reply && {
+      ...(selective && {tradeDelta: scores.reduce((sum, {baseline, candidate}) =>
+        sum + (candidate.earlyTrades ?? 0) - (baseline.earlyTrades ?? 0), 0) / 2}),
+      examined: scores.reduce((sum, {candidate}) => sum + (candidate.opening?.examined ?? 0), 0),
+      switches: scores.reduce((sum, {candidate}) => sum + (candidate.opening?.changed ?? 0), 0),
+      gains: scores.reduce((sum, {candidate}) => sum + (candidate.opening?.gains ?? 0), 0),
+    }),
     differences: scores.filter(({candidate}) => candidate.change).length,
     differencesWithChangedScore: scores.filter(({baseline, candidate}) =>
       candidate.change && !baseline.truncated && !candidate.truncated && baseline.score !== candidate.score).length,
@@ -148,6 +164,12 @@ console.log(JSON.stringify({
   mode: plan.mode, engine: plan.engine, cardHash: plan.cardHash, fixtures: cells.length,
   newGames: rows.length * 4 - reused, reused, validGroups: valid.length, plannedGroups: plan.groups,
   cpuSeconds: rows.reduce((sum, row) => sum + row.cpuMicros, 0) / 1e6,
+  ...(reply && {
+    ...(selective && {meanTradeDelta: rows.reduce((sum, row) => sum + (row.tradeDelta ?? 0), 0) / rows.length}),
+    examined: rows.reduce((sum, row) => sum + (row.examined ?? 0), 0),
+    switches: rows.reduce((sum, row) => sum + (row.switches ?? 0), 0),
+    gains: rows.reduce((sum, row) => sum + (row.gains ?? 0), 0),
+  }),
   differences: rows.reduce((sum, row) => sum + row.differences, 0),
   differencesWithChangedScore: rows.reduce((sum, row) => sum + row.differencesWithChangedScore, 0),
   delta, interval: source ? interval : null, improved: source && interval ? interval[0] > plan.effect : null,

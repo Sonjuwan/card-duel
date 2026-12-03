@@ -239,6 +239,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
   const starts=getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
+  const opening=settings.openingReply, enemy=(1-actor) as PlayerId;
+  const replyCost=opening?2*(1+opening.nodesPerMove):0;
+  const canReply=opening&&s.turn<=8&&s.players[actor].board.length>0
+    &&s.players[enemy].board.length>0&&starts.length+replyCost<=rootLimit;
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId)),base=weightedValue(s,actor,w,adaptive);
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
@@ -266,12 +270,17 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     for(const n of nodes){const key=adaptive?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
     return result;
   };
+  const initialScores=canReply&&opening.closeRootsOnly
+    ? [...best.values()].map(node=>node.value).sort((a,b)=>b-a) : [];
+  const tryReply=canReply&&(!opening.closeRootsOnly||initialScores.length>=2
+    &&initialScores[1]>base+.06&&initialScores[0]-initialScores[1]<=opening.margin);
+  const ownLimit=tryReply?rootLimit-replyCost:rootLimit;
   frontier=breadth(frontier);
-  for(let depth=1;depth<config.depth&&frontier.length&&used<rootLimit&&!expired();depth++){
+  for(let depth=1;depth<config.depth&&frontier.length&&used<ownLimit&&!expired();depth++){
     const next:SearchNode[]=[];
     for(const node of frontier){
       for(const a of getOptions(node.state)){
-        if(used>=rootLimit||expired())break;
+        if(used>=ownLimit||expired())break;
         if(a.type==='playCard'&&!known.has(a.instanceId))continue;
         const r=legalResult(node.state,actor,a);used++;if(!r)continue;
         const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
@@ -283,11 +292,37 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
         if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)next.push(child);
       }
-      if(used>=rootLimit||expired())break;
+      if(used>=ownLimit||expired())break;
     }
     frontier=breadth(next);
   }
   const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
+  const first=ranked[0], second=ranked[1];
+  if(tryReply&&second&&used+replyCost<=rootLimit&&first.value>base+.06&&second.value>base+.06
+      &&first.value-second.value<=opening.margin&&!expired()){
+    const loss=(node:SearchNode)=>{
+      const state=node.state;
+      if(state.phase!=='playing'||state.pendingChoice)return null;
+      const reply=state.activePlayer===actor?legalResult(state,actor,end):state;
+      if(!reply||reply.phase!=='playing'||reply.pendingChoice)return null;
+      const before=weightedValue(reply,actor,w,adaptive);
+      let worst=0, tested=0;
+      for(const action of options(reply,enemy,true)){
+        if(action.type!=='attack'||action.target.kind!=='minion')continue;
+        if(tested++===opening.nodesPerMove||expired())break;
+        const after=legalResult(reply,enemy,action);
+        if(after)worst=Math.min(worst,weightedValue(after,actor,w,adaptive)-before);
+      }
+      return worst;
+    };
+    const firstLoss=loss(first), secondLoss=loss(second);
+    if(firstLoss!==null&&secondLoss!==null&&!expired()){
+      const gain=secondLoss-firstLoss;
+      const changed=second.value+gain>first.value;
+      opening.observe?.(changed,gain);
+      if(changed)[ranked[0],ranked[1]]=[second,first];
+    }
+  }
   const responses=Math.min(settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),cap=(x:number)=>Math.max(-14,x),sampleSalts=difficulty>=20?[43,991]:[43];
