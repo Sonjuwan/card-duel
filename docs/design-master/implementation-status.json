@@ -2938,6 +2938,19 @@
       "area": "챕터 1 적 인물 대사",
       "scope": "정식 v0.386.0의 135개 상대 ID, 초상, 직업과 인물당 네 덱 전략을 대조했다. 개별 화자의 540줄을 검토용 설계 DB에 기록했다. 실행 코드와 경기 표시 검증은 D149 보류 범위다.",
       "evidence": "prairie/chapter-one-opponent-clues.json"
+    },
+    {
+      "id": "I178",
+      "taskId": "T013",
+      "relatedTaskIds": [
+        "T068"
+      ],
+      "decisionId": "D309",
+      "state": "REQUESTED",
+      "observed": "2026-12-04",
+      "area": "전투 사운드",
+      "scope": "정식 v0.387.0에서 전투 효과음의 파형·노이즈 합성, 녹음 클립 목록 0개와 로컬 TTS 대체 경로를 확인했다. 전투 효과음 개선은 구현·청음 대기이며 음성 지시문 작성은 후속 작업이다.",
+      "evidence": "audio/d309-combat-sound.json"
     }
   ]
 }

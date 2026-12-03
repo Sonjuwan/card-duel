@@ -378,11 +378,11 @@
     {
       "id": "T013",
       "area": "사운드",
-      "title": "효과음 방향·기존 요구 점검",
-      "status": "REVIEW_REQUIRED",
+      "title": "전투 효과음 품질 개선",
+      "status": "REQUESTED",
       "doc": "ART_SOUND_DESIGN.md",
-      "decisionId": null,
-      "acceptance": "보류 여부 확인; 무음 선호 보존",
+      "decisionId": "D309",
+      "acceptance": "기존 효과음과 개선안을 같은 전투 장면에서 청음해 무기 타격·방패 방어·하수인 소환의 재질과 타격 강도 차이를 확인한다. 명중 연출 동기화, D265 턴 전환음 및 기존 무음·음량 설정을 확인한다.",
       "implementation": null
     },
     {
@@ -1714,6 +1714,15 @@
         "tests": "verification/2026-12-04/v0387-training-frame/README.md",
         "evidence": "verification/2026-12-04/v0387-training-frame/README.md"
       }
+    },
+    {
+      "id": "T068",
+      "area": "음성",
+      "title": "AI 음성 프로그램에 입력할 지시문 작성",
+      "status": "PAUSED",
+      "decisionId": "D309",
+      "doc": "ART_SOUND_DESIGN.md",
+      "acceptance": "음성 제작을 진행할 때 어시스턴트가 선택한 AI 음성 프로그램에 맞는 입력용 지시문을 작성한다. 챕터 1 일반 상대의 경우 D308 대본에서 해당 인물과 턴에 맞는 대사를 가져온다."
     }
   ]
 }

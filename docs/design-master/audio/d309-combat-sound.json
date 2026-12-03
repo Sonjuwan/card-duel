@@ -1,0 +1,32 @@
+{
+  "decisionId": "D309",
+  "status": "CONFIRMED",
+  "combatEffects": {
+    "taskId": "T013",
+    "state": "REQUESTED",
+    "goal": "전투 효과음 품질 개선",
+    "firstComparisonCandidates": [
+      "무기 타격",
+      "방패 방어",
+      "하수인 소환"
+    ],
+    "specificAssets": "미선정"
+  },
+  "characterVoice": {
+    "taskId": "T068",
+    "state": "PAUSED",
+    "timing": "사용자가 추후 음성 제작을 진행할 때",
+    "promptAuthor": "어시스턴트",
+    "deliverable": "AI 음성 프로그램에 입력할 제작 지시문",
+    "chapterOneDialogue": "prairie/chapter-one-opponent-clues.json"
+  },
+  "baseline": {
+    "version": "v0.387.0",
+    "cardVersion": "v0.33.0",
+    "commit": "1fd67252bc5f05c198f9abe16b642ddce5334df3",
+    "effects": "apps/client/src/battle-sound.ts",
+    "clips": "apps/client/src/voice-clips.ts",
+    "dialogue": "apps/client/src/dialogue-voice.ts",
+    "registeredVoiceClips": 0
+  }
+}
