@@ -181,7 +181,8 @@ test('public card playback accepts two attacks and end turn in order',{timeout:9
   await page.getByRole('button',{name:'예약 3개 취소'}).waitFor();
   assert.equal((await saved()).revision,accepted);
   await reveal.waitFor({state:'hidden'});
-  assert.ok(Date.now()-opened>=3700,'queue does not cut the minimum card hold');
+  // D247 targets a two-second card reveal. Allow for the frame when Playwright observes it.
+  assert.ok(Date.now()-opened>=1800,'queue preserves the normal-speed card reveal');
   const after=await page.waitForFunction(({key,accepted})=>{
     const state=JSON.parse(localStorage.getItem(key)).battle.state;
     return state.revision>=accepted+3&&state;
