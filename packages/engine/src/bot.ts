@@ -339,7 +339,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const openingSearch=inOpening?settings.openingSearch:inTransition
     ? {...settings.openingSearch,...transition,visibleReply:false,evaluation:undefined}:undefined;
   const lightSample=openingSearch?.evaluation==='selective-sampled-response';
-  const sampledResponse=lightSample||openingSearch?.evaluation==='sampled-response';
+  const sampledRank=openingSearch?.evaluation==='sampled-rank';
+  const sampledResponse=lightSample||sampledRank||openingSearch?.evaluation==='sampled-response';
   const policy=sampledResponse?3:openingSearch?.evaluation==='persistent'?2:settings.policyVersion??(difficulty===25?2:1);
   const adaptive=policy>=2,pairedRisk=policy===3;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
@@ -526,16 +527,25 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const responses=Math.min(sampledResponse?(selectiveSample?2:0):settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),cap=(x:number)=>Math.max(-14,x),sampleSalts=difficulty>=20?[43,991]:[43];
-    const responseNodes=sampledResponse?(lightSample?8:12):config.responseNodes;
-    const risk=(position:GameState)=>sampleSalts.reduce((sum,salt)=>sum+cap(enemyResponse(position,actor,w,responseNodes,salt,expired,true,pairedRisk?view.revision:undefined,apply,lightSample)),0)/sampleSalts.length;
+    const responseNodes=sampledResponse?(lightSample?8:sampledRank?10:12):config.responseNodes;
+    const risk=(position:GameState)=>sampleSalts.reduce((sum,salt)=>sum+cap(enemyResponse(position,actor,w,responseNodes,salt,expired,true,pairedRisk?view.revision:undefined,apply,lightSample||sampledRank)),0)/sampleSalts.length;
     // Imperfect-information responses are estimates, not proof of a defeat.
     // Cap and centre the risk relative to passing so speculative enemy cards
     // cannot dominate guaranteed current-board improvements.
-    const pass=risk(s),scores:SearchNode[]=[];
+    const pass=sampledRank?0:risk(s),scores:SearchNode[]=[];
     for(const n of shortlist){if(expired())break;const change=risk(n.state)-pass;if(expired())break;
       const secretRisk=view.opponent.secretCount>0?sampleSalts.reduce((sum,salt)=>sum+visibleSecretRisk(s,actor,n.path??[n.first],view.opponent.secretCount,salt,w,n.value),0)/sampleSalts.length:0;
       scores.push({...n,rank:n.value+.28*change+.22*secretRisk});}
-    if(scores.length===shortlist.length){scores.sort((a,b)=>b.rank-a.rank);const selected=scores.filter(x=>x.rank>base+.06&&x.value>base-.6);return [...selected.map(x=>x.first),...ranked.filter(x=>x.value>base+.06&&!selected.some(y=>y.first===x.first)).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06&&!selected.some(y=>y.first===x.first)).map(x=>x.first)];}
+    if (scores.length === shortlist.length) {
+      scores.sort((a,b) => b.rank - a.rank);
+      const selected = scores.filter(node => sampledRank
+        ? node.value > base + .06
+        : node.rank > base + .06 && node.value > base - .6);
+      const selectedActions = new Set(selected.map(node => node.first));
+      const unselected = ranked.filter(node => !selectedActions.has(node.first));
+      return [...selectedActions, ...unselected.filter(node => node.value > base + .06).map(node => node.first),
+        end, ...unselected.filter(node => node.value <= base + .06).map(node => node.first)];
+    }
   }
   if(responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),pass=enemyResponse(s,actor,w,config.responseNodes,43,expired);

@@ -201,3 +201,18 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-sampled-light-screen.jso
 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-control-holdout.json" 2304 "$ledger" opening-style-aware-control-holdout
 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-control-holdout.json" 2304 "$ledger" opening-style-aware-control-holdout
 ```
+
+수비 개발 재생의 전사 대 주술사 빅, 시드 `839728409`, 전사 선공에서는
+초기 손패가 방패 올리기·부상당한 검귀·방패 밀쳐내기였다. 대조군은
+방패 올리기와 부상당한 검귀를 교체했다. 후보는 방패 올리기만 교체했다.
+이 대진의 최종 승점은 각각 0점, 1점이었다.
+
+가상 손패 반격에서 턴을 넘기는 기준 상태의 별도 계산을 생략하고,
+이득이 있는 상위 두 계획만 10노드씩 비교하는 후보도 시험했다.
+신규 1,728경기·432묶음의 승점 차이는 +2.08%p였고, CPU는
+205.243초에서 256.720초로 25.08% 증가했다. 개발 계산량 기준 미달로
+독립 검증 후보에는 포함하지 않았다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-sampled-rank-screen.json" 432 "$ledger" opening-sampled-rank-screen
+```

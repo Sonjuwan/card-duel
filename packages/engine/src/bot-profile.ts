@@ -40,7 +40,7 @@ export interface BotOptions{
     nodes:number; depth:number; positionCopy?:'plain'; beam?:number; visibleReply?:boolean;
     transition?:{throughTurn:number; nodes:number; depth:number};
     exactLethalThrough?:number;
-    evaluation?:'persistent'|'sampled-response'|'selective-sampled-response';
+    evaluation?:'persistent'|'sampled-response'|'selective-sampled-response'|'sampled-rank';
   };
   openingCoinFollowup?:boolean;
   /** Pin exact training/benchmark decision semantics across engine releases. */
