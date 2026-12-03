@@ -1,0 +1,270 @@
+{
+  "record": "I173",
+  "release": {
+    "version": "v0.383.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.383.0",
+    "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+    "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+    "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+    "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+    "evidence": "verification/2026-12-04/v0383-official/README.md",
+    "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
+  },
+  "previousRelease": {
+    "version": "v0.382.0",
+    "source": "573216f3919b51c54f326fc4bb7bc68b053fb045",
+    "pages": "7052d66452765514c6a01c95c260c19fa650fdfb"
+  },
+  "catalogSha256": "cf01c36250363921fb626fca659a0e3b153086955987696acb964f55d4c2ca06",
+  "publicAssetHashes": [
+    {
+      "file": "version.json",
+      "sha256": "8bc18102c44f402d599c2d90c8b719c389f143422aa540779e0c64e10638648e",
+      "size": 99
+    },
+    {
+      "file": "index.html",
+      "sha256": "2107300ee0bb8b909c934cecdd5e6dca2856fe0380942844e8dde016c3884258",
+      "size": 5798
+    },
+    {
+      "file": "game.js",
+      "sha256": "66bbcc92cd4e91454bf8574bc7befa2655159d2ae6c6ae6862d9730bc2562185",
+      "size": 29309752
+    },
+    {
+      "file": "game.css",
+      "sha256": "a641f27be27eba5752bba97fd32c01b6a7aa543412ac0e654da909e5422f4dfa",
+      "size": 55455720
+    },
+    {
+      "file": "register.js",
+      "sha256": "5d520305eda39fc7693ff5517f0528b9cebc37647e1cdeb2de6e5444065cf80d",
+      "size": 21849
+    },
+    {
+      "file": "sw.js",
+      "sha256": "48f2b47f21a4e2c84c53026c85beaa567a3031e2c2258f2b80063a225e9af114",
+      "size": 9266
+    },
+    {
+      "file": "manifest.webmanifest",
+      "sha256": "33157d32a642993fafa17e4fe37ac0c3b753cbe11a0904415cb18dcab2fa6e0f",
+      "size": 571
+    },
+    {
+      "file": "icon-192.png",
+      "sha256": "86c0051b33bdc477c1eec264ded9040dea066f26442e49277933d876acbe9d8c",
+      "size": 22324
+    },
+    {
+      "file": "icon-512.png",
+      "sha256": "a172217aecad11a3d1be37cb9129aad85408fccc0626bdfbcd1979aa15d92931",
+      "size": 66835
+    }
+  ],
+  "publicScreenshots": {
+    "opponent-power.jpg": "4198eccab674f79c311fd02e00e2c7b5053d87e2536612f4ac155c924842c153",
+    "prairie-768x355.jpg": "1d368e4f0ed18fc0f1c86caf60d77396ad9c060272428e6ea1bdc9477f681ec0"
+  },
+  "tests": {
+    "v0383-regression": 1166,
+    "v0383-local": 3,
+    "v0383-public": 3,
+    "v0383-public-hud": 1,
+    "battle-browser": 14,
+    "tutorial-browser": 20,
+    "specific-final": 2,
+    "t054-browser": 2,
+    "webkit-t054": 3,
+    "v0383-webkit": 1,
+    "v0383-pwa": 20,
+    "v0383-package": 2
+  },
+  "publicMobileHud": {
+    "width": 768,
+    "height": 355,
+    "dpr": 2,
+    "upperHand": {
+      "x": 89.5,
+      "y": 30,
+      "w": 71,
+      "h": 44,
+      "touch": false,
+      "text": "손패 2/102/10"
+    },
+    "lowerHand": {
+      "x": 723.5,
+      "y": 325,
+      "w": 71,
+      "h": 44,
+      "touch": true,
+      "text": "5수송선 호위병452선원소집4설산 정령456"
+    },
+    "upperMana": {
+      "x": 81.5,
+      "y": 67,
+      "w": 57,
+      "h": 24,
+      "touch": false,
+      "text": "1/1"
+    },
+    "lowerMana": {
+      "x": 731.5,
+      "y": 288,
+      "w": 57,
+      "h": 24,
+      "touch": false,
+      "text": "1/1"
+    },
+    "upperDeck": {
+      "x": 735.5,
+      "y": 139,
+      "w": 19,
+      "h": 16,
+      "touch": true,
+      "text": "26"
+    },
+    "lowerDeck": {
+      "x": 735.5,
+      "y": 220,
+      "w": 19,
+      "h": 16,
+      "touch": true,
+      "text": "25"
+    },
+    "end": {
+      "x": 736,
+      "y": 177.5,
+      "w": 44,
+      "h": 44,
+      "touch": true,
+      "text": "턴 종료"
+    },
+    "history": {
+      "x": 28.21875,
+      "y": 177.5,
+      "w": 38.4375,
+      "h": 174.5,
+      "touch": false,
+      "text": "✦"
+    },
+    "upperHero": {
+      "x": 384,
+      "y": 47.375,
+      "w": 96.984375,
+      "h": 82.1875,
+      "touch": true,
+      "text": "위조 통행증 상인 · 흑마법사30"
+    },
+    "lowerHero": {
+      "x": 384,
+      "y": 307.625,
+      "w": 96.984375,
+      "h": 82.1875,
+      "touch": true,
+      "text": "나 · 해적26"
+    },
+    "upperPower": {
+      "x": 454.9921875,
+      "y": 47.375,
+      "w": 56.796875,
+      "h": 86.75,
+      "touch": true,
+      "text": "2생명 교환"
+    },
+    "lowerPower": {
+      "x": 454.9921875,
+      "y": 307.625,
+      "w": 56.796875,
+      "h": 86.75,
+      "touch": true,
+      "text": "2하급 머스킷"
+    },
+    "rowBackgrounds": [
+      [
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ],
+      [
+        "none",
+        "rgba(0, 0, 0, 0)"
+      ]
+    ],
+    "board": "1"
+  },
+  "tutorial4IsolatedCandidate": [
+    {
+      "viewport": [
+        768,
+        355
+      ],
+      "candidate": true,
+      "round": 6,
+      "lifeAfterGiantAndArcher": 1,
+      "restored": true,
+      "winner": 0
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "candidate": true,
+      "round": 6,
+      "lifeAfterGiantAndArcher": 1,
+      "restored": true,
+      "winner": 0
+    }
+  ],
+  "update": {
+    "previousVersion": "0.382.0",
+    "storageCleared": false,
+    "tutorialRevision": 3,
+    "tutorialContinued": true,
+    "tutorialOffline": true,
+    "prairie": {
+      "test": "v0.382.0 playing Prairie save → v0.383.0 via manual SW update",
+      "revision": 2,
+      "layout": {
+        "opponentHand": 89.5,
+        "ourHand": 799.5,
+        "enemyDeck": 811.5,
+        "ownDeck": 811.5
+      },
+      "turnAdvanced": true,
+      "offlineRestore": true
+    },
+    "v0381DirectLoopback": {
+      "test": "v0.381.0 playing Prairie save → v0.383.0 via manual SW update",
+      "revision": 3,
+      "layout": {
+        "opponentHand": 89.5,
+        "ourHand": 799.5,
+        "enemyDeck": 811.5,
+        "ownDeck": 811.5
+      },
+      "turnAdvanced": true,
+      "offlineRestore": true
+    }
+  },
+  "t054Candidate": {
+    "branch": "fix/t054-battle-readability",
+    "commit": "e593b4578a3a52cd1060132cfa05a13c52505317",
+    "chromium": 2,
+    "desktopWebKitMobileViewport": 3,
+    "unverified": "Android Chrome·iPhone Safari 실기 소환과 다음 턴 공격, 설치 실패 복구 조작 뒤 정식 배포 검토."
+  },
+  "knownExistingFailures": [
+    "비브랜딩 대전 메뉴를 찾는 오프라인 설치 실패 브라우저 검사",
+    "슬롯 선택 버튼을 찾는 업데이트 브라우저 검사"
+  ],
+  "latestDesignCandidateCheck": {
+    "olderApprovalValidated": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+    "currentDesignDiff": "D301/T064 승인 후 기존 공식 v0.33.0에도 대체 전설 미확정 상태의 nozdormu 경고",
+    "officialCatalogUnchanged": true
+  }
+}

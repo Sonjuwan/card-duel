@@ -2795,6 +2795,58 @@
       "area": "세계관·모험",
       "scope": "챕터 1 명칭과 통합 설계 기준 기록. 15스테이지 장면과 카드 후보는 검토 초안이다.",
       "evidence": "prairie/d304-chapter-one.json"
+    },
+    {
+      "id": "I173",
+      "state": "VERIFIED",
+      "observed": "2026-12-04",
+      "taskId": "T053",
+      "decisionId": "D278",
+      "relatedTaskIds": [
+        "T056",
+        "T045",
+        "T057",
+        "T058",
+        "T059",
+        "T060",
+        "T061",
+        "T043",
+        "T054",
+        "T034",
+        "T052"
+      ],
+      "relatedDecisionIds": [
+        "D288",
+        "D290",
+        "D291",
+        "D292",
+        "D293",
+        "D294",
+        "D296",
+        "D258",
+        "D289",
+        "D280",
+        "D243"
+      ],
+      "production": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
+      },
+      "evidence": "verification/2026-12-04/v0383-official/README.md",
+      "unverified": [
+        "D289의 교체 카드·추가 피해 카드·상대 생명력 승인 전. 후보의 방패병은 3/3이었다.",
+        "Android Chrome·iPhone Safari 실기 소환과 다음 턴 공격, 설치 실패 복구 조작 뒤 정식 배포 검토.",
+        "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
+      ]
     }
   ]
 }

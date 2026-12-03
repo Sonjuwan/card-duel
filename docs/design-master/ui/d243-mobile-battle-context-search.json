@@ -13,5 +13,11 @@
     "targeting",
     "buttons"
   ],
-  "implementationStatus": "pending"
+  "implementationStatus": "pending",
+  "followUpVerification": {
+    "record": "I173",
+    "browser": "데스크톱 WebKit 가로 768×355에서 전장 텍스트 선택 제한과 영능 상세를 확인했다.",
+    "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증.",
+    "evidence": "verification/2026-12-04/v0383-official/README.md"
+  }
 }

@@ -17,6 +17,12 @@
           "2마나 소환 방식",
           "양 처리와 후반 광역 카드 검증"
         ]
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "evidence": "verification/2026-12-04/v0383-official/README.md"
       }
     },
     {
@@ -32,6 +38,11 @@
         ],
         "proposal": "tutorial/d289-fourth-lesson-candidate.json",
         "preserve": "3/3 도발 및 정답 강제 안내 없음"
+      },
+      "browserVerification": {
+        "record": "I173",
+        "status": "CANDIDATE_VERIFIED",
+        "evidence": "verification/2026-12-04/v0383-official/README.md"
       }
     },
     {
@@ -46,6 +57,12 @@
           "다음 생존 공격자 돌진"
         ],
         "cancelledAttack": "다음 유효 예약에서 재개"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "evidence": "verification/2026-12-04/v0383-official/README.md"
       }
     },
     {
@@ -64,6 +81,12 @@
           "방어도·천상의 보호막·면역",
           "죽음과 승패·피해 연동 효과의 기존 판정 보존"
         ]
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "evidence": "verification/2026-12-04/v0383-official/README.md"
       }
     },
     {
@@ -75,6 +98,12 @@
         "conditional": "공개 상태로 추가 효과가 적용될 때 주황색. 조건 소멸 시 해제.",
         "opponentSlots": "무기·영웅 능력 슬롯 불투명. 무기 미장착·영능 사용 상태는 구분.",
         "adventure": "D155 외형 강화. 구체 문양과 프레임 미정."
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "evidence": "verification/2026-12-04/v0383-official/README.md"
       }
     },
     {
@@ -95,6 +124,12 @@
         ],
         "discardText": "한 장을 손패에 넣고 나머지는 버립니다.",
         "rules": "정식 tracking_trail의 처리와 D132의 덱 내 할인 등 다른 효과는 각각 고유 문구를 사용한다."
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "evidence": "verification/2026-12-04/v0383-official/README.md"
       }
     }
   ],

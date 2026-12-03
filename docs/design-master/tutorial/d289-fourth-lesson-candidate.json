@@ -32,5 +32,35 @@
       "플레이테스트 체감 난도",
       "정식 배포"
     ]
+  },
+  "browserVerification": {
+    "record": "I173",
+    "status": "CANDIDATE_VERIFIED",
+    "cases": [
+      {
+        "viewport": [
+          768,
+          355
+        ],
+        "candidate": true,
+        "round": 6,
+        "lifeAfterGiantAndArcher": 1,
+        "restored": true,
+        "winner": 0
+      },
+      {
+        "viewport": [
+          1280,
+          800
+        ],
+        "candidate": true,
+        "round": 6,
+        "lifeAfterGiantAndArcher": 1,
+        "restored": true,
+        "winner": 0
+      }
+    ],
+    "evidence": "verification/2026-12-04/v0383-official/README.md",
+    "pending": "D289의 교체 카드·추가 피해 카드·상대 생명력 승인 전. 후보의 방패병은 3/3이었다."
   }
 }

@@ -40,5 +40,14 @@
       "iPhone Safari 실기기",
       "정식 배포"
     ]
+  },
+  "followUpVerification": {
+    "record": "I173",
+    "candidateBranch": "fix/t054-battle-readability",
+    "commit": "e593b4578a3a52cd1060132cfa05a13c52505317",
+    "chromium": 2,
+    "desktopWebKitMobileViewport": 3,
+    "remaining": "Android Chrome·iPhone Safari 실기 소환과 다음 턴 공격, 설치 실패 복구 조작 뒤 정식 배포 검토.",
+    "evidence": "verification/2026-12-04/v0383-official/README.md"
   }
 }

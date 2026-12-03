@@ -56,5 +56,22 @@
       "url": "https://sonjuwan.github.io/card-duel/t052-validation/"
     },
     "evidence": "verification/2026-12-03/t052-v0381/README.md"
+  },
+  "latestRegression": {
+    "record": "I173",
+    "production": {
+      "version": "v0.383.0",
+      "cardVersion": "v0.33.0",
+      "branch": "release/v0.383.0",
+      "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+      "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+      "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+      "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+      "evidence": "verification/2026-12-04/v0383-official/README.md",
+      "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
+    },
+    "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
   }
 }

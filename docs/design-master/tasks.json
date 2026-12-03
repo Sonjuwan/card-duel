@@ -935,7 +935,13 @@
         "scope": "D243 텍스트 선택·검색 패널 검증",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "WAITING_FOR_DEVICE",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "followUpVerification": {
+        "record": "I173",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
       }
     },
     {
@@ -1113,7 +1119,7 @@
       "decisionId": "D258",
       "acceptance": "4탄에서 신비한 화살(starlight_barrage)을 지급하지 않는다. 기존 내 3턴 지정 드로우와 세 발로 도발을 정리하는 전제를 대체한다. 후반 8/8의 피해를 감수하고 승리하는 학습 경로가 성립하는지 검증한다. 대체 카드 미지정.",
       "pending": [
-        "방패병 생명력 3→2 변경 승인"
+        "D289의 교체 카드·추가 피해 카드·상대 생명력 승인 전. 후보의 방패병은 3/3이었다."
       ],
       "verification": "I143 · 무지급 4탄 2,083개 상태에서 승리 경로 없음. 방패병 생명력 3→2로 8 피해 후 6턴 승리 재현.",
       "evidence": "verification/2026-12-03/d258-no-missiles-evidence.json",
@@ -1127,7 +1133,13 @@
         "scope": "D258·D289 별도 4탄 후보의 검증과 승인 필요 범위 확인",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "WAITING_FOR_APPROVAL",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "browserCandidateVerification": {
+        "record": "I173",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "remaining": "D289의 교체 카드·추가 피해 카드·상대 생명력 승인 전. 후보의 방패병은 3/3이었다."
       }
     },
     {
@@ -1158,14 +1170,28 @@
       "followUp": {
         "decisionId": "D290",
         "acceptance": "앞 공격자가 자기 자리로 복귀한 뒤 다음 하수인의 돌진을 시작한다. 예약 접수·숫자·후퇴 준비는 D260을 따른다. 공격자가 사망하면 퇴장 완료를 해당 공격의 종료로 처리한다.",
-        "evidence": "battle/d288-d293-playtest.json"
+        "evidence": "battle/d288-d293-playtest.json",
+        "implementation": {
+          "version": "v0.383.0",
+          "cardVersion": "v0.33.0",
+          "branch": "release/v0.383.0",
+          "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+          "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+          "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+          "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+          "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+          "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+          "evidence": "verification/2026-12-04/v0383-official/README.md",
+          "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
+        }
       },
       "assignment": {
         "owner": "코덱스 개발장 (이 채팅)",
         "scope": "D260·D290 예약 공격의 복귀·사망 퇴장 경계",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
       }
     },
     {
@@ -1317,14 +1343,20 @@
         "scope": "D270·D271·D274·D276·D279 모바일 공개판 실기 잔여 검증",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "WAITING_FOR_DEVICE",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "followUpVerification": {
+        "record": "I173",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
       }
     },
     {
       "id": "T053",
       "area": "전투 UI·연출",
       "title": "상대 영웅 능력 발동 표시",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D278",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "상대가 영웅 능력을 사용하면 왼쪽 공개 영역에 능력 이름과 그림을 효과와 동시에 표시한다. 버튼은 발동 순간 뒤집히고 사용한 면을 유지한다. 버튼에서 직업별 실제 효과로 이어지는 과정을 보여 준다. 모바일 가로에서 음소거하고 내 손패를 보는 동안 상대 전사가 방어도를 얻어도 영능 사용을 식별하고, 효과 종료 뒤 상대 버튼의 사용 여부를 확인할 수 있다.",
@@ -1333,7 +1365,21 @@
         "scope": "D278 상대 영웅 능력 공개·사용 상태·효과",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
@@ -1351,7 +1397,13 @@
         "scope": "D280 기존 e593b45의 후보 검증 및 실기 확인 대기",
         "branch": "fix/t054-battle-readability",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "WAITING_FOR_DEVICE",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "browserCandidateVerification": {
+        "record": "I173",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "remaining": "Android Chrome·iPhone Safari 실기 소환과 다음 턴 공격, 설치 실패 복구 조작 뒤 정식 배포 검토."
       }
     },
     {
@@ -1367,7 +1419,7 @@
       "id": "T056",
       "area": "튜토리얼 2탄",
       "title": "튜토리얼 2탄 플레이테스트 후속",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D288",
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "2탄의 하수인 내기 재설명을 걷어내고, 생명력 2인 플레이어를 상대가 영능으로 마무리할 수 있는데 넘기는 상황을 해소한다.",
@@ -1376,14 +1428,28 @@
         "scope": "D288 튜토리얼 2탄 안내·가능한 영능 마무리",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
       "id": "T057",
       "area": "치명 피해 표시",
       "title": "치명 피해 표시 플레이테스트 후속",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D291",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "영웅·하수인의 치명타에서 방어 효과를 적용한 피해량을 모두 표시하고, 초과 피해가 있으면 음수 생명력을 보여 준 뒤 사망을 재생한다.",
@@ -1392,14 +1458,28 @@
         "scope": "D291 치명 피해와 음수 생명력 연출",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
       "id": "T058",
       "area": "전투 가독성",
       "title": "전투 가독성 플레이테스트 후속",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D292",
       "doc": "UI_DESIGN.md",
       "acceptance": "주문력 하수인과 손패 사이 연결선을 없애고 영향을 받는 내 카드 자체에 효과를 표시한다. 조건부 추가 효과가 활성화된 카드는 주황색으로 표시한다. 상대 무기·영능 칸의 바탕을 불투명하게 하고 모험 전용 카드의 외형 구분을 강화한다.",
@@ -1408,14 +1488,28 @@
         "scope": "D292 주문력·조건부 카드·상대 슬롯·모험 카드의 확정 표시",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
       "id": "T059",
       "area": "전투 중 카드 선택",
       "title": "전투 중 카드 선택 플레이테스트 후속",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D293",
       "doc": "UI_DESIGN.md",
       "acceptance": "추적형 필수 선택은 창 테두리·중복 제목·나가기 조작을 없애고 효과 설명, 선택 카드, 하단 접기·펴기를 둔다. 접어서 전장을 살펴본 뒤 같은 선택을 이어간다.",
@@ -1424,14 +1518,28 @@
         "scope": "D293 추적형 필수 선택창 접기·이어가기",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
       "id": "T060",
       "area": "튜토리얼",
       "title": "여섯 경기 상대 교관 통일",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D294",
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "1~6탄의 경기 소개와 상대 이름에서 교관 역할을 확인하고, T056과 함께 2탄 상대 영능 및 합법 승패 경로를 검증한다.",
@@ -1440,14 +1548,28 @@
         "scope": "D294 여섯 경기 교관 표시",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
       "id": "T061",
       "area": "카드·전투",
       "title": "생명력 흡수 공통 키워드",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "decisionId": "D296",
       "doc": "CARD_DESIGN.md",
       "acceptance": "키워드 설명과 전투 판정을 연결하고, 피해 3과 피해가 전부 방지된 경우의 내 영웅 회복을 검사한다. 기존 동명 주문의 고정 회복도 회귀 검사한다.",
@@ -1456,7 +1578,21 @@
         "scope": "D296 공통 생명력 흡수 규칙",
         "branch": "codex/d287-workshop-1-10",
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
-        "status": "IN_PROGRESS"
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.383.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.383.0",
+        "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
+        "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
+        "release": "c1dcbee8f8cddda9536cd326cec8ae710417a9cf5fb5b579777af541ca40e833",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47144103181",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "evidence": "verification/2026-12-04/v0383-official/README.md",
+        "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
       }
     },
     {
