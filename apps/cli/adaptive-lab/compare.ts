@@ -12,13 +12,14 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-const selective = experiment === 'selective-screen' || experiment === 'selective-holdout';
+const distinct = experiment.startsWith('distinct-');
+const selective = experiment === 'selective-screen' || experiment === 'selective-holdout' || distinct;
 const reply = experiment === 'reply-screen' || experiment === 'reply-holdout' || selective;
 const screen = experiment.endsWith('-screen');
-const openingReply = reply ? {margin: .75, nodesPerMove: 2, ...(selective && {closeRootsOnly: true})} : undefined;
+const openingReply = reply ? {margin: .75, nodesPerMove: 2, ...(selective && {closeRootsOnly: true}), ...(distinct && {distinctBoard: true})} : undefined;
 if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
-    || !['policy', 'gate', 'deck', 'reply-screen', 'reply-holdout', 'selective-screen', 'selective-holdout'].includes(experiment) || (!ledgerPath && experiment !== 'policy')) {
-  throw Error('Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [policy|gate|deck|reply-screen|reply-holdout|selective-screen|selective-holdout]');
+    || !['policy', 'gate', 'deck', 'reply-screen', 'reply-holdout', 'selective-screen', 'selective-holdout', 'distinct-screen', 'distinct-holdout'].includes(experiment) || (!ledgerPath && experiment !== 'policy')) {
+  throw Error('Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [policy|gate|deck|reply-screen|reply-holdout|selective-screen|selective-holdout|distinct-screen|distinct-holdout]');
 }
 
 const cards = loadBundledCards();
@@ -46,12 +47,12 @@ if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 const plan = {
-  revision: 1, engine: protocol, cardVersion: cards.version, cardHash: cards.hash,
+  revision: distinct ? 2 : 1, engine: protocol, cardVersion: cards.version, cardHash: cards.hash,
   mode: reply ? experiment : experiment === 'gate' ? 'evidence-gate-vs-restored'
     : experiment === 'deck' ? 'restored-deck-vs-original-deck'
     : source ? 'restored-vs-original' : 'original-reproduction',
   ledgerHash: fixture ? digest(fixture) : null,
-  seed: settings.seed, seedOrdinalStart: reply ? (selective ? (screen ? 0xc2000000 : 0xd2000000) : (screen ? 0xc0000000 : 0xd0000000)) : experiment === 'gate' ? 0xa0000000 : experiment === 'deck' ? 0xb0000000
+  seed: settings.seed, seedOrdinalStart: reply ? (selective ? (screen ? 0xc2000000 : distinct ? 0xd4000000 : 0xd2000000) : (screen ? 0xc0000000 : 0xd0000000)) : experiment === 'gate' ? 0xa0000000 : experiment === 'deck' ? 0xb0000000
     : source ? 0x90000000 : 0x80000000, nodes: reply ? 16 : settings.nodes,
   ...(openingReply && {openingReply}),
   groups: cells.length * (reply ? (screen ? 1 : 8) : experiment === 'gate' ? Math.ceil(1152 / cells.length) : experiment === 'deck' ? 4 : source ? 32 : 1), effect: .02, alpha: .05,

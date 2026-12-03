@@ -270,10 +270,20 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     for(const n of nodes){const key=adaptive?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
     return result;
   };
-  const initialScores=canReply&&opening.closeRootsOnly
-    ? [...best.values()].map(node=>node.value).sort((a,b)=>b-a) : [];
-  const tryReply=canReply&&(!opening.closeRootsOnly||initialScores.length>=2
-    &&initialScores[1]>base+.06&&initialScores[0]-initialScores[1]<=opening.margin);
+  const boardKey=(node:SearchNode)=>JSON.stringify(node.state.players.map(p=>p.board.map(minion=>{
+    const {instanceId,attacksRemaining,attacksMadeThisTurn,...visible}=minion;
+    return visible;
+  })));
+  const challenger=(ranked:SearchNode[])=>{
+    if(!opening?.distinctBoard||ranked.length<2)return ranked[1];
+    const firstBoard=boardKey(ranked[0]);
+    return ranked.slice(1).find(node=>boardKey(node)!==firstBoard);
+  };
+  const initial=canReply&&opening.closeRootsOnly
+    ? [...best.values()].sort((a,b)=>b.value-a.value) : [];
+  const alternate=challenger(initial);
+  const tryReply=canReply&&(!opening.closeRootsOnly||!!alternate
+    &&alternate.value>base+.06&&initial[0].value-alternate.value<=opening.margin);
   const ownLimit=tryReply?rootLimit-replyCost:rootLimit;
   frontier=breadth(frontier);
   for(let depth=1;depth<config.depth&&frontier.length&&used<ownLimit&&!expired();depth++){
@@ -297,7 +307,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     frontier=breadth(next);
   }
   const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
-  const first=ranked[0], second=ranked[1];
+  const first=ranked[0], second=tryReply?challenger(ranked):undefined;
   if(tryReply&&second&&used+replyCost<=rootLimit&&first.value>base+.06&&second.value>base+.06
       &&first.value-second.value<=opening.margin&&!expired()){
     const loss=(node:SearchNode)=>{
@@ -320,7 +330,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       const gain=secondLoss-firstLoss;
       const changed=second.value+gain>first.value;
       opening.observe?.(changed,gain);
-      if(changed)[ranked[0],ranked[1]]=[second,first];
+      if(changed){ranked.splice(ranked.indexOf(second),1);ranked.unshift(second);}
     }
   }
   const responses=Math.min(settings.responseLimit??config.responses,ranked.length);

@@ -55,7 +55,7 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
 export function adaptiveMatch(
   catalog: Catalog, decks: readonly [Deck, Deck], ownStrategy: Strategy, seed: number,
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
-  evidenceGate = false, referenceStrength = 0, openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean}, trackTrades = false,
+  evidenceGate = false, referenceStrength = 0, openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean}, trackTrades = false,
 ) {
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];

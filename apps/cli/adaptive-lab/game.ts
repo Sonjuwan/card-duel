@@ -13,7 +13,7 @@ export interface GameJob {
   trace: boolean;
   evidenceGate?: boolean;
   referenceStrength?: number;
-  openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean};
+  openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean};
   trackTrades?: boolean;
 }
 export function runGame(catalog: Catalog, job: GameJob) {

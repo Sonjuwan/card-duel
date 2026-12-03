@@ -28,7 +28,7 @@ export interface BotOptions{
   deadlineMs?:number;
   responseLimit?:number;
   /** Offline research only. Reserve part of the node cap for visible attacks. */
-  openingReply?:{margin:number; nodesPerMove:number; closeRootsOnly?:boolean; observe?:(changed:boolean, gain:number)=>void};
+  openingReply?:{margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; observe?:(changed:boolean, gain:number)=>void};
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */

@@ -42,6 +42,36 @@ test('AI ignores hidden enemy hand, deck order and server RNG; ends an empty tur
   assert.deepEqual(rankBotActions(getPlayerView(s,1),s.catalog,1),[{type:'endTurn'}]);
   assert.deepEqual(rankBotActions(getPlayerView(s,0),s.catalog,0),[]);
 });
+test('opening reply opt-in compares visible attacks without reading the opponent hand', () => {
+  const state = ready();
+  state.players[1].board = [minion('a', 2, 2), minion('b', 2, 2)];
+  state.players[0].board = [{...minion('enemy', 2, 2), originalOwner: 0, keywords: ['stealth']}];
+  const hidden = structuredClone(state);
+  hidden.players[0].hand.reverse();
+  hidden.players[0].deck.reverse();
+  hidden.rng = 999;
+
+  const compare = (position: GameState, distinctBoard: boolean) => {
+    const observations: Array<[boolean, number]> = [];
+    const ranked = rankBotActions(getPlayerView(position, 1), position.catalog, 1, 6, {
+      nodeLimit: 16,
+      openingReply: {margin: .75, nodesPerMove: 2, closeRootsOnly: true, distinctBoard,
+        observe: (changed, gain) => observations.push([changed, gain])},
+    });
+    return {ranked, observations};
+  };
+  const ordinaryReply = compare(state, false);
+  assert.deepEqual(ordinaryReply.observations, [[false, 0]]);
+  assert.deepEqual(compare(state, true).observations, []);
+  for (const distinctBoard of [false, true]) {
+    assert.deepEqual(compare(state, distinctBoard), compare(hidden, distinctBoard));
+  }
+
+  state.players[0].health = 2;
+  const lethal = compare(state, true);
+  assert.equal(applyAction(state, 1, lethal.ranked[0]).winner, 1);
+  assert.deepEqual(lethal.observations, []);
+});
 test('beginner sometimes misses lethal; normal and expert always take visible immediate lethal',()=>{
   const s=ready();s.players[0].health=3;s.players[1].board=[minion('lethal',4,4)];
   let passed=0;
