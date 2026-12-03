@@ -2503,6 +2503,42 @@
         "공식 경로 배포 직전 원격 버전 대조, 배포 뒤 신규 방문·v0.379.0 설치본 갱신·저장 복원과 공개 화면 확인",
         "개별 주문 및 발동 효과의 원작 시청각 대조 잔여 항목"
       ]
+    },
+    {
+      "id": "I147",
+      "taskId": "T052",
+      "relatedTaskIds": [
+        "T005"
+      ],
+      "decisionId": "D279",
+      "relatedDecisionIds": [
+        "D270",
+        "D271",
+        "D274",
+        "D276",
+        "D277"
+      ],
+      "state": "VERIFIED",
+      "observed": "2026-12-03",
+      "publicVersion": "v0.381.0",
+      "production": {
+        "gameVersion": "v0.381.0",
+        "cardVersion": "v0.33.0",
+        "source": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+        "branch": "release/v0.381.0",
+        "assetCommit": "7a3dc6fcdcefe86177197b5689d577e366003961",
+        "releaseId": "ee2d1f26d68544911fa8f0504f96e51c1132be76be7f19c02c7c0b9d62fb163e",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": 47104268606
+      },
+      "verification": "회귀 1,160/1,160, PWA 20/20, 패키지 2/2, 전투 연출 Chromium 10/10, 공개 HUD 4/4, 메인 4/4, 7대7과 손패·덱 44/44. 타입·출시 데이터 무결성·웹 및 운영 PWA 빌드 통과. 공개 파일 해시 9/9.",
+      "evidence": "verification/2026-12-03/v0381-official/README.md",
+      "unverified": [
+        "실제 Android Chrome과 iPhone Safari의 터치, 회전, 노치·홈 표시줄, 손패 접기·펼치기, 홈 화면 설치와 재실행",
+        "운영체제에 설치된 독립 PWA 창의 업데이트 및 재실행",
+        "실기기 대사와 효과음 및 Android D243 텍스트 선택·검색 패널",
+        "남은 개별 주문 및 발동 효과의 원작 시청각 대조"
+      ]
     }
   ]
 }

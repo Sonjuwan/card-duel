@@ -1,0 +1,25 @@
+{
+  "taskId": "T005",
+  "decisionId": "D277",
+  "title": "새벽빛이 머무는 마을 어귀",
+  "state": "PUBLISHED_BROWSER_VERIFIED",
+  "source": "art/main-menu/dawn-crossroads.png",
+  "sha256": "d8fed7b3bae66e0c58bf760bb70a4433865260a345853cfadf431ebd3d213faf",
+  "size": [
+    1672,
+    941
+  ],
+  "implementationAsset": "apps/client/src/assets/dawn-landscapes/dawn-crossroads.png",
+  "production": {
+    "gameVersion": "v0.381.0",
+    "cardVersion": "v0.33.0",
+    "source": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+    "branch": "release/v0.381.0",
+    "assetCommit": "7a3dc6fcdcefe86177197b5689d577e366003961",
+    "releaseId": "ee2d1f26d68544911fa8f0504f96e51c1132be76be7f19c02c7c0b9d62fb163e",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": 47104268606
+  },
+  "evidence": "verification/2026-12-03/v0381-official/README.md",
+  "offlineVerified": true
+}

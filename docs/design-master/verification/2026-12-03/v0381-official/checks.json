@@ -1,0 +1,860 @@
+{
+  "record": "I147",
+  "tasks": [
+    "T052",
+    "T005"
+  ],
+  "decisions": [
+    "D270",
+    "D271",
+    "D274",
+    "D276",
+    "D277",
+    "D279"
+  ],
+  "production": {
+    "gameVersion": "v0.381.0",
+    "cardVersion": "v0.33.0",
+    "source": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+    "branch": "release/v0.381.0",
+    "assetCommit": "7a3dc6fcdcefe86177197b5689d577e366003961",
+    "releaseId": "ee2d1f26d68544911fa8f0504f96e51c1132be76be7f19c02c7c0b9d62fb163e",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": 47104268606
+  },
+  "assets": [
+    {
+      "file": "version.json",
+      "sha256": "b6528b6be2218940d30fb641e98600f682c8d39748b3fc40dabd7219ebe1d7a3",
+      "size": 99
+    },
+    {
+      "file": "index.html",
+      "sha256": "f66fd03c6e5e03a4c0eb89cca9ae3678af436f8c8c801b2782d0be16dc00a16c",
+      "size": 5798
+    },
+    {
+      "file": "game.js",
+      "sha256": "be76c7994ce8c8bab68b39ae0eb00d4ee00f47f0c4994e35a6fd343a943820d9",
+      "size": 29301459
+    },
+    {
+      "file": "game.css",
+      "sha256": "8537ddfa414dd8232c803d22646600effd76a6c9e9d765bf7da333eab1ac718c",
+      "size": 55454345
+    },
+    {
+      "file": "register.js",
+      "sha256": "5d520305eda39fc7693ff5517f0528b9cebc37647e1cdeb2de6e5444065cf80d",
+      "size": 21849
+    },
+    {
+      "file": "sw.js",
+      "sha256": "74f3a3c29a17b56bc3423598417c1209d3263cccde44b252c51fd217a05ebbfc",
+      "size": 9266
+    },
+    {
+      "file": "manifest.webmanifest",
+      "sha256": "33157d32a642993fafa17e4fe37ac0c3b753cbe11a0904415cb18dcab2fa6e0f",
+      "size": 571
+    },
+    {
+      "file": "icon-192.png",
+      "sha256": "86c0051b33bdc477c1eec264ded9040dea066f26442e49277933d876acbe9d8c",
+      "size": 22324
+    },
+    {
+      "file": "icon-512.png",
+      "sha256": "a172217aecad11a3d1be37cb9129aad85408fccc0626bdfbcd1979aa15d92931",
+      "size": 66835
+    }
+  ],
+  "screenshots": {
+    "home-768x355.jpg": "05ffbe6a50cda7bc48ad5e999c0179e6dd24af090fc36353b7b490c2a649e912",
+    "prairie-768x355.jpg": "a634f473e4f5836dd2c877abc108d4b43001805a529745261d9d9aa67e7d64b9"
+  },
+  "designMasterAtRecord": "67ee5b39d0db023396f79ae3a0d50b820f342ccd",
+  "followUp": {
+    "decisionId": "D278",
+    "taskId": "T053",
+    "state": "PENDING"
+  },
+  "productionHome": [
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "game": "0.381.0",
+      "artwork": [
+        1672,
+        941
+      ],
+      "play": [
+        639.9921875,
+        394
+      ],
+      "hit": true,
+      "landmarks": [
+        [
+          498,
+          304
+        ],
+        [
+          1166,
+          288
+        ],
+        [
+          640,
+          592
+        ]
+      ]
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "dpr": 2,
+      "game": "0.381.0",
+      "artwork": [
+        1672,
+        941
+      ],
+      "play": [
+        320,
+        127.5
+      ],
+      "hit": true,
+      "landmarks": [
+        [
+          256,
+          107
+        ],
+        [
+          557,
+          100
+        ],
+        [
+          320,
+          236
+        ]
+      ]
+    },
+    {
+      "width": 768,
+      "height": 355,
+      "dpr": 2,
+      "game": "0.381.0",
+      "artwork": [
+        1672,
+        941
+      ],
+      "play": [
+        384,
+        155
+      ],
+      "hit": true,
+      "landmarks": [
+        [
+          307,
+          126
+        ],
+        [
+          668,
+          117
+        ],
+        [
+          384,
+          281
+        ]
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "game": "0.381.0",
+      "artwork": [
+        1672,
+        941
+      ],
+      "play": [
+        422,
+        172.5
+      ],
+      "hit": true,
+      "landmarks": [
+        [
+          338,
+          138
+        ],
+        [
+          734,
+          129
+        ],
+        [
+          422,
+          309
+        ]
+      ]
+    }
+  ],
+  "productionBattle": [
+    {
+      "width": 768,
+      "height": 355,
+      "dpr": 2,
+      "upperHand": {
+        "x": 89.5,
+        "y": 30,
+        "w": 71,
+        "h": 44,
+        "touch": false,
+        "text": "손패 5/105/10"
+      },
+      "lowerHand": {
+        "x": 723.5,
+        "y": 325,
+        "w": 71,
+        "h": 44,
+        "touch": true,
+        "text": "4설산 정령452선원소집6동굴 거인674"
+      },
+      "upperMana": {
+        "x": 81.5,
+        "y": 67,
+        "w": 57,
+        "h": 24,
+        "touch": false,
+        "text": "0/0"
+      },
+      "lowerMana": {
+        "x": 731.5,
+        "y": 288,
+        "w": 57,
+        "h": 24,
+        "touch": false,
+        "text": "1/1"
+      },
+      "upperDeck": {
+        "x": 735.5,
+        "y": 139,
+        "w": 19,
+        "h": 16,
+        "touch": true,
+        "text": "26"
+      },
+      "lowerDeck": {
+        "x": 735.5,
+        "y": 220,
+        "w": 19,
+        "h": 16,
+        "touch": true,
+        "text": "26"
+      },
+      "end": {
+        "x": 736,
+        "y": 177.5,
+        "w": 44,
+        "h": 44,
+        "touch": true,
+        "text": "턴 종료"
+      },
+      "history": {
+        "x": 28.21875,
+        "y": 177.5,
+        "w": 38.4375,
+        "h": 174.5,
+        "touch": false,
+        "text": ""
+      },
+      "upperHero": {
+        "x": 384,
+        "y": 47.375,
+        "w": 96.984375,
+        "h": 82.1875,
+        "touch": true,
+        "text": "가로수 관리인 · 드루이드30"
+      },
+      "lowerHero": {
+        "x": 384,
+        "y": 307.625,
+        "w": 96.984375,
+        "h": 82.1875,
+        "touch": true,
+        "text": "나 · 해적30"
+      },
+      "upperPower": {
+        "x": 454.9921875,
+        "y": 47.375,
+        "w": 56.796875,
+        "h": 86.75,
+        "touch": true,
+        "text": "2야성의 힘"
+      },
+      "lowerPower": {
+        "x": 454.9921875,
+        "y": 307.625,
+        "w": 56.796875,
+        "h": 86.75,
+        "touch": true,
+        "text": "2하급 머스킷"
+      },
+      "rowBackgrounds": [
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ]
+      ],
+      "board": "1"
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "dpr": 2,
+      "upperHand": {
+        "x": 89.5,
+        "y": 30,
+        "w": 71,
+        "h": 44,
+        "touch": false,
+        "text": "손패 3/103/10"
+      },
+      "lowerHand": {
+        "x": 595.5,
+        "y": 270,
+        "w": 71,
+        "h": 44,
+        "touch": true,
+        "text": "2승선조346동굴 거인671성난비늘 수련사126"
+      },
+      "upperMana": {
+        "x": 81.5,
+        "y": 67,
+        "w": 57,
+        "h": 24,
+        "touch": false,
+        "text": "0/1"
+      },
+      "lowerMana": {
+        "x": 603.5,
+        "y": 233,
+        "w": 57,
+        "h": 24,
+        "touch": false,
+        "text": "1/1"
+      },
+      "upperDeck": {
+        "x": 607.5,
+        "y": 110.5,
+        "w": 19,
+        "h": 16,
+        "touch": true,
+        "text": "26"
+      },
+      "lowerDeck": {
+        "x": 607.5,
+        "y": 191.5,
+        "w": 19,
+        "h": 16,
+        "touch": true,
+        "text": "25"
+      },
+      "end": {
+        "x": 608,
+        "y": 150,
+        "w": 44,
+        "h": 44,
+        "touch": true,
+        "text": "턴 종료"
+      },
+      "history": {
+        "x": 27.5,
+        "y": 150,
+        "w": 37,
+        "h": 147,
+        "touch": false,
+        "text": "＋"
+      },
+      "upperHero": {
+        "x": 320,
+        "y": 40.5,
+        "w": 81.40625,
+        "h": 69,
+        "touch": true,
+        "text": "짐칸 밀항자 · 해적30"
+      },
+      "lowerHero": {
+        "x": 320,
+        "y": 259.5,
+        "w": 81.40625,
+        "h": 69,
+        "touch": true,
+        "text": "나 · 해적30"
+      },
+      "upperPower": {
+        "x": 380,
+        "y": 40.5,
+        "w": 48,
+        "h": 73,
+        "touch": true,
+        "text": "2하급 머스킷"
+      },
+      "lowerPower": {
+        "x": 380,
+        "y": 259.5,
+        "w": 48,
+        "h": 73,
+        "touch": true,
+        "text": "2하급 머스킷"
+      },
+      "rowBackgrounds": [
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ]
+      ],
+      "board": "1"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "upperHand": {
+        "x": 89.5,
+        "y": 30,
+        "w": 71,
+        "h": 44,
+        "touch": false,
+        "text": "손패 4/104/10"
+      },
+      "lowerHand": {
+        "x": 799.5,
+        "y": 360,
+        "w": 71,
+        "h": 44,
+        "touch": true,
+        "text": "2승선조345해상보급2선원소집6"
+      },
+      "upperMana": {
+        "x": 81.5,
+        "y": 67,
+        "w": 57,
+        "h": 24,
+        "touch": false,
+        "text": "1/1"
+      },
+      "lowerMana": {
+        "x": 807.5,
+        "y": 323,
+        "w": 57,
+        "h": 24,
+        "touch": false,
+        "text": "1/1"
+      },
+      "upperDeck": {
+        "x": 811.5,
+        "y": 156.5,
+        "w": 19,
+        "h": 16,
+        "touch": true,
+        "text": "26"
+      },
+      "lowerDeck": {
+        "x": 811.5,
+        "y": 237.5,
+        "w": 19,
+        "h": 16,
+        "touch": true,
+        "text": "25"
+      },
+      "end": {
+        "x": 812,
+        "y": 195,
+        "w": 44,
+        "h": 44,
+        "touch": true,
+        "text": "턴 종료"
+      },
+      "history": {
+        "x": 29.5234375,
+        "y": 195,
+        "w": 41.046875,
+        "h": 192,
+        "touch": false,
+        "text": ""
+      },
+      "upperHero": {
+        "x": 422,
+        "y": 51.75,
+        "w": 106.90625,
+        "h": 90.59375,
+        "touch": true,
+        "text": "통행표 검사관 · 성기사30"
+      },
+      "lowerHero": {
+        "x": 422,
+        "y": 338.25,
+        "w": 106.90625,
+        "h": 90.59375,
+        "touch": true,
+        "text": "나 · 해적30"
+      },
+      "upperPower": {
+        "x": 499.9921875,
+        "y": 51.75,
+        "w": 62.390625,
+        "h": 95.5,
+        "touch": true,
+        "text": "2지원군 소집"
+      },
+      "lowerPower": {
+        "x": 499.9921875,
+        "y": 338.25,
+        "w": 62.390625,
+        "h": 95.5,
+        "touch": true,
+        "text": "2하급 머스킷"
+      },
+      "rowBackgrounds": [
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ]
+      ],
+      "board": "1"
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "dpr": 1,
+      "upperHand": {
+        "x": 632.484375,
+        "y": 49.5390625,
+        "w": 99.21875,
+        "h": 91.078125,
+        "touch": false,
+        "text": "손패 4/104/10"
+      },
+      "lowerHand": {
+        "x": 632.4921875,
+        "y": 706.90625,
+        "w": 644.140625,
+        "h": 178.1875,
+        "touch": true,
+        "text": "3갑판방패병적 하수인이 내 영웅을 공격할 때마다 이 하수인이 체력 +1을 얻습니다.\n공격이 끝난 뒤 처리하고, 갑판의 매복으로 취소된 공격은 세지 않습니다. 도발은 없습니다.3선원42함포사격지연 +1: 적 캐릭터 하나에게 피해를 5 줍니다.5해상보급지연 +2: 카드를 4장 뽑고 무종족 1/1 하수인 하나를 소환합니다.1성난비늘 수련사자신 외 모든 멀록의 공격력 +1.1멀록20동전 한 닢이번 턴에 마나 1을 얻습니다.6동굴 거인67"
+      },
+      "upperMana": {
+        "x": 1059.5625,
+        "y": 32.6953125,
+        "w": 192,
+        "h": 47.390625,
+        "touch": false,
+        "text": "1/1"
+      },
+      "lowerMana": {
+        "x": 1059.5625,
+        "y": 767.3046875,
+        "w": 192,
+        "h": 47.390625,
+        "touch": false,
+        "text": "1/1"
+      },
+      "upperDeck": {
+        "x": 1111.515625,
+        "y": 220.765625,
+        "w": 30.203125,
+        "h": 36,
+        "touch": true,
+        "text": "26"
+      },
+      "lowerDeck": {
+        "x": 1111.515625,
+        "y": 481.96875,
+        "w": 30.203125,
+        "h": 36,
+        "touch": true,
+        "text": "25"
+      },
+      "end": {
+        "x": 1113.5625,
+        "y": 355.4375,
+        "w": 70,
+        "h": 45,
+        "touch": true,
+        "text": "턴 종료"
+      },
+      "history": {
+        "x": 152.421875,
+        "y": 356.4375,
+        "w": 96,
+        "h": 2,
+        "touch": false,
+        "text": ""
+      },
+      "upperHero": {
+        "x": 632.484375,
+        "y": 154.4609375,
+        "w": 148.796875,
+        "h": 117.1875,
+        "touch": true,
+        "text": "통행표 검사관 · 성기사30"
+      },
+      "lowerHero": {
+        "x": 632.484375,
+        "y": 558.3984375,
+        "w": 148.796875,
+        "h": 117.1875,
+        "touch": false,
+        "text": "나 · 해적30"
+      },
+      "upperPower": {
+        "x": 776.484375,
+        "y": 154.46875,
+        "w": 96,
+        "h": 118.796875,
+        "touch": true,
+        "text": "2지원군 소집"
+      },
+      "lowerPower": {
+        "x": 776.484375,
+        "y": 558.40625,
+        "w": 96,
+        "h": 118.796875,
+        "touch": true,
+        "text": "2하급 머스킷"
+      },
+      "rowBackgrounds": [
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ],
+        [
+          "none",
+          "rgba(0, 0, 0, 0)"
+        ]
+      ],
+      "board": "1"
+    }
+  ],
+  "testCounts": {
+    "regression": 1160,
+    "pwa": 20,
+    "package": 2,
+    "hud-public": 4,
+    "home-public": 5,
+    "motion-browser": 10
+  },
+  "d277Artwork": {
+    "source": "art/main-menu/dawn-crossroads.png",
+    "sha256": "d8fed7b3bae66e0c58bf760bb70a4433865260a345853cfadf431ebd3d213faf",
+    "pixels": [
+      1672,
+      941
+    ],
+    "offlineRestart": true
+  },
+  "i145Reused": {
+    "prairie": 120,
+    "tutorial": 24,
+    "arena": 4,
+    "path": "../t052-v0381/README.md"
+  },
+  "finalBuildBoardDensity": {
+    "640": {
+      "hands": 11,
+      "width": 640,
+      "height": 300,
+      "ownDeck": 1,
+      "enemyDeck": 23
+    },
+    "768": {
+      "hands": 11,
+      "width": 768,
+      "height": 355,
+      "ownDeck": 0,
+      "enemyDeck": 1
+    },
+    "844": {
+      "hands": 11,
+      "width": 844,
+      "height": 390,
+      "ownDeck": 22,
+      "enemyDeck": 24
+    },
+    "1280": {
+      "hands": 11,
+      "width": 1280,
+      "height": 800,
+      "ownDeck": 28,
+      "enemyDeck": 0
+    }
+  },
+  "finalBuildMotion": {
+    "gestures": {
+      "case": "touch",
+      "size": [
+        768,
+        355
+      ],
+      "cancel": true,
+      "rotation": true,
+      "manaWhileDragging": [
+        2,
+        5
+      ],
+      "summonPosition": 1,
+      "reflow": true
+    },
+    "flight": {
+      "case": "power+draw",
+      "size": [
+        768,
+        355
+      ],
+      "power": {
+        "origin": 0,
+        "middle": 0.09579190051021116,
+        "target": 0
+      },
+      "ownStart": [
+        732,
+        216
+      ],
+      "enemyStart": [
+        732,
+        135
+      ],
+      "draw": [
+        {
+          "side": "own",
+          "from": [
+            720.5,
+            218
+          ],
+          "to": [
+            381,
+            288.953125
+          ],
+          "duration": 540
+        },
+        {
+          "side": "own",
+          "from": [
+            720.5,
+            218
+          ],
+          "to": [
+            420.453125,
+            288.953125
+          ],
+          "duration": 540
+        },
+        {
+          "side": "enemy",
+          "from": [
+            720.5,
+            137
+          ],
+          "to": [
+            71.72110557556152,
+            28.02296733856201
+          ],
+          "duration": 540
+        }
+      ]
+    },
+    "queue-retry": {
+      "case": "queued-attacks",
+      "size": [
+        768,
+        355
+      ],
+      "order": [
+        "1",
+        "2"
+      ],
+      "restingY": [
+        5.83953,
+        5.83953
+      ],
+      "trace": [
+        "lunge",
+        "contact",
+        "return",
+        "lunge",
+        "contact",
+        "return",
+        "turn-banner"
+      ],
+      "healthAfter": 26
+    },
+    "aim": {
+      "case": "ranged-aim",
+      "size": [
+        768,
+        355
+      ],
+      "from": [
+        310.0078125,
+        305.625
+      ],
+      "to": [
+        381,
+        45
+      ],
+      "weapon": [
+        310.0078125,
+        305.625
+      ],
+      "hero": [
+        381,
+        45.375
+      ],
+      "damage": 2
+    }
+  },
+  "update": {
+    "versionBefore": "0.379.0",
+    "versionAfter": "0.381.0",
+    "serviceWorkerScope": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "storageCleared": false,
+    "tutorial": {
+      "revision": 3,
+      "resumed": true,
+      "action": "reef_scout",
+      "reveal": "2000ms",
+      "offlineRestore": true
+    },
+    "prairie": {
+      "test": "v0.379.0 playing Prairie save → v0.381.0 via manual SW update",
+      "revision": 3,
+      "layout": {
+        "opponentHand": 89.5,
+        "ourHand": 799.5,
+        "enemyDeck": 811.5,
+        "ownDeck": 811.5
+      },
+      "turnAdvanced": true,
+      "offlineRestore": true
+    },
+    "desktopInstalledWindow": false,
+    "desktopInstallBlocker": "Chromium WebAppInstallByUserEnabled=false"
+  },
+  "unverified": [
+    "실제 Android Chrome과 iPhone Safari의 터치, 회전, 노치·홈 표시줄, 손패 접기·펼치기, 홈 화면 설치와 재실행",
+    "운영체제에 설치된 독립 PWA 창의 업데이트 및 재실행",
+    "실기기 대사와 효과음 및 Android D243 텍스트 선택·검색 패널",
+    "남은 개별 주문 및 발동 효과의 원작 시청각 대조"
+  ]
+}
