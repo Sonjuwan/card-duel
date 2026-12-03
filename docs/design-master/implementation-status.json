@@ -2726,6 +2726,16 @@
       "area": "카드·세계관",
       "scope": "기본판 9종족 확정과 신규 종족 조사 종료",
       "evidence": "cards/d282-base-tribes.json"
+    },
+    {
+      "id": "I166",
+      "taskId": "T008",
+      "decisionId": "D298",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "확장",
+      "scope": "종족 외 테마도 포함하는 확장팩 구성 원칙",
+      "evidence": "expansion-theme-policy.json"
     }
   ]
 }

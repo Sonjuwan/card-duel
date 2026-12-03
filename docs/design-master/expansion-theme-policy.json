@@ -1,0 +1,11 @@
+{
+  "decisionId": "D298",
+  "status": "CONFIRMED",
+  "scope": "후속 확장팩의 일반적인 테마 구성",
+  "principle": "특정 종족에 의존하지 않는 확장팩도 둔다.",
+  "exampleFromUser": "신규 키워드 중심",
+  "individualThemes": "미정",
+  "developmentHold": "D212",
+  "taskId": "T008",
+  "source": "SOURCES.md#d298--종족-밖의-확장팩-테마"
+}

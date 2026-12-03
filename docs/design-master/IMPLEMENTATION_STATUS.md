@@ -840,3 +840,7 @@ I158의 [4탄 후보](tutorial/d289-fourth-lesson-candidate.json)에서 승리·
 ### I165 · T055 · D297 · 기본판 종족 선정 완료
 
 [기본판 설계 DB](cards/d282-base-tribes.json)에 9종, 빈자리 0개를 기록했다. T055에는 공용 카드 보강과 해금 배정 검토가 남아 있다.
+
+### I166 · T008 · D298 · 확장팩 테마 다양화
+
+향후 [테마 기준](expansion-theme-policy.json)을 기획서와 확장팩 작성 양식에 반영했다. D212 보류 상태에서 개별 확장팩 개발은 진행하지 않았다.
