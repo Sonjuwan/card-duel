@@ -31,6 +31,7 @@ export interface BotOptions{
   openingReply?:{margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; prioritizeThreats?:boolean; observe?:(changed:boolean, gain:number)=>void};
   /** Offline research only. Interleave early same-turn continuation branches. */
   openingBalancedBeam?:boolean;
+  openingPruneOptions?:boolean;
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */

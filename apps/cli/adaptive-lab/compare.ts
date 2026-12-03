@@ -12,7 +12,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -23,6 +23,8 @@ const replyModes = {
   'priority-screen': {seed: 0xc2000000, repetitions: 1, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
   'balanced-screen': {seed: 0xc2000000, repetitions: 1, balanced: true},
   'balanced-holdout': {seed: 0xd8000000, repetitions: 8, balanced: true},
+  'pruned-screen': {seed: 0xc2000000, repetitions: 1, balanced: true, prune: true},
+  'pruned-holdout': {seed: 0xda000000, repetitions: 8, balanced: true, prune: true},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -32,7 +34,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false};
+const {seed: replySeed, repetitions, balanced = false, prune = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false};
 const openingReply = reply && !balanced ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
@@ -72,6 +74,7 @@ const plan = {
   nodes: reply ? 16 : settings.nodes,
   ...(openingReply && {openingReply}),
   ...(balanced && {openingBalancedBeam: true}),
+  ...(prune && {openingPruneOptions: true}),
   groups: cells.length * (repetitions ?? (experiment === 'gate' ? Math.ceil(1152 / cells.length)
     : experiment === 'deck' ? 4 : source ? 32 : 1)), effect: .02, alpha: .05,
   coverage: cells.map(cell => cell.key), inputs: digest(JSON.stringify(cells)),
@@ -127,7 +130,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
     const candidate = {...job,
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
-      openingReply, openingBalancedBeam: balanced, trackTrades, evidenceGate: experiment === 'gate', referenceStrength,
+      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, trackTrades, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });

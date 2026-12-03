@@ -291,7 +291,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       for(const node of layer)for(const action of getOptions(node.state))yield [node,action];
       return;
     }
-    const active=layer.map(node=>({node,actions:getOptions(node.state).values()}));
+    const optionsForBranch=settings.openingPruneOptions ? (state:GameState)=>optimizedOptions(state,actor) : getOptions;
+    const active=layer.map(node=>({node,actions:optionsForBranch(node.state).values()}));
     while(active.length){
       for(let i=0;i<active.length;){
         const branch=active[i], option=branch.actions.next();

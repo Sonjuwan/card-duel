@@ -16,11 +16,12 @@ export interface GameJob {
   openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; prioritizeThreats?:boolean};
   trackTrades?: boolean;
   openingBalancedBeam?: boolean;
+  openingPruneOptions?: boolean;
 }
 export function runGame(catalog: Catalog, job: GameJob) {
   const start = process.threadCpuUsage();
   const result = adaptiveMatch(catalog, job.decks, job.own, job.seed, job.seat, job.strength, job.trace, job.nodes,
-    job.evidenceGate, job.referenceStrength, job.openingReply, job.trackTrades, job.openingBalancedBeam);
+    job.evidenceGate, job.referenceStrength, job.openingReply, job.trackTrades, job.openingBalancedBeam, job.openingPruneOptions);
   const {user, system} = process.threadCpuUsage(start);
   return {...result, cpuMicros: user + system};
 }
