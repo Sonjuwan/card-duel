@@ -119,7 +119,8 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-board-triggers-v032-tran
 29쌍의 행동열은 같았고, 26쌍은 행동이 달라도 점수가 같았다. 5쌍은
 승점이 올랐고 4쌍은 내렸다. 시드 `402537753`의 사냥꾼 수비 후공 대
 해적 빅에서 자기 네 번째 턴의 마나 2를 두고 기존 AI는 턴을 넘겼다.
-수정 AI는 폭발의 덫을 냈고, 승점은 각각 0점과 1점이었다. 다른 시드
+수정 AI는 폭발의 덫을 냈고 바로 다음 상대 턴에서 발동했다. 두 경기의
+승점은 각각 0점과 1점이었다. 다른 시드
 `1268515454`에서는 센진 방패대가 대신 파멸의 예언자를 냈으며,
 양쪽 모두 승리했다.
 
@@ -141,7 +142,7 @@ SHA-256은 `2bf2a00847dd0158527184bfe954a018185cbfbccce659a475fc5072e9540cfd`다
 있으면서 실제 턴 종료까지 놓친 사례는 이 표본에서 0회였다.
 착수 근거가 된 반복 사례가 없어 변경을 적용한 비교는 진행하지 않았다.
 
-회귀 테스트 640건과 타입 검사, 통합 기획 `32e178b` 검사를 통과했다.
+회귀 테스트 640건과 타입 검사, 통합 기획 `9278ece` 검사를 통과했다.
 근래 통합 기획의 카드 설계 기록에서 D282는 10종족 범위를 확정했고,
 구현 상태 I150은 게임 반영 대기다. 정식 v0.381.0의 검증 카드판은
-v0.33.0이다. [통합 기획](https://github.com/Sonjuwan/card-duel/blob/32e178bfac3559c6e879a3b1da986552cda855b2/docs/design-master/IMPLEMENTATION_STATUS.md)
+v0.33.0이다. [통합 기획](https://github.com/Sonjuwan/card-duel/blob/9278ece47623451ad9ecd39ac10f13d4db4d61fc/docs/design-master/IMPLEMENTATION_STATUS.md)
