@@ -41,6 +41,10 @@ export interface BotOptions{
     alternateDevelopmentAndCombat?:boolean;
     visibleCounterLethal?:boolean;
     valueScheduledBoard?:boolean;
+    forecastStartOfTurnClears?:boolean;
+    expandedPublicCombatReply?:boolean;
+    separateExpiringAttack?:boolean;
+    forecastPassSecret?:boolean;
     transition?:{throughTurn:number; nodes:number; depth:number};
     exactLethalThrough?:number;
     evaluation?:'persistent'|'sampled-response'|'selective-sampled-response'|'sampled-rank';

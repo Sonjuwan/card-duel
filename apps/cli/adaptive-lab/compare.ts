@@ -18,10 +18,16 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', inputPath] = process.argv.slice(2);
 const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
-  || experiment === 'opening-pirate-scheduled-board-v033-holdout';
+  || experiment === 'opening-pirate-scheduled-board-v033-holdout'
+  || experiment === 'opening-start-clear-v033-screen'
+  || experiment === 'opening-start-clear-v033-coverage-screen'
+  || experiment === 'opening-expanded-public-reply-v033-screen'
+  || experiment === 'opening-aggro-persistent-v033-screen'
+  || experiment === 'opening-board-triggers-v033-screen'
+  || experiment === 'opening-board-triggers-v033-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownHeroes?: readonly HeroClass[]; ownDecks?: readonly (readonly [HeroClass, Strategy])[]; excludeOwnHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
 const fastOpeningReference = {nodes:96, depth:4, positionCopy:'plain'} as const;
 const strategyGates = {curve:['aggro','control','big'], reply:['aggro','midrange','control']} as const;
 const integratedOpening = {...fastOpeningReference, visibleReply: true} as const;
@@ -30,6 +36,7 @@ const integratedComparison = {
   referenceSearch: integratedOpening, referenceIntegratedOpening: true,
   openingCurveMulligan: true, openingStrategyGates: strategyGates,
 } as const;
+const boardTriggerDecks = [['hunter','control'],['mage','aggro']] as const;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -206,6 +213,28 @@ const replyModes = {
     ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
     iidAttempt: 13, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, valueScheduledBoard: true}},
+  'opening-start-clear-v033-screen': {...integratedComparison, seed: 0x90510000, repetitions: 2,
+    excludeOwnHero: 'pirate', ownStrategies: ['aggro','control'], variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true}},
+  'opening-start-clear-v033-coverage-screen': {...integratedComparison, seed: 0x90580000, repetitions: 1,
+    excludeOwnHero: 'pirate', ownStrategies: ['aggro','control'], balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true}},
+  'opening-expanded-public-reply-v033-screen': {...integratedComparison, seed: 0x90590000, repetitions: 3,
+    excludeOwnHero: 'pirate', ownStrategies: ['aggro','midrange','control'], variantOpponents: true,
+    turnSearch: {...integratedOpening, expandedPublicCombatReply: true}},
+  'opening-aggro-persistent-v033-screen': {...integratedComparison, seed: 0x905a0000, repetitions: 1,
+    excludeOwnHero: 'pirate', ownStrategies: ['aggro'], balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
+  'opening-board-triggers-v033-screen': {...integratedComparison, seed: 0x905b0000, repetitions: 1,
+    ownHeroes: ['paladin','hunter','mage'], ownStrategies: ['aggro','control'], balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, forecastPassSecret: true}},
+  'opening-board-triggers-v033-holdout': {...integratedComparison, seed: 0x905c0000, repetitions: 48,
+    ownDecks: boardTriggerDecks, balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 14, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, forecastPassSecret: true}},
+  'opening-board-triggers-v032-transfer-screen': {...integratedComparison, seed: 0x905d0000, repetitions: 2,
+    ownDecks: boardTriggerDecks, balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, forecastPassSecret: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
@@ -219,7 +248,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
 if (transfer && (ledgerPath || !inputPath)) {
   throw Error('V0.33 transfer expects an empty ledger argument and the public v0.33.0 JSON as its final argument.');
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownStrategies, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownHeroes, ownDecks, excludeOwnHero, ownStrategies, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -254,10 +283,14 @@ if (fixture && basename(ledgerPath) !== cards.hash + '.t032-v2.json') {
 const source: Ledger | undefined = fixture ? JSON.parse(fixture.toString('utf8')) : undefined;
 if (source && source.protocol !== protocol) throw Error('Source engine revision mismatch.');
 const settings = settingsFrom(source?.settings ?? defaults);
-const cells = professions.flatMap((hero, index) => {
-  if (ownHero && hero !== ownHero) return [];
+const ownProfessions = professions.filter(hero =>
+  (!ownHero || ownHero === hero) && (!ownHeroes || ownHeroes.includes(hero)) && hero !== excludeOwnHero);
+const eligibleOwnStrategies = (hero: HeroClass) => strategies.filter(own =>
+  (!ownStrategies || ownStrategies.includes(own)) && (!ownDecks || ownDecks.some(([owner, style]) => owner === hero && style === own)));
+const cells = ownProfessions.flatMap(hero => {
+  const index = professions.indexOf(hero);
   const opponents = balancedAllClassPairs || evidenceScale !== undefined ? professions : [professions[(index + 1) % professions.length]];
-  return opponents.flatMap(opponent => strategies.flatMap(own => strategies.map(their => {
+  return opponents.flatMap(opponent => eligibleOwnStrategies(hero).flatMap(own => strategies.map(their => {
     const key = `${hero}:${own}:${opponent}:${their}`;
     const strength = source ? source.cells[key]?.models[0] : 0;
     if (!Number.isFinite(strength)) throw Error(`Missing saved lead model: ${key}`);
@@ -268,11 +301,10 @@ const cells = professions.flatMap((hero, index) => {
     return {...{key, opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
   })));
 }).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure || aggroFace) || cell.own === 'aggro')
-  && (!rolloutControlBody || cell.own === 'control')
-  && (!ownStrategies || ownStrategies.includes(cell.own)));
+  && (!rolloutControlBody || cell.own === 'control'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
-const expectedCoverage = (ownHero ? 1 : professions.length) * professions.length
-  * (ownStrategies?.length ?? strategies.length) * strategies.length;
+const expectedCoverage = ownProfessions.reduce((size, hero) => size + eligibleOwnStrategies(hero).length, 0)
+  * professions.length * strategies.length;
 if (balancedAllClassPairs && cells.length !== expectedCoverage) {
   throw Error('Coverage comparison requires every class and strategy fixture.');
 }
@@ -301,6 +333,9 @@ const plan = {
   ...(maxCpuIncrease !== undefined && {maxCpuIncrease}),
   ...(timed && {timingOrder: 'balanced-by-seat-and-group'}),
   ...(ownHero && {ownHero}),
+  ...(ownHeroes && {ownHeroes}),
+  ...(ownDecks && {ownDecks}),
+  ...(excludeOwnHero && {excludeOwnHero}),
   ...(ownStrategies && {ownStrategies}),
   ...(horizon !== undefined && {openingHorizon: horizon}),
   ...(pressure && {openingPressure: true}),

@@ -127,6 +127,46 @@ test('opening counterlethal research option prefers a safe trade over a losing f
     openingSearch:{...search, visibleCounterLethal:true}})[0],
     {type:'attack',attackerId:'own-b',target:{kind:'minion',instanceId:'enemy-d'}});
 });
+test('opening clear forecast avoids scheduling the loss of a stronger friendly board', () => {
+  const state = ready();
+  state.catalog = createCatalog([...Object.values(catalog).filter(card => card.kind !== 'coin'), {
+    id:'future_clear', kind:'minion', name:'Future Clear', class:'neutral', rarity:'basic', cost:2,
+    attack:0, health:6, tribe:'none', startTurn:[{kind:'destroy', target:'allMinions'}], description:'',
+  }]);
+  state.players[1].board = [{...minion('ahead',4,5), attacksRemaining:0}];
+  state.players[1].hand = [{instanceId:'clear', cardId:'future_clear'}];
+  state.players[1].mana = 2;
+  const view = getPlayerView(state,1);
+  const search = {nodes:96, depth:4, positionCopy:'plain'} as const;
+  const reference = rankBotActions(view,state.catalog,1,6,{openingSearch:search})[0];
+  assert.equal(reference.type,'playCard');
+  assert.equal(reference.instanceId,'clear');
+  const improved = rankBotActions(view,state.catalog,1,6,{openingSearch:{...search,forecastStartOfTurnClears:true}})[0];
+  assert.equal(improved.type,'heroPower');
+});
+test('leftover-mana secret forecast sees a visible attack into a funded trap', () => {
+  const active=createCatalog(JSON.parse(readFileSync(new URL('../../../data/cards/v0.23.0.json',import.meta.url),'utf8')));
+  let state=createGame(active,[starterDeck(active,'warrior'),starterDeck(active,'hunter')],{seed:42,firstPlayer:1});
+  state=applyAction(state,0,{type:'mulligan',replace:[]});
+  state=applyAction(state,1,{type:'mulligan',replace:[]});
+  state.turn=9;state.players[0].maxMana=4;
+  state.players[0].board=['enemy-a','enemy-b'].map(id=>({...minion(id,2,2),attacksRemaining:0,originalOwner:0}));
+  state.players[1].board=[];state.players[1].health=6;
+  state.players[1].hand=[{instanceId:'trap',cardId:'fire_trap'}];
+  state.players[1].mana=state.players[1].maxMana=2;state.players[1].heroPowerUsed=true;
+  const view=getPlayerView(state,1);
+  const search={nodes:96,depth:4,positionCopy:'plain',visibleReply:true} as const;
+  const settings={openingHorizon:20,openingBalancedBeam:true,openingPruneRoots:true,openingPruneOptions:true};
+  const [ordinary]=rankBotActions(view,active,1,6,{...settings,openingSearch:search});
+  assert.deepEqual(ordinary,{type:'endTurn'});
+  const [candidate]=rankBotActions(view,active,1,6,{...settings,openingSearch:{...search,forecastPassSecret:true}});
+  assert.equal(candidate.type,'playCard');
+  const armed=applyAction(applyAction(state,1,candidate),1,{type:'endTurn'});
+  const result=applyAction(armed,0,{type:'attack',attackerId:'enemy-a',target:{kind:'hero',player:1}});
+  assert.equal(result.players[0].board.length,0);
+  assert.equal(result.players[1].health,6);
+});
+
 test('plain bot position copies preserve legal results and early action rankings', () => {
   const state = ready();
   state.players[0].board = [{...minion('guard',2,4), originalOwner:0, keywords:['taunt']}];
@@ -145,6 +185,29 @@ test('plain bot position copies preserve legal results and early action rankings
   assert.throws(() => applyProjectedAction(state,1,illegal), RuleError);
   assert.deepEqual(getPlayerView(state,1),snapshot);
 });
+test('early research separates expiring attack from durable board value', () => {
+  const state=ready();
+  const testCard={id:'t032_test_attack',name:'공격력 실험',kind:'spell',class:'mage',rarity:'common',cost:1,
+    description:'이번 턴에만 공격력 증가.',targetRule:'friendlyMinion',effects:[{kind:'temporaryAttack',target:'chosen',amount:4}]};
+  state.catalog=createCatalog([...Object.values(catalog).filter(card=>card.kind!=='coin'),testCard]);
+  state.players[1].mana=1;
+  state.players[1].hand=[{instanceId:'buff',cardId:testCard.id}];
+  state.players[1].board=[{...minion('unit',1,3),attacksRemaining:0}];
+  const openingSearch={nodes:96,depth:4,positionCopy:'plain'} as const;
+  const current=getPlayerView(state,1);
+  assert.equal(rankBotActions(current,state.catalog,1,6,{openingSearch})[0].type,'playCard');
+  const options={openingSearch:{...openingSearch,separateExpiringAttack:true}};
+  assert.equal(rankBotActions(current,state.catalog,1,6,options)[0].type,'endTurn');
+
+  state.players[1].board[0].attacksRemaining=1;
+  state.players[0].health=4;
+  const [buff]=rankBotActions(getPlayerView(state,1),state.catalog,1,6,options);
+  assert.equal(buff.type,'playCard');
+  const buffed=applyAction(state,1,buff);
+  const [attack]=rankBotActions(getPlayerView(buffed,1),buffed.catalog,1,6,options);
+  assert.equal(applyAction(buffed,1,attack).winner,1);
+});
+
 test('early root filter preserves lethal through an immune taunt', () => {
   const state = ready();
   state.players[1].board = [minion('attacker', 4, 4)];
