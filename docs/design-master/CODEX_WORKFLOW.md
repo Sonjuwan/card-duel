@@ -2,6 +2,14 @@
 
 작업장 1~4에서 사용자가 승인한 안을 GitHub에 기록한다. 전체기획방은 방향과 충돌을 조율한다. 코덱스 개발장 1·2는 동일한 원격 기록에서 남은 일을 조회하고 사용자가 선택한 범위를 진행한다. 두 개발장 모두 아래 지침을 사용한다.
 
+## 짧은 입력
+
+- `ㅇㅇ?` 또는 `?` → 현재 남은 확정 작업을 번호로 조회한다.
+- 목록 직후 `ㅇㅋ` → 그 목록에서 실행 가능한 미배정 작업을 진행한다.
+- 목록 직후 `2` 또는 `2 3` → 표시된 번호만 진행한다. 번호는 직전 목록의 결정·작업 ID를 가리킨다.
+
+개발장에 처음 입력한 `ㅇㅋ`처럼 실행할 목록이 없으면 목록부터 보여 준다. 작업장 1~4의 설계 논의에서 `ㅇㅋ`는 직전 안의 확정이다.
+
 ## 확정 건 조회
 
 1. 매번 Sonjuwan/card-duel 원격의 최신 `design/master`를 확인한다. `docs/design-master/`의 README, MASTER_DESIGN, DECISIONS, 해당 분야 문서·설계 DB, PENDING_DESIGN, SUPERSEDED_DESIGN, development-holds.json, TASKS·tasks.json, IMPLEMENTATION_STATUS·implementation-status.json을 대조한다. 승인된 시안과 기존 후보는 연결된 원본·브랜치·커밋에서 찾는다.
