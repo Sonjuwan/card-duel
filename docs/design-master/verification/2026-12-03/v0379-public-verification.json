@@ -1,0 +1,147 @@
+{
+  "issuance": "018595b5fde9e4ccbcfea2eaffe171bd34804063",
+  "gameVersion": "v0.379.0",
+  "cardVersion": "v0.33.0",
+  "sourceCommit": "88852541a4867217a0642a371caa2157a283101a",
+  "deploymentCommit": "3fb388e8d8701103d583f5bcd4811c9b2dc75bb9",
+  "releaseId": "e63cc27e5b5532f63f1e3e7d8894722edc93aeca83c6afa902ed7d34b4920794",
+  "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+  "pagesRun": 47065560595,
+  "pagesResult": "success",
+  "tests": {
+    "regression": 1160,
+    "soloPackage": 20,
+    "pwaPackage": 2,
+    "chromiumUi": 8,
+    "chromiumBaselineFixtureFailures": 2,
+    "chromiumResultSingleTapChecks": 3,
+    "typecheck": true,
+    "webBuild": true,
+    "officialPwaBuild": true,
+    "releaseGuard": true,
+    "approvedCardDelta": true
+  },
+  "upgrade": {
+    "from": "v0.377.0",
+    "viewport": [
+      844,
+      390
+    ],
+    "restoredLesson": 1,
+    "restoredRevision": 3,
+    "summonRevealMs": 2000,
+    "offlineRestart": true
+  },
+  "publicCardPlayFixture": [
+    {
+      "width": 1280,
+      "height": 800,
+      "version": "0.379.0",
+      "card": "mirage_patrol",
+      "manaUsed": 1,
+      "summoned": [
+        [
+          "mirage_token",
+          0,
+          2,
+          "taunt"
+        ],
+        [
+          "mirage_token",
+          0,
+          2,
+          "taunt"
+        ]
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "version": "0.379.0",
+      "card": "mirage_patrol",
+      "manaUsed": 1,
+      "summoned": [
+        [
+          "mirage_token",
+          0,
+          2,
+          "taunt"
+        ],
+        [
+          "mirage_token",
+          0,
+          2,
+          "taunt"
+        ]
+      ]
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "version": "0.379.0",
+      "card": "mirage_patrol",
+      "manaUsed": 1,
+      "summoned": [
+        [
+          "mirage_token",
+          0,
+          2,
+          "taunt"
+        ],
+        [
+          "mirage_token",
+          0,
+          2,
+          "taunt"
+        ]
+      ]
+    }
+  ],
+  "verifiedFiles": [
+    {
+      "name": "index.html",
+      "bytes": 5798,
+      "sha256": "f675cd9da737290684e92eca356d9735f5781f1b17c156c5c9e78b590897e8ce"
+    },
+    {
+      "name": "game.js",
+      "bytes": 15171870,
+      "sha256": "d83f4ce15bff7ec51fa0d93fdffd4b3d1bb4bff7509b474d4eb5a3c6e1f013a2"
+    },
+    {
+      "name": "game.css",
+      "bytes": 55452849,
+      "sha256": "a61443dd14b0203c01239f2396ff943fbeea504c84616f2acee8e4ccd9776952"
+    },
+    {
+      "name": "register.js",
+      "bytes": 21849,
+      "sha256": "5d520305eda39fc7693ff5517f0528b9cebc37647e1cdeb2de6e5444065cf80d"
+    },
+    {
+      "name": "sw.js",
+      "bytes": 9266,
+      "sha256": "cde90910ae7adacf116809700cb5d72b84d8591200645cfb501904c480a91be1"
+    },
+    {
+      "name": "manifest.webmanifest",
+      "bytes": 571,
+      "sha256": "33157d32a642993fafa17e4fe37ac0c3b753cbe11a0904415cb18dcab2fa6e0f"
+    },
+    {
+      "name": "icon-192.png",
+      "bytes": 22324,
+      "sha256": "86c0051b33bdc477c1eec264ded9040dea066f26442e49277933d876acbe9d8c"
+    },
+    {
+      "name": "icon-512.png",
+      "bytes": 66835,
+      "sha256": "a172217aecad11a3d1be37cb9129aad85408fccc0626bdfbcd1979aa15d92931"
+    },
+    {
+      "name": "version.json",
+      "bytes": 99,
+      "sha256": "9eed5a9d7c8b3fb0f554fc79564745a235683973c1d7bc9d0fd100e288296adf"
+    }
+  ]
+}

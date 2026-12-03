@@ -4091,6 +4091,6117 @@
         ]
       },
       "evidence": "cards/d211-neutral-source-audit.json · Mekka4"
+    },
+    {
+      "id": "tripwire",
+      "decisionId": "D263",
+      "before": {
+        "id": "tripwire",
+        "name": "저격",
+        "kind": "secret",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 2,
+        "description": "비밀: 적이 하수인을 직접 내고 전함 해결 후 그 하수인이 살아 있으면 피해 3.",
+        "trigger": "enemyPlayMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "eventTarget",
+            "amount": 3
+          }
+        ],
+        "detailDescription": "비밀: 적이 하수인을 직접 내고 전투의 함성 해결 후 그 하수인이 살아 있으면 피해 3."
+      },
+      "after": {
+        "id": "tripwire",
+        "name": "저격",
+        "kind": "secret",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 2,
+        "description": "비밀: 적이 하수인을 내면 피해 4.",
+        "trigger": "enemyPlayMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "eventTarget",
+            "amount": 4
+          }
+        ],
+        "detailDescription": "비밀: 적이 하수인을 내면 피해 4."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_609"
+    },
+    {
+      "id": "wild_growth",
+      "decisionId": "D263",
+      "before": {
+        "id": "wild_growth",
+        "name": "정신 자극",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "이번 턴 사용 가능 마나 2 획득. 최대 10.",
+        "effects": [
+          {
+            "kind": "gainMana",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "wild_growth",
+        "name": "정신 자극",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "이번 턴에 마나 2를 얻습니다.",
+        "effects": [
+          {
+            "kind": "gainMana",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_169"
+    },
+    {
+      "id": "forest_blessing",
+      "decisionId": "D263",
+      "before": {
+        "id": "forest_blessing",
+        "name": "야생의 힘",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 2,
+        "description": "선택: 다른 모든 아군 하수인 생명력 +1 및 이번 턴 공격력 +1 / 3/2 야성 표범 소환.",
+        "choices": [
+          {
+            "label": "아군 강화",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "friendlyMinions",
+                "attack": 0,
+                "health": 1
+              },
+              {
+                "kind": "temporaryAttack",
+                "target": "friendlyMinions",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "label": "야수 소환",
+            "effects": [
+              {
+                "kind": "summon",
+                "cardId": "wild_panther",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "forest_blessing",
+        "name": "야생의 힘",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 2,
+        "description": "선택: 아군 하수인 모두 +1/+1 / 3/2 야수 소환.",
+        "choices": [
+          {
+            "label": "아군 강화",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "friendlyMinions",
+                "attack": 1,
+                "health": 1
+              }
+            ]
+          },
+          {
+            "label": "야수 소환",
+            "effects": [
+              {
+                "kind": "summon",
+                "cardId": "wild_panther",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_160"
+    },
+    {
+      "id": "soul_flame",
+      "decisionId": "D263",
+      "before": {
+        "id": "soul_flame",
+        "name": "영혼의 불꽃",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "적 하수인 하나에게 피해 4. 내 영웅에게 피해 2.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4
+          },
+          {
+            "kind": "damage",
+            "target": "friendlyHero",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "soul_flame",
+        "name": "영혼의 불꽃",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "캐릭터 하나에게 피해 4. 무작위 손패 한 장을 버립니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4
+          },
+          {
+            "kind": "discard",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_308"
+    },
+    {
+      "id": "lightning_debt",
+      "decisionId": "D263",
+      "before": {
+        "id": "lightning_debt",
+        "name": "번개 화살",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "캐릭터 하나에게 피해 3. 과부하 (1).",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          },
+          {
+            "kind": "overload",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "lightning_debt",
+        "name": "번개 화살",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "캐릭터 하나에게 피해 3. 과부하 (1).",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 1
+          },
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_238"
+    },
+    {
+      "id": "root_bloom",
+      "decisionId": "D263",
+      "before": {
+        "id": "root_bloom",
+        "name": "급속 성장",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "빈 마나 수정 1개 획득. 최대 마나가 10이면 대신 카드 1장 뽑기.",
+        "effects": [
+          {
+            "kind": "gainCrystal",
+            "amount": 1,
+            "drawAtCap": true
+          }
+        ]
+      },
+      "after": {
+        "id": "root_bloom",
+        "name": "급속 성장",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "빈 마나 수정 1개를 얻습니다. 최대 마나가 10이면 대신 0마나 드로우 카드를 얻습니다.",
+        "effects": [
+          {
+            "kind": "gainCrystal",
+            "amount": 1,
+            "overflowCardId": "overflow_bloom"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_013"
+    },
+    {
+      "id": "light_guard",
+      "decisionId": "D263",
+      "before": {
+        "id": "light_guard",
+        "name": "보호의 손길",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "아군 하수인 하나에게 천상의 보호막 부여.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "divineShield"
+          }
+        ]
+      },
+      "after": {
+        "id": "light_guard",
+        "name": "보호의 손길",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "하수인 하나에게 천상의 보호막을 부여합니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "divineShield"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_371"
+    },
+    {
+      "id": "blood_veteran",
+      "decisionId": "D263",
+      "before": {
+        "id": "blood_veteran",
+        "name": "방어구 제작자",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "내 턴에 다른 아군 하수인이 전투로 피해를 받고 살아남을 때마다 방어도 2 획득.",
+        "attack": 1,
+        "health": 4,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "friendlyMinionDamaged",
+            "activeOnly": true,
+            "excludeSelf": true,
+            "combatOnly": true,
+            "effects": [
+              {
+                "kind": "armor",
+                "amount": 2,
+                "condition": {
+                  "kind": "eventTargetAlive"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "blood_veteran",
+        "name": "방어구 제작자",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "아군 하수인이 피해를 받을 때마다 방어도 1 획득.",
+        "attack": 1,
+        "health": 4,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "friendlyMinionDamaged",
+            "effects": [
+              {
+                "kind": "armor",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_402"
+    },
+    {
+      "id": "thunderstorm",
+      "decisionId": "D263",
+      "before": {
+        "id": "thunderstorm",
+        "name": "번개 폭풍",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "모든 적 하수인에게 피해 2. 현재 잠긴 마나 수정이 2개 이상이면 대신 피해 3. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "enemyMinions",
+            "amount": 2,
+            "bonusIf": {
+              "condition": {
+                "kind": "lockedMana",
+                "minCount": 2
+              },
+              "amount": 1
+            }
+          },
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "thunderstorm",
+        "name": "번개 폭풍",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "적 하수인 각각에게 무작위 피해 2~3. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 2
+          },
+          {
+            "kind": "damage",
+            "target": "enemyMinions",
+            "amount": 2,
+            "amountMax": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_259"
+    },
+    {
+      "id": "wild_tracker",
+      "decisionId": "D263",
+      "before": {
+        "id": "wild_tracker",
+        "name": "굶주린 대머리수리",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "내 턴에 다른 아군 야수를 처음 직접 내면 카드 1장 뽑기.",
+        "attack": 2,
+        "health": 2,
+        "tribe": "beast",
+        "triggers": [
+          {
+            "event": "friendlyMinionPlayed",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 1
+              }
+            ],
+            "activeOnly": true,
+            "oncePerTurn": true,
+            "tribe": "beast"
+          }
+        ]
+      },
+      "after": {
+        "id": "wild_tracker",
+        "name": "굶주린 대머리수리",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "다른 아군 야수가 소환될 때마다 카드 한 장을 뽑습니다.",
+        "attack": 2,
+        "health": 1,
+        "tribe": "beast",
+        "triggers": [
+          {
+            "event": "friendlyMinionSummoned",
+            "tribe": "beast",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_237"
+    },
+    {
+      "id": "ancient_warden",
+      "decisionId": "D263",
+      "before": {
+        "id": "ancient_warden",
+        "name": "숲의 수호령",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명 시 선택한 효과 해결 후 정령 1장 탐색.",
+        "attack": 2,
+        "health": 3,
+        "tribe": "elemental",
+        "choices": [
+          {
+            "label": "피해 2",
+            "targetRule": "anyCharacter",
+            "effects": [
+              {
+                "kind": "damage",
+                "target": "chosen",
+                "amount": 2
+              },
+              {
+                "kind": "searchDeck",
+                "cardKind": "minion",
+                "count": 1,
+                "minCost": 0,
+                "tribe": "elemental",
+                "condition": {
+                  "kind": "resonance"
+                }
+              }
+            ]
+          },
+          {
+            "label": "침묵",
+            "targetRule": "anyMinion",
+            "effects": [
+              {
+                "kind": "silence",
+                "target": "chosen"
+              },
+              {
+                "kind": "searchDeck",
+                "cardKind": "minion",
+                "count": 1,
+                "minCost": 0,
+                "tribe": "elemental",
+                "condition": {
+                  "kind": "resonance"
+                }
+              }
+            ]
+          }
+        ],
+        "detailDescription": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명: 선택한 효과 해결 후 정령 1장 탐색."
+      },
+      "after": {
+        "id": "ancient_warden",
+        "name": "숲의 수호령",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵.",
+        "attack": 2,
+        "health": 4,
+        "tribe": "elemental",
+        "choices": [
+          {
+            "label": "피해 2",
+            "effects": [
+              {
+                "kind": "damage",
+                "target": "chosen",
+                "amount": 2
+              }
+            ],
+            "targetRule": "anyCharacter"
+          },
+          {
+            "label": "침묵",
+            "effects": [
+              {
+                "kind": "silence",
+                "target": "chosen"
+              }
+            ],
+            "targetRule": "anyMinion"
+          }
+        ],
+        "detailDescription": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_166"
+    },
+    {
+      "id": "grove_choice",
+      "decisionId": "D263",
+      "before": {
+        "id": "grove_choice",
+        "name": "자연의 징표",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 3,
+        "description": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발.",
+        "choices": [
+          {
+            "label": "공격력 +3, 생명력 +1",
+            "targetRule": "friendlyMinion",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 3,
+                "health": 1
+              }
+            ]
+          },
+          {
+            "label": "생명력 +4 및 도발",
+            "targetRule": "friendlyMinion",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 0,
+                "health": 4
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "chosen",
+                "keyword": "taunt"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "grove_choice",
+        "name": "자연의 징표",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 3,
+        "description": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발.",
+        "choices": [
+          {
+            "label": "공격력 +4",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 4,
+                "health": 0
+              }
+            ],
+            "targetRule": "anyMinion"
+          },
+          {
+            "label": "생명력 +4와 도발",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 0,
+                "health": 4
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "chosen",
+                "keyword": "taunt"
+              }
+            ],
+            "targetRule": "anyMinion"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_155"
+    },
+    {
+      "id": "healing_scholar",
+      "decisionId": "D263",
+      "before": {
+        "id": "healing_scholar",
+        "name": "북녘골 성직자",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "내 턴에 처음 다른 아군 하수인의 생명력이 실제로 회복되면 카드 1장 뽑기.",
+        "attack": 1,
+        "health": 3,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "friendlyMinionHealed",
+            "activeOnly": true,
+            "oncePerTurn": true,
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "healing_scholar",
+        "name": "북녘골 성직자",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "하수인이 실제 생명력을 회복할 때마다 카드 한 장을 뽑습니다.",
+        "attack": 1,
+        "health": 3,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "anyMinionHealed",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_235"
+    },
+    {
+      "id": "thought_echo",
+      "decisionId": "D263",
+      "before": {
+        "id": "thought_echo",
+        "name": "생각 훔치기",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 3,
+        "description": "상대 덱의 무작위 서로 다른 수집 가능 카드 최대 2종의 기본 복사본 획득.",
+        "effects": [
+          {
+            "kind": "copyEnemyCard",
+            "zone": "deck",
+            "count": 2,
+            "collectibleOnly": true,
+            "distinct": true
+          }
+        ]
+      },
+      "after": {
+        "id": "thought_echo",
+        "name": "생각 훔치기",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 3,
+        "description": "상대 덱의 무작위 카드 2장 복사.",
+        "effects": [
+          {
+            "kind": "copyEnemyCard",
+            "zone": "deck",
+            "count": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_339"
+    },
+    {
+      "id": "wind_blessing",
+      "decisionId": "D263",
+      "before": {
+        "id": "wind_blessing",
+        "name": "질풍",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "이번 턴 아군 하수인 하나에게 질풍 부여.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "limitedWindfury",
+            "target": "chosen",
+            "minionsOnlyOnSecondAttack": false
+          }
+        ]
+      },
+      "after": {
+        "id": "wind_blessing",
+        "name": "질풍",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "하수인 하나에게 질풍을 부여합니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "windfury"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_039"
+    },
+    {
+      "id": "weakpoint_sentence",
+      "decisionId": "D263",
+      "before": {
+        "id": "weakpoint_sentence",
+        "name": "어둠의 권능: 고통",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "공격력 3 이하 적 하수인 하나 처치.",
+        "targetRule": "lowAttackEnemyMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          }
+        ]
+      },
+      "after": {
+        "id": "weakpoint_sentence",
+        "name": "어둠의 권능: 고통",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "공격력이 3 이하인 하수인을 제거합니다.",
+        "targetRule": "lowAttackMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_234"
+    },
+    {
+      "id": "giant_sentence",
+      "decisionId": "D263",
+      "before": {
+        "id": "giant_sentence",
+        "name": "어둠의 권능: 죽음",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "공격력 5 이상 적 하수인 하나 처치.",
+        "targetRule": "highAttackEnemyMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          }
+        ]
+      },
+      "after": {
+        "id": "giant_sentence",
+        "name": "어둠의 권능: 죽음",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "공격력이 5 이상인 하수인을 제거합니다.",
+        "targetRule": "highAttackMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_622"
+    },
+    {
+      "id": "spell_tutor",
+      "decisionId": "D263",
+      "before": {
+        "id": "spell_tutor",
+        "name": "마술사의 수습생",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 2,
+        "description": "내 턴 처음 내는 기본 비용 2 이상 주문 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가.",
+        "attack": 2,
+        "health": 3,
+        "tribe": "none",
+        "costAuras": [
+          {
+            "kind": "spell",
+            "side": "friendly",
+            "amount": -1,
+            "minimum": 1,
+            "minCost": 2,
+            "firstSpellOnly": true,
+            "unique": true
+          }
+        ]
+      },
+      "after": {
+        "id": "spell_tutor",
+        "name": "마술사의 수습생",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 2,
+        "description": "내 주문 비용 -1.",
+        "attack": 3,
+        "health": 2,
+        "tribe": "none",
+        "costAuras": [
+          {
+            "kind": "spell",
+            "side": "friendly",
+            "amount": -1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_608"
+    },
+    {
+      "id": "healing_hammer",
+      "decisionId": "D263",
+      "before": {
+        "id": "healing_hammer",
+        "name": "용사의 진은검",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "내 영웅이 하수인을 공격한 후 생명력 2 회복.",
+        "attack": 3,
+        "durability": 3,
+        "afterMinionAttack": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "healing_hammer",
+        "name": "용사의 진은검",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "영웅이 공격하기 직전 생명력 2를 회복합니다.",
+        "attack": 4,
+        "durability": 2,
+        "beforeAttack": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_097"
+    },
+    {
+      "id": "hunter_bow",
+      "decisionId": "D263",
+      "before": {
+        "id": "hunter_bow",
+        "name": "독수리뿔 장궁",
+        "kind": "weapon",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "내 비밀이 발동할 때마다 내구도 +1(턴당 1회).",
+        "attack": 3,
+        "durability": 2,
+        "secretOncePerTurn": true,
+        "secretRevealed": [
+          {
+            "kind": "buffWeapon",
+            "attack": 0,
+            "durability": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "hunter_bow",
+        "name": "독수리뿔 장궁",
+        "kind": "weapon",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "양쪽 비밀 중 하나가 발동할 때마다 내구도 +1.",
+        "attack": 3,
+        "durability": 2,
+        "secretRevealed": [
+          {
+            "kind": "buffWeapon",
+            "attack": 0,
+            "durability": 1
+          }
+        ],
+        "secretRevealedSide": "both"
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_536"
+    },
+    {
+      "id": "starlight_barrage",
+      "decisionId": "D263",
+      "before": {
+        "id": "starlight_barrage",
+        "name": "신비한 화살",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "무작위 적 하수인에게 피해 1씩 3회. 주문 공격력은 전체 피해량에 한 번만 적용(추가분은 첫 발에 더함).",
+        "effects": [
+          {
+            "kind": "missiles",
+            "target": "randomEnemyMinion",
+            "count": 3,
+            "amount": 1,
+            "spellPowerFirstHit": true
+          }
+        ]
+      },
+      "after": {
+        "id": "starlight_barrage",
+        "name": "신비한 화살",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "무작위 적에게 피해 1을 세 번 줍니다. 주문 공격력은 발사 횟수에 더해집니다.",
+        "effects": [
+          {
+            "kind": "missiles",
+            "target": "randomEnemy",
+            "count": 3,
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_277"
+    },
+    {
+      "id": "test_of_steel",
+      "decisionId": "D263",
+      "before": {
+        "id": "test_of_steel",
+        "name": "격돌",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "하수인 하나에게 피해 1. 아군이며 살아남았다면 카드 1장 뽑고 방어도 2 획득.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 1
+          },
+          {
+            "kind": "draw",
+            "amount": 1,
+            "condition": {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "chosenSide",
+                  "side": "friendly"
+                },
+                {
+                  "kind": "chosenSurvived"
+                }
+              ]
+            }
+          },
+          {
+            "kind": "armor",
+            "amount": 2,
+            "condition": {
+              "kind": "all",
+              "conditions": [
+                {
+                  "kind": "chosenSide",
+                  "side": "friendly"
+                },
+                {
+                  "kind": "chosenSurvived"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "test_of_steel",
+        "name": "격돌",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "하수인 하나에게 피해 2. 살아남으면 카드 한 장을 뽑습니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 2
+          },
+          {
+            "kind": "draw",
+            "amount": 1,
+            "condition": {
+              "kind": "chosenSurvived"
+            }
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_391"
+    },
+    {
+      "id": "hidden_arrow",
+      "decisionId": "D263",
+      "before": {
+        "id": "hidden_arrow",
+        "name": "치명적인 사격",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 3,
+        "description": "공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함.",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "randomEnemyMinion",
+            "maxAttack": 3,
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "friendlyTribe",
+                "tribe": "beast"
+              }
+            }
+          },
+          {
+            "kind": "destroy",
+            "target": "randomEnemyMinion",
+            "maxAttack": 5,
+            "condition": {
+              "kind": "friendlyTribe",
+              "tribe": "beast"
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "hidden_arrow",
+        "name": "치명적인 사격",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 3,
+        "description": "무작위 적 하수인 하나 제거.",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "randomEnemyMinion"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_617"
+    },
+    {
+      "id": "mirage_patrol",
+      "decisionId": "D263",
+      "before": {
+        "id": "mirage_patrol",
+        "name": "환영 복제",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "0/2 도발 환영 2기 소환.",
+        "effects": [
+          {
+            "kind": "summon",
+            "cardId": "mirage_token",
+            "count": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "mirage_patrol",
+        "name": "환영 복제",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "0/2 도발 환영 2기를 소환합니다.",
+        "effects": [
+          {
+            "kind": "summon",
+            "cardId": "mirage_token",
+            "count": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_027"
+    },
+    {
+      "id": "twin_cleave",
+      "decisionId": "D263",
+      "before": {
+        "id": "twin_cleave",
+        "name": "회전베기",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "적 하수인 하나에게 피해 2. 다른 무작위 적 하수인 하나에게 피해 2.",
+        "effects": [
+          {
+            "kind": "damageSplit",
+            "amount": 2,
+            "second": "random"
+          }
+        ],
+        "targetRule": "enemyMinion"
+      },
+      "after": {
+        "id": "twin_cleave",
+        "name": "회전베기",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 적이 둘 이상 필요합니다.",
+        "effects": [
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_114"
+    },
+    {
+      "id": "charge_officer",
+      "decisionId": "D263",
+      "before": {
+        "id": "charge_officer",
+        "name": "전쟁노래 사령관",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "내가 손에서 직접 내는 다른 공격력 3 이하 하수인에게 속공 부여.",
+        "attack": 2,
+        "health": 3,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "friendlyMinionPlayed",
+            "activeOnly": true,
+            "maxAttack": 3,
+            "effects": [
+              {
+                "kind": "giveKeyword",
+                "target": "eventTarget",
+                "keyword": "rush"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "charge_officer",
+        "name": "전쟁노래 사령관",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "다른 아군 하수인이 소환될 때 공격력이 3 이하이면 돌진을 부여합니다.",
+        "attack": 2,
+        "health": 3,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "friendlyMinionSummoned",
+            "effects": [
+              {
+                "kind": "giveKeyword",
+                "target": "eventTarget",
+                "keyword": "charge",
+                "condition": {
+                  "kind": "eventTargetAttackAtMost",
+                  "amount": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_084"
+    },
+    {
+      "id": "vanguard_elite",
+      "decisionId": "D263",
+      "before": {
+        "id": "vanguard_elite",
+        "name": "망령 선봉대",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "속공.",
+        "attack": 4,
+        "health": 4,
+        "tribe": "undead",
+        "keywords": [
+          "rush"
+        ]
+      },
+      "after": {
+        "id": "vanguard_elite",
+        "name": "망령 선봉대",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "돌진",
+        "attack": 4,
+        "health": 3,
+        "tribe": "undead",
+        "keywords": [
+          "charge"
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_NEW1_011"
+    },
+    {
+      "id": "valor_blessing",
+      "decisionId": "D263",
+      "before": {
+        "id": "valor_blessing",
+        "name": "힘의 축복",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "아군 하수인 하나에게 공격력 +3.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 3,
+            "health": 0
+          }
+        ]
+      },
+      "after": {
+        "id": "valor_blessing",
+        "name": "힘의 축복",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "하수인 하나의 공격력을 3 높입니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 3,
+            "health": 0
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_087"
+    },
+    {
+      "id": "restoring_ray",
+      "decisionId": "D263",
+      "before": {
+        "id": "restoring_ray",
+        "name": "성스러운 빛",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "아군 캐릭터 하나의 생명력 6 회복.",
+        "targetRule": "friendlyCharacter",
+        "effects": [
+          {
+            "kind": "heal",
+            "target": "chosen",
+            "amount": 6
+          }
+        ]
+      },
+      "after": {
+        "id": "restoring_ray",
+        "name": "성스러운 빛",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "캐릭터 하나의 생명력을 6 회복합니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "heal",
+            "target": "chosen",
+            "amount": 6
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_089"
+    },
+    {
+      "id": "judgment_hammer",
+      "decisionId": "D263",
+      "before": {
+        "id": "judgment_hammer",
+        "name": "천벌의 망치",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "캐릭터 하나에게 피해 4. 카드 1장 뽑기.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "judgment_hammer",
+        "name": "천벌의 망치",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_094"
+    },
+    {
+      "id": "sovereign_blessing",
+      "decisionId": "D263",
+      "before": {
+        "id": "sovereign_blessing",
+        "name": "왕의 축복",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "아군 하수인 하나에게 +4/+4.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 4,
+            "health": 4
+          }
+        ]
+      },
+      "after": {
+        "id": "sovereign_blessing",
+        "name": "왕의 축복",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "하수인 하나의 공격력과 생명력을 각각 4 높입니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 4,
+            "health": 4
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_092"
+    },
+    {
+      "id": "crown_sentinel",
+      "decisionId": "D263",
+      "before": {
+        "id": "crown_sentinel",
+        "name": "왕관의 수호룡",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 7,
+        "description": "도발. 전함: 내 영웅 생명력 6 회복.",
+        "attack": 5,
+        "health": 7,
+        "tribe": "dragon",
+        "detailDescription": "도발. 전투의 함성: 내 영웅 생명력 6 회복.",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 6
+          }
+        ]
+      },
+      "after": {
+        "id": "crown_sentinel",
+        "name": "왕관의 수호룡",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 7,
+        "description": "전투의 함성: 내 영웅의 생명력을 6 회복합니다.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "dragon",
+        "detailDescription": "전투의 함성: 내 영웅의 생명력을 6 회복합니다.",
+        "battlecry": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 6
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_088"
+    },
+    {
+      "id": "raking_storm",
+      "decisionId": "D263",
+      "before": {
+        "id": "raking_storm",
+        "name": "휘둘러치기",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "적 하수인 하나에게 피해 4. 나머지 적 하수인에게 피해 1.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damageSplash",
+            "target": "chosen",
+            "amount": 4,
+            "splash": 1,
+            "scope": "enemyMinions"
+          }
+        ]
+      },
+      "after": {
+        "id": "raking_storm",
+        "name": "휘둘러치기",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "선택한 적에게 피해 4, 나머지 적 캐릭터에게 피해 1.",
+        "targetRule": "enemyCharacter",
+        "effects": [
+          {
+            "kind": "damageSplash",
+            "target": "chosen",
+            "amount": 4,
+            "splash": 1,
+            "scope": "enemyCharacters"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_012"
+    },
+    {
+      "id": "star_fall",
+      "decisionId": "D263",
+      "before": {
+        "id": "star_fall",
+        "name": "별빛섬광",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 6,
+        "description": "적 하수인 하나에게 피해 5. 대형 하수인 1장 탐색.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 5
+          },
+          {
+            "kind": "searchDeck",
+            "count": 1,
+            "cardKind": "minion",
+            "minCost": 6
+          }
+        ]
+      },
+      "after": {
+        "id": "star_fall",
+        "name": "별빛섬광",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 6,
+        "description": "캐릭터 하나에게 피해 5. 카드 한 장을 뽑습니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 5
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_173"
+    },
+    {
+      "id": "ironwood_guardian",
+      "decisionId": "D263",
+      "before": {
+        "id": "ironwood_guardian",
+        "name": "무쇠껍질 수호정령",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 8,
+        "attack": 9,
+        "health": 9,
+        "tribe": "elemental",
+        "description": "전함: 내 영웅 생명력 5 회복.",
+        "class": "druid",
+        "detailDescription": "전투의 함성: 내 영웅 생명력 5 회복.",
+        "battlecry": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 5
+          }
+        ]
+      },
+      "after": {
+        "id": "ironwood_guardian",
+        "name": "무쇠껍질 수호정령",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 8,
+        "attack": 8,
+        "health": 8,
+        "tribe": "elemental",
+        "description": "도발",
+        "class": "druid",
+        "detailDescription": "도발",
+        "keywords": [
+          "taunt"
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_232"
+    },
+    {
+      "id": "sacred_spark",
+      "decisionId": "D263",
+      "before": {
+        "id": "sacred_spark",
+        "name": "성스러운 일격",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "적 하수인 하나에게 피해 3.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "sacred_spark",
+        "name": "성스러운 일격",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "캐릭터 하나에게 피해 2.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS1_130"
+    },
+    {
+      "id": "mental_glimpse",
+      "decisionId": "D263",
+      "before": {
+        "id": "mental_glimpse",
+        "name": "마음의 눈",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "상대 손의 무작위 수집 가능 카드 1장의 기본 복사본 획득. 원본 정보는 공개하지 않음.",
+        "effects": [
+          {
+            "kind": "copyEnemyCard",
+            "zone": "hand",
+            "count": 1,
+            "collectibleOnly": true
+          }
+        ]
+      },
+      "after": {
+        "id": "mental_glimpse",
+        "name": "마음의 눈",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "상대 손패의 무작위 카드 한 장을 복사해 내 손에 넣습니다.",
+        "effects": [
+          {
+            "kind": "copyEnemyCard",
+            "zone": "hand",
+            "count": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_003"
+    },
+    {
+      "id": "life_barrier",
+      "decisionId": "D263",
+      "before": {
+        "id": "life_barrier",
+        "name": "신의 권능: 보호막",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "아군 하수인 하나에게 생명력 +2. 카드 1장 뽑기.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 0,
+            "health": 2
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "life_barrier",
+        "name": "신의 권능: 보호막",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "하수인 하나의 생명력을 2 높이고 카드 한 장을 뽑습니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 0,
+            "health": 2
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_004"
+    },
+    {
+      "id": "spirit_doubling",
+      "decisionId": "D263",
+      "before": {
+        "id": "spirit_doubling",
+        "name": "천상의 정신",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "아군 하수인 하나에게 생명력 +4.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 0,
+            "health": 4
+          }
+        ]
+      },
+      "after": {
+        "id": "spirit_doubling",
+        "name": "천상의 정신",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "하수인 하나의 현재 생명력을 두 배로 늘립니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "multiplyHealth",
+            "target": "chosen",
+            "factor": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_236"
+    },
+    {
+      "id": "ancestral_renewal",
+      "decisionId": "D263",
+      "before": {
+        "id": "ancestral_renewal",
+        "name": "선인의 치유력",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "아군 하수인 하나를 완전 회복시키고 도발 부여.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "healFull",
+            "target": "chosen"
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "taunt"
+          }
+        ]
+      },
+      "after": {
+        "id": "ancestral_renewal",
+        "name": "선인의 치유력",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "하수인 하나의 생명력을 완전히 회복시키고 도발을 부여합니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "healFull",
+            "target": "chosen"
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "taunt"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_041"
+    },
+    {
+      "id": "wind_oracle",
+      "decisionId": "D263",
+      "before": {
+        "id": "wind_oracle",
+        "name": "산호의 전령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "전함: 다른 아군 하수인 하나에게 이번 턴 질풍 부여.",
+        "attack": 3,
+        "health": 4,
+        "tribe": "murloc",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 질풍 부여.",
+        "targetRule": "friendlyMinion",
+        "battlecry": [
+          {
+            "kind": "limitedWindfury",
+            "target": "chosen",
+            "minionsOnlyOnSecondAttack": false
+          }
+        ]
+      },
+      "after": {
+        "id": "wind_oracle",
+        "name": "산호의 전령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "전투의 함성: 아군 하수인 하나에게 질풍을 부여합니다.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "murloc",
+        "detailDescription": "전투의 함성: 아군 하수인 하나에게 질풍을 부여합니다.",
+        "targetRule": "friendlyMinion",
+        "battlecry": [
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "windfury"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_587"
+    },
+    {
+      "id": "flame_spirit",
+      "decisionId": "D263",
+      "before": {
+        "id": "flame_spirit",
+        "name": "불의 정령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 6,
+        "description": "전함: 적 하수인 하나에게 피해 3.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "elemental",
+        "detailDescription": "전투의 함성: 적 하수인 하나에게 피해 3.",
+        "targetRule": "enemyMinion",
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "flame_spirit",
+        "name": "불의 정령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 6,
+        "description": "전투의 함성: 캐릭터 하나에게 피해 3.",
+        "attack": 6,
+        "health": 5,
+        "tribe": "elemental",
+        "detailDescription": "전투의 함성: 캐릭터 하나에게 피해 3.",
+        "targetRule": "anyCharacter",
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_042"
+    },
+    {
+      "id": "demon_pact",
+      "decisionId": "D263",
+      "before": {
+        "id": "demon_pact",
+        "name": "희생의 서약",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "아군 악마 또는 언데드 하나 처치. 성공 시 내 영웅 생명력 4 회복.",
+        "targetRule": "friendlyDemonOrUndeadMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 4,
+            "condition": {
+              "kind": "chosenDied"
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "demon_pact",
+        "name": "희생의 서약",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "악마 하나를 제거하고 내 영웅 생명력을 5 회복합니다.",
+        "targetRule": "demonMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 5
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_NEW1_003"
+    },
+    {
+      "id": "tempting_fiend",
+      "decisionId": "D263",
+      "before": {
+        "id": "tempting_fiend",
+        "name": "지옥파수견",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "전함: 내 영웅에게 피해 3.",
+        "attack": 4,
+        "health": 3,
+        "tribe": "demon",
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "friendlyHero",
+            "amount": 3
+          }
+        ],
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 3."
+      },
+      "after": {
+        "id": "tempting_fiend",
+        "name": "지옥파수견",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "전투의 함성: 무작위 손패 한 장을 버립니다.",
+        "attack": 4,
+        "health": 3,
+        "tribe": "demon",
+        "battlecry": [
+          {
+            "kind": "discard",
+            "amount": 1
+          }
+        ],
+        "detailDescription": "전투의 함성: 무작위 손패 한 장을 버립니다."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_306"
+    },
+    {
+      "id": "life_siphon",
+      "decisionId": "D263",
+      "before": {
+        "id": "life_siphon",
+        "name": "생명력 흡수",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "적 하수인 하나에게 피해 3. 내 영웅 생명력 3 회복.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "life_siphon",
+        "name": "생명력 흡수",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "캐릭터 하나에게 피해 2. 내 영웅 생명력을 2 회복합니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 2
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_061"
+    },
+    {
+      "id": "shadow_lance",
+      "decisionId": "D263",
+      "before": {
+        "id": "shadow_lance",
+        "name": "어둠의 화살",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "하수인 하나에게 피해 5.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 5
+          }
+        ]
+      },
+      "after": {
+        "id": "shadow_lance",
+        "name": "어둠의 화살",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "하수인 하나에게 피해 4.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_057"
+    },
+    {
+      "id": "prey_mark",
+      "decisionId": "D263",
+      "before": {
+        "id": "prey_mark",
+        "name": "사냥꾼의 징표",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "적 하수인 하나의 현재 및 최대 생명력을 1로 설정.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "setStats",
+            "target": "chosen",
+            "health": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "prey_mark",
+        "name": "사냥꾼의 징표",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "하수인 하나의 생명력을 1로 바꿉니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "setStats",
+            "target": "chosen",
+            "health": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_084"
+    },
+    {
+      "id": "double_volley",
+      "decisionId": "D263",
+      "before": {
+        "id": "double_volley",
+        "name": "일제 사격",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "서로 다른 적 하수인 최대 2기를 선택하여 각각 피해 3.",
+        "effects": [
+          {
+            "kind": "damageSplit",
+            "amount": 3,
+            "second": "chosen"
+          }
+        ],
+        "targetRule": "enemyMinion"
+      },
+      "after": {
+        "id": "double_volley",
+        "name": "일제 사격",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다.",
+        "effects": [
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_DS1_183"
+    },
+    {
+      "id": "tundra_beast",
+      "decisionId": "D263",
+      "before": {
+        "id": "tundra_beast",
+        "name": "툰드라 코뿔소",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "다른 아군 야수에게 속공 부여.",
+        "attack": 3,
+        "health": 5,
+        "tribe": "beast",
+        "rushAuraTribe": "beast"
+      },
+      "after": {
+        "id": "tundra_beast",
+        "name": "툰드라 코뿔소",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "내 야수 모두에게 돌진을 부여하는 지속 효과.",
+        "attack": 2,
+        "health": 5,
+        "tribe": "beast",
+        "chargeAuraTribe": "beast"
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_DS1_178"
+    },
+    {
+      "id": "tracking_trail",
+      "decisionId": "D263",
+      "before": {
+        "id": "tracking_trail",
+        "name": "추적",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "덱 맨 위 최대 3장 중 1장을 선택해 손에 넣고, 나머지는 원래 순서대로 덱 맨 아래에 둡니다.",
+        "effects": [
+          {
+            "kind": "chooseTopDeck",
+            "count": 3,
+            "bottomOthers": true
+          }
+        ]
+      },
+      "after": {
+        "id": "tracking_trail",
+        "name": "추적",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "덱 맨 위의 카드 최대 세 장 중 하나를 손패에 넣고 나머지는 버립니다.",
+        "effects": [
+          {
+            "kind": "chooseTopDeck",
+            "count": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_DS1_184"
+    },
+    {
+      "id": "inner_wrath",
+      "decisionId": "D263",
+      "before": {
+        "id": "inner_wrath",
+        "name": "내면의 분노",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 0,
+        "description": "아군 하수인 하나에 피해 1 및 공격력 +2.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 1
+          },
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 2,
+            "health": 0
+          }
+        ]
+      },
+      "after": {
+        "id": "inner_wrath",
+        "name": "내면의 분노",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 0,
+        "description": "하수인 하나에게 피해 1을 주고 공격력을 2 높입니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 1
+          },
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 2,
+            "health": 0
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_607"
+    },
+    {
+      "id": "battle_frenzy",
+      "decisionId": "D263",
+      "before": {
+        "id": "battle_frenzy",
+        "name": "광란",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득.",
+        "targetRule": "friendlyDamagedMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 2,
+            "health": 3
+          },
+          {
+            "kind": "awardArmorOnKill",
+            "target": "chosen",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "battle_frenzy",
+        "name": "광란",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "부상당한 하수인 하나에게 +3/+3.",
+        "targetRule": "damagedMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 3,
+            "health": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_104"
+    },
+    {
+      "id": "battle_rage",
+      "decisionId": "D263",
+      "before": {
+        "id": "battle_rage",
+        "name": "전투 격노",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "부상당한 아군 캐릭터 2명당 카드 1장 뽑기(올림). 최대 3장.",
+        "effects": [
+          {
+            "kind": "draw",
+            "amount": 1,
+            "per": "damagedFriendlyCharacters",
+            "divisor": 2,
+            "cap": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "battle_rage",
+        "name": "전투 격노",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "부상당한 아군 캐릭터 수만큼 카드를 뽑습니다.",
+        "effects": [
+          {
+            "kind": "draw",
+            "amount": 1,
+            "per": "damagedFriendlyCharacters"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_392"
+    },
+    {
+      "id": "war_smith",
+      "decisionId": "D263",
+      "before": {
+        "id": "war_smith",
+        "name": "함선 대장장이",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 4,
+        "description": "전함: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "pirate",
+        "battlecry": [
+          {
+            "kind": "armor",
+            "amount": 2,
+            "condition": {
+              "kind": "hasWeapon"
+            }
+          },
+          {
+            "kind": "buffWeapon",
+            "attack": 0,
+            "durability": 1,
+            "condition": {
+              "kind": "hasWeapon"
+            }
+          },
+          {
+            "kind": "equip",
+            "attack": 2,
+            "durability": 2,
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "hasWeapon"
+              }
+            }
+          }
+        ],
+        "detailDescription": "전투의 함성: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득."
+      },
+      "after": {
+        "id": "war_smith",
+        "name": "함선 대장장이",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 4,
+        "description": "전투의 함성: 2/2 무기를 장착합니다.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "pirate",
+        "battlecry": [
+          {
+            "kind": "equip",
+            "attack": 2,
+            "durability": 2
+          }
+        ],
+        "detailDescription": "전투의 함성: 2/2 무기를 장착합니다."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_398"
+    },
+    {
+      "id": "mortal_blow",
+      "decisionId": "D263",
+      "before": {
+        "id": "mortal_blow",
+        "name": "필사의 일격",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정).",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4,
+            "bonusIf": {
+              "condition": {
+                "kind": "all",
+                "conditions": [
+                  {
+                    "kind": "heroAttacked",
+                    "minionOnly": true
+                  },
+                  {
+                    "kind": "chosenMinion"
+                  }
+                ]
+              },
+              "amount": 2
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "mortal_blow",
+        "name": "필사의 일격",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "캐릭터 하나에게 피해 4. 내 영웅 생명력이 12 이하이면 피해 6.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4,
+            "bonusIfHeroHealthAtMost": {
+              "health": 12,
+              "amount": 2
+            }
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_408"
+    },
+    {
+      "id": "return_to_earth",
+      "decisionId": "D263",
+      "before": {
+        "id": "return_to_earth",
+        "name": "자연화",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 2,
+        "description": "적 하수인 하나를 처치하고 상대가 카드 2장 뽑기.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          },
+          {
+            "kind": "draw",
+            "amount": 2,
+            "side": "enemy"
+          }
+        ]
+      },
+      "after": {
+        "id": "return_to_earth",
+        "name": "자연화",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 1,
+        "description": "하수인 하나를 제거하고 상대에게 카드 두 장을 뽑게 합니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "destroy",
+            "target": "chosen"
+          },
+          {
+            "kind": "draw",
+            "amount": 2,
+            "side": "enemy"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_161"
+    },
+    {
+      "id": "forest_soul",
+      "decisionId": "D263",
+      "before": {
+        "id": "forest_soul",
+        "name": "숲의 영혼",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 4,
+        "description": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽메: 2/2 나무 정령 소환 부여.",
+        "effects": [
+          {
+            "kind": "grantDeathrattleSummon",
+            "target": "friendlyMinions",
+            "cardId": "tree_spirit",
+            "limit": 3,
+            "preferCollectible": true
+          }
+        ],
+        "detailDescription": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽음의 메아리: 2/2 나무 정령 소환 부여."
+      },
+      "after": {
+        "id": "forest_soul",
+        "name": "숲의 영혼",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 4,
+        "description": "아군 하수인 전부에게 죽음의 메아리: 2/2 나무 정령 소환.",
+        "effects": [
+          {
+            "kind": "grantDeathrattleSummon",
+            "target": "friendlyMinions",
+            "cardId": "tree_spirit"
+          }
+        ],
+        "detailDescription": "아군 하수인 전부에게 죽음의 메아리: 2/2 나무 정령 소환."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_158"
+    },
+    {
+      "id": "shape_guardian",
+      "decisionId": "D263",
+      "before": {
+        "id": "shape_guardian",
+        "name": "발톱의 드루이드",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 5,
+        "description": "선택: 발톱 야수 형태(4/4, 속공) / 수호 야수 형태(4/6, 도발). 두 형태 모두 야수.",
+        "attack": 4,
+        "health": 4,
+        "tribe": "none",
+        "choices": [
+          {
+            "label": "발톱 야수 형태",
+            "effects": [
+              {
+                "kind": "transform",
+                "target": "self",
+                "cardId": "claw_form"
+              }
+            ]
+          },
+          {
+            "label": "수호 야수 형태",
+            "effects": [
+              {
+                "kind": "transform",
+                "target": "self",
+                "cardId": "guard_form"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "shape_guardian",
+        "name": "발톱의 드루이드",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 5,
+        "description": "선택: 4/4 돌진 형태 / 4/6 도발 형태.",
+        "attack": 4,
+        "health": 4,
+        "tribe": "none",
+        "choices": [
+          {
+            "label": "발톱 야수 형태",
+            "effects": [
+              {
+                "kind": "transform",
+                "target": "self",
+                "cardId": "claw_form"
+              }
+            ]
+          },
+          {
+            "label": "수호 야수 형태",
+            "effects": [
+              {
+                "kind": "transform",
+                "target": "self",
+                "cardId": "guard_form"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_165"
+    },
+    {
+      "id": "fertile_land",
+      "decisionId": "D263",
+      "before": {
+        "id": "fertile_land",
+        "name": "육성",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득.",
+        "choices": [
+          {
+            "label": "빈 마나 수정 2개",
+            "effects": [
+              {
+                "kind": "gainCrystal",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "label": "카드 2장과 방어도 3",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 2
+              },
+              {
+                "kind": "armor",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "fertile_land",
+        "name": "육성",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "선택: 채워진 마나 수정 2개 / 카드 3장 뽑기.",
+        "choices": [
+          {
+            "label": "마나 수정 2",
+            "effects": [
+              {
+                "kind": "gainCrystal",
+                "amount": 2,
+                "filled": true
+              }
+            ]
+          },
+          {
+            "label": "카드 3장",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 3
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_164"
+    },
+    {
+      "id": "dust_wraith",
+      "decisionId": "D263",
+      "before": {
+        "id": "dust_wraith",
+        "name": "먼지 악령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "질풍. 과부하 (1).",
+        "attack": 2,
+        "health": 2,
+        "tribe": "elemental",
+        "keywords": [
+          "windfury"
+        ],
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "dust_wraith",
+        "name": "먼지 악령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "질풍. 과부하 (2).",
+        "attack": 3,
+        "health": 1,
+        "tribe": "elemental",
+        "keywords": [
+          "windfury"
+        ],
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_243"
+    },
+    {
+      "id": "forked_bolt",
+      "decisionId": "D263",
+      "before": {
+        "id": "forked_bolt",
+        "name": "갈래 번개",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 2
+          },
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "forked_bolt",
+        "name": "갈래 번개",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 2
+          },
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_251"
+    },
+    {
+      "id": "storm_elemental",
+      "decisionId": "D263",
+      "before": {
+        "id": "storm_elemental",
+        "name": "속박 풀린 정령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 3,
+        "description": "내 턴에 처음 과부하 카드 사용 시 +1/+1. 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 공격력 +1.",
+        "attack": 2,
+        "health": 4,
+        "tribe": "elemental",
+        "triggers": [
+          {
+            "event": "friendlyOverloadCardPlayed",
+            "activeOnly": true,
+            "oncePerTurn": true,
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 1,
+                "health": 1
+              }
+            ]
+          }
+        ],
+        "startTurn": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 1,
+            "health": 0,
+            "condition": {
+              "kind": "lockedMana",
+              "minCount": 2
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "storm_elemental",
+        "name": "속박 풀린 정령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 3,
+        "description": "과부하 카드 사용 때마다 +1/+1.",
+        "attack": 2,
+        "health": 4,
+        "tribe": "elemental",
+        "triggers": [
+          {
+            "event": "friendlyOverloadCardPlayed",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 1,
+                "health": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_258"
+    },
+    {
+      "id": "lava_burst",
+      "decisionId": "D263",
+      "before": {
+        "id": "lava_burst",
+        "name": "용암 폭발",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "캐릭터 하나에게 피해 5. 과부하 (2).",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 5
+          },
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "lava_burst",
+        "name": "용암 폭발",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "캐릭터 하나에게 피해 5. 과부하 (2).",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 2
+          },
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 5
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_241"
+    },
+    {
+      "id": "spirit_pack",
+      "decisionId": "D263",
+      "before": {
+        "id": "spirit_pack",
+        "name": "야수 정령",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "2/3 도발 늑대 둘 소환. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "summon",
+            "cardId": "spirit_wolf",
+            "count": 2
+          },
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "spirit_pack",
+        "name": "야수 정령",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "2/3 도발 늑대 둘 소환. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 2
+          },
+          {
+            "kind": "summon",
+            "cardId": "spirit_wolf",
+            "count": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_248"
+    },
+    {
+      "id": "mana_tide",
+      "decisionId": "D263",
+      "before": {
+        "id": "mana_tide",
+        "name": "마나 해일 토템",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기.",
+        "attack": 0,
+        "health": 4,
+        "tribe": "totem",
+        "endTurn": [
+          {
+            "kind": "draw",
+            "amount": 1,
+            "condition": {
+              "kind": "friendlyTribe",
+              "tribe": "totem"
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "mana_tide",
+        "name": "마나 해일 토템",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "내 턴 종료마다 카드 한 장 뽑기.",
+        "attack": 0,
+        "health": 3,
+        "tribe": "totem",
+        "endTurn": [
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_575"
+    },
+    {
+      "id": "ancestor_spirit",
+      "decisionId": "D263",
+      "before": {
+        "id": "ancestor_spirit",
+        "name": "고대의 영혼",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "아군 하수인 하나에 죽메: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "grantDeathrattleSummon",
+            "target": "chosen",
+            "unique": true
+          }
+        ],
+        "detailDescription": "아군 하수인 하나에 죽음의 메아리: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가."
+      },
+      "after": {
+        "id": "ancestor_spirit",
+        "name": "고대의 영혼",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "하수인 하나에게 죽음의 메아리: 같은 하수인 다시 소환.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "grantDeathrattleSummon",
+            "target": "chosen"
+          }
+        ],
+        "detailDescription": "하수인 하나에게 죽음의 메아리: 같은 하수인 다시 소환."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_038"
+    },
+    {
+      "id": "overpower",
+      "decisionId": "D263",
+      "before": {
+        "id": "overpower",
+        "name": "압도적인 힘",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "common",
+        "cost": 1,
+        "description": "아군 하수인 하나에 이번 턴 +3/+3. 턴 종료 시 그 하수인 처치.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "temporaryStats",
+            "target": "chosen",
+            "attack": 3,
+            "health": 3
+          },
+          {
+            "kind": "deferredDestroy",
+            "target": "chosen",
+            "timing": "endTurn"
+          }
+        ]
+      },
+      "after": {
+        "id": "overpower",
+        "name": "압도적인 힘",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "common",
+        "cost": 1,
+        "description": "아군 하수인 하나에게 +4/+4. 내 턴 종료에 제거됩니다.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 4,
+            "health": 4
+          },
+          {
+            "kind": "deferredDestroy",
+            "target": "chosen",
+            "timing": "endTurn"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_316"
+    },
+    {
+      "id": "demon_seek",
+      "decisionId": "D263",
+      "before": {
+        "id": "demon_seek",
+        "name": "악마 감지",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "common",
+        "cost": 3,
+        "description": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복.",
+        "effects": [
+          {
+            "kind": "searchDeck",
+            "cardKind": "minion",
+            "count": 2,
+            "minCost": 0,
+            "tribe": "demon"
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 2,
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "lastSearch",
+                "min": 2
+              }
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "demon_seek",
+        "name": "악마 감지",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "common",
+        "cost": 3,
+        "description": "덱에서 악마 2장을 뽑습니다. 부족하면 1/1 임프를 보충합니다.",
+        "effects": [
+          {
+            "kind": "drawTribe",
+            "tribe": "demon",
+            "count": 2,
+            "fallbackCardId": "lesser_imp"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_317"
+    },
+    {
+      "id": "demon_gate",
+      "decisionId": "D263",
+      "before": {
+        "id": "demon_gate",
+        "name": "묘역의 문지기",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "common",
+        "cost": 4,
+        "description": "내 턴에 처음 직접 내는 대형 악마의 비용 2 감소. 최소 2마나. 동일 효과 중첩 불가.",
+        "attack": 1,
+        "health": 4,
+        "tribe": "undead",
+        "costAuras": [
+          {
+            "kind": "minion",
+            "side": "friendly",
+            "amount": -2,
+            "minimum": 2,
+            "tribe": "demon",
+            "minCost": 6,
+            "firstTribeOnly": true,
+            "unique": true
+          }
+        ]
+      },
+      "after": {
+        "id": "demon_gate",
+        "name": "묘역의 문지기",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "common",
+        "cost": 4,
+        "description": "내 하수인 비용 -2. 이 효과로 1 미만이 되지 않습니다.",
+        "attack": 0,
+        "health": 4,
+        "tribe": "undead",
+        "costAuras": [
+          {
+            "kind": "minion",
+            "side": "friendly",
+            "amount": -2,
+            "minimum": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_315"
+    },
+    {
+      "id": "fel_guard",
+      "decisionId": "D263",
+      "before": {
+        "id": "fel_guard",
+        "name": "지옥수호병",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "도발. 전함: 내 영웅에게 피해 3.",
+        "attack": 3,
+        "health": 5,
+        "tribe": "demon",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "friendlyHero",
+            "amount": 3
+          }
+        ],
+        "detailDescription": "도발. 전투의 함성: 내 영웅에게 피해 3."
+      },
+      "after": {
+        "id": "fel_guard",
+        "name": "지옥수호병",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "도발. 전투의 함성: 내 마나 수정 1개 잃음.",
+        "attack": 3,
+        "health": 5,
+        "tribe": "demon",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "loseCrystal",
+            "amount": 1
+          }
+        ],
+        "detailDescription": "도발. 전투의 함성: 내 마나 수정 1개 잃음."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_301"
+    },
+    {
+      "id": "void_devourer",
+      "decisionId": "D263",
+      "before": {
+        "id": "void_devourer",
+        "name": "공허의 괴물",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "demon",
+        "choices": [
+          {
+            "label": "인접 아군 하수인 처치",
+            "targetRule": "friendlyAdjacentMinion",
+            "effects": [
+              {
+                "kind": "consumeChosen",
+                "target": "chosen"
+              }
+            ]
+          },
+          {
+            "label": "대상 없이 내기",
+            "effects": [
+              {
+                "kind": "noEffect"
+              }
+            ]
+          }
+        ],
+        "detailDescription": "전투의 함성: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득."
+      },
+      "after": {
+        "id": "void_devourer",
+        "name": "공허의 괴물",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "demon",
+        "detailDescription": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다.",
+        "battlecry": [
+          {
+            "kind": "consumeAdjacent"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_304"
+    },
+    {
+      "id": "shadow_flame",
+      "decisionId": "D263",
+      "before": {
+        "id": "shadow_flame",
+        "name": "암흑불길",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "아군 하수인 하나를 처치하고 사망 직전 공격력만큼 모든 적 하수인에게 피해(최대 8).",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "sacrificeBlast",
+            "target": "chosen",
+            "cap": 8
+          }
+        ]
+      },
+      "after": {
+        "id": "shadow_flame",
+        "name": "암흑불길",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "아군 하수인 하나를 제거하고 그 공격력만큼 적 하수인 전부에게 피해.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "sacrificeBlast",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_303"
+    },
+    {
+      "id": "doom_guard",
+      "decisionId": "D263",
+      "before": {
+        "id": "doom_guard",
+        "name": "파멸수호병",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "돌진. 전함: 무작위 손패 2장 버림.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "demon",
+        "detailDescription": "돌진. 전투의 함성: 무작위 손패 2장 버림.",
+        "keywords": [
+          "charge"
+        ],
+        "battlecry": [
+          {
+            "kind": "discard",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "doom_guard",
+        "name": "파멸수호병",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "돌진. 전투의 함성: 무작위 손패 두 장 버림.",
+        "attack": 5,
+        "health": 7,
+        "tribe": "demon",
+        "detailDescription": "돌진. 전투의 함성: 무작위 손패 두 장 버림.",
+        "keywords": [
+          "charge"
+        ],
+        "battlecry": [
+          {
+            "kind": "discard",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_310"
+    },
+    {
+      "id": "healing_circle",
+      "decisionId": "D263",
+      "before": {
+        "id": "healing_circle",
+        "name": "치유의 마법진",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 1,
+        "description": "모든 하수인 생명력 4 회복.",
+        "effects": [
+          {
+            "kind": "heal",
+            "target": "allMinions",
+            "amount": 4
+          }
+        ]
+      },
+      "after": {
+        "id": "healing_circle",
+        "name": "치유의 마법진",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 0,
+        "description": "모든 하수인 생명력 4 회복.",
+        "effects": [
+          {
+            "kind": "heal",
+            "target": "allMinions",
+            "amount": 4
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_621"
+    },
+    {
+      "id": "light_entity",
+      "decisionId": "D263",
+      "before": {
+        "id": "light_entity",
+        "name": "빛의 정령",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 4,
+        "description": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회).",
+        "attack": 2,
+        "health": 5,
+        "tribe": "elemental",
+        "triggers": [
+          {
+            "event": "selfHealed",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 2,
+                "health": 0
+              }
+            ],
+            "activeOnly": true,
+            "oncePerTurn": true,
+            "minAmount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "light_entity",
+        "name": "빛의 정령",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 4,
+        "description": "공격력이 자신의 현재 생명력과 같습니다.",
+        "attack": 0,
+        "health": 5,
+        "tribe": "elemental",
+        "attackEqualsHealth": true
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_335"
+    },
+    {
+      "id": "temple_guardian",
+      "decisionId": "D263",
+      "before": {
+        "id": "temple_guardian",
+        "name": "성전의 치유룡",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 6,
+        "description": "전함: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운 시 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3).",
+        "attack": 5,
+        "health": 7,
+        "tribe": "dragon",
+        "targetRule": "friendlyMinion",
+        "battlecry": [
+          {
+            "kind": "heal",
+            "target": "chosen",
+            "amount": 3,
+            "onActual": {
+              "attackFromHealCap": 3
+            },
+            "bonusIf": {
+              "condition": {
+                "kind": "dragonHand"
+              },
+              "amount": 1
+            }
+          }
+        ],
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운: 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3)."
+      },
+      "after": {
+        "id": "temple_guardian",
+        "name": "성전의 치유룡",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 6,
+        "description": "전투의 함성: 아군 하수인 하나 생명력 +3.",
+        "attack": 6,
+        "health": 6,
+        "tribe": "dragon",
+        "targetRule": "friendlyMinion",
+        "battlecry": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 0,
+            "health": 3
+          }
+        ],
+        "detailDescription": "전투의 함성: 아군 하수인 하나 생명력 +3."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_623"
+    },
+    {
+      "id": "inner_light",
+      "decisionId": "D263",
+      "before": {
+        "id": "inner_light",
+        "name": "내면의 열정",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 1,
+        "description": "아군 하수인 하나 공격력 +1. 현재 생명력이 5 이상이면 공격력 +2 추가.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 1,
+            "health": 0
+          },
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 2,
+            "health": 0,
+            "condition": {
+              "kind": "chosenHealth",
+              "min": 5
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "inner_light",
+        "name": "내면의 열정",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "common",
+        "cost": 1,
+        "description": "하수인 하나의 공격력을 현재 생명력과 같게 설정.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "attackToHealth",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS1_129"
+    },
+    {
+      "id": "light_well",
+      "decisionId": "D263",
+      "before": {
+        "id": "light_well",
+        "name": "묘역의 치유등",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모 시 대신 4 회복. 동률 무작위.",
+        "attack": 0,
+        "health": 5,
+        "tribe": "undead",
+        "startTurn": [
+          {
+            "kind": "heal",
+            "target": "lowestDamagedFriendlyCharacter",
+            "amount": 3,
+            "bonusIf": {
+              "condition": {
+                "kind": "undeadDeath",
+                "when": "previousOpponentTurn"
+              },
+              "amount": 1
+            }
+          }
+        ],
+        "detailDescription": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모: 대신 4 회복. 동률 무작위."
+      },
+      "after": {
+        "id": "light_well",
+        "name": "묘역의 치유등",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복.",
+        "attack": 0,
+        "health": 5,
+        "tribe": "undead",
+        "startTurn": [
+          {
+            "kind": "heal",
+            "target": "randomDamagedFriendlyCharacter",
+            "amount": 3
+          }
+        ],
+        "detailDescription": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_341"
+    },
+    {
+      "id": "shadow_healer",
+      "decisionId": "D263",
+      "before": {
+        "id": "shadow_healer",
+        "name": "아키나이 영혼사제",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "내 턴에 적 캐릭터를 대상으로 하는 내 회복 효과는 대신 같은 양의 피해를 줌. 아군 회복은 정상 처리.",
+        "attack": 3,
+        "health": 5,
+        "tribe": "none",
+        "healingToDamageEnemyOnly": true
+      },
+      "after": {
+        "id": "shadow_healer",
+        "name": "아키나이 영혼사제",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "내 치유 효과가 대신 피해를 줍니다.",
+        "attack": 3,
+        "health": 5,
+        "tribe": "none",
+        "healingToDamage": true
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_591"
+    },
+    {
+      "id": "ice_lance",
+      "decisionId": "D263",
+      "before": {
+        "id": "ice_lance",
+        "name": "얼음창",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 1,
+        "description": "적 하수인 하나를 빙결. 이미 빙결 상태라면 대신 피해 4.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4,
+            "condition": {
+              "kind": "chosenFrozen"
+            }
+          },
+          {
+            "kind": "freeze",
+            "target": "chosen",
+            "condition": {
+              "kind": "chosenFrozen",
+              "negate": true
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "ice_lance",
+        "name": "얼음창",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 1,
+        "description": "캐릭터 하나를 빙결. 이미 빙결이면 대신 피해 4.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 4,
+            "condition": {
+              "kind": "chosenFrozen"
+            }
+          },
+          {
+            "kind": "freeze",
+            "target": "chosen",
+            "condition": {
+              "kind": "chosenFrozen",
+              "negate": true
+            }
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_031"
+    },
+    {
+      "id": "mana_wyrm",
+      "decisionId": "D263",
+      "before": {
+        "id": "mana_wyrm",
+        "name": "마력 불씨",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 1,
+        "description": "내 턴에 처음 주문을 사용하면 공격력 +1.",
+        "attack": 1,
+        "health": 3,
+        "tribe": "elemental",
+        "triggers": [
+          {
+            "event": "friendlySpellPlayed",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 1,
+                "health": 0
+              }
+            ],
+            "activeOnly": true,
+            "oncePerTurn": true
+          }
+        ]
+      },
+      "after": {
+        "id": "mana_wyrm",
+        "name": "마력 불씨",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 1,
+        "description": "내 주문 사용마다 공격력 +1.",
+        "attack": 1,
+        "health": 3,
+        "tribe": "elemental",
+        "triggers": [
+          {
+            "event": "friendlySpellPlayed",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 1,
+                "health": 0
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_NEW1_012"
+    },
+    {
+      "id": "cold_cone",
+      "decisionId": "D263",
+      "before": {
+        "id": "cold_cone",
+        "name": "냉기 돌풍",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 4,
+        "description": "적 하수인 하나와 양옆 적 하수인을 빙결시키고 피해 2.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "freeze",
+            "target": "chosenAndAdjacent"
+          },
+          {
+            "kind": "damage",
+            "target": "chosenAndAdjacent",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "cold_cone",
+        "name": "냉기 돌풍",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 4,
+        "description": "하수인 하나와 양옆 하수인을 빙결시키고 피해 1.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "freeze",
+            "target": "chosenAndAdjacent"
+          },
+          {
+            "kind": "damage",
+            "target": "chosenAndAdjacent",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_275"
+    },
+    {
+      "id": "mirror_entity",
+      "decisionId": "D263",
+      "before": {
+        "id": "mirror_entity",
+        "name": "거울상",
+        "kind": "secret",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 3,
+        "description": "비밀: 상대가 하수인을 직접 내면 전함 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득.",
+        "trigger": "enemyPlayMinion",
+        "effects": [
+          {
+            "kind": "copyBasicMinion",
+            "from": "event",
+            "minCostForArmor": 6,
+            "placeArmor": 5
+          }
+        ],
+        "detailDescription": "비밀: 상대가 하수인을 직접 내면 전투의 함성 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득."
+      },
+      "after": {
+        "id": "mirror_entity",
+        "name": "거울상",
+        "kind": "secret",
+        "class": "mage",
+        "rarity": "common",
+        "cost": 3,
+        "description": "비밀: 적이 하수인을 내면 복사본 소환.",
+        "trigger": "enemyPlayMinion",
+        "effects": [
+          {
+            "kind": "copyEventMinion"
+          }
+        ],
+        "detailDescription": "비밀: 적이 하수인을 내면 복사본 소환.",
+        "needsBoardSpace": true
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_294"
+    },
+    {
+      "id": "ether_mage",
+      "decisionId": "D263",
+      "before": {
+        "id": "ether_mage",
+        "name": "결계 정령",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명 시 대신 방어도 1 획득.",
+        "attack": 3,
+        "health": 4,
+        "tribe": "elemental",
+        "endTurn": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 1,
+            "health": 1,
+            "condition": {
+              "kind": "hasSecret"
+            }
+          },
+          {
+            "kind": "armor",
+            "amount": 1,
+            "condition": {
+              "kind": "any",
+              "conditions": [
+                {
+                  "kind": "hasSecret"
+                },
+                {
+                  "kind": "resonance"
+                }
+              ]
+            }
+          }
+        ],
+        "detailDescription": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명이면 대신 방어도 1 획득."
+      },
+      "after": {
+        "id": "ether_mage",
+        "name": "결계 정령",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "내 턴 종료 시 비밀이 있다면 +2/+2.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "elemental",
+        "endTurn": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 2,
+            "health": 2,
+            "condition": {
+              "kind": "hasSecret"
+            }
+          }
+        ],
+        "detailDescription": "내 턴 종료 시 비밀이 있다면 +2/+2."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_274"
+    },
+    {
+      "id": "scavenger",
+      "decisionId": "D263",
+      "before": {
+        "id": "scavenger",
+        "name": "청소부 하이에나",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 2,
+        "description": "다른 아군 야수가 전투로 사망할 때마다 +1/+1.",
+        "attack": 2,
+        "health": 2,
+        "tribe": "beast",
+        "triggers": [
+          {
+            "event": "friendlyMinionDied",
+            "tribe": "beast",
+            "combatOnly": true,
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 1,
+                "health": 1
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "scavenger",
+        "name": "청소부 하이에나",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 2,
+        "description": "다른 아군 야수 사망마다 +2/+1.",
+        "attack": 2,
+        "health": 2,
+        "tribe": "beast",
+        "triggers": [
+          {
+            "event": "friendlyMinionDied",
+            "tribe": "beast",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 2,
+                "health": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_531"
+    },
+    {
+      "id": "hound_release",
+      "decisionId": "D263",
+      "before": {
+        "id": "hound_release",
+        "name": "개들을 풀어라",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 3,
+        "description": "적 하수인 수만큼 1/1 속공 사냥개 소환. 최대 5기.",
+        "effects": [
+          {
+            "kind": "summon",
+            "cardId": "hound_token",
+            "count": 1,
+            "per": "enemyMinions",
+            "limit": 5
+          }
+        ]
+      },
+      "after": {
+        "id": "hound_release",
+        "name": "개들을 풀어라",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 3,
+        "description": "적 하수인 수만큼 1/1 돌진 사냥개 소환.",
+        "effects": [
+          {
+            "kind": "summon",
+            "cardId": "hound_token",
+            "count": 1,
+            "per": "enemyMinions"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_538"
+    },
+    {
+      "id": "misdirection",
+      "decisionId": "D263",
+      "before": {
+        "id": "misdirection",
+        "name": "눈속임",
+        "kind": "secret",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음.",
+        "trigger": "enemyAttackHero",
+        "needsMinionAttacker": true,
+        "needsFriendlyMinion": true,
+        "effects": [
+          {
+            "kind": "redirectToFriendly"
+          }
+        ]
+      },
+      "after": {
+        "id": "misdirection",
+        "name": "눈속임",
+        "kind": "secret",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "비밀: 내 영웅 공격 시 공격 대상을 다른 무작위 캐릭터로 바꿈.",
+        "trigger": "enemyAttackHero",
+        "effects": [
+          {
+            "kind": "redirectAttackRandom"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_533"
+    },
+    {
+      "id": "highmane",
+      "decisionId": "D263",
+      "before": {
+        "id": "highmane",
+        "name": "사바나 사자",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 6,
+        "description": "죽메: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "beast",
+        "deathrattle": [
+          {
+            "kind": "summon",
+            "cardId": "hyena_token",
+            "count": 2,
+            "keyword": "taunt",
+            "condition": {
+              "kind": "sourceCombatDeath"
+            }
+          },
+          {
+            "kind": "summon",
+            "cardId": "hyena_token",
+            "count": 2,
+            "condition": {
+              "kind": "not",
+              "condition": {
+                "kind": "sourceCombatDeath"
+              }
+            }
+          }
+        ],
+        "detailDescription": "죽음의 메아리: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여."
+      },
+      "after": {
+        "id": "highmane",
+        "name": "사바나 사자",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 6,
+        "description": "죽음의 메아리: 2/2 하이에나 둘 소환.",
+        "attack": 6,
+        "health": 5,
+        "tribe": "beast",
+        "deathrattle": [
+          {
+            "kind": "summon",
+            "cardId": "hyena_token",
+            "count": 2
+          }
+        ],
+        "detailDescription": "죽음의 메아리: 2/2 하이에나 둘 소환."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_534"
+    },
+    {
+      "id": "flare",
+      "decisionId": "D263",
+      "before": {
+        "id": "flare",
+        "name": "섬광",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "적 하수인 은신 해제 및 적 비밀 제거. 카드 1장 뽑기.",
+        "effects": [
+          {
+            "kind": "removeStealth",
+            "target": "enemyMinions"
+          },
+          {
+            "kind": "destroyEnemySecrets"
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "flare",
+        "name": "섬광",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "rare",
+        "cost": 1,
+        "description": "모든 하수인 은신 해제, 적 비밀 제거, 카드 한 장 뽑기.",
+        "effects": [
+          {
+            "kind": "removeStealth",
+            "target": "allMinions"
+          },
+          {
+            "kind": "destroyEnemySecrets"
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_544"
+    },
+    {
+      "id": "eye_for_eye",
+      "decisionId": "D263",
+      "before": {
+        "id": "eye_for_eye",
+        "name": "눈에는 눈",
+        "kind": "secret",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 1,
+        "description": "비밀: 상대 턴 내 영웅이 공격 피해를 받으면 공격자에게 피해 2, 내 영웅 생명력 2 회복(영웅 생존 시).",
+        "trigger": "friendlyHeroCombatDamage",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "eventAttacker",
+            "amount": 2
+          },
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "eye_for_eye",
+        "name": "눈에는 눈",
+        "kind": "secret",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 1,
+        "description": "비밀: 내 영웅이 피해를 입으면 적 영웅에게 같은 피해.",
+        "trigger": "friendlyHeroDamaged",
+        "effects": [
+          {
+            "kind": "reflectDamage"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_132"
+    },
+    {
+      "id": "repentance",
+      "decisionId": "D263",
+      "before": {
+        "id": "repentance",
+        "name": "참회",
+        "kind": "secret",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 1,
+        "description": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전함 해결 후 살아 있는 그 하수인에게 피해 3.",
+        "trigger": "enemyPlayMinion",
+        "eventMinionMinCost": 4,
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "eventTarget",
+            "amount": 3
+          }
+        ],
+        "detailDescription": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전투의 함성 해결 후 살아 있는 그 하수인에게 피해 3."
+      },
+      "after": {
+        "id": "repentance",
+        "name": "참회",
+        "kind": "secret",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 1,
+        "description": "비밀: 적이 하수인을 내면 생명력을 1로 설정.",
+        "trigger": "enemyPlayMinion",
+        "effects": [
+          {
+            "kind": "setStats",
+            "target": "eventTarget",
+            "health": 1
+          }
+        ],
+        "detailDescription": "비밀: 적이 하수인을 내면 생명력을 1로 설정."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_379"
+    },
+    {
+      "id": "wisdom_blessing",
+      "decisionId": "D263",
+      "before": {
+        "id": "wisdom_blessing",
+        "name": "지혜의 축복",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 1,
+        "description": "아군 하수인 하나에게 내 턴 첫 공격 완료 후 카드 1장 뽑는 능력 부여(턴당 1회).",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "drawOnAttack",
+            "target": "chosen",
+            "afterFirst": true
+          }
+        ]
+      },
+      "after": {
+        "id": "wisdom_blessing",
+        "name": "지혜의 축복",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 1,
+        "description": "하수인 하나가 공격할 때마다 내 카드 한 장 뽑기.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "drawOnAttack",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_363"
+    },
+    {
+      "id": "silver_protector",
+      "decisionId": "D263",
+      "before": {
+        "id": "silver_protector",
+        "name": "은빛 새끼용",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 2,
+        "description": "전함: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여.",
+        "attack": 2,
+        "health": 2,
+        "tribe": "dragon",
+        "targetRule": "friendlyMinion",
+        "battlecry": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 0,
+            "health": 2,
+            "condition": {
+              "kind": "chosenKeyword",
+              "keyword": "divineShield"
+            }
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "divineShield"
+          }
+        ],
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여."
+      },
+      "after": {
+        "id": "silver_protector",
+        "name": "은빛 새끼용",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "common",
+        "cost": 2,
+        "description": "전투의 함성: 아군 하수인 하나에게 천상의 보호막.",
+        "attack": 2,
+        "health": 2,
+        "tribe": "dragon",
+        "targetRule": "friendlyMinion",
+        "battlecry": [
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "divineShield"
+          }
+        ],
+        "detailDescription": "전투의 함성: 아군 하수인 하나에게 천상의 보호막."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_362"
+    },
+    {
+      "id": "equality",
+      "decisionId": "D263",
+      "before": {
+        "id": "equality",
+        "name": "평등",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "모든 하수인의 현재 및 최대 생명력을 2로 설정. 기존 1인 하수인은 변경하지 않음.",
+        "effects": [
+          {
+            "kind": "setStats",
+            "target": "allMinions",
+            "health": 2,
+            "minHealth": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "equality",
+        "name": "평등",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 2,
+        "description": "모든 하수인의 생명력을 1로 변경.",
+        "effects": [
+          {
+            "kind": "setStats",
+            "target": "allMinions",
+            "health": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_619"
+    },
+    {
+      "id": "divine_favor",
+      "decisionId": "D263",
+      "before": {
+        "id": "divine_favor",
+        "name": "신의 은총",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "아군 하수인 수만큼 카드 뽑기. 최대 3장.",
+        "effects": [
+          {
+            "kind": "draw",
+            "amount": 1,
+            "per": "friendlyMinions",
+            "cap": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "divine_favor",
+        "name": "신의 은총",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "적 손패 수와 같아질 때까지 카드 뽑기.",
+        "effects": [
+          {
+            "kind": "draw",
+            "amount": 1,
+            "per": "enemyHandDifference"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_349"
+    },
+    {
+      "id": "peacekeeper",
+      "decisionId": "D263",
+      "before": {
+        "id": "peacekeeper",
+        "name": "알도르 평화감시단",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "전함: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "none",
+        "targetRule": "enemyMinion",
+        "battlecry": [
+          {
+            "kind": "reducePermanentAttack",
+            "target": "chosen",
+            "amount": 2,
+            "setToOneAt": 5
+          }
+        ],
+        "detailDescription": "전투의 함성: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경."
+      },
+      "after": {
+        "id": "peacekeeper",
+        "name": "알도르 평화감시단",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "전투의 함성: 적 하수인 하나의 공격력을 1로 설정.",
+        "attack": 3,
+        "health": 3,
+        "tribe": "none",
+        "targetRule": "enemyMinion",
+        "battlecry": [
+          {
+            "kind": "setStats",
+            "target": "chosen",
+            "attack": 1
+          }
+        ],
+        "detailDescription": "전투의 함성: 적 하수인 하나의 공격력을 1로 설정."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_382"
+    },
+    {
+      "id": "blessed_champion",
+      "decisionId": "D263",
+      "before": {
+        "id": "blessed_champion",
+        "name": "축복받은 용사",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여.",
+        "targetRule": "friendlyMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 3,
+            "health": 3
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "chosen",
+            "keyword": "divineShield"
+          }
+        ]
+      },
+      "after": {
+        "id": "blessed_champion",
+        "name": "축복받은 용사",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "하수인 하나의 공격력 두 배.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "doubleAttack",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_355"
+    },
+    {
+      "id": "holy_wrath",
+      "decisionId": "D263",
+      "before": {
+        "id": "holy_wrath",
+        "name": "신의 격노",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8).",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "drawCostDamage",
+            "target": "chosen",
+            "cap": 8
+          }
+        ]
+      },
+      "after": {
+        "id": "holy_wrath",
+        "name": "신의 격노",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "카드 한 장을 뽑고 그 기본 비용만큼 대상에게 피해.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "drawCostDamage",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_365"
+    },
+    {
+      "id": "kirin_mage",
+      "decisionId": "D263",
+      "before": {
+        "id": "kirin_mage",
+        "name": "키린 토 마법사",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "전함: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나).",
+        "attack": 3,
+        "health": 4,
+        "tribe": "none",
+        "battlecry": [
+          {
+            "kind": "reserveCost",
+            "side": "friendly",
+            "cardKind": "secret",
+            "amount": -2,
+            "minimum": 1
+          }
+        ],
+        "detailDescription": "전투의 함성: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나)."
+      },
+      "after": {
+        "id": "kirin_mage",
+        "name": "키린 토 마법사",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "rare",
+        "cost": 3,
+        "description": "전투의 함성: 이번 턴 다음 비밀 비용 0.",
+        "attack": 4,
+        "health": 3,
+        "tribe": "none",
+        "battlecry": [
+          {
+            "kind": "nextSecretFree"
+          }
+        ],
+        "detailDescription": "전투의 함성: 이번 턴 다음 비밀 비용 0."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_612"
+    },
+    {
+      "id": "brawl",
+      "decisionId": "D263",
+      "before": {
+        "id": "brawl",
+        "name": "난투",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "각 전장에서 공격력이 가장 높은 하수인 1기씩을 남기고 나머지를 처치. 동률은 무작위.",
+        "effects": [
+          {
+            "kind": "brawlHighest"
+          }
+        ]
+      },
+      "after": {
+        "id": "brawl",
+        "name": "난투",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "무작위 하수인 하나를 제외한 모든 하수인을 처치합니다.",
+        "effects": [
+          {
+            "kind": "brawl"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_407"
+    },
+    {
+      "id": "shield_slam",
+      "decisionId": "D263",
+      "before": {
+        "id": "shield_slam",
+        "name": "방패 밀쳐내기",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "epic",
+        "cost": 1,
+        "description": "적 하수인 하나에게 내 방어도만큼 피해. 최대 8.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damageFromArmor",
+            "target": "chosen",
+            "cap": 8
+          }
+        ]
+      },
+      "after": {
+        "id": "shield_slam",
+        "name": "방패 밀쳐내기",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "epic",
+        "cost": 1,
+        "description": "내 방어도만큼 하수인 하나에게 피해를 줍니다.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "damageFromArmor",
+            "target": "chosen"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_410"
+    },
+    {
+      "id": "gorehowl",
+      "decisionId": "D263",
+      "before": {
+        "id": "gorehowl",
+        "name": "피의 울음소리",
+        "kind": "weapon",
+        "class": "warrior",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "적 하수인을 공격해 처치하면 내구도 대신 공격력이 1 감소(공격력 최소 1, 1이면 내구도 소비).",
+        "attack": 6,
+        "durability": 2,
+        "attackLossOnMinionKill": true
+      },
+      "after": {
+        "id": "gorehowl",
+        "name": "피의 울음소리",
+        "kind": "weapon",
+        "class": "warrior",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "하수인을 공격할 때 내구도 대신 공격력이 1 감소합니다.",
+        "attack": 7,
+        "durability": 1,
+        "attackLossVsMinion": true
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_411"
+    },
+    {
+      "id": "far_sight",
+      "decisionId": "D263",
+      "before": {
+        "id": "far_sight",
+        "name": "천리안",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "카드 1장 뽑기. 현재 잠긴 마나 수정 수만큼 그 카드 비용 감소. 최소 1마나, 최대 감소 3.",
+        "effects": [
+          {
+            "kind": "drawDiscounted",
+            "amount": 3,
+            "lockedMana": true,
+            "minimum": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "far_sight",
+        "name": "천리안",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "카드를 1장 뽑습니다. 그 카드의 비용이 (3) 감소합니다.",
+        "effects": [
+          {
+            "kind": "drawDiscounted",
+            "amount": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_CS2_053"
+    },
+    {
+      "id": "doomhammer",
+      "decisionId": "D263",
+      "before": {
+        "id": "doomhammer",
+        "name": "둠해머",
+        "kind": "weapon",
+        "class": "shaman",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "질풍. 과부하 (2). 내 영웅이 하수인을 공격하여 처치할 때마다 무기 내구도 +1(턴당 1회).",
+        "attack": 2,
+        "durability": 5,
+        "windfury": true,
+        "durabilityGainOnKill": 1,
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "doomhammer",
+        "name": "둠해머",
+        "kind": "weapon",
+        "class": "shaman",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "질풍, 과부하: (2)",
+        "attack": 2,
+        "durability": 8,
+        "windfury": true,
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_567"
+    },
+    {
+      "id": "earth_elemental",
+      "decisionId": "D263",
+      "before": {
+        "id": "earth_elemental",
+        "name": "대지의 정령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "epic",
+        "cost": 6,
+        "description": "도발. 과부하 (2). 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 생명력 2 회복.",
+        "attack": 7,
+        "health": 8,
+        "tribe": "elemental",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ],
+        "startTurn": [
+          {
+            "kind": "heal",
+            "target": "self",
+            "amount": 2,
+            "condition": {
+              "kind": "lockedMana",
+              "minCount": 2
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "earth_elemental",
+        "name": "대지의 정령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "도발, 과부하: (3)",
+        "attack": 7,
+        "health": 8,
+        "tribe": "elemental",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 3
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_250"
+    },
+    {
+      "id": "sword_of_justice",
+      "decisionId": "D263",
+      "before": {
+        "id": "sword_of_justice",
+        "name": "정의의 칼날",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "내 턴에 직접 낸 첫 하수인에게 +1/+2를 부여하고 내구도 1 소비.",
+        "attack": 1,
+        "durability": 4,
+        "firstMinionPlayed": [
+          {
+            "kind": "buff",
+            "target": "eventTarget",
+            "attack": 1,
+            "health": 2
+          },
+          {
+            "kind": "damageWeapon",
+            "side": "friendly",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "sword_of_justice",
+        "name": "정의의 칼날",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "내가 하수인을 소환할 때마다 그 하수인에게 +1/+1을 부여하고 내구도가 1 감소합니다.",
+        "attack": 1,
+        "durability": 5,
+        "friendlySummon": [
+          {
+            "kind": "buff",
+            "target": "eventTarget",
+            "attack": 1,
+            "health": 1
+          },
+          {
+            "kind": "damageWeapon",
+            "side": "friendly",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_366"
+    },
+    {
+      "id": "gladiators_longbow",
+      "decisionId": "D263",
+      "before": {
+        "id": "gladiators_longbow",
+        "name": "검투사의 장궁",
+        "kind": "weapon",
+        "class": "hunter",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기.",
+        "attack": 5,
+        "durability": 2,
+        "immuneAgainstMinions": true,
+        "afterMinionKill": [
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "gladiators_longbow",
+        "name": "검투사의 장궁",
+        "kind": "weapon",
+        "class": "hunter",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "내 영웅이 공격하는 동안 면역 상태가 됩니다.",
+        "attack": 5,
+        "durability": 2,
+        "immuneWhileAttacking": true
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_DS1_188"
+    },
+    {
+      "id": "ancient_of_lore",
+      "decisionId": "D263",
+      "before": {
+        "id": "ancient_of_lore",
+        "name": "지식의 고대정령",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "elemental",
+        "choices": [
+          {
+            "label": "대형 하수인 2장 탐색",
+            "effects": [
+              {
+                "kind": "searchDeck",
+                "count": 2,
+                "cardKind": "minion",
+                "minCost": 6
+              }
+            ]
+          },
+          {
+            "label": "내 영웅 생명력 7 회복",
+            "effects": [
+              {
+                "kind": "heal",
+                "target": "friendlyHero",
+                "amount": 7
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "ancient_of_lore",
+        "name": "지식의 고대정령",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "선택: 카드를 2장 뽑거나 생명력을 5 회복합니다.",
+        "attack": 5,
+        "health": 5,
+        "tribe": "elemental",
+        "choices": [
+          {
+            "label": "카드 2장 뽑기",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "label": "생명력 5 회복",
+            "targetRule": "anyCharacter",
+            "effects": [
+              {
+                "kind": "heal",
+                "target": "chosen",
+                "amount": 5
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_NEW1_008"
+    },
+    {
+      "id": "ancient_of_war",
+      "decisionId": "D263",
+      "before": {
+        "id": "ancient_of_war",
+        "name": "산림의 용",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발.",
+        "attack": 5,
+        "health": 5,
+        "tribe": "dragon",
+        "choices": [
+          {
+            "label": "공격력 +3 및 천상의 보호막",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 3,
+                "health": 0
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "self",
+                "keyword": "divineShield"
+              }
+            ]
+          },
+          {
+            "label": "생명력 +5 및 도발",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 0,
+                "health": 5
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "self",
+                "keyword": "taunt"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "ancient_of_war",
+        "name": "산림의 용",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "선택: 공격력 +5 또는 생명력 +5와 도발을 얻습니다.",
+        "attack": 5,
+        "health": 5,
+        "tribe": "dragon",
+        "choices": [
+          {
+            "label": "공격력 +5",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 5,
+                "health": 0
+              }
+            ]
+          },
+          {
+            "label": "생명력 +5, 도발",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "self",
+                "attack": 0,
+                "health": 5
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "self",
+                "keyword": "taunt"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_178"
+    },
+    {
+      "id": "bane_of_doom",
+      "decisionId": "D263",
+      "before": {
+        "id": "bane_of_doom",
+        "name": "파멸의 저주",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환.",
+        "targetRule": "enemyMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 3
+          },
+          {
+            "kind": "deployFromZone",
+            "zone": "deck",
+            "count": 1,
+            "minCost": 0,
+            "tribe": "demon",
+            "maxCost": 4,
+            "condition": {
+              "kind": "chosenDied"
+            }
+          }
+        ]
+      },
+      "after": {
+        "id": "bane_of_doom",
+        "name": "파멸의 저주",
+        "kind": "spell",
+        "class": "warlock",
+        "rarity": "epic",
+        "cost": 5,
+        "description": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 2
+          },
+          {
+            "kind": "summonRandom",
+            "cardIds": [
+              "blood_imp",
+              "void_sentinel",
+              "imp_scout",
+              "abyssal_colossus",
+              "tempting_fiend",
+              "fel_guard"
+            ],
+            "condition": {
+              "kind": "chosenDied"
+            }
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_320"
+    },
+    {
+      "id": "pit_lord",
+      "decisionId": "D263",
+      "before": {
+        "id": "pit_lord",
+        "name": "지옥의 군주",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "epic",
+        "cost": 4,
+        "description": "전함: 내 영웅에게 피해 4. 죽메: 내 영웅 생명력 2 회복.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "demon",
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "friendlyHero",
+            "amount": 4
+          }
+        ],
+        "deathrattle": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 2
+          }
+        ],
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 4. 죽음의 메아리: 내 영웅 생명력 2 회복."
+      },
+      "after": {
+        "id": "pit_lord",
+        "name": "지옥의 군주",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "epic",
+        "cost": 4,
+        "description": "전투의 함성: 내 영웅에게 피해를 5 줍니다.",
+        "attack": 5,
+        "health": 6,
+        "tribe": "demon",
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "friendlyHero",
+            "amount": 5
+          }
+        ],
+        "detailDescription": "전투의 함성: 내 영웅에게 피해를 5 줍니다."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_313"
+    },
+    {
+      "id": "pyroblast",
+      "decisionId": "D263",
+      "before": {
+        "id": "pyroblast",
+        "name": "불덩이 작렬",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "epic",
+        "cost": 9,
+        "description": "캐릭터 하나에게 피해 8. 대상이 하수인이면 양옆 적 하수인에게 피해 2.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damageSplash",
+            "target": "chosen",
+            "amount": 8,
+            "splash": 2,
+            "scope": "enemyNeighbors"
+          }
+        ]
+      },
+      "after": {
+        "id": "pyroblast",
+        "name": "불덩이 작렬",
+        "kind": "spell",
+        "class": "mage",
+        "rarity": "epic",
+        "cost": 10,
+        "description": "피해를 10 줍니다.",
+        "targetRule": "anyCharacter",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "chosen",
+            "amount": 10
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_279"
+    },
+    {
+      "id": "ice_block",
+      "decisionId": "D263",
+      "before": {
+        "id": "ice_block",
+        "name": "얼음 방패",
+        "kind": "secret",
+        "class": "mage",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "비밀: 내 영웅이 치명적인 피해를 받기 직전 그 피해를 막고 이번 턴 영웅에게 면역 부여. 경기당 한 번만 효과 발동.",
+        "trigger": "friendlyHeroLethal",
+        "onlyOncePerGame": true,
+        "effects": [
+          {
+            "kind": "heroImmuneThisTurn"
+          }
+        ]
+      },
+      "after": {
+        "id": "ice_block",
+        "name": "얼음 방패",
+        "kind": "secret",
+        "class": "mage",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "비밀: 내 영웅이 치명적인 피해를 받으려 하면 그 피해를 막고 이번 턴에 면역 상태가 됩니다.",
+        "trigger": "friendlyHeroLethal",
+        "effects": [
+          {
+            "kind": "heroImmuneThisTurn"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_295"
+    },
+    {
+      "id": "shadowform",
+      "decisionId": "D263",
+      "before": {
+        "id": "shadowform",
+        "name": "어둠의 형상",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복.",
+        "effects": [
+          {
+            "kind": "shadowform",
+            "updated": true
+          }
+        ]
+      },
+      "after": {
+        "id": "shadowform",
+        "name": "어둠의 형상",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "epic",
+        "cost": 3,
+        "description": "영웅 능력이 피해 2를 주는 능력으로 바뀝니다. 이미 바뀌었다면 피해 3을 줍니다.",
+        "effects": [
+          {
+            "kind": "shadowform"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_625"
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "decisionId": "D263",
+      "before": {
+        "id": "cabal_shadow_priest",
+        "name": "망자의 집행자",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "epic",
+        "cost": 6,
+        "description": "전함: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능.",
+        "attack": 4,
+        "health": 5,
+        "tribe": "undead",
+        "controlAfterUndeadDeath": true,
+        "targetRule": "enemyAttackAtMost2Minion",
+        "battlecry": [
+          {
+            "kind": "control",
+            "target": "chosen"
+          }
+        ],
+        "detailDescription": "전투의 함성: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능."
+      },
+      "after": {
+        "id": "cabal_shadow_priest",
+        "name": "망자의 집행자",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "epic",
+        "cost": 6,
+        "description": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다.",
+        "attack": 4,
+        "health": 5,
+        "tribe": "undead",
+        "targetRule": "enemyAttackAtMost2Minion",
+        "battlecry": [
+          {
+            "kind": "control",
+            "target": "chosen"
+          }
+        ],
+        "detailDescription": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_091"
+    },
+    {
+      "id": "mindgames",
+      "decisionId": "D263",
+      "before": {
+        "id": "mindgames",
+        "name": "심리 조작",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "epic",
+        "cost": 4,
+        "description": "상대 덱에서 무작위 수집 가능 하수인의 기본 복사본을 손에 추가. 기본 비용 6 이상이면 그 비용 2 감소.",
+        "effects": [
+          {
+            "kind": "copyEnemyCard",
+            "zone": "deck",
+            "count": 1,
+            "collectibleOnly": true,
+            "minionOnly": true,
+            "discountLarge": 2
+          }
+        ]
+      },
+      "after": {
+        "id": "mindgames",
+        "name": "심리 조작",
+        "kind": "spell",
+        "class": "priest",
+        "rarity": "epic",
+        "cost": 4,
+        "description": "상대의 덱에 있는 무작위 하수인을 복사하여 내 전장에 소환합니다.",
+        "effects": [
+          {
+            "kind": "summonEnemyDeckMinion",
+            "fallbackCardId": "shadow_of_nothing"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_345"
+    },
+    {
+      "id": "grommash_hellscream",
+      "decisionId": "D263",
+      "before": {
+        "id": "grommash_hellscream",
+        "name": "그롬마쉬 헬스크림",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "legendary",
+        "cost": 8,
+        "description": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전함: 방어도 5 획득.",
+        "attack": 5,
+        "health": 9,
+        "tribe": "none",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "armor",
+            "amount": 5
+          }
+        ],
+        "triggers": [
+          {
+            "event": "friendlyMinionDied",
+            "activeOnly": true,
+            "combatOnly": true,
+            "oncePerTurn": true,
+            "effects": [
+              {
+                "kind": "temporaryAttack",
+                "target": "self",
+                "amount": 3,
+                "untilNextOwnTurn": true
+              }
+            ]
+          }
+        ],
+        "detailDescription": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전투의 함성: 방어도 5 획득."
+      },
+      "after": {
+        "id": "grommash_hellscream",
+        "name": "그롬마쉬 헬스크림",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "legendary",
+        "cost": 8,
+        "description": "돌진. 격노: 공격력 +6.",
+        "attack": 4,
+        "health": 9,
+        "tribe": "none",
+        "keywords": [
+          "charge"
+        ],
+        "detailDescription": "돌진. 격노: 공격력 +6.",
+        "enrageAttack": 6
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_414"
+    },
+    {
+      "id": "alakir",
+      "decisionId": "D263",
+      "before": {
+        "id": "alakir",
+        "name": "바람의 군주 알아키르",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "legendary",
+        "cost": 8,
+        "description": "도발. 전함: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여.",
+        "attack": 5,
+        "health": 7,
+        "tribe": "elemental",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "missiles",
+            "target": "randomEnemyMinion",
+            "count": 1,
+            "amount": 2,
+            "per": "lockedMana",
+            "cap": 5
+          },
+          {
+            "kind": "giveKeyword",
+            "target": "otherFriendlyMinions",
+            "keyword": "divineShield",
+            "tribe": "totem"
+          }
+        ],
+        "detailDescription": "도발. 전투의 함성: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여."
+      },
+      "after": {
+        "id": "alakir",
+        "name": "바람의 군주 알아키르",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "legendary",
+        "cost": 8,
+        "description": "질풍, 돌진, 천상의 보호막, 도발",
+        "attack": 3,
+        "health": 5,
+        "tribe": "elemental",
+        "keywords": [
+          "windfury",
+          "charge",
+          "divineShield",
+          "taunt"
+        ],
+        "detailDescription": "질풍, 돌진, 천상의 보호막, 도발"
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_NEW1_010"
+    },
+    {
+      "id": "tirion_fordring",
+      "decisionId": "D263",
+      "before": {
+        "id": "tirion_fordring",
+        "name": "티리온 폴드링",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "legendary",
+        "cost": 8,
+        "description": "도발. 천상의 보호막. 내 턴 종료 시 다른 보호막 없는 아군 하수인 중 생명력이 가장 낮은 하수인 하나에게 천상의 보호막 부여. 동률 무작위.",
+        "attack": 5,
+        "health": 8,
+        "tribe": "none",
+        "keywords": [
+          "taunt",
+          "divineShield"
+        ],
+        "endTurn": [
+          {
+            "kind": "giveKeyword",
+            "target": "lowestOtherFriendlyMinion",
+            "keyword": "divineShield",
+            "excludeKeyword": "divineShield"
+          }
+        ]
+      },
+      "after": {
+        "id": "tirion_fordring",
+        "name": "티리온 폴드링",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "legendary",
+        "cost": 8,
+        "description": "천상의 보호막, 도발. 죽음의 메아리: 5/3 무기 장착.",
+        "attack": 6,
+        "health": 6,
+        "tribe": "none",
+        "keywords": [
+          "divineShield",
+          "taunt"
+        ],
+        "deathrattle": [
+          {
+            "kind": "equip",
+            "attack": 5,
+            "durability": 3,
+            "cardId": "ashbringer"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_383"
+    },
+    {
+      "id": "cenarius",
+      "decisionId": "D263",
+      "before": {
+        "id": "cenarius",
+        "name": "세나리우스",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "legendary",
+        "cost": 9,
+        "description": "선택: 손의 대형 하수인 최대 3장에 +2/+2 / 다른 모든 아군 하수인에게 +1/+2 및 도발.",
+        "attack": 5,
+        "health": 8,
+        "tribe": "none",
+        "choices": [
+          {
+            "label": "손의 대형 하수인 강화",
+            "effects": [
+              {
+                "kind": "modifyHandMinions",
+                "minCost": 6,
+                "attack": 2,
+                "health": 2,
+                "limit": 3
+              }
+            ]
+          },
+          {
+            "label": "전장 강화 및 도발",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "otherFriendlyMinions",
+                "attack": 1,
+                "health": 2
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "otherFriendlyMinions",
+                "keyword": "taunt"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "id": "cenarius",
+        "name": "세나리우스",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "legendary",
+        "cost": 9,
+        "description": "선택: 다른 아군 하수인 +2/+2 또는 도발 2/2 나무정령 둘 소환.",
+        "attack": 5,
+        "health": 8,
+        "tribe": "none",
+        "choices": [
+          {
+            "label": "숲의 축복",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "otherFriendlyMinions",
+                "attack": 2,
+                "health": 2
+              }
+            ]
+          },
+          {
+            "label": "숲의 수호자",
+            "effects": [
+              {
+                "kind": "summon",
+                "cardId": "cenarius_treant",
+                "count": 2
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_573"
+    },
+    {
+      "id": "lord_jaraxxus",
+      "decisionId": "D263",
+      "before": {
+        "id": "lord_jaraxxus",
+        "name": "군주 자락서스",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "legendary",
+        "cost": 9,
+        "description": "도발. 전함: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환.",
+        "attack": 6,
+        "health": 9,
+        "tribe": "demon",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "armor",
+            "amount": 3
+          },
+          {
+            "kind": "deployFromZone",
+            "zone": "hand",
+            "count": 1,
+            "minCost": 6,
+            "tribe": "demon",
+            "condition": {
+              "kind": "selfDamageHealth",
+              "min": 8
+            }
+          }
+        ],
+        "detailDescription": "도발. 전투의 함성: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환."
+      },
+      "after": {
+        "id": "lord_jaraxxus",
+        "name": "군주 자락서스",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "legendary",
+        "cost": 9,
+        "description": "전투의 함성: 내 영웅을 생명력 15의 군주로 교체하고 3/8 무기 장착.",
+        "attack": 3,
+        "health": 15,
+        "tribe": "demon",
+        "battlecry": [
+          {
+            "kind": "replaceHero",
+            "form": "jaraxxus",
+            "health": 15,
+            "weaponCardId": "blood_fury"
+          }
+        ],
+        "detailDescription": "전투의 함성: 내 영웅을 생명력 15의 군주로 교체하고 3/8 무기 장착."
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_323"
+    },
+    {
+      "id": "archmage_antonidas",
+      "decisionId": "D263",
+      "before": {
+        "id": "archmage_antonidas",
+        "name": "별빛의 용 아르키온",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "legendary",
+        "cost": 7,
+        "description": "내 턴에 기본 비용 3 이상 주문을 처음 사용한 후, 무작위 적 하수인에게 피해 3. 적 하수인이 없으면 카드 1장 뽑기.",
+        "attack": 5,
+        "health": 7,
+        "tribe": "dragon",
+        "triggers": [
+          {
+            "event": "friendlySpellPlayed",
+            "effects": [
+              {
+                "kind": "draw",
+                "amount": 1,
+                "condition": {
+                  "kind": "not",
+                  "condition": {
+                    "kind": "boardCount",
+                    "target": "enemyMinions",
+                    "minCount": 1
+                  }
+                }
+              },
+              {
+                "kind": "damage",
+                "target": "randomEnemyMinion",
+                "amount": 3
+              }
+            ],
+            "activeOnly": true,
+            "oncePerTurn": true,
+            "minCost": 3
+          }
+        ]
+      },
+      "after": {
+        "id": "archmage_antonidas",
+        "name": "별빛의 용 아르키온",
+        "kind": "minion",
+        "class": "mage",
+        "rarity": "legendary",
+        "cost": 7,
+        "description": "내가 주문을 사용할 때마다 화염구를 손에 추가.",
+        "attack": 5,
+        "health": 7,
+        "tribe": "dragon",
+        "triggers": [
+          {
+            "event": "friendlySpellPlayed",
+            "effects": [
+              {
+                "kind": "addCard",
+                "cardId": "flame_sphere",
+                "count": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_559"
+    },
+    {
+      "id": "prophet_velen",
+      "decisionId": "D263",
+      "before": {
+        "id": "prophet_velen",
+        "name": "예언자 벨렌",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "legendary",
+        "cost": 7,
+        "description": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전함: 내 영웅 생명력 5 회복.",
+        "attack": 5,
+        "health": 8,
+        "tribe": "none",
+        "keywords": [
+          "taunt"
+        ],
+        "battlecry": [
+          {
+            "kind": "heal",
+            "target": "friendlyHero",
+            "amount": 5
+          }
+        ],
+        "triggers": [
+          {
+            "event": "friendlyMinionHealed",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "eventTarget",
+                "attack": 2,
+                "health": 2
+              }
+            ],
+            "activeOnly": true,
+            "oncePerTurn": true,
+            "minAmount": 3
+          }
+        ],
+        "detailDescription": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전투의 함성: 내 영웅 생명력 5 회복."
+      },
+      "after": {
+        "id": "prophet_velen",
+        "name": "예언자 벨렌",
+        "kind": "minion",
+        "class": "priest",
+        "rarity": "legendary",
+        "cost": 7,
+        "description": "내 주문과 영웅 능력의 피해 및 치유량이 두 배.",
+        "attack": 7,
+        "health": 7,
+        "tribe": "none",
+        "detailDescription": "내 주문과 영웅 능력의 피해 및 치유량이 두 배.",
+        "spellAndPowerMultiplier": 2
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_350"
+    },
+    {
+      "id": "claw_form",
+      "decisionId": "D263",
+      "before": {
+        "id": "claw_form",
+        "name": "발톱 야수 형태",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "속공.",
+        "collectible": false,
+        "attack": 4,
+        "health": 4,
+        "tribe": "beast",
+        "keywords": [
+          "rush"
+        ]
+      },
+      "after": {
+        "id": "claw_form",
+        "name": "발톱 야수 형태",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "돌진",
+        "collectible": false,
+        "attack": 4,
+        "health": 4,
+        "tribe": "none",
+        "keywords": [
+          "charge"
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_165t1"
+    },
+    {
+      "id": "guard_form",
+      "decisionId": "D263",
+      "before": {
+        "id": "guard_form",
+        "name": "수호 야수 형태",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "도발",
+        "collectible": false,
+        "attack": 4,
+        "health": 6,
+        "tribe": "beast",
+        "keywords": [
+          "taunt"
+        ]
+      },
+      "after": {
+        "id": "guard_form",
+        "name": "수호 야수 형태",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "도발",
+        "collectible": false,
+        "attack": 4,
+        "health": 6,
+        "tribe": "none",
+        "keywords": [
+          "taunt"
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_165t2"
+    },
+    {
+      "id": "hound_token",
+      "decisionId": "D263",
+      "before": {
+        "id": "hound_token",
+        "name": "사냥개",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "속공.",
+        "collectible": false,
+        "attack": 1,
+        "health": 1,
+        "tribe": "beast",
+        "keywords": [
+          "rush"
+        ]
+      },
+      "after": {
+        "id": "hound_token",
+        "name": "사냥개",
+        "kind": "minion",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "돌진",
+        "collectible": false,
+        "attack": 1,
+        "health": 1,
+        "tribe": "beast",
+        "keywords": [
+          "charge"
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_538 · 소환물"
+    },
+    {
+      "id": "force_treant",
+      "decisionId": "D263",
+      "before": {
+        "id": "force_treant",
+        "name": "나무정령",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "도발. 속공.",
+        "collectible": false,
+        "attack": 2,
+        "health": 2,
+        "tribe": "elemental",
+        "keywords": [
+          "taunt",
+          "rush"
+        ]
+      },
+      "after": {
+        "id": "force_treant",
+        "name": "나무정령",
+        "kind": "minion",
+        "class": "druid",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "돌진. 턴 종료 시 죽습니다.",
+        "collectible": false,
+        "attack": 2,
+        "health": 2,
+        "tribe": "none",
+        "keywords": [
+          "charge"
+        ],
+        "endTurn": [
+          {
+            "kind": "destroy",
+            "target": "self"
+          }
+        ]
+      },
+      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_571 · 소환물"
     }
   ],
   "note": "신규 기획 변경 승인만 기록. 각 항목 id, decisionId, before, after(전체 카드 객체; 추가/삭제는 null), evidence 필요. 기존 T2250/T2350은 이미 기준 카탈로그에 포함된 기록이며 재적용 금지."

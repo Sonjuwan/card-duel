@@ -2410,6 +2410,66 @@
         "arenaViewport": "844×390",
         "pagesRun": 47028569379
       }
+    },
+    {
+      "id": "I142",
+      "taskId": "T048",
+      "decisionId": "D263",
+      "state": "VERIFIED",
+      "observed": "2026-12-03",
+      "gameVersion": "v0.379.0",
+      "cardVersion": "v0.33.0",
+      "sourceCommit": "88852541a4867217a0642a371caa2157a283101a",
+      "deploymentCommit": "3fb388e8d8701103d583f5bcd4811c9b2dc75bb9",
+      "releaseId": "e63cc27e5b5532f63f1e3e7d8894722edc93aeca83c6afa902ed7d34b4920794",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-03/v0379-public-verification.json",
+      "cardEvidence": "verification/2026-12-03/d263-class-comparison.json",
+      "publicVerification": {
+        "from": "v0.377.0",
+        "viewport": [
+          844,
+          390
+        ],
+        "restoredLesson": 1,
+        "restoredRevision": 3,
+        "summonRevealMs": 2000,
+        "offlineRestart": true
+      },
+      "result": "8직업 200장 대조, 123장 및 연결 생성물 4장 복구. 정정한 수치 차이 40장. 카드별 총 1,483개 엔진 행동."
+    },
+    {
+      "id": "I143",
+      "taskId": "T043",
+      "decisionId": "D258",
+      "state": "REVIEW_REQUIRED",
+      "observed": "2026-12-03",
+      "evidence": "verification/2026-12-03/d258-no-missiles-evidence.json",
+      "result": "신비한 화살 제외 2,083개 상태에서 승리 경로 없음. 방패병 생명력 3→2 비교본은 8 피해 후 6턴 승리를 세 화면에서 재현했다.",
+      "pending": [
+        "tutorial_gate_guard 생명력 3→2 변경 승인"
+      ]
+    },
+    {
+      "id": "I144",
+      "taskId": "T052",
+      "decisionId": "D270",
+      "state": "IN_PROGRESS",
+      "observed": "2026-12-03",
+      "evidence": "verification/2026-12-03/t052-follow-up-browser.json",
+      "releaseCandidate": {
+        "branch": "codex/t052-battle-board-rc",
+        "commit": "eb05db7ac39bee00dbc16698f0367d2ed21229e6",
+        "version": "v0.378.0"
+      },
+      "publicVersion": "v0.379.0",
+      "result": "후보 Chromium 전투 연출 10/10, 튜토리얼 20/20, 초원길 저장·보상 1/1, 투기장 3/3.",
+      "unverified": [
+        "실제 Android Chrome 및 iPhone Safari의 터치·안전 영역·효과음·한국어 순차 대사·설치 후 재실행",
+        "Android 텍스트 선택·검색 패널 D243",
+        "개별 주문과 발동 장면의 원작 시청각 대조",
+        "실기 확인 후 v0.378.0 후보를 최신 정식 소스에 통합하고 배포"
+      ]
     }
   ]
 }

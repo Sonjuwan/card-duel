@@ -1,0 +1,866 @@
+{
+  "issuance": "018595b5fde9e4ccbcfea2eaffe171bd34804063",
+  "lesson": 4,
+  "publishedCompositionPreserved": true,
+  "testedThroughRound": 7,
+  "engineEntryPoints": [
+    "startTutorialBattle",
+    "candidates",
+    "applyAction",
+    "tutorialOpponentAction"
+  ],
+  "existingRulesWithoutMissiles": {
+    "states": 2083,
+    "scenarios": {
+      "1": 1,
+      "2": 7,
+      "3": 106,
+      "4": 137,
+      "5": 1832
+    },
+    "wins": {
+      "early": 0,
+      "afterGiant": 0
+    },
+    "losses": {
+      "health": 1929
+    },
+    "bestLoss": {
+      "turn": 11,
+      "side": 1,
+      "health": [
+        0,
+        3
+      ],
+      "mana": 3,
+      "hand": [
+        "river_lizard",
+        "river_lizard",
+        "tutorial_blank_spell"
+      ],
+      "board": [
+        [],
+        [
+          [
+            "tutorial_late_giant",
+            8,
+            8
+          ],
+          [
+            "tutorial_gate_guard",
+            3,
+            3
+          ]
+        ]
+      ],
+      "route": [
+        {
+          "turn": 2,
+          "seat": 0,
+          "action": "heroPower",
+          "target": "hero 1",
+          "after": {
+            "turn": 2,
+            "side": 0,
+            "health": [
+              10,
+              5
+            ],
+            "mana": 0,
+            "hand": [
+              "ice_shard",
+              "river_lizard",
+              "river_lizard"
+            ],
+            "board": [
+              [],
+              []
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 1,
+          "action": "tutorial_gate_guard",
+          "after": {
+            "turn": 3,
+            "side": 1,
+            "health": [
+              10,
+              5
+            ],
+            "mana": 0,
+            "hand": [
+              "ice_shard",
+              "river_lizard",
+              "river_lizard"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 1,
+          "action": "tutorial_growing_guard",
+          "after": {
+            "turn": 3,
+            "side": 1,
+            "health": [
+              10,
+              5
+            ],
+            "mana": 0,
+            "hand": [
+              "ice_shard",
+              "river_lizard",
+              "river_lizard"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_growing_guard",
+                  3,
+                  3
+                ],
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 3,
+          "seat": 0,
+          "action": "ice_shard",
+          "target": "tutorial_growing_guard",
+          "after": {
+            "turn": 3,
+            "side": 0,
+            "health": [
+              10,
+              5
+            ],
+            "mana": 1,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "seat": 1,
+          "action": "tutorial_gate_guard attack",
+          "target": "hero 0",
+          "after": {
+            "turn": 4,
+            "side": 1,
+            "health": [
+              7,
+              5
+            ],
+            "mana": 1,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 4,
+          "seat": 0,
+          "action": "heroPower",
+          "target": "hero 1",
+          "after": {
+            "turn": 4,
+            "side": 0,
+            "health": [
+              7,
+              4
+            ],
+            "mana": 2,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "action": "tutorial_gate_guard attack",
+          "target": "hero 0",
+          "after": {
+            "turn": 5,
+            "side": 1,
+            "health": [
+              4,
+              4
+            ],
+            "mana": 2,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 5,
+          "seat": 1,
+          "action": "tutorial_late_giant",
+          "after": {
+            "turn": 5,
+            "side": 1,
+            "health": [
+              4,
+              4
+            ],
+            "mana": 2,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_late_giant",
+                  8,
+                  8
+                ],
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 5,
+          "seat": 0,
+          "action": "heroPower",
+          "target": "hero 1",
+          "after": {
+            "turn": 5,
+            "side": 0,
+            "health": [
+              4,
+              3
+            ],
+            "mana": 3,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_late_giant",
+                  8,
+                  8
+                ],
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "turn": 6,
+          "seat": 1,
+          "action": "tutorial_late_giant attack",
+          "target": "hero 0",
+          "after": {
+            "turn": 6,
+            "side": 1,
+            "health": [
+              0,
+              3
+            ],
+            "mana": 3,
+            "hand": [
+              "river_lizard",
+              "river_lizard",
+              "tutorial_blank_spell"
+            ],
+            "board": [
+              [],
+              [
+                [
+                  "tutorial_late_giant",
+                  8,
+                  8
+                ],
+                [
+                  "tutorial_gate_guard",
+                  3,
+                  3
+                ]
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "proposal": {
+    "status": "APPROVAL_PENDING",
+    "id": "tutorial_gate_guard",
+    "change": {
+      "health": {
+        "from": 3,
+        "to": 2
+      }
+    },
+    "opponentStillAttacksFor": 8,
+    "testedEngineStates": 2585,
+    "winningTerminalBranchesAfterGiant": 20,
+    "victoryExample": [
+      {
+        "turn": 2,
+        "seat": 0,
+        "action": "river_lizard",
+        "after": {
+          "turn": 2,
+          "side": 0,
+          "health": [
+            10,
+            6
+          ],
+          "mana": 0,
+          "hand": [
+            "ice_shard",
+            "river_lizard"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            []
+          ]
+        }
+      },
+      {
+        "turn": 3,
+        "seat": 1,
+        "action": "tutorial_gate_guard",
+        "after": {
+          "turn": 3,
+          "side": 1,
+          "health": [
+            10,
+            6
+          ],
+          "mana": 0,
+          "hand": [
+            "ice_shard",
+            "river_lizard"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_gate_guard",
+                3,
+                2
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 3,
+        "seat": 1,
+        "action": "tutorial_growing_guard",
+        "after": {
+          "turn": 3,
+          "side": 1,
+          "health": [
+            10,
+            6
+          ],
+          "mana": 0,
+          "hand": [
+            "ice_shard",
+            "river_lizard"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_growing_guard",
+                3,
+                3
+              ],
+              [
+                "tutorial_gate_guard",
+                3,
+                2
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 3,
+        "seat": 0,
+        "action": "ice_shard",
+        "target": "tutorial_growing_guard",
+        "after": {
+          "turn": 3,
+          "side": 0,
+          "health": [
+            10,
+            6
+          ],
+          "mana": 1,
+          "hand": [
+            "river_lizard",
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_gate_guard",
+                3,
+                2
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 3,
+        "seat": 0,
+        "action": "river_lizard attack",
+        "target": "tutorial_gate_guard",
+        "after": {
+          "turn": 3,
+          "side": 0,
+          "health": [
+            10,
+            6
+          ],
+          "mana": 1,
+          "hand": [
+            "river_lizard",
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [],
+            []
+          ]
+        }
+      },
+      {
+        "turn": 4,
+        "seat": 0,
+        "action": "heroPower",
+        "target": "hero 1",
+        "after": {
+          "turn": 4,
+          "side": 0,
+          "health": [
+            10,
+            5
+          ],
+          "mana": 2,
+          "hand": [
+            "river_lizard",
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [],
+            []
+          ]
+        }
+      },
+      {
+        "turn": 4,
+        "seat": 0,
+        "action": "river_lizard",
+        "after": {
+          "turn": 4,
+          "side": 0,
+          "health": [
+            10,
+            5
+          ],
+          "mana": 0,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            []
+          ]
+        }
+      },
+      {
+        "turn": 5,
+        "seat": 1,
+        "action": "tutorial_late_giant",
+        "after": {
+          "turn": 5,
+          "side": 1,
+          "health": [
+            10,
+            5
+          ],
+          "mana": 0,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_late_giant",
+                8,
+                8
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 5,
+        "seat": 0,
+        "action": "heroPower",
+        "target": "tutorial_late_giant",
+        "after": {
+          "turn": 5,
+          "side": 0,
+          "health": [
+            10,
+            5
+          ],
+          "mana": 3,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_late_giant",
+                8,
+                7
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 5,
+        "seat": 0,
+        "action": "river_lizard attack",
+        "target": "hero 1",
+        "after": {
+          "turn": 5,
+          "side": 0,
+          "health": [
+            10,
+            3
+          ],
+          "mana": 3,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_late_giant",
+                8,
+                7
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 6,
+        "seat": 1,
+        "action": "tutorial_late_giant attack",
+        "target": "hero 0",
+        "after": {
+          "turn": 6,
+          "side": 1,
+          "health": [
+            2,
+            3
+          ],
+          "mana": 3,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_late_giant",
+                8,
+                7
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 6,
+        "seat": 0,
+        "action": "heroPower",
+        "target": "hero 1",
+        "after": {
+          "turn": 6,
+          "side": 0,
+          "health": [
+            2,
+            2
+          ],
+          "mana": 4,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_late_giant",
+                8,
+                7
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "turn": 6,
+        "seat": 0,
+        "action": "river_lizard attack",
+        "target": "hero 1",
+        "after": {
+          "turn": 6,
+          "side": 0,
+          "health": [
+            2,
+            0
+          ],
+          "mana": 4,
+          "hand": [
+            "tutorial_blank_spell"
+          ],
+          "board": [
+            [
+              [
+                "river_lizard",
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                "tutorial_late_giant",
+                8,
+                7
+              ]
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "browserLookback": {
+    "entry": "4탄 T3 체크포인트부터 실제 입력. 기존 손패에서 주문을 뺀 시험용 저장과 그 저장의 방패병 수치만 바꾼 비교본.",
+    "rows": [
+      {
+        "width": 1280,
+        "height": 800,
+        "proposal": false,
+        "turn": 4,
+        "health": 7,
+        "hand": [
+          "river_lizard",
+          "tutorial_blank_spell"
+        ],
+        "taunt": 1
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "proposal": true,
+        "roundWon": 6,
+        "initialGiantAttack": 8,
+        "healthAfterGiant": 2,
+        "winner": 0
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "proposal": false,
+        "turn": 4,
+        "health": 7,
+        "hand": [
+          "river_lizard",
+          "tutorial_blank_spell"
+        ],
+        "taunt": 1
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "proposal": true,
+        "roundWon": 6,
+        "initialGiantAttack": 8,
+        "healthAfterGiant": 2,
+        "winner": 0
+      },
+      {
+        "width": 640,
+        "height": 300,
+        "proposal": false,
+        "turn": 4,
+        "health": 7,
+        "hand": [
+          "river_lizard",
+          "tutorial_blank_spell"
+        ],
+        "taunt": 1
+      },
+      {
+        "width": 640,
+        "height": 300,
+        "proposal": true,
+        "roundWon": 6,
+        "initialGiantAttack": 8,
+        "healthAfterGiant": 2,
+        "winner": 0
+      }
+    ]
+  }
+}

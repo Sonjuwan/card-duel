@@ -515,3 +515,9 @@ I141 · 12월 3일 통합 명령의 검증된 범위를 v0.377.0에 반영했다
 ### T052 · v0.378.0 전장 UI 후보
 
 브라우저·오프라인 검증을 마친 후보 eb05db7을 등록했다. 남은 항목은 실제 Android와 iOS Safari에서 터치·안전 영역·음향·설치 후 재실행을 확인하고 정식 배포 여부를 판정하는 것이다. [후보별 검증 결과](handoffs/t052-release-candidate/README.md)
+
+### T043·T048·T052 · 12월 3일 후속 실행
+
+- T048/I142는 직업 카드 v0.33.0을 독립 검증해 정식 v0.379.0에 배포했다. [카드별 검증](verification/2026-12-03/d263-class-comparison.json) · [배포 증거](verification/2026-12-03/v0379-public-verification.json)
+- T043/I143은 신비한 화살 제외 시 기존 편성의 승리 경로가 없음을 재현했다. 방패병의 생명력 조정은 승인 대기다. [4탄 검증](verification/2026-12-03/d258-no-missiles-evidence.json)
+- T052/I144는 후보 v0.378.0의 브라우저 결과를 갱신했다. Android와 iPhone Safari 실기 확인 뒤 배포 여부를 판정한다. [후보 재검증](verification/2026-12-03/t052-follow-up-browser.json)
