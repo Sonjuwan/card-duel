@@ -53,7 +53,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
       (currentRevision||pending.state.phase==='finished')?pending:undefined;
     activeCardHash.current=saved?.hash??catalogHash;
     legacyLesson.current=Boolean(saved&&saved.lessonPack!==2);
-    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current),legacyLesson.current))}:stateFor(stage);
+    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current),legacyLesson.current,stage))}:stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});
     presentationMs.current=0;

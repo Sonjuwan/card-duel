@@ -5,7 +5,7 @@ import {applyAction,candidates,createGame,starterDeck} from '../src/index.ts';
 import {hasKeyword} from '../src/effects.ts';
 import type {GameState,HeroClass,Minion,PlayerId,Target} from '../src/index.ts';
 
-const {catalog}=new CardStore().read();
+const {catalog}=new CardStore().read('v0.32.0.json');
 const face:Target={kind:'hero',player:1};
 const target=(m:Minion):Target=>({kind:'minion',instanceId:m.instanceId});
 function start(hero:HeroClass){

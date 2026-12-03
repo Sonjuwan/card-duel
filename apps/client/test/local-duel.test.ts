@@ -1,9 +1,10 @@
-import {PREVIOUS_CARD_HASH,savedBattleCatalog} from '../src/saved-battle-catalog.ts';
+import {COMPATIBLE_CARD_HASHES,NEUTRAL_RESTORATION_CARD_HASH,savedBattleCatalog} from '../src/saved-battle-catalog.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {Worker} from 'node:worker_threads';
+import {createHash} from 'node:crypto';
 import {createCatalog,HERO_TOKENS,practiceDeck,rankBotActions,DEFAULT_BOT_WEIGHTS} from '../../../packages/engine/src/index.ts';
 import type {LocalDuelInput,LocalResponse,LocalRequest} from '../src/local-duel.ts';
 import {LocalDuel,publicSaveSummary} from '../src/local-duel.ts';
@@ -613,14 +614,21 @@ test('a failed ranked result write does not pay its quest receipt until the fenc
 });
 
 
-test('the current build discovers and resumes the previous card version at its own save address',async t=>{
-  const oldCatalog=savedBattleCatalog(catalog,PREVIOUS_CARD_HASH);
-  const previous=new LocalDuel({...savedInput,catalog:oldCatalog,catalogHash:PREVIOUS_CARD_HASH}).checkpoint()!;
-  let entry:Entry={hash:PREVIOUS_CARD_HASH,owner:'previous',snapshot:previous};
+test('the v0.32.0 save address points to the unchanged released card rules',()=>{
+  const cards=JSON.parse(readFileSync(new URL('../../../data/cards/v0.32.0.json',import.meta.url),'utf8'));
+  assert.equal(createHash('sha256').update(JSON.stringify(cards)).digest('hex'),NEUTRAL_RESTORATION_CARD_HASH);
+  assert.deepEqual(savedBattleCatalog(catalog,NEUTRAL_RESTORATION_CARD_HASH).starlight_barrage,
+    cards.find((card:{id:string})=>card.id==='starlight_barrage'));
+});
+
+for(const compatibleHash of COMPATIBLE_CARD_HASHES)test(`discovers and resumes ${compatibleHash.slice(0,8)} at its own save address`,async t=>{
+  const oldCatalog=savedBattleCatalog(catalog,compatibleHash);
+  const previous=new LocalDuel({...savedInput,catalog:oldCatalog,catalogHash:compatibleHash}).checkpoint()!;
+  let entry:Entry={hash:compatibleHash,owner:'previous',snapshot:previous};
   const store:LocalSaveStore={
     async read(requested){return requested===entry.hash?structuredClone(entry.snapshot):null;},
     async write(snapshot,owner,claim,expected){
-      assert.equal(snapshot.catalogHash,PREVIOUS_CARD_HASH);
+      assert.equal(snapshot.catalogHash,compatibleHash);
       if(!saveWriteAllowed(entry,owner,claim,expected))return false;
       entry={...entry,owner,snapshot};
       return true;
@@ -634,9 +642,9 @@ test('the current build discovers and resumes the previous card version at its o
   const found=await request({type:'inspectSave',catalogHash:hash});
   assert.equal(found.type,'saveInfo');
   if(found.type!=='saveInfo')return;
-  assert.equal(found.save?.catalogHash,PREVIOUS_CARD_HASH);
+  assert.equal(found.save?.catalogHash,compatibleHash);
   assert.equal(found.save?.code,previous.summary.code);
-  const view=await request({type:'resume',catalog,catalogHash:PREVIOUS_CARD_HASH,expectedCode:previous.summary.code});
+  const view=await request({type:'resume',catalog,catalogHash:compatibleHash,expectedCode:previous.summary.code});
   assert.equal(view.type,'view');
   assert.deepEqual(entry.snapshot.input.deck,previous.input.deck);
   assert.equal(await store.read(hash),null);

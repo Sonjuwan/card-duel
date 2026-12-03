@@ -138,6 +138,7 @@ test('pirate shots reach the target before public damage without moving or marki
 
 test('D246 advances each actual projectile and death before the next shot, holding the card through exit',()=>{
   const state=fixture();
+  state.rng=252; // The first shot kills a minion and the next two hit the hero.
   state.players[0].mana=10;
   state.players[0].hand=[{cardId:'starlight_barrage',instanceId:'missiles'}];
   state.players[1].board=[{cardId:'wolf',instanceId:'first',attack:3,health:1,maxHealth:2,attacksRemaining:1},

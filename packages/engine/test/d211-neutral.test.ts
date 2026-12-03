@@ -7,7 +7,7 @@ import {validateDeck} from '../src/index.ts';
 test('D211 changes only effects and descriptions of sourced common-pool cards',()=>{
   const store=new CardStore();
   const before=store.read('v0.31.0.json');
-  const after=store.read();
+  const after=store.read('v0.32.0.json');
   assert.equal(after.version,'v0.32.0.json');
   assert.deepEqual(after.cards.map(card=>card.id),before.cards.map(card=>card.id));
   const fields=['id','name','class','kind','rarity','tribe','cost','attack','health','durability','collectible'] as const;

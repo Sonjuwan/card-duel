@@ -4,6 +4,7 @@ import type {RoomView} from '../../../packages/protocol.ts';
 import {applyAction,candidates,createGame,getPlayerView,rankBotActions} from '../../../packages/engine/src/index.ts';
 import type {Action,Catalog,GameState,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
+import {NEUTRAL_RESTORATION_CARD_HASH,savedBattleCatalog} from './saved-battle-catalog.ts';
 import manifest from '../../../data/tutorial/d179.json' with {type:'json'};
 
 const titan='tutorial_training_titan';
@@ -11,8 +12,12 @@ const filler='tutorial_blank_spell';
 const roadblock='tutorial_roadblock';
 const gateGuard='tutorial_gate_guard',growingGuard='tutorial_growing_guard',lateGiant='tutorial_late_giant';
 const reinforcement='tutorial_reinforcement';
-export function tutorialCatalog(catalog:Catalog,legacy=false):Catalog{
+export function tutorialCatalog(catalog:Catalog,legacy=false,index?:number):Catalog{
+  // The published fourth lesson relies on all three missiles hitting the gate
+  // guard. Keep that practice setup playable until its replacement is approved.
+  const practiceMissiles=index===3&&!legacy?savedBattleCatalog(catalog,NEUTRAL_RESTORATION_CARD_HASH).starlight_barrage:undefined;
   return {...catalog,
+    ...(practiceMissiles?{[practiceMissiles.id]:practiceMissiles}:{}),
     [gateGuard]:{id:gateGuard,name:'관문의 방패병',class:'neutral',cost:1,rarity:'basic',kind:'minion',
       collectible:false,tribe:'none',attack:3,health:3,description:'도발.',keywords:['taunt']},
     [growingGuard]:{id:growingGuard,name:'성장하는 수호자',class:'neutral',cost:2,rarity:'basic',kind:'minion',
@@ -66,7 +71,7 @@ export function startTutorialBattle(index:number,catalog:Catalog){
     return {heroClass:seat.hero as HeroClass,cards};
   });
   const lessonOne={...practice,disableHeroPower:true as const};
-  let state=createGame(tutorialCatalog(catalog),[decks[0],decks[1]],{
+  let state=createGame(tutorialCatalog(catalog,false,index),[decks[0],decks[1]],{
     seed:36800+index,firstPlayer:index===2?0:1,
     seats:[
       {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws],

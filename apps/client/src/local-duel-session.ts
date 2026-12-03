@@ -1,4 +1,4 @@
-import {PREVIOUS_CARD_HASH,savedBattleCatalog} from './saved-battle-catalog.ts';
+import {COMPATIBLE_CARD_HASHES,savedBattleCatalog} from './saved-battle-catalog.ts';
 import {LocalDuel,publicSaveSummary} from './local-duel.ts';
 import type {LocalRequest,LocalResponse,LocalSaveSummary} from './local-duel.ts';
 import type {LocalSaveStore,SaveVersion} from './local-save-store.ts';
@@ -84,10 +84,14 @@ scope.onmessage=({data})=>{
         }
       }
       const available=await refresh(data.catalogHash);
-      if(available&&data.catalogHash!==PREVIOUS_CARD_HASH&&!(lastSaved?.rank!==undefined&&lastSaved.phase!=='finished')){
-        const previous=await store.read(PREVIOUS_CARD_HASH);
-        if(previous?.catalogHash===PREVIOUS_CARD_HASH&&(!lastSaved||previous.summary.rank!==undefined&&previous.summary.phase!=='finished'))
-          lastSaved=publicSaveSummary(previous,PREVIOUS_CARD_HASH);
+      if(available){
+        for(const hash of COMPATIBLE_CARD_HASHES){
+          if(lastSaved?.rank!==undefined&&lastSaved.phase!=='finished')break;
+          if(hash===data.catalogHash)continue;
+          const previous=await store.read(hash);
+          if(previous?.catalogHash===hash&&(!lastSaved||previous.summary.rank!==undefined&&previous.summary.phase!=='finished'))
+            lastSaved=publicSaveSummary(previous,hash);
+        }
       }
       let otherActiveRanked:boolean|undefined;if(data.catalog&&store.readGrowth)try{const rules=offlineGrowth(data.catalog,true);profile=(await store.readGrowth(rules)).profile;if(store.inspectSlot)otherActiveRanked=(await store.inspectSlot(data.catalogHash,rules)).otherActiveRanked;}catch{/* Practice can still use the old match store. */}scope.postMessage({type:'saveInfo',save:lastSaved,available,profile,otherActiveRanked});return;}
     if(data.type==='forfeitSaved'){
