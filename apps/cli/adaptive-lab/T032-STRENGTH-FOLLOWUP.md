@@ -1,0 +1,80 @@
+# T032 · 같은 계산량에서 초반 판단 강화
+
+통합 기획 `2d962b3`의 D106·D222·D272와 T032를 기준으로 한다.
+대조군은 `8bfa504`에서 검증한 첫 10턴·96노드·4행동 모델이며,
+가상 상태 복사에 `positionCopy: 'plain'`을 쓴다. 카드 v0.32.0,
+엔진 `t032-v2:8f39ae1`, 기존 원장의 보존 모델을 사용한다. 시드와
+두 덱, 상대 AI는 좌석별로 맞추고 선·후공을 교대한다.
+
+기존 9개 순환 직업 대진에 양쪽 네 덱 유형을 교차한 144조건에서
+대조군 대비 승점 차이의 독립 신뢰구간 하한 **+2%p 초과**를 목표로
+한다. CPU는 직전 회차에 절감한 계산량에 맞춰 기존 96노드 모델 대비
+**24% 증가 이내**로 잡았다. 95% 묶음 재표집 CPU 증가 구간의 상한과
+두 실행의 합산 CPU 증가율을 함께 확인한다.
+
+## 개발 비교
+
+| 후보 | 신규 경기 | 묶음 | 승점 차이 | 대조군 → 후보 CPU |
+|---|---:|---:|---:|---:|
+| 140노드·4행동·후속 후보 8개 | 1,152 | 288 | −0.17%p | 128.515 → 164.056초 |
+| 140노드·6행동 | 1,152 | 288 | +0.43%p | 114.490 → 121.094초 |
+| 공개 전장 반격 | 1,152 | 288 | +1.74%p | 100.904 → 115.030초 |
+| 내 덱으로 첫 3턴 전개를 예상하는 시작 손패 | 1,152 | 288 | +2.60%p | 114.559 → 117.275초 |
+| 11~15턴 40노드 보강 | 1,152 | 288 | +0.52%p | 122.591 → 124.775초 |
+| 시작 손패와 공개 반격을 모든 덱에 적용 | 1,728 | 432 | +0.58%p | 165.069 → 187.454초 |
+| 15턴까지 공개 공격의 즉시 승리 별도 탐색 | 1,152 | 288 | +0.17%p | 126.066 → 127.321초 |
+| 덱 유형별 시작 손패와 공개 반격 | 2,304 | 576 | **+4.43%p** | 210.962 → 237.972초 |
+
+공개 반격은 평가 차가 작은 최대 세 행동 경로를 비교한다. 각 경로에서
+공개된 하수인과 무기의 공격을 최대 두 번 순서대로 적용해 예상 손실을
+비교한다. 상대 손패는 사용하지 않는다. 시작 손패 후보는 내 덱에서
+손에 보이는 카드를 제외하고 교체 카드와 세 턴의 드로우를 24가지로
+표본화한다. 같은 표본에서 멀리건 조합별 마나 곡선과 후공 동전 사용,
+저비용 제거기 보유 가치를 비교한다.
+
+두 변경의 단독 시험에서 긍정 신호가 나온 덱 유형에 한해 적용하는
+후보도 평가한다. 손패 후보는 어그로·수비·빅, 공개 반격은
+어그로·미드레인지·수비에 적용한다. 이 범위는 개발 표본에서 선택했다.
+새 개발 표본에서 CPU는 12.8% 늘었다. 덱 유형별 승점 차이는 어그로
++0.35%p, 미드레인지 +7.29%p, 수비 +7.99%p, 빅 +2.08%p였다.
+
+이전 AI 공개 챔피언 `03e0c2d`의 가중치에서 차이가 컸던 하수인 수
+평가와 위협 평가를 이번 기준 모델에서 각각 한 항목씩 비교한다.
+과거 챔피언 파일과 가중치는 현 시점의 학습 원장에 가져오지 않는다.
+새 비교에서 하수인 수 가중치는 1.52배, 위협 가중치는 0.68배로
+처음 10턴에만 변경한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-wider-screen.json" 288 "$ledger" opening-wider-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-longer-lines-screen.json" 288 "$ledger" opening-longer-lines-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-visible-reply-screen.json" 288 "$ledger" opening-visible-reply-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-curve-mulligan-screen.json" 288 "$ledger" opening-curve-mulligan-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-transition-screen.json" 288 "$ledger" opening-transition-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-curve-reply-screen.json" 432 "$ledger" opening-curve-reply-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-attack-lethal-screen.json" 288 "$ledger" opening-attack-lethal-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-screen.json" 576 "$ledger" opening-style-aware-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-persistent-eval-screen.json" 432 "$ledger" opening-persistent-eval-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-sampled-response-screen.json" 288 "$ledger" opening-sampled-response-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-body-weight-screen.json" 432 "$ledger" opening-body-weight-screen
+node apps/cli/adaptive-lab/compare.ts "$private/opening-pressure-weight-screen.json" 288 "$ledger" opening-pressure-weight-screen
+```
+
+## 독립 검증 사전 고정
+
+덱 유형별 적용 후보를 고정한다. 새 시드 슬롯 `0x90200000`에서
+6,912묶음을 3,456씩 두 실행에 누적한다. 144조건을 구분된 의사난수
+스트림에서 균등 추출하고, 묶음마다 대조군과 후보가 한 좌석씩 먼저
+실행되게 교대한다. 승점 판정은 고정 표본을 모두 채운 뒤 한 번 한다.
+
+승점 구간은 λ `0.025, 0.05, 0.10, 0.20, 0.30, 0.40, 0.45`를
+같은 비중으로 둔 고정 혼합 검정을 양측에 역산한다. 각 묶음의 점수
+차이 `x`가 [−1, 1]일 때 가정한 평균 `m`에 대한 검정 인자는
+`1 + λ(x − m)`이다. 독립 묶음에서 귀무가설이 성립하면 인자의
+기대값이 1 이하라 고정 표본의 곱과 혼합을 검정에 사용한다. 앞선
+연구의 오류 배정 수열을 이어 이 검증의 알파를 `0.05/(7×8)`로 둔다.
+CPU는 묶음 전체를 4,000번 재표집한 구간과 두 실행의 증가율을 확인한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-holdout.json" 3456 "$ledger" opening-style-aware-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-holdout.json" 3456 "$ledger" opening-style-aware-holdout
+```

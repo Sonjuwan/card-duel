@@ -36,7 +36,12 @@ export interface BotOptions{
   openingTradeFirst?:boolean;
   openingHorizon?:number;
   /** Offline research only. Budget and lookahead depth for the early same-turn search. */
-  openingSearch?:{nodes:number;depth:number;positionCopy?:'plain'};
+  openingSearch?:{
+    nodes:number; depth:number; positionCopy?:'plain'; beam?:number; visibleReply?:boolean;
+    transition?:{throughTurn:number; nodes:number; depth:number};
+    exactLethalThrough?:number;
+    evaluation?:'persistent'|'sampled-response';
+  };
   openingCoinFollowup?:boolean;
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;

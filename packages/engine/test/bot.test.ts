@@ -88,6 +88,26 @@ test('deeper early search finds a four-action lethal within its configured horiz
   rankBotActions(getPlayerView(state,1),state.catalog,1,6,opts);
   assert.equal(decision.lethal,false);
 });
+test('opening tactical search verifies a five-attack lethal in the transition turns', () => {
+  let state = ready();
+  state.turn = 23;
+  state.players[0].health = 10;
+  state.players[1].board = ['a','b','c','d','e'].map(id => minion(id, 2, 2));
+  const decision = {legalActions:0, lethal:false};
+  const opts = {nodeLimit:6, openingHorizon:20, decision,
+    openingSearch:{nodes:96,depth:4,exactLethalThrough:30}};
+  const concealed = getPlayerView(state,1);
+  concealed.opponent.secretCount = 1;
+  rankBotActions(concealed,state.catalog,1,6,opts);
+  assert.equal(decision.lethal,false);
+  for (let attacks = 0; attacks < 5; attacks++) {
+    const [action] = rankBotActions(getPlayerView(state,1), state.catalog, 1, 6, opts);
+    assert.equal(decision.lethal,true);
+    assert.equal(action.type,'attack');
+    state = applyAction(state,1,action);
+  }
+  assert.equal(state.winner,1);
+});
 test('plain bot position copies preserve legal results and early action rankings', () => {
   const state = ready();
   state.players[0].board = [{...minion('guard',2,4), originalOwner:0, keywords:['taunt']}];

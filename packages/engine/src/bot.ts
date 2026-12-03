@@ -197,19 +197,19 @@ function sampleOpponent(s:GameState,actor:PlayerId,salt:number,pairedRevision=s.
   p.hand=p.hand.map(h=>h.instanceId.startsWith('__bot_')?{...h,cardId:pick()}:h);
   p.deck=p.deck.map(h=>({...h,cardId:pick()}));return n;
 }
-function enemyResponse(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,limit:number,salt:number,expired:()=>boolean,adaptive=false,pairedRevision?:number):number{
+function enemyResponse(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,limit:number,salt:number,expired:()=>boolean,adaptive=false,pairedRevision?:number,apply=applyAction):number{
   if(s.phase==='finished'||s.pendingChoice||expired())return 0;
   let n=sampleOpponent(s,actor,salt,pairedRevision);const enemy=(1-actor) as PlayerId;
   // Experimental policy 3 compares passing with already-ended candidates
   // without attempting a second endTurn (which would incorrectly imply zero risk).
-  if(pairedRevision===undefined||n.activePlayer===actor){const turn=legalResult(n,actor,{type:'endTurn'});if(!turn)return 0;n=turn;}
+  if(pairedRevision===undefined||n.activePlayer===actor){const turn=legalResult(n,actor,{type:'endTurn'},apply);if(!turn)return 0;n=turn;}
   const before=weightedValue(n,actor,w,adaptive);
   let used=0;
   // A bounded adversarial rollout. It considers weapons, direct damage,
   // trades, removal and minion development, not just face pressure.
   for(let depth=0;depth<3&&!expired()&&n.phase==='playing'&&used<limit;depth++){
     const candidate=adaptive?optimizedOptions(n,enemy):options(n,enemy,true);let best:GameState|undefined,bestValue=weightedValue(n,actor,w,adaptive);
-    for(const a of candidate){if(used++>=limit||expired())break;const r=legalResult(n,enemy,a);if(!r)continue;const v=weightedValue(r,actor,w,adaptive);if(v<bestValue-.03){bestValue=v;best=r;}}
+    for(const a of candidate){if(used++>=limit||expired())break;const r=legalResult(n,enemy,a,apply);if(!r)continue;const v=weightedValue(r,actor,w,adaptive);if(v<bestValue-.03){bestValue=v;best=r;}}
     if(!best)break;n=best;
     if(n.phase==='finished'&&n.winner===enemy)return -100000;
   }
@@ -249,22 +249,114 @@ function minionTradePriority(state:GameState, actor:PlayerId, action:Action):num
   return (destroys?target.attack+target.health:Math.min(attacker.attack,target.health)*.25)
     -(losesAttacker?attacker.attack+attacker.health:0);
 }
+
+function visibleCombatLoss(
+  position: GameState, actor: PlayerId, value: (position: GameState) => number,
+  apply: typeof applyAction, expired: () => boolean,
+): number {
+  if (position.phase !== 'playing' || position.pendingChoice || expired()) return 0;
+  const enemy = (1 - actor) as PlayerId;
+  let reply = legalResult(position, actor, {type:'endTurn'}, apply);
+  if (!reply || reply.pendingChoice) return 0;
+  if (reply.phase === 'finished') return reply.winner === enemy ? 26 : 0;
+  const before = value(reply);
+  let lowest = before;
+  for (const limit of [7, 5]) {
+    const state = reply;
+    const victim = state.players[actor];
+    const attacker = state.players[enemy];
+    const priority = (action: Extract<Action, {type:'attack'|'heroAttack'}>) => {
+      if (action.target.kind !== 'hero') return minionTradePriority(state, enemy, action);
+      const amount = action.type === 'attack'
+        ? (attacker.board.find(minion => minion.instanceId === action.attackerId)?.attack ?? 0)
+        : attacker.heroAttack + (attacker.weapon?.attack ?? 0);
+      return amount >= victim.health + victim.armor ? 1000 : amount * .25;
+    };
+    const attacks = optimizedOptions(state, enemy, true)
+      .filter(action => action.type === 'attack' || action.type === 'heroAttack');
+    const ordered = attacks.map(action => ({action, priority:priority(action)}))
+      .sort((a, b) => b.priority - a.priority);
+    let next: GameState | undefined;
+    for (const {action} of ordered.slice(0, limit)) {
+      if (expired()) break;
+      const after = legalResult(state, enemy, action, apply);
+      if (!after) continue;
+      const score = value(after);
+      if (score < lowest - .03) {lowest = score; next = after;}
+    }
+    if (!next || next.phase !== 'playing' || next.pendingChoice) break;
+    reply = next;
+  }
+  return Math.min(26, before - lowest);
+}
+
+/** Search only visible attacks, with normal engine resolution and no sampled cards. */
+function attackLethal(position: GameState, actor: PlayerId, expired: () => boolean): Action | undefined {
+  const enemy = (1 - actor) as PlayerId;
+  let remaining = 48;
+  const seen = new Set<string>();
+  const visit = (state: GameState, depth: number): Action[] | undefined => {
+    if (depth === 0 || remaining === 0 || expired()) return;
+    const own = state.players[actor];
+    const target = state.players[enemy];
+    const hero = own.heroFrozenThroughTurn === undefined
+      ? own.heroAttacksRemaining * (own.heroAttack + (own.weapon?.attack ?? 0)) : 0;
+    const minions = own.board.reduce((sum, minion) => sum + (minion.frozenThroughTurn === undefined
+      ? minion.attacksRemaining * minion.attack : 0), 0);
+    if (hero + minions < target.health + target.armor) return;
+    const key = stateKeyV2(state);
+    if (seen.has(key)) return;
+    seen.add(key);
+    const attacks = optimizedOptions(state, actor, true)
+      .filter(action => action.type === 'attack' || action.type === 'heroAttack')
+      .map(action => ({action, priority:action.target.kind === 'hero' ? 1000 : minionTradePriority(state, actor, action)}))
+      .sort((a,b) => b.priority - a.priority);
+    for (const {action} of attacks) {
+      if (remaining === 0 || expired()) break;
+      remaining--;
+      const after = legalResult(state, actor, action, applyProjectedAction);
+      if (!after || after.rng !== state.rng) continue;
+      if (after.phase === 'finished' && after.winner === actor) return [action];
+      if (after.phase === 'playing' && after.activePlayer === actor && !after.pendingChoice) {
+        const followup = visit(after, depth - 1);
+        if (followup) return [action, ...followup];
+      }
+    }
+  };
+  return visit(position, 8)?.[0];
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
-  const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
-  const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
   const inOpening=s.turn<=(settings.openingHorizon??8);
-  const openingSearch=inOpening?settings.openingSearch:undefined;
+  const transition=settings.openingSearch?.transition;
+  const inTransition=!inOpening&&transition!==undefined&&s.turn<=transition.throughTurn;
+  const openingSearch=inOpening?settings.openingSearch:inTransition
+    ? {...settings.openingSearch,...transition,visibleReply:false,evaluation:undefined}:undefined;
+  const sampledResponse=openingSearch?.evaluation==='sampled-response';
+  const policy=sampledResponse?3:openingSearch?.evaluation==='persistent'?2:settings.policyVersion??(difficulty===25?2:1);
+  const adaptive=policy>=2,pairedRisk=policy===3;
+  const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
+  const openingOptions=inOpening||inTransition;
   const apply=openingSearch?.positionCopy==='plain'?applyProjectedAction:applyAction;
-  const starts=settings.openingPruneRoots&&inOpening?optimizedOptions(s,actor,true):getOptions(s);
+  const starts=settings.openingPruneRoots&&openingOptions?optimizedOptions(s,actor,true):getOptions(s);
   const rootLimit=Math.max(starts.length,openingSearch?.nodes??settings.nodeLimit??config.nodes);
   const depthLimit=openingSearch?.depth??config.depth;
+  const beam=openingSearch?.beam??config.beam;
   const opening=settings.openingReply, enemy=(1-actor) as PlayerId;
   const replyCost=opening?2*(1+opening.nodesPerMove):0;
   const canReply=opening&&inOpening&&s.players[actor].board.length>0
     &&s.players[enemy].board.length>0&&starts.length+replyCost<=rootLimit;
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId)),base=weightedValue(s,actor,w,adaptive);
+  const lethalThrough=settings.openingSearch?.exactLethalThrough;
+  if (lethalThrough !== undefined && s.turn <= lethalThrough && view.opponent.secretCount === 0) {
+    const attack = attackLethal(s, actor, expired);
+    if (attack) {
+      if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=starts.length;}
+      return [attack,end];
+    }
+  }
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
     return weightedValue(r,actor,w,adaptive);
@@ -288,7 +380,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     nodes.sort((a,b)=>b.rank-a.rank);
     // Preserve root diversity rather than spending every branch on one trade.
     const counts=new Map<Action,number>(),result:SearchNode[]=[];
-    for(const n of nodes){const key=adaptive||openingSearch?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
+    for(const n of nodes){const key=adaptive||openingSearch?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=beam)break;}
     return result;
   };
   const boardKey=(node:SearchNode)=>JSON.stringify(node.state.players.map(p=>p.board.map(minion=>{
@@ -324,7 +416,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         }
       }
     }
-    if(!settings.openingBalancedBeam||!inOpening){
+    if(!settings.openingBalancedBeam||!openingOptions){
       for(const node of layer)for(const action of getOptions(node.state))yield [node,action];
       return;
     }
@@ -364,6 +456,29 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     frontier=breadth(next);
   }
   const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
+  if (openingSearch?.visibleReply && ranked.length >= 2 && view.opponent.secretCount === 0
+      && (s.players[enemy].board.length || s.players[enemy].weapon)) {
+    const distinct = new Set<string>();
+    const finalists: SearchNode[] = [];
+    for (const node of ranked) {
+      if (node.value <= base + .06 || ranked[0].value - node.value > 5) break;
+      const key = JSON.stringify([node.state.players.map(p => [p.health,p.armor,p.weapon]),boardKey(node)]);
+      if (distinct.has(key)) continue;
+      distinct.add(key);
+      finalists.push(node);
+      if (finalists.length === 3) break;
+    }
+    if (finalists.length >= 2) {
+      const scored = finalists.map(node => ({node, score:node.value - .65 * visibleCombatLoss(
+        node.state, actor, position => weightedValue(position, actor, w, adaptive), apply, expired,
+      )}));
+      if (!expired()) {
+        scored.sort((a, b) => b.score - a.score);
+        const chosen = scored[0].node;
+        if (chosen !== ranked[0]) {ranked.splice(ranked.indexOf(chosen), 1);ranked.unshift(chosen);}
+      }
+    }
+  }
   const first=ranked[0], second=tryReply?challenger(ranked):undefined;
   if(tryReply&&second&&used+replyCost<=rootLimit&&first.value>base+.06&&second.value>base+.06
       &&first.value-second.value<=opening.margin&&!expired()){
@@ -400,10 +515,13 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       if(changed){ranked.splice(ranked.indexOf(second),1);ranked.unshift(second);}
     }
   }
-  const responses=Math.min(settings.responseLimit??config.responses,ranked.length);
+  const selectiveSample = sampledResponse && ranked.length >= 2 && s.players[enemy].board.length > 0
+    && ranked[1].value > base + .06 && ranked[0].value - ranked[1].value <= 5;
+  const responses=Math.min(sampledResponse?(selectiveSample?2:0):settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),cap=(x:number)=>Math.max(-14,x),sampleSalts=difficulty>=20?[43,991]:[43];
-    const risk=(position:GameState)=>sampleSalts.reduce((sum,salt)=>sum+cap(enemyResponse(position,actor,w,config.responseNodes,salt,expired,true,pairedRisk?view.revision:undefined)),0)/sampleSalts.length;
+    const responseNodes=sampledResponse?12:config.responseNodes;
+    const risk=(position:GameState)=>sampleSalts.reduce((sum,salt)=>sum+cap(enemyResponse(position,actor,w,responseNodes,salt,expired,true,pairedRisk?view.revision:undefined,apply)),0)/sampleSalts.length;
     // Imperfect-information responses are estimates, not proof of a defeat.
     // Cap and centre the risk relative to passing so speculative enemy cards
     // cannot dominate guaranteed current-board improvements.

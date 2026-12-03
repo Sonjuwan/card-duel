@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { independentAttemptAlpha, pairedBernstein, pairedCpuSaving, uniformFixtureIndex } from './paired-confidence.ts';
+import { independentAttemptAlpha, pairedBernstein, pairedBetting, pairedCpuSaving, uniformFixtureIndex } from './paired-confidence.ts';
 
 test('fixture stream is reproducible and can select every fixture', () => {
   const seeds = Array.from({length: 4096}, (_, index) => Math.imul(index, 0x9e3779b1) >>> 0);
@@ -27,4 +27,14 @@ test('CPU savings resample both measurements of each group together', () => {
     saving: .25, interval: [.25, .25], halves: [.25, .25],
   });
   assert.throws(() => pairedCpuSaving([[0, 1], [1, 1]]));
+});
+
+test('fixed betting bounds reverse with the scores and stay inside the score range', () => {
+  const values = Array.from({length:4608}, (_, index) => index % 9 ? 0 : .5);
+  const interval = pairedBetting(values, .001);
+  const flipped = pairedBetting(values.map(value => -value), .001);
+  assert.deepEqual(flipped, [-interval[1], -interval[0]]);
+  assert(interval[0] > .02 && interval[1] < 1);
+  assert.equal(pairedBetting([-1, -1], .05)[0], -1);
+  assert.throws(() => pairedBetting([0,2], .05));
 });

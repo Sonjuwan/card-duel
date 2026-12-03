@@ -4,6 +4,7 @@ import { cardRoles } from '../../packages/engine/src/deck-strategies.ts';
 import { playConfiguredTrainingMatch } from './ai-training-match.ts';
 import { matchesOpeningRule, openingPair } from './adaptive-lab/opening-rollout.ts';
 import type { OpeningOpportunity, OpeningRollout } from './adaptive-lab/opening-rollout.ts';
+import { planOpeningMulligan } from './adaptive-lab/opening-mulligan.ts';
 
 export const strategies = ['aggro', 'midrange', 'control', 'big'] as const;
 export type Strategy = typeof strategies[number];
@@ -66,6 +67,9 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     seekOpeningMinion?: boolean;
     replaceSpareTwo?: boolean;
     retainStrongerTwo?: boolean;
+    openingCurveMulligan?: boolean;
+    openingStrategyGates?: {curve:readonly Strategy[]; reply:readonly Strategy[]};
+    openingWeight?: {key:keyof BotWeights; multiplier:number};
     opponentNodes?: number;
     openingPressure?: boolean;
     openingRankVersion?: 2 | 3;
@@ -93,7 +97,10 @@ export function adaptiveMatch(
   study: AdaptiveStudyOptions = {},
   observeAction?: (actor: PlayerId, revision: number, action: Action) => void,
 ) {
-  const {openingRollout, evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, openingPassEvidence, openingPassFaceOnly, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, faceOnlyAgainstInferredBig, faceWhenBigRanksFirst, ...searchOptions} = study;
+  const {openingRollout, evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, openingCurveMulligan, openingStrategyGates, openingWeight, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, openingPassEvidence, openingPassFaceOnly, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, faceOnlyAgainstInferredBig, faceWhenBigRanksFirst, ...searchOptions} = study;
+  const ownSearchOptions = searchOptions.openingSearch?.visibleReply && openingStrategyGates
+    && !openingStrategyGates.reply.includes(ownStrategy)
+    ? {...searchOptions, openingSearch: {...searchOptions.openingSearch, visibleReply:false}} : searchOptions;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -141,6 +148,9 @@ export function adaptiveMatch(
     const baseStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
     const appliedStrength = confident ? Math.min(2.5,baseStrength*1.5) : baseStrength;
     const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength, centerOpponentEvidence);
+    if (openingWeight && view.turn <= (searchOptions.openingHorizon ?? 8)) {
+      adaptiveWeights[openingWeight.key] *= openingWeight.multiplier;
+    }
     const attack = (board: PlayerView['self']['board']) => board.reduce((sum,minion)=>sum+minion.attack,0);
     const pressure = openingPressure&&ownStrategy==='aggro'&&view.turn<=12
       &&view.self.board.length>view.opponent.board.length
@@ -161,7 +171,7 @@ export function adaptiveMatch(
         }
       }
     }
-    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, ...searchOptions,
+    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, ...ownSearchOptions,
       policyVersion: rankVersion ?? options?.policyVersion,
       openingReply: openingReply && {...openingReply, possibleSpell, observe: (changed, gain) => {
         opening.examined++;
@@ -202,6 +212,13 @@ export function adaptiveMatch(
         forcedTrade={turn:view.turn,choices:[describeChoice(first,view,cards),describeChoice(alternate,view,cards)]};
         return [alternate,...ranked.filter(action=>action!==alternate)];
       }
+    }
+    if (first?.type === 'mulligan' && openingCurveMulligan
+        && (!openingStrategyGates || openingStrategyGates.curve.includes(ownStrategy))) {
+      const removalWeight = {aggro:.35, midrange:.60, control:.85, big:.85}[ownStrategy];
+      const replace = planOpeningMulligan(view, actor, decks[0], cards, first.replace, removalWeight);
+      changedMulligan = replace.length !== first.replace.length || replace.some(id => !first.replace.includes(id));
+      return [{...first, replace}];
     }
     if(first?.type==='mulligan'&&ownStrategy==='aggro'&&(seekOpeningMinion||replaceSpareTwo)){
       const hand=view.self.hand;

@@ -34,6 +34,37 @@ export function pairedBernstein(values: number[], alpha: number): [number, numbe
   return [Math.max(-1, mean - radius), Math.min(1, mean + radius)];
 }
 
+const fixedStakes = [.025, .05, .10, .20, .30, .40, .45];
+
+/** Invert a fixed mixture of bets on the mean of independent differences in [-1, 1]. */
+export function pairedBetting(values: readonly number[], alpha: number): [number, number] {
+  if (values.length < 2 || !(alpha > 0 && alpha < 1) || values.some(value =>
+    !Number.isFinite(value) || Math.abs(value) > 1)) throw Error('Invalid paired sample or error probability');
+  const counts = new Map<number,number>();
+  for (const value of values) counts.set(value,(counts.get(value) ?? 0) + 1);
+  const threshold = Math.log(2 / alpha);
+  const lower = (sign: number) => {
+    const rejects = (mean: number) => {
+      const logs = fixedStakes.map(stake => {
+        let result = 0;
+        for (const [value, count] of counts) result += count * Math.log1p(stake * (sign * value - mean));
+        return result;
+      });
+      const largest = Math.max(...logs);
+      return largest + Math.log(logs.reduce((sum, log) => sum + Math.exp(log - largest),0) / logs.length) > threshold;
+    };
+    let left = -1;
+    let right = 1;
+    for (let step = 0; step < 44; step++) {
+      const mid = (left + right) / 2;
+      if (rejects(mid)) left = mid;
+      else right = mid;
+    }
+    return left;
+  };
+  return [lower(1), -lower(-1)];
+}
+
 /** Resample entire seat-swapped groups, preserving the paired CPU measurements. */
 export function pairedCpuSaving(pairs: readonly (readonly [number, number])[]) {
   if (pairs.length < 2 || pairs.some(([baseline, candidate]) =>
