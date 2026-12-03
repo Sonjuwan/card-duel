@@ -78,3 +78,24 @@ CPU는 묶음 전체를 4,000번 재표집한 구간과 두 실행의 증가율�
 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-holdout.json" 3456 "$ledger" opening-style-aware-holdout
 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-holdout.json" 3456 "$ledger" opening-style-aware-holdout
 ```
+
+## 직업 조합과 상대 덱 변형 검증
+
+같은 후보를 9×9 직업 조합과 양쪽 네 덱 유형의 교차로 생기는
+1,296조건에 독립 검증한다. 각 조건을 두 개의 새 시드에서 평가해
+2,592묶음을 고정한다. 공용 엔진의 합법 검사에 따라 상대 덱 슬롯
+세 개까지 같은 카드 종류이고 비용 차이가 최대 1인 다른 카드로 바꾼다.
+대조군과 후보는 같은 변형 덱과 상대 AI를 쓴다. 직업 조합 확장과 덱
+변형을 함께 시험하며 판정 범위는 이 비교 조건이다.
+
+새 시드 슬롯 `0x90210000`, 승점 알파 `0.05/(8×9)`. 승점 하한
++2%p와 CPU 증가 24% 기준은 동일하다. 조건별 표본 수가 같으므로
+독립 난수에서 묶음별 검정 인자 기대값의 곱은 그 평균의 거듭제곱
+이하로 상계된다. 그래서 동일한 고정 베팅 혼합을 전체 조건 평균에
+적용한다. 본 검증 코드는 순환 대진의 코드와 별도 작업 트리에서
+동결해 기존 실행의 중간 코드를 건드리지 않는다.
+
+```bash
+T032_COMPARISON_WORKERS=2 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-coverage.json" 1296 "$ledger" opening-style-aware-coverage
+T032_COMPARISON_WORKERS=2 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-coverage.json" 1296 "$ledger" opening-style-aware-coverage
+```

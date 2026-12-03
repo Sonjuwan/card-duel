@@ -17,7 +17,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', rulePath] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; minCpuSaving?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; minCpuSaving?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass} & Partial<NonNullable<GameJob['openingReply']>>;
 const fastOpeningReference = {nodes:96, depth:4, positionCopy:'plain'} as const;
 const strategyGates = {curve:['aggro','control','big'], reply:['aggro','midrange','control']} as const;
 const replyModes = {
@@ -152,6 +152,10 @@ const replyModes = {
     balanced: true, prune: true, roots: true, referenceSearch: fastOpeningReference,
     turnSearch: {...fastOpeningReference, visibleReply: true}, openingCurveMulligan: true,
     openingStrategyGates: strategyGates, iidAttempt: 7, betting: true, maxCpuIncrease: .24},
+  'opening-style-aware-coverage': {seed: 0x90210000, repetitions: 2, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, referenceSearch: fastOpeningReference,
+    turnSearch: {...fastOpeningReference, visibleReply: true}, openingCurveMulligan: true, openingStrategyGates: strategyGates,
+    balancedAllClassPairs: true, variantOpponents: true, iidAttempt: 8, betting: true, maxCpuIncrease: .24},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
@@ -162,7 +166,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, minCpuSaving, maxCpuIncrease, betting = false, iidAttempt, ownHero, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, minCpuSaving, maxCpuIncrease, betting = false, iidAttempt, ownHero, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -188,7 +192,7 @@ if (source && source.protocol !== protocol) throw Error('Source engine revision 
 const settings = settingsFrom(source?.settings ?? defaults);
 const cells = professions.flatMap((hero, index) => {
   if (ownHero && hero !== ownHero) return [];
-  const opponents = evidenceScale === undefined ? [professions[(index + 1) % professions.length]] : professions;
+  const opponents = balancedAllClassPairs || evidenceScale !== undefined ? professions : [professions[(index + 1) % professions.length]];
   return opponents.flatMap(opponent => strategies.flatMap(own => strategies.map(their => {
     const key = `${hero}:${own}:${opponent}:${their}`;
     const strength = source ? source.cells[key]?.models[0] : 0;
@@ -202,6 +206,9 @@ const cells = professions.flatMap((hero, index) => {
 }).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure || aggroFace) || cell.own === 'aggro')
   && (!rolloutControlBody || cell.own === 'control'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
+if (balancedAllClassPairs && cells.length !== professions.length ** 2 * strategies.length ** 2) {
+  throw Error('Coverage comparison requires every class and strategy fixture.');
+}
 
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 const plan = {
@@ -258,7 +265,7 @@ const plan = {
   ...(mulligan && (spareTwo ? {replaceSpareTwo: true} : {seekOpeningMinion: true})),
   groups: cells.length * (repetitions ?? (experiment === 'gate' ? Math.ceil(1152 / cells.length)
     : experiment === 'deck' ? 4 : source ? 32 : 1)), effect: .02, alpha: iidAttempt === undefined ? .05 : independentAttemptAlpha(iidAttempt),
-  ...(iidAttempt !== undefined && {fixtureSampler: 'uniform-sha256-v1', confidence: betting ? 'paired-fixed-betting' : 'paired-empirical-bernstein', iidAttempt}),
+  ...(iidAttempt !== undefined && {fixtureSampler: balancedAllClassPairs ? 'balanced-rotation-v1' : 'uniform-sha256-v1', confidence: betting ? 'paired-fixed-betting' : 'paired-empirical-bernstein', iidAttempt}),
   coverage: cells.map(cell => cell.key), inputs: digest(JSON.stringify(cells)),
 };
 type Group = {
@@ -363,7 +370,7 @@ function opponentDeck(hero: HeroClass, their: Strategy, seed: number) {
 }
 async function group(index: number, worker: Worker): Promise<Group> {
   const seed = (plan.seed + Math.imul(plan.seedOrdinalStart + index, 0x9e3779b1)) >>> 0;
-  const cell = cells[iidAttempt === undefined ? index % cells.length : uniformFixtureIndex(seed, cells.length)];
+  const cell = cells[iidAttempt === undefined || balancedAllClassPairs ? index % cells.length : uniformFixtureIndex(seed, cells.length)];
   const opponent = opponentDeck(cell.opponent, cell.their, seed);
   const decks = [cell.deck, opponent.deck] as const;
   const same = !!source && (experiment === 'policy' ? cell.strength === 0 : experiment === 'deck'
