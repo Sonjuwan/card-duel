@@ -59,3 +59,20 @@ v0.383.0부터 확인한 엔진 소스 트리도 일치한다.
 node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-midrange-direct-screen.json" 252 '' opening-clear-development-v033-midrange-direct-screen "$private/wayrune-v0.33.0.json"
 node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-midrange-opponent90-screen.json" 126 '' opening-clear-development-v033-midrange-opponent90-screen "$private/wayrune-v0.33.0.json"
 ```
+
+| 미드레인지 상대 예산 | 신규 경기 | 유효 묶음 | 승점 차이 | 개발용 95% 구간 | 대조군 → 후보 CPU |
+|---|---:|---:|---:|---:|---:|
+| 6노드 | 1,008 | 252 | +5.95%p | +2.68~+9.22%p | 110.924 → 131.509초 |
+| 90노드 | 504 | 126 | +1.59%p | −2.82~+6.00%p | 72.849 → 82.197초 |
+
+두 비교 모두 재사용 0건이며, 위 구간은 개발 표본의 정규 근사다.
+90노드 표본에서 주술사 어그로만 집계한 관측값은 +11.11%p
+(18묶음)였다. 앞선 주술사 독립 비교에서도 32노드 미드레인지
+상대의 관측 차이가 +4.98%p였다. 새로운 90노드 대진에서 같은
+주술사와 미드레인지 9직업에 14묶음씩 배정해 방향을 재확인한다.
+시드 슬롯은 `0x90b60000`이다. 이 별도 개발 표본에서
++7.5%p 이상이면 독립 검증의 고정 예산을 산정한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-midrange-shaman-opponent90-screen.json" 126 '' opening-clear-development-v033-midrange-shaman-opponent90-screen "$private/wayrune-v0.33.0.json"
+```
