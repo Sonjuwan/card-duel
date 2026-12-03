@@ -255,7 +255,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
   const inOpening=s.turn<=(settings.openingHorizon??8);
-  const starts=settings.openingPruneRoots&&inOpening?optimizedOptions(s,actor,true):getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
+  const openingSearch=inOpening?settings.openingSearch:undefined;
+  const starts=settings.openingPruneRoots&&inOpening?optimizedOptions(s,actor,true):getOptions(s);
+  const rootLimit=Math.max(starts.length,openingSearch?.nodes??settings.nodeLimit??config.nodes);
+  const depthLimit=openingSearch?.depth??config.depth;
   const opening=settings.openingReply, enemy=(1-actor) as PlayerId;
   const replyCost=opening?2*(1+opening.nodesPerMove):0;
   const canReply=opening&&inOpening&&s.players[actor].board.length>0
@@ -284,7 +287,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     nodes.sort((a,b)=>b.rank-a.rank);
     // Preserve root diversity rather than spending every branch on one trade.
     const counts=new Map<Action,number>(),result:SearchNode[]=[];
-    for(const n of nodes){const key=adaptive?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
+    for(const n of nodes){const key=adaptive||openingSearch?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
     return result;
   };
   const boardKey=(node:SearchNode)=>JSON.stringify(node.state.players.map(p=>p.board.map(minion=>{
@@ -342,7 +345,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       }
     }
   }
-  for(let depth=1;depth<config.depth&&frontier.length&&used<ownLimit&&!expired();depth++){
+  for(let depth=1;depth<depthLimit&&frontier.length&&used<ownLimit&&!expired();depth++){
     const next:SearchNode[]=[];
     for(const [node,a] of continuations(frontier)){
       if(used>=ownLimit||expired())break;

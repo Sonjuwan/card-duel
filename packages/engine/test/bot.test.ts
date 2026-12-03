@@ -72,6 +72,21 @@ test('opening reply opt-in compares visible attacks without reading the opponent
   assert.equal(applyAction(state, 1, lethal.ranked[0]).winner, 1);
   assert.deepEqual(lethal.observations, []);
 });
+test('deeper early search finds a four-action lethal within its configured horizon', () => {
+  const state = ready();
+  state.players[0].health = 8;
+  state.players[1].board = ['a','b','c','d'].map(id => minion(id, 2, 2));
+  const decision = {legalActions: 0, lethal: false};
+  const opts = {nodeLimit: 6, openingSearch: {nodes: 64, depth: 4}, openingHorizon: 12, decision};
+  rankBotActions(getPlayerView(state,1),state.catalog,1,6,{nodeLimit:6,decision});
+  assert.equal(decision.lethal,false);
+  const [choice] = rankBotActions(getPlayerView(state,1),state.catalog,1,6,opts);
+  assert.equal(decision.lethal,true);
+  assert.equal(applyAction(state,1,choice).players[0].health,6);
+  state.turn=13;
+  rankBotActions(getPlayerView(state,1),state.catalog,1,6,opts);
+  assert.equal(decision.lethal,false);
+});
 test('early root filter preserves lethal through an immune taunt', () => {
   const state = ready();
   state.players[1].board = [minion('attacker', 4, 4)];
