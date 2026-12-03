@@ -268,6 +268,11 @@ const replyModes = {
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
+  'opening-aggro-persistent-v032-control-holdout': {...integratedComparison, seed: 0x909a0000, repetitions: 32,
+    ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 17, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;

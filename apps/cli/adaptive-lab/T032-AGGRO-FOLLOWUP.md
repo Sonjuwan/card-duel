@@ -91,3 +91,24 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-damage-race-v033-screen.
 node apps/cli/adaptive-lab/compare.ts "$private/opening-closing-race-v033-screen.json" 243 '' opening-closing-race-v033-screen "$private/wayrune-v0.33.0.json"
 node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v032-control-screen.json" 126 "$ledger" opening-aggro-persistent-v032-control-screen
 ```
+
+## 카드 v0.32.0 전환 검증 사전 고정
+
+개발 126묶음에서 승점 차이는 +10.32%p였다. 신규 504경기, 재사용
+0건, 252좌석 쌍 중 216쌍의 행동열 차이가 있었다. 양쪽 CPU는
+83.646초와 101.231초였다. 95% Hoeffding 구간은 −13.88~+34.52%p다.
+개발 데이터 미리보기와 독립 검증은 같은 점수 지표를 사용하며, 이 개발
+표본으로 개선을 판정하지 않는다.
+
+동일 63조건에 각 32묶음씩 총 2,016묶음과 신규 8,064경기를 배정한다.
+첫 순번은 `0x909a0000`이다. v0.32.0의 원장 대응 강도는 같은
+상성에서 두 정책에 동일하다. 카드 v0.33.0과 별도로 시도 17의
+`0.05/(17×18)` 양측 고정 혼합 베팅 신뢰구간을 계산한다. 판정은
+하한 **+5%p 초과**다. 개발 짝차이 표준편차는 0.320이다. 개발 분포
+평균을 약 +9%p로 조정한 고정 예산의 예상 하한은 약 +5.73%p였다.
+1,008묶음씩 두 번 누적한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v032-control-holdout.json" 1008 "$ledger" opening-aggro-persistent-v032-control-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v032-control-holdout.json" 1008 "$ledger" opening-aggro-persistent-v032-control-holdout
+```
