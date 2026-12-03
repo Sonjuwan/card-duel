@@ -26,6 +26,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-board-triggers-v033-screen'
   || experiment === 'opening-board-triggers-v033-holdout'
   || experiment === 'opening-damage-race-v033-screen'
+  || experiment === 'opening-closing-race-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -254,10 +255,18 @@ const replyModes = {
     ownStrategies: ['aggro'], opponentStrategies: ['midrange','control','big'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
     turnSearch: {...integratedOpening, openingDamageRace: true}},
+  'opening-closing-race-v033-screen': {...integratedComparison, seed: 0x90990000, repetitions: 1,
+    ownStrategies: ['aggro'], opponentStrategies: ['midrange','control','big'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, openingDamageRace: 'closing'}},
   'opening-aggro-persistent-v033-control-holdout': {...integratedComparison, seed: 0x90970000, repetitions: 48,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
     iidAttempt: 16, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
+  'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
+    ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},

@@ -598,7 +598,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const boardValue = (state: GameState) => weightedValue(state,actor,w,adaptive,openingSearch?.separateExpiringAttack);
   const clearAdjustment = (state: GameState) => openingSearch?.forecastStartOfTurnClears
     ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired) : 0;
-  const raceAdjustment = (state: GameState) => openingSearch?.openingDamageRace ? damageRace(state,actor,known) : 0;
+  const opponentHealth = view.opponent.health + view.opponent.armor;
+  const raceEnabled = openingSearch?.openingDamageRace === true || (openingSearch?.openingDamageRace === 'closing'
+    && opponentHealth <= 20 && view.self.health + view.self.armor >= opponentHealth);
+  const raceAdjustment = (state: GameState) => raceEnabled ? damageRace(state,actor,known) : 0;
   const base = boardValue(s) + clearAdjustment(s) + raceAdjustment(s);
   const lethalThrough=settings.openingSearch?.exactLethalThrough;
   if (lethalThrough !== undefined && s.turn <= lethalThrough && view.opponent.secretCount === 0) {

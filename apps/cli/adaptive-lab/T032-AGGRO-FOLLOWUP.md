@@ -52,3 +52,42 @@ git show ae02018bbd60f367b7f7f97809b1ab2619ae3480:data/cards/v0.33.0.json > "$pr
 node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-control-holdout.json" 1512 '' opening-aggro-persistent-v033-control-holdout "$private/wayrune-v0.33.0.json"
 node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v033-control-holdout.json" 1512 '' opening-aggro-persistent-v033-control-holdout "$private/wayrune-v0.33.0.json"
 ```
+
+## 피해 속도와 시작 손패 개발 비교
+
+지속 공격력의 상대 반격 노출, 도발, 양측 영웅의 방어도 포함 생명력과
+알고 있는 손패의 사용 가능한 직접 피해를 합쳐 마무리 가능성을 평가했다.
+슬롯 `0x90950000`에서 아군 9직업 어그로와 상대 9직업의
+미드레인지·수비·빅을 교차한 243묶음을 실행했다.
+
+| 개발 변경 | 신규 경기 | 재사용 | 유효 묶음 | 승점 차이 | 대조군 → 후보 CPU |
+|---|---:|---:|---:|---:|---:|
+| 지속 공격력과 손패 피해 예측 | 972 | 0 | 243 | −1.65%p | 129.813 → 128.939초 |
+| 시작 손패 곡선에서 공격 불가 하수인 감점 | 1,296 | 0 | 324 | −1.23%p | 176.462 → 178.204초 |
+
+피해 속도 후보는 486좌석 쌍 중 398쌍에서 행동이 달랐다. 72묶음의
+재생에서는 24쌍의 행동열이 같았고 96쌍의 행동이 달라져도 승점이
+같았다. 상승 9쌍, 하락 15쌍이다. 시드 `2065326835`의 전사 어그로
+대 주술사 빅은 양쪽 생명력 30인 자기 두 번째 턴에 기존 AI가
+비밀지기로 은빛십자군 종자의 보호막을 벗겼다. 후보는 같은 하수인으로
+영웅을 공격했다. 기존 AI는 승리했고 후보는 패배했다.
+
+새 후보는 이 평가를 상대 유효 생명력이 20 이하이고 아군 유효
+생명력이 상대 이상인 공개 상태에만 사용한다. 나머지 비교 조건은
+첫 피해 속도 비교와 같고 새 시드 슬롯은 `0x90990000`이다.
+
+시작 손패 후보는 공격을 할 수 없는 몸을 남기는 빈도를 표본에서 5번에서
+0번으로 줄였다. 36묶음 재생에서 처음 세 턴의 공격 가능 하수인 전개는
+212기에서 214기로, 적 영웅 피해는 247에서 246으로 바뀌었다. 개발 비교
+범위는 아군 9직업 어그로와 상대 9직업의 빅·수비다. 시드 슬롯은
+`0x90920000`이고 두 정책의 대조군은 현행 포트폴리오다.
+
+카드 v0.32.0 전환은 수비 상대의 63조건에 새 슬롯 `0x90980000`의
+126묶음을 따로 사용한다. 대조군과 후보는 원장에서 복원한 같은
+상성별 강도에서 출발한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-damage-race-v033-screen.json" 243 '' opening-damage-race-v033-screen "$private/wayrune-v0.33.0.json"
+node apps/cli/adaptive-lab/compare.ts "$private/opening-closing-race-v033-screen.json" 243 '' opening-closing-race-v033-screen "$private/wayrune-v0.33.0.json"
+node apps/cli/adaptive-lab/compare.ts "$private/opening-aggro-persistent-v032-control-screen.json" 126 "$ledger" opening-aggro-persistent-v032-control-screen
+```
