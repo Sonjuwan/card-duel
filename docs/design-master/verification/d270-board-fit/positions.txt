@@ -1,0 +1,12 @@
+/tmp/board-trial.log:BEFORE 844 {".hidden-hand":[[764,8]],".folded-hand":[[764,338]],".deck-stack":[[60,12],[60,359]],".end-turn":[[790,173]]}
+/tmp/board-trial.log:BEFORE 1280 {".hidden-hand":[[576,4]],".folded-hand":[],".deck-stack":[[1078,181],[1078,442]],".end-turn":[[1079,333]]}
+/tmp/board-trial.log:BEFORE 640 {".hidden-hand":[[560,8]],".folded-hand":[[560,248]],".deck-stack":[[62,11],[62,268]],".end-turn":[[586,128]]}
+/tmp/board-trial.log:AFTER 844 {".hidden-hand":[[57,8]],".folded-hand":[[764,338]],".deck-stack":[[798,95],[798,299]],".end-turn":[[790,173]]}
+/tmp/board-trial.log:AFTER 1280 {".hidden-hand":[[576,4]],".folded-hand":[],".deck-stack":[[1078,181],[1078,442]],".end-turn":[[1079,333]]}
+/tmp/board-trial.log:AFTER 640 {".hidden-hand":[[57,8]],".folded-hand":[[560,248]],".deck-stack":[[596,73],[596,237]],".end-turn":[[586,128]]}
+/tmp/board-before.log:BEFORE 1280 {".hidden-hand":[[583,4]],".folded-hand":[],".deck-stack":[[1078,181],[1078,442]],".end-turn":[[1079,333]]}
+/tmp/board-before.log:BEFORE 844 {".hidden-hand":[[764,8]],".folded-hand":[[764,338]],".deck-stack":[[60,12],[60,359]],".end-turn":[[790,173]]}
+/tmp/board-before.log:BEFORE 640 {".hidden-hand":[[560,8]],".folded-hand":[[560,248]],".deck-stack":[[62,11],[62,268]],".end-turn":[[586,128]]}
+/tmp/board-before.log:AFTER 844 {".hidden-hand":[[764,8]],".folded-hand":[[764,338]],".deck-stack":[[60,12],[60,359]],".end-turn":[[790,173]]}
+/tmp/board-before.log:AFTER 1280 {".hidden-hand":[[590,4]],".folded-hand":[],".deck-stack":[[1078,181],[1078,442]],".end-turn":[[1079,333]]}
+/tmp/board-before.log:AFTER 640 {".hidden-hand":[[560,8]],".folded-hand":[[560,248]],".deck-stack":[[62,11],[62,268]],".end-turn":[[586,128]]}
