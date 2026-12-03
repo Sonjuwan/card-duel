@@ -156,12 +156,18 @@
 }
 .training-yard-scenery{
   position:absolute;inset:0;pointer-events:none;container-type:size;overflow:hidden;border-radius:inherit;
+  background:var(--training-ground) center / 210% 210%;filter:brightness(.92);
 }
-/* Preserve the painted proportions of the four props at both desktop and phone table ratios. */
+/* Keep the painted props in proportion and blend them into the central ground. */
+.training-yard-scenery::before,.training-yard-scenery::after{
+  content:"";position:absolute;inset-inline:0;height:min(51cqh,23.7cqw);
+  background-image:var(--training-ground);background-size:100% auto;background-repeat:no-repeat;
+}
 .training-yard-scenery::before{
-  content:"";position:absolute;inset:0;
-  border-image:var(--training-ground) 47% 22% fill / min(47cqh,21.85cqw) min(22cqw,47.32cqh) / 0 stretch;
-  filter:brightness(.92);
+  top:0;background-position:center top;mask-image:linear-gradient(#000 73%,transparent);
+}
+.training-yard-scenery::after{
+  bottom:0;background-position:center bottom;mask-image:linear-gradient(to top,#000 73%,transparent);
 }
 .game-main.tutorial-field .duel-screen.preview-compact .arena-field>.arena-board:not(.drop-ready){
   background:transparent;box-shadow:none;
