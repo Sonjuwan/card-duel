@@ -143,3 +143,61 @@ CPU 815.788초, 승점 +0.63%p, 95% 구간 −7.37~+8.63%p,
 이때는 기존 교체 이후에도 남는 2마나 하수인 중 한 장만 더 바꿔,
 2턴에 낼 카드 한 장을 보존하면서 1턴 전개를 모색한다. 9회차와
 같은 개발 시드를 사용하고 선공 전개율을 별도로 기록한다.
+
+8회차 독립 검증은 신규 4,608경기, 유효 1,152묶음, 재사용 0,
+CPU 751.061초, 승점 +0.04%p, 95% 구간 −7.96~+8.05%p,
+순교환 +0.018기였다. 안정적인 승점 개선은 확인되지 않았다.
+
+10회차 개발 비교는 어그로 36조건의 신규 1,152경기, 유효 288묶음,
+재사용 0, CPU 186.553초였다. 교체는 28건 달라졌고 선공 첫 턴의
+하수인 전개율 +2.43%p, 전체 자리에서 +1.22%p, 최종 승점
++0.69%p였다. 새 독립 시드 1,152묶음으로 검증한다. 11회차는
+같은 조건에서 손패 순서 대신 카드의 기본 공격력+생명력이 낮은
+2마나 하수인을 교체한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/curve-screen.json" 288 "$ledger" curve-screen
+node apps/cli/adaptive-lab/compare.ts "$private/curve-holdout.json" 576 "$ledger" curve-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/curve-holdout.json" 576 "$ledger" curve-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/curve-quality-screen.json" 288 "$ledger" curve-quality-screen
+```
+
+11회차는 개발 표본 288묶음, 신규 1,152경기, 재사용 0, CPU
+198.970초였다. 교체 28건과 선공 첫 턴 전개율 +2.43%p는 10회차와
+같았으며 승점 차이는 +1.04%p였다. 10회차 독립 검증을 먼저 마친다.
+
+## 원장 노드 설정 재현
+
+원장 설정 6노드에서 루트 필터와 교환 우선순위 후보를 공통 개발 시드로
+비교했다. 각 신규 576경기, 유효 144묶음, 재사용 0이며 둘 다 평균
+승점 +0.35%p였다. 루트 필터의 CPU는 88.657초, 교환 우선순위의
+CPU는 84.927초였다. 별도의 탐색 예산 실험은 덱·정책·상대 6노드를
+고정하고 실험군만 16노드로 올렸다. 동일 144묶음에서 초반 순교환
++0.056기였으나 승점 차이는 0.00%p였다. CPU는 대조군 35.648초,
+실험군 39.757초였다. 이 예산 실험은 동일 탐색 한도에서의 정책
+개선 검증과 구분한다.
+
+다음 개발 후보는 6노드 하에서 루트 필터의 적용 구간만 첫 4턴에서
+첫 6턴으로 늘려, 초반 전장 이득을 승점으로 이어갈 수 있는지 본다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/roots-native-screen.json" 144 "$ledger" roots-native-screen
+node apps/cli/adaptive-lab/compare.ts "$private/trade-native-screen.json" 144 "$ledger" trade-native-screen
+node apps/cli/adaptive-lab/compare.ts "$private/budget-screen.json" 144 "$ledger" budget-screen
+node apps/cli/adaptive-lab/compare.ts "$private/extended-screen.json" 144 "$ledger" extended-screen
+```
+
+첫 6턴까지의 적용 실험은 신규 576경기, 유효 144묶음, 재사용 0,
+CPU 77.670초, 평균 승점 +0.35%p, 순교환 +0.038기였다. 첫 4턴
+후보와 집계 차이가 없어 적용 구간 확대는 보류한다.
+
+10회차 독립 검증은 신규 4,608경기, 유효 1,152묶음, 재사용 0,
+CPU 706.247초였다. 교체 104건이 달라졌고 선공 첫 턴 하수인
+전개율은 +1.91%p, 전체는 +0.95%p였다. 최종 승점은 +0.17%p,
+95% 구간 −7.83~+8.18%p로 채택 기준에 미달했다. 11회차도
+개발 시드와 겹치지 않는 1,152묶음으로 확인한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/curve-quality-holdout.json" 576 "$ledger" curve-quality-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/curve-quality-holdout.json" 576 "$ledger" curve-quality-holdout
+```

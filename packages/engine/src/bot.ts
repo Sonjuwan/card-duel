@@ -254,10 +254,11 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
-  const starts=settings.openingPruneRoots&&s.turn<=8?optimizedOptions(s,actor,true):getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
+  const inOpening=s.turn<=(settings.openingHorizon??8);
+  const starts=settings.openingPruneRoots&&inOpening?optimizedOptions(s,actor,true):getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
   const opening=settings.openingReply, enemy=(1-actor) as PlayerId;
   const replyCost=opening?2*(1+opening.nodesPerMove):0;
-  const canReply=opening&&s.turn<=8&&s.players[actor].board.length>0
+  const canReply=opening&&inOpening&&s.players[actor].board.length>0
     &&s.players[enemy].board.length>0&&starts.length+replyCost<=rootLimit;
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId)),base=weightedValue(s,actor,w,adaptive);
   const valueFor=(r:GameState,path:Action[]):number=>{
@@ -303,7 +304,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const ownLimit=tryReply?rootLimit-replyCost:rootLimit;
   frontier=breadth(frontier);
   function* continuations(layer:SearchNode[]):Generator<[SearchNode,Action]>{
-    if(!settings.openingBalancedBeam||s.turn>8){
+    if(!settings.openingBalancedBeam||!inOpening){
       for(const node of layer)for(const action of getOptions(node.state))yield [node,action];
       return;
     }

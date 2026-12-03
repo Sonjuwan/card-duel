@@ -53,13 +53,15 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
 }
 
 export type AdaptiveStudyOptions = Pick<BotOptions,
-  'openingBalancedBeam' | 'openingPruneOptions' | 'openingPruneRoots' | 'openingTradeFirst'> & {
+  'openingBalancedBeam' | 'openingPruneOptions' | 'openingPruneRoots' | 'openingTradeFirst' | 'openingHorizon'> & {
     evidenceGate?: boolean;
     referenceStrength?: number;
     trackTrades?: boolean;
     trackOpeningMinion?: boolean;
     seekOpeningMinion?: boolean;
     replaceSpareTwo?: boolean;
+    retainStrongerTwo?: boolean;
+    opponentNodes?: number;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -68,7 +70,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -108,7 +110,16 @@ export function adaptiveMatch(
       }
       if(replaceSpareTwo&&actor===view.firstPlayer&&!hasMinionAtCost(1)){
         const twos=hand.filter(({cardId})=>cards[cardId]?.kind==='minion'&&cards[cardId].cost===2);
-        if(twos.length>=2)extras=[twos.at(-1)!.instanceId];
+        if(twos.length>=2){
+          if(retainStrongerTwo){
+            const body=({cardId}:typeof twos[number])=>{
+              const card=cards[cardId];
+              return card.kind==='minion'?card.attack+card.health:0;
+            };
+            twos.sort((left,right)=>body(right)-body(left));
+          }
+          extras=[twos.at(-1)!.instanceId];
+        }
       }
       if(extras.length){
         changedMulligan=true;
@@ -127,11 +138,14 @@ export function adaptiveMatch(
     return ranked;
   };
   const seating = candidateSeat === 0 ? [decks[0], decks[1]] as const : [decks[1], decks[0]] as const;
+  const policy=(budget:number)=>({level:6 as const,nodes:budget,responses:0});
+  const seatPolicies=opponentNodes===undefined?undefined:candidateSeat===0
+    ? [policy(nodes),policy(opponentNodes)] as const : [policy(opponentNodes),policy(nodes)] as const;
   const result = playConfiguredTrainingMatch(catalog,[...seating],{
     seed, classes: [seating[0].heroClass,seating[1].heroClass], styles: [false,false],
     firstPlayer: 0, candidateSeat, candidate: DEFAULT_BOT_WEIGHTS, opponent: DEFAULT_BOT_WEIGHTS,
     nodes, level: 6,
-  },undefined,undefined,(event, turn) => {
+  },undefined,seatPolicies,(event, turn) => {
     if(trackOpeningMinion&&event.owner===candidateSeat&&event.kind==='play'&&event.card.kind==='minion'&&turn===1){
       firstTurnMinion=true;
     }
