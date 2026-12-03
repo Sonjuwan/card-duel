@@ -1,0 +1,47 @@
+{
+  "decisionId": "D282",
+  "status": "CONFIRMED",
+  "scope": "여명의 길목 기본판",
+  "tribes": [
+    "야수",
+    "선원",
+    "멀록",
+    "정령",
+    "용족",
+    "기계",
+    "토템",
+    "언데드",
+    "악마",
+    "나가"
+  ],
+  "neutralSupport": "악마·토템 등 특정 직업에 집중된 종족을 공용 하수인으로 지원해 9직업이 채용할 수 있게 한다.",
+  "unresolved": [
+    "개별 카드와 공용 카드 장수",
+    "나가의 종족 시너지",
+    "기존 카드 변경 여부",
+    "기본·오리지널 해금 배정"
+  ],
+  "baseline": {
+    "sourceCommit": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+    "gameVersion": "0.381.0",
+    "cardVersion": "0.33.0",
+    "collectiblePool": 382,
+    "counting": "튜토리얼 기본 카드와 초원길 첫 격파 보상에 포함된 수집 하수인의 고유 카드 수",
+    "tribeCounts": {
+      "demon": {
+        "all": 11,
+        "neutral": 1
+      },
+      "totem": {
+        "all": 2,
+        "neutral": 0
+      },
+      "naga": {
+        "all": 0,
+        "neutral": 0
+      }
+    }
+  },
+  "source": "SOURCES.md#d282--기본판-10종족과-공용-종족-카드",
+  "taskId": "T055"
+}

@@ -2563,6 +2563,19 @@
       "area": "세계관·모험",
       "scope": "한 명의 여행자와 9직업 전투 덱의 서사 기준",
       "evidence": "prairie/d281-solo-traveler.json"
+    },
+    {
+      "id": "I150",
+      "taskId": "T055",
+      "decisionId": "D282",
+      "state": "REQUESTED",
+      "area": "카드·세계관",
+      "scope": "기본판 10종족과 공용 종족 카드",
+      "evidence": "cards/d282-base-tribes.json",
+      "unverified": [
+        "나가의 실제 카드·종족 표기 및 판정",
+        "추가 공용 카드의 게임 적용"
+      ]
     }
   ]
 }
