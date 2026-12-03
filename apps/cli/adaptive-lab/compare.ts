@@ -65,12 +65,19 @@ if (JSON.stringify(checkpoint.plan) !== JSON.stringify(plan) || checkpoint.rows.
   throw Error('Comparison conditions changed. Use a separate checkpoint.');
 }
 
-const workers = Array.from({length: 4}, () => new Worker(new URL('./game.ts', import.meta.url), {
+const workerCount = Number(process.env.T032_COMPARISON_WORKERS ?? 4);
+if (!Number.isInteger(workerCount) || workerCount < 1 || workerCount > 4) {
+  throw Error('T032_COMPARISON_WORKERS must be an integer from 1 to 4.');
+}
+const workers = Array.from({length: workerCount}, () => new Worker(new URL('./game.ts', import.meta.url), {
   workerData: cards.catalog,
 }));
 const execute = (worker: Worker, jobs: GameJob[]) => new Promise<GameResult[]>((resolve, reject) => {
+  const exited = (code: number) => reject(Error(`Comparison worker exited: ${code}`));
+  worker.once('exit', exited);
   worker.once('error', reject);
   worker.once('message', reply => {
+    worker.off('exit', exited);
     worker.off('error', reject);
     if (Array.isArray(reply)) resolve(reply);
     else reject(Error(reply.error));
@@ -111,8 +118,17 @@ async function group(index: number, worker: Worker): Promise<Group> {
   };
 }
 try {
-  for (let index = checkpoint.rows.length; index < end; index += workers.length) {
-    const rows = await Promise.all(workers.slice(0, end - index).map((worker, lane) => group(index + lane, worker)));
+  const flushEvery = workers.length * 4;
+  for (let start = checkpoint.rows.length; start < end; start += flushEvery) {
+    const stop = Math.min(start + flushEvery, end);
+    const rows: Group[] = Array(stop - start);
+    let next = start;
+    await Promise.all(workers.map(async worker => {
+      while (next < stop) {
+        const index = next++;
+        rows[index - start] = await group(index, worker);
+      }
+    }));
     checkpoint.rows.push(...rows);
     atomicJson(checkpointPath, checkpoint);
   }
