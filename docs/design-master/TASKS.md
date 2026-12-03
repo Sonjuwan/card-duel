@@ -610,3 +610,5 @@ T002 · D306. [챕터 1 대본](drafts/d304-chapter-one-turn-clues.md)의 말장
 PC와 가로 휴대폰에서 수업 게시판, 여섯 경기 전장, 시작 손패 교체와 전장에서의 카드 사용을 확인한다. [명세](tutorial/d307-training-yard.json)
 
 T067은 v0.386.0 공개 검증으로 완료했다. [PC·가로 화면 확인 기록](verification/2026-12-04/v0386-training-yard/README.md)
+
+T002 · D308. [적 인물 대본](drafts/chapter-one-opponent-clues.md)은 135명·540줄이다. 정식 상대·초상·네 덱 전략 연결을 대조했다. 개별 문구 검토와 이후 카드 교체 시 관련 인물 대조가 남는다.

@@ -2917,6 +2917,16 @@
       "evidence": "verification/2026-12-04/v0386-training-yard/README.md",
       "sourceCommit": "a08ab941d87c81b1cd2992b03a6abbb8ffd6b818",
       "deploymentCommit": "c66e855f65e485c886ae651ce3d019576a77d302"
+    },
+    {
+      "id": "I177",
+      "taskId": "T002",
+      "decisionId": "D308",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "챕터 1 적 인물 대사",
+      "scope": "정식 v0.386.0의 135개 상대 ID, 초상, 직업과 인물당 네 덱 전략을 대조했다. 개별 화자의 540줄을 검토용 설계 DB에 기록했다. 실행 코드와 경기 표시 검증은 D149 보류 범위다.",
+      "evidence": "prairie/chapter-one-opponent-clues.json"
     }
   ]
 }

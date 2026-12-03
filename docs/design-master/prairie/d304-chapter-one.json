@@ -23,7 +23,26 @@
     "direction": "챕터 1은 사라진 화물과 돌아간 길표식을 추적하는 한 사건을 따른다. 말장난과 일상의 웃음은 사건을 따라가는 도중에 짧게 담는다. 추리와 경쟁하는 연애 등 별도 줄거리를 끼워 넣지 않는다.",
     "proposal": {
       "status": "PROPOSED",
-      "path": "drafts/d304-chapter-one-turn-clues.md"
+      "path": "drafts/d304-chapter-one-turn-clues.md",
+      "opponentScript": "drafts/chapter-one-opponent-clues.md"
     }
+  },
+  "opponentTurnClues": {
+    "decisionId": "D308",
+    "status": "CONFIRMED",
+    "stages": 15,
+    "regularOpponentsPerStage": 9,
+    "turns": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "speakers": 135,
+    "lineCount": 540,
+    "speakerKey": "opponentId",
+    "textStatus": "PROPOSED",
+    "data": "prairie/chapter-one-opponent-clues.json",
+    "script": "drafts/chapter-one-opponent-clues.md"
   }
 }
