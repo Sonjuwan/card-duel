@@ -2539,6 +2539,20 @@
         "실기기 대사와 효과음 및 Android D243 텍스트 선택·검색 패널",
         "남은 개별 주문 및 발동 효과의 원작 시청각 대조"
       ]
+    },
+    {
+      "id": "I148",
+      "taskId": "T054",
+      "decisionId": "D280",
+      "state": "REQUESTED",
+      "observed": "2026-12-03",
+      "area": "전투 UI·미술",
+      "scope": "전장 하수인과 손패 삽화 가독성",
+      "evidence": "ui/d280-battle-readability.json",
+      "unverified": [
+        "승인 시안의 게임 적용",
+        "큰 화면·가로 모바일에서 실제 전투 대조"
+      ]
     }
   ]
 }
