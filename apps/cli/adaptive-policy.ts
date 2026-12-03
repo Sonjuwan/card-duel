@@ -2,6 +2,8 @@ import { DEFAULT_BOT_WEIGHTS, rankBotActions } from '../../packages/engine/src/i
 import type { Action, BotOptions, BotWeights, DeckStyle, PlayerId, Catalog, Deck, PlayerView } from '../../packages/engine/src/index.ts';
 import { cardRoles } from '../../packages/engine/src/deck-strategies.ts';
 import { playConfiguredTrainingMatch } from './ai-training-match.ts';
+import { matchesOpeningRule, openingPair } from './adaptive-lab/opening-rollout.ts';
+import type { OpeningOpportunity, OpeningRollout } from './adaptive-lab/opening-rollout.ts';
 
 export const strategies = ['aggro', 'midrange', 'control', 'big'] as const;
 export type Strategy = typeof strategies[number];
@@ -56,6 +58,7 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
 
 export type AdaptiveStudyOptions = Pick<BotOptions,
   'openingBalancedBeam' | 'openingPruneOptions' | 'openingPruneRoots' | 'openingTradeFirst' | 'openingHorizon' | 'openingCoinFollowup'> & {
+    openingRollout?: OpeningRollout;
     evidenceGate?: boolean;
     referenceStrength?: number;
     trackTrades?: boolean;
@@ -89,13 +92,17 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, openingPassEvidence, openingPassFaceOnly, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, faceOnlyAgainstInferredBig, faceWhenBigRanksFirst, ...searchOptions} = study;
+  const {openingRollout, evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, openingPassEvidence, openingPassFaceOnly, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, faceOnlyAgainstInferredBig, faceWhenBigRanksFirst, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
     baselineWeights: BotWeights; adaptiveWeights: BotWeights;
     choices: ReturnType<typeof describeChoice>[]; revision: number;
   } | undefined;
+  let rollout: (OpeningOpportunity & {
+    applied: boolean; choices: ReturnType<typeof describeChoice>[];
+  }) | undefined;
+  let proposed: Action | undefined;
   let earlyTrades = 0, firstTurnMinion = false, changedMulligan = false;
   const opening = {examined: 0, changed: 0, gains: 0};
   const evidence: Record<Strategy, number> = { aggro: 1, midrange: 1, control: 1, big: 1 };
@@ -161,6 +168,18 @@ export function adaptiveMatch(
       }},
     });
     const first = ranked[0];
+    if (openingRollout && !rollout) {
+      const pair = openingPair(view, cards, ranked, ownStrategy);
+      const matches = pair && (openingRollout === 'probe' || matchesOpeningRule(pair.opportunity, openingRollout));
+      if (pair && (matches || (openingRollout !== 'probe' && !openingRollout.waitUntilMatch))) {
+        rollout = {...pair.opportunity, applied: false,
+          choices: [describeChoice(pair.primary, view, cards), describeChoice(pair.alternate, view, cards)]};
+        if (matches) {
+          proposed = pair.alternate;
+          return [proposed, ...ranked.filter(action => action !== proposed)];
+        }
+      }
+    }
     if((diagnosticTradeInsteadOfFace||diagnosticFaceInsteadOfTrade)&&!forcedTrade&&view.turn<=8&&first?.type==='attack'){
       const attacker=view.self.board.find(card=>card.instanceId===first.attackerId);
       const safeTrade=(action:Action)=>{
@@ -257,7 +276,11 @@ export function adaptiveMatch(
     evidence.control += Math.min(roles.removal + roles.sustain,.9) * .8;
     evidence.big += card.kind === 'minion' && card.cost >= 6 ? 1 : 0;
     if (card.kind === 'spell' && card.effects?.some(effect => effect.kind === 'gainCrystal')) evidence.big += .8;
-  },rank);
+  },rank,openingRollout ? (actor,revision,action) => {
+    if (rollout && actor === candidateSeat && revision === rollout.revision && action === proposed) {
+      rollout.applied = true;
+    }
+  } : undefined);
   return { candidateSeat, adaptive: strength !== 0, ...result, change, ...(trackTrades && {earlyTrades}),
-    ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), ...(forcedTrade && {forcedTrade}), opponentEvidenceShares: probabilities() };
+    ...(rollout && {rollout}), ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), ...(forcedTrade && {forcedTrade}), opponentEvidenceShares: probabilities() };
 }

@@ -10,11 +10,13 @@ import type { HeroClass } from '../../../packages/engine/src/index.ts';
 import { loadBundledCards, professions } from './cards.ts';
 import { runGame } from './game.ts';
 import { atomicJson, defaults, protocol, settingsFrom } from './research.ts';
+import type { OpeningRule } from './opening-rollout.ts';
+import { parseOpeningRule } from './opening-rollout.ts';
 import type { Ledger } from './research.ts';
 
-const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
+const [checkpointPath, batchText, ledgerPath, experiment = 'policy', rulePath] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -75,6 +77,12 @@ const replyModes = {
     referenceDecks: true, passEvidence: true},
   'face-big-pass-screen': {seed: 0xe7f00000, repetitions: 8, nativeNodes: true, referenceDecks: true,
     faceCounterfactual: true, aggroFace: true, inferredBigFace: true, bigTop: true, passFaceOnly: true},
+  'rollout-train': {seed: 0x90010000, repetitions: 4, nativeNodes: true, rollout: true},
+  'rollout-development': {seed: 0x90020000, repetitions: 4, nativeNodes: true, rollout: true},
+  'rollout-holdout': {seed: 0x90030000, repetitions: 8, nativeNodes: true, rollout: true},
+  'rollout-control-body-holdout': {seed: 0x90040000, repetitions: 32, nativeNodes: true, rollout: true, rolloutControlBody: 'first-decision'},
+  'rollout-control-body-later-holdout': {seed: 0x90050000, repetitions: 32, nativeNodes: true,
+    rollout: true, rolloutControlBody: 'first-match'},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -84,8 +92,15 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined, confidence: false, cheapMinions: false, faceThrough: undefined, center: false, referenceDecks: false, variantOpponents: false, forecast: false, oracle: false, tradeCounterfactual: false, faceCounterfactual: false, aggroFace: false, inferredBigFace: false, bigTop: false, passEvidence: false, passFaceOnly: false};
-const openingReply = reply && !balanced && !mulligan && !pressure && !coin && !tradeCounterfactual && !faceCounterfactual && (evidenceScale === undefined || forecast) && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined, confidence: false, cheapMinions: false, faceThrough: undefined, center: false, referenceDecks: false, variantOpponents: false, forecast: false, oracle: false, tradeCounterfactual: false, faceCounterfactual: false, aggroFace: false, inferredBigFace: false, bigTop: false, passEvidence: false, passFaceOnly: false, rollout: false, rolloutControlBody: undefined};
+if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
+  throw Error('Pass the frozen rule JSON path after rollout-holdout.');
+}
+const rolloutRule: OpeningRule | undefined = rolloutControlBody
+  ? {choice:'minion-choice', board:'behind', style:'control', largerBodyAtNoHigherPrintedCost:true,
+    ...(rolloutControlBody === 'first-match' && {waitUntilMatch:true})}
+  : rulePath ? parseOpeningRule(JSON.parse(readFileSync(rulePath, 'utf8'))) : undefined;
+const openingReply = reply && !rollout && !balanced && !mulligan && !pressure && !coin && !tradeCounterfactual && !faceCounterfactual && (evidenceScale === undefined || forecast) && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = evidenceScale !== undefined || coin || pressure || rankVersion !== undefined || candidateBudget !== undefined || balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
 const cards = loadBundledCards();
@@ -108,7 +123,8 @@ const cells = professions.flatMap((hero, index) => {
     if (restoredDeck) validateDeck(restoredDeck, cards.catalog);
     return {...{key, opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
   })));
-}).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure || aggroFace) || cell.own === 'aggro'));
+}).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure || aggroFace) || cell.own === 'aggro')
+  && (!rolloutControlBody || cell.own === 'control'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
@@ -141,6 +157,7 @@ const plan = {
   ...(bigTop && {faceWhenBigRanksFirst: true}),
   ...(passEvidence && {openingPassEvidence: true, referenceUsesPublicDeckEvidence: true}),
   ...(passFaceOnly && {openingPassFaceOnly: true}),
+  ...(rollout && {openingRollout: rolloutRule ?? "probe"}),
   ...(variantOpponents && {opponentDeckVariant: {replacements: 3, sameKind: true, maxCostChange: 1}}),
   ...(referenceDecks && {publicReferenceDecks: {seed: 638, ordinal: 0x02000000, decksPerType: 24, smoothing: .5}}),
   ...(rankVersion !== undefined && {openingRankVersion: rankVersion}),
@@ -164,6 +181,7 @@ type Group = {
   tradeDelta?: number;
   baselineCpuMicros?: number;
   candidateCpuMicros?: number;
+  rolloutSeats?: Array<{choice: NonNullable<GameResult['rollout']>; delta: number | null}>;
   forcedTrades?: number;
   forcedWins?: number;
   forcedLosses?: number;
@@ -268,6 +286,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
       publicDeckEvidence: confidence || forecast || inferredBigFace || passEvidence ? deckEvidence.get(cell.opponent) : undefined,
       openingReply: forecast ? openingReply : undefined};
     const candidate = {...job,
+      openingRollout: rollout ? rolloutRule ?? "probe" as const : undefined,
       ...(candidateBudget !== undefined && {nodes: candidateBudget, opponentNodes: plan.nodes}),
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
@@ -279,15 +298,16 @@ async function group(index: number, worker: Worker): Promise<Group> {
     return same ? [baseline] : [baseline, candidate];
   });
   let scores: Array<{baseline: GameResult; candidate: GameResult}>;
-  if(tradeCounterfactual||faceCounterfactual){
+  if(tradeCounterfactual||faceCounterfactual||rollout){
     const candidates = await execute(worker, [jobs[1],jobs[3]]);
     // These diagnostics change at most one action. With no intervention the
     // candidate ran the exact baseline policy on the same game seed.
-    const changed = candidates.flatMap((candidate,index)=>candidate.forcedTrade?[jobs[2*index]]:[]);
+    const changedAction = (candidate: GameResult) => candidate.forcedTrade || candidate.rollout?.applied;
+    const changed = candidates.flatMap((candidate,index)=>changedAction(candidate)?[jobs[2*index]]:[]);
     const baselines = changed.length ? await execute(worker, changed) : [];
     let nextBaseline = 0;
     scores = candidates.map(candidate=>({
-      candidate, baseline: candidate.forcedTrade ? baselines[nextBaseline++] : candidate,
+      candidate, baseline: changedAction(candidate) ? baselines[nextBaseline++] : candidate,
     }));
   }else{
     const results = await execute(worker, jobs);
@@ -302,6 +322,10 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const valid = scores.every(({baseline, candidate}) => !baseline.truncated && !candidate.truncated);
   return {
     fixture: cell.key, seed, reused,
+    ...(rollout && {rolloutSeats: scores.flatMap(({baseline,candidate})=>candidate.rollout ? [{
+      choice: candidate.rollout,
+      delta: baseline.truncated||candidate.truncated ? null : candidate.score-baseline.score,
+    }] : [])}),
     ...((tradeCounterfactual || faceCounterfactual) && {
       forcedTrades: scores.filter(({candidate})=>candidate.forcedTrade).length,
       forcedWins: scores.filter(({baseline,candidate})=>candidate.forcedTrade&&candidate.score>baseline.score).length,
@@ -389,6 +413,10 @@ console.log(JSON.stringify({
     forcedWins: rows.reduce((sum,row)=>sum+(row.forcedWins??0),0),
     forcedLosses: rows.reduce((sum,row)=>sum+(row.forcedLosses??0),0),
   }),
+  ...(rollout && {
+    eligibleSeats: rows.reduce((sum,row)=>sum+(row.rolloutSeats?.length??0),0),
+    appliedSeats: rows.flatMap(row=>row.rolloutSeats??[]).filter(seat=>seat.choice.applied).length,
+  }),
   ...(variantOpponents && {changedDeckSlots: rows.reduce((sum,row)=>sum+(row.changedDeckSlots??0),0)}),
   ...(confidence && {confidentDecisions: rows.reduce((sum,row)=>sum+(row.confidentDecisions??0),0)}),
   ...(passEvidence && {
@@ -422,5 +450,5 @@ console.log(JSON.stringify({
     differences: rows.reduce((sum, row) => sum + row.differences, 0),
     differencesWithChangedScore: rows.reduce((sum, row) => sum + row.differencesWithChangedScore, 0),
   }),
-  delta, interval: source ? interval : null, improved: source && interval && !oracle && !tradeCounterfactual && (!faceCounterfactual || aggroFace) && !inferredBigFace ? interval[0] > plan.effect : null,
+  delta, interval: source ? interval : null, improved: source && interval && !oracle && (!rollout || !!rolloutRule) && !tradeCounterfactual && (!faceCounterfactual || aggroFace) && !inferredBigFace ? interval[0] > plan.effect : null,
 }, null, 2));
