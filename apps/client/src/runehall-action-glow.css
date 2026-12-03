@@ -23,6 +23,9 @@
 .game-main .duel-screen .folded-cards > i[data-ready=true] {
   box-shadow:0 0 0 1px #13351e,0 0 0 3px #92ff70,0 0 0 4px #214728,0 0 7px 4px #68e95b8c;
 }
+:where(.game-main) .duel-screen .own-hand .hand-card-slot[data-conditional-bonus] .battle-card.is-ready:not(.is-selected,.is-targeted,.is-drop-target,:focus-visible) {
+  outline:2px solid #ff9e42;outline-offset:-2px;
+}
 .game-main .duel-screen .folded-cards > i[data-ready=true] {border-radius:4px}
 
 .card-hover-panel.comparison-hover {display:block}

@@ -35,7 +35,7 @@ export function advanceImpactHistory(before:RoomView|null,after:RoomView,previou
     heroForm:performer.heroForm,shadowformLevel:performer.shadowformLevel,power:true}:undefined;
   const source=power??(played?{label:name(played),cardId:played.id}:a.kind==='attack'&&a.attackerId?portrait({kind:'minion',instanceId:a.attackerId},a.actor):a.kind==='heroAttack'?portrait({kind:'hero',player:a.actor}):undefined);
   const target=a.target?portrait(a.target):undefined;
-  const groups=new Map<string,{label:string;displayLabel:string;items:string[];hits:number;portrait?:ImpactPortrait}>();
+  const groups=new Map<string,{label:string;displayLabel:string;items:string[];departure?:string;hits:number;portrait?:ImpactPortrait}>();
   for(const impact of impactChanges(before.state,after.state,seat,a.events)){
     const t=impact.target,id=t.kind==='hero'?`hero:${t.player}`:`minion:${t.instanceId}`;
     const owner=impact.side===seat?'내':enemy;
@@ -53,8 +53,9 @@ export function advanceImpactHistory(before:RoomView|null,after:RoomView,previou
     const transformed=next?catalog[next.cardId]:undefined;
     const item=defenseImpactLabel(impact)??(impact.kind==='damage'?`체력 피해 ${impact.amount}`:impact.kind==='heal'?`회복 ${impact.amount}`:impact.kind==='leave'?(impact.death===true?'사망':'전장 이탈'):impact.kind==='summon'?'소환':impact.kind==='freeze'?'빙결':impact.kind==='transform'?(transformed?`변신 → ${name(transformed)}`:'변신'):impact.kind==='buff'?(changes.length?`능력치 변화 (${changes.join(', ')})`:'능력치 변화'):null);
     if(!item)continue;
-    const group=groups.get(id)??{label,displayLabel,items:[],hits:0,portrait:portrait(t,impact.side)};group.items.push(item);group.hits=Math.max(group.hits,impact.hitCount??0);groups.set(id,group);
+    const group=groups.get(id)??{label,displayLabel,items:[],hits:0,portrait:portrait(t,impact.side)};if(impact.kind==='leave')group.departure=item;else group.items.push(item);group.hits=Math.max(group.hits,impact.hitCount??0);groups.set(id,group);
   }
+  for(const group of groups.values())if(group.departure)group.items.push(group.departure);
   const notes:string[]=[];
   const lines=[...groups.values()].map(g=>`${g.label} · ${g.hits>1?`${g.hits}연타 · `:''}${g.items.join(' · ')}`);
   if(a.events?.some(e=>e.kind==='secretTriggered'))notes.push('비밀 발동');
