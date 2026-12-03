@@ -154,7 +154,15 @@
 .game-main.tutorial-field .battle-opening{
   background:linear-gradient(#30241419,#30241420),var(--training-ground) center / 100% 100%,#b48a53;
 }
-.game-main.tutorial-field .duel-screen.preview-compact .classic-mulligan>.table-decor{opacity:0}
+.training-yard-scenery{
+  position:absolute;inset:0;pointer-events:none;container-type:size;overflow:hidden;border-radius:inherit;
+}
+/* Preserve the painted proportions of the four props at both desktop and phone table ratios. */
+.training-yard-scenery::before{
+  content:"";position:absolute;inset:0;
+  border-image:var(--training-ground) 47% 22% fill / min(47cqh,21.85cqw) min(22cqw,47.32cqh) / 0 stretch;
+  filter:brightness(.92);
+}
 .game-main.tutorial-field .duel-screen.preview-compact .arena-field>.arena-board:not(.drop-ready){
   background:transparent;box-shadow:none;
 }
