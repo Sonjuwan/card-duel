@@ -1,0 +1,105 @@
+{
+  "decisionId": "D285",
+  "taskId": "T055",
+  "scope": "사용자가 제시한 9직업의 대표 주문 계열·무기/직접 공격·종족/병력·비밀",
+  "classes": [
+    {
+      "name": "마법사",
+      "schools": [
+        "비전",
+        "냉기",
+        "화염"
+      ],
+      "weapon": "X",
+      "tribes": [
+        "정령"
+      ],
+      "secrets": true
+    },
+    {
+      "name": "드루이드",
+      "schools": [
+        "자연"
+      ],
+      "weapon": "직접 공격",
+      "tribes": [
+        "야수",
+        "정령"
+      ],
+      "secrets": false
+    },
+    {
+      "name": "주술사",
+      "schools": [
+        "자연"
+      ],
+      "weapon": "O",
+      "tribes": [
+        "토템",
+        "정령"
+      ],
+      "secrets": false
+    },
+    {
+      "name": "성기사",
+      "schools": [
+        "신성"
+      ],
+      "weapon": "O",
+      "tribes": [],
+      "troops": "신병",
+      "userNotation": "(신병)",
+      "secrets": true
+    },
+    {
+      "name": "사제",
+      "schools": [
+        "신성",
+        "암흑"
+      ],
+      "weapon": "X",
+      "tribes": [
+        "언데드"
+      ],
+      "secrets": false
+    },
+    {
+      "name": "사냥꾼",
+      "schools": [],
+      "weapon": "O",
+      "tribes": [
+        "야수"
+      ],
+      "secrets": true
+    },
+    {
+      "name": "해적",
+      "schools": [],
+      "weapon": "O",
+      "tribes": [
+        "선원"
+      ],
+      "secrets": true
+    },
+    {
+      "name": "전사",
+      "schools": [],
+      "weapon": "O",
+      "tribes": [],
+      "secrets": false
+    },
+    {
+      "name": "흑마법사",
+      "schools": [
+        "암흑"
+      ],
+      "weapon": "X",
+      "tribes": [
+        "악마"
+      ],
+      "secrets": false
+    }
+  ],
+  "interpretation": "계열 칸의 X는 대표 주문 계열 없음이다. 개별 주문 배정 및 기존 카드나 생성 효과에 대한 변경 규칙은 별도 검토한다.",
+  "source": "SOURCES.md#d285--9직업-분류표"
+}

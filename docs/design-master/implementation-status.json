@@ -2573,7 +2573,7 @@
       "scope": "기본판 10종족과 공용 종족 카드",
       "evidence": "cards/d282-base-tribes.json",
       "unverified": [
-        "나가의 실제 카드·종족 표기 및 판정",
+        "열 번째 종족 선정·게임 적용 (D286에서 나가 채택 철회)",
         "추가 공용 카드의 게임 적용"
       ]
     },
@@ -2609,6 +2609,24 @@
       "commit": "e593b4578a3a52cd1060132cfa05a13c52505317",
       "evidence": "verification/2026-12-03/t054-fix/README.md",
       "remaining": "Android Chrome·iPhone Safari 실기기 및 정식 배포"
+    },
+    {
+      "id": "I154",
+      "taskId": "T055",
+      "decisionId": "D285",
+      "state": "DOCUMENTED",
+      "area": "카드·직업",
+      "scope": "9직업 분류표 기록",
+      "evidence": "cards/d285-class-identity.json"
+    },
+    {
+      "id": "I155",
+      "taskId": "T055",
+      "decisionId": "D286",
+      "state": "DOCUMENTED",
+      "area": "카드·세계관",
+      "scope": "나가 채택 철회. 열 번째 종족은 미정",
+      "evidence": "cards/d282-base-tribes.json"
     }
   ]
 }
