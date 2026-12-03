@@ -1,0 +1,47 @@
+{
+  "version": "v0.384.0",
+  "cardVersion": "v0.33.0",
+  "branch": "release/v0.384.0",
+  "commit": "8f137529eb0a2aa75e9c9309b93ac7c91a1b7aa2",
+  "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
+  "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
+  "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+  "evidence": "verification/2026-12-04/v0384-combat-ui/README.md",
+  "sampling": "Chromium desktop 1280×800 and emulated touch landscape 844×390",
+  "regression": {
+    "passed": 1166,
+    "failed": 0
+  },
+  "pwaAndHud": {
+    "passed": 24,
+    "failed": 0
+  },
+  "renderSmoke": {
+    "passed": 61,
+    "failed": 6,
+    "sameFailuresAs": "v0.383.0"
+  },
+  "componentChecks": [
+    "spent shield",
+    "damaged minion",
+    "silence",
+    "equipped durability",
+    "saved match definition"
+  ],
+  "publicBrowserChecks": [
+    "hand eligibility",
+    "current and printed panels",
+    "area damage and death",
+    "minion combat",
+    "hero power",
+    "actor frame colors"
+  ],
+  "publicHashMatches": [
+    "version.json",
+    "index.html",
+    "game.js",
+    "game.css",
+    "sw.js"
+  ],
+  "packagingRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47146251376"
+}

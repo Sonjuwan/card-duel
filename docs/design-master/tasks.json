@@ -1599,7 +1599,7 @@
       "id": "T062",
       "area": "전투 UI",
       "title": "인게임 카드 상세 현재 상태와 원본 좌우 표시",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "decisionId": "D299",
       "doc": "UI_DESIGN.md",
       "acceptance": "PC와 가로 모바일에서 왼쪽에는 현재 효과·수치·상태, 오른쪽에는 해당 전투 카드 정의의 원문과 기본 수치가 나온다. 할인이 적용된 손패, 손상된 하수인, 주문력, 무기 내구도의 변화가 원본을 덮어쓰지 않는다.",
@@ -1608,7 +1608,17 @@
         "scope": "손패 사용 가능 표시·행동 기록·D299 카드 상세. T058 조건부 효과 판정은 기존 담당과 분리.",
         "branch": "codex/hand-history-inspection",
         "designCommit": "5f40b60d61720f618dcfb36409ada4d0e6edc754",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "version": "v0.384.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.384.0",
+        "commit": "8f137529eb0a2aa75e9c9309b93ac7c91a1b7aa2",
+        "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
+        "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
       }
     },
     {
@@ -1616,16 +1626,26 @@
       "title": "사용 가능한 손패와 펼친 행동 기록 가독성",
       "area": "전투 UI",
       "doc": "UI_DESIGN.md",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "decisionId": "D300",
       "assignment": {
         "owner": "전투 UI 담당",
         "scope": "손패 사용 가능 표시·행동 기록·D299 카드 상세. T058 조건부 효과 판정은 기존 담당과 분리.",
         "branch": "codex/hand-history-inspection",
         "designCommit": "5f40b60d61720f618dcfb36409ada4d0e6edc754",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
       },
-      "acceptance": "손패의 사용 가능 녹색을 카드별로 식별하도록 경계와 짧은 광택으로 표시한다. 왼쪽 행동 기록은 내 행동과 상대 행동을 색과 명칭으로 구분하고 원인 카드·영웅 능력에서 실제 대상별 결과로 읽는다. 다중 대상 및 공개 범위를 보존한다."
+      "acceptance": "손패의 사용 가능 녹색을 카드별로 식별하도록 경계와 짧은 광택으로 표시한다. 왼쪽 행동 기록은 내 행동과 상대 행동을 색과 명칭으로 구분하고 원인 카드·영웅 능력에서 실제 대상별 결과로 읽는다. 다중 대상 및 공개 범위를 보존한다.",
+      "implementation": {
+        "version": "v0.384.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.384.0",
+        "commit": "8f137529eb0a2aa75e9c9309b93ac7c91a1b7aa2",
+        "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
+        "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+      }
     },
     {
       "id": "T064",

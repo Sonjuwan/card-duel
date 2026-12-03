@@ -11,5 +11,15 @@
     "currentDamage": 2,
     "printedDamage": 1
   },
-  "implementation": "REQUESTED"
+  "implementation": {
+    "status": "VERIFIED",
+    "version": "v0.384.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.384.0",
+    "commit": "8f137529eb0a2aa75e9c9309b93ac7c91a1b7aa2",
+    "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
+    "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+  }
 }

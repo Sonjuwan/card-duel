@@ -2741,20 +2741,41 @@
       "id": "I167",
       "taskId": "T062",
       "decisionId": "D299",
-      "state": "REQUESTED",
+      "state": "VERIFIED",
       "observed": "2026-12-04",
       "area": "전투 UI",
-      "scope": "손패·전장 설명창의 현재/원본 설계 확정. 정식 v0.381.0 소스 대조, 구현·실제 화면 검증 대기.",
-      "evidence": "ui/d299-battle-card-inspection.json"
+      "scope": "현재 상태와 원본의 좌우 비교. PC 호버와 모바일 터치, 할인 및 주문력, 저장 경기 정의를 검증했다.",
+      "evidence": "verification/2026-12-04/v0384-combat-ui/README.md",
+      "implementation": {
+        "version": "v0.384.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.384.0",
+        "commit": "8f137529eb0a2aa75e9c9309b93ac7c91a1b7aa2",
+        "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
+        "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+      }
     },
     {
       "id": "I168",
       "taskId": "T063",
       "decisionId": "D300",
-      "state": "REQUESTED",
+      "state": "VERIFIED",
       "area": "전투 UI",
-      "scope": "손패의 사용 가능 녹색을 카드별로 식별하도록 경계와 짧은 광택으로 표시한다. 왼쪽 행동 기록은 내 행동과 상대 행동을 색과 명칭으로 구분하고 원인 카드·영웅 능력에서 실제 대상별 결과로 읽는다. 다중 대상 및 공개 범위를 보존한다.",
-      "evidence": "ui/d300-hand-and-history.json"
+      "scope": "플레이 가능한 손패의 선명한 녹색 경계, 내 행동·상대 행동의 파랑·빨강 테두리, 영능 및 대상별 전투 결과를 검증했다.",
+      "evidence": "verification/2026-12-04/v0384-combat-ui/README.md",
+      "observed": "2026-12-04",
+      "implementation": {
+        "version": "v0.384.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.384.0",
+        "commit": "8f137529eb0a2aa75e9c9309b93ac7c91a1b7aa2",
+        "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
+        "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+      }
     },
     {
       "id": "I169",
