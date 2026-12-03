@@ -1,0 +1,51 @@
+1280 draw-end [null,"10",null,false,[310,618,644,178],10,3]
+1280 draw [
+  [
+    'own',
+    'false',
+    undefined,
+    'translate(1014.0859375px,476.4609375px) translate(-50%,-50%) scale(.52)',
+    'translate(737.703125px,705.015625px) translate(-50%,-50%) scale(.55)'
+  ],
+  [
+    'own',
+    'true',
+    undefined,
+    'translate(1014.0859375px,476.4609375px) translate(-50%,-50%) scale(.52)',
+    'translate(976.0859375px,476.4609375px) translate(-50%,-50%) scale(.55)'
+  ]
+]
+844 draw-end ["false","10",null,false,[0,0,0,0],10,3]
+844 draw [
+  [
+    'own',
+    'false',
+    'false',
+    'translate(64.5px,368.5px) translate(-50%,-50%) scale(.52)',
+    'translate(796.5px,358px) translate(-50%,-50%) scale(.55)'
+  ],
+  [
+    'own',
+    'true',
+    'false',
+    'translate(64.5px,368.5px) translate(-50%,-50%) scale(.52)',
+    'translate(26.5px,368.5px) translate(-50%,-50%) scale(.55)'
+  ]
+]
+640 draw-end ["false","10",null,false,[0,0,0,0],10,3]
+640 draw [
+  [
+    'own',
+    'false',
+    'false',
+    'translate(66.5px,277.5px) translate(-50%,-50%) scale(.52)',
+    'translate(592.5px,268px) translate(-50%,-50%) scale(.55)'
+  ],
+  [
+    'own',
+    'true',
+    'false',
+    'translate(66.5px,277.5px) translate(-50%,-50%) scale(.52)',
+    'translate(28.5px,277.5px) translate(-50%,-50%) scale(.55)'
+  ]
+]
