@@ -521,3 +521,7 @@ I141 · 12월 3일 통합 명령의 검증된 범위를 v0.377.0에 반영했다
 - T048/I142는 직업 카드 v0.33.0을 독립 검증해 정식 v0.379.0에 배포했다. [카드별 검증](verification/2026-12-03/d263-class-comparison.json) · [배포 증거](verification/2026-12-03/v0379-public-verification.json)
 - T043/I143은 신비한 화살 제외 시 기존 편성의 승리 경로가 없음을 재현했다. 방패병의 생명력 조정은 승인 대기다. [4탄 검증](verification/2026-12-03/d258-no-missiles-evidence.json)
 - T052/I144는 후보 v0.378.0의 브라우저 결과를 갱신했다. Android와 iPhone Safari 실기 확인 뒤 배포 여부를 판정한다. [후보 재검증](verification/2026-12-03/t052-follow-up-browser.json)
+
+### T052 · 최신 정식 소스 통합과 공개 검증 주소
+
+v0.379.0의 카드 v0.33.0을 기준으로 전장 변경을 통합했다. v0.381.0 후보에서 지역 메뉴·원화 120/120과 공개 HUD 4/4를 확인했다. Android와 iPhone Safari 실기 검증 뒤 정식 경로를 갱신한다. [I145 검증 기록](verification/2026-12-03/t052-v0381/README.md) · [휴대폰 검증 후보](https://sonjuwan.github.io/card-duel/t052-validation/)

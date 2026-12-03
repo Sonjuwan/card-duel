@@ -1,0 +1,45 @@
+{
+  "decisionIds": [
+    "D270",
+    "D271",
+    "D274",
+    "D276"
+  ],
+  "taskId": "T052",
+  "sourceDocuments": [
+    "UI_DESIGN.md",
+    "BATTLE_ANIMATION.md"
+  ],
+  "artManifest": "art/d270-boards/manifest.json",
+  "latestValidation": {
+    "record": "I145",
+    "state": "CANDIDATE_PUBLISHED_PHYSICAL_TESTS_REQUIRED",
+    "candidate": {
+      "gameVersion": "v0.381.0",
+      "cardVersion": "v0.33.0",
+      "initialBoard": "eb05db7ac39bee00dbc16698f0367d2ed21229e6",
+      "buildSource": "28a3a2b7d5dd85c7be53bd5860d046b1c9a556fd",
+      "branch": "codex/t052-v0380-integration",
+      "sourceWithTestFixes": "49cf29245c823ef73823514e668de383c61962fd",
+      "pagesCommit": "d1f3be3298e3dae91358ee2143c49cce7fa7835b",
+      "pagesRun": 47075942851,
+      "releaseId": "f7ce1387adb2933e7ce9d1260fe225837b74527be3df5161af7be5edf80421c3",
+      "url": "https://sonjuwan.github.io/card-duel/t052-validation/"
+    },
+    "evidence": "verification/2026-12-03/t052-v0381/README.md"
+  },
+  "production": {
+    "gameVersion": "v0.379.0",
+    "cardVersion": "v0.33.0",
+    "source": "88852541a4867217a0642a371caa2157a283101a",
+    "assetCommit": "3fb388e8d8701103d583f5bcd4811c9b2dc75bb9",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "unchangedFiles": 9
+  },
+  "pending": [
+    "실제 Android Chrome 및 iPhone Safari에서 터치, 회전, 노치·홈 표시줄, 접힌 손패·펼친 손패, 홈 화면 설치 후 재실행",
+    "두 영웅의 한국어 대사 순서, 턴 전환음·투사체·타격 효과음과 Android D243 텍스트 선택·검색 패널 실기 검증",
+    "공식 경로 배포 직전 원격 버전 대조, 배포 뒤 신규 방문·v0.379.0 설치본 갱신·저장 복원과 공개 화면 확인",
+    "개별 주문 및 발동 효과의 원작 시청각 대조 잔여 항목"
+  ]
+}
