@@ -1,0 +1,36 @@
+{
+  "decisionId": "D294",
+  "taskId": "T060",
+  "status": "CONFIRMED",
+  "scope": "튜토리얼 1~6탄의 상대는 각 경기의 실습을 맡은 교관으로 등장한다. 경기 소개와 전투 화면에서 상대가 교관임을 알아볼 수 있게 한다.",
+  "lessons": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "relatedDecision": "D288",
+  "open": [
+    "교관 인원과 개별 이름·초상화",
+    "경기별 상대 직업과 영웅 능력"
+  ],
+  "baseline": {
+    "game": "0.381.0",
+    "source": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+    "opponents": [
+      "훈련 교관",
+      "숲길의 마법사",
+      "길목의 훈련 교관",
+      "관문의 수호자",
+      "변경 수비대 마법사",
+      "길목의 전사"
+    ],
+    "withInstructorName": [
+      1,
+      3
+    ]
+  },
+  "implementation": "REQUESTED"
+}

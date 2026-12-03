@@ -2697,6 +2697,16 @@
       "area": "전투 중 카드 선택",
       "scope": "추적형 필수 선택은 창 테두리·중복 제목·나가기 조작을 없애고 효과 설명, 선택 카드, 하단 접기·펴기를 둔다. 접어서 전장을 살펴본 뒤 같은 선택을 이어간다.",
       "evidence": "battle/d288-d293-playtest.json"
+    },
+    {
+      "id": "I163",
+      "taskId": "T060",
+      "decisionId": "D294",
+      "state": "REQUESTED",
+      "observed": "2026-12-04",
+      "area": "튜토리얼",
+      "scope": "교관 표기 기존 1·3탄 확인. 여섯 경기 통합 설계 확정, 제품 반영 대기.",
+      "evidence": "tutorial/d294-tutorial-instructors.json"
     }
   ]
 }
