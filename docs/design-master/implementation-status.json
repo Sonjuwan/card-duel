@@ -2896,6 +2896,16 @@
       "scope": "전사 4장 개편 승인. 정식 v0.385.0 카드 v0.33.0 대조. 게임 구현·배포 대기.",
       "evidence": "cards/d305-warrior-balance.json",
       "sourceCommit": "99a836ed540941d235ab464516a2914f58a9a02c"
+    },
+    {
+      "id": "I175",
+      "taskId": "T002",
+      "decisionId": "D306",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "모험·서사",
+      "scope": "화물 사건을 따라 여러 감정을 경험하게 하는 기준을 기록했다. 15스테이지의 대사와 장면 초안을 개정했다. 개별 대사와 게임 연출은 검토 단계다.",
+      "evidence": "drafts/d304-chapter-one-turn-clues.md"
     }
   ]
 }

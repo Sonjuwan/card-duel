@@ -16,5 +16,14 @@
     "status": "PROPOSED",
     "path": "drafts/d304-chapter-one-story.md"
   },
-  "source": "SOURCES.md"
+  "source": "SOURCES.md",
+  "dialogueTone": {
+    "decisionId": "D306",
+    "status": "CONFIRMED",
+    "direction": "챕터 1은 사라진 화물과 돌아간 길표식을 추적하는 한 사건을 따른다. 말장난과 일상의 웃음은 사건을 따라가는 도중에 짧게 담는다. 추리와 경쟁하는 연애 등 별도 줄거리를 끼워 넣지 않는다.",
+    "proposal": {
+      "status": "PROPOSED",
+      "path": "drafts/d304-chapter-one-turn-clues.md"
+    }
+  }
 }
