@@ -794,8 +794,15 @@
       "description": "적 하수인 하나에게 피해 2. 다른 무작위 적 하수인 하나에게 피해 2.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "회전베기",
+      "cost": 2,
+      "description": "적 하수인 하나와 그 오른쪽 하수인에게 피해를 2 줍니다."
+    },
+    "approval": {
+      "decisionId": "D305",
+      "evidence": "cards/d305-warrior-balance.json"
+    }
   },
   {
     "id": "champion_strike",
@@ -832,8 +839,17 @@
       "description": "내가 손에서 직접 내는 다른 공격력 3 이하 하수인에게 속공 부여.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "전쟁노래 사령관",
+      "cost": 5,
+      "description": "죽음의 메아리: 하수인을 하나 소집합니다.",
+      "attack": 3,
+      "health": 4
+    },
+    "approval": {
+      "decisionId": "D305",
+      "evidence": "cards/d305-warrior-balance.json"
+    }
   },
   {
     "id": "vanguard_elite",

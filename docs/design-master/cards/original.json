@@ -471,8 +471,15 @@
       "description": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 1장 뽑기.",
       "detailDescription": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "지휘의 외침",
+      "cost": 6,
+      "description": "하수인을 하나 소집합니다."
+    },
+    "approval": {
+      "decisionId": "D305",
+      "evidence": "cards/d305-warrior-balance.json"
+    }
   },
   {
     "id": "scarred_rager",
@@ -737,8 +744,15 @@
       "description": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "광란",
+      "cost": 1,
+      "description": "부상당한 하수인 하나에게 +2/+2."
+    },
+    "approval": {
+      "decisionId": "D305",
+      "evidence": "cards/d305-warrior-balance.json"
+    }
   },
   {
     "id": "battle_rage",

@@ -1682,6 +1682,16 @@
       "decisionId": "D302",
       "doc": "ART_SOUND_DESIGN.md",
       "acceptance": "지역 카드와 풍경을 대조해 장소에 어울리는 단서를 조정하고 스테이지 선택 화면에서 장소와 사건이 먼저 읽히는지 검토한다."
+    },
+    {
+      "id": "T066",
+      "area": "직업 카드",
+      "title": "전사 기본·챕터 1 카드 4장 후속 밸런스 패치",
+      "status": "REQUESTED",
+      "decisionId": "D305",
+      "doc": "CARD_DESIGN.md",
+      "evidence": "cards/d305-warrior-balance.json",
+      "acceptance": "승인 사양의 소집·단일 오른쪽 이웃·광란과 카드 ID·해금 호환을 검증한다."
     }
   ]
 }

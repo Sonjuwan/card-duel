@@ -1,0 +1,218 @@
+{
+  "decisionId": "D305",
+  "taskId": "T066",
+  "status": "CONFIRMED",
+  "implementation": "REQUESTED",
+  "source": "SOURCES.md#d305--작업장-2-전사-개편",
+  "baseline": {
+    "game": "v0.385.0",
+    "cards": "v0.33.0",
+    "source": "99a836ed540941d235ab464516a2914f58a9a02c"
+  },
+  "recruit": "내 덱에서 무작위 하수인 한 장을 실제로 꺼내 소환한다.",
+  "changes": [
+    {
+      "id": "charge_officer",
+      "released": {
+        "id": "charge_officer",
+        "name": "전쟁노래 사령관",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 3,
+        "description": "다른 아군 하수인이 소환될 때 공격력이 3 이하이면 돌진을 부여합니다.",
+        "attack": 2,
+        "health": 3,
+        "tribe": "none",
+        "triggers": [
+          {
+            "event": "friendlyMinionSummoned",
+            "effects": [
+              {
+                "kind": "giveKeyword",
+                "target": "eventTarget",
+                "keyword": "charge",
+                "condition": {
+                  "kind": "eventTargetAttackAtMost",
+                  "amount": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "approved": {
+        "id": "charge_officer",
+        "name": "전쟁노래 사령관",
+        "kind": "minion",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "죽음의 메아리: 하수인을 하나 소집합니다.",
+        "attack": 3,
+        "health": 4,
+        "tribe": "none",
+        "deathrattle": [
+          {
+            "kind": "deployFromZone",
+            "zone": "deck",
+            "count": 1,
+            "minCost": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "twin_cleave",
+      "released": {
+        "id": "twin_cleave",
+        "name": "회전베기",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 적이 둘 이상 필요합니다.",
+        "effects": [
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 2
+          }
+        ]
+      },
+      "approved": {
+        "id": "twin_cleave",
+        "name": "회전베기",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "적 하수인 하나와 그 오른쪽 하수인에게 피해를 2 줍니다.",
+        "effects": [
+          {
+            "kind": "damageSplash",
+            "target": "chosen",
+            "amount": 2,
+            "splash": 2,
+            "scope": "chosenAndRight"
+          }
+        ],
+        "targetRule": "enemyMinion"
+      }
+    },
+    {
+      "id": "battle_frenzy",
+      "released": {
+        "id": "battle_frenzy",
+        "name": "광란",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 2,
+        "description": "부상당한 하수인 하나에게 +3/+3.",
+        "targetRule": "damagedMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 3,
+            "health": 3
+          }
+        ]
+      },
+      "approved": {
+        "id": "battle_frenzy",
+        "name": "광란",
+        "kind": "spell",
+        "class": "warrior",
+        "rarity": "common",
+        "cost": 1,
+        "description": "부상당한 하수인 하나에게 +2/+2.",
+        "targetRule": "damagedMinion",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "chosen",
+            "attack": 2,
+            "health": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "final_stand",
+      "released": {
+        "id": "final_stand",
+        "name": "지휘의 외침",
+        "kind": "spell",
+        "cost": 2,
+        "effects": [
+          {
+            "kind": "protectMinionsThisTurn"
+          },
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ],
+        "class": "warrior",
+        "rarity": "rare",
+        "description": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 1장 뽑기.",
+        "detailDescription": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+      },
+      "approved": {
+        "id": "final_stand",
+        "name": "지휘의 외침",
+        "kind": "spell",
+        "cost": 6,
+        "effects": [
+          {
+            "kind": "deployFromZone",
+            "zone": "deck",
+            "count": 1,
+            "minCost": 0
+          }
+        ],
+        "class": "warrior",
+        "rarity": "rare",
+        "description": "하수인을 하나 소집합니다."
+      }
+    }
+  ],
+  "retained": {
+    "vanguard_elite": {
+      "name": "망령 선봉대",
+      "cost": 4,
+      "attack": 4,
+      "health": 3,
+      "description": "돌진"
+    },
+    "great_waraxe": {
+      "name": "아케이나이트 도끼",
+      "cost": 5,
+      "attack": 5,
+      "durability": 2,
+      "description": ""
+    },
+    "war_smith": {
+      "name": "함선 대장장이",
+      "cost": 4,
+      "attack": 3,
+      "health": 3,
+      "description": "전투의 함성: 2/2 무기를 장착합니다."
+    }
+  },
+  "withdrawn": [
+    "망령 선봉대의 5·6·7코스트 개편 후보",
+    "아케이나이트 도끼의 죽음의 메아리 소집",
+    "함선 대장장이의 무기 뽑기"
+  ],
+  "integration": "회전베기의 chosenAndRight는 승인 데이터에서 단일 오른쪽 이웃을 가리키는 신규 범위다. 엔진 및 카드 스키마 지원과 가장자리·단독 대상·동시 피해 판정 검증이 구현 과제다.",
+  "acceptance": [
+    "기본 카드로 전쟁노래 사령관을 사용하고 8스테이지에서 지휘의 외침 해금을 확인한다.",
+    "소집 시 덱에서 카드 한 장이 빠지고 전투의 함성은 발동하지 않는다. 소집 가능한 하수인이 없거나 전장이 가득 차면 소환하지 않는다.",
+    "회전베기는 적 한 명만 있어도 사용할 수 있고 선택 대상과 오른쪽 이웃만 맞는다.",
+    "광란은 1마나로 부상당한 하수인에게 +2/+2를 준다.",
+    "기존 카드 ID·등급·해금·저장 덱을 보존하고 4코 돌진과 5코 5/2 무기의 연속 플레이를 검사한다."
+  ]
+}

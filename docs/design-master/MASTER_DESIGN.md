@@ -43,3 +43,7 @@
 ## D112 · 해적 전용 독립 시험전
 
 해적 전용 카드 25장·하급 머스킷·공통 판정을 격리 시험전에 한해 승인한다. 현행 카드·직업·본편·정식 배포는 별도 승인 범위다. [승인 명세](cards/d112-pirate-playtest.md) · [카드 DB](cards/d112-pirate-playtest.json).
+
+### D305 · 전사 카드 후속 패치
+
+기본·챕터 1 전사 네 카드의 후속 개편을 승인했다. [카드별 승인 범위](cards/d305-warrior-balance.json) · [작업 목록](TASKS.md).

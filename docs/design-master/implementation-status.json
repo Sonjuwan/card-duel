@@ -2886,6 +2886,16 @@
         "Android Chrome·iPhone Safari 실기 소환과 다음 턴 공격, 설치 실패 복구 조작 뒤 정식 배포 검토.",
         "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
       ]
+    },
+    {
+      "id": "I174",
+      "taskId": "T066",
+      "decisionId": "D305",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "scope": "전사 4장 개편 승인. 정식 v0.385.0 카드 v0.33.0 대조. 게임 구현·배포 대기.",
+      "evidence": "cards/d305-warrior-balance.json",
+      "sourceCommit": "99a836ed540941d235ab464516a2914f58a9a02c"
     }
   ]
 }
