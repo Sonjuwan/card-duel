@@ -185,3 +185,28 @@ SHA-256과 집계 출력이 모두 같았다.
 mode=opening-clear-development-v033-midrange-shaman-opponent90-ablation
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 378 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+실행 코드 `c485deb`. 신규 1,512경기, 재사용 0건, 유효
+378묶음에서 전개 예측의 추가 승점은 **+0.66%p**였다.
+개발용 95% 정규 근사 구간은 **−0.34~+1.66%p**로
+추가 개선의 검증 예산을 산정하는 기준에 미달했다.
+756좌석 쌍 중 85개의 행동열이 달랐다. 두 정책의 CPU는
+306.284초와 328.333초로, 전개 예측을 켠 쪽이 7.20%
+더 사용했다. 첫 시드 `121111166`, 마지막 시드
+`116013095`, 체크포인트 SHA-256
+`1d4d3c90cef43aabfbd28291f15d123afcd4db3b4799996ca5e30eea2ed3d25c`.
+
+## 전장 정리와 임시 공격력 두 항목의 직접 비교
+
+전개 예측을 뺀 후보로 승점과 CPU 효과를 다시 측정한다.
+대조군은 검증 21의 현행 연구 정책으로 설정한다. 후보는
+전장 정리 예측과 임시 공격력 분리만 추가한다. 주술사 어그로
+대 미드레인지 9직업, 상대 90노드, 동일 덱·시드·좌석 교대
+조건으로 비교한다. 처음 쓰는 `0x90b90000`에서 42묶음씩
+배정한다. 개발 표본의 관측 차이가 +7.5%p 이상이면 이 후보의
+별도 독립 검증을 검토한다.
+
+```bash
+mode=opening-start-clear-v033-midrange-shaman-opponent90-screen
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 378 '' "$mode" "$private/wayrune-v0.33.0.json"
+```
