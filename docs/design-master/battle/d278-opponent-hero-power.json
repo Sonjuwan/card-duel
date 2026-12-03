@@ -1,0 +1,24 @@
+{
+  "decisionId": "D278",
+  "status": "CONFIRMED",
+  "taskId": "T053",
+  "implementationStatus": "pending",
+  "scope": "상대 영웅 능력 사용",
+  "reveal": {
+    "location": "기존 왼쪽 공개 영역",
+    "fields": [
+      "현재 능력의 이름",
+      "현재 능력의 그림"
+    ],
+    "timing": "해당 행동의 발동 효과와 동시",
+    "additionalWait": false
+  },
+  "button": "발동 순간 뒤집고 실제 사용 상태 동안 사용한 면을 유지한다.",
+  "effects": {
+    "mage": "영능 버튼→투사체→표적 명중",
+    "warrior": "영능 버튼→영웅 방패→방어도 증가",
+    "paladin": "영능 버튼→실제 소환 칸→신병 등장",
+    "pirate": "영능 버튼→판정된 무작위 대상. 수동 조준선 생략."
+  },
+  "acceptance": "모바일 가로에서 음소거하고 내 손패를 보는 동안 상대 전사가 방어도를 얻어도 영능 사용을 식별하고, 효과 종료 뒤 상대 버튼의 사용 여부를 확인할 수 있다."
+}

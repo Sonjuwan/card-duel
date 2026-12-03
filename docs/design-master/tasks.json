@@ -1248,6 +1248,15 @@
         "version": "v0.378.0",
         "evidence": "handoffs/t052-release-candidate/README.md"
       }
+    },
+    {
+      "id": "T053",
+      "area": "전투 UI·연출",
+      "title": "상대 영웅 능력 발동 표시",
+      "status": "REQUESTED",
+      "decisionId": "D278",
+      "doc": "BATTLE_ANIMATION.md",
+      "acceptance": "상대가 영웅 능력을 사용하면 왼쪽 공개 영역에 능력 이름과 그림을 효과와 동시에 표시한다. 버튼은 발동 순간 뒤집히고 사용한 면을 유지한다. 버튼에서 직업별 실제 효과로 이어지는 과정을 보여 준다. 모바일 가로에서 음소거하고 내 손패를 보는 동안 상대 전사가 방어도를 얻어도 영능 사용을 식별하고, 효과 종료 뒤 상대 버튼의 사용 여부를 확인할 수 있다."
     }
   ]
 }
