@@ -2576,6 +2576,16 @@
         "나가의 실제 카드·종족 표기 및 판정",
         "추가 공용 카드의 게임 적용"
       ]
+    },
+    {
+      "id": "I151",
+      "taskId": "T002",
+      "decisionId": "D283",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-03",
+      "area": "세계관",
+      "scope": "전사의 부족 연합과 야만성",
+      "evidence": "cards/d283-warrior-identity.json"
     }
   ]
 }

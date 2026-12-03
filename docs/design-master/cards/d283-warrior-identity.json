@@ -1,0 +1,14 @@
+{
+  "decisionId": "D283",
+  "status": "CONFIRMED",
+  "class": "warrior",
+  "scope": "전사 직업의 세계관",
+  "identity": "여러 부족이 연합해 싸우는 야만성",
+  "politicalStructure": "독립된 부족들의 연합",
+  "unresolved": [
+    "기계 종족과의 연결",
+    "부족 연합과 변경 수비대의 구체적 관계"
+  ],
+  "source": "SOURCES.md#d283--전사의-부족-연합",
+  "taskId": "T002"
+}
