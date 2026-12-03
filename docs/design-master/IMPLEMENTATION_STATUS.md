@@ -822,3 +822,9 @@ T054 격리 시각 후보의 정식 반영을 보류했다. 다섯 화면 7대7�
 ### I156 · T022 · D287 개발장 직접 조회
 
 [D287 코덱스 개발장 지침](CODEX_WORKFLOW.md)과 두 개발장의 담당 공유·실행·완료 기준을 등록했다. 운영 문서 반영 범위다.
+
+## I157–I162 · 튜토리얼·전투 플레이테스트
+
+정식 기준은 v0.381.0 / 카드 v0.33.0 / 소스 ae02018이다. 2탄은 마법사 대 마법사, 내 체력 2이며 양의 공격과 영능에 한정된 마무리 분기가 있다. 4탄 배포 소스에는 D258의 교체 전 화살이 남아 있다. 6탄은 멀리건·주문력 실습이다. 전투 화면에는 SpellPowerLink와 선택창의 중복 제목·나가기 버튼이 남아 있다. 영웅 피해는 체력 0에서 잘리며 하수인 엔진 체력은 음수가 될 수 있다. [튜토리얼 소스](https://github.com/Sonjuwan/card-duel/blob/ae02018bbd60f367b7f7f97809b1ab2619ae3480/apps/client/src/tutorial-adventure.ts) · [전투 화면](https://github.com/Sonjuwan/card-duel/blob/ae02018bbd60f367b7f7f97809b1ab2619ae3480/apps/client/src/Battle.tsx)
+
+I158의 [4탄 후보](tutorial/d289-fourth-lesson-candidate.json)에서 승리·실패 경로를 격리 엔진으로 확인했다. D288–D293의 제품 구현과 공개 배포는 대기다.

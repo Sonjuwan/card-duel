@@ -11,5 +11,10 @@
       "healthBefore": 3,
       "healthAfter": 2
     }
+  },
+  "followUp": {
+    "decision": "D289",
+    "guard": "3/3 유지",
+    "replacementCandidate": "tutorial/d289-fourth-lesson-candidate.json"
   }
 }

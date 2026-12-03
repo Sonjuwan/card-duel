@@ -28,5 +28,9 @@
     "remove-at-zero"
   ],
   "tutorial": "D241",
-  "implementationStatus": "pending"
+  "implementationStatus": "pending",
+  "partiallySupersededBy": {
+    "decision": "D292",
+    "scope": "하수인에서 손패로 가는 빛줄기"
+  }
 }

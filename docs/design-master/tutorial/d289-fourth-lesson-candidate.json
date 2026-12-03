@@ -1,0 +1,36 @@
+{
+  "status": "PROPOSED",
+  "decisionId": "D289",
+  "baseline": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+  "candidate": {
+    "playerStartingHealth": 10,
+    "opponentStartingHealth": 9,
+    "playerRound3Draw": "field_medic",
+    "opponentRound6ExtraCard": "archer",
+    "opponentRound6Order": "정상 공격 뒤 궁수를 내고 전함 1피해를 플레이어 영웅에게 준다.",
+    "otherChanges": "기존 내 3턴 신비한 화살만 대체. 상대 덱의 빈 자리에 궁수를 넣는다. 기존 도발 3/3, 턴별 드로우와 마나는 그대로다."
+  },
+  "normalRoute": [
+    "내 2턴 river_lizard",
+    "내 3턴 river_lizard로 tutorial_gate_guard를 쳐서 생명력 1, ice_shard로 tutorial_growing_guard 제거",
+    "상대 4턴 방패병이 내 영웅을 공격하여 체력 7. 내 4턴 영능으로 방패병 제거, 두 번째 river_lizard 소환",
+    "상대 5턴 8/8 소환. 내 5턴 field_medic로 내 체력 10, 도마뱀 2+영능 1로 적 9→6",
+    "상대 6턴 거인 8과 궁수 1로 내 체력 1. 내 6턴 도마뱀 2+선견자 3+영능 1로 적 6→0"
+  ],
+  "verification": {
+    "method": "v0.381.0 startTutorialBattle, tutorialOpponentAction, candidates, applyAction에 후보 편성과 6턴 궁수 행동을 메모리에서 적용.",
+    "normal": "6턴 승리",
+    "normalRouteVariantsLost": [
+      "4턴 영능 생략",
+      "5턴 영능 생략",
+      "6턴 영능 생략",
+      "5턴 도마뱀으로 영웅 대신 8/8 공격"
+    ],
+    "search": "8라운드까지 동등한 카드·배치와 중복 상태를 합친 후보 탐색에서 6,740개 상태 확인. 관측된 승리에서는 4·5·6턴 영능, 5·6턴 하수인 본체 공격, 거인 본체 공격 1회.",
+    "notVerified": [
+      "화면·입력·저장 복귀",
+      "플레이테스트 체감 난도",
+      "정식 배포"
+    ]
+  }
+}
