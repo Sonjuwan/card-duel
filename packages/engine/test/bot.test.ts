@@ -72,6 +72,29 @@ test('opening reply opt-in compares visible attacks without reading the opponent
   assert.equal(applyAction(state, 1, lethal.ranked[0]).winner, 1);
   assert.deepEqual(lethal.observations, []);
 });
+test('early root filter preserves lethal through an immune taunt', () => {
+  const state = ready();
+  state.players[1].board = [minion('attacker', 4, 4)];
+  state.players[0].health = 3;
+  state.players[0].board = [{...minion('guard', 2, 2), originalOwner: 0,
+    keywords: ['taunt'], immuneThisTurn: true}];
+  const [action] = rankBotActions(getPlayerView(state, 1), state.catalog, 1, 6, {
+    nodeLimit: 16, openingBalancedBeam: true, openingPruneOptions: true, openingPruneRoots: true,
+  });
+  assert.equal(applyAction(state, 1, action).winner, 1);
+});
+test('early root filter preserves two copies with different hand buffs', () => {
+  const state = ready();
+  state.players[1].mana = 10;
+  state.players[1].hand = [
+    {instanceId: 'ordinary', cardId: 'recruit'},
+    {instanceId: 'buffed', cardId: 'recruit', handAttack: 3},
+  ];
+  const plays = rankBotActions(getPlayerView(state, 1), state.catalog, 1, 6, {
+    nodeLimit: 16, openingBalancedBeam: true, openingPruneRoots: true,
+  }).flatMap(action => action.type === 'playCard' ? [action.instanceId] : []);
+  assert.deepEqual([...new Set(plays)].sort(), ['buffed', 'ordinary']);
+});
 test('beginner sometimes misses lethal; normal and expert always take visible immediate lethal',()=>{
   const s=ready();s.players[0].health=3;s.players[1].board=[minion('lethal',4,4)];
   let passed=0;

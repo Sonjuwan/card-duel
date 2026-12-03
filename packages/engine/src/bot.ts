@@ -144,15 +144,20 @@ function stateKeyV2(s:GameState):string{
   const cardKey=({instanceId:_,...card}:CardInstance)=>card;
   return JSON.stringify([s.phase,s.activePlayer,s.winner,s.rng,s.pendingChoice?.cards.map(cardKey),s.players.map(({hand,deck,secrets,board,...publicState})=>[publicState,hand.map(cardKey),deck.map(cardKey),secrets.map(cardKey),board.map(({instanceId,...rest})=>rest)])]);
 }
-function optimizedOptions(s:GameState,actor:PlayerId):Action[]{
+function optimizedOptions(s:GameState,actor:PlayerId,exactOpeningFilter=false):Action[]{
   const own=s.players[actor],enemy=s.players[(1-actor) as PlayerId];
-  const taunts=new Set(enemy.board.filter(m=>m.keywords?.includes('taunt')&&!m.keywords?.includes('stealth')).map(m=>m.instanceId));
+  const taunts=new Set(enemy.board.filter(m=>m.keywords?.includes('taunt')&&!m.keywords?.includes('stealth')&&(!exactOpeningFilter||!m.immuneThisTurn)).map(m=>m.instanceId));
+  const immune = exactOpeningFilter ? new Set(enemy.board.filter(m=>m.immuneThisTurn).map(m=>m.instanceId)) : null;
   const seen=new Set<string>();
   return options(s,actor,true).filter(a=>{
+    if(immune&&(a.type==='attack'||a.type==='heroAttack')
+        &&(a.target.kind==='minion'?immune.has(a.target.instanceId):enemy.heroImmuneThisTurn))return false;
     if((a.type==='attack'||a.type==='heroAttack')&&taunts.size>0&&(a.target.kind!=='minion'||!taunts.has(a.target.instanceId)))return false;
     if(a.type==='playCard'){
       const h=own.hand.find(x=>x.instanceId===a.instanceId);if(!h)return false;
-      const key=JSON.stringify([h.cardId,h.costDiscount,a.position,a.choice,a.target,a.secondTarget]);
+      const {instanceId,...cardState}=h;
+      const key=JSON.stringify(exactOpeningFilter?[cardState,a.position,a.choice,a.target,a.secondTarget]
+        :[h.cardId,h.costDiscount,a.position,a.choice,a.target,a.secondTarget]);
       if(seen.has(key))return false;seen.add(key);
     }
     return true;
@@ -238,7 +243,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
-  const starts=getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
+  const starts=settings.openingPruneRoots&&s.turn<=8?optimizedOptions(s,actor,true):getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
   const opening=settings.openingReply, enemy=(1-actor) as PlayerId;
   const replyCost=opening?2*(1+opening.nodesPerMove):0;
   const canReply=opening&&s.turn<=8&&s.players[actor].board.length>0
@@ -291,7 +296,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       for(const node of layer)for(const action of getOptions(node.state))yield [node,action];
       return;
     }
-    const optionsForBranch=settings.openingPruneOptions ? (state:GameState)=>optimizedOptions(state,actor) : getOptions;
+    const optionsForBranch=settings.openingPruneOptions ? (state:GameState)=>optimizedOptions(state,actor,true) : getOptions;
     const active=layer.map(node=>({node,actions:optionsForBranch(node.state).values()}));
     while(active.length){
       for(let i=0;i<active.length;){

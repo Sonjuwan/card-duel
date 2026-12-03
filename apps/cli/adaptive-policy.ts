@@ -1,5 +1,5 @@
 import { DEFAULT_BOT_WEIGHTS, rankBotActions } from '../../packages/engine/src/index.ts';
-import type { Action, BotWeights, DeckStyle, PlayerId, Catalog, Deck, PlayerView } from '../../packages/engine/src/index.ts';
+import type { Action, BotOptions, BotWeights, DeckStyle, PlayerId, Catalog, Deck, PlayerView } from '../../packages/engine/src/index.ts';
 import { cardRoles } from '../../packages/engine/src/deck-strategies.ts';
 import { playConfiguredTrainingMatch } from './ai-training-match.ts';
 
@@ -52,11 +52,20 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
   return {action: action.type === 'endTurn' ? '턴 종료' : action.type, target: targetName};
 }
 
+export type AdaptiveStudyOptions = Pick<BotOptions,
+  'openingBalancedBeam' | 'openingPruneOptions' | 'openingPruneRoots'> & {
+    evidenceGate?: boolean;
+    referenceStrength?: number;
+    trackTrades?: boolean;
+    openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
+  };
+
 export function adaptiveMatch(
   catalog: Catalog, decks: readonly [Deck, Deck], ownStrategy: Strategy, seed: number,
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
-  evidenceGate = false, referenceStrength = 0, openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; prioritizeThreats?:boolean}, trackTrades = false, openingBalancedBeam = false, openingPruneOptions = false,
+  study: AdaptiveStudyOptions = {},
 ) {
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -76,7 +85,7 @@ export function adaptiveMatch(
     const evidenceTotal = strategies.reduce((sum, strategy) => sum + evidence[strategy], 0);
     const appliedStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
     const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength);
-    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, openingBalancedBeam, openingPruneOptions,
+    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, ...searchOptions,
       openingReply: openingReply && {...openingReply, observe: (changed, gain) => {
         opening.examined++;
         if (changed) {opening.changed++; opening.gains += gain;}

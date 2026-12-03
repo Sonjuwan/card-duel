@@ -1,9 +1,9 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import type { Catalog, Deck, PlayerId } from '../../../packages/engine/src/index.ts';
 import { adaptiveMatch } from '../adaptive-policy.ts';
-import type { Strategy } from '../adaptive-policy.ts';
+import type { AdaptiveStudyOptions, Strategy } from '../adaptive-policy.ts';
 
-export interface GameJob {
+export interface GameJob extends AdaptiveStudyOptions {
   decks: [Deck, Deck];
   own: Strategy;
   seed: number;
@@ -11,17 +11,11 @@ export interface GameJob {
   strength: number;
   nodes: number;
   trace: boolean;
-  evidenceGate?: boolean;
-  referenceStrength?: number;
-  openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; prioritizeThreats?:boolean};
-  trackTrades?: boolean;
-  openingBalancedBeam?: boolean;
-  openingPruneOptions?: boolean;
 }
 export function runGame(catalog: Catalog, job: GameJob) {
   const start = process.threadCpuUsage();
-  const result = adaptiveMatch(catalog, job.decks, job.own, job.seed, job.seat, job.strength, job.trace, job.nodes,
-    job.evidenceGate, job.referenceStrength, job.openingReply, job.trackTrades, job.openingBalancedBeam, job.openingPruneOptions);
+  const {decks, own, seed, seat, strength, trace, nodes, ...study} = job;
+  const result = adaptiveMatch(catalog, decks, own, seed, seat, strength, trace, nodes, study);
   const {user, system} = process.threadCpuUsage(start);
   return {...result, cpuMicros: user + system};
 }
