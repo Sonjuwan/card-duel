@@ -12,7 +12,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -29,6 +29,8 @@ const replyModes = {
   'roots-holdout': {seed: 0xdc000000, repetitions: 8, balanced: true, prune: true, roots: true},
   'trade-screen': {seed: 0xc2000000, repetitions: 1, balanced: true, prune: true, roots: true, tradeFirst: true},
   'trade-holdout': {seed: 0xde000000, repetitions: 8, balanced: true, prune: true, roots: true, tradeFirst: true},
+  'mulligan-screen': {seed: 0xe2000000, repetitions: 8, mulligan: true},
+  'mulligan-holdout': {seed: 0xe4000000, repetitions: 32, mulligan: true},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -38,8 +40,8 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false};
-const openingReply = reply && !balanced ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false};
+const openingReply = reply && !balanced && !mulligan ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
 const cards = loadBundledCards();
@@ -62,7 +64,7 @@ const cells = professions.flatMap((hero, index) => {
     if (restoredDeck) validateDeck(restoredDeck, cards.catalog);
     return {...{key, opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
   }));
-}).filter(cell => experiment !== 'gate' || cell.strength !== 0);
+}).filter(cell => (experiment !== 'gate' || cell.strength !== 0) && (!mulligan || cell.own === 'aggro'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
@@ -81,6 +83,7 @@ const plan = {
   ...(prune && {openingPruneOptions: true}),
   ...(roots && {openingPruneRoots: true}),
   ...(tradeFirst && {openingTradeFirst: true}),
+  ...(mulligan && {seekOpeningMinion: true}),
   groups: cells.length * (repetitions ?? (experiment === 'gate' ? Math.ceil(1152 / cells.length)
     : experiment === 'deck' ? 4 : source ? 32 : 1)), effect: .02, alpha: .05,
   coverage: cells.map(cell => cell.key), inputs: digest(JSON.stringify(cells)),
@@ -92,6 +95,8 @@ type Group = {
   switches?: number;
   gains?: number;
   tradeDelta?: number;
+  openingMinionDelta?: number;
+  changedMulligans?: number;
   differences: number; differencesWithChangedScore: number;
   firstDifference?: NonNullable<ReturnType<typeof runGame>['change']>;
 };
@@ -132,11 +137,11 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const jobs = ([0, 1] as const).flatMap(seat => {
     const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes};
     const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
-    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades};
+    const baseline = {...job, strength: referenceStrength, trace: false, trackTrades, trackOpeningMinion: mulligan};
     const candidate = {...job,
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
-      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, trackTrades, evidenceGate: experiment === 'gate', referenceStrength,
+      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, trackTrades, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });
@@ -148,6 +153,11 @@ async function group(index: number, worker: Worker): Promise<Group> {
     fixture: cell.key, seed, reused: same ? 2 : 0,
     delta: valid ? scores.reduce((sum, {baseline, candidate}) => sum + candidate.score - baseline.score, 0) / 2 : null,
     cpuMicros: scores.reduce((sum, {baseline, candidate}) => sum + baseline.cpuMicros + (same ? 0 : candidate.cpuMicros), 0),
+    ...(mulligan && {
+      openingMinionDelta: scores.reduce((sum, {baseline, candidate}) =>
+        sum + Number(candidate.firstTurnMinion) - Number(baseline.firstTurnMinion), 0) / 2,
+      changedMulligans: scores.filter(({candidate}) => candidate.changedMulligan).length,
+    }),
     ...(reply && {
       ...(trackTrades && {tradeDelta: scores.reduce((sum, {baseline, candidate}) =>
         sum + (candidate.earlyTrades ?? 0) - (baseline.earlyTrades ?? 0), 0) / 2}),
@@ -192,6 +202,10 @@ console.log(JSON.stringify({
   mode: plan.mode, engine: plan.engine, cardHash: plan.cardHash, fixtures: cells.length,
   newGames: rows.length * 4 - reused, reused, validGroups: valid.length, plannedGroups: plan.groups,
   cpuSeconds: rows.reduce((sum, row) => sum + row.cpuMicros, 0) / 1e6,
+  ...(mulligan && {
+    firstTurnMinionDelta: rows.reduce((sum, row) => sum + (row.openingMinionDelta ?? 0), 0) / rows.length,
+    changedMulligans: rows.reduce((sum, row) => sum + (row.changedMulligans ?? 0), 0),
+  }),
   ...(reply && {
     ...(trackTrades && {meanTradeDelta: rows.reduce((sum, row) => sum + (row.tradeDelta ?? 0), 0) / rows.length}),
     examined: rows.reduce((sum, row) => sum + (row.examined ?? 0), 0),
