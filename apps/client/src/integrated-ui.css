@@ -1470,10 +1470,20 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   .game-main .duel-screen .own-mana .mana-crystal {width:100%;height:2.4dvh}
 }
 
+.game-main .duel-screen[data-prairie-board] {
+  background:linear-gradient(#14191680,#14191680),var(--prairie-landscape) center/cover;
+}
 .prairie-battle-scenery {
   position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background-position:center;background-size:cover;opacity:.32;
-  mask-image:radial-gradient(ellipse at center,transparent 47%,#000 83%);
+  overflow:hidden;container-type:size;
+}
+/* Keep all four corners at one scale while the centre and edge strips fill the table. */
+.prairie-battle-scenery::before {
+  content:'';position:absolute;inset:0;
+  border-image-source:var(--prairie-board-image);
+  border-image-slice:21% fill;
+  border-image-width:min(21cqh,11.82cqw) min(21cqw,37.33cqh);
+  border-image-repeat:stretch;
 }
 
 .classic-table>.turn-flash.wayrune-turn-banner {top:50%;animation:wayrune-turn-banner 1s ease-out both}

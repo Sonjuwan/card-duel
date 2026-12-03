@@ -19,10 +19,13 @@ function saved(secret,behind,ranged,version=hash,queueDemo=false){
   state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
     attacksRemaining:1,keywords:['windfury']},
     ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
-  if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
+  if(ranged){state.players[0].weapon={cardId:ranged==='melee'?'iron_axe':'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
   if(queueDemo){
     state.players[0].hand=[{cardId:'wisp',instanceId:'queued-summon'}];
     state.players[1].health=30;
+  }
+  if(queueDemo==='full-hand'){
+    state.players[0].hand=Array.from({length:10},(_,i)=>({cardId:'__coin',instanceId:'focus-test-'+i}));
   }
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
   return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
@@ -181,7 +184,8 @@ test('public card playback accepts two attacks and end turn in order',{timeout:9
   await page.getByRole('button',{name:'예약 3개 취소'}).waitFor();
   assert.equal((await saved()).revision,accepted);
   await reveal.waitFor({state:'hidden'});
-  assert.ok(Date.now()-opened>=3700,'queue does not cut the minimum card hold');
+  // D247 targets a two-second card reveal. Allow for the frame when Playwright observes it.
+  assert.ok(Date.now()-opened>=1800,'queue preserves the normal-speed card reveal');
   const after=await page.waitForFunction(({key,accepted})=>{
     const state=JSON.parse(localStorage.getItem(key)).battle.state;
     return state.revision>=accepted+3&&state;
@@ -189,4 +193,46 @@ test('public card playback accepts two attacks and end turn in order',{timeout:9
   const result=await after.jsonValue();
   assert.equal(result.players[1].health,21);
   assert.match(result.history.findLast(event=>event.player===0&&event.message.includes('공격')).message,/공격 \(6\)/);
+});
+
+test('a melee weapon steps forward and holds a fixed pose before contact',{timeout:40000},async t=>{
+  const {page}=await open(t,undefined,true,false,'melee');
+  const hero=page.locator('.self-hero-zone .hero-portrait');
+  const sample=await hero.evaluateHandle(source=>{
+    const y=node=>{const r=node.getBoundingClientRect();return r.y+r.height/2;};
+    const origin=y(source),frames=[];
+    const record=now=>{
+      const phase=document.querySelector('.presentation-motion')?.dataset.motion;
+      const actor=document.querySelector('.presentation-actor');
+      if(phase==='prepare'&&actor)frames.push({now,distance:origin-y(actor)});
+      if(phase!=='contact')requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+    return frames;
+  });
+  await hero.press('Enter');
+  await page.locator('.enemy-hero-zone .hero-portrait.is-targeted').press('Enter');
+  await page.waitForFunction(()=>window.battleBeats.includes('motion:return'));
+  const frames=await sample.jsonValue();
+  assert.ok(frames.length>=5);
+  const last=frames.at(-1);
+  const held=frames.filter(frame=>frame.now>=last.now-200);
+  assert.ok(held.length>=2 && held.at(-1).now-held[0].now>=100);
+  assert.ok(held.every(frame=>frame.distance>5 && Math.abs(frame.distance-last.distance)<.35));
+});
+
+test('keyboard focus leaves every card in the desktop hand reachable by pointer',{timeout:30000},async t=>{
+  const {page}=await open(t,undefined,false,false,false,hash,'full-hand');
+  const cards=page.locator('.battle-hand .battle-card');
+  await page.mouse.move(2,2);
+  await cards.first().press('Shift');
+  await page.waitForFunction(()=>document.activeElement?.matches('.battle-card:focus-visible'));
+  const reachable=await cards.evaluateAll(nodes=>nodes.map(node=>{
+    const r=node.getBoundingClientRect();
+    for(const y of [.4,.96])for(let i=1;i<20;i++){
+      if(node.contains(document.elementFromPoint(r.x+r.width*i/20,r.y+r.height*y)))return true;
+    }
+    return false;
+  }));
+  assert.deepEqual(reachable,Array(10).fill(true));
 });

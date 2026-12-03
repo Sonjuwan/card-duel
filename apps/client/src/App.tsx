@@ -65,7 +65,7 @@ import {OfflineGrowthPanel,OfflineDeveloperPanel} from './OfflineGrowthPanel.tsx
 import {readDecks,migrateSharedDecks,deckIdentity,decksKey,saveNamedDeck,deleteNamedDeck,withDeckLibraryLock,deckLibraryAfterWriteFailure,checkedDeckLibrary} from './named-decks.ts';
 import {watchDeckLibraryChanges} from './deck-library-sync.ts';
 import type {NamedDeck} from './named-decks.ts';
-import {SOLO_SLOTS,readSelectedSlot,rememberSlot,soloSlotStorage,hasSlotLocalData,slotPreviewRefreshAction,currentSoloNamespace,readSlotReset,slotResetKey,dawnPlaytestStorageKey} from './solo-slots.ts';
+import {SOLO_SLOTS,readSelectedSlot,rememberSlot,soloSlotStorage,hasSlotLocalData,slotPreviewRefreshAction,currentSoloNamespace,readSlotReset,slotResetKey,dawnPlaytestStorageKey,usesIntegratedUi} from './solo-slots.ts';
 import {rankInfo} from '../../../packages/progression.ts';
 import type {SoloSlot,SlotStorage} from './solo-slots.ts';
 import project from '../../../package.json';
@@ -341,7 +341,7 @@ type AppProps={initialLobbyView?:LobbyView;standalone?:boolean;workerFactory?:()
 export function App(props:AppProps={}){
   const [slot,setSlot]=useState<SoloSlot>(()=>props.standalone?readSelectedSlot():1);
   const namespace=currentSoloNamespace();
-  const chaptersEnabled=props.standalone&&(namespace==='dawn-playtest'||namespace==='ui-preview'&&import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
+  const chaptersEnabled=props.standalone&&usesIntegratedUi(namespace,import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
   const adventureStorage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const [progress,setProgress]=useState(()=>readAdventure());
   const [firstProbe]=useState(()=>props.standalone&&!chaptersEnabled&&!progress.seen&&typeof window!=='undefined'?isFirstTutorialLaunch():undefined);
@@ -384,8 +384,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
-  const integratedUi=standalone&&(namespace==='dawn-playtest'||
-    namespace==='ui-preview'&&import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
+  const integratedUi=standalone&&usesIntegratedUi(namespace,import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
   useEffect(()=>{
     if(!integratedUi)return;
     let mounted=true;

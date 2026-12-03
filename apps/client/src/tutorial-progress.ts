@@ -1,12 +1,12 @@
 import type {GameState} from '../../../packages/engine/src/index.ts';
 import {prairieOwned} from '../../../packages/campaign/prairie.ts';
-import {currentSoloNamespace,dawnPlaytestStorageKey} from './solo-slots.ts';
+import {dawnPlaytestStorageKey} from './solo-slots.ts';
 
 export const TUTORIAL_KEY='runehall-tutorial-v1';
 export async function isFirstTutorialLaunch(){
   try{
-    const playtest=currentSoloNamespace()==='dawn-playtest';
-    const existingKeys=playtest?dawnPlaytestStorageKey('slot-'):undefined;
+    const testPrefix=dawnPlaytestStorageKey('');
+    const existingKeys=testPrefix?testPrefix+'slot-':undefined;
     if(Object.keys(localStorage).some(key=>existingKeys?key.startsWith(existingKeys):/^(?:card-duel-|runehall-slot-reset:)/.test(key)))return false;
     if(typeof indexedDB.databases!=='function')return false;
     const databases=await indexedDB.databases();

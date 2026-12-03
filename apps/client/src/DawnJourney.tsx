@@ -3,7 +3,7 @@ import {hasPendingPrairie,PrairiePlaytest} from './PrairiePlaytest.tsx';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {RankCrest} from './RankCrest.tsx';
 /// <reference types="vite/client" />
-import {currentSoloNamespace,dawnPlaytestStorageKey} from './solo-slots.ts';
+import {currentSoloNamespace,dawnPlaytestStorageKey,usesIntegratedUi} from './solo-slots.ts';
 import {useContext,useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnRankLevels,dawnStages} from '../../../packages/campaign/design.ts';
@@ -77,8 +77,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   useEffect(()=>{if(launchMode&&!selectionDialog.current?.open)selectionDialog.current?.showModal();},[launchMode]);
   const [editing,setEditing]=useState(false),[questOpen,setQuestOpen]=useState(false);
   const namespace=currentSoloNamespace();
-  const playtest=namespace==='dawn-playtest';
-  const prairieEnabled=playtest||namespace==='ui-preview'&&import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1';
+  const prairieEnabled=usesIntegratedUi(namespace,import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
   const [preferPrairie]=useState(()=>prairieEnabled&&hasPendingPrairie(slot));
   useEffect(()=>{
     if(prairieEnabled&&integratedUi&&initialMode==='adventure'&&!trial&&!preferPrairie&&existingJourney===undefined&&overview?.pending)
@@ -136,10 +135,10 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     };
     connection.onerror=()=>{setBusy(false);setError('여명의 길목 전투 모듈을 시작할 수 없습니다.');};
     document.addEventListener('visibilitychange',onVisibility);
-    connection.postMessage({type:'load',slot,catalog,hash,trial,playtest} satisfies DawnRequest);
+    connection.postMessage({type:'load',slot,catalog,hash,trial,namespace} satisfies DawnRequest);
     if(document.hidden)onVisibility();
     return ()=>{stopTimer();document.removeEventListener('visibilitychange',onVisibility);connection.terminate();worker.current=null;onBattle(false);};
-  },[catalog,hash,slot,trial,playtest,onBattle]);
+  },[catalog,hash,slot,trial,namespace,onBattle]);
   const send=(message:DawnRequest)=>{setError('');setBusy(true);worker.current?.postMessage(message);};
   const scopedCatalog=useMemo(()=>{
     const pending=battleDefinition;

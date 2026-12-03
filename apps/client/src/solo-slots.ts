@@ -9,13 +9,17 @@ export function slotPreviewRefreshAction(visible:boolean,active:boolean):'start'
 }
 /** The public game and playtest share a GitHub Pages origin. Keep existing
  * save addresses stable and give the playtest its own storage keys. */
-export type SoloNamespace='main'|'ui-preview'|'dawn-playtest';
+export type SoloNamespace='main'|'ui-preview'|'dawn-playtest'|'t052-validation';
 export const currentSoloNamespace=(pathname=typeof window==='undefined'?'':window.location.pathname):SoloNamespace=>{
+  if(/(?:^|\/)t052-validation(?:\/|$)/.test(pathname))return 't052-validation';
   if(/(?:^|\/)dawn-playtest(?:\/|$)/.test(pathname))return 'dawn-playtest';
   return /(?:^|\/)ui-preview(?:\/|$)/.test(pathname)?'ui-preview':'main';
 };
+const isolatedPrefix={main:'','ui-preview':'','dawn-playtest':'runehall-dawn-playtest:','t052-validation':'runehall-t052-validation:'} satisfies Record<SoloNamespace,string>;
 export const dawnPlaytestStorageKey=(key:string,namespace=currentSoloNamespace())=>
-  namespace==='dawn-playtest'?'runehall-dawn-playtest:'+key:key;
+  isolatedPrefix[namespace]+key;
+export const usesIntegratedUi=(namespace:SoloNamespace,official:boolean)=>
+  namespace==='dawn-playtest'||official&&(namespace==='ui-preview'||namespace==='t052-validation');
 export const validSlotGeneration=(value:unknown):value is string=>typeof value==='string'&&/^[a-f0-9]{32}$/.test(value);
 export const soloSlotDatabase=(slot:SoloSlot,namespace:SoloNamespace='main',developerFree=false,generation='')=>{
   if(!validSoloSlot(slot))throw Error('잘못된 저장 슬롯');
@@ -37,7 +41,7 @@ export function readSlotReset(slot:SoloSlot,namespace:SoloNamespace,storage=brow
 }
 export function slotPrefix(slot:SoloSlot,namespace:SoloNamespace,generation:string){
   if(generation)return dawnPlaytestStorageKey(`runehall-slot:${namespace}:${slot}:${generation}:`,namespace);
-  if(namespace==='dawn-playtest')return dawnPlaytestStorageKey(`slot-${slot}:`,namespace);
+  if(isolatedPrefix[namespace])return dawnPlaytestStorageKey(`slot-${slot}:`,namespace);
   return namespace==='ui-preview'?`card-duel-ui-preview-slot-${slot}:`:slot===1?'':`card-duel-slot-${slot}:`;
 }
 export function readSelectedSlot(storage=browserStorage(),namespace:SoloNamespace=currentSoloNamespace()):SoloSlot{try{const value=Number(storage?.getItem(selectedSlotKey(namespace)));if(validSoloSlot(value))return value;}catch{}return 1;}
@@ -52,7 +56,7 @@ export function soloSlotStorage(slot:SoloSlot,storage=browserStorage(),namespace
     return Array.from({length:storage.length},(_,i)=>storage.key(i)).filter((key):key is string=>typeof key==='string'&&(
       deckMode==='developer'?key.startsWith(prefix):
       generation||namespace!=='main'?key.startsWith(prefix)&&!key.startsWith(prefix+'developer:'):
-      slot===1?!key.startsWith('card-duel-slot-')&&!key.startsWith('card-duel-ui-preview-')&&!key.startsWith('developer:')&&!key.startsWith(dawnPlaytestStorageKey('','dawn-playtest')):
+      slot===1?!key.startsWith('card-duel-slot-')&&!key.startsWith('card-duel-ui-preview-')&&!key.startsWith('developer:')&&!key.startsWith(isolatedPrefix['dawn-playtest'])&&!key.startsWith(isolatedPrefix['t052-validation']):
       key.startsWith(prefix)&&!key.startsWith(prefix+'developer:')
     )).map(key=>key.slice(prefix.length));
   };

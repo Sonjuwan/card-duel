@@ -1,5 +1,5 @@
 import {isPirateRangedWeapon,publicBoardSize,publicBoardSlots} from '../../../packages/engine/src/pirate-trial.ts';
-import {dawnLandscape} from './world-themes.ts';
+import {dawnLandscape,prairieBoardArt} from './world-themes.ts';
 import {BattleOpening} from './BattleOpening.tsx';
 import {useBoardReflow,useHandReflow} from './board-reflow.ts';
 import {DiscardReveal} from './discard-reveal.tsx';
@@ -821,7 +821,13 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
       if(replace.length&&room.animationSpeed!=='instant'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setExchange({before:s,marked:replace});
       perform({type:'mulligan',replace},e.detail===0);
     }}>확정 ({replace.length}장 교체)</button><div className="mulligan-self"><HeroPortrait player={s.self} label="나" mastery={mastery}/></div></div>{inspectDialog}</section>;
-  return <section data-dragging={!!currentDrag||undefined} data-casting={casting||undefined} data-card-drop={!!draggedMinion||!!currentDrag&&currentDrag.kind==='card'&&!!dragPlan?.action||undefined} data-animation-speed={room.animationSpeed??"normal"} data-dawn-region={dawnRegion} className={`battle duel-screen phase-${s.phase}${compactUi?' preview-compact':''}${active?' my-turn':''}${currentDrag?' is-dragging':''}${highlight?' has-selection':''}${playing?' is-playing-fx':''}${room.animation?.revision===s.revision?' has-fx-revision':''}`}>
+  const boardArt=prairieStageId ? prairieBoardArt(prairieStageId) : undefined;
+  return <section data-prairie-board={boardArt ? prairieStageId : undefined}
+    style={boardArt ? {
+      '--prairie-board-image': `url("${boardArt}")`,
+      '--prairie-landscape': `url("${dawnLandscape(prairieStageId).picture?.desktop??''}")`,
+    } as React.CSSProperties : undefined}
+    data-dragging={!!currentDrag||undefined} data-casting={casting||undefined} data-card-drop={!!draggedMinion||!!currentDrag&&currentDrag.kind==='card'&&!!dragPlan?.action||undefined} data-animation-speed={room.animationSpeed??"normal"} data-dawn-region={dawnRegion} className={`battle duel-screen phase-${s.phase}${compactUi?' preview-compact':''}${active?' my-turn':''}${currentDrag?' is-dragging':''}${highlight?' has-selection':''}${playing?' is-playing-fx':''}${room.animation?.revision===s.revision?' has-fx-revision':''}`}>
     {title}{homeControl}
     <div className="arena-message" inert={ownChoiceOpen||!!inspectedOverlay} ref={messageRef} onKeyDownCapture={targetKeys} data-drop-feedback={currentDrag?dropFeedback??undefined:dropNotice?'notice':undefined}><span className={`turn-lamp${active?' live':''}`}/><span role="status" aria-live={currentDrag?"off":"polite"}>{status}{intentNotice&&<small> · {intentNotice}</small>}{selected&&!currentDrag&&legalTargets.length>0&&<small className="target-key-hint"> · 방향키/Enter</small>}</span>{pending>0&&<button className="secondary" type="button" onClick={cancelPending} aria-label={`예약 ${pending}개 취소`}>예약 {pending} · 취소</button>}{connected&&!opponentReady&&reconnectLeft!==null&&<small className="reconnect-countdown" aria-live="off"> · 남은 재접속 시간 {Math.floor(reconnectLeft/60)}분 {reconnectLeft%60}초</small>}</div>
     <div className="battle-arena classic-table" inert={!!inspectedOverlay} ref={arenaRef} onKeyDownCapture={targetKeys} onPointerDown={touchDown} onPointerMove={touchMove} onPointerUp={touchUp} onPointerCancel={stopTouch} onLostPointerCapture={stopTouch} onClickCapture={guardClick} onPointerLeave={hideAim} onDragOverCapture={nativeDragOver} onDropCapture={nativeDrop} onDragLeave={e=>{if(!e.relatedTarget||!(e.relatedTarget instanceof Node)||!e.currentTarget.contains(e.relatedTarget)){setDropFeedback(null);setTouchSlot(undefined);setDropTarget(undefined);hideAim();}}} onContextMenu={e=>{if(selected||currentDrag){e.preventDefault();if(selected?.kind==='cardChoice')cancelCardChoice();else{setSelected(null);clearDrag();}}}}>
@@ -829,8 +835,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
       {casting&&<div className="spell-cast-anchor" ref={attachCastAnchor} data-frost={selectedCard?.id==='ice_shard'||undefined} data-tone={selectedCard?.kind==='spell'?selectedCard.class:undefined} aria-hidden="true"/>}
       {touchGhost&&!casting&&<div className="touch-drag-ghost" ref={attachDragGhost} aria-hidden="true"><BattleCard card={catalog[s.self.hand.find(h=>h.instanceId===touchGhost)?.cardId??'']??catalog.__coin}/></div>}
       </div>}
-      <TableDecor/>
-      {prairieStageId&&<div className="prairie-battle-scenery" aria-hidden="true" style={{backgroundImage:`url("${dawnLandscape(prairieStageId).picture?.desktop??''}")`}}/>}
+      {boardArt ? <div className="prairie-battle-scenery" aria-hidden="true"/> : <TableDecor/>}
       <BattleEffects cue={cue?.animation.presentation?null:cue} arenaRef={arenaRef} catalog={catalog}/>
       {effects.map(fx=>fx.cue.animation.events?.some(event=>event.kind==='discard')
         ?<DiscardReveal key={fx.id} cue={fx.cue} catalog={catalog} seat={seat} arena={arenaRef}/>

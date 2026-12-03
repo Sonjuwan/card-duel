@@ -128,7 +128,11 @@ export function PresentationAttack({cue,motion,arena}:{
       let dest=lastHome,amount=progress;
       if(state.kind==='prepare'){
         dest={x:distance(lastHome.x,aim.x,a.attackerId?-.095:.12),y:distance(lastHome.y,aim.y,a.attackerId?-.095:.12),scale:a.attackerId?1:1.08};
-        amount=progress*(2-progress);
+        // The same lead-in runs while the attack is queued. Its final pose is held until travel.
+        const elapsed=state.elapsedWindup??0;
+        const total=elapsed+state.duration;
+        const advance=total>0?Math.min(1,(elapsed+progress*state.duration)/(total*.38)):1;
+        amount=advance*(2-advance);
       }else if(state.kind==='lunge'||state.kind==='contact'){
         dest={x:distance(lastHome.x,aim.x,.96),y:distance(lastHome.y,aim.y,.96),scale:a.attackerId?1:1.13};
         amount=state.kind==='contact'?1:progress*progress;

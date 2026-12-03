@@ -2,8 +2,9 @@ import type {Catalog,Deck,Action} from '../../../packages/engine/src/index.ts';
 import type {DawnMode,DawnProgress,DawnSlot,DawnSpeed} from '../../../packages/campaign/progress.ts';
 import type {QuestProgress} from '../../../packages/quest-types.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
+import type {SoloNamespace} from './solo-slots.ts';
 
-export type DawnRequest={type:'load';catalog:Catalog;hash:string;slot:DawnSlot;trial?:boolean;playtest?:boolean}
+export type DawnRequest={type:'load';catalog:Catalog;hash:string;slot:DawnSlot;trial?:boolean;namespace?:SoloNamespace}
   |{type:'journey';seed:number}|{type:'start';mode:DawnMode;stage?:number;deck:Deck;animationSpeed:AnimationSpeed;journeySeed?:number}
   |{type:'trial';stage:number;candidate:string;level:number;seed:number;deck:Deck;animationSpeed:AnimationSpeed}
   |{type:'resume'}|{type:'act';revision:number;action:Action}|{type:'plan';revision:number}|{type:'bot';revision:number}

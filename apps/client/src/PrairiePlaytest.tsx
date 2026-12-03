@@ -19,7 +19,7 @@ type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animation
   onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
 function storageKey(slot:SoloSlot){
   const namespace=currentSoloNamespace();
-  if(namespace==='ui-preview')
+  if(namespace==='ui-preview'||namespace==='t052-validation')
     return slotPrefix(slot,namespace,readSlotReset(slot,namespace).generation)+'card-duel-prairie-v1';
   return `wayrune-${namespace}-prairie-v1:${slot}`;
 }

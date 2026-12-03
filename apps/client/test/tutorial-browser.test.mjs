@@ -417,7 +417,7 @@ test('lesson three skips the mulligan and restores a compatible opening', {timeo
     await button(/초원의 갈림길/).click();
   };
   await throughMap();
-  await page.locator('[data-tutorial-explanation=intro]').click();
+  assert.equal(await page.locator('[data-tutorial-explanation=intro]').count(),0);
   await page.locator('.phase-playing').waitFor();
   assert.equal(await page.locator('.mulligan-confirm').count(),0);
   const checkpoint=(await read()).battle;
@@ -509,7 +509,7 @@ test('the charge rule names no card or target while the mobile hand stays folded
   await openTutorial();
   await activate(button(/초원의 갈림길/));
   await page.locator('.folded-hand[aria-expanded=false]').waitFor();
-  await page.getByText('돌진 하수인은 낸 턴에 바로 공격할 수 있어요.',{exact:true}).waitFor();
+  await page.getByText('돌진은 낸 턴에 바로 공격할 수 있어요.',{exact:true}).waitFor();
   assert.equal(await page.locator('.tutorial-guide svg circle').count(),0);
   assert.equal(await page.locator('[data-tutorial-explanation]').count(),0);
 });
@@ -566,7 +566,10 @@ test('a lethal tutorial attack keeps its size and renders impact before death an
   assert.ok(trace.sizes.every(([w,h])=>Math.abs(w-trace.sizes[0][0])<1&&Math.abs(h-trace.sizes[0][1])<1));
   const combat=(await read()).battle.state;
   await openHand();
-  await drag(page.locator('.battle-hand [data-preview-card=ice_shard]'),page.locator('[data-preview-card=tutorial_growing_guard]'));
+  const frostbolt=page.locator('.battle-hand [data-preview-card=ice_shard]');
+  const bounds=await frostbolt.boundingBox();
+  assert.ok(bounds && bounds.width>=44 && bounds.height>=44,'the open card has a usable touch target');
+  await drag(frostbolt,page.locator('[data-preview-card=tutorial_growing_guard]'));
   await page.waitForFunction(({key,revision})=>JSON.parse(localStorage.getItem(key)).battle.state.revision===revision+1,{key,revision:combat.revision});
   await page.locator('[data-preview-card=tutorial_growing_guard]').waitFor({state:'detached'});
   assert.equal((await read()).battle.state.players[1].board.length,0);
@@ -581,10 +584,11 @@ test('one mobile result tap stops on the second lesson result', {timeout:45000},
   b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1)).advance();
   const {catalog:_,...state}=b.state;
   const saved={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:['first-attack'],secondLessonRevision:1,lessonPack:2}};
-  const {openTutorial,page,button,activate,drag,read}=await fixture(t,640,300,true,{key,value:saved});
+  const {openTutorial,page,button,activate,drag,openHand,read}=await fixture(t,640,300,true,{key,value:saved});
   await openTutorial();
   await activate(button(/유리한 교환/));
-  await drag(page.locator('.friendly-board [data-preview-card=reef_scout]'),page.locator('.enemy-hero-zone .hero-portrait'));
+  await openHand();
+  await drag(page.locator('.battle-hand [data-preview-card=flame_sphere]'),page.locator('.enemy-hero-zone .hero-portrait'));
   await activate(button('튜토리얼 결과로 이동'));
   const next=button('다음 경기');
   await next.waitFor();
@@ -592,7 +596,7 @@ test('one mobile result tap stops on the second lesson result', {timeout:45000},
   assert.equal((await read()).battle.state.winner,0);
   if(process.env.WAYRUNE_AUDIT_CAPTURE)await page.screenshot({path:`${process.env.WAYRUNE_AUDIT_CAPTURE}/result-after-640.png`});
   await activate(next);
-  await page.locator('[data-tutorial-explanation=intro]').waitFor();
+  await page.locator('.battle.phase-playing').waitFor();
   assert.equal((await read()).current,2);
 });
 

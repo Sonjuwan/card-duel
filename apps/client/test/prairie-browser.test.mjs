@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
@@ -44,7 +45,8 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       const choose=async(name)=>{
         await activate(button(name,map));
         const picker=page.getByRole('dialog',{name:'초원길 덱 선택'});
-        await activate(button('기본 덱',picker));
+        const basic=picker.locator('[data-picker-action="basic"]');
+        await activate(basic);
         await activate(button('해적',picker));
         await activate(button('시작',picker));
         await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor().catch(async error=>{
@@ -69,6 +71,24 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       await activate(page.getByRole('button',{name:/^확정/}));
       await page.locator('.battle.phase-playing').waitFor();
       assert.equal(await page.locator('.enemy-hero-zone .prairie-battle-portrait [data-card-art-id]').getAttribute('data-card-art-id'),previewId);
+      const scenery=page.locator('[data-prairie-board="1"] .prairie-battle-scenery');
+      const expected=readFileSync(new URL('../src/assets/prairie-boards/stage-01.webp',import.meta.url)).toString('base64');
+      assert.ok(await scenery.evaluate((el,base64)=>{
+        const style=getComputedStyle(el);
+        return style.maskImage==='none' && style.opacity==='1' &&
+          getComputedStyle(el,'::before').borderImageSource.includes(base64);
+      },expected),'the full stage board is visible');
+      const arena=page.locator('.battle-arena');
+      const decks=await arena.locator('.arena-right .deck-number').evaluateAll(nodes=>nodes.map(el=>{
+        const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+        return x>innerWidth/2 && el.contains(document.elementFromPoint(x,y));
+      }));
+      assert.deepEqual(decks,[true,true]);
+      if(touch){
+        const hand=await arena.locator('.hidden-hand').boundingBox();
+        const mana=await arena.locator('.enemy-mana').boundingBox();
+        assert.ok(hand.x+hand.width<width/2 && mana.x+mana.width<width/2);
+      }
       await activate(button('전투 설정'));
       page.once('dialog',dialog=>void dialog.accept());
       await button('항복하기').click();

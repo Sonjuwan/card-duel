@@ -94,7 +94,7 @@ async function handle(message:DawnRequest){
   }
   if(message.type==='load'){
     slot=message.slot;hash=message.hash;catalog=message.catalog;trial=message.trial===true;
-    store=new DawnSaveStore(dawnPlaytestStorageKey(DAWN_DATABASE_NAME,message.playtest===true?'dawn-playtest':'main'));
+    store=new DawnSaveStore(dawnPlaytestStorageKey(DAWN_DATABASE_NAME,message.namespace??'main'));
     record=trial?null:await store.read(slot);update();return;
   }
   if(!catalog)throw new Error('모험을 불러오는 중입니다.');
