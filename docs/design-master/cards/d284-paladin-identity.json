@@ -1,0 +1,12 @@
+{
+  "decisionId": "D284",
+  "status": "CONFIRMED",
+  "class": "paladin",
+  "displayName": "성기사",
+  "identity": "기사의 무장과 성직자의 신성한 축복을 함께 다룬다.",
+  "relatedDecisions": [
+    "D084"
+  ],
+  "source": "SOURCES.md#d284--성기사-유지",
+  "taskId": "T002"
+}

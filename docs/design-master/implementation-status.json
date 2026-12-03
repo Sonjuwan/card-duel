@@ -2586,6 +2586,16 @@
       "area": "세계관",
       "scope": "전사의 부족 연합과 야만성",
       "evidence": "cards/d283-warrior-identity.json"
+    },
+    {
+      "id": "I152",
+      "taskId": "T002",
+      "decisionId": "D284",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-03",
+      "area": "세계관",
+      "scope": "성기사의 명칭과 직업 콘셉트 유지",
+      "evidence": "cards/d284-paladin-identity.json"
     }
   ]
 }
