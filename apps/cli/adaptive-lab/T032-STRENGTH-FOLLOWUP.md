@@ -166,3 +166,23 @@ CPU 기준은 통과했고 승점 구간 하한은 +2%p에 미달했다. 덱 유
 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-scoped-holdout.json" 2304 "$ledger" opening-style-aware-scoped-holdout
 node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-scoped-holdout.json" 2304 "$ledger" opening-style-aware-scoped-holdout
 ```
+
+## 추가 개발 진단과 다음 분기
+
+가상 손패 반격의 적용을 첫 8턴 안에 상대 하수인이 두 개 이상이고
+상위 두 계획의 평가 차가 2 이내인 경우로 제한했다. 반격당 예산을
+12→8노드로 줄였고, 플레이어의 가상 상태 전체를 다시 복사하는 대신
+표본을 채우는 상대 카드 구역만 교체했다. 신규 1,728경기·432묶음에서
+승점 **+0.06%p**, CPU **184.532→210.318초(+13.97%)**였다.
+비용 제한은 충족했으며 승점 개발 우선순위는 낮췄다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-sampled-light-screen.json" 432 "$ledger" opening-sampled-light-screen
+```
+
+72조건 판정에 미달하면 마지막 독립 범위를 수비 덱의 36개 순환
+조건으로 고정한다. 앞선 전체 비교의 수비 덱 관측 평균은 순환 대진
++4.81%p, 상대 덱 변형을 포함한 전체 직업 조합 +3.32%p였다.
+이 두 수치는 범위를 설정하기 위한 근거로 사용했다. 별도 슬롯
+`0x90240000`의 4,608묶음에서 양의 효과 크기를 검증하고, 승점 알파는
+`0.05/(10×11)`과 CPU 증가 24% 기준을 유지한다.

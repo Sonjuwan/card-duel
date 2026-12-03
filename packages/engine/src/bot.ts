@@ -190,16 +190,20 @@ function sampledDeckCards(catalog:Catalog,heroClass:HeroClass,pool?:readonly str
 }
 /** Sample a plausible opponent hand from its public class only. No actual
  * enemy hand/deck/secret or server random state can enter this function. */
-function sampleOpponent(s:GameState,actor:PlayerId,salt:number,pairedRevision=s.revision):GameState{
-  const {catalog,...dynamic}=s,n={...structuredClone(dynamic),catalog} as GameState,enemy=(1-actor) as PlayerId,p=n.players[enemy];
+function sampleOpponent(s:GameState,actor:PlayerId,salt:number,pairedRevision=s.revision,shareProjection=false):GameState{
+  const {catalog,...dynamic}=s,enemy=(1-actor) as PlayerId;
+  const n:GameState=shareProjection ? {...s,players:[...s.players]} : {...structuredClone(dynamic),catalog};
+  // Sampling replaces just the opponent's zones. Applying a move copies the position.
+  if (shareProjection) n.players[enemy]={...n.players[enemy]};
+  const p=n.players[enemy];
   const deck=sampledDeckCards(catalog,p.heroClass,p.generationPool);let seed=(Math.imul(pairedRevision+1,2654435761)^salt)>>>0;
   const pick=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return deck[seed%deck.length];};
   p.hand=p.hand.map(h=>h.instanceId.startsWith('__bot_')?{...h,cardId:pick()}:h);
   p.deck=p.deck.map(h=>({...h,cardId:pick()}));return n;
 }
-function enemyResponse(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,limit:number,salt:number,expired:()=>boolean,adaptive=false,pairedRevision?:number,apply=applyAction):number{
+function enemyResponse(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,limit:number,salt:number,expired:()=>boolean,adaptive=false,pairedRevision?:number,apply=applyAction,shareProjection=false):number{
   if(s.phase==='finished'||s.pendingChoice||expired())return 0;
-  let n=sampleOpponent(s,actor,salt,pairedRevision);const enemy=(1-actor) as PlayerId;
+  let n=sampleOpponent(s,actor,salt,pairedRevision,shareProjection);const enemy=(1-actor) as PlayerId;
   // Experimental policy 3 compares passing with already-ended candidates
   // without attempting a second endTurn (which would incorrectly imply zero risk).
   if(pairedRevision===undefined||n.activePlayer===actor){const turn=legalResult(n,actor,{type:'endTurn'},apply);if(!turn)return 0;n=turn;}
@@ -334,7 +338,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const inTransition=!inOpening&&transition!==undefined&&s.turn<=transition.throughTurn;
   const openingSearch=inOpening?settings.openingSearch:inTransition
     ? {...settings.openingSearch,...transition,visibleReply:false,evaluation:undefined}:undefined;
-  const sampledResponse=openingSearch?.evaluation==='sampled-response';
+  const lightSample=openingSearch?.evaluation==='selective-sampled-response';
+  const sampledResponse=lightSample||openingSearch?.evaluation==='sampled-response';
   const policy=sampledResponse?3:openingSearch?.evaluation==='persistent'?2:settings.policyVersion??(difficulty===25?2:1);
   const adaptive=policy>=2,pairedRisk=policy===3;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
@@ -515,13 +520,14 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       if(changed){ranked.splice(ranked.indexOf(second),1);ranked.unshift(second);}
     }
   }
-  const selectiveSample = sampledResponse && ranked.length >= 2 && s.players[enemy].board.length > 0
-    && ranked[1].value > base + .06 && ranked[0].value - ranked[1].value <= 5;
+  const selectiveSample = sampledResponse && ranked.length >= 2
+    && (!lightSample || s.turn <= 16) && s.players[enemy].board.length >= (lightSample ? 2 : 1)
+    && ranked[1].value > base + .06 && ranked[0].value - ranked[1].value <= (lightSample ? 2 : 5);
   const responses=Math.min(sampledResponse?(selectiveSample?2:0):settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),cap=(x:number)=>Math.max(-14,x),sampleSalts=difficulty>=20?[43,991]:[43];
-    const responseNodes=sampledResponse?12:config.responseNodes;
-    const risk=(position:GameState)=>sampleSalts.reduce((sum,salt)=>sum+cap(enemyResponse(position,actor,w,responseNodes,salt,expired,true,pairedRisk?view.revision:undefined,apply)),0)/sampleSalts.length;
+    const responseNodes=sampledResponse?(lightSample?8:12):config.responseNodes;
+    const risk=(position:GameState)=>sampleSalts.reduce((sum,salt)=>sum+cap(enemyResponse(position,actor,w,responseNodes,salt,expired,true,pairedRisk?view.revision:undefined,apply,lightSample)),0)/sampleSalts.length;
     // Imperfect-information responses are estimates, not proof of a defeat.
     // Cap and centre the risk relative to passing so speculative enemy cards
     // cannot dominate guaranteed current-board improvements.
