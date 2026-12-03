@@ -1,0 +1,9 @@
+{"fault":"cut","terminal":"redundant","oldActive":true,"candidateCache":false,"checkpointPreserved":true}
+{"fault":"corrupt","terminal":"redundant","oldActive":true,"candidateCache":false,"checkpointPreserved":true}
+{"fault":"ok","terminal":"installed","oldActive":true,"candidateCache":true,"checkpointPreserved":true}
+new worker active, offline mulligan ticket and both hands preserved
+update dialog cut 다운로드 또는 파일 검증에 실패했습니다. 현재 버전으로 계속 플레이할 수 있습니다.
+update dialog corrupt 다운로드 또는 파일 검증에 실패했습니다. 현재 버전으로 계속 플레이할 수 있습니다.
+update dialog ok 다운로드 및 파일 검증 완료 · 적용할 수 있습니다.
+with active match 진행 중인 대전을 저장하고 메인 메뉴로 돌아오세요. true card-duel-solo-app:http://127.0.0.1:42363/ui-preview/:acdbab28f8e26af647e3404bd3fbd06914d672b2af126daf523e7dcc481a7cc3
+normal update UI applied after match closed, offline checkpoint resumed
