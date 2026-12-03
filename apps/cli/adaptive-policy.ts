@@ -55,6 +55,7 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
 export function adaptiveMatch(
   catalog: Catalog, decks: readonly [Deck, Deck], ownStrategy: Strategy, seed: number,
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
+  evidenceGate = false, referenceStrength = 0,
 ) {
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
@@ -69,10 +70,13 @@ export function adaptiveMatch(
   };
   const rank: typeof rankBotActions = (view, cards, actor, level, options) => {
     const estimated = probabilities();
-    const adaptiveWeights = responseWeights(ownStrategy, estimated, strength);
+    // The four initial pseudocounts carry no observed opponent evidence.
+    const evidenceTotal = strategies.reduce((sum, strategy) => sum + evidence[strategy], 0);
+    const appliedStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
+    const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength);
     const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights});
-    if (trace && !change && strength && ranked.length) {
-      const baselineWeights = responseWeights(ownStrategy, estimated, 0);
+    if (trace && !change && appliedStrength !== referenceStrength && ranked.length) {
+      const baselineWeights = responseWeights(ownStrategy, estimated, referenceStrength);
       const [baseline] = rankBotActions(view, cards, actor, level, {...options, weights: baselineWeights});
       if (baseline && JSON.stringify(baseline) !== JSON.stringify(ranked[0])) {
         change = {turn: view.turn, revision: view.revision, baseline, adaptive: ranked[0],

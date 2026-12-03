@@ -11,10 +11,13 @@ export interface GameJob {
   strength: number;
   nodes: number;
   trace: boolean;
+  evidenceGate?: boolean;
+  referenceStrength?: number;
 }
 export function runGame(catalog: Catalog, job: GameJob) {
   const start = process.threadCpuUsage();
-  const result = adaptiveMatch(catalog, job.decks, job.own, job.seed, job.seat, job.strength, job.trace, job.nodes);
+  const result = adaptiveMatch(catalog, job.decks, job.own, job.seed, job.seat, job.strength, job.trace, job.nodes,
+    job.evidenceGate, job.referenceStrength);
   const {user, system} = process.threadCpuUsage(start);
   return {...result, cpuMicros: user + system};
 }
