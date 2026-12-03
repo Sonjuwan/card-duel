@@ -13,13 +13,14 @@ export interface GameJob {
   trace: boolean;
   evidenceGate?: boolean;
   referenceStrength?: number;
-  openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean};
+  openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; prioritizeThreats?:boolean};
   trackTrades?: boolean;
+  openingBalancedBeam?: boolean;
 }
 export function runGame(catalog: Catalog, job: GameJob) {
   const start = process.threadCpuUsage();
   const result = adaptiveMatch(catalog, job.decks, job.own, job.seed, job.seat, job.strength, job.trace, job.nodes,
-    job.evidenceGate, job.referenceStrength, job.openingReply, job.trackTrades);
+    job.evidenceGate, job.referenceStrength, job.openingReply, job.trackTrades, job.openingBalancedBeam);
   const {user, system} = process.threadCpuUsage(start);
   return {...result, cpuMicros: user + system};
 }

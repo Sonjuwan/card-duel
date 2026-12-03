@@ -55,7 +55,7 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
 export function adaptiveMatch(
   catalog: Catalog, decks: readonly [Deck, Deck], ownStrategy: Strategy, seed: number,
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
-  evidenceGate = false, referenceStrength = 0, openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean}, trackTrades = false,
+  evidenceGate = false, referenceStrength = 0, openingReply?: {margin:number; nodesPerMove:number; closeRootsOnly?:boolean; distinctBoard?:boolean; prioritizeThreats?:boolean}, trackTrades = false, openingBalancedBeam = false,
 ) {
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
@@ -76,7 +76,7 @@ export function adaptiveMatch(
     const evidenceTotal = strategies.reduce((sum, strategy) => sum + evidence[strategy], 0);
     const appliedStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
     const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength);
-    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights,
+    const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, openingBalancedBeam,
       openingReply: openingReply && {...openingReply, observe: (changed, gain) => {
         opening.examined++;
         if (changed) {opening.changed++; opening.gains += gain;}
