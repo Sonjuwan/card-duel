@@ -17,6 +17,14 @@
       "배경 이미지",
       "BGM"
     ],
-    "currentChapter": "여명의 길목"
+    "currentChapter": "여명의 길목",
+    "approvedArtwork": {
+      "chapter": "여명의 길목",
+      "decisionId": "D277",
+      "path": "docs/design-master/art/main-menu/dawn-crossroads.png",
+      "sha256": "d8fed7b3bae66e0c58bf760bb70a4433865260a345853cfadf431ebd3d213faf",
+      "width": 1672,
+      "height": 941
+    }
   }
 }
