@@ -235,6 +235,10 @@ const replyModes = {
   'opening-board-triggers-v032-transfer-screen': {...integratedComparison, seed: 0x905d0000, repetitions: 2,
     ownDecks: boardTriggerDecks, balancedAllClassPairs: true, variantOpponents: true,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, forecastPassSecret: true}},
+  'opening-board-triggers-v032-holdout': {...integratedComparison, seed: 0x90610000, repetitions: 48,
+    ownDecks: boardTriggerDecks, balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 15, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, forecastPassSecret: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
