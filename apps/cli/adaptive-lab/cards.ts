@@ -8,12 +8,15 @@ import { strategies, styles } from '../adaptive-policy.ts';
 
 export const professions = PLAYABLE_HERO_CLASSES;
 const expansionIds = new Set(expansion.map(card => card.id));
+const singleCardReferences = new Set([
+  'cardId', 'excludeCardId', 'fallbackCardId', 'overflowCardId', 'summonOnKill', 'weaponCardId',
+]);
 
 function references(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(references);
   if (!value || typeof value !== 'object') return [];
   return Object.entries(value).flatMap(([key, item]) => {
-    if (key === 'cardId' && typeof item === 'string') return [item];
+    if (singleCardReferences.has(key) && typeof item === 'string') return [item];
     if (key === 'cardIds' && Array.isArray(item)) return item.filter(id => typeof id === 'string');
     return references(item);
   });

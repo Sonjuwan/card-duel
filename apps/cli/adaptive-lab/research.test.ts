@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { strategicDeck, validateDeck } from '../../../packages/engine/src/index.ts';
+import { PIRATE_CARDS, PIRATE_TOKENS } from '../../../packages/engine/src/pirate-cards.ts';
+import bundled from '../../../data/cards/v0.32.0.json' with {type:'json'};
 import { styles } from '../adaptive-policy.ts';
 import { loadBundledCards, loadCards, professions } from './cards.ts';
 import { casesPerGeneration, defaults, matchupAt, Research } from './research.ts';
@@ -13,6 +15,7 @@ const settings = {...defaults, candidates:[2,1,1], groups:[1,1,1], nodes:2, inde
 
 test('all nine playable professions use 36 legal decks from the base catalog', () => {
   assert.equal(cards.version, 'v0.32.0');
+  assert.equal(cards.hash, '52e32243288d514c85a741b6f686a4c3998add5412b57a7dbeac88fdce6f818f');
   assert.equal(cards.count, 382);
   assert.equal(cards.excludedExpansion, 153);
   assert.equal(Object.values(cards.catalog).filter(card => card.kind !== 'coin' &&
@@ -32,6 +35,26 @@ test('all nine playable professions use 36 legal decks from the base catalog', (
       }));
     }
   }
+});
+
+test('the research catalog retains generated cards referenced by overflow, fallback, and hero replacement effects', () => {
+  const baseCards: readonly {id: string}[] = bundled;
+  const updated = baseCards.map(card => {
+    switch (card.id) {
+      case 'root_bloom':
+        return {...card, effects: [{kind:'gainCrystal', amount:1, overflowCardId:'overflow_bloom'}]};
+      case 'demon_seek':
+        return {...card, effects: [{kind:'drawTribe', tribe:'demon', count:2, fallbackCardId:'lesser_imp'}]};
+      case 'lord_jaraxxus':
+        return {...card, battlecry: [{kind:'replaceHero', form:'jaraxxus', health:15, weaponCardId:'blood_fury'}]};
+      default:
+        return card;
+    }
+  });
+  const catalog = loadCards(JSON.stringify([...updated, ...PIRATE_CARDS, ...PIRATE_TOKENS]), 'generated card fixture').catalog;
+  assert.equal(catalog.overflow_bloom?.kind, 'spell');
+  assert.equal(catalog.lesser_imp?.kind, 'minion');
+  assert.equal(catalog.blood_fury?.kind, 'weapon');
 });
 
 test('every generation covers 36 deck types and nine generations cover all directed fixtures', () => {
