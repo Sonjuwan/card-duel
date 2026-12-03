@@ -16,7 +16,6 @@
   "neutralSupport": "악마·토템 등 특정 직업에 집중된 종족을 공용 하수인으로 지원해 9직업이 채용할 수 있게 한다.",
   "unresolved": [
     "개별 카드와 공용 카드 장수",
-    "열 번째 종족의 선정과 개별 카드",
     "기존 카드 변경 여부",
     "기본·오리지널 해금 배정"
   ],
@@ -43,13 +42,18 @@
   },
   "source": "SOURCES.md#d282--기본판-10종족과-공용-종족-카드",
   "taskId": "T055",
-  "targetTribeCount": 10,
-  "openSlots": 1,
-  "amendedBy": "D286",
+  "targetTribeCount": 9,
+  "openSlots": 0,
+  "amendedBy": "D297",
   "withdrawnSelections": [
     {
       "tribe": "나가",
       "decisionId": "D286"
     }
-  ]
+  ],
+  "amendmentHistory": [
+    "D286",
+    "D297"
+  ],
+  "currentSource": "SOURCES.md#d297--기본판-9종족-확정"
 }

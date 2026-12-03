@@ -2573,7 +2573,6 @@
       "scope": "기본판 10종족과 공용 종족 카드",
       "evidence": "cards/d282-base-tribes.json",
       "unverified": [
-        "열 번째 종족 선정·게임 적용 (D286에서 나가 채택 철회)",
         "추가 공용 카드의 게임 적용"
       ]
     },
@@ -2717,6 +2716,16 @@
       "area": "카드·전투",
       "scope": "생명력 흡수 키워드 설계 확정. 정식 v0.381.0 키워드 타입에 없는 상태로 구현·검증 대기.",
       "evidence": "cards/d296-lifesteal.json"
+    },
+    {
+      "id": "I165",
+      "taskId": "T055",
+      "decisionId": "D297",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "카드·세계관",
+      "scope": "기본판 9종족 확정과 신규 종족 조사 종료",
+      "evidence": "cards/d282-base-tribes.json"
     }
   ]
 }
