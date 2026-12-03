@@ -16,7 +16,7 @@ export function WayruneMenus({view,open,fullscreen,update,wallpaper}:{
     {entries([['playMenu','플레이']])}
     <div className="wayrune-menu-grid">{entries([['catalog','카드 도감'],['decks','덱 편집'],['quests','퀘스트'],['more','기타']])}</div>
   </nav>;
-  if(view==='playMenu')return <section className="wayrune-menu" aria-label="플레이">
+  if(view==='playMenu')return <section className="wayrune-menu wayrune-play-menu" aria-label="플레이">
     <h2>플레이</h2><div className="wayrune-menu-grid">{entries([['dawn','모험'],['dawnArena','투기장']])}</div>
   </section>;
   return <section className="wayrune-menu" aria-label="기타">

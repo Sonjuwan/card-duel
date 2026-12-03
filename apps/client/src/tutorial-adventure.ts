@@ -12,10 +12,9 @@ const filler='tutorial_blank_spell';
 const roadblock='tutorial_roadblock';
 const gateGuard='tutorial_gate_guard',growingGuard='tutorial_growing_guard',lateGiant='tutorial_late_giant';
 const reinforcement='tutorial_reinforcement';
-export function tutorialCatalog(catalog:Catalog,legacy=false,index?:number):Catalog{
-  // The published fourth lesson relies on all three missiles hitting the gate
-  // guard. Keep that practice setup playable until its replacement is approved.
-  const practiceMissiles=index===3&&!legacy?savedBattleCatalog(catalog,NEUTRAL_RESTORATION_CARD_HASH).starlight_barrage:undefined;
+export function tutorialCatalog(catalog:Catalog,legacy=false,previousMissiles=false):Catalog{
+  // Restore the practice card only for an in-progress pre-revision match.
+  const practiceMissiles=previousMissiles?savedBattleCatalog(catalog,NEUTRAL_RESTORATION_CARD_HASH).starlight_barrage:undefined;
   return {...catalog,
     ...(practiceMissiles?{[practiceMissiles.id]:practiceMissiles}:{}),
     [gateGuard]:{id:gateGuard,name:'관문의 방패병',class:'neutral',cost:1,rarity:'basic',kind:'minion',
@@ -71,7 +70,7 @@ export function startTutorialBattle(index:number,catalog:Catalog){
     return {heroClass:seat.hero as HeroClass,cards};
   });
   const lessonOne={...practice,disableHeroPower:true as const};
-  let state=createGame(tutorialCatalog(catalog,false,index),[decks[0],decks[1]],{
+  let state=createGame(tutorialCatalog(catalog),[decks[0],decks[1]],{
     seed:36800+index,firstPlayer:index===2?0:1,
     seats:[
       {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws],
@@ -127,7 +126,7 @@ export function tutorialOpponentAction(state:GameState,index:number,legacy=false
   // Saved lesson-four games from the previous release keep their original opponents.
   const revisedFourth=index===3&&state.players[0].skipOpeningCoin;
   const script=index===1&&!legacy&&turn===7?['flame_tide','molten_giant']:revisedFourth
-    ? (turn===3?[gateGuard,growingGuard]:turn===5?[lateGiant]:[])
+    ? (turn===3?[gateGuard,growingGuard]:turn===5?[lateGiant]:turn===6?['archer']:[])
     : index===3&&turn===4&&!enemy.board.some(unit=>unit.cardId==='knife_juggler')
       ? [] : opponentPlays[index][turn-1]??[];
   const occurrences=new Map<string,number>();

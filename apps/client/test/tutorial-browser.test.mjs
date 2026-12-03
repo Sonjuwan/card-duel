@@ -212,39 +212,41 @@ test('the v0.371 fourth lesson resumes the same checkpoint and original opponent
 
 test('fourth lesson: remove growth through taunt and win after surviving eight damage',{timeout:100000},async t=>{
   const b=runner(catalog,3);
-  b.opponent().advance().advance();
+  b.opponent().advance().play('river_lizard').advance();
   const {catalog:_,...state}=b.state;
-  const checkpoint={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[],lessonPack:2}};
-  const {openTutorial,page,button,activate,read,openHand,drag,advance}=await fixture(t,1280,800,false,{key,value:checkpoint});
+  const checkpoint={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[],lessonPack:2,fourthLessonRevision:1}};
+  const {openTutorial,page,button,activate,read,openHand,advance}=await fixture(t,1280,800,false,{key,value:checkpoint});
   await openTutorial();
   await activate(button(/왕국 관문/));
   const own=id=>page.locator(`.friendly-board [data-preview-card="${id}"]`);
   const enemy=id=>page.locator(`.enemy-board [data-preview-card="${id}"]`);
   const hand=id=>page.locator(`.battle-hand [data-preview-card="${id}"]`).first();
   const face=page.locator('.enemy-hero-zone .hero-portrait');
+  const self=page.locator('.self-hero-zone .hero-portrait');
+  const power=page.locator('.self-hero-zone .hero-power');
+  const idle=()=>page.locator('.battle:not(.is-playing-fx)').waitFor();
+  const use=async(from,to)=>{
+    await idle();
+    await from.and(page.locator('[aria-disabled="false"]')).press('Enter');
+    if(to)await to.and(page.locator('.is-targeted')).press('Enter');
+  };
+  await use(own('river_lizard'),enemy('tutorial_gate_guard'));
   await openHand();
-  await drag(hand('ice_shard'),enemy('tutorial_growing_guard'));
-  await enemy('tutorial_growing_guard').waitFor({state:'hidden'});
-  await page.locator('.battle:not(.is-playing-fx)').waitFor();
-  await hand('starlight_barrage').press('Enter');
-  await enemy('tutorial_gate_guard').waitFor({state:'hidden'});
+  await use(hand('ice_shard'),enemy('tutorial_growing_guard'));
   await advance(8);
+  await use(power,enemy('tutorial_gate_guard'));
   await openHand();
-  await drag(hand('river_lizard'),page.locator('.friendly-board'));
-  await own('river_lizard').waitFor();
+  await use(hand('river_lizard'));
   await advance(10);
-  assert.equal(await page.locator('[data-tutorial-explanation="two-turns-5"]').count(),0);
-  await drag(own('river_lizard'),face);
+  await use(own('river_lizard'),face);
+  await use(power,face);
   await openHand();
-  await drag(hand('river_lizard'),page.locator('.friendly-board'));
-  await page.waitForFunction(()=>document.querySelectorAll('.friendly-board [data-preview-card="river_lizard"]').length===2);
+  await use(hand('field_medic'),self);
   await advance(12);
-  assert.equal((await read()).battle.state.players[0].health,2);
-  assert.equal(await page.locator('[data-tutorial-explanation="two-turns-6"]').count(),0);
-  for(let i=0;i<2;i++){
-    await drag(own('river_lizard').and(page.locator('.is-ready')).first(),face);
-    await page.locator('.battle:not(.is-playing-fx)').waitFor();
-  }
+  assert.equal((await read()).battle.state.players[0].health,1);
+  await use(own('river_lizard'),face);
+  await use(own('field_medic'),face);
+  await use(power,face);
   await activate(button('튜토리얼 결과로 이동'));
   assert.equal((await read()).battle.state.winner,0);
 });

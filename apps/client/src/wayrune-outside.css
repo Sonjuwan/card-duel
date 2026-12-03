@@ -187,3 +187,66 @@
 
 .wayrune-campaign-picker>form{display:flex;align-items:center;min-height:40px}
 .wayrune-campaign-picker>form>button{min-height:34px;padding:4px 8px}
+
+/* Two game modes share one wide choice on desktop and touch screens. */
+.wayrune-menu.wayrune-play-menu{width:min(80vw,52rem);max-width:none;gap:clamp(12px,3dvh,32px)}
+.wayrune-play-menu .wayrune-menu-grid{gap:clamp(10px,2vw,24px)}
+.wayrune-play-menu .wayrune-menu-grid button{
+  min-height:clamp(72px,17dvh,150px);font-size:clamp(21px,4dvh,36px);font-weight:800;
+}
+.lobby-main[data-wayrune-outside] .preview-deck-select.wayrune-deck-picker{
+  box-sizing:border-box;width:100%;height:100%;min-height:0;max-width:none;margin:auto;
+  padding:clamp(5px,1.9dvh,20px) clamp(6px,2.4vw,46px);
+  grid-template-columns:minmax(0,3fr) minmax(120px,1fr);gap:clamp(5px,1.5dvh,16px);
+}
+.lobby-main .wayrune-deck-picker>.preview-deck-pages{
+  width:100%;height:100%;max-width:none;align-self:stretch;align-items:stretch;min-width:0;
+  grid-template-columns:clamp(28px,3.4vw,48px) minmax(0,1fr) clamp(28px,3.4vw,48px);
+  grid-template-rows:minmax(0,1fr) auto;gap:clamp(3px,1dvh,11px);
+}
+.lobby-main .wayrune-deck-picker .preview-deck-grid{
+  align-self:stretch;width:100%;height:100%;max-height:none;grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:clamp(4px,1.4dvh,14px);
+}
+.lobby-main .wayrune-deck-picker .preview-deck-pages>button{align-self:center;justify-self:stretch}
+.lobby-main .wayrune-deck-picker .preview-deck-empty{
+  background:linear-gradient(160deg,#201c1aaa,#30281f78);border:1px solid #b89a6975;
+}
+.lobby-main .wayrune-deck-picker .saved-deck-tile{--portrait-width:38%}
+.lobby-main .wayrune-deck-picker .wayrune-picker-tools{
+  grid-template-rows:repeat(2,minmax(0,1fr));align-content:stretch;gap:clamp(3px,1dvh,9px);
+}
+.wayrune-deck-picker .wayrune-picker-tools button{min-height:0;font-size:clamp(12px,2.7dvh,23px)}
+.lobby-main .wayrune-deck-picker>.preview-deck-actions{
+  grid-row:2;align-self:stretch;align-items:stretch;padding:clamp(8px,2vw,30px);gap:clamp(6px,2.3dvh,22px);
+  background:linear-gradient(160deg,#302a24f2,#211d1de8);border:1px solid #a58960;border-radius:12px;
+}
+.wayrune-deck-picker .wayrune-deck-selection strong{font-size:clamp(15px,3.4dvh,30px);color:#ffedc8}
+.lobby-main .wayrune-deck-picker .preview-deck-actions button{
+  width:100%;max-width:none;min-height:clamp(38px,8dvh,72px);font-size:clamp(13px,2.6dvh,22px);
+}
+.wayrune-deck-picker .deck-selection-status:empty{display:none}
+
+.lobby-main[data-wayrune-outside] .dawn-page.wayrune-arena{
+  max-width:none;background:linear-gradient(#15130d27,#17130f36),url('./assets/tournament/entry.webp') center / cover;
+}
+.wayrune-arena .wayrune-arena-heading h2{color:#fff2cf;text-shadow:0 2px 5px #211711}
+.wayrune-arena-content{align-content:end;padding-bottom:clamp(5px,4dvh,40px)}
+.wayrune-arena-panels{width:min(96%,70rem)}
+.wayrune-arena-rank,.wayrune-arena-actions{background:linear-gradient(150deg,#2c251de8,#19191ce8);border-color:#c29a5e}
+.wayrune-arena .wayrune-honor{background:transparent;color:#ffdf9b}
+.wayrune-arena-actions>button{min-height:clamp(37px,8dvh,70px);width:min(96%,23rem);font-size:clamp(14px,2.8dvh,24px)}
+.duel-screen[data-tournament]{--tournament-ground:url('./assets/tournament/board.webp')}
+.duel-screen.preview-compact[data-tournament] :is(.classic-table,.classic-mulligan){
+  background:var(--tournament-ground) center / 100% 100%,#94724e;
+}
+.tournament-scenery{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:var(--tournament-ground) center / 100% 100%}
+.duel-screen.preview-compact[data-tournament] .arena-field>.arena-board:not(.drop-ready){background:transparent;box-shadow:none}
+.duel-screen[data-tournament] :is(.empty-board,.zone-caption){color:#fff4db;text-shadow:0 1px 3px #281a10,0 0 4px #281a10}
+@media (orientation:landscape) and (max-height:420px){
+  .lobby-main .wayrune-campaign-picker{width:98vw;height:98dvh;max-height:98dvh;padding:4px 8px}
+  .lobby-main .wayrune-campaign-picker .wayrune-deck-picker{padding:2px 4px;gap:3px}
+  .lobby-main .wayrune-campaign-picker .wayrune-deck-picker>.preview-deck-pages{grid-row:2/4}
+  .lobby-main .wayrune-campaign-picker .wayrune-deck-picker>.preview-deck-shortcuts{grid-area:3/2;max-width:none;justify-self:stretch}
+  .lobby-main .wayrune-campaign-picker .wayrune-picker-tools{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+}

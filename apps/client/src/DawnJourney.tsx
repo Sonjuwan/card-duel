@@ -148,7 +148,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
 
   if(room)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
-    <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} dawnRegion={dawnStages[(battleDefinition?.stage??1)-1].region} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
+    <Battle key={room.code} room={room} battleCatalog={scopedCatalog} opponentName={battleDefinition?.opponentName} arenaBattle={battleDefinition?battleDefinition.mode==='arena'||battleDefinition.mode==='arenaPractice':arenaEntry} dawnRegion={dawnStages[(battleDefinition?.stage??1)-1].region} connected busy={busy} compactUi fullscreenMenu={fullscreenMenu}
       resultReturnLabel={trial?'시험 설정으로 돌아가기':arenaEntry?'투기장으로 돌아가기':'여명의 길목으로 돌아가기'}
       resultDetails={battleDefinition?.mode==='arenaPractice'?<p>연습전 · 명예 점수 및 여정 XP 변동 없음</p>:battleDefinition?.arenaPoints&&(()=>{
         const {before,after}=battleDefinition.arenaPoints,previous=dawnRank(before),next=dawnRank(after);

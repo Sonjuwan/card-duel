@@ -160,39 +160,31 @@ test('3. The coin is needed on turn two and the second charge must finish the op
   }
 });
 
-function four(omit){
-  const b=runner(catalog,3);
-  assert.equal(b.state.players[0].health,10);
-  assert.deepEqual(b.state.players[0].hand.map(card=>card.cardId),['ice_shard','river_lizard']);
-  b.opponent().advance().advance();
-  if(omit!=='frost')b.play('ice_shard',b.enemy('tutorial_growing_guard')).play('starlight_barrage');
-  b.advance();
-  if(omit==='frost'){
-    assert.ok(b.state.history.some(event=>event.player===1&&event.message.endsWith('공격 (10)')));
-    assert.deepEqual(b.state.players[1].board.map(unit=>[unit.attack,unit.health]),[[10,10],[3,3]]);
-    return b.state;
-  }
-  b.play('river_lizard').advance();
-  assert.deepEqual(b.state.players[1].board.map(unit=>[unit.attack,unit.health,unit.keywords.includes('taunt')]),[[8,8,false]]);
-  b.play('river_lizard');
-  if(omit!=='skip')b.attack('river_lizard',omit==='waste'?b.enemy('tutorial_late_giant'):hero(1));
-  b.advance();
-  assert.equal(b.state.players[0].health,2);
-  if(!omit)assert.equal(b.state.players[1].health,4);
-  for(const unit of b.state.players[0].board.filter(unit=>unit.attacksRemaining)){
-    if(b.state.phase==='playing')b.move({type:'attack',attackerId:unit.instanceId,target:hero(1)});
-  }
-  if(omit){assert.equal(b.state.phase,'playing');b.advance();}
-  return b.state;
-}
-test('4. Growth and the later 8/8 produce the two normal combat losses and the exact win',()=>{
-  const won=four();
-  assert.equal(won.winner,0);
-  assert.equal(won.players[1].health,0);
-  for(const omit of ['frost','waste','skip']){
-    const lost=four(omit);
-    assert.equal(lost.winner,1,omit);
-    assert.equal(lost.reason,'health');
+test('4. Trade into taunt, remove growth, heal, survive the giant and archer at one, and win on turn six',()=>{
+  for(const omit of ['', 'frost', 'power4', 'power5', 'power6', 'giant']){
+    const b=runner(catalog,3);
+    assert.deepEqual(b.state.players.map(p=>p.health),[10,9]);
+    assert.ok(!b.state.players[0].deck.some(c=>c.cardId==='starlight_barrage'));
+    b.opponent().advance().play('river_lizard').advance();
+    assert.ok(b.state.players[0].hand.some(c=>c.cardId==='field_medic'));
+    b.attack('river_lizard',b.enemy('tutorial_gate_guard'));
+    if(omit!=='frost')b.play('ice_shard',b.enemy('tutorial_growing_guard'));
+    b.advance();
+    if(omit!=='frost'){
+      if(omit!=='power4')b.power(b.enemy('tutorial_gate_guard'));
+      b.play('river_lizard').advance();
+      b.attack('river_lizard',b.enemy('tutorial_gate_guard')??(omit==='giant'?b.enemy('tutorial_late_giant'):hero(1)));
+      if(omit!=='power5')b.power(hero(1));
+      b.play('field_medic',hero(0)).advance();
+      if(b.state.phase==='playing'){
+        assert.equal(b.state.players[0].health,1);
+        for(const id of ['river_lizard','field_medic'])if(b.own(id))b.attack(id,hero(1));
+        if(omit!=='power6')b.power(hero(1));
+        if(b.state.phase==='playing')b.advance();
+      }
+    }
+    assert.equal(b.state.winner,omit?1:0,omit);
+    assert.equal(b.state.reason,'health');
   }
 });
 

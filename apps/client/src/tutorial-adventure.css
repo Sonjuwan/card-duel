@@ -7,7 +7,6 @@
 .adventure-training-stops button{width:100%;height:100%;display:grid;gap:.3rem;align-content:center;padding:.6rem}
 .adventure-training-controls{display:flex;gap:.5rem;justify-content:flex-end;margin-top:1rem}
 .adventure-training-hint{position:fixed;z-index:20;inset:1% auto auto 50%;transform:translateX(-50%);margin:0;max-width:min(32rem,55vw);padding:.35rem .6rem;border:1px solid #bd9d70;border-radius:.45rem;background:#152532f0;color:#fff0d0;font-size:clamp(.72rem,1.5vw,1rem);pointer-events:none}
-.adventure-training-skip{position:fixed;z-index:20;top:.35rem;right:5.5rem;padding:.25rem .4rem;font-size:.73rem}
 @media(max-width:620px) and (orientation:portrait){.adventure-training-stops{grid-template-columns:repeat(2,1fr)}}
 
 .lobby-main.adventure-training-map{
@@ -114,23 +113,36 @@
 .tutorial-map-header .tutorial-map-back{justify-self:start;min-height:34px;padding:4px 8px}
 .tutorial-map-header h1{margin:0}
 
-.adventure-training-map>section.tutorial-first-result{
-  color:#19251c;background:#fff3d2;display:flex;flex-direction:column;gap:8px
+.adventure-training-map>section.tutorial-result{
+  width:min(88vw,52rem);max-height:calc(100dvh - 12px);box-sizing:border-box;overflow:auto;
+  display:flex;flex-direction:column;align-items:stretch;gap:clamp(6px,1.6dvh,16px);
+  color:#30271c;background:#fff2cd;
 }
-.tutorial-first-result h1{margin:0;color:#19251c}
-.tutorial-first-result p{margin:0 0 4px}
-.tutorial-first-result button{min-height:36px}
-
-.tutorial-restart {
-  position:absolute;top:max(5px,env(safe-area-inset-top));right:max(185px,calc(env(safe-area-inset-right) + 182px));
-  z-index:36;min-height:32px;font-size:clamp(10px,2.8dvh,14px);
+.tutorial-result h1,.adventure-training-map .tutorial-result p{color:#30271c;margin:0}
+.tutorial-result-actions{
+  width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;gap:clamp(6px,1.3dvh,12px);
 }
-
-.adventure-training-map>section.tutorial-first-result {
-  display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(36px,auto);
+.tutorial-result-actions button{
+  width:100%;min-height:clamp(48px,10dvh,84px);padding:6px 10px;
+  font-size:clamp(15px,2.7dvh,23px);line-height:1.2;white-space:normal;
 }
-.tutorial-first-result :is(h1,p,.adventure-training-controls) {grid-column:1/-1}
-.tutorial-first-result .adventure-training-controls {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tutorial-completion .tutorial-completion-primary{grid-column:1/-1;min-height:clamp(48px,10dvh,84px)}
+.tutorial-completion .tutorial-reward-fan{flex:none}
+.tutorial-battle-controls{
+  position:absolute;left:calc(100% + 7px);top:0;display:flex;gap:5px;width:max-content;
+}
+.tutorial-battle-controls button{
+  min-height:36px;padding:4px 9px;font-size:clamp(11px,1.7dvh,15px);line-height:1.2;white-space:nowrap;
+}
+@media(orientation:landscape) and (max-height:540px){
+  .tutorial-battle-controls{
+    position:fixed;left:auto;top:max(4px,env(safe-area-inset-top));right:max(5px,env(safe-area-inset-right));
+  }
+  .tutorial-battle-controls button{min-height:32px;padding:3px 6px}
+  .adventure-training-map>section.tutorial-result{gap:5px;padding:8px 12px}
+  .tutorial-completion .tutorial-reward-fan{height:clamp(34px,11dvh,55px)}
+}
 .tutorial-reward-fan {position:relative;height:clamp(54px,18dvh,160px);overflow:visible}
 .tutorial-reward-fan>i {
   position:absolute;left:50%;top:50%;width:clamp(25px,8dvh,72px);font-style:normal;
@@ -180,3 +192,5 @@
   .adventure-training-stops button{font-size:12px;padding:3px 5px}
   .adventure-training-map .adventure-training-controls{margin-top:4px}
 }
+.adventure-training-stops li:has(>button+button){display:grid;grid-template-rows:1fr auto;gap:3px}
+.adventure-training-stops li>button+button{height:auto;min-height:24px;padding:2px 6px;font-size:.8em}
