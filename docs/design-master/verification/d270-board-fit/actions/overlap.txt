@@ -1,0 +1,9 @@
+anchors 1280 {".deck-stack":[[1078,181,67,73],[1078,442,67,73]],".hidden-hand":[[540,4,186,91]],".folded-hand":[],".battle-arena":[[97,2,1070,796]]}
+overlap 1280 false { deckHandOverlapPx2: 0, turnHit: true }
+overlap 1280 true { deckHandOverlapPx2: 0, turnHit: true }
+anchors 844 {".deck-stack":[[798,95,16,23],[798,299,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[764,338,71,44]],".battle-arena":[[3,2,838,386]]}
+overlap 844 false { deckHandOverlapPx2: 0, turnHit: true }
+overlap 844 true { deckHandOverlapPx2: 0, turnHit: true }
+anchors 640 {".deck-stack":[[596,73,16,23],[596,237,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[560,248,71,44]],".battle-arena":[[3,2,634,296]]}
+overlap 640 false { deckHandOverlapPx2: 546, turnHit: true }
+overlap 640 true { deckHandOverlapPx2: 546, turnHit: true }

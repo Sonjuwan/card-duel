@@ -1,0 +1,18 @@
+anchors 1280 {".deck-stack":[[1078,181,67,73],[1078,442,67,73]],".hidden-hand":[[540,4,186,91]],".folded-hand":[],".battle-arena":[[97,2,1070,796]]}
+1280 start [null,"10",null,false,[310,618,644,178],10,3]
+hover []
+1280 played [null,"9",null,false,[310,618,644,178],9,4]
+anchors 844 {".deck-stack":[[798,95,16,23],[798,260,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[764,338,71,44]],".battle-arena":[[3,2,838,386]]}
+844 start ["false","10",null,false,[0,0,0,0],10,3]
+844 open ["true","10",null,false,[105,246,634,138],10,3]
+844 fold ["false","10",null,false,[0,0,0,0],10,3]
+844 drag ["true","10","true",true,[105,257,634,138],10,3]
+844 cancel ["true","10",null,false,[105,246,634,138],10,3]
+844 played ["true","9",null,false,[105,246,634,138],9,4]
+anchors 640 {".deck-stack":[[596,73,16,23],[596,207,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[560,248,71,44]],".battle-arena":[[3,2,634,296]]}
+640 start ["false","10",null,false,[0,0,0,0],10,3]
+640 open ["true","10",null,false,[105,190,430,105],10,3]
+640 fold ["false","10",null,false,[0,0,0,0],10,3]
+640 drag ["true","10","true",true,[105,201,430,104],10,3]
+640 cancel ["true","10",null,false,[105,190,430,105],10,3]
+640 played ["true","9",null,false,[105,190,430,105],9,4]

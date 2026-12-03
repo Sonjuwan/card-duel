@@ -1,0 +1,42 @@
+anchors 1280 {".deck-stack":[[1078,181,67,73],[1078,442,67,73]],".hidden-hand":[[590,4,85,91]],".folded-hand":[],".battle-arena":[[97,2,1070,796]]}
+1280 draw-end [null,"4",null,false,[310,618,644,178],4,3]
+1280 draw [
+  [
+    'own',
+    'translate(1014.0859375px,476.4609375px) translate(-50%,-50%) scale(.52)',
+    'translate(650.4375px,705.015625px) translate(-50%,-50%) scale(.55)'
+  ],
+  [
+    'own',
+    'translate(1014.0859375px,476.4609375px) translate(-50%,-50%) scale(.52)',
+    'translate(708.125px,705.015625px) translate(-50%,-50%) scale(.55)'
+  ]
+]
+anchors 844 {".deck-stack":[[798,95,16,23],[798,260,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[764,338,71,44]],".battle-arena":[[3,2,838,386]]}
+844 draw-end ["true","4",null,false,[105,246,634,138],4,3]
+844 draw [
+  [
+    'own',
+    'translate(803px,269.703125px) translate(-50%,-50%) scale(.52)',
+    'translate(506.375px,317.390625px) translate(-50%,-50%) scale(.55)'
+  ],
+  [
+    'own',
+    'translate(803px,269.703125px) translate(-50%,-50%) scale(.52)',
+    'translate(550.0625px,317.390625px) translate(-50%,-50%) scale(.55)'
+  ]
+]
+anchors 640 {".deck-stack":[[596,73,16,23],[596,207,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[560,248,71,44]],".battle-arena":[[3,2,634,296]]}
+640 draw-end ["true","4",null,false,[105,190,430,105],4,3]
+640 draw [
+  [
+    'own',
+    'translate(601px,216.5px) translate(-50%,-50%) scale(.52)',
+    'translate(382.6015625px,244.2578125px) translate(-50%,-50%) scale(.55)'
+  ],
+  [
+    'own',
+    'translate(601px,216.5px) translate(-50%,-50%) scale(.52)',
+    'translate(415.4140625px,244.2578125px) translate(-50%,-50%) scale(.55)'
+  ]
+]
