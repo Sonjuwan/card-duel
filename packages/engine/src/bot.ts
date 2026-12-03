@@ -515,14 +515,14 @@ function valueWithProjectedBoards(position: GameState, projection: GameState, va
 
 function developmentDeniedByClear(
   reply: GameState, cleared: GameState, enemy: PlayerId, value: (state: GameState) => number,
-  apply: typeof applyAction, expired: () => boolean,
+  apply: typeof applyAction, expired: () => boolean, includeSecondBody = false,
 ): number {
   const opponent = reply.players[enemy];
   const placeholder = opponent.hand.find(card => card.instanceId.startsWith('__bot_'));
   if (!placeholder || opponent.mana < 1 || opponent.board.length >= 7 || expired()) return 0;
 
-  // One ordinary affordable body represents a development opportunity. The
-  // card comes from the public class pool, independently of the true hand.
+  // Use affordable ordinary bodies from the public class pool, independently
+  // of the true hand. The opening curve option can project a legal pair.
   const mana = Math.min(3, opponent.mana);
   const exemplars = sampledDeckCards(reply.catalog, opponent.heroClass, opponent.generationPool).flatMap(id => {
     const card = reply.catalog[id];
@@ -531,27 +531,47 @@ function developmentDeniedByClear(
       && !card.keywords?.some(keyword => keyword === 'charge' || keyword === 'rush') ? [card] : [];
   }).sort((a,b) => b.cost - a.cost);
   if (!exemplars.length) return 0;
+  const projected = new Map([[placeholder.instanceId, exemplars[0].id]]);
+  if (includeSecondBody && opponent.board.length <= 5) {
+    const secondSlot = opponent.hand.find(card => card !== placeholder && card.instanceId.startsWith('__bot_'));
+    if (secondSlot) {
+      for (const [index, first] of exemplars.entries()) {
+        const second = exemplars.slice(index + 1).find(card => card.cost + first.cost <= mana);
+        if (!second) continue;
+        projected.set(placeholder.instanceId, first.id);
+        projected.set(secondSlot.instanceId, second.id);
+        break;
+      }
+    }
+  }
   const players = [...reply.players] as GameState['players'];
-  players[enemy] = {...opponent, hand:opponent.hand.map(card =>
-    card === placeholder ? {...card, cardId:exemplars[0].id} : card)};
-  const withExemplar = {...reply, players};
-  const move = optimizedOptions(withExemplar, enemy, true).find(action =>
-    action.type === 'playCard' && action.instanceId === placeholder.instanceId);
-  const deployed = move && legalResult(withExemplar, enemy, move, apply);
-  if (!deployed || deployed.phase !== 'playing' || deployed.pendingChoice || deployed.rng !== reply.rng || expired()) return 0;
+  players[enemy] = {...opponent, hand:opponent.hand.map(card => {
+    const cardId = projected.get(card.instanceId);
+    return cardId ? {...card, cardId} : card;
+  })};
+  let deployed = {...reply, players};
+  for (const instanceId of projected.keys()) {
+    const move = optimizedOptions(deployed, enemy, true).find(action =>
+      action.type === 'playCard' && action.instanceId === instanceId);
+    const next = move && legalResult(deployed, enemy, move, apply);
+    if (!next || next.phase !== 'playing' || next.pendingChoice || next.rng !== reply.rng || expired()) return 0;
+    deployed = next;
+  }
   const deployedThenCleared = legalResult(deployed, enemy, {type:'endTurn'}, apply);
   if (!deployedThenCleared || deployedThenCleared.phase !== 'playing' || deployedThenCleared.pendingChoice
       || deployedThenCleared.rng !== cleared.rng) return 0;
 
   const boardGain = value(reply) - valueWithProjectedBoards(reply, deployed, value);
   const remainingGain = value(cleared) - valueWithProjectedBoards(cleared, deployedThenCleared, value);
-  // Keep a substantial no-deployment share, and bound the effect of one example.
-  return .50 * Math.min(4, Math.max(0, boardGain - remainingGain));
+  const denied = Math.max(0, boardGain - remainingGain);
+  // The pair is already bounded by two hand slots and three mana.
+  return .50 * (projected.size === 2 ? denied : Math.min(4, denied));
 }
 
 function forecastStartOfTurnClear(
   position: GameState, actor: PlayerId, value: (state: GameState) => number,
-  apply: typeof applyAction, expired: () => boolean, accountForDevelopment?: boolean | 'early-empty',
+  apply: typeof applyAction, expired: () => boolean,
+  accountForDevelopment?: NonNullable<BotOptions['openingSearch']>['valueDevelopmentDeniedByClear'],
 ): number {
   if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice || expired()) return 0;
   const enemy = (1 - actor) as PlayerId;
@@ -576,10 +596,11 @@ function forecastStartOfTurnClear(
     const reply = after;
     after = legalResult(reply, enemy, {type:'endTurn'}, apply);
     if (after?.phase !== 'playing' || after.rng !== position.rng || after.pendingChoice) return 0;
-    const earlyEmptyBoard = accountForDevelopment === 'early-empty' && position.turn <= 4
+    const includeSecondBody = accountForDevelopment === 'early-empty-curve';
+    const earlyEmptyBoard = (accountForDevelopment === 'early-empty' || includeSecondBody) && position.turn <= 4
       && opponent.board.length === 0 && reply.players[actor].board.length <= ownSources.length + 1;
     if (accountForDevelopment === true || earlyEmptyBoard) {
-      deniedDevelopment = developmentDeniedByClear(reply, after, enemy, value, apply, expired);
+      deniedDevelopment = developmentDeniedByClear(reply, after, enemy, value, apply, expired, includeSecondBody);
     }
   }
   return discount * (valueWithProjectedBoards(position, after, value) - value(position) + deniedDevelopment);

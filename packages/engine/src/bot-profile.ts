@@ -42,7 +42,7 @@ export interface BotOptions{
     visibleCounterLethal?:boolean;
     valueScheduledBoard?:boolean;
     forecastStartOfTurnClears?:boolean;
-    valueDevelopmentDeniedByClear?:boolean|'early-empty';
+    valueDevelopmentDeniedByClear?:boolean|'early-empty'|'early-empty-curve';
     expandedPublicCombatReply?:boolean;
     forecastHeroCombatReply?:boolean;
     separateExpiringAttack?:boolean;

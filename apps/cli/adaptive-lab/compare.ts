@@ -40,6 +40,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-start-clear-v033-midrange-shaman-opponent90-screen'
   || experiment === 'opening-start-clear-v033-midrange-shaman-varied-own-deck-screen'
   || experiment === 'opening-early-empty-clear-v033-shaman-varied-screen'
+  || experiment === 'opening-early-empty-curve-v033-shaman-varied-screen'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -326,6 +327,11 @@ const replyModes = {
     referenceSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true},
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true,
       valueDevelopmentDeniedByClear: 'early-empty'}},
+  'opening-early-empty-curve-v033-shaman-varied-screen': {...clearDevelopmentMidrangeComparison,
+    seed: 0x90bc0000, repetitions: 14, ownHeroes: ['shaman'], opponentNodes: 90, reseedOwnDeck: true,
+    referenceSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true},
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true,
+      valueDevelopmentDeniedByClear: 'early-empty-curve'}},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
