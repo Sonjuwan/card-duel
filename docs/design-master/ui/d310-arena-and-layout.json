@@ -1,0 +1,25 @@
+{
+  "decisionId": "D310",
+  "taskId": "T069",
+  "status": "CONFIRMED",
+  "scope": "투기장 입구·정규전·연습전에 전용 경기장 원화를 표시한다. 플레이 메뉴의 두 버튼과 덱 선택 목록을 확대한다. 튜토리얼 중간 결과는 네 칸, 완료 화면은 세 동작으로 구성하며 경기 관리 버튼은 마나를 비켜 둔다. 전투 왼쪽 카드 공개는 설명 길이에 따라 삽화 영역을 확보하고 원화 비율을 유지한다.",
+  "related": [
+    "D247",
+    "D258",
+    "D270",
+    "D276",
+    "D289",
+    "D307"
+  ],
+  "implementation": {
+    "version": "v0.388.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.388.0",
+    "commit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+    "deploymentCommit": "fa7e69b5a104c8966688ff628d8e718f3c8ceae7",
+    "release": "3ea6d6d51ba40750d3c2530beeca86e4681f852d276114306bbc054293976f83",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "tests": "verification/2026-12-04/v0388-tournament/README.md",
+    "evidence": "verification/2026-12-04/v0388-tournament/README.md"
+  }
+}

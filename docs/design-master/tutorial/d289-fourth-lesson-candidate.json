@@ -1,15 +1,7 @@
 {
-  "status": "PROPOSED",
+  "status": "CONFIRMED",
   "decisionId": "D289",
   "baseline": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
-  "candidate": {
-    "playerStartingHealth": 10,
-    "opponentStartingHealth": 9,
-    "playerRound3Draw": "field_medic",
-    "opponentRound6ExtraCard": "archer",
-    "opponentRound6Order": "정상 공격 뒤 궁수를 내고 전함 1피해를 플레이어 영웅에게 준다.",
-    "otherChanges": "기존 내 3턴 신비한 화살만 대체. 상대 덱의 빈 자리에 궁수를 넣는다. 기존 도발 3/3, 턴별 드로우와 마나는 그대로다."
-  },
   "normalRoute": [
     "내 2턴 river_lizard",
     "내 3턴 river_lizard로 tutorial_gate_guard를 쳐서 생명력 1, ice_shard로 tutorial_growing_guard 제거",
@@ -61,6 +53,26 @@
       }
     ],
     "evidence": "verification/2026-12-04/v0383-official/README.md",
-    "pending": "D289의 교체 카드·추가 피해 카드·상대 생명력 승인 전. 후보의 방패병은 3/3이었다."
+    "atTimeOfCandidateTest": "D289의 교체 카드·추가 피해 카드·상대 생명력 승인 전. 후보의 방패병은 3/3이었다."
+  },
+  "approval": "2026-12-04 KST · ㅇㅋ, 이 구성 적용",
+  "implementation": {
+    "version": "v0.388.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.388.0",
+    "commit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+    "deploymentCommit": "fa7e69b5a104c8966688ff628d8e718f3c8ceae7",
+    "release": "3ea6d6d51ba40750d3c2530beeca86e4681f852d276114306bbc054293976f83",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "tests": "verification/2026-12-04/v0388-tournament/README.md",
+    "evidence": "verification/2026-12-04/v0388-tournament/README.md"
+  },
+  "approvedLineup": {
+    "playerStartingHealth": 10,
+    "opponentStartingHealth": 9,
+    "playerRound3Draw": "field_medic",
+    "opponentRound6ExtraCard": "archer",
+    "opponentRound6Order": "정상 공격 뒤 궁수를 내고 전함 1피해를 플레이어 영웅에게 준다.",
+    "otherChanges": "기존 내 3턴 신비한 화살만 대체. 상대 덱의 빈 자리에 궁수를 넣는다. 기존 도발 3/3, 턴별 드로우와 마나는 그대로다."
   }
 }

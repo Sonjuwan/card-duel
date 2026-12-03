@@ -1,8 +1,24 @@
 {
   "decisionId": "D258",
   "status": "CONFIRMED",
-  "scope": "4탄에서 신비한 화살(starlight_barrage)을 지급하지 않는다. 기존 내 3턴 지정 드로우와 세 발로 도발을 정리하는 전제를 대체한다. 후반 8/8의 피해를 감수하고 승리하는 학습 경로가 성립하는지 검증한다. 대체 카드 미지정.",
-  "verification": {
+  "scope": "4탄에서 신비한 화살(starlight_barrage)을 지급하지 않는다. 기존 내 3턴 지정 드로우와 세 발로 도발을 정리하는 전제를 대체한다. 후반 8/8의 피해를 감수하고 승리하는 학습 경로가 성립하는지 검증한다. 4탄 3턴 지정 드로우는 대지 고리회 선견자(3/3, 생명력 3 회복), 교관의 시작 생명력은 9다. 6턴 교관의 거인이 8피해를 준 뒤 궁수 전투의 함성으로 1피해를 추가한다.",
+  "followUp": {
+    "decision": "D289",
+    "guard": "3/3 유지",
+    "approvedLineup": "tutorial/d289-fourth-lesson-candidate.json",
+    "implementation": {
+      "version": "v0.388.0",
+      "cardVersion": "v0.33.0",
+      "branch": "release/v0.388.0",
+      "commit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+      "deploymentCommit": "fa7e69b5a104c8966688ff628d8e718f3c8ceae7",
+      "release": "3ea6d6d51ba40750d3c2530beeca86e4681f852d276114306bbc054293976f83",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "tests": "verification/2026-12-04/v0388-tournament/README.md",
+      "evidence": "verification/2026-12-04/v0388-tournament/README.md"
+    }
+  },
+  "historicVerification": {
     "record": "I143",
     "evidence": "verification/2026-12-03/d258-no-missiles-evidence.json",
     "status": "APPROVAL_PENDING",
@@ -11,10 +27,5 @@
       "healthBefore": 3,
       "healthAfter": 2
     }
-  },
-  "followUp": {
-    "decision": "D289",
-    "guard": "3/3 유지",
-    "replacementCandidate": "tutorial/d289-fourth-lesson-candidate.json"
   }
 }

@@ -2951,6 +2951,31 @@
       "area": "전투 사운드",
       "scope": "정식 v0.387.0에서 전투 효과음의 파형·노이즈 합성, 녹음 클립 목록 0개와 로컬 TTS 대체 경로를 확인했다. 전투 효과음 개선은 구현·청음 대기이며 음성 지시문 작성은 후속 작업이다.",
       "evidence": "audio/d309-combat-sound.json"
+    },
+    {
+      "id": "I179",
+      "decisionId": "D310",
+      "taskId": "T069",
+      "relatedTaskIds": [
+        "T043",
+        "T052"
+      ],
+      "state": "PUBLISHED_BROWSER_VERIFIED",
+      "observed": "2026-12-04",
+      "area": "투기장·튜토리얼·UI",
+      "scope": "투기장 입구·정규전·연습전에 전용 경기장 원화를 표시한다. 플레이 메뉴의 두 버튼과 덱 선택 목록을 확대한다. 튜토리얼 중간 결과는 네 칸, 완료 화면은 세 동작으로 구성하며 경기 관리 버튼은 마나를 비켜 둔다. 전투 왼쪽 카드 공개는 설명 길이에 따라 삽화 영역을 확보하고 원화 비율을 유지한다. 4탄 3턴 지정 드로우는 대지 고리회 선견자(3/3, 생명력 3 회복), 교관의 시작 생명력은 9다. 6턴 교관의 거인이 8피해를 준 뒤 궁수 전투의 함성으로 1피해를 추가한다.",
+      "evidence": "verification/2026-12-04/v0388-tournament/README.md",
+      "implementation": {
+        "version": "v0.388.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.388.0",
+        "commit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+        "deploymentCommit": "fa7e69b5a104c8966688ff628d8e718f3c8ceae7",
+        "release": "3ea6d6d51ba40750d3c2530beeca86e4681f852d276114306bbc054293976f83",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "verification/2026-12-04/v0388-tournament/README.md",
+        "evidence": "verification/2026-12-04/v0388-tournament/README.md"
+      }
     }
   ]
 }

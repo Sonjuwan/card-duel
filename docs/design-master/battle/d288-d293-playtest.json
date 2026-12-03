@@ -36,13 +36,24 @@
           "D239",
           "D258"
         ],
-        "proposal": "tutorial/d289-fourth-lesson-candidate.json",
-        "preserve": "3/3 도발 및 정답 강제 안내 없음"
+        "preserve": "3/3 도발 및 정답 강제 안내 없음",
+        "approvedLineup": "tutorial/d289-fourth-lesson-candidate.json"
       },
       "browserVerification": {
         "record": "I173",
         "status": "CANDIDATE_VERIFIED",
         "evidence": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "implementation": {
+        "version": "v0.388.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.388.0",
+        "commit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+        "deploymentCommit": "fa7e69b5a104c8966688ff628d8e718f3c8ceae7",
+        "release": "3ea6d6d51ba40750d3c2530beeca86e4681f852d276114306bbc054293976f83",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "verification/2026-12-04/v0388-tournament/README.md",
+        "evidence": "verification/2026-12-04/v0388-tournament/README.md"
       }
     },
     {

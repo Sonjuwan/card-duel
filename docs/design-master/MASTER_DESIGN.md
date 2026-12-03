@@ -51,3 +51,5 @@
 ### D307 · 튜토리얼 훈련장
 
 수업 선택 화면에서 들어선 마을 훈련장이 여섯 경기의 전장으로 이어진다. [튜토리얼 설계](TUTORIAL_DESIGN.md)
+
+D310과 D289 후속 승인은 v0.388.0에 반영했다. 카드 v0.33.0. [UI 설계](ui/d310-arena-and-layout.json) · [4탄 수순](tutorial/d289-fourth-lesson-candidate.json)
