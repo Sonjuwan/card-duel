@@ -2906,6 +2906,15 @@
       "area": "모험·서사",
       "scope": "화물 사건을 따라 여러 감정을 경험하게 하는 기준을 기록했다. 15스테이지의 대사와 장면 초안을 개정했다. 개별 대사와 게임 연출은 검토 단계다.",
       "evidence": "drafts/d304-chapter-one-turn-clues.md"
+    },
+    {
+      "id": "I176",
+      "taskId": "T067",
+      "decisionId": "D307",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "scope": "여섯 수업 선택과 튜토리얼 전장의 훈련장 미술 범위 승인",
+      "evidence": "tutorial/d307-training-yard.json"
     }
   ]
 }

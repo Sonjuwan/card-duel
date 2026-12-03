@@ -1627,7 +1627,8 @@
         "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
         "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
-        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md",
+        "tests": "verification/2026-12-04/v0384-combat-ui/checks.json"
       }
     },
     {
@@ -1653,7 +1654,8 @@
         "deploymentCommit": "cd50915a71728f18c9e80be60a9a2036f5014e25",
         "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
-        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+        "evidence": "verification/2026-12-04/v0384-combat-ui/README.md",
+        "tests": "verification/2026-12-04/v0384-combat-ui/checks.json"
       },
       "conditionalDamageVerification": {
         "version": "v0.385.0",
@@ -1692,6 +1694,15 @@
       "doc": "CARD_DESIGN.md",
       "evidence": "cards/d305-warrior-balance.json",
       "acceptance": "승인 사양의 소집·단일 오른쪽 이웃·광란과 카드 ID·해금 호환을 검증한다."
+    },
+    {
+      "id": "T067",
+      "area": "튜토리얼 미술",
+      "title": "수업 선택 화면과 6경기의 훈련장 전용 미술",
+      "status": "IMPLEMENTING",
+      "decisionId": "D307",
+      "doc": "TUTORIAL_DESIGN.md",
+      "acceptance": "두 화면에서 훈련장이 식별되고 수업 선택, 하수인 소환과 시작 손패 교체가 동작한다."
     }
   ]
 }
