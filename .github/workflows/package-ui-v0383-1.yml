@@ -1,0 +1,44 @@
+name: Package verified Wayrune v0.383.1
+on:
+  push:
+    branches:
+      - ops/build-ui-v0383-1
+    paths:
+      - .github/workflows/package-ui-v0383-1.yml
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3b108df27408f7a766fff11e7be9fd5590ccc6a2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck && npm run verify:release-baseline
+      - run: VITE_WAYRUNE_OFFICIAL_UI=1 npm run build:solo-app
+      - name: Prepare the verified Pages tree for promotion
+        shell: bash
+        env:
+          PAGES_BASE: f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940
+          RELEASE_DIGEST: 46625d8333a812b18c352bb2ea4c046f150770164c630b17bba655fb97d92cff
+        run: |
+          set -euo pipefail
+          node -e "const m=require('./dist/solo-app/version.json');if(m.version!=='0.383.1'||m.release!==process.env.RELEASE_DIGEST)process.exit(1)"
+          git fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/gh-pages
+          test "$(git rev-parse FETCH_HEAD)" = "$PAGES_BASE"
+          export GIT_INDEX_FILE="$RUNNER_TEMP/wayrune-pages-index"
+          git read-tree "$PAGES_BASE"
+          for name in game.js game.css index.html sw.js version.json register.js manifest.webmanifest icon-192.png icon-512.png; do
+            blob="$(git hash-object -w -- "dist/solo-app/$name")"
+            git update-index --cacheinfo "100644,$blob,ui-preview/$name"
+          done
+          tree="$(git write-tree)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit="$(git commit-tree "$tree" -p "$PAGES_BASE" -m 'Publish verified Wayrune v0.383.1 battle UI')"
+          git push origin "$commit:refs/heads/ops/verified-pages-v0383-1"
