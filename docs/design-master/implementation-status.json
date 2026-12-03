@@ -2288,7 +2288,11 @@
       "decisionId": "D270",
       "area": "아트",
       "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I140"
+      "evidence": "IMPLEMENTATION_STATUS.md · I140",
+      "relatedDecisionIds": [
+        "D270",
+        "D271"
+      ]
     }
   ]
 }
