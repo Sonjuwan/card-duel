@@ -4,10 +4,11 @@ import { Worker } from 'node:worker_threads';
 import type { GameJob, GameResult } from './game.ts';
 import { basename } from 'node:path';
 import { deckCards, strategicDeck, validateDeck } from '../../../packages/engine/src/index.ts';
+import { PIRATE_CARDS, PIRATE_TOKENS } from '../../../packages/engine/src/pirate-cards.ts';
 import { strategies, styles } from '../adaptive-policy.ts';
 import type { PublicDeckEvidence, Strategy } from '../adaptive-policy.ts';
 import type { HeroClass } from '../../../packages/engine/src/index.ts';
-import { loadBundledCards, professions } from './cards.ts';
+import { loadBundledCards, loadCards, professions } from './cards.ts';
 import { runGame } from './game.ts';
 import { atomicJson, defaults, protocol, settingsFrom } from './research.ts';
 import type { OpeningRule } from './opening-rollout.ts';
@@ -15,7 +16,9 @@ import { independentAttemptAlpha, pairedBernstein, pairedBetting, pairedCpuSavin
 import { parseOpeningRule } from './opening-rollout.ts';
 import type { Ledger } from './research.ts';
 
-const [checkpointPath, batchText, ledgerPath, experiment = 'policy', rulePath] = process.argv.slice(2);
+const [checkpointPath, batchText, ledgerPath, experiment = 'policy', inputPath] = process.argv.slice(2);
+const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen';
+const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
 type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
 const fastOpeningReference = {nodes:96, depth:4, positionCopy:'plain'} as const;
@@ -195,15 +198,21 @@ const replyModes = {
     ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
     iidAttempt: 12, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, valueScheduledBoard: true}},
+  'opening-pirate-scheduled-board-v033-screen': {...integratedComparison, seed: 0x90410000, repetitions: 2,
+    ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, valueScheduledBoard: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
   Object.hasOwn(replyModes, experiment) ? replyModes[experiment as keyof typeof replyModes] : undefined;
 if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
-    || (!reply && !['policy', 'gate', 'deck'].includes(experiment)) || (!ledgerPath && experiment !== 'policy')) {
+    || (!reply && !['policy', 'gate', 'deck'].includes(experiment)) || (!ledgerPath && experiment !== 'policy' && !transfer)) {
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
+}
+if (transfer && (ledgerPath || !inputPath)) {
+  throw Error('V0.33 transfer expects an empty ledger argument and the public v0.33.0 JSON as its final argument.');
 }
 const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownStrategies, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
@@ -221,7 +230,18 @@ const timed = minCpuSaving !== undefined || maxCpuIncrease !== undefined || refe
 const referenceTurnSearch = referenceSearch ?? (turnSearch && (referenceTurnNodes !== undefined || referenceTurnDepth !== undefined)
   ? {nodes: referenceTurnNodes ?? turnSearch.nodes, depth: referenceTurnDepth ?? turnSearch.depth} : undefined);
 
-const cards = loadBundledCards();
+const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
+const rawTransferCards = transfer ? readFileSync(inputPath!) : undefined;
+const releasedCardHash = rawTransferCards && digest(rawTransferCards);
+if (transfer && releasedCardHash !== 'cf01c36250363921fb626fca659a0e3b153086955987696acb964f55d4c2ca06') {
+  throw Error('V0.33 transfer requires the released card file from 8885254.');
+}
+const cards = rawTransferCards
+  ? loadCards(JSON.stringify([...JSON.parse(rawTransferCards.toString('utf8')), ...PIRATE_CARDS, ...PIRATE_TOKENS]), 'v0.33.0.json')
+  : loadBundledCards();
+if (transfer && cards.hash !== '18eeb6660284390aec13f5f66ab4993b5c2f62ce50384da1a830a849a28d520b') {
+  throw Error('V0.33 transfer catalog differs from the verified research fingerprint.');
+}
 const fixture = ledgerPath ? readFileSync(ledgerPath) : undefined;
 if (fixture && basename(ledgerPath) !== cards.hash + '.t032-v2.json') {
   throw Error('Source ledger filename does not match bundled card hash.');
@@ -252,13 +272,13 @@ if (balancedAllClassPairs && cells.length !== expectedCoverage) {
   throw Error('Coverage comparison requires every class and strategy fixture.');
 }
 
-const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 const plan = {
   revision: prune ? 4 : openingReply && 'distinctBoard' in openingReply ? 2 : 1, engine: protocol, cardVersion: cards.version, cardHash: cards.hash,
   mode: reply ? experiment : experiment === 'gate' ? 'evidence-gate-vs-restored'
     : experiment === 'deck' ? 'restored-deck-vs-original-deck'
     : source ? 'restored-vs-original' : 'original-reproduction',
   ledgerHash: fixture ? digest(fixture) : null,
+  ...(transfer && {releasedCardHash, startingStrength: 0}),
   seed: settings.seed,
   seedOrdinalStart: replySeed ?? (experiment === 'gate' ? 0xa0000000 : experiment === 'deck' ? 0xb0000000
     : source ? 0x90000000 : 0x80000000),
