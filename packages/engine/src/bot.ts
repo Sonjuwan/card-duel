@@ -238,6 +238,17 @@ function visibleSecretRisk(s:GameState,actor:PlayerId,path:Action[],count:number
   const actual=weightedValue(n,actor,w,true)+count*w.secret;
   return Math.max(-24,Math.min(0,actual-expected));
 }
+function minionTradePriority(state:GameState, actor:PlayerId, action:Action):number{
+  if(action.type!=='attack'||action.target.kind!=='minion')return 0;
+  const targetId=action.target.instanceId;
+  const attacker=state.players[actor].board.find(minion=>minion.instanceId===action.attackerId);
+  const target=state.players[(1-actor) as PlayerId].board.find(minion=>minion.instanceId===targetId);
+  if(!attacker||!target)return 0;
+  const destroys=!target.keywords?.includes('divineShield')&&attacker.attack>=target.health;
+  const losesAttacker=!attacker.keywords?.includes('divineShield')&&target.attack>=attacker.health;
+  return (destroys?target.attack+target.health:Math.min(attacker.attack,target.health)*.25)
+    -(losesAttacker?attacker.attack+attacker.health:0);
+}
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
@@ -297,7 +308,14 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       return;
     }
     const optionsForBranch=settings.openingPruneOptions ? (state:GameState)=>optimizedOptions(state,actor,true) : getOptions;
-    const active=layer.map(node=>({node,actions:optionsForBranch(node.state).values()}));
+    const active=layer.map(node=>{
+      const actions=optionsForBranch(node.state);
+      if(settings.openingTradeFirst){
+        const scores=new Map(actions.map(action=>[action,Math.max(0,minionTradePriority(node.state,actor,action))]));
+        actions.sort((a,b)=>scores.get(b)!-scores.get(a)!);
+      }
+      return {node,actions:actions.values()};
+    });
     while(active.length){
       for(let i=0;i<active.length;){
         const branch=active[i], option=branch.actions.next();
@@ -335,20 +353,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       if(!reply||reply.phase!=='playing'||reply.pendingChoice)return null;
       const before=weightedValue(reply,actor,w,adaptive);
       let worst=0, tested=0;
-      const attacks=options(reply,enemy,true).flatMap(action=>
-        action.type==='attack'&&action.target.kind==='minion'?[{action, targetId:action.target.instanceId}]:[]);
-      if(opening.prioritizeThreats){
-        const priority=({action,targetId}:typeof attacks[number])=>{
-          const attacker=reply.players[enemy].board.find(m=>m.instanceId===action.attackerId)!;
-          const target=reply.players[actor].board.find(m=>m.instanceId===targetId)!;
-          const destroys=!target.keywords?.includes('divineShield')&&attacker.attack>=target.health;
-          const losesAttacker=!attacker.keywords?.includes('divineShield')&&target.attack>=attacker.health;
-          return (destroys?target.attack+target.health:Math.min(attacker.attack,target.health)*.25)
-            -(losesAttacker?attacker.attack+attacker.health:0);
-        };
-        attacks.sort((a,b)=>priority(b)-priority(a));
-      }
-      for(const {action} of attacks){
+      const attacks=options(reply,enemy,true).filter(action=>action.type==='attack'&&action.target.kind==='minion');
+      if(opening.prioritizeThreats)attacks.sort((a,b)=>minionTradePriority(reply,enemy,b)-minionTradePriority(reply,enemy,a));
+      for(const action of attacks){
         if(tested++===opening.nodesPerMove||expired())break;
         const after=legalResult(reply,enemy,action);
         if(after)worst=Math.min(worst,weightedValue(after,actor,w,adaptive)-before);

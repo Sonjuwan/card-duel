@@ -85,3 +85,27 @@ CPU 942.373초, 승점 +0.35%p, 95% 구간 −7.66~+8.35%p,
 복사본은 유지해야 한다. 회귀 테스트에서 두 조건을 각각 확인했다.
 수정한 후속 분기 필터와 첫 행동까지 적용하는 7회차 후보를 새
 체크포인트로 실행하며, 이전 검증의 데이터를 합산하지 않는다.
+
+수정 후 6회차는 동일 개발 시드 144묶음, 신규 576경기, 재사용 0,
+CPU 98.336초에서 +1.74%p를 재현했다. 첫 행동까지 거르는 7회차는
+144묶음, 신규 576경기, 재사용 0, CPU 109.958초, 승점 +2.08%p,
+순교환 +0.035기였다. 승점 상승 6묶음 중 4묶음이 어그로였고, 이
+분포는 개발 표본의 관측이다. 새 독립 시드 1,152묶음을 실행한다.
+
+8회차는 같은 턴 후속 분기에서 아군 손실 대비 제거 이득이 있는 공개
+교환을 먼저 평가한다. 카드·효과 값과 총 탐색 한도는 보존한다.
+같은 개발 시드 144묶음, 신규 576경기, 재사용 0, CPU 97.047초,
+승점 +2.43%p, 순교환 +0.045기였다. 95% 구간 −20.20~+25.07%p의
+개발 신호라 독립 시드 1,152묶음으로 검증한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/roots-screen-v4.json" 144 "$ledger" roots-screen
+node apps/cli/adaptive-lab/compare.ts "$private/pruned-screen-v4.json" 144 "$ledger" pruned-screen
+node apps/cli/adaptive-lab/compare.ts "$private/trade-screen.json" 144 "$ledger" trade-screen
+node apps/cli/adaptive-lab/compare.ts "$private/balanced-holdout.json" 576 "$ledger" balanced-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/roots-holdout-v4.json" 576 "$ledger" roots-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/trade-holdout.json" 576 "$ledger" trade-holdout
+```
+
+각 독립 검증 명령은 같은 설정으로 두 번 실행한다. 원장과 수치
+체크포인트는 `/workspace/scratch/t032-private/`에만 보존한다.

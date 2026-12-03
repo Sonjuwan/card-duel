@@ -33,6 +33,7 @@ export interface BotOptions{
   openingBalancedBeam?:boolean;
   openingPruneOptions?:boolean;
   openingPruneRoots?:boolean;
+  openingTradeFirst?:boolean;
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */

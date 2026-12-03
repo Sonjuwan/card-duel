@@ -53,7 +53,7 @@ function describeChoice(action: Action, view: PlayerView, catalog: Catalog) {
 }
 
 export type AdaptiveStudyOptions = Pick<BotOptions,
-  'openingBalancedBeam' | 'openingPruneOptions' | 'openingPruneRoots'> & {
+  'openingBalancedBeam' | 'openingPruneOptions' | 'openingPruneRoots' | 'openingTradeFirst'> & {
     evidenceGate?: boolean;
     referenceStrength?: number;
     trackTrades?: boolean;
