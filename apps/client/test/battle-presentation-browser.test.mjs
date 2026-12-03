@@ -19,7 +19,7 @@ function saved(secret,behind,ranged,version=hash,queueDemo=false){
   state.players[0].board=[{cardId:'wolf',instanceId:'t006-attacker',attack:3,health:3,maxHealth:3,
     attacksRemaining:1,keywords:['windfury']},
     ...(behind?[{cardId:'ogre',instanceId:'t006-second',attack:6,health:7,maxHealth:7,attacksRemaining:1}]:[])];
-  if(ranged){state.players[0].weapon={cardId:'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
+  if(ranged){state.players[0].weapon={cardId:ranged==='melee'?'iron_axe':'pirate_trial_deck_pistol',attack:2,durability:1};state.players[0].heroAttacksRemaining=1;}
   if(queueDemo){
     state.players[0].hand=[{cardId:'wisp',instanceId:'queued-summon'}];
     state.players[1].health=30;
@@ -190,4 +190,30 @@ test('public card playback accepts two attacks and end turn in order',{timeout:9
   const result=await after.jsonValue();
   assert.equal(result.players[1].health,21);
   assert.match(result.history.findLast(event=>event.player===0&&event.message.includes('공격')).message,/공격 \(6\)/);
+});
+
+test('a melee weapon steps forward and holds a fixed pose before contact',{timeout:40000},async t=>{
+  const {page}=await open(t,undefined,true,false,'melee');
+  const hero=page.locator('.self-hero-zone .hero-portrait');
+  const sample=await hero.evaluateHandle(source=>{
+    const y=node=>{const r=node.getBoundingClientRect();return r.y+r.height/2;};
+    const origin=y(source),frames=[];
+    const record=now=>{
+      const phase=document.querySelector('.presentation-motion')?.dataset.motion;
+      const actor=document.querySelector('.presentation-actor');
+      if(phase==='prepare'&&actor)frames.push({now,distance:origin-y(actor)});
+      if(phase!=='contact')requestAnimationFrame(record);
+    };
+    requestAnimationFrame(record);
+    return frames;
+  });
+  await hero.press('Enter');
+  await page.locator('.enemy-hero-zone .hero-portrait.is-targeted').press('Enter');
+  await page.waitForFunction(()=>window.battleBeats.includes('motion:return'));
+  const frames=await sample.jsonValue();
+  assert.ok(frames.length>=5);
+  const last=frames.at(-1);
+  const held=frames.filter(frame=>frame.now>=last.now-200);
+  assert.ok(held.length>=2 && held.at(-1).now-held[0].now>=100);
+  assert.ok(held.every(frame=>frame.distance>5 && Math.abs(frame.distance-last.distance)<.35));
 });

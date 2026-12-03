@@ -185,7 +185,8 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       const windup=(cue.windup??0)/cue.duration;
       const hold=(cue.contact??cue.impact)/cue.duration;
       const returned=(cue.returnAt??cue.duration)/cue.duration;
-      const prepared='translate('+(-dx*.095)+'px,'+(-dy*.095)+'px) scale(1.08)';
+      const stance=a.kind==='heroAttack'?.12:-.095;
+      const prepared='translate('+(dx*stance)+'px,'+(dy*stance)+'px) scale('+(a.kind==='heroAttack'?1.08:1)+')';
       const collided='translate('+(dx*reach)+'px,'+(dy*reach)+'px) scale(1.13)';
       animations.push(caster.animate([{opacity:0},{opacity:0}],{duration:cue.duration,fill:'none'}));
       animations.push(ghost.animate([
