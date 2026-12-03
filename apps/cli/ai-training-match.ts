@@ -34,7 +34,7 @@ export function playTrainingMatch(catalog:Catalog,job:TrainingJob):TrainingResul
 type SeatPolicy={level:BotDifficulty;nodes:number;responses:number};
 type MatchObserver=(event:CombatEvent,turn:number)=>void;
 type RankActions=typeof rankBotActions;
-export function playConfiguredTrainingMatch(catalog:Catalog,decks:[Deck,Deck],job:TrainingJob,seats?:[GameSeatOptions,GameSeatOptions],policies?:readonly [SeatPolicy,SeatPolicy],observe?:MatchObserver,rankCandidate:RankActions=rankBotActions,observeAction?:(actor:PlayerId,revision:number,action:Action)=>void):TrainingResult{
+export function playConfiguredTrainingMatch(catalog:Catalog,decks:[Deck,Deck],job:TrainingJob,seats?:[GameSeatOptions,GameSeatOptions],policies?:readonly [SeatPolicy,SeatPolicy],observe?:MatchObserver,rankCandidate:RankActions=rankBotActions,observeAction?:(actor:PlayerId,revision:number,action:Action,turn:number)=>void):TrainingResult{
   let s=createGame(catalog,decks,{seed:job.seed,firstPlayer:job.firstPlayer,seats}),moves=0,lastTurn=-1,turnActions=0;
   while(s.phase!=='finished'&&moves<600){
     const actor:PlayerId=s.phase==='mulligan'?(s.players[0].mulliganDone?1:0):s.activePlayer;
@@ -48,7 +48,7 @@ export function playConfiguredTrainingMatch(catalog:Catalog,decks:[Deck,Deck],jo
       const events:CombatEvent[]|undefined=observe?[]:undefined;
       try{after=applyAction(s,actor,action,events?{combatEvent:event=>events.push(event)}:undefined);}
       catch(e){if(!(e instanceof RuleError))throw e;continue;}
-      observeAction?.(actor,s.revision,action);
+      observeAction?.(actor,s.revision,action,s.turn);
       if(observe&&events)for(const event of events)observe(event,event.owner===s.activePlayer?Math.ceil(s.turn/2):Math.ceil(after.turn/2));
       break;
     }

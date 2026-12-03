@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { Worker } from 'node:worker_threads';
-import type { GameJob, GameResult } from './game.ts';
+import type { GameJob, GameResult, GameWork } from './game.ts';
 import { basename } from 'node:path';
 import { deckCards, strategicDeck, validateDeck } from '../../../packages/engine/src/index.ts';
 import { PIRATE_CARDS, PIRATE_TOKENS } from '../../../packages/engine/src/pirate-cards.ts';
@@ -17,6 +17,11 @@ import { parseOpeningRule } from './opening-rollout.ts';
 import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', inputPath] = process.argv.slice(2);
+const reuseMatchedOpening = process.env.T032_REUSE_MATCHED_OPENING === '1';
+if (reuseMatchedOpening && experiment !== 'opening-early-empty-clear-v033-shaman-varied-screen'
+    && experiment !== 'opening-early-empty-curve-v033-shaman-varied-screen') {
+  throw Error('Matched-opening reuse is available only for the two turn-four clear comparisons.');
+}
 const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-pirate-scheduled-board-v033-holdout'
   || experiment === 'opening-start-clear-v033-screen'
@@ -494,6 +499,7 @@ const plan = {
 type Group = {
   fixture: string; seed: number; delta: number | null; cpuMicros: number;
   reused?: number;
+  reusedOpeningResults?: number;
   examined?: number;
   switches?: number;
   gains?: number;
@@ -537,7 +543,7 @@ if (!Number.isInteger(workerCount) || workerCount < 1 || workerCount > 4) {
 const workers = Array.from({length: workerCount}, () => new Worker(new URL('./game.ts', import.meta.url), {
   workerData: cards.catalog,
 }));
-const execute = (worker: Worker, jobs: GameJob[]) => new Promise<GameResult[]>((resolve, reject) => {
+const execute = (worker: Worker, work: GameWork) => new Promise<GameResult[]>((resolve, reject) => {
   const exited = (code: number) => reject(Error(`Comparison worker exited: ${code}`));
   worker.once('exit', exited);
   worker.once('error', reject);
@@ -547,7 +553,7 @@ const execute = (worker: Worker, jobs: GameJob[]) => new Promise<GameResult[]>((
     if (Array.isArray(reply)) resolve(reply);
     else reject(Error(reply.error));
   });
-  worker.postMessage(jobs);
+  worker.postMessage(work);
 });
 
 const deckEvidence = new Map<HeroClass,PublicDeckEvidence>();
@@ -632,7 +638,10 @@ async function group(index: number, worker: Worker): Promise<Group> {
     return same ? [baseline] : [baseline, candidate];
   });
   let scores: Array<{baseline: GameResult; candidate: GameResult}>;
-  if(tradeCounterfactual||faceCounterfactual||rollout){
+  if(reuseMatchedOpening){
+    const [a,b,c,d] = await execute(worker,{openingPairs:[[jobs[0],jobs[1]],[jobs[2],jobs[3]]]});
+    scores = [{baseline:a,candidate:b},{baseline:c,candidate:d}];
+  }else if(tradeCounterfactual||faceCounterfactual||rollout){
     const candidates = await execute(worker, [jobs[1],jobs[3]]);
     // These diagnostics change at most one action. With no intervention the
     // candidate ran the exact baseline policy on the same game seed.
@@ -652,13 +661,15 @@ async function group(index: number, worker: Worker): Promise<Group> {
     scores = [{baseline:a,candidate:b},{baseline:c,candidate:d}];
   }
   const [{baseline:a,candidate:b},{baseline:c,candidate:d}] = scores;
-  const reused = scores.filter(({baseline,candidate})=>baseline===candidate).length;
+  const reusedOpeningResults = scores.filter(({candidate})=>candidate.reusedOpeningResult).length;
+  const reused = scores.filter(({baseline,candidate})=>baseline===candidate).length + reusedOpeningResults;
   const classified = scores.filter(({baseline,candidate})=>baseline.openingEvidenceShares&&candidate.openingEvidenceShares);
   const isCorrect = (p: NonNullable<GameResult['openingEvidenceShares']>) =>
     strategies.reduce((best, strategy)=>p[best]>=p[strategy]?best:strategy) === cell.their;
   const valid = scores.every(({baseline, candidate}) => !baseline.truncated && !candidate.truncated);
   return {
     fixture: cell.key, seed, reused,
+    ...(reuseMatchedOpening && {reusedOpeningResults}),
     ...(rollout && {rolloutSeats: scores.flatMap(({baseline,candidate})=>candidate.rollout ? [{
       choice: candidate.rollout,
       delta: baseline.truncated||candidate.truncated ? null : candidate.score-baseline.score,
@@ -742,6 +753,7 @@ const interval = delta === null ? null : iidAttempt === undefined
   ? [Math.max(-1, delta - error), Math.min(1, delta + error)] : betting ? pairedBetting(valid, plan.alpha) : pairedBernstein(valid, plan.alpha);
 const reportInterval = Boolean(source) || iidAttempt !== undefined;
 const reused = rows.reduce((sum, row) => sum + (row.reused ?? 0), 0);
+const reusedOpeningResults = rows.reduce((sum,row)=>sum+(row.reusedOpeningResults??0),0);
 const actionTraceMismatches = rows.reduce((sum, row) => sum + (row.actionTraceMismatches ?? 0), 0);
 const cpuSaving = (minCpuSaving !== undefined || maxCpuIncrease !== undefined || minScoreGain !== undefined) && interval !== null
   ? pairedCpuSaving(rows.map(row => [row.baselineCpuMicros!, row.candidateCpuMicros!])) : null;
@@ -758,6 +770,7 @@ const meetsStrengthGoal = maxCpuIncrease === undefined || !cpuSaving || !interva
 console.log(JSON.stringify({
   mode: plan.mode, engine: plan.engine, cardHash: plan.cardHash, fixtures: cells.length,
   newGames: rows.length * 4 - reused, reused, validGroups: valid.length, plannedGroups: plan.groups,
+  ...(reusedOpeningResults > 0 && {reusedOpeningResults}),
   cpuSeconds: rows.reduce((sum, row) => sum + row.cpuMicros, 0) / 1e6,
   ...((candidateBudget !== undefined || turnSearch) && {
     baselineCpuSeconds: rows.reduce((sum,row)=>sum+(row.baselineCpuMicros??0),0)/1e6,

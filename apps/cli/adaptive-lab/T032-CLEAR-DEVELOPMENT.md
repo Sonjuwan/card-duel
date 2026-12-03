@@ -346,3 +346,18 @@ flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$
 mode=opening-early-empty-curve-v033-shaman-varied-screen
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 126 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+### 같은 초반 행동의 결과 재사용
+
+두 예측은 전역 4턴까지 작동한다. 엔진이 실제로 받아들인
+행동열을 대조해 해당 구간이 완전히 일치할 때에만 대조군의
+완료 승점과 전체 행동열 해시를 사용한다. 이후에는 같은 상태,
+난수열과 정책이 이어진다. 초반이 달라진 후보는 끝까지 별도로
+실행한다. 두 모드는 `T032_REUSE_MATCHED_OPENING=1`로 이
+경로를 켤 수 있다. 체크포인트의 비교 계획과 이미 저장된
+묶음은 유지되며, 새 행은 재사용 건수와 실제 쓴 CPU를 기록한다.
+
+과거 세 좌석에서 재사용 두 건과 다른 행동의 완주 한 건을
+실제 전체 경기와 대조해 승점·행동열·종료 기록을 일치시켰다.
+실제 한 기 예측 실행의 저장 묶음도 복사본에서 다시 열어
+계획, 덱, 시드, 승점 및 행동열 집계를 확인했다.

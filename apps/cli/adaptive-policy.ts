@@ -95,7 +95,7 @@ export function adaptiveMatch(
   catalog: Catalog, decks: readonly [Deck, Deck], ownStrategy: Strategy, seed: number,
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
-  observeAction?: (actor: PlayerId, revision: number, action: Action) => void,
+  observeAction?: (actor: PlayerId, revision: number, action: Action, turn: number) => void,
 ) {
   const {openingRollout, evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, openingCurveMulligan, openingStrategyGates, openingWeight, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, openingPassEvidence, openingPassFaceOnly, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, faceOnlyAgainstInferredBig, faceWhenBigRanksFirst, ...searchOptions} = study;
   const ownSearchOptions = searchOptions.openingSearch?.visibleReply && openingStrategyGates
@@ -294,8 +294,8 @@ export function adaptiveMatch(
     evidence.control += Math.min(roles.removal + roles.sustain,.9) * .8;
     evidence.big += card.kind === 'minion' && card.cost >= 6 ? 1 : 0;
     if (card.kind === 'spell' && card.effects?.some(effect => effect.kind === 'gainCrystal')) evidence.big += .8;
-  },rank,openingRollout || observeAction ? (actor,revision,action) => {
-    observeAction?.(actor,revision,action);
+  },rank,openingRollout || observeAction ? (actor,revision,action,turn) => {
+    observeAction?.(actor,revision,action,turn);
     if (rollout && actor === candidateSeat && revision === rollout.revision && action === proposed) {
       rollout.applied = true;
     }
