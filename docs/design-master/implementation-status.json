@@ -2685,7 +2685,16 @@
       "observed": "2026-12-03",
       "area": "전투 가독성",
       "scope": "주문력 하수인과 손패 사이 연결선을 없애고 영향을 받는 내 카드 자체에 효과를 표시한다. 조건부 추가 효과가 활성화된 카드는 주황색으로 표시한다. 상대 무기·영능 칸의 바탕을 불투명하게 하고 모험 전용 카드의 외형 구분을 강화한다.",
-      "evidence": "battle/d288-d293-playtest.json"
+      "evidence": "battle/d288-d293-playtest.json",
+      "conditionalDamageVerification": {
+        "version": "v0.385.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.385.0",
+        "commit": "99a836ed540941d235ab464516a2914f58a9a02c",
+        "deploymentCommit": "6fa22d9f957dac270d9e9339aa26a70d52ab78e6",
+        "release": "7af0f807504f603c820415ede46fb48e9c3bc396b437988066e4aa9e888f6eed",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/v0385-conditional.md"
+      }
     },
     {
       "id": "I162",
@@ -2775,6 +2784,15 @@
         "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+      },
+      "conditionalDamageVerification": {
+        "version": "v0.385.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.385.0",
+        "commit": "99a836ed540941d235ab464516a2914f58a9a02c",
+        "deploymentCommit": "6fa22d9f957dac270d9e9339aa26a70d52ab78e6",
+        "release": "7af0f807504f603c820415ede46fb48e9c3bc396b437988066e4aa9e888f6eed",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/v0385-conditional.md"
       }
     },
     {

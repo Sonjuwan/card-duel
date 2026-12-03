@@ -1503,6 +1503,15 @@
         "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
         "evidence": "verification/2026-12-04/v0383-official/README.md",
         "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
+      },
+      "conditionalDamageVerification": {
+        "version": "v0.385.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.385.0",
+        "commit": "99a836ed540941d235ab464516a2914f58a9a02c",
+        "deploymentCommit": "6fa22d9f957dac270d9e9339aa26a70d52ab78e6",
+        "release": "7af0f807504f603c820415ede46fb48e9c3bc396b437988066e4aa9e888f6eed",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/v0385-conditional.md"
       }
     },
     {
@@ -1645,6 +1654,15 @@
         "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+      },
+      "conditionalDamageVerification": {
+        "version": "v0.385.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.385.0",
+        "commit": "99a836ed540941d235ab464516a2914f58a9a02c",
+        "deploymentCommit": "6fa22d9f957dac270d9e9339aa26a70d52ab78e6",
+        "release": "7af0f807504f603c820415ede46fb48e9c3bc396b437988066e4aa9e888f6eed",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/v0385-conditional.md"
       }
     },
     {

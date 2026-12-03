@@ -104,6 +104,15 @@
         "commit": "4583d2cd6cb68800fad0478eb138c6327b7a7399",
         "deploymentCommit": "f66df7c4f69a94eb2742f5eb1e673b9c4b6fb940",
         "evidence": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "conditionalDamageVerification": {
+        "version": "v0.385.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.385.0",
+        "commit": "99a836ed540941d235ab464516a2914f58a9a02c",
+        "deploymentCommit": "6fa22d9f957dac270d9e9339aa26a70d52ab78e6",
+        "release": "7af0f807504f603c820415ede46fb48e9c3bc396b437988066e4aa9e888f6eed",
+        "evidence": "verification/2026-12-04/v0384-combat-ui/v0385-conditional.md"
       }
     },
     {
