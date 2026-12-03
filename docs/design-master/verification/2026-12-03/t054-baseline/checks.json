@@ -1,0 +1,744 @@
+{
+  "decisionId": "D280",
+  "taskId": "T054",
+  "kind": "pre-implementation baseline",
+  "dateKST": "2026-12-03",
+  "production": {
+    "version": "0.381.0",
+    "release": "ee2d1f26d68544911fa8f0504f96e51c1132be76be7f19c02c7c0b9d62fb163e"
+  },
+  "cardVersion": "0.33.0",
+  "source": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+  "deployment": "7a3dc6fcdcefe86177197b5689d577e366003961",
+  "browser": "143.0.7499.0",
+  "testedAgainst": "production GitHub Pages bundle served locally; ephemeral browser profiles and test checkpoints",
+  "assets": [
+    {
+      "file": "version.json",
+      "sha256": "b6528b6be2218940d30fb641e98600f682c8d39748b3fc40dabd7219ebe1d7a3"
+    },
+    {
+      "file": "index.html",
+      "sha256": "f66fd03c6e5e03a4c0eb89cca9ae3678af436f8c8c801b2782d0be16dc00a16c"
+    },
+    {
+      "file": "game.js",
+      "sha256": "be76c7994ce8c8bab68b39ae0eb00d4ee00f47f0c4994e35a6fd343a943820d9"
+    },
+    {
+      "file": "game.css",
+      "sha256": "8537ddfa414dd8232c803d22646600effd76a6c9e9d765bf7da333eab1ac718c"
+    },
+    {
+      "file": "register.js",
+      "sha256": "5d520305eda39fc7693ff5517f0528b9cebc37647e1cdeb2de6e5444065cf80d"
+    },
+    {
+      "file": "sw.js",
+      "sha256": "74f3a3c29a17b56bc3423598417c1209d3263cccde44b252c51fd217a05ebbfc"
+    },
+    {
+      "file": "manifest.webmanifest",
+      "sha256": "33157d32a642993fafa17e4fe37ac0c3b753cbe11a0904415cb18dcab2fa6e0f"
+    },
+    {
+      "file": "icon-192.png",
+      "sha256": "86c0051b33bdc477c1eec264ded9040dea066f26442e49277933d876acbe9d8c"
+    },
+    {
+      "file": "icon-512.png",
+      "sha256": "a172217aecad11a3d1be37cb9129aad85408fccc0626bdfbcd1979aa15d92931"
+    }
+  ],
+  "normal": [
+    {
+      "width": 1280,
+      "height": 800,
+      "perSide": 1,
+      "visibleHand": 5,
+      "centerHits": 2,
+      "units": 2,
+      "statCenterHits": 4,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": false,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": null
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "perSide": 7,
+      "visibleHand": 10,
+      "centerHits": 14,
+      "units": 14,
+      "statCenterHits": 28,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": true,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": "attacker removed and target shield consumed"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "perSide": 1,
+      "visibleHand": 5,
+      "centerHits": 2,
+      "units": 2,
+      "statCenterHits": 4,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": false,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": null
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "perSide": 7,
+      "visibleHand": 10,
+      "centerHits": 14,
+      "units": 14,
+      "statCenterHits": 28,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": true,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": "attacker removed and target shield consumed"
+    },
+    {
+      "width": 768,
+      "height": 355,
+      "perSide": 1,
+      "visibleHand": 5,
+      "centerHits": 2,
+      "units": 2,
+      "statCenterHits": 4,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": false,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": null
+    },
+    {
+      "width": 768,
+      "height": 355,
+      "perSide": 7,
+      "visibleHand": 10,
+      "centerHits": 14,
+      "units": 14,
+      "statCenterHits": 28,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": true,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": "attacker removed and target shield consumed"
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "perSide": 1,
+      "visibleHand": 5,
+      "centerHits": 2,
+      "units": 2,
+      "statCenterHits": 4,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": false,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": null
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "perSide": 7,
+      "visibleHand": 10,
+      "centerHits": 14,
+      "units": 14,
+      "statCenterHits": 28,
+      "attackHealthOverlaps": 0,
+      "iconBadgeOverlaps": 0,
+      "twoDigitTest": true,
+      "statTextOverflow": 0,
+      "appControlled": true,
+      "pageErrors": [],
+      "minionCrop": [
+        "cover",
+        "50% 30%"
+      ],
+      "liveAttack": "attacker removed and target shield consumed"
+    }
+  ],
+  "tutorial": [
+    {
+      "width": 1280,
+      "input": "CDP touch",
+      "attack-stat": {
+        "x": 602.390625,
+        "y": 474.71875,
+        "r": 34.40559159102155,
+        "endX": 575.5288558448335,
+        "endY": 450.14615435064286,
+        "rect": {
+          "x": 580.890625,
+          "y": 453.21875,
+          "width": 43,
+          "height": 43
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "health-stat": {
+        "x": 662.578125,
+        "y": 474.71875,
+        "r": 34.40559159102155,
+        "endX": 689.4398941551665,
+        "endY": 450.14615435064286,
+        "rect": {
+          "x": 641.078125,
+          "y": 453.21875,
+          "width": 43,
+          "height": 43
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "heroHP": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "width": 844,
+      "input": "CDP touch",
+      "attack-stat": {
+        "x": 397.921875,
+        "y": 276.5625,
+        "r": 20.970562748477143,
+        "endX": 380.80279996007005,
+        "endY": 261.2463639742599,
+        "rect": {
+          "x": 385.921875,
+          "y": 264.5625,
+          "width": 24,
+          "height": 24
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "health-stat": {
+        "x": 446.0625,
+        "y": 276.5625,
+        "r": 20.970562748477143,
+        "endX": 463.18157503992995,
+        "endY": 261.2463639742599,
+        "rect": {
+          "x": 434.0625,
+          "y": 264.5625,
+          "width": 24,
+          "height": 24
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "heroHP": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "width": 768,
+      "input": "CDP touch",
+      "attack-stat": {
+        "x": 363.15625,
+        "y": 250.578125,
+        "r": 20.970562748477143,
+        "endX": 346.03717496007005,
+        "endY": 235.2619889742599,
+        "rect": {
+          "x": 351.15625,
+          "y": 238.578125,
+          "width": 24,
+          "height": 24
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "health-stat": {
+        "x": 404.828125,
+        "y": 250.578125,
+        "r": 20.970562748477143,
+        "endX": 421.94720003992995,
+        "endY": 235.2619889742599,
+        "rect": {
+          "x": 392.828125,
+          "y": 238.578125,
+          "width": 24,
+          "height": 24
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "heroHP": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "width": 640,
+      "input": "CDP touch",
+      "attack-stat": {
+        "x": 304.25,
+        "y": 209.75,
+        "r": 20.970562748477143,
+        "endX": 287.13092496007005,
+        "endY": 194.4338639742599,
+        "rect": {
+          "x": 292.25,
+          "y": 197.75,
+          "width": 24,
+          "height": 24
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "health-stat": {
+        "x": 335.75,
+        "y": 209.75,
+        "r": 20.970562748477143,
+        "endX": 352.86907503992995,
+        "endY": 194.4338639742599,
+        "rect": {
+          "x": 323.75,
+          "y": 197.75,
+          "width": 24,
+          "height": 24
+        },
+        "centerError": 0.0,
+        "endOutside": true
+      },
+      "heroHP": [
+        "4",
+        "2"
+      ]
+    }
+  ],
+  "rangedPower": [
+    {
+      "width": 1280,
+      "target": "opponent slot 5",
+      "preHP": 5,
+      "post": {
+        "fx": [
+          "power:own",
+          "choice:own"
+        ],
+        "health": [
+          1,
+          18,
+          1,
+          1,
+          4,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "width": 640,
+      "target": "opponent slot 5",
+      "preHP": 5,
+      "post": {
+        "fx": [
+          "power:own",
+          "choice:own"
+        ],
+        "health": [
+          1,
+          18,
+          1,
+          1,
+          4,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "classFrames": [
+    {
+      "width": 1280,
+      "cards": [
+        {
+          "id": "iron_bear",
+          "faction": "faction-neutral",
+          "framePadding": "0px",
+          "ready": true
+        },
+        {
+          "id": "great_waraxe",
+          "faction": "faction-warrior",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "wild_arrow",
+          "faction": "faction-hunter",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "forest_blessing",
+          "faction": "faction-druid",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "decay_mark",
+          "faction": "faction-warlock",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "ice_shard",
+          "faction": "faction-mage",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "thought_echo",
+          "faction": "faction-priest",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "pirate_trial_deck_cannon",
+          "faction": "faction-pirate",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "lightning_debt",
+          "faction": "faction-shaman",
+          "framePadding": "4.76655px",
+          "ready": true
+        },
+        {
+          "id": "light_guard",
+          "faction": "faction-paladin",
+          "framePadding": "4.76655px",
+          "ready": true
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "cards": [
+        {
+          "id": "iron_bear",
+          "faction": "faction-neutral",
+          "framePadding": "0px",
+          "ready": true
+        },
+        {
+          "id": "great_waraxe",
+          "faction": "faction-warrior",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "wild_arrow",
+          "faction": "faction-hunter",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "forest_blessing",
+          "faction": "faction-druid",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "decay_mark",
+          "faction": "faction-warlock",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "ice_shard",
+          "faction": "faction-mage",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "thought_echo",
+          "faction": "faction-priest",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "pirate_trial_deck_cannon",
+          "faction": "faction-pirate",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "lightning_debt",
+          "faction": "faction-shaman",
+          "framePadding": "3.88935px",
+          "ready": true
+        },
+        {
+          "id": "light_guard",
+          "faction": "faction-paladin",
+          "framePadding": "3.88935px",
+          "ready": true
+        }
+      ]
+    }
+  ],
+  "scenery": [
+    {
+      "stage": 1,
+      "sha256": "39468bbc0315637410bf2962bf1060a57bbdbe328e5fcc5c8a41a8bcef918dd2",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 168.8,
+      "sourceCenterGraySD": 16.5
+    },
+    {
+      "stage": 2,
+      "sha256": "14ae573482235ffd8b1804b0fd3a7c00dcacd88a2b3b41c09b6019da46bd8001",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 145.6,
+      "sourceCenterGraySD": 16.1
+    },
+    {
+      "stage": 3,
+      "sha256": "984059b4699a62423327012fb697268427c637f1b0114880b96b51494f3db9f5",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 114.3,
+      "sourceCenterGraySD": 8.1
+    },
+    {
+      "stage": 4,
+      "sha256": "b0269f7be2da628f26b9016bd31e8ade4fc135b3bf115bd192f73ead0cccab05",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 168.6,
+      "sourceCenterGraySD": 13.6
+    },
+    {
+      "stage": 5,
+      "sha256": "7d24c645df9d7202c791b9218d9749c7b57461ae768585b4d4d8bfc261526ace",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 180.2,
+      "sourceCenterGraySD": 9.4
+    },
+    {
+      "stage": 6,
+      "sha256": "c9851d1af63d739839051d0b5d908e903d994f110e0c618a7c07562216223877",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 157.8,
+      "sourceCenterGraySD": 9.9
+    },
+    {
+      "stage": 7,
+      "sha256": "8a9f12f29d8438f4e68891fcb458a9ad3b0512f6d2ffb4f63a509826554c6c9c",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 145.0,
+      "sourceCenterGraySD": 8.2
+    },
+    {
+      "stage": 8,
+      "sha256": "f180e533268cee9708c0fbac1aaf258b66aedea5553a9343c07bdc703fca0d3c",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 146.4,
+      "sourceCenterGraySD": 10.7
+    },
+    {
+      "stage": 9,
+      "sha256": "4dc612c58129dd93fc3340cc89bdce51ab26df87337a4109332af7ff3f2bd7fb",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 164.4,
+      "sourceCenterGraySD": 9.4
+    },
+    {
+      "stage": 10,
+      "sha256": "82566825a260df9a9df27b89808cea3aea4035ca2b2b925d1c7666e4f0da7227",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 171.6,
+      "sourceCenterGraySD": 13.1
+    },
+    {
+      "stage": 11,
+      "sha256": "f6ece3158fcda66ef8be538823185271080ca1efcbf5e01900a9a03d44854d6e",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 103.7,
+      "sourceCenterGraySD": 11.5
+    },
+    {
+      "stage": 12,
+      "sha256": "753f2297d78ac0acae0cad3e4a982b14e7b6fba073a7a68a87eea393adc3d29e",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 152.9,
+      "sourceCenterGraySD": 8.6
+    },
+    {
+      "stage": 13,
+      "sha256": "8649d356c4da15eec68709a5e8f02fd118b3db36f44a04c4a77c9b0785f5d54e",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 146.1,
+      "sourceCenterGraySD": 11.7
+    },
+    {
+      "stage": 14,
+      "sha256": "079fbcf06dc0780b95fef683ec81e80efc0ee7c0f690fe6dae5ebbaaee932e4a",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 111.3,
+      "sourceCenterGraySD": 10.3
+    },
+    {
+      "stage": 15,
+      "sha256": "048e95ba77e491ce52e72fae4fa56e0bd87b86aef70f84157123932a2a9565e2",
+      "verifiedWidths": [
+        1280,
+        844
+      ],
+      "sourceCenterMeanGray": 190.9,
+      "sourceCenterGraySD": 9.4
+    }
+  ],
+  "failureMode": [
+    {
+      "width": 640,
+      "setup": "service worker blocked; offline preparation failure and storage protection notice visible",
+      "covered": [
+        {
+          "id": "qa1-3",
+          "hit": "기기 저장 보호 요청"
+        },
+        {
+          "id": "qa1-4",
+          "hit": "기기 저장 보호 요청"
+        },
+        {
+          "id": "qa1-5",
+          "hit": "기기 저장 보호 요청"
+        }
+      ],
+      "afterDismissCenterHits": 14
+    },
+    {
+      "width": 768,
+      "setup": "service worker blocked; offline preparation failure and storage protection notice visible",
+      "covered": [
+        {
+          "id": "qa1-4",
+          "hit": "기기 저장 보호 요청"
+        },
+        {
+          "id": "qa1-5",
+          "hit": "기기 저장 보호 요청"
+        }
+      ],
+      "afterDismissCenterHits": 14
+    }
+  ],
+  "handSource": {
+    "sample": [
+      "iron_bear",
+      "river_lizard",
+      "great_waraxe",
+      "iron_axe",
+      "senior_inventor"
+    ],
+    "aspectRatio": "3:4",
+    "desktopArtBox": "1:1",
+    "fit": "cover",
+    "visibleHeightFractionAt1280": 0.75
+  }
+}
