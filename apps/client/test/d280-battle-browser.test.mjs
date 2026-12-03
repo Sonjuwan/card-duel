@@ -29,7 +29,7 @@ test('desktop tutorial summons once with the primary mouse after cancelling a dr
   const count=await page.locator('.battle-hand .battle-card').count();
   const drag=async cancel=>{
     await card.hover();
-    await card.evaluate(async el=>{await Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})));});
+    await card.evaluate(async el=>{await Promise.all(el.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));});
     const grip=await card.boundingBox(),target=await board.boundingBox();
     const x=grip.x+grip.width/2,y=grip.y+grip.height*.6;
     await page.mouse.move(x,y);

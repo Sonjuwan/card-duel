@@ -32,21 +32,21 @@
   font-size: clamp(13px, 2.6dvh, 24px);
 }
 /* The original stays sharp in the foreground; a soft copy fills the side margins. */
-.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) .original-art > .painted-art {
   background-size: contain !important;
   background-position: center !important;
   background-repeat: no-repeat;
   overflow: hidden;
 }
-.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::before,
-.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::after {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) .original-art > .painted-art::before,
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) .original-art > .painted-art::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: inherit; background-position: center; background-repeat: no-repeat;
 }
-.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::before {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) .original-art > .painted-art::before {
   background-size: cover; filter: blur(5px) brightness(.83); transform: scale(1.1);
 }
-.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::after {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) .original-art > .painted-art::after {
   background-size: contain;
 }
 .game-main .duel-screen .own-hand .battle-card:not(.faction-neutral,.faction-coin)::before {
@@ -70,22 +70,22 @@
   position: static; width: 100%; pointer-events: auto;
 }
 
-.game-main .duel-screen :is(.own-hand, .minion-medallion) [data-card-art-id="iron_bear"] > .painted-art {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) [data-card-art-id="iron_bear"] > .painted-art {
   background-image: url("./assets/battle-card-art/iron_bear.webp");
 }
 
-.game-main .duel-screen :is(.own-hand, .minion-medallion) [data-card-art-id="river_lizard"] > .painted-art {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) [data-card-art-id="river_lizard"] > .painted-art {
   background-image: url("./assets/battle-card-art/river_lizard.webp");
 }
 
-.game-main .duel-screen :is(.own-hand, .minion-medallion) [data-card-art-id="great_waraxe"] > .painted-art {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) [data-card-art-id="great_waraxe"] > .painted-art {
   background-image: url("./assets/battle-card-art/great_waraxe.webp");
 }
 
-.game-main .duel-screen :is(.own-hand, .minion-medallion) [data-card-art-id="iron_axe"] > .painted-art {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) [data-card-art-id="iron_axe"] > .painted-art {
   background-image: url("./assets/battle-card-art/iron_axe.webp");
 }
 
-.game-main .duel-screen :is(.own-hand, .minion-medallion) [data-card-art-id="senior_inventor"] > .painted-art {
+.game-main .duel-screen :is(.own-hand, .minion-medallion, .touch-drag-ghost) [data-card-art-id="senior_inventor"] > .painted-art {
   background-image: url("./assets/battle-card-art/senior_inventor.webp");
 }
