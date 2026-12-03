@@ -78,6 +78,7 @@
     "decisionId": "D307",
     "record": "I176",
     "taskId": "T067",
-    "evidence": "verification/2026-12-04/v0386-training-yard/README.md"
+    "evidence": "verification/2026-12-04/v0386-training-yard/README.md",
+    "frameVerification": "verification/2026-12-04/v0387-training-frame/README.md"
   }
 }

@@ -717,3 +717,5 @@ AI 분석 채팅: 기존 D014/D025/D027/D028/D031/D054와 일치하는 요구는
 | D307 | 12-04 | 튜토리얼 미술 | CONFIRMED | 여섯 수업을 고르는 화면과 튜토리얼 1~6판 전장에 마을 훈련장 분위기를 적용한다. [설계 DB](tutorial/d307-training-yard.json) |
 
 | D308 | 12-04 | 챕터 1 상대별 단서 대사 | CONFIRMED | 챕터 1 일반전의 적 인물마다 1·4·7·10턴 단서 멘트를 각각 쓴다. 15스테이지 × 9직업 상대 × 4턴으로 135명·540줄이다. 화자의 지역 역할과 대표 하수인에 맞춰 같은 사건의 단서를 전달한다. [상대별 대본](drafts/chapter-one-opponent-clues.md) · [설계 DB](prairie/chapter-one-opponent-clues.json) |
+
+D307 보완 · 첨부된 v0.386.0 전장에서 누락된 영역 경계를 복원한다. 영웅과 하수인 구역을 감싸는 목재 테두리가 네 변에서 이어진다. [훈련장 DB](tutorial/d307-training-yard.json)

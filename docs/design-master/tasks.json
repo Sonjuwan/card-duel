@@ -1704,15 +1704,15 @@
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "두 화면에서 훈련장이 식별되고 수업 선택, 하수인 소환과 시작 손패 교체가 동작한다.",
       "implementation": {
-        "version": "v0.386.0",
+        "version": "v0.387.0",
         "cardVersion": "v0.33.0",
-        "branch": "release/v0.386.0",
-        "commit": "a08ab941d87c81b1cd2992b03a6abbb8ffd6b818",
-        "deploymentCommit": "c66e855f65e485c886ae651ce3d019576a77d302",
-        "release": "79230a3b075a91c0d2f56606168e8ee28bbc63c6eac5543351483cea4633b237",
+        "branch": "release/v0.387.0",
+        "commit": "1fd67252bc5f05c198f9abe16b642ddce5334df3",
+        "deploymentCommit": "e57ae89de979b7b84411f13958a24aecbad1a216",
+        "release": "1edeb4cf2c62995db0db5aa42fdeacffd666630b064d9b774e99b7d527f8e461",
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
-        "tests": "verification/2026-12-04/v0386-training-yard/README.md",
-        "evidence": "verification/2026-12-04/v0386-training-yard/README.md"
+        "tests": "verification/2026-12-04/v0387-training-frame/README.md",
+        "evidence": "verification/2026-12-04/v0387-training-frame/README.md"
       }
     }
   ]

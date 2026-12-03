@@ -9,7 +9,8 @@
   "visualTreatment": [
     "푸른 천을 두른 허수아비와 붉은 원형 과녁으로 두 시점을 연결",
     "게시판은 수업명·교관·진행 상태 표시",
-    "무기 거치대와 벤치는 전장 외곽, 전장 중앙은 소환과 안내를 위한 흙바닥"
+    "무기 거치대와 벤치는 전장 외곽, 전장 중앙은 소환과 안내를 위한 흙바닥",
+    "훈련장의 영웅과 하수인을 연속된 낮은 목재 테두리로 감싼다. 양옆과 위아래가 이어지고 훈련 소품은 테두리 밖에 둔다."
   ],
   "related": [
     "D270",
@@ -17,6 +18,17 @@
     "D294"
   ],
   "implementation": {
+    "version": "v0.387.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.387.0",
+    "commit": "1fd67252bc5f05c198f9abe16b642ddce5334df3",
+    "deploymentCommit": "e57ae89de979b7b84411f13958a24aecbad1a216",
+    "release": "1edeb4cf2c62995db0db5aa42fdeacffd666630b064d9b774e99b7d527f8e461",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "tests": "verification/2026-12-04/v0387-training-frame/README.md",
+    "evidence": "verification/2026-12-04/v0387-training-frame/README.md"
+  },
+  "priorImplementation": {
     "version": "v0.386.0",
     "cardVersion": "v0.33.0",
     "branch": "release/v0.386.0",
