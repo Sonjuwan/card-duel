@@ -9,3 +9,5 @@ export const className:Record<HeroClass,string>={pirate:'해적',warrior:'전사
 export const keywords:Record<Keyword,string>={taunt:'도발',charge:'돌진',rush:'속공',divineShield:'천상의 보호막',windfury:'질풍',stealth:'은신',poisonous:'독성',lifesteal:'생명력 흡수'};
 export const tribes:Record<Tribe,string>={beast:'야수',demon:'악마',dragon:'용족',murloc:'멀록',pirate:'선원',totem:'토템',mech:'기계',undead:'언데드',elemental:'정령',none:''};
 export const heroPowerDescription:Record<HeroClass,string>={pirate:'무작위 적 하나에게 즉시 피해를 2 줍니다.',warrior:'방어도를 2 얻습니다.',shaman:'아직 내 전장에 없는 기본 토템 중 하나를 무작위 소환합니다.',rogue:'1/2 단검을 장착합니다.',paladin:'1/1 은빛 보병을 소환합니다.',hunter:'적 영웅에게 피해 2를 줍니다.',druid:'이번 턴 공격력 1과 방어도 1을 얻습니다.',warlock:'카드 한 장을 뽑고 내 영웅에게 피해 2를 줍니다.',mage:'캐릭터 하나에게 피해 1을 줍니다.',priest:'캐릭터 하나의 생명력을 2 회복합니다.'};
+
+export const keywordHelp:Record<Keyword,string>={lifesteal:'이 카드가 피해를 주면 그만큼 내 영웅의 생명력을 회복합니다.',taunt:'적은 도발 하수인부터 공격해야 합니다.',charge:'소환한 턴에도 바로 공격할 수 있습니다.',rush:'등장한 턴에도 적 하수인을 공격할 수 있습니다.',divineShield:'처음 받는 피해를 한 번 막습니다.',windfury:'한 턴에 두 번 공격할 수 있습니다.',stealth:'상대가 대상으로 지정하거나 공격할 수 없습니다. 공격하거나 피해를 주면 풀립니다.',poisonous:'피해를 입힌 상대 하수인을 파괴합니다.'};
