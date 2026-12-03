@@ -1365,6 +1365,15 @@
       "decisionId": "D294",
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "1~6탄의 경기 소개와 상대 이름에서 교관 역할을 확인하고, T056과 함께 2탄 상대 영능 및 합법 승패 경로를 검증한다."
+    },
+    {
+      "id": "T061",
+      "area": "카드·전투",
+      "title": "생명력 흡수 공통 키워드",
+      "status": "REQUESTED",
+      "decisionId": "D296",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "키워드 설명과 전투 판정을 연결하고, 피해 3과 피해가 전부 방지된 경우의 내 영웅 회복을 검사한다. 기존 동명 주문의 고정 회복도 회귀 검사한다."
     }
   ]
 }

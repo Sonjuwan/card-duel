@@ -1,0 +1,34 @@
+{
+  "decisionId": "D296",
+  "taskId": "T061",
+  "status": "CONFIRMED",
+  "name": "생명력 흡수",
+  "description": "이 카드가 피해를 주면, 그만큼 내 영웅의 생명력을 회복합니다.",
+  "healTarget": "해당 카드 조종자의 영웅",
+  "healAmount": "해당 카드가 준 피해량",
+  "examples": [
+    {
+      "damageDealt": 3,
+      "heroHealingBeforeMaxHealthCap": 3
+    },
+    {
+      "damageDealt": 0,
+      "heroHealingBeforeMaxHealthCap": 0
+    }
+  ],
+  "baseline": {
+    "sourceCommit": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+    "gameVersion": "0.381.0",
+    "cardVersion": "0.33.0",
+    "keywordTypeFile": "packages/engine/src/types.ts",
+    "existingSpell": {
+      "id": "life_siphon",
+      "description": "캐릭터 하나에게 피해 2. 내 영웅 생명력을 2 회복합니다."
+    }
+  },
+  "unresolved": [
+    "키워드를 부여할 개별 카드",
+    "직업별 배분"
+  ],
+  "source": "SOURCES.md#d296--생명력-흡수-키워드"
+}

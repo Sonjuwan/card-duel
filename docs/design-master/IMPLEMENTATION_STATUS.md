@@ -832,3 +832,7 @@ I158의 [4탄 후보](tutorial/d289-fourth-lesson-candidate.json)에서 승리·
 ## I163 · T060 · 튜토리얼 상대 교관
 
 정식 v0.381.0 상대 표시명은 1탄 ‘훈련 교관’, 2탄 ‘숲길의 마법사’, 3탄 ‘길목의 훈련 교관’, 4탄 ‘관문의 수호자’, 5탄 ‘변경 수비대 마법사’, 6탄 ‘길목의 전사’다. 전투 화면은 경기별 상대 이름을 읽고, 실제 직업은 별도로 설정한다. 1·3탄은 교관 표기가 이미 있다. 여섯 경기 통합은 기획 확정, 구현·검증 대기다. [정식 편성](https://github.com/Sonjuwan/card-duel/blob/ae02018bbd60f367b7f7f97809b1ab2619ae3480/apps/client/src/tutorial-adventure.ts) · [설계 DB](tutorial/d294-tutorial-instructors.json)
+
+### I164 · T061 · D296 · 생명력 흡수
+
+정식 v0.381.0의 `packages/engine/src/types.ts`에서 기존 키워드 목록을 확인했다. 카드 v0.33.0의 동명 주문 `life_siphon`에는 피해 2와 아군 영웅 회복 2가 개별 효과로 등록돼 있다. 새 공통 키워드의 구현·검증은 대기다. [설계 DB](cards/d296-lifesteal.json)

@@ -2707,6 +2707,16 @@
       "area": "튜토리얼",
       "scope": "교관 표기 기존 1·3탄 확인. 여섯 경기 통합 설계 확정, 제품 반영 대기.",
       "evidence": "tutorial/d294-tutorial-instructors.json"
+    },
+    {
+      "id": "I164",
+      "taskId": "T061",
+      "decisionId": "D296",
+      "state": "REQUESTED",
+      "observed": "2026-12-04",
+      "area": "카드·전투",
+      "scope": "생명력 흡수 키워드 설계 확정. 정식 v0.381.0 키워드 타입에 없는 상태로 구현·검증 대기.",
+      "evidence": "cards/d296-lifesteal.json"
     }
   ]
 }
