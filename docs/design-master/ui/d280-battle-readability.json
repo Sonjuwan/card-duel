@@ -2,7 +2,7 @@
   "decisionId": "D280",
   "status": "CONFIRMED",
   "taskId": "T054",
-  "implementationStatus": "pending",
+  "implementationStatus": "implemented-in-branch",
   "reference": "art/battle-ui/d280-battle-readability.webp",
   "scope": [
     "전장 중앙",
@@ -29,5 +29,16 @@
     "releaseId": "f44acb7458d186efdcc9a0a7844f421eafe000c21f21145d0ec7d0232d3599c5",
     "releaseGate": "HOLD",
     "report": "verification/2026-12-03/t054-visual-candidate/README.md"
+  },
+  "latestFixVerification": {
+    "sourceCommit": "e593b4578a3a52cd1060132cfa05a13c52505317",
+    "branch": "fix/t054-battle-readability",
+    "report": "verification/2026-12-03/t054-fix/README.md",
+    "testResult": "passed in Chromium desktop and touch emulation",
+    "pending": [
+      "Android Chrome 실기기",
+      "iPhone Safari 실기기",
+      "정식 배포"
+    ]
   }
 }

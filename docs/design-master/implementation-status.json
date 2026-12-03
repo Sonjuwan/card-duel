@@ -2596,6 +2596,19 @@
       "area": "세계관",
       "scope": "성기사의 명칭과 직업 콘셉트 유지",
       "evidence": "cards/d284-paladin-identity.json"
+    },
+    {
+      "id": "I153",
+      "taskId": "T054",
+      "decisionId": "D280",
+      "state": "IMPLEMENTED",
+      "observed": "2026-12-03",
+      "area": "전투 UI·미술",
+      "scope": "다섯 전투 원화, 공통 바닥 대비, 전투 설정에 설치 오류 표시, PC 손패 드래그와 소환",
+      "branch": "fix/t054-battle-readability",
+      "commit": "e593b4578a3a52cd1060132cfa05a13c52505317",
+      "evidence": "verification/2026-12-03/t054-fix/README.md",
+      "remaining": "Android Chrome·iPhone Safari 실기기 및 정식 배포"
     }
   ]
 }

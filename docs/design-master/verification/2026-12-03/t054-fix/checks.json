@@ -1,0 +1,832 @@
+{
+  "source": "e593b4578a3a52cd1060132cfa05a13c52505317",
+  "base": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+  "finalPackage": {
+    "version": "0.381.0",
+    "release": "1adde2e5a66df4d0dffbd7d429ea854c01ea2960ddc87b1e0df05441eb38a219"
+  },
+  "physicalDevices": [],
+  "browser": "143.0.7499.0",
+  "board": [
+    {
+      "width": 1769,
+      "height": 889,
+      "hand": 10,
+      "centerHits": 14,
+      "badgeHits": 28,
+      "badgeCollisionsOrClipping": 0,
+      "attack": "attacker removed and target shield consumed",
+      "pageErrors": []
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "hand": 10,
+      "centerHits": 14,
+      "badgeHits": 28,
+      "badgeCollisionsOrClipping": 0,
+      "attack": "attacker removed and target shield consumed",
+      "pageErrors": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "hand": 10,
+      "centerHits": 14,
+      "badgeHits": 28,
+      "badgeCollisionsOrClipping": 0,
+      "attack": "attacker removed and target shield consumed",
+      "pageErrors": []
+    },
+    {
+      "width": 768,
+      "height": 355,
+      "hand": 10,
+      "centerHits": 14,
+      "badgeHits": 28,
+      "badgeCollisionsOrClipping": 0,
+      "attack": "attacker removed and target shield consumed",
+      "pageErrors": []
+    },
+    {
+      "width": 640,
+      "height": 300,
+      "hand": 10,
+      "centerHits": 14,
+      "badgeHits": 28,
+      "badgeCollisionsOrClipping": 0,
+      "attack": "attacker removed and target shield consumed",
+      "pageErrors": []
+    }
+  ],
+  "installationFailure": [
+    {
+      "width": 640,
+      "messageInSettings": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다.",
+      "boardCenterHitsBeforeDismiss": 14,
+      "boardCenterHitsAfterDismiss": 14
+    },
+    {
+      "width": 768,
+      "messageInSettings": "오프라인 앱 준비 실패 · 현재 화면에서는 플레이 가능하지만 브라우저 설치 기능은 보장되지 않습니다.",
+      "boardCenterHitsBeforeDismiss": 14,
+      "boardCenterHitsAfterDismiss": 14
+    }
+  ],
+  "tutorial": [
+    {
+      "width": 1280,
+      "pointer": "mouse",
+      "health": [
+        "4",
+        "2"
+      ],
+      "attackBadgeErrorPx": 0.0,
+      "healthBadgeErrorPx": 0.0
+    },
+    {
+      "width": 844,
+      "pointer": "emulated-touch",
+      "health": [
+        "4",
+        "2"
+      ],
+      "attackBadgeErrorPx": 0.0,
+      "healthBadgeErrorPx": 0.0
+    },
+    {
+      "width": 768,
+      "pointer": "emulated-touch",
+      "health": [
+        "4",
+        "2"
+      ],
+      "attackBadgeErrorPx": 0.0,
+      "healthBadgeErrorPx": 0.0
+    },
+    {
+      "width": 640,
+      "pointer": "emulated-touch",
+      "health": [
+        "4",
+        "2"
+      ],
+      "attackBadgeErrorPx": 0.0,
+      "healthBadgeErrorPx": 0.0
+    }
+  ],
+  "stageArt": {
+    "1280": [
+      {
+        "stage": 1,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 2,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 3,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 4,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 5,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 6,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 7,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 8,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 9,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 10,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 11,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 12,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 13,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 14,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 15,
+        "displayedExpectedArt": true
+      }
+    ],
+    "844": [
+      {
+        "stage": 1,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 2,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 3,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 4,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 5,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 6,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 7,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 8,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 9,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 10,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 11,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 12,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 13,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 14,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 15,
+        "displayedExpectedArt": true
+      }
+    ]
+  },
+  "bossBoards": {
+    "1280": [
+      {
+        "stage": "1",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 7.193,
+        "centerStdOriginal": 9.479
+      },
+      {
+        "stage": "2",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "3",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "4",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "5",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "6",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "7",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "8",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "9",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "10",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "11",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 6.287,
+        "centerStdOriginal": 8.283
+      },
+      {
+        "stage": "12",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "13",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "14",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "15",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 5.262,
+        "centerStdOriginal": 6.857
+      }
+    ],
+    "844": [
+      {
+        "stage": "1",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 6.661,
+        "centerStdOriginal": 8.813
+      },
+      {
+        "stage": "2",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "3",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "4",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "5",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "6",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "7",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "8",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "9",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "10",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "11",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 6.092,
+        "centerStdOriginal": 8.051
+      },
+      {
+        "stage": "12",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "13",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "14",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "15",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 5.073,
+        "centerStdOriginal": 6.579
+      }
+    ]
+  },
+  "fallbackFloor": {
+    "arena-1280": {
+      "center": {
+        "onOff": {
+          "delta": 5.13,
+          "stdOn": 1.002,
+          "stdOff": 1.208
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 1.002,
+          "stdOff": 1.002
+        }
+      },
+      "corner": {
+        "onOff": {
+          "delta": 0.0,
+          "stdOn": 17.942,
+          "stdOff": 17.942
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 17.942,
+          "stdOff": 17.942
+        }
+      }
+    },
+    "tutorial-1280": {
+      "center": {
+        "onOff": {
+          "delta": 5.13,
+          "stdOn": 1.002,
+          "stdOff": 1.208
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 1.002,
+          "stdOff": 1.002
+        }
+      },
+      "corner": {
+        "onOff": {
+          "delta": 0.0,
+          "stdOn": 17.942,
+          "stdOff": 17.942
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 17.942,
+          "stdOff": 17.942
+        }
+      }
+    },
+    "arena-844": {
+      "center": {
+        "onOff": {
+          "delta": 4.995,
+          "stdOn": 1.207,
+          "stdOff": 1.561
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 1.207,
+          "stdOff": 1.207
+        }
+      },
+      "corner": {
+        "onOff": {
+          "delta": 0.235,
+          "stdOn": 45.275,
+          "stdOff": 45.285
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 45.275,
+          "stdOff": 45.275
+        }
+      }
+    },
+    "tutorial-844": {
+      "center": {
+        "onOff": {
+          "delta": 4.995,
+          "stdOn": 1.207,
+          "stdOff": 1.561
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 1.207,
+          "stdOff": 1.207
+        }
+      },
+      "corner": {
+        "onOff": {
+          "delta": 0.0,
+          "stdOn": 71.779,
+          "stdOff": 71.779
+        },
+        "repeat": {
+          "delta": 0.0,
+          "stdOn": 71.779,
+          "stdOff": 71.779
+        }
+      }
+    }
+  },
+  "classHands": {
+    "1280": [
+      {
+        "id": "iron_bear",
+        "frame": "0px",
+        "ready": true
+      },
+      {
+        "id": "great_waraxe",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "wild_arrow",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "forest_blessing",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "decay_mark",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "ice_shard",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "thought_echo",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "pirate_trial_deck_cannon",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "lightning_debt",
+        "frame": "5.912px",
+        "ready": true
+      },
+      {
+        "id": "light_guard",
+        "frame": "5.912px",
+        "ready": true
+      }
+    ],
+    "844": [
+      {
+        "id": "iron_bear",
+        "frame": "0px",
+        "ready": true
+      },
+      {
+        "id": "great_waraxe",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "wild_arrow",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "forest_blessing",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "decay_mark",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "ice_shard",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "thought_echo",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "pirate_trial_deck_cannon",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "lightning_debt",
+        "frame": "4.824px",
+        "ready": true
+      },
+      {
+        "id": "light_guard",
+        "frame": "4.824px",
+        "ready": true
+      }
+    ],
+    "768": [
+      {
+        "id": "iron_bear",
+        "frame": "0px",
+        "ready": true
+      },
+      {
+        "id": "great_waraxe",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "wild_arrow",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "forest_blessing",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "decay_mark",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "ice_shard",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "thought_echo",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "pirate_trial_deck_cannon",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "lightning_debt",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "light_guard",
+        "frame": "4.5px",
+        "ready": true
+      }
+    ],
+    "640": [
+      {
+        "id": "iron_bear",
+        "frame": "0px",
+        "ready": true
+      },
+      {
+        "id": "great_waraxe",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "wild_arrow",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "forest_blessing",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "decay_mark",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "ice_shard",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "thought_echo",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "pirate_trial_deck_cannon",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "lightning_debt",
+        "frame": "4.5px",
+        "ready": true
+      },
+      {
+        "id": "light_guard",
+        "frame": "4.5px",
+        "ready": true
+      }
+    ]
+  },
+  "fiveBattleArtFiles": {
+    "senior_inventor": "c26879bc1ccc8ebfe3240ca70255ceb76a246bb6135fd2e7c9fa603d9a589121",
+    "iron_axe": "fe13b4ffb68d51c0c5649607013ae2b28dec59d003d9a819538a46861ef82e73",
+    "great_waraxe": "d1b89234c3fb3fe031dec533d4dcc7484d8b5e458dedeb8af1ee2b1b3410a795",
+    "river_lizard": "16f44104dc3cf143c28ca63f5284bc04143bcd8cef39c0896e959e34ef827abc",
+    "iron_bear": "ebd456402f91d9bde84f4d0d6b4e60473dd64c273b6fe7cf3951bd7c7c92c077"
+  },
+  "tests": {
+    "core": 1160,
+    "battleHud": 4,
+    "newBrowserRegressions": 2,
+    "pwaAndPackage": 22
+  },
+  "collectionCardDecodeAndFit": 382
+}
