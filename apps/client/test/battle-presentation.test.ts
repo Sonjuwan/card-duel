@@ -286,3 +286,19 @@ test('D292: ordinary fallback effects do not glow; the activated bonus does',()=
   state.players[0].cardsPlayedThisTurn=1;
   assert.equal(hasActiveHandBonus(catalog[hand.cardId],hand,getPlayerView(state,0),catalog),true);
 });
+
+test('Kill Command highlights only with a friendly Beast and agrees with its resolved damage',()=>{
+  for(const [ally,damage] of [['reef_scout',3],['wolf',5]] as const){
+    const state=fixture();
+    state.players[0].board[0].cardId=ally;
+    state.players[1].board=[{cardId:'wolf',instanceId:'enemy-beast',attack:3,health:2,maxHealth:2,attacksRemaining:0}];
+    state.players[0].mana=10;
+    const hand={cardId:'wild_arrow',instanceId:'command'};
+    state.players[0].hand=[hand];
+    const hp=state.players[1].health;
+    state.players[1].armor=0;
+    assert.equal(hasActiveHandBonus(catalog.wild_arrow,hand,getPlayerView(state,0),catalog),damage===5);
+    const next=applyAction(state,0,{type:'playCard',instanceId:hand.instanceId,target:{kind:'hero',player:1}});
+    assert.equal(hp-next.players[1].health,damage);
+  }
+});

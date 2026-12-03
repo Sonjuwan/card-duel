@@ -58,6 +58,7 @@ export function hasActiveHandBonus(card:Card,item:CardInstance,view:PlayerView,c
     const condition=effect.condition;
     if(condition&&matches(condition)!==true)return false;
     if('bonusIf' in effect&&effect.bonusIf&&matches(effect.bonusIf.condition)===true)return true;
+    if(effect.kind==='damage'&&effect.bonusIfTribe&&tribeCount(own.board,effect.bonusIfTribe.tribe)>0)return true;
     if(effect.kind==='damage'&&(!!effect.bonusIfCombo&&own.cardsPlayedThisTurn>0||
       !!effect.bonusIfHeroHealthAtMost&&own.health<=effect.bonusIfHeroHealthAtMost.health))return true;
     if(!condition)return false;
