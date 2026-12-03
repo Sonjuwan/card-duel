@@ -15,13 +15,14 @@ import type { RoomView } from '../../../packages/protocol.ts';
 import { catalog as defaultCatalog,className } from './data.ts';
 import { hasRemainingBattleAction, planAttack, planCard, planDrag, planPower, selectionCard, repositionSelection, toggleActionSelection, keyboardTargetIndex, keyboardActionSource,keyboardReturnIndex,modalTabIndex,targetPickerRows, targetIntent, targetsFor } from './battle-actions.ts';
 import type { DragIntent, DragState, Intent, Selection } from './battle-actions.ts';
-import { CompactHandThumbnail,BattleCard, BattleMinion, CardInspector, DeckPile, HeroPortrait, HeroPower, HiddenHand, ManaDisplay, ReservationMarker, Secrets, Sigil, targetRowText, WeaponSlot } from './battle-pieces.tsx';
+import { CompactHandThumbnail,BattleCard, BattleMinion, DeckPile, HeroPortrait, HeroPower, HiddenHand, ManaDisplay, ReservationMarker, Secrets, Sigil, targetRowText, WeaponSlot } from './battle-pieces.tsx';
 import type { Inspectable } from './battle-pieces.tsx';
 import { ClassicNamesContext, displayCardName } from './card-names.ts';
 import { fanSlot, deriveTableMotion } from './table-visuals.ts';
 import type { TableMotion } from './table-visuals.ts';
 import { TableDecor } from './table-decor.tsx';
 import type { PlayerView } from '../../../packages/engine/src/index.ts';
+import {BattleCardComparison} from './battle-card-comparison.tsx';
 import { HoverPreviewProvider } from './hover-preview.tsx';
 import { useBattlePlayback,freshAcceptedAnimation } from './battle-playback.ts';
 import type { PlaybackCue } from './battle-playback.ts';
@@ -126,7 +127,7 @@ export function Battle(props:BattleProps){
   };
   if(showOpening&&props.room.state)return <BattleOpening key={props.room.code} view={props.room.state} seat={props.room.seat}
     portrait={props.opponentPortraitId?catalog[props.opponentPortraitId]:undefined} onDone={()=>setOpeningSeen(props.room.code)}/>;
-  return <HoverPreviewProvider resetKey={`${props.room.code}:${props.room.state?.phase}:${props.connected}`} refreshKey={visible?.revision}>
+  return <HoverPreviewProvider battleCatalog={catalog} resetKey={`${props.room.code}:${props.room.state?.phase}:${props.connected}`} refreshKey={visible?.revision}>
     <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing} effects={playback.effects} attackMotion={playback.motion} secretPhase={playback.secret} turnBanner={playback.turn}/>
   </HoverPreviewProvider>;
 }
@@ -815,7 +816,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
         else if(e.key==='Tab'){e.preventDefault();inspectCloseRef.current?.focus();}
       }}>
         <button type="button" className="board-inspect-close secondary" ref={inspectCloseRef} onClick={closeBoardInspector}>카드 설명 닫기 <kbd>Esc</kbd></button>
-        <CardInspector item={inspectedOverlay} catalog={catalog}/>
+        <BattleCardComparison item={inspectedOverlay} catalog={catalog}/>
       </section>
     </div>;
   if(s.phase==='mulligan'||exchange)return <section className={`battle duel-screen phase-mulligan${compactUi?' preview-compact':''}`} data-dawn-region={dawnRegion}>{title}{homeControl}<div className="mulligan-arena classic-mulligan" ref={exchangeArena} inert={!!inspectedOverlay}><TableDecor/><div className="mulligan-deck"><DeckPile player={s.self} label="내"/></div><div className="mulligan-opponent"><HiddenHand count={s.opponent.handCount}/><HeroPortrait suppressImmune={cue?.animation.ranged&&cue.animation.actor===enemy} player={s.opponent} portrait={opponentPortraitId?catalog[opponentPortraitId]:undefined} label={enemyLabel}/></div><div className="mulligan-heading"><span className="mulligan-order">{s.firstPlayer===seat?'선공':'후공'}</span><h3>첫 손패를 선택하세요</h3><p>{!opponentReady?pauseMessage:s.self.mulliganDone?'상대의 선택을 기다리는 중입니다.':'바꾸고 싶은 카드를 클릭한 후 확정하세요.'}</p>{!compactUi&&mulliganInspectable&&<div className="mulligan-inspection-controls"><label>설명할 카드<select aria-label="설명을 확인할 첫 손패 카드" value={mulliganInspectable.instanceId} onChange={e=>setMulliganInspectId(e.target.value)}>{s.self.hand.map(c=><option key={c.instanceId} value={c.instanceId}>{displayCardName(catalog[c.cardId],classicNames)}</option>)}</select></label><button type="button" className="secondary mulligan-inspection-open" onClick={()=>inspectBoardMinion({card:catalog[mulliganInspectable.cardId],cost:publicCardCost(s,seat,catalog[mulliganInspectable.cardId],catalog,mulliganInspectable.costDiscount)})}>카드 설명 확대</button></div>}</div><div className="mulligan-cards" data-exchange={exchange?(showExchangeFaces?'reveal':'return'):undefined}>
@@ -889,7 +890,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
               toggleHand();
             }}
             onClick={toggleHand}>
-            <span className="folded-cards" aria-hidden="true">{hand.slice(0,3).map(({instanceId,cardId,costDiscount})=><i key={instanceId}>{compactUi?<CompactHandThumbnail card={catalog[cardId]} cost={publicCardCost(rules,seat,catalog[cardId],catalog,costDiscount)}/>:<LocalCardArt card={catalog[cardId]}/>}</i>)}</span>
+            <span className="folded-cards" aria-hidden="true">{hand.slice(0,3).map(({instanceId,cardId,costDiscount})=><i key={instanceId} data-ready={handReady(instanceId)||undefined}>{compactUi?<CompactHandThumbnail card={catalog[cardId]} cost={publicCardCost(rules,seat,catalog[cardId],catalog,costDiscount)}/>:<LocalCardArt card={catalog[cardId]}/>}</i>)}</span>
             <b>{hand.length}</b>
           </button>}<div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);const boost=spellPowerCue(catalog[c.cardId],spellPower.bonus,spellPower.multiplier);const bonus=s.activePlayer===seat&&hasActiveHandBonus(catalog[c.cardId],c,s,catalog);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)&&!cue?.animation.presentation&&!room.animation?.presentation?' card-drawn':''}`} key={c.instanceId} data-draw-in-flight={effects.some(fx=>fx.cue.drawArrivalId===c.instanceId)||undefined} data-hand-reflow-id={c.instanceId} data-spell-powered={boost?true:undefined} data-conditional-bonus={bonus||undefined} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard spellPower={boost} inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={handCardFace(catalog[c.cardId],c)} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}} onDragStart={e=>beginDrag(e,{kind:'card',id:c.instanceId})} onDragEnd={nativeDragEnd}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
       </div>

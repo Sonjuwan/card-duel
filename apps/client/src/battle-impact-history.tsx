@@ -1,5 +1,5 @@
 import {memo,useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {LocalCardArt,LocalHeroArt} from './local-art.tsx';
+import {LocalCardArt,LocalHeroArt,LocalPowerArt} from './local-art.tsx';
 import {Sigil} from './battle-pieces.tsx';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
 import type {RoomView} from '../../../packages/protocol.ts';
@@ -49,17 +49,33 @@ function visibleImpact(entry:ImpactHistoryEntry){
 
 function Portrait({item,catalog}:{item:ImpactPortrait;catalog:Catalog}){
   const card=item.cardId?catalog[item.cardId]:undefined;
-  return <span className="impact-portrait">{card?<LocalCardArt card={card}/>:item.hero?<LocalHeroArt heroClass={item.hero} heroForm={item.heroForm}/>:<Sigil kind="shield"/>}</span>;
+  return <span className="impact-portrait">{item.power&&item.hero?<LocalPowerArt heroClass={item.hero} heroForm={item.heroForm} shadowformLevel={item.shadowformLevel}/>:card?<LocalCardArt card={card}/>:item.hero?<LocalHeroArt heroClass={item.hero} heroForm={item.heroForm}/>:<Sigil kind="shield"/>}</span>;
 }
 
 function ImpactDetail({entry,catalog}:{entry:ImpactHistoryEntry;catalog:Catalog}){
-  return <>
+  if(!entry.notes)return <>
     <strong>{entry.actor} · {entry.turn}턴 · {actionLabel[entry.kind]}</strong>
     {(entry.source||entry.target)&&<div className="impact-matchup">
       {entry.source&&<div><Portrait item={entry.source} catalog={catalog}/><span>{entry.source.label}</span></div>}
       {entry.target&&<><span aria-label="대상">→</span><div><Portrait item={entry.target} catalog={catalog}/><span>{entry.target.label}</span></div></>}
     </div>}
     {entry.effects.length>0?<ul className="impact-effects">{entry.effects.map((item,index)=><li key={index}><Portrait item={item} catalog={catalog}/><span>{item.label}{item.health!==undefined&&` · 체력 ${item.health}`}{item.armor!==undefined&&` · 방어도 ${item.armor}`}</span></li>)}</ul>:<ul>{entry.lines.map((line,index)=><li key={index}>{line}</li>)}</ul>}
+  </>;
+  const {source,target,effects}=entry;
+  const results=target&&!effects.some(item=>item.targetKey&&item.targetKey===target.targetKey)
+    ? [target,...effects] : effects;
+  return <>
+    <strong className="impact-owner" data-side={entry.actor==='나'?'self':'opponent'}>{entry.actor} · {entry.turn}턴 · {actionLabel[entry.kind]}</strong>
+    <div className="impact-flow">
+      {source&&<div className="impact-source"><Portrait item={source} catalog={catalog}/><b>{source.label}</b></div>}
+      {source&&results.length>0&&<span className="impact-arrow" aria-hidden="true">→</span>}
+      {results.length>0&&<ul className="impact-effects impact-results">{results.map((item,index)=><li key={item.targetKey??index}>
+        <Portrait item={item} catalog={catalog}/><div><b>{item.label}</b>{item.outcome&&<strong>{item.outcome}</strong>}
+        {item.health!==undefined&&<small>남은 생명력 {item.health}{!!item.armor&&` · 방어도 ${item.armor}`}</small>}</div>
+      </li>)}</ul>}
+    </div>
+    {(entry.notes??[]).map(note=><small className="impact-note" key={note}>{note}</small>)}
+    {!results.length&&(!source||entry.lines.some(line=>line!==source.label))&&<ul>{entry.lines.filter(line=>line!==source?.label&&!entry.notes?.includes(line)).map((line,index)=><li key={index}>{line}</li>)}</ul>}
   </>;
 }
 
@@ -102,7 +118,7 @@ export const ImpactRail=memo(function ImpactRail({entries,catalog}:{entries:read
       const previewId=`impact-preview-${entry.revision}`;
       return <div className="impact-rail-entry" key={entry.revision} onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(entry.revision);}} onPointerLeave={()=>setHovered(null)}
         onKeyDown={event=>{if(event.key==='Escape'){setSelected(null);setHovered(null);setFocused(null);}}}>
-        <button type="button" className="secondary impact-icon" aria-label={`${entry.actor} ${actionLabel[entry.kind]} · ${entry.source?.label??entry.lines[0]}`} aria-controls={previewId} aria-expanded={open}
+        <button type="button" className="secondary impact-icon" data-side={entry.actor==='나'?'self':'opponent'} aria-label={`${entry.actor} ${actionLabel[entry.kind]} · ${entry.source?.label??entry.lines[0]}`} aria-controls={previewId} aria-expanded={open}
           onFocus={event=>{if(event.currentTarget.matches(':focus-visible'))setFocused(entry.revision);}} onBlur={()=>setFocused(null)}
           onPointerDown={event=>{
             if(event.pointerType==='mouse'||!event.isPrimary)return;

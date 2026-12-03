@@ -132,8 +132,8 @@ type Interactive={enabled?:boolean;ready?:boolean;selected?:boolean;targeted?:bo
 const dawnExclusiveLabel=(card:Card)=>card.id.startsWith('prairie_s')?'모험 전용':'AI 전용';
 const isDawnExclusive=(card:Card)=>/^(?:adv_base_s\d{2}_c\d{2}|prairie_s\d{2}_[a-z]+_(?:aggro|midrange|control|big))$/.test(card.id);
 
-export function CardFace({card,name,cost=card.cost,attack,health,compact=false}:{
-  card:Card;name:string;cost?:number;attack?:number;health?:number;compact?:boolean;
+export function CardFace({card,name,cost=card.cost,attack,health,compact=false,copy}:{
+  card:Card;name:string;cost?:number;attack?:number;health?:number;compact?:boolean;copy?:string;
 }){
   const rarity=card.kind==='coin'?'basic':card.rarity;
   const stats=card.kind==='minion'||card.kind==='weapon'?
@@ -143,7 +143,7 @@ export function CardFace({card,name,cost=card.cost,attack,health,compact=false}:
     <span className="card-art"><LocalCardArt card={card}/></span>
     {isDawnExclusive(card)&&<span className="dawn-exclusive-mark">{dawnExclusiveLabel(card)}</span>}
     <span className="card-name" data-rarity={rarity}>{!compact&&<Sigil kind={cardFaction(card)} className="card-faction-mark"/>}{name}</span>
-    {!compact&&<span className="card-copy">{card.kind==='coin'?coinDescription:tribeEffectText(card,card.description??'')}</span>}
+    {!compact&&<span className="card-copy">{copy??(card.kind==='coin'?coinDescription:tribeEffectText(card,card.description??''))}</span>}
     {stats&&<span className="card-statline">
       <span className="stat stat-attack" data-wide-stat={String(stats.attack).length>1||undefined}>{stats.attack}</span>
       {!compact&&card.kind==='minion'&&tribes[card.tribe]&&<span className="card-tribe">{tribes[card.tribe]}</span>}

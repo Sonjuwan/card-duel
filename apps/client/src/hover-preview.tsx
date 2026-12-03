@@ -6,19 +6,21 @@ import { HoverContext } from './hover-context.ts';
 import type { CardPreview } from './hover-context.ts';
 import { CardFace,cardDetailDescription, factionLabel, cardKindLabel, minionTags } from './battle-pieces.tsx';
 import { useCardName } from './card-names.ts';
-import { keywords } from './data.ts';
+import { keywords,keywordHelp } from './data.ts';
 import { cardSetLabel } from './card-sets.ts';
-import type { Keyword } from '../../../packages/engine/src/index.ts';
+import {BattleCardComparison} from './battle-card-comparison.tsx';
+import type {Catalog, Keyword} from '../../../packages/engine/src/index.ts';
 
-const keywordHelp:Record<Keyword,string>={lifesteal:'이 카드가 피해를 주면 그만큼 내 영웅의 생명력을 회복합니다.',taunt:'적은 도발 하수인부터 공격해야 합니다.',charge:'소환한 턴에도 바로 공격할 수 있습니다.',rush:'등장한 턴에도 적 하수인을 공격할 수 있습니다.',divineShield:'처음 받는 피해를 한 번 막습니다.',windfury:'한 턴에 두 번 공격할 수 있습니다.',stealth:'상대가 대상으로 지정하거나 공격할 수 없습니다. 공격하거나 피해를 주면 풀립니다.',poisonous:'피해를 입힌 상대 하수인을 파괴합니다.'};
-
-export function CardHoverPanel({preview,example=false}:{preview:CardPreview;example?:boolean}){
+export function CardHoverPanel({preview,example=false,battleCatalog}:{preview:CardPreview;example?:boolean;battleCatalog?:Catalog}){
   const {card,minion,weapon,cost,reason}=preview.item;
   const name=useCardName(card);
   const tags=minion?minionTags(minion):[];
   const rarity=card.kind==='coin'?'basic':card.rarity;
   const powers=new Set<Keyword>(minion?minion.keywords??[]:card.kind==='coin'?[]:card.keywords??[]);
   if(minion?.auraCharge)powers.add('charge');if(minion?.auraRush)powers.add('rush');if(minion?.auraWindfury)powers.add('windfury');if(minion?.stealthUntilStartOf!==undefined)powers.add('stealth');
+  if(battleCatalog)return <aside className={`card-hover-panel comparison-hover hover-${preview.side}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
+    <BattleCardComparison item={preview.item} catalog={battleCatalog}/>
+  </aside>;
   return <aside className={`card-hover-panel hover-${preview.side}${example?' hover-example':''}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
     <div className={`battle-card hover-large-card faction-${card.kind==='coin'?'coin':card.class} kind-${card.kind} rarity-${rarity}`}>
       <CardFace card={card} name={name} cost={cost} attack={minion?.attack??weapon?.attack} health={minion?.health??weapon?.durability}/>
@@ -33,7 +35,7 @@ export function CardHoverPanel({preview,example=false}:{preview:CardPreview;exam
   </aside>;
 }
 
-export function HoverPreviewProvider({children,resetKey,refreshKey,enabled=true}:{children:ReactNode;resetKey:string;refreshKey?:number|string;enabled?:boolean}){
+export function HoverPreviewProvider({children,resetKey,refreshKey,enabled=true,battleCatalog}:{battleCatalog?:Catalog;children:ReactNode;resetKey:string;refreshKey?:number|string;enabled?:boolean}){
   const [preview,setPreview]=useState<CardPreview|null>(null);
   const controls=useMemo(()=>createHoverTiming<CardPreview>(setPreview),[]);
   // Clean synchronously before the next painted board; no stale battle states.
@@ -46,5 +48,5 @@ export function HoverPreviewProvider({children,resetKey,refreshKey,enabled=true}
     window.addEventListener('dragstart',close,true);document.addEventListener('visibilitychange',close);
     return()=>{window.removeEventListener('pointerdown',outside,true);window.removeEventListener('blur',close);window.removeEventListener('keydown',key);window.removeEventListener('resize',close);window.removeEventListener('dragstart',close,true);document.removeEventListener('visibilitychange',close);controls.clear();};
   },[controls,enabled]);
-  return <HoverContext.Provider value={enabled?controls:null}>{children}{enabled&&preview&&typeof document!=='undefined'&&createPortal(<CardHoverPanel preview={preview}/>,document.body)}</HoverContext.Provider>;
+  return <HoverContext.Provider value={enabled?controls:null}>{children}{enabled&&preview&&typeof document!=='undefined'&&createPortal(<CardHoverPanel preview={preview} battleCatalog={battleCatalog}/>,document.body)}</HoverContext.Provider>;
 }
