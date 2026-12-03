@@ -101,7 +101,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
     <div className="screen-content" ref={attachField}><Battle key={attempt} battleCatalog={state?.catalog} room={room} opponentName={match.opponent} send={move} connected busy={false} compactUi tutorialControls
       resultReturnLabel="튜토리얼 결과로 이동"
       leave={()=>state?.phase==='finished'?setScreen('result'):setScreen('map')} fullscreenMenu={setFullscreen}/></div>
-    {state&&field&&<TutorialGuide key={attempt} field={field} state={state} index={index} shown={shown.current} intro={intro} dismissIntro={()=>setIntro('')} remember={()=>save({...progress,battle:snapshot(state,index)})}/>}
+    {state&&field&&<TutorialGuide key={attempt} field={field} state={state} index={index} shown={shown.current} intro={intro?`${match.opponent} · ${intro}`:''} dismissIntro={()=>setIntro('')} remember={()=>save({...progress,battle:snapshot(state,index)})}/>}
     {error&&<p role="status" className="adventure-training-hint">{error}</p>}
     <button type="button" className="secondary tutorial-restart" onClick={()=>{if(window.confirm('현재 경기만 처음부터 다시 시작할까요?'))open(index);}}>다시 시작하기</button>
     <button type="button" className="secondary adventure-training-skip" onClick={skip}>튜토리얼 건너뛰기</button>
@@ -138,7 +138,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
       </>:<>{progress.finished&&<button onClick={()=>open(0)}>1판부터 다시 하기</button>}<ol className="adventure-training-stops">{encounters.map((entry,i)=><li key={entry.title}>
         <button disabled={!unlocked(i)} aria-current={i===progress.current?'step':undefined}
           onClick={()=>open(i,progress.battle?.index===i)}>
-          <strong>{entry.location}</strong><span>{entry.title}</span>
+          <strong>{entry.location}</strong><span>{entry.title}</span><span>{entry.opponent}</span>
           <small>{progress.battle?.index===i?'이어하기':progress.completed.includes(i)?'다시 플레이':unlocked(i)?'도전':'잠김'}</small>
         </button></li>)}</ol></>}
       <div className="adventure-training-controls">{(screen!=='map'||!chapterPickerEnabled)&&

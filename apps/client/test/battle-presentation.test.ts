@@ -8,6 +8,7 @@ import {presentationForSeat,recordBattlePresentation} from '../../../packages/ba
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {makePresentationPlan} from '../src/battle-presentation-plan.ts';
 import {PlaybackTimeline} from '../src/battle-playback.ts';
+import {hasActiveHandBonus} from '../src/hand-conditional-cues.ts';
 
 const {catalog}=new CardStore().read();
 const attack:Action={type:'attack',attackerId:'attacker',target:{kind:'hero',player:1}};
@@ -275,4 +276,13 @@ test('D278: enemy armor power is spent at launch and applies armor at the effect
   assert.equal(plan.frames[0].room?.state?.opponent.heroPowerUsed,true);
   assert.equal(plan.frames[0].room?.state?.opponent.armor,0);
   assert.ok(plan.frames.some(frame=>frame.at>0&&frame.room?.state?.opponent.armor===2));
+});
+
+test('D292: ordinary fallback effects do not glow; the activated bonus does',()=>{
+  const state=fixture();
+  const hand={cardId:'cold_blade',instanceId:'conditional'};
+  state.players[0].hand=[hand];
+  assert.equal(hasActiveHandBonus(catalog[hand.cardId],hand,getPlayerView(state,0),catalog),false);
+  state.players[0].cardsPlayedThisTurn=1;
+  assert.equal(hasActiveHandBonus(catalog[hand.cardId],hand,getPlayerView(state,0),catalog),true);
 });
