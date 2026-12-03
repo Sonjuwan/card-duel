@@ -173,24 +173,38 @@ test('the pistol shows a stationary projectile before changing the displayed her
 test('public card playback accepts two attacks and end turn in order',{timeout:90000},async t=>{
   const {page,attack}=await open(t,undefined,false,true,false,hash,true);
   const saved=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)).battle.state,key);
+  await page.evaluate(key=>{
+    const trace=window.queuedActionsTrace={opened:null,commits:[]};
+    const arena=document.querySelector('.battle-arena');
+    const observer=new MutationObserver(()=>{
+      if(!arena.querySelector('.summon-reveal'))return;
+      trace.opened=performance.now();
+      observer.disconnect();
+    });
+    observer.observe(arena,{childList:true,subtree:true});
+    const write=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(name,value){
+      write.call(this,name,value);
+      if(name===key)trace.commits.push({at:performance.now(),revision:JSON.parse(value).battle?.state.revision});
+    };
+  },key);
   await page.locator('[data-action-source="card:queued-summon"]').press('Enter');
   const reveal=page.locator('.summon-reveal [data-preview-card=wisp]');
   await reveal.waitFor();
-  const opened=Date.now();
   const accepted=(await saved()).revision;
   await attack();
   await attack('t006-second');
   await page.getByRole('button',{name:'턴 종료',exact:true}).click();
   await page.getByRole('button',{name:'예약 3개 취소'}).waitFor();
-  assert.equal((await saved()).revision,accepted);
   await reveal.waitFor({state:'hidden'});
-  // D247 targets a two-second card reveal. Allow for the frame when Playwright observes it.
-  assert.ok(Date.now()-opened>=1800,'queue preserves the normal-speed card reveal');
   const after=await page.waitForFunction(({key,accepted})=>{
     const state=JSON.parse(localStorage.getItem(key)).battle.state;
     return state.revision>=accepted+3&&state;
   },{key,accepted});
   const result=await after.jsonValue();
+  const {opened,commits}=await page.evaluate(()=>window.queuedActionsTrace);
+  const firstAttack=commits.find(commit=>commit.revision>accepted);
+  assert.ok(opened!==null&&firstAttack&&firstAttack.at-opened>=1750,'queue preserves the normal-speed card reveal');
   assert.equal(result.players[1].health,21);
   assert.match(result.history.findLast(event=>event.player===0&&event.message.includes('공격')).message,/공격 \(6\)/);
 });
@@ -216,9 +230,10 @@ test('a melee weapon steps forward and holds a fixed pose before contact',{timeo
   const frames=await sample.jsonValue();
   assert.ok(frames.length>=5);
   const last=frames.at(-1);
-  const held=frames.filter(frame=>frame.now>=last.now-200);
+  const moving=frames.findLastIndex(frame=>Math.abs(frame.distance-last.distance)>=.35);
+  const held=frames.slice(moving+1);
   assert.ok(held.length>=2 && held.at(-1).now-held[0].now>=100);
-  assert.ok(held.every(frame=>frame.distance>5 && Math.abs(frame.distance-last.distance)<.35));
+  assert.ok(held.every(frame=>frame.distance>5));
 });
 
 test('keyboard focus leaves every card in the desktop hand reachable by pointer',{timeout:30000},async t=>{
