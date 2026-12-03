@@ -31,6 +31,7 @@ let clipToken:object|null=null, stopClip:(()=>void)|undefined;
 let waiting:Item[]=[],current:SpeechSynthesisUtterance|null=null,watchdog:ReturnType<typeof setTimeout>|undefined;
 // Release browser-held callbacks as well as the module reference. A late
 // native speech event must not retain a completed battle's dialogue closure.
+export const dialogueVoicePlaying=()=>!!(current||clipToken);
 function releaseUtterance(utterance:SpeechSynthesisUtterance){
   utterance.onend=null;utterance.onerror=null;
   if(current===utterance)current=null;

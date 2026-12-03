@@ -23,11 +23,17 @@ export function KeywordGains({cue,arena}:{cue:PlaybackCue;arena:Arena}){
     const field=arena.current;
     if(!field)return;
     const animations:Animation[]=[];
+    const sounds:ReturnType<typeof setTimeout>[]=[];
     for(const {instanceId,keyword} of cue.keywords??[]){
       const unit=elementFor(field,{kind:'minion',instanceId},cue.after.seat);
       if(!unit)continue;
-      playKeywordSound(keyword);
+      if(keyword==='taunt')sounds.push(setTimeout(()=>playKeywordSound(keyword),Math.max(0,cue.duration-20)));
+      else playKeywordSound(keyword);
       if(matchMedia('(prefers-reduced-motion: reduce)').matches)continue;
+      const shield=keyword==='taunt'?unit.querySelector<HTMLElement|SVGElement>('.minion-taunt-frame'):null;
+      if(shield)animations.push(shield.animate([
+        {clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}
+      ],{duration:Math.max(1,cue.duration-20),easing:'ease-out',fill:'backwards'}));
       const glow=keyword==='taunt'?'#fbdf99':'#c2f6ff';
       animations.push(unit.animate([
         {outline:`1px solid ${glow}`,outlineOffset:'5px',filter:'brightness(1)'},
@@ -35,7 +41,7 @@ export function KeywordGains({cue,arena}:{cue:PlaybackCue;arena:Arena}){
         {outline:'1px solid transparent',outlineOffset:'0px',filter:'brightness(1)'}
       ],{duration:cue.duration}));
     }
-    return()=>{for(const animation of animations)animation.cancel();};
+    return()=>{for(const animation of animations)animation.cancel();for(const sound of sounds)clearTimeout(sound);};
   },[cue,arena]);
   return null;
 }
@@ -45,7 +51,8 @@ export function RangedProjectile({cue,motion,arena}:{cue:PlaybackCue;motion:NonN
   useLayoutEffect(()=>{
     const node=shot.current,field=arena.current;
     if(!node||!field||!motion.target)return;
-    const source=elementFor(field,{kind:'hero',player:cue.animation.actor},cue.before.seat);
+    const side=cue.animation.actor===cue.before.seat?'self':'enemy';
+    const source=field.querySelector<HTMLElement>(`.${side}-hero-zone .weapon-slot.equipped`)??elementFor(field,{kind:'hero',player:cue.animation.actor},cue.before.seat);
     const target=elementFor(field,motion.target,cue.before.seat);
     if(!source||!target)return;
     const bounds=field.getBoundingClientRect(),a=center(source,bounds),b=center(target,bounds);
@@ -120,7 +127,7 @@ export function PresentationAttack({cue,motion,arena}:{
       const returning=state.kind==='return'||state.kind==='cancel';
       let dest=lastHome,amount=progress;
       if(state.kind==='prepare'){
-        dest={x:distance(lastHome.x,aim.x,-.095),y:distance(lastHome.y,aim.y,-.095),scale:a.attackerId?1:1.08};
+        dest={x:distance(lastHome.x,aim.x,a.attackerId?-.095:.12),y:distance(lastHome.y,aim.y,a.attackerId?-.095:.12),scale:a.attackerId?1:1.08};
         amount=progress*(2-progress);
       }else if(state.kind==='lunge'||state.kind==='contact'){
         dest={x:distance(lastHome.x,aim.x,.96),y:distance(lastHome.y,aim.y,.96),scale:a.attackerId?1:1.13};

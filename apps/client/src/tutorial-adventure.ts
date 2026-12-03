@@ -31,7 +31,7 @@ export function tutorialCatalog(catalog:Catalog,legacy=false):Catalog{
 const scenes=[
   {location:'모험가 마을 훈련장',opponent:'훈련 교관',intro:'하수인을 내고 두 번 공격해 보세요.',win:'하수인을 제때 내고 공격해 승리했습니다.'},
   {location:'마을 밖 숲길',opponent:'숲길의 마법사',intro:'적의 위협에 맞춰 제거 수단을 골라 보세요.',win:'위협에 맞는 주문으로 전장을 지켰습니다.'},
-  {location:'초원의 갈림길',opponent:'길목의 훈련 교관',intro:'동전으로 필요한 순간에 마나를 늘려 보세요.',win:'동전으로 위협을 막고 돌진으로 전투를 마쳤습니다.'},
+  {location:'초원의 갈림길',opponent:'길목의 훈련 교관',intro:'',win:'동전으로 위협을 막고 돌진으로 전투를 마쳤습니다.'},
   {location:'왕국 관문',opponent:'관문의 수호자',intro:'도발 뒤의 위협과 상대 영웅의 생명력을 살펴보세요.',win:'두 턴에 걸쳐 마무리했습니다.'},
   {location:'변경 수비대 시험장',opponent:'변경 수비대 마법사',intro:'무기로 위협을 정리해 비늘 견습룡을 지키세요.',win:'무기 실습을 마쳤습니다. 다음은 시작 카드 교체와 자유 경기입니다.'},
   {location:'모험가 마을 연습장',opponent:'길목의 전사',intro:'',win:'시작 카드를 고르고 자유 경기에서 승리했습니다.'},

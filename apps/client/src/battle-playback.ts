@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {flushSync} from 'react-dom';
 import { MELEE_TIMING, scaledBattleTiming } from '../../../packages/protocol.ts';
+import {playTurnTransitionSound} from './battle-sound.ts';
 import {stopBattleHaptics} from './battle-haptics.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import type {BattleVisualSource} from '../../../packages/engine/src/index.ts';
@@ -97,7 +98,7 @@ export class PlaybackTimeline {
         else this.timers.push(this.clock.schedule(present,at));
       }
       this.timers.push(this.clock.schedule(()=>{
-        this.show(next);this.onFrame({at:plan.duration,secret:null,motion:undefined});
+        this.show(next);this.onFrame({at:plan.duration,secret:null,turn:null,motion:undefined});
         this.onCue(null);this.timers=[];this.running=false;this.process();
       },plan.duration));
       return;
@@ -145,13 +146,14 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
   const [shown,setShown]=useState(incoming),[cue,setCue]=useState<PlaybackCue|null>(null);
   const [effects,setEffects]=useState<{id:number;cue:PlaybackCue}[]>([]);
   const [motion,setMotion]=useState<PresentationFrame['motion']>();
+  const [turn,setTurn]=useState<PresentationFrame['turn']>();
   const [secret,setSecret]=useState<PresentationFrame['secret']>();
   const timeline=useRef<PlaybackTimeline|null>(null),nextEffect=useRef(0);
   const fxTimers=useRef(new Map<number,ReturnType<typeof setTimeout>>());
   const present=(frame:PresentationFrame|null)=>{
     if(!frame){
       for(const timer of fxTimers.current.values())clearTimeout(timer);
-      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);
+      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);setTurn(null);
       return;
     }
     if('motion' in frame){
@@ -161,6 +163,8 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
       else setMotion(frame.motion);
     }
     if('secret' in frame)setSecret(frame.secret);
+    if(frame.turnEnded)playTurnTransitionSound('end');
+    if('turn' in frame){setTurn(frame.turn);if(frame.turn)playTurnTransitionSound('start');}
     if(frame.fx){
       const effect={id:++nextEffect.current,cue:frame.fx};
       setEffects(current=>[...current.slice(-7),effect]);
@@ -173,5 +177,5 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
   if(!timeline.current)timeline.current=new PlaybackTimeline(incoming,setShown,setCue,realClock,attackCredit,present);
   useEffect(()=>{timeline.current!.setVisible(!globalThis.document?.hidden);timeline.current!.receive(incoming,connected);},[incoming,connected]);
   useEffect(()=>{const visibility=()=>timeline.current?.setVisible(!globalThis.document?.hidden);document.addEventListener('visibilitychange',visibility);return()=>{document.removeEventListener('visibilitychange',visibility);timeline.current?.dispose();};},[]);
-  return {room:shown,cue,effects,motion,secret,playing:!!cue||shown.state?.revision!==incoming.state?.revision};
+  return {room:shown,cue,effects,motion,secret,turn,playing:!!cue||shown.state?.revision!==incoming.state?.revision};
 }

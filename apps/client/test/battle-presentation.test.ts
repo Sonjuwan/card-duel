@@ -215,3 +215,28 @@ test('D250 Frostbolt flies toward the recorded target before applying damage and
   assert.equal(result.next.players[1].board[0].health,3);
   assert.equal(plan.duration,2000);
 });
+
+test('opening turn banner completes before the recorded draw is shown',()=>{
+  const state=fixture();
+  const plan=run(state,{type:'endTurn'}).plan(0);
+  const banner=plan.frames.find(frame=>frame.turn);
+  const draw=plan.frames.find(frame=>frame.fx?.drawFlight);
+  assert.deepEqual(banner?.turn,{side:1,duration:1000});
+  assert.ok(banner&&draw&&draw.at>=banner.at+1000);
+});
+
+test('projectile hero powers fly toward their engine-selected targets',()=>{
+  for(const heroClass of ['mage','hunter','pirate'] as const){
+    const state=fixture();
+    state.players[0].heroClass=heroClass;
+    state.players[0].mana=10;
+    const target={kind:'minion',instanceId:'power-target'} as const;
+    state.players[1].board=[{cardId:'wolf',instanceId:'power-target',attack:2,health:4,maxHealth:4,attacksRemaining:0}];
+    const plan=run(state,{type:'heroPower',...(heroClass==='mage'?{target}:{})}).plan(0);
+    const shot=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.kind==='power');
+    const impact=plan.frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='damage'));
+    assert.ok(shot&&impact,heroClass);
+    assert.ok(shot.fx?.animation.target);
+    assert.equal(impact.at-shot.at,480);
+  }
+});

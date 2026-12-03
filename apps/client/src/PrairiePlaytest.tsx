@@ -163,7 +163,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   if(room&&active)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
     {error&&duel.current?.botReady()&&<button type="button" onClick={()=>act()}>상대 턴 다시 시도</button>}
-    <Battle key={room.code} room={room} battleCatalog={active.catalog} opponentName={active.name} opponentPortraitId={active.portraitId} connected busy={busy}
+    <Battle key={room.code} room={room} battleCatalog={active.catalog} prairieStageId={active.ticket.stage} opponentName={active.name} opponentPortraitId={active.portraitId} connected busy={busy}
       compactUi fullscreenMenu={fullscreenMenu} autoSaved={!error} savePending={busy}
       resultReturnLabel="초원길로 돌아가기" send={act} leave={pause} onPause={pause}/>
   </>;

@@ -155,6 +155,7 @@ function startTurn(s: GameState, id: PlayerId): void {
   if(s.turn>=RULES.maxTurns){log(s,s.activePlayer,'최대 89턴 도달');finish(s,null,'turnLimit');return;}
   s.activePlayer = id;
   s.turn++;
+  emitVisualBoundary(s,{kind:'turnOpened',side:id});
   log(s,id,'턴 시작');
   const p = s.players[id];
   // A player's prior own turn is two global turns before this one. Current

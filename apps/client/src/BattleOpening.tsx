@@ -2,7 +2,7 @@ import {useEffect,useState} from 'react';
 import type {Card,PlayerId,PlayerView} from '../../../packages/engine/src/index.ts';
 import {LocalCardArt,LocalCardBack,LocalHeroArt} from './local-art.tsx';
 import {heroEmote} from './battle-dialogue.ts';
-import {speakDialogue,stopDialogueVoice} from './dialogue-voice.ts';
+import {dialogueVoicePlaying,speakDialogue,stopDialogueVoice} from './dialogue-voice.ts';
 
 export function BattleOpening({view,seat,portrait,onDone}:{view:PlayerView;seat:PlayerId;portrait?:Card;onDone:()=>void}){
   const [stage,setStage]=useState(0);
@@ -11,8 +11,13 @@ export function BattleOpening({view,seat,portrait,onDone}:{view:PlayerView;seat:
   const line=stage?heroEmote(player.heroClass,side,'greet'):undefined;
   const duration=stage===0?720:1350;
   useEffect(()=>{
-    if(line)speakDialogue([line]);
-    const timer=setTimeout(()=>{if(stage<2)setStage(stage+1);else onDone();},duration);
+    if(line){stopDialogueVoice();speakDialogue([line]);}
+    let timer:ReturnType<typeof setTimeout>;
+    const advance=()=>{
+      if(line&&dialogueVoicePlaying()){timer=setTimeout(advance,40);return;}
+      if(stage<2)setStage(stage+1);else onDone();
+    };
+    timer=setTimeout(advance,duration);
     return()=>{clearTimeout(timer);if(line)stopDialogueVoice();};
   },[stage]);
   return <section className="battle-opening" data-opening-stage={['decks','self-dialogue','opponent-dialogue'][stage]} aria-label="전투 시작">

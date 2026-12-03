@@ -243,3 +243,8 @@ export function playTurnReadySound(){
   if(muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
   try{tone(440,660,.18,.17,'triangle');tone(659,880,.26,.13,'sine',.10);tone(1047,1047,.32,.08,'sine',.19);}catch{}
 }
+
+export function playTurnTransitionSound(phase:'end'|'start'){
+  if(muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
+  try{if(phase==='end')tone(262,220,.13,.10,'triangle');else tone(784,880,.17,.10,'sine');}catch{}
+}

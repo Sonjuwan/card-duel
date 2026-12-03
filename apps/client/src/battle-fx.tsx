@@ -163,7 +163,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     const hunterTarget=actorClass==='hunter'&&actor.heroForm!=='jaraxxus'
       ?center(elementFor(arena,{kind:'hero',player:a.actor===0?1:0},seat)):undefined;
     const powerTarget=a.kind==='power'?(intended??hunterTarget??hitPoint??protectionPoint??weaponPoint??(powerSummon?summonPosition(powerSummon.instanceId):undefined)??ownHeroPoint):undefined;
-    const powerProjectile=a.kind==='power'&&actor.heroForm!=='jaraxxus'&&(actorClass==='mage'||actorClass==='hunter'||!!actor.shadowformLevel);
+    const powerProjectile=a.kind==='power'&&actor.heroForm!=='jaraxxus'&&(actorClass==='mage'||actorClass==='hunter'||actorClass==='pirate'||!!actor.shadowformLevel);
     const to=powerTarget??(attack?(intended??hitPoint??boardCenter):a.kind==='summon'?destination:intended??hitPoint??protectionPoint??(a.kind==='weapon'||a.kind==='coin'||a.kind==='secret'?from:boardCenter));
     const affected=[...new Map(impacts.filter(i=>i.kind==='damage'||i.kind==='heal'||i.kind==='freeze'||i.kind==='leave'||!!defenseImpactLabel(i)).flatMap(i=>{
       const p=positions.get(targetKey(i.target));return p&&!p.edge?[[targetKey(i.target),p] as const]:[];

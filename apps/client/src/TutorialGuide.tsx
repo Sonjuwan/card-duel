@@ -45,18 +45,6 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
   }
   if((index===0||index===1&&turn>2)&&scout&&field.querySelector(minion(scout.instanceId)+'.is-ready')&&!seen.has('first-attack'))
     return {id:'first-attack',from:minion(scout.instanceId),to:foe,text:'약탈꾼을 상대 영웅에게 끌어 놓아 공격하세요.'};
-  if(index===2){
-    const threat=enemy.board.find(unit=>unit.cardId==='tutorial_roadblock');
-    if(turn===2&&threat){
-      if(playable('__coin'))return {id:'coin',from:showCard('__coin'),text:'동전으로 이번 턴 마나를 3으로 늘리세요.'};
-    }
-  }
-  if(index===3){
-    const growth=enemy.board.find(unit=>unit.cardId==='tutorial_growing_guard'||unit.cardId==='knife_juggler');
-    if(turn===3&&growth&&playable('ice_shard'))
-      return {id:'frostbolt',from:showCard('ice_shard'),to:minion(growth.instanceId)};
-
-  }
   if(index===4){
     if(turn===1&&!own.board.some(unit=>unit.cardId==='recruit'))
       return {id:'recruit',from:showCard('recruit'),to:board,text:'무기로 보호할 비늘 견습룡을 전장에 내세요.'};
@@ -134,8 +122,8 @@ export function TutorialGuide({field,state,index,shown,intro,dismissIntro,rememb
   if(index===5&&state.phase==='mulligan')
     return <p role="status" className="adventure-training-hint tutorial-mulligan-hint">바꿀 카드를 누른 뒤 확정을 누르세요. 1마나 카드를 남기면 첫 턴부터 움직일 수 있어요.</p>;
   if(index===2&&state.phase==='playing'&&state.activePlayer===0&&state.players[0].maxMana===2&&
-    !state.players[0].hand.some(item=>item.cardId==='__coin')&&!frame)
-    return <p role="status" className="adventure-training-hint">돌진 하수인은 낸 턴에 바로 공격할 수 있어요.</p>;
+    !frame)
+    return <p role="status" className="adventure-training-hint">돌진은 낸 턴에 바로 공격할 수 있어요.</p>;
   if(!frame)return null;
   const {step,from,to,radius}=frame;
   if(frame.waiting)return <p role="status" className="adventure-training-hint" data-tutorial-guide-waiting={step.id}>손패를 접으면 수치 설명을 이어 볼 수 있어요.</p>;

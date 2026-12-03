@@ -1,4 +1,5 @@
-import {publicBoardSize,publicBoardSlots} from '../../../packages/engine/src/pirate-trial.ts';
+import {isPirateRangedWeapon,publicBoardSize,publicBoardSlots} from '../../../packages/engine/src/pirate-trial.ts';
+import {dawnLandscape} from './world-themes.ts';
 import {BattleOpening} from './BattleOpening.tsx';
 import {useBoardReflow,useHandReflow} from './board-reflow.ts';
 import {DiscardReveal} from './discard-reveal.tsx';
@@ -47,7 +48,7 @@ import {secondsUntilDeadline,watchDeadlineSeconds} from './battle-clock.ts';
 import {TurnCountdown} from './battle-countdown.tsx';
 
 
-type BattleProps={battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;resultReturnLabel?:string;resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
+type BattleProps={battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;prairieStageId?:number;resultReturnLabel?:string;resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
 function handCardFace(card:Card,instance:CardInstance):Card {
   if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
   return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
@@ -59,7 +60,14 @@ export function Battle(props:BattleProps){
   const [openingSeen,setOpeningSeen]=useState<string>();
   const showOpening=props.connected&&props.room.opponentConnected&&props.room.state?.phase==='mulligan'&&
     !props.room.state.self.mulliganDone&&!props.room.restored&&openingSeen!==props.room.code;
-  const playback=useBattlePlayback(props.room,props.connected);
+  const queuedAttackStarts=useRef(new WeakMap<object,number>()).current;
+  const acceptedAttack=useRef<{revision:number;id:string;started:number}|undefined>(undefined);
+  const playback=useBattlePlayback(props.room,props.connected,animation=>{
+    const accepted=acceptedAttack.current;
+    if(animation.kind!=='attack'||!accepted||animation.revision!==accepted.revision||animation.attackerId!==accepted.id)return 0;
+    acceptedAttack.current=undefined;
+    return performance.now()-accepted.started;
+  });
   const queue=useRef(new BattleIntentQueue()).current;
   const [pending,setPending]=useState(0),[intentNotice,setIntentNotice]=useState('');
   const current=props.room.state;
@@ -91,12 +99,15 @@ export function Battle(props:BattleProps){
       setPending(queue.pending.length);
       const reason=validateBattleIntent(current,props.room.seat,catalog,action);
       if(!reason){
-        sentRevision.current=current?.revision;props.send(action);return;
+        sentRevision.current=current?.revision;
+        const started=queuedAttackStarts.get(action);
+        if(action.type==='attack'&&started!==undefined&&current)acceptedAttack.current={revision:current.revision+1,id:action.attackerId,started};
+        props.send(action);return;
       }
       queue.acknowledge();
       setIntentNotice(`예약 취소 · ${reason}`);
     }
-  },[context,current,eligible,pending,props.room.turnDeadlineMs,playback.playing,props.busy,props.send,props.room.seat,queue]);
+  },[context,current,eligible,pending,props.room.turnDeadlineMs,playback.playing,props.busy,props.send,props.room.seat,queue,queuedAttackStarts]);
   const submit=(action:Action)=>{
     if(!isBattleIntent(action)){
       if(props.busy||playback.playing)return;
@@ -108,16 +119,17 @@ export function Battle(props:BattleProps){
     const latest=current?projectBattleIntents(current,props.room.seat,catalog,[...(queue.inFlight&&sentRevision.current===current.revision?[queue.inFlight]:[]),...queue.pending]):undefined;
     if(inputBlocked||!latest||validateBattleIntent(latest,props.room.seat,catalog,action))return;
     if(!queue.offer(action,true)){setIntentNotice('이미 예약했거나 예약 한도에 도달했습니다.');return;}
+    if(action.type==='attack')queuedAttackStarts.set(action,performance.now());
     setPending(queue.pending.length);
     setIntentNotice('');
   };
   if(showOpening&&props.room.state)return <BattleOpening key={props.room.code} view={props.room.state} seat={props.room.seat}
     portrait={props.opponentPortraitId?catalog[props.opponentPortraitId]:undefined} onDone={()=>setOpeningSeen(props.room.code)}/>;
   return <HoverPreviewProvider resetKey={`${props.room.code}:${props.room.state?.phase}:${props.connected}`} refreshKey={visible?.revision}>
-    <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing} effects={playback.effects} attackMotion={playback.motion} secretPhase={playback.secret}/>
+    <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing} effects={playback.effects} attackMotion={playback.motion} secretPhase={playback.secret} turnBanner={playback.turn}/>
   </HoverPreviewProvider>;
 }
-function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,resultReturnLabel,resultDetails,tutorialHistory,tutorialControls,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing,effects,attackMotion,secretPhase}:BattleProps&{effects:readonly {id:number;cue:PlaybackCue}[];attackMotion?:PresentationFrame['motion'];secretPhase?:PresentationFrame['secret'];cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
+function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,prairieStageId,resultReturnLabel,resultDetails,tutorialHistory,tutorialControls,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing,effects,attackMotion,secretPhase,turnBanner}:BattleProps&{effects:readonly {id:number;cue:PlaybackCue}[];attackMotion?:PresentationFrame['motion'];secretPhase?:PresentationFrame['secret'];turnBanner?:PresentationFrame['turn'];cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
   const catalog=battleCatalog??defaultCatalog;
   const classicNames=useContext(ClassicNamesContext);
   const [selected,setSelected]=useState<Selection|null>(null);
@@ -390,10 +402,13 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
     const hide=()=>{interrupt();stopBattleSound();stopDialogueVoice();stopBattleHaptics();setMotion(null);};
     const changed=()=>{if(document.hidden)hide();};
     document.addEventListener('visibilitychange',changed);window.addEventListener('blur',interrupt);window.addEventListener('pagehide',hide);
+    const layouts=[matchMedia('(orientation:landscape)'),matchMedia('(max-height:540px)')];
+    for(const layout of layouts)layout.addEventListener('change',interrupt);
     document.addEventListener('fullscreenchange',interrupt);
     screen.orientation?.addEventListener?.('change',interrupt);
     return()=>{
       document.removeEventListener('visibilitychange',changed);window.removeEventListener('blur',interrupt);window.removeEventListener('pagehide',hide);
+      for(const layout of layouts)layout.removeEventListener('change',interrupt);
       document.removeEventListener('fullscreenchange',interrupt);
       screen.orientation?.removeEventListener?.('change',interrupt);
     };
@@ -503,7 +518,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
   const hideAim=()=>aimRef.current?.setAttribute('visibility','hidden');
   const pointAim=(x:number,y:number)=>{
     const arena=arenaRef.current,line=aimRef.current;if(!arena||!line||!aimVisible)return;
-    const source=castRef.current?arena.querySelector('.self-hero-zone .hero-portrait'):[...arena.querySelectorAll<HTMLElement>('[data-action-source]')].find(el=>el.dataset.actionSource===aimSource);if(!source){hideAim();return;}
+    const source=castRef.current?arena.querySelector('.self-hero-zone .hero-portrait'):aimSource==='hero'&&isPirateRangedWeapon(rules.self.weapon?.cardId)?arena.querySelector('.self-hero-zone .weapon-slot'):[...arena.querySelectorAll<HTMLElement>('[data-action-source]')].find(el=>el.dataset.actionSource===aimSource);if(!source){hideAim();return;}
     const bounds=arena.getBoundingClientRect(),from=source.getBoundingClientRect();
     if(x<bounds.left||x>bounds.right||y<bounds.top||y>bounds.bottom){hideAim();return;}
     line.setAttribute('x1',String(from.left+from.width/2-bounds.left));line.setAttribute('y1',String(from.top+(castRef.current?0:from.height/2)-bounds.top));line.setAttribute('x2',String(x-bounds.left));line.setAttribute('y2',String(y-bounds.top));line.setAttribute('visibility','visible');
@@ -815,6 +830,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
       {touchGhost&&!casting&&<div className="touch-drag-ghost" ref={attachDragGhost} aria-hidden="true"><BattleCard card={catalog[s.self.hand.find(h=>h.instanceId===touchGhost)?.cardId??'']??catalog.__coin}/></div>}
       </div>}
       <TableDecor/>
+      {prairieStageId&&<div className="prairie-battle-scenery" aria-hidden="true" style={{backgroundImage:`url("${dawnLandscape(prairieStageId).picture?.desktop??''}")`}}/>}
       <BattleEffects cue={cue?.animation.presentation?null:cue} arenaRef={arenaRef} catalog={catalog}/>
       {effects.map(fx=>fx.cue.animation.events?.some(event=>event.kind==='discard')
         ?<DiscardReveal key={fx.id} cue={fx.cue} catalog={catalog} seat={seat} arena={arenaRef}/>
@@ -826,8 +842,8 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,re
       {!!spellPowerFlash&&<SpellPowerLink key={spellPowerFlash} arena={arenaRef} board={s.self.board} catalog={catalog}/>}
       <SummonReveal key={room.code} cue={cue} catalog={catalog} seat={seat} arena={arenaRef} enabled={connected&&room.animationSpeed!=='instant'}/>
       {secretPhase&&<PresentationSecret secret={secretPhase} arena={arenaRef} catalog={catalog} seat={seat}/>}
-      {!cue?.animation.presentation&&cue?.animation.events?.some(event=>event.kind==='discard')&&<DiscardReveal key={cue.animation.revision} cue={cue} catalog={catalog} seat={seat} arena={arenaRef}/>}{visual?.turn&&<div className={`turn-flash ${visual.turn}`} role="status">{visual.turn==='own'?'내 턴':'상대 턴'}</div>}
-      {aimVisible&&<svg className={`aim-overlay${highlight?.kind==='attack'||highlight?.kind==='heroAttack'?' attack-aim':''}${casting&&selectedCard?.id==='ice_shard'?' frost-aim':''}`} key={aimSource} aria-hidden="true"><defs><marker id="duel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="currentColor"/></marker></defs><line ref={aimRef} visibility="hidden" markerEnd="url(#duel-arrow)" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/></svg>}
+      {!cue?.animation.presentation&&cue?.animation.events?.some(event=>event.kind==='discard')&&<DiscardReveal key={cue.animation.revision} cue={cue} catalog={catalog} seat={seat} arena={arenaRef}/>}{turnBanner?<div className={`turn-flash wayrune-turn-banner ${turnBanner.side===seat?'own':'enemy'}`} style={{animationDuration:turnBanner.duration+'ms'}} role="status">{turnBanner.side===seat?'내 턴':'상대 턴'}</div>:visual?.turn&&!room.animation?.presentation&&<div className={`turn-flash ${visual.turn}`} role="status">{visual.turn==='own'?'내 턴':'상대 턴'}</div>}
+      {aimVisible&&<svg className={`aim-overlay${highlight?.kind==='attack'||highlight?.kind==='heroAttack'?' attack-aim':''}${casting&&selectedCard?.id==='ice_shard'?' frost-aim':''}`} key={aimSource} aria-hidden="true"><defs><marker id="duel-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="currentColor"/></marker></defs><line ref={aimRef} visibility="hidden" markerEnd={highlight?.kind==='heroAttack'&&isPirateRangedWeapon(rules.self.weapon?.cardId)?undefined:'url(#duel-arrow)'} stroke="currentColor" strokeWidth="7" strokeLinecap="round"/></svg>}
       <aside className="arena-left" inert={ownChoiceOpen} aria-label="전투 기록">
         <ImpactRail entries={impactHistory} catalog={catalog}/>
       </aside>

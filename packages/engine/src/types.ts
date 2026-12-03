@@ -336,6 +336,7 @@ export type BattleVisualEvent =
 /** Presentation-only boundaries emitted by the rules at their actual execution point. */
 export type BattleVisualBoundary =
   | {kind:'effectSettled'|'combatResolved'|'attackCanceled'}
+  | {kind:'turnOpened';side:PlayerId}
   | {kind:'causeClosed'}
   | {kind:'causeOpened';source:BattleVisualSource}
   | {kind:'summoned';side:PlayerId;target:Target}

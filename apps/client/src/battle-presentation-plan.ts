@@ -12,6 +12,8 @@ export interface PresentationFrame{
   motion?:Motion;
   secret?:Secret|null;
   fx?:PlaybackCue;
+  turnEnded?:true;
+  turn?:{side:PlayerId;duration:number}|null;
 }
 export type PresentationPlan={frames:PresentationFrame[];duration:number};
 
@@ -23,7 +25,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       (step.cause===undefined||step.cause<i&&record.steps[step.cause]?.event.kind==='causeOpened')&&
       (step.simultaneous===undefined||step.simultaneous<i&&record.steps[step.simultaneous]?.event.kind==='combat')))return null;
   if(record.steps.some(step=>!['effectSettled','combatResolved','attackCanceled','causeOpened','causeClosed','summoned','prevented',
-    'damage','heal','shield','death','deathrattle','draw','fatigue','combat','secretTriggered','discard'].includes(step.event.kind)))return null;
+    'turnOpened','damage','heal','shield','death','deathrattle','draw','fatigue','combat','secretTriggered','discard'].includes(step.event.kind)))return null;
   const attack=animation.kind==='attack'||animation.kind==='heroAttack';
   const combat=record.steps.find(step=>step.event.kind==='combat');
   const canceled=record.steps.some(step=>step.event.kind==='attackCanceled');
@@ -84,6 +86,9 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   const missiles=animation.cardId==='starlight_barrage'&&animation.kind==='spell';
   const spellProjectile=animation.kind==='spell'&&animation.spellMotion==='projectile';
   const frostbolt=animation.cardId==='ice_shard'&&spellProjectile;
+  const actor=animation.actor===before.seat?before.state?.self:before.state?.opponent;
+  const powerProjectile=animation.kind==='power'&&actor?.heroForm!=='jaraxxus'&&
+    (actor?.heroClass==='mage'||actor?.heroClass==='hunter'||actor?.heroClass==='pirate'||!!actor?.shadowformLevel);
   if(attack){
     const prepare=ms(animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare);
     const duration=animation.ranged?prepare:Math.max(0,prepare-Math.max(0,Math.min(prepare,credit)));
@@ -94,9 +99,9 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     frame({fx:{animation:{...animation,events:[],presentation:undefined},before,after:before,
       projectileCharge:true,residual:true,duration:prepare,impact:prepare}});
     at+=prepare;
-  }else{
+  }else if(animation.kind!=='turn'){
     const timing=scaledBattleTiming({...animation,events:[]},after.animationSpeed);
-    const lead=spellProjectile?ms(400):animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
+    const lead=spellProjectile||powerProjectile?ms(400):animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
     const landing=animation.kind==='summon'?record.steps.find(step=>step.event.kind==='summoned'):undefined;
     const opening={animation:{...animation,events:[],presentation:undefined},before,after:landing?stateRoom(landing):before,opening:true,duration:Math.max(lead+ms(120),timing.duration),impact:lead,residual:false};
     frame({fx:opening});
@@ -107,6 +112,17 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   let drawBatch=-1,drawIndex=0;
   for(let i=0;i<steps.length;i++){
     const step=steps[i],e=step.event;
+    if(e.kind==='turnOpened'){
+      room=stateRoom(step);
+      if(animation.kind!=='turn')continue;
+      const duration=ms(1000);
+      frame({room,turnEnded:true});
+      at+=ms(80);
+      frame({turn:{side:e.side,duration}});
+      at+=duration;
+      frame({turn:null});
+      continue;
+    }
     if(e.kind==='draw'){
       const beforeDraw=room;
       const own=e.side===before.seat;
@@ -182,7 +198,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       if(e.kind==='attackCanceled')at=returnDeadline;
       continue;
     }
-    if(spellProjectile&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')&&step.cause===undefined){
+    if((spellProjectile||powerProjectile)&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')&&step.cause===undefined){
       const flight=ms(480);
       frame({fx:{animation:{...animation,target:e.target,events:[],presentation:undefined},before:room,after:room,
         residual:true,duration:flight,impact:flight}});
