@@ -73,10 +73,14 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     faceEvidenceThroughTurn?: number;
     centerOpponentEvidence?: boolean;
     publicDeckEvidence?: PublicDeckEvidence;
+    openingPassEvidence?: boolean;
+    openingPassFaceOnly?: boolean;
     forecastRemoval?: boolean;
     diagnosticOpponentType?: Strategy;
     diagnosticTradeInsteadOfFace?: boolean;
     diagnosticFaceInsteadOfTrade?: boolean;
+    faceOnlyAgainstInferredBig?: boolean;
+    faceWhenBigRanksFirst?: boolean;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -85,7 +89,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, openingPassEvidence, openingPassFaceOnly, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, faceOnlyAgainstInferredBig, faceWhenBigRanksFirst, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -102,10 +106,20 @@ export function adaptiveMatch(
     const sum = values.reduce((total, value) => total + value, 0);
     return Object.fromEntries(strategies.map((key,index) => [key, values[index] / sum])) as Record<Strategy, number>;
   };
-  let confidentDecisions = 0;
+  let confidentDecisions = 0, lastCompletedOpponentTurn = 0, facePassBonus = 0;
   let forcedTrade: {turn:number; choices:ReturnType<typeof describeChoice>[]} | undefined;
   let openingEvidenceShares: ReturnType<typeof probabilities> | undefined;
   const rank: typeof rankBotActions = (view, cards, actor, level, options) => {
+    if((openingPassEvidence||openingPassFaceOnly)&&publicDeckEvidence&&view.phase==='playing'){
+      const completed=Math.floor(view.turn/2);
+      if(completed>lastCompletedOpponentTurn&&completed<=3){
+        lastCompletedOpponentTurn=completed;
+        if((view.opponent.cardsPlayedThisTurn??0)===0){
+          if(openingPassEvidence)logEvidence.big+=1.5;
+          if(openingPassFaceOnly)facePassBonus+=1.5;
+        }
+      }
+    }
     const observed=probabilities();
     const estimated=diagnosticOpponentType&&view.turn<=8
       ? Object.fromEntries(strategies.map(key=>[key,Number(key===diagnosticOpponentType)])) as Record<Strategy,number>
@@ -156,8 +170,13 @@ export function adaptiveMatch(
         return !!target&&attacker.attack>=target.health&&attacker.health>target.attack
           &&!target.keywords?.includes('divineShield')&&!target.keywords?.includes('poisonous');
       };
+      const scaledBig=estimated.big*Math.exp(.65*facePassBonus);
+      const total=1-estimated.big+scaledBig;
+      const otherTypes=Math.max(estimated.aggro,estimated.midrange,estimated.control);
+      const bigInferred=!faceOnlyAgainstInferredBig||(faceWhenBigRanksFirst
+        ? scaledBig>otherTypes : scaledBig/total>=.45&&(scaledBig-otherTypes)/total>=.15);
       const alternate=diagnosticTradeInsteadOfFace&&first.target.kind==='hero'?ranked.find(safeTrade)
-        :diagnosticFaceInsteadOfTrade&&safeTrade(first)?ranked.find(action=>
+        :diagnosticFaceInsteadOfTrade&&bigInferred&&safeTrade(first)?ranked.find(action=>
           action.type==='attack'&&action.attackerId===first.attackerId&&action.target.kind==='hero'):undefined;
       if(alternate){
         forcedTrade={turn:view.turn,choices:[describeChoice(first,view,cards),describeChoice(alternate,view,cards)]};
