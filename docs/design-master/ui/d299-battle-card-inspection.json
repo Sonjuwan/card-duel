@@ -1,0 +1,15 @@
+{
+  "decisionId": "D299",
+  "taskId": "T062",
+  "status": "CONFIRMED",
+  "scope": "인게임 카드 설명창의 왼쪽에는 해당 카드의 현재 상태를, 오른쪽에는 그 경기 카드 원본의 기본 수치와 효과 설명을 표시한다.",
+  "left": "현재 게임 상태가 적용된 카드",
+  "right": "해당 경기 카드 정의의 기본 수치·효과 원문",
+  "example": {
+    "cardId": "mana_burst",
+    "activeSpellDamage": 1,
+    "currentDamage": 2,
+    "printedDamage": 1
+  },
+  "implementation": "REQUESTED"
+}
