@@ -106,7 +106,9 @@ function persistentValue(catalog:Catalog,id:string):number{
   const estimate=Math.min(10,Math.max(0,ongoing.tempo*.72+ongoing.draw*.85+ongoing.removal*.65+ongoing.value*.5+ongoing.sustain*.35+ongoing.reach*.75+ongoing.synergy*.25-.6));
   cache.set(id,estimate);return estimate;
 }
-function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptive=false,separateExpiringAttack=false):number{
+function weightedValue(
+  s:GameState, actor:PlayerId, w:Readonly<BotWeights>, adaptive=false, separateExpiringAttack=false, discountSpentHeroPressure=false,
+):number{
   if(s.phase==='finished')return s.winner===actor?100000:s.winner===null?0:-100000;
   // Search uses the effective attack for legal plays this turn. The board
   // and pressure scores describe resources that survive the turn boundary.
@@ -136,7 +138,8 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
   const own=s.players[actor],enemy=s.players[(1-actor) as PlayerId];
   const threat=(p:Player,against:Player)=>{
     const guard=p.board.filter(m=>m.keywords?.includes('taunt')&&!m.keywords?.includes('stealth')).reduce((n,m)=>n+m.health+(m.keywords?.includes('divineShield')?2:0),0);
-    const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?persistentAttack(m)*(m.keywords?.includes('windfury')?2:1):0);},0)+(against.weapon?persistentAttack(against.weapon):0)+(against.heroAttack??0);
+    const temporaryHeroAttack = discountSpentHeroPressure && against.heroAttacksRemaining === 0 ? 0 : against.heroAttack ?? 0;
+    const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?persistentAttack(m)*(m.keywords?.includes('windfury')?2:1):0);},0)+(against.weapon?persistentAttack(against.weapon):0)+temporaryHeroAttack;
     const pressure=Math.max(0,raw-guard),hp=p.health+p.armor;
     return (Math.max(0,pressure-hp*.5)*1.15+Math.max(0,pressure-hp+1)*2.8)*w.pressure;
   };
@@ -700,7 +703,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const canReply=opening&&inOpening&&s.players[actor].board.length>0
     &&s.players[enemy].board.length>0&&starts.length+replyCost<=rootLimit;
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
-  const boardValue = (state: GameState) => weightedValue(state,actor,w,adaptive,openingSearch?.separateExpiringAttack);
+  const boardValue = (state: GameState) => weightedValue(
+    state,actor,w,adaptive,openingSearch?.separateExpiringAttack,openingSearch?.discountSpentHeroPressure,
+  );
   const clearAdjustment = (state: GameState) => openingSearch?.forecastStartOfTurnClears
     ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired,openingSearch.valueDevelopmentDeniedByClear) : 0;
   const opponentHealth = view.opponent.health + view.opponent.armor;
