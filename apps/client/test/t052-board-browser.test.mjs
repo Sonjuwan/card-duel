@@ -67,6 +67,10 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
       end:inspect('.end-turn'),history:inspect('.arena-left'),
       upperHero:inspect('.enemy-hero-zone .hero-portrait'),lowerHero:inspect('.self-hero-zone .hero-portrait'),
       upperPower:inspect('.enemy-hero-zone .hero-power'),lowerPower:inspect('.self-hero-zone .hero-power'),
+      rowBackgrounds:[...document.querySelectorAll('.arena-board')].map(el=>{
+        const style=getComputedStyle(el);
+        return [style.backgroundImage,style.backgroundColor];
+      }),
       board:document.querySelector('.battle').getAttribute('data-prairie-board')};
   });
   t.diagnostic(JSON.stringify(layout));
@@ -89,6 +93,7 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
   assert.ok(Math.abs(layout.upperHero.x-layout.lowerHero.x)<4);
   assert.ok(layout.upperPower.x>layout.upperHero.x&&layout.lowerPower.x>layout.lowerHero.x);
   assert.equal(layout.board,'1');
+  assert.deepEqual(layout.rowBackgrounds,[['none','rgba(0, 0, 0, 0)'],['none','rgba(0, 0, 0, 0)']]);
   const checkpoint=await read();
   assert.equal(Number(layout.upperDeck.text),checkpoint.players[1].deck.length);
   assert.equal(Number(layout.lowerDeck.text),checkpoint.players[0].deck.length);
