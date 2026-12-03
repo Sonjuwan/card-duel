@@ -1,0 +1,14 @@
+{
+  "decisionId": "D302",
+  "status": "CONFIRMED",
+  "taskId": "T65",
+  "scope": "모험 스테이지 풍경",
+  "principle": "장소와 사건이 먼저 읽히고 지역 종족은 작은 환경 단서로 은은하게 느껴진다.",
+  "stageSpecificClues": "개별 소재와 구도 미정",
+  "runtimeBaseline": {
+    "sourceCommit": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+    "manifest": "apps/client/src/dawn-landscapes.json",
+    "existingStageImages": 15
+  },
+  "source": "SOURCES.md"
+}

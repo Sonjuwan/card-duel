@@ -2755,6 +2755,46 @@
       "area": "전투 UI",
       "scope": "손패의 사용 가능 녹색을 카드별로 식별하도록 경계와 짧은 광택으로 표시한다. 왼쪽 행동 기록은 내 행동과 상대 행동을 색과 명칭으로 구분하고 원인 카드·영웅 능력에서 실제 대상별 결과로 읽는다. 다중 대상 및 공개 범위를 보존한다.",
       "evidence": "ui/d300-hand-and-history.json"
+    },
+    {
+      "id": "I169",
+      "taskId": "T64",
+      "decisionId": "D301",
+      "state": "REQUESTED",
+      "observed": "2026-12-04",
+      "area": "공용 전설 교체",
+      "scope": "정식 v0.381.0에서 노즈도르무 15초 제한, 13스테이지 사냥꾼 네 덱과 초상, 15스테이지 보상을 확인했다. 새 전설 사양과 실제 교체는 대기 중이다.",
+      "evidence": "cards/d301-nozdormu-replacement.json"
+    },
+    {
+      "id": "I170",
+      "taskId": "T65",
+      "decisionId": "D302",
+      "state": "REQUESTED",
+      "observed": "2026-12-04",
+      "area": "스테이지 미술",
+      "scope": "정식판에 등록된 스테이지 풍경 15개를 확인했다. 새 기준에 따른 개별 그림의 조정과 화면 검증은 대기 중이다.",
+      "evidence": "art/d302-stage-tribe-clues.json"
+    },
+    {
+      "id": "I171",
+      "taskId": "T008",
+      "decisionId": "D303",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "확장팩 서사",
+      "scope": "장거리 복선 기준을 세계관·확장팩 기획서 및 작성 양식에 반영했다. 개별 후속 사건은 미정이다.",
+      "evidence": "expansion-story-continuity.json"
+    },
+    {
+      "id": "I172",
+      "taskId": "T002",
+      "decisionId": "D304",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "세계관·모험",
+      "scope": "챕터 1 명칭과 통합 설계 기준 기록. 15스테이지 장면과 카드 후보는 검토 초안이다.",
+      "evidence": "prairie/d304-chapter-one.json"
     }
   ]
 }

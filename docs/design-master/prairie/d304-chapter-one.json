@@ -1,0 +1,20 @@
+{
+  "decisionId": "D304",
+  "taskId": "T002",
+  "status": "CONFIRMED",
+  "chapterNumber": 1,
+  "chapterName": "여명의 길목",
+  "middleChapters": 5,
+  "stages": 15,
+  "scope": [
+    "세계관",
+    "스토리",
+    "카드 변경",
+    "스테이지"
+  ],
+  "proposal": {
+    "status": "PROPOSED",
+    "path": "drafts/d304-chapter-one-story.md"
+  },
+  "source": "SOURCES.md"
+}

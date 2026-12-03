@@ -3489,7 +3489,7 @@
     },
     {
       "id": "nozdormu",
-      "decisionId": "D211",
+      "decisionId": "D301",
       "before": {
         "id": "nozdormu",
         "name": "노즈도르무",
@@ -3512,20 +3512,8 @@
         ],
         "detailDescription": "전투의 함성: 상대 다음 턴에 처음 사용하는 기본 비용 4 이상 카드의 비용 2 증가."
       },
-      "after": {
-        "id": "nozdormu",
-        "name": "노즈도르무",
-        "kind": "minion",
-        "class": "neutral",
-        "rarity": "legendary",
-        "cost": 9,
-        "attack": 8,
-        "health": 8,
-        "tribe": "dragon",
-        "description": "플레이어의 턴 시간이 15초로 제한.",
-        "turnTimeLimitSeconds": 15
-      },
-      "evidence": "cards/d211-neutral-source-audit.json · VAN_EX1_560"
+      "after": null,
+      "evidence": "cards/d301-nozdormu-replacement.json · D211 해당 카드 승인 대체"
     },
     {
       "id": "onyxia",

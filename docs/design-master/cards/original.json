@@ -4614,7 +4614,10 @@
       "detailDescription": "전투의 함성: 상대 다음 턴에 처음 사용하는 기본 비용 4 이상 카드의 비용 2 증가."
     },
     "proposal": null,
-    "approval": null
+    "approval": {
+      "decisionId": "D301",
+      "evidence": "cards/d301-nozdormu-replacement.json"
+    }
   },
   {
     "id": "onyxia",

@@ -1,0 +1,10 @@
+{
+  "decisionId": "D303",
+  "status": "CONFIRMED",
+  "taskId": "T008",
+  "scope": "기본판 첫 여정과 후속 확장팩 사이의 서사",
+  "principle": "여행자의 행동으로 생긴 변화는 인접 챕터뿐 아니라 여러 챕터 뒤의 사건에도 다시 영향을 줄 수 있다. 각 모험은 자체 사건을 마무리한다.",
+  "storylines": "개별 복선과 회수 챕터 미정",
+  "developmentHold": "D212",
+  "source": "SOURCES.md"
+}
