@@ -163,6 +163,10 @@ const replyModes = {
   'opening-sampled-light-screen': {seed: 0x90230000, repetitions: 3, nativeNodes: true, horizon: 20,
     balanced: true, prune: true, roots: true, referenceSearch: fastOpeningReference,
     turnSearch: {...fastOpeningReference, evaluation: 'selective-sampled-response'}},
+  'opening-style-aware-control-holdout': {seed: 0x90240000, repetitions: 128, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, referenceSearch: fastOpeningReference,
+    turnSearch: {...fastOpeningReference, visibleReply: true}, openingCurveMulligan: true,
+    openingStrategyGates: strategyGates, ownStrategies: ['control'], iidAttempt: 10, betting: true, maxCpuIncrease: .24},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;

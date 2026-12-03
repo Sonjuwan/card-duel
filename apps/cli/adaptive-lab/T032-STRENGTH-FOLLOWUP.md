@@ -186,3 +186,18 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-sampled-light-screen.jso
 이 두 수치는 범위를 설정하기 위한 근거로 사용했다. 별도 슬롯
 `0x90240000`의 4,608묶음에서 양의 효과 크기를 검증하고, 승점 알파는
 `0.05/(10×11)`과 CPU 증가 24% 기준을 유지한다.
+
+미드레인지·수비 독립 결과는 신규 18,432경기, 재사용 0건, 유효
+4,608묶음이었다. 승점 **+3.42%p**, 99.94% 구간 **+1.56~+5.30%p**로
+사전 하한에 미달했다. CPU는 2,010.379초에서 2,237.091초로
+**11.28% 증가**했고 95% 구간은 **10.37~12.17%**였다. 미드레인지
+관측치는 +3.60%p, 수비는 +3.23%p였다. 코드 `a9ba817`, 시드
+`3112305278`부터 `30997197`까지, 체크포인트의 SHA-256은
+`648c17b339fb0e24ac39aea79334fd23155e1e3b18cb7de3c38e1c80f296a46d`다.
+
+수비 36조건의 마지막 독립 확인을 사전 분기에 따라 실행한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-control-holdout.json" 2304 "$ledger" opening-style-aware-control-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-control-holdout.json" 2304 "$ledger" opening-style-aware-control-holdout
+```
