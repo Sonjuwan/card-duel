@@ -1,0 +1,62 @@
+/* D280 visual QA candidate. Board cells and the button hit boxes keep their geometry. */
+.game-main .duel-screen .arena-field .minion-row .battle-minion {
+  --oval-inset-x: 9%;
+  --oval-inset-y: 8%;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.game-main .duel-screen .arena-field .minion-row .battle-minion .minion-medallion {
+  inset: var(--oval-inset-y) var(--oval-inset-x) !important;
+  border-radius: 50% !important;
+  border: 2px solid #514132;
+  box-shadow: 0 2px 3px #241b16b0, 0 0 0 1px #d2be9582;
+}
+.game-main .duel-screen .arena-field .minion-row .battle-minion.is-ready:not(.has-taunt,.is-targeted,.is-drop-target) .minion-medallion {
+  box-shadow: var(--action-glow), 0 2px 3px #241b16b0;
+}
+.game-main .duel-screen .arena-field .minion-row .battle-minion.has-taunt .minion-taunt-frame,
+.game-main .duel-screen .arena-field .minion-row .battle-minion.has-shield::before {
+  inset: var(--oval-inset-y) var(--oval-inset-x);
+}
+.game-main .duel-screen .arena-field .minion-row .battle-minion .minion-status-icons {
+  inset: 6% 9% auto auto;
+}
+.game-main .duel-screen .arena-field .minion-row .battle-minion .minion-statline {
+  inset: auto 9% 6%;
+  width: auto;
+}
+.game-main .duel-screen .arena-field .minion-row .battle-minion .minion-statline > .stat {
+  width: clamp(20px, 45%, 35px); min-width: 0;
+  height: auto; aspect-ratio: 1;
+  font-size: clamp(13px, 2.6dvh, 24px);
+}
+/* The original stays sharp in the foreground; a soft copy fills the side margins. */
+.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art {
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::before,
+.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: inherit; background-position: center; background-repeat: no-repeat;
+}
+.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::before {
+  background-size: cover; filter: blur(5px) brightness(.83); transform: scale(1.1);
+}
+.game-main .duel-screen :is(.own-hand, .minion-medallion) .original-art > .painted-art::after {
+  background-size: contain;
+}
+.game-main .duel-screen .own-hand .battle-card:not(.faction-neutral,.faction-coin)::before {
+  padding: clamp(4.5px, 6.4cqi, 12px);
+}
+.game-main .duel-screen .own-hand .compact-hand-thumbnail:not(.faction-neutral,.faction-coin)::before {
+  padding: 3px;
+}
+.prairie-battle-scenery::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  backdrop-filter: contrast(.76) saturate(.90);
+  mask-image: radial-gradient(ellipse 51% 42% at 50% 49%, black 44%, transparent 100%);
+}

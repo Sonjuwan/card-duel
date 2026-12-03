@@ -1,0 +1,697 @@
+{
+  "decision": "D280",
+  "task": "T054",
+  "dateKST": "2026-12-03",
+  "disposition": "HOLD",
+  "kind": "isolated CSS validation candidate; production implementation pending",
+  "baseSource": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
+  "basePages": "7a3dc6fcdcefe86177197b5689d577e366003961",
+  "package": {
+    "version": "0.381.0",
+    "release": "f44acb7458d186efdcc9a0a7844f421eafe000c21f21145d0ec7d0232d3599c5"
+  },
+  "browser": "143.0.7499.0",
+  "geometry": [
+    {
+      "viewport": [
+        1769,
+        889
+      ],
+      "units": 14,
+      "hits": 14,
+      "statHits": 28,
+      "overlaps": 0,
+      "overflow": 0,
+      "sevenBySevenAttack": "attacker removed and target shield consumed",
+      "buttonWidth": 114.671875,
+      "ovalWidth": 94.046875,
+      "targetInset": 27.8125,
+      "applicationControlled": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "units": 14,
+      "hits": 14,
+      "statHits": 28,
+      "overlaps": 0,
+      "overflow": 0,
+      "sevenBySevenAttack": "attacker removed and target shield consumed",
+      "buttonWidth": 103.1875,
+      "ovalWidth": 84.625,
+      "targetInset": 26.78125,
+      "applicationControlled": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "units": 14,
+      "hits": 14,
+      "statHits": 28,
+      "overlaps": 0,
+      "overflow": 0,
+      "sevenBySevenAttack": "attacker removed and target shield consumed",
+      "buttonWidth": 72.140625,
+      "ovalWidth": 59.171875,
+      "targetInset": 19.796875,
+      "applicationControlled": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        768,
+        355
+      ],
+      "units": 14,
+      "hits": 14,
+      "statHits": 28,
+      "overlaps": 0,
+      "overflow": 0,
+      "sevenBySevenAttack": "attacker removed and target shield consumed",
+      "buttonWidth": 65.671875,
+      "ovalWidth": 53.859375,
+      "targetInset": 18.0234375,
+      "applicationControlled": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        640,
+        300
+      ],
+      "units": 14,
+      "hits": 14,
+      "statHits": 28,
+      "overlaps": 0,
+      "overflow": 0,
+      "sevenBySevenAttack": "attacker removed and target shield consumed",
+      "buttonWidth": 55.5,
+      "ovalWidth": 45.53125,
+      "targetInset": 15.2265625,
+      "applicationControlled": true,
+      "pageErrors": []
+    }
+  ],
+  "tutorial": [
+    {
+      "width": 1280,
+      "input": "touch",
+      "attackCenterError": 0.0,
+      "healthCenterError": 0.0,
+      "arrowsEndOutsideBoth": true,
+      "hp": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "width": 844,
+      "input": "touch",
+      "attackCenterError": 0.0,
+      "healthCenterError": 0.0,
+      "arrowsEndOutsideBoth": true,
+      "hp": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "width": 768,
+      "input": "touch",
+      "attackCenterError": 0.0,
+      "healthCenterError": 0.0,
+      "arrowsEndOutsideBoth": true,
+      "hp": [
+        "4",
+        "2"
+      ]
+    },
+    {
+      "width": 640,
+      "input": "touch",
+      "attackCenterError": 0.0,
+      "healthCenterError": 0.0,
+      "arrowsEndOutsideBoth": true,
+      "hp": [
+        "4",
+        "2"
+      ]
+    }
+  ],
+  "heroPower": [
+    {
+      "width": 1280,
+      "trace": {
+        "samples": 160,
+        "nearestTarget": 6.068892769826647,
+        "nearestOrigin": 0,
+        "middlePathSamples": 81,
+        "origin": [
+          679.0625,
+          556.40625
+        ],
+        "oval": [
+          645.921875,
+          281.65625
+        ]
+      },
+      "health": [
+        1,
+        18,
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "effects": [
+        "power:own",
+        "choice:own"
+      ]
+    },
+    {
+      "width": 640,
+      "trace": {
+        "samples": 227,
+        "nearestTarget": 4.322543074002257,
+        "nearestOrigin": 0,
+        "middlePathSamples": 117,
+        "origin": [
+          377,
+          257.5
+        ],
+        "oval": [
+          375.6875,
+          111.5
+        ]
+      },
+      "health": [
+        1,
+        18,
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "effects": [
+        "power:own",
+        "choice:own"
+      ]
+    }
+  ],
+  "hands": [
+    {
+      "width": 1280,
+      "allReady": true,
+      "frames": {
+        "faction-neutral": "0px",
+        "faction-warrior": "5.912px",
+        "faction-hunter": "5.912px",
+        "faction-druid": "5.912px",
+        "faction-warlock": "5.912px",
+        "faction-mage": "5.912px",
+        "faction-priest": "5.912px",
+        "faction-pirate": "5.912px",
+        "faction-shaman": "5.912px",
+        "faction-paladin": "5.912px"
+      }
+    },
+    {
+      "width": 844,
+      "allReady": true,
+      "frames": {
+        "faction-neutral": "0px",
+        "faction-warrior": "4.824px",
+        "faction-hunter": "4.824px",
+        "faction-druid": "4.824px",
+        "faction-warlock": "4.824px",
+        "faction-mage": "4.824px",
+        "faction-priest": "4.824px",
+        "faction-pirate": "4.824px",
+        "faction-shaman": "4.824px",
+        "faction-paladin": "4.824px"
+      }
+    }
+  ],
+  "failedPreparation": [
+    {
+      "width": 640,
+      "covered": [
+        "qa1-3",
+        "qa1-4",
+        "qa1-5"
+      ],
+      "recovered": 14
+    },
+    {
+      "width": 768,
+      "covered": [
+        "qa1-4",
+        "qa1-5"
+      ],
+      "recovered": 14
+    }
+  ],
+  "arena": [
+    {
+      "width": 1280,
+      "stage": null,
+      "scenery": false,
+      "filter": "none",
+      "mask": "none",
+      "handFit": "contain"
+    },
+    {
+      "width": 844,
+      "stage": null,
+      "scenery": false,
+      "filter": "none",
+      "mask": "none",
+      "handFit": "contain"
+    }
+  ],
+  "regular": {
+    "1280": [
+      {
+        "stage": 1,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 2,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 3,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 4,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 5,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 6,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 7,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 8,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 9,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 10,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 11,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 12,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 13,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 14,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 15,
+        "displayedExpectedArt": true
+      }
+    ],
+    "844": [
+      {
+        "stage": 1,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 2,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 3,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 4,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 5,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 6,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 7,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 8,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 9,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 10,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 11,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 12,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 13,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 14,
+        "displayedExpectedArt": true
+      },
+      {
+        "stage": 15,
+        "displayedExpectedArt": true
+      }
+    ]
+  },
+  "boss": {
+    "1280": [
+      {
+        "stage": "1",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 15.648,
+        "centerStdOriginal": 17.756
+      },
+      {
+        "stage": "2",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "3",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "4",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "5",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "6",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "7",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "8",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "9",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "10",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "11",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 6.287,
+        "centerStdOriginal": 8.283
+      },
+      {
+        "stage": "12",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "13",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "14",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "15",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 14.905,
+        "centerStdOriginal": 16.61
+      }
+    ],
+    "844": [
+      {
+        "stage": "1",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 6.574,
+        "centerStdOriginal": 8.618
+      },
+      {
+        "stage": "2",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "3",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "4",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "5",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "6",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "7",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "8",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "9",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "10",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "11",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 6.092,
+        "centerStdOriginal": 8.051
+      },
+      {
+        "stage": "12",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "13",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "14",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss"
+      },
+      {
+        "stage": "15",
+        "scenery": true,
+        "filter": "contrast(0.76) saturate(0.9)",
+        "mask": "radial-gradient(51% 42% at 50% 49%, rgb(0, 0, 0) 44%, rgba(0, 0, 0, 0) 100%)",
+        "handFit": "contain",
+        "boss": "boss",
+        "centerStdCandidate": 5.091,
+        "centerStdOriginal": 6.628
+      }
+    ]
+  },
+  "physicalDevices": [],
+  "tutorialBoard": {
+    "stage": null,
+    "scenery": false,
+    "filter": "none",
+    "mask": "none",
+    "handFit": "cover, auto max(103%, 426.22px), cover"
+  },
+  "cardAudit": {
+    "pool": 382,
+    "sharpForegroundDecodedAndContains": 382,
+    "visualSamples": [
+      "iron_bear",
+      "river_lizard",
+      "great_waraxe",
+      "iron_axe",
+      "senior_inventor",
+      "reef_scout"
+    ],
+    "visualFailure": "original iron_bear excludes legs; original weapons and figures have different composition from approved image"
+  },
+  "desktopMouseTutorial": "first summon via pointer/native-drag automation did not complete; no approval for this path",
+  "bundleHashes": {
+    "game.css": "5bc55d24582181be3f9289477e7ec8c4f9f3fe5ec7a524354151192cb9e6a9a1",
+    "game.js": "be76c7994ce8c8bab68b39ae0eb00d4ee00f47f0c4994e35a6fd343a943820d9",
+    "icon-192.png": "86c0051b33bdc477c1eec264ded9040dea066f26442e49277933d876acbe9d8c",
+    "icon-512.png": "a172217aecad11a3d1be37cb9129aad85408fccc0626bdfbcd1979aa15d92931",
+    "index.html": "13db8f11ab084e8aac51c1bc8845f901b6cc0cff8ef80193b4d09735a866bcbd",
+    "manifest.webmanifest": "33157d32a642993fafa17e4fe37ac0c3b753cbe11a0904415cb18dcab2fa6e0f",
+    "register.js": "5d520305eda39fc7693ff5517f0528b9cebc37647e1cdeb2de6e5444065cf80d",
+    "sw.js": "327e6eb819e9b2fcebaa0b477be27583eadb4ca298ae8ef7e39315ed40cc089a",
+    "version.json": "210fbf4767f756536e4fe7a9d4cc6e65bf2d96000153671e2333e7ea3ad26676"
+  }
+}
