@@ -255,3 +255,36 @@ SHA-256 해시는
 node apps/cli/adaptive-lab/compare.ts "$private/opening-next-turn-and-clear-v033-big-holdout.json" 432 '' opening-next-turn-and-clear-v033-big-holdout "$private/wayrune-v0.33.0.json"
 node apps/cli/adaptive-lab/compare.ts "$private/opening-next-turn-and-clear-v033-big-holdout.json" 2808 '' opening-next-turn-and-clear-v033-big-holdout "$private/wayrune-v0.33.0.json"
 ```
+
+## 32노드 상대 독립 검증 결과
+
+실행 코드 `0bb139b`. 신규 10,080경기, 재사용 0건, 유효
+2,520묶음이다. 전체 승점 차이는 **+4.77%p**, 양측 99.9868%
+구간 **+2.06~+7.54%p**였다. 양의 개선을 확인했으며 사전 기준
+하한 +5%p 초과에는 미달했다. 빅 상대와 미드레인지 상대의 관측
+차이는 각각 +4.56%p와 +4.98%p였다. 실행별 관측 차이는
++4.33%p와 +5.22%p였다.
+
+CPU는 1,968.027초에서 2,145.894초로 9.04% 증가했다. CPU의
+묶음 재표집 95% 구간은 7.85~10.25% 증가다. 5,040좌석 쌍 중
+3,849쌍의 행동열이 달랐고 상대 덱 변경 슬롯은 총 7,363개였다.
+
+18조건 각각의 첫 묶음을 재생했다. 36좌석 쌍 중 7쌍의 행동이 같고,
+22쌍은 행동이 다르지만 승점이 같았다. 상승 4쌍, 하락 3쌍이었다.
+시드 `4004130939`의 주술사 어그로 대 흑마법사 빅에서 기존
+AI는 파멸의 예언자를 냈고 후보는 영웅 능력을 썼다. 같은 상대와
+덱·좌석의 승점이 0에서 1로 바뀌었다.
+
+첫 시드 `3856204414`, 마지막 `3115806501`. 재개 파일은
+`opening-aggro-persistent-v033-big-midrange-opponent32-holdout.json`이고
+SHA-256 해시는
+`6b93744d4cb283ab977921ddf18ceab87721a510bd769f050c6a7d901e2684af`다.
+
+## v0.385.0 규칙과 다음 턴 후보 호환 재생
+
+v0.385.0 정식 소스는 v0.383.0과 엔진 소스 변경이 없으며
+v0.33.0 카드 파일의 해시도 같다. 다음 턴 후보를 정식 규칙
+변경이 반영된 별도 트리에 적용한 `48328d7`에서 전사·주술사·
+사제의 빅 상대 27개 개발 조건을 재생했다. 두 연구 엔진의 각
+108경기에서 행동열·승점·종료 턴 차이가 0건이었다.
+[정식 v0.385.0 검증](https://github.com/Sonjuwan/card-duel/blob/386314cac41e9ae79a8505b5aa902c50eed3952c/docs/design-master/verification/2026-12-04/v0384-combat-ui/v0385-conditional.md)
