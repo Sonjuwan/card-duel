@@ -38,6 +38,9 @@ export interface BotOptions{
   /** Offline research only. Budget and lookahead depth for the early same-turn search. */
   openingSearch?:{
     nodes:number; depth:number; positionCopy?:'plain'; beam?:number; visibleReply?:boolean;
+    alternateDevelopmentAndCombat?:boolean;
+    visibleCounterLethal?:boolean;
+    valueScheduledBoard?:boolean;
     transition?:{throughTurn:number; nodes:number; depth:number};
     exactLethalThrough?:number;
     evaluation?:'persistent'|'sampled-response'|'selective-sampled-response'|'sampled-rank';

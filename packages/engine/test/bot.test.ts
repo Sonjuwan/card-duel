@@ -108,6 +108,25 @@ test('opening tactical search verifies a five-attack lethal in the transition tu
   }
   assert.equal(state.winner,1);
 });
+test('opening counterlethal research option prefers a safe trade over a losing face attack', () => {
+  const state = ready();
+  state.turn = 11;
+  state.players[0].heroClass = 'hunter';
+  state.players[0].health = 15;
+  state.players[0].maxMana = 5;
+  state.players[0].board = [minion('enemy-a',3,6), minion('enemy-b',1,8), minion('enemy-c',1,2),
+    minion('enemy-d',3,4)].map(card => ({...card, originalOwner:0}));
+  state.players[1].health = 8;
+  state.players[1].board = [minion('own-a',6,1), minion('own-b',4,3), minion('own-c',2,5)];
+  const view = getPlayerView(state,1);
+  const search = {nodes:96, depth:4, positionCopy:'plain', visibleReply:true} as const;
+  const settings = {openingHorizon:20, openingBalancedBeam:true, openingPruneRoots:true, openingPruneOptions:true};
+  assert.deepEqual(rankBotActions(view,state.catalog,1,6,{...settings, openingSearch:search})[0],
+    {type:'attack',attackerId:'own-a',target:{kind:'hero',player:0}});
+  assert.deepEqual(rankBotActions(view,state.catalog,1,6,{...settings,
+    openingSearch:{...search, visibleCounterLethal:true}})[0],
+    {type:'attack',attackerId:'own-b',target:{kind:'minion',instanceId:'enemy-d'}});
+});
 test('plain bot position copies preserve legal results and early action rankings', () => {
   const state = ready();
   state.players[0].board = [{...minion('guard',2,4), originalOwner:0, keywords:['taunt']}];

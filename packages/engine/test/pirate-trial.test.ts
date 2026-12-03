@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createPirateTrial } from '../../../apps/cli/pirate-playtest.ts';
 import { CardStore } from '../../../apps/server/card-store.ts';
+import { rankBotActions } from '../src/bot.ts';
 import { applyAction, getPlayerView, validateDeck } from '../src/engine.ts';
 import { boardReservations, publicBoardSlots, pirateTrialId as id } from '../src/pirate-trial.ts';
 import type { Action, GameState, Minion, PlayerId, Target } from '../src/types.ts';
@@ -42,6 +43,23 @@ test('trial IDs and decks are isolated from the original catalog',()=>{
     assert.throws(()=>validateDeck({heroClass:'warrior',cards},original));
     assert.ok(cards.some(k=>original[k]?.kind==='minion'));
   }
+});
+
+test('opening research can value a paid delayed minion without changing its arrival time', () => {
+  const f=fixture();
+  f.state.players[0].mana=1;
+  f.state.players[0].hand=[{cardId:id('advance_boarder'),instanceId:'boarder'}];
+  const view=getPlayerView(f.state,0);
+  const openingSearch={nodes:96,depth:4,positionCopy:'plain'} as const;
+  assert.equal(rankBotActions(view,f.state.catalog,0,6,{openingSearch})[0].type,'endTurn');
+  const [action]=rankBotActions(view,f.state.catalog,0,6,{openingSearch:{...openingSearch,valueScheduledBoard:true}});
+  assert.ok(action.type==='playCard');
+  assert.equal(action.instanceId,'boarder');
+  f.act(action);
+  assert.equal(f.state.players[0].board.length,0);
+  assert.deepEqual(boardReservations(f.state,0).map(reservation=>reservation.cardId),[id('advance_boarder')]);
+  f.round();
+  assert.equal(f.state.players[0].board[0].cardId,id('advance_boarder'));
 });
 
 test('delayed arrivals occupy their chosen slots through deaths and checkpoint cloning',()=>{

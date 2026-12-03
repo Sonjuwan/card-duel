@@ -6,6 +6,7 @@ import { botSearchConfig, DEFAULT_BOT_WEIGHTS } from './bot-profile.ts';
 import type { BotOptions, BotWeights } from './bot-profile.ts';
 import { practiceDeck } from './practice-decks.ts';
 import {cardRoles} from './deck-strategies.ts';
+import { getHeroPower } from './hero-powers.ts';
 
 export const BOT_DIFFICULTIES=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25] as const;
 export type BotDifficulty=typeof BOT_DIFFICULTIES[number];
@@ -136,6 +137,20 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
   };
   return side(own,true)-side(enemy,false)+threat(enemy,own)-threat(own,enemy)+w.face*(30-enemy.health)+w.trade*(own.board.length-enemy.board.length);
 }
+// A reserved slot has already been paid for. Discount the known body because
+// it only arrives after another turn, and ignore pending effects without a slot.
+function scheduledBoardValue(state:GameState,actor:PlayerId,weights:Readonly<BotWeights>):number {
+  let value=0;
+  for (const reservation of state.pirateReservations??[]) {
+    if (reservation.owner!==actor || reservation.timing!=='start') continue;
+    const discount=.65**Math.max(1,Math.ceil((reservation.turn-state.turn)/2));
+    for (const slot of reservation.slots??[]) {
+      const card=state.catalog[slot.cardId];
+      if (card?.kind==='minion') value+=discount*(weights.body+card.attack*weights.attack+card.health*weights.durability);
+    }
+  }
+  return value;
+}
 type SearchNode={state:GameState;first:Action;value:number;bonus:number;rank:number;path?:Action[]};
 function stateKey(s:GameState):string{
   return JSON.stringify([s.phase,s.activePlayer,s.winner,s.players.map(p=>[p.health,p.armor,p.mana,p.heroAttack,p.heroAttacksRemaining,p.heroPowerUsed,p.pendingOverload,p.cardsPlayedThisTurn,p.weapon,p.hand.map(h=>[h.cardId,h.costDiscount??0,h.startDeckOwner,h.handAttack,h.handHealth,h.handKeywords,h.noPartRecursion]).sort(),p.secrets.map(h=>h.cardId).sort(),p.board.map(m=>[m.cardId,m.attack,m.health,m.maxHealth,m.attacksRemaining,m.frozenThroughTurn,m.silenced,[...m.keywords??[]].sort()]),p.deck.length,p.lastElementalPlayTurn,p.elementalStreak,p.heroAttackedMinionThisTurn,p.spellsPlayedThisTurn,p.collectibleDeaths,p.undeadDiedOwnTurn,p.undeadDiedOpponentTurn,p.partsPlayedThisTurn,p.partIdsThisTurn,p.partIdsUsed,p.reservedCosts,p.deployments])]);
@@ -169,6 +184,15 @@ function actionBonus(s:GameState,a:Action,actor:PlayerId):number{
     return card?.kind==='minion' ? .10 : card?.kind==='coin' ? -.12 : 0;
   }
   return a.type==='heroPower' ? .06 : 0;
+}
+
+function* alternateDevelopmentAndCombat(actions: Action[]): Generator<Action> {
+  const development = actions.filter(action => action.type !== 'attack' && action.type !== 'heroAttack');
+  const combat = actions.filter(action => action.type === 'attack' || action.type === 'heroAttack');
+  for (let index = 0; index < Math.max(development.length, combat.length); index++) {
+    if (development[index]) yield development[index];
+    if (combat[index]) yield combat[index];
+  }
 }
 function legalResult(s:GameState,actor:PlayerId,a:Action,apply=applyAction):GameState|null{
   try{return apply(s,actor,a);}catch(e){if(e instanceof RuleError)return null;throw e;}
@@ -294,8 +318,15 @@ function visibleCombatLoss(
   return Math.min(26, before - lowest);
 }
 
-/** Search only visible attacks, with normal engine resolution and no sampled cards. */
-function attackLethal(position: GameState, actor: PlayerId, expired: () => boolean): Action | undefined {
+function directPowerDamage(player: Player): number {
+  const {cost, effects} = getHeroPower(player);
+  const effect = effects[0];
+  return !player.heroPowerUsed && !player.heroPowerDisabled && player.mana >= cost && effects.length === 1
+    && effect?.kind === 'damage' && (effect.target === 'chosen' || effect.target === 'enemyHero') ? effect.amount : 0;
+}
+
+/** Search only visible attacks and, when requested, a public direct-damage power. */
+function attackLethal(position: GameState, actor: PlayerId, expired: () => boolean, powers = false): Action | undefined {
   const enemy = (1 - actor) as PlayerId;
   let remaining = 48;
   const seen = new Set<string>();
@@ -307,13 +338,15 @@ function attackLethal(position: GameState, actor: PlayerId, expired: () => boole
       ? own.heroAttacksRemaining * (own.heroAttack + (own.weapon?.attack ?? 0)) : 0;
     const minions = own.board.reduce((sum, minion) => sum + (minion.frozenThroughTurn === undefined
       ? minion.attacksRemaining * minion.attack : 0), 0);
-    if (hero + minions < target.health + target.armor) return;
+    const powerDamage = powers ? directPowerDamage(own) : 0;
+    if (hero + minions + powerDamage < target.health + target.armor) return;
     const key = stateKeyV2(state);
     if (seen.has(key)) return;
     seen.add(key);
     const attacks = optimizedOptions(state, actor, true)
-      .filter(action => action.type === 'attack' || action.type === 'heroAttack')
-      .map(action => ({action, priority:action.target.kind === 'hero' ? 1000 : minionTradePriority(state, actor, action)}))
+      .filter(action => action.type === 'attack' || action.type === 'heroAttack' || (powerDamage > 0 && action.type === 'heroPower'))
+      .map(action => ({action, priority:'target' in action && action.target?.kind === 'hero'
+        || action.type === 'heroPower' && !action.target ? 1000 : minionTradePriority(state, actor, action)}))
       .sort((a,b) => b.priority - a.priority);
     for (const {action} of attacks) {
       if (remaining === 0 || expired()) break;
@@ -328,6 +361,21 @@ function attackLethal(position: GameState, actor: PlayerId, expired: () => boole
     }
   };
   return visit(position, 8)?.[0];
+}
+
+function visibleCounterLethal(position: GameState, actor: PlayerId, expired: () => boolean): boolean {
+  const enemy = (1 - actor) as PlayerId;
+  if (position.phase === 'finished') return position.winner === enemy;
+  if (position.pendingChoice || expired()) return false;
+  const threat = position.players[enemy];
+  const own = position.players[actor];
+  const combat = threat.board.reduce((sum,minion) => sum + minion.attack * (minion.keywords?.includes('windfury') ? 2 : 1), 0)
+    + 2 * (threat.weapon?.attack ?? 0);
+  if (combat + 3 < own.health + own.armor) return false;
+  const reply = position.activePlayer === actor ? legalResult(position, actor, {type:'endTurn'}, applyProjectedAction) : position;
+  if (!reply || reply.rng !== position.rng || reply.pendingChoice) return false;
+  if (reply.phase === 'finished') return reply.winner === enemy;
+  return !!attackLethal(reply, enemy, expired, true);
 }
 
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
@@ -365,7 +413,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   }
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
-    return weightedValue(r,actor,w,adaptive);
+    const currentValue=weightedValue(r,actor,w,adaptive);
+    return openingSearch?.valueScheduledBoard&&r.phase==='playing' ? currentValue+scheduledBoardValue(r,actor,w) : currentValue;
   };
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
@@ -433,7 +482,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         const scores=new Map(actions.map(action=>[action,Math.max(0,minionTradePriority(node.state,actor,action))]));
         actions.sort((a,b)=>scores.get(b)!-scores.get(a)!);
       }
-      return {node,actions:actions.values()};
+      return {node,actions:openingSearch?.alternateDevelopmentAndCombat
+        ? alternateDevelopmentAndCombat(actions) : actions.values()};
     });
     while(active.length){
       for(let i=0;i<active.length;){
@@ -563,7 +613,15 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const selected=reranked.filter(x=>x.rank>threshold);
     return [...selected.map(x=>x.first),end,...ranked.filter(x=>!selected.some(y=>y.first===x.first)).map(x=>x.first)];
   }
-  return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
+  const promising = ranked.filter(node => node.value > base + .06);
+  const preferred = [...promising.map(node => node.first), end, ...ranked.filter(node => node.value <= base + .06).map(node => node.first)];
+  if (openingSearch?.visibleCounterLethal && view.opponent.secretCount === 0
+      && visibleCounterLethal(promising[0]?.state ?? s, actor, expired)) {
+    const defensive = ranked.slice(0, 8).find(node => node !== promising[0] && !visibleCounterLethal(node.state, actor, expired));
+    const alternative = defensive?.first ?? (promising.length && !visibleCounterLethal(s, actor, expired) ? end : undefined);
+    if (alternative && !expired()) return [alternative, ...preferred.filter(action => action !== alternative)];
+  }
+  return preferred;
 }
 /** Difficulty changes decisions, never resources or rules. The expert searches
  * two consecutive actions in a bounded beam, then replans after the real result. */

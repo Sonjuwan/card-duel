@@ -17,9 +17,15 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', rulePath] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
 const fastOpeningReference = {nodes:96, depth:4, positionCopy:'plain'} as const;
 const strategyGates = {curve:['aggro','control','big'], reply:['aggro','midrange','control']} as const;
+const integratedOpening = {...fastOpeningReference, visibleReply: true} as const;
+const integratedComparison = {
+  nativeNodes: true, horizon: 20, balanced: true, prune: true, roots: true,
+  referenceSearch: integratedOpening, referenceIntegratedOpening: true,
+  openingCurveMulligan: true, openingStrategyGates: strategyGates,
+} as const;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -174,6 +180,21 @@ const replyModes = {
     balanced: true, prune: true, roots: true, referenceSearch: {nodes:96, depth:4},
     turnSearch: {...fastOpeningReference, visibleReply: true}, openingCurveMulligan: true, openingStrategyGates: strategyGates,
     iidAttempt: 11, betting: true, minCpuSaving: .08, minScoreGain: .01},
+  'opening-extended-integrated-screen': {...integratedComparison, seed: 0x90300000, repetitions: 2,
+    horizon: 30, referenceHorizon: 20, turnSearch: integratedOpening},
+  'opening-wide-integrated-screen': {...integratedComparison, seed: 0x90310000, repetitions: 2,
+    turnSearch: {...integratedOpening, nodes: 176, beam: 8}},
+  'opening-integrated-parity': {...integratedComparison, seed: 0x90320000, repetitions: 1,
+    turnSearch: integratedOpening},
+  'opening-continuation-mix-screen': {...integratedComparison, seed: 0x90350000, repetitions: 2,
+    turnSearch: {...integratedOpening, alternateDevelopmentAndCombat: true}},
+  'opening-aggro-wide-and-defense-screen': {...integratedComparison, seed: 0x903c0000, repetitions: 1,
+    ownStrategies: ['aggro'], balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, nodes: 176, beam: 8, visibleCounterLethal: true}},
+  'opening-pirate-scheduled-board-holdout': {...integratedComparison, seed: 0x90400000, repetitions: 32,
+    ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 12, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, valueScheduledBoard: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
@@ -184,7 +205,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownStrategies, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownStrategies, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -225,7 +246,9 @@ const cells = professions.flatMap((hero, index) => {
   && (!rolloutControlBody || cell.own === 'control')
   && (!ownStrategies || ownStrategies.includes(cell.own)));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
-if (balancedAllClassPairs && cells.length !== professions.length ** 2 * strategies.length ** 2) {
+const expectedCoverage = (ownHero ? 1 : professions.length) * professions.length
+  * (ownStrategies?.length ?? strategies.length) * strategies.length;
+if (balancedAllClassPairs && cells.length !== expectedCoverage) {
   throw Error('Coverage comparison requires every class and strategy fixture.');
 }
 
@@ -247,6 +270,8 @@ const plan = {
   ...(traceActions && {traceActions}),
   ...(minCpuSaving !== undefined && {minCpuSaving}),
   ...(referenceSearch && {referenceSearch}),
+  ...(referenceHorizon !== undefined && {referenceHorizon}),
+  ...(referenceIntegratedOpening && {referenceIntegratedOpening: true}),
   ...(minScoreGain !== undefined && {minScoreGain}),
   ...(maxCpuIncrease !== undefined && {maxCpuIncrease}),
   ...(timed && {timingOrder: 'balanced-by-seat-and-group'}),
@@ -401,9 +426,11 @@ async function group(index: number, worker: Worker): Promise<Group> {
     const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
     const baseline = {...job, strength: referenceStrength, trace: false,
       ...(referenceTurnSearch && {
-        openingSearch: referenceTurnSearch, openingHorizon: horizon,
+        openingSearch: referenceTurnSearch, openingHorizon: referenceHorizon ?? horizon,
         openingPruneRoots: roots, openingPruneOptions: prune, openingBalancedBeam: balanced,
-      }), trackTrades, trackOpeningEvidence: evidenceScale !== undefined, trackOpeningMinion,
+      }),
+      ...(referenceIntegratedOpening && {openingCurveMulligan: true, openingStrategyGates}),
+      trackTrades, trackOpeningEvidence: evidenceScale !== undefined, trackOpeningMinion,
       aggroEvidenceScale: confidence ? evidenceScale : undefined, cheapMinionEvidenceOnly: center,
       publicDeckEvidence: confidence || forecast || inferredBigFace || passEvidence ? deckEvidence.get(cell.opponent) : undefined,
       openingReply: forecast ? openingReply : undefined};
@@ -529,7 +556,7 @@ const interval = delta === null ? null : iidAttempt === undefined
   ? [Math.max(-1, delta - error), Math.min(1, delta + error)] : betting ? pairedBetting(valid, plan.alpha) : pairedBernstein(valid, plan.alpha);
 const reused = rows.reduce((sum, row) => sum + (row.reused ?? 0), 0);
 const actionTraceMismatches = rows.reduce((sum, row) => sum + (row.actionTraceMismatches ?? 0), 0);
-const cpuSaving = (minCpuSaving !== undefined || maxCpuIncrease !== undefined) && interval !== null
+const cpuSaving = (minCpuSaving !== undefined || maxCpuIncrease !== undefined || minScoreGain !== undefined) && interval !== null
   ? pairedCpuSaving(rows.map(row => [row.baselineCpuMicros!, row.candidateCpuMicros!])) : null;
 const meetsCostGoal = minCpuSaving === undefined || !cpuSaving || !interval ? null
   : interval[0] > -plan.effect && cpuSaving.interval[0] > minCpuSaving
@@ -539,7 +566,7 @@ const meetsIntegratedGoal = minScoreGain === undefined || minCpuSaving === undef
   : interval[0] > minScoreGain && cpuSaving.interval[0] > minCpuSaving
     && cpuSaving.halves.every(saving => saving >= minCpuSaving);
 const meetsStrengthGoal = maxCpuIncrease === undefined || !cpuSaving || !interval ? null
-  : interval[0] > plan.effect && cpuSaving.interval[0] > -maxCpuIncrease
+  : interval[0] > (minScoreGain ?? plan.effect) && cpuSaving.interval[0] > -maxCpuIncrease
     && cpuSaving.halves.every(saving => saving >= -maxCpuIncrease);
 console.log(JSON.stringify({
   mode: plan.mode, engine: plan.engine, cardHash: plan.cardHash, fixtures: cells.length,
@@ -553,6 +580,9 @@ console.log(JSON.stringify({
   ...(minCpuSaving !== undefined && minScoreGain === undefined && {cpuSaving, meetsCostGoal}),
   ...(minCpuSaving !== undefined && minScoreGain !== undefined && {cpuSaving, meetsIntegratedGoal}),
   ...(maxCpuIncrease !== undefined && {cpuSaving, meetsStrengthGoal}),
+  ...(minScoreGain !== undefined && minCpuSaving === undefined && maxCpuIncrease === undefined && {
+    cpuSaving, meetsScoreGain: interval ? interval[0] > minScoreGain : null,
+  }),
   ...((tradeCounterfactual || faceCounterfactual) && {
     forcedTrades: rows.reduce((sum,row)=>sum+(row.forcedTrades??0),0),
     forcedWins: rows.reduce((sum,row)=>sum+(row.forcedWins??0),0),
