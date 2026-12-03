@@ -368,13 +368,22 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       if(state.phase!=='playing'||state.pendingChoice)return null;
       const reply=state.activePlayer===actor?legalResult(state,actor,end):state;
       if(!reply||reply.phase!=='playing'||reply.pendingChoice)return null;
-      const before=weightedValue(reply,actor,w,adaptive);
+      const hand=reply.players[enemy].hand;
+      const hidden=opening.possibleSpell&&hand.find(card=>card.instanceId.startsWith('__bot_'));
+      const targetState=hidden&&opening.possibleSpell ? {
+        ...reply, players:reply.players.map((player,side)=>side===enemy?{
+          ...player, hand:hand.map(card=>card===hidden?{...card,cardId:opening.possibleSpell!}:card),
+        }:player) as GameState['players'],
+      } : reply;
+      const before=weightedValue(targetState,actor,w,adaptive);
       let worst=0, tested=0;
-      const attacks=options(reply,enemy,true).filter(action=>action.type==='attack'&&action.target.kind==='minion');
-      if(opening.prioritizeThreats)attacks.sort((a,b)=>minionTradePriority(reply,enemy,b)-minionTradePriority(reply,enemy,a));
-      for(const action of attacks){
+      const replies=options(targetState,enemy,true);
+      const attacks=replies.filter(action=>action.type==='attack'&&action.target.kind==='minion');
+      if(opening.prioritizeThreats)attacks.sort((a,b)=>minionTradePriority(targetState,enemy,b)-minionTradePriority(targetState,enemy,a));
+      const removal=hidden&&replies.find(action=>action.type==='playCard'&&action.instanceId===hidden.instanceId);
+      for(const action of removal?[removal,...attacks]:attacks){
         if(tested++===opening.nodesPerMove||expired())break;
-        const after=legalResult(reply,enemy,action);
+        const after=legalResult(targetState,enemy,action);
         if(after)worst=Math.min(worst,weightedValue(after,actor,w,adaptive)-before);
       }
       return worst;

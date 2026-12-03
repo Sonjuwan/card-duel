@@ -349,3 +349,14 @@ node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-reference-holdout.
 node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-reference-holdout.json" 616 "$ledger" evidence-deck-reference-holdout
 node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-confidence-screen.json" 308 "$ledger" evidence-deck-confidence-screen
 ```
+
+다음 후보는 기준 덱 추정 결과로 대응 가중치를 다시 조정하는 대신
+반격 후보 자체를 바꾼다. 상위 두 상대 유형의 확률 차가 20%p 이상일 때
+공개 카드 빈도상 가능한 제압 주문 하나를 고르고, 가상의 상대 손패
+한 칸에만 놓아 다음 턴 후보에 포함한다. 대조군은 같은 분류기와
+공개 하수인 반격만 사용한다. 양쪽 탐색 노드는 16으로 맞췄으며,
+실제 비공개 상대 손패·덱·난수에는 접근하지 않는다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-forecast-screen.json" 308 "$ledger" evidence-forecast-screen
+```

@@ -73,6 +73,7 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     faceEvidenceThroughTurn?: number;
     centerOpponentEvidence?: boolean;
     publicDeckEvidence?: PublicDeckEvidence;
+    forecastRemoval?: boolean;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -81,7 +82,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, forecastRemoval, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -117,9 +118,23 @@ export function adaptiveMatch(
       &&attack(view.self.board)-attack(view.opponent.board)>=3;
     if(pressure)adaptiveWeights.face += .20;
     const rankVersion=view.turn<=8?openingRankVersion:undefined;
+    let possibleSpell: string | undefined;
+    if(forecastRemoval&&publicDeckEvidence&&openingReply&&view.turn<=8&&view.opponent.handCount>0){
+      const types=[...strategies].sort((a,b)=>estimated[b]-estimated[a]);
+      if(estimated[types[0]]-estimated[types[1]]>=.20){
+        let best=-Infinity;
+        for(const [id, evidence] of Object.entries(publicDeckEvidence)){
+          const card=cards[id];
+          const likelihood=evidence[types[0]];
+          if(likelihood<=best||card?.kind!=='spell'||card.cost>view.opponent.maxMana+1||cardRoles(card,cards).removal<=0)continue;
+          best=likelihood;
+          possibleSpell=id;
+        }
+      }
+    }
     const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, ...searchOptions,
       policyVersion: rankVersion ?? options?.policyVersion,
-      openingReply: openingReply && {...openingReply, observe: (changed, gain) => {
+      openingReply: openingReply && {...openingReply, possibleSpell, observe: (changed, gain) => {
         opening.examined++;
         if (changed) {opening.changed++; opening.gains += gain;}
       }},
