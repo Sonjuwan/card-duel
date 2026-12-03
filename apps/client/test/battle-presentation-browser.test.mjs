@@ -24,6 +24,9 @@ function saved(secret,behind,ranged,version=hash,queueDemo=false){
     state.players[0].hand=[{cardId:'wisp',instanceId:'queued-summon'}];
     state.players[1].health=30;
   }
+  if(queueDemo==='full-hand'){
+    state.players[0].hand=Array.from({length:10},(_,i)=>({cardId:'__coin',instanceId:'focus-test-'+i}));
+  }
   state.players[1].secrets=secret?[{cardId:secret,instanceId:'armed-secret'},{cardId:'ice_block',instanceId:'hidden-secret'}]:[];
   return {version:3,seen:true,started:true,current:0,completed:[],finished:false,skipped:false,
     battle:{firstLessonRevision:1,hash:version,index:0,state,shown:['0','1','2','3']}};
@@ -216,4 +219,20 @@ test('a melee weapon steps forward and holds a fixed pose before contact',{timeo
   const held=frames.filter(frame=>frame.now>=last.now-200);
   assert.ok(held.length>=2 && held.at(-1).now-held[0].now>=100);
   assert.ok(held.every(frame=>frame.distance>5 && Math.abs(frame.distance-last.distance)<.35));
+});
+
+test('keyboard focus leaves every card in the desktop hand reachable by pointer',{timeout:30000},async t=>{
+  const {page}=await open(t,undefined,false,false,false,hash,'full-hand');
+  const cards=page.locator('.battle-hand .battle-card');
+  await page.mouse.move(2,2);
+  await cards.first().press('Shift');
+  await page.waitForFunction(()=>document.activeElement?.matches('.battle-card:focus-visible'));
+  const reachable=await cards.evaluateAll(nodes=>nodes.map(node=>{
+    const r=node.getBoundingClientRect();
+    for(const y of [.4,.96])for(let i=1;i<20;i++){
+      if(node.contains(document.elementFromPoint(r.x+r.width*i/20,r.y+r.height*y)))return true;
+    }
+    return false;
+  }));
+  assert.deepEqual(reachable,Array(10).fill(true));
 });

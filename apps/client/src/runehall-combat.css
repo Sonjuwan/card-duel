@@ -47,6 +47,10 @@
     transform-origin:bottom center;transition:transform 110ms ease-out;
   }
   .game-main .duel-screen.preview-compact .arena-field .own-hand .hand-card-slot:focus-within{z-index:2}
+  /* Lift keyboard focus so the next overlapping card still has a pointer target. */
+  .game-main .duel-screen.preview-compact:not([data-dragging]) .arena-field .own-hand .hand-card-slot:not(:hover):has(>.battle-card:focus-visible){
+    translate:0 -14%;
+  }
   .game-main .duel-screen.preview-compact .battle-drag-layer{
     position:absolute;inset:0 var(--side-gutter);z-index:100;
     pointer-events:none;clip-path:inset(0);
