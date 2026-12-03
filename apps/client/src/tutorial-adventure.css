@@ -12,26 +12,30 @@
 
 .lobby-main.adventure-training-map{
   position:relative;isolation:isolate;min-height:100dvh;display:grid;align-items:center;overflow:hidden;
-  background:linear-gradient(170deg,#a3d4ec 0%,#dce9cc 55%,#779852 100%);
+  background:linear-gradient(0deg,#31251e26,transparent 58%),url('./assets/tutorial-yard/entrance.webp') center / cover,#a78c60;
 }
-.adventure-training-map .rh-live-backdrop{
-  opacity:.64;
-  background:transparent;
+.adventure-training-map>section:has(.adventure-training-stops){
+  width:min(70vw,54rem);box-sizing:border-box;align-self:center;margin:auto;
+  padding:clamp(12px,1.8vw,26px);border:3px double #a67d4e;border-radius:9px;
+  color:#fff3d8;background:repeating-linear-gradient(2deg,#d6a36a0a 0 1px,transparent 2px 7px),
+    linear-gradient(110deg,#493227f7,#37261df7 58%,#50372af7);
+  box-shadow:inset 0 0 0 3px #563926,0 6px 18px #29180e86;
 }
-.adventure-training-map .rh-live-backdrop::after{
-  background:linear-gradient(165deg,#d7eeff40,#ffecab4d 65%,#9bbc7c74);
-}
-.adventure-training-stops::before{
-  content:"";position:absolute;inset:50% 5% auto;border-top:2px dashed #92794a;pointer-events:none;
-}
+.adventure-training-map .adventure-training-stops{gap:clamp(5px,1vw,12px)}
 .adventure-training-stops button{
-  position:relative;color:#26341f;border:1px solid #a38c53;background:#fae6aa;
+  position:relative;box-sizing:border-box;min-height:44px;line-height:1.25;
+  padding:clamp(8px,1.6dvh,16px) 7px;gap:.16em;border:1px solid #b79560;border-radius:4px;
+  color:#322318;background:linear-gradient(110deg,#f4e5c6,#ebd3a4);box-shadow:0 2px 3px #1b100c77;
 }
-.adventure-training-stops button[aria-current=step]{
-  background:#fff0bd;outline:2px solid #6a7736;outline-offset:1px;
-}
-.adventure-training-stops button:disabled{background:#e1d7bc;color:#594b34}
-
+.adventure-training-stops button strong{font-size:1.1em}
+.adventure-training-stops button .training-location,.adventure-training-stops button strong+span{font-size:.85em;font-weight:500}
+.adventure-training-stops button small{margin-top:.15em;font-weight:700;color:#664020}
+.adventure-training-stops button[aria-current=step]{outline:2px solid #f3bf62;outline-offset:1px;background:#fff0cd}
+.adventure-training-stops button:disabled{color:#4e463e;background:#c9bdab;box-shadow:none}
+.adventure-training-stops button:disabled small{color:#4e463e}
+.adventure-training-stops button:focus-visible{outline:3px solid #a0e7ff;outline-offset:2px}
+@media (hover:hover){.adventure-training-stops button:enabled:hover{background:#fff3d6}}
+@media(max-width:620px){.adventure-training-map>section:has(.adventure-training-stops){width:91vw}}
 
 .adventure-training-map .inline-offline-notice #solo-app-banner{box-shadow:none;margin-block:.3rem!important}
 .adventure-training-map .inline-offline-notice #solo-app-banner #solo-app-banner-body{max-height:44px}
@@ -109,9 +113,6 @@
 }
 .tutorial-map-header .tutorial-map-back{justify-self:start;min-height:34px;padding:4px 8px}
 .tutorial-map-header h1{margin:0}
-.adventure-training-map>section:has(.tutorial-map-header){
-  align-self:start;margin-block:clamp(6px,2dvh,16px) auto;
-}
 
 .adventure-training-map>section.tutorial-first-result{
   color:#19251c;background:#fff3d2;display:flex;flex-direction:column;gap:8px
@@ -143,4 +144,30 @@
   from {transform:translate(-50%,-50%) scale(.25);opacity:0}
   38%,65% {transform:translate(-50%,-50%) translate(calc(var(--reward-index)*84%),calc(var(--reward-index)*5%)) rotate(calc(var(--reward-index)*9deg));opacity:1}
   to {transform:translate(-50%,-50%) translateX(calc(var(--reward-index)*14%));opacity:1}
+}
+
+/* The same village yard is seen from the gate on the map and from above during training. */
+.game-main.tutorial-field{
+  --training-ground:url('./assets/tutorial-yard/battle.webp');
+}
+.game-main.tutorial-field .duel-screen.preview-compact :is(.battle-arena.classic-table,.mulligan-arena.classic-mulligan),
+.game-main.tutorial-field .battle-opening{
+  background:linear-gradient(#30241419,#30241420),var(--training-ground) center / 100% 100%,#b48a53;
+}
+.game-main.tutorial-field .duel-screen.preview-compact .classic-mulligan>.table-decor{opacity:0}
+.game-main.tutorial-field .duel-screen.preview-compact .arena-field>.arena-board:not(.drop-ready){
+  background:transparent;box-shadow:none;
+}
+.game-main.tutorial-field .duel-screen.preview-compact .arena-field :is(.empty-board,.zone-caption){
+  color:#fff6e0;text-shadow:0 1px 2px #2e1d12,0 0 4px #261b0d;
+}
+
+@media (orientation:landscape) and (max-height:540px){
+  .adventure-training-map>section:has(.adventure-training-stops)>button{align-self:flex-start}
+}
+@media (orientation:landscape) and (max-height:340px){
+  .adventure-training-map>section:has(.adventure-training-stops){width:min(84vw,47rem);padding:6px 10px}
+  .adventure-training-map .adventure-training-stops{flex:none;overflow:visible;gap:4px;margin:4px 0}
+  .adventure-training-stops button{font-size:12px;padding:3px 5px}
+  .adventure-training-map .adventure-training-controls{margin-top:4px}
 }

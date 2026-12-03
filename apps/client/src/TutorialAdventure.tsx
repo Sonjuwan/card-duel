@@ -8,8 +8,6 @@ import {BattleCard} from './battle-pieces.tsx';
 import {Battle} from './Battle.tsx';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {LandscapeExperience} from './LandscapeExperience.tsx';
-import {RunehallBackdrop} from './RunehallBackdrop.tsx';
-import {homeTheme} from './world-themes.ts';
 import {catalog,catalogHash} from './data.ts';
 import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import {encounters,startTutorialBattle,tutorialOpponentAction,tutorialMove,tutorialRoom,tutorialCatalog} from './tutorial-adventure.ts';
@@ -109,7 +107,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const completedFinal=screen==='result'&&(skippedReward||index===lastEncounter&&state?.winner===0);
   const unlocked=(i:number)=>i===0||progress.completed.includes(i-1);
   return <main className="lobby-main adventure-training-map" data-game-viewport="landscape">
-    <RunehallBackdrop world={homeTheme()} animated={false}/><LandscapeExperience/>
+    <LandscapeExperience/>
     <section aria-label="튜토리얼 모험 지도" className={completedFinal?"tutorial-completion":screen==='result'&&index===0?"tutorial-first-result":undefined}>
       {screen==='map'&&chapterPickerEnabled?<header className="tutorial-map-header">
         <button type="button" className="secondary tutorial-map-back" onClick={leave}>뒤로</button>
@@ -138,7 +136,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
       </>:<>{progress.finished&&<button onClick={()=>open(0)}>1판부터 다시 하기</button>}<ol className="adventure-training-stops">{encounters.map((entry,i)=><li key={entry.title}>
         <button disabled={!unlocked(i)} aria-current={i===progress.current?'step':undefined}
           onClick={()=>open(i,progress.battle?.index===i)}>
-          <strong>{entry.location}</strong><span>{entry.title}</span><span>{entry.opponent}</span>
+          <span className="training-location">{entry.location}</span><strong>{entry.title}</strong><span>{entry.opponent}</span>
           <small>{progress.battle?.index===i?'이어하기':progress.completed.includes(i)?'다시 플레이':unlocked(i)?'도전':'잠김'}</small>
         </button></li>)}</ol></>}
       <div className="adventure-training-controls">{(screen!=='map'||!chapterPickerEnabled)&&

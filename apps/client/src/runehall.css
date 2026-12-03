@@ -142,7 +142,7 @@
   .lobby-main.preview-lobby .runehall-home .rh-main-actions .rh-primary{min-height:37px}
 }
 
-.lobby-main:not(:has(.runehall-home)){
+.lobby-main:not(.adventure-training-map):not(:has(.runehall-home)){
   background:radial-gradient(ellipse at 50% 5%,#485268,#303849 56%,#252d3a);
 }
 .lobby-main :is(.lobby-dialog,.preview-progress,.slot-entry-card,.preview-developer,.deck-sidebar,.catalog-inline-filters),
