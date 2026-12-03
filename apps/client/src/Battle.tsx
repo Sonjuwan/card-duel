@@ -28,7 +28,8 @@ import type { PlaybackCue } from './battle-playback.ts';
 import type {PresentationFrame} from './battle-presentation-plan.ts';
 import {KeywordGains,RangedProjectile,PresentationAttack,PresentationSecret} from './battle-presentation-view.tsx';
 import { BattleEffects } from './battle-fx.tsx';
-import {SpellPowerLink} from './SpellPowerLink.tsx';
+import {hasActiveHandBonus} from './hand-conditional-cues.ts';
+import {OpponentPowerReveal} from './summon-reveal.tsx';
 import {activeSpellPower,spellPowerCue} from './spell-power-cues.ts';
 import { SummonReveal } from './summon-reveal.tsx';
 import { resultSoundTransition,playBattleResultSound,playBattleSound,playBattleDepartureSound,stopBattleSound,playCinematicSound,playTurnReadySound } from './battle-sound.ts';
@@ -217,6 +218,8 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
   },[compactUi]);
   const handOpen=wideHand||foldedHandOpen;
   const spellPower=activeSpellPower(room.state?.self.board??[],catalog);
+  const [collapsedChoice,setCollapsedChoice]=useState<number>();
+  const expandChoiceRef=useRef<HTMLButtonElement>(null);
   const previousSpellPower=useRef(0);
   const [spellPowerFlash,setSpellPowerFlash]=useState(0);
   useEffect(()=>{
@@ -324,7 +327,11 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
   const visual=room.animationSpeed!=='instant'&&motion?.revision===s?.revision&&(!room.animation||cue?.animation.revision===motion?.revision)?motion:null;
   useEffect(()=>{setHandOpen(false);},[acceptedPhase,room.code]);
   const active=!!s&&s.phase==='playing'&&!s.choicePending&&s.activePlayer===seat&&connected&&opponentReady&&!inputBlocked;
-  const ownChoiceOpen=!!s&&s.phase==='playing'&&((!playing&&!!s.choicePending&&!!s.self.pendingChoice?.length&&connected&&opponentReady)||selected?.kind==='cardChoice');
+  const deckChoice=!!s?.self.pendingChoice?.length&&!s.self.handChoice;
+  const choiceCollapsed=deckChoice&&s?.revision===collapsedChoice;
+  const ownChoiceOpen=!!s&&s.phase==='playing'&&((!playing&&!choiceCollapsed&&!!s.choicePending&&!!s.self.pendingChoice?.length&&connected&&opponentReady)||selected?.kind==='cardChoice');
+  useEffect(()=>{if(choiceCollapsed)expandChoiceRef.current?.focus();},[choiceCollapsed]);
+  useEffect(()=>{setCollapsedChoice(undefined);},[room.code]);
   // End-of-match results are a genuine modal. The next/new game controls
   // receive focus when playback ends; Tab must not navigate the hidden arena.
   useEffect(()=>{
@@ -844,7 +851,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
       {cue?.animation.presentation&&attackMotion&&(cue.animation.ranged
         ?<RangedProjectile cue={cue} motion={attackMotion} arena={arenaRef}/>
         :<PresentationAttack key={cue.animation.revision} cue={cue} motion={attackMotion} arena={arenaRef}/>)}
-      {!!spellPowerFlash&&<SpellPowerLink key={spellPowerFlash} arena={arenaRef} board={s.self.board} catalog={catalog}/>}
+      <OpponentPowerReveal cue={cue} arena={arenaRef} seat={seat}/>
       <SummonReveal key={room.code} cue={cue} catalog={catalog} seat={seat} arena={arenaRef} enabled={connected&&room.animationSpeed!=='instant'}/>
       {secretPhase&&<PresentationSecret secret={secretPhase} arena={arenaRef} catalog={catalog} seat={seat}/>}
       {!cue?.animation.presentation&&cue?.animation.events?.some(event=>event.kind==='discard')&&<DiscardReveal key={cue.animation.revision} cue={cue} catalog={catalog} seat={seat} arena={arenaRef}/>}{turnBanner?<div className={`turn-flash wayrune-turn-banner ${turnBanner.side===seat?'own':'enemy'}`} style={{animationDuration:turnBanner.duration+'ms'}} role="status">{turnBanner.side===seat?'내 턴':'상대 턴'}</div>:visual?.turn&&!room.animation?.presentation&&<div className={`turn-flash ${visual.turn}`} role="status">{visual.turn==='own'?'내 턴':'상대 턴'}</div>}
@@ -884,7 +891,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
             onClick={toggleHand}>
             <span className="folded-cards" aria-hidden="true">{hand.slice(0,3).map(({instanceId,cardId,costDiscount})=><i key={instanceId}>{compactUi?<CompactHandThumbnail card={catalog[cardId]} cost={publicCardCost(rules,seat,catalog[cardId],catalog,costDiscount)}/>:<LocalCardArt card={catalog[cardId]}/>}</i>)}</span>
             <b>{hand.length}</b>
-          </button>}<div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);const boost=spellPowerCue(catalog[c.cardId],spellPower.bonus,spellPower.multiplier);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)&&!cue?.animation.presentation&&!room.animation?.presentation?' card-drawn':''}`} key={c.instanceId} data-draw-in-flight={effects.some(fx=>fx.cue.drawArrivalId===c.instanceId)||undefined} data-hand-reflow-id={c.instanceId} data-spell-powered={boost?true:undefined} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard spellPower={boost} inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={handCardFace(catalog[c.cardId],c)} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}} onDragStart={e=>beginDrag(e,{kind:'card',id:c.instanceId})} onDragEnd={nativeDragEnd}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
+          </button>}<div className="hand-heading"><span>내 손패 <b>{hand.length}/10</b></span><span>{handHint}{active&&<small className="target-key-hint"> · 방향키 이동</small>}</span></div><div className="battle-hand" ref={handRef} inert={compactHand&&(!handOpen||handObscured)} data-count={hand.length} style={{'--hand-count':Math.max(1,hand.length)} as React.CSSProperties}>{hand.map((c,i)=>{const reason=active?publicCardReason(rules,seat,c,catalog):undefined;const ready=handReady(c.instanceId);const boost=spellPowerCue(catalog[c.cardId],spellPower.bonus,spellPower.multiplier);const bonus=s.activePlayer===seat&&hasActiveHandBonus(catalog[c.cardId],c,s,catalog);return <div className={`hand-card-slot ${fanSlot(i,hand.length)}${visual?.drawn.has(c.instanceId)&&!cue?.animation.presentation&&!room.animation?.presentation?' card-drawn':''}`} key={c.instanceId} data-draw-in-flight={effects.some(fx=>fx.cue.drawArrivalId===c.instanceId)||undefined} data-hand-reflow-id={c.instanceId} data-spell-powered={boost?true:undefined} data-conditional-bonus={bonus||undefined} data-drag-origin={currentDrag?.kind==='card'&&currentDrag.id===c.instanceId||undefined}><BattleCard spellPower={boost} inlineHand={compactUi} compactFace={compactHand} sourceId={`card:${c.instanceId}`} card={handCardFace(catalog[c.cardId],c)} cost={publicCardCost(rules,seat,catalog[c.cardId],catalog,c.costDiscount)} reason={reason} enabled={ready} ready={ready&&!highlight&&!currentDrag} onClick={keyboard=>{if(keyboard)applyIntent(planCard(rules,seat,catalog,c.instanceId,boardPosition),true);}} onDragStart={e=>beginDrag(e,{kind:'card',id:c.instanceId})} onDragEnd={nativeDragEnd}/>{reservationBadge('playCard',c.instanceId)}</div>;})}{!hand.length&&<div className="empty-hand">손패가 비어 있습니다.</div>}</div></div>
       </div>
       <div className="battle-mana enemy-mana"><ManaDisplay player={s.opponent} charging={visual?.turn==='enemy'}/></div>
       <div className="battle-mana own-mana own-resources"><ManaDisplay player={rules.self} charging={visual?.turn==='own'} previewCost={dragManaCost}/></div>
@@ -894,7 +901,21 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,pr
         <div className="resource-block own-resources"><DeckPile player={s.self} label="내"/>{s.self.nextSecretFree&&<small className="resource-buff">다음 비밀 무료</small>}{s.self.protectMinionsThisTurn&&<small className="resource-buff">하수인 피해 보호</small>}</div>
 
       </aside>
-      {s.choicePending&&!playing&&<div className="battle-overlay choice-overlay"><div className="choice-window" role={ownChoiceOpen?'dialog':'status'} aria-modal={ownChoiceOpen||undefined} tabIndex={ownChoiceOpen?-1:undefined} ref={ownChoiceOpen?choiceRef:undefined} onKeyDownCapture={ownChoiceOpen?choiceKeys:undefined} aria-label={s.self.handChoice?"손패 카드 선택":"덱 카드 선택"}><h3>{!opponentReady?pauseMessage:s.self.pendingChoice?s.self.handChoice?'비용을 낮출 대형 하수인을 선택하세요':'덱 위의 카드 중 한 장을 선택하세요':'상대가 카드를 선택하는 중입니다'}</h3>{s.self.pendingChoice&&<><p>{s.self.handChoice?'선택한 손패 카드의 비용이 줄어듭니다.':s.self.bottomChoiceOthers?'한 장을 손패에 넣고 나머지는 덱 맨 아래에 둡니다.':'한 장을 손패에 넣고 나머지는 버립니다.'}</p><div className="choice-cards">{s.self.pendingChoice.map(c=><BattleCard key={c.instanceId} card={catalog[c.cardId]} enabled={connected&&opponentReady&&!busy} onClick={keyboard=>perform({type:'chooseDeckCard',instanceId:c.instanceId},keyboard)}/>)}</div>{ownChoiceOpen&&onPause&&<button type="button" className="secondary" disabled={busy} onClick={onPause}>{saveRetryable?'저장 재시도 후 나가기':'저장 후 나가기'}</button>}{ownChoiceOpen&&<button type="button" className="secondary" disabled={busy} onClick={leave}>나가기</button>}</>}</div></div>}
+      {s.choicePending&&!playing&&(choiceCollapsed
+        ?<button type="button" ref={expandChoiceRef} className="secondary deck-choice-expand" aria-expanded={false} onClick={()=>{closeBoardInspector();setCollapsedChoice(undefined);}}>카드 선택 펼치기</button>
+        :<div className={`battle-overlay choice-overlay${deckChoice?' deck-choice-overlay':''}`}>
+          <div className={`choice-window${deckChoice?' deck-choice-window':''}`} role={ownChoiceOpen?'dialog':'status'} aria-modal={ownChoiceOpen||undefined} tabIndex={ownChoiceOpen?-1:undefined} ref={ownChoiceOpen?choiceRef:undefined} onKeyDownCapture={ownChoiceOpen?choiceKeys:undefined} aria-label={s.self.handChoice?'손패 카드 선택':'덱 카드 선택'}>
+            {(!deckChoice||!opponentReady)&&<h3>{!opponentReady?pauseMessage:s.self.pendingChoice?'비용을 낮출 대형 하수인을 선택하세요':'상대가 카드를 선택하는 중입니다'}</h3>}
+            {s.self.pendingChoice&&<>
+              <p>{s.self.handChoice?'선택한 손패 카드의 비용이 줄어듭니다.':s.self.bottomChoiceOthers?'한 장을 손패에 넣고 나머지는 덱 맨 아래에 둡니다.':'한 장을 손패에 넣고 나머지는 버립니다.'}</p>
+              <div className="choice-cards">{s.self.pendingChoice.map(c=><BattleCard key={c.instanceId} card={catalog[c.cardId]} enabled={connected&&opponentReady&&!busy} onClick={keyboard=>perform({type:'chooseDeckCard',instanceId:c.instanceId},keyboard)}/>)}</div>
+              {deckChoice?<button type="button" className="secondary" aria-expanded={true} onClick={()=>setCollapsedChoice(s.revision)}>카드 선택 접기</button>:<>
+                {ownChoiceOpen&&onPause&&<button type="button" className="secondary" disabled={busy} onClick={onPause}>{saveRetryable?'저장 재시도 후 나가기':'저장 후 나가기'}</button>}
+                {ownChoiceOpen&&<button type="button" className="secondary" disabled={busy} onClick={leave}>나가기</button>}
+              </>}
+            </>}
+          </div>
+        </div>)}
       {active&&choiceCard&&(choiceCard.kind==='spell'||choiceCard.kind==='minion')&&selected?.kind==='cardChoice'&&<div className="battle-overlay choice-overlay"><div className="choice-window" role="dialog" aria-modal="true" tabIndex={-1} ref={choiceRef} onKeyDownCapture={choiceKeys} aria-label="카드 효과 선택"><h3>{displayCardName(choiceCard,classicNames)} · 효과 선택</h3><div className="effect-choices">{choiceCard.choices?.map((option,i)=>{
         const reason=cardChoiceReason(rules,seat,choiceCard,catalog,i);
         const activate=(keyboard:boolean)=>applyIntent(planCard(rules,seat,catalog,selected.id,selected.position,i),keyboard);

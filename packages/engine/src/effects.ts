@@ -8,16 +8,16 @@ import {deployedTypes} from './deployment.ts';
 import {unknownEffectFields,unknownConditionFields} from './card-schema.ts';
 
 export const TARGET_RULES = ['anyCharacter','enemyCharacter','friendlyCharacter','anyHero','anyMinion','enemyMinion','friendlyMinion','damagedMinion','enemyDamagedMinion','undamagedMinion','lowAttackEnemyMinion','highAttackEnemyMinion','lowAttackMinion','highAttackMinion','friendlyBeastMinion','demonMinion','attackAtLeast7Minion','enemyAttackAtMost2Minion','murlocMinion','tauntMinion','enemyTauntMinion','enemyUndamagedMinion','friendlyMechMinion','friendlyTauntOrMechMinion','friendlyLargeMechMinion','friendlyDemonOrUndeadMinion','enemyGiantMinion','enemyWeakPointMinion','enemyHighAttackMinion','enemyMurlocMinion','friendlySmallMinion','friendlyLargeMinion','friendlyDamagedMinion','friendlyAdjacentMinion'] as const;
-export const KEYWORDS = ['taunt','charge','rush','divineShield','windfury','stealth','poisonous'] as const;
+export const KEYWORDS = ['taunt','charge','rush','divineShield','windfury','stealth','poisonous','lifesteal'] as const;
 const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHero','friendlyMinions','enemyMinions','damagedEnemyMinions','allMinions','otherMinions','allCharacters','friendlyCharacters','enemyCharacters','otherCharacters','randomEnemy','randomCharacter','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomEnemyMinion','eventTarget','eventAttacker','adjacent','chosenAndAdjacent','randomLowAttackEnemyMinion','otherFriendlyMinions','randomMinion','randomOtherMinion','randomDamagedCharacter','damagedOtherFriendlyMinions','lowestDamagedFriendlyCharacter','lowestOtherFriendlyMinion','lowestFriendlyMinion','damagedOtherMinions','highestEnemyMinion','adjacentToChosen'];
 /** A transient death-wave snapshot: each original board slot remembers its replacements. */
 export interface DeathSlot { minion:Minion; replacements:Minion[] }
 export interface DeathPlacement { slots:DeathSlot[]; index:number }
 export type Character = { kind:'hero'; player:PlayerId } | { kind:'minion'; player:PlayerId; minion:Minion; deathPlacement?:DeathPlacement };
-export interface EffectContext { owner: PlayerId; combatSource?:CombatSource; chosen?: Character; secondChosen?: Character; source?: Character; eventTarget?: Character; eventAttacker?: Character; spellDamage?: number; spellPowerMultiplier?:number; eventCardId?:string; eventOwner?:PlayerId; canceled?: boolean; comboActive?:boolean; redirected?:Character; eventDamage?:number; eventAmount?:number; partCopy?:{used:boolean;forbidden:boolean}; noDelayedReturn?:boolean; spellHits?:Set<PlayerId> }
+export interface EffectContext { owner: PlayerId; lifesteal?:boolean; combatSource?:CombatSource; chosen?: Character; secondChosen?: Character; source?: Character; eventTarget?: Character; eventAttacker?: Character; spellDamage?: number; spellPowerMultiplier?:number; eventCardId?:string; eventOwner?:PlayerId; canceled?: boolean; comboActive?:boolean; redirected?:Character; eventDamage?:number; eventAmount?:number; partCopy?:{used:boolean;forbidden:boolean}; noDelayedReturn?:boolean; spellHits?:Set<PlayerId> }
 export interface EffectOps {
-  /** True only if Health or Armor actually decreased. Shield/protection may absorb all damage. */
-  damage(target:Character, amount:number,cause?:CombatCause,combat?:boolean):boolean;
+  /** Damage after prevention, including armor loss and overkill. */
+  damage(target:Character, amount:number,cause?:CombatCause,combat?:boolean):number;
   heal(target:Character,amount:number,source?:PlayerId):void;
   draw(owner:PlayerId,source?:PlayerId):void;
   drawCard(owner:PlayerId):string|undefined;
@@ -441,8 +441,9 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
     if(source?.kind==='minion'){const m=source.minion;m.keywords=m.keywords?.filter(k=>k!=='stealth');delete m.stealthUntilStartOf;}
     const spellBonus=ctx.combatSource==='spell'&&c.kind==='minion'&&c.player!==ctx.owner?p.board.reduce((sum,m)=>sum+(m.health>0&&!m.silenced&&m.minionSpellBoost?.turn===s.turn?m.minionSpellBoost.amount:0),0):0;
     const dealt=ops.damage(c,(n+spellBonus)*multiplier,cause);
+    if(dealt>0&&(ctx.lifesteal||source?.kind==='minion'&&!source.minion.silenced&&hasKeyword(source.minion,'lifesteal')))ops.heal(hero(ctx.owner),dealt,ctx.owner);
     if(dealt&&c.kind==='minion'&&c.player!==ctx.owner)ctx.spellHits?.add(c.player);
-    if(source)minionDamageResult(s,source,c,dealt,cause);
+    if(source)minionDamageResult(s,source,c,dealt>0,cause);
   };
   let lastHeal=0,lastHealedCharacters=0,lastSearch=0,successfulBounce=false;
   const nDeaths=()=>p.collectibleDeaths?.turn===s.turn?p.collectibleDeaths.count:0;

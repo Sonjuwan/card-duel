@@ -209,7 +209,8 @@ export function impactChanges(before:PlayerView,after:PlayerView,seat:PlayerId,e
       if(e.kind==='damage'&&e.target.kind==='hero'){
         const fallback=legacyArmor.get(e.side)??0,absorbed=Math.min(e.amount,Math.max(0,e.armorAbsorbed??fallback));
         if(e.armorAbsorbed===undefined)legacyArmor.set(e.side,Math.max(0,fallback-absorbed));
-        append(e,'armorHit',absorbed);append(e,'damage',e.amount-absorbed);
+        if(e.lethalHealth!==undefined)append(e,'damage',e.amount);
+        else {append(e,'armorHit',absorbed);append(e,'damage',e.amount-absorbed);}
       }else append(e,e.kind,e.amount);
     }else if(e.kind==='shield'&&!result.some(i=>i.kind==='shield'&&key(i.target)===key(e.target)))result.push({kind:'shield',side:e.side,target:e.target});
     for(const impact of totals.values()){const count=hitCounts.get(key(impact.target))??0;if(impact.kind!=='heal'&&count>1)impact.hitCount=count;result.push(impact);}

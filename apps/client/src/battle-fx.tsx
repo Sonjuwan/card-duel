@@ -345,11 +345,12 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
             ring(ctx,location,18+25*p,FX_COLORS[theme][1],.6*p,3,.7);
           }
         }
-        if(!reduced&&!spatialInvalid&&elapsed<cue.impact&&(!cue.opening||summon)){
+        if(!reduced&&!spatialInvalid&&elapsed<cue.impact&&(!cue.opening||summon||a.kind==='power'&&!powerProjectile)){
           if(cue.projectileCharge){
             radial(ctx,from,20+45*p,FX_COLORS[theme],p*.7);
             ring(ctx,from,18+30*p,FX_COLORS[theme][1],p*.7,3);
           }else if(anchoredSpell||a.kind==='power'&&!powerProjectile){
+            if(a.kind==='power')radial(ctx,point(from,to,p),18,FX_COLORS[theme],.7*Math.sin(p*Math.PI));
             radial(ctx,to,18+30*p,FX_COLORS[theme],.55*(1-p));
             ring(ctx,to,14+36*p,FX_COLORS[theme][1],p*.7,3);
             if(powerSummon)ring(ctx,to,12+32*p,FX_COLORS[theme][0],p*.75,2,.45);

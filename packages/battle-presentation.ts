@@ -6,7 +6,7 @@ import type {
 
 type PublicBoard = {
   board?: Minion[];
-  hero?: Pick<PublicPlayer,'health'|'armor'|'heroAttack'|'heroImmuneThisTurn'|'heroFrozenThroughTurn'|'heroForm'|'maxHealth'|'weapon'>;
+  hero?: Pick<PublicPlayer,'health'|'armor'|'heroPowerUsed'|'heroAttack'|'heroImmuneThisTurn'|'heroFrozenThroughTurn'|'heroForm'|'maxHealth'|'weapon'>;
   secretCount?: number;
   boardReservations?: PublicPlayer['boardReservations'];
 };
@@ -37,8 +37,8 @@ function boardFace(m:Minion):Minion {
 }
 
 function publicBoard(s:GameState,side:PlayerId):Required<PublicBoard>{
-  const {board,health,armor,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,weapon,secrets}=s.players[side];
-  return {board:board.map(boardFace),hero:{health,armor,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,
+  const {board,health,armor,heroPowerUsed,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,weapon,secrets}=s.players[side];
+  return {board:board.map(boardFace),hero:{health,armor,heroPowerUsed,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,
     weapon:weapon?{attack:weapon.attack,durability:weapon.durability,cardId:weapon.cardId}:null},secretCount:secrets.length,boardReservations:boardReservations(s,side)};
 }
 

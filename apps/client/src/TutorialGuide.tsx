@@ -23,7 +23,7 @@ function nextStep(state:GameState,index:number,field:HTMLElement,seen:Set<string
     !field.querySelector('.battle.my-turn')||field.querySelector('.battle.is-playing-fx, .battle.is-dragging, .battle.has-selection'))return;
   const turn=own.maxMana;
   const scout=own.board.find(unit=>unit.cardId==='reef_scout');
-  if(index<2&&turn===1){
+  if(index===0&&turn===1){
     if(!scout){
       if(!handOpen)return {id:'open-hand',from:hand,text:'손패를 눌러 카드를 펼쳐 보세요.'};
       return {id:'play-card',from:card('reef_scout'),to:board,text:'멀록 약탈꾼을 전장으로 끌어 놓아 보세요.'};

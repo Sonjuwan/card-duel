@@ -2,7 +2,7 @@ export type PlayerId = 0 | 1;
 export type HeroClass = 'warrior' | 'shaman' | 'rogue' | 'pirate' | 'paladin' | 'hunter' | 'druid' | 'warlock' | 'mage' | 'priest';
 export type Rarity = 'basic' | 'common' | 'rare' | 'epic' | 'legendary';
 export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'mech' | 'undead' | 'elemental' | 'none';
-export type Keyword = 'taunt' | 'charge' | 'rush' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous';
+export type Keyword = 'taunt' | 'charge' | 'rush' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous' | 'lifesteal';
 export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion' | 'enemyUndamagedMinion' | 'friendlyMechMinion' | 'friendlyTauntOrMechMinion' | 'friendlyLargeMechMinion' | 'friendlyDemonOrUndeadMinion' | 'enemyGiantMinion' | 'enemyWeakPointMinion' | 'enemyHighAttackMinion' | 'enemyMurlocMinion' | 'friendlySmallMinion' | 'friendlyLargeMinion' | 'friendlyDamagedMinion' | 'friendlyAdjacentMinion';
 export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomCharacter' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen';
 export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number}
@@ -132,10 +132,10 @@ export interface CardBase {
   description: string;
   detailDescription?: string;
   collectible?: boolean;
+  keywords?: Keyword[];
 }
 export interface MinionCard extends CardBase {
   kind: 'minion'; attack: number; health: number; tribe: Tribe;
-  keywords?: Keyword[];
   firstDamageBuffer?:number;
   repeatAttackDeathrattle?:boolean;
   guardCombatMechs?:number;
@@ -182,7 +182,7 @@ export interface WeaponCard extends CardBase { kind: 'weapon'; attack: number; d
 export type SecretTrigger = 'enemyAttackHero' | 'enemyAttackAny' | 'enemyMinionAttack' | 'enemyAttackFriendlyMinion' | 'enemyPlayMinion' | 'enemyCastSpell' | 'enemyTargetMinionSpell' | 'friendlyMinionDied' | 'friendlyHeroDamaged' | 'friendlyHeroLethal' | 'friendlySpellDamage' | 'friendlyHeroCombatDamage';
 export interface SecretCard extends CardBase { kind: 'secret'; trigger: SecretTrigger; effects: Effect[]; needsBoardSpace?:boolean; needsMinionAttacker?:boolean; needsFriendlyMinion?:boolean; eventMinionMinCost?:number; onlyOncePerGame?:boolean }
 export interface CoinCard {
-  id: '__coin'; name: string; kind: 'coin'; cost: 0; effects: Effect[];
+  id: '__coin'; keywords?: never; name: string; kind: 'coin'; cost: 0; effects: Effect[];
 }
 export type Card = MinionCard | SpellCard | WeaponCard | SecretCard | CoinCard;
 export type Catalog = Record<string, Card>;
@@ -325,7 +325,7 @@ export type Target = { kind: 'hero'; player?: PlayerId } | { kind: 'minion'; ins
 /** Optional presentation trace. Targets are already public characters, never
  * hidden hand/deck objects. Discards expose only the removed card definition. It is not stored in authoritative game state. */
 export type BattleVisualEvent =
-  | {kind:'damage';target:Target;side:PlayerId;amount:number;armorAbsorbed?:number}
+  | {kind:'damage';target:Target;side:PlayerId;amount:number;armorAbsorbed?:number;lethalHealth?:number}
   | {kind:'heal';target:Target;side:PlayerId;amount:number}
   | {kind:'shield'|'death'|'deathrattle';target:Target;side:PlayerId}
   | {kind:'draw';side:PlayerId;burned:boolean}
@@ -336,7 +336,7 @@ export type BattleVisualEvent =
 /** Presentation-only boundaries emitted by the rules at their actual execution point. */
 export type BattleVisualBoundary =
   | {kind:'effectSettled'|'combatResolved'|'attackCanceled'}
-  | {kind:'turnOpened';side:PlayerId}
+  | {kind:'turnOpened'|'powerUsed';side:PlayerId}
   | {kind:'causeClosed'}
   | {kind:'causeOpened';source:BattleVisualSource}
   | {kind:'summoned';side:PlayerId;target:Target}

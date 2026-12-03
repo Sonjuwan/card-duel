@@ -1,5 +1,7 @@
 import {useLayoutEffect,useRef} from 'react';
 import type {RefObject} from 'react';
+import {getHeroPower} from '../../../packages/engine/src/index.ts';
+import {LocalPowerArt} from './local-art.tsx';
 import type {Catalog,PlayerId} from '../../../packages/engine/src/index.ts';
 import type {PlaybackCue} from './battle-playback.ts';
 import {hasPublicFace,REVEAL_EDGE_MS} from '../../../packages/protocol.ts';
@@ -18,6 +20,22 @@ export function SummonReveal({cue,catalog,seat,arena,enabled}:{
   return <div key={action.revision} ref={overlay} className="summon-reveal" data-summon-side={action.actor===seat?'own':'enemy'} data-summon-revision={action.revision}
     style={{'--summon-reveal-time':duration+'ms','--summon-reveal-edge':edge+'ms'} as React.CSSProperties} inert aria-hidden="true">
     <BattleCard card={card} displayOnly/>
+  </div>;
+}
+
+/** The accepted ability owns this reveal for the duration of its existing playback. */
+export function OpponentPowerReveal({cue,arena,seat}:{cue:PlaybackCue|null;arena:RefObject<HTMLDivElement|null>;seat:PlayerId}){
+  const overlay=useRef<HTMLDivElement>(null);
+  const action=cue?.animation;
+  const actor=action?.kind==='power'&&action.actor!==seat?cue?.before.state?.opponent:undefined;
+  useLeftRevealPosition(arena,overlay,actor&&action?.revision);
+  if(!actor||!cue||!action)return null;
+  const power=getHeroPower(actor);
+  return <div key={action.revision} ref={overlay} className="summon-reveal opponent-power-reveal"
+    style={{'--summon-reveal-time':cue.duration+'ms','--summon-reveal-edge':'100ms'} as React.CSSProperties}
+    aria-label={power.name}>
+    <LocalPowerArt heroClass={actor.heroClass} shadowformLevel={actor.shadowformLevel} heroForm={actor.heroForm}/>
+    <strong>{power.name}</strong>
   </div>;
 }
 

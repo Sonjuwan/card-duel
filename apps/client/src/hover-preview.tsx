@@ -10,14 +10,14 @@ import { keywords } from './data.ts';
 import { cardSetLabel } from './card-sets.ts';
 import type { Keyword } from '../../../packages/engine/src/index.ts';
 
-const keywordHelp:Record<Keyword,string>={taunt:'적은 도발 하수인부터 공격해야 합니다.',charge:'소환한 턴에도 바로 공격할 수 있습니다.',rush:'등장한 턴에도 적 하수인을 공격할 수 있습니다.',divineShield:'처음 받는 피해를 한 번 막습니다.',windfury:'한 턴에 두 번 공격할 수 있습니다.',stealth:'상대가 대상으로 지정하거나 공격할 수 없습니다. 공격하거나 피해를 주면 풀립니다.',poisonous:'피해를 입힌 상대 하수인을 파괴합니다.'};
+const keywordHelp:Record<Keyword,string>={lifesteal:'이 카드가 피해를 주면 그만큼 내 영웅의 생명력을 회복합니다.',taunt:'적은 도발 하수인부터 공격해야 합니다.',charge:'소환한 턴에도 바로 공격할 수 있습니다.',rush:'등장한 턴에도 적 하수인을 공격할 수 있습니다.',divineShield:'처음 받는 피해를 한 번 막습니다.',windfury:'한 턴에 두 번 공격할 수 있습니다.',stealth:'상대가 대상으로 지정하거나 공격할 수 없습니다. 공격하거나 피해를 주면 풀립니다.',poisonous:'피해를 입힌 상대 하수인을 파괴합니다.'};
 
 export function CardHoverPanel({preview,example=false}:{preview:CardPreview;example?:boolean}){
   const {card,minion,weapon,cost,reason}=preview.item;
   const name=useCardName(card);
   const tags=minion?minionTags(minion):[];
   const rarity=card.kind==='coin'?'basic':card.rarity;
-  const powers=card.kind==='minion'?new Set<Keyword>(minion?minion.keywords??[]:card.keywords??[]):new Set<Keyword>();
+  const powers=new Set<Keyword>(minion?minion.keywords??[]:card.kind==='coin'?[]:card.keywords??[]);
   if(minion?.auraCharge)powers.add('charge');if(minion?.auraRush)powers.add('rush');if(minion?.auraWindfury)powers.add('windfury');if(minion?.stealthUntilStartOf!==undefined)powers.add('stealth');
   return <aside className={`card-hover-panel hover-${preview.side}${example?' hover-example':''}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
     <div className={`battle-card hover-large-card faction-${card.kind==='coin'?'coin':card.class} kind-${card.kind} rarity-${rarity}`}>

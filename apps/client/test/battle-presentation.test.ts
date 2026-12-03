@@ -241,3 +241,38 @@ test('projectile hero powers fly toward their engine-selected targets',()=>{
     assert.equal(impact.at-shot.at,480);
   }
 });
+
+test('D291: overkill displays the full hit and negative health without changing the match result',()=>{
+  const state=fixture();
+  state.players[0].board[0].attack=5;
+  state.players[1].health=2;
+  state.players[1].armor=1;
+  const played=run(state);
+  assert.equal(played.next.players[1].health,0);
+  assert.equal(played.next.winner,0);
+  const hit=played.plan(0).frames.find(frame=>frame.fx?.animation.kind==='attack');
+  assert.equal(hit?.room?.state?.opponent.health,-2);
+  assert.ok(hit?.fx?.animation.events?.some(event=>event.kind==='damage'&&event.amount===5&&event.lethalHealth===-2));
+});
+
+test('D290: a dead attacker never returns and the next action waits for the departure',()=>{
+  const state=fixture();
+  state.players[1].board=[{cardId:'wolf',instanceId:'defender',attack:5,health:7,maxHealth:7,attacksRemaining:0}];
+  const played=run(state,{type:'attack',attackerId:'attacker',target:{kind:'minion',instanceId:'defender'}});
+  const plan=played.plan(0);
+  assert.ok(!plan.frames.some(frame=>frame.motion?.kind==='return'));
+  const departure=plan.frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='death'&&event.target.kind==='minion'&&event.target.instanceId==='attacker'));
+  assert.ok(departure?.fx);
+  assert.ok(plan.duration>=departure.at+departure.fx.duration);
+});
+
+test('D278: enemy armor power is spent at launch and applies armor at the effect',()=>{
+  const state=fixture();
+  state.players[0].heroClass='warrior';
+  state.players[0].mana=2;
+  const played=run(state,{type:'heroPower'});
+  const plan=played.plan(1);
+  assert.equal(plan.frames[0].room?.state?.opponent.heroPowerUsed,true);
+  assert.equal(plan.frames[0].room?.state?.opponent.armor,0);
+  assert.ok(plan.frames.some(frame=>frame.at>0&&frame.room?.state?.opponent.armor===2));
+});

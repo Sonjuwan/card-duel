@@ -1497,3 +1497,40 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
     display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;
   }
 }
+
+/* D278 and D292 share the public opponent slots. */
+.game-main .battle .enemy-hero-zone :is(.hero-power,.weapon-slot) {
+  background: #29232b;
+}
+.game-main .battle .enemy-hero-zone .power-spent-face {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;
+  border-radius: inherit; background: #41382e; color: #ffe4a9; font-weight: 850;
+  animation: enemy-power-turn-over 180ms ease-out;
+}
+@keyframes enemy-power-turn-over {
+  from { transform: rotateY(-90deg); }
+  to { transform: rotateY(0); }
+}
+.game-main .battle .opponent-power-reveal {
+  width: clamp(64px, 11vw, 130px); aspect-ratio: auto; display: grid;
+  gap: 3px; justify-items: center; padding: 5px;
+  background: #29232b; border: 1px solid #ba9860; border-radius: 8px;
+  color: #ffe8be; text-align: center; font-size: clamp(10px, 1.6vw, 14px);
+}
+.opponent-power-reveal > :is(img, svg, .original-art) {
+  width: min(65%, 66px); aspect-ratio: 1; height: auto; object-fit: contain;
+}
+.game-main .battle .hand-card-slot[data-conditional-bonus] .battle-card {
+  outline: 2px solid #ff9e42; outline-offset: -2px;
+}
+.game-main .battle .battle-card[data-adventure-card] .dawn-exclusive-mark {
+  background: #2b2636; color: #fff0c3; border-color: #e1b964; font-weight: 850;
+}
+.game-main .battle .deck-choice-window { border: 0; box-shadow: 0 10px 32px #0009; }
+.game-main .battle .deck-choice-expand {
+  position: absolute; z-index: 11; bottom: 6px; left: 50%; transform: translateX(-50%);
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-main .battle .enemy-hero-zone .power-spent-face { animation: none; }
+}

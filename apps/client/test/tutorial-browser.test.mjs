@@ -123,46 +123,16 @@ test('First-turn arrows and the unguided second-lesson choice at three sizes',{t
       await activate(button('다음 경기'));
       await activate(page.locator('[data-tutorial-explanation=intro]'));
       await turn();
-      if(mobile){
-        await guide('open-hand').waitFor();
-        await openHand();
-      }
-      await guide('play-card').waitFor();
+      assert.match(await page.locator('.enemy-hero-zone .hero-portrait').getAttribute('aria-label'),/교관/);
       const checkpoint=await read();
       assert.deepEqual(checkpoint.completed,[0]);
       assert.equal(checkpoint.battle.state.players[0].health,2);
       assert.deepEqual(checkpoint.battle.state.players[0].hand.map(card=>card.cardId),['reef_scout','mana_burst','river_lizard','sheep_hex']);
+      assert.equal(await page.locator('[data-tutorial-guide],[data-tutorial-guide-waiting]').count(),0);
+      await openHand();
       await drag(scout,page.locator('.friendly-board'));
-      const explanation=page.locator('[data-tutorial-explanation="attack-stat"]');
-      const waiting=page.locator('[data-tutorial-guide-waiting="attack-stat"]');
-      const toggle=page.locator('.own-hand .folded-hand');
-      await explanation.or(waiting).waitFor();
-      const shown=(await read()).battle.shown;
-      if(mobile&&await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
-      if(!mobile)assert.equal(await toggle.count(),0);
-      await explanation.waitFor();
-      assert.equal(await page.locator('.battle-hand').isVisible(),!mobile);
-      const stat=page.locator('.friendly-board .stat-attack');
-      const box=await stat.boundingBox();
-      const gap=await guide('attack-stat').locator('svg circle').evaluate(circle=>({
-        x:Number(circle.getAttribute('cx')),r:Number(circle.getAttribute('r')),
-      }));
-      assert.ok(gap.x-gap.r<box.x&&gap.x+gap.r>box.x+box.width);
-      if(mobile)await activate(toggle);
-      await explanation.or(waiting).waitFor();
-      assert.deepEqual((await read()).battle.shown,shown);
-      if(mobile&&await toggle.getAttribute('aria-expanded')==='true')await activate(toggle);
-      await explanation.waitFor();
-      for(const id of ['attack-stat','health-stat','attack-demo']){
-        const blocked=page.locator(`[data-tutorial-guide-waiting="${id}"]`);
-        await guide(id).or(blocked).waitFor();
-        if(await blocked.isVisible()){
-          await activate(toggle);
-          await guide(id).waitFor();
-        }
-        await activate(page.locator(`[data-tutorial-explanation="${id}"]`));
-      }
-      await guide('end-turn').waitFor();
+      await unit.waitFor();
+      assert.equal(await page.locator('[data-tutorial-explanation="attack-stat"]').count(),0);
       await advance(4);
       const choice=(await read()).battle.state;
       assert.deepEqual(choice.players[1].board.map(unit=>unit.cardId),['night_cat','night_cat']);
@@ -619,4 +589,54 @@ test('the sixth practice uses the drawn spell-power bonus for both targets',{tim
   await drag(spell,page.locator('.friendly-board'));
   await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.players[1].board.length===0,key);
   await page.locator('.enemy-board [data-preview-minion]').first().waitFor({state:'hidden'});
+});
+
+test('D278/D288: a second-lesson teacher uses lethal ability, reveals it and spends the button on mobile', {timeout:60000},async t=>{
+  const {catalog:_,...state}=runner(catalog,1).opponent().state;
+  state.players[0].health=1;
+  const checkpoint={...fresh,current:1,completed:[0],battle:{secondLessonRevision:1,hash,index:1,state,shown:['intro']}};
+  const {openTutorial,page,button,activate,read,turn}=await fixture(t,768,355,true,{key,value:checkpoint},'no-preference');
+  await openTutorial();
+  await activate(button(/유리한 교환.*이어하기/));
+  await turn();
+  await activate(button('턴 종료'));
+  const reveal=page.locator('.opponent-power-reveal');
+  await reveal.waitFor();
+  assert.match(await reveal.textContent(),/화염 작렬|불꽃|화염/);
+  const art=await reveal.locator('.original-art').boundingBox();
+  assert.ok(art?.width>=25&&art.height>=25,'ability art is visible with its title');
+  await page.locator('.enemy-hero-zone .hero-power[data-power-spent]').waitFor();
+  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.winner===1,key);
+  assert.equal((await read()).battle.state.players[0].health,0);
+});
+
+test('D293: closing the mandatory deck choice preserves the cards, including after reopening a saved battle', {timeout:60000},async t=>{
+  const playing=runner(catalog,0).opponent().state;
+  playing.players[0].mana=5;
+  playing.players[0].hand=[{cardId:'tracking_trail',instanceId:'test-tracking'}];
+  const {catalog:_,...state}=runner(catalog,0,playing).play('tracking_trail').state;
+  assert.ok(state.pendingChoice?.cards.length);
+  const checkpoint={...fresh,battle:{firstLessonRevision:1,hash,index:0,state,shown:['intro']}};
+  const {openTutorial,page,button,activate,read}=await fixture(t,844,390,true,{key,value:checkpoint},'no-preference');
+  const resume=async()=>{await openTutorial();await activate(button(/모험가 마을 훈련장.*이어하기/));};
+  await resume();
+  const dialog=page.getByRole('dialog',{name:'덱 카드 선택'});
+  await dialog.waitFor();
+  assert.equal(await dialog.locator('h3').count(),0);
+  assert.equal(await dialog.getByRole('button',{name:/나가기/}).count(),0);
+  const before=(await read()).battle.state;
+  await activate(button('카드 선택 접기'));
+  await button('카드 선택 펼치기').waitFor();
+  assert.equal(await dialog.count(),0);
+  assert.equal(await page.locator('.arena-field').getAttribute('inert'),null);
+  assert.deepEqual((await read()).battle.state,before);
+  await activate(button('카드 선택 펼치기'));
+  await dialog.waitFor();
+  await page.reload();
+  await resume();
+  await dialog.waitFor();
+  assert.deepEqual((await read()).battle.state,before);
+  const chosen=before.pendingChoice.cards[0];
+  await activate(dialog.locator('.choice-cards .battle-card').first());
+  await page.waitForFunction(({key,id})=>JSON.parse(localStorage.getItem(key)).battle.state.players[0].hand.some(card=>card.instanceId===id),{key,id:chosen.instanceId});
 });

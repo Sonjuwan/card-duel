@@ -25,7 +25,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       (step.cause===undefined||step.cause<i&&record.steps[step.cause]?.event.kind==='causeOpened')&&
       (step.simultaneous===undefined||step.simultaneous<i&&record.steps[step.simultaneous]?.event.kind==='combat')))return null;
   if(record.steps.some(step=>!['effectSettled','combatResolved','attackCanceled','causeOpened','causeClosed','summoned','prevented',
-    'turnOpened','damage','heal','shield','death','deathrattle','draw','fatigue','combat','secretTriggered','discard'].includes(step.event.kind)))return null;
+    'turnOpened','powerUsed','damage','heal','shield','death','deathrattle','draw','fatigue','combat','secretTriggered','discard'].includes(step.event.kind)))return null;
   const attack=animation.kind==='attack'||animation.kind==='heroAttack';
   const combat=record.steps.find(step=>step.event.kind==='combat');
   const canceled=record.steps.some(step=>step.event.kind==='attackCanceled');
@@ -56,6 +56,11 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     const source=sourceEvent?.kind==='causeOpened'?sourceEvent.source:undefined;
     for(const step of steps){
       room=stateRoom(step);
+      const event=step.event;
+      if(event.kind==='damage'&&event.target.kind==='hero'&&event.lethalHealth!==undefined&&room.state){
+        const hero=event.side===before.seat?'self':'opponent';
+        room={...room,state:{...room.state,[hero]:{...room.state[hero],health:event.lethalHealth}}};
+      }
       switch(step.event.kind){
         case 'damage':case 'heal':case 'shield':case 'death':case 'deathrattle':case 'draw':case 'fatigue':case 'discard':
           events.push(step.event);break;
@@ -82,6 +87,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
     frame({...(room!==prior?{room}:{}),...(fx?{fx}:{})});
     return fx;
   };
+  const attackerDies=record.steps.some(({event})=>event.kind==='death'&&event.target.kind==='minion'&&event.target.instanceId===animation.attackerId);
   const shotCounts=new Map<string,number>();
   const missiles=animation.cardId==='starlight_barrage'&&animation.kind==='spell';
   const spellProjectile=animation.kind==='spell'&&animation.spellMotion==='projectile';
@@ -102,7 +108,10 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   }else if(animation.kind!=='turn'){
     const timing=scaledBattleTiming({...animation,events:[]},after.animationSpeed);
     const lead=spellProjectile||powerProjectile?ms(400):animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
-    const landing=animation.kind==='summon'?record.steps.find(step=>step.event.kind==='summoned'):undefined;
+    const landing=animation.kind==='summon'?record.steps.find(step=>step.event.kind==='summoned')
+      :animation.kind==='power'&&!powerProjectile?record.steps.find(step=>step.event.kind==='summoned'||step.event.kind==='heal'||step.event.kind==='effectSettled'&&step.change):undefined;
+    const launch=animation.kind==='power'?record.steps.find(step=>step.event.kind==='powerUsed'):undefined;
+    if(launch){room=stateRoom(launch);frame({room});}
     const opening={animation:{...animation,events:[],presentation:undefined},before,after:landing?stateRoom(landing):before,opening:true,duration:Math.max(lead+ms(120),timing.duration),impact:lead,residual:false};
     frame({fx:opening});
     at+=lead;
@@ -123,6 +132,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       frame({turn:null});
       continue;
     }
+    if(e.kind==='powerUsed')continue;
     if(e.kind==='draw'){
       const beforeDraw=room;
       const own=e.side===before.seat;
@@ -179,7 +189,8 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       while(steps[i+1]?.simultaneous===step.id)group.push(steps[++i]);
       visual(group,true,e.target);
       at+=ms(animation.ranged?1100:MELEE_TIMING.contact);
-      if(!animation.ranged){
+      if(attackerDies)frame({motion:undefined});
+      else if(!animation.ranged){
         const duration=ms(MELEE_TIMING.return);
         frame({motion:{kind:'return',duration}});
         returnDeadline=at+duration;
@@ -191,7 +202,7 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       const next=stateRoom(step);
       if(next!==room){room=next;frame({room});}
       if(animation.ranged)frame({motion:undefined});
-      else if(e.kind==='attackCanceled')frame({motion:{kind:'cancel',duration}});
+      else if(e.kind==='attackCanceled')frame({motion:attackerDies?undefined:{kind:'cancel',duration}});
       // Keep the remaining effects in engine order while the ghost hands
       // ownership back. They need not wait for the return animation.
       if(e.kind==='attackCanceled')returnDeadline=at+duration;
@@ -229,7 +240,12 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       const group=[step];
       // The engine removes consecutive deaths in the same wave before deathrattles.
       while(steps[i+1]?.event.kind==='death')group.push(steps[++i]);
-      if(visual(group,false))at+=ms(65);
+      const departure=visual(group,false);
+      if(departure){
+        if(group.some(({event})=>event.kind==='death'&&event.target.kind==='minion'&&event.target.instanceId===animation.attackerId))
+          returnDeadline=Math.max(returnDeadline,at+departure.duration);
+        at+=ms(65);
+      }
       continue;
     }
     if(e.kind==='discard'){

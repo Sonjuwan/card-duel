@@ -43,7 +43,7 @@ function value(s:GameState,actor:PlayerId,advanced=false):number{
     const board=p.board.reduce((n,m)=>{
       const c=s.catalog[m.cardId];
       const abilities=c?.kind==='minion'&&!m.silenced?((c.spellDamage??0)*.8+(c.deathrattle?.length??0)*.65+(c.triggers?.length??0)*.65+(c.auras?.length??0)*.6+(c.freezeOnCombatDamage?.valueOf()?0.65:0)):0;
-      return n+1.1+m.attack*1.05+m.health*.73+abilities+(m.keywords??[]).reduce((a,k)=>a+({taunt:.65,charge:.2,rush:.15,divineShield:1.5,windfury:m.attack*.60,stealth:.55,poisonous:1.1}[k]??0),0)-(m.frozenThroughTurn===undefined?0:.55);
+      return n+1.1+m.attack*1.05+m.health*.73+abilities+(m.keywords??[]).reduce((a,k)=>a+({taunt:.65,charge:.2,rush:.15,divineShield:1.5,windfury:m.attack*.60,stealth:.55,poisonous:1.1,lifesteal:0}[k]??0),0)-(m.frozenThroughTurn===undefined?0:.55);
     },0);
     const weapon=p.weapon?p.weapon.attack*(.8+.65*p.weapon.durability):0;
     return survival+board+weapon+p.hand.length*1.45+p.secrets.length*1.75+p.maxMana*.8-p.pendingOverload*.65-p.fatigue*.3;
@@ -113,7 +113,7 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
     for(const m of p.board){
       const c=s.catalog[m.cardId],d=c?.kind==='minion'&&!m.silenced?c:undefined;
       const ability=d?((d.spellDamage??0)*.8+(d.deathrattle?.length??0)*.75+(d.triggers?.length??0)*.9+(d.auras?.length??0)*.8+(d.freezeOnCombatDamage?.valueOf()?1:0)+(d.enrageAttack??0)*.2+(adaptive?persistentValue(s.catalog,d.id)+(d.spellAndPowerMultiplier??1)-1:0)):0;
-      const keys=(m.keywords??[]).reduce((a,k)=>a+({taunt:.9,charge:.15,rush:.1,divineShield:1.8,windfury:Math.max(.6,m.attack*.65),stealth:.75,poisonous:1.4}[k]??0),0);
+      const keys=(m.keywords??[]).reduce((a,k)=>a+({taunt:.9,charge:.15,rush:.1,divineShield:1.8,windfury:Math.max(.6,m.attack*.65),stealth:.75,poisonous:1.4,lifesteal:0}[k]??0),0);
       score+=w.body+m.attack*w.attack+m.health*w.durability+ability*w.ability+keys*w.keyword-(m.frozenThroughTurn===undefined?0:Math.max(.5,m.attack*.35));
       // No-attack bodies still absorb buffs and trade damage, but don't
       // contribute lane pressure until their effect is removed.

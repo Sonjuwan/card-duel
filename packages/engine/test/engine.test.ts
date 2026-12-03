@@ -195,3 +195,37 @@ test('card catalog snapshot stays stable during balance edits; revision incremen
   const saved=s.catalog.recruit; assert.ok(saved.kind==='minion' && saved.attack===1);
   assert.equal(s.revision,0); assert.equal(applyAction(s,0,{type:'mulligan',replace:[]}).revision,1);
 });
+
+test('D296: Lifesteal heals the controller for actual unprevented minion damage',()=>{
+  const state=ready(),wielder=state.players[0];
+  wielder.health=20;
+  const source=addMinion(state,0,5,4);
+  source.keywords=['lifesteal'];
+  const target=addMinion(state,1,0,2);
+  const action={type:'attack',attackerId:source.instanceId,target:{kind:'minion',instanceId:target.instanceId}};
+  assert.equal(applyAction(state,0,action).players[0].health,25);
+  target.keywords=['divineShield'];
+  assert.equal(applyAction(state,0,action).players[0].health,20);
+  target.keywords=[];
+  target.immuneThisTurn=true;
+  assert.throws(()=>applyAction(state,0,action),RuleError);
+  source.silenced=true;
+  target.immuneThisTurn=false;
+  assert.equal(applyAction(state,0,action).players[0].health,20);
+});
+
+test('D296: only the casting player heals from an explicitly opted-in spell',()=>{
+  const card={id:'test_lifesteal_spell',name:'Test',kind:'spell',class:'neutral',rarity:'basic',cost:0,
+    description:'생명력 흡수',keywords:['lifesteal'],
+    effects:[{kind:'damage',target:'enemyHero',amount:3}]};
+  const state=ready();
+  state.catalog={...state.catalog,...createCatalog([card])};
+  state.players[0].health=28;
+  state.players[1].armor=2;
+  const held=addHand(state,0,card.id);
+  const action={type:'playCard',instanceId:held.instanceId};
+  const result=applyAction(state,0,action);
+  assert.deepEqual(result.players.map(player=>[player.health,player.armor]),[[30,0],[29,0]]);
+  state.players[1].heroImmuneThisTurn=true;
+  assert.equal(applyAction(state,0,action).players[0].health,28);
+});

@@ -35,11 +35,11 @@ export function tutorialCatalog(catalog:Catalog,legacy=false,index?:number):Cata
 }
 const scenes=[
   {location:'모험가 마을 훈련장',opponent:'훈련 교관',intro:'하수인을 내고 두 번 공격해 보세요.',win:'하수인을 제때 내고 공격해 승리했습니다.'},
-  {location:'마을 밖 숲길',opponent:'숲길의 마법사',intro:'적의 위협에 맞춰 제거 수단을 골라 보세요.',win:'위협에 맞는 주문으로 전장을 지켰습니다.'},
+  {location:'마을 밖 숲길',opponent:'숲길의 마법사 · 교관',intro:'적의 위협에 맞춰 제거 수단을 골라 보세요.',win:'위협에 맞는 주문으로 전장을 지켰습니다.'},
   {location:'초원의 갈림길',opponent:'길목의 훈련 교관',intro:'',win:'동전으로 위협을 막고 돌진으로 전투를 마쳤습니다.'},
-  {location:'왕국 관문',opponent:'관문의 수호자',intro:'도발 뒤의 위협과 상대 영웅의 생명력을 살펴보세요.',win:'두 턴에 걸쳐 마무리했습니다.'},
-  {location:'변경 수비대 시험장',opponent:'변경 수비대 마법사',intro:'무기로 위협을 정리해 비늘 견습룡을 지키세요.',win:'무기 실습을 마쳤습니다. 다음은 시작 카드 교체와 자유 경기입니다.'},
-  {location:'모험가 마을 연습장',opponent:'길목의 전사',intro:'',win:'시작 카드를 고르고 자유 경기에서 승리했습니다.'},
+  {location:'왕국 관문',opponent:'관문의 수호자 · 교관',intro:'도발 뒤의 위협과 상대 영웅의 생명력을 살펴보세요.',win:'두 턴에 걸쳐 마무리했습니다.'},
+  {location:'변경 수비대 시험장',opponent:'변경 수비대 마법사 · 교관',intro:'무기로 위협을 정리해 비늘 견습룡을 지키세요.',win:'무기 실습을 마쳤습니다. 다음은 시작 카드 교체와 자유 경기입니다.'},
+  {location:'모험가 마을 연습장',opponent:'길목의 전사 · 교관',intro:'',win:'시작 카드를 고르고 자유 경기에서 승리했습니다.'},
 ];
 export const encounters=manifest.encounters.map((entry,index)=>({...entry,...scenes[index]}));
 
@@ -115,11 +115,11 @@ export function tutorialOpponentAction(state:GameState,index:number,legacy=false
   const taunts=state.players[0].board.filter(unit=>unit.keywords?.includes('taunt')&&!unit.keywords.includes('stealth'));
   const attacks=legal.filter(action=>(action.type==='attack'||action.type==='heroAttack')&&
     (taunts.length===0||taunts.some(unit=>action.target.kind==='minion'&&unit.instanceId===action.target.instanceId)));
-  if(index===1&&enemy.board.some(unit=>unit.cardId==='forest_sheep')){
+  if(index===1){
     const power=legal.find(action=>action.type==='heroPower'&&aimsAtPlayer(action));
+    if(power&&applyAction(state,1,power).winner===1)return power;
     const sheep=attacks.find(action=>action.type==='attack'&&aimsAtPlayer(action)&&
       enemy.board.some(unit=>unit.cardId==='forest_sheep'&&unit.instanceId===action.attackerId));
-    if(power&&state.players[0].health+state.players[0].armor===1)return power;
     if(sheep&&power&&state.players[0].health+state.players[0].armor===2)return sheep;
   }
   const attack=attacks.find(aimsAtPlayer)??attacks[0];
