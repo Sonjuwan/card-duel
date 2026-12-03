@@ -17,7 +17,8 @@ import { parseOpeningRule } from './opening-rollout.ts';
 import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', inputPath] = process.argv.slice(2);
-const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen';
+const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
+  || experiment === 'opening-pirate-scheduled-board-v033-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
 type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
@@ -200,6 +201,10 @@ const replyModes = {
     turnSearch: {...integratedOpening, valueScheduledBoard: true}},
   'opening-pirate-scheduled-board-v033-screen': {...integratedComparison, seed: 0x90410000, repetitions: 2,
     ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, valueScheduledBoard: true}},
+  'opening-pirate-scheduled-board-v033-holdout': {...integratedComparison, seed: 0x90420000, repetitions: 16,
+    ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 13, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, valueScheduledBoard: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
