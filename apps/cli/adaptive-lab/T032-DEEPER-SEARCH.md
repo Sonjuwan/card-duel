@@ -1,11 +1,20 @@
 # T032 · 같은 턴 추가 탐색 검증
 
 공식 기획 `b19412d` D106·D222·D272, 연구 출발점 `5fd89ff`.
+실험 중 확인한 후속 기획 `92fef5c`는 공개 게임 v0.377.0의 T052
+전장 감사 내용을 갱신했다. T032 범위와 당시 AI 설계는 유지됐다.
 활성 카드 v0.32.0, 엔진 프로토콜 `t032-v2:8f39ae1`, 대조군과
 후보는 원장에서 복원한 상성별 모델을 사용한다. 게임과 카드 데이터는
 그대로 둔다. 기준 대진은 9직업의 순환 상대와 양쪽 네 전략을 교차한
 144조건이다. 각 묶음에서 두 좌석을 모두 대조하며 덱·시드·상대 정책을
 고정한다.
+
+사용자 첨부 ZIP에서 복원한 원장은 신규 68,350경기, 재사용 15,774건,
+10세대 진행 중, 완료 평가 2,628건이었다. 비교 실행은 이 원장의
+복사본을 읽고 결과를 별도 체크포인트에 기록한다. 최초 AI 대비 복원
+AI의 기존 비교는 신규 10,308경기, 재사용 8,124건, 유효 4,608묶음,
+CPU 1,632.095초였다. 평균 승점 −0.065%p, 95% 구간 −4.07~+3.94%p로
+복원 모델의 강화는 입증되지 않았다. [최초 비교와 덱 통제](T032-DIRECT-RESEARCH.md)
 
 개발 비교는 별도 시드에서 각 288묶음으로 실행한다.
 
@@ -27,7 +36,8 @@
 ```bash
 node apps/cli/adaptive-lab/compare.ts "$private/turn-depth-screen.json" 288 "$ledger" turn-depth-screen
 node apps/cli/adaptive-lab/compare.ts "$private/global-budget-screen.json" 288 "$ledger" global-budget-screen
-node apps/cli/adaptive-lab/compare.ts "$private/turn-depth-holdout.json" 2304 "$ledger" turn-depth-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/turn-depth-holdout.json" 1152 "$ledger" turn-depth-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/turn-depth-holdout.json" 1152 "$ledger" turn-depth-holdout
 ```
 
 ## 1차 개발 결과
@@ -57,3 +67,89 @@ node apps/cli/adaptive-lab/compare.ts "$private/depth-vs-width-screen.json" 288 
 다시 돌리는 대신 초반 범위를 10턴까지, 노드를 96으로 늘린 새
 후보를 개발 시드에서 비교한다. 새 후보의 독립 표본은 4,608묶음으로
 미리 지정한다. 해당 검증의 알파는 0.00417이다.
+
+동일한 64노드 한도에서 4행동과 2행동을 대조한 개발 비교는 신규
+1,152경기, 유효 288묶음, 승점 +0.17%p였으며 CPU는 106.801초
+대 113.335초였다. 이 작은 표본에서 깊이만의 개선은 확인하지
+못했다. 원장 대비 시험한 초반 후보는 깊이와 노드 한도, 가지
+배분 및 합법 행동 필터를 함께 적용한 결과다.
+
+## 첫 독립 검증
+
+독립 시드 2,304묶음에서 신규 9,216경기, 재사용 0건이었다. 모든
+묶음이 유효했고 144개 대진 조건을 전부 포함했다. 원장 복원 AI
+대비 후보 승점은 **+3.46%p**, 97.5% 구간은 **+0.58~+6.35%p**다.
+CPU는 원장 대조군 664.045초, 초반 후보 869.467초였다. 사전에
+정한 +2%p 하한에 미달했고, 후속 검증을 진행하는 분기에는 해당했다.
+덱별 평균은 어그로 +3.39%p, 미드레인지 +3.70%p, 수비 +3.47%p,
+빅 +3.26%p였다. 덱별 값은 표본을 나눈 관측치다.
+
+후속 검증은 기준 AI와 후보 설정을 고정하고 시드 슬롯을 바꿨다.
+시드 생성식의 가산 기점은 `638`이며 개발 `0x90060000`,
+첫 독립 검증 `0x90080000`, 후속 검증 `0x900a0000`부터 시작한다.
+원장 내 13,144개 시드와 기존 실험 시드까지 대조해 이 슬롯들이
+기존 개발 및 검증 경기와 겹치지 않음을 확인했다.
+3,096묶음씩 같은 체크포인트에 누적하고 계획된 6,192묶음에서
+승점과 구간을 계산한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/turn-depth-replication.json" 3096 "$ledger" turn-depth-replication
+node apps/cli/adaptive-lab/compare.ts "$private/turn-depth-replication.json" 3096 "$ledger" turn-depth-replication
+```
+
+두 번째 독립 검증은 신규 24,768경기, 재사용 0, 유효 6,192묶음이다.
+원장 복원 AI 대비 **+3.28%p**, 99.17% 구간 **+1.56~+5.01%p**.
+원장 대조군 CPU 1,826.219초, 후보 CPU 2,355.659초였다. 양의 효과는
+재현됐으며, 전체 평균의 구간 하한이 +2%p를 초과하는 기준에는 미달했다.
+후보와 대조군을 같은 조건으로 반복 검증하는 분기는 여기서 닫는다.
+
+## 다음 후보와 특정 상성 검증
+
+전 대진 후보는 사전 분기에 따라 첫 10턴·96노드·4행동을 새 개발
+시드 288묶음으로 탐색한다. 독립 검증은 슬롯 `0x900c0000`, 4,608묶음,
+알파 0.00417, 구간 하한 +2%p 초과가 기준이다.
+개발 시드 신규 1,152경기의 승점은 원장 대조군 대비 +9.20%p였다.
+CPU는 대조군 88.958초, 후보 156.152초였다. 64노드 후보의 검증과는
+시드와 탐색 구간이 달라 두 평균의 차이를 직접 비교로 해석할 수 없다.
+
+완료한 두 독립 표본에서 성기사 대 사냥꾼의 초반 64노드 후보는
+각각 256묶음에서 +6.84%p, 663묶음에서 +9.16%p를 기록했다. 이
+부분 표본은 상성을 선택하는 데 사용했다. 전 대진의 96노드 후보가
+기준에 미달하면 새 독립 표본에서 성기사 대 사냥꾼, 양쪽 네 덱
+유형의 교차 16조건을 검증한다. 이때 후보는
+첫 6턴에 64노드·4행동을 쓰고 대조군은 원장 조건인 6노드를 쓴다.
+같은 상성의 이전 시드를 사용하지 않는다. 슬롯 `0x900d0000`,
+2,304묶음, 알파 0.0025, 구간 하한 +2%p 초과를 미리 고정한다.
+이 판정의 범위는 위 성기사 대 사냥꾼 16조건이다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/extended-depth-screen.json" 288 "$ledger" extended-depth-screen
+node apps/cli/adaptive-lab/compare.ts "$private/extended-depth-holdout.json" 2304 "$ledger" extended-depth-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/extended-depth-holdout.json" 2304 "$ledger" extended-depth-holdout
+```
+
+특정 상성의 별도 검증 명령은 아래와 같다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/paladin-depth-holdout.json" 1152 "$ledger" paladin-depth-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/paladin-depth-holdout.json" 1152 "$ledger" paladin-depth-holdout
+```
+
+## 실제 선택 재생
+
+개발 체크포인트에서 보존 모델 강도가 0인 앞 64묶음을 재생했다.
+128개 좌석 쌍에서 적용된 행동을 비교하고, 전체 64묶음의 승점 차이가
+개발 체크포인트와 일치하는지 확인했다. 124쌍에서 첫 6턴 안에 행동이
+달라졌고 이 중 19쌍에서 최종 승점도 달라졌다. 12쌍은 상승, 7쌍은
+하락했고 105쌍은 행동만 달랐다. 재생 결과는 독립 검증의 표본에
+포함하지 않는다.
+
+전사 어그로 대 주술사 미드레인지, 시드 `140344367`, 후보 후공(좌석 1)의
+전체 8턴(각자의 네 번째 턴), 상태 리비전 `23`에서 첫 차이가 났다.
+복원 AI는 비전 골렘을 대상으로 가혹한 하사관을 냈고 후보는 같은
+대상에게 갑판 감독관을 사용했다. 복원 AI의 해당 대진은 0점, 후보는
+1점이었다. 이 재생은 두 정책의 경기 결과와 첫 행동 차이를 기록한다.
+
+```bash
+node "$private/replay-turn-search.mjs"
+```

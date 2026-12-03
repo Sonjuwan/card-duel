@@ -17,7 +17,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', rulePath] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; iidAttempt?: number} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; iidAttempt?: number; ownHero?: HeroClass} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -96,6 +96,8 @@ const replyModes = {
     balanced: true, prune: true, roots: true, turnSearch: {nodes: 96, depth: 4}},
   'extended-depth-holdout': {seed: 0x900c0000, repetitions: 32, nativeNodes: true, horizon: 20,
     balanced: true, prune: true, roots: true, turnSearch: {nodes: 96, depth: 4}, iidAttempt: 3},
+  'paladin-depth-holdout': {seed: 0x900d0000, repetitions: 144, nativeNodes: true, horizon: 12,
+    balanced: true, prune: true, roots: true, turnSearch: {nodes: 64, depth: 4}, iidAttempt: 4, ownHero: 'paladin'},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
@@ -106,7 +108,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, iidAttempt, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined, confidence: false, cheapMinions: false, faceThrough: undefined, center: false, referenceDecks: false, variantOpponents: false, forecast: false, oracle: false, tradeCounterfactual: false, faceCounterfactual: false, aggroFace: false, inferredBigFace: false, bigTop: false, passEvidence: false, passFaceOnly: false, rollout: false, rolloutControlBody: undefined, turnSearch: undefined, referenceTurnDepth: undefined, iidAttempt: undefined};
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, iidAttempt, ownHero, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -126,6 +128,7 @@ const source: Ledger | undefined = fixture ? JSON.parse(fixture.toString('utf8')
 if (source && source.protocol !== protocol) throw Error('Source engine revision mismatch.');
 const settings = settingsFrom(source?.settings ?? defaults);
 const cells = professions.flatMap((hero, index) => {
+  if (ownHero && hero !== ownHero) return [];
   const opponents = evidenceScale === undefined ? [professions[(index + 1) % professions.length]] : professions;
   return opponents.flatMap(opponent => strategies.flatMap(own => strategies.map(their => {
     const key = `${hero}:${own}:${opponent}:${their}`;
@@ -155,6 +158,7 @@ const plan = {
   ...(candidateBudget !== undefined && {candidateBudget}),
   ...(turnSearch && {openingSearch: turnSearch}),
   ...(referenceTurnDepth !== undefined && {referenceTurnDepth}),
+  ...(ownHero && {ownHero}),
   ...(horizon !== undefined && {openingHorizon: horizon}),
   ...(pressure && {openingPressure: true}),
   ...(coin && {openingCoinFollowup: true}),
