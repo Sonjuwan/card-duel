@@ -505,9 +505,53 @@ function visibleCounterLethal(position: GameState, actor: PlayerId, expired: () 
   return !!attackLethal(reply, enemy, expired, true);
 }
 
+function valueWithProjectedBoards(position: GameState, projection: GameState, value: (state: GameState) => number): number {
+  const boards: GameState['players'] = [
+    {...position.players[0], board:projection.players[0].board},
+    {...position.players[1], board:projection.players[1].board},
+  ];
+  return value({...position, players:boards});
+}
+
+function developmentDeniedByClear(
+  reply: GameState, cleared: GameState, enemy: PlayerId, value: (state: GameState) => number,
+  apply: typeof applyAction, expired: () => boolean,
+): number {
+  const opponent = reply.players[enemy];
+  const placeholder = opponent.hand.find(card => card.instanceId.startsWith('__bot_'));
+  if (!placeholder || opponent.mana < 1 || opponent.board.length >= 7 || expired()) return 0;
+
+  // One ordinary affordable body represents a development opportunity. The
+  // card comes from the public class pool, independently of the true hand.
+  const mana = Math.min(3, opponent.mana);
+  const exemplars = sampledDeckCards(reply.catalog, opponent.heroClass, opponent.generationPool).flatMap(id => {
+    const card = reply.catalog[id];
+    return card.kind === 'minion' && card.cost > 0 && card.cost <= mana && card.attack > 0 && !card.noAttack
+      && !card.battlecry?.length && !card.deathrattle?.length && !card.choices?.length
+      && !card.keywords?.some(keyword => keyword === 'charge' || keyword === 'rush') ? [card] : [];
+  }).sort((a,b) => b.cost - a.cost);
+  if (!exemplars.length) return 0;
+  const players = [...reply.players] as GameState['players'];
+  players[enemy] = {...opponent, hand:opponent.hand.map(card =>
+    card === placeholder ? {...card, cardId:exemplars[0].id} : card)};
+  const withExemplar = {...reply, players};
+  const move = optimizedOptions(withExemplar, enemy, true).find(action =>
+    action.type === 'playCard' && action.instanceId === placeholder.instanceId);
+  const deployed = move && legalResult(withExemplar, enemy, move, apply);
+  if (!deployed || deployed.phase !== 'playing' || deployed.pendingChoice || deployed.rng !== reply.rng || expired()) return 0;
+  const deployedThenCleared = legalResult(deployed, enemy, {type:'endTurn'}, apply);
+  if (!deployedThenCleared || deployedThenCleared.phase !== 'playing' || deployedThenCleared.pendingChoice
+      || deployedThenCleared.rng !== cleared.rng) return 0;
+
+  const boardGain = value(reply) - valueWithProjectedBoards(reply, deployed, value);
+  const remainingGain = value(cleared) - valueWithProjectedBoards(cleared, deployedThenCleared, value);
+  // Keep a substantial no-deployment share, and bound the effect of one example.
+  return .50 * Math.min(4, Math.max(0, boardGain - remainingGain));
+}
+
 function forecastStartOfTurnClear(
   position: GameState, actor: PlayerId, value: (state: GameState) => number,
-  apply: typeof applyAction, expired: () => boolean,
+  apply: typeof applyAction, expired: () => boolean, accountForDevelopment = false,
 ): number {
   if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice || expired()) return 0;
   const enemy = (1 - actor) as PlayerId;
@@ -521,6 +565,7 @@ function forecastStartOfTurnClear(
   let after = legalResult(position, actor, {type:'endTurn'}, apply);
   if (after?.phase !== 'playing' || after.rng !== position.rng || after.pendingChoice) return 0;
   let discount = 1;
+  let deniedDevelopment = 0;
   if (!enemyClears) {
     const ownSources = sources(after, actor);
     if (!ownSources.length || expired()) return 0;
@@ -528,14 +573,12 @@ function forecastStartOfTurnClear(
     const visibleDamage = opponent.board.reduce((total, unit) => total + unit.attack * unit.attacksRemaining,
       opponent.heroAttacksRemaining * (opponent.heroAttack + (opponent.weapon?.attack ?? 0)) + directPowerDamage(opponent));
     discount = ownSources.some(unit => unit.health > visibleDamage) ? .70 : .35;
-    after = legalResult(after, enemy, {type:'endTurn'}, apply);
+    const reply = after;
+    after = legalResult(reply, enemy, {type:'endTurn'}, apply);
     if (after?.phase !== 'playing' || after.rng !== position.rng || after.pendingChoice) return 0;
+    if (accountForDevelopment) deniedDevelopment = developmentDeniedByClear(reply, after, enemy, value, apply, expired);
   }
-  const boards: GameState['players'] = [
-    {...position.players[0], board:after.players[0].board},
-    {...position.players[1], board:after.players[1].board},
-  ];
-  return discount * (value({...position, players:boards}) - value(position));
+  return discount * (valueWithProjectedBoards(position, after, value) - value(position) + deniedDevelopment);
 }
 
 // Evaluate an otherwise unused mana opportunity using only public combat and
@@ -634,7 +677,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
   const boardValue = (state: GameState) => weightedValue(state,actor,w,adaptive,openingSearch?.separateExpiringAttack);
   const clearAdjustment = (state: GameState) => openingSearch?.forecastStartOfTurnClears
-    ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired) : 0;
+    ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired,openingSearch.valueDevelopmentDeniedByClear) : 0;
   const opponentHealth = view.opponent.health + view.opponent.armor;
   const raceEnabled = openingSearch?.openingDamageRace === true || (openingSearch?.openingDamageRace === 'closing'
     && opponentHealth <= 20 && view.self.health + view.self.armor >= opponentHealth);

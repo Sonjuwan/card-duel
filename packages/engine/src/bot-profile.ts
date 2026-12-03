@@ -42,6 +42,7 @@ export interface BotOptions{
     visibleCounterLethal?:boolean;
     valueScheduledBoard?:boolean;
     forecastStartOfTurnClears?:boolean;
+    valueDevelopmentDeniedByClear?:boolean;
     expandedPublicCombatReply?:boolean;
     forecastHeroCombatReply?:boolean;
     separateExpiringAttack?:boolean;
