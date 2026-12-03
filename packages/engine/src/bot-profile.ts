@@ -44,6 +44,7 @@ export interface BotOptions{
     forecastStartOfTurnClears?:boolean;
     expandedPublicCombatReply?:boolean;
     forecastHeroCombatReply?:boolean;
+    forecastNextTurnActions?:boolean;
     separateExpiringAttack?:boolean;
     forecastPassSecret?:boolean;
     openingDamageRace?:true|'closing';

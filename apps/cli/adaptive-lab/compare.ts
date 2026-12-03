@@ -31,6 +31,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-hero-combat-v033-screen'
   || experiment === 'opening-public-replies-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-big-midrange-holdout'
+  || experiment === 'opening-next-turn-actions-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -285,6 +286,10 @@ const replyModes = {
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
     iidAttempt: 18, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
+  'opening-next-turn-actions-v033-screen': {...integratedComparison, seed: 0x90aa0000, repetitions: 1,
+    ownStrategies: ['aggro'], opponentStrategies: ['midrange','big'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastNextTurnActions: true}},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,

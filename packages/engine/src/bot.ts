@@ -390,9 +390,42 @@ function visibleHeroCombatLoss(
   return Math.min(1, (forecast.power.cost + 2) / player.mana) * (before - lowest);
 }
 
+function nextTurnActionGain(
+  reply: GameState, actor: PlayerId, known: ReadonlySet<string>, value: (state: GameState) => number,
+  apply: typeof applyAction, expired: () => boolean,
+): number {
+  if (reply.phase !== 'playing' || reply.pendingChoice || expired()) return 0;
+  const enemy = (1-actor) as PlayerId;
+  let ownTurn = legalResult(reply, enemy, {type:'endTurn'}, apply);
+  if (!ownTurn || ownTurn.phase !== 'playing' || ownTurn.pendingChoice || ownTurn.rng !== reply.rng) return 0;
+  const initial = value(ownTurn);
+  let bestValue = initial;
+  for (let step = 0; step < 2 && !expired(); step++) {
+    const position: GameState = ownTurn;
+    const actions = optimizedOptions(position, actor, true);
+    const combat = actions.filter(action => action.type === 'attack' || action.type === 'heroAttack').slice(0, 6);
+    const cards = actions.filter(action => action.type === 'heroPower'
+      || (action.type === 'playCard' && known.has(action.instanceId))).slice(0, 4);
+    let best: GameState | undefined;
+    for (const action of [...combat, ...cards]) {
+      if (expired()) return 0;
+      const after = legalResult(position, actor, action, apply);
+      if (!after || after.rng !== position.rng) continue;
+      if (after.phase === 'finished' && after.winner === actor) return 10;
+      if (after.phase !== 'playing' || after.pendingChoice) continue;
+      const score = value(after);
+      if (score > bestValue + .03) {bestValue = score; best = after;}
+    }
+    if (!best) break;
+    ownTurn = best;
+  }
+  return Math.min(10, bestValue - initial);
+}
+
 function visibleCombatLoss(
   position: GameState, actor: PlayerId, value: (position: GameState) => number,
   apply: typeof applyAction, expired: () => boolean, expanded = false, includeHeroPower = false,
+  nextTurnKnown?: ReadonlySet<string>,
 ): number {
   if (position.phase !== 'playing' || position.pendingChoice || expired()) return 0;
   const enemy = (1 - actor) as PlayerId;
@@ -402,6 +435,11 @@ function visibleCombatLoss(
   const before = value(reply);
   const powerLoss = includeHeroPower ? visibleHeroCombatLoss(reply, actor, value, before, apply, expired) : 0;
   let lowest = before;
+  let worst = reply;
+  const adjustment = () => {
+    const loss = Math.min(26, Math.max(before-lowest, powerLoss));
+    return nextTurnKnown && loss < 26 ? loss - .45 * nextTurnActionGain(worst, actor, nextTurnKnown, value, apply, expired) : loss;
+  };
   if (expanded) {
     let frontier = [reply];
     for (const width of [7, 4, 3, 2]) {
@@ -411,7 +449,7 @@ function visibleCombatLoss(
         const after = legalResult(state,enemy,action,apply);
         if (!after || after.rng !== state.rng) continue;
         const score = value(after);
-        lowest = Math.min(lowest,score);
+        if (score < lowest) {lowest = score; worst = after;}
         if (after.phase==='finished' && after.winner===enemy) return 26;
         if (after.phase==='playing' && !after.pendingChoice) next.push({state:after,score});
       }
@@ -427,7 +465,7 @@ function visibleCombatLoss(
         if (frontier.length === 2) break;
       }
     }
-    return Math.min(26,Math.max(before-lowest,powerLoss));
+    return adjustment();
   }
   for (const limit of [7, 5]) {
     const state = reply;
@@ -437,12 +475,12 @@ function visibleCombatLoss(
       const after = legalResult(state, enemy, action, apply);
       if (!after) continue;
       const score = value(after);
-      if (score < lowest - .03) {lowest = score; next = after;}
+      if (score < lowest - .03) {lowest = score; next = after; worst = after;}
     }
     if (!next || next.phase !== 'playing' || next.pendingChoice) break;
     reply = next;
   }
-  return Math.min(26, Math.max(before - lowest, powerLoss));
+  return adjustment();
 }
 
 function directPowerDamage(player: Player): number {
@@ -766,6 +804,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if (finalists.length >= 2) {
       const scored = finalists.map(node => ({node, score:node.value - .65 * visibleCombatLoss(
         node.state, actor, boardValue, apply, expired,openingSearch.expandedPublicCombatReply,forecastHeroReply,
+        openingSearch.forecastNextTurnActions ? known : undefined,
       )}));
       if (!expired()) {
         scored.sort((a, b) => b.score - a.score);
