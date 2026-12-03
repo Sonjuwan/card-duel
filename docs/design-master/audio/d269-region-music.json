@@ -9,5 +9,14 @@
       "대결의 리듬",
       "지역색"
     ]
+  },
+  "mainMenu": {
+    "decisionId": "D275",
+    "themeBy": "대챕터",
+    "elements": [
+      "배경 이미지",
+      "BGM"
+    ],
+    "currentChapter": "여명의 길목"
   }
 }
