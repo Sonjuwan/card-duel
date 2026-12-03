@@ -1,0 +1,9 @@
+{"width":1280,"height":800,"kind":"mage","origin":16.973850653565492,"middle":16.97384414449346,"target":17.570661134231898,"damage":1}
+{"width":1280,"height":800,"kind":"hunter","origin":9,"middle":9.01626915185635,"target":11.380317173251047,"damage":2}
+{"width":1280,"height":800,"kind":"pirate","origin":8.986729104631463,"middle":8.989709402334965,"target":9.067355299828105,"damage":2}
+{"width":844,"height":390,"kind":"mage","origin":0,"middle":0.47553794479408273,"target":6.0003019005997364,"damage":1}
+{"width":844,"height":390,"kind":"hunter","origin":0,"middle":6.2099322050253285,"target":6.451877615610737,"damage":2}
+{"width":844,"height":390,"kind":"pirate","origin":0,"middle":0.11935973588876227,"target":9.113277132050147,"damage":2}
+{"width":640,"height":300,"kind":"mage","origin":0,"middle":0.7120061873527769,"target":3.7424201479215933,"damage":1}
+{"width":640,"height":300,"kind":"hunter","origin":0,"middle":0.3710923263444387,"target":19.667893290033785,"damage":2}
+{"width":640,"height":300,"kind":"pirate","origin":0,"middle":0.3176550313674415,"target":2.4739488414129926,"damage":2}

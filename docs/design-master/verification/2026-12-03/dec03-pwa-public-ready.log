@@ -1,0 +1,9 @@
+v0.376.0 cached checkpoint 3 [ 'reef_scout' ] [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:7831b793793742617bf4337d2338ec7604ca1d301c4a677c4995b85493a23ba1',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer'
+]
+resumed 멀록 약탈꾼, 마나 1, 하수인, 기본 등급, 공격력 2, 생명력 1 false
+v0.377.0 applied, cache and battle restored, representative card revealed at 2000ms caches [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:acdbab28f8e26af647e3404bd3fbd06914d672b2af126daf523e7dcc481a7cc3'
+]
