@@ -289,3 +289,63 @@ node apps/cli/adaptive-lab/compare.ts "$private/evidence-scale-holdout.json" 616
 node apps/cli/adaptive-lab/compare.ts "$private/evidence-light-screen.json" 308 "$ledger" evidence-light-screen
 node apps/cli/adaptive-lab/compare.ts "$private/evidence-confidence-screen.json" 308 "$ledger" evidence-confidence-screen
 ```
+
+보정 규칙을 고정하고 확신 구간의 대응 강도만 올린 비교는 신규
+1,232경기, 유효 308묶음, 재사용 0, CPU 241.469초였다. 강화
+조건을 만족한 판단은 1,767회였으나, 초반 정답은 양쪽 모두 246/616,
+승점 차이는 0.00%p였다. 증거를 더 많이 반영하는 것만으로 승점이
+오르지 않았다.
+
+다음 후보는 원래 증거 규칙에서 입력 한 가지씩만 바꾼다. 첫 후보는
+저비용 카드의 어그로 증거를 저비용 하수인으로 제한한다. 두 번째
+후보는 상대 영웅 공격이 어그로 점수를 올리는 기간을 상대의 첫
+두 턴으로 제한한다. 별도 개발 시드를 사용한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-card-kind-screen.json" 308 "$ledger" evidence-card-kind-screen
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-face-window-screen.json" 308 "$ledger" evidence-face-window-screen
+```
+
+어그로 증거 0.50 후보의 독립 검증을 새 시드로 마쳤다. 신규
+4,928경기, 유효 1,232묶음, 재사용 0, CPU 982.905초였다. 초반
+정답은 870/2,464(35.31%)에서 1,001/2,464(40.63%)로
++5.32%p 재현됐다. 최종 승점은 −0.08%p, 95% 구간
+−7.82~+7.66%p였다. 유형 추정 개선은 확인됐으며 승점 기준은
+충족하지 못해 기존 모델을 유지했다.
+
+저비용 하수인에만 해당 증거를 부여한 후보는 개발 신규 1,232경기,
+유효 308묶음, 재사용 0, CPU 193.715초였다. 초반 정답은
+225/616(36.53%)에서 259/616(42.05%)로, 승점은 +0.32%p였다.
+이 규칙을 양쪽에 고정한 다음 비교는 상대 추정이 네 유형에 균등할
+때의 공통 대응 성분을 제거하고 확률이 균등 분포에서 벗어난 정도만
+전술 점수에 적용한다. 초기 근거가 없는 상태에서 특정 대응 방향을
+미리 적용하는 현상을 겨냥한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-center-screen.json" 308 "$ledger" evidence-center-screen
+```
+
+영웅 공격 증거를 첫 두 턴으로 제한한 후보는 개발 신규 1,232경기,
+유효 308묶음, CPU 199.513초, 정답 229/616에서 235/616,
+승점 +0.16%p였다. 공통 대응 성분을 제거한 후보는 신규 1,232경기,
+유효 308묶음, CPU 230.190초, 정답 양쪽 260/616, 행동 차이
+196건 중 최종 점수도 바뀐 경우 15건, 승점 +0.49%p였다.
+두 비교 모두 재사용은 0건이었다.
+
+별도 시드로 직업·유형마다 기준 덱 24개를 생성해 카드 출현 빈도를
+구했다. 게임 중 상대 카드가 공개될 때만 그 빈도로 상대 유형
+확률을 갱신한다. 실제 상대 덱의 목록·순서·유형 라벨은 AI에
+전달하지 않는다. 개발 검증은 신규 1,232경기, 유효 308묶음,
+재사용 0, CPU 177.888초에서 정답 234/616(37.99%)에서
+401/616(65.10%)로 개선됐으나, 최종 승점 +0.24%p였다.
+같은 덱 생성기의 유형을 알아보는 결과이므로, 독립 검증에서는
+상대 덱에서 카드 종류와 비용대를 유지하며 세 장씩 바꾼다.
+별도 두 번째 실험은 이 분류기를 양쪽에 고정해 확신 조건의
+대응 강도만 바꾼다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-reference-screen.json" 308 "$ledger" evidence-deck-reference-screen
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-reference-holdout.json" 616 "$ledger" evidence-deck-reference-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-reference-holdout.json" 616 "$ledger" evidence-deck-reference-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/evidence-deck-confidence-screen.json" 308 "$ledger" evidence-deck-confidence-screen
+```

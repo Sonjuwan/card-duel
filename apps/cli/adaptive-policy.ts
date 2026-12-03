@@ -5,6 +5,7 @@ import { playConfiguredTrainingMatch } from './ai-training-match.ts';
 
 export const strategies = ['aggro', 'midrange', 'control', 'big'] as const;
 export type Strategy = typeof strategies[number];
+export type PublicDeckEvidence = Record<string, Record<Strategy, number>>;
 
 export const styles: Record<Strategy, DeckStyle> = {
   aggro: 'aggression', midrange: 'practice', control: 'control', big: 'legendary',
@@ -24,12 +25,13 @@ const response: Record<Strategy, Partial<BotWeights>> = {
   big: { face: 1.35, pressure: 1.2 },
 };
 
-export function responseWeights(own: Strategy, estimated: Record<Strategy, number>, strength: number) {
+export function responseWeights(own: Strategy, estimated: Record<Strategy, number>, strength: number, centerEvidence = false) {
   const weights: BotWeights = { ...DEFAULT_BOT_WEIGHTS };
   for (const key of Object.keys(weights) as Array<keyof BotWeights>) {
     const responseMix = strategies.reduce((sum, strategy) =>
       sum + estimated[strategy] * (response[strategy][key] ?? 1), 0);
-    weights[key] *= (ownPlan[own][key] ?? 1) * (1 + strength * (responseMix - 1));
+    const neutral = centerEvidence ? strategies.reduce((sum,strategy)=>sum+(response[strategy][key]??1),0)/strategies.length : 1;
+    weights[key] *= (ownPlan[own][key] ?? 1) * (1 + strength * (responseMix - neutral));
   }
   return weights;
 }
@@ -67,6 +69,10 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     aggroEvidenceScale?: number;
     trackOpeningEvidence?: boolean;
     confidentResponse?: boolean;
+    cheapMinionEvidenceOnly?: boolean;
+    faceEvidenceThroughTurn?: number;
+    centerOpponentEvidence?: boolean;
+    publicDeckEvidence?: PublicDeckEvidence;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -75,7 +81,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -85,9 +91,12 @@ export function adaptiveMatch(
   let earlyTrades = 0, firstTurnMinion = false, changedMulligan = false;
   const opening = {examined: 0, changed: 0, gains: 0};
   const evidence: Record<Strategy, number> = { aggro: 1, midrange: 1, control: 1, big: 1 };
+  const logEvidence: Record<Strategy, number> = {aggro:0, midrange:0, control:0, big:0};
   const probabilities = () => {
-    const sum = strategies.reduce((total, key) => total + evidence[key], 0);
-    return Object.fromEntries(strategies.map(key => [key, evidence[key] / sum])) as Record<Strategy, number>;
+    const maximum=publicDeckEvidence?Math.max(...Object.values(logEvidence)):0;
+    const values=strategies.map(key=>publicDeckEvidence?Math.exp((logEvidence[key]-maximum)*.65):evidence[key]);
+    const sum = values.reduce((total, value) => total + value, 0);
+    return Object.fromEntries(strategies.map((key,index) => [key, values[index] / sum])) as Record<Strategy, number>;
   };
   let confidentDecisions = 0;
   let openingEvidenceShares: ReturnType<typeof probabilities> | undefined;
@@ -101,7 +110,7 @@ export function adaptiveMatch(
     if(confident)confidentDecisions++;
     const baseStrength = evidenceGate ? strength * (1 - strategies.length / evidenceTotal) : strength;
     const appliedStrength = confident ? Math.min(2.5,baseStrength*1.5) : baseStrength;
-    const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength);
+    const adaptiveWeights = responseWeights(ownStrategy, estimated, appliedStrength, centerOpponentEvidence);
     const attack = (board: PlayerView['self']['board']) => board.reduce((sum,minion)=>sum+minion.attack,0);
     const pressure = openingPressure&&ownStrategy==='aggro'&&view.turn<=12
       &&view.self.board.length>view.opponent.board.length
@@ -145,7 +154,7 @@ export function adaptiveMatch(
         return [{...first,replace:[...new Set([...first.replace,...extras])]}];
       }
     }
-    if (trace && !change && (appliedStrength !== referenceStrength || pressure || rankVersion) && ranked.length) {
+    if (trace && !change && (appliedStrength !== referenceStrength || pressure || rankVersion || centerOpponentEvidence) && ranked.length) {
       const baselineWeights = responseWeights(ownStrategy, estimated, referenceStrength);
       const [baseline] = rankBotActions(view, cards, actor, level, {...options, weights: baselineWeights});
       if (baseline && JSON.stringify(baseline) !== JSON.stringify(ranked[0])) {
@@ -175,14 +184,17 @@ export function adaptiveMatch(
     // Play events may contain the identity of an unrevealed secret.
     if (event.owner === candidateSeat) return;
     if (event.kind === 'attack') {
-      if (event.target === 'hero') evidence.aggro += .12*aggroEvidenceScale;
-      else evidence.midrange += .12;
+      if (event.target === 'hero') {
+        if (faceEvidenceThroughTurn===undefined||turn<=faceEvidenceThroughTurn) evidence.aggro += .12*aggroEvidenceScale;
+      } else evidence.midrange += .12;
       return;
     }
     if (event.kind !== 'play' || event.card.kind === 'secret') return;
     const { card } = event;
+    const reference=publicDeckEvidence?.[card.id];
+    if(reference)for(const key of strategies)logEvidence[key]+=reference[key];
     const roles = cardRoles(card,catalog);
-    evidence.aggro += ((card.cost <= 2 ? .7 : 0) + Math.min(roles.reach,.8) * .4)*aggroEvidenceScale;
+    evidence.aggro += ((card.cost <= 2 && (!cheapMinionEvidenceOnly || card.kind==='minion') ? .7 : 0) + Math.min(roles.reach,.8) * .4)*aggroEvidenceScale;
     evidence.midrange += card.kind === 'minion' && card.cost >= 3 && card.cost <= 5 ? .9 : 0;
     evidence.control += Math.min(roles.removal + roles.sustain,.9) * .8;
     evidence.big += card.kind === 'minion' && card.cost >= 6 ? 1 : 0;
