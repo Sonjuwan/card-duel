@@ -354,9 +354,45 @@ function orderedPublicAttacks(state: GameState, actor: PlayerId) {
     .sort((a, b) => b.priority - a.priority);
 }
 
+function heroCombatPower(player: Player) {
+  const power = getHeroPower(player);
+  const damage = power.effects.some(effect => effect.kind === 'damage' && effect.target === 'chosen');
+  const attack = power.effects.some(effect => effect.kind === 'heroAttack' || effect.kind === 'equip');
+  return damage || attack ? {power, damage, attack} : undefined;
+}
+
+function visibleHeroCombatLoss(
+  state: GameState, actor: PlayerId, value: (position: GameState) => number, before: number,
+  apply: typeof applyAction, expired: () => boolean,
+): number {
+  const enemy = (1 - actor) as PlayerId;
+  const player = state.players[enemy];
+  const forecast = heroCombatPower(player);
+  if (!forecast || !state.players[actor].board.length || player.mana < forecast.power.cost) return 0;
+  const isFriendlyUnit = (target: Extract<Action, {type:'heroPower'}>['target']) => target?.kind === 'minion'
+    && state.players[actor].board.some(minion => minion.instanceId === target.instanceId);
+  let lowest = before;
+  for (const action of candidates(state, enemy)) {
+    if (action.type !== 'heroPower' || !(forecast.attack || (forecast.damage && isFriendlyUnit(action.target)))) continue;
+    if (expired()) return 0;
+    const after = legalResult(state, enemy, action, apply);
+    if (!after || after.rng !== state.rng) continue;
+    if (forecast.damage) lowest = Math.min(lowest, value(after));
+    if (!forecast.attack || after.phase !== 'playing' || after.pendingChoice) continue;
+    for (const strike of candidates(after, enemy)) {
+      if (strike.type !== 'heroAttack' || !isFriendlyUnit(strike.target)) continue;
+      if (expired()) return 0;
+      const struck = legalResult(after, enemy, strike, apply);
+      if (struck && struck.rng === after.rng) lowest = Math.min(lowest, value(struck));
+    }
+  }
+  // Spending mana on a power competes with the opponent's unrevealed cards.
+  return Math.min(1, (forecast.power.cost + 2) / player.mana) * (before - lowest);
+}
+
 function visibleCombatLoss(
   position: GameState, actor: PlayerId, value: (position: GameState) => number,
-  apply: typeof applyAction, expired: () => boolean, expanded = false,
+  apply: typeof applyAction, expired: () => boolean, expanded = false, includeHeroPower = false,
 ): number {
   if (position.phase !== 'playing' || position.pendingChoice || expired()) return 0;
   const enemy = (1 - actor) as PlayerId;
@@ -364,6 +400,7 @@ function visibleCombatLoss(
   if (!reply || reply.pendingChoice) return 0;
   if (reply.phase === 'finished') return reply.winner === enemy ? 26 : 0;
   const before = value(reply);
+  const powerLoss = includeHeroPower ? visibleHeroCombatLoss(reply, actor, value, before, apply, expired) : 0;
   let lowest = before;
   if (expanded) {
     let frontier = [reply];
@@ -390,7 +427,7 @@ function visibleCombatLoss(
         if (frontier.length === 2) break;
       }
     }
-    return Math.min(26,before-lowest);
+    return Math.min(26,Math.max(before-lowest,powerLoss));
   }
   for (const limit of [7, 5]) {
     const state = reply;
@@ -405,7 +442,7 @@ function visibleCombatLoss(
     if (!next || next.phase !== 'playing' || next.pendingChoice) break;
     reply = next;
   }
-  return Math.min(26, before - lowest);
+  return Math.min(26, Math.max(before - lowest, powerLoss));
 }
 
 function directPowerDamage(player: Player): number {
@@ -712,8 +749,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     frontier=breadth(next);
   }
   const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
+  const forecastHeroReply = openingSearch?.forecastHeroCombatReply && !view.opponent.heroPowerDisabled
+    && !!heroCombatPower(s.players[enemy]);
   if (openingSearch?.visibleReply && ranked.length >= 2 && view.opponent.secretCount === 0
-      && (s.players[enemy].board.length || s.players[enemy].weapon)) {
+      && (s.players[enemy].board.length || s.players[enemy].weapon || forecastHeroReply)) {
     const distinct = new Set<string>();
     const finalists: SearchNode[] = [];
     for (const node of ranked) {
@@ -726,7 +765,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     }
     if (finalists.length >= 2) {
       const scored = finalists.map(node => ({node, score:node.value - .65 * visibleCombatLoss(
-        node.state, actor, boardValue, apply, expired,openingSearch.expandedPublicCombatReply,
+        node.state, actor, boardValue, apply, expired,openingSearch.expandedPublicCombatReply,forecastHeroReply,
       )}));
       if (!expired()) {
         scored.sort((a, b) => b.score - a.score);

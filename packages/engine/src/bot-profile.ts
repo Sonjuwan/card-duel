@@ -43,6 +43,7 @@ export interface BotOptions{
     valueScheduledBoard?:boolean;
     forecastStartOfTurnClears?:boolean;
     expandedPublicCombatReply?:boolean;
+    forecastHeroCombatReply?:boolean;
     separateExpiringAttack?:boolean;
     forecastPassSecret?:boolean;
     openingDamageRace?:true|'closing';
