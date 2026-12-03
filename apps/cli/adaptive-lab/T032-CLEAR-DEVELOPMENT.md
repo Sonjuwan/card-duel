@@ -107,3 +107,22 @@ mode=opening-clear-development-v033-midrange-shaman-opponent90-holdout
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 2268 '' "$mode" "$private/wayrune-v0.33.0.json"
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 2268 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+## 상대 전개 예측의 기여도 비교
+
+90노드 상대 개발 대진의 재생에서는 후보가 전장 정리를
+택하는 경우와 정리를 보류하는 경우가 둘 다 있었다. 독립 검증
+21의 대조군과 후보는 세 평가 항목을 함께 비교한다. 상대가
+정리 직전에 낼 하수인까지 평가하는 항목의 기여도를 알아보기
+위해 전장 정리 예측과 임시 공격력 분리를 두 정책에 같이 켠다.
+상대 전개 예측은 후보 쪽에만 켠다. 나머지 조건은 검증 21과 같다.
+
+새 슬롯 `0x90b80000`에서 미드레인지 9직업에 42묶음씩
+배정한다. 378묶음의 개발 비교에서 승점 차이가 +2.5%p 이상이고
+95% 정규 근사 구간 하한이 0보다 큰 경우, 이 항목의 독립
+검증 예산을 따로 산정한다. 실제 행동열과 CPU 시간도 비교한다.
+
+```bash
+mode=opening-clear-development-v033-midrange-shaman-opponent90-ablation
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 378 '' "$mode" "$private/wayrune-v0.33.0.json"
+```
