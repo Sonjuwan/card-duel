@@ -34,3 +34,37 @@ git show 88852541a4867217a0642a371caa2157a283101a:data/cards/v0.33.0.json > "$pr
 node apps/cli/adaptive-lab/compare.ts "$private/opening-pirate-scheduled-board-v033-holdout.json" 864 '' opening-pirate-scheduled-board-v033-holdout "$private/wayrune-v0.33.0.json"
 node apps/cli/adaptive-lab/compare.ts "$private/opening-pirate-scheduled-board-v033-holdout.json" 864 '' opening-pirate-scheduled-board-v033-holdout "$private/wayrune-v0.33.0.json"
 ```
+
+## 독립 검증 결과
+
+실행 코드 `a682d1e`에서 108조건에 16묶음씩 실행했다. 신규 **6,912경기**,
+재사용 0건, 유효 **1,728묶음**이다. 통합 대조군 대비 평균 승점은
+**+15.10%p**, 99.973% 구간은 **+11.95~+18.45%p**였다. 두 실행의
+관측 차이는 +13.95%p와 +16.26%p였다. 사전 판정 하한 +5%p를 통과했다.
+
+CPU는 대조군 787.785초, 후보 894.149초로 **13.50% 증가**했다.
+묶음 재표집 95% 구간은 11.82~15.14% 증가였다. 세 덱 유형의
+관측 평균은 어그로 +9.72%p, 미드레인지 +22.05%p, 빅 +13.54%p이며,
+상대 직업별 관측 평균 범위는 +10.94~+22.66%p다. 독립 판정 대상은
+108조건 전체 평균이다. 상대 덱은 1,728묶음 모두에서 바뀌었으며
+총 4,959슬롯을 교체했다. 3,456개 좌석 쌍 중 2,861쌍에서 행동열이
+달랐고, 첫 턴 하수인 전개율은 전체 +8.65%p, 선공 +10.07%p였다.
+
+첫 24묶음을 재생해 승점과 행동열의 차이를 대조했다. 48좌석 쌍 중
+6쌍은 행동열이 같았고, 32쌍은 행동이 달라도 같은 승점이었다.
+9쌍이 올랐고 1쌍이 내렸다. 시드 `1753213250`의 해적 미드레인지 대
+전사 어그로 선공에서 두 번째 턴의 영웅 능력을 **선원소집**으로 바꿔
+선원 세 기를 다음 턴에 예약했다. 승점은 0점에서 1점으로 올랐다.
+같은 시드의 후공에서는 같은 선택 변경으로 승점이 1점에서 0점으로
+내려갔다. 전체 판정은 두 좌석을 포함한다.
+
+정식 게임이 실험 중 v0.381.0으로 갱신됐다. `dc35ae0`의 I147을 확인했고
+정식 소스 `ae02018`의 카드 원본 SHA-256이 실험 입력과 일치했다.
+강도 검증은 연구 엔진에서 수행했다. [정식 배포 기록](https://github.com/Sonjuwan/card-duel/blob/dc35ae07cd67ae9d84a84d5d30dbbeb1655e229a/docs/design-master/IMPLEMENTATION_STATUS.md#i147--t052t005-정식-v03810)
+
+첫 시드는 `4020372094`, 마지막 시드는 `1205859213`이다. 재개 파일은
+`/workspace/scratch/t032-private/opening-pirate-scheduled-board-v033-holdout.json`,
+SHA-256은 `3126fce7771260b5d49a694a6e2490d1e313e17cb438abd4867dc9de415aa640`이다.
+완료 후 원장 없는 독립 비교에서도 신뢰구간이 출력되도록 표시 조건을
+수정했다. 같은 체크포인트를 다시 열어 SHA-256과 승점·CPU·검정 판정이
+일치함을 확인했다.

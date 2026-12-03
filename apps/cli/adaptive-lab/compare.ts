@@ -579,6 +579,7 @@ const delta = complete && valid.length === plan.groups
 const error = Math.sqrt(2 * Math.log(2 / plan.alpha) / plan.groups);
 const interval = delta === null ? null : iidAttempt === undefined
   ? [Math.max(-1, delta - error), Math.min(1, delta + error)] : betting ? pairedBetting(valid, plan.alpha) : pairedBernstein(valid, plan.alpha);
+const reportInterval = Boolean(source) || iidAttempt !== undefined;
 const reused = rows.reduce((sum, row) => sum + (row.reused ?? 0), 0);
 const actionTraceMismatches = rows.reduce((sum, row) => sum + (row.actionTraceMismatches ?? 0), 0);
 const cpuSaving = (minCpuSaving !== undefined || maxCpuIncrease !== undefined || minScoreGain !== undefined) && interval !== null
@@ -651,5 +652,6 @@ console.log(JSON.stringify({
     differencesWithChangedScore: rows.reduce((sum, row) => sum + row.differencesWithChangedScore, 0),
   }),
   ...(iidAttempt !== undefined && {alpha: plan.alpha, sampledFixtures: new Set(rows.map(row=>row.fixture)).size}),
-  delta, interval: source ? interval : null, improved: source && interval && !oracle && (!rollout || !!rolloutRule) && !tradeCounterfactual && (!faceCounterfactual || aggroFace) && !inferredBigFace ? interval[0] > plan.effect : null,
+  delta, interval: reportInterval ? interval : null,
+  improved: reportInterval && interval && !oracle && (!rollout || !!rolloutRule) && !tradeCounterfactual && (!faceCounterfactual || aggroFace) && !inferredBigFace ? interval[0] > plan.effect : null,
 }, null, 2));
