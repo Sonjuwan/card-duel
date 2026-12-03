@@ -1,4 +1,4 @@
-name: Package verified Wayrune v0.386.0
+name: Package verified Wayrune v0.387.0
 on:
   push:
     branches:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a08ab941d87c81b1cd2992b03a6abbb8ffd6b818
+          ref: 1fd67252bc5f05c198f9abe16b642ddce5334df3
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
@@ -25,11 +25,11 @@ jobs:
       - name: Prepare the verified Pages tree for promotion
         shell: bash
         env:
-          PAGES_BASE: 6fa22d9f957dac270d9e9339aa26a70d52ab78e6
-          RELEASE_DIGEST: 79230a3b075a91c0d2f56606168e8ee28bbc63c6eac5543351483cea4633b237
+          PAGES_BASE: c66e855f65e485c886ae651ce3d019576a77d302
+          RELEASE_DIGEST: 1edeb4cf2c62995db0db5aa42fdeacffd666630b064d9b774e99b7d527f8e461
         run: |
           set -euo pipefail
-          node -e "const m=require('./dist/solo-app/version.json');if(m.version!=='0.386.0'||m.release!==process.env.RELEASE_DIGEST)process.exit(1)"
+          node -e "const m=require('./dist/solo-app/version.json');if(m.version!=='0.387.0'||m.release!==process.env.RELEASE_DIGEST)process.exit(1)"
           git fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/gh-pages
           test "$(git rev-parse FETCH_HEAD)" = "$PAGES_BASE"
           export GIT_INDEX_FILE="$RUNNER_TEMP/wayrune-pages-index"
@@ -41,5 +41,5 @@ jobs:
           tree="$(git write-tree)"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          commit="$(git commit-tree "$tree" -p "$PAGES_BASE" -m 'Publish verified Wayrune v0.386.0 battle UI')"
-          git push origin "$commit:refs/heads/ops/verified-pages-v0386-training"
+          commit="$(git commit-tree "$tree" -p "$PAGES_BASE" -m 'Publish verified Wayrune v0.387.0 battle UI')"
+          git push origin "$commit:refs/heads/ops/verified-pages-v0387-frame"
