@@ -59,6 +59,7 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     trackTrades?: boolean;
     trackOpeningMinion?: boolean;
     seekOpeningMinion?: boolean;
+    replaceSpareTwo?: boolean;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -67,7 +68,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -94,15 +95,24 @@ export function adaptiveMatch(
       }},
     });
     const first = ranked[0];
-    if(seekOpeningMinion&&ownStrategy==='aggro'&&first?.type==='mulligan'
-        &&!view.self.hand.some(({cardId})=>cards[cardId]?.kind==='minion'&&cards[cardId].cost<=2)){
-      const reactive=view.self.hand.filter(({cardId})=>{
-        const card=cards[cardId];
-        return card?.kind==='spell'&&card.cost<=2&&cardRoles(card,cards).removal>0;
-      });
-      if(reactive.length){
+    if(first?.type==='mulligan'&&ownStrategy==='aggro'&&(seekOpeningMinion||replaceSpareTwo)){
+      const hand=view.self.hand;
+      const hasMinionAtCost=(cost:number)=>hand.some(({cardId})=>
+        cards[cardId]?.kind==='minion'&&cards[cardId].cost<=cost);
+      let extras:string[]=[];
+      if(seekOpeningMinion&&!hasMinionAtCost(2)){
+        extras=hand.filter(({cardId})=>{
+          const card=cards[cardId];
+          return card?.kind==='spell'&&card.cost<=2&&cardRoles(card,cards).removal>0;
+        }).map(card=>card.instanceId);
+      }
+      if(replaceSpareTwo&&actor===view.firstPlayer&&!hasMinionAtCost(1)){
+        const twos=hand.filter(({cardId})=>cards[cardId]?.kind==='minion'&&cards[cardId].cost===2);
+        if(twos.length>=2)extras=[twos.at(-1)!.instanceId];
+      }
+      if(extras.length){
         changedMulligan=true;
-        return [{...first,replace:[...new Set([...first.replace,...reactive.map(card=>card.instanceId)])]}];
+        return [{...first,replace:[...new Set([...first.replace,...extras])]}];
       }
     }
     if (trace && !change && appliedStrength !== referenceStrength && ranked.length) {

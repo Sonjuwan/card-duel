@@ -12,7 +12,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -31,6 +31,8 @@ const replyModes = {
   'trade-holdout': {seed: 0xde000000, repetitions: 8, balanced: true, prune: true, roots: true, tradeFirst: true},
   'mulligan-screen': {seed: 0xe2000000, repetitions: 8, mulligan: true},
   'mulligan-holdout': {seed: 0xe4000000, repetitions: 32, mulligan: true},
+  'curve-screen': {seed: 0xe2000000, repetitions: 8, mulligan: true, spareTwo: true},
+  'curve-holdout': {seed: 0xe6000000, repetitions: 32, mulligan: true, spareTwo: true},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -40,7 +42,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false};
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false};
 const openingReply = reply && !balanced && !mulligan ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
@@ -83,7 +85,7 @@ const plan = {
   ...(prune && {openingPruneOptions: true}),
   ...(roots && {openingPruneRoots: true}),
   ...(tradeFirst && {openingTradeFirst: true}),
-  ...(mulligan && {seekOpeningMinion: true}),
+  ...(mulligan && (spareTwo ? {replaceSpareTwo: true} : {seekOpeningMinion: true})),
   groups: cells.length * (repetitions ?? (experiment === 'gate' ? Math.ceil(1152 / cells.length)
     : experiment === 'deck' ? 4 : source ? 32 : 1)), effect: .02, alpha: .05,
   coverage: cells.map(cell => cell.key), inputs: digest(JSON.stringify(cells)),
@@ -96,6 +98,7 @@ type Group = {
   gains?: number;
   tradeDelta?: number;
   openingMinionDelta?: number;
+  openingMinionDeltaOnPlay?: number;
   changedMulligans?: number;
   differences: number; differencesWithChangedScore: number;
   firstDifference?: NonNullable<ReturnType<typeof runGame>['change']>;
@@ -141,7 +144,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
     const candidate = {...job,
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
-      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, trackTrades, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan, evidenceGate: experiment === 'gate', referenceStrength,
+      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, trackTrades, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });
@@ -156,6 +159,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
     ...(mulligan && {
       openingMinionDelta: scores.reduce((sum, {baseline, candidate}) =>
         sum + Number(candidate.firstTurnMinion) - Number(baseline.firstTurnMinion), 0) / 2,
+      openingMinionDeltaOnPlay: Number(b.firstTurnMinion) - Number(a.firstTurnMinion),
       changedMulligans: scores.filter(({candidate}) => candidate.changedMulligan).length,
     }),
     ...(reply && {
@@ -204,6 +208,7 @@ console.log(JSON.stringify({
   cpuSeconds: rows.reduce((sum, row) => sum + row.cpuMicros, 0) / 1e6,
   ...(mulligan && {
     firstTurnMinionDelta: rows.reduce((sum, row) => sum + (row.openingMinionDelta ?? 0), 0) / rows.length,
+    firstTurnMinionDeltaOnPlay: rows.reduce((sum, row) => sum + (row.openingMinionDeltaOnPlay ?? 0), 0) / rows.length,
     changedMulligans: rows.reduce((sum, row) => sum + (row.changedMulligans ?? 0), 0),
   }),
   ...(reply && {
