@@ -11,10 +11,10 @@
       "id": "dawn-crossroads",
       "stage": 0,
       "name": "여명의 길목",
-      "width": 1600,
-      "height": 900,
-      "image": "landscapes/dawn-crossroads.webp",
-      "sha256": "4fa8998f596802d8e02b35c35beaeabc62691661ad8d74ec9276a2135f96b057",
+      "width": 1672,
+      "height": 941,
+      "image": "landscapes/dawn-crossroads.png",
+      "sha256": "d8fed7b3bae66e0c58bf760bb70a4433865260a345853cfadf431ebd3d213faf",
       "motion": "새벽 안개 · 길가의 풀 · 굴뚝 연기",
       "layers": [
         {
@@ -33,8 +33,8 @@
         },
         {
           "type": "smoke",
-          "x": 0.195,
-          "y": 0.293,
+          "x": 0.14,
+          "y": 0.271,
           "rx": 0.068,
           "ry": 0.13
         }

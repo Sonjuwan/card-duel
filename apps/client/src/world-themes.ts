@@ -36,7 +36,7 @@ export function prairieBoardArt(stage:number):string|undefined {
   return prairieBoards[`./assets/prairie-boards/stage-${String(stage).padStart(2,'0')}.webp`];
 }
 
-const dawnLandscapes=import.meta.glob<string>('./assets/dawn-landscapes/*.webp',{eager:true,import:'default',query:'?inline'});
+const dawnLandscapes=import.meta.glob<string>('./assets/dawn-landscapes/*.{webp,png}',{eager:true,import:'default',query:'?inline'});
 const dawnLayerKinds:Record<string,string>={mist:'mist',smoke:'mist',grass:'ash',cloth:'ash',lights:'torch',embers:'kiln',water:'reflection'};
 export function dawnLandscape(stage=0):HomeWorld{
   const entry=landscapes.scenes.find(scene=>scene.stage===stage);
