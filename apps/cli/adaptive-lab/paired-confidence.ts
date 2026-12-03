@@ -33,3 +33,36 @@ export function pairedBernstein(values: number[], alpha: number): [number, numbe
   const radius = Math.sqrt(2 * variance * log / n) + 14 * log / (3 * (n - 1));
   return [Math.max(-1, mean - radius), Math.min(1, mean + radius)];
 }
+
+/** Resample entire seat-swapped groups, preserving the paired CPU measurements. */
+export function pairedCpuSaving(pairs: readonly (readonly [number, number])[]) {
+  if (pairs.length < 2 || pairs.some(([baseline, candidate]) =>
+    !(baseline > 0 && candidate > 0 && Number.isFinite(baseline) && Number.isFinite(candidate)))) {
+    throw Error('Invalid paired CPU measurements');
+  }
+  const saving = (sample: readonly (readonly [number, number])[]) => {
+    const baseline = sample.reduce((sum, pair) => sum + pair[0], 0);
+    const candidate = sample.reduce((sum, pair) => sum + pair[1], 0);
+    return 1 - candidate / baseline;
+  };
+  let seed = 0x03fb124f;
+  const random = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return (seed >>> 0) / 0x100000000;
+  };
+  const draws = Array.from({length: 4000}, () => {
+    let baseline = 0;
+    let candidate = 0;
+    for (let index = 0; index < pairs.length; index++) {
+      const pair = pairs[Math.floor(random() * pairs.length)];
+      baseline += pair[0];
+      candidate += pair[1];
+    }
+    return 1 - candidate / baseline;
+  }).sort((left, right) => left - right);
+  const mid = Math.floor(pairs.length / 2);
+  return {saving: saving(pairs), interval: [draws[100], draws[3899]],
+    halves: [saving(pairs.slice(0, mid)), saving(pairs.slice(mid))]};
+}

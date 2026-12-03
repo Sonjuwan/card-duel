@@ -888,11 +888,53 @@ function heroPower(s:GameState,id:PlayerId,target:unknown):void {
 }
 /** Pure transaction: all invalid actions throw without altering the input state. */
 export function applyAction(state: GameState, actor: PlayerId, action: unknown, runtime?:RuntimeOptions): GameState {
+  return applyActionWithCopy(state, actor, action, runtime, structuredClone);
+}
+
+/** Offline bot search uses projected positions made of plain data. */
+export function applyProjectedAction(state: GameState, actor: PlayerId, action: unknown): GameState {
+  return applyActionWithCopy(state, actor, action, undefined, copyProjectedPosition);
+}
+
+function copyProjectedPosition<T>(position: T): T {
+  const copies = new Map<object, object>();
+  const unsupported = Symbol();
+  const copy = (value: unknown): unknown => {
+    if (typeof value === 'symbol' || typeof value === 'function') throw unsupported;
+    if (typeof value !== 'object' || value === null) return value;
+    const prior = copies.get(value);
+    if (prior) return prior;
+
+    const array = Array.isArray(value);
+    const prototype = Object.getPrototypeOf(value);
+    if (array ? prototype !== Array.prototype : prototype !== Object.prototype && prototype !== null) throw unsupported;
+    const result = (array ? new Array(value.length) : {}) as Record<string, unknown>;
+    const source = value as Record<string, unknown>;
+    copies.set(value, result);
+    for (const key of Object.keys(source)) {
+      if (key === '__proto__') throw unsupported;
+      result[key] = copy(source[key]);
+    }
+    return result;
+  };
+
+  try {
+    return copy(position) as T;
+  } catch (error) {
+    if (error !== unsupported) throw error;
+    return structuredClone(position);
+  }
+}
+
+function applyActionWithCopy(
+  state: GameState, actor: PlayerId, action: unknown, runtime: RuntimeOptions | undefined,
+  copy: (state: Omit<GameState, 'catalog'>) => Omit<GameState, 'catalog'>,
+): GameState {
   requireRule(validPlayer(actor), '잘못된 플레이어');
   requireRule(state.phase !== 'finished', '이미 종료된 게임입니다.');
   requireRule(record(action), '잘못된 행동');
   const {catalog,...dynamic}=state;
-  const s:GameState={...structuredClone(dynamic),catalog:snapshotBattleCatalog(catalog)};
+  const s:GameState={...copy(dynamic),catalog:snapshotBattleCatalog(catalog)};
   setRuntime(s,runtime);
   if (action.type === 'concede') {log(s,actor,'항복');finish(s, other(actor), 'concede');}
   else if (s.phase === 'mulligan') {

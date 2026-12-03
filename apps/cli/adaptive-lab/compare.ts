@@ -11,13 +11,13 @@ import { loadBundledCards, professions } from './cards.ts';
 import { runGame } from './game.ts';
 import { atomicJson, defaults, protocol, settingsFrom } from './research.ts';
 import type { OpeningRule } from './opening-rollout.ts';
-import { independentAttemptAlpha, pairedBernstein, uniformFixtureIndex } from './paired-confidence.ts';
+import { independentAttemptAlpha, pairedBernstein, pairedCpuSaving, uniformFixtureIndex } from './paired-confidence.ts';
 import { parseOpeningRule } from './opening-rollout.ts';
 import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy', rulePath] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; iidAttempt?: number; ownHero?: HeroClass} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; minCpuSaving?: number; iidAttempt?: number; ownHero?: HeroClass} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -98,6 +98,18 @@ const replyModes = {
     balanced: true, prune: true, roots: true, turnSearch: {nodes: 96, depth: 4}, iidAttempt: 3},
   'paladin-depth-holdout': {seed: 0x900d0000, repetitions: 144, nativeNodes: true, horizon: 12,
     balanced: true, prune: true, roots: true, turnSearch: {nodes: 64, depth: 4}, iidAttempt: 4, ownHero: 'paladin'},
+  'opening-64-cost-screen': {seed: 0x900e0000, repetitions: 2, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, turnSearch: {nodes: 64, depth: 4}, referenceTurnNodes: 96},
+  'opening-48-cost-screen': {seed: 0x900f0000, repetitions: 2, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, turnSearch: {nodes: 48, depth: 4}, referenceTurnNodes: 96},
+  'opening-copy-screen': {seed: 0x90110000, repetitions: 2, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, turnSearch: {nodes: 96, depth: 4, positionCopy: 'plain'}, referenceTurnNodes: 96},
+  'opening-copy-holdout': {seed: 0x90120000, repetitions: 16, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, turnSearch: {nodes: 96, depth: 4, positionCopy: 'plain'},
+    referenceTurnNodes: 96, iidAttempt: 5, minCpuSaving: .08},
+  'opening-64-cost-holdout': {seed: 0x90130000, repetitions: 44, nativeNodes: true, horizon: 20,
+    balanced: true, prune: true, roots: true, turnSearch: {nodes: 64, depth: 4},
+    referenceTurnNodes: 96, iidAttempt: 6, minCpuSaving: .08},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
@@ -108,7 +120,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, iidAttempt, ownHero, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, minCpuSaving, iidAttempt, ownHero, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -118,6 +130,7 @@ const rolloutRule: OpeningRule | undefined = rolloutControlBody
   : rulePath ? parseOpeningRule(JSON.parse(readFileSync(rulePath, 'utf8'))) : undefined;
 const openingReply = reply && !rollout && !balanced && !mulligan && !pressure && !coin && !tradeCounterfactual && !faceCounterfactual && (evidenceScale === undefined || forecast) && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = evidenceScale !== undefined || coin || pressure || rankVersion !== undefined || candidateBudget !== undefined || balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
+const traceActions = turnSearch?.positionCopy === 'plain';
 
 const cards = loadBundledCards();
 const fixture = ledgerPath ? readFileSync(ledgerPath) : undefined;
@@ -158,6 +171,9 @@ const plan = {
   ...(candidateBudget !== undefined && {candidateBudget}),
   ...(turnSearch && {openingSearch: turnSearch}),
   ...(referenceTurnDepth !== undefined && {referenceTurnDepth}),
+  ...(referenceTurnNodes !== undefined && {referenceTurnNodes}),
+  ...(traceActions && {traceActions}),
+  ...(minCpuSaving !== undefined && {minCpuSaving, timingOrder: 'balanced-by-seat-and-group'}),
   ...(ownHero && {ownHero}),
   ...(horizon !== undefined && {openingHorizon: horizon}),
   ...(pressure && {openingPressure: true}),
@@ -202,6 +218,7 @@ type Group = {
   tradeDelta?: number;
   baselineCpuMicros?: number;
   candidateCpuMicros?: number;
+  actionTraceMismatches?: number;
   rolloutSeats?: Array<{choice: NonNullable<GameResult['rollout']>; delta: number | null}>;
   forcedTrades?: number;
   forcedWins?: number;
@@ -300,11 +317,11 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const same = !!source && (experiment === 'policy' ? cell.strength === 0 : experiment === 'deck'
     && JSON.stringify(cell.deck) === JSON.stringify(cell.restoredDeck));
   const jobs = ([0, 1] as const).flatMap(seat => {
-    const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes};
+    const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes, traceActions};
     const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
     const baseline = {...job, strength: referenceStrength, trace: false,
-      ...(referenceTurnDepth !== undefined && turnSearch && {
-        openingSearch: {nodes: turnSearch.nodes, depth: referenceTurnDepth}, openingHorizon: horizon,
+      ...((referenceTurnDepth !== undefined || referenceTurnNodes !== undefined) && turnSearch && {
+        openingSearch: {nodes: referenceTurnNodes ?? turnSearch.nodes, depth: referenceTurnDepth ?? turnSearch.depth}, openingHorizon: horizon,
         openingPruneRoots: roots, openingPruneOptions: prune, openingBalancedBeam: balanced,
       }), trackTrades, trackOpeningEvidence: evidenceScale !== undefined, trackOpeningMinion: mulligan,
       aggroEvidenceScale: confidence ? evidenceScale : undefined, cheapMinionEvidenceOnly: center,
@@ -335,7 +352,10 @@ async function group(index: number, worker: Worker): Promise<Group> {
       candidate, baseline: changedAction(candidate) ? baselines[nextBaseline++] : candidate,
     }));
   }else{
-    const results = await execute(worker, jobs);
+    // Both policies run first once per group, with the seat alternating across groups.
+    const order = minCpuSaving === undefined || same ? undefined : index % 2 ? [1, 0, 2, 3] : [0, 1, 3, 2];
+    const measured = await execute(worker, order ? order.map(slot => jobs[slot]) : jobs);
+    const results = order ? order.map(slot => measured[slot]) : measured;
     const [a, b, c, d] = same ? [results[0], results[0], results[1], results[1]] : results;
     scores = [{baseline:a,candidate:b},{baseline:c,candidate:d}];
   }
@@ -392,6 +412,8 @@ async function group(index: number, worker: Worker): Promise<Group> {
       switches: scores.reduce((sum, {candidate}) => sum + (candidate.opening?.changed ?? 0), 0),
       gains: scores.reduce((sum, {candidate}) => sum + (candidate.opening?.gains ?? 0), 0),
     }),
+    ...(traceActions && {actionTraceMismatches: scores.filter(({baseline, candidate}) =>
+      !baseline.actionHash || baseline.actionHash !== candidate.actionHash).length}),
     differences: scores.filter(({candidate}) => candidate.change).length,
     differencesWithChangedScore: scores.filter(({baseline, candidate}) =>
       candidate.change && !baseline.truncated && !candidate.truncated && baseline.score !== candidate.score).length,
@@ -426,6 +448,13 @@ const error = Math.sqrt(2 * Math.log(2 / plan.alpha) / plan.groups);
 const interval = delta === null ? null : iidAttempt === undefined
   ? [Math.max(-1, delta - error), Math.min(1, delta + error)] : pairedBernstein(valid, plan.alpha);
 const reused = rows.reduce((sum, row) => sum + (row.reused ?? 0), 0);
+const actionTraceMismatches = rows.reduce((sum, row) => sum + (row.actionTraceMismatches ?? 0), 0);
+const cpuSaving = minCpuSaving !== undefined && interval !== null
+  ? pairedCpuSaving(rows.map(row => [row.baselineCpuMicros!, row.candidateCpuMicros!])) : null;
+const meetsCostGoal = minCpuSaving === undefined || !cpuSaving || !interval ? null
+  : interval[0] > -plan.effect && cpuSaving.interval[0] > minCpuSaving
+    && cpuSaving.halves.every(saving => saving >= minCpuSaving)
+    && (!traceActions || actionTraceMismatches === 0);
 console.log(JSON.stringify({
   mode: plan.mode, engine: plan.engine, cardHash: plan.cardHash, fixtures: cells.length,
   newGames: rows.length * 4 - reused, reused, validGroups: valid.length, plannedGroups: plan.groups,
@@ -434,6 +463,8 @@ console.log(JSON.stringify({
     baselineCpuSeconds: rows.reduce((sum,row)=>sum+(row.baselineCpuMicros??0),0)/1e6,
     candidateCpuSeconds: rows.reduce((sum,row)=>sum+(row.candidateCpuMicros??0),0)/1e6,
   }),
+  ...(traceActions && {actionTraceMismatches}),
+  ...(minCpuSaving !== undefined && {cpuSaving, meetsCostGoal}),
   ...((tradeCounterfactual || faceCounterfactual) && {
     forcedTrades: rows.reduce((sum,row)=>sum+(row.forcedTrades??0),0),
     forcedWins: rows.reduce((sum,row)=>sum+(row.forcedWins??0),0),

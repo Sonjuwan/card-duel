@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { independentAttemptAlpha, pairedBernstein, uniformFixtureIndex } from './paired-confidence.ts';
+import { independentAttemptAlpha, pairedBernstein, pairedCpuSaving, uniformFixtureIndex } from './paired-confidence.ts';
 
 test('fixture stream is reproducible and can select every fixture', () => {
   const seeds = Array.from({length: 4096}, (_, index) => Math.imul(index, 0x9e3779b1) >>> 0);
@@ -19,4 +19,12 @@ test('paired bound accounts for the full difference range even at zero observed 
   assert.ok(moreVariable[1] > expected);
   assert.ok(independentAttemptAlpha(2) < alpha);
   assert.throws(() => pairedBernstein([0, 1.01], alpha));
+});
+
+test('CPU savings resample both measurements of each group together', () => {
+  const pairs = [[100, 75], [200, 150], [400, 300], [800, 600]] as const;
+  assert.deepEqual(pairedCpuSaving(pairs), {
+    saving: .25, interval: [.25, .25], halves: [.25, .25],
+  });
+  assert.throws(() => pairedCpuSaving([[0, 1], [1, 1]]));
 });

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { applyAction, createCatalog, createGame, getPlayerView, HERO_CLASSES, rankBotActions, RuleError, starterDeck, BOT_DIFFICULTIES } from '../src/index.ts';
+import { applyProjectedAction } from '../src/engine.ts';
 import type { GameState, Minion, PlayerId } from '../src/index.ts';
 const catalog=createCatalog(JSON.parse(readFileSync(new URL('../../../data/cards/v0.8.0.json',import.meta.url),'utf8')));
 function ready():GameState{
@@ -86,6 +87,24 @@ test('deeper early search finds a four-action lethal within its configured horiz
   state.turn=13;
   rankBotActions(getPlayerView(state,1),state.catalog,1,6,opts);
   assert.equal(decision.lethal,false);
+});
+test('plain bot position copies preserve legal results and early action rankings', () => {
+  const state = ready();
+  state.players[0].board = [{...minion('guard',2,4), originalOwner:0, keywords:['taunt']}];
+  state.players[1].board = ['a','b','c'].map(id => minion(id,2,3));
+  state.players[1].hand = [{instanceId:'buffed', cardId:'recruit', handKeywords:['taunt']}];
+  state.players[1].mana = 4;
+  const opts = {nodeLimit:6, openingSearch:{nodes:96,depth:4}, openingHorizon:20,
+    openingPruneRoots:true, openingPruneOptions:true, openingBalancedBeam:true};
+  const view = getPlayerView(state,1);
+  const ranked = rankBotActions(view,state.catalog,1,6,opts);
+  assert.deepEqual(rankBotActions(view,state.catalog,1,6,{...opts,
+    openingSearch:{...opts.openingSearch,positionCopy:'plain'}}),ranked);
+  assert.deepEqual(applyProjectedAction(state,1,ranked[0]),applyAction(state,1,ranked[0]));
+  const snapshot = getPlayerView(state,1);
+  const illegal = {type:'attack',attackerId:'a',target:{kind:'hero',player:0}};
+  assert.throws(() => applyProjectedAction(state,1,illegal), RuleError);
+  assert.deepEqual(getPlayerView(state,1),snapshot);
 });
 test('early root filter preserves lethal through an immune taunt', () => {
   const state = ready();

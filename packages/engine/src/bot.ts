@@ -1,4 +1,4 @@
-import { applyAction, RuleError } from './engine.ts';
+import { applyAction, applyProjectedAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
 import type { Action, CardInstance, Catalog, GameState, HeroClass, Player, PlayerId, PlayerView, PublicPlayer } from './types.ts';
@@ -170,8 +170,8 @@ function actionBonus(s:GameState,a:Action,actor:PlayerId):number{
   }
   return a.type==='heroPower' ? .06 : 0;
 }
-function legalResult(s:GameState,actor:PlayerId,a:Action):GameState|null{
-  try{return applyAction(s,actor,a);}catch(e){if(e instanceof RuleError)return null;throw e;}
+function legalResult(s:GameState,actor:PlayerId,a:Action,apply=applyAction):GameState|null{
+  try{return apply(s,actor,a);}catch(e){if(e instanceof RuleError)return null;throw e;}
 }
 // All callers use the managed, deeply immutable battle catalog produced by
 // imagined(). Cache only deterministic practice-card IDs, never sampled hands,
@@ -256,6 +256,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
   const inOpening=s.turn<=(settings.openingHorizon??8);
   const openingSearch=inOpening?settings.openingSearch:undefined;
+  const apply=openingSearch?.positionCopy==='plain'?applyProjectedAction:applyAction;
   const starts=settings.openingPruneRoots&&inOpening?optimizedOptions(s,actor,true):getOptions(s);
   const rootLimit=Math.max(starts.length,openingSearch?.nodes??settings.nodeLimit??config.nodes);
   const depthLimit=openingSearch?.depth??config.depth;
@@ -273,7 +274,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     // Real-time clients may have unusually many targets on a full board. A
     // partially evaluated legal root is better than blocking the entire game.
     if(used>0&&expired())break;
-    const r=legalResult(s,actor,a);used++;if(!r)continue;
+    const r=legalResult(s,actor,a,apply);used++;if(!r)continue;
     const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
@@ -350,7 +351,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     for(const [node,a] of continuations(frontier)){
       if(used>=ownLimit||expired())break;
       if(a.type==='playCard'&&!known.has(a.instanceId))continue;
-      const r=legalResult(node.state,actor,a);used++;if(!r)continue;
+      const r=legalResult(node.state,actor,a,apply);used++;if(!r)continue;
       const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
       const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
       if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
