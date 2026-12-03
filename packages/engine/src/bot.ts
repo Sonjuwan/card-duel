@@ -107,12 +107,12 @@ function persistentValue(catalog:Catalog,id:string):number{
   cache.set(id,estimate);return estimate;
 }
 function weightedValue(
-  s:GameState, actor:PlayerId, w:Readonly<BotWeights>, adaptive=false, separateExpiringAttack=false, discountSpentHeroPressure=false,
+  s:GameState, actor:PlayerId, w:Readonly<BotWeights>, adaptive=false, openingSearch?:BotOptions['openingSearch'],
 ):number{
   if(s.phase==='finished')return s.winner===actor?100000:s.winner===null?0:-100000;
   // Search uses the effective attack for legal plays this turn. The board
   // and pressure scores describe resources that survive the turn boundary.
-  const persistentAttack=(piece:{attack:number;temporaryAttack?:number})=>separateExpiringAttack
+  const persistentAttack=(piece:{attack:number;temporaryAttack?:number})=>openingSearch?.separateExpiringAttack
     ? Math.max(0,piece.attack-(piece.temporaryAttack??0)) : piece.attack;
   const side=(p:Player,own:boolean)=>{
     const hp=p.health+p.armor;
@@ -125,8 +125,10 @@ function weightedValue(
       score+=w.body+attack*w.attack+m.health*w.durability+ability*w.ability+keys*w.keyword-(m.frozenThroughTurn===undefined?0:Math.max(.5,attack*.35));
       // No-attack bodies still absorb buffs and trade damage, but don't
       // contribute lane pressure until their effect is removed.
-      if(d?.noAttack)score-=attack*w.attack*(adaptive?1:.70);
-      if(m.attacksRemaining>0&&m.frozenThroughTurn===undefined)score+=m.attack*w.initiative;
+      const inactive = openingSearch?.ignoreInactiveAttackCredit && d?.noAttack && !m.keywords?.includes('taunt')
+        && !d.startTurn?.length && !d.endTurn?.length && !d.triggers?.length && !d.auras?.length && !d.deathrattle?.length;
+      if(d?.noAttack)score-=attack*w.attack*(adaptive||inactive?1:.70);
+      if(!inactive && m.attacksRemaining>0&&m.frozenThroughTurn===undefined)score+=m.attack*w.initiative;
     }
     if(p.weapon)score+=persistentAttack(p.weapon)*(.75+p.weapon.durability*.64)*w.weapon;
     score+=p.hand.length*w.hand+p.secrets.length*w.secret+p.maxMana*w.mana-p.pendingOverload*w.overload-p.fatigue*w.fatigue;
@@ -138,7 +140,7 @@ function weightedValue(
   const own=s.players[actor],enemy=s.players[(1-actor) as PlayerId];
   const threat=(p:Player,against:Player)=>{
     const guard=p.board.filter(m=>m.keywords?.includes('taunt')&&!m.keywords?.includes('stealth')).reduce((n,m)=>n+m.health+(m.keywords?.includes('divineShield')?2:0),0);
-    const temporaryHeroAttack = discountSpentHeroPressure && against.heroAttacksRemaining === 0 ? 0 : against.heroAttack ?? 0;
+    const temporaryHeroAttack = openingSearch?.discountSpentHeroPressure && against.heroAttacksRemaining === 0 ? 0 : against.heroAttack ?? 0;
     const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?persistentAttack(m)*(m.keywords?.includes('windfury')?2:1):0);},0)+(against.weapon?persistentAttack(against.weapon):0)+temporaryHeroAttack;
     const pressure=Math.max(0,raw-guard),hp=p.health+p.armor;
     return (Math.max(0,pressure-hp*.5)*1.15+Math.max(0,pressure-hp+1)*2.8)*w.pressure;
@@ -703,9 +705,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const canReply=opening&&inOpening&&s.players[actor].board.length>0
     &&s.players[enemy].board.length>0&&starts.length+replyCost<=rootLimit;
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
-  const boardValue = (state: GameState) => weightedValue(
-    state,actor,w,adaptive,openingSearch?.separateExpiringAttack,openingSearch?.discountSpentHeroPressure,
-  );
+  const boardValue = (state: GameState) => weightedValue(state,actor,w,adaptive,openingSearch);
   const clearAdjustment = (state: GameState) => openingSearch?.forecastStartOfTurnClears
     ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired,openingSearch.valueDevelopmentDeniedByClear) : 0;
   const opponentHealth = view.opponent.health + view.opponent.armor;

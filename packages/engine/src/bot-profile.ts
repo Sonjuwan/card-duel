@@ -47,6 +47,7 @@ export interface BotOptions{
     forecastHeroCombatReply?:boolean;
     separateExpiringAttack?:boolean;
     discountSpentHeroPressure?:boolean;
+    ignoreInactiveAttackCredit?:boolean;
     forecastPassSecret?:boolean;
     openingDamageRace?:true|'closing';
     transition?:{throughTurn:number; nodes:number; depth:number};
