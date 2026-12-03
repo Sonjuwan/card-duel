@@ -36,8 +36,8 @@
 .battle-card-comparison .comparison-printed p {margin:3px 0;line-height:1.35}
 .battle-card-comparison .comparison-now > .battle-card {width:100%;max-width:185px;min-width:0;aspect-ratio:var(--full-card-ratio);height:auto;pointer-events:none}
 .board-inspect-dialog:has(.battle-card-comparison) {width:min(480px,94vw);max-height:94dvh;overflow:auto}
-.game-main .duel-screen .impact-rail .impact-icon[data-side=self] {border:3px solid #69afff}
-.game-main .duel-screen .impact-rail .impact-icon[data-side=opponent] {border:3px solid #fa857d}
+.game-main .duel-screen .impact-rail .impact-icon[data-side=self] {border:3px solid #69afff!important}
+.game-main .duel-screen .impact-rail .impact-icon[data-side=opponent] {border:3px solid #fa857d!important}
 .impact-owner[data-side=self] {color:#a2ccff}
 .impact-owner[data-side=opponent] {color:#ffb5ab}
 .impact-flow {display:flex;align-items:flex-start;gap:7px;margin-top:5px}
