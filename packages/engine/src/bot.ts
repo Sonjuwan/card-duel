@@ -156,6 +156,60 @@ function scheduledBoardValue(state:GameState,actor:PlayerId,weights:Readonly<Bot
   }
   return value;
 }
+// Discount exposed attackers and use an explicit finishing clock for Aggro.
+// Hand reach only includes known, affordable, unconditional face damage.
+function damageRace(state: GameState, actor: PlayerId, known: ReadonlySet<string>): number {
+  if (state.phase !== 'playing') return 0;
+  const own = state.players[actor], enemy = state.players[(1-actor) as PlayerId];
+  const describe = (player: Player, side: PlayerId) => {
+    const nextTurn = state.turn + (side === state.activePlayer ? 2 : 1);
+    let attack = 0, durability = 0, guard = 0, spellDamage = 0;
+    for (const minion of player.board) {
+      const card = state.catalog[minion.cardId];
+      const keys = minion.keywords;
+      if (keys?.includes('taunt') && !keys.includes('stealth')) {
+        guard += minion.health + (keys.includes('divineShield') ? 2 : 0);
+      }
+      if (card?.kind === 'minion' && !minion.silenced) spellDamage += card.spellDamage ?? 0;
+      if ((minion.frozenThroughTurn ?? 0) >= nextTurn || (minion.attackBlockedThrough ?? 0) >= nextTurn
+          || (card?.kind === 'minion' && card.noAttack && !minion.silenced)) continue;
+      attack += Math.max(0, minion.attack - (minion.temporaryAttack ?? 0)) * (keys?.includes('windfury') ? 2 : 1);
+      durability += minion.attack > 0 ? minion.health + (keys?.includes('divineShield') ? 2 : 0) : 0;
+    }
+    const weapon = (player.heroFrozenThroughTurn ?? 0) >= nextTurn ? 0
+      : Math.max(0, (player.weapon?.attack ?? 0) - (player.weapon?.temporaryAttack ?? 0));
+    return {attack, durability, guard, spellDamage, weapon};
+  };
+  const ours = describe(own, actor), theirs = describe(enemy, (1-actor) as PlayerId);
+  const mana = Math.max(0, Math.min(10, own.maxMana + 1) - own.pendingOverload);
+  let reach = 0;
+  for (const item of own.hand) {
+    if (!known.has(item.instanceId)) continue;
+    const card = state.catalog[item.cardId];
+    if (card?.kind !== 'spell' || card.cost - (item.costDiscount ?? 0) > mana) continue;
+    const canTargetFace = card.targetRule === 'enemyCharacter' || card.targetRule === 'anyCharacter' || card.targetRule === 'anyHero';
+    for (const effect of card.effects ?? []) {
+      if (effect.kind !== 'damage' || effect.condition || effect.per || effect.amountMax !== undefined) continue;
+      if (effect.target === 'enemyHero' || (effect.target === 'chosen' && canTargetFace)) {
+        reach = Math.max(reach, effect.amount + ours.spellDamage);
+      }
+    }
+  }
+  const power = getHeroPower(own);
+  const effect = power.effects[0];
+  if (!own.heroPowerDisabled && power.cost <= mana && power.effects.length === 1
+      && effect?.kind === 'damage' && !effect.condition
+      && (effect.target === 'enemyHero' || (effect.target === 'chosen' && power.targetRule === 'anyCharacter'))) {
+    reach = Math.max(reach, effect.amount);
+  }
+  const ownHealth = own.health + own.armor, enemyHealth = enemy.health + enemy.armor;
+  const enemyPressure = Math.max(0, theirs.attack + theirs.weapon - ours.guard);
+  const expectedSurvival = 1 - .65 * Math.min(1, enemyPressure / Math.max(1, ours.durability));
+  const sustained = ours.attack * expectedSurvival + ours.weapon * (own.weapon?.durability === 1 ? .5 : 1);
+  const progress = Math.max(0, (2 * sustained - theirs.guard + .75 * reach) / Math.max(1, enemyHealth));
+  const risk = Math.min(1, enemyPressure / Math.max(1, ownHealth));
+  return 10 * Math.min(1.15, progress) * (1 - risk);
+}
 type SearchNode={state:GameState;first:Action;value:number;bonus:number;rank:number;path?:Action[]};
 function stateKey(s:GameState):string{
   return JSON.stringify([s.phase,s.activePlayer,s.winner,s.players.map(p=>[p.health,p.armor,p.mana,p.heroAttack,p.heroAttacksRemaining,p.heroPowerUsed,p.pendingOverload,p.cardsPlayedThisTurn,p.weapon,p.hand.map(h=>[h.cardId,h.costDiscount??0,h.startDeckOwner,h.handAttack,h.handHealth,h.handKeywords,h.noPartRecursion]).sort(),p.secrets.map(h=>h.cardId).sort(),p.board.map(m=>[m.cardId,m.attack,m.health,m.maxHealth,m.attacksRemaining,m.frozenThroughTurn,m.silenced,[...m.keywords??[]].sort()]),p.deck.length,p.lastElementalPlayTurn,p.elementalStreak,p.heroAttackedMinionThisTurn,p.spellsPlayedThisTurn,p.collectibleDeaths,p.undeadDiedOwnTurn,p.undeadDiedOpponentTurn,p.partsPlayedThisTurn,p.partIdsThisTurn,p.partIdsUsed,p.reservedCosts,p.deployments])]);
@@ -544,7 +598,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const boardValue = (state: GameState) => weightedValue(state,actor,w,adaptive,openingSearch?.separateExpiringAttack);
   const clearAdjustment = (state: GameState) => openingSearch?.forecastStartOfTurnClears
     ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired) : 0;
-  const base = boardValue(s) + clearAdjustment(s);
+  const raceAdjustment = (state: GameState) => openingSearch?.openingDamageRace ? damageRace(state,actor,known) : 0;
+  const base = boardValue(s) + clearAdjustment(s) + raceAdjustment(s);
   const lethalThrough=settings.openingSearch?.exactLethalThrough;
   if (lethalThrough !== undefined && s.turn <= lethalThrough && view.opponent.secretCount === 0) {
     const attack = attackLethal(s, actor, expired);
@@ -555,7 +610,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   }
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
-    const currentValue=boardValue(r) + clearAdjustment(r);
+    const currentValue=boardValue(r) + clearAdjustment(r) + raceAdjustment(r);
     return openingSearch?.valueScheduledBoard&&r.phase==='playing' ? currentValue+scheduledBoardValue(r,actor,w) : currentValue;
   };
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();

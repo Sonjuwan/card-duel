@@ -24,10 +24,12 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-expanded-public-reply-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-screen'
   || experiment === 'opening-board-triggers-v033-screen'
-  || experiment === 'opening-board-triggers-v033-holdout';
+  || experiment === 'opening-board-triggers-v033-holdout'
+  || experiment === 'opening-damage-race-v033-screen'
+  || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownHeroes?: readonly HeroClass[]; ownDecks?: readonly (readonly [HeroClass, Strategy])[]; excludeOwnHero?: HeroClass; ownStrategies?: readonly Strategy[]} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; openingCurveMulligan?: boolean; openingStrategyGates?: GameJob['openingStrategyGates']; openingWeight?: GameJob['openingWeight']; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; balancedAllClassPairs?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean; inferredBigFace?: boolean; bigTop?: boolean; passEvidence?: boolean; passFaceOnly?: boolean; rollout?: boolean; rolloutControlBody?: 'first-decision' | 'first-match'; turnSearch?: GameJob['openingSearch']; referenceTurnDepth?: number; referenceTurnNodes?: number; referenceSearch?: GameJob['openingSearch']; referenceHorizon?: number; referenceIntegratedOpening?: boolean; minCpuSaving?: number; minScoreGain?: number; maxCpuIncrease?: number; betting?: boolean; iidAttempt?: number; ownHero?: HeroClass; ownHeroes?: readonly HeroClass[]; ownDecks?: readonly (readonly [HeroClass, Strategy])[]; excludeOwnHero?: HeroClass; ownStrategies?: readonly Strategy[]; opponentStrategies?: readonly Strategy[]; currentPortfolio?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const fastOpeningReference = {nodes:96, depth:4, positionCopy:'plain'} as const;
 const strategyGates = {curve:['aggro','control','big'], reply:['aggro','midrange','control']} as const;
 const integratedOpening = {...fastOpeningReference, visibleReply: true} as const;
@@ -37,6 +39,15 @@ const integratedComparison = {
   openingCurveMulligan: true, openingStrategyGates: strategyGates,
 } as const;
 const boardTriggerDecks = [['hunter','control'],['mage','aggro']] as const;
+const scheduledBoardDecks = ['aggro','midrange','big'] as const;
+const unmodifiedAggroDecks = ['warrior','shaman','paladin','hunter','druid','warlock','priest'] as const;
+function portfolioSearch(hero: HeroClass, style: Strategy): Partial<NonNullable<GameJob['openingSearch']>> {
+  if (hero === 'pirate' && scheduledBoardDecks.some(deck => deck === style)) return {valueScheduledBoard: true};
+  if (boardTriggerDecks.some(([owner, deck]) => owner === hero && deck === style)) {
+    return {forecastStartOfTurnClears: true, forecastPassSecret: true};
+  }
+  return {};
+}
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -239,6 +250,15 @@ const replyModes = {
     ownDecks: boardTriggerDecks, balancedAllClassPairs: true, variantOpponents: true,
     iidAttempt: 15, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, forecastPassSecret: true}},
+  'opening-damage-race-v033-screen': {...integratedComparison, seed: 0x90950000, repetitions: 1,
+    ownStrategies: ['aggro'], opponentStrategies: ['midrange','control','big'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, openingDamageRace: true}},
+  'opening-aggro-persistent-v033-control-holdout': {...integratedComparison, seed: 0x90970000, repetitions: 48,
+    ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 16, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
   'global-budget-screen': {seed: 0x90070000, repetitions: 2, nativeNodes: true, candidateBudget: 96},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
@@ -252,7 +272,7 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
 if (transfer && (ledgerPath || !inputPath)) {
   throw Error('V0.33 transfer expects an empty ledger argument and the public v0.33.0 JSON as its final argument.');
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownHeroes, ownDecks, excludeOwnHero, ownStrategies, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, openingCurveMulligan = false, openingStrategyGates, openingWeight, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, balancedAllClassPairs = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, inferredBigFace = false, bigTop = false, passEvidence = false, passFaceOnly = false, rollout = false, rolloutControlBody, turnSearch, referenceTurnDepth, referenceTurnNodes, referenceSearch, referenceHorizon, referenceIntegratedOpening, minCpuSaving, minScoreGain, maxCpuIncrease, betting = false, iidAttempt, ownHero, ownHeroes, ownDecks, excludeOwnHero, ownStrategies, opponentStrategies, currentPortfolio, ...replyOptions} = reply ?? {} as Partial<ReplyMode>;
 if (Boolean(rulePath) !== (experiment === 'rollout-holdout')) {
   throw Error('Pass the frozen rule JSON path after rollout-holdout.');
 }
@@ -291,10 +311,11 @@ const ownProfessions = professions.filter(hero =>
   (!ownHero || ownHero === hero) && (!ownHeroes || ownHeroes.includes(hero)) && hero !== excludeOwnHero);
 const eligibleOwnStrategies = (hero: HeroClass) => strategies.filter(own =>
   (!ownStrategies || ownStrategies.includes(own)) && (!ownDecks || ownDecks.some(([owner, style]) => owner === hero && style === own)));
+const eligibleOpponentStrategies = strategies.filter(style => !opponentStrategies || opponentStrategies.includes(style));
 const cells = ownProfessions.flatMap(hero => {
   const index = professions.indexOf(hero);
   const opponents = balancedAllClassPairs || evidenceScale !== undefined ? professions : [professions[(index + 1) % professions.length]];
-  return opponents.flatMap(opponent => eligibleOwnStrategies(hero).flatMap(own => strategies.map(their => {
+  return opponents.flatMap(opponent => eligibleOwnStrategies(hero).flatMap(own => eligibleOpponentStrategies.map(their => {
     const key = `${hero}:${own}:${opponent}:${their}`;
     const strength = source ? source.cells[key]?.models[0] : 0;
     if (!Number.isFinite(strength)) throw Error(`Missing saved lead model: ${key}`);
@@ -302,13 +323,13 @@ const cells = ownProfessions.flatMap(hero => {
     validateDeck(deck, cards.catalog);
     const restoredDeck = experiment === 'deck' ? source!.cells[key].deck : undefined;
     if (restoredDeck) validateDeck(restoredDeck, cards.catalog);
-    return {...{key, opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
+    return {...{key, ...(currentPortfolio && {hero}), opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
   })));
 }).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure || aggroFace) || cell.own === 'aggro')
   && (!rolloutControlBody || cell.own === 'control'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 const expectedCoverage = ownProfessions.reduce((size, hero) => size + eligibleOwnStrategies(hero).length, 0)
-  * professions.length * strategies.length;
+  * professions.length * eligibleOpponentStrategies.length;
 if (balancedAllClassPairs && cells.length !== expectedCoverage) {
   throw Error('Coverage comparison requires every class and strategy fixture.');
 }
@@ -341,6 +362,8 @@ const plan = {
   ...(ownDecks && {ownDecks}),
   ...(excludeOwnHero && {excludeOwnHero}),
   ...(ownStrategies && {ownStrategies}),
+  ...(opponentStrategies && {opponentStrategies}),
+  ...(currentPortfolio && {currentPortfolio: {pirate: scheduledBoardDecks, boardTriggers: boardTriggerDecks}}),
   ...(horizon !== undefined && {openingHorizon: horizon}),
   ...(pressure && {openingPressure: true}),
   ...(coin && {openingCoinFollowup: true}),
@@ -483,14 +506,17 @@ async function group(index: number, worker: Worker): Promise<Group> {
   const cell = cells[iidAttempt === undefined || balancedAllClassPairs ? index % cells.length : uniformFixtureIndex(seed, cells.length)];
   const opponent = opponentDeck(cell.opponent, cell.their, seed);
   const decks = [cell.deck, opponent.deck] as const;
+  const specialization = currentPortfolio ? portfolioSearch(cell.deck.heroClass, cell.own) : {};
+  const baselineSearch = referenceTurnSearch && {...referenceTurnSearch, ...specialization};
+  const candidateSearch = turnSearch && {...turnSearch, ...specialization};
   const same = !!source && (experiment === 'policy' ? cell.strength === 0 : experiment === 'deck'
     && JSON.stringify(cell.deck) === JSON.stringify(cell.restoredDeck));
   const jobs = ([0, 1] as const).flatMap(seat => {
     const job = {decks: [...decks] as GameJob['decks'], own: cell.own, seed, seat, nodes: plan.nodes, traceActions};
     const referenceStrength = experiment === 'gate' || reply ? cell.strength : 0;
     const baseline = {...job, strength: referenceStrength, trace: false,
-      ...(referenceTurnSearch && {
-        openingSearch: referenceTurnSearch, openingHorizon: referenceHorizon ?? horizon,
+      ...(baselineSearch && {
+        openingSearch: baselineSearch, openingHorizon: referenceHorizon ?? horizon,
         openingPruneRoots: roots, openingPruneOptions: prune, openingBalancedBeam: balanced,
       }),
       ...(referenceIntegratedOpening && {openingCurveMulligan: true, openingStrategyGates}),
@@ -505,7 +531,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
       publicDeckEvidence: deckEvidence.get(cell.opponent), forecastRemoval: forecast, openingPassEvidence: passEvidence, openingPassFaceOnly: passFaceOnly,
       diagnosticOpponentType: oracle ? cell.their : undefined, diagnosticTradeInsteadOfFace: tradeCounterfactual, diagnosticFaceInsteadOfTrade: faceCounterfactual, faceOnlyAgainstInferredBig: inferredBigFace, faceWhenBigRanksFirst: bigTop,
-      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, openingHorizon: horizon, openingSearch: turnSearch, openingPressure: pressure, openingRankVersion: rankVersion, openingCoinFollowup: coin, trackTrades,
+      openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, openingHorizon: horizon, openingSearch: candidateSearch, openingPressure: pressure, openingRankVersion: rankVersion, openingCoinFollowup: coin, trackTrades,
       trackOpeningEvidence: evidenceScale !== undefined, aggroEvidenceScale: evidenceScale, confidentResponse: confidence, cheapMinionEvidenceOnly: cheapMinions, faceEvidenceThroughTurn: faceThrough, centerOpponentEvidence: center, trackOpeningMinion, openingCurveMulligan, openingStrategyGates, openingWeight, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, retainStrongerTwo: retainStronger, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
