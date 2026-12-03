@@ -1,0 +1,28 @@
+anchors 932 {".deck-stack":[[886,104,16,23],[886,283,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[852,378,71,44]],".battle-arena":[[3,2,926,426]]}
+{"w":932,"h":430,"label":"closed","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":932,"h":430,"label":"open","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":932,"h":430,"label":"portrait","end":false,"fold":false,"units":0,"cards":"10","overlap":0}
+{"w":932,"h":430,"label":"restored","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+anchors 740 {".deck-stack":[[694,88,16,23],[694,243,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[660,308,71,44]],".battle-arena":[[3,2,734,356]]}
+{"w":740,"h":360,"label":"closed","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":740,"h":360,"label":"open","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":740,"h":360,"label":"portrait","end":false,"fold":false,"units":0,"cards":"10","overlap":0}
+{"w":740,"h":360,"label":"restored","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+anchors 568 {".deck-stack":[[524,78,16,23],[524,219,16,23]],".hidden-hand":[[57,8,71,44]],".folded-hand":[[488,268,71,44]],".battle-arena":[[3,2,562,316]]}
+{"w":568,"h":320,"label":"closed","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":568,"h":320,"label":"open","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":568,"h":320,"label":"portrait","end":false,"fold":false,"units":0,"cards":"10","overlap":0}
+{"w":568,"h":320,"label":"restored","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+anchors 1024 {".deck-stack":[[850,174,53,70],[850,424,53,70]],".hidden-hand":[[421,4,166,87]],".folded-hand":[],".battle-arena":[[78,2,853,764]]}
+{"w":1024,"h":768,"label":"closed","end":true,"fold":null,"units":14,"cards":"10","overlap":0}
+{"w":1024,"h":768,"label":"portrait","end":true,"fold":false,"units":14,"cards":"10","overlap":0}
+{"w":1024,"h":768,"label":"restored","end":true,"fold":null,"units":14,"cards":"10","overlap":0}
+anchors 960 {".deck-stack":[[914,129,16,23],[914,347,16,23]],".hidden-hand":[[56,7,71,44]],".folded-hand":[[881,489,71,44]],".battle-arena":[[3,2,954,536]]}
+{"w":960,"h":540,"label":"closed","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":960,"h":540,"label":"open","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+{"w":960,"h":540,"label":"portrait","end":false,"fold":false,"units":0,"cards":"10","overlap":0}
+{"w":960,"h":540,"label":"restored","end":true,"fold":true,"units":14,"cards":"10","overlap":0}
+anchors 960 {".deck-stack":[[818,123,50,61],[818,282,50,61]],".hidden-hand":[[417,4,125,61]],".folded-hand":[],".battle-arena":[[70,2,820,537]]}
+{"w":960,"h":541,"label":"closed","end":true,"fold":null,"units":14,"cards":"10","overlap":0}
+{"w":960,"h":541,"label":"portrait","end":false,"fold":false,"units":0,"cards":"10","overlap":0}
+{"w":960,"h":541,"label":"restored","end":true,"fold":null,"units":14,"cards":"10","overlap":0}

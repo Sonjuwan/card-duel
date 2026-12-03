@@ -1,0 +1,188 @@
+✔ arena entry, deck selection, resume, and settlement on desktop and landscape touch (34181.482114ms)
+✔ renders the trap before canceling with no contact on desktop (7917.512143ms)
+✔ resumes against the summoned defender on desktop (9432.777595ms)
+ℹ {"beats":["motion:prepare","secret:icon","secret:card","secret:effect","defender","motion:lunge","motion:contact","motion:return"],"lungeTarget":"c61"}
+✔ renders the trap before canceling with no contact on landscape mobile (6628.753732ms)
+✔ resumes against the summoned defender on landscape mobile (8546.326813ms)
+ℹ {"beats":["motion:prepare","secret:icon","secret:card","secret:effect","defender","motion:lunge","motion:contact","motion:return"],"lungeTarget":"c61"}
+✔ reload during the secret reveal uses saved results and clears the old playback (4132.519954ms)
+✔ an input during the reveal waits for handoff and reaches the engine once (7968.740974ms)
+✔ the pistol shows a stationary projectile before changing the displayed hero health (3798.17631ms)
+✖ public card playback accepts two attacks and end turn in order (3294.959842ms)
+✖ installed journey resumes real adventure and arena battles and returns focus to the journey (13134.311868ms)
+✖ developer can trial a locked region boss without writing a journey (30758.175235ms)
+✖ an adventure keeps the saved turn while hidden and resumes the AI on return (30791.187544ms)
+✖ a real third adventure win reveals exactly the first reward card (30673.547676ms)
+✖ the public Dawn path starts fresh, saves a real match, and leaves the official path alone (30638.182262ms)
+✖ mobile hand keeps its size, visible costs and independent mana with zero to ten cards (9339.193872ms)
+▶ First-turn arrows and the unguided second-lesson choice at three sizes
+  ✔ 1280×800 (34153.754984ms)
+  ✔ 640×300 (37818.11072ms)
+  ✔ 844×390 (33550.95537ms)
+✔ First-turn arrows and the unguided second-lesson choice at three sizes (105524.767735ms)
+✔ an old in-progress second lesson restarts at the new opening and then resumes normally (4468.373996ms)
+✔ migrates a copied six-game save, preserves its old key, and keeps a new checkpoint after reload (6992.732117ms)
+✔ the v0.371 fourth lesson resumes the same checkpoint and original opponents (1416.428187ms)
+✔ fourth lesson: remove growth through taunt and win after surviving eight damage (32110.300235ms)
+✔ game five normal loss retries; a real final swing opens the sixth mulligan (14754.092588ms)
+✔ sixth mulligan, resume and complete on 640×300 (7496.026985ms)
+✔ sixth mulligan, resume and complete on 844×390 (26955.670536ms)
+✔ sixth mulligan, resume and complete on 1280×800 (6834.512266ms)
+✖ lesson three skips the mulligan and restores a compatible opening (31461.716561ms)
+✔ power and secrets keep their public details and gesture semantics at 1280×800 (3599.300439ms)
+✔ power and secrets keep their public details and gesture semantics at 640×300 (3311.481333ms)
+✔ power and secrets keep their public details and gesture semantics at 844×390 (3357.969419ms)
+✖ the charge rule names no card or target while the mobile hand stays folded (31234.07193ms)
+✖ a lethal tutorial attack keeps its size and renders impact before death and input handoff (3419.840649ms)
+✖ one mobile result tap stops on the second lesson result (31141.888758ms)
+✔ the sixth practice uses the drawn spell-power bonus for both targets (4976.056247ms)
+✖ Wayrune landscape journey and collection fit the viewport (2236.214172ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 24
+ℹ fail 12
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 364922.333667
+
+✖ failing tests:
+
+test at apps/client/test/battle-presentation-browser.test.mjs:170:1
+✖ public card playback accepts two attacks and end turn in order (3294.959842ms)
+  AssertionError [ERR_ASSERTION]: queue does not cut the minimum card hold
+      at TestContext.<anonymous> (file:///tmp/src377/apps/client/test/battle-presentation-browser.test.mjs:184:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at apps/client/test/dawn-journey-browser.test.mjs:6:1
+✖ installed journey resumes real adventure and arena battles and returns focus to the journey (13134.311868ms)
+  locator.click: Timeout 12000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '건너뛰기', exact: true })
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/dawn-journey-browser.test.mjs:23:28) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '건너뛰기', exact: true })" ]
+  }
+
+test at apps/client/test/dawn-journey-browser.test.mjs:78:1
+✖ developer can trial a locked region boss without writing a journey (30758.175235ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '건너뛰기', exact: true })
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/dawn-journey-browser.test.mjs:88:24) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '건너뛰기', exact: true })" ]
+  }
+
+test at apps/client/test/dawn-journey-browser.test.mjs:117:1
+✖ an adventure keeps the saved turn while hidden and resumes the AI on return (30791.187544ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '건너뛰기', exact: true })
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/dawn-journey-browser.test.mjs:146:24) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '건너뛰기', exact: true })" ]
+  }
+
+test at apps/client/test/dawn-journey-browser.test.mjs:166:1
+✖ a real third adventure win reveals exactly the first reward card (30673.547676ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '건너뛰기', exact: true })
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/dawn-journey-browser.test.mjs:200:24) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '건너뛰기', exact: true })" ]
+  }
+
+test at apps/client/test/dawn-journey-browser.test.mjs:233:1
+✖ the public Dawn path starts fresh, saves a real match, and leaves the official path alone (30638.182262ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '건너뛰기', exact: true })
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/dawn-journey-browser.test.mjs:250:24) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '건너뛰기', exact: true })" ]
+  }
+
+test at apps/client/test/mobile-hand-layout-browser.test.mjs:8:1
+✖ mobile hand keeps its size, visible costs and independent mana with zero to ten cards (9339.193872ms)
+  locator.click: Timeout 8500ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '대전', exact: true })
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/mobile-hand-layout-browser.test.mjs:50:57) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '대전', exact: true })" ]
+  }
+
+test at apps/client/test/tutorial-browser.test.mjs:413:1
+✖ lesson three skips the mulligan and restores a compatible opening (31461.716561ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('[data-tutorial-explanation=intro]')
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/tutorial-browser.test.mjs:420:59) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('[data-tutorial-explanation=intro]')" ]
+  }
+
+test at apps/client/test/tutorial-browser.test.mjs:504:1
+✖ the charge rule names no card or target while the mobile hand stays folded (31234.07193ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByText('돌진 하수인은 낸 턴에 바로 공격할 수 있어요.', { exact: true }) to be visible
+  
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/tutorial-browser.test.mjs:512:67) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByText('돌진 하수인은 낸 턴에 바로 공격할 수 있어요.', { exact: true }) to be visible" ]
+  }
+
+test at apps/client/test/tutorial-browser.test.mjs:517:1
+✖ a lethal tutorial attack keeps its size and renders impact before death and input handoff (3419.840649ms)
+  AssertionError [ERR_ASSERTION]: ["prepare","lunge","contact","return","removed","damage"]
+      at TestContext.<anonymous> (file:///tmp/src377/apps/client/test/tutorial-browser.test.mjs:564:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at apps/client/test/tutorial-browser.test.mjs:575:1
+✖ one mobile result tap stops on the second lesson result (31141.888758ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('.friendly-board [data-preview-card=reef_scout]') to be visible
+  
+      at drag (/tmp/src377/apps/client/test/tutorial-browser.test.mjs:69:16)
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/tutorial-browser.test.mjs:587:9) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('.friendly-board [data-preview-card=reef_scout]') to be visible" ]
+  }
+
+test at apps/client/test/wayrune-mobile-layout-browser.test.mjs:7:1
+✖ Wayrune landscape journey and collection fit the viewport (2236.214172ms)
+  page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+      at eval (eval at evaluate (:370:30), <anonymous>:3:58)
+      at UtilityScript.evaluate (<anonymous>:372:16)
+      at UtilityScript.<anonymous> (<anonymous>:1:44)
+      at measureJourney (/tmp/src377/apps/client/test/wayrune-mobile-layout-browser.test.mjs:34:37)
+      at TestContext.<anonymous> (/tmp/src377/apps/client/test/wayrune-mobile-layout-browser.test.mjs:54:25) {
+    log: []
+  }

@@ -1,0 +1,99 @@
+{"width":844,"stage":1,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":1,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":1,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":1,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":1,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":1,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":2,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":2,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":2,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":2,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":2,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":2,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":3,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":3,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":3,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":3,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":3,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":3,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":4,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":4,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":4,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":4,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":4,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":4,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":5,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":5,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":5,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":5,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":5,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":5,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":6,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":6,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":6,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":6,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":6,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":6,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":7,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":7,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":7,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":7,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":7,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":7,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":8,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":8,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":8,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":8,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":8,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":8,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":9,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":9,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":9,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":9,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":9,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":9,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":10,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":10,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":10,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":10,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":10,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":10,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":11,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":1280,"stage":11,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":11,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":11,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":12,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":11,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":11,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":12,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":12,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":12,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":13,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":12,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":12,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":13,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":13,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":13,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":14,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":13,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":13,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":14,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":844,"stage":14,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":14,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":15,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":14,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":14,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":1280,"stage":15,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":null}
+{"width":640,"stage":15,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":15,"kind":"regular","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":640,"stage":15,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+{"width":844,"stage":15,"kind":"boss","closed":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true},"opened":{"opponentHandLeft":true,"ownDeckRight":true,"overlap":0,"turn":true}}
+✔ Prairie regular retry, boss restore and first-clear reward survive reload on desktop and landscape (196769.916252ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196776.978737
