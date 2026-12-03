@@ -216,3 +216,40 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-control-hold
 ```bash
 node apps/cli/adaptive-lab/compare.ts "$private/opening-sampled-rank-screen.json" 432 "$ledger" opening-sampled-rank-screen
 ```
+
+수비 전용 독립 결과는 36조건, 신규 18,432경기, 재사용 0건,
+유효 4,608묶음이었다. 승점 **+3.79%p**, 99.95% 구간 **+1.58~+6.00%p**였다.
+CPU는 1,987.551초에서 2,174.043초로 **9.38% 증가**했다. 95% 구간은
+**8.35~10.43%**였다. 예정한 승점 하한 +2%p에 미달했다. 실행 코드
+`2421e41`, 첫 시드 `2900623998`, 마지막 시드 `4114283213`이다.
+`opening-style-aware-control-holdout.json`의 SHA-256은
+`b3f31054883cd5af827279fb78ba64d8725c409781c1349ae4d9361a1d4a9699`다.
+
+여기까지 개발 및 독립 비교에서 신규 **95,040경기**를 실행했다.
+새 시드 23,760개가 기존에 확보한 58,700개와 겹치지 않았다. 같은
+최적화 96노드 대조군에 대한 네 독립 검증은 모두 양의 방향을
+확인했고, 고정한 최소 효과 +2%p의 하한 기준에는 미달했다.
+
+## 최적화 전 96노드와의 종합 비교 사전 고정
+
+앞선 네 검증의 판정을 보존하고, 두 변경을 함께 사용했을 때의 전체
+효과를 별도로 시험한다. 대조군은 `ea6c7af`에서 사용한 첫 10턴·96노드·
+4행동이며 가상 위치 복사에는 `structuredClone`을 쓴다. 후보는 같은
+노드·깊이에서 `positionCopy: 'plain'`과 덱 유형별 손패·반격 정책을
+함께 사용한다. 카드, 덱, 보존 AI 값과 상대 정책을 자리별로 맞춘다.
+
+종합 판정 기준은 **승점 구간 하한 +1%p 초과**와 **CPU 절감률
+95% 구간 하한 8% 초과**를 동시에 충족하는 것이다. 두 실행의 CPU
+절감률도 각각 8% 이상이어야 한다. 같은 최적화 모델을 대조군으로 한
+앞선 네 검증에는 기존 +2%p 기준이 적용됐다.
+
+투입량은 신규 슬롯 `0x90260000`에서 8,640묶음이다. 144조건을
+별도의 의사난수로 균등 추출하며, 4,320묶음씩 두 번 같은 체크포인트에
+누적한다. 앞선 순환 대진 결과를 재표집한 계획 검토에서 8,640묶음은
+승점 하한 +1%p를 넘는 비율이 약 83%였다. 승점의 고정 혼합 검정 알파는
+`0.05/(11×12)`다. 기존 시드는 이 비교에 포함하지 않는다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-integrated-holdout.json" 4320 "$ledger" opening-style-aware-integrated-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/opening-style-aware-integrated-holdout.json" 4320 "$ledger" opening-style-aware-integrated-holdout
+```
