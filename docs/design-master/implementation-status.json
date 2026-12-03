@@ -2553,6 +2553,16 @@
         "승인 시안의 게임 적용",
         "큰 화면·가로 모바일에서 실제 전투 대조"
       ]
+    },
+    {
+      "id": "I149",
+      "taskId": "T002",
+      "decisionId": "D281",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-03",
+      "area": "세계관·모험",
+      "scope": "한 명의 여행자와 9직업 전투 덱의 서사 기준",
+      "evidence": "prairie/d281-solo-traveler.json"
     }
   ]
 }
