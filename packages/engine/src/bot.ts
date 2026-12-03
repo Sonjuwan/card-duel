@@ -7,6 +7,7 @@ import type { BotOptions, BotWeights } from './bot-profile.ts';
 import { practiceDeck } from './practice-decks.ts';
 import {cardRoles} from './deck-strategies.ts';
 import { getHeroPower } from './hero-powers.ts';
+import { currentCost } from './costs.ts';
 
 export const BOT_DIFFICULTIES=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25] as const;
 export type BotDifficulty=typeof BOT_DIFFICULTIES[number];
@@ -146,6 +147,33 @@ function weightedValue(
     return (Math.max(0,pressure-hp*.5)*1.15+Math.max(0,pressure-hp+1)*2.8)*w.pressure;
   };
   return side(own,true)-side(enemy,false)+threat(enemy,own)-threat(own,enemy)+w.face*(30-enemy.health)+w.trade*(own.board.length-enemy.board.length);
+}
+function overloadDevelopmentPenalty(
+  state: GameState, actor: PlayerId, weights: Readonly<BotWeights>, known: ReadonlySet<string>,
+): number {
+  const own = state.players[actor];
+  if (state.phase !== 'playing' || state.activePlayer !== actor || state.turn > 12
+      || own.pendingOverload <= 0 || own.board.length >= 7) return 0;
+  const fullMana = Math.min(10, own.maxMana + 1);
+  const usableMana = Math.max(0, fullMana - own.pendingOverload);
+  const boards: [Player['board'], Player['board']] = [state.players[0].board, state.players[1].board];
+  const context = {handCount: own.hand.length, health: own.health, maxHealth: own.maxHealth,
+    reservedCosts: own.reservedCosts, deployments: own.deployments, turn: state.turn + 2};
+  let full = 0;
+  let locked = 0;
+  for (const entry of own.hand) {
+    if (!known.has(entry.instanceId)) continue;
+    const card = state.catalog[entry.cardId];
+    if (card?.kind !== 'minion' || card.noAttack) continue;
+    const attack = card.attack + (entry.handAttack ?? 0);
+    if (attack <= 0) continue;
+    const cost = currentCost(card, state.catalog, actor, boards, own.weapon, entry.costDiscount, false, 0, context);
+    if (cost > fullMana) continue;
+    const value = attack * weights.attack + (card.health + (entry.handHealth ?? 0)) * weights.durability;
+    full = Math.max(full, value);
+    if (cost <= usableMana) locked = Math.max(locked, value);
+  }
+  return Math.min(weights.overload, .25 * (full - locked));
 }
 // A reserved slot has already been paid for. Discount the known body because
 // it only arrives after another turn, and ignore pending effects without a slot.
@@ -712,7 +740,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const raceEnabled = openingSearch?.openingDamageRace === true || (openingSearch?.openingDamageRace === 'closing'
     && opponentHealth <= 20 && view.self.health + view.self.armor >= opponentHealth);
   const raceAdjustment = (state: GameState) => raceEnabled ? damageRace(state,actor,known) : 0;
-  const base = boardValue(s) + clearAdjustment(s) + raceAdjustment(s);
+  const overloadAdjustment = (state: GameState) => openingSearch?.valueOverloadDevelopmentRisk
+    ? overloadDevelopmentPenalty(state,actor,w,known) : 0;
+  const base = boardValue(s) + clearAdjustment(s) + raceAdjustment(s) - overloadAdjustment(s);
   const lethalThrough=settings.openingSearch?.exactLethalThrough;
   if (lethalThrough !== undefined && s.turn <= lethalThrough && view.opponent.secretCount === 0) {
     const attack = attackLethal(s, actor, expired);
@@ -723,7 +753,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   }
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
-    const currentValue=boardValue(r) + clearAdjustment(r) + raceAdjustment(r);
+    const currentValue=boardValue(r) + clearAdjustment(r) + raceAdjustment(r) - overloadAdjustment(r);
     return openingSearch?.valueScheduledBoard&&r.phase==='playing' ? currentValue+scheduledBoardValue(r,actor,w) : currentValue;
   };
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();

@@ -48,6 +48,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-early-empty-curve-v033-shaman-varied-screen'
   || experiment === 'opening-spent-hero-v033-druid-varied-screen'
   || experiment === 'opening-inactive-attack-v033-druid-varied-screen'
+  || experiment === 'opening-overload-curve-v033-shaman-screen'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -347,6 +348,10 @@ const replyModes = {
     seed: 0x90be0000, repetitions: 14, ownHeroes: ['druid'], opponentNodes: 90, reseedOwnDeck: true,
     referenceSearch: clearDevelopmentMidrangeComparison.turnSearch,
     turnSearch: {...clearDevelopmentMidrangeComparison.turnSearch, ignoreInactiveAttackCredit: true}},
+  'opening-overload-curve-v033-shaman-screen': {...clearDevelopmentMidrangeComparison,
+    seed: 0x90bf0000, repetitions: 14, ownHeroes: ['shaman'], opponentNodes: 90,
+    referenceSearch: clearDevelopmentMidrangeComparison.turnSearch,
+    turnSearch: {...clearDevelopmentMidrangeComparison.turnSearch, valueOverloadDevelopmentRisk: true}},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
