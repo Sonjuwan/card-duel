@@ -14,7 +14,7 @@ import type { Ledger } from './research.ts';
 
 const [checkpointPath, batchText, ledgerPath, experiment = 'policy'] = process.argv.slice(2);
 const batch = Number(batchText);
-type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
+type ReplyMode = {seed: number; repetitions: number; balanced?: boolean; prune?: boolean; roots?: boolean; tradeFirst?: boolean; mulligan?: boolean; spareTwo?: boolean; retainStronger?: boolean; nativeNodes?: boolean; candidateBudget?: number; horizon?: number; pressure?: boolean; rankVersion?: 2 | 3; coin?: boolean; evidenceScale?: number; confidence?: boolean; cheapMinions?: boolean; faceThrough?: number; center?: boolean; referenceDecks?: boolean; variantOpponents?: boolean; forecast?: boolean; oracle?: boolean; tradeCounterfactual?: boolean; faceCounterfactual?: boolean; aggroFace?: boolean} & Partial<NonNullable<GameJob['openingReply']>>;
 const replyModes = {
   'reply-screen': {seed: 0xc0000000, repetitions: 1},
   'reply-holdout': {seed: 0xd0000000, repetitions: 8},
@@ -65,6 +65,8 @@ const replyModes = {
     referenceDecks: true, closeRootsOnly: true, distinctBoard: true, forecast: true},
   'evidence-oracle-diagnostic': {seed: 0xfb000000, repetitions: 4, nativeNodes: true, evidenceScale: 1, oracle: true},
   'trade-counterfactual-diagnostic': {seed: 0xfd000000, repetitions: 2, nativeNodes: true, tradeCounterfactual: true},
+  'face-counterfactual-diagnostic': {seed: 0xfe000000, repetitions: 2, nativeNodes: true, faceCounterfactual: true},
+  'face-aggro-holdout': {seed: 0xe7800000, repetitions: 32, nativeNodes: true, faceCounterfactual: true, aggroFace: true},
   'priority-holdout': {seed: 0xd6000000, repetitions: 8, closeRootsOnly: true, distinctBoard: true, prioritizeThreats: true},
 } satisfies Record<string, ReplyMode>;
 const reply: ReplyMode | undefined =
@@ -74,8 +76,8 @@ if (!checkpointPath || !Number.isSafeInteger(batch) || batch < 1
   const modes = ['policy', 'gate', 'deck', ...Object.keys(replyModes)].join('|');
   throw Error(`Usage: node compare.ts <comparison-checkpoint> <groups-this-run> [source-ledger] [${modes}]`);
 }
-const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined, confidence: false, cheapMinions: false, faceThrough: undefined, center: false, referenceDecks: false, variantOpponents: false, forecast: false, oracle: false, tradeCounterfactual: false};
-const openingReply = reply && !balanced && !mulligan && !pressure && !coin && !tradeCounterfactual && (evidenceScale === undefined || forecast) && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
+const {seed: replySeed, repetitions, balanced = false, prune = false, roots = false, tradeFirst = false, mulligan = false, spareTwo = false, retainStronger = false, nativeNodes = false, candidateBudget, horizon, pressure = false, rankVersion, coin = false, evidenceScale, confidence = false, cheapMinions = false, faceThrough, center = false, referenceDecks = false, variantOpponents = false, forecast = false, oracle = false, tradeCounterfactual = false, faceCounterfactual = false, aggroFace = false, ...replyOptions} = reply ?? {seed: undefined, repetitions: undefined, balanced: false, prune: false, roots: false, tradeFirst: false, mulligan: false, spareTwo: false, retainStronger: false, nativeNodes: false, candidateBudget: undefined, horizon: undefined, pressure: false, rankVersion: undefined, coin: false, evidenceScale: undefined, confidence: false, cheapMinions: false, faceThrough: undefined, center: false, referenceDecks: false, variantOpponents: false, forecast: false, oracle: false, tradeCounterfactual: false, faceCounterfactual: false, aggroFace: false};
+const openingReply = reply && !balanced && !mulligan && !pressure && !coin && !tradeCounterfactual && !faceCounterfactual && (evidenceScale === undefined || forecast) && rankVersion === undefined && candidateBudget === undefined ? {margin: .75, nodesPerMove: 2, ...replyOptions} : undefined;
 const trackTrades = evidenceScale !== undefined || coin || pressure || rankVersion !== undefined || candidateBudget !== undefined || balanced || !!(openingReply && 'closeRootsOnly' in openingReply);
 
 const cards = loadBundledCards();
@@ -98,7 +100,7 @@ const cells = professions.flatMap((hero, index) => {
     if (restoredDeck) validateDeck(restoredDeck, cards.catalog);
     return {...{key, opponent, own, their, strength: strength!, deck}, ...(restoredDeck && {restoredDeck})};
   })));
-}).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure) || cell.own === 'aggro'));
+}).filter(cell => ((experiment !== 'gate' && evidenceScale === undefined) || cell.strength !== 0) && (!(mulligan || pressure || aggroFace) || cell.own === 'aggro'));
 if (!cells.length) throw Error('Comparison has no eligible fixtures.');
 
 const digest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
@@ -125,6 +127,8 @@ const plan = {
   ...(forecast && {forecastRemoval: true, sameVisibleReplyReference: true}),
   ...(oracle && {diagnosticOpponentLabel: true}),
   ...(tradeCounterfactual && {diagnosticTradeInsteadOfFace: true}),
+  ...(faceCounterfactual && {diagnosticFaceInsteadOfTrade: true}),
+  ...(aggroFace && {aggroOpeningFace: true}),
   ...(variantOpponents && {opponentDeckVariant: {replacements: 3, sameKind: true, maxCostChange: 1}}),
   ...(referenceDecks && {publicReferenceDecks: {seed: 638, ordinal: 0x02000000, decksPerType: 24, smoothing: .5}}),
   ...(rankVersion !== undefined && {openingRankVersion: rankVersion}),
@@ -253,22 +257,37 @@ async function group(index: number, worker: Worker): Promise<Group> {
       decks: [cell.restoredDeck ?? cell.deck, decks[1]] as GameJob['decks'],
       strength: experiment === 'deck' ? 0 : cell.strength, trace: experiment !== 'deck',
       publicDeckEvidence: deckEvidence.get(cell.opponent), forecastRemoval: forecast,
-      diagnosticOpponentType: oracle ? cell.their : undefined, diagnosticTradeInsteadOfFace: tradeCounterfactual,
+      diagnosticOpponentType: oracle ? cell.their : undefined, diagnosticTradeInsteadOfFace: tradeCounterfactual, diagnosticFaceInsteadOfTrade: faceCounterfactual,
       openingReply, openingBalancedBeam: balanced, openingPruneOptions: prune, openingPruneRoots: roots, openingTradeFirst: tradeFirst, openingHorizon: horizon, openingPressure: pressure, openingRankVersion: rankVersion, openingCoinFollowup: coin, trackTrades,
       trackOpeningEvidence: evidenceScale !== undefined, aggroEvidenceScale: evidenceScale, confidentResponse: confidence, cheapMinionEvidenceOnly: cheapMinions, faceEvidenceThroughTurn: faceThrough, centerOpponentEvidence: center, trackOpeningMinion: mulligan, seekOpeningMinion: mulligan && !spareTwo, replaceSpareTwo: spareTwo, retainStrongerTwo: retainStronger, evidenceGate: experiment === 'gate', referenceStrength,
     };
     return same ? [baseline] : [baseline, candidate];
   });
-  const results = await execute(worker, jobs);
-  const [a, b, c, d] = same ? [results[0], results[0], results[1], results[1]] : results;
-  const scores = [{baseline: a, candidate: b}, {baseline: c, candidate: d}];
+  let scores: Array<{baseline: GameResult; candidate: GameResult}>;
+  if(tradeCounterfactual||faceCounterfactual){
+    const candidates = await execute(worker, [jobs[1],jobs[3]]);
+    // These diagnostics change at most one action. With no intervention the
+    // candidate ran the exact baseline policy on the same game seed.
+    const changed = candidates.flatMap((candidate,index)=>candidate.forcedTrade?[jobs[2*index]]:[]);
+    const baselines = changed.length ? await execute(worker, changed) : [];
+    let nextBaseline = 0;
+    scores = candidates.map(candidate=>({
+      candidate, baseline: candidate.forcedTrade ? baselines[nextBaseline++] : candidate,
+    }));
+  }else{
+    const results = await execute(worker, jobs);
+    const [a, b, c, d] = same ? [results[0], results[0], results[1], results[1]] : results;
+    scores = [{baseline:a,candidate:b},{baseline:c,candidate:d}];
+  }
+  const [{baseline:a,candidate:b},{baseline:c,candidate:d}] = scores;
+  const reused = scores.filter(({baseline,candidate})=>baseline===candidate).length;
   const classified = scores.filter(({baseline,candidate})=>baseline.openingEvidenceShares&&candidate.openingEvidenceShares);
   const isCorrect = (p: NonNullable<GameResult['openingEvidenceShares']>) =>
     strategies.reduce((best, strategy)=>p[best]>=p[strategy]?best:strategy) === cell.their;
   const valid = scores.every(({baseline, candidate}) => !baseline.truncated && !candidate.truncated);
   return {
-    fixture: cell.key, seed, reused: same ? 2 : 0,
-    ...(tradeCounterfactual && {
+    fixture: cell.key, seed, reused,
+    ...((tradeCounterfactual || faceCounterfactual) && {
       forcedTrades: scores.filter(({candidate})=>candidate.forcedTrade).length,
       forcedWins: scores.filter(({baseline,candidate})=>candidate.forcedTrade&&candidate.score>baseline.score).length,
       forcedLosses: scores.filter(({baseline,candidate})=>candidate.forcedTrade&&candidate.score<baseline.score).length,
@@ -276,7 +295,7 @@ async function group(index: number, worker: Worker): Promise<Group> {
     }),
     ...(variantOpponents && {changedDeckSlots: opponent.changed}),
     delta: valid ? scores.reduce((sum, {baseline, candidate}) => sum + candidate.score - baseline.score, 0) / 2 : null,
-    cpuMicros: scores.reduce((sum, {baseline, candidate}) => sum + baseline.cpuMicros + (same ? 0 : candidate.cpuMicros), 0),
+    cpuMicros: scores.reduce((sum, {baseline, candidate}) => sum + baseline.cpuMicros + (baseline===candidate ? 0 : candidate.cpuMicros), 0),
     ...(candidateBudget !== undefined && {
       baselineCpuMicros: a.cpuMicros + c.cpuMicros,
       candidateCpuMicros: b.cpuMicros + d.cpuMicros,
@@ -345,7 +364,7 @@ console.log(JSON.stringify({
     baselineCpuSeconds: rows.reduce((sum,row)=>sum+(row.baselineCpuMicros??0),0)/1e6,
     candidateCpuSeconds: rows.reduce((sum,row)=>sum+(row.candidateCpuMicros??0),0)/1e6,
   }),
-  ...(tradeCounterfactual && {
+  ...((tradeCounterfactual || faceCounterfactual) && {
     forcedTrades: rows.reduce((sum,row)=>sum+(row.forcedTrades??0),0),
     forcedWins: rows.reduce((sum,row)=>sum+(row.forcedWins??0),0),
     forcedLosses: rows.reduce((sum,row)=>sum+(row.forcedLosses??0),0),
@@ -378,5 +397,5 @@ console.log(JSON.stringify({
     differences: rows.reduce((sum, row) => sum + row.differences, 0),
     differencesWithChangedScore: rows.reduce((sum, row) => sum + row.differencesWithChangedScore, 0),
   }),
-  delta, interval: source ? interval : null, improved: source && interval && !oracle && !tradeCounterfactual ? interval[0] > plan.effect : null,
+  delta, interval: source ? interval : null, improved: source && interval && !oracle && !tradeCounterfactual && (!faceCounterfactual || aggroFace) ? interval[0] > plan.effect : null,
 }, null, 2));

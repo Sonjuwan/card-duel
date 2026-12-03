@@ -403,3 +403,31 @@ node apps/cli/adaptive-lab/compare.ts "$private/trade-counterfactual-diagnostic.
 CPU 232.493초였다. 같은 상태의 상위 행동 차이 58건, 그중 실제 승점
 차이 5건, 평균 승점 −0.16%p였다. 이 진단에서도 분류 정보가 올바르다는
 조건만으로 현재 대응 점수표의 승점 개선은 확인되지 않았다.
+
+영웅 공격을 안전한 하수인 교환으로 바꾼 진단은 신규 1,152경기,
+유효 288묶음, 재사용 0, CPU 149.654초였다. 실제로 첫 선택을
+바꾼 46경기 중 3경기는 승점이 올랐고 5경기는 내렸다. 전체 대진
+승점 차이는 −0.35%p였다. 다음 진단은 반대로 기존 AI가 고른 첫
+안전한 교환을 같은 하수인의 영웅 공격으로 한 번만 바꾼다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/face-counterfactual-diagnostic.json" 288 "$ledger" face-counterfactual-diagnostic
+```
+
+반대 방향 진단은 신규 1,152경기, 유효 288묶음, 재사용 0,
+CPU 175.277초였다. 안전한 교환을 영웅 공격으로 한 번 바꾼
+149건 중 15건은 승점 상승, 20건은 하락이었다. 전체 −0.87%p.
+어그로 개발 하위집단에서는 52건 중 9건 상승·6건 하락(+2.08%p),
+수비에서는 15건 중 0건 상승·5건 하락이었다. 이 관측으로 어그로만
+같은 규칙을 적용하는 후보를 새 시드의 1,152묶음으로 검증한다.
+
+대안 동작이 전혀 일어나지 않은 자리는 두 정책이 동일하게
+실행되므로 후보 경기 결과를 대조군에 재사용한다. 재개 전후
+같은 시드 8묶음의 승점과 선택 기록을 대조해 일치를 확인했다.
+검증 첫 실행은 별도 대조 경기를 실행했고 두 번째 실행은
+새 재사용 경로를 사용하므로 신규·재사용 수를 따로 집계한다.
+
+```bash
+node apps/cli/adaptive-lab/compare.ts "$private/face-aggro-holdout.json" 576 "$ledger" face-aggro-holdout
+node apps/cli/adaptive-lab/compare.ts "$private/face-aggro-holdout.json" 576 "$ledger" face-aggro-holdout
+```

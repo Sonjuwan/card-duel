@@ -76,6 +76,7 @@ export type AdaptiveStudyOptions = Pick<BotOptions,
     forecastRemoval?: boolean;
     diagnosticOpponentType?: Strategy;
     diagnosticTradeInsteadOfFace?: boolean;
+    diagnosticFaceInsteadOfTrade?: boolean;
     openingReply?: Omit<NonNullable<BotOptions['openingReply']>, 'observe'>;
   };
 
@@ -84,7 +85,7 @@ export function adaptiveMatch(
   candidateSeat: PlayerId, strength: number, trace = false, nodes = 24,
   study: AdaptiveStudyOptions = {},
 ) {
-  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, ...searchOptions} = study;
+  const {evidenceGate, referenceStrength = 0, openingReply, trackTrades, trackOpeningMinion, seekOpeningMinion, replaceSpareTwo, retainStrongerTwo, opponentNodes, openingPressure, openingRankVersion, aggroEvidenceScale = 1, trackOpeningEvidence, confidentResponse, cheapMinionEvidenceOnly, faceEvidenceThroughTurn, centerOpponentEvidence, publicDeckEvidence, forecastRemoval, diagnosticOpponentType, diagnosticTradeInsteadOfFace, diagnosticFaceInsteadOfTrade, ...searchOptions} = study;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -146,21 +147,21 @@ export function adaptiveMatch(
       }},
     });
     const first = ranked[0];
-    if(diagnosticTradeInsteadOfFace&&!forcedTrade&&view.turn<=8
-        &&first?.type==='attack'&&first.target.kind==='hero'){
+    if((diagnosticTradeInsteadOfFace||diagnosticFaceInsteadOfTrade)&&!forcedTrade&&view.turn<=8&&first?.type==='attack'){
       const attacker=view.self.board.find(card=>card.instanceId===first.attackerId);
-      if(attacker){
-        const alternate=ranked.find(action=>{
-          if(action.type!=='attack'||action.attackerId!==first.attackerId||action.target.kind!=='minion')return false;
-          const targetId=action.target.instanceId;
-          const target=view.opponent.board.find(card=>card.instanceId===targetId);
-          return target&&attacker.attack>=target.health&&attacker.health>target.attack
-            &&!target.keywords?.includes('divineShield')&&!target.keywords?.includes('poisonous');
-        });
-        if(alternate){
-          forcedTrade={turn:view.turn,choices:[describeChoice(first,view,cards),describeChoice(alternate,view,cards)]};
-          return [alternate,...ranked.filter(action=>action!==alternate)];
-        }
+      const safeTrade=(action:Action)=>{
+        if(!attacker||action.type!=='attack'||action.attackerId!==first.attackerId||action.target.kind!=='minion')return false;
+        const targetId=action.target.instanceId;
+        const target=view.opponent.board.find(card=>card.instanceId===targetId);
+        return !!target&&attacker.attack>=target.health&&attacker.health>target.attack
+          &&!target.keywords?.includes('divineShield')&&!target.keywords?.includes('poisonous');
+      };
+      const alternate=diagnosticTradeInsteadOfFace&&first.target.kind==='hero'?ranked.find(safeTrade)
+        :diagnosticFaceInsteadOfTrade&&safeTrade(first)?ranked.find(action=>
+          action.type==='attack'&&action.attackerId===first.attackerId&&action.target.kind==='hero'):undefined;
+      if(alternate){
+        forcedTrade={turn:view.turn,choices:[describeChoice(first,view,cards),describeChoice(alternate,view,cards)]};
+        return [alternate,...ranked.filter(action=>action!==alternate)];
       }
     }
     if(first?.type==='mulligan'&&ownStrategy==='aggro'&&(seekOpeningMinion||replaceSpareTwo)){
