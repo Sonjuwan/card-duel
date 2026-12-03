@@ -156,18 +156,13 @@
 }
 .training-yard-scenery{
   position:absolute;inset:0;pointer-events:none;container-type:size;overflow:hidden;border-radius:inherit;
-  background:var(--training-ground) center / 210% 210%;filter:brightness(.92);
+  filter:brightness(.92);
 }
-/* Keep the painted props in proportion and blend them into the central ground. */
-.training-yard-scenery::before,.training-yard-scenery::after{
-  content:"";position:absolute;inset-inline:0;height:min(51cqh,23.7cqw);
-  background-image:var(--training-ground);background-size:100% auto;background-repeat:no-repeat;
-}
+/* The corners of the 1839 × 855 painting keep a common scale.
+   Stretch only the straight rails and the open ground between them. */
 .training-yard-scenery::before{
-  top:0;background-position:center top;mask-image:linear-gradient(#000 73%,transparent);
-}
-.training-yard-scenery::after{
-  bottom:0;background-position:center bottom;mask-image:linear-gradient(to top,#000 73%,transparent);
+  content:"";position:absolute;inset:0;
+  border-image:var(--training-ground) 33% 24% fill / min(33cqh,15.34cqw) min(24cqw,51.62cqh) / 0 stretch;
 }
 .game-main.tutorial-field .duel-screen.preview-compact .arena-field>.arena-board:not(.drop-ready){
   background:transparent;box-shadow:none;
