@@ -1,0 +1,3294 @@
+{
+  "baseline": "v0.32.0",
+  "source": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+  "counts": {
+    "total": 200,
+    "mapped": 200,
+    "linked": 200,
+    "numericDiff": 46
+  },
+  "rows": [
+    {
+      "id": "shield_wall",
+      "class": "warrior",
+      "name": "방패 올리기",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_606",
+        "edition": "VANILLA",
+        "name": "Shield Block",
+        "text": "Gain 5 Armor.\nDraw a card."
+      },
+      "wayruneText": "방어도 5 획득. 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "iron_axe",
+      "class": "warrior",
+      "name": "이글거리는 전쟁 도끼",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_106",
+        "edition": "VANILLA",
+        "name": "Fiery War Axe",
+        "text": null
+      },
+      "wayruneText": "",
+      "differences": {
+        "durability": {
+          "wayrune": 2,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wild_arrow",
+      "class": "hunter",
+      "name": "살상 명령",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_539",
+        "edition": "VANILLA",
+        "name": "Kill Command",
+        "text": "Deal $3 damage. If you control a Beast, deal\n$5 damage instead."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 3. 아군 야수가 있으면 대신 피해 5.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "tripwire",
+      "class": "hunter",
+      "name": "저격",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_609",
+        "edition": "VANILLA",
+        "name": "Snipe",
+        "text": "<b>Secret:</b> After your opponent plays a minion, deal $4 damage to it."
+      },
+      "wayruneText": "비밀: 적이 하수인을 직접 내고 전함 해결 후 그 하수인이 살아 있으면 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wild_growth",
+      "class": "druid",
+      "name": "정신 자극",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_169",
+        "edition": "VANILLA",
+        "name": "Innervate",
+        "text": "Gain 2 Mana Crystals this turn only."
+      },
+      "wayruneText": "이번 턴 사용 가능 마나 2 획득. 최대 10.",
+      "differences": {
+        "cost": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "forest_blessing",
+      "class": "druid",
+      "name": "야생의 힘",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_160",
+        "edition": "VANILLA",
+        "name": "Power of the Wild",
+        "text": "<b>Choose One -</b> Give your minions +1/+1; or Summon a 3/2 Panther."
+      },
+      "wayruneText": "선택: 다른 모든 아군 하수인 생명력 +1 및 이번 턴 공격력 +1 / 3/2 야성 표범 소환.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "soul_flame",
+      "class": "warlock",
+      "name": "영혼의 불꽃",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_308",
+        "edition": "VANILLA",
+        "name": "Soulfire",
+        "text": "[x]Deal $4 damage.\nDiscard a random card."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 4. 내 영웅에게 피해 2.",
+      "differences": {
+        "cost": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "imp_scout",
+      "class": "warlock",
+      "name": "화염 임프",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_319",
+        "edition": "VANILLA",
+        "name": "Flame Imp",
+        "text": "<b>Battlecry:</b> Deal 3 damage to your hero."
+      },
+      "wayruneText": "전함: 내 영웅에게 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "flame_sphere",
+      "class": "mage",
+      "name": "화염구",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_029",
+        "edition": "VANILLA",
+        "name": "Fireball",
+        "text": "Deal $6 damage."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 6.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "arcane_barrier",
+      "class": "mage",
+      "name": "마법 차단",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_287",
+        "edition": "VANILLA",
+        "name": "Counterspell",
+        "text": "<b>Secret:</b> When your opponent casts a spell, <b>Counter</b> it."
+      },
+      "wayruneText": "비밀: 적 주문 취소.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ice_shard",
+      "class": "mage",
+      "name": "얼음 화살",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_024",
+        "edition": "VANILLA",
+        "name": "Frostbolt",
+        "text": "Deal $3 damage to a character and <b>Freeze</b> it."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 3 및 빙결.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "sheep_hex",
+      "class": "mage",
+      "name": "변이",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_022",
+        "edition": "VANILLA",
+        "name": "Polymorph",
+        "text": "Transform a minion\ninto a 1/1 Sheep."
+      },
+      "wayruneText": "선택한 하수인을 1/1 양으로 변신시킵니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "silencing_rune",
+      "class": "priest",
+      "name": "침묵",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_332",
+        "edition": "VANILLA",
+        "name": "Silence",
+        "text": "<b>Silence</b> a minion."
+      },
+      "wayruneText": "하수인 하나 침묵.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "lightning_debt",
+      "class": "shaman",
+      "name": "번개 화살",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_238",
+        "edition": "VANILLA",
+        "name": "Lightning Bolt",
+        "text": "Deal $3 damage. <b>Overload:</b> (1)"
+      },
+      "wayruneText": "캐릭터 하나에게 피해 3. 과부하 (1).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "root_bloom",
+      "class": "druid",
+      "name": "급속 성장",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_013",
+        "edition": "VANILLA",
+        "name": "Wild Growth",
+        "text": "Gain an empty Mana Crystal."
+      },
+      "wayruneText": "빈 마나 수정 1개 획득. 최대 마나가 10이면 대신 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "light_guard",
+      "class": "paladin",
+      "name": "보호의 손길",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_371",
+        "edition": "VANILLA",
+        "name": "Hand of Protection",
+        "text": "Give a minion <b>Divine Shield</b>."
+      },
+      "wayruneText": "아군 하수인 하나에게 천상의 보호막 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "battle_cry",
+      "class": "warrior",
+      "name": "돌진",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_103",
+        "edition": "VANILLA",
+        "name": "Charge",
+        "text": "Give a friendly minion +2 Attack and <b>Charge</b>."
+      },
+      "wayruneText": "아군 하수인 하나에게 공격력 +2 및 돌진 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "blood_veteran",
+      "class": "warrior",
+      "name": "방어구 제작자",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_402",
+        "edition": "VANILLA",
+        "name": "Armorsmith",
+        "text": "Whenever a friendly minion takes damage, gain 1 Armor."
+      },
+      "wayruneText": "내 턴에 다른 아군 하수인이 전투로 피해를 받고 살아남을 때마다 방어도 2 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "thunderstorm",
+      "class": "shaman",
+      "name": "번개 폭풍",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_259",
+        "edition": "VANILLA",
+        "name": "Lightning Storm",
+        "text": "Deal $2-$3 damage to all enemy minions. <b>Overload:</b> (2)"
+      },
+      "wayruneText": "모든 적 하수인에게 피해 2. 현재 잠긴 마나 수정이 2개 이상이면 대신 피해 3. 과부하 (2).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wild_tracker",
+      "class": "hunter",
+      "name": "굶주린 대머리수리",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_237",
+        "edition": "VANILLA",
+        "name": "Starving Buzzard",
+        "text": "Whenever you summon a Beast, draw a card."
+      },
+      "wayruneText": "내 턴에 다른 아군 야수를 처음 직접 내면 카드 1장 뽑기.",
+      "differences": {
+        "health": {
+          "wayrune": 2,
+          "original": 1
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "fire_trap",
+      "class": "hunter",
+      "name": "폭발의 덫",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_610",
+        "edition": "VANILLA",
+        "name": "Explosive Trap",
+        "text": "<b>Secret:</b> When your hero is attacked, deal $2 damage to all enemies."
+      },
+      "wayruneText": "비밀: 내 영웅 공격 시 적 전체에 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "nature_wave",
+      "class": "druid",
+      "name": "별똥별",
+      "set": "original",
+      "original": {
+        "id": "VAN_NEW1_007",
+        "edition": "VANILLA",
+        "name": "Starfall",
+        "text": "<b>Choose One -</b>\nDeal $5 damage to a minion; or $2 damage to all enemy minions."
+      },
+      "wayruneText": "선택: 하수인 하나에게 피해 5 / 모든 적 하수인에게 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "winter_field",
+      "class": "mage",
+      "name": "얼음 회오리",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_026",
+        "edition": "VANILLA",
+        "name": "Frost Nova",
+        "text": "<b>Freeze</b> all enemy minions."
+      },
+      "wayruneText": "모든 적 하수인 빙결.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "nature_choice",
+      "class": "druid",
+      "name": "천벌",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_154",
+        "edition": "VANILLA",
+        "name": "Wrath",
+        "text": "<b>Choose One -</b>\nDeal $3 damage to a minion; or $1 damage\nand draw a card."
+      },
+      "wayruneText": "선택: 하수인에게 피해 3 / 피해 1 및 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ancient_warden",
+      "class": "druid",
+      "name": "숲의 수호령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_166",
+        "edition": "VANILLA",
+        "name": "Keeper of the Grove",
+        "text": "<b>Choose One -</b> Deal 2 damage; or <b>Silence</b> a minion."
+      },
+      "wayruneText": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명 시 선택한 효과 해결 후 정령 1장 탐색.",
+      "differences": {
+        "health": {
+          "wayrune": 3,
+          "original": 4
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "grove_choice",
+      "class": "druid",
+      "name": "자연의 징표",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_155",
+        "edition": "VANILLA",
+        "name": "Mark of Nature",
+        "text": "<b>Choose One -</b> Give a minion +4 Attack; or +4 Health and <b>Taunt</b>."
+      },
+      "wayruneText": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "healing_scholar",
+      "class": "priest",
+      "name": "북녘골 성직자",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_235",
+        "edition": "VANILLA",
+        "name": "Northshire Cleric",
+        "text": "Whenever a minion is healed, draw a card."
+      },
+      "wayruneText": "내 턴에 처음 다른 아군 하수인의 생명력이 실제로 회복되면 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mind_claim",
+      "class": "priest",
+      "name": "정신 지배",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS1_113",
+        "edition": "VANILLA",
+        "name": "Mind Control",
+        "text": "Take control of an enemy minion."
+      },
+      "wayruneText": "적 하수인 하나를 내 전장으로 가져옵니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "thought_echo",
+      "class": "priest",
+      "name": "생각 훔치기",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_339",
+        "edition": "VANILLA",
+        "name": "Thoughtsteal",
+        "text": "Copy 2 cards in your opponent's deck and add them to your hand."
+      },
+      "wayruneText": "상대 덱의 무작위 서로 다른 수집 가능 카드 최대 2종의 기본 복사본 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "humbling_light",
+      "class": "paladin",
+      "name": "겸손",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_360",
+        "edition": "VANILLA",
+        "name": "Humility",
+        "text": "Change a minion's Attack to 1."
+      },
+      "wayruneText": "하수인 하나의 공격력을 1로 바꿉니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "final_stand",
+      "class": "warrior",
+      "name": "지휘의 외침",
+      "set": "original",
+      "original": {
+        "id": "VAN_NEW1_036",
+        "edition": "VANILLA",
+        "name": "Commanding Shout",
+        "text": "Your minions can't be reduced below 1 Health this turn. Draw a card."
+      },
+      "wayruneText": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wind_blessing",
+      "class": "shaman",
+      "name": "질풍",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_039",
+        "edition": "VANILLA",
+        "name": "Windfury",
+        "text": "Give a minion <b>Windfury</b>."
+      },
+      "wayruneText": "이번 턴 아군 하수인 하나에게 질풍 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "fatal_finish",
+      "class": "warrior",
+      "name": "마무리 일격",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_108",
+        "edition": "VANILLA",
+        "name": "Execute",
+        "text": "Destroy a damaged enemy minion."
+      },
+      "wayruneText": "부상당한 적 하수인 하나 처치.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "weakpoint_sentence",
+      "class": "priest",
+      "name": "어둠의 권능: 고통",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_234",
+        "edition": "VANILLA",
+        "name": "Shadow Word: Pain",
+        "text": "Destroy a minion with 3 or less Attack."
+      },
+      "wayruneText": "공격력 3 이하 적 하수인 하나 처치.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "giant_sentence",
+      "class": "priest",
+      "name": "어둠의 권능: 죽음",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_622",
+        "edition": "VANILLA",
+        "name": "Shadow Word: Death",
+        "text": "Destroy a minion with 5 or more Attack."
+      },
+      "wayruneText": "공격력 5 이상 적 하수인 하나 처치.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "spell_tutor",
+      "class": "mage",
+      "name": "마술사의 수습생",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_608",
+        "edition": "VANILLA",
+        "name": "Sorcerer's Apprentice",
+        "text": "Your spells cost (1) less."
+      },
+      "wayruneText": "내 턴 처음 내는 기본 비용 2 이상 주문 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가.",
+      "differences": {
+        "attack": {
+          "wayrune": 2,
+          "original": 3
+        },
+        "health": {
+          "wayrune": 3,
+          "original": 2
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "healing_hammer",
+      "class": "paladin",
+      "name": "용사의 진은검",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_097",
+        "edition": "VANILLA",
+        "name": "Truesilver Champion",
+        "text": "Whenever your hero attacks, restore #2 Health to it."
+      },
+      "wayruneText": "내 영웅이 하수인을 공격한 후 생명력 2 회복.",
+      "differences": {
+        "attack": {
+          "wayrune": 3,
+          "original": 4
+        },
+        "durability": {
+          "wayrune": 3,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "hunter_bow",
+      "class": "hunter",
+      "name": "독수리뿔 장궁",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_536",
+        "edition": "VANILLA",
+        "name": "Eaglehorn Bow",
+        "text": "Whenever a <b>Secret</b> is revealed, gain +1 Durability."
+      },
+      "wayruneText": "내 비밀이 발동할 때마다 내구도 +1(턴당 1회).",
+      "differences": {
+        "durability": {
+          "wayrune": 2,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "storm_mace",
+      "class": "shaman",
+      "name": "폭풍으로 벼려낸 도끼",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_247",
+        "edition": "VANILLA",
+        "name": "Stormforged Axe",
+        "text": "<b>Overload:</b> (1)"
+      },
+      "wayruneText": "과부하 (1).",
+      "differences": {
+        "durability": {
+          "wayrune": 3,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "great_waraxe",
+      "class": "warrior",
+      "name": "아케이나이트 도끼",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_112",
+        "edition": "VANILLA",
+        "name": "Arcanite Reaper",
+        "text": null
+      },
+      "wayruneText": "",
+      "differences": {
+        "durability": {
+          "wayrune": 2,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "starlight_barrage",
+      "class": "mage",
+      "name": "신비한 화살",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_277",
+        "edition": "VANILLA",
+        "name": "Arcane Missiles",
+        "text": "Deal $3 damage randomly split among all enemy characters."
+      },
+      "wayruneText": "무작위 적 하수인에게 피해 1씩 3회. 주문 공격력은 전체 피해량에 한 번만 적용(추가분은 첫 발에 더함).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "test_of_steel",
+      "class": "warrior",
+      "name": "격돌",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_391",
+        "edition": "VANILLA",
+        "name": "Slam",
+        "text": "Deal $2 damage to a minion. If it survives, draw a card."
+      },
+      "wayruneText": "하수인 하나에게 피해 1. 아군이며 살아남았다면 카드 1장 뽑고 방어도 2 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shadow_lease",
+      "class": "priest",
+      "name": "암흑의 광기",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_334",
+        "edition": "VANILLA",
+        "name": "Shadow Madness",
+        "text": "Gain control of an enemy minion with 3 or less Attack until end of turn."
+      },
+      "wayruneText": "공격력 3 이하 적 하수인을 이번 턴 동안 조종.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "hidden_arrow",
+      "class": "hunter",
+      "name": "치명적인 사격",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_617",
+        "edition": "VANILLA",
+        "name": "Deadly Shot",
+        "text": "Destroy a random enemy minion."
+      },
+      "wayruneText": "공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mirage_patrol",
+      "class": "mage",
+      "name": "환영 복제",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_027",
+        "edition": "VANILLA",
+        "name": "Mirror Image",
+        "text": "Summon two 0/2 minions with <b>Taunt</b>."
+      },
+      "wayruneText": "0/2 도발 환영 2기 소환.",
+      "differences": {
+        "cost": {
+          "wayrune": 2,
+          "original": 1
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mana_burst",
+      "class": "mage",
+      "name": "신비한 폭발",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_025",
+        "edition": "VANILLA",
+        "name": "Arcane Explosion",
+        "text": "Deal $1 damage to all enemy minions."
+      },
+      "wayruneText": "모든 적 하수인에게 피해 1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "arcane_notes",
+      "class": "mage",
+      "name": "신비한 지능",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_023",
+        "edition": "VANILLA",
+        "name": "Arcane Intellect",
+        "text": "Draw 2 cards."
+      },
+      "wayruneText": "카드 2장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "flame_tide",
+      "class": "mage",
+      "name": "불기둥",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_032",
+        "edition": "VANILLA",
+        "name": "Flamestrike",
+        "text": "Deal $4 damage to all enemy minions."
+      },
+      "wayruneText": "모든 적 하수인에게 피해 4.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "glacial_construct",
+      "class": "mage",
+      "name": "빙하의 수호령",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_033",
+        "edition": "VANILLA",
+        "name": "Water Elemental",
+        "text": "<b>Freeze</b> any character damaged by this minion."
+      },
+      "wayruneText": "이 하수인이 실제 피해를 준 캐릭터를 빙결.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "blade_cyclone",
+      "class": "warrior",
+      "name": "소용돌이",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_400",
+        "edition": "VANILLA",
+        "name": "Whirlwind",
+        "text": "Deal $1 damage to ALL minions."
+      },
+      "wayruneText": "양쪽 전장의 하수인 모두에게 피해 1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "twin_cleave",
+      "class": "warrior",
+      "name": "회전베기",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_114",
+        "edition": "VANILLA",
+        "name": "Cleave",
+        "text": "[x]Deal $2 damage to\ntwo random enemy\nminions."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 2. 다른 무작위 적 하수인 하나에게 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "champion_strike",
+      "class": "warrior",
+      "name": "영웅의 일격",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_105",
+        "edition": "VANILLA",
+        "name": "Heroic Strike",
+        "text": "Give your hero +4 Attack this turn."
+      },
+      "wayruneText": "이번 턴 내 영웅 공격력 +4.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "charge_officer",
+      "class": "warrior",
+      "name": "전쟁노래 사령관",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_084",
+        "edition": "VANILLA",
+        "name": "Warsong Commander",
+        "text": "Whenever you summon a minion with 3 or less Attack, give it <b>Charge</b>."
+      },
+      "wayruneText": "내가 손에서 직접 내는 다른 공격력 3 이하 하수인에게 속공 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "vanguard_elite",
+      "class": "warrior",
+      "name": "망령 선봉대",
+      "set": "basic",
+      "original": {
+        "id": "VAN_NEW1_011",
+        "edition": "VANILLA",
+        "name": "Kor'kron Elite",
+        "text": "<b>Charge</b>"
+      },
+      "wayruneText": "속공.",
+      "differences": {
+        "health": {
+          "wayrune": 4,
+          "original": 3
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "valor_blessing",
+      "class": "paladin",
+      "name": "힘의 축복",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_087",
+        "edition": "VANILLA",
+        "name": "Blessing of Might",
+        "text": "Give a minion +3 Attack."
+      },
+      "wayruneText": "아군 하수인 하나에게 공격력 +3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "dawn_mace",
+      "class": "paladin",
+      "name": "빛의 정의",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_091",
+        "edition": "VANILLA",
+        "name": "Light's Justice",
+        "text": null
+      },
+      "wayruneText": "",
+      "differences": {
+        "durability": {
+          "wayrune": 4,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "restoring_ray",
+      "class": "paladin",
+      "name": "성스러운 빛",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_089",
+        "edition": "VANILLA",
+        "name": "Holy Light",
+        "text": "Restore #6 Health."
+      },
+      "wayruneText": "아군 캐릭터 하나의 생명력 6 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "judgment_hammer",
+      "class": "paladin",
+      "name": "천벌의 망치",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_094",
+        "edition": "VANILLA",
+        "name": "Hammer of Wrath",
+        "text": "Deal $3 damage.\nDraw a card."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 4. 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "sovereign_blessing",
+      "class": "paladin",
+      "name": "왕의 축복",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_092",
+        "edition": "VANILLA",
+        "name": "Blessing of Kings",
+        "text": "Give a minion +4/+4. <i>(+4 Attack/+4 Health)</i>"
+      },
+      "wayruneText": "아군 하수인 하나에게 +4/+4.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "hallowed_ground",
+      "class": "paladin",
+      "name": "신성화",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_093",
+        "edition": "VANILLA",
+        "name": "Consecration",
+        "text": "Deal $2 damage to all enemies."
+      },
+      "wayruneText": "적 영웅과 적 하수인 전부에게 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "crown_sentinel",
+      "class": "paladin",
+      "name": "왕관의 수호룡",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_088",
+        "edition": "VANILLA",
+        "name": "Guardian of Kings",
+        "text": "<b>Battlecry:</b> Restore #6 Health to your hero."
+      },
+      "wayruneText": "도발. 전함: 내 영웅 생명력 6 회복.",
+      "differences": {
+        "health": {
+          "wayrune": 7,
+          "original": 6
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "moon_spark",
+      "class": "druid",
+      "name": "달빛섬광",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_008",
+        "edition": "VANILLA",
+        "name": "Moonfire",
+        "text": "Deal $1 damage."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "thorn_claw",
+      "class": "druid",
+      "name": "할퀴기",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_005",
+        "edition": "VANILLA",
+        "name": "Claw",
+        "text": "Give your hero +2 Attack this turn. Gain 2 Armor."
+      },
+      "wayruneText": "이번 턴 내 영웅 공격력 +2, 방어도 2 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wild_mark",
+      "class": "druid",
+      "name": "야생의 징표",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_009",
+        "edition": "VANILLA",
+        "name": "Mark of the Wild",
+        "text": "Give a minion <b>Taunt</b> and +2/+2.<i>\n(+2 Attack/+2 Health)</i>"
+      },
+      "wayruneText": "하수인 하나에게 +2/+2와 도발을 부여합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "verdant_touch",
+      "class": "druid",
+      "name": "치유의 손길",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_007",
+        "edition": "VANILLA",
+        "name": "Healing Touch",
+        "text": "Restore #8 Health."
+      },
+      "wayruneText": "캐릭터 하나의 생명력 8 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "forest_roar",
+      "class": "druid",
+      "name": "야생의 포효",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_011",
+        "edition": "VANILLA",
+        "name": "Savage Roar",
+        "text": "Give your characters +2 Attack this turn."
+      },
+      "wayruneText": "이번 턴 모든 아군 캐릭터 공격력 +2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "raking_storm",
+      "class": "druid",
+      "name": "휘둘러치기",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_012",
+        "edition": "VANILLA",
+        "name": "Swipe",
+        "text": "Deal $4 damage to an enemy and $1 damage to all other enemies."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 4. 나머지 적 하수인에게 피해 1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "star_fall",
+      "class": "druid",
+      "name": "별빛섬광",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_173",
+        "edition": "VANILLA",
+        "name": "Starfire",
+        "text": "Deal $5 damage.\nDraw a card."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 5. 대형 하수인 1장 탐색.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ironwood_guardian",
+      "class": "druid",
+      "name": "무쇠껍질 수호정령",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_232",
+        "edition": "VANILLA",
+        "name": "Ironbark Protector",
+        "text": "<b>Taunt</b>"
+      },
+      "wayruneText": "전함: 내 영웅 생명력 5 회복.",
+      "differences": {
+        "attack": {
+          "wayrune": 9,
+          "original": 8
+        },
+        "health": {
+          "wayrune": 9,
+          "original": 8
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "sacred_spark",
+      "class": "priest",
+      "name": "성스러운 일격",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS1_130",
+        "edition": "VANILLA",
+        "name": "Holy Smite",
+        "text": "Deal $2 damage."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mental_glimpse",
+      "class": "priest",
+      "name": "마음의 눈",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_003",
+        "edition": "VANILLA",
+        "name": "Mind Vision",
+        "text": "Put a copy of a random card in your opponent's hand into your hand."
+      },
+      "wayruneText": "상대 손의 무작위 수집 가능 카드 1장의 기본 복사본 획득. 원본 정보는 공개하지 않음.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "life_barrier",
+      "class": "priest",
+      "name": "신의 권능: 보호막",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_004",
+        "edition": "VANILLA",
+        "name": "Power Word: Shield",
+        "text": "Give a minion +2 Health.\nDraw a card."
+      },
+      "wayruneText": "아군 하수인 하나에게 생명력 +2. 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "spirit_doubling",
+      "class": "priest",
+      "name": "천상의 정신",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_236",
+        "edition": "VANILLA",
+        "name": "Divine Spirit",
+        "text": "Double a minion's Health."
+      },
+      "wayruneText": "아군 하수인 하나에게 생명력 +4.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mind_burst",
+      "class": "priest",
+      "name": "정신 분열",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_233",
+        "edition": "VANILLA",
+        "name": "Mind Blast",
+        "text": "Deal $5 damage to the enemy hero."
+      },
+      "wayruneText": "적 영웅에게 피해 5.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "radiant_wave",
+      "class": "priest",
+      "name": "신성한 폭발",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS1_112",
+        "edition": "VANILLA",
+        "name": "Holy Nova",
+        "text": "Deal $2 damage to all enemies. Restore #2 Health to all friendly characters."
+      },
+      "wayruneText": "적 캐릭터 모두에게 피해 2, 아군 캐릭터 모두의 생명력 2 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ancestral_renewal",
+      "class": "shaman",
+      "name": "선인의 치유력",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_041",
+        "edition": "VANILLA",
+        "name": "Ancestral Healing",
+        "text": "Restore a minion\nto full Health and\ngive it <b>Taunt</b>."
+      },
+      "wayruneText": "아군 하수인 하나를 완전 회복시키고 도발 부여.",
+      "differences": {
+        "cost": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "totem_resilience",
+      "class": "shaman",
+      "name": "토템의 힘",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_244",
+        "edition": "VANILLA",
+        "name": "Totemic Might",
+        "text": "Give your Totems +2 Health."
+      },
+      "wayruneText": "모든 아군 토템에게 생명력 +2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "frost_jolt",
+      "class": "shaman",
+      "name": "냉기 충격",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_037",
+        "edition": "VANILLA",
+        "name": "Frost Shock",
+        "text": "Deal $1 damage to an enemy character and <b>Freeze</b> it."
+      },
+      "wayruneText": "적 캐릭터 하나에게 피해 1 및 빙결.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "stone_edge",
+      "class": "shaman",
+      "name": "대지의 무기",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_045",
+        "edition": "VANILLA",
+        "name": "Rockbiter Weapon",
+        "text": "Give a friendly character +3 Attack this turn."
+      },
+      "wayruneText": "이번 턴 아군 캐릭터 하나의 공격력 +3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ember_totem",
+      "class": "shaman",
+      "name": "불꽃의 토템",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_565",
+        "edition": "VANILLA",
+        "name": "Flametongue Totem",
+        "text": "Adjacent minions have +2 Attack."
+      },
+      "wayruneText": "양옆 아군 하수인의 공격력 +2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "toad_curse",
+      "class": "shaman",
+      "name": "사술",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_246",
+        "edition": "VANILLA",
+        "name": "Hex",
+        "text": "Transform a minion into a 0/1 Frog with <b>Taunt</b>."
+      },
+      "wayruneText": "하수인 하나를 0/1 도발 두꺼비로 바꿉니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wind_oracle",
+      "class": "shaman",
+      "name": "산호의 전령",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_587",
+        "edition": "VANILLA",
+        "name": "Windspeaker",
+        "text": "<b>Battlecry:</b> Give a friendly minion <b>Windfury</b>."
+      },
+      "wayruneText": "전함: 다른 아군 하수인 하나에게 이번 턴 질풍 부여.",
+      "differences": {
+        "health": {
+          "wayrune": 4,
+          "original": 3
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "blood_ritual",
+      "class": "shaman",
+      "name": "피의 욕망",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_046",
+        "edition": "VANILLA",
+        "name": "Bloodlust",
+        "text": "Give your minions +3 Attack this turn."
+      },
+      "wayruneText": "이번 턴 모든 아군 하수인 공격력 +3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "flame_spirit",
+      "class": "shaman",
+      "name": "불의 정령",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_042",
+        "edition": "VANILLA",
+        "name": "Fire Elemental",
+        "text": "<b>Battlecry:</b> Deal 3 damage."
+      },
+      "wayruneText": "전함: 적 하수인 하나에게 피해 3.",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 6
+        },
+        "health": {
+          "wayrune": 6,
+          "original": 5
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "demon_pact",
+      "class": "warlock",
+      "name": "희생의 서약",
+      "set": "basic",
+      "original": {
+        "id": "VAN_NEW1_003",
+        "edition": "VANILLA",
+        "name": "Sacrificial Pact",
+        "text": "Destroy a Demon. Restore #5 Health to your hero."
+      },
+      "wayruneText": "아군 악마 또는 언데드 하나 처치. 성공 시 내 영웅 생명력 4 회복.",
+      "differences": {
+        "cost": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "decay_mark",
+      "class": "warlock",
+      "name": "부패",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_063",
+        "edition": "VANILLA",
+        "name": "Corruption",
+        "text": "Choose an enemy minion. At the start of your turn, destroy it."
+      },
+      "wayruneText": "적 하수인 하나를 지정합니다. 내 다음 턴 시작 시 그 하수인이 죽습니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "life_thread",
+      "class": "warlock",
+      "name": "필멸의 고리",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_302",
+        "edition": "VANILLA",
+        "name": "Mortal Coil",
+        "text": "Deal $1 damage to a minion. If it dies,\ndraw a card."
+      },
+      "wayruneText": "하수인 하나에게 피해 1. 이 피해로 사망하면 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "void_sentinel",
+      "class": "warlock",
+      "name": "공허방랑자",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_065",
+        "edition": "VANILLA",
+        "name": "Voidwalker",
+        "text": "<b>Taunt</b>"
+      },
+      "wayruneText": "도발",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "tempting_fiend",
+      "class": "warlock",
+      "name": "지옥파수견",
+      "set": "basic",
+      "original": {
+        "id": "VAN_EX1_306",
+        "edition": "VANILLA",
+        "name": "Felstalker",
+        "text": "<b>Battlecry:</b> Discard a random card."
+      },
+      "wayruneText": "전함: 내 영웅에게 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "life_siphon",
+      "class": "warlock",
+      "name": "생명력 흡수",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_061",
+        "edition": "VANILLA",
+        "name": "Drain Life",
+        "text": "Deal $2 damage. Restore #2 Health to your hero."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 3. 내 영웅 생명력 3 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shadow_lance",
+      "class": "warlock",
+      "name": "어둠의 화살",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_057",
+        "edition": "VANILLA",
+        "name": "Shadow Bolt",
+        "text": "Deal $4 damage\nto a minion."
+      },
+      "wayruneText": "하수인 하나에게 피해 5.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "infernal_blast",
+      "class": "warlock",
+      "name": "지옥의 불길",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_062",
+        "edition": "VANILLA",
+        "name": "Hellfire",
+        "text": "Deal $3 damage to ALL characters."
+      },
+      "wayruneText": "양쪽 영웅과 모든 하수인에게 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "abyssal_colossus",
+      "class": "warlock",
+      "name": "공포의 지옥불악마",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_064",
+        "edition": "VANILLA",
+        "name": "Dread Infernal",
+        "text": "<b>Battlecry:</b> Deal 1 damage to ALL other characters."
+      },
+      "wayruneText": "전함: 자신을 제외한 모든 캐릭터에게 피해 1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "prey_mark",
+      "class": "hunter",
+      "name": "사냥꾼의 징표",
+      "set": "basic",
+      "original": {
+        "id": "VAN_CS2_084",
+        "edition": "VANILLA",
+        "name": "Hunter's Mark",
+        "text": "Change a minion's Health to 1."
+      },
+      "wayruneText": "적 하수인 하나의 현재 및 최대 생명력을 1로 설정.",
+      "differences": {
+        "cost": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "arcane_arrow",
+      "class": "hunter",
+      "name": "신비한 사격",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_185",
+        "edition": "VANILLA",
+        "name": "Arcane Shot",
+        "text": "Deal $2 damage."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "forest_wolf",
+      "class": "hunter",
+      "name": "회갈색 늑대",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_175",
+        "edition": "VANILLA",
+        "name": "Timber Wolf",
+        "text": "Your other Beasts have +1 Attack."
+      },
+      "wayruneText": "다른 아군 야수의 공격력 +1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "companion_call",
+      "class": "hunter",
+      "name": "야생의 벗",
+      "set": "basic",
+      "original": {
+        "id": "VAN_NEW1_031",
+        "edition": "VANILLA",
+        "name": "Animal Companion",
+        "text": "Summon a random Beast Companion."
+      },
+      "wayruneText": "세 종류의 야수 동료 중 하나를 무작위로 소환합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "double_volley",
+      "class": "hunter",
+      "name": "일제 사격",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_183",
+        "edition": "VANILLA",
+        "name": "Multi-Shot",
+        "text": "Deal $3 damage to two random enemy minions."
+      },
+      "wayruneText": "서로 다른 적 하수인 최대 2기를 선택하여 각각 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "beast_tamer",
+      "class": "hunter",
+      "name": "사냥개조련사",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_070",
+        "edition": "VANILLA",
+        "name": "Houndmaster",
+        "text": "<b>Battlecry:</b> Give a friendly Beast +2/+2 and <b>Taunt</b>."
+      },
+      "wayruneText": "전함: 아군 야수 하나에게 +2/+2와 도발을 부여합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "tundra_beast",
+      "class": "hunter",
+      "name": "툰드라 코뿔소",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_178",
+        "edition": "VANILLA",
+        "name": "Tundra Rhino",
+        "text": "Your Beasts have <b>Charge</b>."
+      },
+      "wayruneText": "다른 아군 야수에게 속공 부여.",
+      "differences": {
+        "attack": {
+          "wayrune": 3,
+          "original": 2
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "tracking_trail",
+      "class": "hunter",
+      "name": "추적",
+      "set": "basic",
+      "original": {
+        "id": "VAN_DS1_184",
+        "edition": "VANILLA",
+        "name": "Tracking",
+        "text": "Look at the top 3 cards of your deck. Draw one and discard the others."
+      },
+      "wayruneText": "덱 맨 위 최대 3장 중 1장을 선택해 손에 넣고, 나머지는 원래 순서대로 덱 맨 아래에 둡니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "inner_wrath",
+      "class": "warrior",
+      "name": "내면의 분노",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_607",
+        "edition": "VANILLA",
+        "name": "Inner Rage",
+        "text": "Deal $1 damage to a minion and give it +2 Attack."
+      },
+      "wayruneText": "아군 하수인 하나에 피해 1 및 공격력 +2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "battle_frenzy",
+      "class": "warrior",
+      "name": "광란",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS2_104",
+        "edition": "VANILLA",
+        "name": "Rampage",
+        "text": "Give a damaged minion +3/+3."
+      },
+      "wayruneText": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "battle_rage",
+      "class": "warrior",
+      "name": "전투 격노",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_392",
+        "edition": "VANILLA",
+        "name": "Battle Rage",
+        "text": "Draw a card for each damaged friendly character."
+      },
+      "wayruneText": "부상당한 아군 캐릭터 2명당 카드 1장 뽑기(올림). 최대 3장.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "harsh_overseer",
+      "class": "warrior",
+      "name": "갑판 감독관",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_603",
+        "edition": "VANILLA",
+        "name": "Cruel Taskmaster",
+        "text": "<b>Battlecry:</b> Deal 1 damage to a minion and give it +2 Attack."
+      },
+      "wayruneText": "전함: 하수인 하나에게 피해 1, 공격력 +2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "war_smith",
+      "class": "warrior",
+      "name": "함선 대장장이",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_398",
+        "edition": "VANILLA",
+        "name": "Arathi Weaponsmith",
+        "text": "<b>Battlecry:</b> Equip a 2/2 weapon."
+      },
+      "wayruneText": "전함: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "frenzy_fighter",
+      "class": "warrior",
+      "name": "거품 무는 광전사",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_604",
+        "edition": "VANILLA",
+        "name": "Frothing Berserker",
+        "text": "Whenever a minion takes damage, gain +1 Attack."
+      },
+      "wayruneText": "하수인이 피해를 받을 때마다 공격력 +1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mortal_blow",
+      "class": "warrior",
+      "name": "필사의 일격",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_408",
+        "edition": "VANILLA",
+        "name": "Mortal Strike",
+        "text": "Deal $4 damage. If you have 12 or less Health, deal $6 instead."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "weapon_upgrade",
+      "class": "warrior",
+      "name": "강화!",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_409",
+        "edition": "VANILLA",
+        "name": "Upgrade!",
+        "text": "If you have a weapon, give it +1/+1. Otherwise equip a 1/3 weapon."
+      },
+      "wayruneText": "무기에 +1/+1. 무기가 없으면 1/3 무기를 장착.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "return_to_earth",
+      "class": "druid",
+      "name": "자연화",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_161",
+        "edition": "VANILLA",
+        "name": "Naturalize",
+        "text": "Destroy a minion.\nYour opponent draws 2 cards."
+      },
+      "wayruneText": "적 하수인 하나를 처치하고 상대가 카드 2장 뽑기.",
+      "differences": {
+        "cost": {
+          "wayrune": 2,
+          "original": 1
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "forest_soul",
+      "class": "druid",
+      "name": "숲의 영혼",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_158",
+        "edition": "VANILLA",
+        "name": "Soul of the Forest",
+        "text": "Give your minions \"<b>Deathrattle:</b> Summon a 2/2 Treant.\""
+      },
+      "wayruneText": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽메: 2/2 나무 정령 소환 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shape_guardian",
+      "class": "druid",
+      "name": "발톱의 드루이드",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_165",
+        "edition": "VANILLA",
+        "name": "Druid of the Claw",
+        "text": "<b>Choose One -</b> <b>Charge</b>; or +2 Health and <b>Taunt</b>."
+      },
+      "wayruneText": "선택: 발톱 야수 형태(4/4, 속공) / 수호 야수 형태(4/6, 도발). 두 형태 모두 야수.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wild_surge",
+      "class": "druid",
+      "name": "야생성",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_578",
+        "edition": "VANILLA",
+        "name": "Savagery",
+        "text": "Deal damage equal to your hero's Attack to a minion."
+      },
+      "wayruneText": "하수인 하나에게 내 영웅 공격력만큼 피해.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "fanged_bite",
+      "class": "druid",
+      "name": "물기",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_570",
+        "edition": "VANILLA",
+        "name": "Bite",
+        "text": "Give your hero +4 Attack this turn. Gain 4 Armor."
+      },
+      "wayruneText": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "fertile_land",
+      "class": "druid",
+      "name": "육성",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_164",
+        "edition": "VANILLA",
+        "name": "Nourish",
+        "text": "<b>Choose One -</b> Gain 2 Mana Crystals; or Draw 3 cards."
+      },
+      "wayruneText": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "dust_wraith",
+      "class": "shaman",
+      "name": "먼지 악령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_243",
+        "edition": "VANILLA",
+        "name": "Dust Devil",
+        "text": "<b>Windfury</b>. <b>Overload:</b> (2)"
+      },
+      "wayruneText": "질풍. 과부하 (1).",
+      "differences": {
+        "attack": {
+          "wayrune": 2,
+          "original": 3
+        },
+        "health": {
+          "wayrune": 2,
+          "original": 1
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "earth_shock",
+      "class": "shaman",
+      "name": "대지 충격",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_245",
+        "edition": "VANILLA",
+        "name": "Earth Shock",
+        "text": "<b>Silence</b> a minion, then deal $1 damage to it."
+      },
+      "wayruneText": "하수인 하나를 침묵시킨 뒤 피해 1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "forked_bolt",
+      "class": "shaman",
+      "name": "갈래 번개",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_251",
+        "edition": "VANILLA",
+        "name": "Forked Lightning",
+        "text": "Deal $2 damage to 2 random enemy minions. <b>Overload:</b> (2)"
+      },
+      "wayruneText": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "storm_elemental",
+      "class": "shaman",
+      "name": "속박 풀린 정령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_258",
+        "edition": "VANILLA",
+        "name": "Unbound Elemental",
+        "text": "Whenever you play a card with <b>Overload</b>, gain +1/+1."
+      },
+      "wayruneText": "내 턴에 처음 과부하 카드 사용 시 +1/+1. 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 공격력 +1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "lava_burst",
+      "class": "shaman",
+      "name": "용암 폭발",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_241",
+        "edition": "VANILLA",
+        "name": "Lava Burst",
+        "text": "Deal $5 damage. <b>Overload:</b> (2)"
+      },
+      "wayruneText": "캐릭터 하나에게 피해 5. 과부하 (2).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "spirit_pack",
+      "class": "shaman",
+      "name": "야수 정령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_248",
+        "edition": "VANILLA",
+        "name": "Feral Spirit",
+        "text": "Summon two 2/3 Spirit Wolves with <b>Taunt</b>. <b>Overload:</b> (2)"
+      },
+      "wayruneText": "2/3 도발 늑대 둘 소환. 과부하 (2).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mana_tide",
+      "class": "shaman",
+      "name": "마나 해일 토템",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_575",
+        "edition": "VANILLA",
+        "name": "Mana Tide Totem",
+        "text": "At the end of your turn, draw a card."
+      },
+      "wayruneText": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기.",
+      "differences": {
+        "health": {
+          "wayrune": 4,
+          "original": 3
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ancestor_spirit",
+      "class": "shaman",
+      "name": "고대의 영혼",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS2_038",
+        "edition": "VANILLA",
+        "name": "Ancestral Spirit",
+        "text": "Choose a minion. When that minion is destroyed, return it to the battlefield."
+      },
+      "wayruneText": "아군 하수인 하나에 죽메: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "blood_imp",
+      "class": "warlock",
+      "name": "피의 임프",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS2_059",
+        "edition": "VANILLA",
+        "name": "Blood Imp",
+        "text": "[x]  <b>Stealth</b>. At the end of your  \nturn, give another random\n friendly minion +1 Health."
+      },
+      "wayruneText": "은신. 내 턴 종료마다 다른 무작위 아군 하수인 생명력 +1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "overpower",
+      "class": "warlock",
+      "name": "압도적인 힘",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_316",
+        "edition": "VANILLA",
+        "name": "Power Overwhelming",
+        "text": "Give a friendly minion +4/+4 until end of turn. Then, it dies. Horribly."
+      },
+      "wayruneText": "아군 하수인 하나에 이번 턴 +3/+3. 턴 종료 시 그 하수인 처치.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "demon_seek",
+      "class": "warlock",
+      "name": "악마 감지",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_317",
+        "edition": "VANILLA",
+        "name": "Sense Demons",
+        "text": "Draw 2 Demons\nfrom your deck."
+      },
+      "wayruneText": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "demon_gate",
+      "class": "warlock",
+      "name": "묘역의 문지기",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_315",
+        "edition": "VANILLA",
+        "name": "Summoning Portal",
+        "text": "Your minions cost (2) less, but not less than (1)."
+      },
+      "wayruneText": "내 턴에 처음 직접 내는 대형 악마의 비용 2 감소. 최소 2마나. 동일 효과 중첩 불가.",
+      "differences": {
+        "attack": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "infernal_fire",
+      "class": "warlock",
+      "name": "악마의 불꽃",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_596",
+        "edition": "VANILLA",
+        "name": "Demonfire",
+        "text": "Deal $2 damage to a minion. If it’s a friendly Demon, give it +2/+2 instead."
+      },
+      "wayruneText": "하수인 하나에게 피해 2. 아군 악마이면 대신 +2/+2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "fel_guard",
+      "class": "warlock",
+      "name": "지옥수호병",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_301",
+        "edition": "VANILLA",
+        "name": "Felguard",
+        "text": "<b>Taunt</b>\n<b>Battlecry:</b> Destroy one of your Mana Crystals."
+      },
+      "wayruneText": "도발. 전함: 내 영웅에게 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "void_devourer",
+      "class": "warlock",
+      "name": "공허의 괴물",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_304",
+        "edition": "VANILLA",
+        "name": "Void Terror",
+        "text": "[x]<b>Battlecry:</b> Destroy both\nadjacent minions and gain\n their Attack and Health."
+      },
+      "wayruneText": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shadow_flame",
+      "class": "warlock",
+      "name": "암흑불길",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_303",
+        "edition": "VANILLA",
+        "name": "Shadowflame",
+        "text": "Destroy a friendly minion and deal its Attack damage to all enemy minions."
+      },
+      "wayruneText": "아군 하수인 하나를 처치하고 사망 직전 공격력만큼 모든 적 하수인에게 피해(최대 8).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "doom_guard",
+      "class": "warlock",
+      "name": "파멸수호병",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_310",
+        "edition": "VANILLA",
+        "name": "Doomguard",
+        "text": "<b>Charge</b>. <b>Battlecry:</b> Discard two random cards."
+      },
+      "wayruneText": "돌진. 전함: 무작위 손패 2장 버림.",
+      "differences": {
+        "health": {
+          "wayrune": 6,
+          "original": 7
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "soul_drain",
+      "class": "warlock",
+      "name": "영혼 착취",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_309",
+        "edition": "VANILLA",
+        "name": "Siphon Soul",
+        "text": "Destroy a minion. Restore #3 Health to your hero."
+      },
+      "wayruneText": "하수인 하나 제거. 내 영웅 생명력 3 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "healing_circle",
+      "class": "priest",
+      "name": "치유의 마법진",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_621",
+        "edition": "VANILLA",
+        "name": "Circle of Healing",
+        "text": "Restore #4 Health to ALL minions."
+      },
+      "wayruneText": "모든 하수인 생명력 4 회복.",
+      "differences": {
+        "cost": {
+          "wayrune": 1,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "light_entity",
+      "class": "priest",
+      "name": "빛의 정령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_335",
+        "edition": "VANILLA",
+        "name": "Lightspawn",
+        "text": "This minion's Attack is always equal to its Health."
+      },
+      "wayruneText": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회).",
+      "differences": {
+        "attack": {
+          "wayrune": 2,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "temple_guardian",
+      "class": "priest",
+      "name": "성전의 치유룡",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_623",
+        "edition": "VANILLA",
+        "name": "Temple Enforcer",
+        "text": "<b>Battlecry:</b> Give a friendly minion +3 Health."
+      },
+      "wayruneText": "전함: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운 시 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3).",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 6
+        },
+        "health": {
+          "wayrune": 7,
+          "original": 6
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "inner_light",
+      "class": "priest",
+      "name": "내면의 열정",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS1_129",
+        "edition": "VANILLA",
+        "name": "Inner Fire",
+        "text": "Change a minion's Attack to be equal to its Health."
+      },
+      "wayruneText": "아군 하수인 하나 공격력 +1. 현재 생명력이 5 이상이면 공격력 +2 추가.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "light_well",
+      "class": "priest",
+      "name": "묘역의 치유등",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_341",
+        "edition": "VANILLA",
+        "name": "Lightwell",
+        "text": "At the start of your turn, restore #3 Health to a damaged friendly character."
+      },
+      "wayruneText": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모 시 대신 4 회복. 동률 무작위.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shadow_healer",
+      "class": "priest",
+      "name": "아키나이 영혼사제",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_591",
+        "edition": "VANILLA",
+        "name": "Auchenai Soulpriest",
+        "text": "Your cards and powers that restore Health now deal damage instead."
+      },
+      "wayruneText": "내 턴에 적 캐릭터를 대상으로 하는 내 회복 효과는 대신 같은 양의 피해를 줌. 아군 회복은 정상 처리.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mass_dispel",
+      "class": "priest",
+      "name": "대규모 무효화",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_626",
+        "edition": "VANILLA",
+        "name": "Mass Dispel",
+        "text": "<b>Silence</b> all enemy minions. Draw a card."
+      },
+      "wayruneText": "적 하수인 모두 침묵. 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "holy_flame",
+      "class": "priest",
+      "name": "신성한 불꽃",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_624",
+        "edition": "VANILLA",
+        "name": "Holy Fire",
+        "text": "Deal $5 damage. Restore #5 Health to your hero."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 5. 내 영웅 생명력 5 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ice_lance",
+      "class": "mage",
+      "name": "얼음창",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS2_031",
+        "edition": "VANILLA",
+        "name": "Ice Lance",
+        "text": "<b>Freeze</b> a character. If it was already <b>Frozen</b>, deal $4 damage instead."
+      },
+      "wayruneText": "적 하수인 하나를 빙결. 이미 빙결 상태라면 대신 피해 4.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mana_wyrm",
+      "class": "mage",
+      "name": "마력 불씨",
+      "set": "original",
+      "original": {
+        "id": "VAN_NEW1_012",
+        "edition": "VANILLA",
+        "name": "Mana Wyrm",
+        "text": "Whenever you cast a spell, gain +1 Attack."
+      },
+      "wayruneText": "내 턴에 처음 주문을 사용하면 공격력 +1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "cold_cone",
+      "class": "mage",
+      "name": "냉기 돌풍",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_275",
+        "edition": "VANILLA",
+        "name": "Cone of Cold",
+        "text": "<b>Freeze</b> a minion and the minions next to it, and deal $1 damage to them."
+      },
+      "wayruneText": "적 하수인 하나와 양옆 적 하수인을 빙결시키고 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ice_barrier",
+      "class": "mage",
+      "name": "얼음 보호막",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_289",
+        "edition": "VANILLA",
+        "name": "Ice Barrier",
+        "text": "[x]<b>Secret:</b> As soon as your\nhero is attacked, gain\n8 Armor."
+      },
+      "wayruneText": "비밀: 내 영웅 공격 시 방어도 8.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mirror_entity",
+      "class": "mage",
+      "name": "거울상",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_294",
+        "edition": "VANILLA",
+        "name": "Mirror Entity",
+        "text": "[x]<b>Secret:</b> When\nyour opponent plays a\nminion, summon a copy\nof it."
+      },
+      "wayruneText": "비밀: 상대가 하수인을 직접 내면 전함 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "vaporize",
+      "class": "mage",
+      "name": "증발시키기",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_594",
+        "edition": "VANILLA",
+        "name": "Vaporize",
+        "text": "<b>Secret:</b> When a minion attacks your hero, destroy it."
+      },
+      "wayruneText": "비밀: 내 영웅 공격 하수인 제거.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ether_mage",
+      "class": "mage",
+      "name": "결계 정령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_274",
+        "edition": "VANILLA",
+        "name": "Ethereal Arcanist",
+        "text": "If you control a <b>Secret</b> at the end of your turn, gain +2/+2."
+      },
+      "wayruneText": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명 시 대신 방어도 1 획득.",
+      "differences": {
+        "health": {
+          "wayrune": 4,
+          "original": 3
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "blizzard",
+      "class": "mage",
+      "name": "눈보라",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS2_028",
+        "edition": "VANILLA",
+        "name": "Blizzard",
+        "text": "Deal $2 damage to all enemy minions and <b>Freeze</b> them."
+      },
+      "wayruneText": "적 하수인 전부에게 피해 2와 빙결.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "scavenger",
+      "class": "hunter",
+      "name": "청소부 하이에나",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_531",
+        "edition": "VANILLA",
+        "name": "Scavenging Hyena",
+        "text": "Whenever a friendly Beast dies, gain +2/+1."
+      },
+      "wayruneText": "다른 아군 야수가 전투로 사망할 때마다 +1/+1.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "freeze_trap",
+      "class": "hunter",
+      "name": "빙결의 덫",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_611",
+        "edition": "VANILLA",
+        "name": "Freezing Trap",
+        "text": "<b>Secret:</b> When an enemy minion attacks, return it to its owner's hand. It costs (2) more."
+      },
+      "wayruneText": "비밀: 적 하수인이 공격하면 손패로 돌려보내고 비용 +2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "hound_release",
+      "class": "hunter",
+      "name": "개들을 풀어라",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_538",
+        "edition": "VANILLA",
+        "name": "Unleash the Hounds",
+        "text": "For each enemy minion, summon a 1/1 Hound with <b>Charge</b>."
+      },
+      "wayruneText": "적 하수인 수만큼 1/1 속공 사냥개 소환. 최대 5기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "misdirection",
+      "class": "hunter",
+      "name": "눈속임",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_533",
+        "edition": "VANILLA",
+        "name": "Misdirection",
+        "text": "<b>Secret:</b> When an enemy attacks your hero, instead it attacks another random character."
+      },
+      "wayruneText": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "highmane",
+      "class": "hunter",
+      "name": "사바나 사자",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_534",
+        "edition": "VANILLA",
+        "name": "Savannah Highmane",
+        "text": "<b>Deathrattle:</b> Summon two 2/2 Hyenas."
+      },
+      "wayruneText": "죽메: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여.",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 6
+        },
+        "health": {
+          "wayrune": 6,
+          "original": 5
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "explosive_shot",
+      "class": "hunter",
+      "name": "폭발 사격",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_537",
+        "edition": "VANILLA",
+        "name": "Explosive Shot",
+        "text": "Deal $5 damage to a minion and $2 damage to adjacent ones."
+      },
+      "wayruneText": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "flare",
+      "class": "hunter",
+      "name": "섬광",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_544",
+        "edition": "VANILLA",
+        "name": "Flare",
+        "text": "All minions lose <b>Stealth</b>. Destroy all enemy <b>Secrets</b>. Draw a card."
+      },
+      "wayruneText": "적 하수인 은신 해제 및 적 비밀 제거. 카드 1장 뽑기.",
+      "differences": {
+        "cost": {
+          "wayrune": 2,
+          "original": 1
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "eye_for_eye",
+      "class": "paladin",
+      "name": "눈에는 눈",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_132",
+        "edition": "VANILLA",
+        "name": "Eye for an Eye",
+        "text": "<b>Secret:</b> When your hero takes damage, deal that much damage to the enemy hero."
+      },
+      "wayruneText": "비밀: 상대 턴 내 영웅이 공격 피해를 받으면 공격자에게 피해 2, 내 영웅 생명력 2 회복(영웅 생존 시).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "noble_sacrifice",
+      "class": "paladin",
+      "name": "고귀한 희생",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_130",
+        "edition": "VANILLA",
+        "name": "Noble Sacrifice",
+        "text": "<b>Secret:</b> When an enemy attacks, summon a 2/1 Defender as the new target."
+      },
+      "wayruneText": "비밀: 적 공격 시 2/1 수호병을 소환하여 대신 공격받게 함.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "redemption",
+      "class": "paladin",
+      "name": "구원",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_136",
+        "edition": "VANILLA",
+        "name": "Redemption",
+        "text": "<b>Secret:</b> When a friendly minion dies, return it to life with 1 Health."
+      },
+      "wayruneText": "비밀: 아군 하수인이 사망하면 생명력 1로 다시 소환.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "repentance",
+      "class": "paladin",
+      "name": "참회",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_379",
+        "edition": "VANILLA",
+        "name": "Repentance",
+        "text": "<b>Secret:</b> After your opponent plays a minion, reduce its Health to 1."
+      },
+      "wayruneText": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전함 해결 후 살아 있는 그 하수인에게 피해 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "wisdom_blessing",
+      "class": "paladin",
+      "name": "지혜의 축복",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_363",
+        "edition": "VANILLA",
+        "name": "Blessing of Wisdom",
+        "text": "Choose a minion. Whenever it attacks, draw a card."
+      },
+      "wayruneText": "아군 하수인 하나에게 내 턴 첫 공격 완료 후 카드 1장 뽑는 능력 부여(턴당 1회).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "silver_protector",
+      "class": "paladin",
+      "name": "은빛 새끼용",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_362",
+        "edition": "VANILLA",
+        "name": "Argent Protector",
+        "text": "<b>Battlecry:</b> Give a friendly minion <b>Divine Shield</b>."
+      },
+      "wayruneText": "전함: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "equality",
+      "class": "paladin",
+      "name": "평등",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_619",
+        "edition": "VANILLA",
+        "name": "Equality",
+        "text": "Change the Health of ALL minions to 1."
+      },
+      "wayruneText": "모든 하수인의 현재 및 최대 생명력을 2로 설정. 기존 1인 하수인은 변경하지 않음.",
+      "differences": {
+        "cost": {
+          "wayrune": 3,
+          "original": 2
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "divine_favor",
+      "class": "paladin",
+      "name": "신의 은총",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_349",
+        "edition": "VANILLA",
+        "name": "Divine Favor",
+        "text": "Draw cards until you have as many in hand as your opponent."
+      },
+      "wayruneText": "아군 하수인 수만큼 카드 뽑기. 최대 3장.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "peacekeeper",
+      "class": "paladin",
+      "name": "알도르 평화감시단",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_382",
+        "edition": "VANILLA",
+        "name": "Aldor Peacekeeper",
+        "text": "<b>Battlecry:</b> Change an enemy minion's Attack to 1."
+      },
+      "wayruneText": "전함: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "blessed_champion",
+      "class": "paladin",
+      "name": "축복받은 용사",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_355",
+        "edition": "VANILLA",
+        "name": "Blessed Champion",
+        "text": "Double a minion's Attack."
+      },
+      "wayruneText": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "holy_wrath",
+      "class": "paladin",
+      "name": "신의 격노",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_365",
+        "edition": "VANILLA",
+        "name": "Holy Wrath",
+        "text": "Draw a card and deal damage equal to its Cost."
+      },
+      "wayruneText": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8).",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "kirin_mage",
+      "class": "mage",
+      "name": "키린 토 마법사",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_612",
+        "edition": "VANILLA",
+        "name": "Kirin Tor Mage",
+        "text": "[x]<b>Battlecry:</b> The next <b>Secret</b>\nyou play this turn costs (0)."
+      },
+      "wayruneText": "전함: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나).",
+      "differences": {
+        "attack": {
+          "wayrune": 3,
+          "original": 4
+        },
+        "health": {
+          "wayrune": 4,
+          "original": 3
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "brawl",
+      "class": "warrior",
+      "name": "난투",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_407",
+        "edition": "VANILLA",
+        "name": "Brawl",
+        "text": "Destroy all minions except one. <i>(chosen randomly)</i>"
+      },
+      "wayruneText": "각 전장에서 공격력이 가장 높은 하수인 1기씩을 남기고 나머지를 처치. 동률은 무작위.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shield_slam",
+      "class": "warrior",
+      "name": "방패 밀쳐내기",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_410",
+        "edition": "VANILLA",
+        "name": "Shield Slam",
+        "text": "Deal 1 damage to a minion for each Armor you have."
+      },
+      "wayruneText": "적 하수인 하나에게 내 방어도만큼 피해. 최대 8.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "gorehowl",
+      "class": "warrior",
+      "name": "피의 울음소리",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_411",
+        "edition": "VANILLA",
+        "name": "Gorehowl",
+        "text": "Attacking a minion costs 1 Attack instead of 1 Durability."
+      },
+      "wayruneText": "적 하수인을 공격해 처치하면 내구도 대신 공격력이 1 감소(공격력 최소 1, 1이면 내구도 소비).",
+      "differences": {
+        "attack": {
+          "wayrune": 6,
+          "original": 7
+        },
+        "durability": {
+          "wayrune": 2,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "far_sight",
+      "class": "shaman",
+      "name": "천리안",
+      "set": "original",
+      "original": {
+        "id": "VAN_CS2_053",
+        "edition": "VANILLA",
+        "name": "Far Sight",
+        "text": "Draw a card. That card costs (3) less."
+      },
+      "wayruneText": "카드 1장 뽑기. 현재 잠긴 마나 수정 수만큼 그 카드 비용 감소. 최소 1마나, 최대 감소 3.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "doomhammer",
+      "class": "shaman",
+      "name": "둠해머",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_567",
+        "edition": "VANILLA",
+        "name": "Doomhammer",
+        "text": "<b>Windfury, Overload:</b> (2)"
+      },
+      "wayruneText": "질풍. 과부하 (2). 내 영웅이 하수인을 공격하여 처치할 때마다 무기 내구도 +1(턴당 1회).",
+      "differences": {
+        "durability": {
+          "wayrune": 5,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "earth_elemental",
+      "class": "shaman",
+      "name": "대지의 정령",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_250",
+        "edition": "VANILLA",
+        "name": "Earth Elemental",
+        "text": "<b>Taunt</b>. <b><b>Overload</b>:</b> (3)"
+      },
+      "wayruneText": "도발. 과부하 (2). 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 생명력 2 회복.",
+      "differences": {
+        "cost": {
+          "wayrune": 6,
+          "original": 5
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "lay_on_hands",
+      "class": "paladin",
+      "name": "신의 축복",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_354",
+        "edition": "VANILLA",
+        "name": "Lay on Hands",
+        "text": "Restore #8 Health. Draw 3 cards."
+      },
+      "wayruneText": "생명력을 8 회복하고 카드를 3장 뽑습니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "avenging_wrath",
+      "class": "paladin",
+      "name": "응징의 격노",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_384",
+        "edition": "VANILLA",
+        "name": "Avenging Wrath",
+        "text": "Deal $8 damage randomly split among all enemy characters."
+      },
+      "wayruneText": "모든 적에게 무작위로 피해를 8 줍니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "sword_of_justice",
+      "class": "paladin",
+      "name": "정의의 칼날",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_366",
+        "edition": "VANILLA",
+        "name": "Sword of Justice",
+        "text": "After you summon a minion, give it +1/+1 and this loses 1 Durability."
+      },
+      "wayruneText": "내 턴에 직접 낸 첫 하수인에게 +1/+2를 부여하고 내구도 1 소비.",
+      "differences": {
+        "durability": {
+          "wayrune": 4,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "bestial_wrath",
+      "class": "hunter",
+      "name": "야수의 격노",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_549",
+        "edition": "VANILLA",
+        "name": "Bestial Wrath",
+        "text": "Give a Beast +2 Attack and <b>Immune</b> this turn."
+      },
+      "wayruneText": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "snake_trap",
+      "class": "hunter",
+      "name": "뱀 덫",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_554",
+        "edition": "VANILLA",
+        "name": "Snake Trap",
+        "text": "<b>Secret:</b> When one of your minions is attacked, summon three 1/1 Snakes."
+      },
+      "wayruneText": "비밀: 내 하수인이 공격받으면 1/1 뱀을 3마리 소환합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "gladiators_longbow",
+      "class": "hunter",
+      "name": "검투사의 장궁",
+      "set": "original",
+      "original": {
+        "id": "VAN_DS1_188",
+        "edition": "VANILLA",
+        "name": "Gladiator's Longbow",
+        "text": "Your hero is <b>Immune</b> while attacking."
+      },
+      "wayruneText": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기.",
+      "differences": {
+        "durability": {
+          "wayrune": 2,
+          "original": 0
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "force_of_nature",
+      "class": "druid",
+      "name": "자연의 군대",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_571",
+        "edition": "VANILLA",
+        "name": "Force of Nature",
+        "text": "Summon three 2/2 Treants with\n<b>Charge</b> that die at the end of the turn."
+      },
+      "wayruneText": "도발과 속공를 가진 2/2 나무정령 3기 소환.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ancient_of_lore",
+      "class": "druid",
+      "name": "지식의 고대정령",
+      "set": "original",
+      "original": {
+        "id": "VAN_NEW1_008",
+        "edition": "VANILLA",
+        "name": "Ancient of Lore",
+        "text": "<b>Choose One -</b> Draw 2 cards; or Restore #5 Health."
+      },
+      "wayruneText": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복.",
+      "differences": {
+        "health": {
+          "wayrune": 6,
+          "original": 5
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ancient_of_war",
+      "class": "druid",
+      "name": "산림의 용",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_178",
+        "edition": "VANILLA",
+        "name": "Ancient of War",
+        "text": "<b>Choose One -</b>\n+5 Attack; or +5 Health and <b>Taunt</b>."
+      },
+      "wayruneText": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "twisting_nether",
+      "class": "warlock",
+      "name": "뒤틀린 황천",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_312",
+        "edition": "VANILLA",
+        "name": "Twisting Nether",
+        "text": "Destroy all minions."
+      },
+      "wayruneText": "모든 하수인을 처치합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "bane_of_doom",
+      "class": "warlock",
+      "name": "파멸의 저주",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_320",
+        "edition": "VANILLA",
+        "name": "Bane of Doom",
+        "text": "Deal $3 damage to a character. If it dies, summon a random Demon."
+      },
+      "wayruneText": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "pit_lord",
+      "class": "warlock",
+      "name": "지옥의 군주",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_313",
+        "edition": "VANILLA",
+        "name": "Pit Lord",
+        "text": "<b>Battlecry:</b> Deal 5 damage to your hero."
+      },
+      "wayruneText": "전함: 내 영웅에게 피해 4. 죽메: 내 영웅 생명력 2 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "pyroblast",
+      "class": "mage",
+      "name": "불덩이 작렬",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_279",
+        "edition": "VANILLA",
+        "name": "Pyroblast",
+        "text": "Deal $10 damage."
+      },
+      "wayruneText": "캐릭터 하나에게 피해 8. 대상이 하수인이면 양옆 적 하수인에게 피해 2.",
+      "differences": {
+        "cost": {
+          "wayrune": 9,
+          "original": 10
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "ice_block",
+      "class": "mage",
+      "name": "얼음 방패",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_295",
+        "edition": "VANILLA",
+        "name": "Ice Block",
+        "text": "<b>Secret:</b> When your hero takes fatal damage, prevent it and become <b>Immune</b> this turn."
+      },
+      "wayruneText": "비밀: 내 영웅이 치명적인 피해를 받기 직전 그 피해를 막고 이번 턴 영웅에게 면역 부여. 경기당 한 번만 효과 발동.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "spellbender",
+      "class": "mage",
+      "name": "주문왜곡사",
+      "set": "original",
+      "original": {
+        "id": "VAN_tt_010",
+        "edition": "VANILLA",
+        "name": "Spellbender",
+        "text": "<b>Secret:</b> When an enemy casts a spell on a minion, summon a 1/3 as the new target."
+      },
+      "wayruneText": "비밀: 적이 하수인에게 주문을 시전하면 1/3 하수인을 소환해 대신 주문의 대상으로 지정합니다.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "shadowform",
+      "class": "priest",
+      "name": "어둠의 형상",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_625",
+        "edition": "VANILLA",
+        "name": "Shadowform",
+        "text": "Your Hero Power becomes 'Deal 2 damage.' If already in Shadowform: 3 damage."
+      },
+      "wayruneText": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "class": "priest",
+      "name": "망자의 집행자",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_091",
+        "edition": "VANILLA",
+        "name": "Cabal Shadow Priest",
+        "text": "<b>Battlecry:</b> Take control of an enemy minion that has 2 or less Attack."
+      },
+      "wayruneText": "전함: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "mindgames",
+      "class": "priest",
+      "name": "심리 조작",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_345",
+        "edition": "VANILLA",
+        "name": "Mindgames",
+        "text": "Put a copy of\na random minion from\nyour opponent's deck into the battlefield."
+      },
+      "wayruneText": "상대 덱에서 무작위 수집 가능 하수인의 기본 복사본을 손에 추가. 기본 비용 6 이상이면 그 비용 2 감소.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "grommash_hellscream",
+      "class": "warrior",
+      "name": "그롬마쉬 헬스크림",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_414",
+        "edition": "VANILLA",
+        "name": "Grommash Hellscream",
+        "text": "<b>Charge</b>\n<b>Enrage:</b> +6 Attack"
+      },
+      "wayruneText": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전함: 방어도 5 획득.",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 4
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "alakir",
+      "class": "shaman",
+      "name": "바람의 군주 알아키르",
+      "set": "original",
+      "original": {
+        "id": "VAN_NEW1_010",
+        "edition": "VANILLA",
+        "name": "Al'Akir the Windlord",
+        "text": "<b>Charge, Divine Shield, Taunt, Windfury</b>"
+      },
+      "wayruneText": "도발. 전함: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여.",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 3
+        },
+        "health": {
+          "wayrune": 7,
+          "original": 5
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "tirion_fordring",
+      "class": "paladin",
+      "name": "티리온 폴드링",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_383",
+        "edition": "VANILLA",
+        "name": "Tirion Fordring",
+        "text": "<b><b>Divine Shield</b>,</b> <b>Taunt</b> <b>Deathrattle:</b> Equip a 5/3 Ashbringer."
+      },
+      "wayruneText": "도발. 천상의 보호막. 내 턴 종료 시 다른 보호막 없는 아군 하수인 중 생명력이 가장 낮은 하수인 하나에게 천상의 보호막 부여. 동률 무작위.",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 6
+        },
+        "health": {
+          "wayrune": 8,
+          "original": 6
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "king_krush",
+      "class": "hunter",
+      "name": "왕 크루쉬",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_543",
+        "edition": "VANILLA",
+        "name": "King Krush",
+        "text": "<b>Charge</b>"
+      },
+      "wayruneText": "돌진.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "cenarius",
+      "class": "druid",
+      "name": "세나리우스",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_573",
+        "edition": "VANILLA",
+        "name": "Cenarius",
+        "text": "<b>Choose One -</b> Give your other minions +2/+2; or Summon two 2/2 Treants with <b>Taunt</b>."
+      },
+      "wayruneText": "선택: 손의 대형 하수인 최대 3장에 +2/+2 / 다른 모든 아군 하수인에게 +1/+2 및 도발.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "lord_jaraxxus",
+      "class": "warlock",
+      "name": "군주 자락서스",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_323",
+        "edition": "VANILLA",
+        "name": "Lord Jaraxxus",
+        "text": "<b>Battlecry:</b> Destroy your hero and replace it with Lord Jaraxxus."
+      },
+      "wayruneText": "도발. 전함: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환.",
+      "differences": {
+        "attack": {
+          "wayrune": 6,
+          "original": 3
+        },
+        "health": {
+          "wayrune": 9,
+          "original": 15
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "archmage_antonidas",
+      "class": "mage",
+      "name": "별빛의 용 아르키온",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_559",
+        "edition": "VANILLA",
+        "name": "Archmage Antonidas",
+        "text": "Whenever you cast a spell, add a 'Fireball' spell to your hand."
+      },
+      "wayruneText": "내 턴에 기본 비용 3 이상 주문을 처음 사용한 후, 무작위 적 하수인에게 피해 3. 적 하수인이 없으면 카드 1장 뽑기.",
+      "differences": {},
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    },
+    {
+      "id": "prophet_velen",
+      "class": "priest",
+      "name": "예언자 벨렌",
+      "set": "original",
+      "original": {
+        "id": "VAN_EX1_350",
+        "edition": "VANILLA",
+        "name": "Prophet Velen",
+        "text": "Double the damage and healing of your spells and Hero Power."
+      },
+      "wayruneText": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전함: 내 영웅 생명력 5 회복.",
+      "differences": {
+        "attack": {
+          "wayrune": 5,
+          "original": 7
+        },
+        "health": {
+          "wayrune": 8,
+          "original": 7
+        }
+      },
+      "verification": "numeric fields compared; mechanic/edition review pending"
+    }
+  ]
+}

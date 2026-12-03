@@ -2168,9 +2168,13 @@
       "id": "I126",
       "taskId": "T038",
       "decisionId": "D253",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "area": "튜토리얼 UI",
-      "evidence": "IMPLEMENTATION_STATUS.md · I126"
+      "evidence": "IMPLEMENTATION_STATUS.md · I126",
+      "result": "1탄 결과 좌우 배치, 640×300에서 뒤로·건너뛰기 버튼 한 번 탭 확인",
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I127",
@@ -2178,31 +2182,50 @@
       "decisionId": "D254",
       "state": "DOCUMENTED",
       "area": "전투 투사체",
-      "evidence": "IMPLEMENTATION_STATUS.md · I127"
+      "evidence": "IMPLEMENTATION_STATUS.md · I127",
+      "result": "마법사·사냥꾼·해적 영능 투사체 9조건 통과",
+      "unverified": [
+        "개별 카드 원본 재생과 발동 효과 전수 검증"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I128",
       "taskId": "T040",
       "decisionId": "D255",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "area": "튜토리얼 재시작",
-      "evidence": "IMPLEMENTATION_STATUS.md · I128"
+      "evidence": "IMPLEMENTATION_STATUS.md · I128",
+      "result": "현재 튜토리얼 경기만 재시작, 2탄 재시작 뒤 1탄 완료 유지",
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I129",
       "taskId": "T041",
       "decisionId": "D256",
       "area": "튜토리얼",
-      "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I129"
+      "state": "VERIFIED",
+      "evidence": "IMPLEMENTATION_STATUS.md · I129",
+      "result": "3탄 돌진 문구와 동전 힌트 제외 확인",
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I130",
       "taskId": "T042",
       "decisionId": "D257",
       "area": "튜토리얼",
-      "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I130"
+      "state": "VERIFIED",
+      "evidence": "IMPLEMENTATION_STATUS.md · I130",
+      "result": "4탄 자동 정답 표시 제거, 기존 조작 경로 유지",
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I131",
@@ -2210,7 +2233,11 @@
       "decisionId": "D258",
       "state": "DOCUMENTED",
       "area": "4탄 신비한 화살 제외",
-      "evidence": "IMPLEMENTATION_STATUS.md · I131"
+      "evidence": "IMPLEMENTATION_STATUS.md · I131",
+      "result": "지정 드로우 제거 모의 실행에서 내 4턴 생명력 7 및 3/3 도발 잔존",
+      "unverified": [
+        "8/8 피격 생존과 승리를 모두 만족하는 편성 검증. 대체 카드 미지정"
+      ]
     },
     {
       "id": "I132",
@@ -2218,7 +2245,14 @@
       "decisionId": "D259",
       "state": "DOCUMENTED",
       "area": "영웅 근접 무기 준비 동작",
-      "evidence": "IMPLEMENTATION_STATUS.md · I132"
+      "evidence": "IMPLEMENTATION_STATUS.md · I132",
+      "result": "영웅 근접 무기 준비 방향을 전진으로 변경",
+      "unverified": [
+        "세 화면에서 스킬별 전체 실측"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I133",
@@ -2226,7 +2260,14 @@
       "decisionId": "D260",
       "area": "전투 연출",
       "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I133"
+      "evidence": "IMPLEMENTATION_STATUS.md · I133",
+      "result": "기존 예약 순번·준비 표시 유지 및 준비 경과 시간을 차감",
+      "unverified": [
+        "연속 예약·비밀·취소 전체 시청각 실측"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I134",
@@ -2234,15 +2275,26 @@
       "decisionId": "D261",
       "area": "전투 시작 대사",
       "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I134"
+      "evidence": "IMPLEMENTATION_STATUS.md · I134",
+      "result": "시작 대사 재생 상태를 기다린 뒤 다음 단계로 전환",
+      "unverified": [
+        "물리 기기 한국어 음성·PWA 완료 동기"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I135",
       "taskId": "T047",
       "decisionId": "D262",
       "area": "튜토리얼 보상",
-      "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I135"
+      "state": "VERIFIED",
+      "evidence": "IMPLEMENTATION_STATUS.md · I135",
+      "result": "6탄 완료·건너뛰기에서 기본 카드 보상 표시 및 초원길 버튼 확인",
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I136",
@@ -2250,7 +2302,11 @@
       "decisionId": "D263",
       "area": "카드",
       "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I136"
+      "evidence": "IMPLEMENTATION_STATUS.md · I136",
+      "result": "8직업 200개 대응 대조, 원본 수치 차이 46개 식별",
+      "unverified": [
+        "판본·효과 검증, 카드 변경 목록 및 실제 원본 복구"
+      ]
     },
     {
       "id": "I137",
@@ -2264,7 +2320,14 @@
         "D266",
         "D267"
       ],
-      "evidence": "IMPLEMENTATION_STATUS.md · I137"
+      "evidence": "IMPLEMENTATION_STATUS.md · I137",
+      "result": "턴 전환 배너와 전환음 분리, 영능 발사점·무기 조준 적용",
+      "unverified": [
+        "실기기 전환음·연출 동기 확인"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I138",
@@ -2272,7 +2335,14 @@
       "decisionId": "D268",
       "area": "전투 연출",
       "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I138"
+      "evidence": "IMPLEMENTATION_STATUS.md · I138",
+      "result": "도발 테두리가 닫힌 후 기존 금속음을 재생하도록 연결",
+      "unverified": [
+        "화면·소리의 물리 기기 동기"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
     },
     {
       "id": "I139",
@@ -2280,7 +2350,11 @@
       "decisionId": "D269",
       "area": "음악",
       "state": "DOCUMENTED",
-      "evidence": "IMPLEMENTATION_STATUS.md · I139"
+      "evidence": "IMPLEMENTATION_STATUS.md · I139",
+      "result": "무료 BGM 3곡의 라이선스·템포·악기와 파일 레벨 비교",
+      "unverified": [
+        "효과음 혼합 청음, 개별 곡·전환 빈도 승인"
+      ]
     },
     {
       "id": "I140",
@@ -2294,7 +2368,40 @@
         "D271",
         "D274",
         "D276"
-      ]
+      ],
+      "result": "초원길 90조건, 튜토리얼 18조건, 투기장 3조건의 게임 진입과 공통 배치 확인",
+      "unverified": [
+        "15종 전장 시안 원본·개별 조형물 적용, 세 화면 전투 조작 전수 및 물리 기기"
+      ],
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "publicVersion": "v0.377.0"
+    },
+    {
+      "id": "I141",
+      "taskId": "T052",
+      "state": "VERIFIED",
+      "observed": "2026-12-03",
+      "gameVersion": "v0.377.0",
+      "cardVersion": "v0.32.0",
+      "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+      "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0",
+      "releaseId": "acdbab28f8e26af647e3404bd3fbd06914d672b2af126daf523e7dcc481a7cc3",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "IMPLEMENTATION_STATUS.md · I141",
+      "verificationDirectory": "verification/2026-12-03",
+      "scope": "독립적으로 검증되고 정식 배포한 범위",
+      "publicVerification": {
+        "matchingFiles": 9,
+        "cacheFrom": "v0.376.0",
+        "restoredTutorialRevision": 3,
+        "publicFourthLessonRevision": [
+          9,
+          10
+        ],
+        "arenaViewport": "844×390",
+        "pagesRun": 47028569379
+      }
     }
   ]
 }
