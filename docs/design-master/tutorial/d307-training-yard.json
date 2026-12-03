@@ -15,5 +15,16 @@
     "D270",
     "D276",
     "D294"
-  ]
+  ],
+  "implementation": {
+    "version": "v0.386.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.386.0",
+    "commit": "a08ab941d87c81b1cd2992b03a6abbb8ffd6b818",
+    "deploymentCommit": "c66e855f65e485c886ae651ce3d019576a77d302",
+    "release": "79230a3b075a91c0d2f56606168e8ee28bbc63c6eac5543351483cea4633b237",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "tests": "verification/2026-12-04/v0386-training-yard/README.md",
+    "evidence": "verification/2026-12-04/v0386-training-yard/README.md"
+  }
 }

@@ -2911,10 +2911,12 @@
       "id": "I176",
       "taskId": "T067",
       "decisionId": "D307",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-04",
-      "scope": "여섯 수업 선택과 튜토리얼 전장의 훈련장 미술 범위 승인",
-      "evidence": "tutorial/d307-training-yard.json"
+      "scope": "정식 v0.386.0 훈련장 수업 선택·1~6탄 전장 및 6탄 첫 손패 교체 미술. PC/모바일 크기 검증.",
+      "evidence": "verification/2026-12-04/v0386-training-yard/README.md",
+      "sourceCommit": "a08ab941d87c81b1cd2992b03a6abbb8ffd6b818",
+      "deploymentCommit": "c66e855f65e485c886ae651ce3d019576a77d302"
     }
   ]
 }

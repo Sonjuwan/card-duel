@@ -73,5 +73,11 @@
       "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
     },
     "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
+  },
+  "tutorialTrainingYard": {
+    "decisionId": "D307",
+    "record": "I176",
+    "taskId": "T067",
+    "evidence": "verification/2026-12-04/v0386-training-yard/README.md"
   }
 }
