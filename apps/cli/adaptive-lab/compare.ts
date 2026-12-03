@@ -35,6 +35,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-clear-development-v033-midrange-direct-screen'
   || experiment === 'opening-clear-development-v033-midrange-opponent90-screen'
   || experiment === 'opening-clear-development-v033-midrange-shaman-opponent90-screen'
+  || experiment === 'opening-clear-development-v033-midrange-shaman-opponent90-holdout'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -304,6 +305,9 @@ const replyModes = {
   'opening-clear-development-v033-midrange-opponent90-screen': {...clearDevelopmentMidrangeComparison, seed: 0x90b50000, repetitions: 2, opponentNodes: 90},
   'opening-clear-development-v033-midrange-shaman-opponent90-screen': {...clearDevelopmentMidrangeComparison,
     seed: 0x90b60000, repetitions: 14, ownHeroes: ['shaman'], opponentNodes: 90},
+  'opening-clear-development-v033-midrange-shaman-opponent90-holdout': {...clearDevelopmentMidrangeComparison,
+    seed: 0x90b70000, repetitions: 504, ownHeroes: ['shaman'], opponentNodes: 90,
+    iidAttempt: 21, betting: true, minScoreGain: .05},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,

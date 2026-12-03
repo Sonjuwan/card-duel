@@ -76,3 +76,34 @@ node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-m
 ```bash
 node apps/cli/adaptive-lab/compare.ts "$private/opening-clear-development-v033-midrange-shaman-opponent90-screen.json" 126 '' opening-clear-development-v033-midrange-shaman-opponent90-screen "$private/wayrune-v0.33.0.json"
 ```
+
+주술사 재시험의 신규 504경기(재사용 0, 유효 126묶음)는
++7.54%p, 개발용 95% 근사 구간 +2.85~+12.23%p였다.
+252개 좌석 쌍 중 185개에서 행동이 달랐고, CPU는 대조군
+100.124초, 후보 110.242초였다. 경기 묶음의 승점 차이는
+−0.5가 8개, 0이 93개, +0.5가 23개, +1이 2개였다.
+
+## 독립 검증 21 사전 고정
+
+검증 조건은 주술사 어그로 하나와 미드레인지 9직업이다. 양쪽은
+동일한 카드와 덱, 시드, 좌석 교대, 상대 정책, 상대 탐색 예산
+90노드를 쓴다. 대조군은 현행 연구 포트폴리오다. 후보는
+전장 정리 예측, 임시 공격력 분리, 전장 정리로 무산될 전개
+평가를 함께 적용한다. 카드 v0.33.0과 엔진 연구 프로토콜
+`t032-v2:8f39ae1`을 사용한다. 개발과 앞선 검증에 사용된
+127,620개 시드와 겹치지 않는 슬롯 `0x90b70000`을 지정했다.
+
+고정 예산은 직업당 504묶음, 전체 4,536묶음(18,144경기)이다.
+주술사 개발 분포를 승점 차이 +7.5%p로 이동해 재표집한
+1,600개 모의 표본에서 약 93%가 판정 기준을 넘었다. 이 값은
+개발 분포를 가정한 예산 추정치다. 두 번에 걸쳐 같은
+체크포인트에 2,268묶음씩 누적한다. 처음에는 진행 건수만
+확인한다. 유효 4,536묶음 완주 후 시도 21의 고정 베팅
+구간(`alpha=0.05/(21×22)`)을 한 번 계산하고, 하한이
++5%p를 넘을 때 이 대진 범위의 개선으로 판정한다.
+
+```bash
+mode=opening-clear-development-v033-midrange-shaman-opponent90-holdout
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 2268 '' "$mode" "$private/wayrune-v0.33.0.json"
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 2268 '' "$mode" "$private/wayrune-v0.33.0.json"
+```
