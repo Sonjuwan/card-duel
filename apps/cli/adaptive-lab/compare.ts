@@ -32,6 +32,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-public-replies-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-big-midrange-holdout'
   || experiment === 'opening-aggro-persistent-v033-big-midrange-opponent32-screen'
+  || experiment === 'opening-aggro-persistent-v033-big-midrange-opponent32-holdout'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -291,6 +292,9 @@ const replyModes = {
     seed: 0x90a60000, repetitions: 80, iidAttempt: 18, betting: true, minScoreGain: .05},
   'opening-aggro-persistent-v033-big-midrange-opponent32-screen': {...bigMidrangeAggroComparison,
     seed: 0x90a70000, repetitions: 6, opponentNodes: 32},
+  'opening-aggro-persistent-v033-big-midrange-opponent32-holdout': {...bigMidrangeAggroComparison,
+    seed: 0x90a90000, repetitions: 140, ownHeroes: ['shaman'], opponentNodes: 32,
+    iidAttempt: 19, betting: true, minScoreGain: .05},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
