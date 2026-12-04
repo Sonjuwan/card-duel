@@ -1179,3 +1179,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D349 · 덱 편집·도감 음악
 
 사용자는 “덱편집,도감 브금 정해줘”라고 두 화면의 선곡을 위임했다. 제작자 배포 페이지의 곡 정보와 라이선스, MP3 길이를 대조했다. [Kevin MacLeod](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000016) · [Alexander Nakarada](https://creatorchords.com/music/fantasy-ambience/)
+
+## D352 · 여명의 길목 배경음악
+
+스테이지 1–15의 일반 전투곡 제안과 D349의 덱 편집·도감 배정 뒤 사용자가 “브금확정하고 명령어작성”이라고 지시했다. 각 곡의 공식 배포처와 이용 조건은 [18곡 배정·음원 출처](audio/d269-region-music.json)에 기록했다.

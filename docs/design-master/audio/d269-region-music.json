@@ -1,6 +1,6 @@
 {
   "decisionId": "D269",
-  "scope": "지역이 달라지면 같은 원곡의 변주 대신 서로 다른 완성곡을 선정한다. 지역별 음악에 한해 기존 배경음악 제거 방침을 갱신한다. 여명의 길목 메인 BGM은 D343에서 정했다. 스테이지별 선곡과 전환 빈도는 검토 중이다.",
+  "scope": "지역이 달라지면 같은 원곡의 변주 대신 서로 다른 완성곡을 선정한다. 지역별 음악에 한해 기존 배경음악 제거 방침을 갱신한다. 여명의 길목 메인 BGM은 D343에서 정했다. D352에서 초원길 일반 전투 15곳의 곡을 확정했다.",
   "status": "CONFIRMED",
   "selectionCriteria": {
     "decisionId": "D273",
@@ -57,7 +57,7 @@
       "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
       "creditTerms": "제작자 표기 시 인디 게임 무료 사용",
       "gameMix": "검증 대기",
-      "placementNote": "메인 후보로 청음 통과한 이력. D343 이후 배정 장면은 미정이다."
+      "placementNote": "과거 메인 후보 청음 기록. D352에서 1번 마을 밖 검문소 일반 전투곡으로 확정했다."
     },
     {
       "taskId": "T051",
@@ -101,5 +101,191 @@
       }
     ],
     "verification": "배포처 MP3 길이 339.62초 및 970.79초 확인. 두 메뉴의 게임 내 재생·음량·크레디트 검증 대기."
+  },
+  "stageBattles": {
+    "decisionId": "D352",
+    "taskId": "T051",
+    "chapter": "여명의 길목",
+    "region": "초원길",
+    "placement": "스테이지 일반 전투",
+    "status": "CONFIRMED",
+    "playback": "각 곡은 처음부터 끝까지 재생한다. 별도 구간 루프는 사용하지 않는다.",
+    "selectedTracks": [
+      {
+        "stage": 1,
+        "stageName": "마을 밖 검문소",
+        "title": "Where the Road Begins",
+        "durationSeconds": 479,
+        "artist": "Vacuous BGM",
+        "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+        "albumTrack": 1,
+        "preview": "https://youtu.be/sHlOL97yLAY?t=0",
+        "license": "제작자 표기로 상업·비상업 인디 게임 무료 사용. 대규모 상업 이용은 제작자 문의.",
+        "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+        "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
+        "individualFile": "Track01_Where the Road Begins.wav"
+      },
+      {
+        "stage": 2,
+        "stageName": "바람의 목초지",
+        "title": "Sunset Plains",
+        "durationSeconds": 329.68,
+        "artist": "Yoiyami",
+        "source": "https://opengameart.org/content/sunset-plains",
+        "individualFile": "sunset_plains.wav",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+        "stage": 3,
+        "stageName": "버려진 야영지",
+        "title": "Crossing the Moor",
+        "durationSeconds": 480,
+        "artist": "Vacuous BGM",
+        "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+        "albumTrack": 2,
+        "preview": "https://youtu.be/sHlOL97yLAY?t=479",
+        "license": "제작자 표기로 상업·비상업 인디 게임 무료 사용. 대규모 상업 이용은 제작자 문의.",
+        "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+        "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
+        "individualFile": "Track02_Crossing the Moor.wav"
+      },
+      {
+        "stage": 4,
+        "stageName": "강나루 화물창고",
+        "title": "Village Consort",
+        "durationSeconds": 215,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700007",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 5,
+        "stageName": "끊어진 길표식",
+        "title": "Truth in the Stones",
+        "durationSeconds": 373,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700059",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 6,
+        "stageName": "갈대 늪 건널목",
+        "title": "Marsh Lights",
+        "durationSeconds": 389,
+        "artist": "Vacuous BGM",
+        "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+        "albumTrack": 5,
+        "preview": "https://youtu.be/sHlOL97yLAY?t=1868",
+        "license": "제작자 표기로 상업·비상업 인디 게임 무료 사용. 대규모 상업 이용은 제작자 문의.",
+        "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+        "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
+        "individualFile": "Track05_Marsh Lights.wav"
+      },
+      {
+        "stage": 7,
+        "stageName": "호위대 집결지",
+        "title": "Adventure",
+        "durationSeconds": 277,
+        "artist": "Alexander Nakarada",
+        "source": "https://creatorchords.com/music/adventure/",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 8,
+        "stageName": "마차 수리터",
+        "title": "Industrious Ferret",
+        "durationSeconds": 217,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700067",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 9,
+        "stageName": "유랑 상단 집결지",
+        "title": "Tavern on the Hill",
+        "durationSeconds": 363,
+        "artist": "Vacuous BGM",
+        "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+        "albumTrack": 10,
+        "preview": "https://youtu.be/sHlOL97yLAY?t=4165",
+        "license": "제작자 표기로 상업·비상업 인디 게임 무료 사용. 대규모 상업 이용은 제작자 문의.",
+        "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+        "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
+        "individualFile": "Track10_Tavern on the Hill.wav"
+      },
+      {
+        "stage": 10,
+        "stageName": "갈대나루 교섭",
+        "title": "Teller of the Tales",
+        "durationSeconds": 212,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400020",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 11,
+        "stageName": "탈취 화물 창고",
+        "title": "Crowd Hammer",
+        "durationSeconds": 207,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500064",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 12,
+        "stageName": "범람한 나루",
+        "title": "Lost Time",
+        "durationSeconds": 227,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500032",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 13,
+        "stageName": "무너진 산길 초소",
+        "title": "Ruins Beneath the Heather",
+        "durationSeconds": 480,
+        "artist": "Vacuous BGM",
+        "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+        "albumTrack": 6,
+        "preview": "https://youtu.be/sHlOL97yLAY?t=2257",
+        "license": "제작자 표기로 상업·비상업 인디 게임 무료 사용. 대규모 상업 이용은 제작자 문의.",
+        "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+        "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
+        "individualFile": "Track06_Ruins Beneath the Heather.wav"
+      },
+      {
+        "stage": 14,
+        "stageName": "불탄 화물 야영지",
+        "title": "Heavy Heart",
+        "durationSeconds": 297,
+        "artist": "Kevin MacLeod",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600002",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      {
+        "stage": 15,
+        "stageName": "마지막 화물 인수장",
+        "title": "Home Before the Stars",
+        "durationSeconds": 430,
+        "artist": "Vacuous BGM",
+        "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+        "albumTrack": 12,
+        "preview": "https://youtu.be/sHlOL97yLAY?t=5007",
+        "license": "제작자 표기로 상업·비상업 인디 게임 무료 사용. 대규모 상업 이용은 제작자 문의.",
+        "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+        "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
+        "individualFile": "Track12_Home Before the Stars.wav"
+      }
+    ]
   }
 }

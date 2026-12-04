@@ -1014,3 +1014,5 @@ I219 · T051 · D349 · DOCUMENTED. 덱 편집과 카드 도감의 두 곡과 �
 I220 · T101 · D350 · DOCUMENTED. 해적 주문·등급 변경 설계 기록. 게임 적용 대기. [해적 개편 명세](cards/d350-pirate-spell-revision.json)
 
 I221 · T102 · D351 · DOCUMENTED. 게임 적용 대기. [해적 카드 명세](cards/d351-pirate-bind-and-delay.json)
+
+I222 · T051 · D352 · DOCUMENTED. 18곡 배정을 기획서에 기록했다. 기준 공개판 v0.393.0에서 이 배정의 구현·배포는 확인되지 않았다. 음원 확보, 화면별 재생·음량·크레디트, 정식 배포 검증 대기. [18곡 배정·음원 출처](audio/d269-region-music.json)
