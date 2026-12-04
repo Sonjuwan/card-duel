@@ -489,7 +489,7 @@ test('a lethal tutorial attack keeps its size and renders impact before death an
   const b=runner(catalog,3).opponent().advance().advance();
   const {catalog:_,...state}=b.state;
   state.players[0].board.push({instanceId:'test-wolf',cardId:'wolf',attack:3,health:2,maxHealth:2,attacksRemaining:1,keywords:[]});
-  const saved={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[],lessonPack:2}};
+  const saved={...fresh,current:3,completed:[0,1,2],battle:{hash,index:3,state,shown:[],lessonPack:2,fourthLessonRevision:1}};
   const {openTutorial,page,button,activate,drag,openHand,read,turn}=await fixture(t,844,390,true,{key,value:saved},'no-preference');
   await openTutorial();
   await activate(button(/왕국 관문/));
