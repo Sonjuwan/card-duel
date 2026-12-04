@@ -984,3 +984,5 @@ I205 · T089 · D336 · DOCUMENTED. 마법사 비밀 1종의 빅스펠 지원 �
 I206 · T090 · D337 · DOCUMENTED. 카드 개편 후보와 마나 커브 검토 기준 기획 기록. 개별 카드 사양 검토 대기. [설계 DB](cards/d337-redesign-criteria.json)
 
 I207 · T091 · D338 · DOCUMENTED. 교체 후보 목록을 기록했다. 개별 카드 사양은 검토 대기다. [마법사 설계 DB](cards/d160-mage-big-spell.json)
+
+I208 · T092 · D339 · DOCUMENTED. 세 교체 자리와 역할을 확정했다. 사양 검토 및 게임 적용 대기. [마법사 설계 DB](cards/d160-mage-big-spell.json)

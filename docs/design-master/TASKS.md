@@ -681,3 +681,5 @@ T090 · D337 · REVIEW_REQUIRED. 후보마다 성능·채용 또는 콘셉트 �
 T002·T065·T070·T088의 통합 명령 범위를 이 채팅의 코덱스 개발장이 맡는다. codex/chapter-one-story-audio-art는 D325–D331 배포판 v0.390.0을 기준으로 이어간다. [승인 명령서](orders/2026-12-04-chapter-one-story-audio-art.md)
 
 T091 · D338 · REVIEW_REQUIRED. 다섯 후보의 역할과 대체안을 비교하고 비밀 6종 및 비용 분포를 점검한다. [마법사 설계 DB](cards/d160-mage-big-spell.json)
+
+T092 · D339 · REVIEW_REQUIRED. 기존 역할과 마나 커브를 기준으로 세 대체 사양을 검토한다. [마법사 설계 DB](cards/d160-mage-big-spell.json)

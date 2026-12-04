@@ -2117,7 +2117,7 @@
       "title": "마법사 비밀 1종의 빅스펠 지원",
       "status": "REVIEW_REQUIRED",
       "doc": "CARD_DESIGN.md",
-      "acceptance": "개편할 비밀, 이름, 비용, 발동 조건, 효과와 수치는 미정이다.",
+      "acceptance": "D339에서 확정한 얼음 보호막 자리의 지원 효과와 발동 조건을 검토한다.",
       "evidence": "cards/d160-mage-big-spell.json"
     },
     {
@@ -2137,7 +2137,17 @@
       "title": "다섯 교체 후보의 역할과 비용 분포 검토",
       "status": "REVIEW_REQUIRED",
       "doc": "CARD_DESIGN.md",
-      "acceptance": "얼음 보호막·냉기 돌풍·눈보라·환영 복제·불덩이 작렬을 마법사 개편의 교체 후보로 지정한다. 기존 역할과 대체안의 마나 커브를 비교한다.",
+      "acceptance": "D339에서 세 자리의 교체 방향을 확정했다. 냉기 돌풍과 환영 복제의 후보 판단은 별도 검토한다.",
+      "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "T092",
+      "decisionId": "D339",
+      "area": "마법사 카드",
+      "title": "지원 비밀과 대형 주문 두 장 사양 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "얼음 보호막을 빅스펠 지원 비밀로, 눈보라와 불덩이 작렬을 각각 다른 빅스펠로 교체한다. 적 전장 정리는 불기둥, 전체 빙결은 얼음 회오리가 맡는다. 세 대체 카드의 이름·비용·효과와 비밀 발동 조건은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다.",
       "evidence": "cards/d160-mage-big-spell.json"
     }
   ]

@@ -28,7 +28,11 @@
     "decisionId": "D336",
     "taskId": "T089",
     "direction": "기본판 마법사 비밀 6종을 유지하고 그중 1종을 고비용 주문의 직접 사용을 지원하는 비밀로 개편한다.",
-    "pending": "개편할 비밀, 이름, 비용, 발동 조건, 효과와 수치는 미정이다."
+    "pending": "대체 비밀의 이름·비용·발동 조건·효과 미정.",
+    "slot": {
+      "decisionId": "D339",
+      "cardId": "ice_barrier"
+    }
   },
   "replacementCandidates": {
     "decisionId": "D338",
@@ -56,6 +60,27 @@
       }
     ],
     "scope": "얼음 보호막·냉기 돌풍·눈보라·환영 복제·불덩이 작렬을 마법사 개편의 교체 후보로 지정한다.",
-    "pending": "다섯 장의 실제 교체 여부와 대체 카드의 이름·비용·효과는 미정이다."
+    "pending": "세 대체 카드의 이름·비용·효과와 비밀 발동 조건은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다."
+  },
+  "replacementPlan": {
+    "decisionId": "D339",
+    "taskId": "T092",
+    "scope": "얼음 보호막을 빅스펠 지원 비밀로, 눈보라와 불덩이 작렬을 각각 다른 빅스펠로 교체한다. 적 전장 정리는 불기둥, 전체 빙결은 얼음 회오리가 맡는다.",
+    "approvedSlots": {
+      "bigSpellSecret": "ice_barrier",
+      "bigSpells": [
+        "blizzard",
+        "pyroblast"
+      ]
+    },
+    "retainedRoles": {
+      "boardClear": "flame_tide",
+      "boardFreeze": "winter_field"
+    },
+    "remainingCandidates": [
+      "cold_cone",
+      "mirage_patrol"
+    ],
+    "pending": "세 대체 카드의 이름·비용·효과와 비밀 발동 조건은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다."
   }
 }
