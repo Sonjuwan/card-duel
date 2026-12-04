@@ -104,6 +104,18 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
   assert.equal(Number(layout.upperDeck.text),checkpoint.players[1].deck.length);
   assert.equal(Number(layout.lowerDeck.text),checkpoint.players[0].deck.length);
   if(landscape){
+    const meters=page.locator('.battle-arena > .battle-mana .mana-display');
+    const assertCollapsed=async()=>{
+      assert.equal(await meters.count(),2);
+      for(const meter of await meters.all()){
+        const count=meter.locator('.mana-number');
+        assert.match((await count.innerText()).trim(),/^\d+$/);
+        assert.ok(await count.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=21));
+        assert.equal(await meter.locator('.mana-crystals').isVisible(),false);
+        assert.match(await meter.getAttribute('aria-label'),/마나 \d+\/\d+/);
+      }
+    };
+    await assertCollapsed();
     const toggle=page.locator('.folded-hand');
     await toggle.tap();
     await page.locator('.own-hand[data-hand-open="true"] .battle-hand').waitFor({state:'visible'});
@@ -123,6 +135,7 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
     const row=await emptyRow.boundingBox();
     await emptyRow.tap({position:{x:row.width*.67,y:row.height*.62}});
     await page.locator('.own-hand[data-hand-open="false"]').waitFor();
+    await assertCollapsed();
   }
   await activate(button('턴 종료'));
   await page.waitForFunction(({key,revision})=>JSON.parse(localStorage.getItem(key)).pending.checkpoint.state.revision>revision,

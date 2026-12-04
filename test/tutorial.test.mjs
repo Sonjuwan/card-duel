@@ -1,15 +1,21 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {rankBotActions,getPlayerView} from '../packages/engine/src/index.ts';
+import {rankBotActions,getPlayerView,candidates} from '../packages/engine/src/index.ts';
 import {CardStore} from '../apps/server/card-store.ts';
 import {elapsed, runner, hero, minion} from './tutorial-paths.mjs';
-import {encounters,startTutorialBattle} from '../apps/client/src/tutorial-adventure.ts';
+import {encounters,startTutorialBattle,restoreTutorialInstructor} from '../apps/client/src/tutorial-adventure.ts';
 import {readAdventure,recordTutorialVictory,tutorialStarterIds} from '../apps/client/src/tutorial-progress.ts';
 
 const {catalog}=new CardStore().read();
 
 test('The tutorial provides six battles, two legal 30-card decks per battle and the expected coin',()=>{
   assert.equal(encounters.length,6);
+  for(const [index,lesson] of encounters.entries()){
+    const state=startTutorialBattle(index,catalog);
+    assert.equal(lesson.opponent,'훈련 교관');
+    assert.equal(state.players[1].heroPowerDisabled,true);
+    assert.ok(!candidates(state,1).some(action=>action.type==='heroPower'));
+  }
   for(const [index,entry] of encounters.slice(0,5).entries()){
     const battle=runner(catalog,index);
     const game=startTutorialBattle(index,catalog);
@@ -105,12 +111,18 @@ function favorable(omit){
     assert.equal(b.state.winner,1);
     assert.equal(b.state.history.some(event=>event.message===catalog.arena_master.name+' 사용'),false);
     assert.ok(b.state.history.some(event=>event.player===1&&event.message.includes('공격 (1)')));
-    assert.ok(b.state.history.some(event=>event.player===1&&event.message.startsWith('영웅 능력:')));
+    assert.ok(b.state.history.some(event=>event.player===1&&event.message===catalog.archer.name+' 사용'));
     return b.state;
   }
   if(b.state.phase==='finished')return b.state;
   assert.equal(b.state.players[1].board.find(unit=>unit.cardId==='arena_master').health,6);
-  if(omit!=='fireball')b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1));
+  assert.ok(b.state.players[1].health>7);
+  if(omit==='face'){
+    b.play('flame_sphere',hero(1)).power(hero(1));
+    assert.ok(b.state.players[1].health>0);
+  }else if(omit!=='fireball'){
+    b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1)).attack('river_lizard',hero(1)).power(hero(1));
+  }
   b.advance();
   if(b.state.phase==='finished')return b.state;
   assert.equal(b.state.players[1].health,4);
@@ -125,12 +137,25 @@ function favorable(omit){
 
 test('2. Clearing both stealth minions wins; choosing a minion, skipping removal or leaving the sheep loses to attacks',()=>{
   assert.equal(favorable().winner,0);
-  for(const omit of ['area','minion','poly','sheep','fireball','giant']){
+  for(const omit of ['area','minion','poly','sheep','fireball','face','giant']){
     const state=favorable(omit);
     assert.equal(state.winner,1,omit);
     assert.equal(state.reason,'health',omit);
     assert.equal(state.players[0].health,0,omit);
   }
+});
+
+test('a saved turn-six instructor at five health survives seven damage and resumes only once',()=>{
+  const state=runner(catalog,1).opponent().state;
+  const enemy=state.players[1];
+  delete enemy.heroPowerDisabled;enemy.health=5;enemy.maxHealth=16;state.turn=12;
+  const updated=restoreTutorialInstructor(state,1);
+  assert.equal(updated.players[1].health,8);
+  assert.equal(updated.players[1].heroPowerDisabled,true);
+  assert.equal(updated.players[0],state.players[0]);
+  assert.equal(restoreTutorialInstructor(updated,1),updated);
+  state.turn=14;
+  assert.equal(restoreTutorialInstructor(state,1).players[1].health,5);
 });
 
 test('3. The coin is needed on turn two and the second charge must finish the opposing hero',()=>{

@@ -10,7 +10,7 @@ import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {LandscapeExperience} from './LandscapeExperience.tsx';
 import {catalog,catalogHash} from './data.ts';
 import {dawnPlaytestStorageKey} from './solo-slots.ts';
-import {encounters,startTutorialBattle,tutorialOpponentAction,tutorialMove,tutorialRoom,tutorialCatalog} from './tutorial-adventure.ts';
+import {encounters,startTutorialBattle,tutorialOpponentAction,tutorialMove,tutorialRoom,tutorialCatalog,restoreTutorialInstructor} from './tutorial-adventure.ts';
 import {recordTutorialVictory,tutorialStarterIds} from './tutorial-progress.ts';
 import type {AdventureProgress} from './tutorial-progress.ts';
 import {TutorialGuide} from './TutorialGuide.tsx';
@@ -54,7 +54,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
     activeCardHash.current=saved?.hash??catalogHash;
     legacyLesson.current=Boolean(saved&&saved.lessonPack!==2);
     previousMissiles.current=Boolean(saved&&stage===3&&saved.lessonPack===2&&saved.state.players[0].skipOpeningCoin&&!saved.fourthLessonRevision);
-    const next=saved?{...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current),legacyLesson.current,previousMissiles.current))}:stateFor(stage);
+    const next=saved?restoreTutorialInstructor({...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current),legacyLesson.current,previousMissiles.current))},stage):stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});
     presentationMs.current=0;

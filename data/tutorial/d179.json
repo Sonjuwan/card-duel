@@ -46,7 +46,7 @@
         },
         {
           "hero": "mage",
-          "health": 16,
+          "health": 19,
           "opening": [
             "night_cat",
             "night_cat",
@@ -54,7 +54,7 @@
           ],
           "draws": [
             "arena_master",
-            "ogre",
+            "archer",
             "flame_tide",
             "molten_giant"
           ],

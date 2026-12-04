@@ -172,6 +172,19 @@
     position:absolute;right:0;max-width:100%;padding:1px 2px;background:#252a40;color:#ffdfa7;
     border-radius:3px;font:650 8px/1.1 system-ui;
   }
+
+  /* The collapsed HUD has one number per player. Keep the detailed meter in the expanded hand. */
+  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=false])>.battle-mana .mana-display{
+    width:var(--rh-mobile-mana-width)!important;height:clamp(26px,7.5dvh,36px);
+    display:grid!important;grid-template:1fr / 1fr;place-items:center;padding:0;
+    background:#1c3045;
+  }
+  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=false])>.battle-mana .mana-number{
+    display:block;font:900 clamp(21px,6dvh,30px)/1 system-ui;font-variant-numeric:tabular-nums;color:#f0faff;
+  }
+  .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=false])>.battle-mana :is(.mana-crystals,.mana-jewel,.mana-number small){
+    display:none!important;
+  }
   .game-main .duel-screen.preview-compact .enemy-mana .mana-warning{top:100%}
   .game-main .duel-screen.preview-compact .own-mana .mana-warning{bottom:100%}
   .game-main .duel-screen.preview-compact .battle-arena:has(.own-hand[data-hand-open=true])>.own-mana{

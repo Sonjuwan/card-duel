@@ -81,7 +81,7 @@
 }
 .adventure-training-hint small{display:block;margin-top:.3em;color:#ffde8b;font-size:.82em}
 @media (orientation:landscape) and (max-height:540px){
-  .adventure-training-hint{inset-inline-start:8px;max-width:21dvw;font-size:clamp(13px,1.8vw,16px);}
+  .adventure-training-hint{inset-inline-start:max(132px,calc(env(safe-area-inset-left) + 128px));max-width:min(24dvw,calc(50dvw - 30dvh - 137px));font-size:clamp(13px,1.8vw,16px);}
 }
 
 @media (orientation:landscape) and (min-height:541px){
@@ -194,3 +194,9 @@
 }
 .adventure-training-stops li:has(>button+button){display:grid;grid-template-rows:1fr auto;gap:3px}
 .adventure-training-stops li>button+button{height:auto;min-height:24px;padding:2px 6px;font-size:.8em}
+
+.training-instructor-art{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 38%;pointer-events:none}
+.game-main.tutorial-field .duel-screen .arena-field .enemy-hero-zone .hero-portrait:has(.training-instructor-art)>.hero-label{
+  display:block!important;position:absolute;inset:auto auto 4% 5%;max-width:75%;padding:1px 4px;
+  border-radius:3px;background:#211b15e8;color:#fff1ce;font:bold clamp(10px,2.6dvh,15px)/1.2 system-ui;
+}

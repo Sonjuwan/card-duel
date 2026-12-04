@@ -443,27 +443,24 @@ for(const [width,height,mobile] of [[1280,800,false],[640,300,true],[844,390,tru
   await secret.getByText('비상 수송',{exact:true}).waitFor();
   await activate(secret.getByRole('button',{name:'닫기'}));
   const pointer=mobile?await page.context().newCDPSession(page):undefined;
-  for(const [zone,title] of [['self','하급 머스킷'],['enemy','방어 태세']]){
-    const power=page.locator(`.${zone}-hero-zone .hero-power`);
-    const before=(await read()).battle.state.revision;
-    const box=await power.boundingBox();
-    const touch=(type,touchPoints)=>pointer.send('Input.dispatchTouchEvent',{type,touchPoints});
-    const x=box.x+box.width/2,y=box.y+box.height/2;
-    if(mobile)await touch('touchStart',[{x,y}]);
-    else{await page.mouse.move(x,y);await page.mouse.down();}
-    const details=page.locator(`.${zone}-hero-zone dialog[open]`);
-    await details.waitFor();
-    if(mobile)await touch('touchEnd',[]);else await page.mouse.up();
-    if(zone==='self'){
-      assert.equal(await details.getByText(/무작위 적 하나/).count(),1);
-      assert.equal(await power.locator('img.musket-power-art').count(),1);
-      assert.equal(await details.locator('img.musket-power-art').count(),1);
-    }
-    assert.ok((await details.locator('h3').textContent()).startsWith(title));
-    await activate(details.getByRole('button',{name:'닫기'}));
-    assert.equal((await read()).battle.state.revision,before);
-    assert.equal((await read()).battle.state.players[0].mana,mana);
-  }
+  assert.equal(await page.locator('.enemy-hero-zone .hero-power').count(),0);
+  const power=page.locator(`.self-hero-zone .hero-power`);
+  const before=(await read()).battle.state.revision;
+  const box=await power.boundingBox();
+  const touch=(type,touchPoints)=>pointer.send('Input.dispatchTouchEvent',{type,touchPoints});
+  const x=box.x+box.width/2,y=box.y+box.height/2;
+  if(mobile)await touch('touchStart',[{x,y}]);
+  else{await page.mouse.move(x,y);await page.mouse.down();}
+  const details=page.locator(`.self-hero-zone dialog[open]`);
+  await details.waitFor();
+  if(mobile)await touch('touchEnd',[]);else await page.mouse.up();
+  assert.equal(await details.getByText(/무작위 적 하나/).count(),1);
+  assert.equal(await power.locator('img.musket-power-art').count(),1);
+  assert.equal(await details.locator('img.musket-power-art').count(),1);
+  assert.ok((await details.locator('h3').textContent()).startsWith('하급 머스킷'));
+  await activate(details.getByRole('button',{name:'닫기'}));
+  assert.equal((await read()).battle.state.revision,before);
+  assert.equal((await read()).battle.state.players[0].mana,mana);
   if(mana===2){
     await activate(page.locator('.self-hero-zone .hero-power'));
     await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.players[0].heroPowerUsed,key);
@@ -553,7 +550,7 @@ test('one mobile result tap stops on the second lesson result', {timeout:45000},
   b.attack('reef_scout',hero(1)).power(hero(1)).advance();
   b.play('river_lizard').attack('reef_scout',hero(1)).power(hero(1)).advance();
   b.play('sheep_hex',b.enemy('arena_berserker')).attack('river_lizard',b.enemy('forest_sheep')).attack('reef_scout',hero(1)).advance();
-  b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1)).advance();
+  b.play('flame_sphere',b.enemy('arena_master')).attack('reef_scout',hero(1)).attack('river_lizard',hero(1)).advance();
   const {catalog:_,...state}=b.state;
   const saved={...fresh,current:1,completed:[0],battle:{hash,index:1,state,shown:['first-attack'],secondLessonRevision:1,lessonPack:2}};
   const {openTutorial,page,button,activate,drag,openHand,read}=await fixture(t,640,300,true,{key,value:saved});
@@ -593,23 +590,19 @@ test('the sixth practice uses the drawn spell-power bonus for both targets',{tim
   await page.locator('.enemy-board [data-preview-minion]').first().waitFor({state:'hidden'});
 });
 
-test('D278/D288: a second-lesson teacher uses lethal ability, reveals it and spends the button on mobile', {timeout:60000},async t=>{
+test('a previous mage instructor checkpoint resumes without an ability or class portrait',{timeout:60000},async t=>{
   const {catalog:_,...state}=runner(catalog,1).opponent().state;
-  state.players[0].health=1;
+  delete state.players[1].heroPowerDisabled;
+  state.players[1].maxHealth=16;state.players[1].health=5;state.turn=12;
   const checkpoint={...fresh,current:1,completed:[0],battle:{secondLessonRevision:1,hash,index:1,state,shown:['intro']}};
-  const {openTutorial,page,button,activate,read,turn}=await fixture(t,768,355,true,{key,value:checkpoint},'no-preference');
-  await openTutorial();
-  await activate(button(/유리한 교환.*이어하기/));
-  await turn();
-  await activate(button('턴 종료'));
-  const reveal=page.locator('.opponent-power-reveal');
-  await reveal.waitFor();
-  assert.match(await reveal.textContent(),/화염 작렬|불꽃|화염/);
-  const art=await reveal.locator('.original-art').boundingBox();
-  assert.ok(art?.width>=25&&art.height>=25,'ability art is visible with its title');
-  await page.locator('.enemy-hero-zone .hero-power[data-power-spent]').waitFor();
-  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).battle.state.winner===1,key);
-  assert.equal((await read()).battle.state.players[0].health,0);
+  const {openTutorial,page,button,activate,read}=await fixture(t,768,355,true,{key,value:checkpoint});
+  await openTutorial();await activate(button(/유리한 교환.*이어하기/));
+  await page.locator('.enemy-hero-zone .training-instructor-art').waitFor();
+  assert.equal(await page.locator('.enemy-hero-zone .hero-power').count(),0);
+  assert.match(await page.locator('.enemy-hero-zone .hero-portrait').getAttribute('aria-label'),/^훈련 교관, 생명력 8/);
+  const saved=(await read()).battle.state;
+  assert.deepEqual(saved.players[0],state.players[0]);assert.equal(saved.turn,12);
+  assert.equal(saved.players[1].heroPowerDisabled,true);
 });
 
 test('D293: closing the mandatory deck choice preserves the cards, including after reopening a saved battle', {timeout:60000},async t=>{

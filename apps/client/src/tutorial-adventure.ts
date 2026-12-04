@@ -33,14 +33,14 @@ export function tutorialCatalog(catalog:Catalog,legacy=false,previousMissiles=fa
     kind:'minion',tribe:'none',attack:10,health:10,collectible:false,description:'효과 없음.'}};
 }
 const scenes=[
-  {location:'모험가 마을 훈련장',opponent:'훈련 교관',intro:'하수인을 내고 두 번 공격해 보세요.',win:'하수인을 제때 내고 공격해 승리했습니다.'},
-  {location:'마을 밖 숲길',opponent:'숲길의 마법사 · 교관',intro:'적의 위협에 맞춰 제거 수단을 골라 보세요.',win:'위협에 맞는 주문으로 전장을 지켰습니다.'},
-  {location:'초원의 갈림길',opponent:'길목의 훈련 교관',intro:'',win:'동전으로 위협을 막고 돌진으로 전투를 마쳤습니다.'},
-  {location:'왕국 관문',opponent:'관문의 수호자 · 교관',intro:'도발 뒤의 위협과 상대 영웅의 생명력을 살펴보세요.',win:'두 턴에 걸쳐 마무리했습니다.'},
-  {location:'변경 수비대 시험장',opponent:'변경 수비대 마법사 · 교관',intro:'무기로 위협을 정리해 비늘 견습룡을 지키세요.',win:'무기 실습을 마쳤습니다. 다음은 시작 카드 교체와 자유 경기입니다.'},
-  {location:'모험가 마을 연습장',opponent:'길목의 전사 · 교관',intro:'',win:'시작 카드를 고르고 자유 경기에서 승리했습니다.'},
+  {location:'모험가 마을 훈련장',intro:'하수인을 내고 두 번 공격해 보세요.',win:'하수인을 제때 내고 공격해 승리했습니다.'},
+  {location:'마을 밖 숲길',intro:'적의 위협에 맞춰 제거 수단을 골라 보세요.',win:'위협에 맞는 주문으로 전장을 지켰습니다.'},
+  {location:'초원의 갈림길',intro:'',win:'동전으로 위협을 막고 돌진으로 전투를 마쳤습니다.'},
+  {location:'왕국 관문',intro:'도발 뒤의 위협과 상대 영웅의 생명력을 살펴보세요.',win:'두 턴에 걸쳐 마무리했습니다.'},
+  {location:'변경 수비대 시험장',intro:'무기로 위협을 정리해 비늘 견습룡을 지키세요.',win:'무기 실습을 마쳤습니다. 다음은 시작 카드 교체와 자유 경기입니다.'},
+  {location:'모험가 마을 연습장',intro:'',win:'시작 카드를 고르고 자유 경기에서 승리했습니다.'},
 ];
-export const encounters=manifest.encounters.map((entry,index)=>({...entry,...scenes[index]}));
+export const encounters=manifest.encounters.map((entry,index)=>({...entry,...scenes[index],opponent:'훈련 교관'}));
 
 export function startTutorialBattle(index:number,catalog:Catalog){
   const match=encounters[index];
@@ -59,7 +59,7 @@ export function startTutorialBattle(index:number,catalog:Catalog){
       {...deck,cards:[...prefix,...remaining].slice(0,30)},opponentDeck,
     ],{seed:36805,firstPlayer:0,seats:[
       {startingHealth:player.health,openingOrder:prefix,skipDrawRounds:[1]},
-      {startingHealth:opponent.health,openingOrder:['recruit','wolf']},
+      {disableHeroPower:true,startingHealth:opponent.health,openingOrder:['recruit','wolf']},
     ]});
     return applyAction(state,1,{type:'mulligan',replace:[]});
   }
@@ -75,7 +75,7 @@ export function startTutorialBattle(index:number,catalog:Catalog){
     seats:[
       {startingHealth:match.seats[0].health,openingOrder:[...match.seats[0].opening,...match.seats[0].draws],
         ...(index===0?{...lessonOne,openingHandSize:0,skipOpeningCoin:true,skipDrawRounds:[2,3]}:index===1?{...practice,skipOpeningCoin:true,skipDrawRounds:[1,2,3,4,5]}:index===2?{...practice,openingHandSize:0,disableHeroPower:true as const}:index===3?{...practice,openingHandSize:2,skipOpeningCoin:true,skipDrawRounds:[2,4,5,6]}:index===4?{...practice,openingHandSize:2,skipOpeningCoin:true,skipDrawRounds:[1]}:practice)},
-      {startingHealth:match.seats[1].health,openingOrder:[...match.seats[1].opening,...match.seats[1].draws],
+      {disableHeroPower:true,startingHealth:match.seats[1].health,openingOrder:[...match.seats[1].opening,...match.seats[1].draws],
         ...(index===0?{...lessonOne,openingHandSize:2,skipDrawRounds:[1,2,3]}:index===2?{...practice,openingHandSize:3,skipOpeningCoin:true as const,exclusiveDeckIds:[filler,roadblock,reinforcement]}:index===3?{...practice,exclusiveDeckIds:[filler,gateGuard,growingGuard,lateGiant]}:practice)},
     ],
   });
@@ -83,6 +83,23 @@ export function startTutorialBattle(index:number,catalog:Catalog){
   state=applyAction(state,0,{type:'mulligan',replace:[]});
   if(index===2)state.players[0].hand.unshift({instanceId:'c'+state.nextId++,cardId:'__coin'});
   return state;
+}
+
+/** Preserve the board and progress when resuming a lesson from before the instructor update. */
+export function restoreTutorialInstructor(state:GameState,index:number):GameState{
+  const enemy=state.players[1];
+  const oldSecond=index===1&&state.phase!=='finished'&&enemy.maxHealth===16;
+  if(enemy.heroPowerDisabled&&!oldSecond)return state;
+  const instructor={...enemy,heroPowerDisabled:true as const};
+  if(oldSecond){
+    const maximum=encounters[1].seats[1].health;
+    if(state.turn<=12)instructor.health+=maximum-16;
+    instructor.maxHealth=maximum;
+    const update=(card:typeof enemy.hand[number])=>card.cardId==='ogre'?{...card,cardId:'archer'}:card;
+    instructor.hand=enemy.hand.map(update);
+    instructor.deck=enemy.deck.map(update);
+  }
+  return {...state,players:[state.players[0],instructor]};
 }
 
 const opponentPlays:readonly (readonly (readonly string[])[])[]=[
@@ -114,15 +131,13 @@ export function tutorialOpponentAction(state:GameState,index:number,legacy=false
   const taunts=state.players[0].board.filter(unit=>unit.keywords?.includes('taunt')&&!unit.keywords.includes('stealth'));
   const attacks=legal.filter(action=>(action.type==='attack'||action.type==='heroAttack')&&
     (taunts.length===0||taunts.some(unit=>action.target.kind==='minion'&&unit.instanceId===action.target.instanceId)));
-  if(index===1){
-    const power=legal.find(action=>action.type==='heroPower'&&aimsAtPlayer(action));
-    if(power&&applyAction(state,1,power).winner===1)return power;
-    const sheep=attacks.find(action=>action.type==='attack'&&aimsAtPlayer(action)&&
-      enemy.board.some(unit=>unit.cardId==='forest_sheep'&&unit.instanceId===action.attackerId));
-    if(sheep&&power&&state.players[0].health+state.players[0].armor===2)return sheep;
-  }
   const attack=attacks.find(aimsAtPlayer)??attacks[0];
   if(attack)return attack;
+  if(index===1&&turn===6&&state.players[0].health+state.players[0].armor===1){
+    const archer=enemy.hand.find(card=>card.cardId==='archer');
+    const lethal=legal.find(action=>action.type==='playCard'&&action.instanceId===archer?.instanceId&&aimsAtPlayer(action));
+    if(lethal)return lethal;
+  }
   // Saved lesson-four games from the previous release keep their original opponents.
   const revisedFourth=index===3&&state.players[0].skipOpeningCoin;
   const script=index===1&&!legacy&&turn===7?['flame_tide','molten_giant']:revisedFourth
@@ -138,10 +153,6 @@ export function tutorialOpponentAction(state:GameState,index:number,legacy=false
     const plays=legal.filter(action=>action.type==='playCard'&&enemy.hand.some(card=>card.instanceId===action.instanceId&&card.cardId===id));
     const play=plays.find(aimsAtPlayer)??plays[0];
     if(play)return play;
-  }
-  if(index===4&&turn>=9){
-    const power=legal.find(action=>action.type==='heroPower'&&aimsAtPlayer(action));
-    if(power)return power;
   }
   return {type:'endTurn'};
 }
