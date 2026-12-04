@@ -77,5 +77,11 @@
       "data/prairie/d184.json"
     ],
     "observation": "지도 보상 창은 작은 삽화와 이름을 세로 목록으로 표시한다. 지역·카드 보상 배정이나 첫 격파 지급 조건의 변경은 이번 승인 범위 밖이다."
+  },
+  "firstVictoryEntry": {
+    "decisionId": "D375",
+    "label": "카드 보기",
+    "returnTo": "열었던 지역 결말",
+    "spec": "prairie/d375-stage-arrival-and-ending.json"
   }
 }

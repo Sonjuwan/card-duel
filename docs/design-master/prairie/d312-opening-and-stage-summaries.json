@@ -150,5 +150,10 @@
     "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
     "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
   },
-  "implementationStatus": "VERIFIED"
+  "implementationStatus": "VERIFIED",
+  "stagePresentationFollowup": {
+    "decisionId": "D375",
+    "spec": "prairie/d375-stage-arrival-and-ending.json",
+    "implementationStatus": "REQUESTED"
+  }
 }

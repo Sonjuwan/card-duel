@@ -3930,6 +3930,36 @@
       "scope": "v0.396.0 지도 보상 창의 세로 목록과 15개 지역 보상 ID를 확인했다. D373은 기획 승인·게임 적용 대기다.",
       "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
       "evidence": "ui/d373-stage-reward-gallery.json"
+    },
+    {
+      "id": "I245",
+      "taskId": "T125",
+      "decisionId": "D374",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "v0.396.0은 소보스에서 지역곡을 요청하지 않는다. 기존 음원 15개를 소보스에 연결하는 승인 사양은 구현 대기다.",
+      "evidence": "audio/d269-region-music.json",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf"
+    },
+    {
+      "id": "I246",
+      "taskId": "T126",
+      "decisionId": "D375",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "v0.396.0에 지역별 첫 승리 원고와 챕터 오프닝 다시보기는 있다. 현재 단색으로 보인 결말 그림, 신규 도착 연출·보상 동선·지역 다시보기는 후속 구현·검증 대상이다.",
+      "evidence": "prairie/d375-stage-arrival-and-ending.json",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf"
+    },
+    {
+      "id": "I247",
+      "taskId": "T119",
+      "decisionId": "D376",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "기존 1.5~4.2초에서 새 공식 2~5.5초로 변경하는 기획을 확정했다. 정식판 적용 전이다.",
+      "evidence": "audio/d335-battle-dialogue-and-card-play.json",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf"
     }
   ]
 }

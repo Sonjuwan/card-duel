@@ -185,3 +185,7 @@ D368 · 가로 설정은 왼쪽 오디오, 오른쪽 위 전투 연출, 오른�
 ### D373 · 지역 보상 카드 창
 
 소보스 첫 격파로 받는 카드를 도감형으로 살펴본다. [화면별 카드 수와 탐색 방식](ui/d373-stage-reward-gallery.json)
+
+### D374~D376 · 소보스 음악·지역 연출·대사 시간
+
+소보스의 [지역곡](audio/d269-region-music.json)과 [15개 지역 도착·첫 격파·보상·다시보기](prairie/d375-stage-arrival-and-ending.json), [말풍선 표시 시간](audio/d335-battle-dialogue-and-card-play.json)을 확정했다. T125·T126과 기존 T119에서 게임 적용을 추적한다.

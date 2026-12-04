@@ -1207,3 +1207,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D373 · 지역 보상 카드 창
 
 사용자가 1지역 화면을 첨부해 개선을 요청한 뒤, 도감형 카드·화면별 장수·페이지·필터·카드 상세와 복귀 방식에 “ㅇㅋ”로 승인했다. [정식판 보상 목록](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairieStageMap.tsx#L62) · [승인 사양](ui/d373-stage-reward-gallery.json)
+
+## D374~D376 · 작업장 확정
+
+사용자가 소보스 무음과 새 스테이지의 다시보기·첫 격파 화면을 제보했다. 지역별 음원과 15개 결말 장면, 1→2지역 예시·마지막 지역 예외 및 다시보기·보상 동작을 구체화한 뒤 “지금까지 내용들 확정”이라고 승인했다. 같은 논의에서 수치를 제안했던 D369의 대사 표시 시간도 확정 범위에 반영했다. [지역 연출](prairie/d375-stage-arrival-and-ending.json) · [음악](audio/d269-region-music.json) · [대사](audio/d335-battle-dialogue-and-card-play.json)

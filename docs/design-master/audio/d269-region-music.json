@@ -386,5 +386,77 @@
       "observation": "App.tsx의 로비 음악 요청은 전투 시작 시 종료된다. DawnJourney.tsx의 투기장 전투 경로에 새 전투곡 요청이 없다. 사용자가 보고한 인게임 무음과 일치한다.",
       "verification": "소스 대조. 양 모드의 실제 재생 검증은 구현 후 수행한다."
     }
+  },
+  "minorBossBattles": {
+    "decisionId": "D374",
+    "taskId": "T125",
+    "status": "CONFIRMED",
+    "implementationStatus": "REQUESTED",
+    "stages": [
+      {
+        "stage": 1,
+        "track": "Where the Road Begins"
+      },
+      {
+        "stage": 2,
+        "track": "Sunset Plains"
+      },
+      {
+        "stage": 3,
+        "track": "Crossing the Moor"
+      },
+      {
+        "stage": 4,
+        "track": "Village Consort"
+      },
+      {
+        "stage": 5,
+        "track": "Truth in the Stones"
+      },
+      {
+        "stage": 6,
+        "track": "Marsh Lights"
+      },
+      {
+        "stage": 7,
+        "track": "Adventure"
+      },
+      {
+        "stage": 8,
+        "track": "Industrious Ferret"
+      },
+      {
+        "stage": 9,
+        "track": "Tavern on the Hill"
+      },
+      {
+        "stage": 10,
+        "track": "Teller of the Tales"
+      },
+      {
+        "stage": 11,
+        "track": "Crowd Hammer"
+      },
+      {
+        "stage": 12,
+        "track": "Lost Time"
+      },
+      {
+        "stage": 13,
+        "track": "Ruins Beneath the Heather"
+      },
+      {
+        "stage": 14,
+        "track": "Heavy Heart"
+      },
+      {
+        "stage": 15,
+        "track": "Home Before the Stars"
+      }
+    ],
+    "rule": "각 소보스는 해당 지역 일반전의 기존 승인곡을 첫 손패부터 재생한다. 첫 턴 전환에 같은 곡을 재시작하지 않는다. D352의 완곡 1회 및 기존 음소거·음량을 따른다.",
+    "stage12": "소보스전의 Lost Time은 결말 전환에서 처음부터 다시 시작하지 않는다. 난간 타격 신호가 들릴 때만 음악을 낮춰 신호 뒤 원래 음량으로 돌린다.",
+    "reference": "prairie/d375-stage-arrival-and-ending.json",
+    "baseline": "v0.396.0에서는 일반전만 지역곡을 요청하며 소보스 BGM 0개를 검사한다. 현행판과 승인 사양을 구분한다."
   }
 }

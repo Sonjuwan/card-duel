@@ -765,3 +765,9 @@ T122 · D371 · REQUESTED. 정규전·연습전 진입 시 Adventure 재생. [�
 T123 · D372 · REQUESTED. 기타 메뉴에 스토리 필요 XP 1/10 전환 버튼. [설계](prairie/d370-story-xp.json)
 
 T124 · D373 · REQUESTED. 지역 보상 카드 도감형 보기. [화면 사양](ui/d373-stage-reward-gallery.json)
+
+T125 · D374 · REQUESTED. 초원길 소보스 15전의 지역곡과 12지역 결말 음악 연결. [사양](audio/d269-region-music.json)
+
+T126 · D375 · REQUESTED. 지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결. [사양](prairie/d375-stage-arrival-and-ending.json)
+
+T119 · D369·D376 · REQUESTED. 상대 턴 말풍선의 승인 수치를 적용하고 확인한다. [대사 DB](audio/d335-battle-dialogue-and-card-play.json)

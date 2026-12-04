@@ -96,5 +96,11 @@
     "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
     "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
   },
-  "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+  "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+  "replayFollowup": {
+    "decisionId": "D375",
+    "scope": "D366 챕터 다시보기 이름을 명확히 하고 지역 첫 격파 결말의 별도 다시보기를 추가한다.",
+    "spec": "prairie/d375-stage-arrival-and-ending.json",
+    "implementationStatus": "REQUESTED"
+  }
 }

@@ -88,15 +88,18 @@
     "status": "CONFIRMED",
     "scope": "상대 턴에 자동 표시되는 전투 대사 말풍선의 읽을 시간 연장. 초원길 스토리 대사를 포함한다.",
     "baseline": "850 + 글자당 65ms, 최소 1,500ms, 최대 4,200ms",
-    "exactTiming": "PENDING",
-    "proposal": {
+    "exactTiming": "CONFIRMED",
+    "acceptance": "짧은 줄과 긴 줄 모두 기존보다 오래 읽을 수 있고, 자동으로 닫힌 뒤 다음 상대 행동은 한 번만 진행된다. D231의 행동 대기와 중복으로 시간을 더하지 않는다.",
+    "implementationStatus": "REQUESTED",
+    "timingDecisionId": "D376",
+    "timing": {
       "baseMs": 1150,
       "perCodePointMs": 85,
       "minMs": 2000,
       "maxMs": 5500,
-      "status": "PROPOSED"
-    },
-    "acceptance": "짧은 줄과 긴 줄 모두 기존보다 오래 읽을 수 있고, 자동으로 닫힌 뒤 다음 상대 행동은 한 번만 진행된다. D231의 행동 대기와 중복으로 시간을 더하지 않는다.",
-    "implementationStatus": "REQUESTED"
+      "unit": "Unicode code point",
+      "formula": "clamp(1150 + 85 × 글자 수, 2000, 5500) ms",
+      "status": "CONFIRMED"
+    }
   }
 }
