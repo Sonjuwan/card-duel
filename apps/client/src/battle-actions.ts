@@ -6,7 +6,7 @@ import type { Action, Card, Catalog, HeroClass, PlayerId, PlayerView, Target } f
  * server still validates every action against the authoritative game state. */
 export type Selection =
   | {kind:'held';id:string}
-  | {kind:'card';id:string;position?:number;choice?:number;firstTarget?:Target}
+  | {kind:'card';id:string;position?:number;choice?:number;firstTarget?:Target; selectedTargets?:Target[]}
   | {kind:'cardChoice';id:string;position?:number}
   | {kind:'attack';id:string}
   | {kind:'power'}
@@ -110,6 +110,7 @@ export function planCard(view:PlayerView,seat:PlayerId,catalog:Catalog,id:string
     if(choice===undefined)return {selection:{kind:'cardChoice',id,position:pos}};
     if(!card.choices[choice]||cardChoiceReason(view,seat,card,catalog,choice))return null;
   }
+  if(card.kind==='minion'&&card.maxBattlecryTargets)return {selection:{kind:'card',id,position:pos,selectedTargets:[]}};
   const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,choice,{player:view.self,turn:view.turn});
   if(rule){
     const targets=legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',pos);
@@ -142,6 +143,7 @@ export function targetsFor(view:PlayerView,seat:PlayerId,catalog:Catalog,selecti
   const plan=planCard(view,seat,catalog,selection.id,selection.position,selection.choice);
   const card=selectionCard(view,catalog,selection);
   if(!card||plan?.selection?.kind!=='card')return [];
+  if(selection.selectedTargets)return legalPublicTargets(view,seat,'enemyCharacter',catalog);
   const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,selection.choice,{player:view.self,turn:view.turn});
   if(!rule)return [];
   const targets=legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',selection.position);
@@ -156,7 +158,12 @@ export function targetIntent(view:PlayerView,seat:PlayerId,catalog:Catalog,selec
   switch(selection.kind){
     case 'card':{
       const card=selectionCard(view,catalog,selection);
-      const {id,position,choice,firstTarget}=selection;
+      const {id,position,choice,firstTarget,selectedTargets}=selection;
+      if(selectedTargets){
+        const already=selectedTargets.some(chosen=>sameTarget(chosen,target));
+        if(!already&&(card?.kind!=='minion'||selectedTargets.length>=(card.maxBattlecryTargets??0)))return null;
+        return {selection:{...selection,selectedTargets:already?selectedTargets.filter(chosen=>!sameTarget(chosen,target)):[...selectedTargets,target]}};
+      }
       if(firstTarget)return {action:{type:'playCard',instanceId:id,target:firstTarget,secondTarget:target,position,choice}};
       if(card&&targets.length>1&&spellSelectsTwoTargets(card,choice))return {selection:{...selection,firstTarget:target}};
       return {action:{type:'playCard',instanceId:id,target,position,choice}};

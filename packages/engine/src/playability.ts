@@ -12,7 +12,7 @@ export function spellRequirementReason(effects:Effect[]|undefined, own:{board:Mi
   if(publicBoardSize(own)>=RULES.maxBoard&&effects?.length&&effects.every(e=>e.kind==='summon'||e.kind==='summonRandom'||e.kind==='summonUniqueRandom'||e.kind==='summonEnemyDeckMinion'))return '전장이 가득 차 하수인을 소환할 수 없습니다.';
   if(effects?.some(e=>e.kind==='weaponBurst')&&!own.weapon)return '장착한 무기가 없습니다.';
   if(effects?.some(e=>e.kind==='buffWeapon'&&!e.condition&&!e.equipIfMissing)&&!own.weapon)return '강화할 무기가 없습니다.';
-  for(const e of effects??[])if(e.kind==='damageDistinct'&&!e.condition&&foe.board.length<e.count)return '무작위 피해에 필요한 적 하수인이 부족합니다.';
+  for(const e of effects??[])if(e.kind==='damageDistinct'&&!e.allowFewer&&!e.condition&&foe.board.length<e.count)return '무작위 피해에 필요한 적 하수인이 부족합니다.';
   if(effects?.some(e=>(e.kind==='control'||e.kind==='temporaryControl')&&e.target==='chosen'&&!e.condition)&&publicBoardSize(own)>=RULES.maxBoard)return '전장이 가득 차 정신 지배할 수 없습니다.';
 }
 
@@ -52,8 +52,8 @@ export function publicAttackTargets(view:PlayerView,seat:PlayerId,attacker?:Mini
 export function sameTarget(a:Target,b:Target):boolean {
   return a.kind==='hero'?b.kind==='hero'&&a.player===b.player:b.kind==='minion'&&a.instanceId===b.instanceId;
 }
-export function publicCardCost(view:PlayerView,seat:PlayerId,card:Card,catalog:Catalog,discount?:number):number {
-  return currentCost(card,catalog,seat,seat===0?[view.self.board,view.opponent.board]:[view.opponent.board,view.self.board],view.self.weapon,discount,view.self.nextSecretFree,view.self.minionsPlayedThisTurn,{...view.self,turn:view.turn});
+export function publicCardCost(view:PlayerView,seat:PlayerId,card:Card,catalog:Catalog,discount?:number,zeroCostCopy?:true):number {
+  return currentCost(card,catalog,seat,seat===0?[view.self.board,view.opponent.board]:[view.opponent.board,view.self.board],view.self.weapon,discount,view.self.nextSecretFree,view.self.minionsPlayedThisTurn,{...view.self,turn:view.turn,zeroCostCopy});
 }
 
 export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog:Catalog,choice?:number):string|undefined {
@@ -66,7 +66,7 @@ export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog
 }
 export function publicCardReason(view:PlayerView,seat:PlayerId,instance:CardInstance,catalog:Catalog):string|undefined {
   const card=catalog[instance.cardId];if(!card)return '카드 정의가 없습니다.';
-  if(publicCardCost(view,seat,card,catalog,instance.costDiscount)>view.self.mana)return '마나가 부족합니다.';
+  if(publicCardCost(view,seat,card,catalog,instance.costDiscount,instance.zeroCostCopy)>view.self.mana)return '마나가 부족합니다.';
   if(card.kind==='minion'&&publicBoardSize(view.self)>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
   if(card.kind==='secret'){
     if(view.self.secrets.length>=RULES.maxSecrets)return '비밀은 최대 5개입니다.';

@@ -23,11 +23,12 @@ function imagined(view:PlayerView,catalog:Catalog,actor:PlayerId):GameState{
   const unknown=(count:number,label:string):CardInstance[]=>Array.from({length:count},(_,i)=>({instanceId:`__bot_${label}_${i}`,cardId:placeholder}));
   const player=(p:PublicPlayer,side:string,hand:CardInstance[],secrets:CardInstance[]):Player=>({
     heroClass:p.heroClass,health:p.health,armor:p.armor,mana:p.mana,maxMana:p.maxMana,heroAttack:p.heroAttack,
-    heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,customPower:p.customPower,generationPool:p.generationPool,shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,heroPowerUsed:p.heroPowerUsed,heroPowerDisabled:p.heroPowerDisabled,protectMinionsThisTurn:p.protectMinionsThisTurn,heroFrozenThroughTurn:p.heroFrozenThroughTurn,
+    heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,customPower:p.customPower,generationPool:p.generationPool,shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,halfNextSpell:p.halfNextSpell,highestSpellBaseCost:p.highestSpellBaseCost,friendlyDeathsByTribe:p.friendlyDeathsByTribe,heroPowerUsed:p.heroPowerUsed,heroPowerDisabled:p.heroPowerDisabled,protectMinionsThisTurn:p.protectMinionsThisTurn,heroFrozenThroughTurn:p.heroFrozenThroughTurn,
     pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,playedMinionTribes:p.playedMinionTribes,playedCosts:p.playedCosts,lastElementalPlayTurn:p.lastElementalPlayTurn,elementalStreak:p.elementalStreak,heroAttackedMinionThisTurn:p.heroAttackedMinionThisTurn,spellsPlayedThisTurn:p.spellsPlayedThisTurn,printedSpellsThisTurn:p.printedSpellsThisTurn,partsPlayedThisTurn:p.partsPlayedThisTurn,reservedCosts:p.reservedCosts,partIdsUsed:p.partIdsUsed,partIdsThisTurn:p.partIdsThisTurn,deployments:p.deployments,cheapOriginalSpells:p.cheapOriginalSpells,originalRemovalSpells:p.originalRemovalSpells,selfDamageHealth:p.selfDamageHealth,minionHealing:p.minionHealing,healedDeaths:p.healedDeaths,mechDeaths:p.mechDeaths,smallMechDeaths:p.smallMechDeaths,lifetimeCardUses:p.lifetimeCardUses,startingLargeMinions:p.startingLargeMinions,collectibleDeaths:p.collectibleDeaths,minionDeaths:p.minionDeaths,totalOverload:p.totalOverload,heroHealing:p.heroHealing,heroHealThisTurn:p.heroHealThisTurn,weaponDurabilityUsed:p.weaponDurabilityUsed,undeadDiedOwnTurn:p.undeadDiedOwnTurn,undeadDiedOpponentTurn:p.undeadDiedOpponentTurn,nextSecretFree:p.nextSecretFree,weapon:p.weapon,
     fatigue:p.fatigue,board:p.board,mulliganDone:p.mulliganDone,hand,secrets,deck:unknown(p.deckCount,`${side}_deck`),
   });
   const own=player(view.self,'own',view.self.hand,view.self.secrets);
+  own.resolvedSpellIds=view.self.resolvedSpellIds;own.friendlyDeathCards=view.self.friendlyDeathCards;
   own.board=own.board.map(m=>own.deployments?.some(d=>d.instanceId===m.instanceId&&d.cardId===m.cardId)?{...m,startDeckOwner:actor}:m);
   const enemy=player(view.opponent,'enemy',unknown(view.opponent.handCount,'enemy_hand'),[]);
   return {...structuredClone({phase:view.phase,firstPlayer:view.firstPlayer,activePlayer:view.activePlayer,turn:view.turn,
@@ -152,7 +153,7 @@ function optimizedOptions(s:GameState,actor:PlayerId):Action[]{
     if((a.type==='attack'||a.type==='heroAttack')&&taunts.size>0&&(a.target.kind!=='minion'||!taunts.has(a.target.instanceId)))return false;
     if(a.type==='playCard'){
       const h=own.hand.find(x=>x.instanceId===a.instanceId);if(!h)return false;
-      const key=JSON.stringify([h.cardId,h.costDiscount,a.position,a.choice,a.target,a.secondTarget]);
+      const key=JSON.stringify([h.cardId,h.costDiscount,a.position,a.choice,a.target,a.secondTarget,a.targets]);
       if(seen.has(key))return false;seen.add(key);
     }
     return true;

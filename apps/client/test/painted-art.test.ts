@@ -80,7 +80,7 @@ test('artwork fills the shared full-card frame with proportional cover fitting',
 test('T1100 card IDs resolve to their own bundled portrait WebP',()=>{
   const css=readFileSync('apps/client/src/t1100-card-art.css','utf8');
   const folder='apps/client/src/assets/t1100-card-art';
-  const ids=new CardStore().read().cards.map(card=>card.id).sort();
+  const ids=new CardStore().read('v0.33.0.json').cards.map(card=>card.id).sort();
   assert.equal(ids.length,607);
   assert.deepEqual(readdirSync(folder).sort(),ids.map(id=>id+'.webp').sort());
   const rules=[...css.matchAll(/data-card-art-id="([a-z0-9_]+)"\] > \.painted-art \{ background-image: url\("\.\/assets\/t1100-card-art\/([a-z0-9_]+)\.webp"\); \}/g)];

@@ -67,10 +67,21 @@ function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
     const size=s.players[side].board.length+reservedSlots[side].size;
     if(size>7||[...reservedSlots[side]].some(slot=>slot>=size))throw new RuleError('저장 경기의 전장 한도를 초과했습니다.');
   }
-  if(s.pendingChoice){if(s.phase!=='playing'||s.pendingChoice.owner!==s.activePlayer||!Array.isArray(s.pendingChoice.cards)||!s.pendingChoice.cards.length||s.pendingChoice.cards.length>10)throw new RuleError('저장 경기의 선택 상태가 손상되었습니다.');if(s.pendingChoice.handDiscount){
-    if(!integer(s.pendingChoice.handDiscount,1,10)||s.pendingChoice.bottomOthers||new Set(s.pendingChoice.cards.map(c=>c.instanceId)).size!==s.pendingChoice.cards.length||
-      s.pendingChoice.cards.some(c=>!s.players[s.pendingChoice!.owner].hand.some(h=>h.instanceId===c.instanceId&&h.cardId===c.cardId)))throw new RuleError('저장 경기의 손패 선택이 손상되었습니다.');
-  }else for(const c of s.pendingChoice.cards)card(c);}
+  const choice=s.pendingChoice;
+  if(choice){
+    if(s.phase!=='playing'||choice.owner!==s.activePlayer||!Array.isArray(choice.cards)||
+      !choice.cards.length||choice.cards.length>(choice.recoverRemaining?Object.keys(catalog).length:10)||
+      new Set(choice.cards.map(c=>c.instanceId)).size!==choice.cards.length||
+      choice.resolvedSpellId!==undefined&&catalog[choice.resolvedSpellId]?.kind!=='spell')
+      throw new RuleError('저장 경기의 선택 상태가 손상되었습니다.');
+    const player=s.players[choice.owner];
+    if(choice.handDiscount||choice.copyStats||choice.scoutDiscount){
+      const zone=choice.scoutDiscount?player.deck:player.hand;
+      if(![choice.handDiscount,choice.copyStats,choice.scoutDiscount].every(value=>value===undefined||integer(value,1,20))||
+        choice.bottomOthers||choice.cards.some(c=>!zone.some(item=>item.instanceId===c.instanceId&&item.cardId===c.cardId)))
+        throw new RuleError('저장 경기의 카드 선택이 손상되었습니다.');
+    }else for(const c of choice.cards)card(c);
+  }
   if(s.history.some(e=>!e||!integer(e.turn,0,RULES.maxTurns)||![0,1].includes(e.player)||typeof e.message!=='string'))throw new RuleError('저장 경기의 기록이 손상되었습니다.');
 }
 /** Local solo authority lives exclusively inside the worker. Only the same

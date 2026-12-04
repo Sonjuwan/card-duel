@@ -23,8 +23,18 @@ export function effectRoles(e:Effect,catalog:Catalog):CardRole{
     case 'damageSplash':r.removal=e.amount+e.splash*1.5;r.reach=e.amount*.5;break;
     case 'damageFromHeroAttack':case 'damageFromArmor':case 'weaponBurst':case 'betrayal':case 'sacrificeBlast':case 'drawCostDamage':r.removal=3;r.synergy=1;break;
     case 'destroy':case 'transform':case 'randomTransform':case 'control':case 'temporaryControl':if(offensive(e.target))r.removal=area(e.target)?7:3.5;break;
+    case 'scoutDeck':r.draw=.8;r.synergy=1;break;
+    case 'recoverSpellPair':r.draw=2;r.value=3;break;
+    case 'halveNextSpell':r.tempo=1;r.synergy=2;break;
+    case 'revealSpellMissiles':r.removal=3;r.reach=2;break;
+    case 'duelFromDeck':r.tempo=2;r.removal=2;r.synergy=1;break;
+    case 'reviveFriendly':case 'deployFromZone':case 'sacrificeToDeployFromHand':r.tempo=3;r.synergy=2;break;
+    case 'copyMinion':r.tempo=e.stats;r.value=1;break;
+    case 'bindSelected':r.removal=2;r.synergy=1;break;
+    case 'grantPirateCoin':r.synergy=2;r.value=.8;break;
+    case 'joust':for(const reward of e.onWin)add(r,effectRoles(reward,catalog),.5);break;
     case 'brawl':r.removal=7;break;
-    case 'bounce':case 'freeze':case 'silence':case 'deferredDestroy':if(offensive(e.target))r.removal=area(e.target)?4:1.8;break;
+    case 'bounce':case 'bind':case 'freeze':case 'silence':case 'deferredDestroy':if(offensive(e.target))r.removal=area(e.target)?4:1.8;break;
     case 'setStats':r.removal=1.3;r.synergy=.7;break;
     case 'heal':r.sustain=e.amount*(area(e.target)?1.4:.6);break;
     case 'healFull':r.sustain=4;break;
@@ -66,7 +76,7 @@ export function cardRoles(c:Card,catalog:Catalog):CardRole{
     if(c.keywords?.includes('divineShield'))r.tempo+=1.3;
     if(c.keywords?.includes('poisonous'))r.removal+=1.3;
     if(c.auras?.length||c.triggers?.length||c.spellDamage||c.spellAndPowerMultiplier||c.attackPerOtherTribe||c.chargeAuraTribe||c.rushAuraTribe||c.costAuras?.length)r.synergy+=2;
-    list(c.battlecry);list(c.deathrattle,.8);list(c.startTurn,1.05);list(c.endTurn,1.1);list(c.endAnyTurn,1.4);
+    list(c.battlecry);list(c.pirateLoot,.6);list(c.deathrattle,.8);list(c.startTurn,1.05);list(c.endTurn,1.1);list(c.endAnyTurn,1.4);
     for(const t of c.triggers??[])list(t.effects,.65);
   }else if(c.kind==='weapon'){
     r.tempo+=c.attack*c.durability*.55;r.reach+=c.attack*.8;r.removal+=c.attack*.6;list(c.battlecry);list(c.beforeAttack,.7);list(c.friendlySummon,.6);

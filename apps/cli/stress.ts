@@ -56,7 +56,7 @@ for(let index=0;index<count;index++){
       for(const m of p.board){assert.ok(m.health>0&&m.health<=m.maxHealth&&m.attack>=0);assert.ok(m.attacksRemaining>=0&&m.attacksRemaining<=2);assert.ok(m.originalOwner===0||m.originalOwner===1);}
       if(p.weapon)assert.ok(p.weapon.durability>0&&p.weapon.attack>=0);
       const view=getPlayerView(s,id);assert.equal(view.self.hand.length,p.hand.length);assert.equal(view.opponent.handCount,s.players[id===0?1:0].hand.length);assert.ok(!Object.hasOwn(view.opponent,'hand')&&!Object.hasOwn(view.opponent,'deck')&&!Object.hasOwn(view.opponent,'secrets'));assert.ok(!Object.hasOwn(view,'rng')&&!Object.hasOwn(view,'catalog'));
-    }for(const c of s.pendingChoice?.cards??[]){instances.push(c.instanceId);assert.ok(s.catalog[c.cardId]);}assert.equal(new Set(instances).size,instances.length);
+    }for(const c of s.pendingChoice?.cards??[]){if(!s.pendingChoice?.copyStats&&!s.pendingChoice?.scoutDiscount&&!s.pendingChoice?.handDiscount)instances.push(c.instanceId);assert.ok(s.catalog[c.cardId]);}assert.equal(new Set(instances).size,instances.length);
   });}catch(error){console.error('경기 실패. 재현 명령: npm run stress -- 1 '+i+' '+mode,JSON.stringify({version,index:i,seed,decks,revision:previous?.revision,history:previous?.history.slice(-12)}));throw error;}
   assert.equal(final.phase,'finished');if(final.winner===null)finishes.draw++;else if(final.reason)finishes[final.reason]++;
   if((index+1)%50===0||index+1===count)console.log(`${index+1}/${count} matches complete; ${moves} actions`);

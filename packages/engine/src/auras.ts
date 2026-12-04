@@ -17,6 +17,7 @@ export function refreshAuras(s:GameState):void{
       if(def.tribe===card.chargeAuraTribe)charge.add(target.minion);
       if(def.tribe===card.rushAuraTribe&&target.minion!==source.minion)rush.add(target.minion);
     }
+    if(card.attackAfterUndeadDeath&&s.activePlayer===source.owner&&s.players[source.owner].undeadDiedOwnTurn===s.turn)totals.get(source.minion)!.attack+=card.attackAfterUndeadDeath;
     if(card.enrageAttack&&source.minion.health<source.minion.maxHealth)totals.get(source.minion)!.attack+=card.enrageAttack;
     if(card.attackPerOtherTribe){const {tribe,amount}=card.attackPerOtherTribe;totals.get(source.minion)!.attack+=amount*board.filter(t=>{const d=s.catalog[t.minion.cardId];return t.minion!==source.minion&&d.kind==='minion'&&d.tribe===tribe;}).length;}
     for(const aura of card.auras??[])for(const target of board){

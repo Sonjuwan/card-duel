@@ -14,7 +14,7 @@ const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHer
 export interface DeathSlot { minion:Minion; replacements:Minion[] }
 export interface DeathPlacement { slots:DeathSlot[]; index:number }
 export type Character = { kind:'hero'; player:PlayerId } | { kind:'minion'; player:PlayerId; minion:Minion; deathPlacement?:DeathPlacement };
-export interface EffectContext { owner: PlayerId; lifesteal?:boolean; combatSource?:CombatSource; chosen?: Character; secondChosen?: Character; source?: Character; eventTarget?: Character; eventAttacker?: Character; spellDamage?: number; spellPowerMultiplier?:number; eventCardId?:string; eventOwner?:PlayerId; canceled?: boolean; comboActive?:boolean; redirected?:Character; eventDamage?:number; eventAmount?:number; partCopy?:{used:boolean;forbidden:boolean}; noDelayedReturn?:boolean; spellHits?:Set<PlayerId> }
+export interface EffectContext { owner: PlayerId; lifesteal?:boolean; combatSource?:CombatSource; chosen?: Character; secondChosen?: Character; chosenTargets?:Character[]; source?: Character; eventTarget?: Character; eventAttacker?: Character; spellDamage?: number; spellPowerMultiplier?:number; eventCardId?:string; eventOwner?:PlayerId; canceled?: boolean; comboActive?:boolean; redirected?:Character; eventDamage?:number; eventAmount?:number; partCopy?:{used:boolean;forbidden:boolean}; noDelayedReturn?:boolean; spellHits?:Set<PlayerId> }
 export interface EffectOps {
   /** Damage after prevention, including armor loss and overkill. */
   damage(target:Character, amount:number,cause?:CombatCause,combat?:boolean):number;
@@ -28,6 +28,7 @@ export interface EffectOps {
   weaponEquipped(owner:PlayerId):void;
   overload(owner:PlayerId):void;
   settle():void;
+  fight?(attacker:Character,defender:Character):void;
 }
 export function hasKeyword(m:Minion, keyword:string):boolean { return (keyword==='windfury'&&m.auraWindfury===true)||(keyword==='charge'&&(m.auraCharge===true||m.temporaryCharge===true))||(keyword==='rush'&&m.auraRush===true)||(keyword==='stealth'&&m.stealthUntilStartOf!==undefined)||(m.keywords?.some(k=>k===keyword) ?? false); }
 export function hasDeathrattle(s:GameState,m:Minion):boolean {
@@ -179,7 +180,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     }
     if(e.kind==='summon')requireRule(e.temporaryCharge===undefined||e.temporaryCharge===true&&e.side!=='enemy','잘못된 임시 돌진');
     if(e.condition!==undefined)validateCondition(e.condition,context,rule);
-    if(['damage','heal','healFull','deferredDestroy','buff','destroy','freeze','silence','bounce','transform','giveKeyword','control','temporaryControl','setStats','temporaryAttack','temporaryCharge','multiplyHealth','damageFromHeroAttack','grantDeathrattleSummon','temporaryStealth','betrayal','sacrificeBlast','attackToHealth','doubleAttack','drawOnAttack','removeStealth','drawCostDamage','swapStats','grantSpellDamage','damageFromArmor','immuneThisTurn','copyChosenMinion','buffer','spendArmorForHealth','buffFromEventAmount','reduceAttack','markPrey','limitedWindfury','copyPrintedStats','reducePermanentAttack','temporaryStats','awardArmorOnKill','consumeChosen'].some(k=>k===e.kind)) {
+    if(['damage','heal','healFull','deferredDestroy','buff','destroy','freeze','bind','silence','bounce','transform','giveKeyword','control','temporaryControl','setStats','temporaryAttack','temporaryCharge','multiplyHealth','damageFromHeroAttack','grantDeathrattleSummon','temporaryStealth','betrayal','sacrificeBlast','attackToHealth','doubleAttack','drawOnAttack','removeStealth','drawCostDamage','swapStats','grantSpellDamage','damageFromArmor','immuneThisTurn','copyChosenMinion','buffer','spendArmorForHealth','buffFromEventAmount','reduceAttack','markPrey','limitedWindfury','copyPrintedStats','reducePermanentAttack','temporaryStats','awardArmorOnKill','consumeChosen'].some(k=>k===e.kind)) {
       requireRule(SELECTORS.some(t=>t===e.target),'지원하지 않는 대상 선택자');
       requireRule(!['chosen','chosenAndAdjacent'].some(t=>t===e.target)||!!rule,'chosen 효과에는 targetRule이 필요합니다.');
       requireRule(!['eventTarget','eventAttacker'].some(t=>t===e.target)||context==='secret'||context==='event','이벤트 대상은 비밀/이벤트 효과에만 사용 가능합니다.');
@@ -240,9 +241,9 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='enemyFreeSpellsNextTurn'||e.kind==='destroyEnemyWeaponDraw')requireRule(context==='battlecry','하수인 전투의 함성 전용 효과');
     else if(e.kind==='copySpellToOther')requireRule(context==='event','주문 복사는 이벤트 전용');
     else if(e.kind==='missiles')requireRule(['randomEnemy','randomEnemyMinion','randomOtherCharacter'].some(t=>t===e.target)&&integer(e.count,1,20)&&integer(e.amount,1,20)&&(e.cap===undefined||integer(e.cap,1,100))&&(e.spellPowerFirstHit===undefined||typeof e.spellPowerFirstHit==='boolean')&&(e.per===undefined||['lockedMana','totalOverload','weaponDurabilityUsed'].some(k=>k===e.per)),'잘못된 연속 무작위 피해');
-    else if(e.kind==='damageDistinct')requireRule(integer(e.count,1,7)&&integer(e.amount,1,100),'잘못된 다중 무작위 피해');
+    else if(e.kind==='damageDistinct')requireRule(integer(e.count,1,7)&&integer(e.amount,1,100)&&(e.allowFewer===undefined||typeof e.allowFewer==='boolean'),'잘못된 다중 무작위 피해');
     else if(e.kind==='damageSplit')requireRule(context==='spell'&&rule==='enemyMinion'&&raw.length===1&&e.condition===undefined&&integer(e.amount,1,100)&&(e.second==='chosen'||e.second==='random'),'잘못된 분할 피해 주문');
-    else if(e.kind==='damageSplash')requireRule(e.target==='chosen'&&((rule==='enemyCharacter'&&e.scope==='enemyCharacters')||(rule==='enemyMinion'&&e.scope==='enemyMinions')||(rule==='anyCharacter'&&e.scope==='enemyNeighbors')||(rule?.endsWith('Minion')&&e.scope==='chosenAndAdjacent'))&&integer(e.amount,1,100)&&integer(e.splash,1,100),'잘못된 범위 피해');
+    else if(e.kind==='damageSplash')requireRule(e.target==='chosen'&&((rule==='enemyCharacter'&&e.scope==='enemyCharacters')||(rule==='enemyMinion'&&e.scope==='enemyMinions')||(rule==='anyCharacter'&&e.scope==='enemyNeighbors')||(rule?.endsWith('Minion')&&(e.scope==='chosenAndAdjacent'||e.scope==='chosenAndRight')))&&integer(e.amount,1,100)&&integer(e.splash,1,100),'잘못된 범위 피해');
     else if(e.kind==='gainCrystal')requireRule(integer(e.amount,1,100)&&(e.overflowCardId===undefined||typeof e.overflowCardId==='string'&&Object.hasOwn(catalog,e.overflowCardId))&&(e.filled===undefined||typeof e.filled==='boolean')&&(e.drawAtCap===undefined||typeof e.drawAtCap==='boolean')&&(e.side===undefined||e.side==='friendly'||e.side==='enemy'),'잘못된 마나 수정 또는 초과 카드');
     else if(e.kind==='modifyLargeHand')requireRule((e.mode==='all'||e.mode==='random'||e.mode==='choose')&&integer(e.discount,1,10)&&(e.shield===undefined||e.mode!=='choose'&&typeof e.shield==='boolean')&&(e.mode!=='choose'||context==='spell'&&!rule&&raw.length===1)&&e.condition===undefined,'잘못된 손패 강화');
     else if(e.kind==='chooseTopDeck')requireRule(context==='spell'&&!rule&&raw.length===1&&e.condition===undefined&&integer(e.count,1,10)&&(e.bottomOthers===undefined||typeof e.bottomOthers==='boolean'),'덱 선택은 대상 없는 단일 주문 효과여야 합니다.');
@@ -276,7 +277,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='discountNextSpell'||e.kind==='drawDiscounted')requireRule(context==='spell'&&integer(e.amount,1,20)&&(e.lockedMana===undefined||typeof e.lockedMana==='boolean')&&(e.minimum===undefined||integer(e.minimum,0,10)),'잘못된 비용 할인 효과');
     else if(e.kind==='armorFromLastDamage')requireRule(context==='event','잘못된 피해 후 방어도 획득');
     else if(e.kind==='manaFromChosenCost')requireRule(context==='spell'&&integer(e.cap,1,10)&&integer(e.divisor,1,10)&&!!rule,'잘못된 비용 기준 마나 획득');
-    else if(e.kind==='deployFromZone')requireRule((e.zone==='hand'||e.zone==='deck')&&integer(e.count,1,7)&&integer(e.minCost,0,30)&&(e.maxCost===undefined||integer(e.maxCost,e.minCost as number,30))&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe))&&(e.distinct===undefined||typeof e.distinct==='boolean')&&(e.cannotAttackNextOwnTurn===undefined||typeof e.cannotAttackNextOwnTurn==='boolean')&&(e.selfDamageBonus===undefined||integer(e.selfDamageBonus,0,20)),'잘못된 카드 위치 소환');
+    else if(e.kind==='deployFromZone')requireRule((e.zone==='hand'||e.zone==='deck')&&(e.selection===undefined||e.selection==='highestCost')&&integer(e.count,1,7)&&integer(e.minCost,0,30)&&(e.maxCost===undefined||integer(e.maxCost,e.minCost as number,30))&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe))&&(e.distinct===undefined||typeof e.distinct==='boolean')&&(e.cannotAttackNextOwnTurn===undefined||typeof e.cannotAttackNextOwnTurn==='boolean')&&(e.selfDamageBonus===undefined||integer(e.selfDamageBonus,0,20)),'잘못된 카드 위치 소환');
     else if(e.kind==='recoverDeployments')requireRule((e.mode==='copy'||e.mode==='summon')&&(e.count===undefined||integer(e.count,1,10))&&(e.extraAt===undefined||integer(e.extraAt,1,10))&&(e.discount===undefined||integer(e.discount,0,10))&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe)),'잘못된 최초 전개 회수');
     else if(e.kind==='freezeExistingDamage')requireRule(context==='spell'&&integer(e.amount,1,100),'잘못된 사전 빙결 피해');
     else if(e.kind==='copyDeathToHand')requireRule(context==='secret'&&integer(e.discount,1,10),'잘못된 사망 카드 복사');
@@ -309,6 +310,15 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='equip') requireRule(integer(e.attack,0,100)&&integer(e.durability,1,100)&&(e.cardId===undefined||typeof e.cardId==='string'&&catalog[e.cardId]?.kind==='weapon'),'잘못된 무기 수치');
     else if(e.kind==='nextSecretFree'||e.kind==='destroyEnemySecrets')requireRule(context==='spell'||context==='battlecry','잘못된 비밀 조작 효과');
     else if(['redirectAttackRandom','copyEventMinion','reviveEventMinion','reflectDamage'].some(k=>k===e.kind))requireRule(context==='secret','비밀 전용 효과입니다.');
+    else if(e.kind==='joust'){
+      requireRule((context==='battlecry'||context==='weaponBattlecry')&&Array.isArray(e.onWin)&&e.onWin.length>0&&e.onWin.every(nested=>record(nested)&&nested.kind!=='joust'),'잘못된 창시합');
+      validateEffects(e.onWin,catalog,context,rule);
+    }
+    else if(e.kind==='scoutDeck')requireRule((context==='battlecry'||context==='weapon')&&integer(e.discount,1,10)&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe)),'잘못된 추적');
+    else if(e.kind==='copyMinion')requireRule(context==='spell'&&(e.zone==='deck'||e.zone==='hand')&&integer(e.stats,1,20),'잘못된 하수인 복사');
+    else if(e.kind==='sacrificeToDeployFromHand')requireRule(context==='spell'&&rule==='friendlyMinion'&&e.target==='chosen'&&TRIBES.some(t=>t===e.tribe)&&integer(e.maxPrintedCostMultiplier,1,5),'잘못된 제물 소환');
+    else if(e.kind==='halveNextSpell'||e.kind==='bindSelected')requireRule(context==='battlecry','잘못된 전투의 함성');
+    else if(['duelFromDeck','reviveFriendly','recoverSpellPair','revealSpellMissiles','grantPirateCoin'].some(kind=>kind===e.kind))requireRule(context==='spell','주문 전용 효과');
     else if(e.kind==='noEffect')requireRule(context==='battlecry','대상 없음 선택은 전투의 함성 전용입니다.');
     else if(e.kind==='redirectAttackSummon')requireRule(context==='secret'&&typeof e.cardId==='string'&&Object.hasOwn(catalog,e.cardId)&&catalog[e.cardId].kind==='minion','잘못된 공격 대상 소환');
     else if(e.kind==='cancelEvent') requireRule(context==='secret','이벤트 취소는 비밀만 가능');
@@ -363,6 +373,9 @@ function select(s:GameState,ctx:EffectContext,selector:Selector,tribe?:Tribe,fil
 }
 export function uniqueSummonChoices(s:GameState,owner:PlayerId,cardIds:string[]):string[]{
   return cardIds.filter(id=>!s.players[owner].board.some(m=>m.cardId===id));
+}
+export function randomCard<T>(s:GameState,cards:readonly T[]):T|undefined {
+  return cards.length?cards[Math.floor(random(s)*cards.length)]:undefined;
 }
 export function freeze(s:GameState,c:Character,source?:PlayerId):void {
   const p=s.players[c.player],canAttack=c.kind==='hero'?p.heroAttacksRemaining>0:c.minion.attacksRemaining>0;
@@ -571,7 +584,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         if(second)dealDamage(second,amount);
         break;
       }
-      case 'damageFromHeroAttack':for(const c of select(s,ctx,e.target,e.tribe,e))dealDamage(c,p.heroAttack+(p.weapon?.attack??0)+(ctx.spellDamage??0));break;
+      case 'damageFromHeroAttack':for(const c of select(s,ctx,e.target,e.tribe,e))dealDamage(c,p.heroAttack+(p.weapon?.attack??0)+(e.bonus??0)+(ctx.spellDamage??0));break;
       case 'damageFromArmor':{
         const amount=Math.min(p.armor,e.cap??Infinity);
         if(e.consume)p.armor-=amount;
@@ -629,7 +642,9 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       }
       case 'damageSplash':{
         const chosen=ctx.chosen;if(!chosen)break;
-        const pool=e.scope==='enemyNeighbors'?[chosen,...(chosen.player===ctx.owner?[]:select(s,ctx,'adjacentToChosen'))]:select(s,ctx,e.scope);
+        const row=s.players[chosen.player].board;
+        const right=chosen.kind==='minion'?row[row.indexOf(chosen.minion)+1]:undefined;
+        const pool=e.scope==='chosenAndRight'?[chosen,...(right?[{kind:'minion' as const,player:chosen.player,minion:right}]:[])]:e.scope==='enemyNeighbors'?[chosen,...(chosen.player===ctx.owner?[]:select(s,ctx,'adjacentToChosen'))]:select(s,ctx,e.scope);
         for(const c of pool){
           const same=c.kind==='hero'?chosen.kind==='hero'&&c.player===chosen.player:chosen.kind==='minion'&&c.minion===chosen.minion;
           dealDamage(c,(same?e.amount:e.splash)+(ctx.spellDamage??0));
@@ -752,6 +767,9 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         if(c?.kind==='minion'){if(!hasKeyword(c.minion,'divineShield'))c.minion.keywords=[...(c.minion.keywords??[]),'divineShield'];ops.heal(c,e.amount,ctx.owner);}
         break;
       }
+      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
+      case 'bindSelected':for(const c of ctx.chosenTargets??[])freeze(s,c,ctx.owner);break;
+      case 'grantPirateCoin':for(const m of p.board)if(m.health>0)m.pirateCoins=(m.pirateCoins??0)+1;break;
       case 'freeze':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
       case 'silence':for(const c of select(s,ctx,e.target,e.tribe,e))if(c.kind==='minion'){
         const m=c.minion,def=s.catalog[m.cardId];if(def.kind!=='minion')continue;
@@ -913,8 +931,13 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       case 'deployFromZone':{
         const list=p[e.zone],seen=new Set<string>();
         for(let i=0;i<e.count&&boardSize(s,ctx.owner)<RULES.maxBoard;i++){
-          const options=list.filter(item=>{const card=s.catalog[item.cardId];return card.kind==='minion'&&card.cost>=e.minCost&&card.cost<=(e.maxCost??Infinity)&&(!e.tribe||card.tribe===e.tribe)&&!seen.has(card.id);});
+          let options=list.filter(item=>{const card=s.catalog[item.cardId];return card.kind==='minion'&&card.cost>=e.minCost&&card.cost<=(e.maxCost??Infinity)&&(!e.tribe||card.tribe===e.tribe)&&!seen.has(card.id);});
           if(!options.length)break;
+          if(e.selection==='highestCost'){
+            const price=(item:CardInstance)=>currentCost(s.catalog[item.cardId],s.catalog,ctx.owner,[s.players[0].board,s.players[1].board],p.weapon,item.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{...p,handCount:p.hand.length,turn:s.turn});
+            const highest=Math.max(...options.map(price));
+            options=options.filter(item=>price(item)===highest);
+          }
           const item=options[Math.floor(random(s)*options.length)];
           list.splice(list.indexOf(item),1);
           const m=summonNear(item.cardId,ctx.source,item);
@@ -1049,6 +1072,89 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       case 'summonUniqueRandom':{const options=uniqueSummonChoices(s,ctx.owner,e.cardIds);if(options.length){const m=summonNear(options[Math.floor(random(s)*options.length)]);if(m&&e.buff){m.attack+=e.buff.attack;m.health+=e.buff.health;m.maxHealth+=e.buff.health;}}break;}
       case 'summonRandom':{const choices=randomPool(e.cardIds);if(choices.length)summonNear(choices[Math.floor(random(s)*choices.length)]);break;}
       case 'equip':{const w=e.cardId?s.catalog[e.cardId]:undefined;p.weapon={attack:w?.kind==='weapon'?w.attack:e.attack,durability:w?.kind==='weapon'?w.durability:e.durability,...(e.cardId?{cardId:e.cardId}:{})};ops.weaponEquipped(ctx.owner);break;}
+      case 'duelFromDeck':{
+        const deploy=(owner:PlayerId):Character|undefined=>{
+          if(boardSize(s,owner)>=RULES.maxBoard)return;
+          const deck=s.players[owner].deck;
+          const item=randomCard(s,deck.filter(card=>s.catalog[card.cardId].kind==='minion'));
+          if(!item)return;
+          deck.splice(deck.indexOf(item),1);
+          const minion=ops.summon(owner,item.cardId,item,undefined,owner);
+          if(minion)return {kind:'minion',player:owner,minion};
+        };
+        const friendly=deploy(ctx.owner),enemy=deploy(other(ctx.owner));
+        ops.settle();
+        if(friendly?.kind==='minion'&&enemy?.kind==='minion'&&
+          s.players[friendly.player].board.includes(friendly.minion)&&s.players[enemy.player].board.includes(enemy.minion)&&s.phase==='playing')ops.fight?.(friendly,enemy);
+        break;
+      }
+      case 'joust':{
+        const reveal=(owner:PlayerId)=>{
+          const item=randomCard(s,s.players[owner].deck.filter(card=>s.catalog[card.cardId].kind==='minion'));
+          if(item)log(s,owner,`창시합 공개: ${s.catalog[item.cardId].name}`);
+          return item&&s.catalog[item.cardId].cost;
+        };
+        const own=reveal(ctx.owner),opponent=reveal(other(ctx.owner));
+        if(own!==undefined&&opponent!==undefined&&own>opponent)resolveEffects(s,e.onWin,ctx,ops);
+        break;
+      }
+      case 'scoutDeck':{
+        const eligible=p.deck.filter(item=>{
+          const card=s.catalog[item.cardId];
+          return !e.tribe||(card.kind==='minion'&&card.tribe===e.tribe);
+        });
+        const cards:CardInstance[]=[];
+        while(eligible.length&&cards.length<3)cards.push(eligible.splice(Math.floor(random(s)*eligible.length),1)[0]);
+        if(cards.length)s.pendingChoice={owner:ctx.owner,cards,scoutDiscount:e.discount};
+        break;
+      }
+      case 'copyMinion':{
+        if(boardSize(s,ctx.owner)>=RULES.maxBoard)break;
+        const cards=p[e.zone].filter(item=>s.catalog[item.cardId].kind==='minion');
+        if(e.zone==='hand'){
+          if(cards.length)s.pendingChoice={owner:ctx.owner,cards,copyStats:e.stats};
+        }else{
+          const item=randomCard(s,cards);
+          if(item){const m=ops.summon(ctx.owner,item.cardId);if(m){m.attack=e.stats;m.health=e.stats;m.maxHealth=e.stats;}}
+        }
+        break;
+      }
+      case 'reviveFriendly':{
+        if(boardSize(s,ctx.owner)>=RULES.maxBoard)break;
+        const cardId=randomCard(s,p.friendlyDeathCards??[]);
+        if(cardId)ops.summon(ctx.owner,cardId);
+        break;
+      }
+      case 'sacrificeToDeployFromHand':{
+        const sacrifice=ctx.chosen;
+        if(sacrifice?.kind!=='minion'||sacrifice.player!==ctx.owner)break;
+        const cap=s.catalog[sacrifice.minion.cardId].cost*e.maxPrintedCostMultiplier;
+        sacrifice.minion.health=0;ops.settle();
+        if(s.phase!=='playing'||boardSize(s,ctx.owner)>=RULES.maxBoard)break;
+        const item=randomCard(s,p.hand.filter(item=>{
+          const card=s.catalog[item.cardId];
+          return card.kind==='minion'&&card.tribe===e.tribe&&card.cost<=cap;
+        }));
+        if(item){p.hand.splice(p.hand.indexOf(item),1);ops.summon(ctx.owner,item.cardId,item);}
+        break;
+      }
+      case 'recoverSpellPair':{
+        const ids=p.resolvedSpellIds??[];
+        if(ids.length>=2)s.pendingChoice={owner:ctx.owner,cards:ids.map((cardId,index)=>({cardId,instanceId:`spell-memory-${index}`})),recoverRemaining:2};
+        break;
+      }
+      case 'halveNextSpell':p.halfNextSpell=true;break;
+      case 'revealSpellMissiles':{
+        const item=randomCard(s,p.deck.filter(item=>s.catalog[item.cardId].kind==='spell'));
+        if(!item)break;
+        const spell=s.catalog[item.cardId];
+        log(s,ctx.owner,`별의 폭주 공개: ${spell.name}`);
+        resolveEffects(s,[{kind:'missiles',target:'randomEnemy',amount:1,count:spell.cost}],ctx,ops);
+        break;
+      }
+      case 'grantPirateCoin':for(const m of p.board)m.pirateCoins=(m.pirateCoins??0)+1;break;
+      case 'bindSelected':for(const c of ctx.chosenTargets??[])freeze(s,c,ctx.owner);break;
+      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
       case 'noEffect':break;
       case 'cancelEvent':ctx.canceled=true;break;
     }

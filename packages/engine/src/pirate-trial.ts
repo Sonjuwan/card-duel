@@ -2,7 +2,7 @@ import type { Card, CardInstance, Effect, GameState, Minion, PlayerId } from './
 
 export const pirateTrialId = (name: string) => `pirate_trial_${name}`;
 const delayedMinions = new Set(['boarding_crew', 'armored_boarders', 'advance_boarder', 'ironclad_captain'].map(pirateTrialId));
-export const isDelayedPirateMinion = (card: Card) => delayedMinions.has(card.id);
+export const isDelayedPirateMinion = (card: Card) => card.kind==='minion'&&(card.pirateDelay===undefined?delayedMinions.has(card.id):card.pirateDelay>0);
 
 export interface PirateReservation {
   owner: PlayerId;
@@ -15,7 +15,8 @@ export interface PirateReservation {
   slots?: {id:string;slot:number;cardId:string}[];
 }
 
-export function pirateTrialSchedule(id: string): { turns: number; timing: 'start' | 'end' } | undefined {
+export function pirateTrialSchedule(id: string, card?:Card): { turns: number; timing: 'start' | 'end' } | undefined {
+  if((card?.kind==='minion'||card?.kind==='spell')&&card.pirateDelay!==undefined)return card.pirateDelay?{turns:card.pirateDelay,timing:'start'}:undefined;
   if (id === pirateTrialId('broadside')) return { turns: 2, timing: 'end' };
   if (id === pirateTrialId('sea_supplies') || id === pirateTrialId('heavy_transport')) return { turns: 2, timing: 'start' };
   if (delayedMinions.has(id) || ['muster', 'deck_cannon', 'musket_volley', 'towing_harpoon', 'eat_tangerine'].some(name => id === pirateTrialId(name))) {

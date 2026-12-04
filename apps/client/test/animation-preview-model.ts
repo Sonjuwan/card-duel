@@ -3,7 +3,7 @@ import type {Action,Catalog,GameState,Minion,PlayerId,Target} from '../../../pac
 export const kinds=['summon','attack','hero','fire','ice','lightning','heal','shadow','area','secret','power'] as const;
 export type Scenario=typeof kinds[number];
 export const labels:Record<Scenario,string>={summon:'하수인 소환',attack:'하수인 공격·사망',hero:'영웅 무기 공격',fire:'강력한 화염 주문',ice:'냉기 · 빙결',lightning:'번개',heal:'광역 치유',shadow:'암흑',area:'광역 화염',secret:'비밀 설치',power:'영웅 능력'};
-const handIds=['wisp','pyroblast','ice_shard','lightning_debt','healing_circle','shadow_lance','flame_tide','ice_block'];
+const handIds=['wisp','flame_sphere','ice_shard','lightning_debt','healing_circle','shadow_lance','flame_tide','ice_block'];
 const other=(p:PlayerId):PlayerId=>p===0?1:0;
 function minion(catalog:Catalog,id:string,seat:PlayerId,i:number,health?:number):Minion{
   const c=catalog[id];if(c.kind!=='minion')throw Error(id);
@@ -27,7 +27,7 @@ export function scenarioAction(state:GameState,actor:PlayerId,kind:Scenario):Act
     case 'summon':return {...play('wisp'),position:1};
     case 'attack':return {type:'attack',attackerId:`demo-${actor}-0`,target:{kind:'minion',instanceId:`demo-${enemy}-1`}};
     case 'hero':return {type:'heroAttack',target:hero};
-    case 'fire':return play('pyroblast',hero);
+    case 'fire':return play('flame_sphere',hero);
     case 'ice':return play('ice_shard',minion);
     case 'lightning':return play('lightning_debt',hero);
     case 'heal':return play('healing_circle');

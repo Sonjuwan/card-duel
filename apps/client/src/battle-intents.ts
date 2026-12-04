@@ -1,5 +1,5 @@
 import {isDelayedPirateMinion,isPirateMuster,publicBoardSize,publicBoardIndex} from '../../../packages/engine/src/pirate-trial.ts';
-import {getHeroPower,heroPowerReason,publicCardCost,publicCardReason} from '../../../packages/engine/src/index.ts';
+import {getHeroPower,heroPowerReason,legalPublicTargets,publicCardCost,publicCardReason,sameTarget} from '../../../packages/engine/src/index.ts';
 import type {Action,Catalog,PlayerId,PlayerView} from '../../../packages/engine/src/index.ts';
 import {planAttack,planCard,planPower,targetAction,targetIntent} from './battle-actions.ts';
 
@@ -51,6 +51,14 @@ export function validateBattleIntent(view:PlayerView,seat:PlayerId,catalog:Catal
     if(reason)return reason;
     const plan=planCard(view,seat,catalog,action.instanceId,action.position,action.choice);
     if(action.position!==undefined&&action.position>publicBoardSize(view.self))return '예약한 전장 위치를 사용할 수 없습니다.';
+    const card=catalog[instance.cardId];
+    if(card.kind==='minion'&&card.maxBattlecryTargets){
+      const chosen=action.targets??[];
+      const legal=legalPublicTargets(view,seat,'enemyCharacter',catalog);
+      if(!action.target&&!action.secondTarget&&plan?.selection?.kind==='card'&&chosen.length<=card.maxBattlecryTargets&&
+        chosen.every((target,index)=>legal.some(candidate=>sameTarget(target,candidate))&&!chosen.slice(0,index).some(prior=>sameTarget(prior,target))))return;
+      return '예약한 전투의 함성 대상을 사용할 수 없습니다.';
+    }
     if(action.target){
       const first=targetIntent(view,seat,catalog,plan?.selection??null,action.target);
       if(first?.action&&action.secondTarget===undefined)return;
@@ -116,13 +124,14 @@ export function projectBattleIntents(base:PlayerView,seat:PlayerId,catalog:Catal
     if(action.type==='playCard'){
       const held=self.hand.find(card=>card.instanceId===action.instanceId)!;
       const card=catalog[held.cardId];
-      self.mana-=publicCardCost(projected,seat,card,catalog,held.costDiscount);
+      self.mana-=publicCardCost(projected,seat,card,catalog,held.costDiscount,held.zeroCostCopy);
       self.hand=self.hand.filter(card=>card!==held);
       self.handCount--;
       self.cardsPlayedThisTurn++;
       if(card.kind==='coin')self.mana=Math.min(10,self.mana+1);
       if(card.kind==='spell'||card.kind==='coin'||card.kind==='secret')delete self.nextSpellDiscount;
       if(card.kind==='spell'){
+        delete self.halfNextSpell;
         const effects=action.choice===undefined?card.effects:card.choices?.[action.choice]?.effects;
         for(const effect of effects??[]){
           if(effect.condition)continue;
@@ -139,16 +148,19 @@ export function projectBattleIntents(base:PlayerView,seat:PlayerId,catalog:Catal
       if(card.kind==='weapon'){self.weapon={cardId:card.id,attack:card.attack,durability:card.durability};self.heroAttacksRemaining=Math.max(0,(card.windfury?2:1)-(self.heroAttacksMadeThisTurn??0));}
       if(card.kind==='minion'||card.kind==='weapon'){
         const effects=card.kind==='minion'&&action.choice!==undefined?card.choices?.[action.choice]?.effects:card.battlecry;
-        for(const effect of effects??[])applyHeroEffect(effect,action.target);
+        for(const effect of effects??[]){
+          applyHeroEffect(effect,action.target);
+          if(effect.kind==='halveNextSpell')self.halfNextSpell=true;
+        }
       }
       if(card.kind==='secret')self.nextSecretFree=false;
       if(card.kind==='minion')self.minionsPlayedThisTurn=(self.minionsPlayedThisTurn??0)+1;
       const delayed=isDelayedPirateMinion(card);
-      const count=delayed?1:isPirateMuster(card.id)?Math.min(3,7-publicBoardSize(self)):0;
+      const count=delayed?1:isPirateMuster(card.id)&&card.kind==='spell'&&card.pirateDelay!==0?Math.min(3,7-publicBoardSize(self)):0;
       const slot=action.position??publicBoardSize(self);
       for(const marker of self.boardReservations??[])if(marker.slot>=slot)marker.slot+=count||Number(card.kind==='minion');
       if(count){
-        (self.boardReservations??=[]).push(...Array.from({length:count},(_,i)=>({slot:slot+i,id:held.instanceId+':'+i,cardId:delayed?card.id:'pirate_trial_muster_sailor',turns:1})));
+        (self.boardReservations??=[]).push(...Array.from({length:count},(_,i)=>({slot:slot+i,id:held.instanceId+':'+i,cardId:delayed?card.id:'pirate_trial_muster_sailor',turns:card.kind==='minion'?card.pirateDelay??1:1})));
         self.boardReservations.sort((a,b)=>a.slot-b.slot);
       }
       if(card.kind==='minion'&&!delayed)self.board.splice(publicBoardIndex(self,slot),0,{

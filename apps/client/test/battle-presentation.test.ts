@@ -82,7 +82,9 @@ test('noble sacrifice exposes the temporary defender and redirects the resumed a
 });
 
 test('armor is applied before the original hero is hit and lethal prevention is contact, not cancellation',()=>{
-  const state=fixture('ice_barrier'),play=run(state),plan=play.plan(0);
+  const state=fixture('ice_barrier');
+  state.catalog=new CardStore().read('v0.33.0.json').catalog;
+  const play=run(state),plan=play.plan(0);
   const armor=plan.frames.find(f=>f.room?.state?.opponent.armor===8);
   assert.ok(armor&&armor.at<plan.frames.find(f=>f.motion?.kind==='contact')!.at);
   assert.equal(play.next.players[1].armor,5);

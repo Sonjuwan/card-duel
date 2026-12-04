@@ -44,7 +44,6 @@ function readSave(key:string):Save|null{
     throw Error('초원길 저장을 읽을 수 없습니다. 기존 기록을 보존했습니다.');
   return save;
 }
-const owns=(progress:PrairieProgress)=>prairieOwned(progress);
 
 export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,onBattle,fullscreenMenu,picker}:Props){
   const key=storageKey(slot);
@@ -95,7 +94,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   }
   function open(){
     const saved=(()=>{try{return JSON.parse(localStorage.getItem(key+':deck')??'null') as Deck|null;}catch{return null;}})();
-    const permitted=new Set(owns(progress));
+    const permitted=new Set(prairieOwned(progress,catalog));
     const available=Object.fromEntries(Object.entries(catalog).filter(([id])=>permitted.has(id)));
     if(saved)try{validatePrairieDeck(catalog,saved,progress);setDraft(saved);return;}catch{}
     setDraft(basicDeck(available,'warrior'));
@@ -207,7 +206,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
     }}>
       <form method="dialog"><button className="secondary" autoFocus>뒤로</button></form>
       {error&&draft&&<p role="alert" className="error">{error}</p>}
-      {draft&&(picker?picker(draft,setDraft,owns(progress),start,d=>validatePrairieDeck(catalog,d,progress)):
+      {draft&&(picker?picker(draft,setDraft,prairieOwned(progress,catalog),start,d=>validatePrairieDeck(catalog,d,progress)):
         <button type="button" disabled={busy} onClick={()=>start(draft)}>기본 덱으로 시작</button>)}
     </dialog>
   </>;

@@ -1,3 +1,4 @@
+import revised from '../../../data/playtests/t112-pirate-catalog.json' with {type:'json'};
 import approval from '../../../data/playtests/d112-pirate-playtest.json' with {type:'json'};
 import {pirateTrialId as id} from './pirate-trial.ts';
 import type {Card,Effect,Tribe} from './types.ts';
@@ -51,3 +52,5 @@ export const PIRATE_TOKENS:Definition[] = approval.tokens.map(token => ({
     kind: 'minion', class: 'pirate', cost: 0, rarity: 'basic', collectible: false,
     description: '', attack: token.attack, health: token.health, tribe: token.tribeId as Tribe,
   }));
+
+export const T112_PIRATE_CATALOG=revised as Definition[];

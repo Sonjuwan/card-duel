@@ -8,7 +8,7 @@ import {useContext,useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnRankLevels,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnMatchCatalog} from '../../../packages/campaign/match.ts';
-import {PIRATE_BASIC_IDS} from '../../../packages/engine/src/pirate-cards.ts';
+import {dawnPirateOwnedIds} from '../../../packages/campaign/decks.ts';
 import {dawnOwnedCards,dawnProgressView,dawnUnlockIndex,newDawnProgress} from '../../../packages/campaign/progress.ts';
 import type {DawnMode,DawnSlot,DawnSpeed} from '../../../packages/campaign/progress.ts';
 import {adventureOrder} from '../../../packages/campaign/opponents.ts';
@@ -88,7 +88,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     const previous=storageDeck(draftKey);
     return {adventure:storageDeck(`${draftKey}-adventure`)??previous,arena:storageDeck(`${draftKey}-arena`)??previous};
   });
-  const owned=useMemo(()=>[...(overview?dawnOwnedCards(overview):dawnCrossroads.initial_cards),...PIRATE_BASIC_IDS.filter(id=>catalog[id])],[overview,catalog]);
+  const owned=useMemo(()=>[...(overview?dawnOwnedCards(overview):dawnCrossroads.initial_cards),...dawnPirateOwnedIds(catalog)],[overview,catalog]);
   const arenaEntry=integratedUi&&mode==='arena';
   const journey:DawnOverview|null=overview??(arenaEntry?newDawnProgress(slot,0):null);
   const unlockIndex=journey?dawnUnlockIndex(journey):0;

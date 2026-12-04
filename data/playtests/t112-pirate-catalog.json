@@ -1,0 +1,484 @@
+[
+  {
+    "id": "pirate_trial_boarding_crew",
+    "name": "승선조",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "지연 +1. 다음 내 턴 시작에 전장에 도착합니다.",
+    "kind": "minion",
+    "attack": 3,
+    "health": 4,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "noEffect"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_muster",
+    "name": "선원소집",
+    "cost": 1,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "1/1 선원 둘을 소환합니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "summon",
+        "cardId": "pirate_trial_muster_sailor",
+        "count": 2
+      }
+    ],
+    "pirateDelay": 0
+  },
+  {
+    "id": "pirate_trial_deck_cannon",
+    "name": "함포사격",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "적 캐릭터 하나를 지정합니다. 지연 +1: 그 대상에게 피해를 5 줍니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "chosen",
+        "amount": 5
+      }
+    ],
+    "targetRule": "enemyCharacter"
+  },
+  {
+    "id": "pirate_trial_grappling_hooks",
+    "name": "숨은 그물",
+    "kind": "secret",
+    "cost": 2,
+    "description": "비밀: 상대가 하수인을 낸 후, 모든 적 하수인을 포박합니다.",
+    "class": "pirate",
+    "rarity": "basic",
+    "trigger": "enemyPlayMinion",
+    "effects": [
+      {
+        "kind": "bind",
+        "target": "enemyMinions"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_musket_volley",
+    "name": "일제사격",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "지연 +1: 모든 적 하수인에게 피해를 2 줍니다.\n삽화와 연출은 선원들의 머스킷 일제사격으로 잡습니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "noEffect"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_deck_shield",
+    "name": "갑판방패병",
+    "cost": 3,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "전리품: 생명력 +3과 도발을 얻습니다.",
+    "kind": "minion",
+    "attack": 3,
+    "health": 3,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "noEffect"
+      }
+    ],
+    "pirateLoot": [
+      {
+        "kind": "buff",
+        "target": "self",
+        "attack": 0,
+        "health": 3
+      },
+      {
+        "kind": "giveKeyword",
+        "target": "self",
+        "keyword": "taunt"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_cargo_hound",
+    "name": "약탈선",
+    "kind": "minion",
+    "cost": 5,
+    "description": "속공. 전리품: 동전을 1개 얻습니다.",
+    "class": "pirate",
+    "rarity": "basic",
+    "attack": 5,
+    "health": 5,
+    "tribe": "none",
+    "keywords": [
+      "rush"
+    ],
+    "pirateLoot": [
+      {
+        "kind": "addCard",
+        "cardId": "__coin",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_emergency_transport",
+    "name": "비상 수송",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "비밀: 상대가 하수인을 낸 후, 내 손의 무작위 하수인 하나의 비용을 4 줄입니다.",
+    "kind": "secret",
+    "trigger": "enemyPlayMinion",
+    "effects": [
+      {
+        "kind": "modifyHandMinions",
+        "discount": 4,
+        "randomOne": true
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_sea_supplies",
+    "name": "해상보급",
+    "cost": 5,
+    "class": "pirate",
+    "rarity": "rare",
+    "description": "지연 +2: 카드를 4장 뽑고 무종족 1/1 하수인 하나를 소환합니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "noEffect"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_twin_pistols",
+    "name": "쌍총",
+    "cost": 4,
+    "class": "pirate",
+    "rarity": "basic",
+    "description": "전리품: 카드를 1장 뽑습니다.",
+    "kind": "weapon",
+    "attack": 2,
+    "durability": 2,
+    "immuneAgainstMinions": true
+  },
+  {
+    "id": "pirate_trial_hidden_reinforcements",
+    "name": "숨겨 둔 증원",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "common",
+    "description": "비밀: 상대가 내 하수인을 처치하면 4/4 선원을 소환합니다.",
+    "kind": "secret",
+    "trigger": "friendlyMinionDied",
+    "needsBoardSpace": true,
+    "effects": [
+      {
+        "kind": "summon",
+        "cardId": "pirate_trial_hidden_sailor",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_loot_striker",
+    "name": "전리품 사수 (임시)",
+    "cost": 3,
+    "class": "pirate",
+    "rarity": "common",
+    "description": "전리품: 적 영웅에게 피해를 3 줍니다.\n시험판에서 임시 이름을 사용하고 정식 표시명은 미확정으로 기록합니다.",
+    "kind": "minion",
+    "attack": 3,
+    "health": 3,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "noEffect"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_deck_ambush",
+    "name": "갑판의 매복",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "common",
+    "description": "적 하수인이 내 영웅을 공격하려 할 때, 공격 피해 전에 그 하수인에게 피해를 6 줍니다. 죽으면 공격을 취소합니다. 살아남으면 공격을 계속 처리합니다.",
+    "kind": "secret",
+    "trigger": "enemyAttackHero",
+    "needsMinionAttacker": true,
+    "effects": [
+      {
+        "kind": "damage",
+        "target": "eventAttacker",
+        "amount": 6
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_loot_giant",
+    "name": "약탈명령",
+    "kind": "spell",
+    "cost": 3,
+    "description": "내 하수인들에게 전리품: 동전을 1개 얻습니다를 추가로 부여합니다.",
+    "class": "pirate",
+    "rarity": "basic",
+    "effects": [
+      {
+        "kind": "grantPirateCoin"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_eat_tangerine",
+    "name": "귤 먹기",
+    "cost": 4,
+    "class": "pirate",
+    "rarity": "common",
+    "description": "지연 +1: 내 영웅의 생명력을 12 회복합니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "noEffect"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_armored_boarders",
+    "name": "중장갑 승선대",
+    "cost": 5,
+    "class": "pirate",
+    "rarity": "common",
+    "description": "지연 +1. 다음 내 턴 시작에 전장에 도착합니다. 돌진.",
+    "kind": "minion",
+    "attack": 5,
+    "health": 4,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "noEffect"
+      }
+    ],
+    "keywords": [
+      "charge"
+    ]
+  },
+  {
+    "id": "pirate_trial_deck_pistol",
+    "name": "갑판 권총",
+    "cost": 2,
+    "class": "pirate",
+    "rarity": "rare",
+    "description": "전리품: 적 영웅에게 피해를 2 줍니다.",
+    "kind": "weapon",
+    "attack": 2,
+    "durability": 1,
+    "immuneAgainstMinions": true
+  },
+  {
+    "id": "pirate_trial_towing_harpoon",
+    "name": "견인 작살",
+    "cost": 3,
+    "class": "pirate",
+    "rarity": "common",
+    "description": "적 하수인 하나를 포박합니다. 지연 +1: 그 하수인을 처치합니다.\n지정한 대상이 전장을 떠나면 예약 처치는 불발됩니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "bind",
+        "target": "chosen"
+      }
+    ],
+    "targetRule": "enemyMinion"
+  },
+  {
+    "id": "pirate_trial_heavy_transport",
+    "name": "갈고리포박선",
+    "kind": "minion",
+    "cost": 7,
+    "description": "전투의 함성: 적 캐릭터를 최대 셋까지 선택하여 포박합니다.",
+    "class": "pirate",
+    "rarity": "rare",
+    "attack": 6,
+    "health": 6,
+    "tribe": "none",
+    "pirateDelay": 0,
+    "maxBattlecryTargets": 3,
+    "battlecry": [
+      {
+        "kind": "bindSelected"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_ironclad_captain",
+    "name": "철갑선",
+    "kind": "minion",
+    "cost": 5,
+    "description": "도발. 지연 +2.",
+    "class": "pirate",
+    "rarity": "rare",
+    "attack": 8,
+    "health": 8,
+    "tribe": "none",
+    "keywords": [
+      "taunt"
+    ],
+    "pirateDelay": 2
+  },
+  {
+    "id": "pirate_trial_hook_sailor",
+    "name": "갈고리 선원",
+    "cost": 3,
+    "class": "pirate",
+    "rarity": "rare",
+    "description": "전투의 함성: 적 하수인 하나를 포박합니다. 이미 포박되었으면 대신 처치합니다.",
+    "kind": "minion",
+    "attack": 3,
+    "health": 3,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "destroy",
+        "target": "chosen",
+        "condition": {
+          "kind": "chosenFrozen"
+        }
+      },
+      {
+        "kind": "bind",
+        "target": "chosen",
+        "condition": {
+          "kind": "chosenFrozen",
+          "negate": true
+        }
+      }
+    ],
+    "targetRule": "enemyMinion"
+  },
+  {
+    "id": "pirate_trial_advance_boarder",
+    "name": "선발 승선병",
+    "cost": 1,
+    "class": "pirate",
+    "rarity": "epic",
+    "description": "지연 +1. 다음 내 턴 시작에 전장에 도착합니다. 돌진.",
+    "kind": "minion",
+    "attack": 3,
+    "health": 1,
+    "tribe": "pirate",
+    "battlecry": [
+      {
+        "kind": "noEffect"
+      }
+    ],
+    "keywords": [
+      "charge"
+    ]
+  },
+  {
+    "id": "pirate_trial_broadside",
+    "name": "함포 대일제사격",
+    "cost": 5,
+    "class": "pirate",
+    "rarity": "epic",
+    "description": "지연 +2: 모든 적 하수인에게 피해를 5 줍니다.",
+    "kind": "spell",
+    "effects": [
+      {
+        "kind": "noEffect"
+      }
+    ],
+    "pirateDelay": 2
+  },
+  {
+    "id": "pirate_trial_ironclad_assault",
+    "name": "돌격선",
+    "kind": "minion",
+    "cost": 8,
+    "description": "속공. 전리품: 이 하수인의 생명력을 모두 회복합니다.",
+    "class": "pirate",
+    "rarity": "epic",
+    "attack": 7,
+    "health": 7,
+    "tribe": "none",
+    "keywords": [
+      "rush"
+    ],
+    "pirateLoot": [
+      {
+        "kind": "healFull",
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_fleet_commander",
+    "name": "함대 지휘관",
+    "cost": 7,
+    "class": "pirate",
+    "rarity": "legendary",
+    "description": "이 하수인이 전장에 있는 동안, 내가 새로 사용하는 카드의 지연 효과가 즉시 발동합니다.\n이미 예약된 효과는 예정대로 처리합니다. 턴 종료 예약인 함포 대일제사격에는 적용하지 않습니다. 뛰어난 리더십으로 선원들이 명령을 즉시 수행한다는 콘셉트입니다.",
+    "kind": "minion",
+    "attack": 4,
+    "health": 5,
+    "tribe": "none",
+    "battlecry": [
+      {
+        "kind": "noEffect"
+      }
+    ]
+  },
+  {
+    "id": "pirate_trial_muster_sailor",
+    "name": "선원",
+    "kind": "minion",
+    "class": "pirate",
+    "cost": 0,
+    "rarity": "basic",
+    "collectible": false,
+    "description": "",
+    "attack": 1,
+    "health": 1,
+    "tribe": "pirate"
+  },
+  {
+    "id": "pirate_trial_hidden_sailor",
+    "name": "선원",
+    "kind": "minion",
+    "class": "pirate",
+    "cost": 0,
+    "rarity": "basic",
+    "collectible": false,
+    "description": "",
+    "attack": 4,
+    "health": 4,
+    "tribe": "pirate"
+  },
+  {
+    "id": "pirate_trial_supply_token",
+    "name": "보급 증원",
+    "kind": "minion",
+    "class": "pirate",
+    "cost": 0,
+    "rarity": "basic",
+    "collectible": false,
+    "description": "",
+    "attack": 1,
+    "health": 1,
+    "tribe": "none"
+  }
+]

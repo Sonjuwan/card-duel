@@ -18,6 +18,14 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   for(const a of p.board)if(a.attacksRemaining>0&&a.attack>0&&a.attackBlockedThrough===undefined&&a.frozenThroughTurn===undefined&&(a.silenced||!(s.catalog[a.cardId].kind==='minion'&&(s.catalog[a.cardId] as import('./types.ts').MinionCard).noAttack)))for(const target of attackTargets)if(target.kind==='minion'||canAttackHeroOnEntry(a,s.turn))list.push({type:'attack',attackerId:a.instanceId,target});
   if(p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined)for(const target of attackTargets)list.push({type:'heroAttack',target});
   function addCardActions(card:Card,instanceId:string,position:number|undefined,choice?:number){
+    if(card.kind==='minion'&&card.maxBattlecryTargets){
+      const legal=availableTargets(s,actor,'enemyCharacter').sort((a,b)=>{
+        const priority=(c:Character)=>c.kind==='minion'?c.minion.attack:s.players[c.player].heroAttack+(s.players[c.player].weapon?.attack??0);
+        return priority(b)-priority(a);
+      });
+      list.push({type:'playCard',instanceId,position:position===undefined?undefined:boardSlotForIndex(s,actor,position),targets:legal.slice(0,card.maxBattlecryTargets).map(toTarget)});
+      return;
+    }
     const rule=effectiveTargetRule(card,p.cardsPlayedThisTurn>0,choice,{player:p,turn:s.turn});
     const legal=targets(s,actor,rule,card.kind==='minion'||card.kind==='weapon',card.kind==='spell',position);
     const paired=legal.length>1&&spellSelectsTwoTargets(card,choice);
@@ -30,7 +38,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   }
   for(const h of p.hand){
     const card=s.catalog[h.cardId];
-    if(currentCost(card,s.catalog,actor,[s.players[0].board,s.players[1].board],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{handCount:p.hand.length,health:p.health,nextSpellDiscount:p.nextSpellDiscount,freeSpellsThisTurn:p.freeSpellsThisTurn,maxHealth:p.maxHealth,reservedCosts:p.reservedCosts,deployments:p.deployments,playedMinionTribes:p.playedMinionTribes,playedCosts:p.playedCosts,turn:s.turn})>p.mana)continue;
+    if(currentCost(card,s.catalog,actor,[s.players[0].board,s.players[1].board],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{...p,handCount:p.hand.length,turn:s.turn,zeroCostCopy:h.zeroCostCopy})>p.mana)continue;
     if(card.kind==='minion'&&boardSize(s,actor)>=7)continue;
     const choices=card.kind==='spell'||card.kind==='minion'?card.choices:undefined;
     const position=card.kind==='minion'?Math.floor(p.board.length/2):undefined;
@@ -44,13 +52,27 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
 export function simulate(catalog:Catalog,decks:[Deck,Deck],seed:number,onStep?:(state:GameState,action:Action)=>void):GameState{
   let s=createGame(catalog,decks,{seed}),botSeed=seed^0x12345678;
   const next=()=>{botSeed=(Math.imul(botSeed,1664525)+1013904223)>>>0;return botSeed/4294967296;};
+  let turn=s.turn;
+  const playedCopies=new Set<string>();
   for(let i=0;i<600;i++){
     if(s.phase==='finished')return s;
     const actor=s.phase==='mulligan'?(s.players[0].mulliganDone?1:0):s.activePlayer;
-    const options=candidates(s,actor);for(let j=options.length-1;j>0;j--){const k=Math.floor(next()*(j+1));[options[j],options[k]]=[options[k],options[j]];}
+    if(turn!==s.turn){turn=s.turn;playedCopies.clear();}
+    const optionCopy=(action:Action)=>{
+      if(action.type!=='playCard')return;
+      const card=s.players[actor].hand.find(card=>card.instanceId===action.instanceId);
+      if(card?.zeroCostCopy)return card.cardId;
+    };
+    // The test agent should sample varied actions, even when a spell can be
+    // recovered at zero cost again during the same turn.
+    const options=candidates(s,actor).filter(action=>{
+      const id=optionCopy(action);
+      return !id||!playedCopies.has(id);
+    });
+    for(let j=options.length-1;j>0;j--){const k=Math.floor(next()*(j+1));[options[j],options[k]]=[options[k],options[j]];}
     if(s.phase==='playing')options.push({type:'endTurn'});
     let done=false;
-    for(const action of options){try{s=applyAction(s,actor,action);onStep?.(s,action);done=true;break;}catch(e){if(!(e instanceof RuleError))throw e;}}
+    for(const action of options){try{const id=optionCopy(action);s=applyAction(s,actor,action);if(id)playedCopies.add(id);onStep?.(s,action);done=true;break;}catch(e){if(!(e instanceof RuleError))throw e;}}
     if(!done)throw new Error('No legal simulation action');
   }
   throw new Error('Simulation exceeded 600 actions');

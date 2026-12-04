@@ -64,7 +64,7 @@ function namedDeck(seed:SeedDeck):Deck{
 }
 export function dawnDeckPool(unlockIndex:number,catalog?:Catalog):string[]{
   if(!Number.isInteger(unlockIndex)||unlockIndex<0||unlockIndex>dawnRewardIds.length)throw new Error('잘못된 카드 해금 범위');
-  return [...journeyCards.slice(0,dawnCrossroads.initial_cards.length+unlockIndex),...PIRATE_BASIC_IDS.filter(id=>catalog?.[id])];
+  return [...journeyCards.slice(0,dawnCrossroads.initial_cards.length+unlockIndex),...dawnPirateOwnedIds(catalog)];
 }
 export function validateDawnPlayerDeck(deck:Deck,catalog:Catalog,unlockIndex:number):void{
   validateDeck(deck,catalog);
@@ -74,8 +74,17 @@ export function validateDawnPlayerDeck(deck:Deck,catalog:Catalog,unlockIndex:num
 
 /** Resolve a frozen battle ticket to its exact design candidate. Arena cards
  * are recalculated from that ticket's ownership, never the latest ownership. */
+function pirateBasicIds(catalog?:Catalog):readonly string[]{
+  if(!catalog?.pirate_trial_grappling_hooks)return [];
+  if(catalog.pirate_trial_grappling_hooks.kind!=='secret')return PIRATE_BASIC_IDS;
+  return PIRATE_BASIC_IDS.map(id=>id==='pirate_trial_sea_supplies'?'pirate_trial_loot_giant':id);
+}
+// Keep formerly unlocked cards valid in existing campaign decks.
+export function dawnPirateOwnedIds(catalog?:Catalog):string[]{
+  return [...new Set([...pirateBasicIds(catalog),...PIRATE_BASIC_IDS])].filter(id=>catalog?.[id]);
+}
 function pirateOpponent(deck:Deck,catalog:Catalog,offset:number):Deck{
-  const options=PIRATE_BASIC_IDS.filter(id=>catalog[id]);
+  const options=pirateBasicIds(catalog).filter(id=>catalog[id]);
   requireRule(options.length===PIRATE_BASIC_IDS.length,'해적 기본 카드가 누락되었습니다.');
   const replacements=[...options.slice(offset),...options.slice(0,offset)].flatMap(id=>[id,id]);
   let next=0;
@@ -110,7 +119,7 @@ export function dawnOpponentDeck(battle:DawnBattle,catalog:Catalog):{id:string;d
   }
   const themed=(battle.opponentRevision===2||battle.opponentRevision===3)?stageOriginals(base,catalog,stage,seed.id,themes):base;
   const deck=battle.opponentRevision===3?pirateOpponent(themed,catalog,battle.seed%PIRATE_BASIC_IDS.length):themed;
-  if(battle.opponentRevision===3)for(const id of PIRATE_BASIC_IDS)pool.add(id);
+  if(battle.opponentRevision===3)for(const id of pirateBasicIds(catalog))pool.add(id);
   const special=deck.cards.filter(id=>exclusiveCards.has(id));
   if(deck.cards.length!==30||special.some(id=>!allowedExclusive.has(id))||
     special.length!==(mode==='boss'?data.boss_ai_op_copies:data.ordinary_ai_op_copies)||

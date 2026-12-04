@@ -18,12 +18,16 @@ export function prairieStage(id:number){
 export function prairieAiLevel(stage:number):1|2|3|4|5{
   return ([1,2,3,4,5] as const)[Math.floor((prairieStage(stage).id-1)/3)];
 }
-export function prairieOwned(progress:PrairieProgress){
-  return [...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)];
+export function prairieOwned(progress:PrairieProgress,catalog?:Catalog){
+  const owned=[...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)];
+  const order=catalog?.pirate_trial_loot_giant;
+  // This slot became a Basic card. Preserve the prior starter and reward IDs.
+  if(order?.kind==='spell'&&order.rarity==='basic'&&!owned.includes(order.id))owned.push(order.id);
+  return owned;
 }
 export function validatePrairieDeck(catalog:Catalog,deck:Deck,progress:PrairieProgress){
   validateDeck(deck,catalog);
-  const owned=new Set(prairieOwned(progress));
+  const owned=new Set(prairieOwned(progress,catalog));
   if(deck.heroClass==='rogue'||deck.cards.some(id=>!owned.has(id)))throw Error('초원길에서 아직 사용할 수 없는 카드가 있습니다.');
 }
 const expand=(counts:Record<string,number|undefined>)=>Object.entries(counts).flatMap(([id,copies])=>{
@@ -109,7 +113,7 @@ export function setupPrairie(base:Catalog,progress:PrairieProgress,deck:Deck,tic
   const opponent={heroClass:candidate.heroClass as HeroClass,
     cards:boss?[...expand(stage.boss.fixed),...allowed]:expand(stage.opponents.find(item=>item.id===ticket.opponentId)!.cards)};
   validateDeck(opponent,catalog,new Set(allowed));
-  const pool=prairieOwned(progress);
+  const pool=prairieOwned(progress,catalog);
   const seats:[GameSeatOptions,GameSeatOptions]=[{generationPool:pool},
     {exclusiveDeckIds:allowed,generationPool:pool,...(boss?{power:prairiePower(stage)}:{})}];
   return {catalog,opponent,seats,name:candidate.name,portraitId:prairieRival(ticket)?.regionalMinionId};

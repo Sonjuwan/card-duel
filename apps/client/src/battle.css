@@ -125,3 +125,15 @@ body{background:radial-gradient(ellipse at 50% 0%,#352b27,#13171f 70%);backgroun
 .choice-window[role="dialog"]{overscroll-behavior:contain}
 .choice-window[role="dialog"]>button{min-height:44px;flex-shrink:0}
 .choice-window[role="dialog"]:focus-visible{outline:3px solid #ffe7ab;outline-offset:-6px}
+
+.multi-battlecry-controls {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%,-50%);
+  display: flex;
+  gap: .4rem;
+  white-space: nowrap;
+}
+.multi-battlecry-controls button { padding: .3rem .6rem; }

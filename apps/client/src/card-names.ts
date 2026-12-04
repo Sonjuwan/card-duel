@@ -1,5 +1,6 @@
 import {createContext,useContext} from 'react';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
+import oldClassCards from '../../../data/cards/v0.33.0.json' with {type:'json'};
 import selectedNames from '../../../data/designs/t2350/card-names.json' with {type:'json'};
 import nameChanges from '../../../data/designs/t2350/changes.json' with {type:'json'};
 import chapterNames from '../../../data/prairie/story/presentation-names.json' with {type:'json'};
@@ -16,11 +17,14 @@ const wayruneNames:Readonly<Partial<Record<string,string>>>={
   big_game_hunter:'거인 사냥꾼',
   ...chapterNames,
 };
+const preT112Names=new Map(oldClassCards.map(card=>[card.id,card.name]));
 const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));
 
 /** Prefer the Wayrune presentation labels, then the existing T2350 name policy. */
 export const ClassicNamesContext=createContext(true);
 export function displayCardName(card:Card,classic:boolean):string{
+  const oldName=preT112Names.get(card.id);
+  if(oldName!==undefined&&oldName!==card.name)return card.name;
   const name=wayruneNames[card.id];
   if(name)return name;
   if(t2350Names[card.id]===card.name)return card.name;

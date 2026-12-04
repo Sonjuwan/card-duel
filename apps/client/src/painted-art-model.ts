@@ -22,6 +22,9 @@ const variants:Partial<Record<ArtSubject,readonly PaintedAsset[]>>={
 };
 // Stable id-to-painting overrides for distinctive cards. No rule values consulted.
 export const PAINTED_OVERRIDES:Readonly<Record<string,PaintedAsset>>={
+  requiem_soul:'holy',
+  twin_flame_elemental:'holy-healing',
+  rift_lord_imp:'shadow',
   field_medic:'classic-field-medic',
   herb_doctor:'classic-herb-doctor',
   dawn_cleric:'classic-dawn-cleric',

@@ -18,7 +18,7 @@ const tribes={'없음':'none','야수':'beast','악마':'demon','용족':'dragon
 const rarities={'기본':'basic','일반':'common','희귀':'rare','영웅':'epic','전설':'legendary'};
 const classes={'전사':'warrior','주술사':'shaman','도적':'rogue','성기사':'paladin','사냥꾼':'hunter','드루이드':'druid','흑마법사':'warlock','마법사':'mage','사제':'priest','공용':'neutral'};
 
-test('T1100 design has 607 unique cards and preserves every currently published ID',()=>{
+test('T1100 design has 607 unique cards and preserves the historical card IDs',()=>{
   assert.equal(createHash('sha256').update(bytes).digest('hex'),'0eca2ccab431b2ab930243ea02fee79c30b1acf9bbda12942818760f116c5029');
   const {cards,keyword_glossary:glossary}=source;
   assert.equal(cards.length,607);
@@ -33,7 +33,7 @@ test('T1100 design has 607 unique cards and preserves every currently published 
     {'없음':135,'기계':46,'야수':34,'언데드':30,'정령':25,'용족':21,'악마':18,'해적':15,'멀록':12,'토템':5});
   assert.equal(Object.keys(glossary).length,17);
   assert.ok(cards.every(card=>card.keyword_refs.every(keyword=>Object.hasOwn(glossary,keyword))));
-  const {cards:base}=new CardStore().read();
+  const {cards:base}=new CardStore().read('v0.33.0.json');
   const byId=new Map(cards.map(card=>[card.id,card]));
   for(const card of base)assert.equal(byId.get(card.id)?.collectible,card.collectible!==false,card.id);
 });

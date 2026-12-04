@@ -1,10 +1,10 @@
 import { createCatalog,HERO_TOKENS,HERO_CLASSES,PLAYABLE_HERO_CLASSES } from '../../../packages/engine/src/index.ts';
 import type { Catalog,HeroClass,Keyword,Tribe } from '../../../packages/engine/src/index.ts';
-import {PIRATE_CARDS,PIRATE_TOKENS} from '../../../packages/engine/src/pirate-cards.ts';
+import {PIRATE_CARDS,PIRATE_TOKENS,T112_PIRATE_CATALOG} from '../../../packages/engine/src/pirate-cards.ts';
 export let catalog:Catalog={};
 export const selectableHeroes=()=>catalog.pirate_trial_boarding_crew?PLAYABLE_HERO_CLASSES:HERO_CLASSES;
 export let catalogHash='';
-export function loadPublicCatalog(raw:unknown,hash:string,pirate=false){if(!/^[a-f0-9]{64}$/.test(hash))throw new Error('카탈로그 버전 확인 실패');catalog={...createCatalog(pirate&&Array.isArray(raw)?[...raw,...PIRATE_CARDS,...PIRATE_TOKENS]:raw),...Object.fromEntries(HERO_TOKENS.map(c=>[c.id,c]))};catalogHash=hash;}
+export function loadPublicCatalog(raw:unknown,hash:string,pirate=false){if(!/^[a-f0-9]{64}$/.test(hash))throw new Error('카탈로그 버전 확인 실패');catalog={...createCatalog(pirate&&Array.isArray(raw)?[...raw,...(raw.some(card=>card?.id==='requiem_soul')?T112_PIRATE_CATALOG:[...PIRATE_CARDS,...PIRATE_TOKENS])]:raw),...Object.fromEntries(HERO_TOKENS.map(c=>[c.id,c]))};catalogHash=hash;}
 export const className:Record<HeroClass,string>={pirate:'해적',warrior:'전사',shaman:'주술사',rogue:'도적',paladin:'성기사',hunter:'사냥꾼',druid:'드루이드',warlock:'흑마법사',mage:'마법사',priest:'사제'};
 export const keywords:Record<Keyword,string>={taunt:'도발',charge:'돌진',rush:'속공',divineShield:'천상의 보호막',windfury:'질풍',stealth:'은신',poisonous:'독성',lifesteal:'생명력 흡수'};
 export const tribes:Record<Tribe,string>={beast:'야수',demon:'악마',dragon:'용족',murloc:'멀록',pirate:'선원',totem:'토템',mech:'기계',undead:'언데드',elemental:'정령',none:''};

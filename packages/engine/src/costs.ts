@@ -7,7 +7,8 @@ export function costReservationMatches(card:Card,r:ReservedCost,turn:number):boo
 }
 
 /** Calculate the current price using only public board/weapon data. Used by both server and UI. */
-export function currentCost(card:Card,catalog:Catalog,owner:PlayerId,boards:[Minion[],Minion[]],weapon:Weapon|null,discount=0,nextSecretFree=false,minionsPlayed=0,context:{handCount?:number;health?:number;maxHealth?:number;nextSpellDiscount?:number;freeSpellsThisTurn?:boolean;reservedCosts?:ReservedCost[];deployments?:Deployment[];playedMinionTribes?:Tribe[];playedCosts?:PlayedCosts;turn?:number}={}):number {
+export function currentCost(card:Card,catalog:Catalog,owner:PlayerId,boards:[Minion[],Minion[]],weapon:Weapon|null,discount=0,nextSecretFree=false,minionsPlayed=0,context:{handCount?:number;health?:number;maxHealth?:number;nextSpellDiscount?:number;freeSpellsThisTurn?:boolean;reservedCosts?:ReservedCost[];deployments?:Deployment[];playedMinionTribes?:Tribe[];playedCosts?:PlayedCosts;turn?:number;halfNextSpell?:true;highestSpellBaseCost?:number;friendlyDeathsByTribe?:Partial<Record<Tribe,number>>;zeroCostCopy?:true}={}):number {
+  if(context.zeroCostCopy)return 0;
   if(nextSecretFree&&card.kind==='secret')return 0;
   let cost=card.cost;
   const kind=card.kind==='coin'||card.kind==='secret'?'spell':card.kind;
@@ -38,10 +39,12 @@ export function currentCost(card:Card,catalog:Catalog,owner:PlayerId,boards:[Min
   for(const a of modifiers)if(a.minimum!==undefined)cost=Math.max(Math.min(cost,a.minimum),cost+a.amount);
   cost-=discount;
   if(kind==='spell')cost-=context.nextSpellDiscount??0;
+  if(card.kind==='spell'&&card.mourningTribe)cost-=context.friendlyDeathsByTribe?.[card.mourningTribe]??0;
   if(card.kind==='minion'&&card.discountByWeaponAttack)cost-=weapon?.attack??0;
   if(card.kind==='minion'){
     const before=cost;
     if(card.discountWithWeapon&&weapon)cost-=card.discountWithWeapon;
+    if(card.discountBy==='highestSpellCost')cost-=context.highestSpellBaseCost??0;
     if(card.discountBy==='boardCount')cost-=boards[0].length+boards[1].length;
     if(card.discountBy==='otherHandCards')cost-=Math.max(0,(context.handCount??1)-1);
     if(card.discountBy==='deployedTypes')cost-=2*deployedTypes(context.deployments,catalog,card.id).length;
@@ -53,5 +56,6 @@ export function currentCost(card:Card,catalog:Catalog,owner:PlayerId,boards:[Min
     const amount=r.amount+(r.bonusAtCost!==undefined&&card.cost>=r.bonusAtCost?Math.sign(r.amount):0);
     cost=amount<0?Math.max(Math.min(cost,r.minimum??0),cost+amount):cost+amount;
   }
+  if(card.kind==='spell'&&context.halfNextSpell)cost=Math.ceil(cost/2);
   return Math.max(0,cost);
 }
