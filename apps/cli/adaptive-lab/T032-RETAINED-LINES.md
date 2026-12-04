@@ -20,3 +20,13 @@ private=/workspace/scratch/t032-private
 mode=opening-retained-line-v033-shaman-opponent90-screen
 T032_COMPARISON_WORKERS=2 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 252 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+## 개발 예선 결과
+
+실행 코드 `0ffee45`, Node v24.22.3. 신규 1,008경기, 재사용 0건, 유효 252묶음을 끝냈다. 승점 차이는 **+0.20%p**, 묶음 단위 95% 근사 구간은 **−0.19~+0.59%p**였다. 한 묶음의 승점이 올랐고 나머지 251묶음은 같았다. 504개 좌석 쌍 중 62쌍에서 행동열이 달랐다. 그중 61쌍은 같은 승점을 냈다.
+
+후보가 이전 수순의 첫 행동을 현재 탐색에 다시 찾은 횟수는 3,437회다. 재평가 중 해당 첫 행동의 최고 점수를 갱신한 횟수는 4,633회이며 하나의 수순 안에서 여러 번 갱신할 수 있다. 대조군 CPU는 232.688초, 후보는 234.231초였다. 사전 기준에 미달해 기존 정책을 쓰고 독립 검증은 열지 않았다. 실행 후 추가한 탐색 노드 타입 주석은 런타임 동작을 바꾸지 않는다.
+
+승점이 바뀐 시드 `4132225896`의 주술사 어그로 대 주술사 미드레인지 선공을 재생했다. 11턴의 첫 차이에서 대조군은 영웅 능력을 썼고 후보는 검 제작의 대가로 상대 영웅을 공격했다. 동일 선공 대진은 0점에서 1점이 됐다. 후공 대진은 행동과 승점이 모두 같았다.
+
+재개 파일은 `/workspace/scratch/t032-private/opening-retained-line-v033-shaman-opponent90-screen.json`이다. SHA-256은 `36d13a57f441723a0befa96e85c8a7a36e43ee8746e463645110426a9c80d969`이다.

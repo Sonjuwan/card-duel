@@ -124,3 +124,9 @@ mode=opening-pirate-scheduled-board-v033-opponent90-holdout
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1296 '' "$mode" "$private/wayrune-v0.33.0.json"
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1296 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+### 예약 상태 중복 제거 재생
+
+동결된 개발 표본의 12묶음·24좌석에서 기존 승점과 행동열 차이를 재현했다. 138개 판단 위치에서 기존 탐색 키가 순서나 위치가 다른 예약 상태를 460번 합쳤다. 공개 전투 응답 후보를 고르는 키에서는 20개 위치에서 23번 합쳤다. 예약 순서와 슬롯을 구분해 같은 위치를 다시 평가했을 때 탐색 후보의 첫 행동은 두 경기에서, 공개 응답 후보의 첫 행동은 한 경기에서 달라졌다.
+
+세 경우에 바뀐 행동을 한 번만 강제하고 기존 해적 정책으로 끝까지 재생했다. 탐색 후보의 두 경우는 다음 자기 턴의 전장까지 같아졌다. 공개 응답 후보의 시드 `1302194498`은 다음 턴에 수송선 호위병 4/5 대신 동굴 거인 6/7을 남겼지만 패배 턴과 영웅 생명력은 같았다. 세 경기 모두 패배했고, 예약 키 변경은 별도 승점 시험으로 넘기지 않았다.
