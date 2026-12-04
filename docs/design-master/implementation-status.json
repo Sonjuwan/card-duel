@@ -3358,6 +3358,16 @@
       "area": "마법사 카드",
       "scope": "얼음 보호막을 빅스펠 지원 비밀로, 눈보라와 불덩이 작렬을 각각 다른 빅스펠로 교체한다. 적 전장 정리는 불기둥, 전체 빙결은 얼음 회오리가 맡는다. 개별 사양 및 게임 적용 대기.",
       "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "I209",
+      "decisionId": "D340",
+      "taskId": "T093",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "마법사 카드",
+      "scope": "불덩이 작렬 대체 주문은 이번 게임에서 내가 사용한 서로 다른 주문 둘을 골라 각각 0코스트 복사본으로 손에 가져온다. 게임 적용 대기.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }

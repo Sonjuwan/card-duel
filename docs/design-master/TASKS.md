@@ -683,3 +683,5 @@ T002·T065·T070·T088의 통합 명령 범위를 이 채팅의 코덱스 개발
 T091 · D338 · REVIEW_REQUIRED. 다섯 후보의 역할과 대체안을 비교하고 비밀 6종 및 비용 분포를 점검한다. [마법사 설계 DB](cards/d160-mage-big-spell.json)
 
 T092 · D339 · REVIEW_REQUIRED. 기존 역할과 마나 커브를 기준으로 세 대체 사양을 검토한다. [마법사 설계 DB](cards/d160-mage-big-spell.json)
+
+T093 · D340 · REVIEW_REQUIRED. 과거 주문 선택 및 복사본의 비용·손패 보존 판정을 검토한다. [카드 설계 DB](cards/d160-mage-big-spell.json)
