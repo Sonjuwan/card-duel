@@ -152,3 +152,5 @@ D345 · 영혼의 투영 3코·1/1 및 추적 위치 이동 확정. 결계 정�
 D346 · 냉기 돌풍 교체 사양을 확정했다. D347에서 이름과 비용 보정 순서를 결정했다. [냉기 돌풍 교체 명세](cards/d346-mage-next-spell-half.json)
 
 D347 · D346의 이름·다른 비용 보정과의 순서 결정 완료. [룬 세공사 명세](cards/d346-mage-next-spell-half.json)
+
+D354 · 기본 두 자리 및 리메이크 세 장의 세부안 검토. [설계 DB](cards/d354-pirate-roster.json)

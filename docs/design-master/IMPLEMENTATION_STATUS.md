@@ -1018,3 +1018,5 @@ I221 · T102 · D351 · DOCUMENTED. 게임 적용 대기. [해적 카드 명세]
 I222 · T051 · D352 · DOCUMENTED. 18곡 배정을 기획서에 기록했다. 기준 공개판 v0.393.0에서 이 배정의 구현·배포는 확인되지 않았다. 음원 확보, 화면별 재생·음량·크레디트, 정식 배포 검증 대기. [18곡 배정·음원 출처](audio/d269-region-music.json)
 
 I223 · T103 · D353 · DOCUMENTED. v0.393.0 초원길은 새 경기에서 스테이지 번호+2, 소보스는 추가 +2, 상한 15를 적용한다. 체크포인트는 저장된 경기 입력의 난이도로 복원한다. 중챕터별 배정은 설계 확정, 구현·배포 대기. [확인한 정식 소스](https://github.com/Sonjuwan/card-duel/blob/3775a7cd421eeb8ac2abf17f2dd22384e10b58de/apps/client/src/PrairiePlaytest.tsx#L103-L125) · [설계 DB](prairie/d353-chapter-one-ai-levels.json)
+
+I224 · T104 · D354 · DOCUMENTED. 게임 적용 대기. [설계 DB](cards/d354-pirate-roster.json)

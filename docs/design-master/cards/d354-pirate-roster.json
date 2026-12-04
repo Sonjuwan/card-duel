@@ -1,0 +1,41 @@
+{
+  "decisionId": "D354",
+  "taskId": "T104",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "changes": {
+    "pirate_trial_cargo_hound": {
+      "action": "retireFromActivePool"
+    },
+    "pirate_trial_emergency_transport": {
+      "trigger": "enemyPlayMinion",
+      "target": "randomFriendlyHandMinion",
+      "discount": 4,
+      "consumeWithoutTarget": true
+    },
+    "pirate_trial_hidden_reinforcements": {
+      "summon": "pirate_trial_hidden_sailor",
+      "attack": 4,
+      "health": 4
+    },
+    "pirate_trial_towing_harpoon": {
+      "rarity": "common"
+    }
+  },
+  "remakeDetailsPending": [
+    "pirate_trial_heavy_transport",
+    "pirate_trial_ironclad_captain",
+    "pirate_trial_ironclad_assault"
+  ],
+  "openBasicSlots": [
+    "spellFromD350",
+    "formerCargoHound"
+  ],
+  "assignedCounts": {
+    "basic": 8,
+    "common": 6,
+    "rare": 5,
+    "epic": 3,
+    "legendary": 1
+  }
+}
