@@ -707,3 +707,5 @@ T099 · D347 · REQUESTED. T098에 룬 세공사 명칭, 다른 보정 후 절�
 T100 · D348 · REQUESTED. 슬롯 교체, 하수인을 낸 뒤의 전체 적 포박, 비밀 수 검증. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)
 
 T051 · D349. 선정한 두 완곡을 덱 편집과 카드 도감에서 각각 재생하고 메뉴 효과음과의 음량 및 크레디트를 검증한다. [음악 설계 DB](audio/d269-region-music.json)
+
+T101 · D350 · REQUESTED. 비용·지연 변경 및 등급 이동 반영. 기본 주문 교체는 세부 승인 후 진행. [해적 개편 명세](cards/d350-pirate-spell-revision.json)

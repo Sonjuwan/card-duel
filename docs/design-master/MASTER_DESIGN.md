@@ -135,3 +135,5 @@ D347 · D346 하수인의 이름은 룬 세공사다. 3코 1/1. 다음 주문의
 D348 · 갈고리 투척 자리를 숨은 그물(기본, 2코 비밀)로 교체한다. 상대가 하수인을 낸 후, 모든 적 하수인을 포박한다. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)
 
 D349 · 여명의 길목 덱 편집은 Kevin MacLeod의 〈Canon in D for Autoharp〉(5분 40초), 카드 도감은 Alexander Nakarada의 〈Fantasy Ambience〉(16분 11초)를 사용한다. [음악 설계 DB](audio/d269-region-music.json)
+
+D350 · 일제사격 3→2코, 선원소집 2→1코, 함포사격은 2코·적 하나에게 피해 5·지연 +2로 변경. 전리품 거인을 제외하고 해상보급을 일반으로 이동한다. 기본 빈자리의 신규 주문 세부안은 미확정. [해적 개편 명세](cards/d350-pirate-spell-revision.json)

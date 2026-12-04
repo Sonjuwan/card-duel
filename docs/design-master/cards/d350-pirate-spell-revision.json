@@ -1,0 +1,31 @@
+{
+  "decisionId": "D350",
+  "taskId": "T101",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "changes": {
+    "pirate_trial_musket_volley": {
+      "cost": 2
+    },
+    "pirate_trial_muster": {
+      "cost": 1
+    },
+    "pirate_trial_deck_cannon": {
+      "cost": 2,
+      "delayOwnerTurns": 2,
+      "damage": 5,
+      "target": "enemyCharacter"
+    },
+    "pirate_trial_sea_supplies": {
+      "rarity": "common"
+    },
+    "pirate_trial_loot_giant": {
+      "action": "retireFromActivePool"
+    }
+  },
+  "openSlot": {
+    "rarity": "basic",
+    "kind": "spell",
+    "details": "PENDING"
+  }
+}

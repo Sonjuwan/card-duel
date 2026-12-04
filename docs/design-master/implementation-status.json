@@ -3522,6 +3522,16 @@
       "area": "메뉴 음악",
       "scope": "덱 편집과 카드 도감의 두 곡과 이용 조건을 기록했다. 음원 길이 확인 완료. 게임 적용 및 화면별 음량 검증 대기.",
       "evidence": "audio/d269-region-music.json"
+    },
+    {
+      "id": "I220",
+      "taskId": "T101",
+      "decisionId": "D350",
+      "area": "해적 카드",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "scope": "일제사격 3→2코, 선원소집 2→1코, 함포사격은 2코·적 하나에게 피해 5·지연 +2로 변경. 전리품 거인을 제외하고 해상보급을 일반으로 이동한다. 기본 빈자리의 신규 주문 세부안은 미확정.",
+      "evidence": "cards/d350-pirate-spell-revision.json"
     }
   ]
 }

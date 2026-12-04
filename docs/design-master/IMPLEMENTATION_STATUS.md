@@ -1010,3 +1010,5 @@ I217 · T099 · D347 · DOCUMENTED. 이름 및 계산 순서 확정. 게임 적�
 I218 · T100 · D348 · DOCUMENTED. 숨은 그물 정식판 구현 대기. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)
 
 I219 · T051 · D349 · DOCUMENTED. 덱 편집과 카드 도감의 두 곡과 이용 조건을 기록했다. 음원 길이 확인 완료. 게임 적용 및 화면별 음량 검증 대기. [음악 설계 DB](audio/d269-region-music.json)
+
+I220 · T101 · D350 · DOCUMENTED. 해적 주문·등급 변경 설계 기록. 게임 적용 대기. [해적 개편 명세](cards/d350-pirate-spell-revision.json)
