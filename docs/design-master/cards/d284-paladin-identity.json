@@ -6,9 +6,14 @@
   "identity": "기사의 무장과 성직자의 신성한 축복을 함께 다룬다.",
   "relatedDecisions": [
     "D084",
-    "D314"
+    "D314",
+    "D127",
+    "D316",
+    "D319"
   ],
   "source": "SOURCES.md#d284--성기사-유지",
   "taskId": "T002",
-  "representativeMechanic": "d314-paladin-joust.json"
+  "representativeMechanic": "d314-paladin-joust.json",
+  "organization": "왕실 기사단",
+  "bigDeckMechanic": "D127 결투. 양측 덱에서 하수인이 나와 서로 교전한다."
 }

@@ -6,9 +6,15 @@
   "identity": "여러 부족이 연합해 싸우는 야만성",
   "politicalStructure": "독립된 부족들의 연합",
   "unresolved": [
-    "기계 종족과의 연결",
-    "부족 연합과 변경 수비대의 구체적 관계"
+    "기계 종족과의 연결"
   ],
   "source": "SOURCES.md#d283--전사의-부족-연합",
-  "taskId": "T002"
+  "taskId": "T002",
+  "frontierCommand": {
+    "decisionId": "D319",
+    "status": "CONFIRMED",
+    "organization": "독립된 부족들은 평소 각자의 땅과 깃발을 지킨다. 변경 수비대는 요새를 지키고 신병을 훈련한다. 변방에서 신망을 쌓은 장수가 소집하면 각 부족이 자기 병력을 이끌고 합류한다.",
+    "inspiration": "변방에서 군공과 신망을 쌓은 장수라는 인물상",
+    "mechanic": "D128 소집. 내 덱의 하수인이 전장에 합류한다."
+  }
 }

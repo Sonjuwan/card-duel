@@ -7,7 +7,7 @@
     "stageStorySummaries": 15,
     "integratedDevelopment": "D313"
   },
-  "presentationStatus": "PROPOSED",
+  "presentationStatus": "CONFIRMED",
   "opening": {
     "trigger": "챕터 1 최초 진입",
     "revisit": "스테이지 창으로 복귀",
@@ -34,9 +34,10 @@
     "handoff": "1번 검문소의 스테이지 창. 숟갈을 실제로 건네는 일은 1번 첫 클리어 장면에 둔다."
   },
   "access": {
-    "proposal": "화면을 눌러 다음 장면으로 진행하고 건너뛰면 같은 스테이지로 들어간다. 기존 진행 저장은 현재 지역을 먼저 연다. 무음에서는 자막으로 박자를 읽고 배경 움직임을 끈 경우 정지 그림으로 진행한다."
+    "status": "CONFIRMED",
+    "behavior": "화면을 눌러 다음 장면으로 진행하고 건너뛰면 같은 스테이지로 들어간다. 기존 진행 저장은 현재 지역을 먼저 연다. 무음에서는 자막으로 박자를 읽고 배경 움직임을 끈 경우 정지 그림으로 진행한다."
   },
-  "summaryStatus": "PROPOSED_TEXT",
+  "summaryStatus": "CONFIRMED",
   "summaries": [
     {
       "stage": 1,
@@ -137,6 +138,7 @@
       "url": "https://freesound.org/people/Sadiquecat/sounds/791487/"
     }
   ],
-  "audioStatus": "원본 페이지 CC0 확인. 장면 청음·최종 선정 전",
-  "dialogueSource": "chapter-one-opponent-clues.json"
+  "audioStatus": "공개 실녹음과 화면 동기화를 사용한다. 원본 3종은 비교 후보이며 장면 청음·파일 최종 선정 전이다.",
+  "dialogueSource": "chapter-one-opponent-clues.json",
+  "approval": "D320"
 }

@@ -1,6 +1,6 @@
 {
   "chapter": 1,
-  "status": "PROPOSED_TEXT",
+  "status": "CONFIRMED",
   "scope": "일반 상대별 턴 단서",
   "rosterSource": {
     "commit": "a08ab941d87c81b1cd2992b03a6abbb8ffd6b818",
@@ -1862,5 +1862,8 @@
       ]
     }
   ],
-  "decisionId": "D308"
+  "decisionId": "D308",
+  "textApproval": "D320",
+  "turnReference": "플레이어의 해당 턴 시작",
+  "runtimeStatus": "D149 전투 중 표시 구현 보류"
 }
