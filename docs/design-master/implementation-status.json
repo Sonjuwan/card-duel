@@ -3552,6 +3552,18 @@
       "observed": "2026-12-04",
       "scope": "18곡 배정을 기획서에 기록했다. 기준 공개판 v0.393.0에서 이 배정의 구현·배포는 확인되지 않았다. 음원 확보, 화면별 재생·음량·크레디트, 정식 배포 검증 대기.",
       "evidence": "audio/d269-region-music.json"
+    },
+    {
+      "id": "I223",
+      "taskId": "T103",
+      "decisionId": "D353",
+      "area": "모험·AI",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "scope": "v0.393.0 초원길은 새 경기에서 스테이지 번호+2, 소보스는 추가 +2, 상한 15를 적용한다. 체크포인트는 저장된 경기 입력의 난이도로 복원한다. 새 중챕터 배정은 설계 확정, 게임 적용·공개판 검증 대기.",
+      "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+      "deploymentCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+      "evidence": "prairie/d353-chapter-one-ai-levels.json"
     }
   ]
 }

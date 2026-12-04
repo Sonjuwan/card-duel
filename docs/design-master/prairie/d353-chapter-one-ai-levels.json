@@ -1,0 +1,68 @@
+{
+  "decisionId": "D353",
+  "taskId": "T103",
+  "status": "CONFIRMED",
+  "chapter": 1,
+  "name": "여명의 길목",
+  "relatedDecisions": [
+    "D050",
+    "D152",
+    "D156",
+    "D184"
+  ],
+  "appliesTo": [
+    "regular",
+    "minorBoss"
+  ],
+  "bands": [
+    {
+      "middleChapter": 1,
+      "stages": [
+        1,
+        2,
+        3
+      ],
+      "aiLevel": 1
+    },
+    {
+      "middleChapter": 2,
+      "stages": [
+        4,
+        5,
+        6
+      ],
+      "aiLevel": 2
+    },
+    {
+      "middleChapter": 3,
+      "stages": [
+        7,
+        8,
+        9
+      ],
+      "aiLevel": 3
+    },
+    {
+      "middleChapter": 4,
+      "stages": [
+        10,
+        11,
+        12
+      ],
+      "aiLevel": 4
+    },
+    {
+      "middleChapter": 5,
+      "stages": [
+        13,
+        14,
+        15
+      ],
+      "aiLevel": 5
+    }
+  ],
+  "minorBossLevelBonus": 0,
+  "newBattleLevelFrom": "middleChapter",
+  "resumeExistingBattle": "savedCheckpointDifficulty",
+  "implementationRecord": "I223"
+}

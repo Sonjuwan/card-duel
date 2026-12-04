@@ -2288,6 +2288,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "갈고리 선원은 전투의 함성으로 적 하수인 하나를 포박하고 이미 포박돼 있으면 대신 처치한다. 함포사격은 지연 +1, 함포 대일제사격은 일반 지연 +2로 두 번째 내 턴 시작에 발사한다. 해상보급은 희귀로 이동한다. 함포 대일제사격에도 함대 지휘관의 새 지연 즉시 발동 및 지연 감소 규칙을 적용한다. 다른 카드의 등급 이동은 미정이다.",
       "evidence": "cards/d351-pirate-bind-and-delay.json"
+    },
+    {
+      "id": "T103",
+      "decisionId": "D353",
+      "area": "모험·AI",
+      "title": "챕터 1 중챕터별 AI Lv.1~5",
+      "status": "REQUESTED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "acceptance": "15개 스테이지의 일반전과 소보스 30개 조합에서 해당 중챕터 레벨이 배정된다. 새 경기·재도전은 현재 규칙, 업데이트 전부터 진행 중인 경기는 기존 체크포인트의 난이도와 진행 상태로 재개한다. 첫 소보스의 전용 카드·영웅 능력 사용 기회를 플레이테스트에서 관찰한다.",
+      "evidence": "prairie/d353-chapter-one-ai-levels.json"
     }
   ]
 }
