@@ -1,6 +1,6 @@
 {
   "decisionId": "D269",
-  "scope": "지역이 달라지면 같은 원곡의 변주 대신 서로 다른 완성곡을 선정한다. 지역별 음악에 한해 기존 배경음악 제거 방침을 갱신한다. 실제 곡 선정과 스테이지별 전환 빈도는 미확정이다.",
+  "scope": "지역이 달라지면 같은 원곡의 변주 대신 서로 다른 완성곡을 선정한다. 지역별 음악에 한해 기존 배경음악 제거 방침을 갱신한다. 여명의 길목 메인 BGM은 D343에서 정했다. 스테이지별 선곡과 전환 빈도는 검토 중이다.",
   "status": "CONFIRMED",
   "selectionCriteria": {
     "decisionId": "D273",
@@ -31,6 +31,17 @@
       "sha256": "d8fed7b3bae66e0c58bf760bb70a4433865260a345853cfadf431ebd3d213faf",
       "width": 1672,
       "height": 941
+    },
+    "selectedTrack": {
+      "decisionId": "D343",
+      "chapter": "여명의 길목",
+      "title": "Skye Cuillin",
+      "artist": "Kevin MacLeod",
+      "durationSeconds": 193,
+      "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100346",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "gameVerification": "게임 내 재생 및 음량 검증 대기"
     }
   },
   "listeningReviews": [
@@ -45,7 +56,8 @@
       "durationNote": "제작자 안내 곡당 약 6분",
       "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
       "creditTerms": "제작자 표기 시 인디 게임 무료 사용",
-      "gameMix": "검증 대기"
+      "gameMix": "검증 대기",
+      "placementNote": "메인 후보로 청음 통과한 이력. D343 이후 배정 장면은 미정이다."
     },
     {
       "taskId": "T051",

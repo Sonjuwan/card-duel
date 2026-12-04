@@ -992,3 +992,5 @@ I209 · T093 · D340 · DOCUMENTED. 불덩이 작렬 대체 효과를 기록했�
 I210 · T094 · D341 · DOCUMENTED. 눈보라 대체 사양을 기록했다. 게임 적용 대기. [카드 설계 DB](cards/d160-mage-big-spell.json)
 
 I211 · T095 · D342 · DOCUMENTED. 사제 단독 교체를 확정했다. 게임 적용 대기. [영혼의 형상 설계](cards/d342-priest-spirit-form.json)
+
+I212 · T051 · D343 · DOCUMENTED. 여명의 길목 메인 BGM은 Kevin MacLeod의 〈Skye Cuillin〉(3분 13초)로 확정한다. 게임 내 재생과 음량, 저작자 표기 검증 대기. [음악 설계 DB](audio/d269-region-music.json)
