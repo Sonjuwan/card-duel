@@ -285,6 +285,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
 }){
   const storage=useMemo(()=>props.storage??soloSlotStorage(1),[props.storage]);
   const [screen,setScreen]=useState(initialScreen);
+  useChapterScore(integratedPicker&&preview&&screen==='build'?'catalog':undefined,1);
   const [selection,setSelectionState]=useState<DeckSelection|null>(()=>{
     if(!selectionKey)return null;
     try{
@@ -834,7 +835,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   };
   const world=integratedUi&&!room&&!dawnPlaying?dawnLandscape():onHome?homeTheme(activeProfile,localGrowth):undefined;
   useChapterScore(integratedUi&&!room&&!dawnPlaying?
-    lobbyView==='home'?'main':lobbyView==='catalog'?'catalog':lobbyView==='decks'?'deck':undefined:undefined);
+    lobbyView==='catalog'||lobbyView==='decks'?'catalog':'main':undefined);
   const wallpaperButton=<button type="button" className="rh-open-wallpaper" onClick={event=>wallpaper.enter(event.currentTarget)}>배경화면 보기</button>;
 
   const playerHero=room?.state?.self.heroClass;

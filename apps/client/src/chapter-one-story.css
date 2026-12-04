@@ -9,8 +9,8 @@
 .chapter-story-foley{display:block;color:#f6d38f}
 .chapter-story-skip{display:block;margin:.65rem .25rem .2rem auto}
 .prairie-story-summary{font-size:clamp(12px,1.8dvmin,16px);line-height:1.42;color:#f4e4c8;margin:.3em 0;overflow-wrap:anywhere}
-.enemy-hero-zone .battle-dialogue-captions:has([data-opponent-bubble]){width:min(34vw,330px);pointer-events:none}
-.enemy-hero-zone [data-opponent-bubble]{background:#281d20f5;color:#fff3d7;border:1px solid #e0b777;border-radius:12px;box-shadow:0 2px 8px #100c0e}
+.enemy-hero-zone .battle-dialogue-captions:not([data-story-caption]):has([data-opponent-bubble]){width:min(34vw,330px);pointer-events:none}
+.enemy-hero-zone [data-opponent-bubble]:not([data-opponent-story]){background:#281d20f5;color:#fff3d7;border:1px solid #e0b777;border-radius:12px;box-shadow:0 2px 8px #100c0e}
 .enemy-hero-zone [data-opponent-bubble] .dialogue-copy{white-space:normal;overflow-wrap:anywhere}
 @media(orientation:landscape) and (max-height:480px){
   .chapter-story{width:min(93vw,760px)}
@@ -26,15 +26,15 @@
 .chapter-music-credits small{display:block}
 .chapter-reward-card{display:flex;align-items:center;gap:.45em;margin-block:.15em}
 .chapter-reward-art{position:relative;width:clamp(26px,5dvh,38px);aspect-ratio:1;flex:none;border-radius:5px;overflow:hidden}
-.game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone .battle-dialogue-captions:has([data-opponent-bubble]){
+.game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone .battle-dialogue-captions:not([data-story-caption]):has([data-opponent-bubble]){
   left:67%;top:58%;width:min(24vw,224px);max-height:none;overflow:visible;justify-content:start
 }
-.game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone [data-opponent-bubble]{
+.game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone [data-opponent-bubble]:not([data-opponent-story]){
   font-size:clamp(11px,3.4dvh,15px);line-height:1.25;padding:.35em .45em
 }
 
 @media(min-width:1000px){
-  .game-main .enemy-hero-zone [data-opponent-bubble]{font-size:clamp(13px,1.75dvh,17px);line-height:1.35;padding:.35em .55em}
+  .game-main .enemy-hero-zone [data-opponent-bubble]:not([data-opponent-story]){font-size:clamp(13px,1.75dvh,17px);line-height:1.35;padding:.35em .55em}
 }
 
 /* Keep each approved clue inside the map's cover crop at narrow panel ratios. */
@@ -43,4 +43,43 @@
 .prairie-landscape[data-prairie-stage="13"] .rh-scene{left:50%;top:30%;translate:-50% -30%}
 @media(orientation:landscape) and (max-height:480px){
   .prairie-landscape[data-prairie-stage="13"] .rh-scene{top:2%;translate:-50% -2%}
+}
+
+/* Story lines use the quiet space to the right of the enemy portrait. */
+.game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-captions[data-story-caption] {
+  position: absolute;
+  inset: 100% auto auto calc(50% + 15px);
+  display: block;
+  width: min(500px,calc(50% - 22px));
+  max-height: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] {
+  display: block;
+  padding: .28em .48em;
+  background: #251d23;
+  color: #fff5de;
+  font-size: 28px;
+  line-height: 1.2;
+  word-break: keep-all;
+}
+.game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] .dialogue-copy {
+  overflow-wrap: break-word;
+}
+.game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] small {
+  color: #f3ce83;
+  font-size: .64em;
+  line-height: 1.1;
+}
+.game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] .dialogue-portrait { display: none; }
+@media (orientation:landscape) and (max-height:540px) {
+  .game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-captions[data-story-caption] {
+    inset: 4px auto auto calc(50% + 26dvh + 21px);
+    width: min(340px,calc(50% - 26dvh - 26px - env(safe-area-inset-right)));
+  }
+  .game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] { font-size:20px; }
+}
+@media (max-width:720px) {
+  .game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] { font-size: clamp(15px,2.7vw,20px); }
 }

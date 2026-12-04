@@ -162,11 +162,17 @@ test('full hand burns draw; deck still decreases, no fatigue', () => {
 test('concede outside own turn and during mulligan', () => {
   for(const s of [ready(),newGame()]) { const next=applyAction(s,1,{type:'concede'}); assert.equal(next.winner,0); assert.equal(next.reason,'concede'); }
 });
-test('player view exposes own hand, counts only for both decks and opponent hand, no RNG', () => {
+test('player view shares only own unordered deck totals and excludes private instances', () => {
   const s=ready(), view=getPlayerView(s,0);
   assert.deepEqual(view.self.hand,s.players[0].hand);
   assert.equal(view.opponent.handCount,s.players[1].hand.length);
   assert.equal(view.self.deckCount,s.players[0].deck.length);
+  const remaining=view.self.deckRemaining!;
+  assert.equal(remaining.reduce((total,[,n])=>total+n,0),view.self.deckCount);
+  for(const [id,count] of remaining)assert.equal(count,s.players[0].deck.filter(c=>c.cardId===id).length);
+  assert.equal(Object.hasOwn(view.opponent,'deckRemaining'),false);
+  s.players[0].deck.reverse();
+  assert.deepEqual(getPlayerView(s,0).self.deckRemaining,remaining);
   assert.equal(Object.hasOwn(view.opponent,'hand'),false); assert.equal(Object.hasOwn(view.self,'deck'),false); assert.equal(Object.hasOwn(view.opponent,'deck'),false);
   assert.equal(Object.hasOwn(view,'rng'),false); assert.equal(Object.hasOwn(view,'catalog'),false);
   const serialized=JSON.stringify(view); for(const c of [...s.players[1].hand,...s.players[0].deck,...s.players[1].deck]) assert.ok(!serialized.includes(`\"${c.instanceId}\"`));

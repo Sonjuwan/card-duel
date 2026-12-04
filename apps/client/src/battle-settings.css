@@ -86,3 +86,21 @@
   margin-top:clamp(6px,1.4dvh,14px);
 }
 .battle-settings-display>small{flex:1 1 18em;color:#fff0c8;line-height:1.25}
+
+.battle-settings-audio,.battle-settings-actions { min-width: 0; }
+.battle-settings-actions { display: grid; align-content: start; gap: 6px; }
+.battle-settings-dialog .battle-settings-management { margin-top: 0; }
+.battle-settings-dialog .battle-settings-management > div {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+@media (orientation:landscape) and (max-height:540px) {
+  .battle-settings-header { grid-template-columns: minmax(0,1fr) auto auto; }
+  .battle-settings-dialog .battle-settings-management { display: grid; grid-template-columns: minmax(0,1fr); }
+  .battle-settings-actions { gap: 4px; }
+}
+
+/* Status remains visible without intercepting the settings button under it. */
+.game-main p.game-error-toast { pointer-events: none; }

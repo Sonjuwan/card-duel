@@ -14,7 +14,7 @@ import './chapter-one-story.css';
 
 const openingArt=import.meta.glob<string>('./assets/chapter-one/*.webp',{eager:true,import:'default',query:'?inline'});
 
-export function ChapterOneOpening({animated,onDone}:{animated:boolean;onDone:()=>void}){
+export function ChapterOneOpening({animated,onDone,replay=false}:{animated:boolean;onDone:()=>void;replay?:boolean}){
   const [beat,setBeat]=useState(0);
   const shot=chapterOneOpening[beat];
   const art=openingArt[`./assets/chapter-one/${beat+1}.webp`];
@@ -24,7 +24,7 @@ export function ChapterOneOpening({animated,onDone}:{animated:boolean;onDone:()=
     return stopBattleSound;
   },[beat]);
   return <section className="chapter-story" data-chapter-scene={beat+1} aria-label="돌아온 마차" data-animated={animated}>
-    <button type="button" className="chapter-story-next" aria-label={`${shot.shot} · ${beat===2?'첫 지역으로':'다음 장면'}`} onClick={()=>{
+    <button type="button" className="chapter-story-next" aria-label={`${shot.shot} · ${beat===2?(replay?'스테이지 선택으로':'첫 지역으로'):'다음 장면'}`} onClick={()=>{
       unlockBattleSound();
       if(beat===2)onDone();else setBeat(beat+1);
     }}>
@@ -51,7 +51,7 @@ export function ChapterRewardCard({card,id}:{card?:Card;id:string}){
 
 export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone}:{stage:number;animated:boolean;rewardIds:readonly string[];catalog:Catalog;onDone:()=>void}){
   const story=chapterOneStage(stage);
-  useChapterScore(stage===12?'stage-12':undefined);
+  useChapterScore(stage===12?'stage-12':undefined,2);
   useEffect(()=>{
     if(stage!==12)return;
     const cancel=cueOverChapterScore('stage-12',()=>playChapterFoley(railingClip));

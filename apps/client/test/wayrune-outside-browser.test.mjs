@@ -5,9 +5,9 @@ import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {loadCatalog} from '../../server/server.ts';
 
-test('integrated menu, stage map, deck and existing journey at desktop and touch sizes',{timeout:240000},async t=>{
+test('integrated menu, opening replay, stage map, deck and arena at desktop and touch sizes',{timeout:240000},async t=>{
   const server=createSoloAppServer();
-  server.prependListener('request',req=>{req.url=req.url.replace(/^\/dawn-playtest(?=\/)/,'');});
+  server.prependListener('request',req=>{req.url=req.url.replace(/^\/ui-preview(?=\/)/,'');});
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   t.after(()=>{server.closeAllConnections();server.close();});
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
@@ -17,9 +17,10 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
     const context=await browser.newContext({viewport:{width,height},hasTouch:touch,isMobile:touch});
     try{
       await context.addInitScript(deck=>{
-        const key='runehall-dawn-playtest:slot-1:card-duel-saved-decks';
+        const key='card-duel-ui-preview-slot-1:card-duel-saved-decks';
         if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(Array.from({length:9},(_,i)=>({name:'시험 덱 '+(i+1),deck}))));
-        localStorage.setItem('runehall-dawn-playtest:runehall-tutorial-v2',JSON.stringify({version:2,seen:true,started:false,current:0,completed:[],skipped:[],finished:false}));
+        localStorage.setItem('runehall-tutorial-v3',JSON.stringify({version:3,seen:true,started:false,current:0,completed:[],skipped:true,finished:false}));
+        localStorage.setItem('card-duel-ui-preview-slot-1:card-duel-prairie-v1:chapter-one-opening','seen');
       },deck);
       const page=await context.newPage();
       page.setDefaultTimeout(12000);
@@ -27,7 +28,7 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       page.on('pageerror',error=>errors.push(error.message));
       const button=(name,scope=page)=>scope.getByRole('button',{name,exact:true});
       const activate=locator=>touch?locator.tap():locator.click();
-      await page.goto('http://127.0.0.1:'+server.address().port+'/dawn-playtest/');
+      await page.goto('http://127.0.0.1:'+server.address().port+'/ui-preview/');
       await page.getByRole('heading',{name:'WAYRUNE',exact:true}).waitFor();
       assert.equal(await button('대전').count(),0);
       assert.equal(await button('보상의 길').count(),0);
@@ -37,7 +38,7 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await activate(button('플레이'));
       await activate(button('모험'));
       if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
-      const map=page.getByRole('region',{name:'모험 · 여명의 길목'});
+      const map=page.locator('.prairie-map').filter({has:page.getByRole('heading',{name:'모험 · 여명의 길목'})});
       await map.waitFor();
       assert.equal(await map.locator('.rh-live-backdrop').getAttribute('data-motion'),'paused');
       for(let i=0;i<4;i++)await activate(button('다음 챕터',map));
@@ -50,17 +51,15 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await activate(button('뒤로',map.getByRole('dialog')));
       assert.equal(await map.locator('aside h3').innerText(),stage);
       if(process.env.T005_CAPTURE)await page.screenshot({path:`${process.env.T005_CAPTURE}/map-${width}x${height}.png`});
-      await activate(button('현재 플레이 가능한 여정',map));
-      await button('새 여행 시작').waitFor();
-      await activate(button('뒤로'));
+      await activate(button('애니메이션 다시보기',map));
+      await activate(button('오프닝 건너뛰기'));
       await map.waitFor();
       assert.equal(await map.locator('aside h3').innerText(),stage);
-      await page.waitForFunction(()=>document.activeElement?.hasAttribute('data-current-journey'));
-      await activate(button('현재 플레이 가능한 여정',map));
-      await activate(button('새 여행 시작'));
-      await page.getByText('전투 속도',{exact:false}).locator('select').selectOption('fast');
+      await page.waitForFunction(()=>document.activeElement?.hasAttribute('data-opening-replay'));
+      await activate(button('이전 챕터',map));
+      for(let i=0;i<3;i++)await activate(button('이전 챕터',map));
       await activate(button('덱 선택'));
-      const picker=page.getByRole('dialog',{name:'덱 선택'});
+      const picker=page.getByRole('dialog',{name:'초원길 덱 선택'});
       await picker.waitFor();
       assert.equal(await picker.locator('.preview-deck-grid>*').count(),9);
       await activate(button('기본 덱',picker));
@@ -71,37 +70,36 @@ test('integrated menu, stage map, deck and existing journey at desktop and touch
       await activate(button('플레이'));
       await activate(button('모험'));
       if(await page.getByRole('button',{name:'여명의 길목',exact:true}).isVisible())await page.getByRole('button',{name:'여명의 길목',exact:true}).click();
-      await activate(button('모험 이어하기'));
+      await activate(button('초원길 이어하기'));
       await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
       await activate(page.getByRole('button',{name:/^확정/}));
       await page.locator('.battle.phase-playing').waitFor();
       await activate(button('전투 설정'));
       page.once('dialog',dialog=>void dialog.accept());
       await button('항복하기').click();
-      await activate(button('여명의 길목으로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
-      await page.locator('.dawn-heading h2').waitFor();
-      assert.equal(await page.locator('.dawn-heading h2').evaluate(el=>el===document.activeElement),true);
-      await activate(button('뒤로'));
+      await activate(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
       await map.waitFor();
       await activate(button('뒤로'));
       await activate(button('투기장'));
       const honor=page.locator('.wayrune-honor');
       await activate(honor);
-      const honors=page.getByRole('dialog',{name:'투기장 명예 등급'});
+      const honors=page.getByRole('dialog',{name:'명예 등급',exact:true});
+      await honors.waitFor();
       assert.equal(await honors.locator('figure').count(),5);
       await activate(button('닫기',honors));
       if(width===1280){
         await activate(button('덱 선택'));
-        await activate(button('기본 덱',picker));
-        await activate(button('전사',picker));
-        await activate(button('시작',picker));
+        const arenaPicker=page.getByRole('dialog',{name:'덱 선택'});
+        await activate(button('기본 덱',arenaPicker));
+        await activate(button('전사',arenaPicker));
+        await activate(button('시작',arenaPicker));
         await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
         await activate(page.getByRole('button',{name:/^확정/}));
         await page.locator('.battle.phase-playing').waitFor();
         await activate(button('전투 설정'));
         page.once('dialog',dialog=>void dialog.accept());
         await button('항복하기').click();
-        await activate(button('여명의 길목으로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
+        await activate(button('투기장으로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
         await honor.waitFor();
       }
       await activate(button('뒤로'));

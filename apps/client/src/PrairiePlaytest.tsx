@@ -18,7 +18,7 @@ import type {LocalDuelCheckpoint} from './local-duel.ts';
 type Save={schema:1;version:string;revision:number;progress:PrairieProgress;firstWin?:number;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
 type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
 type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
-  onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
+  onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
 function storageKey(slot:SoloSlot){
   const namespace=currentSoloNamespace();
   if(namespace==='ui-preview'||namespace==='t052-validation')
@@ -45,14 +45,16 @@ function readSave(key:string):Save|null{
   return save;
 }
 
-export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,onBattle,fullscreenMenu,picker}:Props){
+export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onChapterSelect,onBattle,fullscreenMenu,picker}:Props){
   const key=storageKey(slot);
   const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
   const [showOpening,setShowOpening]=useState(false),[presentationBusy,setPresentationBusy]=useState(false);
   const [loadFailed,setLoadFailed]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;portraitId?:string;catalog:Catalog;ticket:PrairieTicket}>();
   const [draft,setDraft]=useState<Deck>();
-  useChapterScore(room&&active?.ticket.kind==='regular'?prairieBattleTrack(active.ticket.stage):draft?'deck':undefined);
+  const [saveRetryable,setSaveRetryable]=useState(false);
+  const retrySave=useRef<()=>Promise<void>>(undefined);
+  useChapterScore(room&&active?.ticket.kind==='regular'?prairieBattleTrack(active.ticket.stage):undefined,2);
   const dialog=useRef<HTMLDialogElement>(null),duel=useRef<LocalDuel|null>(null),inFlight=useRef(false);
   const pickerOpener=useRef<HTMLButtonElement>(null);
   const mounted=useRef(false),battleCallback=useRef(onBattle);
@@ -129,6 +131,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
     });
   }
   function act(action?:Action){
+    if(retrySave.current&&action?.type!=='concede')return;
     void run(async()=>{
       const previous=current.current,pending=previous?.pending;
       if(!previous||!pending||!active||!duel.current)return;
@@ -143,10 +146,15 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
       const finished=checkpoint.state.phase==='finished';
       const p=finished?settlePrairie(previous.progress,pending.ticket,checkpoint.state.winner):previous.progress;
       const firstWin=finished&&p.cleared>previous.progress.cleared?pending.ticket.stage:previous.firstWin;
-      await persist(previous,{...previous,revision:previous.revision+1,progress:p,firstWin,
-        pending:finished?undefined:{ticket:pending.ticket,checkpoint}});
-      duel.current=next;
-      if(mounted.current)setRoom(next.view());
+      const commit=async()=>{
+        await persist(previous,{...previous,revision:previous.revision+1,progress:p,firstWin,
+          pending:finished?undefined:{ticket:pending.ticket,checkpoint}});
+        retrySave.current=undefined;setSaveRetryable(false);
+        duel.current=next;
+        if(mounted.current)setRoom(next.view());
+      };
+      retrySave.current=commit;
+      try{await commit();}catch(error){setSaveRetryable(true);throw error;}
     });
   }
   useEffect(()=>{
@@ -160,10 +168,14 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
     return ()=>window.clearTimeout(timer);
   },[room,busy,error,presentationBusy]);
 
-  function pause(){
-    if(inFlight.current)return;
+  function leaveBattle(){
     duel.current=null;setRoom(undefined);setActive(undefined);setSelected(current.current?.progress.stage??1);
     battleCallback.current(false);
+  }
+  function retryBattleSave(leaveAfter=false){
+    const commit=retrySave.current;
+    if(!commit){if(leaveAfter&&!inFlight.current)leaveBattle();return;}
+    void run(async()=>{await commit();if(leaveAfter)leaveBattle();});
   }
   function finishOpening(){
     try{localStorage.setItem(key+':chapter-one-opening','seen');}catch{}
@@ -178,11 +190,11 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   }
   if(room&&active)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
-    {error&&duel.current?.botReady()&&<button type="button" onClick={()=>act()}>상대 턴 다시 시도</button>}
+    {error&&!saveRetryable&&duel.current?.botReady()&&<button type="button" onClick={()=>act()}>상대 턴 다시 시도</button>}
     <Battle key={room.code} room={room} battleCatalog={active.catalog} prairieStageId={active.ticket.stage} opponentName={active.name} opponentPortraitId={active.portraitId} connected busy={busy}
       chapterOpponentId={active.ticket.kind==='regular'?active.ticket.opponentId:undefined} onPresentationBusy={setPresentationBusy}
-      compactUi fullscreenMenu={fullscreenMenu} autoSaved={!error} savePending={busy}
-      resultReturnLabel="초원길로 돌아가기" send={act} leave={pause} onPause={pause}/>
+      compactUi fullscreenMenu={fullscreenMenu} autoSaved={!saveRetryable} savePending={busy} saveRetryable={saveRetryable}
+      resultReturnLabel="초원길로 돌아가기" send={act} leave={()=>retryBattleSave(true)} onPause={()=>retryBattleSave(true)} onRetrySave={()=>retryBattleSave()}/>
   </>;
   if(showOpening)return <ChapterOneOpening animated={animated} onDone={finishOpening}/>;
   if(save?.firstWin)return <>
@@ -193,7 +205,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   const rival=upcoming?prairieRival(upcoming):undefined;
   return <>
     <PrairieStageMap animated={animated} selected={selected} setSelected={setSelected} onBack={onBack} onChapterSelect={onChapterSelect}
-      onCurrentJourney={onCurrentJourney} playtest={{xp:progress.cleared>=selected?stage.xp:progress.stage===selected?progress.xp:0,
+      playtest={{xp:progress.cleared>=selected?stage.xp:progress.stage===selected?progress.xp:0,
         target:stage.xp,rewardIds:stage.rewards,cleared:progress.cleared>=selected,boss:stage.boss.name,
         current:progress.stage,bossReady,canStart,locked:progress.stage<selected,
         rival,onPick:opener=>{pickerOpener.current=opener;void run(open);},busy,pending:!!save?.pending,onResume:resume}}/>

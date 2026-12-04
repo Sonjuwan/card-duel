@@ -19,6 +19,7 @@ let battleDefinition:DawnBattle|undefined;
 let trial=false;
 let arenaPoints:{before:number;after:number}|undefined;
 let planned:{revision:number;actions:Action[];startedAt:number;readyAt:number}|undefined;
+let retryTurn:{previous:number;expired:boolean;candidate:LocalDuel}|undefined;
 let hiddenAt:number|undefined;
 let queue=Promise.resolve();
 let expiryTimer:ReturnType<typeof setTimeout>|undefined;
@@ -30,7 +31,7 @@ const enqueue=(act:()=>Promise<void>)=>{
 function scheduleExpiry(){
   clearTimeout(expiryTimer);
   const active=duel,deadline=active?.turnDeadline();
-  if(!active||deadline===undefined)return;
+  if(!active||deadline===undefined||retryTurn)return;
   expiryTimer=setTimeout(()=>enqueue(async()=>{
     if(duel!==active||active.turnDeadline()!==deadline)return;
     const revision=active.view().state?.revision;
@@ -67,8 +68,8 @@ function update(rewards?:string[]){
       `${stage!.encounter_titles[heroIndex].name} · ${dawnCrossroads.rules.npc_archetype_suffix[style]}`)||'AI';
   send({type:'update',overview:overview(),room:duel?.view(),battleCardHash:duel?record?.checkpoint?.catalogHash:undefined,battleDefinition:battleDefinition?{mode:battleDefinition.mode,stage:battleDefinition.stage,opponentName,arenaPoints}:undefined,...(rewards?.length?{rewards}:{})});
 }
-async function saveTurn(previous:number,expired=false){
-  if(trial){planned=undefined;update();return;}
+async function saveTurn(previous:number,expired=false):Promise<boolean>{
+  if(trial){planned=undefined;update();return true;}
   const checkpoint=duel?.checkpoint();
   if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
   const before=new Set(dawnOwnedCards(record!));
@@ -76,15 +77,23 @@ async function saveTurn(previous:number,expired=false){
   try{
     record=await store.saveTurn(slot,previous,checkpoint,expired);
   }catch(error){
-    record=await store.read(slot);
-    duel=record?.checkpoint?restoreDawnDuel(record,catalog,record.checkpoint,hash):undefined;
+    const failed=duel;
+    try{record=await store.read(slot);}catch{/* Keep the last confirmed checkpoint if storage still fails. */}
+    const saved=record?.checkpoint;
+    retryTurn=failed&&saved?.summary.code===checkpoint.summary.code&&saved.state.revision===previous
+      ?{previous,expired,candidate:failed}:undefined;
+    duel=record&&saved?restoreDawnDuel(record,catalog,saved,hash):undefined;
     update();
-    throw error;
+    if(!retryTurn)throw error;
+    send({type:'error',message:error instanceof Error?error.message:'경기를 저장할 수 없습니다.',saveRetryable:true});
+    return false;
   }
+  retryTurn=undefined;
   if(checkpoint.state.phase==='finished'&&battleDefinition?.mode==='arena')
     arenaPoints={before:rankBefore,after:record.rankPoints};
   planned=undefined;
   update(dawnOwnedCards(record).filter(id=>!before.has(id)));
+  return true;
 }
 async function handle(message:DawnRequest){
   if(message.type==='visibility'){
@@ -125,8 +134,16 @@ async function handle(message:DawnRequest){
       record=await store.read(slot);
       if(!record?.checkpoint)throw new Error('저장된 경기가 없습니다.');
       duel=restoreDawnDuel(record,catalog,record.checkpoint,hash);battleDefinition=record.battle;planned=undefined;update();return;
-    case 'pause':duel=undefined;battleDefinition=undefined;arenaPoints=undefined;planned=undefined;update();return;
+    case 'retrySave':{
+      if(!retryTurn)return;
+      const {previous,expired,candidate}=retryTurn;
+      duel=candidate;
+      if(await saveTurn(previous,expired)&&message.leaveAfter)await handle({type:'pause'});
+      return;
+    }
+    case 'pause':retryTurn=undefined;duel=undefined;battleDefinition=undefined;arenaPoints=undefined;planned=undefined;update();return;
   }
+  if(retryTurn&&!(message.type==='act'&&message.action.type==='concede'))return;
   const room=duel?.view();
   if(!duel||!room?.state||room.state.revision!==message.revision)throw new Error('이전 경기 화면입니다.');
   const revision=room.state.revision;

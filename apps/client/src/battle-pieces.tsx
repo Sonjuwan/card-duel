@@ -254,7 +254,7 @@ export function HeroPower({player,onClick,enabled=false,ready=false,selected=fal
       onClick={event=>{if(held.current&&!independentActivation(event.nativeEvent)){event.stopPropagation();return;}if(enabled)onClick?.(event.detail===0);}}
       draggable={enabled&&!!onDragStart}
       onDragStart={event=>{cancel();if(held.current)event.preventDefault();else onDragStart?.(event);}} onDragEnd={onDragEnd}>
-      <span className="power-medallion">{art}<span className="power-mana">{power.cost}</span>{player.heroPowerUsed&&<span className="power-spent-face" aria-hidden="true">✓</span>}</span>
+      <span className="power-medallion"><span className="power-face">{art}</span>{player.heroPowerUsed&&<span className="power-spent-face" aria-hidden="true">✓</span>}<span className="power-mana">{power.cost}</span></span>
       <span className="power-label">{player.heroPowerUsed?'사용 완료':power.name}</span>
     </button>
     <dialog ref={detail} className="battle-public-detail" aria-label={power.name} onClick={event=>event.stopPropagation()}>
@@ -283,7 +283,7 @@ const ManaReadout=memo(function ManaReadout({mana,maxMana,lockedMana,pendingOver
   const spending=new Set(preview?filled.slice(Math.max(0,filled.length-previewCost!)):[]);
   const resourceLabel=`마나 ${mana}/${maxMana}, 사용한 마나 ${spent}${lockedMana?`, 잠긴 마나 ${lockedMana}`:''}${extra?`, 추가 마나 ${extra}`:''}${pendingOverload?`, 다음 턴 과부하 ${pendingOverload}`:''}${preview?`, 사용 후 예상 마나 ${mana-previewCost!}`:''}`;
   return <div className={`mana-display${compact?' compact':''}`} data-charging={charging||undefined} data-preview-insufficient={previewCost!==undefined&&previewCost>mana||undefined} role="group" aria-label={resourceLabel} title={resourceLabel}>
-    <span className="mana-number"><span className="mana-jewel" aria-hidden="true"/>{preview?mana-previewCost!:mana}<small>/{maxMana}</small>{preview&&<small className="mana-preview-label">예상</small>}</span>
+    <span className="mana-number"><span className="mana-jewel" aria-hidden="true"/>{mana}<small>/{maxMana}</small></span>
     <span className="mana-crystals" aria-hidden="true">{Array.from({length:10},(_,i)=>{const state=gem(i);return <span key={i} className={`mana-crystal ${state}${spending.has(i)?' preview-spend':''}`}>{state==='locked'?'🔒':''}</span>;})}</span>
     {(pendingOverload>0||lockedMana>0)&&<span className="mana-warning">{lockedMana>0?`🔒 ${lockedMana}`:''}{lockedMana>0&&pendingOverload>0?' · ':''}{pendingOverload>0?`다음 과부하 ${pendingOverload}`:''}</span>}
   </div>;

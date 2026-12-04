@@ -1,29 +1,35 @@
 import {LocalCardArt} from './local-art.tsx';
 import {Sigil} from './battle-pieces.tsx';
 import type {HeroClass} from '../../../packages/engine/src/index.ts';
-import {useRef} from 'react';
+import {useRef,useState} from 'react';
 import layout from './d152-stage-layout.json' with {type:'json'};
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog,className} from './data.ts';
 import {chapterOneStage} from './chapter-one-story.ts';
 import {dawnLandscape} from './world-themes.ts';
-import {ChapterRewardCard} from './ChapterOneScenes.tsx';
+import {ChapterOneOpening,ChapterRewardCard} from './ChapterOneScenes.tsx';
 
 type Preview={rival?:{name:string;regionalMinionId:string;heroClass:HeroClass};xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
   canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:(opener:HTMLButtonElement)=>void;onResume:()=>void};
 
-export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;playtest?:Preview}){
+export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterSelect,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;playtest?:Preview}){
   const story=chapterOneStage(selected);
   const stage=layout.stages[selected-1];
   const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
+  const replayButton=useRef<HTMLButtonElement>(null);
+  const [replaying,setReplaying]=useState(false);
+  if(replaying)return <ChapterOneOpening animated={animated} replay onDone={()=>{
+    setReplaying(false);
+    requestAnimationFrame(()=>replayButton.current?.focus({preventScroll:true}));
+  }}/>;
   const travel=(direction:number)=>{
     const next=chapter+direction;
     if(next<1||next>layout.chapters.length)return;
     setSelected(layout.stages.find(item=>item.chapter===next)!.stage);
   };
   return <section className="prairie-map" aria-label="모험 · 여명의 길목">
-    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div className="dawn-chapter-heading"><h2>모험 · 여명의 길목</h2>{onChapterSelect&&<button type="button" className="secondary" aria-haspopup="dialog" onClick={event=>onChapterSelect(event.currentTarget)}>챕터 선택</button>}</div><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
+    <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div className="dawn-chapter-heading"><h2>모험 · 여명의 길목</h2>{onChapterSelect&&<button type="button" className="secondary" aria-haspopup="dialog" onClick={event=>onChapterSelect(event.currentTarget)}>챕터 선택</button>}</div><button type="button" className="secondary" ref={replayButton} data-opening-replay onClick={()=>setReplaying(true)}>애니메이션 다시보기</button></header>
     <div className="prairie-panels">
       <div className="prairie-map-left">
         <div className="prairie-landscape" data-prairie-stage={selected} aria-hidden="true"><RunehallBackdrop key={selected} world={dawnLandscape(selected)} animated={animated}/></div>

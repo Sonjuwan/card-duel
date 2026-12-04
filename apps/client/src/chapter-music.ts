@@ -2,14 +2,16 @@ import {useEffect} from 'react';
 import soundtrack from '../../../data/prairie/music/soundtrack.json' with {type:'json'};
 import {battleSoundEnabled,connectChapterMusic,subscribeBattleSound} from './battle-sound.ts';
 
-export const chapterSoundtrack=soundtrack;
-export type ChapterTrack=keyof typeof soundtrack;
+export const chapterSoundtrack=Object.values(soundtrack).filter(track=>track.file!==soundtrack.deck.file);
+export type ChapterTrack=Exclude<keyof typeof soundtrack,'deck'>;
 export function prairieBattleTrack(stage:number):ChapterTrack|undefined{
   const track='stage-'+String(stage).padStart(2,'0');
   return Object.hasOwn(soundtrack,track)?track as ChapterTrack:undefined;
 }
 
-let media:HTMLAudioElement|undefined,owner:symbol|undefined,playingTrack:ChapterTrack|undefined;
+type ScoreRequest={track:ChapterTrack;priority:number};
+const requests=new Map<symbol,ScoreRequest>();
+let media:HTMLAudioElement|undefined,playingTrack:ChapterTrack|undefined;
 let interacted=false,connected=false;
 function play(){
   if(!interacted||!media||!playingTrack||media.ended||media.error||document.hidden||!battleSoundEnabled())return;
@@ -57,23 +59,32 @@ export function cueOverChapterScore(track:ChapterTrack,cue:()=>void){
   return cancel;
 }
 
-export function useChapterScore(track?:ChapterTrack){
+function syncScore(){
+  const next=[...requests.values()].sort((a,b)=>b.priority-a.priority)[0]?.track;
+  if(next===playingTrack)return;
+  playingTrack=next;
+  const element=next?player():media;
+  if(!element)return;
+  if(next){
+    element.dataset.chapterMusic=next;
+    element.src=new URL(soundtrack[next].file,document.baseURI).href;
+    play();
+  }else{
+    element.pause();
+    delete element.dataset.chapterMusic;
+    element.removeAttribute('src');
+    element.load();
+  }
+}
+
+export function useChapterScore(track?:ChapterTrack,priority=0){
   useEffect(()=>{
     if(!track||!['https:','http:'].includes(window.location.protocol))return;
-    const token=Symbol(),element=player();
-    owner=token;
-    playingTrack=track;
-    element.dataset.chapterMusic=track;
-    element.src=new URL(soundtrack[track].file,document.baseURI).href;
-    play();
-    return ()=>{
-      if(owner!==token)return;
-      owner=undefined;
-      playingTrack=undefined;
-      element.pause();
-      delete element.dataset.chapterMusic;
-      element.removeAttribute('src');
-      element.load();
-    };
-  },[track]);
+    const token=Symbol();
+    requests.set(token,{track,priority});
+    // React can remove one owner and mount another in the same transition.
+    // Apply the winning track once so a shared score keeps its playhead.
+    queueMicrotask(syncScore);
+    return ()=>{requests.delete(token);queueMicrotask(syncScore);};
+  },[track,priority]);
 }

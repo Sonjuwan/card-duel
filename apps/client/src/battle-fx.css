@@ -269,3 +269,41 @@
   color:#fff8dc;background:#53180b;border:1px solid #fac47c;border-radius:5px;
   font-size:clamp(12px,2.7dvh,20px);font-weight:850;padding:.2em .55em;
 }
+
+.hero-zone .hero-portrait .hero-armor {
+  top: 0;
+  left: -10px;
+  right: auto;
+}
+.hero-zone .hero-portrait:has(.hero-armor) .hero-freeze {
+  left: 14px;
+}
+.hero-zone .hero-power .power-medallion {
+  border-radius: 50%;
+  overflow: visible;
+}
+.hero-zone .hero-power .power-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.hero-zone .hero-power .power-face > :is(.original-art,.musket-power-art) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.hero-zone .hero-power .power-mana {
+  top: -8px;
+  right: -9px;
+  left: auto;
+  z-index: 3;
+}
+.hero-zone .hero-power.spent .power-medallion {
+  filter: none;
+  opacity: 1;
+}
+.hero-zone .hero-power.spent .power-face {
+  filter: saturate(.65) brightness(.8);
+}

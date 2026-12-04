@@ -41,11 +41,13 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   const frames:PresentationFrame[]=[];
   const frame=(partial:Omit<PresentationFrame,'at'>)=>frames.push({at,...partial});
   const stateRoom=(step:PresentationStep)=>{
-    if(!step.change||!room.state)return room;
+    const deckRemaining=record.ownDeckRemaining?.[step.id];
+    if(!room.state||!step.change&&!deckRemaining)return room;
     const st=room.state,enemy=before.seat===0?1:0;
-    const own=step.change[before.seat],opp=step.change[enemy];
+    const own=step.change?.[before.seat]??{},opp=step.change?.[enemy]??{};
     const {board,hero,secretCount,boardReservations}=own;
     return {...room,state:{...st,self:{...st.self,...hero,board:board??st.self.board,
+      ...(deckRemaining?{deckRemaining,deckCount:deckRemaining.reduce((sum,[,n])=>sum+n,0)}:{}),
       secretCount:secretCount??st.self.secretCount,boardReservations:boardReservations??st.self.boardReservations,
       secrets:visibleSecret?.side===before.seat&&visibleSecret.kind==='effect'
         ?st.self.secrets.filter(card=>card.cardId!==visibleSecret?.cardId):st.self.secrets},
@@ -173,10 +175,14 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       continue;
     }
     if(e.kind==='causeOpened'){
+      const next=stateRoom(step);
+      if(next!==room){room=next;frame({room});}
       if(e.source.kind==='secret'&&visibleSecret?.kind==='effect')activeSecrets.push(visibleSecret);
       continue;
     }
     if(e.kind==='causeClosed'){
+      const next=stateRoom(step);
+      if(next!==room){room=next;frame({room});}
       const source=step.cause===undefined?undefined:steps[step.cause]?.event;
       if(source?.kind==='causeOpened'&&source.source.kind==='secret'){
         activeSecrets.pop();

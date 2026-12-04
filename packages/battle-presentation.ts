@@ -1,12 +1,13 @@
+import {countDeckCards} from './engine/src/engine.ts';
 import {boardReservations} from './engine/src/pirate-trial.ts';
 import type {
-  CardInstance, BattleVisualEvent, BattleVisualObservation, BattleVisualSource, GameState, Minion,
+  CardInstance, DeckRemaining, BattleVisualEvent, BattleVisualObservation, BattleVisualSource, GameState, Minion,
   PlayerId, PublicPlayer, RuntimeOptions,
 } from './engine/src/index.ts';
 
 type PublicBoard = {
   board?: Minion[];
-  hero?: Pick<PublicPlayer,'health'|'armor'|'heroPowerUsed'|'heroAttack'|'heroImmuneThisTurn'|'heroFrozenThroughTurn'|'heroForm'|'maxHealth'|'weapon'>;
+  hero?: Pick<PublicPlayer,'health'|'armor'|'heroPowerUsed'|'heroAttack'|'heroImmuneThisTurn'|'heroFrozenThroughTurn'|'heroForm'|'maxHealth'|'weapon'|'mana'|'maxMana'|'lockedMana'|'pendingOverload'>;
   secretCount?: number;
   boardReservations?: PublicPlayer['boardReservations'];
 };
@@ -26,6 +27,7 @@ export interface BattlePresentation {
   complete: boolean;
   steps: PresentationStep[];
   ownDrawHands?: Record<number,CardInstance[]>;
+  ownDeckRemaining?: Record<number,DeckRemaining>;
 }
 
 function boardFace(m:Minion):Minion {
@@ -37,18 +39,19 @@ function boardFace(m:Minion):Minion {
 }
 
 function publicBoard(s:GameState,side:PlayerId):Required<PublicBoard>{
-  const {board,health,armor,heroPowerUsed,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,weapon,secrets}=s.players[side];
-  return {board:board.map(boardFace),hero:{health,armor,heroPowerUsed,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,
+  const {board,health,armor,heroPowerUsed,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,weapon,secrets,mana,maxMana,lockedMana,pendingOverload}=s.players[side];
+  return {board:board.map(boardFace),hero:{health,armor,heroPowerUsed,heroAttack,heroImmuneThisTurn,heroFrozenThroughTurn,heroForm,maxHealth,mana,maxMana,lockedMana,pendingOverload,
     weapon:weapon?{attack:weapon.attack,durability:weapon.durability,cardId:weapon.cardId}:null},secretCount:secrets.length,boardReservations:boardReservations(s,side)};
 }
 
 const limit=192;
-const privateDrawHands=new WeakMap<BattlePresentation,[Record<number,CardInstance[]>,Record<number,CardInstance[]>]>();
+type PrivateSteps=Pick<BattlePresentation,'ownDrawHands'|'ownDeckRemaining'>;
+const privateSteps=new WeakMap<BattlePresentation,[PrivateSteps,PrivateSteps]>();
 
 export function presentationForSeat(presentation:BattlePresentation|undefined,seat:PlayerId){
   if(!presentation)return undefined;
-  const ownDrawHands=privateDrawHands.get(presentation)?.[seat];
-  return ownDrawHands&&Object.keys(ownDrawHands).length?{...presentation,ownDrawHands}:presentation;
+  const own=privateSteps.get(presentation)?.[seat];
+  return own?{...presentation,...own}:presentation;
 }
 
 /** Capture only board faces and public hero values. Neither history strings nor
@@ -58,6 +61,8 @@ export function recordBattlePresentation(before:GameState,match:string){
   const known=new Map(last.flatMap(frame=>frame.board).map(m=>[m.instanceId,new Set([m.cardId])]));
   const steps:PresentationStep[]=[],events:BattleVisualEvent[]=[],causes:number[]=[];
   const hands:[Record<number,CardInstance[]>,Record<number,CardInstance[]>]=[{},{}];
+  const decks:[Record<number,DeckRemaining>,Record<number,DeckRemaining>]=[{},{}];
+  const remaining=[countDeckCards(before.players[0].deck),countDeckCards(before.players[1].deck)];
   let complete=true,contact:number|undefined,batch=0;
   const publicSource=(source:BattleVisualSource):BattleVisualSource=>
     source.kind==='minion'&&!known.get(source.instanceId)?.has(source.cardId)?{kind:'anonymous',side:source.side}:source;
@@ -90,6 +95,12 @@ export function recordBattlePresentation(before:GameState,match:string){
       if(event.kind==='combat')contact=steps.length;
       const id=steps.length;
       let draw:PresentationStep['draw'];
+      for(const side of [0,1] as const){
+        const next=countDeckCards(state.players[side].deck);
+        if(JSON.stringify(next)!==JSON.stringify(remaining[side])){
+          decks[side][id]=next;remaining[side]=next;
+        }
+      }
       if(event.kind==='draw'){
         const player=state.players[event.side];
         draw={batch,deckCount:player.deck.length,handCount:player.hand.length};
@@ -109,7 +120,11 @@ export function recordBattlePresentation(before:GameState,match:string){
     const valid=complete&&causes.length===0&&contact===undefined;
     const presentation:BattlePresentation={match,actionId:match+':'+after.revision,beforeRevision:before.revision,
       afterRevision:after.revision,complete:valid,steps:valid?steps:[]};
-    if(valid)privateDrawHands.set(presentation,hands);
+    const own=(side:PlayerId):PrivateSteps=>({
+      ...(Object.keys(hands[side]).length?{ownDrawHands:hands[side]}:{}),
+      ...(Object.keys(decks[side]).length?{ownDeckRemaining:decks[side]}:{}),
+    });
+    if(valid)privateSteps.set(presentation,[own(0),own(1)]);
     return {events:valid?events:undefined,presentation};
   }};
 }

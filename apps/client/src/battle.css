@@ -137,3 +137,47 @@ body{background:radial-gradient(ellipse at 50% 0%,#352b27,#13171f 70%);backgroun
   white-space: nowrap;
 }
 .multi-battlecry-controls button { padding: .3rem .6rem; }
+
+.own-deck-remaining { display: none; }
+@media (orientation:landscape) and (min-width:1180px) and (min-height:541px) {
+  .game-main .duel-screen .own-deck-remaining {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    inset: 69% max(8px,env(safe-area-inset-right)) 8.5% auto;
+    width: clamp(112px,10.5vw,172px);
+    min-height: 0;
+    padding: 5px 7px;
+    border: 1px solid #a5875f;
+    border-radius: 8px;
+    background: #252022;
+    color: #fff4dc;
+    font: 600 12px/1.35 system-ui;
+  }
+  .own-deck-remaining h3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 3px;
+    color: #f2d49e;
+    font-size: 13px;
+  }
+  .own-deck-remaining ul {
+    overflow: auto;
+    scrollbar-width: thin;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .own-deck-remaining li {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    padding-block: 2px;
+  }
+  .own-deck-remaining li + li { border-top: 1px solid #f2d49e2e; }
+  .own-deck-remaining li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .own-deck-remaining li strong { font-variant-numeric: tabular-nums; }
+  .own-deck-remaining p { margin: 0; }
+  .battle-arena:is(.is-dragging,:has(.is-targeted)) .own-deck-remaining { pointer-events: none; }
+}

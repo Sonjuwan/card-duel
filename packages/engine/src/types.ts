@@ -337,6 +337,7 @@ export interface Player {
   mulliganDone: boolean;
   keepOpeningOrder?: boolean;
 }
+export type DeckRemaining = [cardId:string,count:number][];
 export type Target = { kind: 'hero'; player?: PlayerId } | { kind: 'minion'; instanceId: string };
 /** Optional presentation trace. Targets are already public characters, never
  * hidden hand/deck objects. Discards expose only the removed card definition. It is not stored in authoritative game state. */
@@ -469,6 +470,6 @@ export interface PlayerView {
   revision: number;
   history: PublicEvent[];
   choicePending?:boolean;
-  self: PublicPlayer & { resolvedSpellIds?:string[]; friendlyDeathCards?:string[]; hand: CardInstance[]; secrets: CardInstance[]; pendingChoice?:CardInstance[];bottomChoiceOthers?:boolean;handChoice?:boolean;choiceKind?:'scout'|'copy'|'recover' };
+  self: PublicPlayer & { deckRemaining?:DeckRemaining; resolvedSpellIds?:string[]; friendlyDeathCards?:string[]; hand: CardInstance[]; secrets: CardInstance[]; pendingChoice?:CardInstance[];bottomChoiceOthers?:boolean;handChoice?:boolean;choiceKind?:'scout'|'copy'|'recover' };
   opponent: PublicPlayer;
 }

@@ -125,7 +125,7 @@ for(const [first,last,mobile] of [[1,8,false],[9,15,true]]){
     }
   });
 }
-test('D343/D349 scores persist through actual deck edit and collection changes',{timeout:80000},async t=>{
+test('D365 grouped scores persist through actual deck edit and collection changes',{timeout:80000},async t=>{
   const game=await openBrowser(t,false),{page,button,act}=game;
   await game.home();
   assert.equal(await page.locator('audio[data-chapter-music=main]').evaluate(audio=>audio.paused),true);
@@ -149,14 +149,14 @@ test('D343/D349 scores persist through actual deck edit and collection changes',
   await act(mute);
   await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=main]')?.currentTime>before+.2,mutedAt);
   await act(button('닫기',settings));
-  await act(button('덱 편집'));await game.playing('deck');
+  await act(button('덱 편집'));await game.playing('catalog');
   await act(page.locator('[data-picker-action=build]'));
   await act(button('전사'));
-  const media=page.locator('audio[data-chapter-music=deck]');
+  const media=page.locator('audio[data-chapter-music=catalog]');
   const before=await media.evaluate(audio=>audio.currentTime);
   const card=page.locator('[data-deck-screen=build] .collection-book button.battle-card').first();
   await act(card);
-  await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=deck]')?.currentTime>before+.2,before);
+  await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=catalog]')?.currentTime>before+.2,before);
   await act(button('← 덱 목록'));
   await act(button('뒤로'));
   await act(button('카드 도감'));await game.playing('catalog');
@@ -171,8 +171,8 @@ test('D343/D349 scores persist through actual deck edit and collection changes',
   await page.getByRole('heading',{name:'WAYRUNE'}).waitFor();
   await act(button('기타'));await act(button('음악 크레디트'));
   const credits=page.getByRole('dialog',{name:'음악 크레디트'});
-  assert.equal(await credits.locator('li').count(),18);
-  assert.equal(await credits.getByRole('link',{name:'음원 출처'}).count(),18);
+  assert.equal(await credits.locator('li').count(),17);
+  assert.equal(await credits.getByRole('link',{name:'음원 출처'}).count(),17);
   await game.shot('music-credits');
 });
 
@@ -190,7 +190,7 @@ test('D352 the PWA caches a played track and restores existing battle offline',{
   await game.reach();await game.choose(false);await game.playing('stage-04');
   await act(button(/^확정/));await page.locator('.battle.phase-playing.my-turn').waitFor();
   const original=await game.read();
-  for(const track of ['music-deck.mp3','music-stage-04.mp3'])assert.ok((await cachedTrackNames()).includes(track),track);
+  for(const track of ['music-main.mp3','music-stage-04.mp3'])assert.ok((await cachedTrackNames()).includes(track),track);
   assert.ok((await cachedTrackNames()).length<5);
   await context.setOffline(true);
   await page.reload();await game.reach();await act(button('초원길 이어하기'));await game.playing('stage-04');

@@ -291,3 +291,19 @@ test('pirate delay markers, Fleet Commander, transport secrets and self-heal fol
   g=applyAction(g,0,{type:'attack',attackerId:ship.instanceId,target:aim('enemy')});
   assert.equal(g.players[0].board[0].health,7);
 });
+
+test('D363 reads deck counts after ordinary and burned draws, then direct recruitment',()=>{
+  let g=game();
+  g.players[0].deck=[copy('recruit','d1'),copy('recruit','d2'),copy('harvest_golem','d3')];
+  g.players[0].hand=Array.from({length:9},(_,i)=>copy('recruit','h'+i));
+  const remaining=()=>getPlayerView(g,0).self.deckRemaining;
+  assert.deepEqual(remaining(),[['harvest_golem',1],['recruit',2]]);
+  g=play(g,'arcane_notes');
+  assert.equal(g.players[0].hand.length,10);
+  assert.deepEqual(remaining(),[['harvest_golem',1]]);
+  g.players[0].mana=10;g.players[1].deck=[];
+  g=play(g,'restoring_ray');
+  assert.equal(g.players[0].board[0].cardId,'harvest_golem');
+  assert.deepEqual(remaining(),[]);
+  assert.equal(getPlayerView(g,0).self.deckCount,0);
+});

@@ -75,6 +75,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const rankDialog=useRef<HTMLDialogElement>(null);
   const cardsDialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{if(launchMode&&!selectionDialog.current?.open)selectionDialog.current?.showModal();},[launchMode]);
+  const [saveRetryable,setSaveRetryable]=useState(false);
   const [editing,setEditing]=useState(false),[questOpen,setQuestOpen]=useState(false);
   const namespace=currentSoloNamespace();
   const prairieEnabled=usesIntegratedUi(namespace,import.meta.env.VITE_WAYRUNE_OFFICIAL_UI==='1');
@@ -118,7 +119,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
       if(visible&&match?.state&&canDawnBotMove(match))connection.postMessage({type:'plan',revision:match.state.revision} satisfies DawnRequest);
     };
     connection.onmessage=({data}:MessageEvent<DawnResponse>)=>{
-      if(data.type==='error'){setBusy(false);setError(data.message);return;}
+      if(data.type==='error'){stopTimer();setBusy(false);setError(data.message);setSaveRetryable(!!data.saveRetryable);return;}
       if(data.type==='planned'){
         if(document.hidden||view.current?.state?.revision!==data.revision)return;
         stopTimer();
@@ -127,7 +128,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         },data.wait);
         return;
       }
-      stopTimer();
+      stopTimer();setSaveRetryable(false);
       view.current=data.room;setRoom(data.room);setBattleCardHash(data.battleCardHash);setBattleDefinition(data.battleDefinition);setOverview(data.overview);setBusy(false);
       onBattle(!!data.room);
       if(data.rewards?.length)setRewards(data.rewards);
@@ -154,9 +155,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
         const {before,after}=battleDefinition.arenaPoints,previous=dawnRank(before),next=dawnRank(after);
         return <p aria-label="투기장 정산">명예 점수 {before} → {after}{previous.index!==next.index&&<> · {next.index>previous.index?'승급':'강등'} · {next.name}</>}</p>;
       })()}
-      autoSaved={trial?undefined:true} savePending={!trial&&busy}
+      autoSaved={trial?undefined:!saveRetryable} savePending={!trial&&busy} saveRetryable={saveRetryable} onRetrySave={()=>send({type:'retrySave'})}
       send={action=>{if(room.state)send({type:'act',revision:room.state.revision,action});}}
-      leave={()=>send({type:'pause'})} onPause={trial?undefined:()=>send({type:'pause'})}/>
+      leave={()=>send({type:'pause'})} onPause={trial?undefined:()=>send(saveRetryable?{type:'retrySave',leaveAfter:true}:{type:'pause'})}/>
   </>;
   if(overview===undefined)return <p className="dawn-status" role={error?'alert':'status'}>{error||'여명의 길목을 불러오는 중입니다.'}</p>;
   const cardPopup=inspected&&<dialog className="dawn-popup" ref={inspectorDialog} aria-label="모험 카드 상세" onClose={()=>inspect(undefined)}><button type="button" autoFocus onClick={()=>inspectorDialog.current?.close()}>닫기</button><CardInspector item={{card:inspected}} catalog={catalog}/></dialog>;
@@ -184,9 +185,9 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   }
   if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending&&!preferPrairie)))
     return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
-      onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}
+      onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage}
       onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
-      <PrairieStageMap animated={backgroundMotion} onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage} onCurrentJourney={()=>setExistingJourney?.(true)}/>;
+      <PrairieStageMap animated={backgroundMotion} onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage}/>;
   if(!journey)return <section className="dawn-page dawn-village" aria-label={dawnCrossroads.name}>
     <h2>{dawnCrossroads.name}</h2><p>모험가 마을</p>
     <button type="button" disabled={busy} onClick={()=>send({type:'journey',seed:crypto.getRandomValues(new Uint32Array(1))[0]})}>새 여행 시작</button>
