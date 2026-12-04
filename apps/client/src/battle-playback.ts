@@ -65,15 +65,21 @@ export class PlaybackTimeline {
     const next=this.pending.shift();if(!next)return;
     const dialogue=this.dialogue(this.current,next);
     const finish=()=>{
-      this.timers=[];this.onCue(null);
+      this.timers=[];
       const speak=(i:number)=>{
         const line=dialogue[i];
         if(!line){this.onFrame({at:0,dialogue:null});this.running=false;this.timers=[];this.process();return;}
-        this.running=true;
         this.onFrame({at:0,dialogue:line});
+        this.onCue(null);
         this.timers=[this.clock.schedule(()=>speak(i+1),dialogueReadingMs(line))];
       };
-      speak(0);
+      if(dialogue.length){
+        this.running=true;
+        this.onFrame({at:0,dialoguePending:true});
+        this.timers=[this.clock.schedule(()=>speak(0),0)];
+      }else{
+        this.onCue(null);speak(0);
+      }
     };
     const played=freshAcceptedAnimation(this.current,next);
     if(played&&isPlayedCard(played))this.onFrame({at:0,cardPlayed:true});
@@ -164,6 +170,7 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
   const [effects,setEffects]=useState<{id:number;cue:PlaybackCue}[]>([]);
   const [motion,setMotion]=useState<PresentationFrame['motion']>();
   const [turn,setTurn]=useState<PresentationFrame['turn']>();
+  const [dialoguePending,setDialoguePending]=useState(false);
   const [dialogue,setDialogue]=useState<DialogueLine|null>(null);
   const readDialogue=useRef(lines);readDialogue.current=lines;
   const [secret,setSecret]=useState<PresentationFrame['secret']>();
@@ -172,10 +179,16 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
   const present=(frame:PresentationFrame|null)=>{
     if(!frame){
       for(const timer of fxTimers.current.values())clearTimeout(timer);
-      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);setTurn(null);setDialogue(null);
+      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);setTurn(null);setDialogue(null);setDialoguePending(false);
       return;
     }
-    if('dialogue' in frame)setDialogue(frame.dialogue??null);
+    if(frame.dialoguePending)setDialoguePending(true);
+    if(frame.dialogue){
+      // Start the reading timer only after React has mounted the bubble.
+      flushSync(()=>{setDialogue(frame.dialogue??null);setDialoguePending(false);});
+    }else if('dialogue' in frame){
+      setDialogue(null);setDialoguePending(false);
+    }
     if(frame.cardPlayed)playAcceptedCard();
     if('motion' in frame){
       // Commit each timed pose independently when the browser has overdue
@@ -198,5 +211,5 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
   if(!timeline.current)timeline.current=new PlaybackTimeline(incoming,setShown,setCue,realClock,attackCredit,present,(before,after)=>readDialogue.current?.(before,after)??[]);
   useEffect(()=>{timeline.current!.setVisible(!globalThis.document?.hidden);timeline.current!.receive(incoming,connected);},[incoming,connected]);
   useEffect(()=>{const visibility=()=>timeline.current?.setVisible(!globalThis.document?.hidden);document.addEventListener('visibilitychange',visibility);return()=>{document.removeEventListener('visibilitychange',visibility);timeline.current?.dispose();};},[]);
-  return {room:shown,cue,effects,motion,secret,turn,dialogue,playing:!!dialogue||!!cue||shown.state?.revision!==incoming.state?.revision};
+  return {room:shown,cue,effects,motion,secret,turn,dialogue,playing:dialoguePending||!!dialogue||!!cue||shown.state?.revision!==incoming.state?.revision};
 }

@@ -20,8 +20,8 @@ loadPublicCatalog(cards,hash,true);
 const tutorialKey='runehall-tutorial-v3',prairieKey='card-duel-ui-preview-slot-1:card-duel-prairie-v1';
 const evidence=process.env.WAYRUNE_EVIDENCE;
 
-function fixture(stage=1,{boss=false,firstPlayer=0,turn=1,enemyTurn=false,mulligan=false}={}){
-  const origin={stage,xp:boss?prairieStage(stage).xp:0,cleared:stage-1,attempt:0,seed:61};
+function fixture(stage=1,{boss=false,firstPlayer=0,turn=1,enemyTurn=false,mulligan=false,seed=61}={}){
+  const origin={stage,xp:boss?prairieStage(stage).xp:0,cleared:stage-1,attempt:0,seed};
   const ticket=prairieTicket(origin);
   const playerDeck=basicDeck(Object.fromEntries(prairieOwned(origin).map(id=>[id,catalog[id]])),'priest');
   const setup=setupPrairie(catalog,origin,playerDeck,ticket);
@@ -272,4 +272,30 @@ test('D136 all seven names and approved images are attached to rendered card IDs
     assert.ok(art.includes(source.toString('base64')),id);
   }
   await app.shot('approved-cards-in-hand');
+});
+
+
+test('D335 later opponent rounds and long lines use the same display queue',{timeout:105000},async t=>{
+  for(const [width,height,stage,turn,id] of [[1280,800,15,1,'prairie_s15_pirate'],[640,300,6,19,'prairie_s06_warrior']]){
+    let seed=0;
+    while(!prairieTicket({stage,xp:0,cleared:stage-1,attempt:0,seed}).opponentId.startsWith(id+'_'))seed++;
+    const old=fixture(stage,{turn,seed});
+    const app=await browser(t,{width,height,saved:old,muted:true});
+    await app.go();await app.touch(app.button('초원길 이어하기'));
+    await app.touch(app.button('턴 종료'));
+    const turnNumber=Math.ceil((turn+1)/2);
+    const line=chapterOpponentLine(old.pending.ticket.opponentId,turnNumber).text;
+    const bubble=app.page.locator('[data-opponent-bubble]').filter({hasText:line});
+    await bubble.waitFor();
+    await app.shot('long-round-'+turnNumber);
+    await bubble.waitFor({state:'detached'});
+    const times=await app.page.evaluate(text=>{
+      const index=window.bubbleTrace.findIndex(row=>row.text.includes(text));
+      return window.bubbleTrace.slice(index,index+2);
+    },line);
+    const elapsed=times[1].at-times[0].at,goal=850+Array.from(line).length*65;
+    assert.ok(elapsed>=goal-180,{elapsed,goal});
+    t.diagnostic(JSON.stringify({width,turn:turnNumber,characters:Array.from(line).length,elapsed:Math.round(elapsed),goal}));
+    await app.close();
+  }
 });

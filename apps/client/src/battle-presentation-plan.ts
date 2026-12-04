@@ -11,6 +11,7 @@ export interface PresentationFrame{
   at:number;
   room?:RoomView;
   dialogue?:DialogueLine|null;
+  dialoguePending?:true;
   cardPlayed?:true;
   motion?:Motion;
   secret?:Secret|null;
