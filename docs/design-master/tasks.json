@@ -3103,10 +3103,10 @@
       "acceptance": "15개 지역의 첫 도착과 실제 결말 그림을 확인한다. 첫 보상·카드 도감 복귀·재접속·다시보기·1→2 및 마지막 지역 이동·정지 그림·중복 지급 방지를 검증한다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
-        "branch": "codex/t119-t126-prairie-follow-up",
-        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "branch": "codex/t126-stage-opening",
+        "designCommit": "1007d5a30288c2f547ad91f60894775925f83083",
         "status": "IN_PROGRESS",
-        "scope": "승인된 지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결의 구현 또는 남은 검증"
+        "scope": "D375 2번 바람의 목초지 오프닝과 지역별 진입·다시보기 수정 및 정식 검증"
       },
       "verification": "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인.",
       "pending": [
