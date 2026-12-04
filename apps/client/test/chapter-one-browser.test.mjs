@@ -166,8 +166,12 @@ test('D312 opening, regional art and all 15 map summaries', {timeout:90000},asyn
     if([5,6,13].includes(i)){
       const landscape=page.locator(`.prairie-landscape[data-prairie-stage="${i}"] img`);
       if(process.env.WAYRUNE_BUILD_VERSION!=='0.391.0'){
-        const framing=await landscape.evaluate(img=>getComputedStyle(img).objectPosition);
-        assert.equal(framing,{5:'84% 52%',6:'31% 55%',13:'50% 30%'}[i]);
+        const point={5:[.846,.72],6:[.32,.69],13:[.55,.075]}[i];
+        assert.ok(await landscape.evaluate((img,[x,y])=>{
+          const image=img.getBoundingClientRect(),clip=img.closest('.prairie-landscape').getBoundingClientRect();
+          const cx=image.left+image.width*x,cy=image.top+image.height*y;
+          return cx>clip.left+16&&cx<clip.right-16&&cy>clip.top+12&&cy<clip.bottom-12;
+        },point),`clue ${i} lies inside the map crop`);
       }
       await shot('landscape-'+i);
     }

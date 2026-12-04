@@ -35,6 +35,6 @@
 }
 
 /* Keep each approved clue inside the map's cover crop at narrow panel ratios. */
-.prairie-landscape[data-prairie-stage="5"] .rh-scene img{object-position:84% 52%}
-.prairie-landscape[data-prairie-stage="6"] .rh-scene img{object-position:31% 55%}
-.prairie-landscape[data-prairie-stage="13"] .rh-scene img{object-position:50% 30%}
+.prairie-landscape[data-prairie-stage="5"] .rh-scene{left:84%;top:52%;translate:-84% -52%}
+.prairie-landscape[data-prairie-stage="6"] .rh-scene{left:31%;top:55%;translate:-31% -55%}
+.prairie-landscape[data-prairie-stage="13"] .rh-scene{left:50%;top:30%;translate:-50% -30%}
