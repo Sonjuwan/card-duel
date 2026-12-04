@@ -3338,6 +3338,16 @@
       "area": "카드",
       "scope": "카드 개편 후보와 마나 커브 검토 기준 기획 기록. 개별 카드 사양 검토 대기.",
       "evidence": "cards/d337-redesign-criteria.json"
+    },
+    {
+      "id": "I207",
+      "decisionId": "D338",
+      "taskId": "T091",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "마법사 카드",
+      "scope": "얼음 보호막·냉기 돌풍·눈보라·환영 복제·불덩이 작렬을 마법사 개편의 교체 후보로 지정한다. 다섯 장의 실제 교체 여부와 대체 카드의 이름·비용·효과는 미정이다.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }

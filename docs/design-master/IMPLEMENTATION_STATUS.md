@@ -982,3 +982,5 @@ I203 · T087 · D334 · DOCUMENTED. 8/8과 최고 비용 할인을 확정했다.
 I205 · T089 · D336 · DOCUMENTED. 마법사 비밀 1종의 빅스펠 지원 기획 기록. 개별 카드 사양 검토 대기. [설계 DB](cards/d160-mage-big-spell.json)
 
 I206 · T090 · D337 · DOCUMENTED. 카드 개편 후보와 마나 커브 검토 기준 기획 기록. 개별 카드 사양 검토 대기. [설계 DB](cards/d337-redesign-criteria.json)
+
+I207 · T091 · D338 · DOCUMENTED. 교체 후보 목록을 기록했다. 개별 카드 사양은 검토 대기다. [마법사 설계 DB](cards/d160-mage-big-spell.json)

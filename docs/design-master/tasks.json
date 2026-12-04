@@ -2129,6 +2129,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "후보마다 성능·채용 또는 콘셉트 근거, 서로 다른 활용 상황과 변경 전후 비용 분포를 검토한다.",
       "evidence": "cards/d337-redesign-criteria.json"
+    },
+    {
+      "id": "T091",
+      "decisionId": "D338",
+      "area": "마법사 카드",
+      "title": "다섯 교체 후보의 역할과 비용 분포 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "얼음 보호막·냉기 돌풍·눈보라·환영 복제·불덩이 작렬을 마법사 개편의 교체 후보로 지정한다. 기존 역할과 대체안의 마나 커브를 비교한다.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }
