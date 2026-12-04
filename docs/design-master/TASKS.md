@@ -723,3 +723,5 @@ T105 · D355 · REQUESTED. 선발 승선병 수치 및 갈고리포박선 교체
 T106 · D356 · REQUESTED. 기존 지연·전장 예약을 제거하고 즉시 소환 및 전장 빈자리 처리를 검증한다. [설계 DB](cards/d356-pirate-muster.json)
 
 T107 · D357 · REQUESTED. 해적 대형 하수인 설계 검토에 조합 원칙 적용. [설계 DB](cards/d357-pirate-big-deck.json)
+
+T108 · D358 · REQUESTED. T107 설계 기준의 오타 정정. [설계 DB](cards/d357-pirate-big-deck.json)

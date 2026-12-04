@@ -1026,3 +1026,5 @@ I225 · T105 · D355 · DOCUMENTED. 게임 적용 대기. [카드 명세](cards/
 I226 · T106 · D356 · DOCUMENTED. 게임 적용 대기. [설계 DB](cards/d356-pirate-muster.json)
 
 I227 · T107 · D357 · DOCUMENTED. 덱 설계 방향 기록. [설계 DB](cards/d357-pirate-big-deck.json)
+
+I228 · T108 · D358 · DOCUMENTED. 설계 문구 정정. [설계 DB](cards/d357-pirate-big-deck.json)

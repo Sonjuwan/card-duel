@@ -3,6 +3,7 @@
   "taskId": "T107",
   "status": "CONFIRMED",
   "scope": "pirateBigDeckDirection",
-  "direction": "해적 빅덱은 별도의 빅하수인 전용 지원 수단보다 “지원 빅하수인”과 일반 빅하수인의 조합을 우선한다. 개별 카드 변경은 별도 결정한다.",
-  "cardChanges": []
+  "direction": "해적 빅덱은 별도의 빅하수인 전용 지원 수단보다 지연 빅하수인과 일반 빅하수인의 조합을 우선한다. 개별 카드 변경은 별도 결정한다.",
+  "cardChanges": [],
+  "clarifiedBy": "D358"
 }
