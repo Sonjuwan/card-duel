@@ -9,3 +9,20 @@ private=/workspace/scratch/t032-private
 mode=opening-aggro-persistent-v033-control-opponent90-screen
 T032_COMPARISON_WORKERS=1 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 189 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+## 예선 결과
+
+실행 코드 `8c90b40`. 신규 756경기, 재사용 0건, 유효 189묶음을 끝냈다. 평균 승점 **+9.79%p**, 묶음 단위 95% 근사 구간 **+5.15~+14.43%p**로 예선 기준을 통과했다. CPU는 대조군 140.815초, 후보 161.907초였다. 378좌석 쌍 중 305쌍의 행동열이 달랐다. 묶음 승점은 −1이 2건, −0.5가 17건, 0이 114건, +0.5가 54건, +1이 2건이었다. 체크포인트 `opening-aggro-persistent-v033-control-opponent90-screen.json`의 SHA-256은 `daacfeb99c79321b8f8417712de162bff76e1a7f190849dcb54cceec8c2f7b4c`다.
+
+## 독립 검증 23 사전 고정
+
+예선과 같은 준비 정책, 일곱 어그로 직업과 90노드 수비 덱의 9직업은 유지한다. 조건마다 새 시드 56개씩, 전체 3,528묶음과 신규 14,112경기로 고정한다. 슬롯 `0x90c60000`의 첫 시드는 `2934309502`, 마지막은 `2100533269`이며, 기존 체크포인트에서 읽은 시드와 겹치지 않는다. 두 정책에 묶음마다 같은 상대 변형 덱과 두 좌석을 준다.
+
+양측 고정 혼합 베팅 검정의 알파는 `0.05/(23×24)`다. 전체 신뢰구간 하한이 **+5%p 초과**일 때만 통과한다. 예선 차이의 지지점에 대해 평균을 +8.5%p로 낮춘 모의 표본 2,500개 중 3,528묶음으로 93.16%가 통과했다. 3,024묶음의 계획 검출 비율은 84.00%였다. 개발 분포에 따른 예산 추정치다. 각각 1,764묶음씩 완료하고 첫 실행에서는 저장 건수와 무효 경기 여부만 확인한다.
+
+```sh
+private=/workspace/scratch/t032-private
+mode=opening-aggro-persistent-v033-control-opponent90-holdout
+T032_COMPARISON_WORKERS=2 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1764 '' "$mode" "$private/wayrune-v0.33.0.json"
+T032_COMPARISON_WORKERS=4 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1764 '' "$mode" "$private/wayrune-v0.33.0.json"
+```

@@ -40,6 +40,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-public-replies-v033-screen'
   || experiment === 'opening-aggro-persistent-v033-big-midrange-holdout'
   || experiment === 'opening-aggro-persistent-v033-control-opponent90-screen'
+  || experiment === 'opening-aggro-persistent-v033-control-opponent90-holdout'
   || experiment === 'opening-clear-development-v033-screen'
   || experiment === 'opening-clear-development-v033-midrange-direct-screen'
   || experiment === 'opening-clear-development-v033-midrange-opponent90-screen'
@@ -314,6 +315,11 @@ const replyModes = {
   'opening-aggro-persistent-v033-control-opponent90-screen': {...integratedComparison, seed: 0x90c40000, repetitions: 3,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'], opponentNodes: 90,
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
+  'opening-aggro-persistent-v033-control-opponent90-holdout': {...integratedComparison, seed: 0x90c60000, repetitions: 56,
+    ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'], opponentNodes: 90,
+    currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
+    iidAttempt: 23, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true, separateExpiringAttack: true}},
   'opening-aggro-persistent-v033-big-midrange-screen': {...integratedComparison, seed: 0x90a30000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['midrange','big'],
