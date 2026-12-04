@@ -101,6 +101,8 @@ export function adaptiveMatch(
   const ownSearchOptions = searchOptions.openingSearch?.visibleReply && openingStrategyGates
     && !openingStrategyGates.reply.includes(ownStrategy)
     ? {...searchOptions, openingSearch: {...searchOptions.openingSearch, visibleReply:false}} : searchOptions;
+  const openingPlan: BotOptions['openingPlan'] = ownSearchOptions.openingSearch?.carryOpeningPlan
+    ? {matched: 0, improved: 0} : undefined;
   let change: {
     turn: number; baseline: ReturnType<typeof rankBotActions>[number];
     adaptive: ReturnType<typeof rankBotActions>[number]; probabilities: Record<Strategy, number>;
@@ -172,6 +174,7 @@ export function adaptiveMatch(
       }
     }
     const ranked = rankBotActions(view, cards, actor, level, {...options, weights: adaptiveWeights, ...ownSearchOptions,
+      ...(openingPlan && {openingPlan}),
       policyVersion: rankVersion ?? options?.policyVersion,
       openingReply: openingReply && {...openingReply, possibleSpell, observe: (changed, gain) => {
         opening.examined++;
@@ -294,12 +297,13 @@ export function adaptiveMatch(
     evidence.control += Math.min(roles.removal + roles.sustain,.9) * .8;
     evidence.big += card.kind === 'minion' && card.cost >= 6 ? 1 : 0;
     if (card.kind === 'spell' && card.effects?.some(effect => effect.kind === 'gainCrystal')) evidence.big += .8;
-  },rank,openingRollout || observeAction ? (actor,revision,action,turn) => {
+  },rank,openingRollout || observeAction || openingPlan ? (actor,revision,action,turn) => {
     observeAction?.(actor,revision,action,turn);
+    if (actor === candidateSeat && openingPlan?.next && openingPlan.next.first !== action) delete openingPlan.next;
     if (rollout && actor === candidateSeat && revision === rollout.revision && action === proposed) {
       rollout.applied = true;
     }
   } : undefined);
   return { candidateSeat, adaptive: strength !== 0, ...result, change, ...(trackTrades && {earlyTrades}),
-    ...(rollout && {rollout}), ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), ...(forcedTrade && {forcedTrade}), opponentEvidenceShares: probabilities() };
+    ...(rollout && {rollout}), ...(trackOpeningMinion && {firstTurnMinion, changedMulligan}), ...(openingReply && {opening}), ...(openingEvidenceShares && {openingEvidenceShares}), ...(confidentResponse && {confidentDecisions}), ...(forcedTrade && {forcedTrade}), ...(openingPlan && {retainedOpeningPlans: {matched: openingPlan.matched, improved: openingPlan.improved}}), opponentEvidenceShares: probabilities() };
 }

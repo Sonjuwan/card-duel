@@ -51,6 +51,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-spent-hero-v033-druid-varied-screen'
   || experiment === 'opening-inactive-attack-v033-druid-varied-screen'
   || experiment === 'opening-overload-curve-v033-shaman-screen'
+  || experiment === 'opening-retained-line-v033-shaman-opponent90-screen'
   || experiment === 'opening-aggro-persistent-v033-control-holdout';
 const rulePath = transfer ? undefined : inputPath;
 const batch = Number(batchText);
@@ -363,6 +364,10 @@ const replyModes = {
     seed: 0x90bf0000, repetitions: 14, ownHeroes: ['shaman'], opponentNodes: 90,
     referenceSearch: clearDevelopmentMidrangeComparison.turnSearch,
     turnSearch: {...clearDevelopmentMidrangeComparison.turnSearch, valueOverloadDevelopmentRisk: true}},
+  'opening-retained-line-v033-shaman-opponent90-screen': {...clearDevelopmentMidrangeComparison,
+    seed: 0x90c20000, repetitions: 28, ownHeroes: ['shaman'], opponentNodes: 90,
+    referenceSearch: clearDevelopmentMidrangeComparison.turnSearch,
+    turnSearch: {...clearDevelopmentMidrangeComparison.turnSearch, carryOpeningPlan: true}},
   'opening-aggro-persistent-v032-control-screen': {...integratedComparison, seed: 0x90980000, repetitions: 2,
     ownHeroes: unmodifiedAggroDecks, ownStrategies: ['aggro'], opponentStrategies: ['control'],
     currentPortfolio: true, balancedAllClassPairs: true, variantOpponents: true,
@@ -533,6 +538,7 @@ type Group = {
   baselineCpuMicros?: number;
   candidateCpuMicros?: number;
   actionTraceMismatches?: number;
+  retainedOpeningPlans?: {matched: number; improved: number};
   rolloutSeats?: Array<{choice: NonNullable<GameResult['rollout']>; delta: number | null}>;
   forcedTrades?: number;
   forcedWins?: number;
@@ -744,6 +750,10 @@ async function group(index: number, worker: Worker): Promise<Group> {
     }),
     ...(traceActions && {actionTraceMismatches: scores.filter(({baseline, candidate}) =>
       !baseline.actionHash || baseline.actionHash !== candidate.actionHash).length}),
+    ...(candidateSearch?.carryOpeningPlan && {retainedOpeningPlans: {
+      matched: (b.retainedOpeningPlans?.matched ?? 0) + (d.retainedOpeningPlans?.matched ?? 0),
+      improved: (b.retainedOpeningPlans?.improved ?? 0) + (d.retainedOpeningPlans?.improved ?? 0),
+    }}),
     differences: scores.filter(({candidate}) => candidate.change).length,
     differencesWithChangedScore: scores.filter(({baseline, candidate}) =>
       candidate.change && !baseline.truncated && !candidate.truncated && baseline.score !== candidate.score).length,
@@ -803,6 +813,10 @@ console.log(JSON.stringify({
     candidateCpuSeconds: rows.reduce((sum,row)=>sum+(row.candidateCpuMicros??0),0)/1e6,
   }),
   ...(traceActions && {actionTraceMismatches}),
+  ...(turnSearch?.carryOpeningPlan && {retainedOpeningPlans: rows.reduce((total, row) => ({
+    matched: total.matched + (row.retainedOpeningPlans?.matched ?? 0),
+    improved: total.improved + (row.retainedOpeningPlans?.improved ?? 0),
+  }), {matched: 0, improved: 0})}),
   ...(minCpuSaving !== undefined && minScoreGain === undefined && {cpuSaving, meetsCostGoal}),
   ...(minCpuSaving !== undefined && minScoreGain !== undefined && {cpuSaving, meetsIntegratedGoal}),
   ...(maxCpuIncrease !== undefined && {cpuSaving, meetsStrengthGoal}),

@@ -1,4 +1,4 @@
-import { applyAction, applyProjectedAction, RuleError } from './engine.ts';
+import { applyAction, applyProjectedAction, getPlayerView, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
 import type { Action, CardInstance, Catalog, GameState, HeroClass, Player, PlayerId, PlayerView, PublicPlayer } from './types.ts';
@@ -708,6 +708,10 @@ function forecastPassSecret(position:GameState, actor:PlayerId, roots:Action[], 
   return best;
 }
 
+function openingPlanPosition(view: PlayerView): string {
+  return JSON.stringify([view.phase, view.turn, view.revision, view.activePlayer, view.choicePending, view.self, view.opponent]);
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
@@ -716,6 +720,11 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const inTransition=!inOpening&&transition!==undefined&&s.turn<=transition.throughTurn;
   const openingSearch=inOpening?settings.openingSearch:inTransition
     ? {...settings.openingSearch,...transition,visibleReply:false,evaluation:undefined}:undefined;
+  const memory = inOpening && openingSearch?.carryOpeningPlan && view.opponent.secretCount === 0
+    ? settings.openingPlan : undefined;
+  const previous = memory?.next;
+  if (settings.openingPlan) delete settings.openingPlan.next;
+  const carried = previous && previous.position === openingPlanPosition(view) ? previous.tail : undefined;
   const lightSample=openingSearch?.evaluation==='selective-sampled-response';
   const sampledRank=openingSearch?.evaluation==='sampled-rank';
   const sampledResponse=lightSample||sampledRank||openingSearch?.evaluation==='sampled-response';
@@ -756,14 +765,17 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const currentValue=boardValue(r) + clearAdjustment(r) + raceAdjustment(r) - overloadAdjustment(r);
     return openingSearch?.valueScheduledBoard&&r.phase==='playing' ? currentValue+scheduledBoardValue(r,actor,w) : currentValue;
   };
+  const trackPath = adaptive || !!memory;
+  const rootStates = memory ? new Map<Action, GameState>() : undefined;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
     // Real-time clients may have unusually many targets on a full board. A
     // partially evaluated legal root is better than blocking the entire game.
     if(used>0&&expired())break;
     const r=legalResult(s,actor,a,apply);used++;if(!r)continue;
-    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor),v=valueFor(r,path)+bonus;
-    const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
+    const path=trackPath?[a]:[],bonus=actionBonus(s,a,actor),v=valueFor(r,path)+bonus;
+    const node={state:r,first:a,value:v,bonus,rank:v,...(trackPath?{path}:{})};best.set(a,node);
+    rootStates?.set(a,r);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
       if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=best.size;}
       return[a,end];
@@ -793,6 +805,29 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const tryReply=canReply&&(!opening.closeRootsOnly||!!alternate
     &&alternate.value>base+.06&&initial[0].value-alternate.value<=opening.margin);
   const ownLimit=tryReply?rootLimit-replyCost:rootLimit;
+  if (carried && memory) {
+    const first = JSON.stringify(carried[0]);
+    let node = frontier.find(root => JSON.stringify(root.first) === first);
+    if (node && node.state.rng === s.rng) {
+      memory.matched++;
+      for (const action of carried.slice(1, depthLimit)) {
+        if (used >= ownLimit || expired() || action.type === 'endTurn'
+          || (action.type === 'playCard' && !known.has(action.instanceId))) break;
+        const result = legalResult(node.state, actor, action, apply);
+        used++;
+        if (!result || result.rng !== s.rng || result.pendingChoice) break;
+        const path = [...node.path ?? [], action];
+        const bonus = node.bonus + actionBonus(node.state, action, actor);
+        const value = valueFor(result, path) + bonus;
+        node = {state: result, first: node.first, value, bonus, rank: value, path};
+        if (value > best.get(node.first)!.value) {
+          best.set(node.first, node);
+          memory.improved++;
+        }
+        if (result.phase !== 'playing' || result.activePlayer !== actor) break;
+      }
+    }
+  }
   frontier=breadth(frontier);
   function* continuations(layer:SearchNode[]):Generator<[SearchNode,Action]>{
     if(settings.openingCoinFollowup&&inOpening){
@@ -840,8 +875,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       if(used>=ownLimit||expired())break;
       if(a.type==='playCard'&&!known.has(a.instanceId))continue;
       const r=legalResult(node.state,actor,a,apply);used++;if(!r)continue;
-      const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
-      const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
+      const path=trackPath?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
+      const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(trackPath?{path}:{})};
       if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
         if(settings.decision)settings.decision.lethal=true;
         return[node.first,...[...best.keys()].filter(a=>a!==node.first),end];
@@ -966,6 +1001,14 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const defensive = ranked.slice(0, 8).find(node => node !== promising[0] && !visibleCounterLethal(node.state, actor, expired));
     const alternative = defensive?.first ?? (promising.length && !visibleCounterLethal(s, actor, expired) ? end : undefined);
     if (alternative && !expired()) return [alternative, ...preferred.filter(action => action !== alternative)];
+  }
+  const chosen = promising[0];
+  if (memory && chosen?.path && chosen.path.length > 2 && chosen.state.rng === s.rng) {
+    const root = rootStates?.get(chosen.first);
+    if (root?.phase === 'playing' && root.activePlayer === actor && root.turn === s.turn
+      && !root.pendingChoice && root.rng === s.rng) {
+      memory.next = {position: openingPlanPosition(getPlayerView(root, actor)), first: chosen.first, tail: chosen.path.slice(1)};
+    }
   }
   return preferred;
 }

@@ -1,3 +1,5 @@
+import type { Action } from './types.ts';
+
 /** Tunable, interpretable evaluation coefficients. Evolution optimizes these
  * through complete legal games; no private data or external model is needed. */
 export const BOT_WEIGHT_KEYS=['health','lowHealth','criticalHealth','body','attack','durability','ability','keyword','weapon','hand','handQuality','secret','mana','overload','fatigue','pressure','initiative','trade','face'] as const;
@@ -21,6 +23,11 @@ export function botSearchConfig(level:number):BotSearchConfig{
   return {depth:Math.min(8,2+Math.floor(n/3)),beam:4+n,nodes:90+n*44,responses:n<6?0:Math.min(5,1+Math.floor((n-6)/3)),responseNodes:n<6?0:16+(n-6)*7};
 }
 export interface BotDecision{legalActions:number;lethal:boolean;}
+export interface OpeningPlanMemory {
+  next?: {position: string; first: Action; tail: readonly Action[]};
+  matched: number;
+  improved: number;
+}
 export interface BotOptions{
   weights?:Readonly<BotWeights>;
   /** Training and benchmark override only; public difficulty uses its budget. */
@@ -49,12 +56,15 @@ export interface BotOptions{
     discountSpentHeroPressure?:boolean;
     ignoreInactiveAttackCredit?:boolean;
     valueOverloadDevelopmentRisk?:boolean;
+    carryOpeningPlan?:boolean;
     forecastPassSecret?:boolean;
     openingDamageRace?:true|'closing';
     transition?:{throughTurn:number; nodes:number; depth:number};
     exactLethalThrough?:number;
     evaluation?:'persistent'|'sampled-response'|'selective-sampled-response'|'sampled-rank';
   };
+  /** Per-game state for the offline continuation experiment. */
+  openingPlan?: OpeningPlanMemory;
   openingCoinFollowup?:boolean;
   /** Pin exact training/benchmark decision semantics across engine releases. */
   policyVersion?:1|2|3;
