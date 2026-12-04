@@ -1,0 +1,20 @@
+{
+  "decisionId": "D342",
+  "taskId": "T095",
+  "relatedDecision": "D126",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "class": "priest",
+  "replacement": {
+    "slot": "mindgames",
+    "from": "심리 조작",
+    "name": "영혼의 형상",
+    "kind": "spell",
+    "rarity": "epic",
+    "cost": 4,
+    "text": "내 손의 하수인 하나를 선택합니다. 그 하수인의 3/3 복사본을 소환합니다.",
+    "sourceRemainsInHand": true
+  },
+  "otherCards": "기본판 나머지 24장 현행 유지",
+  "excludedProposal": "되살리기"
+}

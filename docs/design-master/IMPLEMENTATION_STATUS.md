@@ -990,3 +990,5 @@ I208 · T092 · D339 · DOCUMENTED. 세 교체 자리와 역할을 확정했다.
 I209 · T093 · D340 · DOCUMENTED. 불덩이 작렬 대체 효과를 기록했다. 게임 적용 대기. [카드 설계 DB](cards/d160-mage-big-spell.json)
 
 I210 · T094 · D341 · DOCUMENTED. 눈보라 대체 사양을 기록했다. 게임 적용 대기. [카드 설계 DB](cards/d160-mage-big-spell.json)
+
+I211 · T095 · D342 · DOCUMENTED. 사제 단독 교체를 확정했다. 게임 적용 대기. [영혼의 형상 설계](cards/d342-priest-spirit-form.json)

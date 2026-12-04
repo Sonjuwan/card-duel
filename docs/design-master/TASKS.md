@@ -687,3 +687,5 @@ T092 · D339 · REVIEW_REQUIRED. 기존 역할과 마나 커브를 기준으로 
 T093 · D340 · REVIEW_REQUIRED. 과거 주문 선택 및 복사본의 비용·손패 보존 판정을 검토한다. [카드 설계 DB](cards/d160-mage-big-spell.json)
 
 T094 · D341 · REQUESTED. 6코 주문의 단일 대상 피해와 4/4 정령 두 기 소환을 검증한다. [카드 설계 DB](cards/d160-mage-big-spell.json)
+
+T095 · D342 · REQUESTED. 영혼의 형상 단독 교체와 기존 덱·해금 호환을 검증한다. [영혼의 형상 설계](cards/d342-priest-spirit-form.json)

@@ -2169,6 +2169,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "눈보라 자리는 6코 주문으로 적 하나에게 피해 4를 주고 4/4 정령 둘을 소환한다. 적 영웅도 대상으로 선택할 수 있다. 전장에 남은 자리와 적 영웅·하수인 대상 동작을 확인한다.",
       "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "T095",
+      "decisionId": "D342",
+      "area": "사제 카드",
+      "title": "심리 조작을 영혼의 형상으로 교체",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "사제 기본판 25장 중 심리 조작 한 장만 영혼의 형상으로 교체한다. 4코 영웅 주문으로 내 손의 하수인 하나를 골라 3/3 복사본을 전장에 소환한다. 원본은 손에 남고 복사본의 지속 능력이 적용되는지 확인한다. 다른 24장과 저장 호환을 보존한다.",
+      "evidence": "cards/d342-priest-spirit-form.json"
     }
   ]
 }
