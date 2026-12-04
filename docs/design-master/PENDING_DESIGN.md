@@ -154,3 +154,5 @@ D346 · 냉기 돌풍 교체 사양을 확정했다. D347에서 이름과 비용
 D347 · D346의 이름·다른 비용 보정과의 순서 결정 완료. [룬 세공사 명세](cards/d346-mage-next-spell-half.json)
 
 D354 · 기본 두 자리 및 리메이크 세 장의 세부안 검토. [설계 DB](cards/d354-pirate-roster.json)
+
+D355 · 갈고리포박선의 대상·선택·대상 부족 판정 및 발동 시점. [카드 명세](cards/d355-pirate-boarding.json)

@@ -1,0 +1,32 @@
+{
+  "decisionId": "D355",
+  "taskId": "T105",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "changes": {
+    "pirate_trial_advance_boarder": {
+      "name": "선발 승선병",
+      "rarity": "epic",
+      "cost": 1,
+      "attack": 3,
+      "health": 1,
+      "delayOwnerTurns": 1,
+      "charge": true
+    },
+    "pirate_trial_heavy_transport": {
+      "slotReplacement": "갈고리포박선",
+      "rarity": "rare",
+      "kind": "minion",
+      "cost": 7,
+      "attack": 6,
+      "health": 6,
+      "text": "적 3명을 포박합니다.",
+      "pending": [
+        "targetScope",
+        "targetSelection",
+        "insufficientTargets",
+        "trigger"
+      ]
+    }
+  }
+}
