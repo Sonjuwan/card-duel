@@ -2420,10 +2420,17 @@
       "decisionId": "D362",
       "area": "9직업 카드",
       "title": "9직업 카드 통합 구현·정식 배포",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "CARD_DESIGN.md",
       "acceptance": "쌍둥이 성운을 이번 개편에서 폐기한다. 대마법사의 기억은 서로 다른 과거 주문이 둘 미만이면 0장을 가져온다. 망령 결투사는 내 턴에 아군 언데드가 죽었으면 그 턴 동안 공격력 +1. 일기토의 해결 순서는 코덱스에 위임한다.",
-      "evidence": "orders/2026-12-05-nine-class-cards.md"
+      "evidence": "orders/2026-12-05-nine-class-cards.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t112-nine-class-cards",
+        "designCommit": "0d8698ca6f17790e54f8dcaba0c618ddab61c767",
+        "status": "IN_PROGRESS",
+        "scope": "D344 및 D362까지의 9직업 확정 카드, 저장 호환, 정식 PWA"
+      }
     },
     {
       "id": "T113",
