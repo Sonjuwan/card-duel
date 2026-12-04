@@ -3594,6 +3594,16 @@
       "observed": "2026-12-05",
       "scope": "선원소집은 1코 기본 주문으로, 지연 없이 1/1 선원 둘을 즉시 소환한다. 게임 적용 대기.",
       "evidence": "cards/d356-pirate-muster.json"
+    },
+    {
+      "id": "I227",
+      "taskId": "T107",
+      "decisionId": "D357",
+      "area": "해적 카드",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "해적 빅덱은 별도의 빅하수인 전용 지원 수단보다 “지원 빅하수인”과 일반 빅하수인의 조합을 우선한다. 개별 카드 변경은 별도 결정한다.",
+      "evidence": "cards/d357-pirate-big-deck.json"
     }
   ]
 }
