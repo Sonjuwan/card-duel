@@ -133,3 +133,5 @@ D346 · 마법사 냉기 돌풍 자리를 3코 1/1 하수인으로 교체한다.
 D347 · D346 하수인의 이름은 룬 세공사다. 3코 1/1. 다음 주문의 다른 비용 보정을 계산한 뒤 그 비용을 절반으로 나눠 올림한다. 0코는 0코다. [룬 세공사 명세](cards/d346-mage-next-spell-half.json)
 
 D348 · 갈고리 투척 자리를 숨은 그물(기본, 2코 비밀)로 교체한다. 상대가 하수인을 낸 후, 모든 적 하수인을 포박한다. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)
+
+D349 · 여명의 길목 덱 편집은 Kevin MacLeod의 〈Canon in D for Autoharp〉(5분 40초), 카드 도감은 Alexander Nakarada의 〈Fantasy Ambience〉(16분 11초)를 사용한다. [음악 설계 DB](audio/d269-region-music.json)

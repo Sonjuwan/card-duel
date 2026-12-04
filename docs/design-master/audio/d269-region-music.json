@@ -70,5 +70,36 @@
       "license": "CC0",
       "gameMix": "검증 대기"
     }
-  ]
+  ],
+  "cardMenus": {
+    "decisionId": "D349",
+    "chapter": "여명의 길목",
+    "status": "CONFIRMED",
+    "playback": "각 화면의 곡은 특정 구간을 반복하지 않고 원곡 전체를 재생한다.",
+    "selectedTracks": [
+      {
+        "placement": "덱 편집",
+        "title": "Canon in D for Autoharp",
+        "artist": "Kevin MacLeod",
+        "durationSeconds": 340,
+        "tempoBpm": 83,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000016",
+        "credit": "“Canon in D for Autoharp” by Kevin MacLeod (incompetech.com), CC BY 4.0."
+      },
+      {
+        "placement": "카드 도감",
+        "title": "Fantasy Ambience",
+        "artist": "Alexander Nakarada",
+        "durationSeconds": 971,
+        "tempoBpm": 65,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://creatorchords.com/music/fantasy-ambience/",
+        "credit": "Music: Fantasy Ambience by Alexander Nakarada (https://creatorchords.com), licensed under CC BY 4.0."
+      }
+    ],
+    "verification": "배포처 MP3 길이 339.62초 및 970.79초 확인. 두 메뉴의 게임 내 재생·음량·크레디트 검증 대기."
+  }
 }

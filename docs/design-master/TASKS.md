@@ -705,3 +705,5 @@ T098 · D346 · REQUESTED. 냉기 돌풍 자리 교체, 비용 올림과 다음 
 T099 · D347 · REQUESTED. T098에 룬 세공사 명칭, 다른 보정 후 절반 올림, 0코 사례를 적용한다. [룬 세공사 명세](cards/d346-mage-next-spell-half.json)
 
 T100 · D348 · REQUESTED. 슬롯 교체, 하수인을 낸 뒤의 전체 적 포박, 비밀 수 검증. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)
+
+T051 · D349. 선정한 두 완곡을 덱 편집과 카드 도감에서 각각 재생하고 메뉴 효과음과의 음량 및 크레디트를 검증한다. [음악 설계 DB](audio/d269-region-music.json)

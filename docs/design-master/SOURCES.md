@@ -1175,3 +1175,7 @@ D315 · 2026-12-04 사용자가 첨부한 멀리건·전투·손패 설명 화�
 ## D347 · 룬 세공사 명칭과 비용 보정
 
 D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 너가 알아서하고”라고 위임했다.
+
+## D349 · 덱 편집·도감 음악
+
+사용자는 “덱편집,도감 브금 정해줘”라고 두 화면의 선곡을 위임했다. 제작자 배포 페이지의 곡 정보와 라이선스, MP3 길이를 대조했다. [Kevin MacLeod](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000016) · [Alexander Nakarada](https://creatorchords.com/music/fantasy-ambience/)

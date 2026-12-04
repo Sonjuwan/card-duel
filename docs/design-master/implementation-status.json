@@ -3512,6 +3512,16 @@
       "area": "해적 카드",
       "scope": "갈고리 투척 자리를 숨은 그물(기본, 2코 비밀)로 교체한다. 상대가 하수인을 낸 후, 모든 적 하수인을 포박한다. 게임 적용 대기.",
       "evidence": "cards/d348-pirate-hidden-net.json"
+    },
+    {
+      "id": "I219",
+      "decisionId": "D349",
+      "taskId": "T051",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "메뉴 음악",
+      "scope": "덱 편집과 카드 도감의 두 곡과 이용 조건을 기록했다. 음원 길이 확인 완료. 게임 적용 및 화면별 음량 검증 대기.",
+      "evidence": "audio/d269-region-music.json"
     }
   ]
 }
