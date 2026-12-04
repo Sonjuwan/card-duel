@@ -94,3 +94,33 @@ SHA-256은 `3126fce7771260b5d49a694a6e2490d1e313e17cb438abd4867dc9de415aa640`이
 mode=opening-pirate-scheduled-board-v033-opponent90-screen
 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 216 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+코드 `2e0f3b1`에서 신규 864경기, 재사용 0건, 유효 216묶음을
+확인했다. 승점 차이는 **+12.27%p**(개발용 95% 근사
++8.63~+15.91%p)였다. 어그로 +11.81%p, 미드레인지
++13.89%p, 빅 +11.11%p였으며 각각 72묶음의 관측값이다.
+대조군 CPU 129.819초, 후보 145.454초였고, 432좌석 쌍 중
+353쌍에서 행동이 달랐다. 첫 시드 `3569353342`,
+마지막 `3042391589`, 체크포인트 SHA-256
+`6ef8fd594d54031483a71746de2021a333e794a713d35b1136ca1846a904dd03`.
+
+### 독립 검증 22 사전 고정
+
+위 조건과 정책을 고정하고 시드만 새로운 슬롯 `0x90c10000`으로
+바꾼다. 108조건에 각각 24묶음, 전체 2,592묶음과
+신규 10,368경기가 목표다. 개발 짝차이의 빈도는 −0.5가
+8개, 0이 151개, +0.5가 53개, +1이 4개였다. 지지점을
+유지하며 평균을 +8.5%p로 낮춘 모의 표본 2,500개 중
+약 99%가 계획 기준을 통과했다. 이 값은 개발 분포를
+사용한 예산 추정치다.
+
+알파는 시도 22의 `0.05/(22×23)`이며, 양측 고정 혼합
+베팅 구간의 하한 **+5%p 초과**만 통과로 판정한다.
+1,296묶음씩 같은 체크포인트에 누적하며 첫 실행에서는
+저장 건수와 유효성만 확인한다.
+
+```bash
+mode=opening-pirate-scheduled-board-v033-opponent90-holdout
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1296 '' "$mode" "$private/wayrune-v0.33.0.json"
+flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1296 '' "$mode" "$private/wayrune-v0.33.0.json"
+```
