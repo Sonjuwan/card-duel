@@ -8,7 +8,13 @@
       "선율의 여백",
       "대결의 리듬",
       "지역색"
-    ]
+    ],
+    "listeningPreference": {
+      "taskId": "T051",
+      "note": "특정 구간을 반복하지 않고 원곡이 처음부터 끝까지 길게 이어지는 BGM을 우선해 듣는다.",
+      "minimumDuration": null,
+      "afterTrackEnds": "미정"
+    }
   },
   "mainMenu": {
     "decisionId": "D275",
