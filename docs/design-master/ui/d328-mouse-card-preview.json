@@ -12,5 +12,14 @@
     "D299": "PC 마우스 오버의 두 열 배치를 이 결정으로 대체한다. 모바일 터치로 연 상세의 현재 상태·원본 비교는 D299를 따른다."
   },
   "acceptance": "같은 PC 화면과 같은 카드로 변경 전후를 비교한다. 카드 전체와 삽화의 표시 면적이 각각 커지고, 삽화가 카드에서 차지하는 비율도 높아져야 한다. 카드 이름·효과·현재 수치를 읽을 수 있고, 주요 피사체와 카드 가장자리가 잘리지 않아야 한다. 손패와 전장 하수인에서 확인한다.",
-  "implementation": "REQUESTED"
+  "implementation": "VERIFIED",
+  "deployment": {
+    "version": "v0.390.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "b6c20c16359546bdd868de9afa48979540c6c796",
+    "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+    "release": "e269287ab2df2f3d5b981bf77798420860357c421542fb0d42091dcbacfc67b0",
+    "path": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "verification": "verification/2026-12-04/v0390-d325-d331/README.md"
+  }
 }

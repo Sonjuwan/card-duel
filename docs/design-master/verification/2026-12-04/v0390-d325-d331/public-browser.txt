@@ -1,0 +1,49 @@
+✔ D328 compares the same PC hand and board cards with live values (10807.195091ms)
+ℹ {"name":"pc-hand-priest","metrics":{"card":[330,480],"art":[297.625,279.5625],"share":0.5252827592329545,"within":true,"mana":"1","copy":"내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복.","stats":["0","5"]}}
+ℹ {"name":"pc-board-priest","metrics":{"card":[330,480],"art":[297.625,279.5625],"share":0.5252827592329545,"within":true,"mana":"2","copy":"침묵 · 카드 효과 제거","stats":["4","5"]}}
+ℹ {"name":"pc-board-neutral","metrics":{"card":[330,480],"art":[297.625,279.5625],"share":0.5252827592329545,"within":true,"mana":"2","copy":"효과 없음.","stats":["6","4"]}}
+✔ D325 sees all six instructors and preserves a historical second match (25928.52743ms)
+✔ D325 reaches the second fireball after Flamestrike and the giant (25552.497835ms)
+✔ D327 consumes one held Space and preserves explicit controls and rewards (15738.501189ms)
+✔ D326 and mobile tap comparison at 640×300 (4471.247413ms)
+✔ D326 and mobile tap comparison at 768×355 (4924.441707ms)
+✔ D326 and mobile tap comparison at 844×390 (4733.016157ms)
+✔ D329 both effect draws reveal only burned fronts in sequence (9886.705644ms)
+✔ D329 folded mobile keeps normal enemy draw hidden and reveals a full-hand draw (12844.775684ms)
+✖ D330 both gold shells, absorb one attack, silence loses its shell without damage (4068.299548ms)
+✔ D330–D331 compare a dark Prairie board with its real HUD and hand frames (5166.696385ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 124926.121113
+
+✖ failing tests:
+
+test at apps/client/test/d325-d331-browser.test.mjs:338:1
+✖ D330 both gold shells, absorb one attack, silence loses its shell without damage (4068.299548ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   false,
+  +   false,
+  -   true,
+  -   true,
+      'none',
+      true
+    ]
+
+      at TestContext.<anonymous> (file:///workspace/work/card-duel/apps/client/test/d325-d331-browser.test.mjs:355:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ false, false, 'none', true ],
+    expected: [ true, true, 'none', true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

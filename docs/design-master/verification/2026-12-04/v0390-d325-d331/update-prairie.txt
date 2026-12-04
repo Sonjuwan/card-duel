@@ -1,0 +1,7 @@
+v0.389.0 Prairie checkpoint 2 [
+  'recruit',
+  'river_lizard',
+  'river_lizard',
+  'pirate_trial_sea_supplies'
+]
+{"test":"v0.389.0 playing Prairie save → v0.390.0 via manual SW update","revision":2,"layout":{"opponentHand":89.5,"ourHand":799.5,"enemyDeck":811.5,"ownDeck":811.5},"turnAdvanced":true,"offlineRestore":true}

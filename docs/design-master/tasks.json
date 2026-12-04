@@ -1857,10 +1857,10 @@
       "decisionId": "D325",
       "area": "튜토리얼",
       "title": "여섯 경기의 훈련 교관과 2탄 화염구",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "여섯 경기 모두 공용 훈련 교관 전용 초상화와 이름을 사용하고 교관 영웅 능력을 제거한다. 2탄 교관은 6턴의 화염구와 플레이어 영능 7피해를 견딘다. 6/6 도발을 제거하고 하수인으로 공격한 뒤 다음 화염구로 승리할 수 있다.",
-      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "candidate": {
         "branch": "codex/tutorial-instructor-space",
         "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
@@ -1875,7 +1875,14 @@
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "여섯 수업의 동일 교관 이름·초상, 영능 차단, 2탄 역사 저장 복원 5→8과 6/6 제거 후 두 번째 화염구 승리.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {
@@ -1883,10 +1890,10 @@
       "decisionId": "D326",
       "area": "전투 UI",
       "title": "접힌 손패 양측 마나 숫자",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "UI_DESIGN.md",
       "acceptance": "모바일 가로에서 손패를 접으면 상대와 내 마나를 사용 가능한 마나의 큰 숫자 하나로 표시한다. 손패를 펼치면 상세 마나를 읽을 수 있다. 수업 안내가 양쪽 숫자를 가리지 않아야 한다.",
-      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "candidate": {
         "branch": "codex/tutorial-instructor-space",
         "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
@@ -1901,7 +1908,14 @@
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "가로 640×300·768×355·844×390에서 양쪽 현재 마나 숫자, 상세 마나, 재접기.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {
@@ -1909,16 +1923,23 @@
       "decisionId": "D327",
       "area": "튜토리얼 UI",
       "title": "PC 스페이스바로 튜토리얼 진행",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "PC에서 스페이스바를 한 번 누를 때마다 진행 가능한 수업 안내를 한 단계 넘긴다. 진행할 수 있는 화면에는 해당 기본 동작을 연결하고 모바일 터치 진행도 유지한다.",
-      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "assignment": {
         "owner": "이 채팅의 코덱스 개발장",
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "PC 수업 안내, 길게 누르기 1회, 다음 경기와 마지막 초원길 이동 및 진행 상태.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {
@@ -1926,16 +1947,23 @@
       "decisionId": "D328",
       "area": "전투 UI",
       "title": "PC 마우스 오버 카드와 삽화 확대",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "UI_DESIGN.md",
       "acceptance": "같은 PC 화면과 같은 카드로 변경 전후를 비교한다. 카드 전체와 삽화의 표시 면적이 각각 커지고, 삽화가 카드에서 차지하는 비율도 높아져야 한다. 카드 이름·효과·현재 수치를 읽을 수 있고, 주요 피사체와 카드 가장자리가 잘리지 않아야 한다. 손패와 전장 하수인에서 확인한다.",
-      "evidence": "ui/d328-mouse-card-preview.json",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "assignment": {
         "owner": "이 채팅의 코덱스 개발장",
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "PC 손패·전장 현재 카드 단독 표시 및 화면 경계, 모바일 터치 현재/원본 비교.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {
@@ -1943,16 +1971,23 @@
       "decisionId": "D329",
       "area": "전투 연출",
       "title": "초과 드로우 카드 공개와 소각",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "손패 9장에서 두 장을 뽑으면 첫 장은 손에 들어가고 둘째 장만 공개 후 소각된다. 10장에서 연속으로 뽑으면 소각마다 앞면과 파열이 순서대로 보인다. 양측 턴 시작·효과 드로우, 접힌 손패와 펼친 손패, PC와 가로 모바일에서 검사한다. 상대의 정상 드로우는 뒷면이며 빈 덱은 탈진으로 처리한다.",
-      "evidence": "battle/d329-overdraw-reveal.json",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "assignment": {
         "owner": "이 채팅의 코덱스 개발장",
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "소각한 카드를 덱 옆에서 앞면으로 공개, 정상 상대 드로우 숨김, 양쪽 덱·손패 판정과 탈진.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {
@@ -1960,16 +1995,23 @@
       "decisionId": "D330",
       "area": "전투 UI",
       "title": "천상의 보호막 표시와 파열",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "밝은 훈련장과 어두운 전장에서 보호막 유무를 PC와 가로 모바일로 비교한다. 도발을 함께 보유해도 방패 모양과 금빛 막이 각각 읽히고, 공격 가능 표시와 공격력·생명력 숫자가 보인다. 피해를 막으면 생명력이 유지되고 다음 타격부터 실제 결과가 반영된다. 침묵으로 제거될 때는 피해 흡수 연출을 재생하지 않는다.",
-      "evidence": "battle/d330-divine-shield-visibility.json",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "assignment": {
         "owner": "이 채팅의 코덱스 개발장",
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "금빛 막과 도발·공격 가능 동시 표시, 실제 첫 피해 흡수 한 번, 후속 피해와 침묵.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {
@@ -1977,16 +2019,23 @@
       "decisionId": "D331",
       "area": "카드 미술·UI",
       "title": "사제 카드의 대리석 테두리",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "UI_DESIGN.md",
       "acceptance": "같은 크기의 사제 카드와 공용 카드를 손패와 카드 확대로 나란히 비교한다. 밝고 어두운 배경에서 대리석 바탕·보조색·결이 식별되고, 사용 가능 녹색·조건 충족 주황색·등급 표식과 이름·수치는 각각 읽혀야 한다.",
-      "evidence": "ui/d331-priest-card-frame.json",
+      "evidence": "verification/2026-12-04/v0390-d325-d331/README.md",
       "assignment": {
         "owner": "이 채팅의 코덱스 개발장",
         "scope": "D325–D331 통합 구현·검증·정식 배포",
         "branch": "codex/tutorial-instructor-space",
         "designCommit": "4fa5cb83d39fe7a2f50cd6041731617a74f040df",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "b6c20c16359546bdd868de9afa48979540c6c796",
+        "branch": "release/v0.390.0",
+        "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+        "tests": "아이보리와 청회색 석재 결, 작은 손패·확대에서 사제와 공용 구분 및 등급·행동 표시.",
+        "evidence": "verification/2026-12-04/v0390-d325-d331/README.md"
       }
     },
     {

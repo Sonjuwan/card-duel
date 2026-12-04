@@ -951,23 +951,23 @@ I192 · T077 · D323 · DOCUMENTED. 타이밍에 따른 마나 가속 효율 차
 
 I193 · T077 · D324 · DOCUMENTED. 정식 v0.389.0의 기존 선택지와 승인한 빈 마나 수정·하수인 +2/+3을 대조했다. 설계 확정, 게임 적용 대기. [자연의 징표 확정 사양](cards/d324-druid-mark-of-nature.json)
 
-I194~I196 · 교관과 마나는 미배포 v0.390.0 후보. 스페이스바 구현·공개판 검증 대기. [현재 상태](handoffs/2026-12-04-tutorial-instructor-space.md)
+I194~I196 · 훈련 교관, 가로 마나, PC 스페이스바를 정식 v0.390.0에서 확인했다. [배포 및 검증](verification/2026-12-04/v0390-d325-d331/README.md)
 
 ## I197 · T081 · PC 마우스 오버 카드와 삽화 확대
 
-D328 설계 확정. 구현 및 정식 배포 대기. [설계 DB](ui/d328-mouse-card-preview.json)
+PC 손패·전장 현재 카드 단독 표시 및 화면 경계, 모바일 터치 현재/원본 비교. [배포 및 검증](verification/2026-12-04/v0390-d325-d331/README.md)
 
 ## I198 · T082 · 초과 드로우 카드 공개와 소각
 
-v0.389.0 드로우 연출은 소각에도 LocalCardBack과 소실 표기를 사용한다. D329에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/battle-fx.tsx) · [설계 DB](battle/d329-overdraw-reveal.json)
+소각한 카드를 덱 옆에서 앞면으로 공개, 정상 상대 드로우 숨김, 양쪽 덱·손패 판정과 탈진. [배포 및 검증](verification/2026-12-04/v0390-d325-d331/README.md)
 
 ## I199 · T083 · 천상의 보호막 표시와 파열
 
-v0.389.0에 보호막 보유 표시와 획득·흡수 효과 판정이 있다. D330에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/runehall-minion-status.css) · [설계 DB](battle/d330-divine-shield-visibility.json)
+금빛 막과 도발·공격 가능 동시 표시, 실제 첫 피해 흡수 한 번, 후속 피해와 침묵. [배포 및 검증](verification/2026-12-04/v0390-d325-d331/README.md)
 
 ## I200 · T084 · 사제 카드의 대리석 테두리
 
-v0.389.0에 사제 전용 프레임 재질과 밝은 종이·테두리 팔레트가 있다. D331에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/card-materials.css) · [설계 DB](ui/d331-priest-card-frame.json)
+아이보리와 청회색 석재 결, 작은 손패·확대에서 사제와 공용 구분 및 등급·행동 표시. [배포 및 검증](verification/2026-12-04/v0390-d325-d331/README.md)
 
 I201 · T085 · D332 · DOCUMENTED. 카드 v0.33.0과 승인 사양을 대조했다. 설계 반영 완료, 게임 적용 대기. [흑마법사 개편 사양](cards/d332-warlock-sacrifice.json)
 

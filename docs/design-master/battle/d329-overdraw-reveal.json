@@ -20,5 +20,18 @@
     "D248",
     "D274"
   ],
-  "implementation": "REQUESTED"
+  "implementation": "VERIFIED",
+  "deployment": {
+    "version": "v0.390.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "b6c20c16359546bdd868de9afa48979540c6c796",
+    "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+    "release": "e269287ab2df2f3d5b981bf77798420860357c421542fb0d42091dcbacfc67b0",
+    "path": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "verification": "verification/2026-12-04/v0390-d325-d331/README.md"
+  },
+  "burnTimingMs": {
+    "firstThree": 1260,
+    "laterInSameEffect": 980
+  }
 }

@@ -1,0 +1,12 @@
+✔ D328 compares the same PC hand and board cards with live values (8808.626617ms)
+ℹ {"name":"pc-hand-priest","metrics":{"card":[185,286.75],"art":[163,151.46875],"share":0.465409764603313,"within":true,"mana":"1","copy":"내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복.","stats":["0","5"]}}
+ℹ {"name":"pc-board-priest","metrics":{"card":[185,286.75],"art":[163,151.46875],"share":0.465409764603313,"within":true,"mana":"2","copy":"침묵 · 카드 효과 제거","stats":["4","5"]}}
+ℹ {"name":"pc-board-neutral","metrics":{"card":[185,286.75],"art":[163,151.46875],"share":0.465409764603313,"within":true,"mana":"2","copy":"효과 없음.","stats":["6","4"]}}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9529.191498

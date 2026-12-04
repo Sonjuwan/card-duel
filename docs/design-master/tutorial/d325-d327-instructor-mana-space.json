@@ -37,7 +37,7 @@
     "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
   },
   "keyboard": {
-    "state": "REQUESTED",
+    "state": "VERIFIED",
     "advance": [
       "수업 소개",
       "읽기 안내",
@@ -53,5 +53,14 @@
     "singlePress": "키를 계속 누르거나 키를 뗄 때 중복 실행 방지",
     "focus": "대화상자·입력란·사용자가 직접 선택한 컨트롤의 기본 키 동작 보존"
   },
-  "handoff": "handoffs/2026-12-04-tutorial-instructor-space.md"
+  "handoff": "handoffs/2026-12-04-tutorial-instructor-space.md",
+  "deployment": {
+    "version": "v0.390.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "b6c20c16359546bdd868de9afa48979540c6c796",
+    "deployCommit": "569411554a8d4ed7cf06d2a1a0b942579211827c",
+    "release": "e269287ab2df2f3d5b981bf77798420860357c421542fb0d42091dcbacfc67b0",
+    "path": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "verification": "verification/2026-12-04/v0390-d325-d331/README.md"
+  }
 }
