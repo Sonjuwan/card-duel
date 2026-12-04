@@ -24,6 +24,7 @@ if (reuseMatchedOpening && experiment !== 'opening-early-empty-clear-v033-shaman
 }
 const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-pirate-scheduled-board-v033-holdout'
+  || experiment === 'opening-pirate-scheduled-board-v033-opponent90-screen'
   || experiment === 'opening-start-clear-v033-screen'
   || experiment === 'opening-start-clear-v033-coverage-screen'
   || experiment === 'opening-expanded-public-reply-v033-screen'
@@ -252,6 +253,10 @@ const replyModes = {
   'opening-pirate-scheduled-board-v033-holdout': {...integratedComparison, seed: 0x90420000, repetitions: 16,
     ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'], balancedAllClassPairs: true, variantOpponents: true,
     iidAttempt: 13, betting: true, minScoreGain: .05,
+    turnSearch: {...integratedOpening, valueScheduledBoard: true}},
+  'opening-pirate-scheduled-board-v033-opponent90-screen': {...integratedComparison,
+    seed: 0x90c00000, repetitions: 2, ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'],
+    balancedAllClassPairs: true, variantOpponents: true, opponentNodes: 90,
     turnSearch: {...integratedOpening, valueScheduledBoard: true}},
   'opening-start-clear-v033-screen': {...integratedComparison, seed: 0x90510000, repetitions: 2,
     excludeOwnHero: 'pirate', ownStrategies: ['aggro','control'], variantOpponents: true,
