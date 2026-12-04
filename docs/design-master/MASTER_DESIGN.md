@@ -53,3 +53,7 @@
 수업 선택 화면에서 들어선 마을 훈련장이 여섯 경기의 전장으로 이어진다. [튜토리얼 설계](TUTORIAL_DESIGN.md)
 
 D310과 D289 후속 승인은 v0.388.0에 반영했다. 카드 v0.33.0. [UI 설계](ui/d310-arena-and-layout.json) · [4탄 수순](tutorial/d289-fourth-lesson-candidate.json)
+
+### D314 · 성기사의 창시합
+
+성기사의 대표 효과로 창시합을 채택한다. 덱에 편성한 하수인의 비용을 비교해 카드별 보상을 얻는다. 양쪽 덱에서 하수인을 불러 싸우게 하는 D127은 빅덱 전개 수단으로 유지한다. [창시합 설계](cards/d314-paladin-joust.json)

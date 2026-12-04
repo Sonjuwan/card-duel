@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "decisionId": "D314",
+  "status": "CONFIRMED",
+  "class": "paladin",
+  "name": "창시합",
+  "scope": "성기사 대표 효과",
+  "rules": {
+    "reveal": "양쪽 덱에서 무작위 하수인을 하나씩 공개한다.",
+    "destination": "공개한 하수인은 각자의 덱에 남는다.",
+    "win": "내 하수인의 비용이 더 높으면 이 효과를 발동한 카드의 보상을 얻는다.",
+    "tie": "승리 보상 없음"
+  },
+  "related": {
+    "D127": "양쪽 덱에서 하수인을 소환해 서로 싸우게 하는 성기사 빅덱 전개. ‘일기토’는 시안 명칭.",
+    "D284": "성기사의 무장과 신성한 축복"
+  },
+  "pending": [
+    "창시합을 넣을 카드와 보상, 이름·등급·비용·획득처",
+    "비교할 하수인이 없는 경우와 비용 변동 등 세부 판정",
+    "D127을 적용할 개별 카드의 정식 명칭과 사양"
+  ],
+  "cardChanges": [],
+  "baseline": {
+    "gameVersion": "v0.388.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+    "catalog": "data/cards/v0.33.0.json",
+    "rewards": "data/prairie/d184.json",
+    "basicCards": 10,
+    "chapterOneRewards": 15,
+    "joustCards": 0
+  },
+  "source": "SOURCES.md#d314--성기사의-창시합",
+  "taskId": "T071"
+}

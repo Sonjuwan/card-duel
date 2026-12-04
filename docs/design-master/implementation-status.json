@@ -3007,6 +3007,16 @@
       "area": "세계관 통합 기획",
       "scope": "오프닝·지역 요약과 기존 첫 승리 장면·상대별 대본·장기 복선의 구체화 범위를 연결했다. 개별 대본·연출·카드 수치와 음원은 검토 대상이다.",
       "evidence": "drafts/d312-opening-and-stage-summaries.md"
+    },
+    {
+      "id": "I183",
+      "taskId": "T071",
+      "decisionId": "D314",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "성기사 창시합",
+      "scope": "창시합을 대표 효과로 기록했다. v0.388.0 성기사 기본·챕터 1 직업 카드 25장 중 적용 카드 0장. 개별 카드와 보상은 승인 대기.",
+      "evidence": "cards/d314-paladin-joust.json"
     }
   ]
 }

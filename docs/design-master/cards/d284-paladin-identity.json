@@ -5,8 +5,10 @@
   "displayName": "성기사",
   "identity": "기사의 무장과 성직자의 신성한 축복을 함께 다룬다.",
   "relatedDecisions": [
-    "D084"
+    "D084",
+    "D314"
   ],
   "source": "SOURCES.md#d284--성기사-유지",
-  "taskId": "T002"
+  "taskId": "T002",
+  "representativeMechanic": "d314-paladin-joust.json"
 }
