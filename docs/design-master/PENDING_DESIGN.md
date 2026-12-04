@@ -167,4 +167,4 @@ D362 · 마법사 쌍둥이 성운 편성 검토 종료. 천둥에 실린 창의
 
 ## D369 · 대사 표시 시간 수치안
 
-D376에서 해당 수치를 확정해 검토를 종료했다. [확정된 표시 시간](audio/d335-battle-dialogue-and-card-play.json)
+D376의 일괄 수치는 D377에서 실제 연기 발음·호흡 기준으로 대체했다. 줄별 초 수는 실제 원고를 낭독해 검증할 항목이다. [말풍선 기준](audio/d335-battle-dialogue-and-card-play.json)

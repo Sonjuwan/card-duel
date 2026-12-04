@@ -88,18 +88,27 @@
     "status": "CONFIRMED",
     "scope": "상대 턴에 자동 표시되는 전투 대사 말풍선의 읽을 시간 연장. 초원길 스토리 대사를 포함한다.",
     "baseline": "850 + 글자당 65ms, 최소 1,500ms, 최대 4,200ms",
-    "exactTiming": "CONFIRMED",
-    "acceptance": "짧은 줄과 긴 줄 모두 기존보다 오래 읽을 수 있고, 자동으로 닫힌 뒤 다음 상대 행동은 한 번만 진행된다. D231의 행동 대기와 중복으로 시간을 더하지 않는다.",
+    "exactTiming": "PER_LINE_READING_TO_VERIFY",
+    "acceptance": "짧은 외침·쉼이 있는 단서·가장 긴 실제 원고를 화자처럼 소리 내어 읽고, 온전히 보이는 구간 안에 마지막 음절과 여운까지 들어가는지 확인한다. 자동 종료 뒤 다음 상대 행동은 한 번 진행되고 D231 대기와 중복되지 않는다.",
     "implementationStatus": "REQUESTED",
-    "timingDecisionId": "D376",
-    "timing": {
+    "timingDecisionId": "D377",
+    "previousTiming": {
       "baseMs": 1150,
       "perCodePointMs": 85,
       "minMs": 2000,
       "maxMs": 5500,
       "unit": "Unicode code point",
       "formula": "clamp(1150 + 85 × 글자 수, 2000, 5500) ms",
-      "status": "CONFIRMED"
+      "status": "SUPERSEDED",
+      "decisionId": "D376"
+    },
+    "timing": {
+      "status": "CONFIRMED",
+      "basis": "화면에 대사가 온전히 보인 뒤 등장인물이 한국어로 이 문장을 자연스럽게 연기해 말하고, 플레이어가 말끝을 받아들일 시간까지 표시한다.",
+      "delivery": "화자의 감정·문장 사이 쉼·망설임·말줄임표·강조를 반영한다. 같은 글자 수라도 연기에 따라 시간이 다를 수 있다.",
+      "validation": "대표 대사를 소리 내어 읽어 호흡과 마지막 음절 뒤 여유를 확인한다. 승인된 원고의 긴 대사를 일괄 상한으로 잘라내지 않는다.",
+      "coverage": "상대 턴에 자동으로 닫히는 전투·스토리 말풍선. 사용자 입력까지 유지되는 D375 지역 결말의 종료 규칙은 별도다.",
+      "audio": "무음 말풍선에서도 같은 연기 길이를 보장한다. 표시 시간의 기준을 바꾸며 음성 재생을 요구하지 않는다."
     }
   }
 }

@@ -2616,14 +2616,15 @@
       "id": "T119",
       "decisionId": "D369",
       "area": "전투 대사",
-      "title": "상대 턴 말풍선 읽기 시간 연장",
+      "title": "상대 턴 말풍선을 자연스러운 연기 발음 길이에 맞춰 표시",
       "status": "REQUESTED",
       "doc": "audio/d335-battle-dialogue-and-card-play.json",
-      "acceptance": "글자 수 기준 1,150+85×N ms를 2,000~5,500ms로 제한한다. 짧은 줄·30자(3,700ms)·긴 줄의 실제 표시, 자동 종료 뒤 행동 1회 재개 및 D231 앞 연출과 대기 중복 방지를 확인한다.",
+      "acceptance": "짧은 외침·쉼이 있는 단서·가장 긴 실제 원고를 화자처럼 소리 내어 읽고, 온전히 보이는 구간 안에 마지막 음절과 여운까지 들어가는지 확인한다. 자동 종료 뒤 다음 상대 행동은 한 번 진행되고 D231 대기와 중복되지 않는다.",
       "evidence": "v0.396.0 battle-dialogue.ts · battle-playback.ts",
       "relatedDecisionIds": [
         "D369",
-        "D376"
+        "D376",
+        "D377"
       ]
     },
     {
@@ -2640,11 +2641,15 @@
       "id": "T121",
       "decisionId": "D370",
       "area": "스토리 진행",
-      "title": "15스테이지 소보스 개방 필요 XP 10배",
+      "title": "15개 지역의 고정 소보스 개방 목표와 일반전 승리 +10 XP",
       "status": "REQUESTED",
       "doc": "prairie/d370-story-xp.json",
-      "acceptance": "15개 목표와 지도·개방 경계값, 일반 승리 +100, 패배·무승부 +0, 기존 저장의 진행·개방·보상 보존을 확인한다.",
-      "evidence": "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts#L56"
+      "acceptance": "15개 고정 목표 300~700 XP와 정산 1회, 기본 승리 +10, 패배·무승부 +0, 초과분 상한, 기존 저장의 누적 XP·해금·보상을 검증한다.",
+      "evidence": "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts#L56",
+      "relatedDecisionIds": [
+        "D370",
+        "D378"
+      ]
     },
     {
       "id": "T122",
@@ -2659,13 +2664,17 @@
       "id": "T123",
       "decisionId": "D372",
       "area": "기타·초원길 진행",
-      "title": "기타 메뉴에 스토리 필요 XP 1/10 전환 버튼",
+      "title": "기타의 스토리 XP 개발 가속으로 일반전 승리 +100 XP",
       "status": "REQUESTED",
       "doc": "prairie/d370-story-xp.json",
       "relatedTaskIds": [
         "T121"
       ],
-      "acceptance": "기타에서 켜고 끌 수 있고 15개 지역의 XP 표시와 입장 판정이 같은 모드의 목표를 사용한다. 일반 승리당 100 XP 및 기존 진행을 보존한다."
+      "acceptance": "기본 꺼짐, 켜면 이후 승리당 +100. 전환·저장·재접속만으로 기존 XP, 지도 분모, 개방 상태가 바뀌지 않고 두 모드에서 입장과 지도 판정이 일치하는지 검증한다.",
+      "relatedDecisionIds": [
+        "D372",
+        "D378"
+      ]
     },
     {
       "id": "T124",

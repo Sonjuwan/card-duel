@@ -1074,3 +1074,7 @@ I245 · T125 · D374 · DOCUMENTED. v0.396.0은 소보스에서 지역곡을 요
 I246 · T126 · D375 · DOCUMENTED. v0.396.0에 지역별 첫 승리 원고와 챕터 오프닝 다시보기는 있다. 현재 단색으로 보인 결말 그림, 신규 도착 연출·보상 동선·지역 다시보기는 후속 구현·검증 대상이다. [사양](prairie/d375-stage-arrival-and-ending.json)
 
 I247 · T119 · D376 · DOCUMENTED. 기존 1.5~4.2초에서 새 공식 2~5.5초로 변경하는 기획을 확정했다. 정식판 적용 전이다. [사양](audio/d335-battle-dialogue-and-card-play.json)
+
+I248 · D377 · T119 · DOCUMENTED. v0.396.0은 글자 수로 1.5~4.2초를 산출한다. 연기 낭독 시간과 말끝 여유를 보장하는 사양은 게임 적용·검증 대기다. [근거](audio/d335-battle-dialogue-and-card-play.json)
+
+I249 · D378 · T121 · DOCUMENTED. v0.396.0은 300~700 XP를 목표로 쓰고 승리당 +100 XP를 정산한다. 기본 +10 및 T123의 개발 가속(+100) 전환을 설계 확정했다. 게임 적용 대기다. [근거](prairie/d370-story-xp.json)

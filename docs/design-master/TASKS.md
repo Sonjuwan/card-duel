@@ -758,11 +758,11 @@ T119 · D369 · REQUESTED. 상대 턴 말풍선 읽기 시간 연장. [사양](a
 
 T120 · D231 · REQUESTED. 초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결. [사양](ai/d231-opponent-turn-pacing.json)
 
-T121 · D370 · REQUESTED. 15스테이지 소보스 개방 필요 XP 10배. [사양](prairie/d370-story-xp.json)
+T121 · D370 · REQUESTED. D378 적용. 15개 지역 목표 고정 및 일반전 승리 +10 XP. [사양](prairie/d370-story-xp.json)
 
 T122 · D371 · REQUESTED. 정규전·연습전 진입 시 Adventure 재생. [설계](audio/d269-region-music.json)
 
-T123 · D372 · REQUESTED. 기타 메뉴에 스토리 필요 XP 1/10 전환 버튼. [설계](prairie/d370-story-xp.json)
+T123 · D372 · REQUESTED. D378 적용. 기타에서 일반전 승리 획득량을 +10 또는 +100 XP로 전환한다. [설계](prairie/d370-story-xp.json)
 
 T124 · D373 · REQUESTED. 지역 보상 카드 도감형 보기. [화면 사양](ui/d373-stage-reward-gallery.json)
 
@@ -770,4 +770,4 @@ T125 · D374 · REQUESTED. 초원길 소보스 15전의 지역곡과 12지역 �
 
 T126 · D375 · REQUESTED. 지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결. [사양](prairie/d375-stage-arrival-and-ending.json)
 
-T119 · D369·D376 · REQUESTED. 상대 턴 말풍선의 승인 수치를 적용하고 확인한다. [대사 DB](audio/d335-battle-dialogue-and-card-play.json)
+T119 · D369·D376 · REQUESTED. D377에서 실제 연기 발음·호흡·말끝의 여유를 담는 시간으로 갱신했다. 대표 원고를 낭독해 확인한다. [대사 DB](audio/d335-battle-dialogue-and-card-play.json)

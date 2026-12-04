@@ -1211,3 +1211,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D374~D376 · 작업장 확정
 
 사용자가 소보스 무음과 새 스테이지의 다시보기·첫 격파 화면을 제보했다. 지역별 음원과 15개 결말 장면, 1→2지역 예시·마지막 지역 예외 및 다시보기·보상 동작을 구체화한 뒤 “지금까지 내용들 확정”이라고 승인했다. 같은 논의에서 수치를 제안했던 D369의 대사 표시 시간도 확정 범위에 반영했다. [지역 연출](prairie/d375-stage-arrival-and-ending.json) · [음악](audio/d269-region-music.json) · [대사](audio/d335-battle-dialogue-and-card-play.json)
+
+## D377·D378 · 대사와 지역 XP 기준 수정
+
+12-05 사용자가 실제 연기 발음을 기준으로 한 대사 시간을 지시하고, 지역 목표 고정 및 일반전 승리 기본 +10 XP·기타 개발 가속 +100 XP를 명시적으로 승인했다. 정식 v0.396.0의 [실제 대사 원고](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/data/prairie/story/chapter-one.json), [표시 시간](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/battle-dialogue.ts) 및 [소보스 판정·일반전 정산](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts)을 대조했다.

@@ -3960,6 +3960,26 @@
       "scope": "기존 1.5~4.2초에서 새 공식 2~5.5초로 변경하는 기획을 확정했다. 정식판 적용 전이다.",
       "evidence": "audio/d335-battle-dialogue-and-card-play.json",
       "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf"
+    },
+    {
+      "id": "I248",
+      "decisionId": "D377",
+      "taskId": "T119",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "v0.396.0은 글자 수로 1.5~4.2초를 산출한다. 연기 낭독 시간과 말끝 여유를 보장하는 사양은 게임 적용·검증 대기다.",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "evidence": "audio/d335-battle-dialogue-and-card-play.json"
+    },
+    {
+      "id": "I249",
+      "decisionId": "D378",
+      "taskId": "T121",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "v0.396.0은 300~700 XP를 목표로 쓰고 승리당 +100 XP를 정산한다. 기본 +10 및 T123의 개발 가속(+100) 전환을 설계 확정했다. 게임 적용 대기다.",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "evidence": "prairie/d370-story-xp.json"
     }
   ]
 }
