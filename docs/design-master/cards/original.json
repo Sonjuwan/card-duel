@@ -433,8 +433,16 @@
       "description": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "자연의 징표",
+      "kind": "spell",
+      "cost": 3,
+      "description": "선택: 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다."
+    },
+    "approval": {
+      "decisionId": "D324",
+      "evidence": "cards/d324-druid-mark-of-nature.json"
+    }
   },
   {
     "id": "thought_echo",

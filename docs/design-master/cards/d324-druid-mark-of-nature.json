@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "decisionId": "D324",
+  "status": "CONFIRMED",
+  "taskId": "T077",
+  "relatedDecisionIds": [
+    "D125",
+    "D323",
+    "D263"
+  ],
+  "source": "SOURCES.md#d324--자연의-징표",
+  "baseline": {
+    "game": "v0.389.0",
+    "cards": "v0.33.0",
+    "source": "0e9c1d9d67c1a01c8794c259aa064685ada866c8"
+  },
+  "changes": [
+    {
+      "id": "grove_choice",
+      "acquisition": "여명의 길목 5스테이지",
+      "released": {
+        "id": "grove_choice",
+        "name": "자연의 징표",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 3,
+        "description": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발.",
+        "choices": [
+          {
+            "label": "공격력 +4",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 4,
+                "health": 0
+              }
+            ],
+            "targetRule": "anyMinion"
+          },
+          {
+            "label": "생명력 +4와 도발",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 0,
+                "health": 4
+              },
+              {
+                "kind": "giveKeyword",
+                "target": "chosen",
+                "keyword": "taunt"
+              }
+            ],
+            "targetRule": "anyMinion"
+          }
+        ]
+      },
+      "approved": {
+        "id": "grove_choice",
+        "name": "자연의 징표",
+        "kind": "spell",
+        "class": "druid",
+        "rarity": "common",
+        "cost": 3,
+        "description": "선택: 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다.",
+        "choices": [
+          {
+            "label": "빈 마나 수정 1개",
+            "effects": [
+              {
+                "kind": "gainCrystal",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "label": "+2/+3",
+            "targetRule": "anyMinion",
+            "effects": [
+              {
+                "kind": "buff",
+                "target": "chosen",
+                "attack": 2,
+                "health": 3
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "acceptance": [
+    "하수인 없이도 빈 마나 수정 선택지를 사용할 수 있다. 3턴에 수정이 3개일 때 단독 사용하면 다음 턴에는 자연 증가까지 최대 5마나다.",
+    "강화 선택은 하수인 한 기에게 공격력 2와 생명력 3을 부여한다. 도발은 부여하지 않는다.",
+    "두 효과 중 고른 하나만 적용하고 기존 마나 수정 상한, 카드 ID와 5스테이지 해금을 유지한다. 급속 성장의 별도 초과 드로우 효과는 이 카드에 없다."
+  ]
+}

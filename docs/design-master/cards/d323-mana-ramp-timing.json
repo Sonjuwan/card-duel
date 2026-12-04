@@ -21,8 +21,9 @@
     {
       "id": "grove_choice",
       "released": "3코 선택. 하수인에게 공격력 +4 또는 생명력 +4와 도발.",
-      "candidateStatus": "PROPOSED",
-      "candidate": "3코 선택. 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다."
+      "candidateStatus": "APPROVED_BY_D324",
+      "candidate": "3코 선택. 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다.",
+      "evidence": "cards/d324-druid-mark-of-nature.json"
     }
   ],
   "approvedCardChanges": []

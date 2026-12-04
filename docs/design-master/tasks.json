@@ -1841,14 +1841,15 @@
       "id": "T077",
       "decisionId": "D323",
       "relatedDecisionIds": [
-        "D125"
+        "D125",
+        "D324"
       ],
       "area": "카드",
-      "title": "드루이드 마나 가속 카드의 적기·후반 효율 비교",
+      "title": "마나 가속 시점 비교와 자연의 징표 승인안 적용·검증",
       "doc": "CARD_DESIGN.md",
-      "status": "REVIEW_REQUIRED",
-      "acceptance": "적기에 앞당기는 하수인 전개와 늦게 뽑은 카드의 다른 용도를 비교한다. 자연의 징표 등 개별 변경은 별도 승인을 기록한다.",
-      "evidence": "cards/d323-mana-ramp-timing.json"
+      "status": "REQUESTED",
+      "acceptance": "D323의 적기·후반 효율을 비교한다. D324 자연의 징표의 빈 수정 1개와 하수인 +2/+3 선택, 효력의 분리, 마나 상한 및 5스테이지 해금을 검증한다.",
+      "evidence": "cards/d324-druid-mark-of-nature.json"
     }
   ]
 }

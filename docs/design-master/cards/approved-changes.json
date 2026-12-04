@@ -4665,7 +4665,7 @@
     },
     {
       "id": "grove_choice",
-      "decisionId": "D263",
+      "decisionId": "D324",
       "before": {
         "id": "grove_choice",
         "name": "자연의 징표",
@@ -4713,40 +4713,32 @@
         "class": "druid",
         "rarity": "common",
         "cost": 3,
-        "description": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발.",
+        "description": "선택: 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다.",
         "choices": [
           {
-            "label": "공격력 +4",
+            "label": "빈 마나 수정 1개",
             "effects": [
               {
-                "kind": "buff",
-                "target": "chosen",
-                "attack": 4,
-                "health": 0
+                "kind": "gainCrystal",
+                "amount": 1
               }
-            ],
-            "targetRule": "anyMinion"
+            ]
           },
           {
-            "label": "생명력 +4와 도발",
+            "label": "+2/+3",
+            "targetRule": "anyMinion",
             "effects": [
               {
                 "kind": "buff",
                 "target": "chosen",
-                "attack": 0,
-                "health": 4
-              },
-              {
-                "kind": "giveKeyword",
-                "target": "chosen",
-                "keyword": "taunt"
+                "attack": 2,
+                "health": 3
               }
-            ],
-            "targetRule": "anyMinion"
+            ]
           }
         ]
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_155"
+      "evidence": "cards/d324-druid-mark-of-nature.json"
     },
     {
       "id": "healing_scholar",
