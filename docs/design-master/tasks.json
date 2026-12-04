@@ -56,7 +56,14 @@
         "scope": "D304·D308·D313·D320 챕터 1 확정 대본의 게임 연결",
         "branch": "codex/chapter-one-story-audio-art",
         "designCommit": "2b4a7d4a5ca5c61f7701cd47234232067b695f6e",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "scopeImplementation": {
+        "commit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+        "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+        "branch": "release/v0.393.0",
+        "evidence": "verification/2026-12-04/v0393-chapter-one/README.md",
+        "tests": "135명 540줄을 실제 상대와 자기 1·4·7·10턴에 연결했다. 540개 덱 전략의 줄 연결을 검사했다. 15개 소보스 승리의 확정 원고를 기존 보상과 연결했다. 이전 진행을 보존하며 15개 첫 승리와 8번 장면 재접속을 검증했다."
       }
     },
     {
@@ -1703,7 +1710,7 @@
       "id": "T065",
       "area": "스테이지 미술",
       "title": "지역 종족을 은은하게 암시하는 스테이지 풍경",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "decisionId": "D302",
       "doc": "ART_SOUND_DESIGN.md",
       "acceptance": "지역 카드와 풍경을 대조해 장소에 어울리는 단서를 조정하고 스테이지 선택 화면에서 장소와 사건이 먼저 읽히는지 검토한다. D320에서 채택한 5번 안내판, 6번 허물, 13번 발톱 자국을 제작·화면 확인한다.",
@@ -1712,7 +1719,14 @@
         "scope": "D302·D320 환경 단서 3곳",
         "branch": "codex/chapter-one-story-audio-art",
         "designCommit": "2b4a7d4a5ca5c61f7701cd47234232067b695f6e",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+        "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+        "branch": "release/v0.393.0",
+        "evidence": "verification/2026-12-04/v0393-chapter-one/README.md",
+        "tests": "5번 안내판과 못 자국, 6번 비룡 허물, 13번 가로보 발톱 자국을 실제 지역 선택 풍경에 넣었다."
       }
     },
     {
@@ -1787,14 +1801,21 @@
       "area": "모험·세계관",
       "title": "챕터 1 오프닝 제작과 15개 스테이지 창 요약",
       "doc": "ADVENTURE_DESIGN.md",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "acceptance": "D320에서 확정한 최초 진입 세 장면과 지역 ID 1~15의 요약을 표시한다. 재방문·기존 저장·무음·화면 넘기기·건너뛰기·좁은 화면·덱 선택과 보상 진입을 확인하고, 청음 후 최종 음원을 기록한다.",
       "assignment": {
         "owner": "이 채팅의 코덱스 개발장",
         "scope": "D312·D320 챕터 1 오프닝·요약·첫 승리",
         "branch": "codex/chapter-one-story-audio-art",
         "designCommit": "2b4a7d4a5ca5c61f7701cd47234232067b695f6e",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+        "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+        "branch": "release/v0.393.0",
+        "evidence": "verification/2026-12-04/v0393-chapter-one/README.md",
+        "tests": "슬롯에 따라 오프닝 세 장면과 15개 지역 요약을 표시한다. 오프닝 말발굽·종·숟갈과 12번 난간 타격은 로컬 녹음 음원으로 재생된다. 15개 소보스 승리의 확정 원고를 기존 보상과 연결했다. 이전 진행을 보존하며 15개 첫 승리와 8번 장면 재접속을 검증했다."
       }
     },
     {
@@ -2104,7 +2125,7 @@
       "decisionId": "D335",
       "area": "사운드·전투 UI·모험",
       "title": "전투 대사 음성 임시 중지와 카드 사용 효과음",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "ART_SOUND_DESIGN.md",
       "acceptance": "영웅·하수인 등 모든 전투 대사 음성 경로 중지, 양측 카드 사용 효과음 단발, 상대 턴 무입력 말풍선과 소멸 후 단 한 번의 행동 재개, 선공·후공 및 기존 전투 복원 검증",
       "evidence": "audio/d335-battle-dialogue-and-card-play.json",
@@ -2113,7 +2134,14 @@
         "scope": "D335 전투 음성 중지·카드 사용음·상대 턴 말풍선",
         "branch": "codex/chapter-one-story-audio-art",
         "designCommit": "2b4a7d4a5ca5c61f7701cd47234232067b695f6e",
-        "status": "IN_PROGRESS"
+        "status": "VERIFIED"
+      },
+      "implementation": {
+        "commit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+        "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+        "branch": "release/v0.393.0",
+        "evidence": "verification/2026-12-04/v0393-chapter-one/README.md",
+        "tests": "전투 대사 음성·미리듣기를 일시 중지했다. 양쪽 카드 실제 사용음 1회, 상대 턴 자동 말풍선·소멸·다음 행동 순서와 음향 설정을 확인했다."
       }
     },
     {

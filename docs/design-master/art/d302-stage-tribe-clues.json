@@ -27,5 +27,15 @@
         "detail": "무너진 초소의 높은 가로보에 남은 오래된 발톱 자국"
       }
     ]
-  }
+  },
+  "deployment": {
+    "version": "v0.393.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+    "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+    "release": "bded5b31592a49a4df21f7cd758382494a8a5a08536bfdea0f7043c4569f033c",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
+  },
+  "implementationStatus": "VERIFIED"
 }

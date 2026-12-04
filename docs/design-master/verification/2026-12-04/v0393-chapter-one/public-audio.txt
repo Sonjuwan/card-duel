@@ -1,0 +1,21 @@
+✔ D320 design coverage matches current stage, variant and card IDs (29.127489ms)
+✔ D335 card/reveal, opponent dialogue handoff, audio and layout at 1280×800 (21947.073904ms)
+ℹ {"width":1280,"duration":1840,"revision":2}
+✔ D335 card/reveal, opponent dialogue handoff, audio and layout at 640×300 (17084.622457ms)
+ℹ {"width":640,"duration":1889,"revision":2}
+✔ D335 card/reveal, opponent dialogue handoff, audio and layout at 768×355 (12684.775526ms)
+ℹ {"width":768,"duration":1842,"revision":2}
+✔ D335 card/reveal, opponent dialogue handoff, audio and layout at 844×390 (17193.883721ms)
+ℹ {"width":844,"duration":1817,"revision":2}
+✔ D335 enemy first-player mulligan reaches the first clue; a restored turn skips old cues (17347.178185ms)
+✔ D335 later opponent rounds and long lines use the same display queue (31822.540531ms)
+ℹ {"width":1280,"turn":1,"characters":38,"elapsed":3427,"goal":3320}
+ℹ {"width":640,"turn":10,"characters":33,"elapsed":2998,"goal":2995}
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119400.234622

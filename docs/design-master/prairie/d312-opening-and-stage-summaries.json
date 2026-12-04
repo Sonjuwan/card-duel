@@ -140,5 +140,15 @@
   ],
   "audioStatus": "공개 실녹음과 화면 동기화를 사용한다. 원본 3종은 비교 후보이며 장면 청음·파일 최종 선정 전이다.",
   "dialogueSource": "chapter-one-opponent-clues.json",
-  "approval": "D320"
+  "approval": "D320",
+  "deployment": {
+    "version": "v0.393.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+    "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+    "release": "bded5b31592a49a4df21f7cd758382494a8a5a08536bfdea0f7043c4569f033c",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
+  },
+  "implementationStatus": "VERIFIED"
 }

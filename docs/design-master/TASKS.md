@@ -691,3 +691,7 @@ T093 · D340 · REVIEW_REQUIRED. 과거 주문 선택 및 복사본의 비용·�
 T094 · D341 · REQUESTED. 6코 주문의 단일 대상 피해와 4/4 정령 두 기 소환을 검증한다. [카드 설계 DB](cards/d160-mage-big-spell.json)
 
 T095 · D342 · REQUESTED. 영혼의 형상 단독 교체와 기존 덱·해금 호환을 검증한다. [영혼의 형상 설계](cards/d342-priest-spirit-form.json)
+
+## T002·T065·T070·T088 · v0.393.0 공개 검증
+
+승인 범위의 원고·미술·전투 음향을 배포했다. T002의 이후 세계관 검토는 이어간다. [정식판 검증](verification/2026-12-04/v0393-chapter-one/README.md)

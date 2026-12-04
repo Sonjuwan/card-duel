@@ -1,0 +1,5 @@
+
+> card-duel@0.393.0 verify:release-baseline
+> node scripts/verify-playable-data.mjs
+
+Approved playable data intact: 607 catalog entries, 2 AI champions, 6 checksums

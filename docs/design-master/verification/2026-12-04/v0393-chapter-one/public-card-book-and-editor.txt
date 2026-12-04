@@ -1,0 +1,16 @@
+✔ Approved art on card book and deck editor (9175.285779ms)
+ℹ {"id":"crystal_sentinel","shown":["crystal_sentinel"]}
+ℹ {"id":"field_medic","shown":["field_medic"]}
+ℹ {"id":"harvest_golem","shown":["harvest_golem"]}
+ℹ {"id":"sword_of_justice","shown":["sword_of_justice"]}
+ℹ {"id":"tirion_fordring","shown":["tirion_fordring"]}
+ℹ {"id":"leeroy_jenkins","shown":["leeroy_jenkins"]}
+ℹ {"id":"onyxia","shown":["onyxia"]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9719.373339

@@ -1,0 +1,13 @@
+✔ D312 opening, regional art and all 15 map summaries at 1280×800 (30719.863032ms)
+✔ D312 opening, regional art and all 15 map summaries at 640×300 (17599.793991ms)
+✔ D312 opening, regional art and all 15 map summaries at 768×355 (25141.031467ms)
+✔ D312 opening, regional art and all 15 map summaries at 844×390 (21463.170402ms)
+✔ D136 all seven names and approved images are attached to rendered card IDs (18453.894074ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114805.931087

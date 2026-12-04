@@ -1,0 +1,27 @@
+v0.390.0 Prairie checkpoint 3 [
+  'reef_oracle',
+  'boar_trapper',
+  'pirate_trial_deck_shield',
+  'snow_brute',
+  '__coin',
+  'recruit'
+]
+{"test":"v0.390.0 playing Prairie save → v0.391.0 via manual SW update","revision":3,"layout":{"opponentHand":89.5,"ourHand":799.5,"enemyDeck":811.5,"ownDeck":811.5},"turnAdvanced":true,"offlineRestore":true}
+v0.391.0 Prairie checkpoint 4 [
+  'river_lizard',
+  'pirate_trial_muster',
+  'pirate_trial_cargo_hound',
+  'ogre',
+  '__coin',
+  'pirate_trial_grappling_hooks'
+]
+{"test":"v0.391.0 playing Prairie save → v0.392.0 via manual SW update","revision":4,"layout":{"opponentHand":89.5,"ourHand":799.5,"enemyDeck":811.5,"ownDeck":811.5},"turnAdvanced":true,"offlineRestore":true}
+v0.392.0 Prairie checkpoint 5 [
+  'arena_master',
+  'recruit',
+  'pirate_trial_cargo_hound',
+  'pirate_trial_cargo_hound',
+  '__coin',
+  'archer'
+]
+{"test":"v0.392.0 playing Prairie save → v0.393.0 via manual SW update","revision":5,"layout":{"opponentHand":89.5,"ourHand":799.5,"enemyDeck":811.5,"ownDeck":811.5},"turnAdvanced":true,"offlineRestore":true}

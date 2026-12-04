@@ -1,0 +1,27 @@
+v0.390.0 cached checkpoint 3 [ 'reef_scout' ] [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:e269287ab2df2f3d5b981bf77798420860357c421542fb0d42091dcbacfc67b0',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer'
+]
+resumed 멀록 약탈꾼, 마나 1, 하수인, 기본 등급, 공격력 2, 생명력 1 false
+v0.391.0 applied, cache and battle restored, representative card revealed at 2000ms caches [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:9ef1c71c26710c5a81a1a373a3c082317f8ccef76d034af91600619a412c7271'
+]
+v0.391.0 cached checkpoint 3 [ 'reef_scout' ] [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:9ef1c71c26710c5a81a1a373a3c082317f8ccef76d034af91600619a412c7271',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer'
+]
+resumed 멀록 약탈꾼, 마나 1, 하수인, 기본 등급, 공격력 2, 생명력 1 false
+v0.392.0 applied, cache and battle restored, representative card revealed at 2000ms caches [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:6ba7c9574190008e35de14c98ecae4fe535c0557fb674307cff3adcd1ae5e33d'
+]
+v0.392.0 cached checkpoint 3 [ 'reef_scout' ] [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:6ba7c9574190008e35de14c98ecae4fe535c0557fb674307cff3adcd1ae5e33d',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer'
+]
+resumed 멀록 약탈꾼, 마나 1, 하수인, 기본 등급, 공격력 2, 생명력 1 false
+v0.393.0 applied, cache and battle restored, representative card revealed at 2000ms caches [
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:active-pointer',
+  'card-duel-solo-app:https://sonjuwan.github.io/card-duel/ui-preview/:bded5b31592a49a4df21f7cd758382494a8a5a08536bfdea0f7043c4569f033c'
+]

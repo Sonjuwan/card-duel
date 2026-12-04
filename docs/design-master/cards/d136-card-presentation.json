@@ -14,7 +14,8 @@
       "approvedDisplayName": "교역로 수호병",
       "illustration": "마차 검문소에서 큰 방패로 통행로를 지키는 순회 경비병",
       "stageContext": "초원길 1-3 길목 정찰",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/crystal_sentinel.webp"
     },
     {
       "cardId": "field_medic",
@@ -22,7 +23,8 @@
       "approvedDisplayName": "길목 치유사",
       "illustration": "길가에서 여행자의 상처를 돌보는 치유사. 손과 붕대를 중심에 둔다.",
       "stageContext": "초원길 1-3 길목 정찰",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/field_medic.webp"
     },
     {
       "cardId": "harvest_golem",
@@ -30,7 +32,8 @@
       "approvedDisplayName": "허수아비골렘",
       "illustration": "낡은 목재와 수레 부품으로 조립한 허수아비가 일어선다.",
       "stageContext": "초원길 5-4 수리대 방어",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/harvest_golem.webp"
     },
     {
       "cardId": "sword_of_justice",
@@ -38,7 +41,8 @@
       "approvedDisplayName": "정의의 칼날",
       "illustration": "신병 앞에서 아르델이 들어 보이는 검. 칼날을 중심에 두고 손잡이에 왕관 문양 하나를 넣는다.",
       "stageContext": "D084의 9지역 아르델 연결과 11지역 204번 보상. 초원길 배정안은 11-2의 인수 기록으로 소개한다.",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/sword_of_justice.webp"
     },
     {
       "cardId": "tirion_fordring",
@@ -46,7 +50,8 @@
       "approvedDisplayName": "맹세의 기사",
       "illustration": "큰 방패를 세우고 새벽빛이 비치는 검에 손을 얹은 순례 기사.",
       "stageContext": "초원길 12-1 전승 수집",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/tirion_fordring.webp"
     },
     {
       "cardId": "leeroy_jenkins",
@@ -54,7 +59,8 @@
       "approvedDisplayName": "성급한 호위병",
       "illustration": "동료의 제지를 뿌리치고 화물 창고 문으로 돌진하는 호위병. 뒤에서 놀란 새끼용이 날아오른다.",
       "stageContext": "초원길 13-2 화물 창고 탈환의 목격담",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/leeroy_jenkins.webp"
     },
     {
       "cardId": "onyxia",
@@ -62,7 +68,18 @@
       "approvedDisplayName": "검은 용 어미",
       "illustration": "바위 굴에서 날개를 펼쳐 새끼용을 감싸는 검은 용.",
       "stageContext": "초원길 13-4 산적 야영지의 새끼용 우리와 비늘 흔적",
-      "implementationStatus": "pending"
+      "implementationStatus": "VERIFIED",
+      "runtimeArt": "apps/client/src/assets/wayrune-card-art/onyxia.webp"
     }
-  ]
+  ],
+  "deployment": {
+    "version": "v0.393.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+    "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+    "release": "bded5b31592a49a4df21f7cd758382494a8a5a08536bfdea0f7043c4569f033c",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
+  },
+  "implementationStatus": "VERIFIED"
 }

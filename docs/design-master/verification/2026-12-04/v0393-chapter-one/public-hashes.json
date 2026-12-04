@@ -1,0 +1,47 @@
+[
+  {
+    "file": "version.json",
+    "sha256": "c13d9e02c9f7f59fa0077d20fd31c11d48e0e1e55231be28aadfc9f931334a68",
+    "size": 99
+  },
+  {
+    "file": "index.html",
+    "sha256": "bf15f6ead3d75ffb4732dd542a491e59baaee85eee49d4dd4fabd0f0ecffe21f",
+    "size": 5798
+  },
+  {
+    "file": "game.js",
+    "sha256": "7cbdc2049620745602cb52dc3db186178cc9612bd9d2e7c80c638202ec2b01c8",
+    "size": 30432526
+  },
+  {
+    "file": "game.css",
+    "sha256": "d9394e75a54968fcd7a26fcf65112c3fd09c5b6e262620783eb118058b930267",
+    "size": 57054927
+  },
+  {
+    "file": "register.js",
+    "sha256": "5d520305eda39fc7693ff5517f0528b9cebc37647e1cdeb2de6e5444065cf80d",
+    "size": 21849
+  },
+  {
+    "file": "sw.js",
+    "sha256": "879c3be11071e4680faa8ce2440d94a6becc65c462d042334121d3b2b3b033cf",
+    "size": 9266
+  },
+  {
+    "file": "manifest.webmanifest",
+    "sha256": "33157d32a642993fafa17e4fe37ac0c3b753cbe11a0904415cb18dcab2fa6e0f",
+    "size": 571
+  },
+  {
+    "file": "icon-192.png",
+    "sha256": "86c0051b33bdc477c1eec264ded9040dea066f26442e49277933d876acbe9d8c",
+    "size": 22324
+  },
+  {
+    "file": "icon-512.png",
+    "sha256": "a172217aecad11a3d1be37cb9129aad85408fccc0626bdfbcd1979aa15d92931",
+    "size": 66835
+  }
+]
