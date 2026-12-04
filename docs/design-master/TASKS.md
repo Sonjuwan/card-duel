@@ -703,3 +703,5 @@ T097 · D345 · REQUESTED. 1/1 복사 소환 및 추적 위치 이동을 검증�
 T098 · D346 · REQUESTED. 냉기 돌풍 자리 교체, 비용 올림과 다음 주문 1회 적용 검증. [냉기 돌풍 교체 명세](cards/d346-mage-next-spell-half.json)
 
 T099 · D347 · REQUESTED. T098에 룬 세공사 명칭, 다른 보정 후 절반 올림, 0코 사례를 적용한다. [룬 세공사 명세](cards/d346-mage-next-spell-half.json)
+
+T100 · D348 · REQUESTED. 슬롯 교체, 하수인을 낸 뒤의 전체 적 포박, 비밀 수 검증. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)

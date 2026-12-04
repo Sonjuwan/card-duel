@@ -1006,3 +1006,5 @@ I215 · T097 · D345 · DOCUMENTED. 영혼의 투영과 추적 판정 기획 반
 I216 · T098 · D346 · DOCUMENTED. 냉기 돌풍 교체 설계 기록. 게임 적용 대기. [냉기 돌풍 교체 명세](cards/d346-mage-next-spell-half.json)
 
 I217 · T099 · D347 · DOCUMENTED. 이름 및 계산 순서 확정. 게임 적용 대기. [룬 세공사 명세](cards/d346-mage-next-spell-half.json)
+
+I218 · T100 · D348 · DOCUMENTED. 숨은 그물 정식판 구현 대기. [숨은 그물 명세](cards/d348-pirate-hidden-net.json)

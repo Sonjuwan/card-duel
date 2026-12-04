@@ -1,0 +1,14 @@
+{
+  "decisionId": "D348",
+  "taskId": "T100",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "slot": "pirate_trial_grappling_hooks",
+  "previousName": "갈고리 투척",
+  "name": "숨은 그물",
+  "cost": 2,
+  "rarity": "basic",
+  "kind": "secret",
+  "trigger": "enemyPlayMinion",
+  "text": "비밀: 상대가 하수인을 낸 후, 모든 적 하수인을 포박합니다."
+}
