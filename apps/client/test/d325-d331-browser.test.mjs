@@ -348,24 +348,33 @@ test('D330 both gold shells, absorb one attack, silence loses its shell without 
   const attacker=page.locator(unit('attacker'));
   await attacker.locator('.shield-ring').waitFor();
   for(const node of [defender,attacker]){
-    const bounds=await node.evaluate(el=>{
-      const shield=el.querySelector('.shield-ring'),rect=shield.getBoundingClientRect(),card=el.querySelector('.minion-medallion').getBoundingClientRect();
+    const bounds=await node.evaluate(async el=>{
+      const shield=el.querySelector('.shield-ring');
+      await Promise.all(shield.getAnimations().map(animation=>animation.finished));
+      const rect=shield.getBoundingClientRect(),card=el.querySelector('.minion-medallion').getBoundingClientRect();
       return [rect.width>card.width,rect.height>card.height,getComputedStyle(shield).pointerEvents,!!el.querySelector('.minion-taunt-frame')];
     });
     assert.deepEqual(bounds,[true,true,'none',true]);
   }
   assert.match(await attacker.getAttribute('class'),/is-ready/);
   await capture('shield-taunt-ready');
-  const attack=async()=>{
-    await attacker.press('Enter');await page.locator(unit('defender')+'.is-targeted').press('Enter');await idle();
+  const attack=async(expectedHealth)=>{
+    const revision=(await read()).battle.state.revision;
+    await attacker.press('Enter');
+    await page.locator(unit('defender')+'.is-targeted').press('Enter');
+    await page.waitForFunction(({key,revision})=>JSON.parse(localStorage.getItem(key)).battle.state.revision>revision,{key,revision});
+    await page.waitForFunction(({selector,expectedHealth})=>{
+      const minion=document.querySelector(selector);
+      return minion?.querySelector('.stat-health').textContent===expectedHealth&&!minion.querySelector('.shield-ring');
+    },{selector:unit('defender'),expectedHealth});
+    await idle();
   };
-  await attack();
-  assert.equal(await defender.locator('.shield-ring').count(),0);
-  assert.equal(await defender.locator('.stat-health').innerText(),'7');
+  await attack('7');
   assert.equal(await attacker.locator('.stat-health').innerText(),'8');
-  await attack();
-  assert.equal(await defender.locator('.stat-health').innerText(),'5');
-  await useCard('silence',unit('silence-target'));await idle();
+  await attack('5');
+  await useCard('silence',unit('silence-target'));
+  await page.locator(unit('silence-target')+' .shield-ring').waitFor({state:'detached'});
+  await idle();
   const silenced=(await read()).battle.state.players[0].board.find(card=>card.instanceId==='silence-target');
   assert.equal(silenced.silenced,true);assert.equal(silenced.health,2);
   assert.equal(await page.locator(unit('silence-target')+' .shield-ring').count(),0);
