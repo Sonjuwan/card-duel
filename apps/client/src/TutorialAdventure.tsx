@@ -2,11 +2,9 @@ import {canResumeCardVersion,savedBattleCatalog} from './saved-battle-catalog.ts
 import {useEffect,useRef,useState} from 'react';
 import {snapshotBattleCatalog} from '../../../packages/engine/src/catalog-snapshot.ts';
 import type {Action,GameState,PlayerId} from '../../../packages/engine/src/index.ts';
-import {scaledBattleTiming} from '../../../packages/protocol.ts';
 import {InlineOfflineNotice} from './OfflineStatus.tsx';
 import {BattleCard} from './battle-pieces.tsx';
 import {Battle} from './Battle.tsx';
-import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {LandscapeExperience} from './LandscapeExperience.tsx';
 import {catalog,catalogHash} from './data.ts';
 import {dawnPlaytestStorageKey} from './solo-slots.ts';
@@ -26,8 +24,8 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const [screen,setScreen]=useState<'map'|'battle'|'result'>(first?'battle':'map');
   const [state,setState]=useState(()=>first?stateFor(0):undefined);
   const [room,setRoom]=useState(()=>state&&tutorialRoom(state,'TUTORIAL-0'));
-  const presentationMs=useRef(0);
   const [intro,setIntro]=useState(first?encounters[0].intro:'');
+  const [presentationBusy,setPresentationBusy]=useState(false);
   const [error,setError]=useState('');
   const [fullscreen,setFullscreen]=useState<HTMLDivElement|null>(null);
   const chapterPicker=useRef<HTMLDialogElement>(null);
@@ -91,7 +89,6 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
     const next=saved?restoreTutorialInstructor({...saved.state,catalog:snapshotBattleCatalog(tutorialCatalog(savedBattleCatalog(catalog,activeCardHash.current),legacyLesson.current,previousMissiles.current))},stage):stateFor(stage);
     shown.current=new Set(saved?.shown);
     save({...progress,seen:true,started:true,current:stage,battle:snapshot(next,stage)});
-    presentationMs.current=0;
     setIndex(stage);setState(next);setRoom({...tutorialRoom(next,'TUTORIAL-'+stage),restored:Boolean(saved)});
     setIntro(saved?'':encounters[stage].intro);
     setError('');setAttempt(value=>value+1);setScreen(next.phase==='finished'?'result':'battle');
@@ -105,9 +102,6 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
       const won=next.state.phase==='finished'&&next.state.winner===0;
       const updated=won?recordTutorialVictory(progress,index):progress;
       save({...updated,seen:true,started:true,current:index,battle:snapshot(next.state,index)});
-      const animation=next.room.animation;
-      presentationMs.current=animation?(room&&makePresentationPlan(room,next.room,animation,0)?.duration)
-        ||scaledBattleTiming(animation,'normal').duration:0;
       setState(next.state);setRoom(next.room);setError('');
     }catch(e){setError(e instanceof Error?e.message:'행동을 처리할 수 없습니다.');}
   };
@@ -116,12 +110,12 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
     save({...progress,seen:true,started:true,current:0,battle:snapshot(state,0)});
   },[]);
   useEffect(()=>{
-    if(screen!=='battle'||intro||!state||state.phase!=='playing'||
+    if(screen!=='battle'||intro||presentationBusy||!state||state.phase!=='playing'||
       (state.pendingChoice?state.pendingChoice.owner!==1:state.activePlayer!==1))return;
-    const delay=room?.animation?presentationMs.current+510:650;
+    const delay=room?.animation?510:650;
     const timer=setTimeout(()=>move(tutorialOpponentAction(state,index,legacyLesson.current),1),delay);
     return()=>clearTimeout(timer);
-  },[screen,state,room,index,intro]);
+  },[screen,state,room,index,intro,presentationBusy]);
   const [skippedReward,setSkippedReward]=useState(false);
   const skip=()=>{
     if(!window.confirm('튜토리얼을 건너뛰고 메인 화면으로 돌아갈까요?'))return;
@@ -137,7 +131,7 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   </div>;
   if(screen==='battle'&&room)return <main className="game-main tutorial-field adventure-training" data-game-viewport="landscape">
     <LandscapeExperience battleMenu={fullscreen}/>
-    <div className="screen-content" ref={attachField}><Battle key={attempt} battleCatalog={state?.catalog} room={room} opponentName={match.opponent} send={move} connected busy={false} compactUi tutorialControls tutorialToolbar={battleControls}
+    <div className="screen-content" ref={attachField}><Battle key={attempt} battleCatalog={state?.catalog} room={room} opponentName={match.opponent} onPresentationBusy={setPresentationBusy} send={move} connected busy={false} compactUi tutorialControls tutorialToolbar={battleControls}
       resultReturnLabel="튜토리얼 결과로 이동"
       leave={()=>state?.phase==='finished'?setScreen('result'):setScreen('map')} fullscreenMenu={setFullscreen}/></div>
     {state&&field&&<TutorialGuide key={attempt} field={field} state={state} index={index} shown={shown.current} intro={intro?`${match.opponent} · ${intro}`:''} dismissIntro={()=>setIntro('')} remember={()=>save({...progress,battle:snapshot(state,index)})}/>}

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {flushSync} from 'react-dom';
 import { MELEE_TIMING, scaledBattleTiming } from '../../../packages/protocol.ts';
-import {playTurnTransitionSound} from './battle-sound.ts';
+import {isPlayedCard,playAcceptedCard,playTurnTransitionSound} from './battle-sound.ts';
 import {stopBattleHaptics} from './battle-haptics.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import type {BattleVisualSource} from '../../../packages/engine/src/index.ts';
+import {dialogueReadingMs} from './battle-dialogue.ts';
+import type {DialogueLine} from './battle-dialogue.ts';
 import type {PresentationFrame} from './battle-presentation-plan.ts';
 import type { BattleAnimation, RoomView } from '../../../packages/protocol.ts';
 
@@ -42,9 +44,10 @@ export class PlaybackTimeline {
   private onCue:(cue:PlaybackCue|null)=>void;
   private clock:PlaybackClock;
   private onFrame:(frame:PresentationFrame|null)=>void;
+  private dialogue:(before:RoomView,after:RoomView)=>readonly DialogueLine[];
   private attackCredit:(animation:BattleAnimation)=>number;
-  constructor(initial:RoomView,onView:(view:RoomView)=>void,onCue:(cue:PlaybackCue|null)=>void,clock:PlaybackClock=realClock,attackCredit:(animation:BattleAnimation)=>number=()=>0,onFrame:(frame:PresentationFrame|null)=>void=()=>{}){
-    this.current=initial;this.latest=initial;this.onView=onView;this.onCue=onCue;this.clock=clock;this.attackCredit=attackCredit;this.onFrame=onFrame;
+  constructor(initial:RoomView,onView:(view:RoomView)=>void,onCue:(cue:PlaybackCue|null)=>void,clock:PlaybackClock=realClock,attackCredit:(animation:BattleAnimation)=>number=()=>0,onFrame:(frame:PresentationFrame|null)=>void=()=>{},dialogue:(before:RoomView,after:RoomView)=>readonly DialogueLine[]=()=>[]){
+    this.current=initial;this.latest=initial;this.onView=onView;this.onCue=onCue;this.clock=clock;this.attackCredit=attackCredit;this.onFrame=onFrame;this.dialogue=dialogue;
   }
   dispose(){for(const t of this.timers)this.clock.cancel(t);this.timers=[];this.pending=[];this.running=false;this.onFrame(null);}
   /** Background tabs may throttle timers. Skip only presentation, not any
@@ -60,15 +63,29 @@ export class PlaybackTimeline {
   private process(){
     if(this.running)return;
     const next=this.pending.shift();if(!next)return;
+    const dialogue=this.dialogue(this.current,next);
+    const finish=()=>{
+      this.timers=[];this.onCue(null);
+      const speak=(i:number)=>{
+        const line=dialogue[i];
+        if(!line){this.onFrame({at:0,dialogue:null});this.running=false;this.timers=[];this.process();return;}
+        this.running=true;
+        this.onFrame({at:0,dialogue:line});
+        this.timers=[this.clock.schedule(()=>speak(i+1),dialogueReadingMs(line))];
+      };
+      speak(0);
+    };
+    const played=freshAcceptedAnimation(this.current,next);
+    if(played&&isPlayedCard(played))this.onFrame({at:0,cardPlayed:true});
     let playback:PlaybackCue|null=null;
     try{playback=nextPlayback(this.current,next);}
     catch{this.onFrame(null);}
-    if(!playback){this.show(next);this.process();return;}
+    if(!playback){this.show(next);finish();return;}
     if(playback.animation.presentation){
       let plan:ReturnType<typeof makePresentationPlan>=null;
       try{plan=makePresentationPlan(this.current,next,playback.animation,this.attackCredit(playback.animation));}
       catch{/* An incomplete protocol record falls back to the accepted room below. */}
-      if(!plan){this.onFrame(null);this.show(next);this.onCue(null);this.process();return;}
+      if(!plan){this.onFrame(null);this.show(next);finish();return;}
       this.running=true;
       const strike=plan.frames.find(frame=>frame.motion?.kind==='contact');
       const firstImpact=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.events?.some(event=>
@@ -99,7 +116,7 @@ export class PlaybackTimeline {
       }
       this.timers.push(this.clock.schedule(()=>{
         this.show(next);this.onFrame({at:plan.duration,secret:null,turn:null,motion:undefined});
-        this.onCue(null);this.timers=[];this.running=false;this.process();
+        finish();
       },plan.duration));
       return;
     }
@@ -117,7 +134,7 @@ export class PlaybackTimeline {
     const end=playback.duration;
     this.timers.push(this.clock.schedule(()=>this.show(next),discardCount?end:playback.impact));
     this.timers.push(this.clock.schedule(()=>{
-      this.onCue(null);this.timers=[];this.running=false;this.process();
+      finish();
     },end));
   }
   receive(incoming:RoomView,connected:boolean){
@@ -142,20 +159,24 @@ export class PlaybackTimeline {
   }
 }
 /** Preserve authoritative snapshots but display them at their impact beat. */
-export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCredit?:(animation:BattleAnimation)=>number){
+export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCredit?:(animation:BattleAnimation)=>number,lines?:(before:RoomView,after:RoomView)=>readonly DialogueLine[]){
   const [shown,setShown]=useState(incoming),[cue,setCue]=useState<PlaybackCue|null>(null);
   const [effects,setEffects]=useState<{id:number;cue:PlaybackCue}[]>([]);
   const [motion,setMotion]=useState<PresentationFrame['motion']>();
   const [turn,setTurn]=useState<PresentationFrame['turn']>();
+  const [dialogue,setDialogue]=useState<DialogueLine|null>(null);
+  const readDialogue=useRef(lines);readDialogue.current=lines;
   const [secret,setSecret]=useState<PresentationFrame['secret']>();
   const timeline=useRef<PlaybackTimeline|null>(null),nextEffect=useRef(0);
   const fxTimers=useRef(new Map<number,ReturnType<typeof setTimeout>>());
   const present=(frame:PresentationFrame|null)=>{
     if(!frame){
       for(const timer of fxTimers.current.values())clearTimeout(timer);
-      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);setTurn(null);
+      fxTimers.current.clear();stopBattleHaptics();setEffects([]);setMotion(undefined);setSecret(null);setTurn(null);setDialogue(null);
       return;
     }
+    if('dialogue' in frame)setDialogue(frame.dialogue??null);
+    if(frame.cardPlayed)playAcceptedCard();
     if('motion' in frame){
       // Commit each timed pose independently when the browser has overdue
       // callbacks. React must not batch the 160 ms lunge into contact.
@@ -174,8 +195,8 @@ export function useBattlePlayback(incoming:RoomView,connected:boolean,attackCred
       },frame.fx.duration));
     }
   };
-  if(!timeline.current)timeline.current=new PlaybackTimeline(incoming,setShown,setCue,realClock,attackCredit,present);
+  if(!timeline.current)timeline.current=new PlaybackTimeline(incoming,setShown,setCue,realClock,attackCredit,present,(before,after)=>readDialogue.current?.(before,after)??[]);
   useEffect(()=>{timeline.current!.setVisible(!globalThis.document?.hidden);timeline.current!.receive(incoming,connected);},[incoming,connected]);
   useEffect(()=>{const visibility=()=>timeline.current?.setVisible(!globalThis.document?.hidden);document.addEventListener('visibilitychange',visibility);return()=>{document.removeEventListener('visibilitychange',visibility);timeline.current?.dispose();};},[]);
-  return {room:shown,cue,effects,motion,secret,turn,playing:!!cue||shown.state?.revision!==incoming.state?.revision};
+  return {room:shown,cue,effects,motion,secret,turn,dialogue,playing:!!dialogue||!!cue||shown.state?.revision!==incoming.state?.revision};
 }

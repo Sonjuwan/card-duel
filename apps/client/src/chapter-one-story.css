@@ -1,0 +1,35 @@
+.chapter-story{position:relative;isolation:isolate;width:min(92vw,880px);margin:0 auto;color:#fff7df}
+.chapter-story-next{display:grid;width:100%;text-align:left;padding:0;gap:0;overflow:hidden;border:1px solid #ae8b53;border-radius:14px;background:#241b1b;color:inherit}
+.chapter-story-image{position:relative;display:block;height:min(52dvh,485px);overflow:hidden;background:#1c2227}
+.chapter-story-image img{display:block;width:100%;height:100%;object-fit:cover}
+.chapter-story[data-animated=true] .chapter-story-image img{animation:chapter-opening-zoom 6s ease-out both}
+@keyframes chapter-opening-zoom{from{scale:1}to{scale:1.07}}
+.chapter-story-copy{display:grid;gap:.4em;padding:.8em clamp(.75rem,3vw,1.7rem);font-size:clamp(14px,2.25dvmin,20px);line-height:1.45}
+.chapter-story-copy strong{display:block;font-size:1.35em;color:#f8deaa}
+.chapter-story-foley{display:block;color:#f6d38f}
+.chapter-story-skip{display:block;margin:.65rem .25rem .2rem auto}
+.prairie-story-summary{font-size:clamp(12px,1.8dvmin,16px);line-height:1.42;color:#f4e4c8;margin:.3em 0;overflow-wrap:anywhere}
+.enemy-hero-zone .battle-dialogue-captions:has([data-opponent-bubble]){width:min(34vw,330px);pointer-events:none}
+.enemy-hero-zone [data-opponent-bubble]{background:#281d20f5;color:#fff3d7;border:1px solid #e0b777;border-radius:12px;box-shadow:0 2px 8px #100c0e}
+.enemy-hero-zone [data-opponent-bubble] .dialogue-copy{white-space:normal;overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:480px){
+  .chapter-story{width:min(93vw,760px)}
+  .chapter-story-image{height:43dvh}
+  .chapter-story-copy{padding:.45em .9em;line-height:1.3}
+  .chapter-story-copy strong{font-size:1.2em}
+  .chapter-story-skip{margin-top:.3em}
+  .prairie-story-summary{font-size:11px;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){.chapter-story[data-animated=true] .chapter-story-image img{animation:none}}
+.chapter-story-rewards{display:flex;gap:.7em;align-items:center;flex-wrap:wrap;padding:.55em .75em;color:#f8deaa;background:#241b1b}
+.chapter-story-rewards li{list-style:none}
+.game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone .battle-dialogue-captions:has([data-opponent-bubble]){
+  left:67%;top:58%;width:min(24vw,224px);max-height:none;overflow:visible;justify-content:start
+}
+.game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone [data-opponent-bubble]{
+  font-size:clamp(11px,3.4dvh,15px);line-height:1.25;padding:.35em .45em
+}
+
+@media(min-width:1000px){
+  .game-main .enemy-hero-zone [data-opponent-bubble]{font-size:clamp(13px,1.75dvh,17px);line-height:1.35;padding:.35em .55em}
+}

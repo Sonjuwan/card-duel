@@ -2,15 +2,19 @@ import {createContext,useContext} from 'react';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
 import selectedNames from '../../../data/designs/t2350/card-names.json' with {type:'json'};
 import nameChanges from '../../../data/designs/t2350/changes.json' with {type:'json'};
+import chapterNames from '../../../data/prairie/story/presentation-names.json' with {type:'json'};
 import {REFERENCE_CARDS} from './reference-art-data.ts';
 import {keywords,tribes} from './data.ts';
 
+
 const t2350Names:Readonly<Record<string,string>>=selectedNames;
 const wayruneNames:Readonly<Partial<Record<string,string>>>={
+  ...chapterNames,
   clockwork_smith:'태엽 장치 정비사',
   rocket_raider:'로켓 돌격병',
   crowd_recruiter:'전열 교란병',
   big_game_hunter:'거인 사냥꾼',
+  ...chapterNames,
 };
 const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));
 

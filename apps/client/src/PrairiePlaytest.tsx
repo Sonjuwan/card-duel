@@ -2,6 +2,7 @@ import {canResumeCardVersion,savedBattleCatalog} from './saved-battle-catalog.ts
 import {useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {Battle} from './Battle.tsx';
+import {ChapterOneOpening,ChapterFirstVictory} from './ChapterOneScenes.tsx';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import type {Action,BotDifficulty,Catalog,Deck} from '../../../packages/engine/src/index.ts';
@@ -13,7 +14,7 @@ import {currentSoloNamespace,readSlotReset,slotPrefix} from './solo-slots.ts';
 import type {SoloSlot} from './solo-slots.ts';
 import type {LocalDuelCheckpoint} from './local-duel.ts';
 
-type Save={schema:1;version:string;revision:number;progress:PrairieProgress;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
+type Save={schema:1;version:string;revision:number;progress:PrairieProgress;firstWin?:number;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
 type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
 type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
   onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
@@ -35,6 +36,7 @@ function readSave(key:string):Save|null{
   if(save?.schema!==1||save.version!==prairieVersion||!Number.isSafeInteger(save.revision)||save.revision<0||
     !p||!Number.isSafeInteger(p.cleared)||p.cleared<0||p.cleared>15||p.stage!==Math.min(15,p.cleared+1)||
     !Number.isSafeInteger(p.xp)||p.xp<0||p.xp>prairieStage(p.stage).xp||
+    save.firstWin!==undefined&&(!Number.isInteger(save.firstWin)||save.firstWin<1||save.firstWin>p.cleared)||
     !Number.isSafeInteger(p.attempt)||p.attempt<0||!Number.isSafeInteger(p.seed)||p.seed<0||p.seed>0xffffffff||
     save.pending&&(save.pending.ticket.attempt!==p.attempt||save.pending.ticket.stage!==p.stage||
       save.pending.checkpoint.summary.code!==save.pending.ticket.id||save.pending.checkpoint.state.phase==='finished'))
@@ -46,6 +48,7 @@ const owns=(progress:PrairieProgress)=>prairieOwned(progress);
 export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,onBattle,fullscreenMenu,picker}:Props){
   const key=storageKey(slot);
   const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
+  const [showOpening,setShowOpening]=useState(false),[presentationBusy,setPresentationBusy]=useState(false);
   const [loadFailed,setLoadFailed]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;portraitId?:string;catalog:Catalog;ticket:PrairieTicket}>();
   const [draft,setDraft]=useState<Deck>();
@@ -55,7 +58,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   battleCallback.current=onBattle;
   useEffect(()=>{
     mounted.current=true;
-    try{const restored=readSave(key);current.current=restored;setSave(restored);if(restored&&selected===1)setSelected(restored.progress.stage);}catch(e){setLoadFailed(true);setError(errorText(e));}
+    try{const restored=readSave(key);current.current=restored;setSave(restored);if(restored&&selected===1)setSelected(restored.progress.stage);setShowOpening(!restored&&localStorage.getItem(key+':chapter-one-opening')!=='seen');}catch(e){setLoadFailed(true);setError(errorText(e));}
     return ()=>{mounted.current=false;duel.current=null;battleCallback.current(false);};
   },[key]);
   useEffect(()=>{if(draft&&!dialog.current?.open)dialog.current?.showModal();},[draft]);
@@ -138,7 +141,8 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
       const checkpoint=next.checkpoint()!;
       const finished=checkpoint.state.phase==='finished';
       const p=finished?settlePrairie(previous.progress,pending.ticket,checkpoint.state.winner):previous.progress;
-      await persist(previous,{...previous,revision:previous.revision+1,progress:p,
+      const firstWin=finished&&p.cleared>previous.progress.cleared?pending.ticket.stage:previous.firstWin;
+      await persist(previous,{...previous,revision:previous.revision+1,progress:p,firstWin,
         pending:finished?undefined:{ticket:pending.ticket,checkpoint}});
       duel.current=next;
       if(mounted.current)setRoom(next.view());
@@ -146,26 +150,43 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   }
   useEffect(()=>{
     const match=duel.current;
-    if(!room||busy||error||!match)return;
+    if(!room||busy||error||!match||presentationBusy)return;
     const deadline=match.turnDeadline();
     const timeout=deadline===undefined?Infinity:Math.max(1,deadline-Date.now()+1);
-    const delay=Math.min(timeout,match.botReady()?Math.max(160,match.botDelay()):Infinity);
+    const delay=Math.min(timeout,match.botReady()?160:Infinity);
     if(!Number.isFinite(delay))return;
     const timer=window.setTimeout(()=>act(),delay);
     return ()=>window.clearTimeout(timer);
-  },[room,busy,error]);
+  },[room,busy,error,presentationBusy]);
 
   function pause(){
     if(inFlight.current)return;
     duel.current=null;setRoom(undefined);setActive(undefined);setSelected(current.current?.progress.stage??1);
     battleCallback.current(false);
   }
+  function finishOpening(){
+    try{localStorage.setItem(key+':chapter-one-opening','seen');}catch{}
+    setSelected(current.current?.progress.stage??1);
+    setShowOpening(false);
+  }
+  function clearFirstWin(){
+    void run(async()=>{
+      const previous=current.current;
+      if(previous?.firstWin)await persist(previous,{...previous,revision:previous.revision+1,firstWin:undefined});
+    });
+  }
   if(room&&active)return <>
     {error&&<p role="alert" className="error game-error-toast">{error}</p>}
     {error&&duel.current?.botReady()&&<button type="button" onClick={()=>act()}>상대 턴 다시 시도</button>}
     <Battle key={room.code} room={room} battleCatalog={active.catalog} prairieStageId={active.ticket.stage} opponentName={active.name} opponentPortraitId={active.portraitId} connected busy={busy}
+      chapterOpponentId={active.ticket.kind==='regular'?active.ticket.opponentId:undefined} onPresentationBusy={setPresentationBusy}
       compactUi fullscreenMenu={fullscreenMenu} autoSaved={!error} savePending={busy}
       resultReturnLabel="초원길로 돌아가기" send={act} leave={pause} onPause={pause}/>
+  </>;
+  if(showOpening)return <ChapterOneOpening animated={animated} onDone={finishOpening}/>;
+  if(save?.firstWin)return <>
+    <ChapterFirstVictory stage={save.firstWin} animated={animated} rewardIds={prairieStage(save.firstWin).rewards} catalog={catalog} onDone={clearFirstWin}/>
+    {error&&<p role="alert" className="error">{error}</p>}
   </>;
   const upcoming=selected===progress.stage&&progress.cleared<15?(save?.pending?.ticket??prairieTicket({...progress,seed:save?progress.seed:prospectSeed})):undefined;
   const rival=upcoming?prairieRival(upcoming):undefined;

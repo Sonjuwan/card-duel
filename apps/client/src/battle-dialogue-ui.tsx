@@ -1,20 +1,16 @@
 import {InstructorArt} from './InstructorArt.tsx';
 import {dawnPlaytestStorageKey} from './solo-slots.ts';
-import {memo,useEffect,useRef,useState} from 'react';
+import {memo,useRef,useState} from 'react';
 import type {Card,Catalog,HeroClass,PlayerId} from '../../../packages/engine/src/index.ts';
-import type {RoomView} from '../../../packages/protocol.ts';
-import type {PlaybackCue} from './battle-playback.ts';
-import {freshAcceptedAnimation} from './battle-playback.ts';
-import {dialoguePlan,heroEmote,HERO_DIALOGUE,EMOTE_LABELS} from './battle-dialogue.ts';
+import {heroEmote,HERO_DIALOGUE,EMOTE_LABELS} from './battle-dialogue.ts';
 import type {DialogueLine,Emote} from './battle-dialogue.ts';
-import {speakDialogue,stopDialogueVoice,dialogueVoiceEnabled,setDialogueVoiceEnabled,previewDialogue} from './dialogue-voice.ts';
+import {battleDialogueVoicePaused,dialogueVoiceEnabled,setDialogueVoiceEnabled,previewDialogue} from './dialogue-voice.ts';
 import {AudioMixer} from './AudioMixer.tsx';
 import {LocalCardArt,LocalHeroArt} from './local-art.tsx';
 import {className} from './data.ts';
 import {battleHapticsEnabled,setBattleHaptics,hapticSupported,previewBattleHaptics} from './battle-haptics.ts';
 import {battleFxQuality,normalizeFxQuality,setBattleFxQuality} from './battle-fx-quality.ts';
 
-const kindLabel={play:'등장',attack:'공격',hit:'피격',death:'사망',emote:'감정표현'} as const;
 type Caption=DialogueLine&{key:number;expires:number};
 export type CaptionMode='all'|'emotes'|'off';
 export function captionMode(raw:unknown):CaptionMode{return raw==='off'||raw==='emotes'?raw:'all';}
@@ -27,56 +23,9 @@ export function nextCaptionDelay(captions:readonly {expires:number}[],now:number
   if(!Number.isFinite(now)||!captions.length)return null;
   const earliest=Math.min(...captions.map(c=>c.expires));return Number.isFinite(earliest)?Math.max(1,earliest-now):null;
 }
-export function useBattleDialogue(room:RoomView,cue:PlaybackCue|null,connected:boolean,catalog:Catalog,name:(card:Card)=>string){
-  const [captions,setCaptions]=useState<Caption[]>([]),[emoteCooldown,setEmoteCooldown]=useState(false);
-  const serial=useRef(0),timers=useRef<ReturnType<typeof setTimeout>[]>([]),before=useRef<RoomView|null>(null),lastCue=useRef('');
-  const reset=()=>{for(const timer of timers.current)clearTimeout(timer);timers.current=[];setCaptions([]);setEmoteCooldown(false);lastCue.current='';before.current=null;stopDialogueVoice();};
-  useEffect(()=>{reset();return()=>{for(const timer of timers.current)clearTimeout(timer);timers.current=[];stopDialogueVoice();};},[room.code,connected]);
-  useEffect(()=>{const changed=()=>{if(document.hidden)reset();};document.addEventListener('visibilitychange',changed);return()=>document.removeEventListener('visibilitychange',changed);},[]);
-  useEffect(()=>{const delay=nextCaptionDelay(captions,Date.now());if(delay===null)return;const timer=setTimeout(()=>setCaptions(old=>unexpiredCaptions(old,Date.now())),delay);return()=>clearTimeout(timer);},[captions]);
-  const show=(lines:readonly DialogueLine[])=>{
-    if(document.hidden||!lines.length)return;
-    const now=Date.now(),newLines=lines.map(line=>({...line,key:++serial.current,expires:now+2300}));
-    setCaptions(old=>[...unexpiredCaptions(old,now),...newLines].slice(-16));
-    speakDialogue(lines);
-  };
-  const showPlan=(plan:ReturnType<typeof dialoguePlan>)=>show(plan.start);
-  useEffect(()=>{
-    if(!connected||!room.state)return;
-    if(document.hidden)return;
-    // Non-instant playback announces at the cue's own start and impact.
-    if(cue&&cue.before.state&&cue.after.state){
-      const key=cue.before.code+':'+cue.animation.revision;
-      if(lastCue.current!==key){
-        lastCue.current=key;
-        for(const timer of timers.current)clearTimeout(timer);
-        timers.current=[];
-        setEmoteCooldown(false);
-
-        const plan=dialoguePlan(cue.animation,cue.before.state,cue.after.state,room.seat,catalog,name);
-        show(plan.start);
-        const impact=setTimeout(()=>show(plan.impact),cue.impact);
-        const death=setTimeout(()=>show(plan.death),cue.deathAt??Math.min(cue.duration-1,cue.impact+180));
-        return ()=>{clearTimeout(impact);clearTimeout(death);};
-      }
-    }
-  },[room.code,cue,connected]);
-  useEffect(()=>{
-    if(!connected||!room.state)return;
-    const prev=before.current;
-    before.current=room;
-    if(document.hidden||room.animationSpeed!=='instant'||!prev?.state)return;
-    const a=freshAcceptedAnimation(prev,room);
-    if(a){
-      showPlan(dialoguePlan(a,prev.state,room.state,room.seat,catalog,name));
-      return ()=>{for(const timer of timers.current)clearTimeout(timer);timers.current=[];setEmoteCooldown(false);};
-    }
-  },[room.code,room.state?.revision,connected,room.animationSpeed]);
-  return {captions,emoteCooldown:!!cue||emoteCooldown};
-}
 export const DialogueCaptions=memo(function DialogueCaptions({captions,side,catalog,hero,heroForm,instructor,mode='all'}:{captions:readonly Caption[];side:PlayerId;catalog:Catalog;hero:HeroClass;heroForm?:'jaraxxus';instructor?:boolean;mode?:CaptionMode}){
   const lines=filterCaptions(captions,side,mode),visible=lines.slice(-3);
-  return <div className="battle-dialogue-captions" aria-live="polite" aria-relevant="additions" aria-atomic="false">{visible.map(c=>{const card=c.cardId?catalog[c.cardId]:undefined,isHero=!c.cardId&&c.speaker===className[hero];return <div key={c.key} className={`battle-dialogue-line line-${c.kind}`}><span className="dialogue-portrait" aria-hidden="true">{card?<LocalCardArt card={card}/>:isHero&&instructor?<InstructorArt/>:isHero?<LocalHeroArt heroClass={hero} heroForm={heroForm}/>:<span className="dialogue-portrait-placeholder">{c.speaker==='비밀'?'?':'✦'}</span>}</span><span className="dialogue-copy"><small>{isHero&&instructor?'훈련 교관':c.speaker} · {kindLabel[c.kind]}</small><span>{c.text}</span></span></div>;})}{lines.length>3&&<small className="dialogue-overflow">외 {lines.length-3}개 대사</small>}</div>;
+  return <div className="battle-dialogue-captions" aria-live="polite" aria-relevant="additions" aria-atomic="false">{visible.map(c=>{const card=c.cardId?catalog[c.cardId]:undefined,isHero=!c.cardId&&c.speaker===className[hero];return <div key={c.key} className={`battle-dialogue-line line-${c.kind}`} data-opponent-bubble><span className="dialogue-portrait" aria-hidden="true">{card?<LocalCardArt card={card}/>:isHero&&instructor?<InstructorArt/>:isHero?<LocalHeroArt heroClass={hero} heroForm={heroForm}/>:<span className="dialogue-portrait-placeholder">{c.speaker==='비밀'?'?':'✦'}</span>}</span><span className="dialogue-copy"><small>{isHero&&instructor?'훈련 교관':c.speaker}</small><span>{c.text}</span></span></div>;})}{lines.length>3&&<small className="dialogue-overflow">외 {lines.length-3}개 대사</small>}</div>;
 });
 export function DialogueSettings({hero,mode,onMode,disabled}:{hero:HeroClass;mode:CaptionMode;onMode:(mode:CaptionMode)=>void;disabled:boolean}){
   const [voice,setVoice]=useState(dialogueVoiceEnabled);
@@ -91,9 +40,9 @@ export function DialogueSettings({hero,mode,onMode,disabled}:{hero:HeroClass;mod
     <section className="battle-setting-group" aria-label="오디오"><h3>오디오</h3>
       <AudioMixer includeEffects/>
       <div className="battle-setting-buttons">
-        <button type="button" className="secondary dialogue-voice-toggle" aria-pressed={voice}
-          onClick={()=>{setDialogueVoiceEnabled(!voice);setVoice(!voice);}}>대사 음성 {voice?'켜짐':'꺼짐'}</button>
-        <button type="button" className="secondary" disabled={disabled} onClick={preview}>내 영웅 음성 미리듣기</button>
+        <button type="button" className="secondary dialogue-voice-toggle" aria-pressed={voice} disabled={battleDialogueVoicePaused}
+          onClick={()=>{setDialogueVoiceEnabled(!voice);setVoice(!voice);}}>대사 음성 {battleDialogueVoicePaused?'일시 중지':voice?'켜짐':'꺼짐'}</button>
+        <button type="button" className="secondary" disabled={disabled||battleDialogueVoicePaused} onClick={preview}>내 영웅 음성 미리듣기</button>
       </div>
       {message&&<small className="voice-preview-status" role="status">{message}</small>}
     </section>

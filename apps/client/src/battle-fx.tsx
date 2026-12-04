@@ -6,7 +6,7 @@ import { LocalCardArt, LocalCardBack } from './local-art.tsx';
 import type { PlaybackCue } from './battle-playback.ts';
 import { animationTheme, FX_COLORS, impactChanges, impactFeedback, defenseImpactLabel, fxRenderBudget,fxFramePressure,fxAutoAdaptation,fxCanvasGeometryChanged,fxNeedsCanvasAnimation,departureVisual,departureSoundKind,summonVisuals,projectedSummonX,clipBoardFxAnchor,offscreenFxMarkers,fxEdgeMarkerBounds,fxEdgeMarkerLabel,createImpactLabelCache,createParticleCache,fxRandom } from './battle-fx-model.ts';
 import type { FxTheme,FxLabel,FxAnchor,FxEdgeMarker } from './battle-fx-model.ts';
-import { playBattleSound,playBattleDepartureSound } from './battle-sound.ts';
+import { playBattleSound,playBattleDepartureSound,isPlayedCard } from './battle-sound.ts';
 import {playBattleHaptic,stopBattleHaptics} from './battle-haptics.ts';
 import {battleFxQuality} from './battle-fx-quality.ts';
 import {prepareFxGhost} from './battle-fx-ghost.ts';
@@ -319,7 +319,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     };
     const hasDeath=trace.some(event=>event.kind==='death');
     const secretBeat=Math.max(0,trace.findIndex(event=>event.kind==='secretTriggered'))*35;
-    if(!cue.residual)playBattleSound(a,theme,'start');
+    if(!cue.residual&&!isPlayedCard(a))playBattleSound(a,theme,'start');
     if(attack&&!cue.residual)timeouts.push(setTimeout(()=>playBattleSound(a,theme,'lunge'),cue.windup??0));
     const impact=()=>{
       if(impacted||document.hidden)return;impacted=true;if(!cue.residual||attack||impacts.length&&feedback.kind!=='neutral')

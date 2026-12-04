@@ -1,5 +1,5 @@
 import type {Card,Catalog,HeroClass,PlayerId,PlayerView} from '../../../packages/engine/src/index.ts';
-import type {BattleAnimation} from '../../../packages/protocol.ts';
+import type {BattleAnimation,RoomView} from '../../../packages/protocol.ts';
 import {className} from './data.ts';
 
 export const EMOTE_LABELS={greet:'인사',thanks:'감사',praise:'칭찬',sorry:'사과',surprise:'놀람',threat:'도발'} as const;
@@ -90,4 +90,16 @@ export function dialoguePlan(a:BattleAnimation,before:PlayerView,_after:PlayerVi
   const card=a.cardId?catalog[a.cardId]:undefined;
   if(a.kind==='summon'&&card?.kind==='minion')start.push(cardDialogue(card,(a.actor===seat?before.self:before.opponent).heroClass,a.actor,'play',a.revision,name));
   return {start,impact,death};
+}
+
+export function dialogueReadingMs(line:Pick<DialogueLine,'text'>){
+  return Math.max(1500,Math.min(4200,850+Array.from(line.text).length*65));
+}
+
+export function opponentActionDialogue(before:RoomView,after:RoomView,catalog:Catalog,name?:(card:Card)=>string){
+  const start=before.state,end=after.state,a=after.animation;
+  if(!start||!end||!a||a.revision!==end.revision||start.revision+1!==end.revision||
+    start.activePlayer===before.seat||a.actor===before.seat||end.phase!=='playing')return [];
+  const plan=dialoguePlan(a,start,end,before.seat,catalog,name);
+  return [...plan.start,...plan.impact,...plan.death];
 }

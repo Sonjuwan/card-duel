@@ -5,12 +5,17 @@ import {useRef} from 'react';
 import layout from './d152-stage-layout.json' with {type:'json'};
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog,className} from './data.ts';
+import {chapterOneStage} from './chapter-one-story.ts';
+import {useContext} from 'react';
+import {ClassicNamesContext,displayCardName} from './card-names.ts';
 import {dawnLandscape} from './world-themes.ts';
 
 type Preview={rival?:{name:string;regionalMinionId:string;heroClass:HeroClass};xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
   canStart:boolean;locked:boolean;busy:boolean;pending:boolean;onPick:(opener:HTMLButtonElement)=>void;onResume:()=>void};
 
 export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterSelect,onCurrentJourney,playtest}:{animated:boolean;selected:number;setSelected:(stage:number)=>void;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onCurrentJourney:()=>void;playtest?:Preview}){
+  const classicNames=useContext(ClassicNamesContext);
+  const story=chapterOneStage(selected);
   const stage=layout.stages[selected-1];
   const chapter=stage.chapter;
   const rewards=useRef<HTMLDialogElement>(null);
@@ -37,6 +42,7 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
       </div>
       <aside className="prairie-progress">
         <h3>{stage.stage} · {stage.name}</h3>
+        {story&&<p className="prairie-story-summary" data-stage-summary={selected}>{story.summary}</p>}
         {playtest?.rival&&catalog[playtest.rival.regionalMinionId]&&<div className="prairie-opponent">
           <div className="prairie-opponent-art"><LocalCardArt card={catalog[playtest.rival.regionalMinionId]}/></div>
           <span><Sigil kind={playtest.rival.heroClass}/>{playtest.rival.name} · {className[playtest.rival.heroClass]}</span>
@@ -53,7 +59,7 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
       <form method="dialog"><button autoFocus>뒤로</button></form>
       <h3>{stage.stage} · {stage.name}</h3>
       <p>{playtest?'소보스 첫 격파 보상':'배정된 공용 카드 · 지급 연결 대기'}</p>
-      <ul>{(playtest?.rewardIds??stage.neutralRewardCardIds).map(id=><li key={id}>{catalog[id]?.name??id}</li>)}</ul>
+      <ul>{(playtest?.rewardIds??stage.neutralRewardCardIds).map(id=><li key={id} data-reward-card={id}>{catalog[id]?displayCardName(catalog[id],classicNames):id}</li>)}</ul>
     </dialog>
   </section>;
 }

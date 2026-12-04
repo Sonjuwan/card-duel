@@ -5,6 +5,7 @@ import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,stra
 import type {Action,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
 import {presentationForSeat,recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
+import {dialogueReadingMs,opponentActionDialogue} from './battle-dialogue.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
 import type {BattleAnimation,RoomView,AnimationSpeed} from '../../../packages/protocol.ts';
@@ -176,11 +177,15 @@ export class LocalDuel{
     return s.phase==='mulligan'&&s.players[0].mulliganDone&&!s.players[1].mulliganDone||s.phase==='playing'&&s.activePlayer===1;
   }
   lastPresentationMs(){
-    if(!this.animation||this.input.animationSpeed==='instant')return 0;
-    const plan=this.previousPresentation&&makePresentationPlan(this.previousPresentation,this.view(),this.animation,0);
-    return plan?.duration??scaledBattleTiming(this.animation,this.input.animationSpeed).duration;
+    if(!this.animation)return 0;
+    const before=this.previousPresentation,after=this.view();
+    const dialogue=before?opponentActionDialogue(before,after,this.state.catalog):[];
+    const reading=dialogue.reduce((sum,line)=>sum+dialogueReadingMs(line),0);
+    if(this.input.animationSpeed==='instant')return reading;
+    const plan=before&&makePresentationPlan(before,after,this.animation,0);
+    return (plan?.duration??scaledBattleTiming(this.animation,this.input.animationSpeed).duration)+reading;
   }
-  botDelay():number{return this.input.animationSpeed==='instant'?35:Math.max(this.lastPresentationMs(),350);}
+  botDelay():number{return Math.max(this.lastPresentationMs(),this.input.animationSpeed==='instant'?35:350);}
   campaignBotSituation(){
     const s=this.state;
     const view=getPlayerView(s,1);

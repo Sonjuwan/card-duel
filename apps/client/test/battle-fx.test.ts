@@ -235,7 +235,7 @@ test('blocked, shielded and returned units never speak false hit or death lines;
   const secret=dialoguePlan({kind:'secret',actor:1,revision:5,cardId:'ice_block'},before,before,0,catalog);
   assert.deepEqual(secret,{start:[],impact:[],death:[]});assert.doesNotMatch(JSON.stringify(secret),/ice_block/);
 });
-test('only installed Korean voices are accepted and the speech queue respects mute and voice setting',()=>{
+test('D335 pauses the speech queue regardless of the stored setting',()=>{
   const remote={lang:'ko-KR',localService:false},english={lang:'en-US',localService:true},local={lang:'ko-KR',localService:true};
   assert.equal(localKoreanVoice([remote,english]),undefined);assert.equal(localKoreanVoice([remote,english,local]),local);
   const synthDescriptor=Object.getOwnPropertyDescriptor(globalThis,'speechSynthesis'),utteranceDescriptor=Object.getOwnPropertyDescriptor(globalThis,'SpeechSynthesisUtterance');
@@ -246,19 +246,20 @@ test('only installed Korean voices are accepted and the speech queue respects mu
   try{
     setBattleSound(true);setBattleSoundVolume(50);setDialogueVoiceEnabled(true);
     const line=heroEmote('mage',0,'greet'),hit=heroEmote('warrior',1,'threat');
-    speakDialogue([line,hit]);assert.equal(spoken.length,1);assert.equal(spoken[0].voice,local);assert.ok(Math.abs(spoken[0].volume-.72)<1e-10);
-    const ended=spoken[0];ended.onend?.();assert.equal(spoken.length,2);assert.equal(ended.onend,null);assert.equal(ended.onerror,null);
-    setDialogueVoiceEnabled(false);assert.equal(dialogueVoiceEnabled(),false);assert.equal(cancelled,1);
-    speakDialogue([line]);assert.equal(spoken.length,2);
-    setDialogueVoiceEnabled(true);setBattleSoundVolume(0);speakDialogue([line]);assert.equal(spoken.length,3);
-    setBattleSoundVolume(100);setBattleSound(false);speakDialogue([line]);assert.equal(spoken.length,3);
+    speakDialogue([line,hit]);assert.equal(spoken.length,0);
+    setDialogueVoiceEnabled(false);assert.equal(dialogueVoiceEnabled(),false);
+    speakDialogue([line]);assert.equal(spoken.length,0);
+    setDialogueVoiceEnabled(true);assert.equal(dialogueVoiceEnabled(),true);
+    assert.equal(cancelled,0);
+    setBattleSoundVolume(0);speakDialogue([line]);assert.equal(spoken.length,0);
+    setBattleSoundVolume(100);setBattleSound(false);speakDialogue([line]);assert.equal(spoken.length,0);
   }finally{
     stopDialogueVoice();setDialogueVoiceEnabled(true);setBattleSoundVolume(100);setBattleSound(true);
     if(synthDescriptor)Object.defineProperty(globalThis,'speechSynthesis',synthDescriptor);else Reflect.deleteProperty(globalThis,'speechSynthesis');
     if(utteranceDescriptor)Object.defineProperty(globalThis,'SpeechSynthesisUtterance',utteranceDescriptor);else Reflect.deleteProperty(globalThis,'SpeechSynthesisUtterance');
   }
 });
-test('independent dialogue volume and preview honor mute, offline-only voices and never claim actual playback',()=>{
+test('D335 keeps the independent voice volume and prevents preview playback',()=>{
   const synthDescriptor=Object.getOwnPropertyDescriptor(globalThis,'speechSynthesis'),utteranceDescriptor=Object.getOwnPropertyDescriptor(globalThis,'SpeechSynthesisUtterance'),storageDescriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage'),docDescriptor=Object.getOwnPropertyDescriptor(globalThis,'document'),page={hidden:false};
   const local={lang:'ko-KR',localService:true},remote={lang:'ko-KR',localService:false},spoken:FakeUtterance[]=[],storage=new Map<string,string>();let voices=[local,remote],cancelled=0,fail=false;
   class FakeUtterance{voice:unknown;lang='';pitch=1;rate=1;volume=1;text:string;onend?:()=>void;onerror?:()=>void;constructor(text:string){this.text=text;}}
@@ -266,11 +267,13 @@ test('independent dialogue volume and preview honor mute, offline-only voices an
   Object.defineProperty(globalThis,'SpeechSynthesisUtterance',{configurable:true,value:FakeUtterance});Object.defineProperty(globalThis,'localStorage',{configurable:true,value:{getItem:(k:string)=>storage.get(k)??null,setItem:(k:string,v:string)=>storage.set(k,v)}});
   Object.defineProperty(globalThis,'document',{configurable:true,value:page});
   try{const line=heroEmote('mage',0,'greet');setBattleSound(true);setBattleSoundVolume(50);setDialogueVoiceEnabled(true);setDialogueVoiceVolume(25);
-    assert.equal(dialogueVoiceVolume(),25);assert.equal(storage.get('card-duel-dialogue-volume'),'25');assert.equal(installedKoreanVoiceCount(),1);assert.equal(previewDialogue(line),'requested');assert.equal(spoken[0].volume,.2);assert.equal(spoken[0].voice,local);
-    setDialogueVoiceVolume(0);assert.equal(cancelled,1);assert.equal(previewDialogue(line),'muted');assert.equal(battleSoundVolume(),50);
-    setDialogueVoiceVolume(100);voices=[remote];assert.equal(installedKoreanVoiceCount(),0);assert.equal(previewDialogue(line),'unavailable');assert.equal(spoken.length,1);
-    voices=[local];fail=true;assert.equal(previewDialogue(line),'failed');assert.equal(spoken.length,1);
-    fail=false;page.hidden=true;speakDialogue([line]);assert.equal(previewDialogue(line),'failed');assert.equal(spoken.length,1);page.hidden=false;assert.equal(previewDialogue(line),'requested');assert.equal(spoken.length,2);
+    assert.equal(dialogueVoiceVolume(),25);assert.equal(storage.get('card-duel-dialogue-volume'),'25');
+    assert.equal(installedKoreanVoiceCount(),1);assert.equal(previewDialogue(line),'muted');
+    setDialogueVoiceVolume(0);assert.equal(cancelled,0);assert.equal(previewDialogue(line),'muted');assert.equal(battleSoundVolume(),50);
+    setDialogueVoiceVolume(100);voices=[remote];assert.equal(installedKoreanVoiceCount(),0);assert.equal(previewDialogue(line),'muted');
+    voices=[local];fail=true;assert.equal(previewDialogue(line),'muted');
+    page.hidden=true;speakDialogue([line]);assert.equal(previewDialogue(line),'muted');
+    assert.equal(spoken.length,0);
   }finally{page.hidden=false;stopDialogueVoice();setDialogueVoiceVolume(100);setDialogueVoiceEnabled(true);setBattleSoundVolume(100);setBattleSound(true);for(const [key,descriptor] of [['speechSynthesis',synthDescriptor],['SpeechSynthesisUtterance',utteranceDescriptor],['localStorage',storageDescriptor],['document',docDescriptor]] as const){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else Reflect.deleteProperty(globalThis,key);}}
 });
 test('a card click only selects or deselects, even for free minions and targeted spells; only a drop plays',()=>{

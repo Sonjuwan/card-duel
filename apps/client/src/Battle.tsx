@@ -39,7 +39,7 @@ import {animationTheme,impactChanges,impactFeedback,departureSoundKind} from './
 import {rankInfo} from '../../../packages/progression.ts';
 import {intentFromSource,advanceGesture,finishGesture,interruptTouch,isCaptureHandoff,canPanBoard,boardEdgePanDelta,nearestVisibleBoardSlot,nearestTouchTarget,pointerDrop,dropFeedbackText} from './touch-gesture.ts';
 import type {TouchGesture,TouchHit,DropFeedback} from './touch-gesture.ts';
-import {useBattleDialogue,DialogueCaptions,DialogueSettings,readCaptionMode,writeCaptionMode} from './battle-dialogue-ui.tsx';
+import {DialogueCaptions,DialogueSettings,readCaptionMode,writeCaptionMode} from './battle-dialogue-ui.tsx';
 import type {CaptionMode} from './battle-dialogue-ui.tsx';
 import {stopDialogueVoice} from './dialogue-voice.ts';
 import {playBattleHaptic,stopBattleHaptics} from './battle-haptics.ts';
@@ -47,10 +47,13 @@ import type {ImpactHistoryEntry} from './battle-impact-history-model.ts';
 import {ImpactRail,useImpactHistory} from './battle-impact-history.tsx';
 import {independentActivation} from './hover-timing.ts';
 import {secondsUntilDeadline,watchDeadlineSeconds} from './battle-clock.ts';
+import {chapterOpponentLine} from './chapter-one-story.ts';
+import {opponentActionDialogue} from './battle-dialogue.ts';
+import type {DialogueLine} from './battle-dialogue.ts';
 import {TurnCountdown} from './battle-countdown.tsx';
 
 
-type BattleProps={battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;arenaBattle?:boolean;prairieStageId?:number;resultReturnLabel?:string;resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;tutorialToolbar?:React.ReactNode;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
+type BattleProps={chapterOpponentId?:string;onPresentationBusy?:(value:boolean)=>void;battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;arenaBattle?:boolean;prairieStageId?:number;resultReturnLabel?:string;resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;tutorialToolbar?:React.ReactNode;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
 function handCardFace(card:Card,instance:CardInstance):Card {
   if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
   return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
@@ -59,6 +62,7 @@ function handCardFace(card:Card,instance:CardInstance):Card {
 
 export function Battle(props:BattleProps){
   const catalog=props.battleCatalog??defaultCatalog;
+  const classicNames=useContext(ClassicNamesContext);
   const [openingSeen,setOpeningSeen]=useState<string>();
   const showOpening=props.connected&&props.room.opponentConnected&&props.room.state?.phase==='mulligan'&&
     !props.room.state.self.mulliganDone&&!props.room.restored&&openingSeen!==props.room.code;
@@ -69,7 +73,18 @@ export function Battle(props:BattleProps){
     if(animation.kind!=='attack'||!accepted||animation.revision!==accepted.revision||animation.attackerId!==accepted.id)return 0;
     acceptedAttack.current=undefined;
     return performance.now()-accepted.started;
+  },(before,after)=>{
+    const old=before.state,now=after.state;
+    if(!old||!now||now.activePlayer===after.seat||now.phase!=='playing')return [];
+    const day=Math.ceil(now.turn/2);
+    if(props.chapterOpponentId&&(old.phase!=='playing'||old.turn!==now.turn)){
+      const line=chapterOpponentLine(props.chapterOpponentId,day);
+      if(line)return [{...line,side:now.activePlayer,kind:'emote',pitch:1,rate:1,cardId:props.opponentPortraitId}];
+    }
+    const mode=readCaptionMode();
+    return mode==='all'?opponentActionDialogue(before,after,catalog,card=>displayCardName(card,classicNames)):[];
   });
+  useLayoutEffect(()=>{props.onPresentationBusy?.(playback.playing);},[playback.playing,props.onPresentationBusy]);
   const queue=useRef(new BattleIntentQueue()).current;
   const [pending,setPending]=useState(0),[intentNotice,setIntentNotice]=useState('');
   const current=props.room.state;
@@ -125,13 +140,13 @@ export function Battle(props:BattleProps){
     setPending(queue.pending.length);
     setIntentNotice('');
   };
-  if(showOpening&&props.room.state)return <BattleOpening key={props.room.code} view={props.room.state} seat={props.room.seat}
+  if(showOpening&&props.room.state)return <BattleOpening key={props.room.code} view={props.room.state}
     instructor={props.tutorialControls} portrait={props.opponentPortraitId?catalog[props.opponentPortraitId]:undefined} onDone={()=>setOpeningSeen(props.room.code)}/>;
   return <HoverPreviewProvider battleCatalog={catalog} resetKey={`${props.room.code}:${props.room.state?.phase}:${props.connected}`} refreshKey={visible?.revision}>
-    <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing} effects={playback.effects} attackMotion={playback.motion} secretPhase={playback.secret} turnBanner={playback.turn}/>
+    <BattleView {...props} send={submit} room={playback.room} busy={props.busy||playback.playing||pending>0} inputBlocked={inputBlocked} pending={pending} reservations={reservations} projected={projected} acceptedRoom={props.room} deadline={props.room.turnDeadlineMs} intentNotice={intentNotice} cancelPending={cancelPending} cue={playback.cue} playing={playback.playing} effects={playback.effects} attackMotion={playback.motion} secretPhase={playback.secret} turnBanner={playback.turn} dialogueLine={playback.dialogue}/>
   </HoverPreviewProvider>;
 }
-function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,arenaBattle,prairieStageId,resultReturnLabel,resultDetails,tutorialHistory,tutorialControls,tutorialToolbar,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing,effects,attackMotion,secretPhase,turnBanner}:BattleProps&{effects:readonly {id:number;cue:PlaybackCue}[];attackMotion?:PresentationFrame['motion'];secretPhase?:PresentationFrame['secret'];turnBanner?:PresentationFrame['turn'];cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
+function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,arenaBattle,prairieStageId,resultReturnLabel,resultDetails,tutorialHistory,tutorialControls,tutorialToolbar,room,send,leave,onRematch,onPause,onRetrySave,autoSaved,saveRetryable,savePending,compactUi=false,mastery,fullscreenMenu,connected,busy,inputBlocked,pending,reservations,projected,acceptedRoom,deadline,intentNotice,cancelPending,cue,playing,effects,attackMotion,secretPhase,turnBanner,dialogueLine}:BattleProps&{dialogueLine:DialogueLine|null;effects:readonly {id:number;cue:PlaybackCue}[];attackMotion?:PresentationFrame['motion'];secretPhase?:PresentationFrame['secret'];turnBanner?:PresentationFrame['turn'];cue:PlaybackCue|null;playing:boolean;inputBlocked:boolean;pending:number;reservations:BattleIntent[];projected?:PlayerView;acceptedRoom:RoomView;deadline?:number;intentNotice:string;cancelPending:()=>void}){
   const catalog=battleCatalog??defaultCatalog;
   const classicNames=useContext(ClassicNamesContext);
   const [selected,setSelected]=useState<Selection|null>(null);
@@ -311,7 +326,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,ar
   const presentingResult=s?.phase==='finished'&&!playing&&!shattering;
   useEffect(()=>setInspectedOverlay(null),[room.code,s?.revision]);
   useEffect(()=>{if(inspectedOverlay)inspectCloseRef.current?.focus();},[inspectedOverlay]);
-  const dialogue=useBattleDialogue(room,cue,connected,catalog,card=>displayCardName(card,classicNames));
+  const enemyCaption=dialogueLine?[{...dialogueLine,key:0,expires:0}]:[];
   const acceptedImpactHistory=useImpactHistory(acceptedRoom,connected,catalog,card=>displayCardName(card,classicNames),tutorialHistory);
   const impactHistory=useMemo(()=>acceptedImpactHistory.filter(entry=>entry.revision<=(s?.revision??0)),[acceptedImpactHistory,s?.revision]);
   const previousResult=useRef<ResultSoundState|null>(null);
@@ -867,7 +882,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,ar
       </aside>
       <div className="arena-field" inert={ownChoiceOpen}>
         <HiddenHand count={s.opponent.handCount}/>
-        <div className="hero-zone enemy-hero-zone"><DialogueCaptions captions={dialogue.captions} side={enemy} mode={captionMode} catalog={catalog} instructor={tutorialControls} hero={s.opponent.heroClass} heroForm={s.opponent.heroForm}/>
+        <div className="hero-zone enemy-hero-zone"><DialogueCaptions captions={enemyCaption} side={enemy} mode="all" catalog={catalog} instructor={tutorialControls} hero={s.opponent.heroClass} heroForm={s.opponent.heroForm}/>
           <WeaponSlot player={s.opponent} catalog={catalog}/><div className="hero-center"><Secrets count={s.opponent.secretCount} reacting={secretPhase?.kind==='icon'&&secretPhase.side!==seat}/><HeroPortrait shatter={shattered.enemy} delta={visual?.enemyHeroDelta} suppressImmune={cue?.animation.ranged&&cue.animation.actor===enemy} player={s.opponent} instructor={tutorialControls} portrait={opponentPortraitId?catalog[opponentPortraitId]:undefined} label={enemyLabel} targeted={canTarget(enemyHeroTarget)} dropTarget={!!(currentDrag||stagedMinion)&&!!dropTarget&&sameTarget(dropTarget,enemyHeroTarget)} blocked={!!tauntBlocking&&!canTarget(enemyHeroTarget)} enabled={canTarget(enemyHeroTarget)} onClick={keyboard=>choose(enemyHeroTarget,keyboard)}/></div>{!tutorialControls&&<HeroPower player={s.opponent}/>}
         </div>
         <div className="arena-board enemy-board" aria-label={`상대 전장 ${publicBoardSize(s.opponent)}/7`}><span className="zone-caption">상대 전장 <b>{publicBoardSize(s.opponent)}/7</b></span><div className="minion-row" data-board-count={publicBoardSize(s.opponent)}>{publicBoardSlots(s.opponent).map(m=>{if('slot' in m)return <ReservationMarker key={m.id} marker={m} card={catalog[m.cardId]}/>;const target:Target={kind:'minion',instanceId:m.instanceId};return <BattleMinion turn={s.turn} entering={visual?.summoned.has(m.instanceId)} delta={visual?.minionDelta.get(m.instanceId)} key={m.instanceId} card={catalog[m.cardId]} minion={m} catalog={catalog} blocked={!!tauntBlocking&&!canTarget(target)} priorityTaunt={!!tauntBlocking&&canTarget(target)} attackChanged={visual?.attackChanged.has(m.instanceId)} ownTurn={s.activePlayer===enemy} enabled={canTarget(target)} targeted={canTarget(target)} dropTarget={!!(currentDrag||stagedMinion)&&!!dropTarget&&sameTarget(dropTarget,target)} onClick={keyboard=>{choose(target,keyboard);}}/>;})}{!publicBoardSize(s.opponent)&&<div className="empty-board">상대 하수인 없음</div>}</div></div>
@@ -877,7 +892,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,ar
             preparing={reservations.some(action=>action.type==='attack'&&action.attackerId===m.instanceId)}
             remainingAttacks={rules.self.board.find(unit=>unit.instanceId===m.instanceId)?.attacksRemaining} ownTurn={s.activePlayer===seat} enabled={targetReady||attackReady&&(!highlight||highlight.kind==='attack'||highlight.kind==='heroAttack')} ready={attackReady} selected={isSource} targeted={targetReady} dropTarget={!!(currentDrag||stagedMinion)&&!!dropTarget&&sameTarget(dropTarget,target)} onClick={keyboard=>{if(targetReady)choose(target,keyboard);else if(keyboard&&attackReady&&!stagedMinion)setSelected(old=>toggleActionSelection(old,planAttack(rules,seat,catalog,m.instanceId)));}} onDragStart={attackReady?e=>beginDrag(e,{kind:'attack',id:m.instanceId}):undefined} onDragEnd={nativeDragEnd}/>} {m&&reservationBadge('attack',m.instanceId)}</div>;})}{!publicBoardSize(s.self)&&<div className="empty-board own-empty">{currentDrag?.kind==='card'?'여기에 카드를 놓으세요':'손패에서 하수인을 내보세요'}</div>}</div>
         </div>
-        <div className="hero-zone self-hero-zone">{stagedSpell&&<button type="button" data-action-source="chosen-spell" className="chosen-spell-anchor" aria-label="주문 대상 지정">✦</button>}<DialogueCaptions captions={dialogue.captions} side={seat} mode={captionMode} catalog={catalog} hero={s.self.heroClass} heroForm={s.self.heroForm}/><WeaponSlot player={s.self} catalog={catalog}/><div className="hero-center"><Secrets count={s.self.secretCount} reacting={secretPhase?.kind==='icon'&&secretPhase.side===seat} names={s.self.secrets.map(c=>displayCardName(catalog[c.cardId],classicNames))} cards={s.self.secrets.map(c=>catalog[c.cardId])}/><HeroPortrait mastery={mastery} shatter={shattered.own} delta={visual?.ownHeroDelta} sourceId="hero" suppressImmune={cue?.animation.ranged&&cue.animation.actor===seat} player={s.self} label="나" preparing={reservations.some(action=>action.type==='heroAttack')} enabled={canTarget(ownHeroTarget)||canAttack()&&(!highlight||highlight.kind==='heroAttack')} ready={canAttack()} selected={highlight?.kind==='heroAttack'} targeted={canTarget(ownHeroTarget)} dropTarget={!!(currentDrag||stagedMinion)&&!!dropTarget&&sameTarget(dropTarget,ownHeroTarget)} onClick={keyboard=>{if(canTarget(ownHeroTarget))choose(ownHeroTarget,keyboard);else if(canAttack())setSelected(old=>toggleActionSelection(old,planAttack(rules,seat,catalog)));}} onDragStart={canAttack()?e=>beginDrag(e,{kind:'heroAttack'}):undefined} onDragEnd={nativeDragEnd}/></div><HeroPower sourceId="power" player={s.self} enabled={!!power} ready={!!power&&!highlight&&!currentDrag} selected={highlight?.kind==='power'} reason={powerReason} onClick={keyboard=>applyIntent(power,keyboard)} onDragStart={power?e=>beginDrag(e,{kind:'power'}):undefined} onDragEnd={nativeDragEnd}/></div>
+        <div className="hero-zone self-hero-zone">{stagedSpell&&<button type="button" data-action-source="chosen-spell" className="chosen-spell-anchor" aria-label="주문 대상 지정">✦</button>}<WeaponSlot player={s.self} catalog={catalog}/><div className="hero-center"><Secrets count={s.self.secretCount} reacting={secretPhase?.kind==='icon'&&secretPhase.side===seat} names={s.self.secrets.map(c=>displayCardName(catalog[c.cardId],classicNames))} cards={s.self.secrets.map(c=>catalog[c.cardId])}/><HeroPortrait mastery={mastery} shatter={shattered.own} delta={visual?.ownHeroDelta} sourceId="hero" suppressImmune={cue?.animation.ranged&&cue.animation.actor===seat} player={s.self} label="나" preparing={reservations.some(action=>action.type==='heroAttack')} enabled={canTarget(ownHeroTarget)||canAttack()&&(!highlight||highlight.kind==='heroAttack')} ready={canAttack()} selected={highlight?.kind==='heroAttack'} targeted={canTarget(ownHeroTarget)} dropTarget={!!(currentDrag||stagedMinion)&&!!dropTarget&&sameTarget(dropTarget,ownHeroTarget)} onClick={keyboard=>{if(canTarget(ownHeroTarget))choose(ownHeroTarget,keyboard);else if(canAttack())setSelected(old=>toggleActionSelection(old,planAttack(rules,seat,catalog)));}} onDragStart={canAttack()?e=>beginDrag(e,{kind:'heroAttack'}):undefined} onDragEnd={nativeDragEnd}/></div><HeroPower sourceId="power" player={s.self} enabled={!!power} ready={!!power&&!highlight&&!currentDrag} selected={highlight?.kind==='power'} reason={powerReason} onClick={keyboard=>applyIntent(power,keyboard)} onDragStart={power?e=>beginDrag(e,{kind:'power'}):undefined} onDragEnd={nativeDragEnd}/></div>
         <div className="own-hand" data-wide-hand={wideHand||undefined} data-spell-power-gain={spellPowerFlash||undefined} data-hand-open={handOpen&&hand.length>0} data-hand-targeting={stagedAim||undefined} data-hand-obscured={compactHand&&handObscured||undefined}>
           {!wideHand&&<button type="button" className="folded-hand" aria-expanded={handOpen&&hand.length>0} disabled={hand.length===0} aria-label={`내 손패 ${hand.length}장 ${handOpen&&hand.length>0?'접기':'펼치기'}`}
             data-playable={hand.some(c=>handReady(c.instanceId))} data-drawn={Boolean(visual?.drawn.size)&&!cue?.animation.presentation&&!room.animation?.presentation}

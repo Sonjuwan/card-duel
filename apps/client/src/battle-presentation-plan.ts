@@ -2,6 +2,7 @@ import type {PresentationStep} from '../../../packages/battle-presentation.ts';
 import type {BattleVisualEvent, PlayerId, Target} from '../../../packages/engine/src/index.ts';
 import type {BattleAnimation, RoomView} from '../../../packages/protocol.ts';
 import {DRAW_TIMING,MELEE_TIMING,MISSILE_TIMING,presentationWithReveal,REVEAL_EDGE_MS,SECRET_REVEAL_HOLD_MS,scaledBattleTiming} from '../../../packages/protocol.ts';
+import type {DialogueLine} from './battle-dialogue.ts';
 import type {KeywordGain,PlaybackCue} from './battle-playback.ts';
 
 type Motion = {kind:'prepare'|'lunge'|'projectile'|'contact'|'return'|'cancel';target?:Target;duration:number;elapsedWindup?:number};
@@ -9,6 +10,8 @@ type Secret = {kind:'icon'|'card'|'effect';side:PlayerId;cardId:string;revealMs?
 export interface PresentationFrame{
   at:number;
   room?:RoomView;
+  dialogue?:DialogueLine|null;
+  cardPlayed?:true;
   motion?:Motion;
   secret?:Secret|null;
   fx?:PlaybackCue;

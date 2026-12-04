@@ -4,6 +4,7 @@ import type {GameState,PlayerId} from '../../../packages/engine/src/index.ts';
 import type { FxTheme,ImpactFeedback } from './battle-fx-model.ts';
 let context:AudioContext|undefined,master:GainNode|undefined,muted=false,engineNoise:AudioBuffer|undefined,resuming:Promise<void>|undefined,resumeStartedAt=0;
 export const MAX_BATTLE_SOUND_SOURCES=96;
+let foleyGeneration=0;
 const activeSources=new Map<AudioScheduledSourceNode,()=>void>();
 function cancelSource(source:AudioScheduledSourceNode){
   const release=activeSources.get(source);if(!release)return;
@@ -19,7 +20,7 @@ function trackSource(source:AudioScheduledSourceNode,nodes:readonly AudioNode[])
 }
 /** Cut pending and currently playing effects on app/tab switches without
  * modifying the user's sound preference or global browser audio context. */
-export function stopBattleSound(){for(const source of activeSources.keys())cancelSource(source);}
+export function stopBattleSound(){foleyGeneration++;for(const source of activeSources.keys())cancelSource(source);}
 export function normalSoundVolume(raw:unknown){
   if(typeof raw!=='number'&&(typeof raw!=='string'||raw.trim()===''))return 100;
   const value=Number(raw);return Number.isFinite(value)?Math.round(Math.max(0,Math.min(100,value))):100;
@@ -247,4 +248,45 @@ export function playTurnReadySound(){
 export function playTurnTransitionSound(phase:'end'|'start'){
   if(muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
   try{if(phase==='end')tone(262,220,.13,.10,'triangle');else tone(784,880,.17,.10,'sine');}catch{}
+}
+
+export function isPlayedCard(animation:BattleAnimation){
+  return animation.kind==='summon'||animation.kind==='spell'||animation.kind==='weapon'||
+    animation.kind==='secret'||animation.kind==='coin';
+}
+
+let cardPlacement:AudioBuffer|undefined;
+export function playAcceptedCard(){
+  const audio=context;
+  if(muted||!effectsEnabled||!volume||!masterVolume||!audio||!master||audio.state!=='running'||document.hidden)return;
+  try{
+    cardPlacement??=audio.createBuffer(1,Math.round(audio.sampleRate*.115),audio.sampleRate);
+    const samples=cardPlacement.getChannelData(0);
+    if(samples[0]===0){
+      let vibration=0;
+      for(let i=0;i<samples.length;i++){
+        const t=i/cardPlacement.sampleRate;
+        vibration=.66*vibration+.34*(Math.random()*2-1);
+        samples[i]=.39*vibration*Math.exp(-t*98)+.28*Math.sin(Math.PI*2*228*t)*Math.exp(-t*55);
+      }
+    }
+    const source=audio.createBufferSource();
+    source.buffer=cardPlacement;
+    source.connect(master);
+    trackSource(source,[source]);
+    source.start();
+  }catch{/* Optional audio never delays accepted play. */}
+}
+
+export function playChapterFoley(clip:string){
+  const audio=context,output=master,generation=++foleyGeneration;
+  if(muted||!effectsEnabled||!volume||!masterVolume||!audio||!output||document.hidden)return;
+  void fetch(clip).then(response=>response.arrayBuffer()).then(bytes=>audio.decodeAudioData(bytes)).then(buffer=>{
+    if(generation!==foleyGeneration||muted||!effectsEnabled||audio.state!=='running'||document.hidden)return;
+    const source=audio.createBufferSource();
+    source.buffer=buffer;
+    source.connect(output);
+    trackSource(source,[source]);
+    source.start();
+  }).catch(()=>{});
 }

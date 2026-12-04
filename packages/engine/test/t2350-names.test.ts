@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {CardStore} from '../../../apps/server/card-store.ts';
 import {cardSearchTerms,displayCardName,matchesCardSearch} from '../../../apps/client/src/card-names.ts';
 import names from '../../../data/designs/t2350/card-names.json' with {type:'json'};
+import presentationNames from '../../../data/prairie/story/presentation-names.json' with {type:'json'};
 import changes from '../../../data/designs/t2350/changes.json' with {type:'json'};
 import {validateDeck} from '../src/index.ts';
 import {basicDeck} from '../../basic-decks.ts';
@@ -17,6 +18,7 @@ test('T2350 applies the entire chosen name map with identical IDs and combat dat
   assert.equal(cards.filter(card=>card.collectible!==false).length,535);
   assert.equal(Object.keys(selected).length,cards.length);
   const updates:Readonly<Partial<Record<string,string>>>={
+    ...presentationNames,
     clockwork_smith:'태엽 장치 정비사',
     rocket_raider:'로켓 돌격병',
     crowd_recruiter:'전열 교란병',

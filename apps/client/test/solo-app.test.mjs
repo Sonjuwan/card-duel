@@ -30,7 +30,11 @@ test('install package embeds actual game and includes content-checked manifest r
   assert.ok(html.length<6000,'installable document stays under 6 KB and excludes bundled game/card art');
   assert.ok(!html.includes('data:image/webp;base64,'));
   assert.equal(restoreSoloMusic(read('game.js').toString(),read),standaloneScript?.[1],'installable audio restores the exact standalone bundle');
-  assert.doesNotMatch(read('game.js').toString(),/data:audio\/mpeg;base64,/);
+  const bundledAudio=new Set(read('game.js').toString().match(/data:audio\/mpeg;base64,[A-Za-z0-9+/=]+/g));
+  const approvedFoley=['arrival','spoon','railing'].map(name=>
+    'data:audio/mpeg;base64,'+readFileSync(new URL(`../src/assets/chapter-one/${name}.mp3`,import.meta.url)).toString('base64'));
+  assert.deepEqual([...bundledAudio].map(source=>hash(Buffer.from(source))).sort(),
+    approvedFoley.map(source=>hash(Buffer.from(source))).sort(),'only the approved offline story foley is embedded');
   assert.equal(read('game.css').toString(),standaloneStyle?.[1],'card art and styles match standalone exactly');
   assert.match(read('game.css').toString(),/#solo-app-banner button\{min-height:44px\}/,'installed update and storage protection controls keep mobile-sized targets');
   assert.ok((read('game.css').toString().match(/data:image\/webp;base64,/g)??[]).length>=380,'all embedded card art survives');

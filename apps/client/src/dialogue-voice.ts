@@ -4,6 +4,8 @@ import {playEmbeddedVoice} from './battle-sound.ts';
 import type {DialogueLine} from './battle-dialogue.ts';
 import {battleSoundEnabled,normalSoundVolume,dialogueOutput,setDialogueOutput} from './battle-sound.ts';
 
+export const battleDialogueVoicePaused=true;
+
 let enabled=true,voiceVolume=90;
 try{enabled=globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-dialogue-voice'))!=='off';voiceVolume=normalSoundVolume(globalThis.localStorage?.getItem(dawnPlaytestStorageKey('card-duel-dialogue-volume'))??90);}catch{}
 export const dialogueVoiceEnabled=()=>enabled;
@@ -86,7 +88,7 @@ function speakItem(item:Item):boolean{
 /** Short, bounded queue. Area attacks show all captions but never queue a
  * whole board of speech or delay the actual game action. */
 export function speakDialogue(lines:readonly DialogueLine[]){
-  if(globalThis.document?.hidden||!enabled||!battleSoundEnabled()||voiceVolume===0)return;
+  if(battleDialogueVoicePaused||globalThis.document?.hidden||!enabled||!battleSoundEnabled()||voiceVolume===0)return;
   const now=Date.now();waiting=waiting.filter(item=>item.expires>=now);
   for(const line of lines.slice(0,2))waiting.push({line,expires:now+30000});
   // Preserve chronological summon and greeting order; never interrupt the current line.
@@ -95,6 +97,7 @@ export function speakDialogue(lines:readonly DialogueLine[]){
 /** A preview explicitly replaces only the dialogue queue, never game audio or
  * action playback. Distinguish requesting speech from successful playback. */
 export function previewDialogue(line:DialogueLine):'requested'|'muted'|'unavailable'|'failed'{
+  if(battleDialogueVoicePaused)return 'muted';
   if(globalThis.document?.hidden)return 'failed';
   if(!enabled||!battleSoundEnabled()||voiceVolume===0)return 'muted';
   if(!findVoiceClip(line)&&!installedKoreanVoiceCount())return 'unavailable';
