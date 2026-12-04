@@ -13,9 +13,7 @@
     "withoutSpells": 0,
     "costToMeasure": "baseMana"
   },
-  "pending": {
-    "replacementCardId": null
-  },
+  "pending": {},
   "existingNeutral": {
     "id": "arcane_golem",
     "name": "비전 골렘",
@@ -36,9 +34,10 @@
   "baseMana": 12,
   "name": "고대 비전 골렘",
   "slotReview": {
-    "decisionId": "D345",
-    "status": "OPEN",
-    "note": "결계 정령은 별도로 재논의하며 고대 비전 골렘의 교체 자리는 아직 미정이다."
+    "decisionId": "D361",
+    "status": "CONFIRMED",
+    "keep": "kirin_mage"
   },
-  "costDecision": "D360"
+  "costDecision": "D360",
+  "replacementCardId": "ether_mage"
 }

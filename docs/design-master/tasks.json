@@ -2404,6 +2404,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "해적 5장과 갈고리포박선 선택 판정 확정. 고대 비전 골렘 12코 8/8, 비전 거인 취소. 진혼룡 자신 초과 치유, 일기토 가능한 쪽만 소환, 추적 후보 부족·재할인 판정 확정.",
       "evidence": "cards/d360-class-revisions.json"
+    },
+    {
+      "id": "T111",
+      "decisionId": "D361",
+      "area": "마법사 카드",
+      "title": "마법사 두 교체 자리 확정",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "키린 토 마법사를 유지한다. 환영 복제 기본 자리에 별의 폭주(5코 주문), 결계 정령 희귀 자리에 고대 비전 골렘(12코 8/8)을 배치한다. 쌍둥이 성운은 설계 채택 상태로 교체 자리 미정이다.",
+      "evidence": "cards/d361-mage-slots.json"
     }
   ]
 }

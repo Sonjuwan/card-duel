@@ -1,0 +1,29 @@
+{
+  "decisionId": "D361",
+  "taskId": "T111",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "keep": [
+    "kirin_mage"
+  ],
+  "replacements": {
+    "mirage_patrol": {
+      "name": "별의 폭주",
+      "rarity": "basic",
+      "cost": 5,
+      "kind": "spell",
+      "spec": "D344"
+    },
+    "ether_mage": {
+      "name": "고대 비전 골렘",
+      "rarity": "rare",
+      "cost": 12,
+      "attack": 8,
+      "health": 8,
+      "spec": "D360"
+    }
+  },
+  "unassigned": [
+    "쌍둥이 성운"
+  ]
+}

@@ -733,3 +733,5 @@ T109 · D359 · REQUESTED. 갈고리포박선의 적 영웅 포함을 T105에 �
 T051의 배경음악 18곳과 T103의 AI 레벨 30개를 정식판에서 검증했다. T021에는 Lv.1 첫 소보스의 관찰 결과를 연결했다. [공개 검증](verification/2026-12-04/v0394-chapter-one/README.md)
 
 T110 · D360 · REQUESTED. 카드 교체·전리품 및 개별 판정 회귀 검증. [설계 DB](cards/d360-class-revisions.json)
+
+T111 · D361 · REQUESTED. 키린 토 보존 및 두 슬롯 변경 검증. [카드 명세](cards/d361-mage-slots.json)
