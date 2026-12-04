@@ -3631,8 +3631,18 @@
       "description": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "검투사의 장궁",
+      "kind": "weapon",
+      "cost": 6,
+      "attack": 5,
+      "durability": 2,
+      "description": "내 영웅이 공격하는 동안 면역 상태가 됩니다."
+    },
+    "approval": {
+      "decisionId": "D321",
+      "evidence": "cards/d321-hunter-longbow.json"
+    }
   },
   {
     "id": "force_of_nature",

@@ -3087,6 +3087,16 @@
       "evidence": "chapter-one-decisions.md",
       "sourceCommit": "0e9c1d9d67c1a01c8794c259aa064685ada866c8",
       "observed": "2026-12-04"
+    },
+    {
+      "id": "I190",
+      "decisionId": "D321",
+      "taskId": "T075",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "사냥꾼 카드",
+      "scope": "정식 v0.389.0 카드 v0.33.0에서 저격은 2코·피해 4, 검투사의 장궁은 7코 5/2다. 장궁 6코는 설계 확정, 게임 적용 대기.",
+      "evidence": "cards/d321-hunter-longbow.json"
     }
   ]
 }

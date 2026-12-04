@@ -1812,6 +1812,16 @@
       "status": "REQUESTED",
       "acceptance": "기존 ID와 기본 해금을 보존하고 적 0·1·2·3기 이상, 중복 피격 방지, 영웅 제외와 주문력 판정을 검증한다.",
       "evidence": "cards/d318-hunter-multishot.json"
+    },
+    {
+      "id": "T075",
+      "decisionId": "D321",
+      "area": "카드",
+      "title": "검투사의 장궁 비용 6 적용·검증",
+      "doc": "CARD_DESIGN.md",
+      "status": "REQUESTED",
+      "acceptance": "검투사의 장궁의 비용만 7에서 6으로 조정한다. 기존 카드 ID·해금·공격 중 면역, 저격의 현행 사양을 확인한다.",
+      "evidence": "cards/d321-hunter-longbow.json"
     }
   ]
 }

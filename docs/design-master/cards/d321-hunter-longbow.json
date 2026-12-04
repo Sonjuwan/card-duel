@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "decisionId": "D321",
+  "status": "CONFIRMED",
+  "taskId": "T075",
+  "source": "SOURCES.md#d321--저격과-검투사의-장궁",
+  "baseline": {
+    "game": "v0.389.0",
+    "cards": "v0.33.0",
+    "source": "0e9c1d9d67c1a01c8794c259aa064685ada866c8"
+  },
+  "changes": [
+    {
+      "id": "gladiators_longbow",
+      "acquisition": "여명의 길목 13스테이지",
+      "released": {
+        "id": "gladiators_longbow",
+        "name": "검투사의 장궁",
+        "kind": "weapon",
+        "class": "hunter",
+        "rarity": "epic",
+        "cost": 7,
+        "description": "내 영웅이 공격하는 동안 면역 상태가 됩니다.",
+        "attack": 5,
+        "durability": 2,
+        "immuneWhileAttacking": true
+      },
+      "approved": {
+        "id": "gladiators_longbow",
+        "name": "검투사의 장궁",
+        "kind": "weapon",
+        "class": "hunter",
+        "rarity": "epic",
+        "cost": 6,
+        "description": "내 영웅이 공격하는 동안 면역 상태가 됩니다.",
+        "attack": 5,
+        "durability": 2,
+        "immuneWhileAttacking": true
+      }
+    }
+  ],
+  "retained": [
+    {
+      "id": "tripwire",
+      "acquisition": "여명의 길목 1스테이지",
+      "decisionId": "D263",
+      "released": {
+        "id": "tripwire",
+        "name": "저격",
+        "kind": "secret",
+        "class": "hunter",
+        "rarity": "common",
+        "cost": 2,
+        "description": "비밀: 적이 하수인을 내면 피해 4.",
+        "trigger": "enemyPlayMinion",
+        "effects": [
+          {
+            "kind": "damage",
+            "target": "eventTarget",
+            "amount": 4
+          }
+        ],
+        "detailDescription": "비밀: 적이 하수인을 내면 피해 4."
+      },
+      "rejectedProposal": "적이 공격력 3 이상인 하수인을 낸 후 그 하수인에게 피해 5."
+    }
+  ],
+  "acceptance": [
+    "검투사의 장궁은 기존 ID로 6코에 장착할 수 있다.",
+    "공격력 5, 내구도 2, 공격 중 영웅 면역과 13스테이지 해금을 유지한다.",
+    "저격은 비용 2, 공격력 조건 없이 상대가 낸 하수인에게 피해 4를 주는 현행 효과를 유지한다."
+  ]
+}

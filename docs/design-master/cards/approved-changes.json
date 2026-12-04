@@ -9096,7 +9096,7 @@
     },
     {
       "id": "gladiators_longbow",
-      "decisionId": "D263",
+      "decisionId": "D321",
       "before": {
         "id": "gladiators_longbow",
         "name": "검투사의 장궁",
@@ -9121,13 +9121,13 @@
         "kind": "weapon",
         "class": "hunter",
         "rarity": "epic",
-        "cost": 7,
+        "cost": 6,
         "description": "내 영웅이 공격하는 동안 면역 상태가 됩니다.",
         "attack": 5,
         "durability": 2,
         "immuneWhileAttacking": true
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_DS1_188"
+      "evidence": "cards/d321-hunter-longbow.json"
     },
     {
       "id": "ancient_of_lore",
