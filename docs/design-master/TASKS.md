@@ -696,4 +696,4 @@ T095 · D342 · REQUESTED. 영혼의 형상 단독 교체와 기존 덱·해금 
 
 승인 범위의 원고·미술·전투 음향을 배포했다. T002의 이후 세계관 검토는 이어간다. [정식판 검증](verification/2026-12-04/v0393-chapter-one/README.md)
 
-T96 · D344 · REQUESTED. 직업별 확정 명세 대조 및 구현 인계. 충돌·미작성 판정은 카드별로 추적한다. [직업별 확정·미결 목록](cards/d344-nine-class-review.json)
+T096 · D344 · REQUESTED. 직업별 확정 명세 대조 및 구현 인계. 충돌·미작성 판정은 카드별로 추적한다. [직업별 확정·미결 목록](cards/d344-nine-class-review.json)
