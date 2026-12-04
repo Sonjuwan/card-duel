@@ -3059,6 +3059,13 @@
         "branch": "release/v0.397.0",
         "tests": "공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인.",
         "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+      },
+      "galleryLayoutFollowUp": {
+        "decisionId": "D380",
+        "status": "IN_PROGRESS",
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t124-scroll-free-rewards",
+        "designCommit": "40ec68f949b4208af775285c6fe03d0877a5dce2"
       }
     },
     {
