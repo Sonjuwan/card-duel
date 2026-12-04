@@ -2,7 +2,7 @@
   "decisionId": "D375",
   "taskId": "T126",
   "status": "CONFIRMED",
-  "implementationStatus": "REQUESTED",
+  "implementationStatus": "IN_PROGRESS",
   "basis": [
     "D320",
     "D352",
@@ -157,5 +157,21 @@
     "version": "v0.396.0",
     "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
     "knownIssue": "첫 격파 화면의 그림 영역이 단색으로 보인 사용자 캡처와 과거 3·8지역 검증 캡처가 있다. 겹침 원인은 추정이며 수정 후 실제 화면 검증이 필요하다."
-  }
+  },
+  "followUpRelease": {
+    "gameVersion": "v0.397.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+    "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+    "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+    "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+    "branch": "release/v0.397.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+    "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+  },
+  "verification": "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인.",
+  "pending": [
+    "각 원고의 인물·행동을 직접 보여주는 별도 컷 원화는 미확보. 현재는 기존 지역 원화 사용."
+  ]
 }

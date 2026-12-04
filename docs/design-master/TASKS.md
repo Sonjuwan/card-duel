@@ -754,24 +754,28 @@ T117 · D367 · VERIFIED · v0.396.0. 최장 줄을 844×390에서 본문 20px·
 
 T118 · D368 · VERIFIED · v0.396.0. 844×390에서 초기 키보드 포커스, 저장 후 나가기·항복하기, 저장 오류의 재시도, 재시도 후 계속하기를 확인했다. 설정 첫 화면에서 관리 버튼을 스크롤 없이 조작했다. [구현·정식 배포 명령](orders/2026-12-05-battle-ui-menu-music.md) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
-T119 · D369 · REQUESTED. 상대 턴 말풍선 읽기 시간 연장. [사양](audio/d335-battle-dialogue-and-card-play.json)
+T119 · D369·D377 · VERIFIED. 한국어 합성 낭독 시간을 대사별로 반영하고 말끝 여유와 쉼을 포함. 게임 내 음성은 임시 중지 상태를 유지. 자동 종료와 상대 행동 순서를 재검증. 남은 일은 사람의 캐릭터 연기 낭독과 기기별 표시 실측. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T120 · D231 · REQUESTED. 초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결. [사양](ai/d231-opponent-turn-pacing.json)
+T120 · D231 · VERIFIED. 초원길 일반전과 소보스의 행동 복잡도별 시간 규칙 연결. 계획·앞 연출·말풍선이 겹치는 시간은 다시 기다리지 않고, 말풍선이 닫히기 전 새 행동을 실행하지 않는다. 남은 일은 물리 기기의 CPU·음향·행동 간격 실측. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T121 · D370 · REQUESTED. D378 적용. 15개 지역 목표 고정 및 일반전 승리 +10 XP. [사양](prairie/d370-story-xp.json)
+T121 · D378 · VERIFIED. 기존 300~700 지역 목표를 유지. 기존 200 XP 저장에서 일반전 승리 후 210 XP, 가속 승리 후 300 XP를 기록. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T122 · D371 · REQUESTED. 정규전·연습전 진입 시 Adventure 재생. [설계](audio/d269-region-music.json)
+T122 · D371 · VERIFIED. 랭크전·연습전 첫 손패의 Adventure 재생과 첫 턴 계속 재생, 로비 귀환 시 Skye Cuillin 복귀 확인. 남은 일은 실물 스피커와 이어폰 청음. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T123 · D372 · REQUESTED. D378 적용. 기타에서 일반전 승리 획득량을 +10 또는 +100 XP로 전환한다. [설계](prairie/d370-story-xp.json)
+T123 · D378 · VERIFIED. 기타의 스토리 XP 획득 10배 토글 구현. 토글·재접속 자체가 저장된 XP를 바꾸지 않는다. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T124 · D373 · REQUESTED. 지역 보상 카드 도감형 보기. [화면 사양](ui/d373-stage-reward-gallery.json)
+T124 · D373 · VERIFIED. 공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인. 남은 일은 실물 터치. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T125 · D374 · REQUESTED. 초원길 소보스 15전의 지역곡과 12지역 결말 음악 연결. [사양](audio/d269-region-music.json)
+T125 · D374 · VERIFIED. 15개 소보스가 해당 지역 기존 음원을 첫 손패부터 재생. 12번은 Lost Time을 이어 결말 신호를 기존 덕킹 경로로 믹싱. 남은 일은 실물 청음. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T126 · D375 · REQUESTED. 지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결. [사양](prairie/d375-stage-arrival-and-ending.json)
+T126 · D375 · IN_PROGRESS. 15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인. 기존 지역 원화를 사용했다. 원고별 인물·행동을 보여주는 별도 컷 원화가 남았다. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-T119 · D369·D376 · REQUESTED. D377에서 실제 연기 발음·호흡·말끝의 여유를 담는 시간으로 갱신했다. 대표 원고를 낭독해 확인한다. [대사 DB](audio/d335-battle-dialogue-and-card-play.json)
+T119 · D376 갱신 이력. D377을 반영해 연기 발음·호흡·말끝의 여유를 담는 시간으로 바꿨다. [대사 DB](audio/d335-battle-dialogue-and-card-play.json)
 
 ## D377·D378 및 잔여 검증 · 코덱스 개발장 1
 
 기준 기획 `75eeed9`, 정식 `a8b377a`. T119–T126 구현과 T013·T021 및 전투 회귀를 `codex/t119-t126-prairie-follow-up`에서 진행한다. T054는 `fix/t054-battle-readability@e593b45`에서 기기 승인 조건을 확인한다. T034·T045·T051·T052·T103·T112–T118의 기존 담당과 이력은 유지하고 잔여 검증만 이어간다.
+
+## T119–T126 · v0.397.0 진행 기록
+
+소스 `325aaf6`, Pages `a20ad4d` 및 공개 검증 범위는 [검증 기록](verification/2026-12-05/v0397-prairie-follow-up/README.md)에 기록한다.

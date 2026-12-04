@@ -1,0 +1,134 @@
+{
+  "deployment": {
+    "gameVersion": "v0.397.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+    "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+    "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+    "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+    "branch": "release/v0.397.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+    "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+  },
+  "tasks": {
+    "T119": [
+      "D369·D377",
+      "I248",
+      "한국어 합성 낭독 시간을 대사별로 반영하고 말끝 여유와 쉼을 포함. 게임 내 음성은 임시 중지 상태를 유지. 자동 종료와 상대 행동 순서를 재검증.",
+      "사람의 캐릭터 연기 낭독과 기기별 표시 실측"
+    ],
+    "T120": [
+      "D231",
+      "I240",
+      "초원길 일반전과 소보스의 행동 복잡도별 시간 규칙 연결. 계획·앞 연출·말풍선이 겹치는 시간은 다시 기다리지 않고, 말풍선이 닫히기 전 새 행동을 실행하지 않는다.",
+      "물리 기기의 CPU·음향·행동 간격 실측"
+    ],
+    "T121": [
+      "D378",
+      "I249",
+      "기존 300~700 지역 목표를 유지. 기존 200 XP 저장에서 일반전 승리 후 210 XP, 가속 승리 후 300 XP를 기록.",
+      ""
+    ],
+    "T122": [
+      "D371",
+      "I242",
+      "랭크전·연습전 첫 손패의 Adventure 재생과 첫 턴 계속 재생, 로비 귀환 시 Skye Cuillin 복귀 확인.",
+      "실물 스피커와 이어폰 청음"
+    ],
+    "T123": [
+      "D378",
+      "I243",
+      "기타의 스토리 XP 획득 10배 토글 구현. 토글·재접속 자체가 저장된 XP를 바꾸지 않는다.",
+      ""
+    ],
+    "T124": [
+      "D373",
+      "I244",
+      "공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인.",
+      "실물 터치"
+    ],
+    "T125": [
+      "D374",
+      "I245",
+      "15개 소보스가 해당 지역 기존 음원을 첫 손패부터 재생. 12번은 Lost Time을 이어 결말 신호를 기존 덕킹 경로로 믹싱.",
+      "실물 청음"
+    ],
+    "T126": [
+      "D375",
+      "I246",
+      "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인.",
+      "각 원고의 인물·행동을 직접 보여주는 별도 컷 원화는 미확보. 현재는 기존 지역 원화 사용."
+    ]
+  },
+  "followUp": {
+    "T013": "4지역 전투 믹스에서 현재 카드 사용·타격 효과를 녹음했다. 개별 개선 음원 선정과 실물 청음 대기.",
+    "T021": "일반전·소보스 30개 AI 배정 및 Lv.1 실제 소보스의 방패 교대와 보상·해금을 검증. 사람의 중후반 체감·재도전 표본 대기.",
+    "T034": "모바일 터치 에뮬레이션 회귀. 실제 Android Chrome의 검색 패널 재현 대기.",
+    "T035": "PC·가로 Chromium 전투 재생과 연출 자동 검사. CPU 및 소리의 실기 실측 대기.",
+    "T036": "재생 회귀를 확인했다. Android·iPhone 실기 입력·음향 대기.",
+    "T037": "공개판과 같은 소스에서 대표 전투 재생 회귀. 대응 원본 장면과 카드별 전수 실측 대기.",
+    "T039": "주문·영웅 능력 투사체 대표 판정 회귀. 개별 카드 전체와 원본 장면 대조 대기.",
+    "T044": "PC 무기 전진·정지·명중 순서 재검증. 기종별 실측 대기.",
+    "T045": "비밀로 변경·취소된 공격, 순차 공격과 예약 입력의 Chromium 회귀. 전체 기종 시청각 실측 대기.",
+    "T049": "실제 무기 투사체와 명중 순서 회귀. 실기 전환음 측정 대기.",
+    "T050": "도발 등 대표 전투 연출 회귀. 물리 기기에서 방패·음향 동기 대기.",
+    "T051": "브라우저 음악·효과음 믹스와 12지역 녹음 확인. 실물 청음과 독립 앱 검증 대기.",
+    "T052": "가로 Chromium 배치·저장 복원 확인. 실물 터치·안전 영역 및 설치 후 재실행 대기.",
+    "T054": "원본 후보 e593b45에서 PC 첫 소환 및 가로 오프라인 설치 실패 복구 검사 2/2. Android·iPhone 실기 승인과 후보 배포 판정 대기.",
+    "T103": "15지역 일반·소보스 30개 배정, 실제 Lv.1 첫 소보스의 방패 교대 사용 및 해금 회귀 재검증.",
+    "T112": "이전 공개 저장 호환과 카드 무결성 검사. 실물 설치 앱 확인 대기.",
+    "T113": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+    "T114": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+    "T115": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+    "T116": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+    "T117": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+    "T118": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기."
+  },
+  "automated": {
+    "regression": 1184,
+    "pwa": 23,
+    "campaignDeckAndMusicEntries": 30,
+    "combatBrowser": 10,
+    "d280CandidateBrowser": 2
+  },
+  "public": {
+    "assetFiles": 27,
+    "preservedSafetyNotice": 1,
+    "existingSaveUpgrade": {
+      "from": "v0.396.0",
+      "revision": 2,
+      "turnAdvanced": true,
+      "offlineRestore": true
+    },
+    "longestTextBubbleMs": 7283,
+    "firstActionAfterBubbleMs": 3002,
+    "stage12": {
+      "scoreBeforeLeavingBattleSeconds": 5.34059,
+      "scoreAfterArrivalSeconds": 6.338221,
+      "signalStartedAtScoreSeconds": 6.298413,
+      "signalSeconds": 0.806984
+    },
+    "stage1XP": {
+      "before": 200,
+      "normalWin": 210,
+      "acceleratedWin": 300
+    },
+    "stage15": {
+      "rewardCards": 36,
+      "landscapePages": 9,
+      "replayChangesSave": false
+    },
+    "arenaRankedAndPractice": "Both confirmed in isolated public retry after batch playback timeout"
+  },
+  "readingReference": {
+    "lines": 540,
+    "opponents": 135,
+    "spokenDurationRangeMs": [
+      2200,
+      7100
+    ],
+    "voiceModelSha256": "4c734a734ae97d708ef94f147ad920d92b625a8a195b2c045ab3064c29ee0281",
+    "realActorVerification": false
+  }
+}

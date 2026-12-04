@@ -1059,22 +1059,26 @@ I238 · T118 · D368 · VERIFIED · v0.396.0. 844×390에서 초기 키보드 �
 
 I239 · T119 · D369. v0.396.0은 850ms+글자당 65ms(최소 1.5초·최대 4.2초). 더 긴 읽기 시간을 승인했고 정확한 시간은 비교안이다. 게임 적용 대기. [근거](audio/d335-battle-dialogue-and-card-play.json)
 
-I240 · T120 · D231. 별도 여정에는 D231 타이머가 있다. 정식 초원길은 앞 연출이 끝나면 160ms 타이머로 다음 행동을 예약한다. 실제 경로의 D231 연결·검증 대기. [근거](ai/d231-opponent-turn-pacing.json)
+I240 · T120 · D231 · VERIFIED. 초원길 일반전과 소보스의 행동 복잡도별 시간 규칙 연결. 계획·앞 연출·말풍선이 겹치는 시간은 다시 기다리지 않고, 말풍선이 닫히기 전 새 행동을 실행하지 않는다. 남은 일은 물리 기기의 CPU·음향·행동 간격 실측. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
 I241 · T121 · D370. 정식 소스의 지역별 목표는 300·400·500·600·700 XP, 일반전 승리는 +100 XP다. 목표만 10배로 올리는 기획을 승인했다. 게임 적용 대기. [근거](prairie/d370-story-xp.json)
 
-I242 · T122 · D371. 사용자 무음 제보. 정식 v0.396.0 소스에서 투기장 전투곡 요청 누락을 확인했다. 양 모드의 Adventure 고정 재생은 설계 확정·구현 대기. [사양](audio/d269-region-music.json)
+I242 · T122 · D371 · VERIFIED. 랭크전·연습전 첫 손패의 Adventure 재생과 첫 턴 계속 재생, 로비 귀환 시 Skye Cuillin 복귀 확인. 남은 일은 실물 스피커와 이어폰 청음. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-I243 · T123 · D372. 기타 메뉴 직접 진입과 1/10 전환을 확정했다. 정식판에는 D370의 일반 10배 목표와 두 기준의 전환이 적용되지 않았다. [사양](prairie/d370-story-xp.json)
+I243 · T123 · D378 · VERIFIED. 기타의 스토리 XP 획득 10배 토글 구현. 토글·재접속 자체가 저장된 XP를 바꾸지 않는다. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-I244 · T124 · D373 · DOCUMENTED. v0.396.0 지도 보상 창의 세로 목록과 15개 지역 보상 ID를 확인했다. D373은 기획 승인·게임 적용 대기다. [화면 사양](ui/d373-stage-reward-gallery.json)
+I244 · T124 · D373 · VERIFIED. 공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인. 남은 일은 실물 터치. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-I245 · T125 · D374 · DOCUMENTED. v0.396.0은 소보스에서 지역곡을 요청하지 않는다. 기존 음원 15개를 소보스에 연결하는 승인 사양은 구현 대기다. [사양](audio/d269-region-music.json)
+I245 · T125 · D374 · VERIFIED. 15개 소보스가 해당 지역 기존 음원을 첫 손패부터 재생. 12번은 Lost Time을 이어 결말 신호를 기존 덕킹 경로로 믹싱. 남은 일은 실물 청음. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-I246 · T126 · D375 · DOCUMENTED. v0.396.0에 지역별 첫 승리 원고와 챕터 오프닝 다시보기는 있다. 현재 단색으로 보인 결말 그림, 신규 도착 연출·보상 동선·지역 다시보기는 후속 구현·검증 대상이다. [사양](prairie/d375-stage-arrival-and-ending.json)
+I246 · T126 · D375 · IN_PROGRESS. 15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인. 기존 지역 원화를 사용했다. 원고별 인물·행동을 보여주는 별도 컷 원화가 남았다. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
 I247 · T119 · D376 · DOCUMENTED. 기존 1.5~4.2초에서 새 공식 2~5.5초로 변경하는 기획을 확정했다. 정식판 적용 전이다. [사양](audio/d335-battle-dialogue-and-card-play.json)
 
-I248 · D377 · T119 · DOCUMENTED. v0.396.0은 글자 수로 1.5~4.2초를 산출한다. 연기 낭독 시간과 말끝 여유를 보장하는 사양은 게임 적용·검증 대기다. [근거](audio/d335-battle-dialogue-and-card-play.json)
+I248 · T119 · D369·D377 · VERIFIED. 한국어 합성 낭독 시간을 대사별로 반영하고 말끝 여유와 쉼을 포함. 게임 내 음성은 임시 중지 상태를 유지. 자동 종료와 상대 행동 순서를 재검증. 남은 일은 사람의 캐릭터 연기 낭독과 기기별 표시 실측. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
 
-I249 · D378 · T121 · DOCUMENTED. v0.396.0은 300~700 XP를 목표로 쓰고 승리당 +100 XP를 정산한다. 기본 +10 및 T123의 개발 가속(+100) 전환을 설계 확정했다. 게임 적용 대기다. [근거](prairie/d370-story-xp.json)
+I249 · T121 · D378 · VERIFIED. 기존 300~700 지역 목표를 유지. 기존 200 XP 저장에서 일반전 승리 후 210 XP, 가속 승리 후 300 XP를 기록. [검증](verification/2026-12-05/v0397-prairie-follow-up/README.md)
+
+## v0.397.0 · 초원길 진행·음악·UI 공개 검증
+
+소스 `325aaf6`, Pages `a20ad4d` 및 공개 검증 범위는 [검증 기록](verification/2026-12-05/v0397-prairie-follow-up/README.md)에 기록한다.

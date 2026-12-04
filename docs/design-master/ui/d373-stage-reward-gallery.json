@@ -2,7 +2,7 @@
   "decisionId": "D373",
   "taskId": "T124",
   "status": "CONFIRMED",
-  "implementationStatus": "REQUESTED",
+  "implementationStatus": "VERIFIED",
   "scope": "여명의 길목 스테이지 지도에서 여는 지역 보상 카드 창",
   "entry": "선택한 스테이지 → 지역 보상 카드",
   "header": {
@@ -83,5 +83,21 @@
     "label": "카드 보기",
     "returnTo": "열었던 지역 결말",
     "spec": "prairie/d375-stage-arrival-and-ending.json"
-  }
+  },
+  "followUpRelease": {
+    "gameVersion": "v0.397.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+    "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+    "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+    "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+    "branch": "release/v0.397.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+    "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+  },
+  "verification": "공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인.",
+  "pending": [
+    "실물 터치"
+  ]
 }

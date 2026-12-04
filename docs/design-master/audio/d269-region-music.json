@@ -367,7 +367,7 @@
     "decisionId": "D371",
     "taskId": "T122",
     "status": "CONFIRMED",
-    "implementationStatus": "REQUESTED",
+    "implementationStatus": "VERIFIED",
     "placements": [
       "투기장 정규전",
       "투기장 연습전"
@@ -385,13 +385,29 @@
       "source": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
       "observation": "App.tsx의 로비 음악 요청은 전투 시작 시 종료된다. DawnJourney.tsx의 투기장 전투 경로에 새 전투곡 요청이 없다. 사용자가 보고한 인게임 무음과 일치한다.",
       "verification": "소스 대조. 양 모드의 실제 재생 검증은 구현 후 수행한다."
-    }
+    },
+    "followUpRelease": {
+      "gameVersion": "v0.397.0",
+      "cardVersion": "v0.34.0",
+      "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+      "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+      "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+      "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+      "branch": "release/v0.397.0",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+    },
+    "verification": "랭크전·연습전 첫 손패의 Adventure 재생과 첫 턴 계속 재생, 로비 귀환 시 Skye Cuillin 복귀 확인.",
+    "pending": [
+      "실물 스피커와 이어폰 청음"
+    ]
   },
   "minorBossBattles": {
     "decisionId": "D374",
     "taskId": "T125",
     "status": "CONFIRMED",
-    "implementationStatus": "REQUESTED",
+    "implementationStatus": "VERIFIED",
     "stages": [
       {
         "stage": 1,
@@ -457,6 +473,22 @@
     "rule": "각 소보스는 해당 지역 일반전의 기존 승인곡을 첫 손패부터 재생한다. 첫 턴 전환에 같은 곡을 재시작하지 않는다. D352의 완곡 1회 및 기존 음소거·음량을 따른다.",
     "stage12": "소보스전의 Lost Time은 결말 전환에서 처음부터 다시 시작하지 않는다. 난간 타격 신호가 들릴 때만 음악을 낮춰 신호 뒤 원래 음량으로 돌린다.",
     "reference": "prairie/d375-stage-arrival-and-ending.json",
-    "baseline": "v0.396.0에서는 일반전만 지역곡을 요청하며 소보스 BGM 0개를 검사한다. 현행판과 승인 사양을 구분한다."
+    "baseline": "v0.396.0에서는 일반전만 지역곡을 요청하며 소보스 BGM 0개를 검사한다. 현행판과 승인 사양을 구분한다.",
+    "followUpRelease": {
+      "gameVersion": "v0.397.0",
+      "cardVersion": "v0.34.0",
+      "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+      "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+      "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+      "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+      "branch": "release/v0.397.0",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+    },
+    "verification": "15개 소보스가 해당 지역 기존 음원을 첫 손패부터 재생. 12번은 Lost Time을 이어 결말 신호를 기존 덕킹 경로로 믹싱.",
+    "pending": [
+      "실물 청음"
+    ]
   }
 }

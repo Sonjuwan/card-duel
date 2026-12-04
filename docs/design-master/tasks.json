@@ -402,8 +402,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 전투 효과음 품질 개선의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "4지역 전투 믹스에서 현재 카드 사용·타격 효과를 녹음했다. 개별 개선 음원 선정과 실물 청음 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -532,8 +538,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 중후반과 보스 난이도 및 변형별 독립 검증의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "일반전·소보스 30개 AI 배정 및 Lv.1 실제 소보스의 방패 교대와 보상·해금을 검증. 사람의 중후반 체감·재도전 표본 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -973,9 +985,10 @@
         "result": "verification/2026-12-04/v0383-official/README.md"
       },
       "followUpVerification": {
-        "record": "I173",
-        "evidence": "verification/2026-12-04/v0383-official/README.md",
-        "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
+        "verification": "모바일 터치 에뮬레이션 회귀. 실제 Android Chrome의 검색 패널 재현 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
@@ -1023,8 +1036,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 전투 준비·타격 시간과 연속 카드 재생의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "PC·가로 Chromium 전투 재생과 연출 자동 검사. CPU 및 소리의 실기 실측 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1056,8 +1075,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 전투 재생 대기 조정과 드로우 가속의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "재생 회귀를 확인했다. Android·iPhone 실기 입력·음향 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1090,8 +1115,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 근접 복귀, 전체 주문 연출, 4탄 안내와 비밀 개수의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "공개판과 같은 소스에서 대표 전투 재생 회귀. 대응 원본 장면과 카드별 전수 실측 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1126,8 +1157,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 전투 투사체의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "주문·영웅 능력 투사체 대표 판정 회귀. 개별 카드 전체와 원본 장면 대조 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1235,8 +1272,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 영웅 근접 무기 준비 동작의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "PC 무기 전진·정지·명중 순서 재검증. 기종별 실측 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1282,6 +1325,12 @@
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "D260·D290 후속 재생 검증"
+      },
+      "followUpVerification": {
+        "verification": "비밀로 변경·취소된 공격, 순차 공격과 예약 입력의 Chromium 회귀. 전체 기종 시청각 실측 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1353,8 +1402,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 턴 전환과 무기·영능 조준의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "실제 무기 투사체와 명중 순서 회귀. 실기 전환음 측정 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1373,8 +1428,14 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFICATION_IN_PROGRESS",
         "scope": "승인된 도발 방패 완성 동기의 구현 또는 남은 검증"
+      },
+      "followUpVerification": {
+        "verification": "도발 등 대표 전투 연출 회귀. 물리 기기에서 방패·음향 동기 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1417,6 +1478,12 @@
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "설치 및 실제 청음"
+      },
+      "followUpVerification": {
+        "verification": "브라우저 음악·효과음 믹스와 12지역 녹음 확인. 실물 청음과 독립 앱 검증 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -1481,9 +1548,10 @@
         "result": "verification/2026-12-04/v0383-official/README.md"
       },
       "followUpVerification": {
-        "record": "I173",
-        "evidence": "verification/2026-12-04/v0383-official/README.md",
-        "remaining": "실제 Android Chrome·iPhone Safari의 터치·안전 영역·설치 후 재실행과 Android Google 검색 패널 재현. 운영체제 독립 설치 앱 창 검증."
+        "verification": "가로 Chromium 배치·저장 복원 확인. 실물 터치·안전 영역 및 설치 후 재실행 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
@@ -1550,6 +1618,12 @@
         "branch": "fix/t054-battle-readability",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "기존 e593b45 후보 재검증과 실기 판정"
+      },
+      "followUpVerification": {
+        "verification": "원본 후보 e593b45에서 PC 첫 소환 및 가로 오프라인 설치 실패 복구 검사 2/2. Android·iPhone 실기 승인과 후보 배포 판정 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "e593b4578a3a52cd1060132cfa05a13c52505317"
       }
     },
     {
@@ -2432,6 +2506,12 @@
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "T021과 함께 사람 난이도 확인"
+      },
+      "followUpVerification": {
+        "verification": "15지역 일반·소보스 30개 배정, 실제 Lv.1 첫 소보스의 방패 교대 사용 및 해금 회귀 재검증.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2546,6 +2626,12 @@
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·갱신"
+      },
+      "followUpVerification": {
+        "verification": "이전 공개 저장 호환과 카드 무결성 검사. 실물 설치 앱 확인 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2572,13 +2658,20 @@
         "commit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
         "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
         "branch": "release/v0.396.0",
-        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+        "tests": "공개 1280×800에서 2+1장이 두 장 드로우 뒤 1장이 됐다. 같은 시점의 덱 더미 수와 일치했다. 가로 844×390에서는 패널이 없어 전장 공간을 유지했다. 엔진에서 소각·덱 직접 소환·빈 덱·좌석별 비공개를 확인했다."
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·터치·음향 검증"
+      },
+      "followUpVerification": {
+        "verification": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2606,13 +2699,20 @@
         "commit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
         "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
         "branch": "release/v0.396.0",
-        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+        "tests": "두 쪽에서 방어도 12와 영능 비용 2가 분리됐다. 내 마나 4/4, 상대 0/4, 턴이 넘어간 뒤 내 2/4를 확인했다. 손패 접기·펼치기에서 분모가 보였고 머스킷 원형과 삽화는 사용 후에도 유지됐다."
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·터치·음향 검증"
+      },
+      "followUpVerification": {
+        "verification": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2641,13 +2741,20 @@
         "commit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
         "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
         "branch": "release/v0.396.0",
-        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+        "tests": "Skye Cuillin과 Fantasy Ambience를 각각 동일 묶음 안에서 3회 왕복하며 연속 재생 위치와 동시 재생 1개를 확인했다. 전투곡 전환, 음소거, 음량, 크레디트 17개와 곡 종료 후 같은 묶음에서 재시작되지 않는 동작을 확인했다."
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·터치·음향 검증"
+      },
+      "followUpVerification": {
+        "verification": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2675,13 +2782,20 @@
         "commit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
         "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
         "branch": "release/v0.396.0",
-        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+        "tests": "신규 슬롯의 첫 자동 오프닝을 확인했다. 8번 스테이지에서 완주·건너뛰기·반복 재생 후 같은 선택으로 돌아왔다. 진행 중인 경기 저장이 있는 상태에서도 다시보기 전후 저장이 일치했다."
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·터치·음향 검증"
+      },
+      "followUpVerification": {
+        "verification": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2709,13 +2823,20 @@
         "commit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
         "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
         "branch": "release/v0.396.0",
-        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+        "tests": "최장 줄을 844×390에서 본문 20px·폭 290px, 1280×800에서 28px·폭 500px로 표시했다. 가로에서 영웅과 영능 영역을 분리할 수 있도록 폭을 제한했다. 화면 잘림 없이 자동으로 닫혔고 상대의 다음 행동으로 이어졌다."
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·터치·음향 검증"
+      },
+      "followUpVerification": {
+        "verification": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2744,13 +2865,20 @@
         "commit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
         "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
         "branch": "release/v0.396.0",
-        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
+        "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+        "tests": "844×390에서 초기 키보드 포커스, 저장 후 나가기·항복하기, 저장 오류의 재시도, 재시도 후 계속하기를 확인했다. 설정 첫 화면에서 관리 버튼을 스크롤 없이 조작했다."
       },
       "followUpAssignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "scope": "실기 설치·터치·음향 검증"
+      },
+      "followUpVerification": {
+        "verification": "정식 v0.396.0에서 다음 빌드로 서비스워커 갱신·저장 복원·오프라인 재실행 확인. 실물 휴대전화 설치·터치·진동·청음은 대기.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+        "gameVersion": "v0.397.0",
+        "candidateCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f"
       }
     },
     {
@@ -2758,10 +2886,10 @@
       "decisionId": "D369",
       "area": "전투 대사",
       "title": "상대 턴 말풍선을 자연스러운 연기 발음 길이에 맞춰 표시",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "audio/d335-battle-dialogue-and-card-play.json",
       "acceptance": "짧은 외침·쉼이 있는 단서·가장 긴 실제 원고를 화자처럼 소리 내어 읽고, 온전히 보이는 구간 안에 마지막 음절과 여운까지 들어가는지 확인한다. 자동 종료 뒤 다음 상대 행동은 한 번 진행되고 D231 대기와 중복되지 않는다.",
-      "evidence": "v0.396.0 battle-dialogue.ts · battle-playback.ts",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
       "relatedDecisionIds": [
         "D369",
         "D376",
@@ -2771,8 +2899,19 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 상대 턴 말풍선을 자연스러운 연기 발음 길이에 맞춰 표시의 구현 또는 남은 검증"
+      },
+      "verification": "한국어 합성 낭독 시간을 대사별로 반영하고 말끝 여유와 쉼을 포함. 게임 내 음성은 임시 중지 상태를 유지. 자동 종료와 상대 행동 순서를 재검증.",
+      "pending": [
+        "사람의 캐릭터 연기 낭독과 기기별 표시 실측"
+      ],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "한국어 합성 낭독 시간을 대사별로 반영하고 말끝 여유와 쉼을 포함. 게임 내 음성은 임시 중지 상태를 유지. 자동 종료와 상대 행동 순서를 재검증.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       }
     },
     {
@@ -2780,16 +2919,27 @@
       "decisionId": "D231",
       "area": "초원길 상대 AI",
       "title": "초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "ai/d231-opponent-turn-pacing.json",
       "acceptance": "같은 속도에서 첫 행동 및 독립 행동 간격을 기록하고, 말풍선·연출을 마치기 전에 행동하거나 하나의 연쇄 내부에 지연이 추가되는지 확인한다.",
-      "evidence": "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairiePlaytest.tsx#L161",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결의 구현 또는 남은 검증"
+      },
+      "verification": "초원길 일반전과 소보스의 행동 복잡도별 시간 규칙 연결. 계획·앞 연출·말풍선이 겹치는 시간은 다시 기다리지 않고, 말풍선이 닫히기 전 새 행동을 실행하지 않는다.",
+      "pending": [
+        "물리 기기의 CPU·음향·행동 간격 실측"
+      ],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "초원길 일반전과 소보스의 행동 복잡도별 시간 규칙 연결. 계획·앞 연출·말풍선이 겹치는 시간은 다시 기다리지 않고, 말풍선이 닫히기 전 새 행동을 실행하지 않는다.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       }
     },
     {
@@ -2797,10 +2947,10 @@
       "decisionId": "D370",
       "area": "스토리 진행",
       "title": "15개 지역의 고정 소보스 개방 목표와 일반전 승리 +10 XP",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "prairie/d370-story-xp.json",
       "acceptance": "15개 고정 목표 300~700 XP와 정산 1회, 기본 승리 +10, 패배·무승부 +0, 초과분 상한, 기존 저장의 누적 XP·해금·보상을 검증한다.",
-      "evidence": "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts#L56",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
       "relatedDecisionIds": [
         "D370",
         "D378"
@@ -2809,8 +2959,17 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 15개 지역의 고정 소보스 개방 목표와 일반전 승리 +10 XP의 구현 또는 남은 검증"
+      },
+      "verification": "기존 300~700 지역 목표를 유지. 기존 200 XP 저장에서 일반전 승리 후 210 XP, 가속 승리 후 300 XP를 기록.",
+      "pending": [],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "기존 300~700 지역 목표를 유지. 기존 200 XP 저장에서 일반전 승리 후 210 XP, 가속 승리 후 300 XP를 기록.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       }
     },
     {
@@ -2818,23 +2977,35 @@
       "decisionId": "D371",
       "area": "투기장 음악",
       "title": "정규전·연습전 진입 시 Adventure 재생",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "audio/d269-region-music.json",
       "acceptance": "두 모드의 첫 손패와 첫 턴에서 Adventure 한 곡의 재생 위치가 진행된다. 기존 음소거·음량·완곡 1회·크레디트 규칙을 따른다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 정규전·연습전 진입 시 Adventure 재생의 구현 또는 남은 검증"
-      }
+      },
+      "verification": "랭크전·연습전 첫 손패의 Adventure 재생과 첫 턴 계속 재생, 로비 귀환 시 Skye Cuillin 복귀 확인.",
+      "pending": [
+        "실물 스피커와 이어폰 청음"
+      ],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "랭크전·연습전 첫 손패의 Adventure 재생과 첫 턴 계속 재생, 로비 귀환 시 Skye Cuillin 복귀 확인.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+      },
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
     },
     {
       "id": "T123",
       "decisionId": "D372",
       "area": "기타·초원길 진행",
       "title": "기타의 스토리 XP 개발 가속으로 일반전 승리 +100 XP",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "prairie/d370-story-xp.json",
       "relatedTaskIds": [
         "T121"
@@ -2848,25 +3019,46 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 기타의 스토리 XP 개발 가속으로 일반전 승리 +100 XP의 구현 또는 남은 검증"
-      }
+      },
+      "verification": "기타의 스토리 XP 획득 10배 토글 구현. 토글·재접속 자체가 저장된 XP를 바꾸지 않는다.",
+      "pending": [],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "기타의 스토리 XP 획득 10배 토글 구현. 토글·재접속 자체가 저장된 XP를 바꾸지 않는다.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+      },
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
     },
     {
       "id": "T124",
       "decisionId": "D373",
       "title": "지역 보상 카드 도감형 보기",
       "area": "모험 UI",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "ui/d373-stage-reward-gallery.json",
       "acceptance": "15개 지역에서 실제 보상 장수와 직업·공용 분류, 격파 전후 상태를 확인한다. 모바일 4장·큰 화면 8장, 페이지·스와이프, 상세 닫기 후 같은 필터·페이지 및 지도 복귀 후 같은 스테이지가 유지된다.",
-      "evidence": "ui/d373-stage-reward-gallery.json",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 지역 보상 카드 도감형 보기의 구현 또는 남은 검증"
+      },
+      "verification": "공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인.",
+      "pending": [
+        "실물 터치"
+      ],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       }
     },
     {
@@ -2874,23 +3066,35 @@
       "decisionId": "D374",
       "title": "초원길 소보스 15전의 지역곡과 12지역 결말 음악 연결",
       "area": "모험 음악",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "audio/d269-region-music.json",
       "acceptance": "15개 지역에서 소보스 첫 손패부터 배정곡을 확인한다. 첫 턴 재시작·중복 재생, 12번 결말 전환과 난간 신호, 무음·음량·완곡 1회를 확인한다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t119-t126-prairie-follow-up",
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "승인된 초원길 소보스 15전의 지역곡과 12지역 결말 음악 연결의 구현 또는 남은 검증"
-      }
+      },
+      "verification": "15개 소보스가 해당 지역 기존 음원을 첫 손패부터 재생. 12번은 Lost Time을 이어 결말 신호를 기존 덕킹 경로로 믹싱.",
+      "pending": [
+        "실물 청음"
+      ],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "15개 소보스가 해당 지역 기존 음원을 첫 손패부터 재생. 12번은 Lost Time을 이어 결말 신호를 기존 덕킹 경로로 믹싱.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+      },
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
     },
     {
       "id": "T126",
       "decisionId": "D375",
       "title": "지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결",
       "area": "모험 UI·스토리",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "prairie/d375-stage-arrival-and-ending.json",
       "relatedTaskIds": [
         "T124",
@@ -2903,7 +3107,19 @@
         "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
         "status": "IN_PROGRESS",
         "scope": "승인된 지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결의 구현 또는 남은 검증"
-      }
+      },
+      "verification": "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인.",
+      "pending": [
+        "각 원고의 인물·행동을 직접 보여주는 별도 컷 원화는 미확보. 현재는 기존 지역 원화 사용."
+      ],
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+      },
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
     }
   ]
 }

@@ -9,7 +9,7 @@
     "T123"
   ],
   "status": "CONFIRMED",
-  "implementationStatus": "REQUESTED",
+  "implementationStatus": "VERIFIED",
   "scope": "여명의 길목 15지역에서 소보스를 여는 지역 XP",
   "baselineVersion": "v0.396.0",
   "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
@@ -95,5 +95,19 @@
     "290/300에서 가속으로 승리해도 300/300, 가속을 끄거나 재접속해도 소보스 개방",
     "같은 전투 결과의 재처리로 XP·카드를 중복 지급하지 않는다"
   ],
-  "unaffected": "계정·직업·투기장·퀘스트·카드 해금 비용과 지급 XP, 마지막 대보스의 별도 XP 없는 입장 조건"
+  "unaffected": "계정·직업·투기장·퀘스트·카드 해금 비용과 지급 XP, 마지막 대보스의 별도 XP 없는 입장 조건",
+  "followUpRelease": {
+    "gameVersion": "v0.397.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+    "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+    "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+    "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+    "branch": "release/v0.397.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+    "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+  },
+  "verification": "기존 300~700 지역 목표를 유지. 기존 200 XP 저장에서 일반전 승리 후 210 XP, 가속 승리 후 300 XP를 기록.",
+  "pending": []
 }

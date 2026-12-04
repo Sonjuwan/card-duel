@@ -32,7 +32,7 @@
   "countActualThinkingTime": true,
   "countPreviousAnimationTime": true,
   "keepChainEffectsTogether": true,
-  "implementationStatus": "PARTIAL",
+  "implementationStatus": "VERIFIED",
   "presentationOrder": "D244",
   "releaseCheck": {
     "version": "v0.396.0",
@@ -46,5 +46,21 @@
       "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairiePlaytest.tsx#L161"
     ],
     "verification": "같은 속도에서 첫 행동 및 독립 행동 간격을 기록하고, 말풍선·연출을 마치기 전에 행동하거나 하나의 연쇄 내부에 지연이 추가되는지 확인한다."
-  }
+  },
+  "followUpRelease": {
+    "gameVersion": "v0.397.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+    "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+    "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+    "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+    "branch": "release/v0.397.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+    "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+  },
+  "verification": "초원길 일반전과 소보스의 행동 복잡도별 시간 규칙 연결. 계획·앞 연출·말풍선이 겹치는 시간은 다시 기다리지 않고, 말풍선이 닫히기 전 새 행동을 실행하지 않는다.",
+  "pending": [
+    "물리 기기의 CPU·음향·행동 간격 실측"
+  ]
 }

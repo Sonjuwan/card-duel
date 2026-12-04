@@ -10,7 +10,20 @@
       "방패 방어",
       "하수인 소환"
     ],
-    "specificAssets": "미선정"
+    "specificAssets": "미선정",
+    "followUpRelease": {
+      "gameVersion": "v0.397.0",
+      "cardVersion": "v0.34.0",
+      "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+      "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+      "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+      "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+      "branch": "release/v0.397.0",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+      "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+    },
+    "verification": "4지역 전투 믹스에서 현재 카드 사용·타격 효과를 녹음했다. 개별 개선 음원 선정과 실물 청음 대기."
   },
   "characterVoice": {
     "taskId": "T068",
