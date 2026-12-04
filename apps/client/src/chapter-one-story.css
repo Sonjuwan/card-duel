@@ -22,7 +22,8 @@
 }
 @media(prefers-reduced-motion:reduce){.chapter-story[data-animated=true] .chapter-story-image img{animation:none}}
 .chapter-story-rewards{display:flex;gap:.7em;align-items:center;flex-wrap:wrap;padding:.55em .75em;color:#f8deaa;background:#241b1b}
-.chapter-story-rewards li{list-style:none}
+.chapter-reward-card{display:flex;align-items:center;gap:.45em;margin-block:.15em}
+.chapter-reward-art{position:relative;width:clamp(26px,5dvh,38px);aspect-ratio:1;flex:none;border-radius:5px;overflow:hidden}
 .game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone .battle-dialogue-captions:has([data-opponent-bubble]){
   left:67%;top:58%;width:min(24vw,224px);max-height:none;overflow:visible;justify-content:start
 }
@@ -38,3 +39,6 @@
 .prairie-landscape[data-prairie-stage="5"] .rh-scene{left:84%;top:52%;translate:-84% -52%}
 .prairie-landscape[data-prairie-stage="6"] .rh-scene{left:31%;top:55%;translate:-31% -55%}
 .prairie-landscape[data-prairie-stage="13"] .rh-scene{left:50%;top:30%;translate:-50% -30%}
+@media(orientation:landscape) and (max-height:480px){
+  .prairie-landscape[data-prairie-stage="13"] .rh-scene{top:2%;translate:-50% -2%}
+}

@@ -109,7 +109,7 @@ async function browser(t,{width=1280,height=800,saved,muted=false}={}){
   const touch=loc=>mobile?loc.tap():loc.click();
   const go=async()=>{
     await page.goto(url,{waitUntil:'domcontentloaded'});
-    assert.equal(await page.locator('meta[name=card-duel-build]').getAttribute('content'),process.env.WAYRUNE_BUILD_VERSION||'0.392.0');
+    assert.equal(await page.locator('meta[name=card-duel-build]').getAttribute('content'),process.env.WAYRUNE_BUILD_VERSION||'0.393.0');
     await touch(button('플레이'));await touch(button('모험'));
     if(await button('여명의 길목').isVisible())await touch(button('여명의 길목'));
   };
@@ -140,45 +140,46 @@ test('D320 design coverage matches current stage, variant and card IDs',()=>{
   }
 });
 
-test('D312 opening, regional art and all 15 map summaries', {timeout:90000},async t=>{
-  const {page,button,touch,go,shot,audio}=await browser(t);
-  await go();
-  for(let beat=1;beat<=3;beat++){
-    const scene=page.locator(`[data-chapter-scene="${beat}"]`);
-    await scene.waitFor();
-    assert.ok(await scene.locator('img').evaluate(img=>img.complete&&img.naturalWidth>500));
-    await shot('opening-'+beat);
-    if(beat===1)await page.waitForTimeout(2650);
-    if(beat===3)await page.waitForTimeout(920);
-    await touch(scene.locator('.chapter-story-next'));
-  }
-  await page.locator('.prairie-map').waitFor();
-  const rendered=await page.evaluate(()=>window.soundTrace);
-  assert.ok(rendered.clips.some(seconds=>seconds>2));
-  assert.ok(rendered.clips.some(seconds=>seconds>.75&&seconds<1));
-  assert.equal(rendered.speeches,0);
-  await audio('opening-mix');
-  for(let i=1;i<=15;i++){
-    const stageButton=button(new RegExp(`^${i}번 `));
-    if(!await stageButton.isVisible())await touch(button('다음 챕터'));
-    await touch(stageButton);
-    assert.equal(await page.locator('.prairie-story-summary').innerText(),chapterOneStage(i).summary);
-    if([5,6,13].includes(i)){
-      const landscape=page.locator(`.prairie-landscape[data-prairie-stage="${i}"] img`);
-      if(process.env.WAYRUNE_BUILD_VERSION!=='0.391.0'){
+for(const [width,height] of [[1280,800],[640,300],[768,355],[844,390]]){
+  test(`D312 opening, regional art and all 15 map summaries at ${width}×${height}`, {timeout:90000},async t=>{
+    const {page,button,touch,go,shot,audio}=await browser(t,{width,height});
+    const viewportSuffix=width===1280?'':`-${width}`;
+    await go();
+    for(let beat=1;beat<=3;beat++){
+      const scene=page.locator(`[data-chapter-scene="${beat}"]`);
+      await scene.waitFor();
+      assert.ok(await scene.locator('img').evaluate(img=>img.complete&&img.naturalWidth>500));
+      await shot('opening-'+beat+viewportSuffix);
+      if(beat===1)await page.waitForTimeout(2650);
+      if(beat===3)await page.waitForTimeout(920);
+      await touch(scene.locator('.chapter-story-next'));
+    }
+    await page.locator('.prairie-map').waitFor();
+    const rendered=await page.evaluate(()=>window.soundTrace);
+    assert.ok(rendered.clips.some(seconds=>seconds>2));
+    assert.ok(rendered.clips.some(seconds=>seconds>.75&&seconds<1));
+    assert.equal(rendered.speeches,0);
+    await audio('opening-mix'+viewportSuffix);
+    for(let i=1;i<=15;i++){
+      const stageButton=button(new RegExp(`^${i}번 `));
+      if(!await stageButton.isVisible())await touch(button('다음 챕터'));
+      await touch(stageButton);
+      assert.equal(await page.locator('.prairie-story-summary').innerText(),chapterOneStage(i).summary);
+      if([5,6,13].includes(i)){
+        const landscape=page.locator(`.prairie-landscape[data-prairie-stage="${i}"] img`);
         const point={5:[.846,.72],6:[.32,.69],13:[.55,.075]}[i];
         assert.ok(await landscape.evaluate((img,[x,y])=>{
           const image=img.getBoundingClientRect(),clip=img.closest('.prairie-landscape').getBoundingClientRect();
           const cx=image.left+image.width*x,cy=image.top+image.height*y;
           return cx>clip.left+16&&cx<clip.right-16&&cy>clip.top+12&&cy<clip.bottom-12;
         },point),`clue ${i} lies inside the map crop`);
+        await shot('landscape-'+i+viewportSuffix);
       }
-      await shot('landscape-'+i);
     }
-  }
-  await go();await page.locator('.prairie-map').waitFor();
-  assert.equal(await page.locator('[data-chapter-scene]').count(),0);
-});
+    await go();await page.locator('.prairie-map').waitFor();
+    assert.equal(await page.locator('[data-chapter-scene]').count(),0);
+  });
+}
 
 for(const [width,height] of [[1280,800],[640,300],[768,355],[844,390]]){
   test(`D335 card/reveal, opponent dialogue handoff, audio and layout at ${width}×${height}`,{timeout:95000},async t=>{
@@ -254,6 +255,11 @@ test('D320 every boss first-victory scene uses the approved manuscript and commi
     assert.match(await scene.locator('.chapter-story-copy').innerText(),new RegExp(chapterOneStage(stage).name));
     assert.ok((await scene.locator('.chapter-story-copy').innerText()).includes(chapterOneStage(stage).win));
     assert.equal(await scene.locator('li').count(),prairieStage(stage).rewards.length);
+    for(const id of prairieStage(stage).rewards){
+      const reward=scene.locator(`[data-reward-card="${id}"]`);
+      assert.equal(await reward.innerText(),displayCardName(catalog[id],false));
+      await reward.locator(`[data-card-art-id="${id}"] .painted-art`).waitFor();
+    }
     assert.equal((await app.save()).progress.cleared,stage);
     if([1,3,8,10,12,15].includes(stage))await app.shot('first-victory-'+stage);
     if(stage===8){
@@ -283,6 +289,17 @@ test('D136 all seven names and approved images are attached to rendered card IDs
     assert.ok(art.includes(source.toString('base64')),id);
   }
   await app.shot('approved-cards-in-hand');
+  await app.go();
+  await app.touch(app.button('지역 보상 카드'));
+  const rewards=app.page.getByRole('dialog',{name:'지역 보상 카드'});
+  for(const id of ['crystal_sentinel','field_medic']){
+    const card=rewards.locator(`[data-reward-card="${id}"]`);
+    assert.equal(await card.innerText(),approvedNames[id]);
+    const source=await readFile(new URL(`../src/assets/wayrune-card-art/${id}.webp`,import.meta.url));
+    const art=await card.locator('.painted-art').evaluate(el=>getComputedStyle(el).backgroundImage);
+    assert.ok(art.includes(source.toString('base64')),id);
+  }
+  await app.shot('approved-reward-cards');
 });
 
 

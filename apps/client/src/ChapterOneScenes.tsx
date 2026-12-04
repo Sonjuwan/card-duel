@@ -6,8 +6,9 @@ import {chapterOneOpening,chapterOneStage} from './chapter-one-story.ts';
 import {playChapterFoley,stopBattleSound,unlockBattleSound} from './battle-sound.ts';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {dawnLandscape} from './world-themes.ts';
-import type {Catalog} from '../../../packages/engine/src/index.ts';
+import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
 import {ClassicNamesContext,displayCardName} from './card-names.ts';
+import {LocalCardArt} from './local-art.tsx';
 import './chapter-one-story.css';
 
 const openingArt=import.meta.glob<string>('./assets/chapter-one/*.webp',{eager:true,import:'default',query:'?inline'});
@@ -39,8 +40,15 @@ export function ChapterOneOpening({animated,onDone}:{animated:boolean;onDone:()=
   </section>;
 }
 
-export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone}:{stage:number;animated:boolean;rewardIds:readonly string[];catalog:Catalog;onDone:()=>void}){
+export function ChapterRewardCard({card,id}:{card?:Card;id:string}){
   const classic=useContext(ClassicNamesContext);
+  return <li className="chapter-reward-card" data-reward-card={id}>
+    {card&&<span className="chapter-reward-art"><LocalCardArt card={card}/></span>}
+    {card?displayCardName(card,classic):id}
+  </li>;
+}
+
+export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone}:{stage:number;animated:boolean;rewardIds:readonly string[];catalog:Catalog;onDone:()=>void}){
   const story=chapterOneStage(stage);
   useEffect(()=>{if(stage===12)playChapterFoley(railingClip);return stopBattleSound;},[stage]);
   return <section className="chapter-story" data-first-victory={stage} aria-label={`${story.name} 첫 승리`} data-animated={animated}>
@@ -52,6 +60,6 @@ export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone}:{s
         <span>{story.win}</span>
       </span>
     </button>
-    {rewardIds.length>0&&<ul className="chapter-story-rewards" aria-label="획득 카드">{rewardIds.map(id=>catalog[id]&&<li key={id}>{displayCardName(catalog[id],classic)}</li>)}</ul>}
+    {rewardIds.length>0&&<ul className="chapter-story-rewards" aria-label="획득 카드">{rewardIds.map(id=><ChapterRewardCard key={id} id={id} card={catalog[id]}/>)}</ul>}
   </section>;
 }
