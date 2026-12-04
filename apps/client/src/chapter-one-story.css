@@ -85,8 +85,16 @@
 }
 .chapter-story-rewards button:last-child{margin-inline-start:auto}
 .chapter-story[data-first-victory] .chapter-story-image{height:min(50dvh,460px)}
-.chapter-story[data-prairie-arrival="2"][data-animated=true] img{transform-origin:48% 80%;animation:prairie-arrival-pullback 2s ease-out both}
-@keyframes prairie-arrival-pullback{from{scale:1.25}to{scale:1}}
+.chapter-story[data-prairie-arrival="2"] .chapter-story-image img{animation:none}
+.prairie-arrival-tracks{position:absolute;inset:0;object-position:50% 64%}
+.chapter-story[data-prairie-arrival="2"][data-animated=true][data-arrival-ready=true] .prairie-arrival-landscape{
+  transform-origin:50% 65%;animation:prairie-arrival-pullback 1.4s .32s ease-out both
+}
+.chapter-story[data-prairie-arrival="2"][data-animated=true][data-arrival-ready=true] .prairie-arrival-tracks{
+  animation:prairie-arrival-reveal .58s .48s ease-in-out both
+}
+@keyframes prairie-arrival-pullback{from{scale:1.28}to{scale:1}}
+@keyframes prairie-arrival-reveal{from{opacity:1}to{opacity:0}}
 .prairie-reward-gallery{width:min(94vw,850px);max-height:94dvh}
 .prairie-reward-heading{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .65rem;margin-bottom:.35rem}
 .prairie-reward-heading h3,.prairie-reward-heading p{margin:0}
@@ -96,9 +104,13 @@
 .prairie-reward-gallery .collection-item{width:auto;min-width:0}
 @media(orientation:landscape) and (max-height:540px){
   .chapter-story[data-first-victory] .chapter-story-image{height:40dvh}
+  .chapter-story[data-prairie-arrival] .chapter-story-next{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch}
+  .chapter-story[data-prairie-arrival] .chapter-story-image{height:auto;aspect-ratio:16/9}
+  .chapter-story[data-prairie-arrival] .chapter-story-copy{align-content:center}
   .prairie-reward-gallery .collection-book .collection-leaf{grid-template-rows:minmax(0,1fr)}
   .prairie-reward-gallery .collection-item>.battle-card{height:min(43dvh,175px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .chapter-story[data-prairie-arrival="2"][data-animated=true] img{animation:none}
+  .chapter-story[data-prairie-arrival="2"][data-animated=true][data-arrival-ready=true] .prairie-arrival-landscape{animation:none}
+  .chapter-story[data-prairie-arrival] .prairie-arrival-tracks{display:none}
 }

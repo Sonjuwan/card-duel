@@ -1,6 +1,7 @@
 import arrivalClip from './assets/chapter-one/arrival.mp3?inline';
 import spoonClip from './assets/chapter-one/spoon.mp3?inline';
 import railingClip from './assets/chapter-one/railing.mp3?inline';
+import pastureTracks from './assets/chapter-one/pasture-wheel-tracks.webp?inline';
 import {useEffect,useState} from 'react';
 import {chapterOneOpening,chapterOneStage,prairieStageScenes} from './chapter-one-story.ts';
 import {playChapterFoley,stopBattleSound,unlockBattleSound} from './battle-sound.ts';
@@ -11,7 +12,7 @@ import {PrairieRewardGallery} from './PrairieRewardGallery.tsx';
 import {cueOverChapterScore,useChapterScore} from './chapter-music.ts';
 import './chapter-one-story.css';
 
-const openingArt=import.meta.glob<string>('./assets/chapter-one/*.webp',{eager:true,import:'default',query:'?inline'});
+const openingArt=import.meta.glob<string>('./assets/chapter-one/[1-3].webp',{eager:true,import:'default',query:'?inline'});
 
 export function ChapterOneOpening({animated,onDone,replay=false}:{animated:boolean;onDone:()=>void;replay?:boolean}){
   const [beat,setBeat]=useState(0);
@@ -43,14 +44,25 @@ export function ChapterOneOpening({animated,onDone,replay=false}:{animated:boole
 export function PrairieArrival({stage,animated,onDone}:{stage:number;animated:boolean;onDone:()=>void}){
   const story=chapterOneStage(stage);
   const landscape=dawnLandscape(stage);
+  const showTracks=stage===2&&animated;
+  const [landscapeReady,setLandscapeReady]=useState(false);
+  const [tracksReady,setTracksReady]=useState(false);
+  const ready=(!landscape.picture||landscapeReady)&&(!showTracks||tracksReady);
   useEffect(()=>{
-    const timer=window.setTimeout(onDone,animated?2000:0);
+    // Keep the full viewing time even on a cold load or after an app update.
+    if(!ready)return;
+    const timer=window.setTimeout(onDone,2000);
     return ()=>window.clearTimeout(timer);
-  },[animated,onDone]);
-  return <section className="chapter-story" data-prairie-arrival={stage} data-animated={animated} aria-label={story.name+' 도착'}>
+  },[ready,onDone]);
+  return <section className="chapter-story" data-prairie-arrival={stage} data-arrival-ready={ready} data-animated={animated} aria-label={story.name+' 도착'}>
     <button type="button" className="chapter-story-next" onClick={onDone} aria-label={story.name+' 지도로'}>
-      <span className="chapter-story-image"><img src={landscape.picture?.desktop} alt=""/></span>
-      <span className="chapter-story-copy"><strong>{story.name}</strong><span>{prairieStageScenes[stage-1].arrival}</span></span>
+      <span className="chapter-story-image">
+        <img className="prairie-arrival-landscape" src={landscape.picture?.desktop} alt=""
+          onLoad={()=>setLandscapeReady(true)} onError={()=>setLandscapeReady(true)}/>
+        {showTracks&&<img className="prairie-arrival-tracks" src={pastureTracks} alt=""
+          onLoad={()=>setTracksReady(true)} onError={()=>setTracksReady(true)}/>}
+      </span>
+      <span className="chapter-story-copy"><strong>{stage} · {story.name}</strong><span>{prairieStageScenes[stage-1].arrival}</span></span>
     </button>
   </section>;
 }

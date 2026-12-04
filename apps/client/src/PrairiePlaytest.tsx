@@ -29,6 +29,12 @@ function storageKey(slot:SoloSlot){
 export function hasPendingPrairie(slot:SoloSlot){
   try{return !!readSave(storageKey(slot))?.pending;}catch{return false;}
 }
+function readArrivals(key:string):number[]{
+  try{
+    const value:unknown=JSON.parse(localStorage.getItem(key+':arrivals')??'[]');
+    return Array.isArray(value)?value.filter((stage):stage is number=>Number.isInteger(stage)&&stage>=1&&stage<=15):[];
+  }catch{return [];}
+}
 const errorText=(error:unknown)=>error instanceof Error?error.message:String(error);
 function readSave(key:string):Save|null{
   const raw=localStorage.getItem(key);
@@ -48,6 +54,7 @@ function readSave(key:string):Save|null{
 
 export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accelerated=false,selected,setSelected,onBack,onChapterSelect,onBattle,fullscreenMenu,picker}:Props){
   const key=storageKey(slot);
+  const pastureOpeningKey=key+':pasture-opening-v2';
   const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
   const [loaded,setLoaded]=useState(false),[arrived,setArrived]=useState<number[]>();
   const [showOpening,setShowOpening]=useState(false),[presentationBusy,setPresentationBusy]=useState(false);
@@ -66,10 +73,13 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
   useEffect(()=>{
     mounted.current=true;
     try{const restored=readSave(key);current.current=restored;setSave(restored);if(restored&&selected===1)setSelected(restored.progress.stage);setShowOpening(!restored&&localStorage.getItem(key+':chapter-one-opening')!=='seen');}catch(e){setLoadFailed(true);setError(errorText(e));}
-    try{const read:unknown=JSON.parse(localStorage.getItem(key+':arrivals')??'[]');setArrived(Array.isArray(read)?read.filter(n=>Number.isInteger(n)&&n>=1&&n<=15):[]);}catch{setArrived([]);}
+    const visits=readArrivals(key);
+    // v0.397.0 could record the pasture as seen without showing its opening.
+    try{setArrived(localStorage.getItem(pastureOpeningKey)==='seen'?visits:visits.filter(stage=>stage!==2));}
+    catch{setArrived(visits.filter(stage=>stage!==2));}
     setLoaded(true);
     return ()=>{mounted.current=false;duel.current=null;battleCallback.current(false);};
-  },[key]);
+  },[key,pastureOpeningKey]);
   useEffect(()=>{if(draft&&!dialog.current?.open)dialog.current?.showModal();},[draft]);
   async function persist(expected:Save|null,next:Save){
     const write=()=>{
@@ -93,12 +103,13 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
   const canStart=!loadFailed&&!save?.pending&&progress.cleared<15&&selected===progress.stage;
   const bossReady=canStart&&progress.xp>=stage.xp;
   const finishArrival=useCallback(()=>{
-    const next=[...(arrived??[]),selected];
-    setArrived(next);
-    try{localStorage.setItem(key+':arrivals',JSON.stringify(next));}catch{}
-  },[arrived,selected,key]);
-  useEffect(()=>{if(loaded&&!animated&&!showOpening&&!room&&!save?.firstWin&&canStart&&arrived&&!arrived.includes(selected))finishArrival();},
-    [loaded,animated,showOpening,room,save?.firstWin,canStart,arrived,selected,finishArrival]);
+    setArrived(visits=>visits?.includes(selected)?visits:[...(visits??[]),selected]);
+    try{
+      const visits=readArrivals(key);
+      if(!visits.includes(selected))localStorage.setItem(key+':arrivals',JSON.stringify([...visits,selected]));
+      if(selected===2)localStorage.setItem(pastureOpeningKey,'seen');
+    }catch{}
+  },[key,pastureOpeningKey,selected]);
   const [prospectSeed]=useState(()=>crypto.getRandomValues(new Uint32Array(1))[0]);
 
   function show(next:LocalDuel,setup:ReturnType<typeof setupPrairie>,ticket:PrairieTicket){
@@ -233,7 +244,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
     <ChapterFirstVictory stage={save.firstWin} animated={animated} rewardIds={prairieStage(save.firstWin).rewards} catalog={catalog} onDone={clearFirstWin}/>
     {error&&<p role="alert" className="error">{error}</p>}
   </>;
-  if(animated&&canStart&&arrived&&!arrived.includes(selected))
+  if(canStart&&arrived&&!arrived.includes(selected))
     return <PrairieArrival key={selected} stage={selected} animated={animated} onDone={finishArrival}/>;
   const upcoming=selected===progress.stage&&progress.cleared<15?(save?.pending?.ticket??prairieTicket({...progress,seed:save?progress.seed:prospectSeed})):undefined;
   const rival=upcoming?prairieRival(upcoming):undefined;

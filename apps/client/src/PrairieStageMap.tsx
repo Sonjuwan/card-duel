@@ -7,7 +7,7 @@ import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {catalog,className} from './data.ts';
 import {chapterOneStage} from './chapter-one-story.ts';
 import {dawnLandscape} from './world-themes.ts';
-import {ChapterOneOpening,ChapterFirstVictory} from './ChapterOneScenes.tsx';
+import {ChapterOneOpening,ChapterFirstVictory,PrairieArrival} from './ChapterOneScenes.tsx';
 import {PrairieRewardGallery} from './PrairieRewardGallery.tsx';
 
 type Preview={rival?:{name:string;regionalMinionId:string;heroClass:HeroClass};xp:number;target:number;rewardIds:readonly string[];cleared:boolean;boss:string;current:number;bossReady:boolean;
@@ -19,7 +19,12 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
   const chapter=stage.chapter;
   const localReplayButton=useRef<HTMLButtonElement>(null);
   const replayButton=useRef<HTMLButtonElement>(null);
-  const [replaying,setReplaying]=useState<'opening'|'local'>();
+  const arrivalButton=useRef<HTMLButtonElement>(null);
+  const [replaying,setReplaying]=useState<'opening'|'arrival'|'local'>();
+  if(replaying==='arrival')return <PrairieArrival stage={selected} animated={animated} onDone={()=>{
+    setReplaying(undefined);
+    requestAnimationFrame(()=>arrivalButton.current?.focus({preventScroll:true}));
+  }}/>;
   if(replaying==='local'&&playtest?.cleared)return <ChapterFirstVictory stage={selected} animated={animated}
     rewardIds={playtest.rewardIds} catalog={catalog} replay onDone={()=>{
       setReplaying(undefined);
@@ -52,6 +57,8 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
       </div>
       <aside className="prairie-progress">
         <h3>{stage.stage} · {stage.name}</h3>
+        {playtest&&!playtest.locked&&<button type="button" className="secondary" ref={arrivalButton}
+          onClick={()=>setReplaying('arrival')}>{stage.name} 오프닝 다시보기</button>}
         {story&&<p className="prairie-story-summary" data-stage-summary={selected}>{story.summary}</p>}
         {playtest?.rival&&catalog[playtest.rival.regionalMinionId]&&<div className="prairie-opponent">
           <div className="prairie-opponent-art"><LocalCardArt card={catalog[playtest.rival.regionalMinionId]}/></div>

@@ -299,6 +299,10 @@ test('D353 retry reassigns the chapter level and the first boss grants the uncha
   assert.deepEqual(rewards,prairieStage(1).rewards);
   await act(button('뒤로',gallery));
   await act(button('바람의 목초지로 →',reward));
+  const pasture=page.locator('[data-prairie-arrival="2"][data-arrival-ready="true"]');
+  await pasture.getByText(/밀가루 수레가 지나온 목초지/).waitFor();
+  assert.equal(await pasture.locator('.prairie-arrival-tracks').count(),1);
+  await act(button('바람의 목초지 지도로',pasture));
   await game.map.getByRole('heading',{name:/^2 ·/}).waitFor();
   const next=await game.read();
   assert.deepEqual([next.progress.stage,next.progress.cleared,next.progress.xp],[2,1,0]);
@@ -314,13 +318,24 @@ for(const mobile of [false,true]){
     await game.home();await game.seed(2);await game.home();
     await act(button('플레이'));await act(button('모험'));
     if(await button('여명의 길목').isVisible())await act(button('여명의 길목'));
-    const arrival=page.locator('[data-prairie-arrival="2"]');
+    const arrival=page.locator('[data-prairie-arrival="2"][data-arrival-ready="true"]');
     await arrival.waitFor();
+    const arrivalStart=Date.now();
+    await arrival.getByText('2 · 바람의 목초지',{exact:true}).waitFor();
+    const tracks=arrival.locator('.prairie-arrival-tracks');
+    const landscape=arrival.locator('.prairie-arrival-landscape');
+    assert.ok(await tracks.evaluate(img=>img.complete&&img.naturalWidth>0));
+    assert.ok(await landscape.evaluate(img=>img.complete&&img.naturalWidth>0));
+    assert.equal(await tracks.evaluate(img=>getComputedStyle(img).animationName),'prairie-arrival-reveal');
+    await game.shot(`pasture-tracks-${mobile?'mobile':'desktop'}`);
     if(mobile)await act(button('바람의 목초지 지도로',arrival));
     else{
-      const start=Date.now();
+      await page.waitForFunction(()=>document.querySelector('.prairie-arrival-tracks')?.getAnimations()
+        .some(animation=>animation.playState==='finished'));
+      assert.ok(await landscape.evaluate(img=>img.complete&&img.naturalWidth>0));
+      await game.shot('pasture-wide-desktop');
       await map.waitFor();
-      assert.ok(Date.now()-start>1250,'the first arrival should remain briefly before automatic return');
+      assert.ok(Date.now()-arrivalStart>1250,'the first arrival should remain briefly before automatic return');
     }
     await map.waitFor();
     await game.home();await game.reach();
@@ -456,4 +471,44 @@ test('D374 stage 12 continues the same score from the boss to its signal',{timeo
   await game.saveRecording('stage-12-boss-to-ending');
   await game.shot('stage-12-boss-to-ending');
   t.diagnostic(JSON.stringify({from:before,to:after,cues:await page.evaluate(()=>window.soundStarts.filter(c=>c.duration<1.4))}));
+});
+
+test('D375 a migrated visit shows the correct static opening and supports region replay',{timeout:60000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act,map}=game;
+  await page.setViewportSize({width:844,height:390});
+  await game.home();await game.seed(2);
+  const before=await game.read();
+  await page.evaluate(key=>{
+    localStorage.setItem('runehall-background-motion-v1','off');
+    localStorage.setItem(key+':arrivals',JSON.stringify([1,2]));
+  },key);
+  await game.home();
+  await act(button('플레이'));await act(button('모험'));
+  if(await button('여명의 길목').isVisible())await act(button('여명의 길목'));
+  const pasture=page.locator('[data-prairie-arrival="2"][data-arrival-ready="true"]');
+  await pasture.getByText(/밀가루 수레가 지나온 목초지/).waitFor();
+  assert.equal(await pasture.getAttribute('data-animated'),'false');
+  assert.equal(await pasture.locator('.prairie-arrival-tracks').count(),0);
+  assert.equal(await pasture.locator('img').evaluate(img=>getComputedStyle(img).animationName),'none');
+  await game.shot('pasture-static-mobile');
+  await act(button('바람의 목초지 지도로',pasture));
+  await map.getByRole('heading',{name:'2 · 바람의 목초지',exact:true}).waitFor();
+  assert.deepEqual(await game.read(),before);
+  await game.home();await game.reach();
+  assert.equal(await pasture.count(),0);
+  await act(button('바람의 목초지 오프닝 다시보기',map));
+  await pasture.waitFor();
+  assert.equal(await page.locator('[data-chapter-scene]').count(),0);
+  await act(button('바람의 목초지 지도로',pasture));
+  await act(button('1번 마을 밖 검문소',map));
+  await act(button('마을 밖 검문소 오프닝 다시보기',map));
+  const first=page.locator('[data-prairie-arrival="1"]');
+  await first.getByText(/마을로 돌아온 밀가루 수레/).waitFor();
+  await act(button('마을 밖 검문소 지도로',first));
+  await act(button('3번 버려진 야영지',map));
+  assert.equal(await button('버려진 야영지 오프닝 다시보기',map).count(),0);
+  await act(button('챕터 오프닝 다시보기',map));
+  await page.locator('[data-chapter-scene="1"]').getByText('돌아온 마차',{exact:true}).waitFor();
+  await act(button('오프닝 건너뛰기'));
+  assert.deepEqual(await game.read(),before);
 });
