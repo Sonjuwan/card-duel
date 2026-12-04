@@ -210,8 +210,9 @@
     "attack": 3,
     "health": 2,
     "collectible": false,
-    "printedCostStatus": "UNDECIDED",
-    "note": "균열의 군주가 생성하는 토큰이다. 기본 비용은 제물의 소환 상한에 영향을 주며 이번 승인에 포함되지 않았다."
+    "printedCostStatus": "CONFIRMED_BY_D344",
+    "note": "D344에서 기본 비용 2 확정.",
+    "printedCost": 2
   },
   "healing": {
     "id": "life_siphon",
@@ -238,7 +239,8 @@
       ]
     },
     "rejected": "2코, 캐릭터 하나에게 피해 2와 내 영웅 생명력 2 회복",
-    "replacementStatus": "UNDECIDED"
+    "replacementStatus": "CONFIRMED_BY_D344",
+    "approvedText": "3코. 적 하수인 하나에게 피해 3. 그 하수인이 죽으면 내 영웅의 생명력 2 회복."
   },
   "retainedCardIds": [
     "soul_flame",
@@ -269,5 +271,9 @@
     "균열의 군주는 8코 7/7 악마이고 내 턴 종료마다 3/2 임프 하나를 소환한다.",
     "기존 수집 카드 ID와 해금·저장 덱을 보존하고 카드 종류 변경을 검증한다. 손패 할인(D146)과 거인흑마(D130)는 유지한다.",
     "생명력 흡수는 2코 개편에서 제외한다. 별도 확정 전에는 현행 3코·2피해·2회복으로 유지한다."
-  ]
+  ],
+  "followUpD344": {
+    "decisionId": "D344",
+    "specification": "cards/d344-nine-class-review.json"
+  }
 }

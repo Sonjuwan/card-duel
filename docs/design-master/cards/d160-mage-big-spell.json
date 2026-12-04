@@ -22,17 +22,18 @@
       "8/8",
       "이번 게임에서 내가 사용한 주문 중 최고 비용만큼 할인"
     ],
-    "open": "골렘의 기본 비용, 주문 비용을 세는 시점(기본 비용 또는 사용 시 비용), 교체할 수집 카드와 최종 이름은 미정이다."
+    "open": "교체 자리 경합. 비용·명칭·주문 비용 기준은 D344 적용."
   },
   "secretSupport": {
     "decisionId": "D336",
     "taskId": "T089",
     "direction": "기본판 마법사 비밀 6종을 유지하고 그중 1종을 고비용 주문의 직접 사용을 지원하는 비밀로 개편한다.",
-    "pending": "대체 비밀의 이름·비용·발동 조건·효과 미정.",
+    "pending": "D344에서 마력 축적의 3코·발동·뽑기·비용 감소 확정.",
     "slot": {
       "decisionId": "D339",
       "cardId": "ice_barrier"
-    }
+    },
+    "approvedText": "D339–D341 역할 유지. 얼음 보호막 → 마력 축적. 3코 비밀, 적 하수인이 내 영웅을 공격한 후 6코 이상 주문을 뽑아 그 비용 −2."
   },
   "replacementCandidates": {
     "decisionId": "D338",
@@ -60,7 +61,7 @@
       }
     ],
     "scope": "얼음 보호막·냉기 돌풍·눈보라·환영 복제·불덩이 작렬을 마법사 개편의 교체 후보로 지정한다.",
-    "pending": "대체 카드의 최종 이름, 지원 비밀의 세부 효과와 D340 주문의 기본 비용·세부 판정은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다."
+    "pending": "환영 복제의 대체 카드 및 추가 카드 배치 검토."
   },
   "replacementPlan": {
     "decisionId": "D339",
@@ -78,10 +79,9 @@
       "boardFreeze": "winter_field"
     },
     "remainingCandidates": [
-      "cold_cone",
       "mirage_patrol"
     ],
-    "pending": "대체 카드의 최종 이름, 지원 비밀의 세부 효과와 D340 주문의 기본 비용·세부 판정은 미정이다.",
+    "pending": "마법사 추가 빅스펠과 비전 거인의 기본판 자리, 환영 복제의 구체적 대체 카드, 과거 주문이 두 종류 미만일 때 대마법사의 기억 처리",
     "pyroblastEffect": {
       "decisionId": "D340",
       "taskId": "T093",
@@ -91,7 +91,9 @@
       "copiesPerChoice": 1,
       "copyCost": 0,
       "destination": "hand",
-      "pending": "이름과 기본 비용, 선택 가능한 주문이 두 종류 미만일 때의 처리 등 세부 판정은 미정이다."
+      "pending": "선택 가능한 주문이 두 종류 미만일 때의 세부 판정.",
+      "name": "대마법사의 기억",
+      "cost": 10
     },
     "blizzardEffect": {
       "decisionId": "D341",
@@ -104,7 +106,12 @@
         "attack": 4,
         "health": 4,
         "tribe": "elemental"
-      }
+      },
+      "name": "쌍둥이 불꽃"
     }
+  },
+  "followUpD344": {
+    "decisionId": "D344",
+    "specification": "cards/d344-nine-class-review.json"
   }
 }

@@ -3462,6 +3462,16 @@
         "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
       }
+    },
+    {
+      "id": "I214",
+      "decisionId": "D344",
+      "taskId": "T96",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "직업 카드",
+      "scope": "9직업 기획 일괄 승인. 코드 반영 및 정식 배포 별도.",
+      "evidence": "cards/d344-nine-class-review.json"
     }
   ]
 }

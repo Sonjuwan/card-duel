@@ -11,12 +11,10 @@
     "basis": "highest-cost-among-spells-I-played-this-game",
     "aggregation": "maximum",
     "withoutSpells": 0,
-    "costToMeasure": "UNDECIDED"
+    "costToMeasure": "baseMana"
   },
   "pending": {
-    "baseMana": null,
-    "replacementCardId": null,
-    "finalName": null
+    "replacementCardId": null
   },
   "existingNeutral": {
     "id": "arcane_golem",
@@ -30,5 +28,11 @@
     "D160",
     "D333"
   ],
-  "implementationStatus": "DESIGN_ONLY"
+  "implementationStatus": "DESIGN_ONLY",
+  "followUpD344": {
+    "decisionId": "D344",
+    "specification": "cards/d344-nine-class-review.json"
+  },
+  "baseMana": 10,
+  "name": "고대 비전 골렘"
 }

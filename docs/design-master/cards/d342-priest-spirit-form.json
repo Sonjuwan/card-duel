@@ -15,6 +15,10 @@
     "text": "내 손의 하수인 하나를 선택합니다. 그 하수인의 3/3 복사본을 소환합니다.",
     "sourceRemainsInHand": true
   },
-  "otherCards": "기본판 나머지 24장 현행 유지",
-  "excludedProposal": "되살리기"
+  "otherCards": "D342 당시 나머지 24장 유지. D344에서 이전 다섯 자리를 추가 승인.",
+  "excludedProposal": "5코 되살리기는 제외. D344의 9스테이지 2코 무작위 부활과 구분.",
+  "followUpD344": {
+    "decisionId": "D344",
+    "specification": "cards/d344-nine-class-review.json"
+  }
 }

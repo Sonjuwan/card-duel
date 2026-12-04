@@ -43,5 +43,9 @@
     "joustCards": 0
   },
   "source": "SOURCES.md#d314--성기사의-창시합",
-  "taskId": "T071"
+  "taskId": "T071",
+  "followUpD344": {
+    "decisionId": "D344",
+    "specification": "cards/d344-nine-class-review.json"
+  }
 }

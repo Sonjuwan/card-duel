@@ -26,5 +26,9 @@
       "evidence": "cards/d324-druid-mark-of-nature.json"
     }
   ],
-  "approvedCardChanges": []
+  "approvedCardChanges": [],
+  "followUpD344": {
+    "decisionId": "D344",
+    "specification": "cards/d344-nine-class-review.json"
+  }
 }
