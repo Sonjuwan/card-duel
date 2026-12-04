@@ -4037,7 +4037,23 @@
       },
       "pending": [
         "각 원고의 인물·행동을 직접 보여주는 별도 컷 원화는 미확보. 현재는 기존 지역 원화 사용."
-      ]
+      ],
+      "openingFollowUp": {
+        "state": "VERIFIED",
+        "scope": "2번 바람의 목초지 도착 장면을 바퀴 자국 근접 그림에서 양 떼와 큰 나무가 있는 지역 원화로 전환한다. 움직임을 끈 경우 정지 그림을 보여 준다. v0.397.0에서 잘못 표시된 2번 방문을 한 번 복구하고, 열린 지역은 선택한 지역의 오프닝을 다시 볼 수 있다.",
+        "deployment": {
+          "version": "v0.398.0",
+          "cardVersion": "v0.34.0",
+          "release": "352d3452dbfa34c95d0b2537b30c8cc778302095206d2dd82a171ed61737c8b4",
+          "designCommit": "1007d5a30288c2f547ad91f60894775925f83083",
+          "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
+          "deployCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
+          "sourceBranch": "release/v0.398.0",
+          "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+          "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47398460133",
+          "evidence": "verification/2026-12-05/v0398-stage-openings/README.md"
+        }
+      }
     },
     {
       "id": "I247",
