@@ -1,0 +1,49 @@
+{
+  "decisionId": "D335",
+  "taskId": "T088",
+  "status": "CONFIRMED",
+  "scope": "전투 중 모든 캐릭터 대사 및 양측의 실제 카드 사용",
+  "voice": {
+    "playback": "TEMPORARILY_DISABLED",
+    "sources": [
+      "recordedClip",
+      "speechSynthesis"
+    ],
+    "examples": [
+      "영웅·직업의 인사와 감정 표현",
+      "하수인 소환·공격·피격·사망 대사"
+    ]
+  },
+  "cardPlay": {
+    "sides": [
+      "player",
+      "opponent"
+    ],
+    "cue": "카드를 내는 순간을 귀로 분명하게 느낄 수 있는 비음성 효과음",
+    "count": "실제로 낸 카드 한 장당 한 번",
+    "settings": "기존 전체 무음·효과음 음량 적용"
+  },
+  "bubble": {
+    "display": "상대 턴에 화자의 말풍선으로 자동 표시",
+    "dismiss": "읽을 시간이 지난 뒤 자동으로 닫힘",
+    "requiresInput": false,
+    "resume": "말풍선 종료 후 상대의 다음 행동을 한 번 이어감",
+    "chapterOne": {
+      "script": "prairie/chapter-one-opponent-clues.json",
+      "textApproval": "D320",
+      "turns": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "turnReference": "상대 자신의 1·4·7·10턴 시작"
+    }
+  },
+  "opening": "영웅 시작 대사 소리를 기다리는 멀리건 대기를 해제한다. 전투 대사의 화면 표시는 상대 턴 규칙을 따른다.",
+  "pending": [
+    "실제 효과음 음원·믹싱",
+    "말풍선 길이별 표시 시간"
+  ],
+  "implementationStatus": "REQUESTED"
+}

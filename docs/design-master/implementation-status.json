@@ -3245,6 +3245,16 @@
       "area": "마법사 카드",
       "scope": "마법사 하수인은 8/8이며, 이번 게임에서 내가 사용한 주문 중 가장 높은 비용만큼 이 하수인의 비용이 감소한다. 세부 사양·게임 적용 대기.",
       "evidence": "cards/d334-mage-highest-spell-golem.json"
+    },
+    {
+      "id": "I204",
+      "decisionId": "D335",
+      "taskId": "T088",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "전투 대사·카드 효과음",
+      "scope": "정식 v0.389.0 소스에는 등록 음성 클립이 0개이고 한국어 기기 음성 합성 경로와 기존 소환 효과음이 있다. D335는 설계 확정, 게임 적용·청음·공개판 검증 대기.",
+      "evidence": "audio/d335-battle-dialogue-and-card-play.json"
     }
   ]
 }

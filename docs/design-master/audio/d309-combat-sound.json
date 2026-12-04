@@ -28,5 +28,11 @@
     "clips": "apps/client/src/voice-clips.ts",
     "dialogue": "apps/client/src/dialogue-voice.ts",
     "registeredVoiceClips": 0
+  },
+  "currentPlayback": {
+    "decisionId": "D335",
+    "battleDialogue": "TEMPORARILY_DISABLED",
+    "cardPlay": "비음성 효과음 보강",
+    "spec": "audio/d335-battle-dialogue-and-card-play.json"
   }
 }

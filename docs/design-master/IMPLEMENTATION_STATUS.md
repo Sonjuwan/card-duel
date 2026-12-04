@@ -974,3 +974,7 @@ I201 · T085 · D332 · DOCUMENTED. 카드 v0.33.0과 승인 사양을 대조했
 I202 · T086 · D333. 빅스펠 우선 설계 기준을 기록했다. 개별 카드의 변경은 승인 대기다. [마법사 빅스펠 설계](cards/d160-mage-big-spell.json)
 
 I203 · T087 · D334 · DOCUMENTED. 8/8과 최고 비용 할인을 확정했다. 수집 카드 교체는 세부 결정 대기다. [골렘 설계](cards/d334-mage-highest-spell-golem.json)
+
+## I204 · T088 · D335 · 전투 대사와 카드 효과음
+
+정식 v0.389.0 소스에는 등록 음성 클립이 0개이고 한국어 기기 음성 합성 경로와 기존 소환 효과음이 있다. D335는 설계 확정, 게임 적용·청음·공개판 검증 대기. [대사 재생](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/dialogue-voice.ts) · [전투 대사·카드 효과음](audio/d335-battle-dialogue-and-card-play.json)

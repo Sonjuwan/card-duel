@@ -1864,6 +1864,6 @@
   ],
   "decisionId": "D308",
   "textApproval": "D320",
-  "turnReference": "플레이어의 해당 턴 시작",
-  "runtimeStatus": "D149 전투 중 표시 구현 보류"
+  "turnReference": "상대 자신의 1·4·7·10턴 시작",
+  "runtimeStatus": "D335 상대 턴 자동 말풍선 구현 대기"
 }

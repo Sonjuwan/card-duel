@@ -8,5 +8,14 @@
     "SHOW_MULLIGAN"
   ],
   "showHiddenCardFaces": false,
-  "replayOnRestore": false
+  "replayOnRestore": false,
+  "temporaryOverride": {
+    "decisionId": "D335",
+    "sequence": [
+      "CARDS_FLY_INTO_DECKS",
+      "SPOTLIGHT",
+      "SHOW_MULLIGAN"
+    ],
+    "openingDialogue": "상대 턴 자동 말풍선"
+  }
 }

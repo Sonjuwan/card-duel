@@ -1207,14 +1207,15 @@
       "id": "T046",
       "area": "전투 시작 대사",
       "title": "시작 대사 완료 후 멀리건",
-      "status": "IN_PROGRESS",
+      "status": "PAUSED",
       "decisionId": "D261",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "D192의 양쪽 영웅 시작 대사는 한 번에 한 명씩 끝까지 재생한다. 앞 대사가 끝난 뒤 다음 대사를 시작하고 마지막 대사가 끝난 뒤 멀리건 화면을 연다. 화면 전환으로 대사 끝이 잘리거나 두 대사가 겹치지 않아야 한다.",
       "pending": [
-        "물리 기기 한국어 음성·PWA 완료 동기"
+        "D335 음성 임시 중지 기간의 말풍선 및 행동 순서 검증은 T088에 기록"
       ],
-      "verification": "시작 대사 재생 상태를 기다린 뒤 다음 단계로 전환"
+      "verification": "시작 대사 재생 상태를 기다린 뒤 다음 단계로 전환",
+      "currentDecision": "D335"
     },
     {
       "id": "T047",
@@ -2021,6 +2022,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "주문 사용이 없으면 이 효과의 할인은 0이다. 비용 변화가 없는 2·7·4코 주문을 차례로 사용하면 할인은 2·7·7이다. 같은 비용의 주문을 다시 사용해도 할인이 누적되지 않는다. 골렘의 기본 비용, 주문 비용을 세는 시점(기본 비용 또는 사용 시 비용), 교체할 수집 카드와 최종 이름은 미정이다.",
       "evidence": "cards/d334-mage-highest-spell-golem.json"
+    },
+    {
+      "id": "T088",
+      "decisionId": "D335",
+      "area": "사운드·전투 UI·모험",
+      "title": "전투 대사 음성 임시 중지와 카드 사용 효과음",
+      "status": "REQUESTED",
+      "doc": "ART_SOUND_DESIGN.md",
+      "acceptance": "영웅·하수인 등 모든 전투 대사 음성 경로 중지, 양측 카드 사용 효과음 단발, 상대 턴 무입력 말풍선과 소멸 후 단 한 번의 행동 재개, 선공·후공 및 기존 전투 복원 검증",
+      "evidence": "audio/d335-battle-dialogue-and-card-play.json"
     }
   ]
 }
