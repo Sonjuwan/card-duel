@@ -1318,7 +1318,14 @@
         "D349",
         "D352"
       ],
-      "order": "orders/2026-12-04-chapter-one-bgm.md"
+      "order": "orders/2026-12-04-chapter-one-bgm.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t051-t103-chapter-one",
+        "designCommit": "50c20e22de245be0f0daf3d8ddbf48acbe63bcee",
+        "status": "IN_PROGRESS",
+        "scope": "D343·D349·D352 승인 BGM 18곳 및 정식 PWA"
+      }
     },
     {
       "id": "T052",
@@ -2294,10 +2301,17 @@
       "decisionId": "D353",
       "area": "모험·AI",
       "title": "챕터 1 중챕터별 AI Lv.1~5",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "ADVENTURE_DESIGN.md",
       "acceptance": "15개 스테이지의 일반전과 소보스 30개 조합에서 해당 중챕터 레벨이 배정된다. 새 경기·재도전은 현재 규칙, 업데이트 전부터 진행 중인 경기는 기존 체크포인트의 난이도와 진행 상태로 재개한다. 첫 소보스의 전용 카드·영웅 능력 사용 기회를 플레이테스트에서 관찰한다.",
-      "evidence": "prairie/d353-chapter-one-ai-levels.json"
+      "evidence": "prairie/d353-chapter-one-ai-levels.json",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t051-t103-chapter-one",
+        "designCommit": "50c20e22de245be0f0daf3d8ddbf48acbe63bcee",
+        "status": "IN_PROGRESS",
+        "scope": "D353 중챕터 AI 레벨 및 정식 PWA"
+      }
     },
     {
       "id": "T104",
