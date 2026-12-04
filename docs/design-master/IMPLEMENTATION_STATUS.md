@@ -978,3 +978,7 @@ I203 · T087 · D334 · DOCUMENTED. 8/8과 최고 비용 할인을 확정했다.
 ## I204 · T088 · D335 · 전투 대사와 카드 효과음
 
 정식 v0.389.0 소스에는 등록 음성 클립이 0개이고 한국어 기기 음성 합성 경로와 기존 소환 효과음이 있다. D335는 설계 확정, 게임 적용·청음·공개판 검증 대기. [대사 재생](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/dialogue-voice.ts) · [전투 대사·카드 효과음](audio/d335-battle-dialogue-and-card-play.json)
+
+I205 · T089 · D336 · DOCUMENTED. 마법사 비밀 1종의 빅스펠 지원 기획 기록. 개별 카드 사양 검토 대기. [설계 DB](cards/d160-mage-big-spell.json)
+
+I206 · T090 · D337 · DOCUMENTED. 카드 개편 후보와 마나 커브 검토 기준 기획 기록. 개별 카드 사양 검토 대기. [설계 DB](cards/d337-redesign-criteria.json)

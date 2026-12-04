@@ -3255,6 +3255,26 @@
       "area": "전투 대사·카드 효과음",
       "scope": "정식 v0.389.0 소스에는 등록 음성 클립이 0개이고 한국어 기기 음성 합성 경로와 기존 소환 효과음이 있다. D335는 설계 확정, 게임 적용·청음·공개판 검증 대기.",
       "evidence": "audio/d335-battle-dialogue-and-card-play.json"
+    },
+    {
+      "id": "I205",
+      "taskId": "T089",
+      "decisionId": "D336",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "카드",
+      "scope": "마법사 비밀 1종의 빅스펠 지원 기획 기록. 개별 카드 사양 검토 대기.",
+      "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "I206",
+      "taskId": "T090",
+      "decisionId": "D337",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "카드",
+      "scope": "카드 개편 후보와 마나 커브 검토 기준 기획 기록. 개별 카드 사양 검토 대기.",
+      "evidence": "cards/d337-redesign-criteria.json"
     }
   ]
 }

@@ -2032,6 +2032,26 @@
       "doc": "ART_SOUND_DESIGN.md",
       "acceptance": "영웅·하수인 등 모든 전투 대사 음성 경로 중지, 양측 카드 사용 효과음 단발, 상대 턴 무입력 말풍선과 소멸 후 단 한 번의 행동 재개, 선공·후공 및 기존 전투 복원 검증",
       "evidence": "audio/d335-battle-dialogue-and-card-play.json"
+    },
+    {
+      "id": "T089",
+      "decisionId": "D336",
+      "area": "카드",
+      "title": "마법사 비밀 1종의 빅스펠 지원",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "개편할 비밀, 이름, 비용, 발동 조건, 효과와 수치는 미정이다.",
+      "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "T090",
+      "decisionId": "D337",
+      "area": "카드",
+      "title": "카드 개편 후보와 마나 커브 검토 기준",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "후보마다 성능·채용 또는 콘셉트 근거, 서로 다른 활용 상황과 변경 전후 비용 분포를 검토한다.",
+      "evidence": "cards/d337-redesign-criteria.json"
     }
   ]
 }
