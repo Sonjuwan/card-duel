@@ -677,3 +677,5 @@ REQUESTED. 기존 음성 설정에 관계없이 녹음 클립과 기기 음성 �
 T089 · D336 · REVIEW_REQUIRED. 개편할 비밀, 이름, 비용, 발동 조건, 효과와 수치는 미정이다. [설계 DB](cards/d160-mage-big-spell.json)
 
 T090 · D337 · REVIEW_REQUIRED. 후보마다 성능·채용 또는 콘셉트 근거, 서로 다른 활용 상황과 변경 전후 비용 분포를 검토한다. [설계 DB](cards/d337-redesign-criteria.json)
+
+T002·T065·T070·T088의 통합 명령 범위를 이 채팅의 코덱스 개발장이 맡는다. codex/chapter-one-story-audio-art는 D325–D331 배포판 v0.390.0을 기준으로 이어간다. [승인 명령서](orders/2026-12-04-chapter-one-story-audio-art.md)
