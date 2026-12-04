@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "decisionId": "D322",
+  "status": "CONFIRMED",
+  "taskId": "T076",
+  "relatedDecisionIds": [
+    "D133",
+    "D182",
+    "D183",
+    "D263"
+  ],
+  "source": "SOURCES.md#d322--주술사-세-장",
+  "baseline": {
+    "game": "v0.389.0",
+    "cards": "v0.33.0",
+    "source": "0e9c1d9d67c1a01c8794c259aa064685ada866c8"
+  },
+  "changes": [
+    {
+      "id": "totem_resilience",
+      "acquisition": "기본",
+      "released": {
+        "id": "totem_resilience",
+        "name": "토템의 힘",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "모든 아군 토템에게 생명력 +2.",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "friendlyMinions",
+            "attack": 0,
+            "health": 2,
+            "tribe": "totem"
+          }
+        ]
+      },
+      "approved": {
+        "id": "totem_resilience",
+        "name": "선조 강림 의식",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 8,
+        "description": "애도(아군 토템). 내 손에서 비용이 가장 높은 하수인을 소환합니다.",
+        "effects": [
+          {
+            "kind": "deployFromZone",
+            "zone": "hand",
+            "count": 1,
+            "minCost": 0,
+            "selection": "highestCost"
+          }
+        ],
+        "discountBy": "friendlyTotemDeaths"
+      }
+    },
+    {
+      "id": "dust_wraith",
+      "acquisition": "여명의 길목 3스테이지",
+      "released": {
+        "id": "dust_wraith",
+        "name": "먼지 악령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "질풍. 과부하 (2).",
+        "attack": 3,
+        "health": 1,
+        "tribe": "elemental",
+        "keywords": [
+          "windfury"
+        ],
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 2
+          }
+        ]
+      },
+      "approved": {
+        "id": "dust_wraith",
+        "name": "먼지 악령",
+        "kind": "minion",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "질풍. 과부하 (1).",
+        "attack": 2,
+        "health": 2,
+        "tribe": "elemental",
+        "keywords": [
+          "windfury"
+        ],
+        "battlecry": [
+          {
+            "kind": "overload",
+            "amount": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "forked_bolt",
+      "acquisition": "여명의 길목 4스테이지",
+      "released": {
+        "id": "forked_bolt",
+        "name": "갈래 번개",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2).",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 2
+          },
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 2
+          }
+        ]
+      },
+      "approved": {
+        "id": "forked_bolt",
+        "name": "갈래 번개",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "common",
+        "cost": 1,
+        "description": "서로 다른 무작위 적 하수인 둘에게 피해를 2 줍니다. 과부하 (1).",
+        "effects": [
+          {
+            "kind": "overload",
+            "amount": 1
+          },
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 2
+          }
+        ]
+      }
+    }
+  ],
+  "retainedCardIds": [
+    "wind_blessing",
+    "ancestral_renewal",
+    "frost_jolt",
+    "stone_edge",
+    "ember_totem",
+    "toad_curse",
+    "wind_oracle",
+    "blood_ritual",
+    "flame_spirit",
+    "lightning_debt",
+    "thunderstorm",
+    "storm_mace",
+    "earth_shock",
+    "storm_elemental",
+    "lava_burst",
+    "spirit_pack",
+    "mana_tide",
+    "ancestor_spirit",
+    "far_sight",
+    "doomhammer",
+    "earth_elemental",
+    "alakir"
+  ],
+  "acceptance": [
+    "의식의 기본 비용은 8이다. 이번 게임에서 죽은 아군 토템 한 기마다 비용이 1 감소하며 영웅 능력으로 소환한 아군 토템도 포함한다. 적 토템과 토템이 아닌 하수인의 죽음은 포함하지 않는다.",
+    "아군 토템 두 기가 죽은 뒤 의식은 6코다. 최고 비용 하수인 한 기를 손에서 소환하며 전투의 함성은 발동하지 않는다. 돌진과 질풍 등 소환된 하수인 자체의 능력은 적용된다.",
+    "먼지 악령은 1코 2/2 정령이며 질풍과 과부하 (1)를 가진다. 갈래 번개는 기존 두 대상 조건과 각 피해 2를 유지하고 과부하만 (1)로 바꾼다.",
+    "기존 카드 ID와 기본·3·4스테이지 해금을 유지한다."
+  ],
+  "implementationNotes": [
+    "discountBy의 friendlyTotemDeaths 및 deployFromZone의 highestCost 선택은 승인 사양을 나타내며 엔진·게임 적용 대기다.",
+    "최고 비용 동률의 선택 방식은 개별 확정되지 않았다. 기존 공통 판정을 먼저 확인한다. 다른 애도 카드의 집계 대상은 카드별 검토한다."
+  ]
+}

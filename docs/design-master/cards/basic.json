@@ -1447,8 +1447,16 @@
       "description": "모든 아군 토템에게 생명력 +2.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "선조 강림 의식",
+      "kind": "spell",
+      "cost": 8,
+      "description": "애도(아군 토템). 내 손에서 비용이 가장 높은 하수인을 소환합니다."
+    },
+    "approval": {
+      "decisionId": "D322",
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
+    }
   },
   {
     "id": "frost_jolt",

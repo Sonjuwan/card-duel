@@ -1822,6 +1822,20 @@
       "status": "REQUESTED",
       "acceptance": "검투사의 장궁의 비용만 7에서 6으로 조정한다. 기존 카드 ID·해금·공격 중 면역, 저격의 현행 사양을 확인한다.",
       "evidence": "cards/d321-hunter-longbow.json"
+    },
+    {
+      "id": "T076",
+      "decisionId": "D322",
+      "relatedDecisionIds": [
+        "D133",
+        "D183"
+      ],
+      "area": "카드",
+      "title": "선조 강림 의식·먼지 악령·갈래 번개 적용과 검증",
+      "doc": "CARD_DESIGN.md",
+      "status": "REQUESTED",
+      "acceptance": "아군 토템 사망 집계와 손패 최고 비용 하수인 소환, 먼지 악령·갈래 번개 과부하 (1), 기존 덱 ID와 해금을 검증한다.",
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
     }
   ]
 }

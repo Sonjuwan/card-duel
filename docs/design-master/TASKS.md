@@ -638,3 +638,5 @@ T002 · D319·D320. 변경 수비대·부족의 소집 관계와 챕터 1 원고
 T070 · D320. 확정 오프닝·15개 지역 요약을 기준으로 제작과 검증 대기. T065는 5·6·13번 원화의 환경 단서를 검증한다. [챕터 1 회의 결정](chapter-one-decisions.md)
 
 T075 · D321 · REQUESTED. 검투사의 장궁 6코 적용과 카드 ID·해금·공격 중 면역 검증 대기. [사냥꾼 카드 결정](cards/d321-hunter-longbow.json)
+
+T076 · D322 · REQUESTED. 선조 강림 의식의 애도·소환, 먼지 악령과 갈래 번개의 과부하 및 정식판 해금·카드 ID 호환을 검증한다. [주술사 3장](cards/d322-shaman-ritual-and-overload.json)

@@ -1150,8 +1150,18 @@
       "description": "질풍. 과부하 (1).",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "먼지 악령",
+      "kind": "minion",
+      "cost": 1,
+      "attack": 2,
+      "health": 2,
+      "description": "질풍. 과부하 (1)."
+    },
+    "approval": {
+      "decisionId": "D322",
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
+    }
   },
   {
     "id": "earth_shock",
@@ -1188,8 +1198,16 @@
       "description": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "갈래 번개",
+      "kind": "spell",
+      "cost": 1,
+      "description": "서로 다른 무작위 적 하수인 둘에게 피해를 2 줍니다. 과부하 (1)."
+    },
+    "approval": {
+      "decisionId": "D322",
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
+    }
   },
   {
     "id": "storm_elemental",

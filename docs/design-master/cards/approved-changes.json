@@ -6892,7 +6892,7 @@
     },
     {
       "id": "dust_wraith",
-      "decisionId": "D263",
+      "decisionId": "D322",
       "before": {
         "id": "dust_wraith",
         "name": "먼지 악령",
@@ -6921,9 +6921,9 @@
         "class": "shaman",
         "rarity": "common",
         "cost": 1,
-        "description": "질풍. 과부하 (2).",
-        "attack": 3,
-        "health": 1,
+        "description": "질풍. 과부하 (1).",
+        "attack": 2,
+        "health": 2,
         "tribe": "elemental",
         "keywords": [
           "windfury"
@@ -6931,15 +6931,15 @@
         "battlecry": [
           {
             "kind": "overload",
-            "amount": 2
+            "amount": 1
           }
         ]
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_243"
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
     },
     {
       "id": "forked_bolt",
-      "decisionId": "D263",
+      "decisionId": "D322",
       "before": {
         "id": "forked_bolt",
         "name": "갈래 번개",
@@ -6967,11 +6967,11 @@
         "class": "shaman",
         "rarity": "common",
         "cost": 1,
-        "description": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2).",
+        "description": "서로 다른 무작위 적 하수인 둘에게 피해를 2 줍니다. 과부하 (1).",
         "effects": [
           {
             "kind": "overload",
-            "amount": 2
+            "amount": 1
           },
           {
             "kind": "damageDistinct",
@@ -6980,7 +6980,7 @@
           }
         ]
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_251"
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
     },
     {
       "id": "storm_elemental",
@@ -10277,6 +10277,48 @@
         ]
       },
       "evidence": "cards/d316-paladin-joust-cards.json"
+    },
+    {
+      "id": "totem_resilience",
+      "decisionId": "D322",
+      "before": {
+        "id": "totem_resilience",
+        "name": "토템의 힘",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 0,
+        "description": "모든 아군 토템에게 생명력 +2.",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "friendlyMinions",
+            "attack": 0,
+            "health": 2,
+            "tribe": "totem"
+          }
+        ]
+      },
+      "after": {
+        "id": "totem_resilience",
+        "name": "선조 강림 의식",
+        "kind": "spell",
+        "class": "shaman",
+        "rarity": "basic",
+        "cost": 8,
+        "description": "애도(아군 토템). 내 손에서 비용이 가장 높은 하수인을 소환합니다.",
+        "effects": [
+          {
+            "kind": "deployFromZone",
+            "zone": "hand",
+            "count": 1,
+            "minCost": 0,
+            "selection": "highestCost"
+          }
+        ],
+        "discountBy": "friendlyTotemDeaths"
+      },
+      "evidence": "cards/d322-shaman-ritual-and-overload.json"
     }
   ],
   "note": "신규 기획 변경 승인만 기록. 각 항목 id, decisionId, before, after(전체 카드 객체; 추가/삭제는 null), evidence 필요. 기존 T2250/T2350은 이미 기준 카탈로그에 포함된 기록이며 재적용 금지."
