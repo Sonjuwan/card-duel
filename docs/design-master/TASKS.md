@@ -763,3 +763,5 @@ T121 · D370 · REQUESTED. 15스테이지 소보스 개방 필요 XP 10배. [사
 T122 · D371 · REQUESTED. 정규전·연습전 진입 시 Adventure 재생. [설계](audio/d269-region-music.json)
 
 T123 · D372 · REQUESTED. 기타 메뉴에 스토리 필요 XP 1/10 전환 버튼. [설계](prairie/d370-story-xp.json)
+
+T124 · D373 · REQUESTED. 지역 보상 카드 도감형 보기. [화면 사양](ui/d373-stage-reward-gallery.json)

@@ -1,0 +1,81 @@
+{
+  "decisionId": "D373",
+  "taskId": "T124",
+  "status": "CONFIRMED",
+  "implementationStatus": "REQUESTED",
+  "scope": "여명의 길목 스테이지 지도에서 여는 지역 보상 카드 창",
+  "entry": "선택한 스테이지 → 지역 보상 카드",
+  "header": {
+    "title": "스테이지 번호 · 지역명",
+    "summary": "소보스 첫 격파 보상 총 N장 · 직업 X장 · 공용 Y장",
+    "afterFirstClear": "보상 획득 완료",
+    "counts": "선택한 스테이지의 실제 보상 목록과 경기용 카드 카탈로그에서 계산한다."
+  },
+  "cards": {
+    "layout": "기존 카드도감 카드 모양을 재사용한다.",
+    "fields": [
+      "삽화",
+      "이름",
+      "마나 비용",
+      "직업색",
+      "등급"
+    ],
+    "mobileLandscape": {
+      "rows": 1,
+      "columns": 4
+    },
+    "largeUi": {
+      "rows": 2,
+      "columns": 4
+    }
+  },
+  "browse": {
+    "filters": [
+      "전체",
+      "직업",
+      "공용"
+    ],
+    "initial": "전체",
+    "order": "지역 보상 목록 순서",
+    "pagination": "하단 좌우 화살표와 현재/전체 페이지를 표시한다. 가로 모바일에서는 좌우 스와이프도 지원한다."
+  },
+  "detail": {
+    "open": "카드를 누르면 전체 효과와 능력치가 보이는 확대 상세를 연다.",
+    "close": "같은 필터와 페이지로 돌아간다.",
+    "back": "보상 창에서 뒤로 가면 같은 스테이지의 지도로 돌아간다."
+  },
+  "examples": [
+    {
+      "stage": 1,
+      "rewards": 16,
+      "classCards": 9,
+      "neutralCards": 7,
+      "mobilePages": 4,
+      "largePages": 2,
+      "firstCards": [
+        "격돌",
+        "대지 충격",
+        "봉화 신호",
+        "저격"
+      ]
+    },
+    {
+      "stage": 15,
+      "rewards": 36,
+      "classCards": 9,
+      "neutralCards": 27,
+      "mobilePages": 9,
+      "largePages": 5
+    }
+  ],
+  "baseline": {
+    "gameVersion": "v0.396.0",
+    "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+    "files": [
+      "apps/client/src/PrairieStageMap.tsx",
+      "apps/client/src/ChapterOneScenes.tsx",
+      "data/prairie/d184.json"
+    ],
+    "observation": "지도 보상 창은 작은 삽화와 이름을 세로 목록으로 표시한다. 지역·카드 보상 배정이나 첫 격파 지급 조건의 변경은 이번 승인 범위 밖이다."
+  }
+}

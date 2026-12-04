@@ -2662,6 +2662,16 @@
         "T121"
       ],
       "acceptance": "기타에서 켜고 끌 수 있고 15개 지역의 XP 표시와 입장 판정이 같은 모드의 목표를 사용한다. 일반 승리당 100 XP 및 기존 진행을 보존한다."
+    },
+    {
+      "id": "T124",
+      "decisionId": "D373",
+      "title": "지역 보상 카드 도감형 보기",
+      "area": "모험 UI",
+      "status": "REQUESTED",
+      "doc": "ui/d373-stage-reward-gallery.json",
+      "acceptance": "15개 지역에서 실제 보상 장수와 직업·공용 분류, 격파 전후 상태를 확인한다. 모바일 4장·큰 화면 8장, 페이지·스와이프, 상세 닫기 후 같은 필터·페이지 및 지도 복귀 후 같은 스테이지가 유지된다.",
+      "evidence": "ui/d373-stage-reward-gallery.json"
     }
   ]
 }

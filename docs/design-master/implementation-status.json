@@ -3919,6 +3919,17 @@
       "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
       "scope": "기타 메뉴 직접 진입과 1/10 전환을 확정했다. 정식판에는 D370의 일반 10배 목표와 두 기준의 전환이 적용되지 않았다.",
       "evidence": "prairie/d370-story-xp.json"
+    },
+    {
+      "id": "I244",
+      "decisionId": "D373",
+      "taskId": "T124",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "area": "모험 UI",
+      "scope": "v0.396.0 지도 보상 창의 세로 목록과 15개 지역 보상 ID를 확인했다. D373은 기획 승인·게임 적용 대기다.",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "evidence": "ui/d373-stage-reward-gallery.json"
     }
   ]
 }
