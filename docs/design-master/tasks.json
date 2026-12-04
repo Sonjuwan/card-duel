@@ -1801,24 +1801,6 @@
         "tests": "verification/2026-12-04/v0389-battle-ui/README.md",
         "evidence": "verification/2026-12-04/v0389-battle-ui/README.md"
       }
-    },
-    {
-      "id": "T073",
-      "decisionId": "D317",
-      "relatedDecisionIds": [
-        "D131",
-        "D132"
-      ],
-      "area": "카드",
-      "title": "사냥꾼 추적 위치 개정 구현",
-      "doc": "CARD_DESIGN.md",
-      "status": "IN_PROGRESS",
-      "acceptance": "전체 덱에서 최대 세 후보를 제시하고 한 장만 할인·이동한다. 중복 카드, 부족한 덱, 선택 중 재개, 상대에게 정보가 새지 않는지 확인한다.",
-      "assignment": {
-        "owner": "작업장 2",
-        "branch": "feature/d317-hunter-tracking",
-        "designBase": "4289c43cff51e2f73fa33da6c5d3048d42f5d934"
-      }
     }
   ]
 }
