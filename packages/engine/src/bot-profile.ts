@@ -47,6 +47,7 @@ export interface BotOptions{
     nodes:number; depth:number; positionCopy?:'plain'; beam?:number; visibleReply?:boolean;
     alternateDevelopmentAndCombat?:boolean;
     visibleCounterLethal?:boolean;
+    confirmProjectedLethal?:boolean;
     valueScheduledBoard?:boolean;
     forecastStartOfTurnClears?:boolean;
     valueDevelopmentDeniedByClear?:boolean|'early-empty'|'early-empty-curve';

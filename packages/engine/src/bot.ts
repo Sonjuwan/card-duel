@@ -730,6 +730,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const sampledResponse=lightSample||sampledRank||openingSearch?.evaluation==='sampled-response';
   const policy=sampledResponse?3:openingSearch?.evaluation==='persistent'?2:settings.policyVersion??(difficulty===25?2:1);
   const adaptive=policy>=2,pairedRisk=policy===3;
+  const confirmProjectedLethal=adaptive||openingSearch?.confirmProjectedLethal===true;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const openingOptions=inOpening||inTransition;
   const apply=openingSearch?.positionCopy==='plain'?applyProjectedAction:applyAction;
@@ -761,11 +762,12 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     }
   }
   const valueFor=(r:GameState,path:Action[]):number=>{
-    if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
+    if(confirmProjectedLethal&&r.phase==='finished'&&r.winner===actor
+        &&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
     const currentValue=boardValue(r) + clearAdjustment(r) + raceAdjustment(r) - overloadAdjustment(r);
     return openingSearch?.valueScheduledBoard&&r.phase==='playing' ? currentValue+scheduledBoardValue(r,actor,w) : currentValue;
   };
-  const trackPath = adaptive || !!memory;
+  const trackPath = confirmProjectedLethal || !!memory;
   const rootStates = memory ? new Map<Action, GameState>() : undefined;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
@@ -776,7 +778,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const path=trackPath?[a]:[],bonus=actionBonus(s,a,actor),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(trackPath?{path}:{})};best.set(a,node);
     rootStates?.set(a,r);
-    if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
+    if(r.phase==='finished'&&r.winner===actor&&(!confirmProjectedLethal||v>90000)){
       if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=best.size;}
       return[a,end];
     }
@@ -877,7 +879,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       const r=legalResult(node.state,actor,a,apply);used++;if(!r)continue;
       const path=trackPath?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
       const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(trackPath?{path}:{})};
-      if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
+      if(r.phase==='finished'&&r.winner===actor&&(!confirmProjectedLethal||v>90000)){
         if(settings.decision)settings.decision.lethal=true;
         return[node.first,...[...best.keys()].filter(a=>a!==node.first),end];
       }

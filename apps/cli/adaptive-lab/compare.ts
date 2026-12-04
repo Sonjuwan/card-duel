@@ -26,6 +26,7 @@ const transfer = experiment === 'opening-pirate-scheduled-board-v033-screen'
   || experiment === 'opening-pirate-scheduled-board-v033-holdout'
   || experiment === 'opening-pirate-scheduled-board-v033-opponent90-screen'
   || experiment === 'opening-pirate-scheduled-board-v033-opponent90-holdout'
+  || experiment === 'opening-pirate-confirm-lethal-v033-opponent90-screen'
   || experiment === 'opening-start-clear-v033-screen'
   || experiment === 'opening-start-clear-v033-coverage-screen'
   || experiment === 'opening-expanded-public-reply-v033-screen'
@@ -265,6 +266,11 @@ const replyModes = {
     balancedAllClassPairs: true, variantOpponents: true, opponentNodes: 90,
     iidAttempt: 22, betting: true, minScoreGain: .05,
     turnSearch: {...integratedOpening, valueScheduledBoard: true}},
+  'opening-pirate-confirm-lethal-v033-opponent90-screen': {...integratedComparison,
+    seed: 0x90c30000, repetitions: 2, ownHero: 'pirate', ownStrategies: ['aggro','midrange','big'],
+    balancedAllClassPairs: true, variantOpponents: true, opponentNodes: 90,
+    referenceSearch: {...integratedOpening, valueScheduledBoard: true},
+    turnSearch: {...integratedOpening, valueScheduledBoard: true, confirmProjectedLethal: true}},
   'opening-start-clear-v033-screen': {...integratedComparison, seed: 0x90510000, repetitions: 2,
     excludeOwnHero: 'pirate', ownStrategies: ['aggro','control'], variantOpponents: true,
     turnSearch: {...integratedOpening, forecastStartOfTurnClears: true}},
