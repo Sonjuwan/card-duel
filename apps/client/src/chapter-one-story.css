@@ -95,20 +95,47 @@
 }
 @keyframes prairie-arrival-pullback{from{scale:1.28}to{scale:1}}
 @keyframes prairie-arrival-reveal{from{opacity:1}to{opacity:0}}
-.prairie-reward-gallery{width:min(94vw,850px);max-height:94dvh}
-.prairie-reward-heading{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .65rem;margin-bottom:.35rem}
-.prairie-reward-heading h3,.prairie-reward-heading p{margin:0}
-.prairie-reward-filters{display:flex;gap:.4rem;margin-bottom:.35rem}
-.prairie-reward-gallery .collection.classic-collection.collection-book{grid-template-columns:repeat(2,minmax(0,1fr))}
-.prairie-reward-gallery .collection-book .collection-leaf{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
-.prairie-reward-gallery .collection-item{width:auto;min-width:0}
+.lobby-dialog.prairie-reward-gallery[open]{
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:4px;box-sizing:border-box;
+  width:min(94dvw,850px);height:min(92dvh,690px);max-height:none;
+  padding:clamp(6px,1.5dvh,12px);overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom;
+}
+.prairie-reward-heading{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3px .65rem;
+}
+.prairie-reward-heading h3,.prairie-reward-heading p{margin:0;line-height:1.2}
+.prairie-reward-heading h3{font-size:clamp(13px,2.5dvh,19px)}
+.prairie-reward-heading p{font-size:clamp(10px,2.05dvh,14px)}
+.prairie-reward-gallery .collection-spread{min-height:0}
+.prairie-reward-gallery .collection.classic-collection.collection-book{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+  min-height:0;min-width:0;align-items:stretch;gap:8px;padding:6px;overflow:hidden;
+}
+.lobby-dialog.prairie-reward-gallery .collection-book[data-book-size]>.collection-leaf{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  align-content:stretch;align-items:stretch;justify-items:stretch;min-width:0;min-height:0;gap:4px;
+}
+.lobby-dialog.prairie-reward-gallery .collection-book[data-book-size="4"]>.collection-leaf{grid-template-rows:minmax(0,1fr)}
+.prairie-reward-gallery .collection-book .collection-item{
+  display:grid;place-items:center;width:auto;min-width:0;min-height:0;container-type:size;
+}
+.lobby-dialog.prairie-reward-gallery .collection-book[data-book-size] .collection-item>.battle-card{
+  width:min(100%,calc((100cqh - 4px) * (var(--full-card-ratio))));
+  height:auto;min-width:0;min-height:0;aspect-ratio:var(--full-card-ratio);touch-action:pinch-zoom;
+}
+.prairie-reward-gallery .collection-book .collection-blank{width:100%;height:100%;min-height:0}
+.lobby-dialog.prairie-reward-gallery .collection-book .battle-card .card-copy{
+  overflow:hidden;line-height:1.25;font-size:clamp(8px,9.4cqi,14px);padding:2px;
+}
+@media (max-width:550px) and (orientation:portrait){
+  .prairie-reward-heading{grid-template-columns:auto minmax(0,1fr)}
+  .prairie-reward-heading p{grid-column:1/-1}
+}
 @media(orientation:landscape) and (max-height:540px){
   .chapter-story[data-first-victory] .chapter-story-image{height:40dvh}
   .chapter-story[data-prairie-arrival] .chapter-story-next{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch}
   .chapter-story[data-prairie-arrival] .chapter-story-image{height:auto;aspect-ratio:16/9}
   .chapter-story[data-prairie-arrival] .chapter-story-copy{align-content:center}
-  .prairie-reward-gallery .collection-book .collection-leaf{grid-template-rows:minmax(0,1fr)}
-  .prairie-reward-gallery .collection-item>.battle-card{height:min(43dvh,175px)}
 }
 @media(prefers-reduced-motion:reduce){
   .chapter-story[data-prairie-arrival="2"][data-animated=true][data-arrival-ready=true] .prairie-arrival-landscape{animation:none}

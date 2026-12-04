@@ -344,11 +344,16 @@ for(const mobile of [false,true]){
     await act(button('지역 보상 카드',map));
     const gallery=page.getByRole('dialog',{name:'지역 보상 카드'});
     assert.equal(await gallery.locator('[data-reward-card]').count(),mobile?4:8);
-    const boxes=await gallery.locator('[data-reward-card]').evaluateAll(cards=>cards.map(card=>{const {x,y}=card.getBoundingClientRect();return [Math.round(x),Math.round(y)];}));
+    const visibleCards=gallery.locator('[data-reward-card] button');
+    const boxes=await visibleCards.evaluateAll(cards=>cards.map(card=>{
+      const {width,height,x,y}=card.getBoundingClientRect();
+      return [Math.round(x),Math.round(y),card.contains(document.elementFromPoint(x+width/2,y+height/2))];
+    }));
     assert.equal(new Set(boxes.map(([x])=>x)).size,4,JSON.stringify(boxes));
     assert.equal(new Set(boxes.map(([,y])=>y)).size,mobile?1:2,JSON.stringify(boxes));
+    assert.ok(boxes.every(([,,hit])=>hit),JSON.stringify(boxes));
     await game.shot(`reward-gallery-${mobile?'mobile':'desktop'}`);
-    await act(button('공용',gallery));
+    assert.equal(await gallery.getByRole('button',{name:/^(전체|직업|공용)$/}).count(),0);
     if(mobile){
       const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
       const session=await game.context.newCDPSession(page);
@@ -357,15 +362,19 @@ for(const mobile of [false,true]){
       for(const ratio of [.65,.48,.33,.18])await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
       await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
       await session.detach();
-      await gallery.getByRole('status').filter({hasText:'2 / 2'}).waitFor();
+      await gallery.getByRole('status').filter({hasText:'2 / 4'}).waitFor();
+      // Allow Chromium's tap suppression after a synthetic swipe to expire.
+      await page.waitForTimeout(650);
     }
     const pageBefore=await gallery.getByRole('status').textContent();
-    await act(gallery.locator('[data-reward-card] button').first());
+    const firstCard=visibleCards.first();
+    const cardId=await firstCard.getAttribute('data-preview-card');
+    await act(firstCard);
     const detail=page.getByRole('dialog',{name:'카드 확대 상세'});
     await detail.waitFor();
+    await detail.locator(`[data-preview-card="${cardId}"]`).first().waitFor();
     await act(button('닫기',detail));
     assert.equal(await gallery.getByRole('status').textContent(),pageBefore);
-    assert.equal(await button('공용',gallery).getAttribute('aria-pressed'),'true');
     await act(button('뒤로',gallery));
     assert.equal(await button('1번 마을 밖 검문소',map).getAttribute('aria-pressed'),'true');
     const before=await game.read();
@@ -510,5 +519,70 @@ test('D375 a migrated visit shows the correct static opening and supports region
   await act(button('챕터 오프닝 다시보기',map));
   await page.locator('[data-chapter-scene="1"]').getByText('돌아온 마차',{exact:true}).waitFor();
   await act(button('오프닝 건너뛰기'));
+  assert.deepEqual(await game.read(),before);
+});
+
+test('D380 the 2nd region gallery fits a 640×296 landscape without vertical panning',{timeout:60000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act,map}=game;
+  await page.setViewportSize({width:640,height:296});
+  await game.home();await game.seed(2);
+  const before=await game.read();
+  await page.evaluate(key=>{
+    localStorage.setItem(key+':arrivals','[1,2]');
+    localStorage.setItem(key+':pasture-opening-v2','seen');
+  },key);
+  await game.home();await game.reach();
+  await act(button('지역 보상 카드',map));
+  const gallery=page.getByRole('dialog',{name:'지역 보상 카드'});
+  const status=gallery.getByRole('status');
+  assert.match(await gallery.getByRole('heading',{name:'2 · 바람의 목초지',exact:true}).innerText(),/바람의 목초지/);
+  assert.equal(await gallery.getByRole('button',{name:/^(전체|직업|공용)$/}).count(),0);
+  const read=()=>gallery.evaluate(dialog=>{
+    const book=dialog.querySelector('.collection-book');
+    const spread=dialog.querySelector('.collection-spread');
+    const edge=dialog.getBoundingClientRect();
+    const leaf=book.getBoundingClientRect();
+    const nodes=[...dialog.querySelectorAll('[data-reward-card] .battle-card, .book-edge, .book-page-status')];
+    const bottom=el=>el.getBoundingClientRect().bottom;
+    return {height:dialog.clientHeight,scrollHeight:dialog.scrollHeight,
+      scrollTop:[dialog.scrollTop,spread.scrollTop,book.scrollTop,window.scrollY],
+      allInView:nodes.every(el=>{
+        const r=el.getBoundingClientRect();
+        return r.width>0&&r.height>0&&r.left>=edge.left&&r.right<=edge.right&&r.top>=edge.top&&bottom(el)<=edge.bottom;
+      }),
+      cardsInBook:[...book.querySelectorAll('.battle-card')].every(el=>bottom(el)<=leaf.bottom),
+    };
+  });
+  const initial=await read();
+  assert.ok(initial.allInView&&initial.cardsInBook,JSON.stringify(initial));
+  assert.equal(initial.scrollHeight,initial.height,JSON.stringify(initial));
+  const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
+  const cdp=await game.context.newCDPSession(page);
+  const point=ratio=>({x:bounds.x+bounds.width*.35,y:bounds.y+bounds.height*ratio});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(.82)]});
+  for(const ratio of [.68,.50,.31,.13])await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await cdp.detach();
+  assert.deepEqual((await read()).scrollTop,initial.scrollTop);
+  assert.equal(await status.innerText(),'1 / 4');
+  await game.shot('reward-gallery-640x296');
+  // The next tap is a separate gesture after Chromium's post-swipe guard.
+  await page.waitForTimeout(650);
+  const listed=[];
+  for(let n=0;n<4;n++){
+    await status.filter({hasText:`${n+1} / 4`}).waitFor();
+    listed.push(...await gallery.locator('[data-reward-card]').evaluateAll(cards=>cards.map(card=>card.getAttribute('data-reward-card'))));
+    assert.ok((await read()).allInView);
+    if(n<3)await act(button('다음 페이지',gallery));
+  }
+  assert.deepEqual(listed,prairieStage(2).rewards);
+  assert.equal(await status.innerText(),'4 / 4');
+  await act(gallery.locator('[data-reward-card] button').first());
+  const detail=page.getByRole('dialog',{name:'카드 확대 상세'});
+  await detail.waitFor();
+  await act(button('닫기',detail));
+  assert.equal(await status.innerText(),'4 / 4');
+  await act(button('뒤로',gallery));
+  assert.equal(await button('2번 바람의 목초지',map).getAttribute('aria-pressed'),'true');
   assert.deepEqual(await game.read(),before);
 });

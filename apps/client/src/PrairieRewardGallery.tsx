@@ -4,15 +4,12 @@ import {BattleCard} from './battle-pieces.tsx';
 import {CollectionBook,CollectionDetailDialog,showCollectionDetail} from './collection-book.tsx';
 
 const compactLandscape='(orientation:landscape) and (max-height:540px)';
-const filters={all:'전체',hero:'직업',neutral:'공용'} as const;
-type Filter=keyof typeof filters;
 
 export function PrairieRewardGallery({stage,name,rewardIds,cleared,catalog,label='지역 보상 카드'}:{
   stage:number;name:string;rewardIds:readonly string[];cleared:boolean;catalog:Catalog;label?:string;
 }){
   const gallery=useRef<HTMLDialogElement>(null);
   const detail=useRef<HTMLDialogElement>(null);
-  const [filter,setFilter]=useState<Filter>('all');
   const [page,setPage]=useState(0);
   const [inspected,setInspected]=useState<Card>();
   const [size,setSize]=useState(()=>window.matchMedia(compactLandscape).matches?4:8);
@@ -24,8 +21,7 @@ export function PrairieRewardGallery({stage,name,rewardIds,cleared,catalog,label
   },[]);
   const cards=rewardIds.map(id=>catalog[id]).filter((card):card is Exclude<Card,{kind:'coin'}>=>!!card&&card.kind!=='coin');
   const neutralCount=cards.filter(card=>card.class==='neutral').length;
-  const filtered=cards.filter(card=>filter==='all'||(card.class==='neutral')===(filter==='neutral'));
-  const pages=Math.max(1,Math.ceil(filtered.length/size));
+  const pages=Math.max(1,Math.ceil(cards.length/size));
   const current=Math.min(page,pages-1);
   return <>
     <button type="button" className="secondary" onClick={()=>gallery.current?.showModal()}>{label}</button>
@@ -36,11 +32,7 @@ export function PrairieRewardGallery({stage,name,rewardIds,cleared,catalog,label
         <p>소보스 첫 격파 보상 총 {cards.length}장 · 직업 {cards.length-neutralCount}장 · 공용 {neutralCount}장
           {cleared&&' · 보상 획득 완료'}</p>
       </header>
-      <div className="prairie-reward-filters" role="group" aria-label="보상 카드 분류">
-        {(Object.keys(filters) as Filter[]).map(key=><button key={key} type="button" aria-pressed={filter===key}
-          onClick={()=>{setFilter(key);setPage(0);}}>{filters[key]}</button>)}
-      </div>
-      <CollectionBook cards={filtered.slice(current*size,(current+1)*size)} size={size}
+      <CollectionBook cards={cards.slice(current*size,(current+1)*size)} size={size}
         paging={{page:current,pages,label:`${current+1} / ${pages}`,onPage:setPage}}
         renderCard={card=><div className="collection-item" key={card.id} data-reward-card={card.id}>
           <BattleCard card={card} enabled onClick={()=>{setInspected(card);showCollectionDetail(detail.current,null);}}/>
