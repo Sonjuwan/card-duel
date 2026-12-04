@@ -3040,7 +3040,7 @@
       "area": "모험 UI",
       "status": "VERIFIED",
       "doc": "ui/d373-stage-reward-gallery.json",
-      "acceptance": "15개 지역에서 실제 보상 장수와 직업·공용 분류, 격파 전후 상태를 확인한다. 모바일 4장·큰 화면 8장, 페이지·스와이프, 상세 닫기 후 같은 필터·페이지 및 지도 복귀 후 같은 스테이지가 유지된다.",
+      "acceptance": "15개 지역에서 실제 보상 장수와 직업·공용 장수 요약, 격파 전후 상태를 확인한다. 모바일 4장·큰 화면 8장을 세로 스크롤 없이 표시한다. 페이지 이동·스와이프, 상세 닫기 후 같은 페이지 및 지도 복귀 후 같은 스테이지를 유지한다.",
       "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
       "assignment": {
         "workshop": "코덱스 개발장 1",
@@ -3049,9 +3049,9 @@
         "status": "VERIFIED",
         "scope": "승인된 지역 보상 카드 도감형 보기의 구현 또는 남은 검증"
       },
-      "verification": "공개판 PC 2×4·가로 844×390 1×4, 필터·페이지·카드 확대와 동일 결말·지도 복귀 확인.",
+      "verification": "공개 작은 가로 640×296·844×390과 PC 1280×800에서 세로 스크롤 제거, 페이지 조작, 카드 확대 및 복귀를 확인했다. 2지역의 보상 16장과 첫 소보스 보상 지급·해금을 검증했다.",
       "pending": [
-        "실물 터치"
+        "실물 Android·iPhone 터치"
       ],
       "implementation": {
         "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
@@ -3062,10 +3062,27 @@
       },
       "galleryLayoutFollowUp": {
         "decisionId": "D380",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t124-scroll-free-rewards",
-        "designCommit": "40ec68f949b4208af775285c6fe03d0877a5dce2"
+        "designCommit": "40ec68f949b4208af775285c6fe03d0877a5dce2",
+        "scope": "지역 보상 창의 전체·직업·공용 필터를 제거하고 카드와 페이지 조작을 세로 스크롤 없이 표시한다. 직업·공용 장수 요약과 목록 순서, 좌우 넘기기, 확대와 복귀를 유지한다.",
+        "verification": "공개 작은 가로 640×296·844×390과 PC 1280×800에서 세로 스크롤 제거, 페이지 조작, 카드 확대 및 복귀를 확인했다. 2지역의 보상 16장과 첫 소보스 보상 지급·해금을 검증했다.",
+        "deployment": {
+          "gameVersion": "v0.399.0",
+          "cardVersion": "v0.34.0",
+          "designCommit": "ea17d16132649bc25f5de1d9edf76012ad591972",
+          "sourceCommit": "f84f75412af8644d2c4b0ebd5379712f4fc6e3ef",
+          "deploymentCommit": "eabf6d8aafa9e1f956ba4c8add96ab6396a7e7b3",
+          "release": "73a1b234c6e7cbd3b3c5c5d3c8a2df91f97cd4354ebe34fc94b76e21f333d211",
+          "branch": "release/v0.399.0",
+          "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+          "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47402167514",
+          "evidence": "verification/2026-12-05/v0399-regional-reward-layout/README.md"
+        },
+        "pending": [
+          "실물 Android·iPhone 터치"
+        ]
       }
     },
     {

@@ -3986,8 +3986,29 @@
         "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       },
       "pending": [
-        "실물 터치"
-      ]
+        "실물 Android·iPhone 터치"
+      ],
+      "galleryLayoutFollowUp": {
+        "decisionId": "D380",
+        "state": "VERIFIED",
+        "scope": "지역 보상 창의 전체·직업·공용 필터를 제거하고 카드와 페이지 조작을 세로 스크롤 없이 표시한다. 직업·공용 장수 요약과 목록 순서, 좌우 넘기기, 확대와 복귀를 유지한다.",
+        "verification": "공개 작은 가로 640×296·844×390과 PC 1280×800에서 세로 스크롤 제거, 페이지 조작, 카드 확대 및 복귀를 확인했다. 2지역의 보상 16장과 첫 소보스 보상 지급·해금을 검증했다.",
+        "deployment": {
+          "gameVersion": "v0.399.0",
+          "cardVersion": "v0.34.0",
+          "designCommit": "ea17d16132649bc25f5de1d9edf76012ad591972",
+          "sourceCommit": "f84f75412af8644d2c4b0ebd5379712f4fc6e3ef",
+          "deploymentCommit": "eabf6d8aafa9e1f956ba4c8add96ab6396a7e7b3",
+          "release": "73a1b234c6e7cbd3b3c5c5d3c8a2df91f97cd4354ebe34fc94b76e21f333d211",
+          "branch": "release/v0.399.0",
+          "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+          "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47402167514",
+          "evidence": "verification/2026-12-05/v0399-regional-reward-layout/README.md"
+        },
+        "pending": [
+          "실물 Android·iPhone 터치"
+        ]
+      }
     },
     {
       "id": "I245",

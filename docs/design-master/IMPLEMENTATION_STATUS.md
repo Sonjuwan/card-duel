@@ -1096,3 +1096,5 @@ I253 · T129 · D383 · DOCUMENTED. 정식판은 story와 일반 play를 구분�
 I254 · T130 · D384 · DOCUMENTED. v0.398.0에는 coin 행동이 있으나 packages/protocol.ts의 일반 공개 판정은 summon·spell·weapon만 포함한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
 
 I255 · T131 · D385 · DOCUMENTED. v0.398.0 재생 경로는 근접 예약의 경과 시간을 준비에서 차감한다. D266·D267은 무기와 지정 영능 발사점을 규정한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+
+I244 · T124 · D380 · VERIFIED · v0.399.0. 공개 작은 가로 640×296·844×390과 PC 1280×800에서 세로 스크롤 제거, 페이지 조작, 카드 확대 및 복귀를 확인했다. 2지역의 보상 16장과 첫 소보스 보상 지급·해금을 검증했다. 실물 Android·iPhone 터치는 미확인이다. [검증과 공개 화면](verification/2026-12-05/v0399-regional-reward-layout/README.md)
