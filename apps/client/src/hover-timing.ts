@@ -41,7 +41,12 @@ export function createHoverTiming<T>(publish:(value:T|null)=>void,clock={set:(fn
   }
   function pin(key:string,read:()=>T|null){clear();const value=read();if(value===null)return;current=key;reader=read;opened=true;pinned=true;publish(value);}
   function leave(key:string){if(!pinned)clear(key);}
-  function dismissPinned(){if(pinned)clear();}
+  function dismissPinned(){
+    if(!pinned)return null;
+    const value=reader?.()??null;
+    clear();
+    return value;
+  }
   /** Refresh a visible preview in place when the server updates attack/health,
    * without bypassing the original dwell time or exposing removed cards. */
   function refresh(){

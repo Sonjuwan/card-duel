@@ -468,6 +468,7 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   const page=await context.newPage();
   const cards=JSON.parse(readFileSync(new URL('../../../data/cards/v0.23.0.json',import.meta.url),'utf8'));
   await page.addInitScript(deck=>{
+    localStorage.setItem('runehall-tutorial-v3',JSON.stringify({version:3,seen:true,started:false,current:0,completed:[],skipped:true,finished:false}));
     window.touchActions=[];
     window.dragHitReads=null;
     const elementFromPoint=document.elementFromPoint.bind(document);
@@ -508,10 +509,12 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   await first.tap();
   await page.locator('[data-hover-preview]').waitFor();
   assert.deepEqual(await first.boundingBox(),firstGeometry);
-  await first.tap();
+  await field.tap({position:{x:30,y:10}});
+  await page.locator('[data-hover-preview]').waitFor({state:'detached'});
+  assert.equal(await hand.getAttribute('aria-expanded'),'true');
+  assert.ok(await first.isVisible());
   await field.tap({position:{x:30,y:10}});
   await first.waitFor({state:'hidden'});
-  await page.locator('[data-hover-preview]').waitFor({state:'detached'});
   const pointer=await context.newCDPSession(page);
   const drag=async(source,target,beforeRelease)=>{
     const from=await source.boundingBox(),to=await target.boundingBox();
@@ -576,11 +579,12 @@ test('touch drag plays a minion and targeted spell while turn end waits in the q
   assert.ok(await reveal.locator('.battle-card .card-copy').isVisible());
   const geometry=await reveal.evaluate(el=>{
     const rect=el.getBoundingClientRect(),rail=document.querySelector('.arena-left').getBoundingClientRect();
-    return {left:rect.left,width:rect.width,gap:rect.left-rail.right,center:rect.x+rect.width/2,clickThrough:getComputedStyle(el).pointerEvents,duration:getComputedStyle(el.firstElementChild).animationDuration};
+    return {left:rect.left,width:rect.width,gap:rect.left-rail.right,center:rect.x+rect.width/2,clickThrough:getComputedStyle(el).pointerEvents,lifetime:parseFloat(el.style.getPropertyValue('--summon-reveal-time')),animationEnd:Math.max(...el.firstElementChild.getAnimations().map(a=>a.effect.getComputedTiming().endTime))};
   });
   assert.ok(geometry.gap>=5&&geometry.center<780/2&&geometry.width>=165,JSON.stringify(geometry));
   assert.equal(geometry.clickThrough,'none');
-  assert.equal(geometry.duration,'3s');
+  assert.ok(geometry.lifetime>0);
+  assert.equal(geometry.animationEnd,geometry.lifetime);
   assert.ok(Math.abs(opponentPosition.x-geometry.left)<1);
   assert.equal(await hand.getAttribute('aria-expanded'),'true');
   const pending=page.locator('.own-hand button[data-preview-card="mana_wyrm"]');

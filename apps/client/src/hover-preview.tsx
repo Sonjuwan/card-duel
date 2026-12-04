@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { createHoverTiming } from './hover-timing.ts';
+import { createHoverTiming, independentActivation } from './hover-timing.ts';
 import { HoverContext } from './hover-context.ts';
 import type { CardPreview } from './hover-context.ts';
 import { CardFace,cardDetailDescription, factionLabel, cardKindLabel, minionTags } from './battle-pieces.tsx';
@@ -43,10 +43,32 @@ export function HoverPreviewProvider({children,resetKey,refreshKey,enabled=true,
   useLayoutEffect(()=>{controls.refresh();},[controls,refreshKey]);
   useEffect(()=>{
     if(!enabled)return;
-    const close=()=>controls.clear(),outside=()=>controls.dismissPinned(),key=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};
+    let dismissPointer:number|undefined;
+    const close=()=>{dismissPointer=undefined;controls.clear();};
+    const key=(e:KeyboardEvent)=>{if(e.key==='Escape')close();};
+    const outside=(e:PointerEvent)=>{
+      if(!e.isPrimary)return;
+      dismissPointer=undefined;
+      const pinned=controls.dismissPinned();
+      if(!pinned?.fromHand||e.pointerType!=='touch'||(e.target instanceof Element&&e.target.closest('.battle-hand [data-preview-card]')))return;
+      // This contact dismisses the hand preview. Its release and compatibility
+      // click must not fold the hand, toggle a control or end the turn.
+      dismissPointer=e.pointerId;
+      e.preventDefault();e.stopPropagation();
+    };
+    const release=(e:PointerEvent)=>{
+      if(e.pointerId!==dismissPointer)return;
+      e.preventDefault();e.stopPropagation();
+    };
+    const click=(e:MouseEvent)=>{
+      if(dismissPointer===undefined||independentActivation(e))return;
+      dismissPointer=undefined;e.preventDefault();e.stopPropagation();
+    };
+    window.addEventListener('pointerup',release,true);
+    window.addEventListener('click',click,true);
     window.addEventListener('pointerdown',outside,true);window.addEventListener('blur',close);window.addEventListener('keydown',key);window.addEventListener('resize',close);
     window.addEventListener('dragstart',close,true);document.addEventListener('visibilitychange',close);
-    return()=>{window.removeEventListener('pointerdown',outside,true);window.removeEventListener('blur',close);window.removeEventListener('keydown',key);window.removeEventListener('resize',close);window.removeEventListener('dragstart',close,true);document.removeEventListener('visibilitychange',close);controls.clear();};
+    return()=>{window.removeEventListener('pointerup',release,true);window.removeEventListener('click',click,true);window.removeEventListener('pointerdown',outside,true);window.removeEventListener('blur',close);window.removeEventListener('keydown',key);window.removeEventListener('resize',close);window.removeEventListener('dragstart',close,true);document.removeEventListener('visibilitychange',close);controls.clear();};
   },[controls,enabled]);
   return <HoverContext.Provider value={enabled?controls:null}>{children}{enabled&&preview&&typeof document!=='undefined'&&createPortal(<CardHoverPanel preview={preview} battleCatalog={battleCatalog}/>,document.body)}</HoverContext.Provider>;
 }

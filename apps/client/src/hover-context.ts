@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useId, useRef } from 'react';
 import type {PointerEvent} from 'react';
 import {createTouchPreviewGuard,independentActivation} from './hover-timing.ts';
 import type { Inspectable } from './battle-pieces.tsx';
-export type CardPreview = {item:Inspectable;side:'left'|'right'};
+export type CardPreview = {item:Inspectable;side:'left'|'right';fromHand?:boolean};
 export type HoverControls={start:(key:string,read:()=>CardPreview|null,delay?:number)=>void;clear:(key?:string)=>void;pin:(key:string,read:()=>CardPreview|null)=>void;leave:(key:string)=>void};
 export const HoverContext=createContext<HoverControls|null>(null);
 
@@ -14,7 +14,7 @@ export function useCardHover(item:Inspectable|null,holdDelay?:number,tapInspect=
   const read=(element:HTMLElement):(()=>CardPreview|null)=>()=>{
     if(!element.isConnected||!latest.current)return null;
     const bounds=element.getBoundingClientRect();
-    return{item:latest.current,side:bounds.left+bounds.width/2<window.innerWidth/2?'right':'left'};
+    return{item:latest.current,fromHand:!!element.closest('.battle-hand'),side:bounds.left+bounds.width/2<window.innerWidth/2?'right':'left'};
   };
   const start=(element:HTMLElement,delay?:number)=>context?.start(key,read(element),delay);
   const guard=useRef<ReturnType<typeof createTouchPreviewGuard>|null>(null);if(!guard.current)guard.current=createTouchPreviewGuard(holdDelay);

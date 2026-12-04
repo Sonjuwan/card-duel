@@ -1442,14 +1442,17 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
 .frost-aim marker path { fill:#e1faff }
 
 @media (orientation:landscape) {
+  .game-main .duel-screen .arena-field .hero-zone {
+    --hero-side-offset:calc(12dvh + clamp(5px,1.5dvh,12px));
+  }
   .game-main .duel-screen .arena-field .hero-zone .hero-center {
     position:absolute;left:50%;top:50%;translate:-50% -50%;
   }
   .game-main .duel-screen .arena-field .hero-zone .hero-power {
-    position:absolute;left:calc(50% + 12dvh);right:auto;top:50%;translate:0 -50%;margin:0;
+    position:absolute;left:calc(50% + var(--hero-side-offset));right:auto;top:50%;translate:0 -50%;margin:0;
   }
   .game-main .duel-screen .arena-field .hero-zone .weapon-slot {
-    position:absolute;right:calc(50% + 12dvh);left:auto;top:50%;translate:0 -50%;margin:0;
+    position:absolute;right:calc(50% + var(--hero-side-offset));left:auto;top:50%;translate:0 -50%;margin:0;
   }
 }
 @media (orientation:landscape) and (max-height:540px) {
@@ -1478,6 +1481,9 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   overflow:hidden;container-type:size;
 }
 /* Keep all four corners at one scale while the centre and edge strips fill the table. */
+.classic-mulligan .prairie-battle-scenery::after {
+  content:'';position:absolute;inset:0;background:#21190e40;
+}
 .prairie-battle-scenery::before {
   content:'';position:absolute;inset:0;
   border-image-source:var(--prairie-board-image);
@@ -1500,7 +1506,10 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
 
 /* D278 and D292 share the public opponent slots. */
 .game-main .battle .enemy-hero-zone :is(.hero-power,.weapon-slot) {
-  background: #29232b;
+  background:transparent;opacity:1;
+}
+.game-main .battle .enemy-hero-zone :is(.power-medallion,.weapon-medallion) {
+  background-color:#29232b;border-radius:50%;opacity:1;
 }
 .game-main .battle .enemy-hero-zone .power-spent-face {
   position: absolute; inset: 0; z-index: 1; display: grid; place-items: center;

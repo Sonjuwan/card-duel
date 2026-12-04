@@ -50,8 +50,13 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
   }
   await activate(button('시작',picker));
   await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+  const mulligan=page.locator('.phase-mulligan[data-prairie-board="1"] .classic-mulligan .prairie-battle-scenery');
+  const readBoardImage=el=>getComputedStyle(el,'::before').borderImageSource;
+  const mulliganImage=await mulligan.evaluate(readBoardImage);
+  assert.ok(mulliganImage.startsWith('url('));
   await activate(button(/^확정/));
   await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+  assert.equal(await page.locator('.classic-table .prairie-battle-scenery').evaluate(readBoardImage),mulliganImage);
   const layout=await page.evaluate(()=>{
     const inspect=selector=>{
       const el=document.querySelector(selector);
@@ -105,7 +110,17 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
     const columns=await mana.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     const rows=await mana.evaluate(el=>getComputedStyle(el).gridTemplateRows.split(' ').length);
     assert.deepEqual([columns,rows],[2,5]);
-    await toggle.tap();
+    const card=page.locator('.battle-hand [data-preview-card]').last();
+    const preview=page.locator('[data-hover-preview]');
+    await card.tap({force:true});
+    await preview.waitFor();
+    await button('턴 종료').tap();
+    await preview.waitFor({state:'detached'});
+    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+    assert.equal((await read()).revision,checkpoint.revision);
+    const emptyRow=page.locator('.enemy-board');
+    const row=await emptyRow.boundingBox();
+    await emptyRow.tap({position:{x:row.width*.67,y:row.height*.62}});
     await page.locator('.own-hand[data-hand-open="false"]').waitFor();
   }
   await activate(button('턴 종료'));
