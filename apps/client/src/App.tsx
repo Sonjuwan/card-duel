@@ -22,6 +22,7 @@ import {useDeckEditMotion} from './deck-edit-motion.ts';
 import {ToastNotice} from './ToastNotice.tsx';
 import {InlineOfflineNotice,OfflineStatus} from './OfflineStatus.tsx';
 import {AudioMixer} from './AudioMixer.tsx';
+import {useChapterScore} from './chapter-music.ts';
 import {LobbyDialog} from './lobby-dialog.tsx';
 import { deckManaCurveLabel } from './deck-curve-label.ts';
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -832,6 +833,8 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     setMotionStored(saveBackgroundMotion(enabled));
   };
   const world=integratedUi&&!room&&!dawnPlaying?dawnLandscape():onHome?homeTheme(activeProfile,localGrowth):undefined;
+  useChapterScore(integratedUi&&!room&&!dawnPlaying?
+    lobbyView==='home'?'main':lobbyView==='catalog'?'catalog':lobbyView==='decks'?'deck':undefined:undefined);
   const wallpaperButton=<button type="button" className="rh-open-wallpaper" onClick={event=>wallpaper.enter(event.currentTarget)}>배경화면 보기</button>;
 
   const playerHero=room?.state?.self.heroClass;

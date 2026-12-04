@@ -9,6 +9,7 @@ import {dawnLandscape} from './world-themes.ts';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
 import {ClassicNamesContext,displayCardName} from './card-names.ts';
 import {LocalCardArt} from './local-art.tsx';
+import {useChapterScore} from './chapter-music.ts';
 import './chapter-one-story.css';
 
 const openingArt=import.meta.glob<string>('./assets/chapter-one/*.webp',{eager:true,import:'default',query:'?inline'});
@@ -50,6 +51,7 @@ export function ChapterRewardCard({card,id}:{card?:Card;id:string}){
 
 export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone}:{stage:number;animated:boolean;rewardIds:readonly string[];catalog:Catalog;onDone:()=>void}){
   const story=chapterOneStage(stage);
+  useChapterScore(stage===12?'stage-12':undefined);
   useEffect(()=>{if(stage===12)playChapterFoley(railingClip);return stopBattleSound;},[stage]);
   return <section className="chapter-story" data-first-victory={stage} aria-label={`${story.name} 첫 승리`} data-animated={animated}>
     <button type="button" className="chapter-story-next" aria-label="이야기를 읽고 초원길로 돌아가기" onClick={onDone}>

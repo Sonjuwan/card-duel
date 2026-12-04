@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import {MusicCredits} from './MusicCredits.tsx';
 
 export type WayruneMenuDestination='playMenu'|'decks'|'catalog'|'quests'|'more'|'slots'|'rank'|'growth'|'developer'|'dawn'|'dawnArena';
 
@@ -22,7 +23,7 @@ export function WayruneMenus({view,open,fullscreen,update,wallpaper}:{
   return <section className="wayrune-menu" aria-label="기타">
     <h2>기타</h2>
     <div className="wayrune-menu-grid">{entries([['slots','슬롯 선택'],['rank','전적·등급'],['growth','직업별 성장'],['developer','개발자 모드']])}
-      <div className="rh-fullscreen" ref={fullscreen}/>{wallpaper}{update}
+      <div className="rh-fullscreen" ref={fullscreen}/>{wallpaper}{update}<MusicCredits/>
     </div>
   </section>;
 }

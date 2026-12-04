@@ -22,6 +22,8 @@
 }
 @media(prefers-reduced-motion:reduce){.chapter-story[data-animated=true] .chapter-story-image img{animation:none}}
 .chapter-story-rewards{display:flex;gap:.7em;align-items:center;flex-wrap:wrap;padding:.55em .75em;color:#f8deaa;background:#241b1b}
+.chapter-music-credits{display:grid;gap:.55em;padding-inline-start:1.1em}
+.chapter-music-credits small{display:block}
 .chapter-reward-card{display:flex;align-items:center;gap:.45em;margin-block:.15em}
 .chapter-reward-art{position:relative;width:clamp(26px,5dvh,38px);aspect-ratio:1;flex:none;border-radius:5px;overflow:hidden}
 .game-main .duel-screen.preview-compact .arena-field .enemy-hero-zone .battle-dialogue-captions:has([data-opponent-bubble]){

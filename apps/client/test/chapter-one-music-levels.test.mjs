@@ -1,0 +1,242 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {test} from 'node:test';
+import {chromium} from 'playwright';
+import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
+import {prairieStage,prairieVersion} from '../../../packages/campaign/prairie.ts';
+import score from '../../../data/prairie/music/soundtrack.json' with {type:'json'};
+
+const key='card-duel-ui-preview-slot-1:card-duel-prairie-v1';
+const evidence=process.env.WAYRUNE_EVIDENCE;
+const trackName=stage=>'stage-'+String(stage).padStart(2,'0');
+async function openBrowser(t,mobile){
+  let url=process.env.WAYRUNE_VERIFY_URL;
+  if(!url){
+    const server=createSoloAppServer();
+    server.prependListener('request',req=>{req.url=req.url.replace(/^\/ui-preview(?=\/)/,'');});
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    t.after(()=>{server.closeAllConnections();server.close();});
+    url=`http://127.0.0.1:${server.address().port}/ui-preview/`;
+  }
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined,args:['--ignore-certificate-errors']});
+  t.after(()=>browser.close());
+  const context=await browser.newContext({viewport:mobile?{width:768,height:355}:{width:1280,height:800},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1});
+  await context.addInitScript(key=>{
+    const tutorial='runehall-tutorial-v3';
+    if(!localStorage.getItem(tutorial))localStorage.setItem(tutorial,JSON.stringify({version:3,seen:true,started:false,current:0,completed:[],finished:false,skipped:true}));
+    localStorage.setItem(key+':chapter-one-opening','seen');
+    const native=AudioContext.prototype.createDynamicsCompressor;
+    AudioContext.prototype.createDynamicsCompressor=function(){
+      const compressor=native.call(this),destination=this.createMediaStreamDestination();
+      compressor.connect(destination);
+      window.captureMix=async ()=>{
+        const chunks=[],recorder=new MediaRecorder(destination.stream,{mimeType:'audio/webm;codecs=opus'});
+        recorder.ondataavailable=event=>chunks.push(event.data);
+        recorder.start();
+        return ()=>new Promise(resolve=>{
+          recorder.onstop=async()=>resolve(Array.from(new Uint8Array(await new Blob(chunks).arrayBuffer())));
+          recorder.stop();
+        });
+      };
+      return compressor;
+    };
+    const start=AudioBufferSourceNode.prototype.start;
+    window.soundStarts=[];
+    AudioBufferSourceNode.prototype.start=function(...args){
+      if(this.buffer?.duration)window.soundStarts.push({duration:this.buffer.duration,at:performance.now(),
+        musicTime:document.querySelector('audio')?.currentTime});
+      return start.apply(this,args);
+    };
+  },key);
+  const page=await context.newPage(),errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.setDefaultTimeout(14000);
+  t.after(()=>assert.deepEqual(errors,[]));
+  const button=(name,root=page)=>root.getByRole('button',{name,exact:typeof name==='string'});
+  const act=locator=>mobile?locator.tap():locator.click();
+  const home=()=>page.goto(url,{waitUntil:'domcontentloaded'});
+  const map=page.getByRole('region',{name:'모험 · 여명의 길목'});
+  const seed=async (stage,boss=false,prior={})=>{
+    const progress={stage,cleared:stage-1,xp:boss?prairieStage(stage).xp:0,attempt:0,seed:2193};
+    await page.evaluate(({key,save})=>localStorage.setItem(key,JSON.stringify(save)),
+      {key,save:{schema:1,version:prairieVersion,revision:1,progress,...prior}});
+  };
+  const reach=async()=>{
+    await act(button('플레이'));
+    await act(button('모험'));
+    if(await button('여명의 길목').isVisible())await act(button('여명의 길목'));
+    await map.waitFor();
+  };
+  const choose=async boss=>{
+    await act(button(boss?'소보스 · 덱 선택':'덱 선택',map));
+    const picker=page.getByRole('dialog',{name:'초원길 덱 선택'});
+    await act(picker.locator('[data-picker-action=basic]'));
+    await act(button('해적',picker));
+    await act(button('시작',picker));
+    await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+  };
+  const read=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+  const playing=async id=>{
+    const track=score[id];
+    const handle=await page.waitForFunction(({id,file,seconds})=>{
+      const audio=document.querySelector(`audio[data-chapter-music="${id}"]`);
+      return audio&&!audio.paused&&!audio.loop&&audio.currentTime>.1&&
+        Math.abs(audio.duration-seconds)<.45&&audio.currentSrc.endsWith('/'+file)&&audio.duration;
+    },{id,file:track.file,seconds:track.durationSeconds});
+    assert.equal(await page.locator('audio[data-chapter-music]').count(),1);
+    return Number(await handle.jsonValue());
+  };
+  const shot=async name=>{
+    if(!evidence)return;
+    await mkdir(evidence,{recursive:true});await page.screenshot({path:`${evidence}/${name}.jpg`,type:'jpeg',quality:82});
+  };
+  const record=()=>page.evaluate(async()=>{window.endMix=await window.captureMix();});
+  const saveRecording=async name=>{
+    if(!evidence)return;
+    const bytes=await page.evaluate(()=>window.endMix());
+    assert.ok(bytes.length>1000);
+    await mkdir(evidence,{recursive:true});await writeFile(`${evidence}/${name}.webm`,Buffer.from(bytes));
+  };
+  return {url,context,page,button,act,home,map,seed,reach,choose,read,playing,record,saveRecording,shot};
+}
+
+for(const [first,last,mobile] of [[1,8,false],[9,15,true]]){
+  test(`D352/D353 actual new battles at stages ${first}–${last}`,{timeout:300000},async t=>{
+    const game=await openBrowser(t,mobile);
+    await game.home();
+    for(let stage=first;stage<=last;stage++){
+      for(const boss of [false,true]){
+        await game.seed(stage,boss);
+        await game.home();await game.reach();await game.choose(boss);
+        const {pending}=await game.read(),expected=Math.ceil(stage/3);
+        assert.equal(pending.ticket.kind,boss?'boss':'regular');
+        assert.equal(pending.checkpoint.input.difficulty,expected);
+        assert.equal(pending.checkpoint.input.practiceOpponentDeck.cards.length,30);
+        if(boss){
+          assert.equal(pending.ticket.exclusiveIds.length,4);
+          assert.equal(pending.checkpoint.input.campaignSeats[1].power.prairieStage,stage);
+          assert.equal(await game.page.locator('audio[data-chapter-music]').count(),0);
+          t.diagnostic(`stage ${stage} boss Lv.${expected}`);
+        }else{
+          assert.equal(score[trackName(stage)].stageName,prairieStage(stage).name);
+          t.diagnostic(`stage ${stage} regular Lv.${expected} · ${score[trackName(stage)].title} · ${(await game.playing(trackName(stage))).toFixed(2)} s`);
+        }
+      }
+    }
+  });
+}
+test('D343/D349 scores persist through actual deck edit and collection changes',{timeout:80000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  await game.home();
+  assert.equal(await page.locator('audio[data-chapter-music=main]').evaluate(audio=>audio.paused),true);
+  await page.getByRole('heading',{name:'WAYRUNE'}).click();
+  await game.playing('main');
+  await act(button('덱 편집'));await game.playing('deck');
+  await act(page.locator('[data-picker-action=build]'));
+  await act(button('전사'));
+  const media=page.locator('audio[data-chapter-music=deck]');
+  const before=await media.evaluate(audio=>audio.currentTime);
+  const card=page.locator('[data-deck-screen=build] .collection-book button.battle-card').first();
+  await act(card);
+  await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=deck]')?.currentTime>before+.2,before);
+  await act(button('← 덱 목록'));
+  await act(button('뒤로'));
+  await act(button('카드 도감'));await game.playing('catalog');
+  const cardPreview=page.locator('.card-browser .collection-book button.battle-card').first();
+  const position=await page.locator('audio[data-chapter-music=catalog]').evaluate(audio=>audio.currentTime);
+  if(await cardPreview.count()){
+    await act(cardPreview);
+    await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=catalog]')?.currentTime>before+.2,position);
+    const close=page.getByRole('button',{name:'닫기',exact:true});if(await close.isVisible())await act(close);
+  }
+  await act(button('뒤로'));
+  await page.getByRole('heading',{name:'WAYRUNE'}).waitFor();
+  await act(button('기타'));await act(button('음악 크레디트'));
+  const credits=page.getByRole('dialog',{name:'음악 크레디트'});
+  assert.equal(await credits.locator('li').count(),18);
+  assert.equal(await credits.getByRole('link',{name:'음원 출처'}).count(),18);
+  await game.shot('music-credits');
+});
+
+test('D352 the PWA caches a played track and restores existing battle offline',{timeout:110000},async t=>{
+  const game=await openBrowser(t,true),{page,context,button,act}=game;
+  await game.home();await game.seed(4);
+  await page.reload();
+  await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>null));
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  const cachedTrackNames=()=>page.evaluate(async ()=>{
+    const musicCache=(await caches.keys()).find(name=>name.endsWith(':chapter-music'));
+    return musicCache?(await (await caches.open(musicCache)).keys()).map(request=>request.url.split('/').at(-1)):[];
+  });
+  assert.deepEqual(await cachedTrackNames(),[]);
+  await game.reach();await game.choose(false);await game.playing('stage-04');
+  await act(button(/^확정/));await page.locator('.battle.phase-playing.my-turn').waitFor();
+  const original=await game.read();
+  for(const track of ['music-deck.mp3','music-stage-04.mp3'])assert.ok((await cachedTrackNames()).includes(track),track);
+  assert.ok((await cachedTrackNames()).length<5);
+  await context.setOffline(true);
+  await page.reload();await game.reach();await act(button('초원길 이어하기'));await game.playing('stage-04');
+  assert.deepEqual((await game.read()).pending,original.pending);
+  await game.shot('offline-stage-04');
+});
+
+test('D353 first boss plays a real Lv.1 match using the saved boss deck and hero power',{timeout:150000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  await game.home();await game.seed(1,true);await game.home();await game.reach();await game.choose(true);
+  const start=(await game.read()).pending;
+  assert.equal(start.checkpoint.input.difficulty,1);
+  const power=start.checkpoint.input.campaignSeats[1].power.name;
+  const exclusives=prairieStage(1).cards.filter(card=>start.ticket.exclusiveIds.includes(card.id)).map(card=>card.name);
+  await act(button(/^확정/));
+  let observed=[];
+  for(let round=0;round<9;round++){
+    await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+    const pending=(await game.read()).pending;
+    const events=pending.checkpoint.state.history.filter(event=>event.player===1);
+    observed=events.filter(({message})=>[power,...exclusives].some(name=>message.includes(name)));
+    if(observed.length)break;
+    const minion=page.locator('.battle-hand .battle-card.kind-minion.is-ready[aria-disabled=false]').first();
+    if(await minion.isVisible())await minion.press('Enter');
+    await act(button('턴 종료'));
+    const after=await game.read();
+    assert.equal(after.pending?.checkpoint.input.difficulty,1);
+  }
+  assert.ok(observed.length,`Boss had no observed exclusive or power play: ${[power,...exclusives].join(', ')}`);
+  t.diagnostic(JSON.stringify({power,exclusives,observed}));
+  await game.shot('first-boss-level-1');
+});
+
+test('D352 live stage 4 score continues through a turn and stage 12 signal is in the mix',{timeout:130000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  await game.home();await game.seed(4);await game.home();await game.reach();await game.choose(false);
+  await game.playing('stage-04');await act(button(/^확정/));
+  await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+  const level=page.locator('audio[data-chapter-music=stage-04]');
+  const before=await level.evaluate(audio=>audio.currentTime);
+  await game.record();
+  const minion=page.locator('.battle-hand .battle-card.kind-minion.is-ready[aria-disabled=false]').first();
+  if(await minion.isVisible())await minion.press('Enter');
+  await act(button('턴 종료'));
+  await page.locator('[data-opponent-bubble]').waitFor();
+  await page.locator('[data-opponent-bubble]').waitFor({state:'detached'});
+  await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=stage-04]')?.currentTime>before+1,before);
+  t.diagnostic(JSON.stringify(await page.evaluate(()=>window.soundStarts.filter(cue=>cue.musicTime>0))));
+  await game.saveRecording('stage-04-battle-mix');
+  await game.shot('stage-04-battle');
+  await game.seed(12);await game.home();await game.reach();await game.choose(false);await game.playing('stage-12');
+  // The first victory scene is independent of the battle that preceded it. Seed
+  // the already settled reward in this isolated save to replay the cue directly.
+  await game.seed(13,false,{firstWin:12});
+  await game.home();
+  await page.getByRole('heading',{name:'WAYRUNE'}).click();await game.playing('main');
+  await game.record();
+  await act(button('플레이'));await act(button('모험'));
+  if(await button('여명의 길목').isVisible())await act(button('여명의 길목'));
+  await page.locator('[data-first-victory=12]').waitFor();
+  await game.playing('stage-12');
+  await page.waitForFunction(()=>window.soundStarts.some(cue=>cue.duration>.7&&cue.duration<1.2));
+  await page.waitForTimeout(1200);
+  t.diagnostic(JSON.stringify(await page.evaluate(()=>window.soundStarts)));
+  await game.saveRecording('stage-12-railing-mix');
+  await game.shot('stage-12-railing');
+});

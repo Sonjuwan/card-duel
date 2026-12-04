@@ -3,6 +3,7 @@ import type { BattleAnimation } from '../../../packages/protocol.ts';
 import type {GameState,PlayerId} from '../../../packages/engine/src/index.ts';
 import type { FxTheme,ImpactFeedback } from './battle-fx-model.ts';
 let context:AudioContext|undefined,master:GainNode|undefined,muted=false,engineNoise:AudioBuffer|undefined,resuming:Promise<void>|undefined,resumeStartedAt=0;
+let compressor:DynamicsCompressorNode|undefined,musicBus:GainNode|undefined,musicDuck:GainNode|undefined,musicVolume=65;
 export const MAX_BATTLE_SOUND_SOURCES=96;
 let foleyGeneration=0;
 const activeSources=new Map<AudioScheduledSourceNode,()=>void>();
@@ -37,7 +38,10 @@ try{
 volume=storedVolume('card-duel-sound-volume',75);
 masterVolume=storedVolume('card-duel-master-volume',100);
 voiceVolume=storedVolume('card-duel-dialogue-volume',90);
+musicVolume=storedVolume('card-duel-music-volume',65);
 export const overallSoundVolume=()=>masterVolume;
+export const chapterMusicVolume=()=>musicVolume;
+export function setChapterMusicVolume(value:number){musicVolume=normalSoundVolume(value);storeVolume('card-duel-music-volume',musicVolume);updateGain();}
 export const dialogueOutput=()=>muted?0:.8*masterVolume*voiceVolume/10000;
 export function setOverallSoundVolume(value:number){masterVolume=normalSoundVolume(value);storeVolume('card-duel-master-volume',masterVolume);updateGain();}
 export function setDialogueOutput(value:number){voiceVolume=normalSoundVolume(value);updateGain();}
@@ -69,7 +73,27 @@ function updateGain(){
   if(master&&context&&context.state!=='closed')try{
     master.gain.setTargetAtTime(gainForSettings(),context.currentTime,.025);
     voiceBus?.gain.setTargetAtTime(dialogueOutput(),context.currentTime,.025);
+    musicBus?.gain.setTargetAtTime(chapterMusicGain(),context.currentTime,.025);
   }catch{}
+}
+const chapterMusicGain=()=>muted?0:.16*masterVolume*musicVolume/10000;
+export function connectChapterMusic(element:HTMLAudioElement){
+  unlockBattleSound();
+  if(!context||!compressor||musicBus)return false;
+  try{
+    const source=context.createMediaElementSource(element),level=context.createGain(),duck=context.createGain();
+    level.gain.value=chapterMusicGain();
+    source.connect(level).connect(duck).connect(compressor);
+    musicBus=level;musicDuck=duck;
+    return true;
+  }catch{return false;}
+}
+function softenChapterMusic(seconds:number,level:number){
+  if(!musicDuck||!context||context.state!=='running')return;
+  const time=context.currentTime;
+  musicDuck.gain.cancelScheduledValues(time);
+  musicDuck.gain.setTargetAtTime(level,time,.015);
+  musicDuck.gain.setTargetAtTime(1,time+seconds,.12);
 }
 export function setBattleSoundVolume(value:number){
   const wasSilent=volume===0;volume=normalSoundVolume(value);try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-sound-volume'),String(volume));}catch{}updateGain();
@@ -85,8 +109,8 @@ export function unlockBattleSound(event?:Event){
   const Constructor=globalThis.AudioContext??(globalThis as typeof globalThis&{webkitAudioContext?:typeof AudioContext}).webkitAudioContext;
   if(muted||!Constructor||globalThis.document?.hidden)return;
   try{
-    if(context?.state==='closed'){stopBattleSound();context=undefined;master=undefined;engineNoise=undefined;resuming=undefined;}
-    if(!context){context=new Constructor();master=context.createGain();const compressor=context.createDynamicsCompressor();compressor.threshold.value=-18;compressor.ratio.value=6;master.gain.value=gainForSettings();master.connect(compressor);voiceBus=context.createGain();voiceBus.gain.value=dialogueOutput();voiceBus.connect(compressor);compressor.connect(context.destination);}
+    if(context?.state==='closed'){stopBattleSound();context=undefined;master=undefined;engineNoise=undefined;resuming=undefined;musicBus=undefined;musicDuck=undefined;}
+    if(!context){context=new Constructor();master=context.createGain();compressor=context.createDynamicsCompressor();compressor.threshold.value=-18;compressor.ratio.value=6;master.gain.value=gainForSettings();master.connect(compressor);voiceBus=context.createGain();voiceBus.gain.value=dialogueOutput();voiceBus.connect(compressor);compressor.connect(context.destination);}
     // Some mobile browsers defer a pointerdown resume until click/touch release.
     // A promise left pending must not block a later genuine user activation.
     if(context.state!=='running'&&(!resuming||event?.type==='click'||Date.now()-resumeStartedAt>=1000)){const pending=context.resume();resuming=pending;resumeStartedAt=Date.now();void pending.catch(()=>{}).finally(()=>{if(resuming===pending)resuming=undefined;});}
@@ -247,7 +271,7 @@ export function playTurnReadySound(){
 
 export function playTurnTransitionSound(phase:'end'|'start'){
   if(muted||!effectsEnabled||volume===0||!context||context.state!=='running'||globalThis.document?.hidden)return;
-  try{if(phase==='end')tone(262,220,.13,.10,'triangle');else tone(784,880,.17,.10,'sine');}catch{}
+  try{softenChapterMusic(.15,.45);if(phase==='end')tone(262,220,.13,.10,'triangle');else tone(784,880,.17,.10,'sine');}catch{}
 }
 
 export function isPlayedCard(animation:BattleAnimation){
@@ -272,6 +296,7 @@ export function playAcceptedCard(){
     }
     const source=audio.createBufferSource();
     source.buffer=cardPlacement;
+    softenChapterMusic(.12,.45);
     source.connect(master);
     trackSource(source,[source]);
     source.start();
@@ -285,6 +310,7 @@ export function playChapterFoley(clip:string){
     if(generation!==foleyGeneration||muted||!effectsEnabled||audio.state!=='running'||document.hidden)return;
     const source=audio.createBufferSource();
     source.buffer=buffer;
+    softenChapterMusic(buffer.duration,.14);
     source.connect(output);
     trackSource(source,[source]);
     source.start();

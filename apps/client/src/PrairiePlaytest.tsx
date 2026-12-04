@@ -3,10 +3,11 @@ import {useEffect,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {Battle} from './Battle.tsx';
 import {ChapterOneOpening,ChapterFirstVictory} from './ChapterOneScenes.tsx';
+import {prairieBattleTrack,useChapterScore} from './chapter-music.ts';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {basicDeck} from '../../../packages/basic-decks.ts';
-import type {Action,BotDifficulty,Catalog,Deck} from '../../../packages/engine/src/index.ts';
-import {prairieRival,prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
+import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
+import {prairieAiLevel,prairieRival,prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
 import type {PrairieProgress,PrairieTicket} from '../../../packages/campaign/prairie.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
@@ -52,6 +53,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
   const [loadFailed,setLoadFailed]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false);
   const [room,setRoom]=useState<RoomView>(),[active,setActive]=useState<{name:string;portraitId?:string;catalog:Catalog;ticket:PrairieTicket}>();
   const [draft,setDraft]=useState<Deck>();
+  useChapterScore(room&&active?.ticket.kind==='regular'?prairieBattleTrack(active.ticket.stage):draft?'deck':undefined);
   const dialog=useRef<HTMLDialogElement>(null),duel=useRef<LocalDuel|null>(null),inFlight=useRef(false);
   const pickerOpener=useRef<HTMLButtonElement>(null);
   const mounted=useRef(false),battleCallback=useRef(onBattle);
@@ -105,7 +107,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selec
       const origin=previous?.progress??{...progress,seed:prospectSeed};
       const ticket=prairieTicket(origin),setup=setupPrairie(catalog,origin,deck,ticket);
       const next=new LocalDuel({catalog:setup.catalog,catalogHash:hash,code:ticket.id,seed:ticket.seed,
-        difficulty:Math.min(15,2+ticket.stage+(ticket.kind==='boss'?2:0)) as BotDifficulty,deck,heroClass:setup.opponent.heroClass,
+        difficulty:prairieAiLevel(ticket.stage),deck,heroClass:setup.opponent.heroClass,
         practiceOpponentDeck:setup.opponent,campaignSeats:setup.seats,animationSpeed});
       const checkpoint=next.checkpoint();
       if(!checkpoint)throw Error('초원길 전투를 저장할 수 없습니다.');

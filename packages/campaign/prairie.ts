@@ -15,6 +15,9 @@ export function prairieStage(id:number){
   if(!stage)throw Error('초원길 스테이지가 없습니다.');
   return stage;
 }
+export function prairieAiLevel(stage:number):1|2|3|4|5{
+  return ([1,2,3,4,5] as const)[Math.floor((prairieStage(stage).id-1)/3)];
+}
 export function prairieOwned(progress:PrairieProgress){
   return [...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)];
 }

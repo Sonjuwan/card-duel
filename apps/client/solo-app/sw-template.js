@@ -3,7 +3,11 @@ const release = __CACHE_SPEC__;
 const prefix = 'card-duel-solo-app:' + self.registration.scope + ':';
 const cacheName = prefix + release.id;
 const url = path => new URL(path, self.registration.scope).href;
-const assets = new Map(Object.entries(release.files).map(([path,hash])=>[url(path),hash]));
+const musicFile = path=>Object.hasOwn(release.files,'music-stage-01.mp3')&&/^music-(main|deck|catalog|stage-[0-9]{2})\.mp3$/.test(path);
+const assets = new Map(Object.entries(release.files).filter(([path])=>!musicFile(path)).map(([path,hash])=>[url(path),hash]));
+const music = new Map(Object.entries(release.files).filter(([path])=>musicFile(path)).map(([path,hash])=>[url(path),hash]));
+const musicCacheName=prefix+'chapter-music';
+const musicDownloads=new Map();
 const app = url('index.html');
 const root = url('./');
 // Verification lasts only for this worker process. A restarted worker checks
@@ -88,6 +92,37 @@ self.addEventListener('activate',event=>{
     await self.clients.claim();
   })());
 });
+async function completeMusic(address){
+  const hash=music.get(address);
+  const cache=await caches.open(musicCacheName).catch(()=>null);
+  const cached=await cache?.match(address);
+  if(cached&&await responseMatches(cached,hash))return cached;
+  if(cached)await cache.delete(address);
+  const response=await verifiedResponse(address,hash);
+  try{await cache?.put(address,response.clone());}catch{/* Playback can continue if storage is full. */}
+  return response;
+}
+async function musicResponse(address,range){
+  let pending=musicDownloads.get(address);
+  if(!pending){
+    pending=completeMusic(address).finally(()=>musicDownloads.delete(address));
+    musicDownloads.set(address,pending);
+  }
+  try{
+    const response=(await pending).clone();
+    if(!range)return response;
+    const bytes=await response.arrayBuffer();
+    const parsed=/^bytes=(\d*)-(\d*)$/.exec(range);
+    const first=parsed?.[1]?Number(parsed[1]):Math.max(0,bytes.byteLength-Number(parsed?.[2]));
+    const last=!parsed?.[1]||!parsed[2]?bytes.byteLength-1:Math.min(Number(parsed[2]),bytes.byteLength-1);
+    if(!parsed||(!parsed[1]&&!parsed[2])||first>last)
+      return new Response(null,{status:416,headers:{'Content-Range':`bytes */${bytes.byteLength}`}});
+    return new Response(bytes.slice(first,last+1),{status:206,headers:{
+      'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':String(last-first+1),
+      'Content-Range':`bytes ${first}-${last}/${bytes.byteLength}`
+    }});
+  }catch{return new Response(null,{status:503});}
+}
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET')return;
   const requested=new URL(event.request.url);requested.hash='';
@@ -96,6 +131,7 @@ self.addEventListener('fetch',event=>{
   // then serve the byte-verified immutable release without network access.
   requested.search='';
   const address=requested.href===root?app:requested.href;
+  if(music.has(address)){event.respondWith(musicResponse(address,event.request.headers.get('Range')));return;}
   if(!assets.has(address))return;
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName);

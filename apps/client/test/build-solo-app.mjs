@@ -82,7 +82,7 @@ const compactAssetWatch=assetWatch.replace(/^[ \t]*\/\/.*\n/gm,'').replace(/^[ \
 const viewport=standalone.match(/<meta name="viewport" content="([^"]+)"\s*\/>/);
 if(!viewport)throw Error('Could not locate standalone viewport meta');
 const immersiveViewport='<meta name="viewport" content="'+(viewport[1].includes('viewport-fit=cover')?viewport[1]:viewport[1]+',viewport-fit=cover')+'"/>';
-const score=splitSoloMusic(script[1],name=>readFileSync(resolve('apps/client/src/assets/music',name)));
+const score=splitSoloMusic(script[1],name=>readFileSync(resolve('apps/client/public',name)));
 const files={...score.files,'game.js':Buffer.from(score.script),'game.css':Buffer.from(style[1]),'manifest.webmanifest':Buffer.from(JSON.stringify(manifest,null,2)), 'register.js':readFileSync(resolve(source,'register.js')),'icon-192.png':readFileSync(resolve(source,'icon-192.png')),'icon-512.png':readFileSync(resolve(source,'icon-512.png'))};
 const integrity=name=>'sha256-'+createHash('sha256').update(files[name]).digest('base64');
 const html=standalone.replace(viewport[0],immersiveViewport)

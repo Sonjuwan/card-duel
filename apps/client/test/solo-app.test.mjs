@@ -13,7 +13,8 @@ const read=name=>readFileSync(resolve(directory,name));
 const worker=read('sw.js').toString();
 const release=JSON.parse(worker.match(/const release = (.+);/)[1]);
 const scope='https://example.invalid/game/';
-const assetCount=Object.keys(release.files).length;
+const coreAssets=Object.keys(release.files).filter(name=>!musicAssets.includes(name));
+const assetCount=coreAssets.length;
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('install package embeds actual game and includes content-checked manifest resources',()=>{
@@ -77,7 +78,7 @@ function fakeWorker({corrupt=false,offline=false,script=worker,readAsset=read,sh
   const crypto={subtle:{digest:(...args)=>{digests++;return webcrypto.subtle.digest(...args);}}};
   runInNewContext(script,{self,caches,fetch,URL,Response,crypto,Uint8Array,Map,Object,Array,Error});
   const event=type=>{let promise;listeners.get(type)({waitUntil:value=>{promise=value;}});return promise;};
-  const request=(url,method='GET')=>{let promise;listeners.get('fetch')({request:{url,method},respondWith:value=>{promise=value;}});return promise;};
+  const request=(url,method='GET',headers=new Headers())=>{let promise;listeners.get('fetch')({request:{url,method,headers},respondWith:value=>{promise=value;}});return promise;};
   return {storage,old,other,name,pointer,pointerKey,event,request,progress,fetched,digests:()=>digests,claimed:()=>claimed,setOffline:value=>{offline=value;},setCorrupt:value=>{corrupt=value;},setAssetReader:value=>{readAsset=value;}};
 }
 test('candidate downloads only missing, modified or damaged active-release assets',async()=>{
@@ -91,9 +92,7 @@ test('candidate downloads only missing, modified or damaged active-release asset
   assert.deepEqual(app.fetched.sort(),['game.css','game.js','register.js']);
   assert.equal(app.storage.get(app.name).size,assetCount);
   assert.ok(app.storage.has(app.old),'active release is preserved while the candidate waits');
-  for(const [path,digest] of Object.entries(release.files)){
-    assert.equal(hash(app.storage.get(app.name).get(scope+path)),digest);
-  }
+  for(const path of coreAssets)assert.equal(hash(app.storage.get(app.name).get(scope+path)),release.files[path]);
 });
 
 test('service worker completes precache, preserves old release until activation, then serves exact offline game',async()=>{
@@ -118,6 +117,25 @@ test('service worker completes precache, preserves old release until activation,
   app.storage.get(app.name).delete(scope+'index.html');app.setOffline(true);assert.equal((await app.request(scope)).status,503);
   app.setOffline(false);const healed=await app.request(scope);assert.equal(hash(Buffer.from(await healed.arrayBuffer())),release.files['index.html']);assert.ok(app.storage.get(app.name).has(scope+'index.html'));
   app.storage.get(app.name).delete(scope+'register.js');app.setCorrupt(true);assert.equal((await app.request(scope+'register.js')).status,503);assert.ok(!app.storage.get(app.name).has(scope+'register.js'));
+});
+test('an optional song is verified on demand and supports offline media seeking',async()=>{
+  const app=fakeWorker();
+  await app.event('install');
+  await app.event('activate');
+  assert.ok(app.fetched.every(name=>!musicAssets.includes(name)));
+  const track='music-stage-12.mp3',asset=scope+track;
+  const prefix=new Headers({Range:'bytes=0-16383'});
+  const [first,duplicate]=await Promise.all([app.request(asset,'GET',prefix),app.request(asset,'GET',prefix)]);
+  for(const response of [first,duplicate]){
+    assert.equal(response.status,206);
+    assert.equal(response.headers.get('Content-Range'),`bytes 0-16383/${read(track).length}`);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()),read(track).subarray(0,16384));
+  }
+  assert.equal(app.fetched.filter(name=>name===track).length,1);
+  app.setOffline(true);
+  assert.deepEqual(Buffer.from(await (await app.request(asset)).arrayBuffer()),read(track));
+  assert.equal((await app.request(scope+'music-stage-13.mp3')).status,503);
+  assert.equal((await app.request(scope)).status,200);
 });
 test('interrupted or mixed patch never deletes old active version or activates partial assets',async()=>{
   for(const option of [{corrupt:true},{offline:true}]){const app=fakeWorker(option);await assert.rejects(app.event('install'));assert.ok(app.storage.has(app.old));assert.ok(app.storage.has(app.other));assert.ok(!app.storage.has(app.name));assert.equal(app.claimed(),0);}
