@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "decisionId": "D323",
+  "status": "CONFIRMED",
+  "relatedDecisionIds": [
+    "D125"
+  ],
+  "taskId": "T077",
+  "source": "SOURCES.md#d323--마나-가속의-사용-시점",
+  "principle": "마나를 앞당기는 카드는 제때 사용했을 때의 강점을 살리고, 그 시점을 놓치면 활용 여지는 남기되 효율이 조금 낮아지도록 설계한다.",
+  "baseline": {
+    "game": "v0.389.0",
+    "cards": "v0.33.0",
+    "source": "0e9c1d9d67c1a01c8794c259aa064685ada866c8"
+  },
+  "reviewExamples": [
+    {
+      "id": "root_bloom",
+      "released": "2코, 빈 마나 수정 1개. 최대 마나가 10이면 0코로 한 장 뽑는 넘치는 마나를 얻는다."
+    },
+    {
+      "id": "grove_choice",
+      "released": "3코 선택. 하수인에게 공격력 +4 또는 생명력 +4와 도발.",
+      "candidateStatus": "PROPOSED",
+      "candidate": "3코 선택. 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다."
+    }
+  ],
+  "approvedCardChanges": []
+}

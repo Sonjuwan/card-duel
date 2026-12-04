@@ -1836,6 +1836,19 @@
       "status": "REQUESTED",
       "acceptance": "아군 토템 사망 집계와 손패 최고 비용 하수인 소환, 먼지 악령·갈래 번개 과부하 (1), 기존 덱 ID와 해금을 검증한다.",
       "evidence": "cards/d322-shaman-ritual-and-overload.json"
+    },
+    {
+      "id": "T077",
+      "decisionId": "D323",
+      "relatedDecisionIds": [
+        "D125"
+      ],
+      "area": "카드",
+      "title": "드루이드 마나 가속 카드의 적기·후반 효율 비교",
+      "doc": "CARD_DESIGN.md",
+      "status": "REVIEW_REQUIRED",
+      "acceptance": "적기에 앞당기는 하수인 전개와 늦게 뽑은 카드의 다른 용도를 비교한다. 자연의 징표 등 개별 변경은 별도 승인을 기록한다.",
+      "evidence": "cards/d323-mana-ramp-timing.json"
     }
   ]
 }

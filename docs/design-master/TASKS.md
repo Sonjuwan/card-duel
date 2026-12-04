@@ -640,3 +640,5 @@ T070 · D320. 확정 오프닝·15개 지역 요약을 기준으로 제작과 �
 T075 · D321 · REQUESTED. 검투사의 장궁 6코 적용과 카드 ID·해금·공격 중 면역 검증 대기. [사냥꾼 카드 결정](cards/d321-hunter-longbow.json)
 
 T076 · D322 · REQUESTED. 선조 강림 의식의 애도·소환, 먼지 악령과 갈래 번개의 과부하 및 정식판 해금·카드 ID 호환을 검증한다. [주술사 3장](cards/d322-shaman-ritual-and-overload.json)
+
+T077 · D323 · REVIEW_REQUIRED. 드루이드 마나 가속 카드의 적기 전개와 늦은 사용의 효율을 비교하고 개별 카드를 검토한다. [마나 가속 설계 기준](cards/d323-mana-ramp-timing.json)
