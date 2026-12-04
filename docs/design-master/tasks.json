@@ -1962,6 +1962,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "고비용 주문의 사용 목적과 기존 카드의 차이를 제시한다. 카드별 비용·효과·슬롯 변경은 승인 후 반영한다.",
       "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "T087",
+      "decisionId": "D334",
+      "area": "마법사 카드",
+      "title": "8/8 골렘의 교체 자리와 비용 판정 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "주문 사용이 없으면 이 효과의 할인은 0이다. 비용 변화가 없는 2·7·4코 주문을 차례로 사용하면 할인은 2·7·7이다. 같은 비용의 주문을 다시 사용해도 할인이 누적되지 않는다. 골렘의 기본 비용, 주문 비용을 세는 시점(기본 비용 또는 사용 시 비용), 교체할 수집 카드와 최종 이름은 미정이다.",
+      "evidence": "cards/d334-mage-highest-spell-golem.json"
     }
   ]
 }

@@ -972,3 +972,5 @@ v0.389.0에 사제 전용 프레임 재질과 밝은 종이·테두리 팔레트
 I201 · T085 · D332 · DOCUMENTED. 카드 v0.33.0과 승인 사양을 대조했다. 설계 반영 완료, 게임 적용 대기. [흑마법사 개편 사양](cards/d332-warlock-sacrifice.json)
 
 I202 · T086 · D333. 빅스펠 우선 설계 기준을 기록했다. 개별 카드의 변경은 승인 대기다. [마법사 빅스펠 설계](cards/d160-mage-big-spell.json)
+
+I203 · T087 · D334 · DOCUMENTED. 8/8과 최고 비용 할인을 확정했다. 수집 카드 교체는 세부 결정 대기다. [골렘 설계](cards/d334-mage-highest-spell-golem.json)
