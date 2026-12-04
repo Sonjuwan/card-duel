@@ -3120,6 +3120,16 @@
         "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       },
       "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+    },
+    {
+      "id": "T127",
+      "decisionId": "D379",
+      "area": "상대 AI 연출",
+      "title": "첫 행동 대기 단축 및 연속 카드 간격 확대",
+      "status": "REVIEW_REQUIRED",
+      "doc": "AI_DESIGN.md",
+      "acceptance": "수치 승인 뒤 앞 연출·대사와 겹치는 시간을 구별해 첫 행동 및 독립 카드 2~3장의 간격을 보통 속도에서 검증한다.",
+      "evidence": "ai/d231-opponent-turn-pacing.json"
     }
   ]
 }

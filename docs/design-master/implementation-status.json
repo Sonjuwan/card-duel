@@ -4096,6 +4096,18 @@
         "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
       },
       "pending": []
+    },
+    {
+      "id": "I250",
+      "decisionId": "D379",
+      "taskId": "T127",
+      "area": "상대 AI 연출",
+      "state": "DOCUMENTED",
+      "scope": "상대의 턴 시작부터 첫 독립 행동까지의 고민 대기를 줄이고, 상대가 카드를 연달아 낼 때 서로 다른 카드의 표시 간격을 늘린다. 수치 승인·게임 적용 대기.",
+      "observed": "2026-12-05",
+      "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+      "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+      "evidence": "ai/d231-opponent-turn-pacing.json"
     }
   ]
 }

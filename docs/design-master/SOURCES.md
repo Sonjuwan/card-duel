@@ -1215,3 +1215,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D377·D378 · 대사와 지역 XP 기준 수정
 
 12-05 사용자가 실제 연기 발음을 기준으로 한 대사 시간을 지시하고, 지역 목표 고정 및 일반전 승리 기본 +10 XP·기타 개발 가속 +100 XP를 명시적으로 승인했다. 정식 v0.396.0의 [실제 대사 원고](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/data/prairie/story/chapter-one.json), [표시 시간](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/battle-dialogue.ts) 및 [소보스 판정·일반전 정산](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts)을 대조했다.
+
+## D379 · 상대 고민 시간과 카드 간격
+
+사용자는 “상대방 고민시간은 줄이고 카드간 간격은 늘리자”라고 지시했다. D231·T120의 초원길 공개판 타이머와 D377 대사 시간을 대조했다. [정식 타이머](https://github.com/Sonjuwan/card-duel/blob/325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f/apps/client/src/dawn-duel.ts#L33-L40) · [상대 턴 시간 사양](ai/d231-opponent-turn-pacing.json)

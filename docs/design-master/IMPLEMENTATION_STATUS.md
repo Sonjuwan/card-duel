@@ -1082,3 +1082,5 @@ I249 · T121 · D378 · VERIFIED. 기존 300~700 지역 목표를 유지. 기존
 ## v0.397.0 · 초원길 진행·음악·UI 공개 검증
 
 소스 `325aaf6`, Pages `a20ad4d` 및 공개 검증 범위는 [검증 기록](verification/2026-12-05/v0397-prairie-follow-up/README.md)에 기록한다.
+
+I250 · T127 · D379 · DOCUMENTED. v0.397.0 정식 초원길은 D231 타이머를 사용한다. 기존 첫 행동 목표는 단순 3~6초, 일반 7~12초, 복잡 10~18초, 승부처 15~25초이며, 첫 행동 이후의 독립 행동 목표는 0.8~2초다. 새 방향 문서화, 수치 승인·구현 대기. [정식 타이머](https://github.com/Sonjuwan/card-duel/blob/325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f/apps/client/src/dawn-duel.ts#L33-L40)
