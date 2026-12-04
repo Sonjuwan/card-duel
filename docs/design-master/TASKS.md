@@ -737,3 +737,5 @@ T110 · D360 · REQUESTED. 카드 교체·전리품 및 개별 판정 회귀 검
 T111 · D361 · REQUESTED. 키린 토 보존 및 두 슬롯 변경 검증. [카드 명세](cards/d361-mage-slots.json)
 
 T112 · D362 · REQUESTED. 9직업 확정 개편 통합 구현·회귀 검증·정식 배포. [실행 명령](orders/2026-12-05-nine-class-cards.md) [카드 명세](cards/d362-class-final-rules.json)
+
+T113 · D363 · REQUESTED. 큰 전장 오른쪽에 내 덱 카드별 남은 장수 표시. 효과 처리·저장 복원 뒤 카드별 장수 합과 내 덱 총잔량을 대조하고, 오른쪽 여백과 턴 종료·조준·확대 영역의 배치를 검증한다. [설계 DB](ui/d363-own-remaining-deck.json)

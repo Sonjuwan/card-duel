@@ -3697,6 +3697,18 @@
       "observed": "2026-12-05",
       "scope": "쌍둥이 성운을 이번 개편에서 폐기한다. 대마법사의 기억은 서로 다른 과거 주문이 둘 미만이면 0장을 가져온다. 망령 결투사는 내 턴에 아군 언데드가 죽었으면 그 턴 동안 공격력 +1. 일기토의 해결 순서는 코덱스에 위임한다.",
       "evidence": "orders/2026-12-05-nine-class-cards.md"
+    },
+    {
+      "id": "I233",
+      "taskId": "T113",
+      "decisionId": "D363",
+      "area": "전투 UI",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식 v0.394.0의 공통 전장에는 양측 덱 총잔량과 탈진 표시가 있다. 플레이어 전투 뷰는 내 덱 카드별 잔량을 제공하지 않는다. 큰 화면 카드별 잔량은 설계 확정, 게임 적용·공개 검증 대기.",
+      "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+      "deploymentCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+      "evidence": "ui/d363-own-remaining-deck.json"
     }
   ]
 }

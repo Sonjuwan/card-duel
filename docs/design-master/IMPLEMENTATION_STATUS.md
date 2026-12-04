@@ -1040,3 +1040,5 @@ I230 · T110 · D360 · DOCUMENTED. 게임 적용 대기. [설계 DB](cards/d360
 I231 · T111 · D361 · DOCUMENTED. 게임 적용 대기. [카드 명세](cards/d361-mage-slots.json)
 
 I232 · T112 · D362 · DOCUMENTED. 명령서 작성. 게임 구현 및 공개 검증 대기. [카드 명세](cards/d362-class-final-rules.json)
+
+I233 · T113 · D363 · DOCUMENTED. 정식 v0.394.0의 공통 전장에는 양측 덱 총잔량과 탈진 표시가 있다. 플레이어 전투 뷰는 내 덱 카드별 잔량을 제공하지 않는다. 카드별 잔량 패널의 게임 적용 및 공개판 검증 대기. [전장](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/apps/client/src/Battle.tsx#L920-L922) · [플레이어 뷰](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/packages/engine/src/engine.ts#L989) · [설계 DB](ui/d363-own-remaining-deck.json)
