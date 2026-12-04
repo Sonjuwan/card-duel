@@ -3492,6 +3492,16 @@
       "area": "마법사 카드",
       "scope": "마법사 냉기 돌풍 자리를 3코 1/1 하수인으로 교체한다. 내가 다음에 사용하는 주문 한 장의 비용을 절반으로 줄이고, 결과가 소수이면 올림한다. 게임 적용 대기.",
       "evidence": "cards/d346-mage-next-spell-half.json"
+    },
+    {
+      "id": "I217",
+      "decisionId": "D347",
+      "taskId": "T099",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "마법사 카드",
+      "scope": "D346 하수인의 이름은 룬 세공사다. 3코 1/1. 다음 주문의 다른 비용 보정을 계산한 뒤 그 비용을 절반으로 나눠 올림한다. 0코는 0코다. 게임 적용 대기.",
+      "evidence": "cards/d346-mage-next-spell-half.json"
     }
   ]
 }

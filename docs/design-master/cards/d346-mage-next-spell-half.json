@@ -41,10 +41,11 @@
         7,
         4
       ]
-    ]
+    ],
+    "order": "afterOtherCostModifiers",
+    "zeroCostResult": 0
   },
-  "open": [
-    "최종 이름",
-    "다른 비용 보정과의 적용 순서"
-  ]
+  "open": [],
+  "name": "룬 세공사",
+  "followUpDecision": "D347"
 }
