@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e54ff1f34a482a9f4d468f2591bd1f9e9d0a06ca
+          ref: db8c546180c74797858764a6aa65f31e1b2ecdb0
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
@@ -42,4 +42,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit="$(git commit-tree "$tree" -p "$PAGES_BASE" -m 'Publish verified Wayrune v0.390.0 battle UI')"
-          git push origin "$commit:refs/heads/ops/verified-pages-v0390-instructors"
+          git push origin "$commit:refs/heads/ops/verified-pages-v0390-final"
