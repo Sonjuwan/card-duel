@@ -719,3 +719,5 @@ T103 · D353 · REQUESTED. 15개 스테이지의 일반전과 소보스 30개 �
 T104 · D354 · REQUESTED. 빈 손·하수인 없는 손에서도 비상 수송 소모, 4/4 전용 선원 토큰, 카드풀과 등급 이동 검증. [설계 DB](cards/d354-pirate-roster.json)
 
 T105 · D355 · REQUESTED. 선발 승선병 수치 및 갈고리포박선 교체를 추적하고 포박 세부 판정 확정 후 검증한다. [카드 명세](cards/d355-pirate-boarding.json)
+
+T106 · D356 · REQUESTED. 기존 지연·전장 예약을 제거하고 즉시 소환 및 전장 빈자리 처리를 검증한다. [설계 DB](cards/d356-pirate-muster.json)

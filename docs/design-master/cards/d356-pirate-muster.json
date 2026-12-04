@@ -1,0 +1,15 @@
+{
+  "decisionId": "D356",
+  "taskId": "T106",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "cardId": "pirate_trial_muster",
+  "name": "선원소집",
+  "kind": "spell",
+  "cost": 1,
+  "rarity": "basic",
+  "timing": "immediate",
+  "tokenId": "pirate_trial_muster_sailor",
+  "count": 2,
+  "text": "1/1 선원 둘을 소환합니다."
+}
