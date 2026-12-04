@@ -137,3 +137,5 @@ D348 · 갈고리 투척 자리를 숨은 그물(기본, 2코 비밀)로 교체�
 D349 · 여명의 길목 덱 편집은 Kevin MacLeod의 〈Canon in D for Autoharp〉(5분 40초), 카드 도감은 Alexander Nakarada의 〈Fantasy Ambience〉(16분 11초)를 사용한다. [음악 설계 DB](audio/d269-region-music.json)
 
 D350 · 일제사격 3→2코, 선원소집 2→1코, 함포사격은 2코·적 하나에게 피해 5·지연 +2로 변경. 전리품 거인을 제외하고 해상보급을 일반으로 이동한다. 기본 빈자리의 신규 주문 세부안은 미확정. [해적 개편 명세](cards/d350-pirate-spell-revision.json)
+
+D351 · 갈고리 선원은 전투의 함성으로 적 하수인 하나를 포박하고 이미 포박돼 있으면 대신 처치한다. 함포사격은 지연 +1, 함포 대일제사격은 일반 지연 +2로 두 번째 내 턴 시작에 발사한다. 해상보급은 희귀로 이동한다. [해적 카드 명세](cards/d351-pirate-bind-and-delay.json)

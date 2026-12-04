@@ -1,0 +1,36 @@
+{
+  "decisionId": "D351",
+  "taskId": "T102",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "changes": {
+    "pirate_trial_hook_sailor": {
+      "battlecry": "적 하수인 하나를 포박합니다. 이미 포박된 하수인이면 대신 처치합니다.",
+      "check": "beforeApplyingBind"
+    },
+    "pirate_trial_deck_cannon": {
+      "cost": 2,
+      "delayOwnerTurns": 1,
+      "timing": "start",
+      "target": "enemyCharacter",
+      "damage": 5
+    },
+    "pirate_trial_broadside": {
+      "cost": 5,
+      "delayOwnerTurns": 2,
+      "timing": "start",
+      "standardDelay": true,
+      "damage": 5,
+      "target": "allEnemyMinions"
+    },
+    "pirate_trial_sea_supplies": {
+      "rarity": "rare"
+    }
+  },
+  "supersedes": [
+    "D350 함포사격 지연 및 해상보급 등급",
+    "함포 대일제사격 턴 종료 예약 및 지연 예외",
+    "갈고리 선원 재포박 및 피해 2"
+  ],
+  "integration": "함포 대일제사격에도 함대 지휘관의 새 지연 즉시 발동 및 지연 감소 규칙을 적용한다. 다른 카드의 등급 이동은 미정이다."
+}
