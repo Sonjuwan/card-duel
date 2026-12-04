@@ -3215,6 +3215,16 @@
       "area": "카드 미술·UI",
       "scope": "v0.389.0에 사제 전용 프레임 재질과 밝은 종이·테두리 팔레트가 있다. 승인한 개선은 구현·정식 배포 대기.",
       "evidence": "ui/d331-priest-card-frame.json"
+    },
+    {
+      "id": "I201",
+      "decisionId": "D332",
+      "taskId": "T085",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "흑마법사 카드",
+      "scope": "카드 v0.33.0에는 기존 네 장 및 3코 생명력 흡수가 있다. 흑마 개편 네 장과 회복 원칙을 설계 DB에 기록했다. 게임 적용 대기.",
+      "evidence": "cards/d332-warlock-sacrifice.json"
     }
   ]
 }

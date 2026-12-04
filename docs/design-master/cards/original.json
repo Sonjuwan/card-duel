@@ -1423,8 +1423,19 @@
       "description": "도발. 전함: 내 영웅에게 피해 3.",
       "detailDescription": "도발. 전투의 함성: 내 영웅에게 피해 3."
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "지옥수호병",
+      "kind": "minion",
+      "cost": 3,
+      "attack": 4,
+      "health": 5,
+      "tribe": "demon",
+      "description": "도발. 전투의 함성: 내 마나 수정 1개 잃음."
+    },
+    "approval": {
+      "decisionId": "D332",
+      "evidence": "cards/d332-warlock-sacrifice.json"
+    }
   },
   {
     "id": "void_devourer",
@@ -3762,8 +3773,19 @@
       "description": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "균열의 군주",
+      "kind": "minion",
+      "cost": 8,
+      "attack": 7,
+      "health": 7,
+      "tribe": "demon",
+      "description": "내 턴이 끝날 때, 3/2 임프를 하나 소환합니다."
+    },
+    "approval": {
+      "decisionId": "D332",
+      "evidence": "cards/d332-warlock-sacrifice.json"
+    }
   },
   {
     "id": "pit_lord",

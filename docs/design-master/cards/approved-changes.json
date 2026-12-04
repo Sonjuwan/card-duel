@@ -7374,7 +7374,7 @@
     },
     {
       "id": "fel_guard",
-      "decisionId": "D263",
+      "decisionId": "D332",
       "before": {
         "id": "fel_guard",
         "name": "지옥수호병",
@@ -7406,7 +7406,7 @@
         "rarity": "rare",
         "cost": 3,
         "description": "도발. 전투의 함성: 내 마나 수정 1개 잃음.",
-        "attack": 3,
+        "attack": 4,
         "health": 5,
         "tribe": "demon",
         "keywords": [
@@ -7420,7 +7420,7 @@
         ],
         "detailDescription": "도발. 전투의 함성: 내 마나 수정 1개 잃음."
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_301"
+      "evidence": "cards/d332-warlock-sacrifice.json"
     },
     {
       "id": "void_devourer",
@@ -9289,7 +9289,7 @@
     },
     {
       "id": "bane_of_doom",
-      "decisionId": "D263",
+      "decisionId": "D332",
       "before": {
         "id": "bane_of_doom",
         "name": "파멸의 저주",
@@ -9320,36 +9320,24 @@
       },
       "after": {
         "id": "bane_of_doom",
-        "name": "파멸의 저주",
-        "kind": "spell",
+        "name": "균열의 군주",
+        "kind": "minion",
         "class": "warlock",
         "rarity": "epic",
-        "cost": 5,
-        "description": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다.",
-        "targetRule": "anyCharacter",
-        "effects": [
+        "cost": 8,
+        "attack": 7,
+        "health": 7,
+        "tribe": "demon",
+        "description": "내 턴이 끝날 때, 3/2 임프를 하나 소환합니다.",
+        "endTurn": [
           {
-            "kind": "damage",
-            "target": "chosen",
-            "amount": 2
-          },
-          {
-            "kind": "summonRandom",
-            "cardIds": [
-              "blood_imp",
-              "void_sentinel",
-              "imp_scout",
-              "abyssal_colossus",
-              "tempting_fiend",
-              "fel_guard"
-            ],
-            "condition": {
-              "kind": "chosenDied"
-            }
+            "kind": "summon",
+            "cardId": "rift_lord_imp",
+            "count": 1
           }
         ]
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_320"
+      "evidence": "cards/d332-warlock-sacrifice.json"
     },
     {
       "id": "pit_lord",
@@ -10311,6 +10299,90 @@
         "discountBy": "friendlyTotemDeaths"
       },
       "evidence": "cards/d322-shaman-ritual-and-overload.json"
+    },
+    {
+      "id": "decay_mark",
+      "decisionId": "D332",
+      "before": {
+        "id": "decay_mark",
+        "name": "부패",
+        "kind": "spell",
+        "cost": 1,
+        "description": "적 하수인 하나를 지정합니다. 내 다음 턴 시작 시 그 하수인이 죽습니다.",
+        "effects": [
+          {
+            "kind": "deferredDestroy",
+            "target": "chosen"
+          }
+        ],
+        "targetRule": "enemyMinion",
+        "class": "warlock",
+        "rarity": "basic"
+      },
+      "after": {
+        "id": "decay_mark",
+        "name": "심연의 제물",
+        "kind": "spell",
+        "cost": 3,
+        "description": "아군 하수인 하나를 처치합니다. 그 하수인 비용의 두 배 이하인 악마 하나를 내 손에서 소환합니다.",
+        "effects": [
+          {
+            "kind": "sacrificeToDeployFromHand",
+            "target": "chosen",
+            "tribe": "demon",
+            "maxPrintedCostMultiplier": 2
+          }
+        ],
+        "targetRule": "friendlyMinion",
+        "class": "warlock",
+        "rarity": "basic"
+      },
+      "evidence": "cards/d332-warlock-sacrifice.json"
+    },
+    {
+      "id": "abyssal_colossus",
+      "decisionId": "D332",
+      "before": {
+        "id": "abyssal_colossus",
+        "name": "공포의 지옥불악마",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 6,
+        "description": "전함: 자신을 제외한 모든 캐릭터에게 피해 1.",
+        "attack": 6,
+        "health": 6,
+        "tribe": "demon",
+        "detailDescription": "전투의 함성: 자신을 제외한 모든 캐릭터에게 피해 1.",
+        "battlecry": [
+          {
+            "kind": "damage",
+            "target": "otherCharacters",
+            "amount": 1
+          }
+        ]
+      },
+      "after": {
+        "id": "abyssal_colossus",
+        "name": "공포의 지옥불악마",
+        "kind": "minion",
+        "class": "warlock",
+        "rarity": "basic",
+        "cost": 6,
+        "description": "내 턴이 끝날 때, 다른 모든 캐릭터에게 피해를 1 줍니다.",
+        "attack": 6,
+        "health": 6,
+        "tribe": "demon",
+        "detailDescription": "내 턴이 끝날 때, 다른 모든 캐릭터에게 피해를 1 줍니다.",
+        "endTurn": [
+          {
+            "kind": "damage",
+            "target": "otherCharacters",
+            "amount": 1
+          }
+        ]
+      },
+      "evidence": "cards/d332-warlock-sacrifice.json"
     }
   ],
   "note": "신규 기획 변경 승인만 기록. 각 항목 id, decisionId, before, after(전체 카드 객체; 추가/삭제는 null), evidence 필요. 기존 T2250/T2350은 이미 기준 카탈로그에 포함된 기록이며 재적용 금지."

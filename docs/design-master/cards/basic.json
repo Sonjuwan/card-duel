@@ -1626,8 +1626,16 @@
       "description": "적 하수인 하나를 지정합니다. 내 다음 턴 시작 시 그 하수인이 죽습니다.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "심연의 제물",
+      "kind": "spell",
+      "cost": 3,
+      "description": "아군 하수인 하나를 처치합니다. 그 하수인 비용의 두 배 이하인 악마 하나를 내 손에서 소환합니다."
+    },
+    "approval": {
+      "decisionId": "D332",
+      "evidence": "cards/d332-warlock-sacrifice.json"
+    }
   },
   {
     "id": "life_thread",
@@ -1759,8 +1767,19 @@
       "description": "전함: 자신을 제외한 모든 캐릭터에게 피해 1.",
       "detailDescription": "전투의 함성: 자신을 제외한 모든 캐릭터에게 피해 1."
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "공포의 지옥불악마",
+      "kind": "minion",
+      "cost": 6,
+      "attack": 6,
+      "health": 6,
+      "tribe": "demon",
+      "description": "내 턴이 끝날 때, 다른 모든 캐릭터에게 피해를 1 줍니다."
+    },
+    "approval": {
+      "decisionId": "D332",
+      "evidence": "cards/d332-warlock-sacrifice.json"
+    }
   },
   {
     "id": "prey_mark",
