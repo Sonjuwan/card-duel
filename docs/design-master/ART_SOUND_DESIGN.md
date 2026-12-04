@@ -116,3 +116,7 @@ D349의 덱 편집 음악 배정과 D352에서 집계한 18곡은 당시 배포 
 ## D369 · 상대 대사 읽기 시간
 
 D335·D367의 말풍선을 기존보다 오래 표시한다. 자동 표시·종료와 이후 한 번의 행동 재개를 유지한다. 정확한 시간은 [대사 DB](audio/d335-battle-dialogue-and-card-play.json)의 시안이다.
+
+## D371 · 투기장 전투곡
+
+정규전과 연습전 모두 첫 손패부터 기존 7스테이지 음원 Alexander Nakarada의 〈Adventure〉를 사용한다. 로비·덱 선택의 〈Skye Cuillin〉과 전환 시점 및 검증 기준은 [음악 DB](audio/d269-region-music.json)에 기록했다.

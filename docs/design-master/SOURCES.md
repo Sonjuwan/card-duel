@@ -1199,3 +1199,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D369·D370 · 상대 대사와 초원길 경험치
 
 12월 5일 사용자 요청 “대사 시간을 좀더 길게 그리고 상대방 행동 시간 규칙 만들지 않았던가? 그리고 스토리 필요 경험치 10배”. 기존 D231 시간표와 정식 소스의 실제 초원길 호출 경로를 대조했다. [대사 시간](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/battle-dialogue.ts#L95) · [초원길 행동 예약](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairiePlaytest.tsx#L161) · [지역 진행 정산](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts#L65).
+
+## D371·D372 · 투기장 전투곡과 기타 메뉴의 개발용 XP
+
+사용자는 “투기장 인게임은 브금이 없는문제”라고 제보하고 “두 모드 모두 〈Adventure〉 고정”을 선택했다. 개발 단계에서 스토리 필요 XP 1/10 기능을 요청한 뒤 “경험치 1/10버튼은 기타에 넣음되겄다”라고 위치를 지정했다. 이번 작업 범위는 기획이다.

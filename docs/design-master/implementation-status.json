@@ -3899,6 +3899,26 @@
       "scope": "정식 소스의 지역별 목표는 300·400·500·600·700 XP, 일반전 승리는 +100 XP다. 목표만 10배로 올리는 기획을 승인했다. 게임 적용 대기.",
       "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
       "evidence": "prairie/d370-story-xp.json"
+    },
+    {
+      "id": "I242",
+      "decisionId": "D371",
+      "taskId": "T122",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "scope": "사용자 무음 제보. 정식 v0.396.0 소스에서 투기장 전투곡 요청 누락을 확인했다. 양 모드의 Adventure 고정 재생은 설계 확정·구현 대기.",
+      "evidence": "audio/d269-region-music.json"
+    },
+    {
+      "id": "I243",
+      "decisionId": "D372",
+      "taskId": "T123",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "scope": "기타 메뉴 직접 진입과 1/10 전환을 확정했다. 정식판에는 D370의 일반 10배 목표와 두 기준의 전환이 적용되지 않았다.",
+      "evidence": "prairie/d370-story-xp.json"
     }
   ]
 }

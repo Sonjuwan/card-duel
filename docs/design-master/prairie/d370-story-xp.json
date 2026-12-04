@@ -65,5 +65,70 @@
   "lossOrDrawXp": 0,
   "regularWinsFromZero": 750,
   "compatibility": "기존 획득 XP·개방된 소보스 자격·지역 완료·진행 중 도전·지급된 카드를 보존한다. 새 기준으로도 지도와 실제 입장 판정이 일치해야 한다. 같은 저장을 반복해서 열어도 중복 반영·지급하지 않는다.",
-  "unaffected": "계정·직업·투기장·퀘스트·카드 해금 비용과 지급 XP, 마지막 대보스의 별도 XP 없는 입장 조건"
+  "unaffected": "계정·직업·투기장·퀘스트·카드 해금 비용과 지급 XP, 마지막 대보스의 별도 XP 없는 입장 조건",
+  "developmentOption": {
+    "decisionId": "D372",
+    "taskId": "T123",
+    "status": "CONFIRMED",
+    "implementationStatus": "REQUESTED",
+    "entry": [
+      "메인",
+      "기타",
+      "스토리 필요 XP 1/10"
+    ],
+    "placement": "기타 메뉴에 직접 켜고 끄는 버튼. 켜짐·꺼짐을 표시한다.",
+    "normal": "D370의 지역별 기본 목표",
+    "enabled": "D370 목표의 1/10",
+    "groups": [
+      {
+        "stages": [
+          1,
+          2,
+          3
+        ],
+        "normalXp": 3000,
+        "developmentXp": 300
+      },
+      {
+        "stages": [
+          4,
+          5,
+          6
+        ],
+        "normalXp": 4000,
+        "developmentXp": 400
+      },
+      {
+        "stages": [
+          7,
+          8,
+          9
+        ],
+        "normalXp": 5000,
+        "developmentXp": 500
+      },
+      {
+        "stages": [
+          10,
+          11,
+          12
+        ],
+        "normalXp": 6000,
+        "developmentXp": 600
+      },
+      {
+        "stages": [
+          13,
+          14,
+          15
+        ],
+        "normalXp": 7000,
+        "developmentXp": 700
+      }
+    ],
+    "totalDevelopmentXp": 7500,
+    "regularWinXp": 100,
+    "regularWinsFromZero": 75,
+    "compatibility": "획득 XP·이미 열린 소보스·완료 지역·지급 보상·진행 중인 도전을 보존한다. 모험 지도의 분모와 실제 소보스 입장 판정이 일치한다. 퀘스트·계정·직업 XP에는 적용하지 않는다."
+  }
 }

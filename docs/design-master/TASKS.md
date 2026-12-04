@@ -759,3 +759,7 @@ T119 · D369 · REQUESTED. 상대 턴 말풍선 읽기 시간 연장. [사양](a
 T120 · D231 · REQUESTED. 초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결. [사양](ai/d231-opponent-turn-pacing.json)
 
 T121 · D370 · REQUESTED. 15스테이지 소보스 개방 필요 XP 10배. [사양](prairie/d370-story-xp.json)
+
+T122 · D371 · REQUESTED. 정규전·연습전 진입 시 Adventure 재생. [설계](audio/d269-region-music.json)
+
+T123 · D372 · REQUESTED. 기타 메뉴에 스토리 필요 XP 1/10 전환 버튼. [설계](prairie/d370-story-xp.json)
