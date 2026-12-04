@@ -816,9 +816,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         const result = legalResult(node.state, actor, action, apply);
         used++;
         if (!result || result.rng !== s.rng || result.pendingChoice) break;
-        const path = [...node.path ?? [], action];
-        const bonus = node.bonus + actionBonus(node.state, action, actor);
-        const value = valueFor(result, path) + bonus;
+        const path: Action[] = [...node.path ?? [], action];
+        const bonus: number = node.bonus + actionBonus(node.state, action, actor);
+        const value: number = valueFor(result, path) + bonus;
         node = {state: result, first: node.first, value, bonus, rank: value, path};
         if (value > best.get(node.first)!.value) {
           best.set(node.first, node);
