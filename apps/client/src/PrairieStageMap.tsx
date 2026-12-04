@@ -28,7 +28,7 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
     <header>{onBack&&<button type="button" className="secondary dawn-back" onClick={onBack}>뒤로</button>}<div className="dawn-chapter-heading"><h2>모험 · 여명의 길목</h2>{onChapterSelect&&<button type="button" className="secondary" aria-haspopup="dialog" onClick={event=>onChapterSelect(event.currentTarget)}>챕터 선택</button>}</div><button type="button" className="secondary" data-current-journey onClick={onCurrentJourney}>현재 플레이 가능한 여정</button></header>
     <div className="prairie-panels">
       <div className="prairie-map-left">
-        <div className="prairie-landscape" aria-hidden="true"><RunehallBackdrop key={selected} world={dawnLandscape(selected)} animated={animated}/></div>
+        <div className="prairie-landscape" data-prairie-stage={selected} aria-hidden="true"><RunehallBackdrop key={selected} world={dawnLandscape(selected)} animated={animated}/></div>
         <nav aria-label="챕터 탐색" className="prairie-chapters">
           <button type="button" aria-label="이전 챕터" disabled={chapter===1} onClick={()=>travel(-1)}>‹</button>
           <strong>{chapter}장 · {layout.chapters[chapter-1]}</strong>

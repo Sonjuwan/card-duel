@@ -33,3 +33,8 @@
 @media(min-width:1000px){
   .game-main .enemy-hero-zone [data-opponent-bubble]{font-size:clamp(13px,1.75dvh,17px);line-height:1.35;padding:.35em .55em}
 }
+
+/* Keep each approved clue inside the map's cover crop at narrow panel ratios. */
+.prairie-landscape[data-prairie-stage="5"] .rh-scene img{object-position:84% 52%}
+.prairie-landscape[data-prairie-stage="6"] .rh-scene img{object-position:31% 55%}
+.prairie-landscape[data-prairie-stage="13"] .rh-scene img{object-position:50% 30%}

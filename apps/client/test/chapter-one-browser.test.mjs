@@ -109,7 +109,7 @@ async function browser(t,{width=1280,height=800,saved,muted=false}={}){
   const touch=loc=>mobile?loc.tap():loc.click();
   const go=async()=>{
     await page.goto(url,{waitUntil:'domcontentloaded'});
-    assert.equal(await page.locator('meta[name=card-duel-build]').getAttribute('content'),'0.391.0');
+    assert.equal(await page.locator('meta[name=card-duel-build]').getAttribute('content'),process.env.WAYRUNE_BUILD_VERSION||'0.392.0');
     await touch(button('플레이'));await touch(button('모험'));
     if(await button('여명의 길목').isVisible())await touch(button('여명의 길목'));
   };
@@ -163,7 +163,14 @@ test('D312 opening, regional art and all 15 map summaries', {timeout:90000},asyn
     if(!await stageButton.isVisible())await touch(button('다음 챕터'));
     await touch(stageButton);
     assert.equal(await page.locator('.prairie-story-summary').innerText(),chapterOneStage(i).summary);
-    if([5,6,13].includes(i))await shot('landscape-'+i);
+    if([5,6,13].includes(i)){
+      const landscape=page.locator(`.prairie-landscape[data-prairie-stage="${i}"] img`);
+      if(process.env.WAYRUNE_BUILD_VERSION!=='0.391.0'){
+        const framing=await landscape.evaluate(img=>getComputedStyle(img).objectPosition);
+        assert.equal(framing,{5:'84% 52%',6:'31% 55%',13:'50% 30%'}[i]);
+      }
+      await shot('landscape-'+i);
+    }
   }
   await go();await page.locator('.prairie-map').waitFor();
   assert.equal(await page.locator('[data-chapter-scene]').count(),0);
