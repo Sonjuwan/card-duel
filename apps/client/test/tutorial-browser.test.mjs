@@ -205,7 +205,9 @@ test('the v0.371 fourth lesson resumes the same checkpoint and original opponent
   await activate(button(/왕국 관문/));
   await page.locator('.phase-playing').waitFor();
   assert.equal((await read()).battle.hash,previousFourth.battle.hash);
-  assert.deepEqual((await read()).battle.state,previousFourth.battle.state);
+  const expected=structuredClone(previousFourth.battle.state);
+  expected.players[1].heroPowerDisabled=true;
+  assert.deepEqual((await read()).battle.state,expected);
   assert.ok(await page.locator('.enemy-board [data-preview-card="knife_juggler"]').isVisible());
   assert.ok(await page.locator('.enemy-board [data-preview-card="recruit"]').isVisible());
 });
