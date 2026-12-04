@@ -97,5 +97,10 @@
       "tests": "verification/2026-12-04/v0388-tournament/README.md",
       "evidence": "verification/2026-12-04/v0388-tournament/README.md"
     }
+  },
+  "mulliganAndSlots": {
+    "decisionId": "D315",
+    "spec": "ui/d315-mulligan-and-touch.json",
+    "verification": "verification/2026-12-04/v0389-battle-ui/README.md"
   }
 }

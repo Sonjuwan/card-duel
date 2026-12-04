@@ -1,0 +1,30 @@
+{
+  "decisionId": "D315",
+  "taskId": "T072",
+  "status": "CONFIRMED",
+  "scope": "초원길의 첫 손패 선택과 교체 연출은 해당 경기의 전장 원화를 공유한다. 상대 무기와 영웅 능력에는 불투명한 원형 바탕을 쓰고, 가로 화면에서 양쪽 영웅의 무기와 능력을 초상화에서 조금씩 바깥으로 옮긴다. 펼친 손패에서 카드 설명을 열면 첫 바깥 터치는 설명만 닫고 손패를 유지한다.",
+  "mulligan": {
+    "board": "현재 초원길 스테이지의 경기 원화",
+    "selection": "교체 표시와 확정 버튼 유지"
+  },
+  "heroSlots": {
+    "opponent": "불투명한 원형 내부, 원 밖은 전장 노출",
+    "alignment": "영웅 중심 고정. 무기는 왼쪽, 영웅 능력은 오른쪽으로 화면 높이에 따라 각각 5~12 CSS px 추가 이동."
+  },
+  "touch": {
+    "first": "손패 카드 설명이 열린 상태에서 바깥을 누르면 설명만 닫는다. 이 입력으로 턴 종료 등 다른 행동을 실행하지 않는다.",
+    "second": "빈 전장을 다시 누르면 손패를 접는다.",
+    "cards": "다른 손패 카드는 바로 확인하거나 드래그할 수 있다."
+  },
+  "implementation": {
+    "version": "v0.389.0",
+    "cardVersion": "v0.33.0",
+    "branch": "release/v0.389.0",
+    "commit": "0e9c1d9d67c1a01c8794c259aa064685ada866c8",
+    "deploymentCommit": "7a129944de326b0ea035d2a58553acead0a80c96",
+    "release": "9a2637e3bb53d2b7f037d982304aa86c9491eee1eb6b1f0ab7cd4e2290ec1c0c",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "tests": "verification/2026-12-04/v0389-battle-ui/README.md",
+    "evidence": "verification/2026-12-04/v0389-battle-ui/README.md"
+  }
+}

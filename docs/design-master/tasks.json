@@ -1780,6 +1780,26 @@
       "doc": "CARD_DESIGN.md",
       "status": "REVIEW_REQUIRED",
       "acceptance": "후보별 등급·획득처·비용·보상과 지원 덱을 비교한다. 공개 하수인이 양쪽 덱에 남는지, 비용 우위·동점·열세의 결과를 구분한다. 카드별 적용은 개별 승인 후 진행한다."
+    },
+    {
+      "id": "T072",
+      "decisionId": "D315",
+      "area": "전투 UI",
+      "title": "멀리건 전장·영웅 양옆 슬롯·손패 설명 닫기",
+      "doc": "UI_DESIGN.md",
+      "status": "VERIFIED",
+      "acceptance": "초원길의 첫 손패 선택과 교체 연출은 해당 경기의 전장 원화를 공유한다. 상대 무기와 영웅 능력에는 불투명한 원형 바탕을 쓰고, 가로 화면에서 양쪽 영웅의 무기와 능력을 초상화에서 조금씩 바깥으로 옮긴다. 펼친 손패에서 카드 설명을 열면 첫 바깥 터치는 설명만 닫고 손패를 유지한다.",
+      "implementation": {
+        "version": "v0.389.0",
+        "cardVersion": "v0.33.0",
+        "branch": "release/v0.389.0",
+        "commit": "0e9c1d9d67c1a01c8794c259aa064685ada866c8",
+        "deploymentCommit": "7a129944de326b0ea035d2a58553acead0a80c96",
+        "release": "9a2637e3bb53d2b7f037d982304aa86c9491eee1eb6b1f0ab7cd4e2290ec1c0c",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "tests": "verification/2026-12-04/v0389-battle-ui/README.md",
+        "evidence": "verification/2026-12-04/v0389-battle-ui/README.md"
+      }
     }
   ]
 }

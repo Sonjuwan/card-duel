@@ -626,3 +626,5 @@ T070 · D312 · REQUESTED. [오프닝과 15개 지역 요약](drafts/d312-openin
 T002 · D313 · IN_PROGRESS. 일반 상대의 덱 유형이나 10턴 도달 여부에 관계없이 지역의 필수 단서를 이어 볼 수 있는지 대조한다. T055의 공용 종족, T064의 교체 전설, T065의 풍경, T013의 전투 효과음과 연결하며 T068 음성 제작과 확장팩 개발은 후속으로 둔다.
 
 T071 · D314 · REVIEW_REQUIRED. 성기사 기본·챕터 1에서 창시합을 담을 카드 후보와 보상을 검토한다. 높은 비용·동점·낮은 비용의 예를 비교하고, D127의 소환·교전 카드 후보는 별도로 표시한다. [창시합 설계](cards/d314-paladin-joust.json)
+
+T072 · D315 · VERIFIED. 멀리건 전장·영웅 양옆 슬롯·손패 설명 닫기. [완료 기준](ui/d315-mulligan-and-touch.json) · [실행 결과](verification/2026-12-04/v0389-battle-ui/README.md)

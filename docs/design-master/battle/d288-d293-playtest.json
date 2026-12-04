@@ -124,6 +124,10 @@
         "deploymentCommit": "6fa22d9f957dac270d9e9339aa26a70d52ab78e6",
         "release": "7af0f807504f603c820415ede46fb48e9c3bc396b437988066e4aa9e888f6eed",
         "evidence": "verification/2026-12-04/v0384-combat-ui/v0385-conditional.md"
+      },
+      "opponentSlotShape": {
+        "decisionId": "D315",
+        "spec": "ui/d315-mulligan-and-touch.json"
       }
     },
     {

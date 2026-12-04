@@ -21,5 +21,10 @@
     "release": "24d3dc0bf0bb65543ea8d65dcc68c0fa01042ba496bca550d88793ef46d188ba",
     "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
     "evidence": "verification/2026-12-04/v0384-combat-ui/README.md"
+  },
+  "outsideTouch": {
+    "decisionId": "D315",
+    "spec": "ui/d315-mulligan-and-touch.json",
+    "verification": "verification/2026-12-04/v0389-battle-ui/README.md"
   }
 }
