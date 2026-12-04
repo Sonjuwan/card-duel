@@ -1480,10 +1480,13 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   overflow:hidden;container-type:size;
 }
-/* Keep all four corners at one scale while the centre and edge strips fill the table. */
+.classic-mulligan>:is(.prairie-battle-scenery,.training-yard-scenery,.tournament-scenery) {
+  z-index:-1;
+}
 .classic-mulligan .prairie-battle-scenery::after {
   content:'';position:absolute;inset:0;background:#21190e40;
 }
+/* Keep all four corners at one scale while the centre and edge strips fill the table. */
 .prairie-battle-scenery::before {
   content:'';position:absolute;inset:0;
   border-image-source:var(--prairie-board-image);

@@ -54,6 +54,7 @@ for(const [width,height] of viewports)test(`T052 · Prairie entry and live HUD a
   const readBoardImage=el=>getComputedStyle(el,'::before').borderImageSource;
   const mulliganImage=await mulligan.evaluate(readBoardImage);
   assert.ok(mulliganImage.startsWith('url('));
+  assert.equal(await mulligan.evaluate(el=>getComputedStyle(el).zIndex),'-1');
   await activate(button(/^확정/));
   await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
   assert.equal(await page.locator('.classic-table .prairie-battle-scenery').evaluate(readBoardImage),mulliganImage);
