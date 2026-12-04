@@ -628,3 +628,5 @@ T002 · D313 · IN_PROGRESS. 일반 상대의 덱 유형이나 10턴 도달 여�
 T071 · D314 · REVIEW_REQUIRED. 성기사 기본·챕터 1에서 창시합을 담을 카드 후보와 보상을 검토한다. 높은 비용·동점·낮은 비용의 예를 비교하고, D127의 소환·교전 카드 후보는 별도로 표시한다. [창시합 설계](cards/d314-paladin-joust.json)
 
 T072 · D315 · VERIFIED. 멀리건 전장·영웅 양옆 슬롯·손패 설명 닫기. [완료 기준](ui/d315-mulligan-and-touch.json) · [실행 결과](verification/2026-12-04/v0389-battle-ui/README.md)
+
+T071 · D314·D316 · REQUESTED. 마상창과 창기병 설계 확정. 창시합 공통 판정·승리 보상·해금·기존 ID 호환 적용과 검증 대기. [확정 카드 2장](cards/d316-paladin-joust-cards.json)

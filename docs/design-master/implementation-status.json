@@ -3042,6 +3042,16 @@
         "tests": "verification/2026-12-04/v0389-battle-ui/README.md",
         "evidence": "verification/2026-12-04/v0389-battle-ui/README.md"
       }
+    },
+    {
+      "id": "I185",
+      "decisionId": "D316",
+      "taskId": "T071",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "성기사 카드",
+      "scope": "정식 v0.389.0 카드 v0.33.0에는 기존 빛의 정의와 축복받은 용사가 있다. 마상창·창기병은 설계 DB에만 반영했으며 구현·배포 대기.",
+      "evidence": "cards/d316-paladin-joust-cards.json"
     }
   ]
 }

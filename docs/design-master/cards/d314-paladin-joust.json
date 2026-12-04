@@ -16,11 +16,22 @@
     "D284": "성기사의 무장과 신성한 축복"
   },
   "pending": [
-    "창시합을 넣을 카드와 보상, 이름·등급·비용·획득처",
+    "D316의 두 장 이외에 창시합을 적용할 개별 카드",
     "비교할 하수인이 없는 경우와 비용 변동 등 세부 판정",
     "D127을 적용할 개별 카드의 정식 명칭과 사양"
   ],
-  "cardChanges": [],
+  "cardChanges": [
+    {
+      "id": "dawn_mace",
+      "decisionId": "D316",
+      "evidence": "cards/d316-paladin-joust-cards.json"
+    },
+    {
+      "id": "blessed_champion",
+      "decisionId": "D316",
+      "evidence": "cards/d316-paladin-joust-cards.json"
+    }
+  ],
   "baseline": {
     "gameVersion": "v0.388.0",
     "cardVersion": "v0.33.0",

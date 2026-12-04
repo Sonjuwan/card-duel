@@ -8667,7 +8667,7 @@
     },
     {
       "id": "blessed_champion",
-      "decisionId": "D263",
+      "decisionId": "D316",
       "before": {
         "id": "blessed_champion",
         "name": "축복받은 용사",
@@ -8693,21 +8693,32 @@
       },
       "after": {
         "id": "blessed_champion",
-        "name": "축복받은 용사",
-        "kind": "spell",
+        "name": "왕실 창기병",
+        "kind": "minion",
         "class": "paladin",
         "rarity": "rare",
-        "cost": 5,
-        "description": "하수인 하나의 공격력 두 배.",
-        "targetRule": "anyMinion",
-        "effects": [
+        "cost": 4,
+        "description": "돌진. 전투의 함성: 창시합에서 이기면 천상의 보호막을 얻습니다.",
+        "attack": 4,
+        "health": 2,
+        "tribe": "none",
+        "keywords": [
+          "charge"
+        ],
+        "battlecry": [
           {
-            "kind": "doubleAttack",
-            "target": "chosen"
+            "kind": "joust",
+            "onWin": [
+              {
+                "kind": "giveKeyword",
+                "target": "self",
+                "keyword": "divineShield"
+              }
+            ]
           }
         ]
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_EX1_355"
+      "evidence": "cards/d316-paladin-joust-cards.json"
     },
     {
       "id": "holy_wrath",
@@ -10226,6 +10237,45 @@
         "description": "하수인을 하나 소집합니다."
       },
       "evidence": "cards/d305-warrior-balance.json"
+    },
+    {
+      "id": "dawn_mace",
+      "decisionId": "D316",
+      "before": {
+        "id": "dawn_mace",
+        "name": "빛의 정의",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "",
+        "attack": 1,
+        "durability": 4
+      },
+      "after": {
+        "id": "dawn_mace",
+        "name": "기사단의 마상창",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "장착할 때 창시합에서 이기면 내구도를 +1 얻습니다.",
+        "attack": 2,
+        "durability": 2,
+        "onEquip": [
+          {
+            "kind": "joust",
+            "onWin": [
+              {
+                "kind": "buffWeapon",
+                "attack": 0,
+                "durability": 1
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": "cards/d316-paladin-joust-cards.json"
     }
   ],
   "note": "신규 기획 변경 승인만 기록. 각 항목 id, decisionId, before, after(전체 카드 객체; 추가/삭제는 null), evidence 필요. 기존 T2250/T2350은 이미 기준 카탈로그에 포함된 기록이며 재적용 금지."

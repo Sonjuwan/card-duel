@@ -905,8 +905,18 @@
       "description": "",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "기사단의 마상창",
+      "kind": "weapon",
+      "cost": 2,
+      "description": "장착할 때 창시합에서 이기면 내구도를 +1 얻습니다.",
+      "attack": 2,
+      "durability": 2
+    },
+    "approval": {
+      "decisionId": "D316",
+      "evidence": "cards/d316-paladin-joust-cards.json"
+    }
   },
   {
     "id": "restoring_ray",

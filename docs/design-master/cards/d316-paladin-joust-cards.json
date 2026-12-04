@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "decisionId": "D316",
+  "status": "CONFIRMED",
+  "taskId": "T071",
+  "implementation": "REQUESTED",
+  "source": "SOURCES.md#d316--성기사-창시합-두-장",
+  "baseline": {
+    "game": "v0.389.0",
+    "cards": "v0.33.0",
+    "source": "0e9c1d9d67c1a01c8794c259aa064685ada866c8"
+  },
+  "changes": [
+    {
+      "id": "dawn_mace",
+      "acquisition": "기본",
+      "released": {
+        "id": "dawn_mace",
+        "name": "빛의 정의",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 1,
+        "description": "",
+        "attack": 1,
+        "durability": 4
+      },
+      "approved": {
+        "id": "dawn_mace",
+        "name": "기사단의 마상창",
+        "kind": "weapon",
+        "class": "paladin",
+        "rarity": "basic",
+        "cost": 2,
+        "description": "장착할 때 창시합에서 이기면 내구도를 +1 얻습니다.",
+        "attack": 2,
+        "durability": 2,
+        "onEquip": [
+          {
+            "kind": "joust",
+            "onWin": [
+              {
+                "kind": "buffWeapon",
+                "attack": 0,
+                "durability": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blessed_champion",
+      "acquisition": "여명의 길목 9스테이지",
+      "released": {
+        "id": "blessed_champion",
+        "name": "축복받은 용사",
+        "kind": "spell",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 5,
+        "description": "하수인 하나의 공격력 두 배.",
+        "targetRule": "anyMinion",
+        "effects": [
+          {
+            "kind": "doubleAttack",
+            "target": "chosen"
+          }
+        ]
+      },
+      "approved": {
+        "id": "blessed_champion",
+        "name": "왕실 창기병",
+        "kind": "minion",
+        "class": "paladin",
+        "rarity": "rare",
+        "cost": 4,
+        "description": "돌진. 전투의 함성: 창시합에서 이기면 천상의 보호막을 얻습니다.",
+        "attack": 4,
+        "health": 2,
+        "tribe": "none",
+        "keywords": [
+          "charge"
+        ],
+        "battlecry": [
+          {
+            "kind": "joust",
+            "onWin": [
+              {
+                "kind": "giveKeyword",
+                "target": "self",
+                "keyword": "divineShield"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "acceptance": [
+    "창시합은 D314의 공개·비용 비교 규칙을 사용한다. 두 공개 하수인은 덱에 남는다.",
+    "마상창 장착 한 번에 창시합 한 번. 승리하면 2/3, 동점·패배이면 2/2다.",
+    "왕실 창기병은 항상 돌진을 갖는다. 손에서 낼 때 창시합 승리 시 자신에게 천상의 보호막을 준다. 효과로 소환되면 전투의 함성이 발동하지 않는다.",
+    "기본 해금과 9스테이지 보상, 기존 ID로 저장된 덱과 이전 카드 버전의 해석을 보존한다."
+  ],
+  "pending": [
+    "창시합 비교 후보가 비었을 때와 비용 변동 사례의 공통 판정은 D314에서 별도 검토한다.",
+    "1스테이지 봉화 신호와 5코 일기토는 개별 카드 승인 대기다."
+  ],
+  "supersededProposal": "축복받은 용사 4코 주문 시안은 같은 자리의 왕실 창기병으로 대체한다.",
+  "integration": "onEquip과 joust/onWin은 이 설계를 표현하는 카드 DB 표기다. 기존 엔진의 장착·전투의 함성 경로와 연결해 검증해야 한다."
+}
