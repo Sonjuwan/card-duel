@@ -645,7 +645,7 @@ T077 · D323 · REVIEW_REQUIRED. 드루이드 마나 가속 카드의 적기 전
 
 T077 · D323·D324 · REQUESTED. 자연의 징표 두 선택지의 게임 적용·검증 대기. [자연의 징표 확정 사양](cards/d324-druid-mark-of-nature.json)
 
-T078·T079 후보 검증 및 정식 배포 대기. T080 PC 스페이스바 구현 후 세 항목을 통합 배포한다. [코덱스 인계](handoffs/2026-12-04-tutorial-instructor-space.md)
+T078–T084는 이 채팅의 코덱스 개발장이 codex/tutorial-instructor-space에서 통합 구현·검증·정식 배포한다. T078·T079 후보를 이어서 작업한다. [코덱스 인계](handoffs/2026-12-04-tutorial-instructor-space.md)
 
 ## T081 · D328 · PC 마우스 오버 카드와 삽화 확대
 
