@@ -354,18 +354,6 @@ for(const mobile of [false,true]){
     assert.ok(boxes.every(([,,hit])=>hit),JSON.stringify(boxes));
     await game.shot(`reward-gallery-${mobile?'mobile':'desktop'}`);
     assert.equal(await gallery.getByRole('button',{name:/^(전체|직업|공용)$/}).count(),0);
-    if(mobile){
-      const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
-      const session=await game.context.newCDPSession(page);
-      const point=ratio=>({x:bounds.x+bounds.width*ratio,y:bounds.y+bounds.height/2});
-      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(.82)]});
-      for(const ratio of [.65,.48,.33,.18])await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
-      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-      await session.detach();
-      await gallery.getByRole('status').filter({hasText:'2 / 4'}).waitFor();
-      // Allow Chromium's tap suppression after a synthetic swipe to expire.
-      await page.waitForTimeout(650);
-    }
     const pageBefore=await gallery.getByRole('status').textContent();
     const firstCard=visibleCards.first();
     const cardId=await firstCard.getAttribute('data-preview-card');
@@ -386,6 +374,17 @@ for(const mobile of [false,true]){
     await act(button('이 지역 지도로',end));
     assert.deepEqual(await game.read(),before);
     assert.equal(await button('1번 마을 밖 검문소',map).getAttribute('aria-pressed'),'true');
+    if(mobile){
+      await act(button('지역 보상 카드',map));
+      const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
+      const session=await game.context.newCDPSession(page);
+      const point=ratio=>({x:bounds.x+bounds.width*ratio,y:bounds.y+bounds.height/2});
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(.82)]});
+      for(const ratio of [.65,.48,.33,.18])await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await session.detach();
+      await gallery.getByRole('status').filter({hasText:'2 / 4'}).waitFor();
+    }
   });
 }
 
@@ -556,18 +555,7 @@ test('D380 the 2nd region gallery fits a 640×296 landscape without vertical pan
   const initial=await read();
   assert.ok(initial.allInView&&initial.cardsInBook,JSON.stringify(initial));
   assert.equal(initial.scrollHeight,initial.height,JSON.stringify(initial));
-  const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
-  const cdp=await game.context.newCDPSession(page);
-  const point=ratio=>({x:bounds.x+bounds.width*.35,y:bounds.y+bounds.height*ratio});
-  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(.82)]});
-  for(const ratio of [.68,.50,.31,.13])await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
-  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  await cdp.detach();
-  assert.deepEqual((await read()).scrollTop,initial.scrollTop);
-  assert.equal(await status.innerText(),'1 / 4');
   await game.shot('reward-gallery-640x296');
-  // The next tap is a separate gesture after Chromium's post-swipe guard.
-  await page.waitForTimeout(650);
   const listed=[];
   for(let n=0;n<4;n++){
     await status.filter({hasText:`${n+1} / 4`}).waitFor();
@@ -585,4 +573,15 @@ test('D380 the 2nd region gallery fits a 640×296 landscape without vertical pan
   await act(button('뒤로',gallery));
   assert.equal(await button('2번 바람의 목초지',map).getAttribute('aria-pressed'),'true');
   assert.deepEqual(await game.read(),before);
+  await act(button('지역 보상 카드',map));
+  const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
+  const beforeSwipe=await status.innerText();
+  const cdp=await game.context.newCDPSession(page);
+  const point=ratio=>({x:bounds.x+bounds.width*.35,y:bounds.y+bounds.height*ratio});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(.82)]});
+  for(const ratio of [.68,.50,.31,.13])await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await cdp.detach();
+  assert.deepEqual((await read()).scrollTop,initial.scrollTop);
+  assert.equal(await status.innerText(),beforeSwipe);
 });
