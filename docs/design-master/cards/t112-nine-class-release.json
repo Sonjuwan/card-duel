@@ -1,0 +1,1248 @@
+{
+  "taskId": "T112",
+  "status": "VERIFIED",
+  "decisionIds": [
+    "D305",
+    "D314",
+    "D316",
+    "D318",
+    "D321",
+    "D322",
+    "D323",
+    "D324",
+    "D332",
+    "D339",
+    "D340",
+    "D341",
+    "D342",
+    "D344",
+    "D345",
+    "D346",
+    "D347",
+    "D348",
+    "D350",
+    "D351",
+    "D354",
+    "D355",
+    "D356",
+    "D357",
+    "D358",
+    "D359",
+    "D360",
+    "D361",
+    "D362"
+  ],
+  "deployment": {
+    "version": "v0.395.0",
+    "cardVersion": "v0.34.0",
+    "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+    "deployCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+    "release": "431269bde50e13d5f3361043502b2f060732f4f2bdb9896ee5213b83d8e396e4",
+    "sourceBranch": "release/v0.395.0",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47370804028",
+    "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md"
+  },
+  "baseRoster": {
+    "classes": 9,
+    "cardsPerClass": 25,
+    "total": 225,
+    "existingCollectibleIdsPreserved": 225,
+    "pirateRarity": {
+      "basic": 10,
+      "common": 6,
+      "rare": 5,
+      "epic": 3,
+      "legendary": 1
+    }
+  },
+  "classes": {
+    "전사": {
+      "decisions": "D305",
+      "scope": "전쟁노래 사령관 죽음의 메아리 소집, 회전베기 대상과 오른쪽 이웃, 광란 1마나 +2/+2, 지휘의 외침 6마나 소집."
+    },
+    "성기사": {
+      "decisions": "D314·D316·D344·D360·D362",
+      "scope": "창시합 두 장, 봉화 신호의 주문 해결 후 신병 둘, 일기토. 창시합에서 양쪽 후보를 공개하고 내 인쇄 비용이 높을 때 보상한다."
+    },
+    "사냥꾼": {
+      "decisions": "D318·D321·D344·D345·D360",
+      "scope": "일제 사격 최대 둘, 검투사의 장궁 6마나, 길잡이 매와 핏자국 단궁의 후보 0~3·동일 카드 누적 할인·선택 위치 이동."
+    },
+    "주술사": {
+      "decisions": "D322",
+      "scope": "아군 토템 사망을 반영한 의식 비용과 손의 최고 현재 비용 하수인 소환, 먼지 악령·갈래 번개 과부하 (1). 최고 비용 동률은 무작위로 처리한다."
+    },
+    "드루이드": {
+      "decisions": "D324·D344",
+      "scope": "자연의 징표 빈 마나 수정 또는 +2/+3, 야생성 현재 영웅 공격력 +2 피해, 물기 3마나, 자연의 군대 문구."
+    },
+    "흑마법사": {
+      "decisions": "D332·D344",
+      "scope": "제물을 제거한 뒤 인쇄 비용 두 배 이하 악마 소환, 지옥불악마 턴 종료 광역 1, 지옥수호병 3마나 4/5, 균열의 군주 임프와 생명력 흡수의 처치 조건."
+    },
+    "마법사": {
+      "decisions": "D340·D341·D344·D346·D347·D360·D361·D362",
+      "scope": "마력 축적, 쌍둥이 불꽃, 대마법사의 기억, 룬 세공사, 별의 폭주, 고대 비전 골렘. 키린 토와 공용 비전 골렘 유지."
+    },
+    "사제": {
+      "decisions": "D342·D344·D345·D360·D362",
+      "scope": "투영·형상 원본 유지, 진혼룡 자신의 초과 치유, 망령 결투사 당일 +1, 부활과 암흑의 광기 이동."
+    },
+    "해적": {
+      "decisions": "D348·D350·D351·D354~D360",
+      "scope": "비밀 4종, 약탈명령·약탈선·갑판방패병 전리품, 지연·함대 지휘관, 갈고리포박선, 즉시 선원소집."
+    }
+  },
+  "duelOrder": [
+    "주문을 낸 쪽과 상대 순서로 각 덱에서 무작위 하수인을 하나씩 소환한다. 빈 전장 칸과 덱 하수인이 모두 있는 쪽만 적용한다.",
+    "양쪽 소환과 소환 반응을 먼저 해결한다. 두 하수인이 모두 자기 전장에 남으면 주문을 낸 쪽을 공격자로 기존 양방향 피해를 적용한다. 전투의 함성과 수동 공격 횟수 소모는 없다.",
+    "동시 사망은 한꺼번에 제거하고 기존 전장 진입 순서로 죽음의 메아리를 해결한다."
+  ],
+  "compatibility": {
+    "activeCardFile": "v0.34.0.json",
+    "inProgressUsesSavedCatalog": true,
+    "previousCardFile": "v0.33.0.json",
+    "preservedPrairieUnlocks": true
+  },
+  "tests": {
+    "regressionPassed": 1182,
+    "t112Focused": 17,
+    "pwaPassed": 23,
+    "priorOfficialPackageUpgradeAndRollback": "PASS",
+    "publicChromium": [
+      "1280×800",
+      "768×355 DPR 2"
+    ]
+  },
+  "cardChanges": [
+    {
+      "id": "abyssal_colossus",
+      "class": "warlock",
+      "former": {
+        "name": "공포의 지옥불악마",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 6
+      },
+      "released": {
+        "name": "공포의 지옥불악마",
+        "kind": "minion",
+        "description": "내 턴이 끝날 때, 다른 모든 캐릭터에게 피해를 1 줍니다.",
+        "cost": 6,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "bane_of_doom",
+      "class": "warlock",
+      "former": {
+        "name": "파멸의 저주",
+        "kind": "spell",
+        "rarity": "epic",
+        "cost": 5
+      },
+      "released": {
+        "name": "균열의 군주",
+        "kind": "minion",
+        "description": "내 턴이 끝날 때, 3/2 임프를 하나 소환합니다.",
+        "cost": 8,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 13,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "battle_frenzy",
+      "class": "warrior",
+      "former": {
+        "name": "광란",
+        "kind": "spell",
+        "rarity": "common",
+        "cost": 2
+      },
+      "released": {
+        "name": "광란",
+        "kind": "spell",
+        "description": "부상당한 하수인 하나에게 +2/+2.",
+        "cost": 1,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 3,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "blessed_champion",
+      "class": "paladin",
+      "former": {
+        "name": "축복받은 용사",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 5
+      },
+      "released": {
+        "name": "왕실 창기병",
+        "kind": "minion",
+        "description": "돌진. 전투의 함성: 창시합에서 이기면 천상의 보호막을 얻습니다.",
+        "cost": 4,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 9,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "blizzard",
+      "class": "mage",
+      "former": {
+        "name": "눈보라",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 6
+      },
+      "released": {
+        "name": "쌍둥이 불꽃",
+        "kind": "spell",
+        "description": "적 하나에게 피해를 4 주고, 4/4 정령을 둘 소환합니다.",
+        "cost": 6,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 11,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "charge_officer",
+      "class": "warrior",
+      "former": {
+        "name": "전쟁노래 사령관",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 3
+      },
+      "released": {
+        "name": "전쟁노래 사령관",
+        "kind": "minion",
+        "description": "죽음의 메아리: 하수인을 하나 소집합니다.",
+        "cost": 5,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "cold_cone",
+      "class": "mage",
+      "former": {
+        "name": "냉기 돌풍",
+        "kind": "spell",
+        "rarity": "common",
+        "cost": 4
+      },
+      "released": {
+        "name": "룬 세공사",
+        "kind": "minion",
+        "description": "전투의 함성: 다음에 사용하는 주문의 최종 비용을 절반으로 줄입니다(올림).",
+        "cost": 3,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 6,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "dawn_mace",
+      "class": "paladin",
+      "former": {
+        "name": "빛의 정의",
+        "kind": "weapon",
+        "rarity": "basic",
+        "cost": 1
+      },
+      "released": {
+        "name": "기사단의 마상창",
+        "kind": "weapon",
+        "description": "장착할 때 창시합에서 이기면 내구도를 +1 얻습니다.",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "decay_mark",
+      "class": "warlock",
+      "former": {
+        "name": "부패",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 1
+      },
+      "released": {
+        "name": "심연의 제물",
+        "kind": "spell",
+        "description": "아군 하수인 하나를 처치합니다. 그 하수인 비용의 두 배 이하인 악마 하나를 내 손에서 소환합니다.",
+        "cost": 3,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "double_volley",
+      "class": "hunter",
+      "former": {
+        "name": "일제 사격",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 4
+      },
+      "released": {
+        "name": "일제 사격",
+        "kind": "spell",
+        "description": "서로 다른 무작위 적 하수인 최대 둘에게 피해를 4씩 줍니다.",
+        "cost": 4,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "dust_wraith",
+      "class": "shaman",
+      "former": {
+        "name": "먼지 악령",
+        "kind": "minion",
+        "rarity": "common",
+        "cost": 1
+      },
+      "released": {
+        "name": "먼지 악령",
+        "kind": "minion",
+        "description": "질풍. 과부하 (1).",
+        "cost": 1,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 3,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "ether_mage",
+      "class": "mage",
+      "former": {
+        "name": "결계 정령",
+        "kind": "minion",
+        "rarity": "rare",
+        "cost": 4
+      },
+      "released": {
+        "name": "고대 비전 골렘",
+        "kind": "minion",
+        "description": "이번 게임에서 내가 사용한 주문 중 가장 높은 기본 비용만큼 비용이 감소합니다.",
+        "cost": 12,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 8,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "eye_for_eye",
+      "class": "paladin",
+      "former": {
+        "name": "눈에는 눈",
+        "kind": "secret",
+        "rarity": "common",
+        "cost": 1
+      },
+      "released": {
+        "name": "봉화 신호",
+        "kind": "secret",
+        "description": "비밀: 상대가 주문을 사용한 후 1/1 신병을 둘 소환합니다.",
+        "cost": 1,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 1,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "fanged_bite",
+      "class": "druid",
+      "former": {
+        "name": "물기",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 4
+      },
+      "released": {
+        "name": "물기",
+        "kind": "spell",
+        "description": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득.",
+        "cost": 3,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 8,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "fel_guard",
+      "class": "warlock",
+      "former": {
+        "name": "지옥수호병",
+        "kind": "minion",
+        "rarity": "rare",
+        "cost": 3
+      },
+      "released": {
+        "name": "지옥수호병",
+        "kind": "minion",
+        "description": "도발. 전투의 함성: 내 마나 수정 1개 잃음.",
+        "cost": 3,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 7,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "final_stand",
+      "class": "warrior",
+      "former": {
+        "name": "지휘의 외침",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 2
+      },
+      "released": {
+        "name": "지휘의 외침",
+        "kind": "spell",
+        "description": "하수인을 하나 소집합니다.",
+        "cost": 6,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 8,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "force_of_nature",
+      "class": "druid",
+      "former": {
+        "name": "자연의 군대",
+        "kind": "spell",
+        "rarity": "epic",
+        "cost": 6
+      },
+      "released": {
+        "name": "자연의 군대",
+        "kind": "spell",
+        "description": "돌진을 가진 2/2 나무정령을 셋 소환합니다. 턴이 끝나면 죽습니다.",
+        "cost": 6,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 12,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "forked_bolt",
+      "class": "shaman",
+      "former": {
+        "name": "갈래 번개",
+        "kind": "spell",
+        "rarity": "common",
+        "cost": 1
+      },
+      "released": {
+        "name": "갈래 번개",
+        "kind": "spell",
+        "description": "서로 다른 무작위 적 하수인 둘에게 피해를 2 줍니다. 과부하 (1).",
+        "cost": 1,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 4,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "gladiators_longbow",
+      "class": "hunter",
+      "former": {
+        "name": "검투사의 장궁",
+        "kind": "weapon",
+        "rarity": "epic",
+        "cost": 7
+      },
+      "released": {
+        "name": "검투사의 장궁",
+        "kind": "weapon",
+        "description": "내 영웅이 공격하는 동안 면역 상태가 됩니다.",
+        "cost": 6,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 13,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "grove_choice",
+      "class": "druid",
+      "former": {
+        "name": "자연의 징표",
+        "kind": "spell",
+        "rarity": "common",
+        "cost": 3
+      },
+      "released": {
+        "name": "자연의 징표",
+        "kind": "spell",
+        "description": "선택: 빈 마나 수정 하나를 얻거나, 하수인 하나에게 +2/+3을 부여합니다.",
+        "cost": 3,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 5,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "holy_flame",
+      "class": "priest",
+      "former": {
+        "name": "신성한 불꽃",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 6
+      },
+      "released": {
+        "name": "암흑의 광기",
+        "kind": "spell",
+        "description": "공격력 3 이하 적 하수인을 이번 턴 동안 조종.",
+        "cost": 4,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 11,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "ice_barrier",
+      "class": "mage",
+      "former": {
+        "name": "얼음 보호막",
+        "kind": "secret",
+        "rarity": "common",
+        "cost": 3
+      },
+      "released": {
+        "name": "마력 축적",
+        "kind": "secret",
+        "description": "비밀: 적 하수인이 내 영웅을 공격한 후 기본 비용이 6 이상인 주문을 뽑고 그 비용을 2 줄입니다.",
+        "cost": 3,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 5,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "life_siphon",
+      "class": "warlock",
+      "former": {
+        "name": "생명력 흡수",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 3
+      },
+      "released": {
+        "name": "생명력 흡수",
+        "kind": "spell",
+        "description": "적 하수인 하나에게 피해를 3 줍니다. 그 하수인이 죽으면 내 영웅의 생명력을 2 회복합니다.",
+        "cost": 3,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "mass_dispel",
+      "class": "priest",
+      "former": {
+        "name": "대규모 무효화",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 4
+      },
+      "released": {
+        "name": "부활",
+        "kind": "spell",
+        "description": "이번 게임에서 죽은 무작위 아군 하수인 하나를 부활시킵니다.",
+        "cost": 2,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 9,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "mental_glimpse",
+      "class": "priest",
+      "former": {
+        "name": "마음의 눈",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 1
+      },
+      "released": {
+        "name": "영혼의 투영",
+        "kind": "spell",
+        "description": "내 덱의 무작위 하수인 하나의 1/1 복사본을 소환합니다.",
+        "cost": 3,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "mindgames",
+      "class": "priest",
+      "former": {
+        "name": "심리 조작",
+        "kind": "spell",
+        "rarity": "epic",
+        "cost": 4
+      },
+      "released": {
+        "name": "영혼의 형상",
+        "kind": "spell",
+        "description": "내 손의 하수인 하나를 골라 그 하수인의 3/3 복사본을 소환합니다.",
+        "cost": 4,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 14,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "mirage_patrol",
+      "class": "mage",
+      "former": {
+        "name": "환영 복제",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 1
+      },
+      "released": {
+        "name": "별의 폭주",
+        "kind": "spell",
+        "description": "내 덱에서 무작위 주문을 공개하고 그 기본 비용만큼 무작위 적에게 피해를 나누어 줍니다.",
+        "cost": 5,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "misdirection",
+      "class": "hunter",
+      "former": {
+        "name": "눈속임",
+        "kind": "secret",
+        "rarity": "rare",
+        "cost": 2
+      },
+      "released": {
+        "name": "핏자국 단궁",
+        "kind": "weapon",
+        "description": "이 무기로 처음 하수인을 처치하면 야수 추적 (2).",
+        "cost": 2,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 9,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_advance_boarder",
+      "class": "pirate",
+      "former": {
+        "name": "선발 승선병",
+        "kind": "minion",
+        "rarity": "epic",
+        "cost": 1
+      },
+      "released": {
+        "name": "선발 승선병",
+        "kind": "minion",
+        "description": "지연 +1. 다음 내 턴 시작에 전장에 도착합니다. 돌진.",
+        "cost": 1,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 12,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_broadside",
+      "class": "pirate",
+      "former": {
+        "name": "함포 대일제사격",
+        "kind": "spell",
+        "rarity": "epic",
+        "cost": 5
+      },
+      "released": {
+        "name": "함포 대일제사격",
+        "kind": "spell",
+        "description": "지연 +2: 모든 적 하수인에게 피해를 5 줍니다.",
+        "cost": 5,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 13,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_cargo_hound",
+      "class": "pirate",
+      "former": {
+        "name": "수송선 호위병",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 5
+      },
+      "released": {
+        "name": "약탈선",
+        "kind": "minion",
+        "description": "속공. 전리품: 동전을 1개 얻습니다.",
+        "cost": 5,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_deck_cannon",
+      "class": "pirate",
+      "former": {
+        "name": "함포사격",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 2
+      },
+      "released": {
+        "name": "함포사격",
+        "kind": "spell",
+        "description": "적 캐릭터 하나를 지정합니다. 지연 +1: 그 대상에게 피해를 5 줍니다.",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_deck_shield",
+      "class": "pirate",
+      "former": {
+        "name": "갑판방패병",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 3
+      },
+      "released": {
+        "name": "갑판방패병",
+        "kind": "minion",
+        "description": "전리품: 생명력 +3과 도발을 얻습니다.",
+        "cost": 3,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_emergency_transport",
+      "class": "pirate",
+      "former": {
+        "name": "비상 수송",
+        "kind": "secret",
+        "rarity": "basic",
+        "cost": 2
+      },
+      "released": {
+        "name": "비상 수송",
+        "kind": "secret",
+        "description": "비밀: 상대가 하수인을 낸 후, 내 손의 무작위 하수인 하나의 비용을 4 줄입니다.",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_grappling_hooks",
+      "class": "pirate",
+      "former": {
+        "name": "갈고리 투척",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 2
+      },
+      "released": {
+        "name": "숨은 그물",
+        "kind": "secret",
+        "description": "비밀: 상대가 하수인을 낸 후, 모든 적 하수인을 포박합니다.",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_heavy_transport",
+      "class": "pirate",
+      "former": {
+        "name": "대형 수송선",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 4
+      },
+      "released": {
+        "name": "갈고리포박선",
+        "kind": "minion",
+        "description": "전투의 함성: 적 캐릭터를 최대 셋까지 선택하여 포박합니다.",
+        "cost": 7,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 10,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_hidden_reinforcements",
+      "class": "pirate",
+      "former": {
+        "name": "숨겨 둔 증원",
+        "kind": "secret",
+        "rarity": "common",
+        "cost": 2
+      },
+      "released": {
+        "name": "숨겨 둔 증원",
+        "kind": "secret",
+        "description": "비밀: 상대가 내 하수인을 처치하면 4/4 선원을 소환합니다.",
+        "cost": 2,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 2,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_hidden_sailor",
+      "class": "pirate",
+      "former": {
+        "name": "선원",
+        "kind": "minion",
+        "rarity": "basic",
+        "cost": 0
+      },
+      "released": {
+        "name": "선원",
+        "kind": "minion",
+        "description": "",
+        "cost": 0,
+        "rarity": "basic",
+        "collectible": false
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_hook_sailor",
+      "class": "pirate",
+      "former": {
+        "name": "갈고리 선원",
+        "kind": "minion",
+        "rarity": "rare",
+        "cost": 3
+      },
+      "released": {
+        "name": "갈고리 선원",
+        "kind": "minion",
+        "description": "전투의 함성: 적 하수인 하나를 포박합니다. 이미 포박되었으면 대신 처치합니다.",
+        "cost": 3,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 8,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_ironclad_assault",
+      "class": "pirate",
+      "former": {
+        "name": "철갑선 돌격대",
+        "kind": "minion",
+        "rarity": "epic",
+        "cost": 9
+      },
+      "released": {
+        "name": "돌격선",
+        "kind": "minion",
+        "description": "속공. 전리품: 이 하수인의 생명력을 모두 회복합니다.",
+        "cost": 8,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 14,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_ironclad_captain",
+      "class": "pirate",
+      "former": {
+        "name": "철갑선 선장",
+        "kind": "minion",
+        "rarity": "rare",
+        "cost": 6
+      },
+      "released": {
+        "name": "철갑선",
+        "kind": "minion",
+        "description": "도발. 지연 +2.",
+        "cost": 5,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 11,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_loot_giant",
+      "class": "pirate",
+      "former": {
+        "name": "전리품 거인",
+        "kind": "minion",
+        "rarity": "common",
+        "cost": 10
+      },
+      "released": {
+        "name": "약탈명령",
+        "kind": "spell",
+        "description": "내 하수인들에게 전리품: 동전을 1개 얻습니다를 추가로 부여합니다.",
+        "cost": 3,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": 6,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_musket_volley",
+      "class": "pirate",
+      "former": {
+        "name": "일제사격",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 3
+      },
+      "released": {
+        "name": "일제사격",
+        "kind": "spell",
+        "description": "지연 +1: 모든 적 하수인에게 피해를 2 줍니다.\n삽화와 연출은 선원들의 머스킷 일제사격으로 잡습니다.",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_muster",
+      "class": "pirate",
+      "former": {
+        "name": "선원소집",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 2
+      },
+      "released": {
+        "name": "선원소집",
+        "kind": "spell",
+        "description": "1/1 선원 둘을 소환합니다.",
+        "cost": 1,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_sea_supplies",
+      "class": "pirate",
+      "former": {
+        "name": "해상보급",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 5
+      },
+      "released": {
+        "name": "해상보급",
+        "kind": "spell",
+        "description": "지연 +2: 카드를 4장 뽑고 무종족 1/1 하수인 하나를 소환합니다.",
+        "cost": 5,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pirate_trial_towing_harpoon",
+      "class": "pirate",
+      "former": {
+        "name": "견인 작살",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 3
+      },
+      "released": {
+        "name": "견인 작살",
+        "kind": "spell",
+        "description": "적 하수인 하나를 포박합니다. 지연 +1: 그 하수인을 처치합니다.\n지정한 대상이 전장을 떠나면 예약 처치는 불발됩니다.",
+        "cost": 3,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 9,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "pyroblast",
+      "class": "mage",
+      "former": {
+        "name": "불덩이 작렬",
+        "kind": "spell",
+        "rarity": "epic",
+        "cost": 10
+      },
+      "released": {
+        "name": "대마법사의 기억",
+        "kind": "spell",
+        "description": "이번 게임에서 내가 사용한 서로 다른 주문 둘을 골라 0코스트 복사본을 손에 가져옵니다. 두 종류 미만이면 가져오지 않습니다.",
+        "cost": 10,
+        "rarity": "epic",
+        "collectible": true
+      },
+      "rewardStage": 14,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "requiem_soul",
+      "class": "priest",
+      "former": null,
+      "released": {
+        "name": "원혼",
+        "kind": "minion",
+        "description": "",
+        "cost": 1,
+        "rarity": "basic",
+        "collectible": false
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "restoring_ray",
+      "class": "paladin",
+      "former": {
+        "name": "성스러운 빛",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 2
+      },
+      "released": {
+        "name": "일기토",
+        "kind": "spell",
+        "description": "양쪽 덱에서 무작위 하수인을 하나씩 소환합니다. 둘 다 소환되면 서로 싸웁니다.",
+        "cost": 5,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "rift_lord_imp",
+      "class": "warlock",
+      "former": null,
+      "released": {
+        "name": "임프",
+        "kind": "minion",
+        "description": "",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": false
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "shadow_lease",
+      "class": "priest",
+      "former": {
+        "name": "암흑의 광기",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 4
+      },
+      "released": {
+        "name": "망령 결투사",
+        "kind": "minion",
+        "description": "내 턴에 아군 언데드가 죽었으면 이번 턴 동안 공격력 +1.",
+        "cost": 1,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 7,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "temple_guardian",
+      "class": "priest",
+      "former": {
+        "name": "성전의 치유룡",
+        "kind": "minion",
+        "rarity": "common",
+        "cost": 6
+      },
+      "released": {
+        "name": "성전의 진혼룡",
+        "kind": "minion",
+        "description": "이 하수인이 초과 치유될 때, 1/1 언데드 원혼을 하나 소환합니다.",
+        "cost": 3,
+        "rarity": "common",
+        "collectible": true
+      },
+      "rewardStage": 5,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "totem_resilience",
+      "class": "shaman",
+      "former": {
+        "name": "토템의 힘",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 0
+      },
+      "released": {
+        "name": "선조 강림 의식",
+        "kind": "spell",
+        "description": "애도(아군 토템). 내 손에서 비용이 가장 높은 하수인을 소환합니다.",
+        "cost": 8,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "tracking_trail",
+      "class": "hunter",
+      "former": {
+        "name": "추적",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 1
+      },
+      "released": {
+        "name": "길잡이 매",
+        "kind": "minion",
+        "description": "전투의 함성: 추적 (1).",
+        "cost": 1,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "twin_cleave",
+      "class": "warrior",
+      "former": {
+        "name": "회전베기",
+        "kind": "spell",
+        "rarity": "basic",
+        "cost": 2
+      },
+      "released": {
+        "name": "회전베기",
+        "kind": "spell",
+        "description": "적 하수인 하나와 그 오른쪽 하수인에게 피해를 2 줍니다.",
+        "cost": 2,
+        "rarity": "basic",
+        "collectible": true
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "twin_flame_elemental",
+      "class": "mage",
+      "former": null,
+      "released": {
+        "name": "쌍둥이 불꽃의 정령",
+        "kind": "minion",
+        "description": "",
+        "cost": 4,
+        "rarity": "basic",
+        "collectible": false
+      },
+      "rewardStage": null,
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "wild_surge",
+      "class": "druid",
+      "former": {
+        "name": "야생성",
+        "kind": "spell",
+        "rarity": "rare",
+        "cost": 1
+      },
+      "released": {
+        "name": "야생성",
+        "kind": "spell",
+        "description": "하수인 하나에게 내 영웅의 공격력보다 2 높은 피해를 줍니다.",
+        "cost": 1,
+        "rarity": "rare",
+        "collectible": true
+      },
+      "rewardStage": 7,
+      "status": "PUBLISHED"
+    }
+  ],
+  "pending": [
+    "실물 Android·iPhone 및 공개 주소의 OS 독립 실행 설치본 업데이트"
+  ]
+}

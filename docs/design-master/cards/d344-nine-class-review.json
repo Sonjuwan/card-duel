@@ -2,7 +2,7 @@
   "decisionId": "D344",
   "taskId": "T096",
   "status": "CONFIRMED",
-  "implementation": "DESIGN_ONLY",
+  "implementation": "VERIFIED",
   "sourceDesignCommit": "be64660aa6aa5ed12219a34993c05f596af6bdb0",
   "scope": "9직업 복원 목록의 최신 양립 가능한 기본판 개편안을 승인한다. 같은 카드의 대체 이력은 최신안을 따른다. 복수의 카드가 같은 자리를 요구하면 효과와 편성 결정을 구분한다.",
   "classes": {
@@ -67,5 +67,17 @@
   },
   "followUpD345": "cards/d345-projection-tracking.json",
   "followUpD360": "cards/d360-class-revisions.json",
-  "followUpD362": "cards/d362-class-final-rules.json"
+  "followUpD362": "cards/d362-class-final-rules.json",
+  "implementationEvidence": "verification/2026-12-05/v0395-nine-class-cards/README.md",
+  "deployment": {
+    "version": "v0.395.0",
+    "cardVersion": "v0.34.0",
+    "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+    "deployCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+    "release": "431269bde50e13d5f3361043502b2f060732f4f2bdb9896ee5213b83d8e396e4",
+    "sourceBranch": "release/v0.395.0",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47370804028",
+    "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md"
+  }
 }

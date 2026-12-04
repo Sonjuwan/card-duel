@@ -1,7 +1,7 @@
 {
   "decisionId": "D362",
   "status": "CONFIRMED",
-  "implementationStatus": "DESIGN_ONLY",
+  "implementationStatus": "VERIFIED",
   "taskId": "T112",
   "mage": {
     "쌍둥이 성운": "폐기",
@@ -16,5 +16,17 @@
   "shaman": {
     "천둥에 실린 창": "미확정 후보. 이번 구현에서 제외"
   },
-  "order": "orders/2026-12-05-nine-class-cards.md"
+  "order": "orders/2026-12-05-nine-class-cards.md",
+  "implementationEvidence": "verification/2026-12-05/v0395-nine-class-cards/README.md",
+  "deployment": {
+    "version": "v0.395.0",
+    "cardVersion": "v0.34.0",
+    "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+    "deployCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+    "release": "431269bde50e13d5f3361043502b2f060732f4f2bdb9896ee5213b83d8e396e4",
+    "sourceBranch": "release/v0.395.0",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47370804028",
+    "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md"
+  }
 }

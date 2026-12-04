@@ -739,3 +739,7 @@ T111 · D361 · REQUESTED. 키린 토 보존 및 두 슬롯 변경 검증. [카�
 T112 · D362 · REQUESTED. 9직업 확정 개편 통합 구현·회귀 검증·정식 배포. [실행 명령](orders/2026-12-05-nine-class-cards.md) [카드 명세](cards/d362-class-final-rules.json)
 
 T113 · D363 · REQUESTED. 큰 전장 오른쪽에 내 덱 카드별 남은 장수 표시. 효과 처리·저장 복원 뒤 카드별 장수 합과 내 덱 총잔량을 대조하고, 오른쪽 여백과 턴 종료·조준·확대 영역의 배치를 검증한다. [설계 DB](ui/d363-own-remaining-deck.json)
+
+## T112 · v0.395.0 정식 배포 및 공개 검증
+
+9직업 기본·오리지널 카드 225장과 기존 수집 카드 ID를 대조했다. 전체 회귀 1,182건과 별도 PWA 23건을 통과했다. 공개 PC·가로 Chromium에서 대표 카드와 v0.394.0 저장 경기의 업데이트 및 오프라인 이어하기를 검증했다. [검증 기록](verification/2026-12-05/v0395-nine-class-cards/README.md) · [카드 DB](cards/t112-nine-class-release.json)

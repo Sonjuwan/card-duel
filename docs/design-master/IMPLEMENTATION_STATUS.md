@@ -1042,3 +1042,7 @@ I231 · T111 · D361 · DOCUMENTED. 게임 적용 대기. [카드 명세](cards/
 I232 · T112 · D362 · DOCUMENTED. 명령서 작성. 게임 구현 및 공개 검증 대기. [카드 명세](cards/d362-class-final-rules.json)
 
 I233 · T113 · D363 · DOCUMENTED. 정식 v0.394.0의 공통 전장에는 양측 덱 총잔량과 탈진 표시가 있다. 플레이어 전투 뷰는 내 덱 카드별 잔량을 제공하지 않는다. 카드별 잔량 패널의 게임 적용 및 공개판 검증 대기. [전장](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/apps/client/src/Battle.tsx#L920-L922) · [플레이어 뷰](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/packages/engine/src/engine.ts#L989) · [설계 DB](ui/d363-own-remaining-deck.json)
+
+## I232 · v0.395.0 9직업 카드 통합
+
+9직업 기본·오리지널 카드 225장과 기존 수집 카드 ID를 대조했다. 전체 회귀 1,182건과 별도 PWA 23건을 통과했다. 공개 PC·가로 Chromium에서 대표 카드와 v0.394.0 저장 경기의 업데이트 및 오프라인 이어하기를 검증했다. [검증 기록](verification/2026-12-05/v0395-nine-class-cards/README.md) · [카드 DB](cards/t112-nine-class-release.json)
