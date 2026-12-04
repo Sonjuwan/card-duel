@@ -3225,6 +3225,16 @@
       "area": "흑마법사 카드",
       "scope": "카드 v0.33.0에는 기존 네 장 및 3코 생명력 흡수가 있다. 흑마 개편 네 장과 회복 원칙을 설계 DB에 기록했다. 게임 적용 대기.",
       "evidence": "cards/d332-warlock-sacrifice.json"
+    },
+    {
+      "id": "I202",
+      "decisionId": "D333",
+      "taskId": "T086",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "마법사 카드",
+      "scope": "마법사 빅덱 개편의 핵심은 고비용 주문을 직접 사용해 전장을 뒤집거나 승기를 잡는 빅스펠이다. D134의 주문 횟수 기반 하수인 할인도 지원한다. 개별 카드 변경은 설계 검토 중이다.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }

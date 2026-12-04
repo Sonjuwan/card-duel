@@ -1952,6 +1952,16 @@
       "status": "REQUESTED",
       "acceptance": "기본 비용에 따른 제물 소환, 소환·직접 내기 차이, 두 악마의 턴 종료 효과와 지옥수호병 수치, 기존 해금·덱 호환을 검증한다. 임프 기본 비용은 별도 확인하고 생명력 흡수의 2코안은 제외한다.",
       "evidence": "cards/d332-warlock-sacrifice.json"
+    },
+    {
+      "id": "T086",
+      "decisionId": "D333",
+      "area": "마법사 카드",
+      "title": "빅스펠 중심 마법사 카드 후보 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "고비용 주문의 사용 목적과 기존 카드의 차이를 제시한다. 카드별 비용·효과·슬롯 변경은 승인 후 반영한다.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }

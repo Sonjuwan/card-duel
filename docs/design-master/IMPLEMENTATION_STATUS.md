@@ -970,3 +970,5 @@ v0.389.0에 보호막 보유 표시와 획득·흡수 효과 판정이 있다. D
 v0.389.0에 사제 전용 프레임 재질과 밝은 종이·테두리 팔레트가 있다. D331에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/card-materials.css) · [설계 DB](ui/d331-priest-card-frame.json)
 
 I201 · T085 · D332 · DOCUMENTED. 카드 v0.33.0과 승인 사양을 대조했다. 설계 반영 완료, 게임 적용 대기. [흑마법사 개편 사양](cards/d332-warlock-sacrifice.json)
+
+I202 · T086 · D333. 빅스펠 우선 설계 기준을 기록했다. 개별 카드의 변경은 승인 대기다. [마법사 빅스펠 설계](cards/d160-mage-big-spell.json)
