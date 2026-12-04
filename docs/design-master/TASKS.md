@@ -727,3 +727,7 @@ T107 · D357 · REQUESTED. 해적 대형 하수인 설계 검토에 조합 원�
 T108 · D358 · REQUESTED. T107 설계 기준의 오타 정정. [설계 DB](cards/d357-pirate-big-deck.json)
 
 T109 · D359 · REQUESTED. 갈고리포박선의 적 영웅 포함을 T105에 반영한다. [카드 명세](cards/d355-pirate-boarding.json)
+
+## T051·T103 · v0.394.0 공개 확인
+
+T051의 배경음악 18곳과 T103의 AI 레벨 30개를 정식판에서 검증했다. T021에는 Lv.1 첫 소보스의 관찰 결과를 연결했다. [공개 검증](verification/2026-12-04/v0394-chapter-one/README.md)

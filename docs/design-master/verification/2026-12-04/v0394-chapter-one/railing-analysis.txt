@@ -1,0 +1,4 @@
+Detected cue start 1.245 seconds, correlation 0.940, relative attack intervals [0.165, 0.457]
+tap 0.024 seconds, matched signal / remainder +8.7 dB
+tap 0.189 seconds, matched signal / remainder +9.0 dB
+tap 0.646 seconds, matched signal / remainder +8.4 dB

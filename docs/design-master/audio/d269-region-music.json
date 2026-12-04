@@ -41,7 +41,7 @@
       "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100346",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "gameVerification": "게임 내 재생 및 음량 검증 대기"
+      "gameVerification": "v0.394.0 공개판 및 Chromium에서 재생 확인"
     }
   },
   "listeningReviews": [
@@ -286,6 +286,26 @@
         "durationBasis": "제작자 공식 미리듣기의 트랙 구간",
         "individualFile": "Track12_Home Before the Stars.wav"
       }
+    ]
+  },
+  "deployment": {
+    "version": "v0.394.0",
+    "cardVersion": "v0.33.0",
+    "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+    "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+    "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+  },
+  "implementationStatus": "VERIFIED",
+  "runtime": {
+    "tracks": 18,
+    "playback": "완곡 1회",
+    "assetManifest": "data/prairie/music/soundtrack.json",
+    "cache": "선택된 음원을 재생할 때 별도 저장",
+    "pending": [
+      "실제 Android Chrome과 iPhone Safari의 스피커·이어폰 출력",
+      "Cloud Chromium의 독립 설치 창 실행 검증"
     ]
   }
 }

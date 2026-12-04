@@ -1,0 +1,16 @@
+✔ D343/D349 scores persist through actual deck edit and collection changes (26548.018473ms)
+✔ D352 the PWA caches a played track and restores existing battle offline (50125.579813ms)
+✔ D353 first boss plays a real Lv.1 match using the saved boss deck and hero power (38156.210414ms)
+ℹ {"power":"방패 교대","exclusives":["검문 틈 · 통행증 선발 (전사)","두 줄 검문 · 통행증 호위 (전사)","두 줄 검문 · 통행증 호위 (드루이드)","통행 차단 · 통행증 대응 (해적)"],"observed":[{"turn":5,"player":1,"message":"영웅 능력: 방패 교대"}]}
+✔ D352 live stage 4 score continues through a turn and stage 12 signal is in the mix (44642.51326ms)
+ℹ [{"duration":0.11501133786848072,"at":7365.10000000149,"musicTime":4.040272},{"duration":2,"at":8409.700000001118,"musicTime":5.090975},{"duration":0.11501133786848072,"at":13126.60000000149,"musicTime":9.760365},{"duration":2,"at":14443.900000000373,"musicTime":10.869841},{"duration":2,"at":17335.5,"musicTime":13.398964},{"duration":2,"at":18248.700000001118,"musicTime":14.309115},{"duration":2,"at":19421,"musicTime":15.400635},{"duration":2,"at":19442.900000000373,"musicTime":15.420952},{"duration":2,"at":19443.10000000149,"musicTime":15.420952},{"duration":2,"at":19443.10000000149,"musicTime":15.420952},{"duration":2,"at":19443.300000000745,"musicTime":15.420952}]
+ℹ [{"duration":0.806984126984127,"at":3627.5999999996275,"musicTime":0.249615}]
+✔ D353 retry reassigns the chapter level and the first boss grants the unchanged reward (24672.469896ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184925.97113

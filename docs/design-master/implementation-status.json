@@ -3438,11 +3438,20 @@
       "id": "I212",
       "decisionId": "D343",
       "taskId": "T051",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-04",
       "area": "음악",
-      "scope": "여명의 길목 메인 BGM은 Kevin MacLeod의 〈Skye Cuillin〉(3분 13초)로 확정한다. 게임 내 재생과 음량, 저작자 표기 검증 대기.",
-      "evidence": "audio/d269-region-music.json"
+      "scope": "메인에서 Skye Cuillin 원곡 전체를 재생하고 CC BY 4.0 출처를 표시했다.",
+      "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+      "deployment": {
+        "version": "v0.394.0",
+        "cardVersion": "v0.33.0",
+        "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+        "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+        "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+      }
     },
     {
       "id": "I213",
@@ -3517,11 +3526,20 @@
       "id": "I219",
       "decisionId": "D349",
       "taskId": "T051",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-04",
       "area": "메뉴 음악",
-      "scope": "덱 편집과 카드 도감의 두 곡과 이용 조건을 기록했다. 음원 길이 확인 완료. 게임 적용 및 화면별 음량 검증 대기.",
-      "evidence": "audio/d269-region-music.json"
+      "scope": "덱 편집의 Canon in D for Autoharp와 도감의 Fantasy Ambience를 재생하고 화면 조작에서 재생 위치를 유지했다.",
+      "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+      "deployment": {
+        "version": "v0.394.0",
+        "cardVersion": "v0.33.0",
+        "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+        "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+        "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+      }
     },
     {
       "id": "I220",
@@ -3548,22 +3566,47 @@
       "taskId": "T051",
       "decisionId": "D352",
       "area": "음악",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-04",
-      "scope": "18곡 배정을 기획서에 기록했다. 기준 공개판 v0.393.0에서 이 배정의 구현·배포는 확인되지 않았다. 음원 확보, 화면별 재생·음량·크레디트, 정식 배포 검증 대기.",
-      "evidence": "audio/d269-region-music.json"
+      "scope": "승인된 완곡 18곡을 메인·덱 편집·도감 및 일반전에서 재생했다. 전체 무음, 재생 위치 유지, 18개 크레디트, 4번 전투음·12번 난간 신호 녹음, PWA의 사용한 음원 캐시와 업데이트를 확인했다.",
+      "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+      "deployment": {
+        "version": "v0.394.0",
+        "cardVersion": "v0.33.0",
+        "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+        "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+        "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome과 iPhone Safari의 스피커·이어폰 출력",
+        "Cloud Chromium의 독립 설치 창 실행 검증"
+      ]
     },
     {
       "id": "I223",
       "taskId": "T103",
       "decisionId": "D353",
       "area": "모험·AI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-04",
-      "scope": "v0.393.0 초원길은 새 경기에서 스테이지 번호+2, 소보스는 추가 +2, 상한 15를 적용한다. 체크포인트는 저장된 경기 입력의 난이도로 복원한다. 새 중챕터 배정은 설계 확정, 게임 적용·공개판 검증 대기.",
-      "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
-      "deploymentCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
-      "evidence": "prairie/d353-chapter-one-ai-levels.json"
+      "scope": "15개 스테이지의 일반전·소보스 30개와 재도전에 중챕터 레벨을 적용했다. v0.393.0의 Lv.3 미완료 경기를 복원했다. 첫 소보스의 전용 능력 방패 교대 사용과 기존 보상·2번 해금을 확인했다.",
+      "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+      "deploymentCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+      "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+      "deployment": {
+        "version": "v0.394.0",
+        "cardVersion": "v0.33.0",
+        "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+        "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+        "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+      },
+      "pending": [
+        "사람의 입문 난이도 관찰 및 T021의 전체 난이도 검증"
+      ]
     },
     {
       "id": "I224",

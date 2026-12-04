@@ -514,7 +514,13 @@
       "doc": "AI_DESIGN.md",
       "decisionId": "D050",
       "acceptance": "자기대전 및 실제 인간 플레이 근거 구분, 구간/덱/선후공·독립 시드별 확인, 승인 카드 유지",
-      "implementation": null
+      "implementation": null,
+      "relatedVerification": {
+        "decisionId": "D353",
+        "taskId": "T103",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+        "result": "Lv.1 첫 소보스의 방패 교대 사용을 브라우저로 관찰했다. 사람의 난이도 검증과 중후반 전체 검증은 진행 중이다."
+      }
     },
     {
       "id": "T022",
@@ -1300,17 +1306,15 @@
       "id": "T051",
       "area": "음악",
       "title": "지역별 기성곡 선정",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "decisionId": "D269",
       "doc": "ART_SOUND_DESIGN.md",
       "acceptance": "지역이 달라지면 같은 원곡의 변주 대신 서로 다른 완성곡을 선정한다. 지역별 음악에 한해 기존 배경음악 제거 방침을 갱신한다. 여명의 길목 메인 BGM은 D343에서 정했다. D352에서 초원길 일반 전투 15곳의 곡을 확정했다. 여명의 길목 덱 편집은 Kevin MacLeod의 〈Canon in D for Autoharp〉(5분 40초), 카드 도감은 Alexander Nakarada의 〈Fantasy Ambience〉(16분 11초)를 사용한다. 메뉴 3곳과 일반 전투 15곳에서 배정된 완곡, 효과음과의 음량, 공개판 재생을 검증한다.",
       "pending": [
-        "여명의 길목 메인 게임 내 재생·음량·저작자 표기 검증",
-        "덱 편집과 카드 도감의 전용곡 게임 내 재생·음량·크레디트 검증",
-        "초원길 15개 일반 전투곡 연결·효과음 혼합 청음",
-        "18곡 크레디트·PWA 업데이트·정식 배포 검증"
+        "실제 Android Chrome과 iPhone Safari의 스피커·이어폰 출력",
+        "Cloud Chromium의 독립 설치 창 실행 검증"
       ],
-      "verification": "무료 BGM 3곡의 라이선스·템포·악기와 파일 레벨 비교",
+      "verification": "승인된 완곡 18곡을 메인·덱 편집·도감 및 일반전에서 재생했다. 전체 무음, 재생 위치 유지, 18개 크레디트, 4번 전투음·12번 난간 신호 녹음, PWA의 사용한 음원 캐시와 업데이트를 확인했다.",
       "relatedDecisionIds": [
         "D273",
         "D275",
@@ -1323,8 +1327,15 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t051-t103-chapter-one",
         "designCommit": "50c20e22de245be0f0daf3d8ddbf48acbe63bcee",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "D343·D349·D352 승인 BGM 18곳 및 정식 PWA"
+      },
+      "implementation": {
+        "commit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+        "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+        "branch": "release/v0.394.0",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+        "tests": "승인된 완곡 18곡을 메인·덱 편집·도감 및 일반전에서 재생했다. 전체 무음, 재생 위치 유지, 18개 크레디트, 4번 전투음·12번 난간 신호 녹음, PWA의 사용한 음원 캐시와 업데이트를 확인했다."
       }
     },
     {
@@ -2301,7 +2312,7 @@
       "decisionId": "D353",
       "area": "모험·AI",
       "title": "챕터 1 중챕터별 AI Lv.1~5",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "ADVENTURE_DESIGN.md",
       "acceptance": "15개 스테이지의 일반전과 소보스 30개 조합에서 해당 중챕터 레벨이 배정된다. 새 경기·재도전은 현재 규칙, 업데이트 전부터 진행 중인 경기는 기존 체크포인트의 난이도와 진행 상태로 재개한다. 첫 소보스의 전용 카드·영웅 능력 사용 기회를 플레이테스트에서 관찰한다.",
       "evidence": "prairie/d353-chapter-one-ai-levels.json",
@@ -2309,9 +2320,20 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t051-t103-chapter-one",
         "designCommit": "50c20e22de245be0f0daf3d8ddbf48acbe63bcee",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "D353 중챕터 AI 레벨 및 정식 PWA"
-      }
+      },
+      "implementation": {
+        "commit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+        "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+        "branch": "release/v0.394.0",
+        "evidence": "verification/2026-12-04/v0394-chapter-one/README.md",
+        "tests": "15개 스테이지의 일반전·소보스 30개와 재도전에 중챕터 레벨을 적용했다. v0.393.0의 Lv.3 미완료 경기를 복원했다. 첫 소보스의 전용 능력 방패 교대 사용과 기존 보상·2번 해금을 확인했다."
+      },
+      "verification": "15개 스테이지의 일반전·소보스 30개와 재도전에 중챕터 레벨을 적용했다. v0.393.0의 Lv.3 미완료 경기를 복원했다. 첫 소보스의 전용 능력 방패 교대 사용과 기존 보상·2번 해금을 확인했다.",
+      "pending": [
+        "사람의 입문 난이도 관찰 및 T021의 전체 난이도 검증"
+      ]
     },
     {
       "id": "T104",

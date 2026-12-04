@@ -1,0 +1,11 @@
+# 웨이룬 v0.394.0 · 챕터 1 음악과 AI 레벨
+
+카드 v0.33.0. 정식 v0.393.0에서 이어서 D343·D349·D352의 승인 음악과 D353의 중챕터 AI 배정을 반영했다. [정식 플레이](https://sonjuwan.github.io/card-duel/ui-preview/)
+
+- 소스 [bc984a9](https://github.com/Sonjuwan/card-duel/commit/bc984a9061b5746159299d1952808a22f8a6b89f), 배포 [44af3ef](https://github.com/Sonjuwan/card-duel/commit/44af3efc9474fdfed1c736229fe9b4e51769ee7c), 릴리스 `cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7`. [Pages 결과](https://github.com/Sonjuwan/card-duel/actions/runs/47362471542) · [공개 SHA-256](public-hashes.json)
+- T051 · D343·D349·D352. 여명의 길목 메인, 덱 편집, 도감과 일반전 15곳에서 실제 재생 자산·길이를 승인 DB와 비교했다. 제작자가 공개한 원본 전체를 MP3로 변환했다. Vacuous BGM 여섯 곡은 Vol.04의 개별 WAV를 사용했다. 같은 장소에서 덱 카드 수정, 상세 보기와 턴 전환을 해도 재생 위치가 이어졌다. 곡이 끝나면 정지한다. [원본 길이와 적용 파일](track-sources-and-checksums.json) · [크레디트](music-credits.jpg)
+- 전체 무음과 음량을 따르며, 배경음악 음량은 별도 조절할 수 있다. 초원길 4번 화물창고에서 카드 두 장의 실제 사용음과 턴 전환을 BGM과 함께 녹음했다. 12번 첫 승리 장면의 난간 신호는 〈Lost Time〉이 시작된 뒤 세 번 울렸다. 타격 간격은 165ms와 457ms였고 각 신호가 녹음의 나머지 성분보다 약 8–9dB 높았다. 4번 원본은 −9.3 LUFS, 변환본은 −9.7 LUFS였으며 게임에서 효과음이 들어오는 순간 음악을 낮췄다. 음원 오류 시에도 장면을 넘기거나 전투를 진행할 수 있다. [4번 전투 녹음](stage-04-battle-mix.webm) · [12번 난간 녹음](stage-12-railing-mix.webm) · [세 타격 분석](railing-analysis.txt) · [음량 측정](mix-levels.json)
+- T103 · D353 · I223. 1–3 Lv.1, 4–6 Lv.2, 7–9 Lv.3, 10–12 Lv.4, 13–15 Lv.5를 실제 일반전·소보스 30개에서 확인했다. Lv.1 첫 소보스의 전용 영웅 능력 ‘방패 교대’ 사용을 관찰했다. 별도 재도전에서 난이도, 기존 4개 전용 카드 배정, 첫 보상과 2번 해금을 점검했다. [소보스 화면](first-boss-level-1.jpg) · [2번 해금](first-boss-stage-unlock.jpg) · [공개 PC 배정](public-pc.txt) · [공개 가로 배정](public-mobile.txt)
+- PWA는 곡을 재생할 때 검증하고 별도 캐시에 저장한다. 이전 v0.393.0 설치 캐시에서 v0.394.0으로 갱신하고 초원길·튜토리얼을 이어서 열었다. 이전 초원길 경기의 Lv.3과 턴·손패·전장을 유지했다. 캐시에 저장된 음악은 오프라인에서 재생됐다. [초원길 업데이트](upgrade-prairie.txt) · [튜토리얼 업데이트](upgrade-tutorial.txt) · [오프라인 복원 화면](offline-stage-04.jpg)
+- 타입 검사, 회귀 1,169건, PWA 21건, 패키지 2건, 디자인 검증기 및 데이터 무결성 검사를 통과했다. D335의 전투 음성 중지, 상대 말풍선 소멸 후 행동 재개와 기존 저장 복원을 재검증했다. [타입 검사](typecheck.txt) · [데이터 무결성](data-integrity.txt) · [전투 대사 회귀](dialogue-regression.txt) · [공개 메뉴·음향·소보스 검사](public-scenes.txt)
+- 플레이 검증은 Chromium PC 1280×800과 가로 768×355에서 수행했다. 녹음은 게임의 Web Audio 믹서 출력이다. 서비스워커 제어 상태에서 설치용 패키지의 갱신과 오프라인 복원을 검증했다. Cloud Chromium의 설치 메뉴에는 앱 설치 항목이 표시되지 않아 OS 독립 창 실행은 미확인이다. Android·iPhone 실기 청음과 사람의 입문 난이도 평가도 남아 있다.

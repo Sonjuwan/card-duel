@@ -1,0 +1,29 @@
+✔ install package embeds actual game and includes content-checked manifest resources (3405.498312ms)
+✔ candidate downloads only missing, modified or damaged active-release assets (2848.39514ms)
+✔ service worker completes precache, preserves old release until activation, then serves exact offline game (1466.173438ms)
+✔ an optional song is verified on demand and supports offline media seeking (974.499321ms)
+✔ interrupted or mixed patch never deletes old active version or activates partial assets (757.135365ms)
+✔ an exact cached release can reinstall offline and a partial repair never deletes its valid assets (4006.417134ms)
+✔ the installing worker reuses verified bytes but a restarted worker rechecks them (1468.439416ms)
+✔ a corrupted cached game or stylesheet is never served, but the exact release can repair it (4726.809074ms)
+✔ activation deletes only known previous active cache, preserving an overlapping future patch and legacy caches (4922.197397ms)
+✔ two complete releases coexist while a patch waits and an offline reload serves only the active release (2996.629241ms)
+✔ storage durability is requested only on user action and reports the browser decision (5.743746ms)
+✔ missing game module, stylesheet, or registration leaves a visible recovery message even after startup (7.476808ms)
+✔ insecure or service-worker-free browsers explain that play is possible but installation is unavailable (3.115928ms)
+✔ an older storage query cannot hide a newer successful persist or overwrite a failed request (2.907506ms)
+✔ real previous release can upgrade and roll back using complete isolated offline caches (4667.410094ms)
+✔ manual and focus patch checks preserve the current version and report waiting or failure without forcing activation (12.127226ms)
+✔ first-time installation reports long cache work, failure, and a later successful retry without duplicate listeners (5.962902ms)
+✔ cache progress comes only from the current installing worker and never replaces completion (1.282798ms)
+✔ slow ready callback never hides an already waiting verified patch (11.403354ms)
+✔ local-only launcher serves fixed app assets and denies unrelated paths and methods (1013.975952ms)
+✔ launcher verifies a complete release and serves immutable files until a deliberate restart (3953.48691ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37553.4763

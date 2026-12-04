@@ -1,0 +1,110 @@
+{
+  "main": {
+    "file": "music-main.mp3",
+    "durationSeconds": 193.416,
+    "originalFile": "main.mp3",
+    "sha256": "0c6a3b14fdba63c0c4b229344d8f6df23e2d8c2fd5ec09517b95f09ac6c0d8b1"
+  },
+  "deck": {
+    "file": "music-deck.mp3",
+    "durationSeconds": 339.618,
+    "originalFile": "deck.mp3",
+    "sha256": "bbf04c5f66e735da8cb87b63b28ec39aa7f436373ac5d5aa51708b79600433c6"
+  },
+  "catalog": {
+    "file": "music-catalog.mp3",
+    "durationSeconds": 970.789,
+    "originalFile": "catalog.mp3",
+    "sha256": "4a65363ae16ea9c5e4526a59a97ed96ed027be498084f548d58428b30b85ba89"
+  },
+  "stage-01": {
+    "file": "music-stage-01.mp3",
+    "durationSeconds": 479.96,
+    "originalFile": "Track01_Where the Road Begins.wav",
+    "sha256": "a995e77f58feabdd025c94181771ff7c02cc85d2e8f8d1e49937d676e8ace631"
+  },
+  "stage-02": {
+    "file": "music-stage-02.mp3",
+    "durationSeconds": 329.68,
+    "originalFile": "sunset_plains.wav",
+    "sha256": "6beb8d66073257986ac907c414d639efec975bd0c21534a436de278f6f3b289f"
+  },
+  "stage-03": {
+    "file": "music-stage-03.mp3",
+    "durationSeconds": 479.461,
+    "originalFile": "Track02_Crossing the Moor.wav",
+    "sha256": "fb34e9397daedef2b71b7da04360c902f758d4ac2658e6a48256f613ec0f98dd"
+  },
+  "stage-04": {
+    "file": "music-stage-04.mp3",
+    "durationSeconds": 214.805,
+    "originalFile": "stage-04.mp3",
+    "sha256": "c1dd1fb2909269c5cfdbb3d72c1e0c6d892df33d2bad769e81e4f815459ff40c"
+  },
+  "stage-05": {
+    "file": "music-stage-05.mp3",
+    "durationSeconds": 373.394,
+    "originalFile": "stage-05.mp3",
+    "sha256": "6df26a77579de179564b846ca5a543f4035b3c0bcba0b83cad92b33ffc057425"
+  },
+  "stage-06": {
+    "file": "music-stage-06.mp3",
+    "durationSeconds": 389.342,
+    "originalFile": "Track05_Marsh Lights.wav",
+    "sha256": "144d65ea18c8c2d3f82cb73a0b4725bfdc7bc499e3655f9521e94fc43bad2a17"
+  },
+  "stage-07": {
+    "file": "music-stage-07.mp3",
+    "durationSeconds": 277.339,
+    "originalFile": "stage-07.mp3",
+    "sha256": "dd046e90acf3a121bfd1da0fe78f0eaa45a4820d63c87ae46fab1e8024fef5e0"
+  },
+  "stage-08": {
+    "file": "music-stage-08.mp3",
+    "durationSeconds": 217.339,
+    "originalFile": "stage-08.mp3",
+    "sha256": "b644279b2515da9c304f1213f7563003032c24a3b4e7a22e837e598ffbc23402"
+  },
+  "stage-09": {
+    "file": "music-stage-09.mp3",
+    "durationSeconds": 362.404,
+    "originalFile": "Track10_Tavern on the Hill.wav",
+    "sha256": "521fa3e8126653f9daa4cafadf903312f15b52285ed8fb68300bb1f5ccc7c607"
+  },
+  "stage-10": {
+    "file": "music-stage-10.mp3",
+    "durationSeconds": 212.376,
+    "originalFile": "stage-10.mp3",
+    "sha256": "315dd39a54dac1a557f8481f16b30be372c692efde4aab14a455fac388c73c64"
+  },
+  "stage-11": {
+    "file": "music-stage-11.mp3",
+    "durationSeconds": 207.412,
+    "originalFile": "stage-11.mp3",
+    "sha256": "56adb1e1ffde016a10b52a25b4ab1f383eda29f0695edd0988002b98fd535460"
+  },
+  "stage-12": {
+    "file": "music-stage-12.mp3",
+    "durationSeconds": 227.396,
+    "originalFile": "stage-12.mp3",
+    "sha256": "55e6cc5f6f65ec04e66786212d05240a937f70f7c9ec7b7e40bc4b7ecaa2e93b"
+  },
+  "stage-13": {
+    "file": "music-stage-13.mp3",
+    "durationSeconds": 479.96,
+    "originalFile": "Track06_Ruins Beneath the Heather.wav",
+    "sha256": "f8ffa4ca99e024af8ca368c1067cb822ddd65b6d7c4a8f36330c9efd293b316e"
+  },
+  "stage-14": {
+    "file": "music-stage-14.mp3",
+    "durationSeconds": 296.699,
+    "originalFile": "stage-14.mp3",
+    "sha256": "9f18fd44a0db97a21b34b4c3001dc6263664fd8fc2a1891c7fd3dd16c429184e"
+  },
+  "stage-15": {
+    "file": "music-stage-15.mp3",
+    "durationSeconds": 428.777,
+    "originalFile": "Track12_Home Before the Stars.wav",
+    "sha256": "a4d94ca742984240048c1904a61bf5759dd28234b804bf72e75f0eb2aafc08de"
+  }
+}

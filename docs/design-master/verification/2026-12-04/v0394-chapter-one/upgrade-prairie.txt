@@ -1,0 +1,7 @@
+v0.393.0 Prairie checkpoint 2 [
+  'pirate_trial_muster',
+  'herb_doctor',
+  'pirate_trial_musket_volley',
+  'archer'
+]
+{"test":"v0.393.0 playing Prairie save → v0.394.0 via manual SW update","revision":2,"layout":{"opponentHand":89.5,"ourHand":799.5,"enemyDeck":811.5,"ownDeck":811.5},"turnAdvanced":true,"offlineRestore":true}

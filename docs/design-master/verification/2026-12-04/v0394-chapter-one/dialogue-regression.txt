@@ -1,0 +1,21 @@
+✔ D335 card/reveal, opponent dialogue handoff, audio and layout at 1280×800 (17320.580072ms)
+ℹ {"width":1280,"duration":1827,"revision":2}
+✔ D335 enemy first-player mulligan reaches the first clue; a restored turn skips old cues (8696.469295ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27965.6787
+✔ D335 card/reveal, opponent dialogue handoff, audio and layout at 768×355 (12999.965967ms)
+ℹ {"width":768,"duration":1838,"revision":2}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13582.323483

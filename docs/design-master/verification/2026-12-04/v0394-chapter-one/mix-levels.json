@@ -1,0 +1,18 @@
+{
+  "stage-04-creator": {
+    "integratedLufs": -9.3,
+    "truePeakDbfs": -0.1
+  },
+  "stage-04-game": {
+    "integratedLufs": -9.7,
+    "truePeakDbfs": -0.3
+  },
+  "stage-04-browser-mix": {
+    "integratedLufs": -28.2,
+    "truePeakDbfs": -13.0
+  },
+  "stage-12-browser-mix": {
+    "integratedLufs": -26.9,
+    "truePeakDbfs": -10.4
+  }
+}
