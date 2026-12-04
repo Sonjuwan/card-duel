@@ -3052,6 +3052,16 @@
       "area": "성기사 카드",
       "scope": "정식 v0.389.0 카드 v0.33.0에는 기존 빛의 정의와 축복받은 용사가 있다. 마상창·창기병은 설계 DB에만 반영했으며 구현·배포 대기.",
       "evidence": "cards/d316-paladin-joust-cards.json"
+    },
+    {
+      "id": "I187",
+      "decisionId": "D318",
+      "taskId": "T074",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "사냥꾼 카드",
+      "scope": "정식 v0.389.0 카드 v0.33.0은 적 하수인 둘을 요구하고 각각 피해 3을 준다. 최대 둘·각 4피해는 설계 확정, 게임 적용·배포 대기.",
+      "evidence": "cards/d318-hunter-multishot.json"
     }
   ]
 }

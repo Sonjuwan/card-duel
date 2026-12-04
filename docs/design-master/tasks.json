@@ -1801,6 +1801,16 @@
         "tests": "verification/2026-12-04/v0389-battle-ui/README.md",
         "evidence": "verification/2026-12-04/v0389-battle-ui/README.md"
       }
+    },
+    {
+      "id": "T074",
+      "decisionId": "D318",
+      "area": "카드",
+      "title": "사냥꾼 기본 일제 사격 개편 적용·검증",
+      "doc": "CARD_DESIGN.md",
+      "status": "REQUESTED",
+      "acceptance": "기존 ID와 기본 해금을 보존하고 적 0·1·2·3기 이상, 중복 피격 방지, 영웅 제외와 주문력 판정을 검증한다.",
+      "evidence": "cards/d318-hunter-multishot.json"
     }
   ]
 }

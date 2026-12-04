@@ -6297,7 +6297,7 @@
     },
     {
       "id": "double_volley",
-      "decisionId": "D263",
+      "decisionId": "D318",
       "before": {
         "id": "double_volley",
         "name": "일제 사격",
@@ -6322,16 +6322,17 @@
         "class": "hunter",
         "rarity": "basic",
         "cost": 4,
-        "description": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다.",
+        "description": "무작위 적 하수인 최대 둘에게 각각 피해를 4 줍니다.",
         "effects": [
           {
             "kind": "damageDistinct",
             "count": 2,
-            "amount": 3
+            "amount": 4,
+            "minTargets": 1
           }
         ]
       },
-      "evidence": "verification/2026-12-03/d263-class-comparison.json · VAN_DS1_183"
+      "evidence": "cards/d318-hunter-multishot.json"
     },
     {
       "id": "tundra_beast",

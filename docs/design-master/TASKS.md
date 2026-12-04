@@ -630,3 +630,5 @@ T071 · D314 · REVIEW_REQUIRED. 성기사 기본·챕터 1에서 창시합을 �
 T072 · D315 · VERIFIED. 멀리건 전장·영웅 양옆 슬롯·손패 설명 닫기. [완료 기준](ui/d315-mulligan-and-touch.json) · [실행 결과](verification/2026-12-04/v0389-battle-ui/README.md)
 
 T071 · D314·D316 · REQUESTED. 마상창과 창기병 설계 확정. 창시합 공통 판정·승리 보상·해금·기존 ID 호환 적용과 검증 대기. [확정 카드 2장](cards/d316-paladin-joust-cards.json)
+
+T074 · D318 · REQUESTED. 사냥꾼 기본 일제 사격의 1기 사용 조건 및 대상별 피해 4 적용·검증 대기. [일제 사격 설계](cards/d318-hunter-multishot.json)

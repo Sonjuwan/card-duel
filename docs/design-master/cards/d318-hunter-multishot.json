@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "decisionId": "D318",
+  "status": "CONFIRMED",
+  "taskId": "T074",
+  "implementation": "REQUESTED",
+  "source": "SOURCES.md#d318--사냥꾼-일제-사격",
+  "baseline": {
+    "game": "v0.389.0",
+    "cards": "v0.33.0",
+    "source": "0e9c1d9d67c1a01c8794c259aa064685ada866c8"
+  },
+  "changes": [
+    {
+      "id": "double_volley",
+      "acquisition": "사냥꾼 기본 카드",
+      "previousDecisionId": "D263",
+      "released": {
+        "id": "double_volley",
+        "name": "일제 사격",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다.",
+        "effects": [
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 3
+          }
+        ]
+      },
+      "approved": {
+        "id": "double_volley",
+        "name": "일제 사격",
+        "kind": "spell",
+        "class": "hunter",
+        "rarity": "basic",
+        "cost": 4,
+        "description": "무작위 적 하수인 최대 둘에게 각각 피해를 4 줍니다.",
+        "effects": [
+          {
+            "kind": "damageDistinct",
+            "count": 2,
+            "amount": 4,
+            "minTargets": 1
+          }
+        ]
+      }
+    }
+  ],
+  "acceptance": [
+    "적 하수인이 0기면 사용할 수 없다.",
+    "적 하수인이 1기면 그 하수인에게 기본 피해 4를 한 번 준다.",
+    "적 하수인이 2기면 각각 기본 피해 4를 준다.",
+    "적 하수인이 3기 이상이면 서로 다른 2기를 무작위로 뽑아 각각 기본 피해 4를 준다.",
+    "영웅과 아군은 대상에서 제외하며, 기존 주문력 규칙을 각 대상에 적용한다.",
+    "기본 카드 해금 및 기존 덱의 double_volley 참조를 유지한다."
+  ],
+  "implementationNote": "현행 효과는 무작위 비복원 추출을 지원하지만 사용 조건은 적 하수인 2기를 요구한다. minTargets는 승인 사양을 나타내는 신규 선택 필드이며 기존 damageDistinct 카드의 기본 사용 조건은 유지한다."
+}

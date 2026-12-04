@@ -1846,8 +1846,16 @@
       "description": "서로 다른 적 하수인 최대 2기를 선택하여 각각 피해 3.",
       "detailDescription": null
     },
-    "proposal": null,
-    "approval": null
+    "proposal": {
+      "name": "일제 사격",
+      "kind": "spell",
+      "cost": 4,
+      "description": "무작위 적 하수인 최대 둘에게 각각 피해를 4 줍니다."
+    },
+    "approval": {
+      "decisionId": "D318",
+      "evidence": "cards/d318-hunter-multishot.json"
+    }
   },
   {
     "id": "beast_tamer",
