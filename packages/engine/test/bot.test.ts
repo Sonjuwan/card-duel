@@ -108,6 +108,34 @@ test('opening tactical search verifies a five-attack lethal in the transition tu
   }
   assert.equal(state.winner,1);
 });
+test('opening lethal verification distinguishes a projected cannon hit from an exact attack', () => {
+  const state = ready();
+  state.turn = 16;
+  state.revision = 49;
+  state.players[1].heroClass = 'pirate';
+  state.players[1].mana = 2;
+  state.players[0].health = 2;
+  state.players[0].board = ['enemy-a', 'enemy-b'].map(id => ({...minion(id, 2, 4), originalOwner:0}));
+  const rank = (verify: boolean, secretCount = 0) => {
+    const view = getPlayerView(state, 1);
+    view.opponent.secretCount = secretCount;
+    const decision = {legalActions:0, lethal:false};
+    const [first] = rankBotActions(view, state.catalog, 1, 6, {openingHorizon:20, decision,
+      openingSearch:{nodes:96, depth:4, positionCopy:'plain', confirmProjectedLethal:verify}});
+    return {first, lethal:decision.lethal};
+  };
+
+  const projected = rank(false);
+  assert.equal(projected.first.type, 'heroPower');
+  assert.equal(projected.lethal, true);
+  assert.equal(rank(true).lethal, false);
+
+  state.players[1].board = [minion('ready', 2, 4)];
+  const exact = rank(true);
+  assert.equal(exact.lethal, true);
+  assert.equal(applyAction(state, 1, exact.first).winner, 1);
+  assert.equal(rank(true, 1).lethal, false);
+});
 test('opening counterlethal research option prefers a safe trade over a losing face attack', () => {
   const state = ready();
   state.turn = 11;
