@@ -32,6 +32,19 @@
   "countActualThinkingTime": true,
   "countPreviousAnimationTime": true,
   "keepChainEffectsTogether": true,
-  "implementationStatus": "pending",
-  "presentationOrder": "D244"
+  "implementationStatus": "PARTIAL",
+  "presentationOrder": "D244",
+  "releaseCheck": {
+    "version": "v0.396.0",
+    "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+    "taskId": "T120",
+    "dawn": "apps/client/src/dawn-duel.ts 및 dawn.worker.ts에 복잡도별 대기와 연산·연출 시간 반영이 있다.",
+    "prairie": "apps/client/src/PrairiePlaytest.tsx의 실제 15스테이지 일반전·소보스는 presentationBusy가 해제되면 botReady()에서 160ms 타이머로 act()를 예약한다. 이 호출 경로에는 복잡도별 대기가 연결되지 않았다.",
+    "evidence": [
+      "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/dawn-duel.ts#L33",
+      "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/dawn.worker.ts#L157",
+      "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairiePlaytest.tsx#L161"
+    ],
+    "verification": "같은 속도에서 첫 행동 및 독립 행동 간격을 기록하고, 말풍선·연출을 마치기 전에 행동하거나 하나의 연쇄 내부에 지연이 추가되는지 확인한다."
+  }
 }

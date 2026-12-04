@@ -81,5 +81,22 @@
     "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
     "verification": "최장 줄을 844×390에서 본문 20px·폭 290px, 1280×800에서 28px·폭 500px로 표시했다. 가로에서 영웅과 영능 영역을 분리할 수 있도록 폭을 제한했다. 화면 잘림 없이 자동으로 닫혔고 상대의 다음 행동으로 이어졌다.",
     "handoff": "자동 닫힘 뒤 상대 행동 재개"
+  },
+  "readingFollowup": {
+    "decisionId": "D369",
+    "taskId": "T119",
+    "status": "CONFIRMED",
+    "scope": "상대 턴에 자동 표시되는 전투 대사 말풍선의 읽을 시간 연장. 초원길 스토리 대사를 포함한다.",
+    "baseline": "850 + 글자당 65ms, 최소 1,500ms, 최대 4,200ms",
+    "exactTiming": "PENDING",
+    "proposal": {
+      "baseMs": 1150,
+      "perCodePointMs": 85,
+      "minMs": 2000,
+      "maxMs": 5500,
+      "status": "PROPOSED"
+    },
+    "acceptance": "짧은 줄과 긴 줄 모두 기존보다 오래 읽을 수 있고, 자동으로 닫힌 뒤 다음 상대 행동은 한 번만 진행된다. D231의 행동 대기와 중복으로 시간을 더하지 않는다.",
+    "implementationStatus": "REQUESTED"
   }
 }

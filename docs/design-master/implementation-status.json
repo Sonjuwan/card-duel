@@ -3869,6 +3869,36 @@
         "실물 Android·iPhone 설치 앱, 화면·터치 확인",
         "실물 진동"
       ]
+    },
+    {
+      "id": "I239",
+      "taskId": "T119",
+      "decisionId": "D369",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "v0.396.0은 850ms+글자당 65ms(최소 1.5초·최대 4.2초). 더 긴 읽기 시간을 승인했고 정확한 시간은 비교안이다. 게임 적용 대기.",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "evidence": "audio/d335-battle-dialogue-and-card-play.json"
+    },
+    {
+      "id": "I240",
+      "taskId": "T120",
+      "decisionId": "D231",
+      "state": "REVIEW_REQUIRED",
+      "observed": "2026-12-05",
+      "scope": "별도 여정에는 D231 타이머가 있다. 정식 초원길은 앞 연출이 끝나면 160ms 타이머로 다음 행동을 예약한다. 실제 경로의 D231 연결·검증 대기.",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "evidence": "ai/d231-opponent-turn-pacing.json"
+    },
+    {
+      "id": "I241",
+      "taskId": "T121",
+      "decisionId": "D370",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식 소스의 지역별 목표는 300·400·500·600·700 XP, 일반전 승리는 +100 XP다. 목표만 10배로 올리는 기획을 승인했다. 게임 적용 대기.",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "evidence": "prairie/d370-story-xp.json"
     }
   ]
 }

@@ -2611,6 +2611,36 @@
         "branch": "release/v0.396.0",
         "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
       }
+    },
+    {
+      "id": "T119",
+      "decisionId": "D369",
+      "area": "전투 대사",
+      "title": "상대 턴 말풍선 읽기 시간 연장",
+      "status": "REQUESTED",
+      "doc": "audio/d335-battle-dialogue-and-card-play.json",
+      "acceptance": "짧은 줄과 긴 줄 모두 기존보다 오래 읽을 수 있고, 자동으로 닫힌 뒤 다음 상대 행동은 한 번만 진행된다. D231의 행동 대기와 중복으로 시간을 더하지 않는다.",
+      "evidence": "v0.396.0 battle-dialogue.ts · battle-playback.ts"
+    },
+    {
+      "id": "T120",
+      "decisionId": "D231",
+      "area": "초원길 상대 AI",
+      "title": "초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결",
+      "status": "REQUESTED",
+      "doc": "ai/d231-opponent-turn-pacing.json",
+      "acceptance": "같은 속도에서 첫 행동 및 독립 행동 간격을 기록하고, 말풍선·연출을 마치기 전에 행동하거나 하나의 연쇄 내부에 지연이 추가되는지 확인한다.",
+      "evidence": "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairiePlaytest.tsx#L161"
+    },
+    {
+      "id": "T121",
+      "decisionId": "D370",
+      "area": "스토리 진행",
+      "title": "15스테이지 소보스 개방 필요 XP 10배",
+      "status": "REQUESTED",
+      "doc": "prairie/d370-story-xp.json",
+      "acceptance": "15개 목표와 지도·개방 경계값, 일반 승리 +100, 패배·무승부 +0, 기존 저장의 진행·개방·보상 보존을 확인한다.",
+      "evidence": "https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts#L56"
     }
   ]
 }

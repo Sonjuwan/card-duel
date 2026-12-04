@@ -753,3 +753,9 @@ T116 · D366 · VERIFIED · v0.396.0. 신규 슬롯의 첫 자동 오프닝을 �
 T117 · D367 · VERIFIED · v0.396.0. 최장 줄을 844×390에서 본문 20px·폭 290px, 1280×800에서 28px·폭 500px로 표시했다. 가로에서 영웅과 영능 영역을 분리할 수 있도록 폭을 제한했다. 화면 잘림 없이 자동으로 닫혔고 상대의 다음 행동으로 이어졌다. [구현·정식 배포 명령](orders/2026-12-05-battle-ui-menu-music.md) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
 T118 · D368 · VERIFIED · v0.396.0. 844×390에서 초기 키보드 포커스, 저장 후 나가기·항복하기, 저장 오류의 재시도, 재시도 후 계속하기를 확인했다. 설정 첫 화면에서 관리 버튼을 스크롤 없이 조작했다. [구현·정식 배포 명령](orders/2026-12-05-battle-ui-menu-music.md) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
+
+T119 · D369 · REQUESTED. 상대 턴 말풍선 읽기 시간 연장. [사양](audio/d335-battle-dialogue-and-card-play.json)
+
+T120 · D231 · REQUESTED. 초원길 일반전·소보스에 기존 상대 행동 시간 규칙 연결. [사양](ai/d231-opponent-turn-pacing.json)
+
+T121 · D370 · REQUESTED. 15스테이지 소보스 개방 필요 XP 10배. [사양](prairie/d370-story-xp.json)

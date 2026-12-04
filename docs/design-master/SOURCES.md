@@ -1195,3 +1195,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D364~D368 · 전투·모험·메뉴와 설정
 
 12월 5일 사용자는 전장 캡처에서 원형 영능, 양측 현재/최대 마나, 방어도·영능 비용 분리를 요청했다. 메인곡의 하위 메뉴 연속 재생, 카드 도감·덱 목록·편집의 한 곡 연속 재생을 지시하고 카드 묶음에 〈Fantasy Ambience〉를 선택했다. 여정 버튼의 애니메이션 다시보기 교체, 상대 스토리 대사 확대 및 설정 오른쪽 아래의 스크롤 없는 게임 관리를 구체화한 뒤 “코덱스작성”을 요청했다. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json) · [구현·정식 배포 명령](orders/2026-12-05-battle-ui-menu-music.md)
+
+## D369·D370 · 상대 대사와 초원길 경험치
+
+12월 5일 사용자 요청 “대사 시간을 좀더 길게 그리고 상대방 행동 시간 규칙 만들지 않았던가? 그리고 스토리 필요 경험치 10배”. 기존 D231 시간표와 정식 소스의 실제 초원길 호출 경로를 대조했다. [대사 시간](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/battle-dialogue.ts#L95) · [초원길 행동 예약](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/apps/client/src/PrairiePlaytest.tsx#L161) · [지역 진행 정산](https://github.com/Sonjuwan/card-duel/blob/a8b377aec699a309d3346bb79ec39d806e2e11cf/packages/campaign/prairie.ts#L65).
