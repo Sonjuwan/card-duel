@@ -20,14 +20,11 @@
       "cost": 7,
       "attack": 6,
       "health": 6,
-      "text": "적 3명을 포박합니다.",
-      "pending": [
-        "targetSelection",
-        "insufficientTargets",
-        "trigger"
-      ],
+      "text": "전투의 함성. 플레이어가 적 영웅을 포함한 서로 다른 적을 최대 셋 직접 선택해 포박한다. 셋 미만도 가능.",
+      "pending": [],
       "targetScope": "enemyCharactersIncludingHero",
-      "targetScopeDecision": "D359"
+      "targetScopeDecision": "D359",
+      "resolutionDecision": "D360"
     }
   }
 }

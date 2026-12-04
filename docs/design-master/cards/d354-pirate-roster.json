@@ -37,5 +37,6 @@
     "rare": 5,
     "epic": 3,
     "legendary": 1
-  }
+  },
+  "followUpD360": "cards/d360-class-revisions.json"
 }

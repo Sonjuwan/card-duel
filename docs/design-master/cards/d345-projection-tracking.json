@@ -22,5 +22,6 @@
   "mage": {
     "ether_mage": "재논의",
     "highestCostGolemReplacement": "미정"
-  }
+  },
+  "followUpD360": "cards/d360-class-revisions.json"
 }

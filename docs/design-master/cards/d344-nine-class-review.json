@@ -65,5 +65,6 @@
     ],
     "scope": "복원본에서 옛 버전으로 표시한 v0.31.0 추천표 77행, 독립 시험전 최초 25장, 11월 사제 초안은 역사 스냅샷으로 보관. 명시적 철회·후속안 대체 사례는 후속 결정 우선."
   },
-  "followUpD345": "cards/d345-projection-tracking.json"
+  "followUpD345": "cards/d345-projection-tracking.json",
+  "followUpD360": "cards/d360-class-revisions.json"
 }

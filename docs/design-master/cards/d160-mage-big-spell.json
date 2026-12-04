@@ -117,5 +117,6 @@
   "followUpD344": {
     "decisionId": "D344",
     "specification": "cards/d344-nine-class-review.json"
-  }
+  },
+  "followUpD360": "cards/d360-class-revisions.json"
 }

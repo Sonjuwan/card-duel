@@ -33,11 +33,12 @@
     "decisionId": "D344",
     "specification": "cards/d344-nine-class-review.json"
   },
-  "baseMana": 10,
+  "baseMana": 12,
   "name": "고대 비전 골렘",
   "slotReview": {
     "decisionId": "D345",
     "status": "OPEN",
     "note": "결계 정령은 별도로 재논의하며 고대 비전 골렘의 교체 자리는 아직 미정이다."
-  }
+  },
+  "costDecision": "D360"
 }
