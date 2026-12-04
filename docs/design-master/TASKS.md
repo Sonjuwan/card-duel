@@ -771,3 +771,7 @@ T125 · D374 · REQUESTED. 초원길 소보스 15전의 지역곡과 12지역 �
 T126 · D375 · REQUESTED. 지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결. [사양](prairie/d375-stage-arrival-and-ending.json)
 
 T119 · D369·D376 · REQUESTED. D377에서 실제 연기 발음·호흡·말끝의 여유를 담는 시간으로 갱신했다. 대표 원고를 낭독해 확인한다. [대사 DB](audio/d335-battle-dialogue-and-card-play.json)
+
+## D377·D378 및 잔여 검증 · 코덱스 개발장 1
+
+기준 기획 `75eeed9`, 정식 `a8b377a`. T119–T126 구현과 T013·T021 및 전투 회귀를 `codex/t119-t126-prairie-follow-up`에서 진행한다. T054는 `fix/t054-battle-readability@e593b45`에서 기기 승인 조건을 확인한다. T034·T045·T051·T052·T103·T112–T118의 기존 담당과 이력은 유지하고 잔여 검증만 이어간다.
