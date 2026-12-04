@@ -2976,6 +2976,37 @@
         "tests": "verification/2026-12-04/v0388-tournament/README.md",
         "evidence": "verification/2026-12-04/v0388-tournament/README.md"
       }
+    },
+    {
+      "id": "I180",
+      "taskId": "T055",
+      "decisionId": "D311",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "기본판 종족",
+      "scope": "정식 v0.388.0의 수집 382장 기준, 악마 11장 중 공용 일리단 1장, 토템 2장 중 공용 0장. 일리단은 14번 성기사 네 덱과 초상 및 15번 보상에 연결된다. 공용 소수 편성 및 자체 성능 우선은 설계 반영, 신규 카드 사양·구현 대기.",
+      "sourceCommit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+      "evidence": "cards/d282-base-tribes.json"
+    },
+    {
+      "id": "I181",
+      "taskId": "T070",
+      "decisionId": "D312",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "챕터 1 오프닝·스테이지 요약",
+      "scope": "기존 15개 지역 ID와 도착 시 요약 초안, 오프닝 세 컷 후보를 연결했다. 게임 적용 및 화면·청음 검증 대기.",
+      "evidence": "prairie/d312-opening-and-stage-summaries.json"
+    },
+    {
+      "id": "I182",
+      "taskId": "T002",
+      "decisionId": "D313",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "세계관 통합 기획",
+      "scope": "오프닝·지역 요약과 기존 첫 승리 장면·상대별 대본·장기 복선의 구체화 범위를 연결했다. 개별 대본·연출·카드 수치와 음원은 검토 대상이다.",
+      "evidence": "drafts/d312-opening-and-stage-summaries.md"
     }
   ]
 }

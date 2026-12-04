@@ -13,7 +13,7 @@
     "언데드",
     "악마"
   ],
-  "neutralSupport": "악마·토템 등 특정 직업에 집중된 종족을 공용 하수인으로 지원해 9직업이 채용할 수 있게 한다.",
+  "neutralSupport": "공용 악마와 공용 토템을 각각 소수 편성한다. 악마는 흑마법사, 토템은 주술사를 중심으로 두며, 공용 카드는 같은 종족과의 조합보다 한 장의 성능을 우선한다.",
   "unresolved": [
     "개별 카드와 공용 카드 장수",
     "기존 카드 변경 여부",
@@ -44,7 +44,7 @@
   "taskId": "T055",
   "targetTribeCount": 9,
   "openSlots": 0,
-  "amendedBy": "D297",
+  "amendedBy": "D311",
   "withdrawnSelections": [
     {
       "tribe": "나가",
@@ -53,7 +53,45 @@
   ],
   "amendmentHistory": [
     "D286",
-    "D297"
+    "D297",
+    "D311"
   ],
-  "currentSource": "SOURCES.md#d297--기본판-9종족-확정"
+  "currentSource": "SOURCES.md",
+  "neutralPolicy": {
+    "decisionId": "D311",
+    "tribes": [
+      {
+        "tribe": "demon",
+        "mainClass": "warlock"
+      },
+      {
+        "tribe": "totem",
+        "mainClass": "shaman"
+      }
+    ],
+    "count": "각각 소수, 정확한 장수 미정",
+    "priority": "같은 종족을 추가로 채용하지 않아도 비용 대비 몸값 또는 자체 효과로 한 자리를 맡을 수 있는가",
+    "scope": "기본·오리지널의 수집 가능한 공용 하수인",
+    "baseline": {
+      "version": "v0.388.0",
+      "cardVersion": "v0.33.0",
+      "sourceCommit": "b9c1fc57a69e0a79009f385c239dff753289d733",
+      "collectiblePool": 382,
+      "demon": {
+        "neutral": [
+          "illidan_stormrage"
+        ],
+        "warlock": 10
+      },
+      "totem": {
+        "neutral": [],
+        "shaman": 2
+      },
+      "existingLinks": {
+        "stage14": "성기사 네 덱 및 초상",
+        "stage15": "일리단 첫 격파 보상"
+      }
+    },
+    "designProposal": "기존 일리단은 카드를 사용할 때 다른 악마 없이도 2/1 하수인을 소환한다. 첫 공용 토템 시안은 등장할 때 아군 하수인 하나를 잠시 보강하는 길목의 수호물로 검토한다. 다른 토템의 수나 주술사 영웅 능력에 의존하지 않고 아군 하수인을 쓰는 덱에서 자리가 있는지 본다. 정확한 신규 장수·효과·해금은 개별 승인 후 정한다."
+  }
 }
