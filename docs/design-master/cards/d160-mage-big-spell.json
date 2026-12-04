@@ -108,6 +108,10 @@
         "tribe": "elemental"
       },
       "name": "쌍둥이 불꽃"
+    },
+    "coldConeReplacement": {
+      "decisionId": "D346",
+      "doc": "cards/d346-mage-next-spell-half.json"
     }
   },
   "followUpD344": {

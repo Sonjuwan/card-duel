@@ -1002,3 +1002,5 @@ I212 · T051 · D343 · DOCUMENTED. 여명의 길목 메인 BGM은 Kevin MacLeod
 I214 · T096 · D344 · DOCUMENTED. 사제 다섯 자리, 성기사 봉화 신호·일기토, 사냥꾼 추적 두 장, 드루이드 야생성·물기, 흑마법사 회복·임프, 마법사 비밀·빅스펠 세부안을 포함한다. 기획 반영. 게임 적용·테스트·배포는 별도. [직업별 확정·미결 목록](cards/d344-nine-class-review.json)
 
 I215 · T097 · D345 · DOCUMENTED. 영혼의 투영과 추적 판정 기획 반영, 구현 대기. [세부 판정](cards/d345-projection-tracking.json)
+
+I216 · T098 · D346 · DOCUMENTED. 냉기 돌풍 교체 설계 기록. 게임 적용 대기. [냉기 돌풍 교체 명세](cards/d346-mage-next-spell-half.json)

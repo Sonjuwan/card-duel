@@ -699,3 +699,5 @@ T095 · D342 · REQUESTED. 영혼의 형상 단독 교체와 기존 덱·해금 
 T096 · D344 · REQUESTED. 직업별 확정 명세 대조 및 구현 인계. 충돌·미작성 판정은 카드별로 추적한다. [직업별 확정·미결 목록](cards/d344-nine-class-review.json)
 
 T097 · D345 · REQUESTED. 1/1 복사 소환 및 추적 위치 이동을 검증한다. [세부 판정](cards/d345-projection-tracking.json)
+
+T098 · D346 · REQUESTED. 냉기 돌풍 자리 교체, 비용 올림과 다음 주문 1회 적용 검증. [냉기 돌풍 교체 명세](cards/d346-mage-next-spell-half.json)

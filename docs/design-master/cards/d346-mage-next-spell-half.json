@@ -1,0 +1,50 @@
+{
+  "decisionId": "D346",
+  "taskId": "T098",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "supersedes": "D344 cold_cone effect",
+  "slot": "cold_cone",
+  "class": "mage",
+  "kind": "minion",
+  "cost": 3,
+  "attack": 1,
+  "health": 1,
+  "text": "내가 다음에 사용하는 주문의 비용이 절반이 됩니다(올림).",
+  "modifier": {
+    "appliesTo": "nextOwnSpell",
+    "uses": 1,
+    "rounding": "ceil",
+    "divisor": 2,
+    "examples": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        4
+      ]
+    ]
+  },
+  "open": [
+    "최종 이름",
+    "다른 비용 보정과의 적용 순서"
+  ]
+}

@@ -3482,6 +3482,16 @@
       "area": "사제·사냥꾼 카드",
       "scope": "기획 반영. 구현·배포 대기.",
       "evidence": "cards/d345-projection-tracking.json"
+    },
+    {
+      "id": "I216",
+      "taskId": "T098",
+      "decisionId": "D346",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "마법사 카드",
+      "scope": "마법사 냉기 돌풍 자리를 3코 1/1 하수인으로 교체한다. 내가 다음에 사용하는 주문 한 장의 비용을 절반으로 줄이고, 결과가 소수이면 올림한다. 게임 적용 대기.",
+      "evidence": "cards/d346-mage-next-spell-half.json"
     }
   ]
 }
