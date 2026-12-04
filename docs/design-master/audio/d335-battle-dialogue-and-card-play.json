@@ -65,5 +65,21 @@
   "verifiedSettings": {
     "readingMs": "850 + 글자당 65ms, 최소 1,500ms, 최대 4,200ms",
     "cardPlacementMs": 115
+  },
+  "d367Release": {
+    "deployment": {
+      "version": "v0.396.0",
+      "cardVersion": "v0.34.0",
+      "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+      "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+      "sourceBranch": "release/v0.396.0",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+    },
+    "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+    "verification": "최장 줄을 844×390에서 본문 20px·폭 290px, 1280×800에서 28px·폭 500px로 표시했다. 가로에서 영웅과 영능 영역을 분리할 수 있도록 폭을 제한했다. 화면 잘림 없이 자동으로 닫혔고 상대의 다음 행동으로 이어졌다.",
+    "handoff": "자동 닫힘 뒤 상대 행동 재개"
   }
 }

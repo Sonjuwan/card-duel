@@ -56,7 +56,8 @@
       ],
       "transition": "같은 묶음 안에서 재생 위치 유지",
       "title": "Skye Cuillin",
-      "implementation": "REQUESTED"
+      "implementation": "VERIFIED",
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
     }
   },
   "listeningReviews": [
@@ -104,7 +105,7 @@
         "credit": "Music: Fantasy Ambience by Alexander Nakarada (https://creatorchords.com), licensed under CC BY 4.0."
       }
     ],
-    "verification": "T115 구현·공개판 검증 대기",
+    "verification": "Skye Cuillin과 Fantasy Ambience를 각각 동일 묶음 안에서 3회 왕복하며 연속 재생 위치와 동시 재생 1개를 확인했다. 전투곡 전환, 음소거, 음량, 크레디트 17개와 곡 종료 후 같은 묶음에서 재시작되지 않는 동작을 확인했다.",
     "previousAssignment": {
       "decisionId": "D349",
       "throughVersion": "v0.395.0",
@@ -133,7 +134,9 @@
         }
       ],
       "verification": "배포처 MP3 길이 339.62초 및 970.79초 확인. 두 메뉴의 게임 내 재생·음량·크레디트 검증 대기."
-    }
+    },
+    "implementation": "VERIFIED",
+    "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md"
   },
   "stageBattles": {
     "decisionId": "D352",
@@ -340,5 +343,24 @@
       "실제 Android Chrome과 iPhone Safari의 스피커·이어폰 출력",
       "Cloud Chromium의 독립 설치 창 실행 검증"
     ]
+  },
+  "d365Release": {
+    "deployment": {
+      "version": "v0.396.0",
+      "cardVersion": "v0.34.0",
+      "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+      "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+      "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+      "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+      "sourceBranch": "release/v0.396.0",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+    },
+    "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+    "mainTrack": "music-main.mp3",
+    "cardTrack": "music-catalog.mp3",
+    "activeCredits": 17,
+    "historicalDeckTrack": "Canon in D for Autoharp",
+    "verification": "Skye Cuillin과 Fantasy Ambience를 각각 동일 묶음 안에서 3회 왕복하며 연속 재생 위치와 동시 재생 1개를 확인했다. 전투곡 전환, 음소거, 음량, 크레디트 17개와 곡 종료 후 같은 묶음에서 재시작되지 않는 동작을 확인했다."
   }
 }

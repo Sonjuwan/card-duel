@@ -1,0 +1,78 @@
+{
+  "deployment": {
+    "version": "v0.396.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+    "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+    "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+    "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+    "sourceBranch": "release/v0.396.0",
+    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+  },
+  "validation": {
+    "gameViewport": [
+      "1280×800 Chromium",
+      "844×390 Chromium 터치 에뮬레이션"
+    ],
+    "regression": 1183,
+    "pwa": 23,
+    "focused": 67,
+    "sha256Files": 28,
+    "oldRelease": "v0.395.0",
+    "dialogue": {
+      "desktop": {
+        "viewport": "1280×800",
+        "fontPx": 28,
+        "widthPx": 500
+      },
+      "mobile": {
+        "viewport": "844×390",
+        "fontPx": 20,
+        "widthPx": 289.59
+      }
+    },
+    "audio": {
+      "desktop": {
+        "Skye Cuillin": [
+          0.07,
+          0.998
+        ],
+        "Fantasy Ambience": [
+          0.119,
+          3.329
+        ]
+      },
+      "landscape": {
+        "Skye Cuillin": [
+          0.09,
+          0.997
+        ],
+        "Fantasy Ambience": [
+          0.07,
+          2.749
+        ]
+      },
+      "simultaneous": 1
+    },
+    "update": "같은 공개 주소에서 기존 초원길 체크포인트를 유지한 채 갱신했다. 새 캐시에서 턴을 진행하고 오프라인으로 다시 복원했다.",
+    "data": "카드·해금·AI 연구·확장팩 데이터 파일의 변경이 없다."
+  },
+  "screenshots": {
+    "desktop": [
+      "deck-before.png",
+      "deck-after.png",
+      "story-desktop.png"
+    ],
+    "landscape": [
+      "hero-mana.png",
+      "story.png",
+      "settings.png",
+      "settings-error.png"
+    ]
+  },
+  "pending": [
+    "실물 Android·iPhone의 표시, 터치, 진동 및 설치 앱 업데이트",
+    "실물 스피커·이어폰 청음"
+  ]
+}

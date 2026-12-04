@@ -1041,18 +1041,18 @@ I231 · T111 · D361 · DOCUMENTED. 게임 적용 대기. [카드 명세](cards/
 
 I232 · T112 · D362 · DOCUMENTED. 명령서 작성. 게임 구현 및 공개 검증 대기. [카드 명세](cards/d362-class-final-rules.json)
 
-I233 · T113 · D363 · DOCUMENTED. 정식 v0.394.0의 공통 전장에는 양측 덱 총잔량과 탈진 표시가 있다. 플레이어 전투 뷰는 내 덱 카드별 잔량을 제공하지 않는다. 카드별 잔량 패널의 게임 적용 및 공개판 검증 대기. [전장](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/apps/client/src/Battle.tsx#L920-L922) · [플레이어 뷰](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/packages/engine/src/engine.ts#L989) · [설계 DB](ui/d363-own-remaining-deck.json)
+I233 · T113 · D363 · VERIFIED · v0.396.0. 공개 1280×800에서 2+1장이 두 장 드로우 뒤 1장이 됐다. 같은 시점의 덱 더미 수와 일치했다. 가로 844×390에서는 패널이 없어 전장 공간을 유지했다. 엔진에서 소각·덱 직접 소환·빈 덱·좌석별 비공개를 확인했다. [전장](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/apps/client/src/Battle.tsx#L920-L922) · [플레이어 뷰](https://github.com/Sonjuwan/card-duel/blob/bc984a9061b5746159299d1952808a22f8a6b89f/packages/engine/src/engine.ts#L989) · [설계 DB](ui/d363-own-remaining-deck.json) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
 ## I232 · v0.395.0 9직업 카드 통합
 
 9직업 기본·오리지널 카드 225장과 기존 수집 카드 ID를 대조했다. 전체 회귀 1,182건과 별도 PWA 23건을 통과했다. 공개 PC·가로 Chromium에서 대표 카드와 v0.394.0 저장 경기의 업데이트 및 오프라인 이어하기를 검증했다. [검증 기록](verification/2026-12-05/v0395-nine-class-cards/README.md) · [카드 DB](cards/t112-nine-class-release.json)
 
-I234 · T114 · D364 · DOCUMENTED. 정식 전장의 해적 능력 아이콘은 76%·모서리 5px이며 접힌 마나 표시는 분모를 숨긴다. 첨부 화면에서 상대 방어도와 영능 비용이 겹친다. 게임 적용·공개판 검증 대기. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json)
+I234 · T114 · D364 · VERIFIED · v0.396.0. 두 쪽에서 방어도 12와 영능 비용 2가 분리됐다. 내 마나 4/4, 상대 0/4, 턴이 넘어간 뒤 내 2/4를 확인했다. 손패 접기·펼치기에서 분모가 보였고 머스킷 원형과 삽화는 사용 후에도 유지됐다. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
-I235 · T115 · D365 · DOCUMENTED. 정식판은 메인·도감·덱 편집에 개별 곡을 배정한다. D349의 독립 덱 편집곡 배정을 이번 결정으로 갱신한다. 게임 적용·공개판 검증 대기. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json)
+I235 · T115 · D365 · VERIFIED · v0.396.0. Skye Cuillin과 Fantasy Ambience를 각각 동일 묶음 안에서 3회 왕복하며 연속 재생 위치와 동시 재생 1개를 확인했다. 전투곡 전환, 음소거, 음량, 크레디트 17개와 곡 종료 후 같은 묶음에서 재시작되지 않는 동작을 확인했다. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
-I236 · T116 · D366 · DOCUMENTED. 정식판에는 기존 여정 전환 버튼과 첫 진입 오프닝이 있다. 현재 오프닝 종료 경로는 진행 중인 스테이지를 다시 선택한다. 게임 적용·공개판 검증 대기. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json)
+I236 · T116 · D366 · VERIFIED · v0.396.0. 신규 슬롯의 첫 자동 오프닝을 확인했다. 8번 스테이지에서 완주·건너뛰기·반복 재생 후 같은 선택으로 돌아왔다. 진행 중인 경기 저장이 있는 상태에서도 다시보기 전후 저장이 일치했다. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
-I237 · T117 · D367 · DOCUMENTED. 정식 스타일의 작은 전장 말풍선은 본문 11~15px, 폭 최대 224px이며 큰 화면 규칙은 13~17px다. 실제 540개 단서 대사에서 최장 문구를 대조했다. 게임 적용·공개판 검증 대기. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json)
+I237 · T117 · D367 · VERIFIED · v0.396.0. 최장 줄을 844×390에서 본문 20px·폭 290px, 1280×800에서 28px·폭 500px로 표시했다. 가로에서 영웅과 영능 영역을 분리할 수 있도록 폭을 제한했다. 화면 잘림 없이 자동으로 닫혔고 상대의 다음 행동으로 이어졌다. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)
 
-I238 · T118 · D368 · DOCUMENTED. 정식판은 오디오·전투 연출을 두 열로 표시한 뒤 전체화면과 게임 관리 영역을 렌더링한다. 제시된 가로 캡처에서는 오른쪽 아래가 비고 관리 버튼은 보이지 않는다. 게임 적용·공개판 검증 대기. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json)
+I238 · T118 · D368 · VERIFIED · v0.396.0. 844×390에서 초기 키보드 포커스, 저장 후 나가기·항복하기, 저장 오류의 재시도, 재시도 후 계속하기를 확인했다. 설정 첫 화면에서 관리 버튼을 스크롤 없이 조작했다. [전투·메뉴 확정 사양](ui/d364-d368-battle-and-menus.json) · [공개 검증과 화면 캡처](verification/2026-12-05/v0396-battle-ui-menu-music/README.md)

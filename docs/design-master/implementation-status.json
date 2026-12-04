@@ -3717,72 +3717,158 @@
       "taskId": "T113",
       "decisionId": "D363",
       "area": "전투 UI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식 v0.394.0의 공통 전장에는 양측 덱 총잔량과 탈진 표시가 있다. 플레이어 전투 뷰는 내 덱 카드별 잔량을 제공하지 않는다. 큰 화면 카드별 잔량은 설계 확정, 게임 적용·공개 검증 대기.",
+      "scope": "공개 1280×800에서 2+1장이 두 장 드로우 뒤 1장이 됐다. 같은 시점의 덱 더미 수와 일치했다. 가로 844×390에서는 패널이 없어 전장 공간을 유지했다. 엔진에서 소각·덱 직접 소환·빈 덱·좌석별 비공개를 확인했다.",
       "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
       "deploymentCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
-      "evidence": "ui/d363-own-remaining-deck.json"
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+      "deployment": {
+        "version": "v0.396.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+        "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+        "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+        "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+        "sourceBranch": "release/v0.396.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+      },
+      "pending": [
+        "실물 Android·iPhone 설치 앱, 화면·터치 확인"
+      ]
     },
     {
       "id": "I234",
       "taskId": "T114",
       "decisionId": "D364",
       "area": "전투 UI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식 전장의 해적 능력 아이콘은 76%·모서리 5px이며 접힌 마나 표시는 분모를 숨긴다. 첨부 화면에서 상대 방어도와 영능 비용이 겹친다. 게임 적용·공개판 검증 대기.",
+      "scope": "두 쪽에서 방어도 12와 영능 비용 2가 분리됐다. 내 마나 4/4, 상대 0/4, 턴이 넘어간 뒤 내 2/4를 확인했다. 손패 접기·펼치기에서 분모가 보였고 머스킷 원형과 삽화는 사용 후에도 유지됐다.",
       "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
       "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
-      "evidence": "ui/d364-d368-battle-and-menus.json"
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+      "deployment": {
+        "version": "v0.396.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+        "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+        "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+        "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+        "sourceBranch": "release/v0.396.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+      },
+      "pending": [
+        "실물 Android·iPhone 설치 앱, 화면·터치 확인"
+      ]
     },
     {
       "id": "I235",
       "taskId": "T115",
       "decisionId": "D365",
       "area": "메뉴 음악",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식판은 메인·도감·덱 편집에 개별 곡을 배정한다. D349의 독립 덱 편집곡 배정을 이번 결정으로 갱신한다. 게임 적용·공개판 검증 대기.",
+      "scope": "Skye Cuillin과 Fantasy Ambience를 각각 동일 묶음 안에서 3회 왕복하며 연속 재생 위치와 동시 재생 1개를 확인했다. 전투곡 전환, 음소거, 음량, 크레디트 17개와 곡 종료 후 같은 묶음에서 재시작되지 않는 동작을 확인했다.",
       "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
       "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
-      "evidence": "ui/d364-d368-battle-and-menus.json"
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+      "deployment": {
+        "version": "v0.396.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+        "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+        "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+        "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+        "sourceBranch": "release/v0.396.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+      },
+      "pending": [
+        "실물 Android·iPhone 설치 앱, 화면·터치 확인",
+        "실물 오디오 청음"
+      ]
     },
     {
       "id": "I236",
       "taskId": "T116",
       "decisionId": "D366",
       "area": "모험 UI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식판에는 기존 여정 전환 버튼과 첫 진입 오프닝이 있다. 현재 오프닝 종료 경로는 진행 중인 스테이지를 다시 선택한다. 게임 적용·공개판 검증 대기.",
+      "scope": "신규 슬롯의 첫 자동 오프닝을 확인했다. 8번 스테이지에서 완주·건너뛰기·반복 재생 후 같은 선택으로 돌아왔다. 진행 중인 경기 저장이 있는 상태에서도 다시보기 전후 저장이 일치했다.",
       "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
       "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
-      "evidence": "ui/d364-d368-battle-and-menus.json"
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+      "deployment": {
+        "version": "v0.396.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+        "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+        "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+        "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+        "sourceBranch": "release/v0.396.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+      },
+      "pending": [
+        "실물 Android·iPhone 설치 앱, 화면·터치 확인"
+      ]
     },
     {
       "id": "I237",
       "taskId": "T117",
       "decisionId": "D367",
       "area": "전투 스토리",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식 스타일의 작은 전장 말풍선은 본문 11~15px, 폭 최대 224px이며 큰 화면 규칙은 13~17px다. 실제 540개 단서 대사에서 최장 문구를 대조했다. 게임 적용·공개판 검증 대기.",
+      "scope": "최장 줄을 844×390에서 본문 20px·폭 290px, 1280×800에서 28px·폭 500px로 표시했다. 가로에서 영웅과 영능 영역을 분리할 수 있도록 폭을 제한했다. 화면 잘림 없이 자동으로 닫혔고 상대의 다음 행동으로 이어졌다.",
       "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
       "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
-      "evidence": "ui/d364-d368-battle-and-menus.json"
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+      "deployment": {
+        "version": "v0.396.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+        "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+        "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+        "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+        "sourceBranch": "release/v0.396.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+      },
+      "pending": [
+        "실물 Android·iPhone 설치 앱, 화면·터치 확인"
+      ]
     },
     {
       "id": "I238",
       "taskId": "T118",
       "decisionId": "D368",
       "area": "전투 설정",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식판은 오디오·전투 연출을 두 열로 표시한 뒤 전체화면과 게임 관리 영역을 렌더링한다. 제시된 가로 캡처에서는 오른쪽 아래가 비고 관리 버튼은 보이지 않는다. 게임 적용·공개판 검증 대기.",
+      "scope": "844×390에서 초기 키보드 포커스, 저장 후 나가기·항복하기, 저장 오류의 재시도, 재시도 후 계속하기를 확인했다. 설정 첫 화면에서 관리 버튼을 스크롤 없이 조작했다.",
       "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
       "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
-      "evidence": "ui/d364-d368-battle-and-menus.json"
+      "evidence": "verification/2026-12-05/v0396-battle-ui-menu-music/README.md",
+      "deployment": {
+        "version": "v0.396.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "9038c42c549b469d4249f1af41e10d5cd6b119a7",
+        "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+        "deployCommit": "aa0ace0a75826d13557cc364021527115e994f29",
+        "release": "f33be940086165cdf0912ea8148b1b59ca0641ff0c61f2c2a9ae7c6d024977dc",
+        "sourceBranch": "release/v0.396.0",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47382175020"
+      },
+      "pending": [
+        "실물 Android·iPhone 설치 앱, 화면·터치 확인",
+        "실물 진동"
+      ]
     }
   ]
 }
