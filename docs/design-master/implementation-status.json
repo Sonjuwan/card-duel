@@ -3368,6 +3368,16 @@
       "area": "마법사 카드",
       "scope": "불덩이 작렬 대체 주문은 이번 게임에서 내가 사용한 서로 다른 주문 둘을 골라 각각 0코스트 복사본으로 손에 가져온다. 게임 적용 대기.",
       "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "I210",
+      "decisionId": "D341",
+      "taskId": "T094",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "마법사 카드",
+      "scope": "눈보라 자리는 6코 주문으로 적 하나에게 피해 4를 주고 4/4 정령 둘을 소환한다. 적 영웅도 대상으로 선택할 수 있다. 게임 적용 대기.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }

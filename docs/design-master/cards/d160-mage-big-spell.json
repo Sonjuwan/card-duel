@@ -60,7 +60,7 @@
       }
     ],
     "scope": "얼음 보호막·냉기 돌풍·눈보라·환영 복제·불덩이 작렬을 마법사 개편의 교체 후보로 지정한다.",
-    "pending": "세 장의 이름과 기본 비용, 지원 비밀과 눈보라 자리의 효과 및 불덩이 작렬 자리의 세부 판정은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다."
+    "pending": "대체 카드의 최종 이름, 지원 비밀의 세부 효과와 D340 주문의 기본 비용·세부 판정은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다."
   },
   "replacementPlan": {
     "decisionId": "D339",
@@ -81,7 +81,7 @@
       "cold_cone",
       "mirage_patrol"
     ],
-    "pending": "세 장의 이름과 기본 비용, 지원 비밀과 눈보라 자리의 효과 및 불덩이 작렬 자리의 세부 판정은 미정이다.",
+    "pending": "대체 카드의 최종 이름, 지원 비밀의 세부 효과와 D340 주문의 기본 비용·세부 판정은 미정이다.",
     "pyroblastEffect": {
       "decisionId": "D340",
       "taskId": "T093",
@@ -92,6 +92,19 @@
       "copyCost": 0,
       "destination": "hand",
       "pending": "이름과 기본 비용, 선택 가능한 주문이 두 종류 미만일 때의 처리 등 세부 판정은 미정이다."
+    },
+    "blizzardEffect": {
+      "decisionId": "D341",
+      "taskId": "T094",
+      "cost": 6,
+      "damage": 4,
+      "target": "oneEnemyCharacter",
+      "summon": {
+        "count": 2,
+        "attack": 4,
+        "health": 4,
+        "tribe": "elemental"
+      }
     }
   }
 }

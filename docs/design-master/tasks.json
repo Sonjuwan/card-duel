@@ -2159,6 +2159,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "불덩이 작렬 대체 주문은 이번 게임에서 내가 사용한 서로 다른 주문 둘을 골라 각각 0코스트 복사본으로 손에 가져온다. 가져온 주문을 이후 턴에 각각 사용할 수 있게 한다.",
       "evidence": "cards/d160-mage-big-spell.json"
+    },
+    {
+      "id": "T094",
+      "decisionId": "D341",
+      "area": "마법사 카드",
+      "title": "눈보라 대체 주문의 6코·단일 피해·정령 소환 검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "눈보라 자리는 6코 주문으로 적 하나에게 피해 4를 주고 4/4 정령 둘을 소환한다. 적 영웅도 대상으로 선택할 수 있다. 전장에 남은 자리와 적 영웅·하수인 대상 동작을 확인한다.",
+      "evidence": "cards/d160-mage-big-spell.json"
     }
   ]
 }

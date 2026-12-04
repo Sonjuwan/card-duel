@@ -685,3 +685,5 @@ T091 · D338 · REVIEW_REQUIRED. 다섯 후보의 역할과 대체안을 비교�
 T092 · D339 · REVIEW_REQUIRED. 기존 역할과 마나 커브를 기준으로 세 대체 사양을 검토한다. [마법사 설계 DB](cards/d160-mage-big-spell.json)
 
 T093 · D340 · REVIEW_REQUIRED. 과거 주문 선택 및 복사본의 비용·손패 보존 판정을 검토한다. [카드 설계 DB](cards/d160-mage-big-spell.json)
+
+T094 · D341 · REQUESTED. 6코 주문의 단일 대상 피해와 4/4 정령 두 기 소환을 검증한다. [카드 설계 DB](cards/d160-mage-big-spell.json)
