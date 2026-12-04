@@ -1,0 +1,26 @@
+{
+  "decisionId": "D345",
+  "taskId": "T097",
+  "status": "CONFIRMED",
+  "implementation": "DESIGN_ONLY",
+  "priest": {
+    "slot": "mental_glimpse",
+    "name": "영혼의 투영",
+    "cost": 3,
+    "source": "randomMinionInOwnDeck",
+    "copy": {
+      "attack": 1,
+      "health": 1
+    }
+  },
+  "hunter": {
+    "candidateCount": 3,
+    "chosenCardDestination": "nearestToTopAmongPresentedOriginalPositions",
+    "discount": "cardSpecific",
+    "supersedes": "D132 위치 유지"
+  },
+  "mage": {
+    "ether_mage": "재논의",
+    "highestCostGolemReplacement": "미정"
+  }
+}

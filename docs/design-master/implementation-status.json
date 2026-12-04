@@ -3472,6 +3472,16 @@
       "area": "직업 카드",
       "scope": "9직업 기획 일괄 승인. 코드 반영 및 정식 배포 별도.",
       "evidence": "cards/d344-nine-class-review.json"
+    },
+    {
+      "id": "I215",
+      "taskId": "T097",
+      "decisionId": "D345",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "사제·사냥꾼 카드",
+      "scope": "기획 반영. 구현·배포 대기.",
+      "evidence": "cards/d345-projection-tracking.json"
     }
   ]
 }

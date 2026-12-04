@@ -2223,6 +2223,16 @@
       "doc": "CARD_DESIGN.md",
       "acceptance": "직업별 확정값·기존 ID·25장·해금·저장 호환을 대조하고 미결 사양은 분리한다.",
       "evidence": "cards/d344-nine-class-review.json"
+    },
+    {
+      "id": "T097",
+      "decisionId": "D345",
+      "area": "사제·사냥꾼 카드",
+      "title": "영혼의 투영 1/1 소환 및 추적 위치 이동",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "영혼의 투영은 3코 주문으로, 내 덱의 무작위 하수인 하나의 1/1 복사본을 소환한다. 영혼의 형상은 기존 4코·손에서 선택·3/3 그대로다. 추적으로 선택한 카드를 할인한 뒤 세 후보 가운데 덱 위에 가장 가까웠던 위치로 이동한다. D132의 기존 위치 유지 판정을 대체한다.",
+      "evidence": "cards/d345-projection-tracking.json"
     }
   ]
 }
