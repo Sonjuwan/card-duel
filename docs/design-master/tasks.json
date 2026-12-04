@@ -1850,6 +1850,54 @@
       "status": "REQUESTED",
       "acceptance": "D323의 적기·후반 효율을 비교한다. D324 자연의 징표의 빈 수정 1개와 하수인 +2/+3 선택, 효력의 분리, 마나 상한 및 5스테이지 해금을 검증한다.",
       "evidence": "cards/d324-druid-mark-of-nature.json"
+    },
+    {
+      "id": "T078",
+      "decisionId": "D325",
+      "area": "튜토리얼",
+      "title": "여섯 경기의 훈련 교관과 2탄 화염구",
+      "status": "IN_PROGRESS",
+      "doc": "TUTORIAL_DESIGN.md",
+      "acceptance": "여섯 경기 모두 공용 훈련 교관 전용 초상화와 이름을 사용하고 교관 영웅 능력을 제거한다. 2탄 교관은 6턴의 화염구와 플레이어 영능 7피해를 견딘다. 6/6 도발을 제거하고 하수인으로 공격한 뒤 다음 화염구로 승리할 수 있다.",
+      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "candidate": {
+        "branch": "codex/tutorial-instructor-space",
+        "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+        "version": "v0.390.0",
+        "cardVersion": "v0.33.0",
+        "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+        "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+        "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+      }
+    },
+    {
+      "id": "T079",
+      "decisionId": "D326",
+      "area": "전투 UI",
+      "title": "접힌 손패 양측 마나 숫자",
+      "status": "IN_PROGRESS",
+      "doc": "UI_DESIGN.md",
+      "acceptance": "모바일 가로에서 손패를 접으면 상대와 내 마나를 사용 가능한 마나의 큰 숫자 하나로 표시한다. 손패를 펼치면 상세 마나를 읽을 수 있다. 수업 안내가 양쪽 숫자를 가리지 않아야 한다.",
+      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "candidate": {
+        "branch": "codex/tutorial-instructor-space",
+        "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+        "version": "v0.390.0",
+        "cardVersion": "v0.33.0",
+        "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+        "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+        "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+      }
+    },
+    {
+      "id": "T080",
+      "decisionId": "D327",
+      "area": "튜토리얼 UI",
+      "title": "PC 스페이스바로 튜토리얼 진행",
+      "status": "REQUESTED",
+      "doc": "TUTORIAL_DESIGN.md",
+      "acceptance": "PC에서 스페이스바를 한 번 누를 때마다 진행 가능한 수업 안내를 한 단계 넘긴다. 진행할 수 있는 화면에는 해당 기본 동작을 연결하고 모바일 터치 진행도 유지한다.",
+      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md"
     }
   ]
 }

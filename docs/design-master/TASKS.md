@@ -644,3 +644,5 @@ T076 · D322 · REQUESTED. 선조 강림 의식의 애도·소환, 먼지 악령
 T077 · D323 · REVIEW_REQUIRED. 드루이드 마나 가속 카드의 적기 전개와 늦은 사용의 효율을 비교하고 개별 카드를 검토한다. [마나 가속 설계 기준](cards/d323-mana-ramp-timing.json)
 
 T077 · D323·D324 · REQUESTED. 자연의 징표 두 선택지의 게임 적용·검증 대기. [자연의 징표 확정 사양](cards/d324-druid-mark-of-nature.json)
+
+T078·T079 후보 검증 및 정식 배포 대기. T080 PC 스페이스바 구현 후 세 항목을 통합 배포한다. [코덱스 인계](handoffs/2026-12-04-tutorial-instructor-space.md)

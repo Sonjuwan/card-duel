@@ -1,0 +1,57 @@
+{
+  "decisionIds": [
+    "D325",
+    "D326",
+    "D327"
+  ],
+  "tasks": [
+    "T078",
+    "T079",
+    "T080"
+  ],
+  "rules": [
+    "여섯 경기 모두 공용 훈련 교관 전용 초상화와 이름을 사용하고 교관 영웅 능력을 제거한다. 2탄 교관은 6턴의 화염구와 플레이어 영능 7피해를 견딘다. 6/6 도발을 제거하고 하수인으로 공격한 뒤 다음 화염구로 승리할 수 있다.",
+    "모바일 가로에서 손패를 접으면 상대와 내 마나를 사용 가능한 마나의 큰 숫자 하나로 표시한다. 손패를 펼치면 상세 마나를 읽을 수 있다. 수업 안내가 양쪽 숫자를 가리지 않아야 한다.",
+    "PC에서 스페이스바를 한 번 누를 때마다 진행 가능한 수업 안내를 한 단계 넘긴다. 진행할 수 있는 화면에는 해당 기본 동작을 연결하고 모바일 터치 진행도 유지한다."
+  ],
+  "instructor": {
+    "name": "훈련 교관",
+    "portrait": "apps/client/src/assets/tutorial/training-instructor.webp",
+    "heroPower": false,
+    "underlyingDecks": "시나리오별 카드 편성에 기존 직업 덱 규칙을 사용한다. 상대 표시는 훈련 교관으로 통일한다."
+  },
+  "secondLesson": {
+    "startingHealth": 19,
+    "turnSixMinimum": 8,
+    "ifSheepSurvives": "양의 공격 후 묘지 궁수로 1피해",
+    "turnSeven": "불기둥과 용암 거인 이후 플레이어의 두 번째 화염구로 마무리",
+    "savedTurnSix": "기존 생명력 5는 8로 반영. 턴·손패·전장·진행 유지."
+  },
+  "candidate": {
+    "branch": "codex/tutorial-instructor-space",
+    "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+    "version": "v0.390.0",
+    "cardVersion": "v0.33.0",
+    "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+    "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+    "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+  },
+  "keyboard": {
+    "state": "REQUESTED",
+    "advance": [
+      "수업 소개",
+      "읽기 안내",
+      "중간 승리 화면의 다음 경기",
+      "완료 화면의 초원길로 가기"
+    ],
+    "manual": [
+      "카드 사용과 대상 지정",
+      "턴 종료",
+      "멀리건 선택·확정",
+      "건너뛰기·재시작"
+    ],
+    "singlePress": "키를 계속 누르거나 키를 뗄 때 중복 실행 방지",
+    "focus": "대화상자·입력란·사용자가 직접 선택한 컨트롤의 기본 키 동작 보존"
+  },
+  "handoff": "handoffs/2026-12-04-tutorial-instructor-space.md"
+}

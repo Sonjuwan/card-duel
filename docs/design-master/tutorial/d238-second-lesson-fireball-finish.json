@@ -25,5 +25,18 @@
     "normal-result-and-retry",
     "retain-early-lessons"
   ],
-  "implementationStatus": "pending"
+  "implementationStatus": "CANDIDATE_VERIFIED",
+  "followUp": {
+    "decisionId": "D325",
+    "turnSixMinimum": 8,
+    "candidate": {
+      "branch": "codex/tutorial-instructor-space",
+      "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+      "version": "v0.390.0",
+      "cardVersion": "v0.33.0",
+      "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+      "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+      "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+    }
+  }
 }

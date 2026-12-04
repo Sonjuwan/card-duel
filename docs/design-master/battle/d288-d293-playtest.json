@@ -13,10 +13,9 @@
       "details": {
         "candidate": "상대 2턴에 기존 2/1 은신 둘을 1/1 넷으로 교체.",
         "unresolved": [
-          "상대 직업·영능",
-          "2마나 소환 방식",
-          "양 처리와 후반 광역 카드 검증"
-        ]
+          "1/1 네 마리의 2마나 소환 방식과 변경 시 수순 검증"
+        ],
+        "instructorDecision": "D325"
       },
       "implementation": {
         "version": "v0.383.0",

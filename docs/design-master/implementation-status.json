@@ -3127,6 +3127,54 @@
       "area": "드루이드 카드",
       "scope": "정식 v0.389.0 카드 v0.33.0의 자연의 징표는 공격력 +4 또는 생명력 +4와 도발이다. D324 설계 확정, 게임 적용 대기.",
       "evidence": "cards/d324-druid-mark-of-nature.json"
+    },
+    {
+      "id": "I194",
+      "taskId": "T078",
+      "decisionId": "D325",
+      "state": "CANDIDATE_VERIFIED",
+      "observed": "2026-12-04",
+      "area": "튜토리얼",
+      "scope": "여섯 경기 모두 공용 훈련 교관 전용 초상화와 이름을 사용하고 교관 영웅 능력을 제거한다. 2탄 교관은 6턴의 화염구와 플레이어 영능 7피해를 견딘다. 6/6 도발을 제거하고 하수인으로 공격한 뒤 다음 화염구로 승리할 수 있다. 후보 로컬 검증. 정식 배포 대기.",
+      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "candidate": {
+        "branch": "codex/tutorial-instructor-space",
+        "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+        "version": "v0.390.0",
+        "cardVersion": "v0.33.0",
+        "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+        "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+        "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+      }
+    },
+    {
+      "id": "I195",
+      "taskId": "T079",
+      "decisionId": "D326",
+      "state": "CANDIDATE_VERIFIED",
+      "observed": "2026-12-04",
+      "area": "전투 UI",
+      "scope": "모바일 가로에서 손패를 접으면 상대와 내 마나를 사용 가능한 마나의 큰 숫자 하나로 표시한다. 손패를 펼치면 상세 마나를 읽을 수 있다. 수업 안내가 양쪽 숫자를 가리지 않아야 한다. 후보 로컬 검증. 정식 배포 대기.",
+      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md",
+      "candidate": {
+        "branch": "codex/tutorial-instructor-space",
+        "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+        "version": "v0.390.0",
+        "cardVersion": "v0.33.0",
+        "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+        "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+        "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+      }
+    },
+    {
+      "id": "I196",
+      "taskId": "T080",
+      "decisionId": "D327",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "튜토리얼 UI",
+      "scope": "PC에서 스페이스바를 한 번 누를 때마다 진행 가능한 수업 안내를 한 단계 넘긴다. 진행할 수 있는 화면에는 해당 기본 동작을 연결하고 모바일 터치 진행도 유지한다. 코덱스 구현 및 정식 배포 대기.",
+      "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md"
     }
   ]
 }

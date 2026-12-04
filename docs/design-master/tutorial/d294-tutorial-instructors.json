@@ -12,10 +12,7 @@
     6
   ],
   "relatedDecision": "D288",
-  "open": [
-    "교관 인원과 개별 이름·초상화",
-    "경기별 상대 직업과 영웅 능력"
-  ],
+  "open": [],
   "baseline": {
     "game": "0.381.0",
     "source": "ae02018bbd60f367b7f7f97809b1ab2619ae3480",
@@ -44,5 +41,18 @@
     "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
     "evidence": "verification/2026-12-04/v0383-official/README.md",
     "tests": "회귀 1,166건, 정식 PWA 단위·서비스워커 19건과 패키지 2건, 전장 Chromium 14건, 튜토리얼 기존 Chromium 20건, 최종 공개 대표 화면 4건. 정식 공개 파일 SHA-256 9개와 갱신·오프라인 복원 2건."
+  },
+  "currentInstructor": {
+    "decisionId": "D325",
+    "spec": "tutorial/d325-d327-instructor-mana-space.json",
+    "candidate": {
+      "branch": "codex/tutorial-instructor-space",
+      "commit": "e0af3489a78c1690c00de4cc4d1cda9a3d664a10",
+      "version": "v0.390.0",
+      "cardVersion": "v0.33.0",
+      "bundle": "fb541fd55968f7238e00b7b36b80a82127e1e714e735894ada8e92a6d502c4a4",
+      "pullRequest": "https://github.com/Sonjuwan/card-duel/pull/18",
+      "evidence": "verification/2026-12-04/v0390-instructor-candidate/README.md"
+    }
   }
 }

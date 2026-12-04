@@ -102,5 +102,9 @@
     "decisionId": "D315",
     "spec": "ui/d315-mulligan-and-touch.json",
     "verification": "verification/2026-12-04/v0389-battle-ui/README.md"
+  },
+  "collapsedMana": {
+    "decisionId": "D326",
+    "spec": "tutorial/d325-d327-instructor-mana-space.json"
   }
 }

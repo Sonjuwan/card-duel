@@ -17,5 +17,9 @@
     "no-scripted-taunt-before-lethal",
     "no-false-lethal",
     "normal-player-win-after-clearing-sheep"
-  ]
+  ],
+  "supersededBy": {
+    "decisionId": "D325",
+    "scope": "양 방치 시 교관 영능을 묘지 궁수의 전투의 함성으로 교체"
+  }
 }
