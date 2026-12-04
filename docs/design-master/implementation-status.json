@@ -3052,6 +3052,16 @@
       "area": "성기사 카드",
       "scope": "정식 v0.389.0 카드 v0.33.0에는 기존 빛의 정의와 축복받은 용사가 있다. 마상창·창기병은 설계 DB에만 반영했으며 구현·배포 대기.",
       "evidence": "cards/d316-paladin-joust-cards.json"
+    },
+    {
+      "id": "I186",
+      "taskId": "T073",
+      "decisionId": "D317",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "사냥꾼 추적",
+      "scope": "기존 규칙과 분리해 개발 착수.",
+      "evidence": "cards/d317-hunter-tracking.json"
     }
   ]
 }
