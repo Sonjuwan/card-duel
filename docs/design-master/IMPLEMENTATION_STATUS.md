@@ -956,3 +956,15 @@ I194~I196 · 교관과 마나는 미배포 v0.390.0 후보. 스페이스바 구�
 ## I197 · T081 · PC 마우스 오버 카드와 삽화 확대
 
 D328 설계 확정. 구현 및 정식 배포 대기. [설계 DB](ui/d328-mouse-card-preview.json)
+
+## I198 · T082 · 초과 드로우 카드 공개와 소각
+
+v0.389.0 드로우 연출은 소각에도 LocalCardBack과 소실 표기를 사용한다. D329에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/battle-fx.tsx) · [설계 DB](battle/d329-overdraw-reveal.json)
+
+## I199 · T083 · 천상의 보호막 표시와 파열
+
+v0.389.0에 보호막 보유 표시와 획득·흡수 효과 판정이 있다. D330에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/runehall-minion-status.css) · [설계 DB](battle/d330-divine-shield-visibility.json)
+
+## I200 · T084 · 사제 카드의 대리석 테두리
+
+v0.389.0에 사제 전용 프레임 재질과 밝은 종이·테두리 팔레트가 있다. D331에서 확정한 시각 개선은 구현·공개판 검증 대기다. [정식 소스](https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/card-materials.css) · [설계 DB](ui/d331-priest-card-frame.json)

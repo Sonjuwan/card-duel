@@ -49,5 +49,13 @@
     "desktopWebKitMobileViewport": 3,
     "remaining": "Android Chrome·iPhone Safari 실기 소환과 다음 턴 공격, 설치 실패 복구 조작 뒤 정식 배포 검토.",
     "evidence": "verification/2026-12-04/v0383-official/README.md"
+  },
+  "divineShieldVisibility": {
+    "decisionId": "D330",
+    "spec": "battle/d330-divine-shield-visibility.json"
+  },
+  "priestClassFrame": {
+    "decisionId": "D331",
+    "spec": "ui/d331-priest-card-frame.json"
   }
 }

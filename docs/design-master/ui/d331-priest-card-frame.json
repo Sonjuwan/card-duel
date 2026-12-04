@@ -1,0 +1,19 @@
+{
+  "decisionId": "D331",
+  "taskId": "T084",
+  "status": "CONFIRMED",
+  "design": "사제 직업 카드 테두리는 밝은 대리석색을 바탕으로 보조색과 돌결 질감을 더한다. 작은 카드에서도 공용 카드와 사제 카드를 구별할 수 있어야 한다.",
+  "acceptance": "같은 크기의 사제 카드와 공용 카드를 손패와 카드 확대로 나란히 비교한다. 밝고 어두운 배경에서 대리석 바탕·보조색·결이 식별되고, 사용 가능 녹색·조건 충족 주황색·등급 표식과 이름·수치는 각각 읽혀야 한다.",
+  "base": "밝은 대리석색",
+  "contrast": "보조색은 테두리에서 밝기 차가 나게 사용하고, 카드 축소 시에도 돌결이 읽히도록 한다.",
+  "open": "보조색의 정확한 색상과 배합, 결의 굵기는 시안 비교 후 결정한다.",
+  "baseline": "v0.389.0에 사제 전용 프레임 재질과 밝은 종이·테두리 팔레트가 있다.",
+  "source": "https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/card-materials.css",
+  "related": [
+    "D084",
+    "D242",
+    "D280",
+    "D328"
+  ],
+  "implementation": "REQUESTED"
+}

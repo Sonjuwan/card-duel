@@ -1,0 +1,18 @@
+{
+  "decisionId": "D330",
+  "taskId": "T083",
+  "status": "CONFIRMED",
+  "design": "전장의 천상의 보호막은 하수인 바깥을 감싸는 반투명 금빛 막으로 표시한다. 보호막이 있는 동안 밝은 외곽이 계속 보이고, 첫 피해를 막는 순간 막이 깨져 사라진다.",
+  "acceptance": "밝은 훈련장과 어두운 전장에서 보호막 유무를 PC와 가로 모바일로 비교한다. 도발을 함께 보유해도 방패 모양과 금빛 막이 각각 읽히고, 공격 가능 표시와 공격력·생명력 숫자가 보인다. 피해를 막으면 생명력이 유지되고 다음 타격부터 실제 결과가 반영된다. 침묵으로 제거될 때는 피해 흡수 연출을 재생하지 않는다.",
+  "active": "양쪽 하수인의 초상화와 수치를 읽을 수 있도록 중앙을 투명하게 두고, 타원 바깥의 밝은 외곽과 반사광으로 막의 부피를 표현한다.",
+  "hit": "게임이 피해 흡수를 판정한 순간 한 번 파열한다. 연속 타격은 판정 순서대로 보여 준다.",
+  "baseline": "v0.389.0에 보호막 보유 표시와 획득·흡수 효과 판정이 있다.",
+  "source": "https://github.com/Sonjuwan/card-duel/blob/0e9c1d9d67c1a01c8794c259aa064685ada866c8/apps/client/src/runehall-minion-status.css",
+  "reference": "https://hearthstone.wiki.gg/wiki/Divine_Shield",
+  "related": [
+    "D059",
+    "D268",
+    "D280"
+  ],
+  "implementation": "REQUESTED"
+}

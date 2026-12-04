@@ -8,7 +8,7 @@
   "timePerCard": "tune-during-implementation",
   "path": "deck-to-hand",
   "compactClosedHandDestination": "hand-control-without-opening",
-  "opponentFace": "back-only",
+  "opponentFace": "back-only-on-normal-draw",
   "ownFace": "existing-hand-visibility-on-arrival",
   "showActualCounts": true,
   "preserveDistinctBurnAndFatigue": true,
@@ -21,5 +21,10 @@
   "appliedNormalTimePerCardMs": {
     "firstThree": 540,
     "fourthOnward": 280
+  },
+  "overdraw": {
+    "decisionId": "D329",
+    "spec": "battle/d329-overdraw-reveal.json",
+    "face": "public-on-burn"
   }
 }
