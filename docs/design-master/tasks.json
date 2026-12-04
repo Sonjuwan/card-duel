@@ -1898,6 +1898,16 @@
       "doc": "TUTORIAL_DESIGN.md",
       "acceptance": "PC에서 스페이스바를 한 번 누를 때마다 진행 가능한 수업 안내를 한 단계 넘긴다. 진행할 수 있는 화면에는 해당 기본 동작을 연결하고 모바일 터치 진행도 유지한다.",
       "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md"
+    },
+    {
+      "id": "T081",
+      "decisionId": "D328",
+      "area": "전투 UI",
+      "title": "PC 마우스 오버 카드와 삽화 확대",
+      "status": "REQUESTED",
+      "doc": "UI_DESIGN.md",
+      "acceptance": "같은 PC 화면과 같은 카드로 변경 전후를 비교한다. 카드 전체와 삽화의 표시 면적이 각각 커지고, 삽화가 카드에서 차지하는 비율도 높아져야 한다. 카드 이름·효과·현재 수치를 읽을 수 있고, 주요 피사체와 카드 가장자리가 잘리지 않아야 한다. 손패와 전장 하수인에서 확인한다.",
+      "evidence": "ui/d328-mouse-card-preview.json"
     }
   ]
 }

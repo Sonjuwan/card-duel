@@ -2,7 +2,7 @@
   "decisionId": "D299",
   "taskId": "T062",
   "status": "CONFIRMED",
-  "scope": "인게임 카드 설명창의 왼쪽에는 해당 카드의 현재 상태를, 오른쪽에는 그 경기 카드 원본의 기본 수치와 효과 설명을 표시한다.",
+  "scope": "현재 상태와 원본을 비교하는 인게임 카드 상세. 모바일 터치 상세에 두 열을 사용한다. PC 마우스 오버는 D328을 따른다.",
   "left": "현재 게임 상태가 적용된 카드",
   "right": "해당 경기 카드 정의의 기본 수치·효과 원문",
   "example": {
@@ -26,5 +26,9 @@
     "decisionId": "D315",
     "spec": "ui/d315-mulligan-and-touch.json",
     "verification": "verification/2026-12-04/v0389-battle-ui/README.md"
+  },
+  "mouseHover": {
+    "decisionId": "D328",
+    "spec": "ui/d328-mouse-card-preview.json"
   }
 }

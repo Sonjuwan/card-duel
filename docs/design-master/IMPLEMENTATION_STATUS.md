@@ -952,3 +952,7 @@ I192 · T077 · D323 · DOCUMENTED. 타이밍에 따른 마나 가속 효율 차
 I193 · T077 · D324 · DOCUMENTED. 정식 v0.389.0의 기존 선택지와 승인한 빈 마나 수정·하수인 +2/+3을 대조했다. 설계 확정, 게임 적용 대기. [자연의 징표 확정 사양](cards/d324-druid-mark-of-nature.json)
 
 I194~I196 · 교관과 마나는 미배포 v0.390.0 후보. 스페이스바 구현·공개판 검증 대기. [현재 상태](handoffs/2026-12-04-tutorial-instructor-space.md)
+
+## I197 · T081 · PC 마우스 오버 카드와 삽화 확대
+
+D328 설계 확정. 구현 및 정식 배포 대기. [설계 DB](ui/d328-mouse-card-preview.json)

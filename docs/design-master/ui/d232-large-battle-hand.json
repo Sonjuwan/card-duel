@@ -5,9 +5,10 @@
   "ownHand": {
     "alwaysExpanded": true,
     "showFoldControl": false,
-    "hoverPreview": "larger-than-existing",
+    "hoverPreview": "현재 상태 카드 한 장 확대. 카드 내부 삽화 영역도 확대한다.",
     "preserveAspectRatio": true,
-    "fitViewport": true
+    "fitViewport": true,
+    "hoverDecision": "D328"
   },
   "smallBattleUi": "existing-fold-and-touch-behavior",
   "exactHoverScale": "implementation-review"

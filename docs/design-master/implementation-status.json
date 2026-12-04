@@ -3175,6 +3175,16 @@
       "area": "튜토리얼 UI",
       "scope": "PC에서 스페이스바를 한 번 누를 때마다 진행 가능한 수업 안내를 한 단계 넘긴다. 진행할 수 있는 화면에는 해당 기본 동작을 연결하고 모바일 터치 진행도 유지한다. 코덱스 구현 및 정식 배포 대기.",
       "evidence": "handoffs/2026-12-04-tutorial-instructor-space.md"
+    },
+    {
+      "id": "I197",
+      "taskId": "T081",
+      "decisionId": "D328",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-04",
+      "area": "전투 UI",
+      "scope": "PC 마우스 오버의 단일 카드 확대 및 내부 삽화 확대 확정. 구현과 정식 배포는 대기 중이다.",
+      "evidence": "ui/d328-mouse-card-preview.json"
     }
   ]
 }
