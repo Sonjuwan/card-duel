@@ -32,5 +32,31 @@
       "width": 1672,
       "height": 941
     }
-  }
+  },
+  "listeningReviews": [
+    {
+      "taskId": "T051",
+      "status": "LISTENING_APPROVED",
+      "placement": "여명의 길목 메인",
+      "title": "Where the Road Begins",
+      "artist": "Vacuous BGM",
+      "source": "https://vacuous2409.itch.io/open-world-field-bgm-series-vol04",
+      "individualFile": "Track01_Where the Road Begins.wav",
+      "durationNote": "제작자 안내 곡당 약 6분",
+      "credit": "BGM: Open World Field BGM Series Vol.04 — Vacuous BGM",
+      "creditTerms": "제작자 표기 시 인디 게임 무료 사용",
+      "gameMix": "검증 대기"
+    },
+    {
+      "taskId": "T051",
+      "status": "LISTENING_APPROVED",
+      "placement": "초원길 2번 바람의 목초지",
+      "title": "Sunset Plains",
+      "artist": "Yoiyami",
+      "source": "https://opengameart.org/content/sunset-plains",
+      "durationSeconds": 329.68,
+      "license": "CC0",
+      "gameMix": "검증 대기"
+    }
+  ]
 }
