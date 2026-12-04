@@ -28,3 +28,15 @@ mode=opening-aggro-persistent-v033-control-opponent90-holdout
 T032_COMPARISON_WORKERS=2 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1764 '' "$mode" "$private/wayrune-v0.33.0.json"
 T032_COMPARISON_WORKERS=4 flock -n "$private/$mode.lock" node apps/cli/adaptive-lab/compare.ts "$private/$mode.json" 1764 '' "$mode" "$private/wayrune-v0.33.0.json"
 ```
+
+## 독립 검증 23 결과
+
+실행 코드 `502002a`, Node v24.22.3. 신규 **14,112경기**, 재사용 0건, 유효 **3,528묶음**으로 63조건마다 56묶음씩 완료했다. 평균 승점 **+9.57%p**, 양측 **99.991%** 구간 **+6.92~+12.28%p**로 하한 +5%p 초과 기준을 충족했다. 두 실행에서 각각 +9.69%p와 +9.45%p였다.
+
+아홉 수비 상대를 합친 자기 직업별 관측은 전사 +9.72%p, 주술사 +9.87%p, 성기사 +7.79%p, 사냥꾼 +13.59%p, 드루이드 +7.14%p, 흑마법사 +8.53%p, 사제 +10.37%p다. 독립 판정의 대상은 63조건 전체 평균이다. 7,056좌석 쌍 중 5,805쌍에서 행동열이 달랐다. 양측 공통 상대 덱은 3,527묶음에서 바뀌었으며 9,840슬롯을 교체했다.
+
+대조군 CPU는 1,878.097초, 후보는 2,193.813초로 16.81% 증가했다. 묶음 재표집 95% CPU 증가 구간은 15.04~18.54%다.
+
+시드 `3195241343`의 성기사 어그로 후공 대 전사 수비에서 상대 전장에는 파멸의 예언자와 성난비늘 수련사가 있었다. 4턴에 대조군은 멀록 파도술사로 성난비늘 수련사를 공격했고, 후보는 상대 영웅을 공격했다. 이 좌석의 승점은 0에서 1로 바뀌었다. 같은 시드의 선공에서는 행동이 달랐고 양측 모두 이겼다. 두 좌석의 승점과 행동열 차이를 체크포인트와 대조했다.
+
+첫 시드는 `2934309502`, 마지막 시드는 `2100533269`다. 완료 파일은 `/workspace/scratch/t032-private/opening-aggro-persistent-v033-control-opponent90-holdout.json`이며 SHA-256은 `ba09f01278700bbe7153d0298691b8a98eaf3be0d1d38cd790552f4052df4ebe`다. 완료한 파일을 다시 열어 신규 실행 없이 같은 판정과 해시를 확인했다.
