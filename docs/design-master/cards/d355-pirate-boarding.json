@@ -22,11 +22,12 @@
       "health": 6,
       "text": "적 3명을 포박합니다.",
       "pending": [
-        "targetScope",
         "targetSelection",
         "insufficientTargets",
         "trigger"
-      ]
+      ],
+      "targetScope": "enemyCharactersIncludingHero",
+      "targetScopeDecision": "D359"
     }
   }
 }
