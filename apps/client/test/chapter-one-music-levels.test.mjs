@@ -131,6 +131,24 @@ test('D343/D349 scores persist through actual deck edit and collection changes',
   assert.equal(await page.locator('audio[data-chapter-music=main]').evaluate(audio=>audio.paused),true);
   await page.getByRole('heading',{name:'WAYRUNE'}).click();
   await game.playing('main');
+  await act(button('설정'));
+  const settings=page.getByRole('dialog',{name:'설정'});
+  const mute=button('전체 음소거',settings);
+  await act(mute);
+  const mutedAt=await page.locator('audio[data-chapter-music=main]').evaluate(audio=>{
+    if(!audio.paused)throw new Error('Global mute did not pause the score');
+    return audio.currentTime;
+  });
+  const volume=settings.getByRole('slider',{name:'배경음악 음량'});
+  await volume.press('End');
+  assert.equal(await volume.getAttribute('aria-valuetext'),'100%');
+  await volume.press('Home');
+  await volume.press('ArrowRight');
+  assert.equal(await volume.getAttribute('aria-valuetext'),'1%');
+  await volume.press('End');
+  await act(mute);
+  await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=main]')?.currentTime>before+.2,mutedAt);
+  await act(button('닫기',settings));
   await act(button('덱 편집'));await game.playing('deck');
   await act(page.locator('[data-picker-action=build]'));
   await act(button('전사'));
@@ -217,8 +235,8 @@ test('D352 live stage 4 score continues through a turn and stage 12 signal is in
   const minion=page.locator('.battle-hand .battle-card.kind-minion.is-ready[aria-disabled=false]').first();
   if(await minion.isVisible())await minion.press('Enter');
   await act(button('턴 종료'));
-  await page.locator('[data-opponent-bubble]').waitFor();
-  await page.locator('[data-opponent-bubble]').waitFor({state:'detached'});
+  await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).pending.checkpoint.state.activePlayer===1,key);
+  await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:30000});
   await page.waitForFunction(before=>document.querySelector('audio[data-chapter-music=stage-04]')?.currentTime>before+1,before);
   t.diagnostic(JSON.stringify(await page.evaluate(()=>window.soundStarts.filter(cue=>cue.musicTime>0))));
   await game.saveRecording('stage-04-battle-mix');
@@ -232,11 +250,51 @@ test('D352 live stage 4 score continues through a turn and stage 12 signal is in
   await game.record();
   await act(button('플레이'));await act(button('모험'));
   if(await button('여명의 길목').isVisible())await act(button('여명의 길목'));
-  await page.locator('[data-first-victory=12]').waitFor();
+  await page.locator('[data-first-victory="12"]').waitFor();
   await game.playing('stage-12');
-  await page.waitForFunction(()=>window.soundStarts.some(cue=>cue.duration>.7&&cue.duration<1.2));
+  await page.waitForFunction(()=>window.soundStarts.some(cue=>cue.duration>.7&&cue.duration<1.2&&cue.musicTime>0));
   await page.waitForTimeout(1200);
   t.diagnostic(JSON.stringify(await page.evaluate(()=>window.soundStarts)));
   await game.saveRecording('stage-12-railing-mix');
   await game.shot('stage-12-railing');
+});
+
+test('D353 retry reassigns the chapter level and the first boss grants the unchanged reward',{timeout:130000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act}=game;
+  await game.home();await game.seed(1,true);await game.home();await game.reach();await game.choose(true);
+  const original=(await game.read()).pending;
+  await act(button(/^확정/));
+  await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+  await act(button('전투 설정'));
+  page.once('dialog',dialog=>void dialog.accept());
+  await button('항복하기').click();
+  await act(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
+  assert.equal((await game.read()).progress.xp,prairieStage(1).xp);
+  await game.choose(true);
+  assert.equal((await game.read()).pending.ticket.attempt,original.ticket.attempt+1);
+  assert.equal((await game.read()).pending.checkpoint.input.difficulty,1);
+  await act(button(/^확정/));await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+  // Exercise a win through the real engine's next fatigue draw from an
+  // isolated endgame checkpoint with the same ticket, difficulty and deck.
+  await page.evaluate(key=>{
+    const stored=JSON.parse(localStorage.getItem(key));
+    stored.pending.checkpoint.state.players[1].health=1;
+    stored.pending.checkpoint.state.players[1].deck=[];
+    localStorage.setItem(key,JSON.stringify(stored));
+  },key);
+  await game.home();await game.reach();await act(button('초원길 이어하기'));
+  await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+  await act(button('턴 종료'));
+  await act(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
+  const reward=page.locator('[data-first-victory="1"]');
+  await reward.waitFor();
+  const rewards=await reward.locator('[data-reward-card]').evaluateAll(elems=>elems.map(el=>el.dataset.rewardCard));
+  assert.deepEqual(rewards,prairieStage(1).rewards);
+  await act(reward.locator('.chapter-story-next'));
+  await game.map.getByRole('heading',{name:/^2 ·/}).waitFor();
+  const next=await game.read();
+  assert.deepEqual([next.progress.stage,next.progress.cleared,next.progress.xp],[2,1,0]);
+  assert.equal(next.pending,undefined);
+  assert.equal(next.firstWin,undefined);
+  await game.shot('first-boss-stage-unlock');
 });

@@ -34,10 +34,27 @@ function player(){
   document.addEventListener('keydown',gesture,true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)element.pause();else play();});
   subscribeBattleSound(()=>{if(battleSoundEnabled())play();else element.pause();});
-  window.addEventListener('online',()=>{if(element.error){element.load();play();}});
+  window.addEventListener('online',()=>{if(playingTrack&&element.error){element.load();play();}});
   window.addEventListener('pagehide',()=>element.pause());
   window.addEventListener('pageshow',play);
   return element;
+}
+
+/** Give an already available score a moment to start while the scene remains interactive. */
+export function cueOverChapterScore(track:ChapterTrack,cue:()=>void){
+  const element=playingTrack===track?media:undefined;
+  if(!element||!interacted||!battleSoundEnabled()||element.error||element.currentTime>0){cue();return;}
+  const cancel=()=>{
+    window.clearTimeout(fallback);
+    element.removeEventListener('timeupdate',ready);
+    element.removeEventListener('error',start);
+  };
+  const start=()=>{cancel();cue();};
+  const ready=()=>{if(element.currentTime>0)start();};
+  const fallback=window.setTimeout(start,700);
+  element.addEventListener('timeupdate',ready);
+  element.addEventListener('error',start);
+  return cancel;
 }
 
 export function useChapterScore(track?:ChapterTrack){

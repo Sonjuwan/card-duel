@@ -186,6 +186,7 @@ export function playBattleSound(a:BattleAnimation,theme:FxTheme,beat:'start'|'lu
       else {noise(.28,500,2400,.20,0,'bandpass');tone(220,480,.32,.12,'triangle');if(theme==='arcane'||theme==='holy'||theme==='ice')tone(620,990,.48,.10,'sine',.07);}
       return;
     }
+    if(a.kind==='attack'||a.kind==='heroAttack')softenChapterMusic(.20,.45);
     if(feedback?.kind==='blocked'){noise(.12,1800,420,.28,0,'bandpass');tone(720,310,.24,.17,'triangle');return;}
     // A bounded metallic layer on mixed hits, independent of damage theme.
     if(feedback?.kind==='armor'||feedback?.armor){const strength=feedback.kind==='armor'?feedback.strength:.7;tone(510,220,.22,.23*strength,'triangle');noise(.17,2400,620,.22*strength,0,'bandpass');tone(850,440,.14,.09,'sine',.03);}
