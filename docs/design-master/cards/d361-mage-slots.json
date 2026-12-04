@@ -23,7 +23,9 @@
       "spec": "D360"
     }
   },
-  "unassigned": [
+  "unassigned": [],
+  "followUpD362": "cards/d362-class-final-rules.json",
+  "droppedByD362": [
     "쌍둥이 성운"
   ]
 }

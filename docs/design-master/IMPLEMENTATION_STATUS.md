@@ -1038,3 +1038,5 @@ I229 · T109 · D359 · DOCUMENTED. 게임 적용 대기. [카드 명세](cards/
 I230 · T110 · D360 · DOCUMENTED. 게임 적용 대기. [설계 DB](cards/d360-class-revisions.json)
 
 I231 · T111 · D361 · DOCUMENTED. 게임 적용 대기. [카드 명세](cards/d361-mage-slots.json)
+
+I232 · T112 · D362 · DOCUMENTED. 명령서 작성. 게임 구현 및 공개 검증 대기. [카드 명세](cards/d362-class-final-rules.json)

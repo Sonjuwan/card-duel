@@ -735,3 +735,5 @@ T051의 배경음악 18곳과 T103의 AI 레벨 30개를 정식판에서 검증�
 T110 · D360 · REQUESTED. 카드 교체·전리품 및 개별 판정 회귀 검증. [설계 DB](cards/d360-class-revisions.json)
 
 T111 · D361 · REQUESTED. 키린 토 보존 및 두 슬롯 변경 검증. [카드 명세](cards/d361-mage-slots.json)
+
+T112 · D362 · REQUESTED. 9직업 확정 개편 통합 구현·회귀 검증·정식 배포. [실행 명령](orders/2026-12-05-nine-class-cards.md) [카드 명세](cards/d362-class-final-rules.json)
