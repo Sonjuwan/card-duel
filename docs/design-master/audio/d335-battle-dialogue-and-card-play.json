@@ -45,6 +45,13 @@
         "acceptance": "540줄 중 최장 대사 ‘수레가 덜컹일 때마다 박자를 맞췄지. 밀 한 차에 노래 한 곡이었소.’가 844×390에서 확대·터치 없이 끝까지 읽힌다. 상대 얼굴·방어도·영능 비용과 조작을 가리지 않는다. D335대로 자동 표시·자동 닫힘 후 상대의 다음 행동이 한 번 진행된다.",
         "implementation": "REQUESTED"
       }
+    },
+    "cardPlayPlacement": {
+      "decisionId": "D383",
+      "status": "CONFIRMED_PENDING_IMPLEMENTATION",
+      "playLine": "왼쪽 해당 공개 카드 바로 아래",
+      "storyClue": "오른쪽 위",
+      "spec": "battle/d381-d385-combat-readability.json"
     }
   },
   "opening": "영웅 시작 대사 소리를 기다리는 멀리건 대기를 해제한다. 전투 대사의 화면 표시는 상대 턴 규칙을 따른다.",

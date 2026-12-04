@@ -7,5 +7,10 @@
     "candidateVersion": "v0.381.0",
     "evidence": "verification/2026-12-03/t052-v0381/README.md",
     "observed": "768×355 예약 1·2, 후퇴·정지, 순차 돌진·명중·복귀"
+  },
+  "aimedActionRevision": {
+    "decisionId": "D385",
+    "rule": "조준이 있는 행동은 예약 번호를 유지하되 현재 행동의 조준 표시를 제거한 뒤 그 행동의 준비를 시작한다. 앞선 예약 또는 조준 경과로 준비를 차감하지 않는다.",
+    "spec": "battle/d381-d385-combat-readability.json"
   }
 }

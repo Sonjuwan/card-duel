@@ -28,5 +28,12 @@
   },
   "keepAcceptedActionOrder": true,
   "implementationStatus": "deployed",
-  "implementationRecord": "I124"
+  "implementationRecord": "I124",
+  "approvedRevisions": {
+    "preparation": "D382",
+    "coinReveal": "D384",
+    "aimBeforePreparation": "D385",
+    "spec": "battle/d381-d385-combat-readability.json",
+    "status": "REQUESTED"
+  }
 }

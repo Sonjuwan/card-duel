@@ -12,5 +12,21 @@
     "candidateVersion": "v0.381.0",
     "evidence": "verification/2026-12-03/t052-v0381/README.md",
     "observed": "턴 배너와 원거리 무기 조준 시작점, 마법사 영능 버튼·표적 확인. 실기기 청음 대기."
+  },
+  "orderedAim": {
+    "decisionId": "D385",
+    "scope": "직접 지정 행동과 무기",
+    "opponentFullAimHoldMs": 1200,
+    "sequence": [
+      "표적에 조준 완료",
+      "조준 유지",
+      "조준 표시 완전 소멸",
+      "준비 시작",
+      "준비 완료",
+      "돌진 또는 발사",
+      "명중"
+    ],
+    "overlapWithPrepare": false,
+    "spec": "battle/d381-d385-combat-readability.json"
   }
 }

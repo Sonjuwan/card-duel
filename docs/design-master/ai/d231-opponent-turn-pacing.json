@@ -64,13 +64,21 @@
     "물리 기기의 CPU·음향·행동 간격 실측"
   ],
   "pacingRevision": {
-    "decisionId": "D379",
+    "decisionId": "D381",
     "taskId": "T127",
-    "status": "DIRECTION_CONFIRMED_VALUES_PROPOSED",
+    "status": "CONFIRMED",
     "direction": "상대의 턴 시작부터 첫 독립 행동까지의 고민 대기를 줄이고, 상대가 카드를 연달아 낼 때 서로 다른 카드의 표시 간격을 늘린다.",
     "scope": "상대 AI의 턴 첫 독립 행동과 서로 다른 연속 카드 사용",
     "referenceSpeed": "보통",
-    "proposedMs": {
+    "counting": "앞 카드 표시 시작부터 목표 간격을 센다. 다음 카드는 그 목표, 앞 카드 마지막 연출 후 짧은 식별 시간, 재생 중인 대사의 종료 조건을 모두 만족한 뒤 한 번 시작한다. 이 시간들을 차례로 더하지 않는다.",
+    "unaffected": [
+      "카드 한 장의 연쇄 효과",
+      "D377 스토리 말풍선 낭독 시간",
+      "AI 난이도·행동 선택"
+    ],
+    "implementation": "REQUESTED",
+    "directionDecisionId": "D379",
+    "approvedMs": {
       "noActionEnd": [
         500,
         800
@@ -97,12 +105,6 @@
       ],
       "visiblePauseAfterCardEffect": 400
     },
-    "counting": "앞 카드 표시 시작부터 목표 간격을 센다. 다음 카드는 그 목표, 앞 카드 마지막 연출 후 짧은 식별 시간, 재생 중인 대사의 종료 조건을 모두 만족한 뒤 한 번 시작한다. 이 시간들을 차례로 더하지 않는다.",
-    "unaffected": [
-      "카드 한 장의 연쇄 효과",
-      "D377 스토리 말풍선 낭독 시간",
-      "AI 난이도·행동 선택"
-    ],
-    "implementation": "PENDING"
+    "spec": "battle/d381-d385-combat-readability.json"
   }
 }

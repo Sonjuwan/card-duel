@@ -1086,3 +1086,13 @@ I249 · T121 · D378 · VERIFIED. 기존 300~700 지역 목표를 유지. 기존
 I250 · T127 · D379 · DOCUMENTED. v0.397.0 정식 초원길은 D231 타이머를 사용한다. 기존 첫 행동 목표는 단순 3~6초, 일반 7~12초, 복잡 10~18초, 승부처 15~25초이며, 첫 행동 이후의 독립 행동 목표는 0.8~2초다. 새 방향 문서화, 수치 승인·구현 대기. [정식 타이머](https://github.com/Sonjuwan/card-duel/blob/325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f/apps/client/src/dawn-duel.ts#L33-L40)
 
 T126 · I246 · D375 후속 · v0.398.0. 2번 바람의 목초지 도착 장면을 바퀴 자국 근접 그림에서 양 떼와 큰 나무가 있는 지역 원화로 전환한다. 움직임을 끈 경우 정지 그림을 보여 준다. v0.397.0에서 잘못 표시된 2번 방문을 한 번 복구하고, 열린 지역은 선택한 지역의 오프닝을 다시 볼 수 있다. [검증과 공개 화면](verification/2026-12-05/v0398-stage-openings/README.md)
+
+I251 · T127 · D381 · DOCUMENTED. v0.398.0 소스는 D231의 복잡도별 목표와 첫 행동 이후 0.8~2초의 독립 행동 목표를 사용한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+
+I252 · T128 · D382 · DOCUMENTED. v0.398.0 일반 투사체 경로는 준비 0.4초, 비행 0.48초이며 일반 소환 준비는 1초다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+
+I253 · T129 · D383 · DOCUMENTED. 정식판은 story와 일반 play를 구분하지만 두 자막을 상대 영웅 영역의 DialogueCaptions로 보낸다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+
+I254 · T130 · D384 · DOCUMENTED. v0.398.0에는 coin 행동이 있으나 packages/protocol.ts의 일반 공개 판정은 summon·spell·weapon만 포함한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+
+I255 · T131 · D385 · DOCUMENTED. v0.398.0 재생 경로는 근접 예약의 경과 시간을 준비에서 차감한다. D266·D267은 무기와 지정 영능 발사점을 규정한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
