@@ -302,3 +302,26 @@ test('Kill Command highlights only with a friendly Beast and agrees with its res
     assert.equal(hp-next.players[1].health,damage);
   }
 });
+
+test('overdraw identifies only cards actually burned, in order and for both seats',()=>{
+  const state=fixture();
+  const spell={id:'overdraw',name:'드로우',kind:'spell',class:'mage',rarity:'basic',cost:0,
+    description:'',effects:[{kind:'draw',amount:2},{kind:'draw',amount:4,side:'enemy'}]} as const;
+  state.catalog={...state.catalog,[spell.id]:{...spell,effects:[...spell.effects]}};
+  state.players[0].hand=[{cardId:spell.id,instanceId:'draw-spell'},
+    ...Array.from({length:9},(_,i)=>({cardId:'wolf',instanceId:'own-'+i}))];
+  state.players[1].hand=Array.from({length:10},(_,i)=>({cardId:'wolf',instanceId:'opponent-'+i}));
+  state.players[0].deck=[{cardId:'wisp',instanceId:'KEPT_DRAW'},{cardId:'ogre',instanceId:'OWN_OVERDRAW'}];
+  state.players[1].deck=['archer','recruit','wolf','squire'].map((cardId,i)=>({cardId,instanceId:'ENEMY_OVERDRAW_'+i}));
+  const play=run(state,{type:'playCard',instanceId:'draw-spell'});
+  assert.doesNotMatch(JSON.stringify(play.animation),/KEPT_DRAW|OWN_OVERDRAW|ENEMY_OVERDRAW|wisp/);
+  for(const seat of [0,1] as const){
+    const frames=play.plan(seat).frames.filter(frame=>frame.fx?.drawFlight);
+    const draws=frames.map(frame=>frame.fx?.animation.events?.[0]);
+    assert.deepEqual(draws.map(draw=>draw?.kind==='draw'?draw.burnedCardId:undefined),
+      [undefined,'ogre','archer','recruit','wolf','squire']);
+    assert.deepEqual(frames.map(frame=>frame.fx?.duration),[540,1260,1260,1260,1260,980]);
+    for(let i=1;i<frames.length;i++)assert.ok(frames[i].at>=frames[i-1].at+frames[i-1].fx!.duration);
+  }
+  assert.deepEqual(play.next.players.map(player=>[player.hand.length,player.deck.length]),[[10,0],[10,0]]);
+});

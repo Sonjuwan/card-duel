@@ -48,3 +48,15 @@
   .card-hover-panel:not(.hover-example) .hover-large-card{animation:card-detail-enter 100ms ease-out}
 }
 @keyframes card-detail-enter{from{scale:.96;opacity:.88}to{scale:1;opacity:1}}
+
+.card-hover-panel.battle-hover-single{
+  display:block;width:min(330px,calc((100dvh - 28px) * .6875),calc(100vw - 28px));
+  padding:0;border:0;background:none;box-shadow:none
+}
+.battle-hover-single .hover-large-card{aspect-ratio:11/16;padding:4% 4% 3%;max-height:calc(100dvh - 28px)}
+.battle-hover-single .hover-large-card .card-art{
+  height:62cqh;flex:none;border-radius:12% 12% 5% 5%;
+}
+.battle-hover-single .hover-large-card .card-art>.painted-art{background-size:contain;background-repeat:no-repeat;background-position:center}
+.battle-hover-single .hover-large-card .card-name{font-size:clamp(12px,7.5cqi,23px)}
+.battle-hover-single .hover-large-card .card-copy{font-size:clamp(9px,5.3cqi,16px);padding:.24em .35em}

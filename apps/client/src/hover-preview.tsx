@@ -8,7 +8,7 @@ import { CardFace,cardDetailDescription, factionLabel, cardKindLabel, minionTags
 import { useCardName } from './card-names.ts';
 import { keywords,keywordHelp } from './data.ts';
 import { cardSetLabel } from './card-sets.ts';
-import {BattleCardComparison} from './battle-card-comparison.tsx';
+import {BattleCardComparison,currentBattleCardText} from './battle-card-comparison.tsx';
 import type {Catalog, Keyword} from '../../../packages/engine/src/index.ts';
 
 export function CardHoverPanel({preview,example=false,battleCatalog}:{preview:CardPreview;example?:boolean;battleCatalog?:Catalog}){
@@ -18,6 +18,16 @@ export function CardHoverPanel({preview,example=false,battleCatalog}:{preview:Ca
   const rarity=card.kind==='coin'?'basic':card.rarity;
   const powers=new Set<Keyword>(minion?minion.keywords??[]:card.kind==='coin'?[]:card.keywords??[]);
   if(minion?.auraCharge)powers.add('charge');if(minion?.auraRush)powers.add('rush');if(minion?.auraWindfury)powers.add('windfury');if(minion?.stealthUntilStartOf!==undefined)powers.add('stealth');
+  if(battleCatalog&&!preview.touch){
+    const liveText=currentBattleCardText(preview.item);
+    const states=minion?tags.filter(tag=>!liveText.includes(tag)):[];
+    return <aside className={`card-hover-panel battle-hover-single hover-${preview.side}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
+      <div className={`battle-card hover-large-card faction-${card.kind==='coin'?'coin':card.class} kind-${card.kind} rarity-${rarity}`}>
+        <CardFace card={card} name={name} cost={cost} attack={minion?.attack??weapon?.attack} health={minion?.health??weapon?.durability}
+          copy={[liveText,...states].filter(Boolean).join('\n')||'효과 없음'}/>
+      </div>
+    </aside>;
+  }
   if(battleCatalog)return <aside className={`card-hover-panel comparison-hover hover-${preview.side}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
     <BattleCardComparison item={preview.item} catalog={battleCatalog}/>
   </aside>;

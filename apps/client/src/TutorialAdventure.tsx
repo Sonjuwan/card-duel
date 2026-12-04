@@ -34,6 +34,40 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
   const chapterButton=useRef<HTMLButtonElement>(null);
   const resultHeading=useRef<HTMLHeadingElement>(null);
   useEffect(()=>{if(screen==='result')resultHeading.current?.focus();},[screen]);
+  useEffect(()=>{
+    let handled=false;
+    const consume=(event:KeyboardEvent)=>{event.preventDefault();event.stopPropagation();};
+    const keyDown=(event:KeyboardEvent)=>{
+      if(event.code!=='Space')return;
+      if(handled){consume(event);return;}
+      if(event.repeat||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey||event.isComposing||
+        !window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+      const action=document.querySelector<HTMLButtonElement>('button[data-tutorial-continue]');
+      if(!action||action.disabled||!action.getClientRects().length||action.closest('[inert]'))return;
+      const blockingDialog=[...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].some(dialog=>
+        !dialog.contains(action)&&dialog.getClientRects().length>0&&getComputedStyle(dialog).visibility==='visible');
+      if(blockingDialog)return;
+      const target=event.target;
+      if(target instanceof Element&&target!==action&&target.closest('button, input, select, textarea, a[href], summary, [contenteditable], [role="button"], [role="textbox"]'))return;
+      handled=true;
+      consume(event);
+      action.click();
+    };
+    const keyUp=(event:KeyboardEvent)=>{
+      if(event.code!=='Space'||!handled)return;
+      handled=false;
+      consume(event);
+    };
+    const reset=()=>{handled=false;};
+    window.addEventListener('keydown',keyDown,true);
+    window.addEventListener('keyup',keyUp,true);
+    window.addEventListener('blur',reset);
+    return()=>{
+      window.removeEventListener('keydown',keyDown,true);
+      window.removeEventListener('keyup',keyUp,true);
+      window.removeEventListener('blur',reset);
+    };
+  },[]);
   const shown=useRef(new Set<string>());
   const [field,attachField]=useState<HTMLDivElement|null>(null);
   const [attempt,setAttempt]=useState(0);
@@ -136,9 +170,9 @@ export function TutorialAdventure({progress,save,leave,enterPrairie,chapterPicke
         {completedFinal&&<p className="tutorial-completion-award">기본 카드 {tutorialStarterIds.length}장 보유</p>}
         <div className="tutorial-result-actions">
           {completedFinal
-            ? <button className="tutorial-completion-primary" onClick={skippedReward?enterPrairie:finish}>초원길로 가기</button>
+            ? <button type="button" data-tutorial-continue={!skippedReward||undefined} className="tutorial-completion-primary" onClick={skippedReward?enterPrairie:finish}>초원길로 가기</button>
             : state?.winner===0
-              ? <button onClick={()=>open(index+1)}>다음 경기</button>
+              ? <button type="button" data-tutorial-continue onClick={()=>open(index+1)}>다음 경기</button>
               : <button onClick={()=>open(index)}>다시 도전</button>}
           <button className="secondary" onClick={()=>setScreen('map')}>모험 지도</button>
           <button className="secondary" onClick={leave}>{chapterPickerEnabled?(index===0?'플레이로 돌아가기':'뒤로'):'메인 화면'}</button>

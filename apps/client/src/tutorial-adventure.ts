@@ -95,9 +95,7 @@ export function restoreTutorialInstructor(state:GameState,index:number):GameStat
     const maximum=encounters[1].seats[1].health;
     if(state.turn<=12)instructor.health+=maximum-16;
     instructor.maxHealth=maximum;
-    const update=(card:typeof enemy.hand[number])=>card.cardId==='ogre'?{...card,cardId:'archer'}:card;
-    instructor.hand=enemy.hand.map(update);
-    instructor.deck=enemy.deck.map(update);
+
   }
   return {...state,players:[state.players[0],instructor]};
 }

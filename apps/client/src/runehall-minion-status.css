@@ -31,15 +31,12 @@
   }
 }
 
-.game-main .duel-screen .arena-field .battle-minion.has-shield::before{
-  inset:0;border:2px solid #f5d779;box-shadow:inset 0 0 7px #fbe69c66;
-}
-.game-main .duel-screen .arena-field .battle-minion.has-taunt.has-shield::before{
-  inset:2%;z-index:4;background:radial-gradient(ellipse at 50% 41%,transparent 46%,#e8c4645c 62%,transparent 72%);
-  border:0;box-shadow:none;
-}
 .game-main .duel-screen .arena-field .battle-minion .shield-ring{
-  inset:1%;border:2px solid #f3d779;background:none;box-shadow:inset 0 0 6px #ffe7a470;
+  position:absolute;inset:-4% -6%;z-index:2;pointer-events:none;
+  border:2px solid #fff4a5;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 51%,transparent 48%,#f5c75229 70%,#ffe08a75 96%),
+    radial-gradient(ellipse at 28% 12%,#fff8c59e,transparent 33%);
+  box-shadow:0 0 0 1px #86531a,0 0 5px 1px #fbd454a8,inset 0 0 5px #ffeb9b9e;
 }
 .game-main .duel-screen .arena-field .battle-minion.has-stealth .minion-medallion .painted-art{opacity:.68}
 .game-main .duel-screen .arena-field .battle-minion.has-enrage .minion-medallion{

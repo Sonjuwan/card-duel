@@ -903,7 +903,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
             p.hand.push(card);
             if(e.kind==='searchDeck'&&e.discount)discountHeldCard(s,ctx.owner,card,e.discount);
           }
-          emitVisual(s,{kind:'draw',side:ctx.owner,burned});
+          emitVisual(s,{kind:'draw',side:ctx.owner,burned,...(burned?{burnedCardId:card.cardId}:{})});
           if(!burned){
             if(tracking)emitCombat(s,{kind:'draw',owner:ctx.owner});
           }

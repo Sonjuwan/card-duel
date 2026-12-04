@@ -60,3 +60,24 @@
   background-image:linear-gradient(#fbedd68f,#e5dac379),var(--frame-material);
   color:#30291d;text-shadow:0 1px 1px #faf3e4;
 }
+
+/* Ivory marble with blue-grey mineral bands. The rim is independent of action
+   outlines, gem colours and the small-hand name strip. */
+:is(.battle-card,.compact-hand-thumbnail).faction-priest{
+  --priest-marble:linear-gradient(142deg,#fff9eca0 8%,#bac8d4a6 32%,transparent 55%,#afc0d3a6 74%,#fff6e68f 93%);
+  --paper:#f9f1de;--paper-dark:#d9e0db;--frame-edge:#747e89;--frame-shine:#fff9ed;--banner:#d6dde1;
+}
+.battle-card.faction-priest:not(.faction-neutral,.faction-coin)::before,
+.compact-hand-thumbnail.faction-priest:not(.faction-neutral,.faction-coin)::before{
+  background:var(--priest-marble),var(--frame-material) center/clamp(74px,110cqi,156px);
+  background-blend-mode:hard-light,normal;
+  box-shadow:inset 0 0 0 1px #536270cf;
+}
+.compact-hand-thumbnail.faction-priest:not(.faction-neutral,.faction-coin)::before{
+  padding:3px;
+  background-size:auto,44px;
+}
+.compact-hand-thumbnail.faction-priest .card-name{
+  background-image:linear-gradient(#fff9e9e6,#dbe4e6e8),var(--frame-material);
+  color:#242c35;text-shadow:0 1px #fff9e5;
+}

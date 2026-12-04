@@ -328,7 +328,7 @@ export type BattleVisualEvent =
   | {kind:'damage';target:Target;side:PlayerId;amount:number;armorAbsorbed?:number;lethalHealth?:number}
   | {kind:'heal';target:Target;side:PlayerId;amount:number}
   | {kind:'shield'|'death'|'deathrattle';target:Target;side:PlayerId}
-  | {kind:'draw';side:PlayerId;burned:boolean}
+  | {kind:'draw';side:PlayerId;burned:boolean;burnedCardId?:string}
   | {kind:'fatigue';side:PlayerId;target:Target;amount:number}
   | {kind:'combat';target:Target;side:PlayerId}
   | {kind:'secretTriggered';cardId:string;side:PlayerId}

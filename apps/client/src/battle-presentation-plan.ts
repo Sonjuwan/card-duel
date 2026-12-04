@@ -140,7 +140,8 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       const arriving=hand&&!e.burned?hand.at(-1):undefined;
       const counts=step.draw;
       if(!counts||counts.batch!==drawBatch){drawBatch=counts?.batch??-1;drawIndex=0;}
-      const duration=ms(++drawIndex<=3?DRAW_TIMING.readable:DRAW_TIMING.accelerated);
+      const firstThree=++drawIndex<=3;
+      const duration=ms(e.burnedCardId?(firstThree?1260:980):firstThree?DRAW_TIMING.readable:DRAW_TIMING.accelerated);
       room=stateRoom(step);
       if(room.state&&counts){
         const state=room.state;

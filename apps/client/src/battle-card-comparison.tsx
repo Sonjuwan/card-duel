@@ -5,13 +5,7 @@ import type {Inspectable} from './battle-pieces.tsx';
 import {useCardName} from './card-names.ts';
 import {keywords,keywordHelp,tribes} from './data.ts';
 
-export function BattleCardComparison({item,catalog}:{item:Inspectable;catalog:Catalog}){
-  const {card,minion,weapon,spellPower,cost,reason}=item;
-  const printed=catalog[card.id]??card;
-  const name=useCardName(printed);
-  const text=cardDetailDescription(printed);
-  const rarity=printed.kind==='coin'?'기본':({basic:'기본',common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'})[printed.rarity];
-  const liveTags=minion?minionTags(minion):card.kind==='minion'?(card.keywords??[]).map(k=>keywords[k]):[];
+export function currentBattleCardText({card,minion,spellPower}:Inspectable){
   let liveText=cardDetailDescription(card);
   if(minion?.silenced)liveText='침묵 · 카드 효과 제거';
   else if(minion&&card.kind==='minion'&&card.keywords?.length){
@@ -26,6 +20,17 @@ export function BattleCardComparison({item,catalog}:{item:Inspectable;catalog:Ca
     const boosted=liveText.replace(/(피해(?:를)?\s*)\d+/,(_,prefix)=>prefix+spellPower.effective);
     liveText=boosted===liveText?liveText+' · 적용 피해 '+spellPower.effective:boosted;
   }
+  return liveText;
+}
+
+export function BattleCardComparison({item,catalog}:{item:Inspectable;catalog:Catalog}){
+  const {card,minion,weapon,spellPower,cost,reason}=item;
+  const printed=catalog[card.id]??card;
+  const name=useCardName(printed);
+  const text=cardDetailDescription(printed);
+  const rarity=printed.kind==='coin'?'기본':({basic:'기본',common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'})[printed.rarity];
+  const liveTags=minion?minionTags(minion):card.kind==='minion'?(card.keywords??[]).map(k=>keywords[k]):[];
+  const liveText=currentBattleCardText(item);
   const lostShield=minion&&printed.kind==='minion'&&printed.keywords?.includes('divineShield')&&!minion.keywords?.includes('divineShield')&&!minion.silenced;
   return <div className="battle-card-comparison">
     <section className="comparison-now" aria-label="현재 상태">

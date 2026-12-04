@@ -167,8 +167,8 @@ function Explanation({field,id,text,advance}:{field:HTMLElement;id:string;text:s
     return()=>{observer.disconnect();window.removeEventListener('resize',update);};
   },[field]);
 
-  return <button type="button" autoFocus className="tutorial-explanation" data-tutorial-explanation={id} style={{clipPath}}
+  return <button type="button" autoFocus className="tutorial-explanation" data-tutorial-explanation={id} data-tutorial-continue style={{clipPath}}
     onClick={event=>{event.stopPropagation();advance();}}>
-    <span className="adventure-training-hint">{text}<small>눌러서 계속</small></span>
+    <span className="adventure-training-hint">{text}<small><span className="tutorial-continue-touch">눌러서 계속</span><span className="tutorial-continue-key">스페이스바로 계속</span></small></span>
   </button>;
 }

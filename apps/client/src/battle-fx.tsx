@@ -1,4 +1,4 @@
-import { memo, useLayoutEffect, useRef } from 'react';
+import { Fragment, memo, useLayoutEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import type { Catalog, PlayerId, Target } from '../../../packages/engine/src/index.ts';
 import { BattleCard } from './battle-pieces.tsx';
@@ -259,7 +259,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     for(const boardRow of rows)boardRow.addEventListener('scroll',onBoardScroll,{passive:true});
     window.addEventListener('resize',onResize);
     const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(onResize):undefined;resizeObserver?.observe(arena);
-    if(!reduced){
+    {
       const transferNodes=[...layer.parentElement?.querySelectorAll<HTMLElement>('.fx-deck-transfer')??[]];
       for(const [index,node] of transferNodes.entries()){
         const self=Number(node.dataset.side)===seat;
@@ -270,11 +270,34 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
           .find(element=>element.dataset.handReflowId===cue.drawArrivalId):undefined;
         const opponentSlot=arena.querySelector('.opponent-card-slot:last-child');
         const home=self?(folded?hand:center(slot)??center(arena.querySelector('.battle-hand'))):center(opponentSlot)??hand;
-        if(!deck||!home)continue;
-        const reverse=node.dataset.direction==='into';
-        const from=reverse?home:deck,to=node.dataset.burned==='true'?{x:deck.x-38,y:deck.y}:reverse?deck:home;
+        if(!deck)continue;
         const position=(p:Point)=>`translate(${p.x}px,${p.y}px) translate(-50%,-50%)`;
         const duration=cue.drawFlight?cue.duration:Math.max(1,Math.min(840,cue.duration-120));
+        if(node.dataset.burnCard){
+          const width=node.offsetWidth,height=node.offsetHeight;
+          const target={x:Math.max(width/2+6,deck.x-width/2-30),
+            y:Math.min(rect.height-height/2-6,Math.max(height/2+6,deck.y))};
+          const ready=position(target),start=position(reduced?target:deck);
+          const hold=.79;
+          animations.push(node.animate([
+            {transform:start+' scale(.34)',opacity:0},
+            {transform:ready,opacity:1,offset:reduced?.01:.14},
+            {transform:ready,opacity:1,offset:hold},
+            {transform:ready+' scale(1.06)',opacity:0,offset:.86},
+            {transform:ready,opacity:0},
+          ].map(frame=>reduced?{...frame,transform:ready}:frame),{duration,fill:'both'}));
+          const burstNode=node.nextElementSibling;
+          if(burstNode?.matches('.fx-overdraw-burst')){
+            animations.push(burstNode.animate([
+              {opacity:1,transform:ready+(reduced?'':' scale(.56)')},
+              {opacity:0,transform:ready+(reduced?'':' scale(1.43)')},
+            ],{delay:duration*hold,duration:duration*(1-hold),easing:'ease-out'}));
+          }
+          continue;
+        }
+        if(reduced||!home)continue;
+        const reverse=node.dataset.direction==='into';
+        const from=reverse?home:deck,to=node.dataset.burned==='true'?{x:deck.x-38,y:deck.y}:reverse?deck:home;
         const delay=cue.drawFlight?0:Math.min(Math.max(0,cue.duration-duration-50),Math.max(0,cue.impact-duration*.62)+index*85);
         animations.push(node.animate([
           {transform:position(from)+' scale(.52)',opacity:0},
@@ -444,14 +467,24 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
   },[cue,arenaRef,card,catalog]);
   if(!cue)return null;
   const a=cue.animation,own=a.actor===cue.before.seat,showCard=!cue.residual&&(!!card||a.kind==='secret');
-  const transfers=(a.events??[]).flatMap(event=>event.kind==='draw'?[{side:event.side,burned:event.burned,direction:'out'}]:[]);
+  const transfers=(a.events??[]).flatMap(event=>event.kind==='draw'?[{side:event.side,burned:event.burned,cardId:event.burnedCardId,direction:'out'}]:[]);
   for(const side of [0,1] as const){
     const before=side===cue.before.seat?cue.before.state?.self:cue.before.state?.opponent;
     const after=side===cue.before.seat?cue.after.state?.self:cue.after.state?.opponent;
-    if(before&&after&&after.deckCount>before.deckCount)transfers.push({side,burned:false,direction:'into'});
+    if(before&&after&&after.deckCount>before.deckCount)transfers.push({side,burned:false,cardId:undefined,direction:'into'});
   }
   return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-spell-motion={a.spellMotion} data-draw-flight={cue.drawFlight?cue.duration:undefined} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
-    {transfers.map((transfer,index)=><span key={index} className="fx-deck-transfer" data-side={transfer.side} data-recipient={transfer.side===cue.before.seat?"own":"enemy"} data-direction={transfer.direction} data-burned={transfer.burned}><LocalCardBack/>{transfer.burned&&<span className="fx-draw-burn">소실</span>}</span>)}
+    {transfers.map((transfer,index)=>{
+      const burnedCard=transfer.burned&&transfer.cardId?catalog[transfer.cardId]:undefined;
+      return <Fragment key={index}>
+        <div className="fx-deck-transfer" data-side={transfer.side} data-recipient={transfer.side===cue.before.seat?'own':'enemy'}
+          data-direction={transfer.direction} data-burned={transfer.burned} data-burn-card={burnedCard?.id}>
+          {burnedCard?<BattleCard card={burnedCard} displayOnly/>:<LocalCardBack/>}
+          {transfer.burned&&!burnedCard&&<span className="fx-draw-burn">소실</span>}
+        </div>
+        {burnedCard&&<div className="fx-overdraw-burst"><span>소각</span></div>}
+      </Fragment>;
+    })}
     <canvas ref={canvas} className="battle-fx-canvas"/>
     {cue.prevention&&<span className="fx-prevention">{cue.prevention}</span>}
     {showCard&&<div className={a.kind==='summon'?'fx-summon-origin':'fx-play-card'} ref={cardReveal}>

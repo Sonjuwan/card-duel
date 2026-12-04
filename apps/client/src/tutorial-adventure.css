@@ -75,6 +75,11 @@
 }
 .tutorial-explanation:hover,.tutorial-explanation:active{background:transparent;box-shadow:none}
 .tutorial-explanation:focus-visible{outline-offset:-3px}
+.tutorial-continue-key{display:none}
+@media(hover:hover) and (pointer:fine){
+  .tutorial-continue-touch{display:none}
+  .tutorial-continue-key{display:inline}
+}
 .adventure-training-hint{
   padding:.45em .6em;line-height:1.42;font-size:clamp(14px,1.65vw,20px);
   background:#101b21;color:#fffae9;border-color:#e9d198;

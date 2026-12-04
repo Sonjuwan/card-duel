@@ -149,7 +149,10 @@ test('a saved turn-six instructor at five health survives seven damage and resum
   const state=runner(catalog,1).opponent().state;
   const enemy=state.players[1];
   delete enemy.heroPowerDisabled;enemy.health=5;enemy.maxHealth=16;state.turn=12;
+  enemy.hand.push({cardId:'ogre',instanceId:'historic-giant'});
   const updated=restoreTutorialInstructor(state,1);
+  assert.equal(updated.players[1].hand,enemy.hand);
+  assert.equal(updated.players[1].deck,enemy.deck);
   assert.equal(updated.players[1].health,8);
   assert.equal(updated.players[1].heroPowerDisabled,true);
   assert.equal(updated.players[0],state.players[0]);
