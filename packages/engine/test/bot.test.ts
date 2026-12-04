@@ -155,6 +155,42 @@ test('opening counterlethal research option prefers a safe trade over a losing f
     openingSearch:{...search, visibleCounterLethal:true}})[0],
     {type:'attack',attackerId:'own-b',target:{kind:'minion',instanceId:'enemy-d'}});
 });
+test('opening weapon lethal confirms a complete deterministic sequence after equipping', () => {
+  let state = ready();
+  const ironAxe = catalog.iron_axe;
+  assert(ironAxe.kind === 'weapon');
+  state.catalog = createCatalog([...Object.values(catalog).filter(card => card.kind !== 'coin'), {
+    ...ironAxe, id:'research_windfury_test', attack:2, windfury:true,
+  }]);
+  state.turn = 18;
+  state.players[0].health = 12;
+  state.players[1].mana = 9;
+  state.players[1].hand = [{instanceId:'weapon',cardId:'research_windfury_test'}];
+  state.players[1].board = [minion('a',3,4), minion('b',5,5)];
+  const search = {nodes:12, depth:2, positionCopy:'plain'} as const;
+  const decision = {legalActions:0,lethal:false};
+  const initialView = getPlayerView(state,1);
+  rankBotActions(initialView,state.catalog,1,6,{openingHorizon:20,decision,openingSearch:search});
+  assert.equal(decision.lethal,false);
+  const settings = {openingHorizon:20,decision,openingSearch:{...search,knownWeaponLethal:true}};
+  const secretView = {...initialView,opponent:{...initialView.opponent,secretCount:1}};
+  rankBotActions(secretView,state.catalog,1,6,settings);
+  assert.equal(decision.lethal,false);
+  const drawsOnEquip = createCatalog([...Object.values(catalog).filter(card => card.kind !== 'coin'), {
+    ...ironAxe, id:'research_windfury_test', attack:2, windfury:true, battlecry:[{kind:'draw',amount:1}],
+  }]);
+  rankBotActions(initialView,drawsOnEquip,1,6,settings);
+  assert.equal(decision.lethal,false);
+  const actions: string[] = [];
+  for (let index = 0; index < 5; index++) {
+    const [action] = rankBotActions(getPlayerView(state,1),state.catalog,1,6,settings);
+    assert.equal(decision.lethal,true);
+    actions.push(action.type);
+    state = applyAction(state,1,action);
+  }
+  assert.deepEqual(actions,['playCard','attack','attack','heroAttack','heroAttack']);
+  assert.equal(state.winner,1);
+});
 test('opening clear forecast avoids scheduling the loss of a stronger friendly board', () => {
   const state = ready();
   state.catalog = createCatalog([...Object.values(catalog).filter(card => card.kind !== 'coin'), {

@@ -48,6 +48,7 @@ export interface BotOptions{
     alternateDevelopmentAndCombat?:boolean;
     visibleCounterLethal?:boolean;
     confirmProjectedLethal?:boolean;
+    knownWeaponLethal?:boolean;
     valueScheduledBoard?:boolean;
     forecastStartOfTurnClears?:boolean;
     valueDevelopmentDeniedByClear?:boolean|'early-empty'|'early-empty-curve';

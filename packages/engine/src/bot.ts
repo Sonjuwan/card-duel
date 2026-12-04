@@ -523,6 +523,74 @@ function attackLethal(position: GameState, actor: PlayerId, expired: () => boole
   return visit(position, 8)?.[0];
 }
 
+function knownWeaponLethal(position: GameState, actor: PlayerId, starts: readonly Action[], expired: () => boolean): Action | undefined {
+  const enemy = (1 - actor) as PlayerId;
+  const own = position.players[actor];
+  const opponent = position.players[enemy];
+  if (own.heroFrozenThroughTurn !== undefined || opponent.heroImmuneThisTurn
+      || opponent.board.some(minion => minion.keywords?.includes('taunt') && !minion.keywords.includes('stealth'))) return;
+
+  const targetsHero = (action: Action): action is Extract<Action, {type:'attack'|'heroAttack'}> =>
+    (action.type === 'attack' || action.type === 'heroAttack') && action.target.kind === 'hero';
+  const faceAttackerIds = new Set(starts.filter(targetsHero).flatMap(action => action.type === 'attack' ? [action.attackerId] : []));
+  const minionDamage = own.board.reduce((sum, minion) => sum
+    + (faceAttackerIds.has(minion.instanceId) ? minion.attack * minion.attacksRemaining : 0), 0);
+  const missing = opponent.health + opponent.armor - minionDamage;
+  if (missing <= 0) return;
+
+  const equips = starts.filter(action => {
+    if (action.type !== 'playCard' || own.heroAttacksMadeThisTurn && own.heroAttacksMadeThisTurn >= 2) return false;
+    const instance = own.hand.find(card => card.instanceId === action.instanceId);
+    const weapon = instance && position.catalog[instance.cardId];
+    if (weapon?.kind !== 'weapon') return false;
+    const swings = Math.min(weapon.durability, (weapon.windfury ? 2 : 1) - (own.heroAttacksMadeThisTurn ?? 0));
+    return (weapon.attack + own.heroAttack) * swings >= missing;
+  });
+  const alreadyEquipped = !!own.weapon
+    && (own.weapon.attack + own.heroAttack) * Math.min(own.weapon.durability, own.heroAttacksRemaining) >= missing;
+  let remaining = 18;
+  const sameKnownZones = (before: GameState, after: GameState, played: number): boolean =>
+    after.rng === before.rng
+    && before.players[actor].deck.length === after.players[actor].deck.length
+    && before.players[enemy].deck.length === after.players[enemy].deck.length
+    && before.players[enemy].hand.length === after.players[enemy].hand.length
+    && before.players[actor].hand.length - played === after.players[actor].hand.length;
+  const tryLine = (equip?: Action): Action | undefined => {
+    let state = position;
+    let first = equip;
+    let attackWithHero = false;
+    if (equip) {
+      remaining--;
+      const equipped = legalResult(state, actor, equip, applyProjectedAction);
+      if (!equipped || !sameKnownZones(state,equipped,1) || equipped.phase !== 'playing' || equipped.pendingChoice) return;
+      state = equipped;
+    }
+    while (remaining > 0 && !expired()) {
+      const attacks = optimizedOptions(state, actor, true).filter(targetsHero);
+      const action = attacks.find(attack => attack.type === 'attack') ?? attacks[0];
+      if (!action) return;
+      remaining--;
+      const next = legalResult(state, actor, action, applyProjectedAction);
+      if (!next || !sameKnownZones(state,next,0)) return;
+      first ??= action;
+      if (action.type === 'heroAttack') attackWithHero = true;
+      if (next.phase === 'finished') return attackWithHero && next.winner === actor ? first : undefined;
+      if (next.pendingChoice || next.activePlayer !== actor) return;
+      state = next;
+    }
+  };
+
+  if (alreadyEquipped) {
+    const first = tryLine();
+    if (first) return first;
+  }
+  for (const equip of equips) {
+    if (remaining === 0 || expired()) break;
+    const first = tryLine(equip);
+    if (first) return first;
+  }
+}
+
 function visibleCounterLethal(position: GameState, actor: PlayerId, expired: () => boolean): boolean {
   const enemy = (1 - actor) as PlayerId;
   if (position.phase === 'finished') return position.winner === enemy;
@@ -743,6 +811,13 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const canReply=opening&&inOpening&&s.players[actor].board.length>0
     &&s.players[enemy].board.length>0&&starts.length+replyCost<=rootLimit;
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
+  if (inOpening && openingSearch?.knownWeaponLethal && view.opponent.secretCount === 0) {
+    const action = knownWeaponLethal(s, actor, starts, expired);
+    if (action) {
+      if (settings.decision) {settings.decision.lethal=true;settings.decision.legalActions=starts.length;}
+      return [action, end];
+    }
+  }
   const boardValue = (state: GameState) => weightedValue(state,actor,w,adaptive,openingSearch);
   const clearAdjustment = (state: GameState) => openingSearch?.forecastStartOfTurnClears
     ? forecastStartOfTurnClear(state,actor,boardValue,apply,expired,openingSearch.valueDevelopmentDeniedByClear) : 0;
