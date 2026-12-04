@@ -2439,7 +2439,8 @@
         "commit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
         "deployCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
         "branch": "release/v0.395.0",
-        "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md"
+        "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md",
+        "tests": "9직업 기본·오리지널 카드 225장과 기존 수집 카드 ID를 대조했다. 전체 회귀 1,182건과 별도 PWA 23건을 통과했다. 공개 PC·가로 Chromium에서 대표 카드와 v0.394.0 저장 경기의 업데이트 및 오프라인 이어하기를 검증했다."
       }
     },
     {
@@ -2451,6 +2452,61 @@
       "doc": "UI_DESIGN.md",
       "acceptance": "같은 카드 2장이면 2장으로 시작하고 1장을 뽑으면 1장이다. 손에서 그 카드를 사용해도 잔량은 1장이다. 마지막 장도 뽑았다가 1장이 덱에 돌아오면 다시 1장이다. 멀리건·일반/연속 드로우·초과 드로우 소각·덱에서 직접 소환·덱에 카드 섞기·덱 안 카드 교체를 실제 덱 상태와 대조한다. 카드 복사가 손이나 전장에만 생기거나 순서만 바뀌면 잔량은 그대로다. 표시한 현재 장수의 합은 내 덱 총잔량과 같고, 빈 덱은 0장이다. 저장 경기 재개와 화면 크기 전환 뒤에도 같은 상태를 읽는다. 여백이 충분한 큰 화면에서 기존 전장, 턴 종료, 카드 확대·조준을 가리지 않는다. 목록은 현재 카드 종류와 남은 수량을 표시하며 덱 순서·다음 드로우·상대 덱의 비공개 구성은 제공하지 않는다.",
       "evidence": "ui/d363-own-remaining-deck.json"
+    },
+    {
+      "id": "T114",
+      "decisionId": "D364",
+      "area": "전투 UI",
+      "title": "영웅 능력 원형·방어도와 비용 분리·양측 현재/최대 마나",
+      "status": "REQUESTED",
+      "doc": "UI_DESIGN.md",
+      "acceptance": "두 자릿수 방어도 12와 영능 비용 2의 숫자·외곽이 겹치지 않는다. 내 턴 상대 0/4, 상대 턴 내 2/4, 완충 4/4를 실제 값과 대조한다. 임시 마나와 과부하도 기존 엔진 값을 읽고, 수업 안내와 영웅 능력 조작을 보존한다.",
+      "evidence": "ui/d364-d368-battle-and-menus.json",
+      "order": "orders/2026-12-05-battle-ui-menu-music.md"
+    },
+    {
+      "id": "T115",
+      "decisionId": "D365",
+      "area": "메뉴 음악",
+      "title": "메인 탐색과 카드 관리의 두 음악 묶음",
+      "status": "REQUESTED",
+      "doc": "ART_SOUND_DESIGN.md",
+      "acceptance": "재생 중 같은 묶음을 3회 왕복해 오디오 위치가 앞으로 이어지고 재시작·중복·무음 구간이 생기지 않는다. 메인과 카드 묶음 사이 전환, 전투 전 덱 선택에서 독립 편집 진입·복귀, 실제 전투, 음소거·배경음량·완곡 1회·크레디트를 점검한다.",
+      "evidence": "ui/d364-d368-battle-and-menus.json",
+      "order": "orders/2026-12-05-battle-ui-menu-music.md"
+    },
+    {
+      "id": "T116",
+      "decisionId": "D366",
+      "area": "모험 UI",
+      "title": "여명의 길목 오프닝 다시보기",
+      "status": "REQUESTED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "acceptance": "8번 스테이지에서 열어 완주·중도 건너뛰기·반복 재생 후 8번으로 돌아온다. 슬롯, 기존 여정 저장, 진행 중 경기, 경험치, 보상·첫 클리어 및 첫 진입 상태를 바꾸지 않는다. 신규 슬롯의 최초 자동 오프닝도 확인한다.",
+      "evidence": "ui/d364-d368-battle-and-menus.json",
+      "order": "orders/2026-12-05-battle-ui-menu-music.md"
+    },
+    {
+      "id": "T117",
+      "decisionId": "D367",
+      "area": "전투 스토리",
+      "title": "상대 스토리 말풍선 확대",
+      "status": "REQUESTED",
+      "doc": "UI_DESIGN.md",
+      "acceptance": "540줄 중 최장 대사 ‘수레가 덜컹일 때마다 박자를 맞췄지. 밀 한 차에 노래 한 곡이었소.’가 844×390에서 확대·터치 없이 끝까지 읽힌다. 상대 얼굴·방어도·영능 비용과 조작을 가리지 않는다. D335대로 자동 표시·자동 닫힘 후 상대의 다음 행동이 한 번 진행된다.",
+      "evidence": "ui/d364-d368-battle-and-menus.json",
+      "order": "orders/2026-12-05-battle-ui-menu-music.md"
+    },
+    {
+      "id": "T118",
+      "decisionId": "D368",
+      "area": "전투 설정",
+      "title": "설정 오른쪽 아래에 게임 관리 배치",
+      "status": "REQUESTED",
+      "doc": "UI_DESIGN.md",
+      "acceptance": "844×390 가로의 첫 화면에서 정상·저장 오류 상태 모두 현재 모드에 해당하는 관리 버튼을 드래그·스크롤 없이 누를 수 있다. 전체화면 버튼, 기본 포커스·키보드 이동, 저장 가능 여부별 나가기와 기존 항복 확인을 검증한다.",
+      "evidence": "ui/d364-d368-battle-and-menus.json",
+      "order": "orders/2026-12-05-battle-ui-menu-music.md"
     }
   ]
 }

@@ -3723,6 +3723,66 @@
       "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
       "deploymentCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
       "evidence": "ui/d363-own-remaining-deck.json"
+    },
+    {
+      "id": "I234",
+      "taskId": "T114",
+      "decisionId": "D364",
+      "area": "전투 UI",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식 전장의 해적 능력 아이콘은 76%·모서리 5px이며 접힌 마나 표시는 분모를 숨긴다. 첨부 화면에서 상대 방어도와 영능 비용이 겹친다. 게임 적용·공개판 검증 대기.",
+      "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+      "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+      "evidence": "ui/d364-d368-battle-and-menus.json"
+    },
+    {
+      "id": "I235",
+      "taskId": "T115",
+      "decisionId": "D365",
+      "area": "메뉴 음악",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식판은 메인·도감·덱 편집에 개별 곡을 배정한다. D349의 독립 덱 편집곡 배정을 이번 결정으로 갱신한다. 게임 적용·공개판 검증 대기.",
+      "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+      "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+      "evidence": "ui/d364-d368-battle-and-menus.json"
+    },
+    {
+      "id": "I236",
+      "taskId": "T116",
+      "decisionId": "D366",
+      "area": "모험 UI",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식판에는 기존 여정 전환 버튼과 첫 진입 오프닝이 있다. 현재 오프닝 종료 경로는 진행 중인 스테이지를 다시 선택한다. 게임 적용·공개판 검증 대기.",
+      "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+      "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+      "evidence": "ui/d364-d368-battle-and-menus.json"
+    },
+    {
+      "id": "I237",
+      "taskId": "T117",
+      "decisionId": "D367",
+      "area": "전투 스토리",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식 스타일의 작은 전장 말풍선은 본문 11~15px, 폭 최대 224px이며 큰 화면 규칙은 13~17px다. 실제 540개 단서 대사에서 최장 문구를 대조했다. 게임 적용·공개판 검증 대기.",
+      "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+      "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+      "evidence": "ui/d364-d368-battle-and-menus.json"
+    },
+    {
+      "id": "I238",
+      "taskId": "T118",
+      "decisionId": "D368",
+      "area": "전투 설정",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식판은 오디오·전투 연출을 두 열로 표시한 뒤 전체화면과 게임 관리 영역을 렌더링한다. 제시된 가로 캡처에서는 오른쪽 아래가 비고 관리 버튼은 보이지 않는다. 게임 적용·공개판 검증 대기.",
+      "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+      "deploymentCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+      "evidence": "ui/d364-d368-battle-and-menus.json"
     }
   ]
 }

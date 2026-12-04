@@ -42,6 +42,21 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "gameVerification": "v0.394.0 공개판 및 Chromium에서 재생 확인"
+    },
+    "navigation": {
+      "decisionId": "D365",
+      "scope": [
+        "메인",
+        "플레이",
+        "모험 탐색",
+        "투기장 로비",
+        "전투 전 덱 선택",
+        "퀘스트",
+        "기타 및 기타의 모든 하위 화면"
+      ],
+      "transition": "같은 묶음 안에서 재생 위치 유지",
+      "title": "Skye Cuillin",
+      "implementation": "REQUESTED"
     }
   },
   "listeningReviews": [
@@ -72,24 +87,13 @@
     }
   ],
   "cardMenus": {
-    "decisionId": "D349",
+    "decisionId": "D365",
     "chapter": "여명의 길목",
     "status": "CONFIRMED",
-    "playback": "각 화면의 곡은 특정 구간을 반복하지 않고 원곡 전체를 재생한다.",
+    "playback": "세 화면은 〈Fantasy Ambience〉를 한 재생 위치로 이어서 완곡 1회 재생",
     "selectedTracks": [
       {
-        "placement": "덱 편집",
-        "title": "Canon in D for Autoharp",
-        "artist": "Kevin MacLeod",
-        "durationSeconds": 340,
-        "tempoBpm": 83,
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000016",
-        "credit": "“Canon in D for Autoharp” by Kevin MacLeod (incompetech.com), CC BY 4.0."
-      },
-      {
-        "placement": "카드 도감",
+        "placement": "카드 도감·독립 덱 목록·덱 편집",
         "title": "Fantasy Ambience",
         "artist": "Alexander Nakarada",
         "durationSeconds": 971,
@@ -100,7 +104,36 @@
         "credit": "Music: Fantasy Ambience by Alexander Nakarada (https://creatorchords.com), licensed under CC BY 4.0."
       }
     ],
-    "verification": "배포처 MP3 길이 339.62초 및 970.79초 확인. 두 메뉴의 게임 내 재생·음량·크레디트 검증 대기."
+    "verification": "T115 구현·공개판 검증 대기",
+    "previousAssignment": {
+      "decisionId": "D349",
+      "throughVersion": "v0.395.0",
+      "selectedTracks": [
+        {
+          "placement": "덱 편집",
+          "title": "Canon in D for Autoharp",
+          "artist": "Kevin MacLeod",
+          "durationSeconds": 340,
+          "tempoBpm": 83,
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000016",
+          "credit": "“Canon in D for Autoharp” by Kevin MacLeod (incompetech.com), CC BY 4.0."
+        },
+        {
+          "placement": "카드 도감",
+          "title": "Fantasy Ambience",
+          "artist": "Alexander Nakarada",
+          "durationSeconds": 971,
+          "tempoBpm": 65,
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "source": "https://creatorchords.com/music/fantasy-ambience/",
+          "credit": "Music: Fantasy Ambience by Alexander Nakarada (https://creatorchords.com), licensed under CC BY 4.0."
+        }
+      ],
+      "verification": "배포처 MP3 길이 339.62초 및 970.79초 확인. 두 메뉴의 게임 내 재생·음량·크레디트 검증 대기."
+    }
   },
   "stageBattles": {
     "decisionId": "D352",
