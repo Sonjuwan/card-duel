@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 87a54ab8b0b16d59df2dafedb92579efd33acb10
+          ref: 0e9c1d9d67c1a01c8794c259aa064685ada866c8
       - uses: actions/setup-node@v4
         with:
           node-version: '24.22.3'
@@ -26,7 +26,7 @@ jobs:
         shell: bash
         env:
           PAGES_BASE: fa7e69b5a104c8966688ff628d8e718f3c8ceae7
-          RELEASE_DIGEST: 9522733fc1e9ef386929bb01d2021d1179161e8c312450788f7696773ced4515
+          RELEASE_DIGEST: 9a2637e3bb53d2b7f037d982304aa86c9491eee1eb6b1f0ab7cd4e2290ec1c0c
         run: |
           set -euo pipefail
           node -e "const m=require('./dist/solo-app/version.json');if(m.version!=='0.389.0'||m.release!==process.env.RELEASE_DIGEST)process.exit(1)"
@@ -42,4 +42,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit="$(git commit-tree "$tree" -p "$PAGES_BASE" -m 'Publish verified Wayrune v0.389.0 battle UI')"
-          git push origin "$commit:refs/heads/ops/verified-pages-v0389-inspection"
+          git push origin "$commit:refs/heads/ops/verified-pages-v0389-inspection-final"
