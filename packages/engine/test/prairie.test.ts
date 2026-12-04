@@ -119,3 +119,18 @@ test('boss powers enforce targets, triggers, durations and delayed target identi
     if(n===13)assert.ok(!result.players[0].board.some(m=>m.instanceId==='c'));
   }
 });
+
+test('D378 keeps story goals and limits acceleration to new regular wins',()=>{
+  const progress={...entry(1),xp:200};
+  const ticket=prairieTicket(progress);
+  const waiting={...progress,attempt:ticket.attempt};
+  assert.equal(settlePrairie(waiting,ticket,0).xp,210);
+  assert.equal(settlePrairie(waiting,ticket,0,true).xp,300);
+  assert.equal(settlePrairie(waiting,ticket,1,true).xp,200);
+  assert.equal(settlePrairie(waiting,ticket,null,true).xp,200);
+  const near={...waiting,xp:290};
+  const accelerated=settlePrairie(near,ticket,0,true);
+  assert.equal(prairieTicket(accelerated).kind,'boss');
+  assert.equal(accelerated.xp,300);
+  assert.equal(waiting.xp,200);
+});

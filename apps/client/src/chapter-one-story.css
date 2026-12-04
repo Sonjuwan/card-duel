@@ -83,3 +83,22 @@
 @media (max-width:720px) {
   .game-main .duel-screen .arena-field .enemy-hero-zone .battle-dialogue-line[data-opponent-story] { font-size: clamp(15px,2.7vw,20px); }
 }
+.chapter-story-rewards button:last-child{margin-inline-start:auto}
+.chapter-story[data-first-victory] .chapter-story-image{height:min(50dvh,460px)}
+.chapter-story[data-prairie-arrival="2"][data-animated=true] img{transform-origin:48% 80%;animation:prairie-arrival-pullback 2s ease-out both}
+@keyframes prairie-arrival-pullback{from{scale:1.25}to{scale:1}}
+.prairie-reward-gallery{width:min(94vw,850px);max-height:94dvh}
+.prairie-reward-heading{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .65rem;margin-bottom:.35rem}
+.prairie-reward-heading h3,.prairie-reward-heading p{margin:0}
+.prairie-reward-filters{display:flex;gap:.4rem;margin-bottom:.35rem}
+.prairie-reward-gallery .collection.classic-collection.collection-book{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prairie-reward-gallery .collection-book .collection-leaf{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+.prairie-reward-gallery .collection-item{width:auto;min-width:0}
+@media(orientation:landscape) and (max-height:540px){
+  .chapter-story[data-first-victory] .chapter-story-image{height:40dvh}
+  .prairie-reward-gallery .collection-book .collection-leaf{grid-template-rows:minmax(0,1fr)}
+  .prairie-reward-gallery .collection-item>.battle-card{height:min(43dvh,175px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter-story[data-prairie-arrival="2"][data-animated=true] img{animation:none}
+}

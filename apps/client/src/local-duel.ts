@@ -206,15 +206,15 @@ export class LocalDuel{
   }
   planBotActions(decision?:BotDecision):Action[]{
     const s=this.state;
-    if(this.botTurn!==s.turn){this.botTurn=s.turn;this.botActions=0;}
     const difficulty=this.input.developerTest?.experiment==='mixture-v1'?experimentalPolicy(this.input.difficulty,this.input.seed,1,s.turn):this.input.difficulty;
     const budget=deviceBudget(difficulty,this.input.deviceMode,this.input.device);
     const rank=this.input.dawnOpponentRevision===1?rankDawnOpponentActions:rankBotActions;
-    return this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rank(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights,decision});
+    return this.botTurn===s.turn&&this.botActions>=40&&s.phase==='playing'&&!s.pendingChoice?[{type:'endTurn'}]:rank(getPlayerView(s,1),s.catalog,1,difficulty,{...budget,weights:this.input.weights,decision});
   }
   botStep(planned?:Action[]):boolean{
     if(this.expireTurn())return true;
     if(!this.botReady())return false;
+    if(this.botTurn!==this.state.turn){this.botTurn=this.state.turn;this.botActions=0;}
     const actions=planned??this.planBotActions();
     if(this.expireTurn())return true;
     for(const action of actions){

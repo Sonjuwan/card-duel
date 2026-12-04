@@ -1,14 +1,13 @@
 import arrivalClip from './assets/chapter-one/arrival.mp3?inline';
 import spoonClip from './assets/chapter-one/spoon.mp3?inline';
 import railingClip from './assets/chapter-one/railing.mp3?inline';
-import {useContext,useEffect,useState} from 'react';
-import {chapterOneOpening,chapterOneStage} from './chapter-one-story.ts';
+import {useEffect,useState} from 'react';
+import {chapterOneOpening,chapterOneStage,prairieStageScenes} from './chapter-one-story.ts';
 import {playChapterFoley,stopBattleSound,unlockBattleSound} from './battle-sound.ts';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {dawnLandscape} from './world-themes.ts';
-import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
-import {ClassicNamesContext,displayCardName} from './card-names.ts';
-import {LocalCardArt} from './local-art.tsx';
+import type {Catalog} from '../../../packages/engine/src/index.ts';
+import {PrairieRewardGallery} from './PrairieRewardGallery.tsx';
 import {cueOverChapterScore,useChapterScore} from './chapter-music.ts';
 import './chapter-one-story.css';
 
@@ -41,31 +40,45 @@ export function ChapterOneOpening({animated,onDone,replay=false}:{animated:boole
   </section>;
 }
 
-export function ChapterRewardCard({card,id}:{card?:Card;id:string}){
-  const classic=useContext(ClassicNamesContext);
-  return <li className="chapter-reward-card" data-reward-card={id}>
-    {card&&<span className="chapter-reward-art"><LocalCardArt card={card}/></span>}
-    {card?displayCardName(card,classic):id}
-  </li>;
+export function PrairieArrival({stage,animated,onDone}:{stage:number;animated:boolean;onDone:()=>void}){
+  const story=chapterOneStage(stage);
+  const landscape=dawnLandscape(stage);
+  useEffect(()=>{
+    const timer=window.setTimeout(onDone,animated?2000:0);
+    return ()=>window.clearTimeout(timer);
+  },[animated,onDone]);
+  return <section className="chapter-story" data-prairie-arrival={stage} data-animated={animated} aria-label={story.name+' 도착'}>
+    <button type="button" className="chapter-story-next" onClick={onDone} aria-label={story.name+' 지도로'}>
+      <span className="chapter-story-image"><img src={landscape.picture?.desktop} alt=""/></span>
+      <span className="chapter-story-copy"><strong>{story.name}</strong><span>{prairieStageScenes[stage-1].arrival}</span></span>
+    </button>
+  </section>;
 }
 
-export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone}:{stage:number;animated:boolean;rewardIds:readonly string[];catalog:Catalog;onDone:()=>void}){
+export function ChapterFirstVictory({stage,animated,rewardIds,catalog,onDone,replay=false}:{
+  stage:number;animated:boolean;rewardIds:readonly string[];catalog:Catalog;onDone:()=>void;replay?:boolean;
+}){
   const story=chapterOneStage(stage);
+  const next=stage<15?chapterOneStage(stage+1):undefined;
   useChapterScore(stage===12?'stage-12':undefined,2);
   useEffect(()=>{
     if(stage!==12)return;
     const cancel=cueOverChapterScore('stage-12',()=>playChapterFoley(railingClip));
     return ()=>{cancel?.();stopBattleSound();};
   },[stage]);
-  return <section className="chapter-story" data-first-victory={stage} aria-label={`${story.name} 첫 승리`} data-animated={animated}>
-    <button type="button" className="chapter-story-next" aria-label="이야기를 읽고 초원길로 돌아가기" onClick={onDone}>
-      <span className="chapter-story-image"><RunehallBackdrop world={dawnLandscape(stage)} animated={false}/></span>
-      <span className="chapter-story-copy">
-        <strong>{story.name}</strong>
-        {stage===12&&<span className="chapter-story-foley">탕, 탕…… 탕.</span>}
-        <span>{story.win}</span>
-      </span>
-    </button>
-    {rewardIds.length>0&&<ul className="chapter-story-rewards" aria-label="획득 카드">{rewardIds.map(id=><ChapterRewardCard key={id} id={id} card={catalog[id]}/>)}</ul>}
+  return <section className="chapter-story" data-first-victory={stage} aria-label={`${story.name} 첫 격파`} data-animated={animated}>
+    <div className="chapter-story-next">
+      <div className="chapter-story-image"><img src={dawnLandscape(stage).picture?.desktop} alt=""/></div>
+      <div className="chapter-story-copy">
+        <strong>{stage} · {story.name} — 첫 격파</strong>
+        {stage===12&&<span className="chapter-story-foley">딱, 딱…… 딱.</span>}
+        <span>{prairieStageScenes[stage-1].victory}</span>
+      </div>
+    </div>
+    <div className="chapter-story-rewards" aria-label="지역 보상">
+      <span>지역 보상 {rewardIds.length}장 획득</span>
+      <PrairieRewardGallery stage={stage} name={story.name} rewardIds={rewardIds} cleared catalog={catalog} label="카드 보기"/>
+      <button type="button" onClick={onDone}>{replay?'이 지역 지도로':next?`${next.name}로 →`:'여명의 길목 지도로'}</button>
+    </div>
   </section>;
 }

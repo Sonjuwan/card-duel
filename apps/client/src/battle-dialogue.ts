@@ -63,7 +63,7 @@ const special:Record<string,Partial<Record<'play'|'attack'|'hit'|'death',string>
   gruul:{play:'산도 내 앞에서 무너진다!',attack:'으아아! 부숴라!',hit:'더 커진다!',death:'산이... 무너진다.'},
   ragnaros:{play:'화염의 왕좌에서 내려왔다!',attack:'모두 불타리라!',hit:'불길은 꺼지지 않는다!',death:'재 속에서... 기다리리.'}
 };
-export type DialogueLine={side:PlayerId;speaker:string;text:string;kind:DialogueKind;story?:true;pitch:number;rate:number;cardId?:string;hero?:HeroClass};
+export type DialogueLine={side:PlayerId;speaker:string;text:string;kind:DialogueKind;story?:true;spokenMs?:number;pitch:number;rate:number;cardId?:string;hero?:HeroClass};
 export type DialoguePlan={start:DialogueLine[];impact:DialogueLine[];death:DialogueLine[]};
 function variation(id:string,revision:number,lines:readonly string[]){let hash=revision>>>0;for(const c of id)hash=(Math.imul(hash,31)+c.charCodeAt(0))>>>0;return lines[hash%lines.length];}
 function performanceProfile(p:VoiceProfile,id:string,kind:'play'|'attack'|'hit'|'death',card:boolean){
@@ -92,8 +92,17 @@ export function dialoguePlan(a:BattleAnimation,before:PlayerView,_after:PlayerVi
   return {start,impact,death};
 }
 
-export function dialogueReadingMs(line:Pick<DialogueLine,'text'>){
-  return Math.max(1500,Math.min(4200,850+Array.from(line.text).length*65));
+export function dialogueReadingMs(line:Pick<DialogueLine,'text'>&Partial<Pick<DialogueLine,'story'|'rate'|'spokenMs'>>){
+  if(line.spokenMs!==undefined)return Math.max(2000,300+line.spokenMs+650);
+  const phrases=line.text.match(/[\p{L}\p{N}]+|[…]+|[.]{2,}|[,，;:—]|[.!?。！？]/gu)??[];
+  let duration=0;
+  for(const phrase of phrases){
+    if(/^[….]{2,}$|^…$/u.test(phrase))duration+=460;
+    else if(/^[,，;:—]$/u.test(phrase))duration+=220;
+    else if(/^[.!?。！？]$/u.test(phrase))duration+=180;
+    else duration+=Array.from(phrase).length*(line.story?210:175)/(line.rate??1)+65;
+  }
+  return Math.max(2000,Math.round(300+duration+650));
 }
 
 export function opponentActionDialogue(before:RoomView,after:RoomView,catalog:Catalog,name?:(card:Card)=>string){

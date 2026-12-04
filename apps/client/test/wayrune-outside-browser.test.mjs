@@ -51,7 +51,7 @@ test('integrated menu, opening replay, stage map, deck and arena at desktop and 
       await activate(button('뒤로',map.getByRole('dialog')));
       assert.equal(await map.locator('aside h3').innerText(),stage);
       if(process.env.T005_CAPTURE)await page.screenshot({path:`${process.env.T005_CAPTURE}/map-${width}x${height}.png`});
-      await activate(button('애니메이션 다시보기',map));
+      await activate(button('챕터 오프닝 다시보기',map));
       await activate(button('오프닝 건너뛰기'));
       await map.waitFor();
       assert.equal(await map.locator('aside h3').innerText(),stage);

@@ -44,19 +44,27 @@ function player(){
 
 /** Give an already available score a moment to start while the scene remains interactive. */
 export function cueOverChapterScore(track:ChapterTrack,cue:()=>void){
-  const element=playingTrack===track?media:undefined;
-  if(!element||!interacted||!battleSoundEnabled()||element.error||element.currentTime>0){cue();return;}
-  const cancel=()=>{
-    window.clearTimeout(fallback);
-    element.removeEventListener('timeupdate',ready);
-    element.removeEventListener('error',start);
-  };
-  const start=()=>{cancel();cue();};
-  const ready=()=>{if(element.currentTime>0)start();};
-  const fallback=window.setTimeout(start,700);
-  element.addEventListener('timeupdate',ready);
-  element.addEventListener('error',start);
-  return cancel;
+  let active=true;
+  let cleanup:(()=>void)|undefined;
+  // Route owners register their requests in effects; wait for that batch to
+  // select the score before timing the cue against the media element.
+  queueMicrotask(()=>{
+    if(!active)return;
+    syncScore();
+    const element=playingTrack===track?media:undefined;
+    if(!element||!interacted||!battleSoundEnabled()||element.error||element.currentTime>0){cue();return;}
+    const start=()=>{cleanup?.();if(active)cue();};
+    const ready=()=>{if(element.currentTime>0)start();};
+    const timeout=window.setTimeout(start,700);
+    cleanup=()=>{
+      window.clearTimeout(timeout);
+      element.removeEventListener('timeupdate',ready);
+      element.removeEventListener('error',start);
+    };
+    element.addEventListener('timeupdate',ready);
+    element.addEventListener('error',start);
+  });
+  return ()=>{active=false;cleanup?.();};
 }
 
 function syncScore(){

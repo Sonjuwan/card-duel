@@ -828,6 +828,14 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const wallpaper=useWallpaperMode();
   const enjoyingWallpaper=(onHome||integratedUi&&lobbyView==='more')&&wallpaper.open;
   const [backgroundMotion,setBackgroundMotion]=useState(readBackgroundMotion);
+  const [prairieAcceleration,setPrairieAcceleration]=useState(()=>{
+    try{return localStorage.getItem(dawnPlaytestStorageKey('card-duel-prairie-acceleration'))==='on';}catch{return false;}
+  });
+  const togglePrairieAcceleration=()=>{
+    const enabled=!prairieAcceleration;
+    try{localStorage.setItem(dawnPlaytestStorageKey('card-duel-prairie-acceleration'),enabled?'on':'off');}catch{}
+    setPrairieAcceleration(enabled);
+  };
   const [motionStored,setMotionStored]=useState(true);
   const changeBackgroundMotion=(enabled:boolean)=>{
     setBackgroundMotion(enabled);
@@ -870,12 +878,12 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
         {standalone&&<><button type="button" data-lobby-tab="dawn" onClick={()=>openLobbyView('dawn',true)}><Sigil kind="neutral"/>모험</button>
         <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
       <div className="lobby-account" hidden={lobbyView!=='play'}>{!standalone&&!updateBlocked&&<LobbyDialog label="계정"><AccountPanel deck={deck} onLoad={editDeck} onAuthChange={reconnect} connected={connected&&!busy} maintenance={maintenance} syncEpoch={accountSync} growthEpoch={growthSync} roomEpoch={roomSync} onPlay={begin} onAccount={setAccount}/></LobbyDialog>}</div>
-      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lobbyView==='adventureChapters'?
+      {integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} prairieAcceleration={prairieAcceleration} togglePrairieAcceleration={togglePrairieAcceleration} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lobbyView==='adventureChapters'?
       <section className="wayrune-chapter-picker" aria-label="모험 챕터 선택">
         <h2>모험 · 챕터 선택</h2>
         <AdventureChapterChoices select={chooseChapter}/>
       </section>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
-        animationSpeed={animationSpeed} onBack={integratedUi?backLobby:undefined} onChapterSelect={integratedUi&&onTutorial?button=>{chapterOpener.current=button;chapterPicker.current?.showModal();}:undefined} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+        animationSpeed={animationSpeed} onBack={integratedUi?backLobby:undefined} onChapterSelect={integratedUi&&onTutorial?button=>{chapterOpener.current=button;chapterPicker.current?.showModal();}:undefined} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} prairieAcceleration={prairieAcceleration} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
         picker={(draft,update,owned,launch,validate)=><DeckWorkspace preview integratedPicker storage={storage} sharedLibrary selectionKey={`card-duel-deck-selection:${lobbyView}`} deck={draft} setDeck={update} ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch}/>}
         editor={(draft,update,owned)=><DeckEditor deck={draft} setDeck={update} hideExpansions ownedCards={owned} forceOwned storage={dawnDeckStorage(slot)}/>}/>
       :lobbyView==='play'?<div className="play-hub"><div className="play-support">

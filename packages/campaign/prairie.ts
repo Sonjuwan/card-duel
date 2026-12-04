@@ -62,11 +62,11 @@ export function prairieTicket(progress:PrairieProgress):PrairieTicket{
   const opponent=stage.opponents[seed%stage.opponents.length];
   return {...info,kind:'regular',opponentId:opponent.id,exclusiveIds:[opponent.exclusive]};
 }
-export function settlePrairie(progress:PrairieProgress,ticket:PrairieTicket,winner:0|1|null){
+export function settlePrairie(progress:PrairieProgress,ticket:PrairieTicket,winner:0|1|null,accelerated=false){
   if(progress.stage!==ticket.stage||progress.attempt!==ticket.attempt)throw Error('현재 초원길 전투와 일치하지 않습니다.');
   if(winner!==0)return progress;
   const stage=prairieStage(ticket.stage);
-  if(ticket.kind==='regular')return {...progress,xp:Math.min(stage.xp,progress.xp+100)};
+  if(ticket.kind==='regular')return {...progress,xp:Math.min(stage.xp,progress.xp+(accelerated?100:10))};
   if(progress.cleared>=stage.id)return progress;
   return {...progress,cleared:stage.id,stage:Math.min(15,stage.id+1),xp:stage.id===15?stage.xp:0};
 }

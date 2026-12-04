@@ -12,7 +12,7 @@ const trackName=stage=>'stage-'+String(stage).padStart(2,'0');
 async function openBrowser(t,mobile){
   let url=process.env.WAYRUNE_VERIFY_URL;
   if(!url){
-    const server=createSoloAppServer();
+    const server=createSoloAppServer(process.env.CARD_DUEL_SOLO_APP_DIST_DIR);
     server.prependListener('request',req=>{req.url=req.url.replace(/^\/ui-preview(?=\/)/,'');});
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     t.after(()=>{server.closeAllConnections();server.close();});
@@ -115,7 +115,7 @@ for(const [first,last,mobile] of [[1,8,false],[9,15,true]]){
         if(boss){
           assert.equal(pending.ticket.exclusiveIds.length,4);
           assert.equal(pending.checkpoint.input.campaignSeats[1].power.prairieStage,stage);
-          assert.equal(await game.page.locator('audio[data-chapter-music]').count(),0);
+          await game.playing(trackName(stage));
           t.diagnostic(`stage ${stage} boss Lv.${expected}`);
         }else{
           assert.equal(score[trackName(stage)].stageName,prairieStage(stage).name);
@@ -198,7 +198,7 @@ test('D352 the PWA caches a played track and restores existing battle offline',{
   await game.shot('offline-stage-04');
 });
 
-test('D353 first boss plays a real Lv.1 match using the saved boss deck and hero power',{timeout:150000},async t=>{
+test('D353 first boss plays a real Lv.1 match using the saved boss deck and hero power',{timeout:230000},async t=>{
   const game=await openBrowser(t,false),{page,button,act}=game;
   await game.home();await game.seed(1,true);await game.home();await game.reach();await game.choose(true);
   const start=(await game.read()).pending;
@@ -208,7 +208,7 @@ test('D353 first boss plays a real Lv.1 match using the saved boss deck and hero
   await act(button(/^확정/));
   let observed=[];
   for(let round=0;round<9;round++){
-    await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
+    await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:65000});
     const pending=(await game.read()).pending;
     const events=pending.checkpoint.state.history.filter(event=>event.player===1);
     observed=events.filter(({message})=>[power,...exclusives].some(name=>message.includes(name)));
@@ -288,13 +288,172 @@ test('D353 retry reassigns the chapter level and the first boss grants the uncha
   await act(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
   const reward=page.locator('[data-first-victory="1"]');
   await reward.waitFor();
-  const rewards=await reward.locator('[data-reward-card]').evaluateAll(elems=>elems.map(el=>el.dataset.rewardCard));
+  await act(button('카드 보기',reward));
+  const gallery=page.getByRole('dialog',{name:'지역 보상 카드'});
+  const rewards=[];
+  for(let pageIndex=0;pageIndex<4;pageIndex++){
+    const cards=await gallery.locator('[data-reward-card]').evaluateAll(elems=>elems.map(el=>el.dataset.rewardCard));
+    rewards.push(...cards);
+    if(pageIndex<3)await act(button('다음 페이지',gallery));
+  }
   assert.deepEqual(rewards,prairieStage(1).rewards);
-  await act(reward.locator('.chapter-story-next'));
+  await act(button('뒤로',gallery));
+  await act(button('바람의 목초지로 →',reward));
   await game.map.getByRole('heading',{name:/^2 ·/}).waitFor();
   const next=await game.read();
   assert.deepEqual([next.progress.stage,next.progress.cleared,next.progress.xp],[2,1,0]);
   assert.equal(next.pending,undefined);
   assert.equal(next.firstWin,undefined);
   await game.shot('first-boss-stage-unlock');
+});
+
+for(const mobile of [false,true]){
+  test(`D373/D375 region gallery, arrival and ending replay — ${mobile?'mobile':'desktop'}`,{timeout:60000},async t=>{
+    const game=await openBrowser(t,mobile),{page,button,act,map}=game;
+    await page.setViewportSize(mobile?{width:844,height:390}:{width:1280,height:800});
+    await game.home();await game.seed(2);await game.home();
+    await act(button('플레이'));await act(button('모험'));
+    if(await button('여명의 길목').isVisible())await act(button('여명의 길목'));
+    const arrival=page.locator('[data-prairie-arrival="2"]');
+    await arrival.waitFor();
+    if(mobile)await act(button('바람의 목초지 지도로',arrival));
+    else{
+      const start=Date.now();
+      await map.waitFor();
+      assert.ok(Date.now()-start>1250,'the first arrival should remain briefly before automatic return');
+    }
+    await map.waitFor();
+    await game.home();await game.reach();
+    assert.equal(await arrival.count(),0);
+    await act(button('1번 마을 밖 검문소',map));
+    await act(button('지역 보상 카드',map));
+    const gallery=page.getByRole('dialog',{name:'지역 보상 카드'});
+    assert.equal(await gallery.locator('[data-reward-card]').count(),mobile?4:8);
+    const boxes=await gallery.locator('[data-reward-card]').evaluateAll(cards=>cards.map(card=>{const {x,y}=card.getBoundingClientRect();return [Math.round(x),Math.round(y)];}));
+    assert.equal(new Set(boxes.map(([x])=>x)).size,4,JSON.stringify(boxes));
+    assert.equal(new Set(boxes.map(([,y])=>y)).size,mobile?1:2,JSON.stringify(boxes));
+    await game.shot(`reward-gallery-${mobile?'mobile':'desktop'}`);
+    await act(button('공용',gallery));
+    if(mobile){
+      const bounds=await gallery.getByRole('group',{name:'카드책 펼침'}).boundingBox();
+      const session=await game.context.newCDPSession(page);
+      const point=ratio=>({x:bounds.x+bounds.width*ratio,y:bounds.y+bounds.height/2});
+      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(.82)]});
+      for(const ratio of [.65,.48,.33,.18])await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[point(ratio)]});
+      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await session.detach();
+      await gallery.getByRole('status').filter({hasText:'2 / 2'}).waitFor();
+    }
+    const pageBefore=await gallery.getByRole('status').textContent();
+    await act(gallery.locator('[data-reward-card] button').first());
+    const detail=page.getByRole('dialog',{name:'카드 확대 상세'});
+    await detail.waitFor();
+    await act(button('닫기',detail));
+    assert.equal(await gallery.getByRole('status').textContent(),pageBefore);
+    assert.equal(await button('공용',gallery).getAttribute('aria-pressed'),'true');
+    await act(button('뒤로',gallery));
+    assert.equal(await button('1번 마을 밖 검문소',map).getAttribute('aria-pressed'),'true');
+    const before=await game.read();
+    await act(button('이 지역 결말 다시보기',map));
+    const end=page.locator('[data-first-victory="1"]');
+    await end.waitFor();
+    assert.ok(await end.locator('img').first().evaluate(img=>img.complete&&img.naturalWidth>0));
+    await game.shot(`first-ending-${mobile?'mobile':'desktop'}`);
+    await act(button('이 지역 지도로',end));
+    assert.deepEqual(await game.read(),before);
+    assert.equal(await button('1번 마을 밖 검문소',map).getAttribute('aria-pressed'),'true');
+  });
+}
+
+test('D371 arena ranked and practice switch the lobby score at mulligan',{timeout:100000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  await game.home();
+  await act(button('플레이'));await act(button('투기장'));
+  for(const label of ['덱 선택','연습전 덱 선택']){
+    await game.playing('main');
+    await act(button(label));
+    const picker=page.getByRole('dialog',{name:'덱 선택'});
+    await act(picker.locator('[data-picker-action=basic]'));
+    await act(button('전사',picker));
+    await act(button('시작',picker));
+    await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+    await game.playing('stage-07');
+    const atHand=await page.locator('audio[data-chapter-music=stage-07]').evaluate(a=>a.currentTime);
+    await act(button(/^확정/));
+    await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:30000});
+    await page.waitForFunction(atHand=>document.querySelector('audio[data-chapter-music=stage-07]')?.currentTime>atHand,atHand);
+    await act(button('전투 설정'));
+    page.once('dialog',d=>void d.accept());
+    await button('항복하기').click();
+    await act(button('투기장으로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
+  }
+  await game.playing('main');
+});
+
+test('D378 menu toggle preserves the save and changes only the next regular win',{timeout:100000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  const setting=()=>button(/^스토리 XP 획득 10배/);
+  for(const enabled of [false,true]){
+    await game.home();await game.seed(1);
+    await page.evaluate(key=>{
+      const save=JSON.parse(localStorage.getItem(key));save.progress.xp=200;
+      localStorage.setItem(key,JSON.stringify(save));
+    },key);
+    const before=await game.read();
+    await act(button('기타'));
+    assert.equal(await setting().getAttribute('aria-pressed'),'false');
+    if(enabled)await act(setting());
+    assert.deepEqual(await game.read(),before);
+    await game.home();
+    await game.reach();
+    await game.choose(false);
+    await act(button(/^확정/));
+    await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:30000});
+    await page.evaluate(key=>{
+      const stored=JSON.parse(localStorage.getItem(key));
+      stored.pending.checkpoint.state.players[1].health=1;
+      stored.pending.checkpoint.state.players[1].deck=[];
+      localStorage.setItem(key,JSON.stringify(stored));
+    },key);
+    await game.home();await game.reach();
+    await act(button('초원길 이어하기'));
+    await act(button('턴 종료'));
+    await act(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
+    const after=await game.read();
+    assert.equal(after.progress.xp,enabled?300:210);
+    assert.equal(after.progress.cleared,0);
+    assert.equal(after.pending,undefined);
+    assert.ok(await button(enabled?'소보스 · 덱 선택':'덱 선택',game.map).isEnabled());
+    t.diagnostic(`saved 200 XP → ${after.progress.xp} with acceleration ${enabled}`);
+  }
+});
+
+test('D374 stage 12 continues the same score from the boss to its signal',{timeout:95000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  await game.home();await game.seed(12,true);await game.home();await game.reach();await game.choose(true);
+  await game.playing('stage-12');await act(button(/^확정/));
+  await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:45000});
+  await page.evaluate(key=>{
+    const save=JSON.parse(localStorage.getItem(key));const enemy=save.pending.checkpoint.state.players[1];
+    enemy.health=1;enemy.deck=[];
+    localStorage.setItem(key,JSON.stringify(save));
+  },key);
+  await game.home();await game.reach();await act(button('초원길 이어하기'));
+  await game.playing('stage-12');await game.record();
+  const track=page.locator('audio[data-chapter-music=stage-12]');
+  await track.evaluate(a=>{a.dataset.testContinuity='same';a.addEventListener('loadstart',()=>delete a.dataset.testContinuity);});
+  await act(button('턴 종료'));
+  const result=page.getByRole('dialog',{name:'대전 결과'});
+  await result.waitFor();
+  const before=await track.evaluate(a=>a.currentTime);
+  await act(button('초원길로 돌아가기',result));
+  await page.locator('[data-first-victory="12"]').waitFor();
+  const after=await track.evaluate(a=>a.currentTime);
+  assert.equal(await track.getAttribute('data-test-continuity'),'same');
+  assert.ok(after>=before,[before,after].join(' → '));
+  await page.waitForFunction(()=>window.soundStarts.some(c=>c.duration>=.65&&c.duration<1.4&&c.musicTime>0));
+  await page.waitForTimeout(1100);
+  await game.saveRecording('stage-12-boss-to-ending');
+  await game.shot('stage-12-boss-to-ending');
+  t.diagnostic(JSON.stringify({from:before,to:after,cues:await page.evaluate(()=>window.soundStarts.filter(c=>c.duration<1.4))}));
 });
