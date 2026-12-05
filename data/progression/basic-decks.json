@@ -7,5 +7,5 @@
   "druid": ["wild_growth", "thorn_claw", "root_bloom", "wild_mark", "raking_storm", "star_fall", "ironwood_guardian", "recruit", "reef_guard", "river_lizard", "iron_bear", "dawn_cleric", "senior_inventor", "citadel_knight", "ogre"],
   "warlock": ["life_thread", "void_sentinel", "tempting_fiend", "life_siphon", "shadow_lance", "infernal_blast", "abyssal_colossus", "recruit", "river_lizard", "reef_guard", "iron_bear", "mountain_rifleman", "citadel_knight", "moon_healer", "ogre"],
   "mage": ["starlight_barrage", "mirage_patrol", "ice_shard", "arcane_notes", "flame_sphere", "sheep_hex", "flame_tide", "reef_scout", "river_lizard", "reef_guard", "tower_mage", "iron_bear", "cave_mage", "citadel_knight", "ogre"],
-  "priest": ["healing_scholar", "sacred_spark", "weakpoint_sentence", "giant_sentence", "mental_glimpse", "radiant_wave", "recruit", "reef_guard", "river_lizard", "dawn_cleric", "iron_bear", "senior_inventor", "oasis_turtle", "port_guard", "ogre"]
+  "priest": ["healing_scholar", "sacred_spark", "weakpoint_sentence", "giant_sentence", "mental_glimpse", "silencing_rune", "radiant_wave", "recruit", "reef_guard", "river_lizard", "dawn_cleric", "iron_bear", "senior_inventor", "oasis_turtle", "port_guard", "ogre"]
 }

@@ -12,7 +12,7 @@
         "druid": ["nature_choice", "return_to_earth", "shape_guardian", "forest_blessing", "grove_choice", "forest_soul"],
         "warlock": ["imp_scout", "infernal_fire", "overpower", "demon_gate", "blood_imp", "demon_seek"],
         "mage": ["spell_tutor", "cold_cone", "mana_wyrm", "ice_lance", "ice_barrier", "mirror_entity"],
-        "priest": ["temple_guardian", "silencing_rune", "thought_echo", "healing_circle", "inner_light", "light_entity"],
+        "priest": ["temple_guardian", "silencing_rune", "mental_glimpse", "thought_echo", "healing_circle", "inner_light", "light_entity"],
         "neutral": ["harvest_golem", "silver_squire", "fen_creeper", "silver_knight", "crystal_sentinel", "faerie_drake", "stone_warden", "iron_dwarf", "field_medic", "scarlet_knight", "jungle_tiger", "spell_breaker", "wind_farseer", "silent_owl", "pain_scholar", "harsh_sergeant", "blood_raider", "heavy_shield", "tauren_guard", "frost_elemental", "chaos_bomber", "pack_wolf", "plague_gnome", "night_cat", "venture_merc", "blade_raider", "young_brewer", "old_brewer", "moon_priestess", "wind_harpy", "young_hawk", "battle_watcher", "jungle_cat", "courier", "wisp", "cult_master", "weapon_smith", "scarred_rager", "raging_wolf", "deckhand"]
       },
       "rare": {

@@ -8,7 +8,8 @@ import type {Catalog,SpellCard} from '../../../packages/engine/src/index.ts';
 export const PREVIOUS_CARD_HASH='56face8cfc2684a0b13618c4870a1159bae8d43c1c4201794cc858556f7e1662';
 export const NEUTRAL_RESTORATION_CARD_HASH='b77e847ea1b30c93cb361c70f34e3cc77080a655fe9bb33d645fee356006d613';
 export const CLASS_RESTORATION_CARD_HASH='25e26425f6497d6506f2a219fcfe97155d8b938d13cdde6aeacee4ddf3e661b2';
-export const COMPATIBLE_CARD_HASHES=[CLASS_RESTORATION_CARD_HASH,NEUTRAL_RESTORATION_CARD_HASH,PREVIOUS_CARD_HASH] as const;
+export const PRIEST_PLACEMENT_PREVIOUS_HASH='e2638b4490fb89dc3977b18a583d7c3f7f570c3b7cf0f4b1fb4cb62cef49db5b';
+export const COMPATIBLE_CARD_HASHES=[PRIEST_PLACEMENT_PREVIOUS_HASH,CLASS_RESTORATION_CARD_HASH,NEUTRAL_RESTORATION_CARD_HASH,PREVIOUS_CARD_HASH] as const;
 const classRestoration=Object.fromEntries(classRestorationCards.map(card=>[card.id,card])) as Catalog;
 const priorPirates=Object.fromEntries([...PIRATE_CARDS,...PIRATE_TOKENS].map(card=>[card.id,card]));
 const previous=Object.fromEntries(previousCards.map(card=>[card.id,card])) as Catalog;
@@ -20,6 +21,11 @@ export function canResumeCardVersion(saved:string,current:string):boolean {
 
 export function savedBattleCatalog(base:Catalog,hash:string):Catalog {
   if(!COMPATIBLE_CARD_HASHES.some(old=>old===hash))return base;
+  if(hash===PRIEST_PLACEMENT_PREVIOUS_HASH){
+    const projection=base.mental_glimpse,silence=base.silencing_rune;
+    return projection?.kind==='spell'&&silence?.kind==='spell'?{...base,
+      mental_glimpse:{...projection,rarity:'basic'},silencing_rune:{...silence,rarity:'common'}}:base;
+  }
   const legacy={...base,...(base.pirate_trial_boarding_crew?priorPirates:{})};
   // The marker also gates histories and events introduced with card v0.34.
   delete legacy.requiem_soul;delete legacy.twin_flame_elemental;delete legacy.rift_lord_imp;

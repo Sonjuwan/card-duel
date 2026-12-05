@@ -32,10 +32,10 @@ export function dawnMatchCatalog(catalog:Catalog,battle:DawnBattle):Catalog{
   stages.set(battle.stage,merged);
   return merged;
 }
-export function dawnMatchSetup(catalog:Catalog,battle:DawnBattle,deck:Deck){
+export function dawnMatchSetup(catalog:Catalog,battle:DawnBattle,deck:Deck,projectionUnlocked?:boolean){
   const stage=dawnStages[battle.stage-1];
   if(!stage)throw new Error('잘못된 모험 지역');
-  validateDawnPlayerDeck(deck,catalog,battle.playerUnlockIndex);
+  validateDawnPlayerDeck(deck,catalog,battle.playerUnlockIndex,projectionUnlocked);
   const {deck:opponent,exclusiveIds}=dawnOpponentDeck(battle,catalog);
   const playerPool=dawnDeckPool(battle.playerUnlockIndex,catalog);
   const opponentPool=isDawnArena(battle.mode)?dawnDeckPool(battle.playerUnlockIndex,battle.opponentRevision===3?catalog:undefined):dawnDeckPool(

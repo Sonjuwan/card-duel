@@ -11,7 +11,7 @@ const PRAIRIE_WIN_XP=100;
 export const prairieStages=manifest.stages.map(stage=>({...stage,xp:stage.xp*PRAIRIE_LEGACY_XP_MULTIPLIER}));
 export const prairieVersion=manifest.designCommit;
 type Stage=typeof prairieStages[number];
-export type PrairieProgress={stage:number;xp:number;cleared:number;attempt:number;seed:number};
+export type PrairieProgress={stage:number;xp:number;cleared:number;attempt:number;seed:number;legacyProjection?:true};
 export type PrairieTicket={stage:number;attempt:number;id:string;seed:number;kind:'regular'|'boss';opponentId:string;exclusiveIds:string[]};
 export function prairieStage(id:number){
   const stage=prairieStages[id-1];
@@ -21,12 +21,14 @@ export function prairieStage(id:number){
 export function prairieAiLevel(stage:number):BotDifficulty{
   return adventureAiLevel(prairieStage(stage).id);
 }
+export const prairieHasProjection=(progress:PrairieProgress)=>!!progress.legacyProjection||progress.cleared>=2;
 export function prairieOwned(progress:PrairieProgress,catalog?:Catalog){
-  const owned=[...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)];
+  const owned=new Set([...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)]);
+  if(prairieHasProjection(progress))owned.add('mental_glimpse');
   const order=catalog?.pirate_trial_loot_giant;
   // This slot became a Basic card. Preserve the prior starter and reward IDs.
-  if(order?.kind==='spell'&&order.rarity==='basic'&&!owned.includes(order.id))owned.push(order.id);
-  return owned;
+  if(order?.kind==='spell'&&order.rarity==='basic')owned.add(order.id);
+  return [...owned];
 }
 export function validatePrairieDeck(catalog:Catalog,deck:Deck,progress:PrairieProgress){
   validateDeck(deck,catalog);

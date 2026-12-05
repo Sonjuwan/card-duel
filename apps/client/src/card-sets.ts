@@ -11,6 +11,7 @@ export type CardSetFilter='all'|Exclude<CardSet,'token'>;
 export function cardSet(card:Card):CardSet{
   if(card.kind==='coin'||card.collectible===false)return'token';
   if(expansionIds.has(card.id))return'expansion-1';
+  if(card.id==='mental_glimpse'||card.id==='silencing_rune')return card.rarity==='basic'?'basic':'original';
   if(HISTORICAL_BASIC.has(card.id))return'basic';
   if(HISTORICAL_ORIGINAL.has(card.id))return'original';
   // Newly authored cards have no historical set; classify by their chosen rarity.

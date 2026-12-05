@@ -10,6 +10,7 @@ import {questDay,questTimeZone} from '../../../packages/quest-calendar.ts';
 import {PlayerGrowth,RunehallHome} from './RunehallHome.tsx';
 import {RunehallBackdrop} from './RunehallBackdrop.tsx';
 import {DawnJourney} from './DawnJourney.tsx';
+import {hasPrairieProjection} from './PrairiePlaytest.tsx';
 import {dawnLandscape,homeTheme} from './world-themes.ts';
 import {readBackgroundMotion,saveBackgroundMotion,useWallpaperMode} from './wallpaper-mode.ts';
 import runehallMark from './assets/runehall-mark.svg';
@@ -520,6 +521,12 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     return()=>{stopped=true;close();};
   },[saveProbe]);
   const [lobbyView,setLobbyView]=useState<LobbyView>(initialLobbyView);
+  const prairieProjection=useMemo(()=>integratedUi&&hasPrairieProjection(slot),[integratedUi,slot,lobbyView]);
+  const projectionUnlocked=integratedUi&&(prairieProjection||offlineProfile?.ownedCards.includes('mental_glimpse')===true);
+  const ownedCards=useMemo(()=>{
+    const current=offlineProfile?.ownedCards??[];
+    return projectionUnlocked&&!current.includes('mental_glimpse')?[...current,'mental_glimpse']:current;
+  },[offlineProfile?.ownedCards,projectionUnlocked]);
   const [dawnPlaying,setDawnPlaying]=useState(false);
   useEffect(()=>{
     if(!standalone||lobbyView!=='quests'||room)return;
@@ -875,7 +882,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
         <h2>모험 · 챕터 선택</h2>
         <AdventureChapterChoices select={chooseChapter}/>
       </section>:standalone&&(lobbyView==='dawn'||lobbyView==='dawnArena'||lobbyView==='dawnTest'&&offlineMode==='developer')?<DawnJourney slot={slot} catalog={catalog} hash={catalogHash} initialMode={lobbyView==='dawnArena'?'arena':'adventure'} trial={lobbyView==='dawnTest'}
-        animationSpeed={animationSpeed} onBack={integratedUi?backLobby:undefined} onChapterSelect={integratedUi&&onTutorial?button=>{chapterOpener.current=button;chapterPicker.current?.showModal();}:undefined} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
+        animationSpeed={animationSpeed} onBack={integratedUi?backLobby:undefined} onChapterSelect={integratedUi&&onTutorial?button=>{chapterOpener.current=button;chapterPicker.current?.showModal();}:undefined} existingJourney={existingJourney} setExistingJourney={setExistingJourney} integratedUi={integratedUi} backgroundMotion={backgroundMotion} projectionUnlocked={integratedUi?projectionUnlocked:undefined} onBattle={setDawnPlaying} fullscreenMenu={setBattleLandscapeMenu}
         picker={(draft,update,owned,launch,validate)=><DeckWorkspace preview integratedPicker storage={storage} sharedLibrary selectionKey={`card-duel-deck-selection:${lobbyView}`} deck={draft} setDeck={update} ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch}/>}
         editor={(draft,update,owned)=><DeckEditor deck={draft} setDeck={update} hideExpansions ownedCards={owned} forceOwned storage={dawnDeckStorage(slot)}/>}/>
       :lobbyView==='play'?<div className="play-hub"><div className="play-support">
@@ -887,7 +894,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     :lobbyView==='rewards'&&lossOnExit?<PreviewRewards profile={offlineProfile} growth={developerGrowth??localGrowth}
       onCatalog={id=>openLobbyView('catalog',true,id)}/>
     :lobbyView==='developer'&&lossOnExit?<PreviewDeveloper mode={offlineMode} onMode={switchOfflineMode}>{offlineMode==='developer'&&<button type="button" className="secondary" onClick={()=>openLobbyView('dawnTest',true)}>여명의 길목 시험</button>}<button type="button" className="secondary" onClick={()=>openLobbyView('catalog',true)}>카드 도감</button><DeveloperFreePlay selection={freeSelection} onSelection={setFreeSelection} saved={readDecks(developerDeckStorage)} draft={deck} catalog={catalog} onEdit={hero=>{if(deck.heroClass!==hero)editDeck({heroClass:hero,cards:[]});setEnterDeckEditor(true);openLobbyView('decks',true);}} busy={busy} ready={freeSave?.available} onStart={beginDeveloperFree} onResume={freeSave?.save&&freeSave.save.phase!=='finished'?resumeDeveloperFree:undefined}/>{localGrowth&&<OfflineDeveloperPanel growth={localGrowth} deck={deck} busy={busy} onBuild={()=>{setEnterDeckEditor(false);openLobbyView('decks',true);}} onStart={(rank,experiment)=>beginLocal(resolveSolo(soloSettings,random32()),deck,false,rank,experiment)}/>}</PreviewDeveloper>
-    :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards.filter(id=>!isExpansionCardId(id)):[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit} integratedPicker={integratedUi}
+    :lobbyView==='catalog'?<CardBrowser key={catalogFocus??'catalog'} focusCardId={catalogFocus} inline={lossOnExit} developer={standalone&&offlineMode==='developer'} unreadIds={lossOnExit&&offlineMode==='player'?unreadCards.filter(id=>!isExpansionCardId(id)):[]} onViewed={lossOnExit&&offlineMode==='player'?onViewNewCard:undefined} ownedCards={lossOnExit&&offlineMode==='player'?ownedCards:undefined}/>:lobbyView==='decks'?<DeckWorkspace initialScreen={enterDeckEditor?'build':'select'} preview={lossOnExit} integratedPicker={integratedUi}
         developer={standalone?offlineMode==='developer':account?.role==='developer'}
         storage={standalone&&offlineMode==='developer'?developerDeckStorage:storage}
         sharedLibrary={integratedUi&&offlineMode!=='developer'} selectionKey={integratedUi?'card-duel-deck-selection:decks':undefined}
@@ -896,12 +903,12 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
           if(lossOnExit&&offlineMode==='player')beginLocal(resolveSolo(soloSettings,random32()),current,true);
           else openLobbyView(lossOnExit?'developer':'play',true);
         }}
-        profile={standalone?offlineProfile:undefined}
+        profile={standalone&&offlineProfile?{...offlineProfile,ownedCards}:undefined}
         pickerReady={!lossOnExit||offlineMode==='developer'||growthReady} pickerBlocked={lossOnExit&&oldRankedPending} busy={busy}
         pending={!integratedUi&&lossOnExit&&offlineMode==='player'&&savedMatch&&savedMatch.phase!=='finished'?
           {save:savedMatch,available:saveAvailable,onResume:resumeLocal,onRestart:forfeitSaved}:undefined}
         deck={deck} setDeck={editDeck} undo={undo} undoAvailable={undoDecks.length>0} draftStored={draftStored}
-        ownedCards={standalone?(offlineMode==='player'?(offlineProfile?.ownedCards??[]):undefined):account?.profile.ownedCards}
+        ownedCards={standalone?(offlineMode==='player'?ownedCards:undefined):account?.profile.ownedCards}
         forceOwned={standalone&&offlineMode==='player'}/>:null}
     </>}
     </div>

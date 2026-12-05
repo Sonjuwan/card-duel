@@ -7,15 +7,15 @@ import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
 import type {LocalDuelCheckpoint,LocalDuelInput} from './local-duel.ts';
 
-function dawnInput(battle:DawnBattle|undefined,base:Catalog,deck:Deck,catalogHash:string,animationSpeed:AnimationSpeed):LocalDuelInput{
+function dawnInput(battle:DawnBattle|undefined,base:Catalog,deck:Deck,catalogHash:string,animationSpeed:AnimationSpeed,projectionUnlocked?:boolean):LocalDuelInput{
   if(!battle)throw new Error('보관 중인 여명의 길목 경기가 없습니다.');
-  const {catalog,opponent,seats}=dawnMatchSetup(base,battle,deck);
+  const {catalog,opponent,seats}=dawnMatchSetup(base,battle,deck,projectionUnlocked);
   return {catalog,deck,catalogHash,animationSpeed,code:battle.id,seed:battle.seed,difficulty:battle.aiLevel as BotDifficulty,
     heroClass:opponent.heroClass,practiceOpponentDeck:opponent,campaignSeats:seats,
     ...((battle.opponentRevision===1||(battle.opponentRevision===2||battle.opponentRevision===3)&&(battle.mode==='adventure'||battle.mode==='adventurePractice')&&hasDawnOpponentTuning(battle.stage))?{dawnOpponentRevision:1 as const}:{})};
 }
-export function newDawnDuel(progress:DawnProgress,base:Catalog,deck:Deck,hash:string,speed:AnimationSpeed){
-  return new LocalDuel(dawnInput(progress.battle,base,deck,hash,speed));
+export function newDawnDuel(progress:DawnProgress,base:Catalog,deck:Deck,hash:string,speed:AnimationSpeed,projectionUnlocked?:boolean){
+  return new LocalDuel(dawnInput(progress.battle,base,deck,hash,speed,projectionUnlocked));
 }
 export function newDawnTrial(battle:DawnBattle,base:Catalog,deck:Deck,speed:AnimationSpeed){
   return new LocalDuel(dawnInput(battle,base,deck,'',speed));

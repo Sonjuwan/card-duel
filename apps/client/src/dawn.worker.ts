@@ -1,8 +1,8 @@
 import {dawnPlaytestStorageKey} from './solo-slots.ts';
 import {arenaOpponent,adventureOpponent} from '../../../packages/campaign/opponents.ts';
 import {dawnCrossroads,dawnStages} from '../../../packages/campaign/design.ts';
-import {dawnOwnedCards,isDawnArena} from '../../../packages/campaign/progress.ts';
-import {dawnOpponentDeck} from '../../../packages/campaign/decks.ts';
+import {dawnUnlockIndex,isDawnArena} from '../../../packages/campaign/progress.ts';
+import {dawnOpponentDeck,dawnPlayerPool} from '../../../packages/campaign/decks.ts';
 import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
 import type {Action,Catalog} from '../../../packages/engine/src/index.ts';
@@ -72,7 +72,7 @@ async function saveTurn(previous:number,expired=false):Promise<boolean>{
   if(trial){planned=undefined;update();return true;}
   const checkpoint=duel?.checkpoint();
   if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
-  const before=new Set(dawnOwnedCards(record!));
+  const before=new Set(dawnPlayerPool(dawnUnlockIndex(record!),catalog));
   const rankBefore=record!.rankPoints;
   try{
     record=await store.saveTurn(slot,previous,checkpoint,expired);
@@ -92,7 +92,7 @@ async function saveTurn(previous:number,expired=false):Promise<boolean>{
   if(checkpoint.state.phase==='finished'&&battleDefinition?.mode==='arena')
     arenaPoints={before:rankBefore,after:record.rankPoints};
   planned=undefined;
-  update(dawnOwnedCards(record).filter(id=>!before.has(id)));
+  update(dawnPlayerPool(dawnUnlockIndex(record),catalog).filter(id=>!before.has(id)));
   return true;
 }
 async function handle(message:DawnRequest){
@@ -114,7 +114,7 @@ async function handle(message:DawnRequest){
     case 'start':{
       let started:LocalDuel|undefined;
       record=await store.openMatch(slot,message.mode,catalog,state=>{
-        started=newDawnDuel(state,catalog,message.deck,hash,message.animationSpeed);
+        started=newDawnDuel(state,catalog,message.deck,hash,message.animationSpeed,message.projectionUnlocked);
         const checkpoint=started.checkpoint();
         if(!checkpoint)throw new Error('모험 경기 상태를 저장할 수 없습니다.');
         return checkpoint;

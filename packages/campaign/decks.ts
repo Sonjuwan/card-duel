@@ -66,9 +66,15 @@ export function dawnDeckPool(unlockIndex:number,catalog?:Catalog):string[]{
   if(!Number.isInteger(unlockIndex)||unlockIndex<0||unlockIndex>dawnRewardIds.length)throw new Error('잘못된 카드 해금 범위');
   return [...journeyCards.slice(0,dawnCrossroads.initial_cards.length+unlockIndex),...dawnPirateOwnedIds(catalog)];
 }
-export function validateDawnPlayerDeck(deck:Deck,catalog:Catalog,unlockIndex:number):void{
+export function dawnPlayerPool(unlockIndex:number,catalog:Catalog,projectionUnlocked?:boolean):string[]{
+  const pool=new Set(dawnDeckPool(unlockIndex,catalog));
+  if(catalog.silencing_rune?.kind==='spell'&&catalog.silencing_rune.rarity==='basic')pool.add('silencing_rune');
+  if(projectionUnlocked===false)pool.delete('mental_glimpse');
+  return [...pool];
+}
+export function validateDawnPlayerDeck(deck:Deck,catalog:Catalog,unlockIndex:number,projectionUnlocked?:boolean):void{
   validateDeck(deck,catalog);
-  const allowed=new Set(dawnDeckPool(unlockIndex,catalog));
+  const allowed=new Set(dawnPlayerPool(unlockIndex,catalog,projectionUnlocked));
   if(deck.cards.some(id=>!allowed.has(id)))throw new Error('여명의 길목에서 아직 사용할 수 없는 카드입니다.');
 }
 

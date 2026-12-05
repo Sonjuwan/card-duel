@@ -59,7 +59,7 @@ async function openBrowser(t,mobile){
   const seed=async (stage,boss=false,prior={})=>{
     const progress={stage,cleared:stage-1,xp:boss?prairieStage(stage).xp:0,attempt:0,seed:2193};
     await page.evaluate(({key,save})=>localStorage.setItem(key,JSON.stringify(save)),
-      {key,save:{schema:2,version:prairieVersion,revision:1,progress,...prior}});
+      {key,save:{schema:3,version:prairieVersion,revision:1,progress,...prior}});
   };
   const reach=async()=>{
     await act(button('플레이'));
@@ -433,7 +433,7 @@ for(const mobile of [false,true]){
     const meter=()=>bar.evaluate(el=>[el.value,el.max]);
     assert.deepEqual(await meter(),[converted,3000]);
     const migrated=await game.read();
-    assert.equal(migrated.schema,2);
+    assert.equal(migrated.schema,3);
     assert.equal(migrated.progress.xp,converted);
     await game.home();await game.reach();
     assert.deepEqual(await game.read(),migrated);
@@ -622,7 +622,7 @@ test('D387 an already unlocked legacy boss stays open and migrates once across t
     assert.deepEqual(await map.getByRole('progressbar').evaluate(el=>[el.value,el.max]),[5000,5000]);
   }
   const migrated=await game.read();
-  assert.deepEqual([migrated.schema,migrated.progress.xp,migrated.progress.cleared],[2,5000,7]);
+  assert.deepEqual([migrated.schema,migrated.progress.xp,migrated.progress.cleared],[3,5000,7]);
   await game.choose(true);
   assert.equal((await game.read()).pending.checkpoint.input.difficulty,17);
   await other.close();
@@ -693,4 +693,131 @@ test('D386 displays AI 테스트 and still loads the original test-only deck add
   await saved.first().waitFor();
   const remains=await page.evaluate(savedKey=>JSON.parse(localStorage.getItem(savedKey)),savedKey);
   assert.deepEqual(remains,[{name,deck}]);
+});
+
+async function priestCatalog(game,id,set,name,rarity,count){
+  const {page,button,act}=game;
+  await game.home();await act(button('카드 도감'));
+  const catalog=page.locator('.card-browser');
+  const filter=button('카드 필터',catalog);
+  if(await filter.isVisible())await act(filter);
+  await act(button(set,catalog.getByRole('group',{name:'카드 세트'})));
+  await page.getByRole('searchbox',{name:'카드 이름 또는 효과 검색'}).fill(name);
+  const filters=page.getByRole('dialog',{name:'카드 필터'});
+  if(await filters.isVisible())await act(button('닫기',filters));
+  const priest=button('사제',catalog);
+  if(await priest.isVisible())await act(priest);
+  const card=catalog.locator(`[data-preview-card="${id}"]`);
+  if(count===0){
+    assert.equal(await card.count(),0);
+    await catalog.getByText(/검색 결과가 없습니다/).waitFor();
+    return;
+  }
+  await card.waitFor();
+  assert.match(await card.getAttribute('aria-label'),new RegExp(`${rarity} 등급`));
+  await card.locator('..').getByLabel(`보유 ${count}장`,{exact:true}).waitFor();
+}
+
+async function priestEditor(game,id,name,available){
+  const {page,button,act}=game;
+  await game.home();await act(button('덱 편집'));
+  await act(button('새 덱 만들기'));await act(button('사제'));
+  const editor=page.locator('.deck-builder');
+  await act(button('카드 필터',editor));
+  await page.getByRole('searchbox',{name:'카드 이름 또는 효과 검색'}).fill(name);
+  await act(button('닫기',page.getByRole('dialog',{name:'카드 필터'})));
+  const card=editor.locator(`.collection-book [data-preview-card="${id}"]`);
+  if(available){
+    await card.waitFor();await act(card);
+    await editor.locator(`[data-deck-card="${id}"]`).waitFor();
+  }else assert.equal(await card.count(),0);
+}
+
+async function projectionReward(game,container,earned){
+  const {page,button,act}=game;
+  const gallery=page.getByRole('dialog',{name:'지역 보상 카드'});
+  const expected=prairieStage(2).rewards;
+  const seen=[];
+  for(let i=0;seen.length<expected.length;i++){
+    assert.ok(i<expected.length);
+    seen.push(...await gallery.locator('[data-reward-card]').evaluateAll(cards=>cards.map(card=>card.getAttribute('data-reward-card'))));
+    const projection=gallery.locator('[data-reward-card="mental_glimpse"]');
+    if(await projection.count()){
+      assert.match(await projection.getByRole('button').getAttribute('aria-label'),/영혼의 투영, 마나 3, 주문, 일반 등급/);
+      await game.shot(earned?'d390-earned-projection':'d390-upcoming-projection');
+    }
+    if(seen.length<expected.length)await act(button('다음 페이지',gallery));
+  }
+  assert.deepEqual(seen,expected);
+  assert.equal(seen.filter(id=>id==='mental_glimpse').length,1);
+  assert.ok(!seen.includes('silencing_rune'));
+  await act(button('뒤로',gallery));
+  await container.waitFor();
+}
+
+test('D390 a fresh slot shows Silence in Basic and keeps Projection out of the deck editor',{timeout:85000},async t=>{
+  const game=await openBrowser(t,false);
+  await priestCatalog(game,'silencing_rune',/^기본 카드/,'침묵','기본',2);
+  await game.shot('d390-starter-silence');
+  await priestCatalog(game,'mental_glimpse',/^룬홀 오리지널/,'영혼의 투영','일반',0);
+  await game.shot('d390-locked-projection');
+  await priestEditor(game,'silencing_rune','침묵',true);
+  await priestEditor(game,'mental_glimpse','영혼의 투영',false);
+  assert.equal(await game.read(),null);
+});
+
+test('D390 real stage 2 settlement aligns preview, first-clear reward, collection and deck editing',{timeout:120000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act,map}=game;
+  await page.setViewportSize({width:844,height:390});
+  await game.home();await game.seed(2,true);
+  await page.evaluate(key=>{
+    localStorage.setItem(key+':arrivals','[1,2,3]');
+    localStorage.setItem(key+':pasture-opening-v2','seen');
+  },key);
+  await game.home();await game.reach();
+  await act(button('지역 보상 카드',map));await projectionReward(game,map,false);
+  await game.choose(true);
+  await act(button(/^확정/));
+  const ready=page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)');
+  await ready.waitFor({timeout:35000});
+  // Start from a controlled endgame while using the real turn and settlement path.
+  await page.evaluate(key=>{
+    const save=JSON.parse(localStorage.getItem(key));
+    const opponent=save.pending.checkpoint.state.players[1];opponent.health=1;opponent.deck=[];
+    localStorage.setItem(key,JSON.stringify(save));
+  },key);
+  await game.home();await game.reach();await act(button('초원길 이어하기'));await ready.waitFor();
+  await act(button('턴 종료'));
+  await act(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
+  const victory=page.locator('[data-first-victory="2"]');
+  await victory.waitFor();
+  const won=await game.read();
+  assert.deepEqual([won.progress.cleared,won.progress.stage,won.firstWin,won.pending],[2,3,2,undefined]);
+  await act(button('카드 보기',victory));await projectionReward(game,victory,true);
+  await act(button(/^버려진 야영지로/,victory));
+  await map.waitFor();
+  const saved=await game.read();
+  assert.equal(saved.firstWin,undefined);
+  await game.home();await game.reach();
+  await act(button('2번 바람의 목초지',map));
+  assert.ok(await button('덱 선택',map).isDisabled());
+  assert.deepEqual(await game.read(),saved);
+  await priestCatalog(game,'mental_glimpse',/^룬홀 오리지널/,'영혼의 투영','일반',2);
+  await priestEditor(game,'mental_glimpse','영혼의 투영',true);
+});
+
+test('D390 an old pre-clear slot retains Projection through a single migration',{timeout:65000},async t=>{
+  const game=await openBrowser(t,false),{page}=game;
+  await game.home();await game.seed(1);
+  await page.evaluate(key=>{
+    const save=JSON.parse(localStorage.getItem(key));save.schema=2;
+    localStorage.setItem(key,JSON.stringify(save));
+    localStorage.setItem(key+':arrivals','[1]');
+  },key);
+  await priestCatalog(game,'mental_glimpse',/^룬홀 오리지널/,'영혼의 투영','일반',2);
+  await game.home();await game.reach();
+  const migrated=await game.read();
+  assert.deepEqual([migrated.schema,migrated.progress.cleared,migrated.progress.legacyProjection],[3,0,true]);
+  await game.home();await game.reach();
+  assert.deepEqual(await game.read(),migrated);
 });

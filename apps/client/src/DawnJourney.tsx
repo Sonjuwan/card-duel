@@ -8,12 +8,11 @@ import {useContext,useEffect,useMemo,useRef,useState} from 'react';
 import type {ReactNode} from 'react';
 import {dawnCrossroads,dawnFinalTitle,dawnRank,dawnRankLevels,dawnStages} from '../../../packages/campaign/design.ts';
 import {dawnMatchCatalog} from '../../../packages/campaign/match.ts';
-import {dawnPirateOwnedIds} from '../../../packages/campaign/decks.ts';
-import {dawnOwnedCards,dawnProgressView,dawnUnlockIndex,newDawnProgress} from '../../../packages/campaign/progress.ts';
+import {dawnPlayerPool,validateDawnPlayerDeck} from '../../../packages/campaign/decks.ts';
+import {dawnProgressView,dawnUnlockIndex,newDawnProgress} from '../../../packages/campaign/progress.ts';
 import type {DawnMode,DawnSlot,DawnSpeed} from '../../../packages/campaign/progress.ts';
 import {adventureOrder} from '../../../packages/campaign/opponents.ts';
 import {dawnExclusiveDefinitions} from '../../../packages/campaign/exclusive-cards.ts';
-import {validateDawnPlayerDeck} from '../../../packages/campaign/decks.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {BOT_DIFFICULTIES,HERO_CLASSES,PLAYABLE_HERO_CLASSES} from '../../../packages/engine/src/index.ts';
 import type {Card,Catalog,Deck,HeroClass} from '../../../packages/engine/src/index.ts';
@@ -31,7 +30,7 @@ import './dawn-journey.css';
 
 type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
   picker?:(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
-  onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;
+  onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;projectionUnlocked?:boolean;
   editor:(deck:Deck,update:(deck:Deck)=>void,owned:string[])=>ReactNode};
 const modes:Record<DawnMode,string>={adventure:'모험',arena:'투기장',boss:'보스',adventurePractice:'모험 연습',arenaPractice:'투기장 연습'};
 const gating={adventure:'일반 모험 36조합 격파',cards:'지역 보상 카드 전부 해금',arena:'투기장 목표 달성'};
@@ -40,7 +39,7 @@ type JourneyMode='adventure'|'arena';
 function storageDeck(key:string):Deck|undefined{
   try{return JSON.parse(localStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
-export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,onBack,onChapterSelect,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
+export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,onBack,onChapterSelect,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor,projectionUnlocked}:Props){
   const classicNames=useContext(ClassicNamesContext);
   const rewardCardName=({id,name}:{id:string;name:string})=>catalog[id]?displayCardName(catalog[id],classicNames):name;
   const worker=useRef<Worker|null>(null),timer=useRef<number|undefined>(undefined);
@@ -91,13 +90,13 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     const previous=storageDeck(draftKey);
     return {adventure:storageDeck(`${draftKey}-adventure`)??previous,arena:storageDeck(`${draftKey}-arena`)??previous};
   });
-  const owned=useMemo(()=>[...(overview?dawnOwnedCards(overview):dawnCrossroads.initial_cards),...dawnPirateOwnedIds(catalog)],[overview,catalog]);
   const arenaEntry=integratedUi&&mode==='arena';
   const journey:DawnOverview|null=overview??(arenaEntry?newDawnProgress(slot,0):null);
   const unlockIndex=journey?dawnUnlockIndex(journey):0;
+  const owned=useMemo(()=>dawnPlayerPool(unlockIndex,catalog,projectionUnlocked),[unlockIndex,catalog,projectionUnlocked]);
   const draft=saved[mode]??basicDeck(catalog,'warrior');
   let legalDraft=true;
-  try{validateDawnPlayerDeck(draft,catalog,unlockIndex);}catch{legalDraft=false;}
+  try{validateDawnPlayerDeck(draft,catalog,unlockIndex,projectionUnlocked);}catch{legalDraft=false;}
   const saveDeck=(next:Deck)=>{
     setSaved(previous=>({...previous,[mode]:next}));
     try{localStorage.setItem(`${draftKey}-${mode}`,JSON.stringify(next));}catch{setError(`${modes[mode]} 덱을 저장할 수 없습니다.`);}
@@ -186,7 +185,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </section>;
   }
   if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending&&!preferPrairie)))
-    return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
+    return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed} projectionUnlocked={projectionUnlocked}
       onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage}
       onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
       <PrairieStageMap animated={backgroundMotion} onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage}/>;
@@ -203,14 +202,14 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
   const floor=dawnStages[current.id-2]?.arena_cumulative_points_required??0;
   const target=current.arena_cumulative_points_required===360?dawnFinalTitle:dawnRank(current.arena_cumulative_points_required).name;
   const locked=!!overview?.pending;
-  const validate=(selected:Deck)=>validateDawnPlayerDeck(selected,catalog,unlockIndex);
+  const validate=(selected:Deck)=>validateDawnPlayerDeck(selected,catalog,unlockIndex,projectionUnlocked);
   const open=(next:DawnMode,opener:HTMLButtonElement)=>{if(integratedUi&&picker){pickerOpener.current=opener;setPickerDraft(draft);setLaunchMode(next);}else if(legalDraft)send({type:'start',mode:next,stage:stage.id,deck:draft,animationSpeed});};
   const choose=(selected:Deck)=>{
     if(!launchMode)return;
     try{validate(selected);}catch(error){setError((error as Error).message);return;}
     selectionDialog.current?.close();
     saveDeck(selected);
-    send({type:'start',mode:launchMode,stage:stage.id,deck:selected,animationSpeed,...(!overview&&arenaEntry?{journeySeed:crypto.getRandomValues(new Uint32Array(1))[0]}:{})});
+    send({type:'start',mode:launchMode,stage:stage.id,deck:selected,animationSpeed,projectionUnlocked,...(!overview&&arenaEntry?{journeySeed:crypto.getRandomValues(new Uint32Array(1))[0]}:{})});
   };
   const honor=(level:(typeof dawnRankLevels)[number])=>({
     rank:level.index+1,division:5-level.index%5,league:level.name.replace(/ [1-5]$/,''),
