@@ -94,16 +94,16 @@ export class PlaybackTimeline {
         this.onCue(null);speak(0);
       }
     };
-    if(played&&isPlayedCard(played))this.onFrame({at:0,cardPlayed:true});
+    const playCardSound=()=>{if(played&&isPlayedCard(played))this.onFrame({at:0,cardPlayed:true});};
     let playback:PlaybackCue|null=null;
     try{playback=nextPlayback(this.current,next);}
     catch{this.onFrame(null);}
-    if(!playback){this.show(next);finish();return;}
+    if(!playback){playCardSound();this.show(next);finish();return;}
     if(playback.animation.presentation){
       let plan:ReturnType<typeof makePresentationPlan>=null;
       try{plan=makePresentationPlan(this.current,next,playback.animation);}
       catch{/* An incomplete protocol record falls back to the accepted room below. */}
-      if(!plan){this.onFrame(null);this.show(next);finish();return;}
+      if(!plan){playCardSound();this.onFrame(null);this.show(next);finish();return;}
       this.running=true;
       const strike=plan.frames.find(frame=>frame.motion?.kind==='contact');
       const firstImpact=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.events?.some(event=>
@@ -111,9 +111,8 @@ export class PlaybackTimeline {
       const death=plan.frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='death'));
       const scale=next.animationSpeed==='fast'?.55:1;
       const duration=Math.max(plan.duration,cardDialogue?dialogueReadingMs(cardDialogue)+Math.round(200*scale):0);
-      if(botCard)this.cardReadyAt=now()+Math.round(OPPONENT_CARD_TIMING.interval*scale);
-      this.onCue({...playback,duration,impact:firstImpact?.at??strike?.at??Math.min(playback.impact,plan.duration),
-        deathAt:death?.at,cardDialogue});
+      const cue={...playback,duration,impact:firstImpact?.at??strike?.at??Math.min(playback.impact,plan.duration),
+        deathAt:death?.at,cardDialogue};
       const groups=new Map<number,PresentationFrame[]>();
       for(const frame of plan.frames){
         const list=groups.get(frame.at)??[];
@@ -142,7 +141,7 @@ export class PlaybackTimeline {
             };
             // Mount the reserved hand slot and flight together, even when the
             // following draw timer is overdue on a busy browser.
-            if(at>0&&('aim' in frame||frame.fx?.drawFlight||frame.fx?.projectileCharge||frame.fx?.projectileFlight))flushSync(apply);
+            if('aim' in frame||frame.fx?.opening||frame.fx?.drawFlight||frame.fx?.projectileCharge||frame.fx?.projectileFlight)flushSync(apply);
             else apply();
           }
           if(botCard&&at===plan.effectsEnd)this.cardReadyAt=Math.max(this.cardReadyAt??0,now()+Math.round(OPPONENT_CARD_TIMING.effectPause*scale));
@@ -151,13 +150,20 @@ export class PlaybackTimeline {
         if(at===0)deliver();
         else this.timers=[this.clock.schedule(deliver,at-previous)];
       };
-      present(0,0);
+      // Start the presentation clock after the reveal has been committed.
+      // A slow first render must not eat the summoning or charge interval.
+      this.timers=[this.clock.schedule(()=>{
+        playCardSound();
+        flushSync(()=>this.onCue(cue));
+        if(botCard)this.cardReadyAt=now()+Math.round(OPPONENT_CARD_TIMING.interval*scale);
+        present(0,0);
+      },0)];
       return;
     }
     const scale=next.animationSpeed==='fast'?.55:1;
     if(botCard)this.cardReadyAt=now()+Math.max(Math.round(OPPONENT_CARD_TIMING.interval*scale),playback.duration+Math.round(OPPONENT_CARD_TIMING.effectPause*scale));
     if(cardDialogue)playback={...playback,cardDialogue,duration:Math.max(playback.duration,dialogueReadingMs(cardDialogue)+Math.round(200*scale))};
-    this.running=true;this.onCue(playback);
+    playCardSound();this.running=true;this.onCue(playback);
     const discardCount=playback.animation.events?.filter(event=>event.kind==='discard').length??0;
     const end=playback.duration;
     this.timers.push(this.clock.schedule(()=>this.show(next),discardCount?end:playback.impact));
