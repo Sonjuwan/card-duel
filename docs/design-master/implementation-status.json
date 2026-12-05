@@ -4385,6 +4385,16 @@
       "scope": "새 모험 일반전·소보스·연습전은 스테이지에 따라 Lv.15~20, 투기장 랭크전·연습전은 명예 등급군에 따라 Lv.21~25를 적용한다. 진행 중인 전투는 저장된 난이도로 이어간다.",
       "evidence": "ai/d389-mode-ai-levels.json",
       "baselineSource": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc"
+    },
+    {
+      "id": "I260",
+      "taskId": "T134",
+      "decisionId": "D390",
+      "area": "사제 카드",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "사제 영혼의 투영(mental_glimpse)을 기본에서 일반으로 옮겨 2스테이지 바람의 목초지 사제 보상으로 배치한다. 그 자리의 침묵(silencing_rune)을 기본 초기 해금으로 옮긴다. 카드 ID·효과·비용·직업 25장과 기존 획득 기록을 보존한다.",
+      "evidence": "cards/d390-priest-projection-placement.json"
     }
   ]
 }

@@ -11,7 +11,8 @@
     "copy": {
       "attack": 1,
       "health": 1
-    }
+    },
+    "placementDecision": "cards/d390-priest-projection-placement.json"
   },
   "hunter": {
     "candidateCount": 3,

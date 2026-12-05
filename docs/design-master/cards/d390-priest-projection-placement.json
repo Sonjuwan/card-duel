@@ -1,0 +1,21 @@
+{
+  "decisionId": "D390",
+  "taskId": "T134",
+  "status": "CONFIRMED",
+  "implementationStatus": "DESIGN_ONLY",
+  "changes": {
+    "mental_glimpse": {
+      "name": "영혼의 투영",
+      "rarity": "common",
+      "cardSet": "original",
+      "rewardStage": 2
+    },
+    "silencing_rune": {
+      "name": "침묵",
+      "rarity": "basic",
+      "cardSet": "basic",
+      "rewardStage": null
+    }
+  },
+  "migration": "기존 보유 카드·덱을 유지하고, 기본 카드 및 이미 완료한 2스테이지 보상을 소급 보장한다."
+}
