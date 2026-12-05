@@ -1,87 +1,101 @@
 {
-  "decisionId": "D353",
-  "taskId": "T103",
+  "decisionId": "D386",
+  "taskId": "T132",
   "status": "CONFIRMED",
+  "implementationStatus": "DOCUMENTED",
   "chapter": 1,
   "name": "여명의 길목",
   "relatedDecisions": [
     "D050",
     "D152",
     "D156",
-    "D184"
+    "D184",
+    "D353"
   ],
   "appliesTo": [
     "regular",
     "minorBoss"
   ],
-  "bands": [
+  "stageLevels": [
     {
-      "middleChapter": 1,
-      "stages": [
-        1,
-        2,
-        3
-      ],
+      "stage": 1,
       "aiLevel": 1
     },
     {
-      "middleChapter": 2,
-      "stages": [
-        4,
-        5,
-        6
-      ],
+      "stage": 2,
       "aiLevel": 2
     },
     {
-      "middleChapter": 3,
-      "stages": [
-        7,
-        8,
-        9
-      ],
+      "stage": 3,
       "aiLevel": 3
     },
     {
-      "middleChapter": 4,
-      "stages": [
-        10,
-        11,
-        12
-      ],
+      "stage": 4,
       "aiLevel": 4
     },
     {
-      "middleChapter": 5,
-      "stages": [
-        13,
-        14,
-        15
-      ],
+      "stage": 5,
       "aiLevel": 5
+    },
+    {
+      "stage": 6,
+      "aiLevel": 6
+    },
+    {
+      "stage": 7,
+      "aiLevel": 7
+    },
+    {
+      "stage": 8,
+      "aiLevel": 8
+    },
+    {
+      "stage": 9,
+      "aiLevel": 9
+    },
+    {
+      "stage": 10,
+      "aiLevel": 10
+    },
+    {
+      "stage": 11,
+      "aiLevel": 11
+    },
+    {
+      "stage": 12,
+      "aiLevel": 12
+    },
+    {
+      "stage": 13,
+      "aiLevel": 13
+    },
+    {
+      "stage": 14,
+      "aiLevel": 14
+    },
+    {
+      "stage": 15,
+      "aiLevel": 15
     }
   ],
   "minorBossLevelBonus": 0,
-  "newBattleLevelFrom": "middleChapter",
+  "newBattleLevelFrom": "stage",
   "resumeExistingBattle": "savedCheckpointDifficulty",
-  "implementationRecord": "I223",
-  "deployment": {
-    "version": "v0.394.0",
-    "cardVersion": "v0.33.0",
-    "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
-    "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
-    "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
-    "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
-    "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
-  },
-  "implementationStatus": "VERIFIED",
-  "firstBossObservation": {
-    "level": 1,
-    "action": "방패 교대",
-    "mode": "Chromium 실제 경기",
-    "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+  "previousDesign": {
+    "decisionId": "D353",
+    "record": "https://github.com/Sonjuwan/card-duel/blob/542e14e025bb973637be1dbe53f820d132e70521/docs/design-master/prairie/d353-chapter-one-ai-levels.json",
+    "deployment": {
+      "version": "v0.394.0",
+      "cardVersion": "v0.33.0",
+      "sourceCommit": "bc984a9061b5746159299d1952808a22f8a6b89f",
+      "deployCommit": "44af3efc9474fdfed1c736229fe9b4e51769ee7c",
+      "release": "cfd4a3110e8d2c76cc90f31a9652542998c19fa004c027079bd8468dded04db7",
+      "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-04/v0394-chapter-one/README.md"
+    }
   },
   "pending": [
-    "사람의 입문 난이도 관찰 및 T021의 전체 난이도 검증"
+    "일반전·소보스 30개 배정 및 기존 전투 복원 검증",
+    "T021 실제 입문·중후반 난이도 관찰"
   ]
 }

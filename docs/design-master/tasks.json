@@ -3310,6 +3310,20 @@
       "pending": [
         "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
       ]
+    },
+    {
+      "id": "T132",
+      "decisionId": "D386",
+      "area": "스토리 진행·메뉴·모험 AI",
+      "title": "스토리 XP 가속 제거·AI 테스트 명칭·스테이지별 AI Lv.1~15",
+      "status": "REQUESTED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "evidence": "prairie/d353-chapter-one-ai-levels.json",
+      "relatedEvidence": [
+        "prairie/d370-story-xp.json",
+        "ui/d386-ai-test-menu.json"
+      ],
+      "acceptance": "기존 가속 설정과 관계없이 일반전 1승 +10 XP. 10배 항목 제거, 모드 이름을 AI 테스트로 통일. 스테이지별 일반전·소보스 30개 배정과 종전 체크포인트·진행·해금 보존 검증."
     }
   ]
 }

@@ -4280,6 +4280,21 @@
       "pending": [
         "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
       ]
+    },
+    {
+      "id": "I256",
+      "decisionId": "D386",
+      "taskId": "T132",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "area": "스토리 진행·메뉴·모험 AI",
+      "scope": "v0.400.0(카드 v0.34.0) 소스는 기타 메뉴의 10배 토글, 가속 시 +100, 개발자 모드 명칭 및 3스테이지당 AI 1단계 상승을 사용한다. 새 설계는 기록 완료, 게임 반영·검증·배포 대기.",
+      "evidence": "prairie/d353-chapter-one-ai-levels.json",
+      "relatedEvidence": [
+        "prairie/d370-story-xp.json",
+        "ui/d386-ai-test-menu.json"
+      ],
+      "baselineSource": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed"
     }
   ]
 }

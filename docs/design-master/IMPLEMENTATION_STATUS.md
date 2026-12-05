@@ -1098,3 +1098,5 @@ I254 · T130 · D384 · VERIFIED · v0.400.0. 양쪽 동전의 앞면과 임시 
 I255 · T131 · D385 · VERIFIED · v0.400.0. AI 지정 주문·영능·하수인과 근접·원거리 무기의 선명한 조준, 소멸 뒤 전량 준비, 명중 뒤 실제 체력·빙결을 두 화면에서 확인했다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
 I244 · T124 · D380 · VERIFIED · v0.399.0. 공개 작은 가로 640×296·844×390과 PC 1280×800에서 세로 스크롤 제거, 페이지 조작, 카드 확대 및 복귀를 확인했다. 2지역의 보상 16장과 첫 소보스 보상 지급·해금을 검증했다. 실물 Android·iPhone 터치는 미확인이다. [검증과 공개 화면](verification/2026-12-05/v0399-regional-reward-layout/README.md)
+
+I256 · T132 · D386 · DOCUMENTED. v0.400.0(카드 v0.34.0) 소스는 기타 메뉴의 10배 토글, 가속 시 +100, 개발자 모드 명칭 및 3스테이지당 AI 1단계 상승을 사용한다. 새 설계는 기록 완료, 게임 반영·검증·배포 대기. [스토리 XP](prairie/d370-story-xp.json) · [스테이지 AI](prairie/d353-chapter-one-ai-levels.json) · [AI 테스트 표시](ui/d386-ai-test-menu.json)

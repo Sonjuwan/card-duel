@@ -799,3 +799,5 @@ T130 · D384 · VERIFIED · v0.400.0. 양쪽 동전의 앞면과 임시 마나�
 T131 · D385 · VERIFIED · v0.400.0. AI 지정 주문·영능·하수인과 근접·원거리 무기의 선명한 조준, 소멸 뒤 전량 준비, 명중 뒤 실제 체력·빙결을 두 화면에서 확인했다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
 T127–T131 · D381–D385. 코덱스 개발장 1이 `codex/t127-t131-combat-presentation`에서 v0.399.0 정식판을 기준으로 구현한다.
+
+T132 · D386. 초원길 스토리 XP 10배 모드를 제거하고 일반전 1승당 +10 XP를 지급한다. 개발자 모드의 표시명을 ‘AI 테스트’로 변경한다. 1~15번 스테이지의 일반전·소보스 AI에는 각각 Lv.1~15를 적용한다. 기존 가속 켜짐 슬롯의 +10 정산, 새 전투 30개 배정과 기존 체크포인트 복원, 모드명 표시 검증 및 정식 배포 대기. [스토리 XP](prairie/d370-story-xp.json) · [스테이지 AI](prairie/d353-chapter-one-ai-levels.json) · [AI 테스트 표시](ui/d386-ai-test-menu.json)

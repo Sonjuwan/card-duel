@@ -1,0 +1,24 @@
+{
+  "decisionId": "D386",
+  "taskId": "T132",
+  "status": "CONFIRMED",
+  "implementationStatus": "DOCUMENTED",
+  "previousLabel": "개발자 모드",
+  "label": "AI 테스트",
+  "entry": [
+    "메인",
+    "기타",
+    "AI 테스트"
+  ],
+  "surfaces": [
+    "메인·기타 및 모드 선택 버튼",
+    "시험 화면 제목·선택 상태·안내",
+    "도감·덱 구성 등 시험 전용 설명",
+    "접근성 이름"
+  ],
+  "preserve": [
+    "기존 AI 시험 기능·시험 덱",
+    "내부 모드 키와 기존 저장 호환",
+    "시험 결과와 사용자 성장 기록의 분리"
+  ]
+}
