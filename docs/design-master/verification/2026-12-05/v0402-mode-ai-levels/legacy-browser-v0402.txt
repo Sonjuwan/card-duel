@@ -1,0 +1,59 @@
+✔ installed landscape solo app caches the game and resumes a ranked checkpoint without network (29166.346222ms)
+✖ an install failure stays readable and dismissible without blocking saved deck edits (11997.532441ms)
+✔ install package embeds actual game and includes content-checked manifest resources (9663.925332ms)
+✔ candidate downloads only missing, modified or damaged active-release assets (4012.196977ms)
+✔ service worker completes precache, preserves old release until activation, then serves exact offline game (4346.520278ms)
+✔ an optional song is verified on demand and supports offline media seeking (982.283365ms)
+✔ interrupted or mixed patch never deletes old active version or activates partial assets (518.541222ms)
+✔ an exact cached release can reinstall offline and a partial repair never deletes its valid assets (1655.39605ms)
+✔ the installing worker reuses verified bytes but a restarted worker rechecks them (758.155862ms)
+✔ a corrupted cached game or stylesheet is never served, but the exact release can repair it (2992.571188ms)
+✔ activation deletes only known previous active cache, preserving an overlapping future patch and legacy caches (2106.335887ms)
+✔ two complete releases coexist while a patch waits and an offline reload serves only the active release (1262.055041ms)
+✔ storage durability is requested only on user action and reports the browser decision (4.401595ms)
+✔ missing game module, stylesheet, or registration leaves a visible recovery message even after startup (13.873176ms)
+✔ insecure or service-worker-free browsers explain that play is possible but installation is unavailable (1.50613ms)
+✔ an older storage query cannot hide a newer successful persist or overwrite a failed request (7.392715ms)
+✔ real previous release can upgrade and roll back using complete isolated offline caches (2576.068151ms)
+✔ manual and focus patch checks preserve the current version and report waiting or failure without forcing activation (4.374115ms)
+✔ first-time installation reports long cache work, failure, and a later successful retry without duplicate listeners (1.51332ms)
+✔ cache progress comes only from the current installing worker and never replaces completion (1.172271ms)
+✔ slow ready callback never hides an already waiting verified patch (1.338329ms)
+✔ local-only launcher serves fixed app assets and denies unrelated paths and methods (871.671872ms)
+✔ launcher verifies a complete release and serves immutable files until a deliberate restart (1927.600092ms)
+✖ installed game verifies and explicitly applies an update without reinstallation or losing saved games (45350.1063ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 22
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47073.388173
+
+✖ failing tests:
+
+test at apps/client/test/solo-app-browser.test.mjs:80:1
+✖ an install failure stays readable and dismissible without blocking saved deck edits (11997.532441ms)
+  locator.tap: Timeout 8500ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '대전', exact: true })
+
+      at activate (/workspace/work/card-duel-t133/apps/client/test/solo-app-browser.test.mjs:103:43)
+      at openDeck (/workspace/work/card-duel-t133/apps/client/test/solo-app-browser.test.mjs:108:15)
+      at TestContext.<anonymous> (/workspace/work/card-duel-t133/apps/client/test/solo-app-browser.test.mjs:113:13) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '대전', exact: true })" ]
+  }
+
+test at apps/client/test/update-browser.test.mjs:40:1
+✖ installed game verifies and explicitly applies an update without reinstallation or losing saved games (45350.1063ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '슬롯 선택', exact: true })
+
+      at select (/workspace/work/card-duel-t133/apps/client/test/update-browser.test.mjs:82:64)
+      at async TestContext.<anonymous> (/workspace/work/card-duel-t133/apps/client/test/update-browser.test.mjs:90:25) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '슬롯 선택', exact: true })" ]
+  }

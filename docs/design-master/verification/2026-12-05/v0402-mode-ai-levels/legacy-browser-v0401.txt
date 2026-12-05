@@ -1,0 +1,37 @@
+✖ an install failure stays readable and dismissible without blocking saved deck edits (19147.465233ms)
+✖ installed game verifies and explicitly applies an update without reinstallation or losing saved games (41966.268501ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45451.865445
+
+✖ failing tests:
+
+test at apps/client/test/solo-app-browser.test.mjs:80:1
+✖ an install failure stays readable and dismissible without blocking saved deck edits (19147.465233ms)
+  locator.tap: Timeout 8500ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '대전', exact: true })
+
+      at activate (/workspace/work/card-duel-t133/apps/client/test/solo-app-browser.test.mjs:103:43)
+      at openDeck (/workspace/work/card-duel-t133/apps/client/test/solo-app-browser.test.mjs:108:15)
+      at TestContext.<anonymous> (/workspace/work/card-duel-t133/apps/client/test/solo-app-browser.test.mjs:113:13) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '대전', exact: true })" ]
+  }
+
+test at apps/client/test/update-browser.test.mjs:40:1
+✖ installed game verifies and explicitly applies an update without reinstallation or losing saved games (41966.268501ms)
+  locator.click: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for getByRole('button', { name: '슬롯 선택', exact: true })
+
+      at select (/workspace/work/card-duel-t133/apps/client/test/update-browser.test.mjs:82:64)
+      at async TestContext.<anonymous> (/workspace/work/card-duel-t133/apps/client/test/update-browser.test.mjs:90:25) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('button', { name: '슬롯 선택', exact: true })" ]
+  }

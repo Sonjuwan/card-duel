@@ -1,0 +1,14 @@
+6:39:31 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+6:39:32 PM [vite] (client) [optimizer] scanning dependencies...
+✔ Dawn journey saves keep slots separate and settle a pending battle once (10524.952265ms)
+6:39:43 PM [vite] (client) [optimizer] scanning dependencies...
+✔ Dawn restores a played turn and atomically settles an engine victory (7379.648943ms)
+✔ D389 creates real ranked and practice checkpoints across all 25 honor ranks (8071.168876ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26929.730082

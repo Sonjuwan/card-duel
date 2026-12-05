@@ -1,0 +1,10 @@
+✔ D389 retry reassigns the stage level and the first boss grants the unchanged reward (30251.541786ms)
+✔ D389 official arena menu creates rank 3 battles at the same Lv.22 and opens target practice (15065.74627ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46208.883134

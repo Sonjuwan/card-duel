@@ -1,0 +1,31 @@
+✔ install package embeds actual game and includes content-checked manifest resources (7960.254378ms)
+✔ candidate downloads only missing, modified or damaged active-release assets (1314.621733ms)
+✔ service worker completes precache, preserves old release until activation, then serves exact offline game (2671.56254ms)
+✔ an optional song is verified on demand and supports offline media seeking (1042.385067ms)
+✔ interrupted or mixed patch never deletes old active version or activates partial assets (1468.019528ms)
+✔ an exact cached release can reinstall offline and a partial repair never deletes its valid assets (2721.854099ms)
+✔ the installing worker reuses verified bytes but a restarted worker rechecks them (618.525469ms)
+✔ a corrupted cached game or stylesheet is never served, but the exact release can repair it (1846.865631ms)
+✔ activation deletes only known previous active cache, preserving an overlapping future patch and legacy caches (1316.503641ms)
+✔ two complete releases coexist while a patch waits and an offline reload serves only the active release (774.57251ms)
+✔ storage durability is requested only on user action and reports the browser decision (4.84496ms)
+✔ missing game module, stylesheet, or registration leaves a visible recovery message even after startup (7.090856ms)
+✔ insecure or service-worker-free browsers explain that play is possible but installation is unavailable (1.633871ms)
+✔ an older storage query cannot hide a newer successful persist or overwrite a failed request (3.604186ms)
+✔ real previous release can upgrade and roll back using complete isolated offline caches (1583.930263ms)
+✔ manual and focus patch checks preserve the current version and report waiting or failure without forcing activation (6.079776ms)
+✔ first-time installation reports long cache work, failure, and a later successful retry without duplicate listeners (1.729575ms)
+✔ cache progress comes only from the current installing worker and never replaces completion (2.19504ms)
+✔ slow ready callback never hides an already waiting verified patch (1.697436ms)
+✔ local-only launcher serves fixed app assets and denies unrelated paths and methods (403.052461ms)
+✔ launcher verifies a complete release and serves immutable files until a deliberate restart (1445.828182ms)
+✔ installable PWA identifies the actual compiled binary rather than an arbitrary candidate number (2993.045667ms)
+✔ verified installer includes core resources and an independently cached score and a clear install warning without overwriting an existing ZIP (16655.427584ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25723.637399

@@ -1,0 +1,25 @@
+✔ D352/D389 actual new battles at stages 1–8 (111981.12765ms)
+ℹ stage 1 regular Lv.15 · Where the Road Begins · 479.96 s
+ℹ stage 1 boss Lv.15
+ℹ stage 2 regular Lv.15 · Sunset Plains · 329.68 s
+ℹ stage 2 boss Lv.15
+ℹ stage 3 regular Lv.15 · Crossing the Moor · 479.46 s
+ℹ stage 3 boss Lv.15
+ℹ stage 4 regular Lv.16 · Village Consort · 214.80 s
+ℹ stage 4 boss Lv.16
+ℹ stage 5 regular Lv.16 · Truth in the Stones · 373.39 s
+ℹ stage 5 boss Lv.16
+ℹ stage 6 regular Lv.16 · Marsh Lights · 389.34 s
+ℹ stage 6 boss Lv.16
+ℹ stage 7 regular Lv.17 · Adventure · 277.58 s
+ℹ stage 7 boss Lv.17
+ℹ stage 8 regular Lv.17 · Industrious Ferret · 217.34 s
+ℹ stage 8 boss Lv.17
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113103.639696

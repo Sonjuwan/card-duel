@@ -2,7 +2,7 @@
   "decisionId": "D389",
   "taskId": "T133",
   "status": "CONFIRMED",
-  "implementationStatus": "DOCUMENTED",
+  "implementationStatus": "VERIFIED",
   "supersedesAiAssignments": [
     "D386",
     "D388"
@@ -29,6 +29,21 @@
       19,
       20,
       20
+    ],
+    "legacyRouteStageLevels": [
+      15,
+      15,
+      15,
+      16,
+      16,
+      17,
+      17,
+      17,
+      18,
+      19,
+      19,
+      20,
+      20
     ]
   },
   "arena": {
@@ -49,5 +64,21 @@
     "초원길 XP·보상·해금",
     "투기장 명예 점수·보상·지역 상하한",
     "기존 AI 연구·시험 난이도"
+  ],
+  "deployment": {
+    "gameVersion": "v0.402.0",
+    "cardVersion": "v0.34.0",
+    "designCommit": "1751ff6e5b7bff9d3dab7ef60620ddc8322e89c2",
+    "sourceCommit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+    "deploymentCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+    "branch": "release/v0.402.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "6b83191adc4a1c256ed311b7add01364fd5ca3af3d12b4e84018e09c09bb99f0",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47505701932",
+    "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md"
+  },
+  "pending": [
+    "Android Chrome·iPhone Safari 실기 및 OS 독립 설치 앱 실행 미확인",
+    "모험 입문·중후반 체감 난이도는 T021에서 추적"
   ]
 }

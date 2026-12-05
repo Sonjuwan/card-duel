@@ -1,0 +1,10 @@
+✔ D389 public Prairie stage 1 regular and stage 15 boss reach levels 15 and 20 (34866.298385ms)
+✔ D389 public arena reaches levels 21 and 25 and plays an AI turn at Lv.25 (21475.347184ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57184.863831

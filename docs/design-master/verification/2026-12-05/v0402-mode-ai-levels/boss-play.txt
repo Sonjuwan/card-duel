@@ -1,0 +1,10 @@
+✔ D389 first boss plays a real Lv.15 match using the saved boss deck and hero power (31389.993963ms)
+ℹ {"power":"방패 교대","exclusives":["검문 틈 · 통행증 선발 (전사)","두 줄 검문 · 통행증 호위 (전사)","두 줄 검문 · 통행증 호위 (드루이드)","통행 차단 · 통행증 대응 (해적)"],"observed":[{"turn":5,"player":1,"message":"영웅 능력: 방패 교대"}]}
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31933.595202

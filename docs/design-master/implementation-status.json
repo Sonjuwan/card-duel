@@ -4379,12 +4379,30 @@
       "id": "I259",
       "decisionId": "D389",
       "taskId": "T133",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
       "area": "모험·투기장 AI",
-      "scope": "새 모험 일반전·소보스·연습전은 스테이지에 따라 Lv.15~20, 투기장 랭크전·연습전은 명예 등급군에 따라 Lv.21~25를 적용한다. 진행 중인 전투는 저장된 난이도로 이어간다.",
-      "evidence": "ai/d389-mode-ai-levels.json",
-      "baselineSource": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc"
+      "scope": "초원길 일반전·소보스 30개에 Lv.15~20, 투기장 명예 등급 25개의 랭크전·연습전 50개에 Lv.21~25를 확인했다. 공식 v0.401.0의 모험 Lv.8과 투기장 Lv.5 진행 경기를 v0.402.0으로 업데이트한 뒤 저장 삭제 없이 오프라인에서 이어갔다.",
+      "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md",
+      "baselineSource": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+      "sourceCommit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+      "deploymentCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+      "deployment": {
+        "gameVersion": "v0.402.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "1751ff6e5b7bff9d3dab7ef60620ddc8322e89c2",
+        "sourceCommit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+        "deploymentCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+        "branch": "release/v0.402.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "6b83191adc4a1c256ed311b7add01364fd5ca3af3d12b4e84018e09c09bb99f0",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47505701932",
+        "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md"
+      },
+      "pending": [
+        "Android Chrome·iPhone Safari 실기 및 OS 독립 설치 앱 실행 미확인",
+        "모험 입문·중후반 체감 난이도는 T021에서 추적"
+      ]
     },
     {
       "id": "I260",
