@@ -1107,4 +1107,4 @@ I258 · T132 · D388 · VERIFIED · v0.401.0. IndexedDB와 실제 경기 생성 
 
 I259 · T133 · D389 · VERIFIED · v0.402.0. 초원길 일반전·소보스 30개에 Lv.15~20, 투기장 명예 등급 25개의 랭크전·연습전 50개에 Lv.21~25를 확인했다. 공식 v0.401.0의 모험 Lv.8과 투기장 Lv.5 진행 경기를 v0.402.0으로 업데이트한 뒤 저장 삭제 없이 오프라인에서 이어갔다. [정식 검증](verification/2026-12-05/v0402-mode-ai-levels/README.md)
 
-I260 · T134 · D390 · DOCUMENTED. 기획 확정, 게임 반영 대기. [재배치 명세](cards/d390-priest-projection-placement.json)
+I260 · T134 · D390 · VERIFIED · v0.403.0. 침묵은 기본 초기 해금, 영혼의 투영은 일반 등급과 바람의 목초지 첫 격파 보상으로 적용했다. 신규 슬롯의 도감·덱 편집·보상 미리보기 및 실제 지급, 구 슬롯의 보유 카드·덱·진행 경기 보존과 중복 지급 방지를 공개 PWA에서 확인했다. [정식 검증](verification/2026-12-05/v0403-priest-unlocks/README.md)

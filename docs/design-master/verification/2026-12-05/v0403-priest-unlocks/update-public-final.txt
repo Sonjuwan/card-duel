@@ -1,0 +1,2 @@
+v0.402.0 ready: Prairie stage 2 already cleared, old Priest deck and stage 3 battle saved
+{"version":"0.402.0 → 0.403.0","offline":true,"cleared":2,"stage":3,"oldDeckPreserved":true,"projectionUsable":true,"checkpointIdentical":true}

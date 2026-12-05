@@ -3412,7 +3412,7 @@
       "decisionId": "D390",
       "area": "사제 카드",
       "title": "영혼의 투영과 침묵 등급·해금 맞교환",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "doc": "CARD_DESIGN.md",
       "acceptance": "사제 영혼의 투영(mental_glimpse)을 기본에서 일반으로 옮겨 2스테이지 바람의 목초지 사제 보상으로 배치한다. 그 자리의 침묵(silencing_rune)을 기본 초기 해금으로 옮긴다. 카드 ID·효과·비용·직업 25장과 기존 획득 기록을 보존한다.",
       "evidence": "cards/d390-priest-projection-placement.json",
@@ -3420,9 +3420,32 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t134-priest-unlocks",
         "designCommit": "05a90dca3f83a38784d97d988b57795e7d17c757",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "D390 사제 두 카드의 등급·초기 및 2스테이지 해금, 기존 보유·덱 유지 및 정식 배포"
-      }
+      },
+      "verification": "침묵은 기본 초기 해금, 영혼의 투영은 일반 등급과 바람의 목초지 첫 격파 보상으로 적용했다. 신규 슬롯의 도감·덱 편집·보상 미리보기 및 실제 지급, 구 슬롯의 보유 카드·덱·진행 경기 보존과 중복 지급 방지를 공개 PWA에서 확인했다.",
+      "implementation": {
+        "commit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+        "deployCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+        "branch": "release/v0.403.0",
+        "tests": "침묵은 기본 초기 해금, 영혼의 투영은 일반 등급과 바람의 목초지 첫 격파 보상으로 적용했다. 신규 슬롯의 도감·덱 편집·보상 미리보기 및 실제 지급, 구 슬롯의 보유 카드·덱·진행 경기 보존과 중복 지급 방지를 공개 PWA에서 확인했다.",
+        "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md"
+      },
+      "deployment": {
+        "gameVersion": "v0.403.0",
+        "cardVersion": "v0.35.0",
+        "designCommit": "eda8d5262dccba6d8282e7717f61d25da8ba14d8",
+        "sourceCommit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+        "deploymentCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+        "branch": "release/v0.403.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "611967b5a792ae42ba025b4309ba58b2c2581c3bf55597b079e60e5b8d5ce52e",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47507654680",
+        "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md"
+      },
+      "pending": [
+        "Android·iPhone 실기 및 OS 독립 설치 앱 실행 미확인"
+      ]
     }
   ]
 }

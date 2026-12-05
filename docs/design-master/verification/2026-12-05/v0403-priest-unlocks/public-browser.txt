@@ -1,0 +1,11 @@
+✔ D390 a fresh slot shows Silence in Basic and keeps Projection out of the deck editor (13108.035829ms)
+✔ D390 real stage 2 settlement aligns preview, first-clear reward, collection and deck editing (25731.114194ms)
+✔ D390 an old pre-clear slot retains Projection through a single migration (8722.204493ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48368.850831

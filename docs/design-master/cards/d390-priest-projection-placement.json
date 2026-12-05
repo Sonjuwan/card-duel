@@ -2,7 +2,7 @@
   "decisionId": "D390",
   "taskId": "T134",
   "status": "CONFIRMED",
-  "implementationStatus": "DESIGN_ONLY",
+  "implementationStatus": "VERIFIED",
   "changes": {
     "mental_glimpse": {
       "name": "영혼의 투영",
@@ -17,5 +17,35 @@
       "rewardStage": null
     }
   },
-  "migration": "기존 보유 카드·덱을 유지하고, 기본 카드 및 이미 완료한 2스테이지 보상을 소급 보장한다."
+  "migration": "기존 보유 카드·덱을 유지하고, 기본 카드 및 이미 완료한 2스테이지 보상을 소급 보장한다.",
+  "deployment": {
+    "gameVersion": "v0.403.0",
+    "cardVersion": "v0.35.0",
+    "designCommit": "eda8d5262dccba6d8282e7717f61d25da8ba14d8",
+    "sourceCommit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+    "deploymentCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+    "branch": "release/v0.403.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "611967b5a792ae42ba025b4309ba58b2c2581c3bf55597b079e60e5b8d5ce52e",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47507654680",
+    "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md"
+  },
+  "pending": [
+    "Android·iPhone 실기 및 OS 독립 설치 앱 실행 미확인"
+  ],
+  "comparison": {
+    "from": "v0.34.0",
+    "to": "v0.35.0",
+    "changedFields": [
+      "silencing_rune.rarity",
+      "mental_glimpse.rarity"
+    ],
+    "priestCounts": {
+      "basic": 10,
+      "common": 6,
+      "rare": 5,
+      "epic": 3,
+      "legendary": 1
+    }
+  }
 }

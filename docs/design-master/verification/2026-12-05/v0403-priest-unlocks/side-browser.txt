@@ -1,0 +1,13 @@
+✔ D386/D387 migrate legacy XP and settle one new win — desktop (29795.056155ms)
+ℹ legacy 200/300 → 2000/3000 → 2100/3000
+✔ D386/D387 migrate legacy XP and settle one new win — mobile (25962.696979ms)
+ℹ legacy 290/300 → 2900/3000 → 3000/3000
+✔ D389 official arena menu creates rank 3 battles at the same Lv.22 and opens target practice (14488.452869ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71122.578919
