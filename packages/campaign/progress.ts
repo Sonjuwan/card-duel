@@ -1,4 +1,5 @@
 import {dawnCrossroads,dawnRank,dawnStages,dawnRewardIds} from './design.ts';
+import {adventureAiLevel,arenaAiLevel} from './difficulty.ts';
 import {adventureOpponent,arenaOpponent} from './opponents.ts';
 import {hasDawnOpponentTuning} from './opponent-ai.ts';
 
@@ -71,22 +72,20 @@ function battleFor(state:DawnProgress,mode:DawnMode,serial:number,requestedStage
   if(!practice&&(view.complete||mode==='adventure'&&state.regularWins===view.stage.general_required_wins||
     mode==='arena'&&view.rankLocked||mode==='boss'&&!view.bossReady))throw new Error('현재 진행 상태에서는 이 전투를 시작할 수 없습니다.');
   const s=String(stage).padStart(2,'0'),playerUnlockIndex=dawnUnlockIndex(state);
-  let deckId:string,aiLevel:number;
+  const arena=isDawnArena(mode);
+  const aiLevel=arena?arenaAiLevel(view.rank.index):adventureAiLevel(stage,dawnStages.length);
+  let deckId:string;
   if(mode==='adventure'||mode==='adventurePractice'){
     const ai=adventureOpponent(state.seed,stage,practice?serial%36:state.regularWins,practice?0:state.regularAttempts);
     deckId=`adv_s${s}_${ai.slot}`;
-    aiLevel=stageAt(stage).ai_level;
-  }else if(isDawnArena(mode)){
+  }else if(arena){
     deckId=arenaOpponent(state.seed,practice?serial:state.arenaAttempts).slot;
-    aiLevel=view.rank.ai_profile_level;
   }else{
     deckId=view.stage.boss.deck_id;
-    aiLevel=view.stage.boss_ai_level;
   }
-  const revised=!isDawnArena(mode);
   return {id:`${state.slot}:${state.seed}:${serial}`,mode,stage,deckId,playerUnlockIndex,aiLevel,
     seed:(Math.imul(state.seed^0x9747b28c,1664525)+Math.imul(serial,1013904223))>>>0,
-    ...(revised?{opponentRevision:2 as const}:{})};
+    ...(arena?{}:{opponentRevision:2 as const})};
 }
 export function startDawnBattle(state:DawnProgress,mode:DawnMode,stage?:number,pirate=false):DawnProgress{
   if(!modes.includes(mode))throw new Error('잘못된 모험 전투 모드');
@@ -160,8 +159,11 @@ export function validateDawnProgress(raw:unknown,slot:DawnSlot):DawnProgress{
       const legacyTuning=revision===1&&(expected.mode==='adventure'||expected.mode==='adventurePractice')&&hasDawnOpponentTuning(expected.stage);
       const pirateRevision=revision===3&&/(?:^|_)c3_a/.test(expected.deckId);
       if(revision!==undefined&&revision!==expected.opponentRevision&&!legacyTuning&&!pirateRevision)throw invalid();
+      const legacyLevel=isDawnArena(expected.mode)?view.rank.ai_profile_level:
+        expected.mode==='boss'?stage.boss_ai_level:stageAt(expected.stage).ai_level;
       for(const key of Object.keys(expected) as (keyof DawnBattle)[]){
-        if(key!=='opponentRevision'&&v.battle[key]!==expected[key])throw invalid();
+        if(key==='opponentRevision'||key==='aiLevel'&&v.battle.aiLevel===legacyLevel)continue;
+        if(v.battle[key]!==expected[key])throw invalid();
       }
     }catch{throw invalid();}
   }

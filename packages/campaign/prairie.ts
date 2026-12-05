@@ -1,5 +1,6 @@
 import portraits from '../../data/prairie/d190-portraits.json' with {type:'json'};
 import manifest from '../../data/prairie/d184.json' with {type:'json'};
+import {adventureAiLevel} from './difficulty.ts';
 import {createCatalog,HERO_TOKENS,validateDeck} from '../engine/src/index.ts';
 import type {BotDifficulty,Card,Catalog,Deck,Effect,HeroClass,HeroPower,TargetRule} from '../engine/src/index.ts';
 import type {GameSeatOptions} from '../engine/src/engine.ts';
@@ -18,7 +19,7 @@ export function prairieStage(id:number){
   return stage;
 }
 export function prairieAiLevel(stage:number):BotDifficulty{
-  return prairieStage(stage).id as BotDifficulty;
+  return adventureAiLevel(prairieStage(stage).id);
 }
 export function prairieOwned(progress:PrairieProgress,catalog?:Catalog){
   const owned=[...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)];

@@ -93,7 +93,7 @@ test('Dawn restores a played turn and atomically settles an engine victory',{tim
   }
 });
 
-test('D388 creates real ranked and practice checkpoints across all 25 honor ranks',{timeout:90000},async()=>{
+test('D389 creates real ranked and practice checkpoints across all 25 honor ranks',{timeout:90000},async()=>{
   const server=await createServer({configFile:false,server:{host:'127.0.0.1',port:0}});
   await server.listen(0);
   const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
@@ -113,7 +113,7 @@ test('D388 creates real ranked and practice checkpoints across all 25 honor rank
       const raw=await (await fetch('/data/cards/v0.34.0.json')).json(),hash='b'.repeat(64);
       data.loadPublicCatalog(raw,hash,true);
       const base=data.catalog;
-      const name='t132-arena-ranks',store=new DawnSaveStore(name);
+      const name='t133-arena-ranks',store=new DawnSaveStore(name);
       await store.startJourney(1,198);
       const db=await new Promise((resolve,reject)=>{
         const request=indexedDB.open(name);
@@ -166,7 +166,7 @@ test('D388 creates real ranked and practice checkpoints across all 25 honor rank
       return {rows,win:win.rankPoints,loss:loss.rankPoints,floor:floor.rankPoints,draw:draw.rankPoints,cap:cap.rankPoints,
         locked,practice:[practice.rankPoints-cap.rankPoints,practice.stageXp-cap.stageXp,practice.activityXp-cap.activityXp]};
     });
-    const expected=[1,1,2,2,3,3,4,5,5,6,6,7,8,8,9,9,10,10,11,12,12,13,13,14,15];
+    const expected=[21,21,21,21,21,22,22,22,22,22,23,23,23,23,23,24,24,24,24,24,25,25,25,25,25];
     assert.deepEqual(result.rows,expected.map((lv,i)=>[i,['arena',lv,lv,lv],['arenaPractice',lv,lv,lv]]));
     assert.deepEqual({...result,rows:undefined},{rows:undefined,win:12,loss:2,floor:14,draw:13,cap:14,locked:true,practice:[0,0,0]});
   }finally{

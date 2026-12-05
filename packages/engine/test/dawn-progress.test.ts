@@ -80,6 +80,25 @@ test('XP caps, receipts, quest overflow and arena floor are enforced',()=>{
   assert.equal(play(progress,'arena','draw').rankPoints,14);
   assert.equal(play(progress,'adventure','loss').regularWins,0);
 });
+test('D389 assigns new Dawn battles by mode and validates old tickets at their saved levels',()=>{
+  for(const stage of [dawnStages[0],dawnStages.at(-1)!]){
+    const progress={...ready(),stage:stage.id,conquered:Array.from({length:stage.id-1},(_,index)=>index+1),
+      rankPoints:dawnStages[stage.id-2]?.arena_cumulative_points_required??0};
+    const expected=stage.id===1?15:20;
+    const bossReady={...progress,rankPoints:stage.arena_cumulative_points_required,
+      regularWins:stage.general_required_wins,stageXp:stage.xp_required};
+    for(const [state,mode,level,legacy] of [[progress,'adventure',expected,stage.ai_level],
+      [progress,'adventurePractice',expected,stage.ai_level],[bossReady,'boss',expected,stage.boss_ai_level],
+      [progress,'arena',stage.id===1?21:25,dawnRank(progress.rankPoints).ai_profile_level],
+      [progress,'arenaPractice',stage.id===1?21:25,dawnRank(progress.rankPoints).ai_profile_level]] as const){
+      const started=startDawnBattle(state,mode);
+      assert.equal(started.battle!.aiLevel,level);
+      const legacySave={...started,battle:{...started.battle!,aiLevel:legacy}};
+      assert.equal(validateDawnProgress(legacySave,1).battle!.aiLevel,legacy);
+      assert.throws(()=>validateDawnProgress({...legacySave,battle:{...legacySave.battle,aiLevel:0}},1));
+    }
+  }
+});
 test('campaign and arena independently cover each combination, with five distinct retry variants',()=>{
   for(const stage of dawnStages){
     const order=adventureOrder(2250,stage.id);

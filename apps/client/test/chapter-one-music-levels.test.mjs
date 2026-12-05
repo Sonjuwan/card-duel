@@ -101,14 +101,14 @@ async function openBrowser(t,mobile){
 }
 
 for(const [first,last,mobile] of [[1,8,false],[9,15,true]]){
-  test(`D352/D386 actual new battles at stages ${first}–${last}`,{timeout:300000},async t=>{
+  test(`D352/D389 actual new battles at stages ${first}–${last}`,{timeout:300000},async t=>{
     const game=await openBrowser(t,mobile);
     await game.home();
     for(let stage=first;stage<=last;stage++){
       for(const boss of [false,true]){
         await game.seed(stage,boss);
         await game.home();await game.reach();await game.choose(boss);
-        const {pending}=await game.read(),expected=stage;
+        const {pending}=await game.read(),expected=[15,15,15,16,16,16,17,17,17,18,18,19,19,20,20][stage-1];
         assert.equal(pending.ticket.kind,boss?'boss':'regular');
         assert.equal(pending.checkpoint.input.difficulty,expected);
         assert.equal(pending.checkpoint.input.practiceOpponentDeck.cards.length,30);
@@ -198,11 +198,11 @@ test('D352 the PWA caches a played track and restores existing battle offline',{
   await game.shot('offline-stage-04');
 });
 
-test('D353 first boss plays a real Lv.1 match using the saved boss deck and hero power',{timeout:230000},async t=>{
+test('D389 first boss plays a real Lv.15 match using the saved boss deck and hero power',{timeout:230000},async t=>{
   const game=await openBrowser(t,false),{page,button,act}=game;
   await game.home();await game.seed(1,true);await game.home();await game.reach();await game.choose(true);
   const start=(await game.read()).pending;
-  assert.equal(start.checkpoint.input.difficulty,1);
+  assert.equal(start.checkpoint.input.difficulty,15);
   const power=start.checkpoint.input.campaignSeats[1].power.name;
   const exclusives=prairieStage(1).cards.filter(card=>start.ticket.exclusiveIds.includes(card.id)).map(card=>card.name);
   await act(button(/^확정/));
@@ -217,11 +217,11 @@ test('D353 first boss plays a real Lv.1 match using the saved boss deck and hero
     if(await minion.isVisible())await minion.press('Enter');
     await act(button('턴 종료'));
     const after=await game.read();
-    assert.equal(after.pending?.checkpoint.input.difficulty,1);
+    assert.equal(after.pending?.checkpoint.input.difficulty,15);
   }
   assert.ok(observed.length,`Boss had no observed exclusive or power play: ${[power,...exclusives].join(', ')}`);
   t.diagnostic(JSON.stringify({power,exclusives,observed}));
-  await game.shot('first-boss-level-1');
+  await game.shot('first-boss-level-15');
 });
 
 test('D352 live stage 4 score continues through a turn and stage 12 signal is in the mix',{timeout:130000},async t=>{
@@ -259,7 +259,7 @@ test('D352 live stage 4 score continues through a turn and stage 12 signal is in
   await game.shot('stage-12-railing');
 });
 
-test('D353 retry reassigns the chapter level and the first boss grants the unchanged reward',{timeout:130000},async t=>{
+test('D389 retry reassigns the stage level and the first boss grants the unchanged reward',{timeout:130000},async t=>{
   const game=await openBrowser(t,true),{page,button,act}=game;
   await game.home();await game.seed(1,true);await game.home();await game.reach();await game.choose(true);
   const original=(await game.read()).pending;
@@ -272,7 +272,7 @@ test('D353 retry reassigns the chapter level and the first boss grants the uncha
   assert.equal((await game.read()).progress.xp,prairieStage(1).xp);
   await game.choose(true);
   assert.equal((await game.read()).pending.ticket.attempt,original.ticket.attempt+1);
-  assert.equal((await game.read()).pending.checkpoint.input.difficulty,1);
+  assert.equal((await game.read()).pending.checkpoint.input.difficulty,15);
   await act(button(/^확정/));await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor();
   // Exercise a win through the real engine's next fatigue draw from an
   // isolated endgame checkpoint with the same ticket, difficulty and deck.
@@ -624,11 +624,11 @@ test('D387 an already unlocked legacy boss stays open and migrates once across t
   const migrated=await game.read();
   assert.deepEqual([migrated.schema,migrated.progress.xp,migrated.progress.cleared],[2,5000,7]);
   await game.choose(true);
-  assert.equal((await game.read()).pending.checkpoint.input.difficulty,8);
+  assert.equal((await game.read()).pending.checkpoint.input.difficulty,17);
   await other.close();
 });
 
-test('D388 official arena menu creates rank 3 battles at the same Lv.5 and opens target practice',{timeout:110000},async t=>{
+test('D389 official arena menu creates rank 3 battles at the same Lv.22 and opens target practice',{timeout:110000},async t=>{
   const game=await openBrowser(t,true),{page,button,act}=game;
   await page.setViewportSize({width:844,height:390});
   await game.home();
@@ -656,16 +656,16 @@ test('D388 official arena menu creates rank 3 battles at the same Lv.5 and opens
     return database('get');
   };
   for(const [label,mode,points,lv] of [
-    ['덱 선택','arena',100,5],
-    ['연습전 덱 선택','arenaPractice',100,5],
-    ['덱 선택','arenaPractice',128,6],
+    ['덱 선택','arena',100,22],
+    ['연습전 덱 선택','arenaPractice',100,22],
+    ['덱 선택','arenaPractice',128,22],
   ]){
     await game.home();
     await database('put',{schema:1,slot:1,seed:123,stage:5,conquered:[1,2,3,4],stageXp:0,carryXp:0,rewardedWins:0,
       activityXp:0,regularWins:0,regularAttempts:0,arenaAttempts:0,rankPoints:points,nextBattle:1,speed:'normal'});
     const saved=await open(label);
     assert.deepEqual([saved.rankPoints,saved.battle.mode,saved.battle.aiLevel,saved.checkpoint.input.difficulty],[points,mode,lv,lv]);
-    if(points===100&&mode==='arena')await game.shot('t132-arena-rank-3');
+    if(points===100&&mode==='arena')await game.shot('t133-arena-rank-3');
   }
 });
 
