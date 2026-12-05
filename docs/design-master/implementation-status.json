@@ -4295,6 +4295,16 @@
         "ui/d386-ai-test-menu.json"
       ],
       "baselineSource": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed"
+    },
+    {
+      "id": "I257",
+      "decisionId": "D387",
+      "taskId": "T132",
+      "area": "스토리 경험치",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "새 단위 및 지역별 목표를 기획서에 반영하고 필요 승수를 대조했다. 게임 적용·구 저장 호환 검증·배포 대기.",
+      "evidence": "prairie/d370-story-xp.json"
     }
   ]
 }

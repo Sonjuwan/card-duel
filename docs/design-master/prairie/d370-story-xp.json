@@ -1,10 +1,11 @@
 {
-  "decisionId": "D386",
+  "decisionId": "D387",
   "taskId": "T132",
   "relatedDecisionIds": [
     "D370",
     "D372",
-    "D378"
+    "D378",
+    "D386"
   ],
   "status": "CONFIRMED",
   "implementationStatus": "DOCUMENTED",
@@ -16,7 +17,7 @@
         2,
         3
       ],
-      "requiredPerStage": 300,
+      "requiredPerStage": 3000,
       "regularWinsFromZero": 30
     },
     {
@@ -25,7 +26,7 @@
         5,
         6
       ],
-      "requiredPerStage": 400,
+      "requiredPerStage": 4000,
       "regularWinsFromZero": 40
     },
     {
@@ -34,7 +35,7 @@
         8,
         9
       ],
-      "requiredPerStage": 500,
+      "requiredPerStage": 5000,
       "regularWinsFromZero": 50
     },
     {
@@ -43,7 +44,7 @@
         11,
         12
       ],
-      "requiredPerStage": 600,
+      "requiredPerStage": 6000,
       "regularWinsFromZero": 60
     },
     {
@@ -52,15 +53,15 @@
         14,
         15
       ],
-      "requiredPerStage": 700,
+      "requiredPerStage": 7000,
       "regularWinsFromZero": 70
     }
   ],
-  "totalRequiredXp": 7500,
-  "regularWinXp": 10,
+  "totalRequiredXp": 75000,
+  "regularWinXp": 100,
   "lossOrDrawXp": 0,
   "regularWinsFromZero": 750,
-  "progress": "지역 목표·누적 XP·클리어·이미 열린 소보스·지급 카드·진행 중 도전을 보존한다. 기존 정식판 저장의 XP는 재계산하거나 환산하지 않는다. 지도와 다음 상대 판정은 동일한 고정 목표를 사용한다.",
+  "progress": "누적 진행률·남은 승수·클리어·열린 소보스·지급 카드와 진행 중 도전을 보존한다. 구 단위(목표 300~700)의 누적 지역 XP는 새 단위에서 10배에 해당한다. 저장 형식 또는 단위 기준으로 구분해 재접속·복원 시 중복 환산하지 않는다. 지도·정산·소보스 입장은 같은 단위를 쓴다.",
   "settlement": "승리당 지급은 한 번이며 목표를 초과한 부분은 적립되지 않는다. 패배·무승부는 0이고 소보스 첫 격파와 카드 지급은 기존 규칙을 따른다.",
   "unaffected": "계정·직업·투기장·퀘스트·카드 해금 비용과 지급 XP, 마지막 대보스의 별도 XP 없는 입장 조건",
   "developmentOption": {
@@ -68,9 +69,10 @@
     "legacyPreference": "이전 저장의 켜짐·꺼짐은 새 정산에 효력이 없다."
   },
   "checks": [
-    "200/300 XP에서 과거 가속값이 켜진 슬롯도 다음 일반전 승리 후 210/300. 재접속과 중복 정산에서 지급은 1회.",
-    "300/300과 개방된 소보스·보상 카드를 보존한다.",
-    "10배 버튼과 +100 정산 경로를 제거한다."
+    "일반전 승리 +100, 패배·무승부 +0. 기존 가속 켜짐·꺼짐에 관계없이 같은 보상.",
+    "구 저장 200/300은 새 단위 2,000/3,000. 재접속 후 그대로이며 다음 일반전 승리 시 2,100/3,000.",
+    "구 저장 290/300은 승리 1회 후 3,000/3,000. 이미 300/300인 슬롯의 소보스 입장·진행 중 도전과 지급 카드를 보존한다.",
+    "모든 지역에서 정산 중복 방지와 목표 상한을 적용한다."
   ],
   "previousDesign": {
     "decisionId": "D378",
@@ -87,5 +89,6 @@
       "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
       "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
     }
-  }
+  },
+  "previousDecisionRecord": "https://github.com/Sonjuwan/card-duel/blob/26bc42b5835ecec6e2e0aba01b31c4995e870435/docs/design-master/prairie/d370-story-xp.json"
 }
