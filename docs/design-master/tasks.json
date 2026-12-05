@@ -3316,7 +3316,7 @@
       "decisionId": "D386",
       "area": "스토리 진행·메뉴·모험 AI",
       "title": "스토리 XP 가속 제거·AI 테스트 명칭·스테이지별 AI Lv.1~15",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "ADVENTURE_DESIGN.md",
       "evidence": "prairie/d353-chapter-one-ai-levels.json",
       "relatedEvidence": [
@@ -3329,7 +3329,14 @@
         "D387",
         "D388"
       ],
-      "order": "orders/2026-12-05-story-xp-and-ai-levels.md"
+      "order": "orders/2026-12-05-story-xp-and-ai-levels.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t132-story-xp-ai-levels",
+        "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea",
+        "status": "IN_PROGRESS",
+        "scope": "D386·D387 구현, D388 실제 전투 생성 회귀 및 정식 배포"
+      }
     }
   ]
 }
