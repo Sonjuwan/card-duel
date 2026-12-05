@@ -2,7 +2,7 @@
   "decisionId": "D386",
   "taskId": "T132",
   "status": "CONFIRMED",
-  "implementationStatus": "DOCUMENTED",
+  "implementationStatus": "VERIFIED",
   "chapter": 1,
   "name": "여명의 길목",
   "relatedDecisions": [
@@ -95,7 +95,20 @@
     }
   },
   "pending": [
-    "일반전·소보스 30개 배정 및 기존 전투 복원 검증",
-    "T021 실제 입문·중후반 난이도 관찰"
-  ]
+    "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+    "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+  ],
+  "deployment": {
+    "gameVersion": "v0.401.0",
+    "cardVersion": "v0.34.0",
+    "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+    "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+    "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+    "branch": "release/v0.401.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+    "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+    "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+  }
 }

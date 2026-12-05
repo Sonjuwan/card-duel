@@ -8,7 +8,7 @@
     "D386"
   ],
   "status": "CONFIRMED",
-  "implementationStatus": "DOCUMENTED",
+  "implementationStatus": "VERIFIED",
   "scope": "여명의 길목 15지역에서 소보스를 여는 지역 XP",
   "groups": [
     {
@@ -90,5 +90,21 @@
       "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
     }
   },
-  "previousDecisionRecord": "https://github.com/Sonjuwan/card-duel/blob/26bc42b5835ecec6e2e0aba01b31c4995e870435/docs/design-master/prairie/d370-story-xp.json"
+  "previousDecisionRecord": "https://github.com/Sonjuwan/card-duel/blob/26bc42b5835ecec6e2e0aba01b31c4995e870435/docs/design-master/prairie/d370-story-xp.json",
+  "deployment": {
+    "gameVersion": "v0.401.0",
+    "cardVersion": "v0.34.0",
+    "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+    "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+    "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+    "branch": "release/v0.401.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+    "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+    "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+  },
+  "pending": [
+    "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인"
+  ]
 }

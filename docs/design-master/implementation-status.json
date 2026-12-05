@@ -4285,38 +4285,95 @@
       "id": "I256",
       "decisionId": "D386",
       "taskId": "T132",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
       "area": "스토리 진행·메뉴·모험 AI",
-      "scope": "v0.400.0(카드 v0.34.0) 소스는 기타 메뉴의 10배 토글, 가속 시 +100, 개발자 모드 명칭 및 3스테이지당 AI 1단계 상승을 사용한다. 새 설계는 기록 완료, 게임 반영·검증·배포 대기.",
-      "evidence": "prairie/d353-chapter-one-ai-levels.json",
+      "scope": "초원길 15지역 일반전·소보스 30개 배정이 스테이지 번호와 일치했다. 공개 설정·화면·접근성에 AI 테스트를 표시하고 기존 시험 덱 주소에서 기존 덱을 열었다. 8번 기존 경기 Lv.3과 새 경기 Lv.8을 확인했다.",
+      "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
       "relatedEvidence": [
         "prairie/d370-story-xp.json",
         "ui/d386-ai-test-menu.json"
       ],
-      "baselineSource": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed"
+      "baselineSource": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+      "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+      "deployment": {
+        "gameVersion": "v0.401.0",
+        "cardVersion": "v0.34.0",
+        "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+        "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+        "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+        "branch": "release/v0.401.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+        "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+        "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+      },
+      "pending": [
+        "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+        "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+      ]
     },
     {
       "id": "I257",
       "decisionId": "D387",
       "taskId": "T132",
       "area": "스토리 경험치",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "새 단위 및 지역별 목표를 기획서에 반영하고 필요 승수를 대조했다. 게임 적용·구 저장 호환 검증·배포 대기.",
-      "evidence": "prairie/d370-story-xp.json"
+      "scope": "구 저장 200/300 → 2,000/3,000 → 2,100/3,000, 구 저장 290/300 → 2,900/3,000 → 3,000/3,000을 실제 정산했다. 이미 개방된 소보스, 클리어·카드 지급과 두 탭 재접속을 검증했다.",
+      "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+      "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+      "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+      "deployment": {
+        "gameVersion": "v0.401.0",
+        "cardVersion": "v0.34.0",
+        "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+        "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+        "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+        "branch": "release/v0.401.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+        "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+        "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+      },
+      "pending": [
+        "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+        "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+      ]
     },
     {
       "id": "I258",
       "decisionId": "D388",
       "taskId": "T132",
       "area": "투기장 AI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식 v0.400.0 소스에서 투기장 두 모드의 레벨 결정과 명예 25칸을 대조했다. D386·D387 구현과 통합한 후 게임 내 회귀 검증·정식 배포 대기.",
+      "scope": "IndexedDB와 실제 경기 생성 함수로 25개 명예 등급의 랭크전·연습전 50개 체크포인트를 확인했다. 승리 +2·패배 −1·무승부 0·연습전 0, 지역 상·하한 및 목표 도달 뒤 연습전을 검증했다.",
       "baselineSource": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
-      "evidence": "ai/d388-arena-rank-levels.json",
-      "order": "orders/2026-12-05-story-xp-and-ai-levels.md"
+      "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+      "order": "orders/2026-12-05-story-xp-and-ai-levels.md",
+      "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+      "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+      "deployment": {
+        "gameVersion": "v0.401.0",
+        "cardVersion": "v0.34.0",
+        "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+        "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+        "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+        "branch": "release/v0.401.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+        "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+        "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+      },
+      "pending": [
+        "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+        "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+      ]
     }
   ]
 }

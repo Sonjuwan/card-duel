@@ -81,6 +81,23 @@
     "entry": "packages/campaign/progress.ts",
     "displayRank": "packages/campaign/design.ts",
     "battleInput": "apps/client/src/dawn-duel.ts",
-    "status": "정식판 소스의 25칸과 두 전투 진입 분기를 대조함. T132 배포 시 동작 회귀 검증."
-  }
+    "status": "v0.401.0에서 명예 25등급의 랭크전·연습전 50개 체크포인트를 생성하고 공개 경로에서 대표 두 모드를 검증했다."
+  },
+  "implementationStatus": "VERIFIED",
+  "deployment": {
+    "gameVersion": "v0.401.0",
+    "cardVersion": "v0.34.0",
+    "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+    "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+    "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+    "branch": "release/v0.401.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+    "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+    "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+  },
+  "pending": [
+    "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인"
+  ]
 }
