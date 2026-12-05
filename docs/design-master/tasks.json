@@ -3171,55 +3171,90 @@
       ],
       "area": "상대 AI",
       "title": "상대 턴 첫 판단과 연속 카드 간격",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "AI_DESIGN.md",
       "acceptance": "같은 보통 속도에서 첫 행동 5종, 짧은 카드 3장 연속, 긴 연출 뒤 다음 카드, 스토리 말풍선이 겹치는 경우에 각 시작·종료 시각을 기록한다.",
       "evidence": "battle/d381-d385-combat-readability.json",
-      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md"
+      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "IN_PROGRESS",
+        "scope": "상대 턴 첫 판단과 연속 카드 간격"
+      }
     },
     {
       "id": "T128",
       "decisionId": "D382",
       "area": "전투 연출",
       "title": "카드와 투사체의 준비를 눈으로 읽을 수 있게 확대",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "844×390과 큰 화면에서 일반 소환, 얼음 화살, 마법사 영능, 근접, 원거리, 광역과 신비한 화살 3발을 검증한다. 모든 준비가 빈 대기 대신 실제 화면에 보이고 피해는 명중과 일치한다.",
       "evidence": "battle/d381-d385-combat-readability.json",
-      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md"
+      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "IN_PROGRESS",
+        "scope": "카드와 투사체의 준비를 눈으로 읽을 수 있게 확대"
+      }
     },
     {
       "id": "T129",
       "decisionId": "D383",
       "area": "전투 UI·대사",
       "title": "일반 카드 등장 대사는 왼쪽, 단서는 오른쪽 위",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "UI_DESIGN.md",
       "acceptance": "단서가 있는 상대 턴과 없는 턴, 하수인 2장 연속 사용을 검사한다. 왼쪽 카드와 멘트의 화자가 일치하고 오른쪽 단서가 제 시간 동안 한 번 표시된다.",
       "evidence": "battle/d381-d385-combat-readability.json",
-      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md"
+      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "IN_PROGRESS",
+        "scope": "일반 카드 등장 대사는 왼쪽, 단서는 오른쪽 위"
+      }
     },
     {
       "id": "T130",
       "decisionId": "D384",
       "area": "전투 UI",
       "title": "양쪽 동전 사용을 왼쪽에 일반 카드와 같은 규격으로 공개",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "UI_DESIGN.md",
       "acceptance": "내 동전과 상대 동전 각각에서 임시 마나 전후, 이어 낸 카드, 보통 속도 일반 공개 약 2초와 긴 연출 유지, 접힌 손패·큰 화면을 확인한다.",
       "evidence": "battle/d381-d385-combat-readability.json",
-      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md"
+      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "IN_PROGRESS",
+        "scope": "양쪽 동전 사용을 왼쪽에 일반 카드와 같은 규격으로 공개"
+      }
     },
     {
       "id": "T131",
       "decisionId": "D385",
       "area": "전투 조준·무기",
       "title": "상대 AI 조준이 완전히 사라진 뒤 준비 시작",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "BATTLE_ANIMATION.md",
       "acceptance": "AI가 내 영웅과 하수인을 각각 조준하는 공격·지정 주문·영능 및 양쪽 무기를 보통 속도로 녹화한다. 화살표 도착→1.2초 유지→완전 소멸→준비 시작→준비 완료→돌진/발사→명중의 순서와 소요 시간을 확인한다. 무효·취소·표적 변경은 기존 전투 판정과 일치하고 한 건의 표시만 남는다.",
       "evidence": "battle/d381-d385-combat-readability.json",
-      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md"
+      "order": "orders/2026-12-05-ai-aim-and-card-presentation.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "IN_PROGRESS",
+        "scope": "상대 AI 조준이 완전히 사라진 뒤 준비 시작"
+      }
     }
   ]
 }
