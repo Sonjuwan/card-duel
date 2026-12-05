@@ -1,0 +1,23 @@
+✔ D352/D386 actual new battles at stages 9–15 (131389.034663ms)
+ℹ stage 9 regular Lv.9 · Tavern on the Hill · 362.40 s
+ℹ stage 9 boss Lv.9
+ℹ stage 10 regular Lv.10 · Teller of the Tales · 212.38 s
+ℹ stage 10 boss Lv.10
+ℹ stage 11 regular Lv.11 · Crowd Hammer · 207.41 s
+ℹ stage 11 boss Lv.11
+ℹ stage 12 regular Lv.12 · Lost Time · 227.40 s
+ℹ stage 12 boss Lv.12
+ℹ stage 13 regular Lv.13 · Ruins Beneath the Heather · 479.96 s
+ℹ stage 13 boss Lv.13
+ℹ stage 14 regular Lv.14 · Heavy Heart · 296.70 s
+ℹ stage 14 boss Lv.14
+ℹ stage 15 regular Lv.15 · Home Before the Stars · 428.78 s
+ℹ stage 15 boss Lv.15
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132263.934699

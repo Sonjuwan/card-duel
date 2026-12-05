@@ -1,0 +1,10 @@
+✔ fresh Prairie slot starts at 0/3000 and regular defeat grants 0 XP (16831.813588ms)
+✔ stage 1 at legacy 300/300 reaches a real boss mulligan immediately (8843.033608ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26265.920975

@@ -1,0 +1,15 @@
+✔ D365 grouped scores persist through actual deck edit and collection changes (17593.555213ms)
+✔ D353 retry reassigns the chapter level and the first boss grants the unchanged reward (39855.326585ms)
+✔ D371 arena ranked and practice switch the lobby score at mulligan (19845.747579ms)
+✔ D386/D387 migrate legacy XP and settle one new win — desktop (47925.106142ms)
+ℹ legacy 200/300 → 2000/3000 → 2100/3000
+✔ D386/D387 migrate legacy XP and settle one new win — mobile (59353.709784ms)
+ℹ legacy 290/300 → 2900/3000 → 3000/3000
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 186110.560261

@@ -1,0 +1,2 @@
+v0.400.0 Prairie checkpoint 2 stage 8 / Lv.3 / 200 XP
+{"test":"v0.400.0 Prairie stage 8 → v0.401.0","oldXp":200,"migratedXp":2000,"afterWin":2100,"target":5000,"previousDifficulty":3,"newDifficulty":8,"cleared":7,"offlineRestore":true}

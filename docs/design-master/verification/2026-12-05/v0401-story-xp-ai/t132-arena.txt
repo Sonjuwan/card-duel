@@ -1,0 +1,11 @@
+✔ Dawn journey saves keep slots separate and settle a pending battle once (1390.110054ms)
+✔ Dawn restores a played turn and atomically settles an engine victory (1364.644223ms)
+✔ D388 creates real ranked and practice checkpoints across all 25 honor ranks (1593.758006ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4909.141788

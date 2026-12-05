@@ -1,0 +1,15 @@
+✔ D386/D387 migrate legacy XP and settle one new win — desktop (31341.134507ms)
+ℹ legacy 200/300 → 2000/3000 → 2100/3000
+✔ D386/D387 migrate legacy XP and settle one new win — mobile (26342.087585ms)
+ℹ legacy 290/300 → 2900/3000 → 3000/3000
+✔ D387 an already unlocked legacy boss stays open and migrates once across tabs (9120.722711ms)
+✔ D388 official arena menu creates rank 3 battles at the same Lv.5 and opens target practice (12582.376647ms)
+✔ D386 displays AI 테스트 and still loads the original test-only deck address (5071.988279ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85299.810768
