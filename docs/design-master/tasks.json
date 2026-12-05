@@ -3412,10 +3412,17 @@
       "decisionId": "D390",
       "area": "사제 카드",
       "title": "영혼의 투영과 침묵 등급·해금 맞교환",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "CARD_DESIGN.md",
       "acceptance": "사제 영혼의 투영(mental_glimpse)을 기본에서 일반으로 옮겨 2스테이지 바람의 목초지 사제 보상으로 배치한다. 그 자리의 침묵(silencing_rune)을 기본 초기 해금으로 옮긴다. 카드 ID·효과·비용·직업 25장과 기존 획득 기록을 보존한다.",
-      "evidence": "cards/d390-priest-projection-placement.json"
+      "evidence": "cards/d390-priest-projection-placement.json",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t134-priest-unlocks",
+        "designCommit": "05a90dca3f83a38784d97d988b57795e7d17c757",
+        "status": "IN_PROGRESS",
+        "scope": "D390 사제 두 카드의 등급·초기 및 2스테이지 해금, 기존 보유·덱 유지 및 정식 배포"
+      }
     }
   ]
 }

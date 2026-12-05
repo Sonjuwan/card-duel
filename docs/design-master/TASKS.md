@@ -808,4 +808,4 @@ T132 · D386·D387·D388 · VERIFIED · v0.401.0. 초원길 15지역 일반전·
 
 T133 · D389 · VERIFIED · v0.402.0. 초원길 일반전·소보스 30개에 Lv.15~20, 투기장 명예 등급 25개의 랭크전·연습전 50개에 Lv.21~25를 확인했다. 공식 v0.401.0의 모험 Lv.8과 투기장 Lv.5 진행 경기를 v0.402.0으로 업데이트한 뒤 저장 삭제 없이 오프라인에서 이어갔다. [정식 검증](verification/2026-12-05/v0402-mode-ai-levels/README.md)
 
-T134 · D390 · REQUESTED. 사제 기본 해금·2스테이지 보상·도감 등급과 이전 저장 호환 검증. [재배치 명세](cards/d390-priest-projection-placement.json)
+T134 · D390 · IN_PROGRESS. 코덱스 개발장 1 · `codex/t134-priest-unlocks` · 정식 v0.402.0 기준. 사제 기본 해금·2스테이지 보상·도감 등급과 이전 저장 호환 검증. [재배치 명세](cards/d390-priest-projection-placement.json)
