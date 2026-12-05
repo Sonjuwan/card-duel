@@ -181,8 +181,8 @@ test('mobile catalog and deck builder switch between four- and eight-card pages,
   await page.getByRole('button',{name:'← 덱 목록',exact:true}).tap();
   await page.getByRole('button',{name:'뒤로',exact:true}).tap();
   await page.getByRole('button',{name:'기타',exact:true}).tap();
-  await page.getByRole('button',{name:'개발자 모드',exact:true}).tap();
-  await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).tap();
+  await page.getByRole('button',{name:'AI 테스트',exact:true}).tap();
+  await page.locator('.preview-mode-choices').getByRole('button',{name:'AI 테스트',exact:true}).tap();
   await page.getByRole('button',{name:'시험 덱 구성',exact:true}).tap();
   await page.getByRole('button',{name:'새 덱 만들기',exact:true}).tap();
   await page.getByRole('button',{name:'전사',exact:true}).tap();

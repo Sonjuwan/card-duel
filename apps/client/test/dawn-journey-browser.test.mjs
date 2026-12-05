@@ -86,8 +86,8 @@ test('developer can trial a locked region boss without writing a journey',{timeo
   const button=(name)=>page.getByRole('button',{name,exact:true});
   await page.goto(`http://127.0.0.1:${server.address().port}/ui-preview/`);
   await button('건너뛰기').click();
-  await page.getByRole('navigation',{name:'게임 메뉴'}).getByRole('button',{name:'개발자 모드'}).click();
-  await page.locator('.preview-developer').getByRole('button',{name:'개발자 모드',exact:true}).click();
+  await page.getByRole('navigation',{name:'게임 메뉴'}).getByRole('button',{name:'AI 테스트'}).click();
+  await page.locator('.preview-developer').getByRole('button',{name:'AI 테스트',exact:true}).click();
   await button('여명의 길목 시험').click();
   const trial=page.getByRole('region',{name:'여명의 길목 시험'});
   await trial.getByRole('combobox',{name:'장소',exact:true}).selectOption('11');

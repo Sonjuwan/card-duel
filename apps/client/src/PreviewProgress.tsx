@@ -238,5 +238,5 @@ export function PreviewQuests({profile,ready}:{profile?:AccountProfile;ready?:bo
   </section>;
 }
 export function PreviewDeveloper({mode,onMode,children}:{mode:'player'|'developer';onMode:(mode:'player'|'developer')=>void;children?:React.ReactNode}){
-  return <section className="preview-developer"><h2>개발자 모드</h2><div className="preview-mode-choices"><button type="button" className={mode==='player'?'chosen':'secondary'} onClick={()=>onMode('player')}>유저 모드</button><button type="button" className={mode==='developer'?'chosen':'secondary'} onClick={()=>onMode('developer')}>개발자 모드</button></div><small>개발자 시험에서는 XP, 카드 획득, 등급과 유저 전적이 변경되지 않습니다.</small>{mode==='developer'&&children}</section>;
+  return <section className="preview-developer" aria-label="AI 테스트"><h2>AI 테스트</h2><div className="preview-mode-choices"><button type="button" aria-pressed={mode==='player'} className={mode==='player'?'chosen':'secondary'} onClick={()=>onMode('player')}>유저 모드</button><button type="button" aria-pressed={mode==='developer'} className={mode==='developer'?'chosen':'secondary'} onClick={()=>onMode('developer')}>AI 테스트</button></div><small>AI 테스트에서는 XP, 카드 획득, 등급과 유저 전적이 변경되지 않습니다.</small>{mode==='developer'&&children}</section>;
 }

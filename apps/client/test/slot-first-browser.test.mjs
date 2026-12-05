@@ -169,10 +169,10 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   const before=await growthRecord();
   assert.ok(before?.profile);
   await page.getByRole('button',{name:'메인으로'}).click();
-  const developer=page.getByRole('button',{name:/개발자 모드/});
+  const developer=page.getByRole('button',{name:/AI 테스트/});
   await developer.click();
   await developer.click();
-  const freePlay=page.getByRole('region',{name:'개발자 자유 대전'});
+  const freePlay=page.getByRole('region',{name:'AI 테스트 자유 대전'});
   const playerHero=freePlay.getByLabel('플레이어 직업');
   const opponentHero=freePlay.getByLabel('상대 AI 직업');
   const optionValues=locator=>locator.locator('option').evaluateAll(options=>options.map(option=>option.value));
@@ -202,7 +202,7 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   await freePlay.getByRole('button',{name:'플레이어 덱 편집'}).click();
   await page.locator('.deck-builder').waitFor();
   await page.getByRole('button',{name:'메인으로'}).click();
-  await page.getByRole('navigation',{name:'게임 메뉴'}).getByRole('button',{name:/개발자 모드/}).click();
+  await page.getByRole('navigation',{name:'게임 메뉴'}).getByRole('button',{name:/AI 테스트/}).click();
   assert.equal(await playerDeck.inputValue(),'saved:'+trialDecks[0].name);
   assert.equal(await opponentDeck.inputValue(),'saved:'+trialDecks[1].name);
   await freePlay.getByRole('button',{name:'자유 대전 시작',exact:true}).click();
@@ -255,7 +255,7 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   await page.getByRole('button',{name:'저장 후 나가기'}).click();
   await freePlay.waitFor();
   const count=Object.values(catalog).filter(card=>maxCardCopies(card)>0).length;
-  await page.getByText(`덱 구성 카드 ${count}종 전체 해금 · 개발자 모드 전용`).waitFor();
+  await page.getByText(`덱 구성 카드 ${count}종 전체 해금 · AI 테스트 전용`).waitFor();
   await page.getByRole('button',{name:'카드 도감',exact:true}).click();
   const liveCatalog={...catalog,...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card]))};
   const total=Object.keys(liveCatalog).length;
@@ -327,7 +327,7 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   await closeFilter();
   await healing.waitFor();
   await page.getByRole('button',{name:'메인으로'}).click();
-  await page.getByRole('button',{name:/개발자 모드/}).click();
+  await page.getByRole('button',{name:/AI 테스트/}).click();
   await page.getByRole('button',{name:'시험 덱 구성'}).click();
   assert.equal(await page.getByText(entries[0].name,{exact:true}).count(),0,'player deck library is isolated');
   await page.getByRole('button',{name:'새 덱 만들기',exact:true}).click();
@@ -342,9 +342,9 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   await page.waitForFunction(()=>localStorage.getItem('card-duel-ui-preview-slot-1:developer:card-duel-saved-decks')?.includes('개발자 시험 덱'));
   assert.equal(await page.evaluate(()=>localStorage.getItem('card-duel-ui-preview-slot-1:card-duel-saved-decks')),playerDecks);
   await page.getByRole('button',{name:'메인으로'}).click();
-  await page.getByRole('navigation',{name:'게임 메뉴'}).getByRole('button',{name:/개발자 모드/}).click();
+  await page.getByRole('navigation',{name:'게임 메뉴'}).getByRole('button',{name:/AI 테스트/}).click();
   await page.waitForFunction(()=>document.activeElement?.getAttribute('data-lobby-tab')==='developer');
-  await page.getByRole('button',{name:'개발자 랭크 시험 시작',exact:true}).click();
+  await page.getByRole('button',{name:'랭크 AI 테스트 시작',exact:true}).click();
   await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
   await page.locator('.mulligan-confirm').click();
   await page.getByRole('button',{name:'전투 설정'}).click();
@@ -353,13 +353,13 @@ test('UI preview opens the active save slot and preserves slot-scoped decks, che
   assert.deepEqual(await growthRecord(),before,'developer match cannot award progression or alter ownership');
   await page.getByRole('button',{name:'대전 준비로 돌아가기',exact:true}).click();
   await page.getByRole('button',{name:'메인으로'}).click();
-  await page.getByRole('button',{name:/개발자 모드/}).first().click();
+  await page.getByRole('button',{name:/AI 테스트/}).first().click();
   await page.getByRole('button',{name:'유저 모드',exact:true}).click();
   assert.equal(await page.getByRole('button',{name:'시험 덱 구성'}).count(),0);
   assert.equal(await freePlay.count(),0);
   await page.getByRole('button',{name:'메인으로'}).click();
   await page.getByRole('button',{name:'카드 도감',exact:true}).click();
-  assert.equal(await page.getByText('개발자 모드 · 덱 구성 카드 전체 해금').count(),0);
+  assert.equal(await page.getByText('AI 테스트 · 덱 구성 카드 전체 해금').count(),0);
   assert.equal(await page.getByRole('button',{name:/^생성 카드/}).count(),0);
   assert.deepEqual(await growthRecord(),before);
   await page.reload();

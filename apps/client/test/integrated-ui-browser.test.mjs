@@ -525,8 +525,8 @@ test('expansion rewards are hidden for players and browsable for developers on d
       await road.getByText('0 / 69,600 XP',{exact:true}).waitFor();
       assert.equal(await road.getByRole('button',{name:/제1확장팩/}).count(),0);
       await page.getByRole('button',{name:'메인으로',exact:true}).click();
-      await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
-      await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).click();
+      await page.getByRole('button',{name:'AI 테스트',exact:true}).click();
+      await page.locator('.preview-mode-choices').getByRole('button',{name:'AI 테스트',exact:true}).click();
       await page.getByRole('button',{name:'메인으로',exact:true}).click();
       await page.getByRole('button',{name:/보상의 길|경험치 · 카드 획득/}).click();
       const original=road.getByRole('button',{name:/오리지널 보상의 길.*진행 중/});
@@ -589,8 +589,8 @@ test('developer collection exposes actual T1100 expansion cards in their own fil
   const {browser,url}=await previewBrowser(t);
   const page=await browser.newPage({viewport:{width:1280,height:800}});
   await page.goto(url);
-  await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
-  await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).click();
+  await page.getByRole('button',{name:'AI 테스트',exact:true}).click();
+  await page.locator('.preview-mode-choices').getByRole('button',{name:'AI 테스트',exact:true}).click();
   await page.getByRole('button',{name:'카드 도감',exact:true}).click();
   await page.locator('.developer-catalog-count').getByText(/덱 구성 535종/).waitFor();
   await page.getByRole('button',{name:/제1확장팩.*153/}).click();
@@ -746,8 +746,8 @@ test('deck copy limits are shown immediately and stay separate from the catalogu
     try{
       const page=await context.newPage(),button=name=>page.getByRole('button',{name,exact:true});
       await page.goto(url);
-      await button('개발자 모드').click();
-      await page.locator('.preview-mode-choices').getByRole('button',{name:'개발자 모드',exact:true}).click();
+      await button('AI 테스트').click();
+      await page.locator('.preview-mode-choices').getByRole('button',{name:'AI 테스트',exact:true}).click();
       await button('시험 덱 구성').click();
       await button('새 덱 만들기').click();
       await button('전사').click();

@@ -180,7 +180,7 @@ test('experimental ladder is explicitly developer-only, preserves its checkpoint
   const restored=LocalDuel.restore(saved,catalog,hash);assert.equal(restored.view().developerTest?.experiment,'mixture-v1');assert.equal(restored.view().ranked,undefined);
   restored.act(restored.view().state!.revision,{type:'concede'});assert.equal(restored.rankedAward(),undefined);assert.equal(restored.rematch('another-experiment',33).view().developerTest?.experiment,'mixture-v1');
   assert.throws(()=>publicSaveSummary({...saved,summary:{...saved.summary,testExperiment:undefined}},hash),/랭크 경기/);
-  const ranked=createOfflineRankedInput(savedInput,initial,growth);assert.equal(ranked.developerTest,undefined);assert.throws(()=>new LocalDuel({...ranked,ranked:{...ranked.ranked!,experiment:'mixture-v1'} as typeof ranked.ranked}),/개발자 시험/);
+  const ranked=createOfflineRankedInput(savedInput,initial,growth);assert.equal(ranked.developerTest,undefined);assert.throws(()=>new LocalDuel({...ranked,ranked:{...ranked.ranked!,experiment:'mixture-v1'} as typeof ranked.ranked}),/AI 테스트/);
 });
 
 test('offline ledger preserves old receipts, guards duplicate settlement and carries ownership across patches',()=>{

@@ -65,7 +65,7 @@ export function PrairieStageMap({animated,selected,setSelected,onBack,onChapterS
           <span><Sigil kind={playtest.rival.heroClass}/>{playtest.rival.name} · {className[playtest.rival.heroClass]}</span>
         </div>}
         {playtest?<div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP" max={playtest.target} value={playtest.xp}/>
-          <small>{playtest.xp} / {playtest.target} XP · {playtest.cleared?'격파 완료':playtest.locked?'잠김':playtest.bossReady?playtest.boss:'일반전'}</small></div>:
+          <small>{playtest.xp.toLocaleString('ko-KR')} / {playtest.target.toLocaleString('ko-KR')} XP · {playtest.cleared?'격파 완료':playtest.locked?'잠김':playtest.bossReady?playtest.boss:'일반전'}</small></div>:
         <div><span>소보스 개방 XP</span><progress aria-label="소보스 개방 XP 미연결" max={1} value={0}/><small>— / — XP · 전투 연결 대기</small></div>}
         <PrairieRewardGallery key={selected} stage={selected} name={stage.name} rewardIds={playtest?.rewardIds??stage.neutralRewardCardIds}
           cleared={!!playtest?.cleared} catalog={catalog}/>

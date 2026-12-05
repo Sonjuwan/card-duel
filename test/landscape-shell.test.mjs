@@ -44,7 +44,7 @@ test('portrait guide offers manual rotation and fullscreen only through direct i
 test('battle, deck maker and card catalog are actual switched game screens',()=>{
   assert.match(app,/initialLobbyView='home'/);
   assert.match(home,/data-lobby-tab="slots" onClick=\{\(\)=>onOpen\('slots'\)\}/);
-  for(const part of ['등급','퀘스트','보상의 길','개발자 모드','직업별 성장'])assert.ok(home.includes(part));
+  for(const part of ['등급','퀘스트','보상의 길','AI 테스트','직업별 성장'])assert.ok(home.includes(part));
   assert.match(app,/lobbyView==='catalog'\?<CardBrowser\b[^>]*\bfocusCardId=\{catalogFocus\}[^>]*\bunreadIds=/);
   assert.match(app,/data-lobby-tab="play".*setEnterDeckEditor\(false\);openLobbyView\('decks',true\)/);
   assert.match(app,/screenScrollRef\.current\?\.scrollTo\(0,0\)/);

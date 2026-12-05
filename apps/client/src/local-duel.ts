@@ -38,7 +38,7 @@ const integer=(n:unknown,min:number,max=Number.MAX_SAFE_INTEGER)=>typeof n==='nu
 export function publicSaveSummary(saved:LocalDuelCheckpoint,hash:string):LocalSaveSummary{
   const s=saved?.summary;if(saved?.schema!==1||saved.catalogHash!==hash||s?.catalogHash!==hash||typeof s.code!=='string'||!s.code||s.code.length>128||!isClass(s.heroClass)||!isClass(s.opponent)||!isBotDifficulty(s.difficulty)||!integer(s.turn,0,RULES.maxTurns)||!integer(s.revision,0)||!['mulligan','playing','finished'].includes(s.phase)||typeof s.savedAt!=='string'||!Number.isFinite(Date.parse(s.savedAt)))throw new RuleError('손상된 경기 저장 데이터');
   if(s.rank!==saved.input?.ranked?.rank||s.rank!==undefined&&!integer(s.rank,1,25)||s.testRank!==saved.input?.developerTest?.rank||s.testRank!==undefined&&!integer(s.testRank,1,25)||s.testExperiment!==saved.input?.developerTest?.experiment||s.testExperiment!==undefined&&(s.testExperiment!=='mixture-v1'||s.testRank===undefined||s.rank!==undefined))throw new RuleError('손상된 랭크 경기 저장 데이터');
-  if(s.developerFree!==saved.input?.developerFree||s.developerFree!==undefined&&s.developerFree!==true)throw new RuleError('손상된 개발자 자유 대전');
+  if(s.developerFree!==saved.input?.developerFree||s.developerFree!==undefined&&s.developerFree!==true)throw new RuleError('손상된 AI 테스트 자유 대전');
   return {catalogHash:hash,code:s.code,heroClass:s.heroClass,opponent:s.opponent,difficulty:s.difficulty,turn:s.turn,phase:s.phase,revision:s.revision,savedAt:s.savedAt,...(s.rank!==undefined?{rank:s.rank}:{}),...(s.developerFree?{developerFree:true as const}:{}),...(s.testRank!==undefined?{testRank:s.testRank}:{}),...(s.testExperiment?{testExperiment:s.testExperiment}:{})};
 }
 function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
@@ -108,7 +108,7 @@ export class LocalDuel{
     if(input.animationSpeed!==undefined&&!ANIMATION_SPEEDS.includes(input.animationSpeed))throw new RuleError('잘못된 연출 속도');
     const ranked=input.ranked,tier=ranked??input.developerTest;
     if(input.developerFree!==undefined&&(input.developerFree!==true||tier))throw new RuleError('자유 대전 설정이 손상되었습니다.');
-    if(ranked&&Object.hasOwn(ranked,'experiment')||input.developerTest?.experiment!==undefined&&input.developerTest.experiment!=='mixture-v1')throw new RuleError('실험 AI는 개발자 시험에서만 사용할 수 있습니다.');
+    if(ranked&&Object.hasOwn(ranked,'experiment')||input.developerTest?.experiment!==undefined&&input.developerTest.experiment!=='mixture-v1')throw new RuleError('실험 AI는 AI 테스트에서만 사용할 수 있습니다.');
     if(ranked&&input.developerTest||ranked&&(!integer(ranked.profileRevision,0)||ranked.questSerial!==undefined&&!integer(ranked.questSerial,0))||tier&&(!integer(tier.rank,1,25)||!integer(tier.deckPower,1,25)||tier.intelligence!==input.difficulty||tier.opponentDeck?.heroClass!==input.heroClass))throw new RuleError('저장 랭크 설정이 손상되었습니다.');
     const chosenOpponent=input.developerOpponentDeck;
     if(chosenOpponent&&(!input.developerFree||chosenOpponent.heroClass!==input.heroClass))throw new RuleError('상대 AI 직업과 덱이 일치하지 않습니다.');

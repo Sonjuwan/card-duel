@@ -1,11 +1,13 @@
 import portraits from '../../data/prairie/d190-portraits.json' with {type:'json'};
 import manifest from '../../data/prairie/d184.json' with {type:'json'};
 import {createCatalog,HERO_TOKENS,validateDeck} from '../engine/src/index.ts';
-import type {Card,Catalog,Deck,Effect,HeroClass,HeroPower,TargetRule} from '../engine/src/index.ts';
+import type {BotDifficulty,Card,Catalog,Deck,Effect,HeroClass,HeroPower,TargetRule} from '../engine/src/index.ts';
 import type {GameSeatOptions} from '../engine/src/engine.ts';
 
 type Minion=Extract<Card,{kind:'minion'}>;
-export const prairieStages=manifest.stages;
+export const PRAIRIE_LEGACY_XP_MULTIPLIER=10;
+const PRAIRIE_WIN_XP=100;
+export const prairieStages=manifest.stages.map(stage=>({...stage,xp:stage.xp*PRAIRIE_LEGACY_XP_MULTIPLIER}));
 export const prairieVersion=manifest.designCommit;
 type Stage=typeof prairieStages[number];
 export type PrairieProgress={stage:number;xp:number;cleared:number;attempt:number;seed:number};
@@ -15,8 +17,8 @@ export function prairieStage(id:number){
   if(!stage)throw Error('초원길 스테이지가 없습니다.');
   return stage;
 }
-export function prairieAiLevel(stage:number):1|2|3|4|5{
-  return ([1,2,3,4,5] as const)[Math.floor((prairieStage(stage).id-1)/3)];
+export function prairieAiLevel(stage:number):BotDifficulty{
+  return prairieStage(stage).id as BotDifficulty;
 }
 export function prairieOwned(progress:PrairieProgress,catalog?:Catalog){
   const owned=[...manifest.starter,...prairieStages.slice(0,progress.cleared).flatMap(stage=>stage.rewards)];
@@ -62,11 +64,11 @@ export function prairieTicket(progress:PrairieProgress):PrairieTicket{
   const opponent=stage.opponents[seed%stage.opponents.length];
   return {...info,kind:'regular',opponentId:opponent.id,exclusiveIds:[opponent.exclusive]};
 }
-export function settlePrairie(progress:PrairieProgress,ticket:PrairieTicket,winner:0|1|null,accelerated=false){
+export function settlePrairie(progress:PrairieProgress,ticket:PrairieTicket,winner:0|1|null){
   if(progress.stage!==ticket.stage||progress.attempt!==ticket.attempt)throw Error('현재 초원길 전투와 일치하지 않습니다.');
   if(winner!==0)return progress;
   const stage=prairieStage(ticket.stage);
-  if(ticket.kind==='regular')return {...progress,xp:Math.min(stage.xp,progress.xp+(accelerated?100:10))};
+  if(ticket.kind==='regular')return {...progress,xp:Math.min(stage.xp,progress.xp+PRAIRIE_WIN_XP)};
   if(progress.cleared>=stage.id)return progress;
   return {...progress,cleared:stage.id,stage:Math.min(15,stage.id+1),xp:stage.id===15?stage.xp:0};
 }

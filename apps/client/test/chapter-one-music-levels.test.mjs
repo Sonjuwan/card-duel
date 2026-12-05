@@ -59,7 +59,7 @@ async function openBrowser(t,mobile){
   const seed=async (stage,boss=false,prior={})=>{
     const progress={stage,cleared:stage-1,xp:boss?prairieStage(stage).xp:0,attempt:0,seed:2193};
     await page.evaluate(({key,save})=>localStorage.setItem(key,JSON.stringify(save)),
-      {key,save:{schema:1,version:prairieVersion,revision:1,progress,...prior}});
+      {key,save:{schema:2,version:prairieVersion,revision:1,progress,...prior}});
   };
   const reach=async()=>{
     await act(button('플레이'));
@@ -101,14 +101,14 @@ async function openBrowser(t,mobile){
 }
 
 for(const [first,last,mobile] of [[1,8,false],[9,15,true]]){
-  test(`D352/D353 actual new battles at stages ${first}–${last}`,{timeout:300000},async t=>{
+  test(`D352/D386 actual new battles at stages ${first}–${last}`,{timeout:300000},async t=>{
     const game=await openBrowser(t,mobile);
     await game.home();
     for(let stage=first;stage<=last;stage++){
       for(const boss of [false,true]){
         await game.seed(stage,boss);
         await game.home();await game.reach();await game.choose(boss);
-        const {pending}=await game.read(),expected=Math.ceil(stage/3);
+        const {pending}=await game.read(),expected=stage;
         assert.equal(pending.ticket.kind,boss?'boss':'regular');
         assert.equal(pending.checkpoint.input.difficulty,expected);
         assert.equal(pending.checkpoint.input.practiceOpponentDeck.cards.length,30);
@@ -413,22 +413,30 @@ test('D371 arena ranked and practice switch the lobby score at mulligan',{timeou
   await game.playing('main');
 });
 
-test('D378 menu toggle preserves the save and changes only the next regular win',{timeout:100000},async t=>{
-  const game=await openBrowser(t,false),{page,button,act}=game;
-  const setting=()=>button(/^스토리 XP 획득 10배/);
-  for(const enabled of [false,true]){
+for(const mobile of [false,true]){
+  test(`D386/D387 migrate legacy XP and settle one new win — ${mobile?'mobile':'desktop'}`,{timeout:65000},async t=>{
+    const game=await openBrowser(t,mobile),{page,button,act}=game;
+    if(mobile)await page.setViewportSize({width:844,height:390});
+    const xp=mobile?290:200,converted=xp*10;
+    const setting=()=>button(/^스토리 XP 획득 10배/);
     await game.home();await game.seed(1);
-    await page.evaluate(key=>{
-      const save=JSON.parse(localStorage.getItem(key));save.progress.xp=200;
+    await page.evaluate(({key,xp,enabled})=>{
+      const save=JSON.parse(localStorage.getItem(key));save.schema=1;save.progress.xp=xp;
       localStorage.setItem(key,JSON.stringify(save));
-    },key);
-    const before=await game.read();
+      localStorage.setItem('card-duel-prairie-acceleration',enabled?'on':'off');
+    },{key,xp,enabled:mobile});
     await act(button('기타'));
-    assert.equal(await setting().getAttribute('aria-pressed'),'false');
-    if(enabled)await act(setting());
-    assert.deepEqual(await game.read(),before);
-    await game.home();
-    await game.reach();
+    assert.equal(await setting().count(),0);
+    await button('AI 테스트').waitFor();
+    await game.home();await game.reach();
+    const bar=game.map.getByRole('progressbar',{name:'소보스 개방 XP'});
+    const meter=()=>bar.evaluate(el=>[el.value,el.max]);
+    assert.deepEqual(await meter(),[converted,3000]);
+    const migrated=await game.read();
+    assert.equal(migrated.schema,2);
+    assert.equal(migrated.progress.xp,converted);
+    await game.home();await game.reach();
+    assert.deepEqual(await game.read(),migrated);
     await game.choose(false);
     await act(button(/^확정/));
     await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:30000});
@@ -443,13 +451,16 @@ test('D378 menu toggle preserves the save and changes only the next regular win'
     await act(button('턴 종료'));
     await act(button('초원길로 돌아가기',page.getByRole('dialog',{name:'대전 결과'})));
     const after=await game.read();
-    assert.equal(after.progress.xp,enabled?300:210);
+    assert.equal(after.progress.xp,converted+100);
     assert.equal(after.progress.cleared,0);
     assert.equal(after.pending,undefined);
-    assert.ok(await button(enabled?'소보스 · 덱 선택':'덱 선택',game.map).isEnabled());
-    t.diagnostic(`saved 200 XP → ${after.progress.xp} with acceleration ${enabled}`);
-  }
-});
+    assert.ok(await button(mobile?'소보스 · 덱 선택':'덱 선택',game.map).isEnabled());
+    await game.shot(`t132-xp-${mobile?'mobile':'desktop'}`);
+    await game.home();await game.reach();
+    assert.deepEqual(await game.read(),after);
+    t.diagnostic(`legacy ${xp}/300 → ${converted}/3000 → ${after.progress.xp}/3000`);
+  });
+}
 
 test('D374 stage 12 continues the same score from the boss to its signal',{timeout:95000},async t=>{
   const game=await openBrowser(t,false),{page,button,act}=game;
@@ -584,4 +595,102 @@ test('D380 the 2nd region gallery fits a 640×296 landscape without vertical pan
   await cdp.detach();
   assert.deepEqual((await read()).scrollTop,initial.scrollTop);
   assert.equal(await status.innerText(),beforeSwipe);
+});
+
+test('D387 an already unlocked legacy boss stays open and migrates once across tabs',{timeout:65000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act,context}=game;
+  await page.setViewportSize({width:844,height:390});
+  await game.home();await game.seed(8);
+  await page.evaluate(key=>{
+    const save=JSON.parse(localStorage.getItem(key));
+    save.schema=1;save.progress.xp=500;
+    localStorage.setItem(key,JSON.stringify(save));
+    localStorage.setItem(key+':arrivals','[1,2,3,4,5,6,7,8]');
+  },key);
+  const other=await context.newPage();
+  await Promise.all([game.home(),other.goto(game.url,{waitUntil:'domcontentloaded'})]);
+  await Promise.all([game.reach(),(async()=>{
+    for(const name of ['플레이','모험'])await other.getByRole('button',{name,exact:true}).tap();
+    const choice=other.getByRole('button',{name:'여명의 길목',exact:true});
+    if(await choice.isVisible())await choice.tap();
+    await other.getByRole('region',{name:'모험 · 여명의 길목'}).waitFor();
+  })()]);
+  for(const tab of [page,other]){
+    const map=tab.getByRole('region',{name:'모험 · 여명의 길목'});
+    const boss=map.getByRole('button',{name:'소보스 · 덱 선택',exact:true});
+    await boss.waitFor();
+    assert.deepEqual(await map.getByRole('progressbar').evaluate(el=>[el.value,el.max]),[5000,5000]);
+  }
+  const migrated=await game.read();
+  assert.deepEqual([migrated.schema,migrated.progress.xp,migrated.progress.cleared],[2,5000,7]);
+  await game.choose(true);
+  assert.equal((await game.read()).pending.checkpoint.input.difficulty,8);
+  await other.close();
+});
+
+test('D388 official arena menu creates rank 3 battles at the same Lv.5 and opens target practice',{timeout:110000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act}=game;
+  await page.setViewportSize({width:844,height:390});
+  await game.home();
+  const key='runehall-dawn-crossroads-v1';
+  const database=(operation,value)=>page.evaluate(({key,operation,value})=>new Promise((resolve,reject)=>{
+    const request=indexedDB.open(key,1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('journeys',{keyPath:'slot'});
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>{
+      const db=request.result,tx=db.transaction('journeys',operation==='put'?'readwrite':'readonly');
+      const store=tx.objectStore('journeys');
+      const record=operation==='put'?store.put(value):store.get(1);
+      tx.oncomplete=()=>{db.close();resolve(record.result);};
+      tx.onerror=()=>reject(tx.error);
+    };
+  }),{key,operation,value});
+  const open=async label=>{
+    await act(button('플레이'));await act(button('투기장'));await act(button(label));
+    const picker=page.getByRole('dialog',{name:'덱 선택'});
+    await act(picker.locator('[data-picker-action=basic]'));
+    await act(button('전사',picker));
+    await act(button('시작',picker));
+    await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+    await game.playing('stage-07');
+    return database('get');
+  };
+  for(const [label,mode,points,lv] of [
+    ['덱 선택','arena',100,5],
+    ['연습전 덱 선택','arenaPractice',100,5],
+    ['덱 선택','arenaPractice',128,6],
+  ]){
+    await game.home();
+    await database('put',{schema:1,slot:1,seed:123,stage:5,conquered:[1,2,3,4],stageXp:0,carryXp:0,rewardedWins:0,
+      activityXp:0,regularWins:0,regularAttempts:0,arenaAttempts:0,rankPoints:points,nextBattle:1,speed:'normal'});
+    const saved=await open(label);
+    assert.deepEqual([saved.rankPoints,saved.battle.mode,saved.battle.aiLevel,saved.checkpoint.input.difficulty],[points,mode,lv,lv]);
+    if(points===100&&mode==='arena')await game.shot('t132-arena-rank-3');
+  }
+});
+
+test('D386 displays AI 테스트 and still loads the original test-only deck address',{timeout:70000},async t=>{
+  const game=await openBrowser(t,false),{page,button,act}=game;
+  const {basicDeck}=await import('../../../packages/basic-decks.ts');
+  const {CardStore}=await import('../../server/card-store.ts');
+  const deck=basicDeck(new CardStore().read().catalog,'mage');
+  const name='이전 버전 시험 마법사';
+  const savedKey='card-duel-ui-preview-slot-1:developer:card-duel-saved-decks';
+  await game.home();
+  await page.evaluate(({savedKey,deck,name})=>localStorage.setItem(savedKey,JSON.stringify([{name,deck}])),{savedKey,deck,name});
+  await game.home();await act(button('기타'));
+  assert.equal(await button('개발자 모드').count(),0);
+  assert.equal(await button(/^스토리 XP 획득 10배/).count(),0);
+  await act(button('AI 테스트'));
+  const panel=page.locator('.preview-developer');
+  await panel.getByRole('heading',{name:'AI 테스트',exact:true}).waitFor();
+  await act(button('AI 테스트',panel));
+  assert.equal(await button('AI 테스트',panel).getAttribute('aria-pressed'),'true');
+  await panel.getByRole('region',{name:'AI 테스트 자유 대전'}).waitFor();
+  await game.shot('t132-ai-test');
+  await act(button('시험 덱 구성',panel));
+  const saved=page.getByText(name,{exact:true});
+  await saved.first().waitFor();
+  const remains=await page.evaluate(savedKey=>JSON.parse(localStorage.getItem(savedKey)),savedKey);
+  assert.deepEqual(remains,[{name,deck}]);
 });

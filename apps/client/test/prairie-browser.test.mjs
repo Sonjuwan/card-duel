@@ -100,7 +100,7 @@ test('Prairie regular retry, boss restore and first-clear reward survive reload 
       await page.evaluate(key=>{
         const save=JSON.parse(localStorage.getItem(key));
         delete save.pending;
-        save.progress.xp=300;
+        save.progress.xp=3000;
         localStorage.setItem(key,JSON.stringify(save));
       },storageKey);
       await reloadMap();

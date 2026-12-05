@@ -73,7 +73,7 @@ export function DeveloperFreePlay({selection,onSelection,saved,draft,catalog,bus
   const playerOptions=deckOptions(player,saved,draft,catalog,false);
   const opponentOptions=deckOptions(opponent,saved,draft,catalog,true);
   const valid=playerOptions.some(option=>option.value===playerDeck)&&opponentOptions.some(option=>option.value===opponentDeck);
-  return <section className="account-growth developer-free-play" aria-label="개발자 자유 대전">
+  return <section className="account-growth developer-free-play" aria-label="AI 테스트 자유 대전">
     <h3>자유 대전</h3>
     {ready===false&&<p role="status">자유 대전 저장소에 접근할 수 없습니다.</p>}
     <div className="developer-free-decks">

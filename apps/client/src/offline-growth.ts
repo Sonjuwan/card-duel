@@ -79,7 +79,7 @@ export function createOfflineRankedInput(input:LocalDuelInput,record:OfflineGrow
 
 /** Test mode exercises exactly the same tier opponent without granting XP. */
 export function createOfflineDeveloperInput(input:LocalDuelInput,growth:GrowthView,rank:number,experiment=false):LocalDuelInput{
-  if(!Number.isInteger(rank)||rank<1||rank>25)throw Error('개발자 시험 랭크는 1~25입니다.');
+  if(!Number.isInteger(rank)||rank<1||rank>25)throw Error('AI 테스트 랭크는 1~25입니다.');
   const tier=rankInfo(rank,growth.ranks);
   const {base,context}=tierInput(input,tier,(hero,seed)=>rankedBotDeck(input.catalog,growth,hero,tier.deckPower,seed));
   return {...base,developerTest:{...context,...(experiment?{experiment:'mixture-v1' as const}:{})}};

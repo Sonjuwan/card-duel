@@ -43,7 +43,7 @@ function fixture(stage=1,{boss=false,firstPlayer=0,turn=1,enemyTurn=false,mullig
       state.players[1].health=1;
     }
   }
-  return {schema:1,version:prairieVersion,revision:1,progress:{...origin,attempt:ticket.attempt},pending:{ticket,checkpoint}};
+  return {schema:2,version:prairieVersion,revision:1,progress:{...origin,attempt:ticket.attempt},pending:{ticket,checkpoint}};
 }
 async function browser(t,{width=1280,height=800,saved,muted=false}={}){
   const mobile=width<1000;

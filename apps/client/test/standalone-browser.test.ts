@@ -22,7 +22,7 @@ test('stalled local command remains locked, accepts a late acknowledgement or re
     });
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
     await page.getByText('기기 AI 대전은 자동으로 저장됩니다.').waitFor();
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).click();
     await page.getByLabel('선공·후공',{exact:true}).selectOption('first');
     await page.getByRole('button',{name:'AI 대전 시작'}).click();
     await page.getByRole('heading',{name:'시작 카드 선택'}).waitFor();await page.getByText('자동 저장됨',{exact:true}).waitFor();
@@ -58,7 +58,7 @@ test('worker interruption re-probes durable save without discarding or trusting 
     });
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
     await page.getByText('기기 AI 대전은 자동으로 저장됩니다.').waitFor();
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).click();
     await page.getByLabel('선공·후공',{exact:true}).selectOption('first');
     await page.getByRole('button',{name:'AI 대전 시작'}).click();
     await page.getByRole('heading',{name:'시작 카드 선택'}).waitFor();await page.getByText('자동 저장됨',{exact:true}).waitFor();
@@ -82,7 +82,7 @@ test('mobile solo emote displays both hero responses without spending mana or ch
   const page=await browser.newPage({viewport:{width:393,height:852},isMobile:true,hasTouch:true,offline:true});
   try{
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).tap();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).tap();
     await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');
     await page.getByLabel('선공·후공',{exact:true}).selectOption('first');
     await page.getByRole('button',{name:'AI 대전 시작'}).tap();
@@ -167,7 +167,7 @@ test('real mobile touch drag crosses implicit capture handoff and summons a mini
     await page.addInitScript(({hash,ids})=>{localStorage.setItem('card-duel-developer-draft-'+hash,JSON.stringify({heroClass:'warrior',cards:ids.flatMap(id=>[id,id])}));},{hash,ids});
     await page.addInitScript(()=>{const pulses:number[][]=[];Object.defineProperty(navigator,'vibrate',{configurable:true,value:(p:number|number[])=>{if(Array.isArray(p))pulses.push(p);return true;}});Object.defineProperty(window,'__testHapticPulses',{value:pulses});});
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).tap();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).tap();
     await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');
     await page.getByLabel('선공·후공',{exact:true}).selectOption('first');
     await page.getByRole('button',{name:'AI 대전 시작'}).tap();
@@ -249,7 +249,7 @@ test('offline solo full React application works with internet disabled on a phon
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
     await page.getByText('● 오프라인 솔로').waitFor();assert.equal(await page.getByText('친구와 1:1 대전').count(),0);
     await page.getByText('기기 AI 대전은 자동으로 저장됩니다.').waitFor();
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).click();
     await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');await page.getByLabel('선공·후공',{exact:true}).selectOption('first');await page.getByRole('button',{name:'AI 대전 시작'}).click();
     await page.getByRole('heading',{name:'시작 카드 선택'}).waitFor();await page.getByText('자동 저장됨',{exact:true}).waitFor();
     const toolbar=page.getByRole('group',{name:'대전 설정 및 저장'});await toolbar.waitFor();assert.equal(await toolbar.evaluate(el=>[el,...el.querySelectorAll('button,input')].every(item=>{const r=item.getBoundingClientRect();return r.left>=-1&&r.right<=window.innerWidth+1;})),true);
@@ -304,7 +304,7 @@ test('desktop native drag shares the mobile placement and rejected-control feedb
     await openLegacyPlayOptions(page);
     await page.getByRole('button',{name:'슬롯 · 성장 · 저장 경기',exact:true}).click();
     const slots=page.getByRole('dialog',{name:'슬롯 · 성장 · 저장 경기',exact:true});
-    await slots.getByRole('button',{name:'개발자 모드',exact:true}).click();
+    await slots.getByRole('button',{name:'AI 테스트',exact:true}).click();
     await slots.getByRole('button',{name:'닫기',exact:true}).click();
     await page.getByRole('button',{name:'AI 연습 대전',exact:true}).click();
     await page.getByRole('dialog',{name:'AI 연습 대전'}).locator('label').filter({hasText:'선공·후공'}).locator('select').selectOption('first');
@@ -336,7 +336,7 @@ test('desktop short click leaves the hand unchanged and offers no manual button'
   const page=await browser.newPage({viewport:{width:1280,height:800},offline:true});
   try{
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).click();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).click();
     await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');await page.getByLabel('선공·후공',{exact:true}).selectOption('first');await page.getByRole('button',{name:'AI 대전 시작'}).click();
     await page.getByRole('button',{name:/확정/}).click();await page.getByRole('heading',{name:'내 턴',exact:true}).waitFor();
     const card=page.locator('.battle-hand .battle-card[aria-disabled="false"]').first();
@@ -354,7 +354,7 @@ test('mobile targeted hero power can be canceled by pressing its own source agai
   try{
     await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);
     await page.locator('.hero-gallery .class-choice.faction-mage').tap();
-    await page.getByRole('button',{name:'개발자 모드',exact:true}).click();await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');await page.getByLabel('선공·후공',{exact:true}).selectOption('first');await page.getByRole('button',{name:'AI 대전 시작'}).click();await page.getByRole('button',{name:/확정/}).click();await page.getByRole('heading',{name:'내 턴',exact:true}).waitFor();
+    await page.getByRole('button',{name:'AI 테스트',exact:true}).click();await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');await page.getByLabel('선공·후공',{exact:true}).selectOption('first');await page.getByRole('button',{name:'AI 대전 시작'}).click();await page.getByRole('button',{name:/확정/}).click();await page.getByRole('heading',{name:'내 턴',exact:true}).waitFor();
     await page.getByRole('button',{name:'턴 종료',exact:true}).click();await page.getByRole('heading',{name:'AI 턴',exact:true}).waitFor();await page.getByRole('heading',{name:'내 턴',exact:true}).waitFor();
     const power=page.locator('.self-hero-zone .hero-power[aria-disabled="false"]');await power.waitFor();
     await power.tap();assert.equal(await power.getAttribute('aria-pressed'),'true');assert.ok(await page.locator('.hero-portrait.is-targeted').count()>0);
@@ -395,7 +395,7 @@ test('desktop keyboard navigates hand cards and activates a card directly',{time
     const active=JSON.parse(readFileSync('data/cards/active.json','utf8')) as {file:string},hash=createHash('sha256').update(readFileSync('data/cards/'+active.file,'utf8')).digest('hex');
     const ids=['recruit','night_cat','reef_scout','reef_oracle','wild_boar','deckhand','young_hawk','wisp','silver_squire','plague_gnome','heavy_shield','light_warden','young_priestess','angry_chicken','secret_keeper'];
     await page.addInitScript(({hash,ids})=>localStorage.setItem('card-duel-developer-draft-'+hash,JSON.stringify({heroClass:'warrior',cards:ids.flatMap(id=>[id,id])})),{hash,ids});
-    await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);await page.getByRole('button',{name:'개발자 모드',exact:true}).click();await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');await page.getByLabel('선공·후공',{exact:true}).selectOption('first');await page.getByRole('button',{name:'AI 대전 시작'}).click();await page.getByRole('button',{name:/확정/}).click();await page.getByRole('heading',{name:'내 턴',exact:true}).waitFor();
+    await page.goto(new URL('../../../solo-offline.html',import.meta.url).href);await page.getByRole('button',{name:'AI 테스트',exact:true}).click();await page.getByLabel('AI 난이도',{exact:true}).selectOption('3');await page.getByLabel('선공·후공',{exact:true}).selectOption('first');await page.getByRole('button',{name:'AI 대전 시작'}).click();await page.getByRole('button',{name:/확정/}).click();await page.getByRole('heading',{name:'내 턴',exact:true}).waitFor();
     const hand=page.locator('.battle-hand .battle-card'),count=await hand.count();assert.ok(count>1);await hand.first().focus();await page.keyboard.press('End');assert.equal(await hand.last().evaluate(el=>el===document.activeElement),true);await page.keyboard.press('ArrowRight');assert.equal(await hand.first().evaluate(el=>el===document.activeElement),true);
     const source=page.locator('.battle-hand .battle-card.kind-minion[aria-disabled="false"]').first();
     await source.waitFor();

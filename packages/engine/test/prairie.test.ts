@@ -120,17 +120,18 @@ test('boss powers enforce targets, triggers, durations and delayed target identi
   }
 });
 
-test('D378 keeps story goals and limits acceleration to new regular wins',()=>{
-  const progress={...entry(1),xp:200};
-  const ticket=prairieTicket(progress);
-  const waiting={...progress,attempt:ticket.attempt};
-  assert.equal(settlePrairie(waiting,ticket,0).xp,210);
-  assert.equal(settlePrairie(waiting,ticket,0,true).xp,300);
-  assert.equal(settlePrairie(waiting,ticket,1,true).xp,200);
-  assert.equal(settlePrairie(waiting,ticket,null,true).xp,200);
-  const near={...waiting,xp:290};
-  const accelerated=settlePrairie(near,ticket,0,true);
-  assert.equal(prairieTicket(accelerated).kind,'boss');
-  assert.equal(accelerated.xp,300);
-  assert.equal(waiting.xp,200);
+test('D387 awards 100 XP per regular win at each regional ceiling and no XP on other outcomes',()=>{
+  const targets=[3000,4000,5000,6000,7000];
+  for(const stage of prairieStages){
+    assert.equal(stage.xp,targets[Math.floor((stage.id-1)/3)]);
+    const progress=entry(stage.id,stage.xp-200),ticket=prairieTicket(progress);
+    const waiting={...progress,attempt:ticket.attempt};
+    assert.equal(settlePrairie(waiting,ticket,0).xp,stage.xp-100);
+    assert.equal(settlePrairie(waiting,ticket,1),waiting);
+    assert.equal(settlePrairie(waiting,ticket,null),waiting);
+    const near={...waiting,xp:stage.xp-30};
+    const unlocked=settlePrairie(near,ticket,0);
+    assert.equal(unlocked.xp,stage.xp);
+    assert.equal(prairieTicket(unlocked).kind,'boss');
+  }
 });

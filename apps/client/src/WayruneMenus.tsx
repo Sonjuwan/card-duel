@@ -3,14 +3,12 @@ import {MusicCredits} from './MusicCredits.tsx';
 
 export type WayruneMenuDestination='playMenu'|'decks'|'catalog'|'quests'|'more'|'slots'|'rank'|'growth'|'developer'|'dawn'|'dawnArena';
 
-export function WayruneMenus({view,open,fullscreen,update,wallpaper,prairieAcceleration,togglePrairieAcceleration}:{
+export function WayruneMenus({view,open,fullscreen,update,wallpaper}:{
   view:'home'|'playMenu'|'more';
   open:(next:WayruneMenuDestination)=>void;
   fullscreen:(node:HTMLElement|null)=>void;
   update:ReactNode;
   wallpaper:ReactNode;
-  prairieAcceleration?:boolean;
-  togglePrairieAcceleration?:()=>void;
 }){
   const entries=(items:readonly (readonly [WayruneMenuDestination,string])[])=>items.map(([id,label])=>
     <button key={id} type="button" data-lobby-tab={id} onClick={()=>open(id)}>{label}</button>);
@@ -24,8 +22,7 @@ export function WayruneMenus({view,open,fullscreen,update,wallpaper,prairieAccel
   </section>;
   return <section className="wayrune-menu" aria-label="기타">
     <h2>기타</h2>
-    <div className="wayrune-menu-grid">{entries([['slots','슬롯 선택'],['rank','전적·등급'],['growth','직업별 성장'],['developer','개발자 모드']])}
-      {togglePrairieAcceleration&&<button type="button" aria-pressed={prairieAcceleration} onClick={togglePrairieAcceleration}>스토리 XP 획득 10배 · {prairieAcceleration?'켜짐':'꺼짐'}</button>}
+    <div className="wayrune-menu-grid">{entries([['slots','슬롯 선택'],['rank','전적·등급'],['growth','직업별 성장'],['developer','AI 테스트']])}
       <div className="rh-fullscreen" ref={fullscreen}/>{wallpaper}{update}<MusicCredits/>
     </div>
   </section>;

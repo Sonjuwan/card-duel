@@ -29,7 +29,7 @@ import {useChapterScore} from './chapter-music.ts';
 import DawnWorker from './dawn.worker.ts?worker&inline';
 import './dawn-journey.css';
 
-type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;prairieAcceleration?:boolean;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
+type Props={slot:DawnSlot;catalog:Catalog;hash:string;initialMode:'adventure'|'arena';animationSpeed:AnimationSpeed;trial?:boolean;integratedUi?:boolean;backgroundMotion?:boolean;onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;existingJourney?:boolean;setExistingJourney?:(show:boolean)=>void;
   picker?:(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
   onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;
   editor:(deck:Deck,update:(deck:Deck)=>void,owned:string[])=>ReactNode};
@@ -40,7 +40,7 @@ type JourneyMode='adventure'|'arena';
 function storageDeck(key:string):Deck|undefined{
   try{return JSON.parse(localStorage.getItem(key)??'null')??undefined;}catch{return undefined;}
 }
-export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,prairieAcceleration=false,onBack,onChapterSelect,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
+export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=false,integratedUi=false,backgroundMotion=true,onBack,onChapterSelect,existingJourney,setExistingJourney,picker,onBattle,fullscreenMenu,editor}:Props){
   const classicNames=useContext(ClassicNamesContext);
   const rewardCardName=({id,name}:{id:string;name:string})=>catalog[id]?displayCardName(catalog[id],classicNames):name;
   const worker=useRef<Worker|null>(null),timer=useRef<number|undefined>(undefined);
@@ -186,7 +186,7 @@ export function DawnJourney({slot,catalog,hash,initialMode,animationSpeed,trial=
     </section>;
   }
   if(integratedUi&&!trial&&initialMode==='adventure'&&!(existingJourney??Boolean(overview?.pending&&!preferPrairie)))
-    return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed} accelerated={prairieAcceleration}
+    return prairieEnabled?<PrairiePlaytest slot={slot} catalog={catalog} hash={hash} animated={backgroundMotion} animationSpeed={animationSpeed}
       onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage}
       onBattle={onBattle} fullscreenMenu={fullscreenMenu} picker={picker}/>:
       <PrairieStageMap animated={backgroundMotion} onBack={onBack} onChapterSelect={onChapterSelect} selected={plannedStage} setSelected={setPlannedStage}/>;

@@ -92,3 +92,85 @@ test('Dawn restores a played turn and atomically settles an engine victory',{tim
     await server.close();
   }
 });
+
+test('D388 creates real ranked and practice checkpoints across all 25 honor ranks',{timeout:90000},async()=>{
+  const server=await createServer({configFile:false,server:{host:'127.0.0.1',port:0}});
+  await server.listen(0);
+  const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+  try{
+    const page=await browser.newPage();
+    await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/package.json`);
+    const result=await page.evaluate(async()=>{
+      const {DawnSaveStore}=await import('/apps/client/src/dawn-save.ts');
+      const {newDawnDuel,restoreDawnDuel}=await import('/apps/client/src/dawn-duel.ts');
+      const {basicDeck}=await import('/packages/basic-decks.ts');
+      const {dawnRank,dawnRankLevels,dawnStages}=await import('/packages/campaign/design.ts');
+      const {dawnUnlockIndex,finishDawnBattle,newDawnProgress}=await import('/packages/campaign/progress.ts');
+      const {dawnDeckPool}=await import('/packages/campaign/decks.ts');
+      const {dawnMatchCatalog}=await import('/packages/campaign/match.ts');
+      const {applyAction}=await import('/packages/engine/src/index.ts');
+      const data=await import('/apps/client/src/data.ts');
+      const raw=await (await fetch('/data/cards/v0.34.0.json')).json(),hash='b'.repeat(64);
+      data.loadPublicCatalog(raw,hash,true);
+      const base=data.catalog;
+      const name='t132-arena-ranks',store=new DawnSaveStore(name);
+      await store.startJourney(1,198);
+      const db=await new Promise((resolve,reject)=>{
+        const request=indexedDB.open(name);
+        request.onsuccess=()=>resolve(request.result);
+        request.onerror=()=>reject(request.error);
+      });
+      const write=progress=>new Promise((resolve,reject)=>{
+        const tx=db.transaction('journeys','readwrite');
+        tx.objectStore('journeys').put(progress);
+        tx.oncomplete=resolve;
+        tx.onerror=()=>reject(tx.error);
+      });
+      const progressAt=(rankPoints,stage=dawnStages.find(s=>s.arena_cumulative_points_required>rankPoints).id)=>({
+        ...newDawnProgress(1,198),stage,rankPoints,conquered:Array.from({length:stage-1},(_,i)=>i+1)
+      });
+      const create=async(progress,mode)=>{
+        await write(progress);
+        const allowed=new Set(dawnDeckPool(dawnUnlockIndex(progress),base));
+        const deck=basicDeck(Object.fromEntries(Object.entries(base).filter(([id])=>allowed.has(id))),'mage');
+        return store.openMatch(1,mode,base,state=>newDawnDuel(state,base,deck,hash,'instant').checkpoint());
+      };
+      const recordResult=async(record,winner)=>{
+        const {checkpoint,battle}=record;
+        const {catalog:_,...state}=applyAction({...checkpoint.state,catalog:dawnMatchCatalog(base,battle)},winner===0?1:0,{type:'concede'});
+        return store.saveTurn(1,checkpoint.state.revision,{...checkpoint,state,summary:{...checkpoint.summary,phase:state.phase,revision:state.revision}});
+      };
+      const rows=[];
+      let points=0;
+      for(const rank of dawnRankLevels){
+        const levels=[];
+        for(const mode of ['arena','arenaPractice']){
+          const opened=await create(progressAt(points),mode);
+          const duel=restoreDawnDuel(opened,base,opened.checkpoint,hash);
+          levels.push([opened.battle.mode,opened.battle.aiLevel,opened.checkpoint.input.difficulty,duel.view().botDifficulty]);
+        }
+        rows.push([dawnRank(points).index,...levels]);
+        points+=rank.points_required;
+      }
+      const win=await recordResult(await create(progressAt(10),'arena'),0);
+      const loss=await recordResult(await create(progressAt(3),'arena'),1);
+      const floor=await recordResult(await create(progressAt(14),'arena'),1);
+      const nearCap=await create(progressAt(13),'arena');
+      const {checkpoint:_,matchQuestSerial:__,...pending}=nearCap;
+      const draw=finishDawnBattle(pending,pending.battle.id,'draw');
+      const cap=await recordResult(nearCap,0);
+      let locked=false;
+      try{await create(cap,'arena');}catch{locked=true;}
+      const practice=await recordResult(await create(cap,'arenaPractice'),0);
+      db.close();
+      return {rows,win:win.rankPoints,loss:loss.rankPoints,floor:floor.rankPoints,draw:draw.rankPoints,cap:cap.rankPoints,
+        locked,practice:[practice.rankPoints-cap.rankPoints,practice.stageXp-cap.stageXp,practice.activityXp-cap.activityXp]};
+    });
+    const expected=[1,1,2,2,3,3,4,5,5,6,6,7,8,8,9,9,10,10,11,12,12,13,13,14,15];
+    assert.deepEqual(result.rows,expected.map((lv,i)=>[i,['arena',lv,lv,lv],['arenaPractice',lv,lv,lv]]));
+    assert.deepEqual({...result,rows:undefined},{rows:undefined,win:12,loss:2,floor:14,draw:13,cap:14,locked:true,practice:[0,0,0]});
+  }finally{
+    await browser.close();
+    await server.close();
+  }
+});

@@ -55,7 +55,7 @@ export function RunehallHome({profile,slot,developer,onOpen,fullscreenMenu,updat
           <div><small>전체 승률</small><strong>{percentText(winPercentage(record))}</strong></div>
         </div>
         <button type="button" data-lobby-tab="growth" onClick={()=>onOpen('growth')}>직업별 성장</button>
-        <button type="button" data-lobby-tab="developer" aria-label="개발자 모드" aria-pressed={developer} onClick={()=>onOpen('developer')}>개발자 모드 <span aria-hidden="true">{developer?'ON':'OFF'}</span></button>
+        <button type="button" data-lobby-tab="developer" aria-label="AI 테스트" aria-pressed={developer} onClick={()=>onOpen('developer')}>AI 테스트 <span aria-hidden="true">{developer?'ON':'OFF'}</span></button>
         <div className="rh-fullscreen" ref={fullscreenMenu}/>
         {wallpaper}
       </section>

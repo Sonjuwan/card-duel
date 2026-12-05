@@ -7,7 +7,7 @@ import {prairieBattleTrack,useChapterScore} from './chapter-music.ts';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
-import {prairieAiLevel,prairieRival,prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
+import {PRAIRIE_LEGACY_XP_MULTIPLIER,prairieAiLevel,prairieRival,prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
 import type {PrairieProgress,PrairieTicket} from '../../../packages/campaign/prairie.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
@@ -15,9 +15,10 @@ import {currentSoloNamespace,readSlotReset,slotPrefix} from './solo-slots.ts';
 import type {SoloSlot} from './solo-slots.ts';
 import type {LocalDuelCheckpoint} from './local-duel.ts';
 
-type Save={schema:1;version:string;revision:number;progress:PrairieProgress;firstWin?:number;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
+type Save={schema:2;version:string;revision:number;progress:PrairieProgress;firstWin?:number;pending?:{ticket:PrairieTicket;checkpoint:LocalDuelCheckpoint}};
+type LegacySave=Omit<Save,'schema'>&{schema:1};
 type Picker=(deck:Deck,update:(deck:Deck)=>void,owned:string[],start:(deck:Deck)=>void,validate:(deck:Deck)=>void)=>ReactNode;
-type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;accelerated?:boolean;selected:number;setSelected:(stage:number)=>void;
+type Props={slot:SoloSlot;catalog:Catalog;hash:string;animated:boolean;animationSpeed:AnimationSpeed;selected:number;setSelected:(stage:number)=>void;
   onBack?:()=>void;onChapterSelect?:(button:HTMLButtonElement)=>void;onBattle:(active:boolean)=>void;fullscreenMenu:(menu:HTMLDivElement|null)=>void;picker?:Picker};
 function storageKey(slot:SoloSlot){
   const namespace=currentSoloNamespace();
@@ -35,23 +36,27 @@ function readArrivals(key:string):number[]{
   }catch{return [];}
 }
 const errorText=(error:unknown)=>error instanceof Error?error.message:String(error);
-function readSave(key:string):Save|null{
+function readSave(key:string,migrate=false):Save|null{
   const raw=localStorage.getItem(key);
   if(!raw)return null;
-  const save=JSON.parse(raw) as Save;
+  const save=JSON.parse(raw) as Save|LegacySave;
   const p=save?.progress;
-  if(save?.schema!==1||save.version!==prairieVersion||!Number.isSafeInteger(save.revision)||save.revision<0||
+  const multiplier=save?.schema===1?PRAIRIE_LEGACY_XP_MULTIPLIER:1;
+  if(save?.schema!==1&&save?.schema!==2||save.version!==prairieVersion||!Number.isSafeInteger(save.revision)||save.revision<0||
     !p||!Number.isSafeInteger(p.cleared)||p.cleared<0||p.cleared>15||p.stage!==Math.min(15,p.cleared+1)||
-    !Number.isSafeInteger(p.xp)||p.xp<0||p.xp>prairieStage(p.stage).xp||
+    !Number.isSafeInteger(p.xp)||p.xp<0||p.xp>prairieStage(p.stage).xp/multiplier||
     save.firstWin!==undefined&&(!Number.isInteger(save.firstWin)||save.firstWin<1||save.firstWin>p.cleared)||
     !Number.isSafeInteger(p.attempt)||p.attempt<0||!Number.isSafeInteger(p.seed)||p.seed<0||p.seed>0xffffffff||
     save.pending&&(save.pending.ticket.attempt!==p.attempt||save.pending.ticket.stage!==p.stage||
       save.pending.checkpoint.summary.code!==save.pending.ticket.id||save.pending.checkpoint.state.phase==='finished'))
     throw Error('초원길 저장을 읽을 수 없습니다. 기존 기록을 보존했습니다.');
-  return save;
+  if(save.schema===2)return save;
+  const converted:Save={...save,schema:2,progress:{...p,xp:p.xp*multiplier}};
+  if(migrate)localStorage.setItem(key,JSON.stringify(converted));
+  return converted;
 }
 
-export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accelerated=false,selected,setSelected,onBack,onChapterSelect,onBattle,fullscreenMenu,picker}:Props){
+export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,selected,setSelected,onBack,onChapterSelect,onBattle,fullscreenMenu,picker}:Props){
   const key=storageKey(slot);
   const pastureOpeningKey=key+':pasture-opening-v2';
   const [save,setSave]=useState<Save|null>(null),current=useRef<Save|null>(null);
@@ -71,13 +76,25 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
   battleCallback.current=onBattle;
   useEffect(()=>{
     mounted.current=true;
-    try{const restored=readSave(key);current.current=restored;setSave(restored);if(restored&&selected===1)setSelected(restored.progress.stage);setShowOpening(!restored&&localStorage.getItem(key+':chapter-one-opening')!=='seen');}catch(e){setLoadFailed(true);setError(errorText(e));}
+    let canceled=false;
+    const restore=()=>{
+      if(canceled)return;
+      if(storageKey(slot)!==key)throw Error('저장 슬롯이 닫혔습니다.');
+      const restored=readSave(key,true);
+      current.current=restored;setSave(restored);
+      if(restored&&selected===1)setSelected(restored.progress.stage);
+      setShowOpening(!restored&&localStorage.getItem(key+':chapter-one-opening')!=='seen');
+    };
+    void (async()=>{
+      try{if(navigator.locks)await navigator.locks.request(key,restore);else restore();}
+      catch(e){if(!canceled){setLoadFailed(true);setError(errorText(e));}}
+      finally{if(!canceled)setLoaded(true);}
+    })();
     const visits=readArrivals(key);
     // v0.397.0 could record the pasture as seen without showing its opening.
     try{setArrived(localStorage.getItem(pastureOpeningKey)==='seen'?visits:visits.filter(stage=>stage!==2));}
     catch{setArrived(visits.filter(stage=>stage!==2));}
-    setLoaded(true);
-    return ()=>{mounted.current=false;duel.current=null;battleCallback.current(false);};
+    return ()=>{canceled=true;mounted.current=false;duel.current=null;battleCallback.current(false);};
   },[key,pastureOpeningKey]);
   useEffect(()=>{if(draft&&!dialog.current?.open)dialog.current?.showModal();},[draft]);
   async function persist(expected:Save|null,next:Save){
@@ -136,7 +153,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
         practiceOpponentDeck:setup.opponent,campaignSeats:setup.seats,animationSpeed});
       const checkpoint=next.checkpoint();
       if(!checkpoint)throw Error('초원길 전투를 저장할 수 없습니다.');
-      await persist(previous,{schema:1,version:prairieVersion,revision:(previous?.revision??0)+1,
+      await persist(previous,{schema:2,version:prairieVersion,revision:(previous?.revision??0)+1,
         progress:{...origin,attempt:ticket.attempt},pending:{ticket,checkpoint}});
       try{localStorage.setItem(key+':deck',JSON.stringify(deck));}catch{}
       dialog.current?.close();setDraft(undefined);show(next,setup,ticket);
@@ -168,7 +185,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
       }
       const checkpoint=next.checkpoint()!;
       const finished=checkpoint.state.phase==='finished';
-      const p=finished?settlePrairie(previous.progress,pending.ticket,checkpoint.state.winner,accelerated):previous.progress;
+      const p=finished?settlePrairie(previous.progress,pending.ticket,checkpoint.state.winner):previous.progress;
       const firstWin=finished&&p.cleared>previous.progress.cleared?pending.ticket.stage:previous.firstWin;
       const commit=async()=>{
         await persist(previous,{...previous,revision:previous.revision+1,progress:p,firstWin,
@@ -200,7 +217,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
     if(!Number.isFinite(delay))return;
     const timer=window.setTimeout(()=>act(undefined,plan?.actions),delay);
     return ()=>window.clearTimeout(timer);
-  },[room,active,busy,error,presentationBusy,animationSpeed,accelerated]);
+  },[room,active,busy,error,presentationBusy,animationSpeed]);
 
   function leaveBattle(){
     duel.current=null;setRoom(undefined);setActive(undefined);setSelected(current.current?.progress.stage??1);

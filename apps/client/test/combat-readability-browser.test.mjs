@@ -39,7 +39,7 @@ function checkpoint(scenario,{speed='normal',enemyTurn=true,difficulty=prairieAi
   // A genuine route restores this checkpoint and the production AI makes
   // every subsequent choice. No browser action or engine result is mocked.
   if(enemyTurn)LocalDuel.restore(saved,setup.catalog,hash).planTimedBotActions();
-  return {schema:1,version:prairieVersion,revision:4,progress:{...progress,attempt:ticket.attempt},pending:{ticket,checkpoint:saved}};
+  return {schema:2,version:prairieVersion,revision:4,progress:{...progress,attempt:ticket.attempt},pending:{ticket,checkpoint:saved}};
 }
 
 async function startBrowser(t){
