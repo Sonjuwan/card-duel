@@ -110,5 +110,9 @@
     "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
     "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
     "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+  },
+  "aiAssignmentSupersededBy": {
+    "decisionId": "D389",
+    "evidence": "ai/d389-mode-ai-levels.json"
   }
 }

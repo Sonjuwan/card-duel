@@ -99,5 +99,9 @@
   },
   "pending": [
     "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인"
-  ]
+  ],
+  "aiAssignmentSupersededBy": {
+    "decisionId": "D389",
+    "evidence": "ai/d389-mode-ai-levels.json"
+  }
 }

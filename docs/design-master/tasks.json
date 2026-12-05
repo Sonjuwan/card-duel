@@ -3362,6 +3362,26 @@
         "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
         "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
       ]
+    },
+    {
+      "id": "T133",
+      "decisionId": "D389",
+      "area": "모험·투기장 AI",
+      "title": "모험 Lv.15~20·투기장 Lv.21~25 재배치",
+      "status": "IN_PROGRESS",
+      "doc": "AI_DESIGN.md",
+      "evidence": "ai/d389-mode-ai-levels.json",
+      "acceptance": "모험 15개 지역의 일반전·소보스와 투기장 명예 25등급의 랭크전·연습전을 실제 경기 생성 경로에서 확인한다. 기존 경기 복원, 명예 및 XP 지급, 공개 PWA의 버전 및 대표 새 경기를 검증한다.",
+      "relatedTaskIds": [
+        "T132"
+      ],
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t133-mode-ai-levels",
+        "designCommit": "7ff7d2b830f5e4888d662ff94b492e829ef73a52",
+        "status": "IN_PROGRESS",
+        "scope": "새 모험 일반전·소보스·연습전은 스테이지에 따라 Lv.15~20, 투기장 랭크전·연습전은 명예 등급군에 따라 Lv.21~25를 적용한다. 진행 중인 전투는 저장된 난이도로 이어간다."
+      }
     }
   ]
 }

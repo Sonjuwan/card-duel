@@ -1,0 +1,53 @@
+{
+  "decisionId": "D389",
+  "taskId": "T133",
+  "status": "CONFIRMED",
+  "implementationStatus": "DOCUMENTED",
+  "supersedesAiAssignments": [
+    "D386",
+    "D388"
+  ],
+  "adventure": {
+    "modes": [
+      "regular",
+      "boss",
+      "adventurePractice"
+    ],
+    "stageLevels": [
+      15,
+      15,
+      15,
+      16,
+      16,
+      16,
+      17,
+      17,
+      17,
+      18,
+      18,
+      19,
+      19,
+      20,
+      20
+    ]
+  },
+  "arena": {
+    "modes": [
+      "arena",
+      "arenaPractice"
+    ],
+    "honorGroupLevels": {
+      "견습 모험가": 21,
+      "정식 모험가": 22,
+      "숙련 모험가": 23,
+      "정예 모험가": 24,
+      "개척자": 25
+    }
+  },
+  "preserve": [
+    "진행 중인 전투의 저장 난이도",
+    "초원길 XP·보상·해금",
+    "투기장 명예 점수·보상·지역 상하한",
+    "기존 AI 연구·시험 난이도"
+  ]
+}

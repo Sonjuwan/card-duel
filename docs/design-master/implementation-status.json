@@ -4374,6 +4374,17 @@
         "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
         "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
       ]
+    },
+    {
+      "id": "I259",
+      "decisionId": "D389",
+      "taskId": "T133",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "area": "모험·투기장 AI",
+      "scope": "새 모험 일반전·소보스·연습전은 스테이지에 따라 Lv.15~20, 투기장 랭크전·연습전은 명예 등급군에 따라 Lv.21~25를 적용한다. 진행 중인 전투는 저장된 난이도로 이어간다.",
+      "evidence": "ai/d389-mode-ai-levels.json",
+      "baselineSource": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc"
     }
   ]
 }
