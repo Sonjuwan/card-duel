@@ -4151,60 +4151,135 @@
       "decisionId": "D381",
       "taskId": "T127",
       "area": "상대 AI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "v0.398.0 소스는 D231의 복잡도별 목표와 첫 행동 이후 0.8~2초의 독립 행동 목표를 사용한다. 새 사양 문서화, 게임 적용·공개판 검증 대기.",
-      "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
-      "deploymentCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
-      "evidence": "battle/d381-d385-combat-readability.json"
+      "scope": "첫 종료·단순·일반·복잡·승부처를 각각 572, 1404, 2367, 3753, 4764ms로 실측했다. 카드 두 시작 간격은 기본 2,600ms이며 효과 종료+400ms와 대사 종료를 함께 기다린다. 공개 3장 연쇄에서는 3124·2986ms였다.",
+      "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+      "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+      "deployment": {
+        "gameVersion": "v0.400.0",
+        "cardVersion": "v0.34.0",
+        "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+        "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+        "branch": "release/v0.400.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ]
     },
     {
       "id": "I252",
       "decisionId": "D382",
       "taskId": "T128",
       "area": "전투 연출",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "v0.398.0 일반 투사체 경로는 준비 0.4초, 비행 0.48초이며 일반 소환 준비는 1초다. 새 사양 문서화, 게임 적용·공개판 검증 대기.",
-      "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
-      "deploymentCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
-      "evidence": "battle/d381-d385-combat-readability.json"
+      "scope": "광역 예고, 일반 소환 1321ms, 얼음 화살·마법사 영능, 신비한 화살 3발의 비행과 명중을 확인했다. 신비한 화살 공개는 4116ms였다.",
+      "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+      "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+      "deployment": {
+        "gameVersion": "v0.400.0",
+        "cardVersion": "v0.34.0",
+        "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+        "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+        "branch": "release/v0.400.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ]
     },
     {
       "id": "I253",
       "decisionId": "D383",
       "taskId": "T129",
       "area": "전투 UI·대사",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "정식판은 story와 일반 play를 구분하지만 두 자막을 상대 영웅 영역의 DialogueCaptions로 보낸다. 새 사양 문서화, 게임 적용·공개판 검증 대기.",
-      "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
-      "deploymentCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
-      "evidence": "battle/d381-d385-combat-readability.json"
+      "scope": "왼쪽의 카드 이름·삽화 밑에 등장 대사, 오른쪽 위에 스토리 단서가 표시됐다. 단서를 6326ms 동안 보여준 뒤 다음 카드가 한 번 공개됐다.",
+      "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+      "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+      "deployment": {
+        "gameVersion": "v0.400.0",
+        "cardVersion": "v0.34.0",
+        "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+        "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+        "branch": "release/v0.400.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ]
     },
     {
       "id": "I254",
       "decisionId": "D384",
       "taskId": "T130",
       "area": "전투 UI",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "v0.398.0에는 coin 행동이 있으나 packages/protocol.ts의 일반 공개 판정은 summon·spell·weapon만 포함한다. 새 사양 문서화, 게임 적용·공개판 검증 대기.",
-      "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
-      "deploymentCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
-      "evidence": "battle/d381-d385-combat-readability.json"
+      "scope": "양쪽 동전의 앞면과 임시 마나가 공개됐다. 공개에서 마나 증가까지 내 쪽 458ms, 상대 쪽 409ms였다.",
+      "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+      "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+      "deployment": {
+        "gameVersion": "v0.400.0",
+        "cardVersion": "v0.34.0",
+        "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+        "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+        "branch": "release/v0.400.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ]
     },
     {
       "id": "I255",
       "decisionId": "D385",
       "taskId": "T131",
       "area": "전투 조준·무기",
-      "state": "DOCUMENTED",
+      "state": "VERIFIED",
       "observed": "2026-12-05",
-      "scope": "v0.398.0 재생 경로는 근접 예약의 경과 시간을 준비에서 차감한다. D266·D267은 무기와 지정 영능 발사점을 규정한다. 새 사양 문서화, 게임 적용·공개판 검증 대기.",
-      "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
-      "deploymentCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
-      "evidence": "battle/d381-d385-combat-readability.json"
+      "scope": "AI 지정 주문·영능·하수인과 근접·원거리 무기의 선명한 조준, 소멸 뒤 전량 준비, 명중 뒤 실제 체력·빙결을 두 화면에서 확인했다.",
+      "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+      "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+      "deployment": {
+        "gameVersion": "v0.400.0",
+        "cardVersion": "v0.34.0",
+        "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+        "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+        "branch": "release/v0.400.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ]
     }
   ]
 }

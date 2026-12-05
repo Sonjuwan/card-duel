@@ -1,0 +1,120 @@
+{
+  "deployment": {
+    "gameVersion": "v0.400.0",
+    "cardVersion": "v0.34.0",
+    "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+    "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+    "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+    "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+    "branch": "release/v0.400.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+    "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+  },
+  "firstActionMs": {
+    "pass": 572,
+    "simple": 1404,
+    "ordinary": 2367,
+    "complex": 3753,
+    "decisive": 4764
+  },
+  "cardIntervalsMs": [
+    3124,
+    2986
+  ],
+  "summonMs": 1321,
+  "storyMs": 6326,
+  "coinManaMs": {
+    "own": 458,
+    "enemy": 409
+  },
+  "nextAfterCoinMs": {
+    "own": 2091,
+    "enemy": 2592
+  },
+  "missileRevealMs": 4116,
+  "meleeAndProjectileMs": {
+    "1280x800": {
+      "frost": {
+        "hold": 1203,
+        "fade": 152,
+        "gap": 41,
+        "prepare": 816,
+        "flight": 660
+      },
+      "power": {
+        "hold": 1213,
+        "fade": 188,
+        "gap": 117,
+        "prepare": 823,
+        "flight": 534
+      },
+      "minion": {
+        "hold": 1199,
+        "fade": 151,
+        "gap": 32,
+        "prepare": 650,
+        "flight": 168
+      },
+      "axe": {
+        "hold": 1196,
+        "fade": 151,
+        "gap": 33,
+        "prepare": 849,
+        "flight": 177
+      },
+      "pistol": {
+        "hold": 1207,
+        "fade": 143,
+        "gap": 34,
+        "prepare": 1166,
+        "flight": 611
+      }
+    },
+    "844x390": {
+      "frost": {
+        "hold": 1202,
+        "fade": 148,
+        "gap": 33,
+        "prepare": 1035,
+        "flight": 496
+      },
+      "power": {
+        "hold": 1318,
+        "fade": 181,
+        "gap": 125,
+        "prepare": 839,
+        "flight": 557
+      },
+      "minion": {
+        "hold": 1213,
+        "fade": 140,
+        "gap": 66,
+        "prepare": 688,
+        "flight": 200
+      },
+      "axe": {
+        "hold": 1223,
+        "fade": 152,
+        "gap": 64,
+        "prepare": 866,
+        "flight": 190
+      },
+      "pistol": {
+        "hold": 1201,
+        "fade": 168,
+        "gap": 14,
+        "prepare": 1166,
+        "flight": 616
+      }
+    }
+  },
+  "tests": {
+    "regression": 1188,
+    "pwa": 23,
+    "publicBrowser": 6
+  },
+  "pending": [
+    "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+  ]
+}

@@ -1087,14 +1087,14 @@ I250 · T127 · D379 · DOCUMENTED. v0.397.0 정식 초원길은 D231 타이머�
 
 T126 · I246 · D375 후속 · v0.398.0. 2번 바람의 목초지 도착 장면을 바퀴 자국 근접 그림에서 양 떼와 큰 나무가 있는 지역 원화로 전환한다. 움직임을 끈 경우 정지 그림을 보여 준다. v0.397.0에서 잘못 표시된 2번 방문을 한 번 복구하고, 열린 지역은 선택한 지역의 오프닝을 다시 볼 수 있다. [검증과 공개 화면](verification/2026-12-05/v0398-stage-openings/README.md)
 
-I251 · T127 · D381 · DOCUMENTED. v0.398.0 소스는 D231의 복잡도별 목표와 첫 행동 이후 0.8~2초의 독립 행동 목표를 사용한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+I251 · T127 · D381 · VERIFIED · v0.400.0. 첫 종료·단순·일반·복잡·승부처를 각각 572, 1404, 2367, 3753, 4764ms로 실측했다. 카드 두 시작 간격은 기본 2,600ms이며 효과 종료+400ms와 대사 종료를 함께 기다린다. 공개 3장 연쇄에서는 3124·2986ms였다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
-I252 · T128 · D382 · DOCUMENTED. v0.398.0 일반 투사체 경로는 준비 0.4초, 비행 0.48초이며 일반 소환 준비는 1초다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+I252 · T128 · D382 · VERIFIED · v0.400.0. 광역 예고, 일반 소환 1321ms, 얼음 화살·마법사 영능, 신비한 화살 3발의 비행과 명중을 확인했다. 신비한 화살 공개는 4116ms였다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
-I253 · T129 · D383 · DOCUMENTED. 정식판은 story와 일반 play를 구분하지만 두 자막을 상대 영웅 영역의 DialogueCaptions로 보낸다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+I253 · T129 · D383 · VERIFIED · v0.400.0. 왼쪽의 카드 이름·삽화 밑에 등장 대사, 오른쪽 위에 스토리 단서가 표시됐다. 단서를 6326ms 동안 보여준 뒤 다음 카드가 한 번 공개됐다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
-I254 · T130 · D384 · DOCUMENTED. v0.398.0에는 coin 행동이 있으나 packages/protocol.ts의 일반 공개 판정은 summon·spell·weapon만 포함한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+I254 · T130 · D384 · VERIFIED · v0.400.0. 양쪽 동전의 앞면과 임시 마나가 공개됐다. 공개에서 마나 증가까지 내 쪽 458ms, 상대 쪽 409ms였다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
-I255 · T131 · D385 · DOCUMENTED. v0.398.0 재생 경로는 근접 예약의 경과 시간을 준비에서 차감한다. D266·D267은 무기와 지정 영능 발사점을 규정한다. 새 사양은 게임 적용·공개판 검증 대기. [승인 DB](battle/d381-d385-combat-readability.json)
+I255 · T131 · D385 · VERIFIED · v0.400.0. AI 지정 주문·영능·하수인과 근접·원거리 무기의 선명한 조준, 소멸 뒤 전량 준비, 명중 뒤 실제 체력·빙결을 두 화면에서 확인했다. [공개 검증](verification/2026-12-05/v0400-combat-presentation/README.md)
 
 I244 · T124 · D380 · VERIFIED · v0.399.0. 공개 작은 가로 640×296·844×390과 PC 1280×800에서 세로 스크롤 제거, 페이지 조작, 카드 확대 및 복귀를 확인했다. 2지역의 보상 16장과 첫 소보스 보상 지급·해금을 검증했다. 실물 Android·iPhone 터치는 미확인이다. [검증과 공개 화면](verification/2026-12-05/v0399-regional-reward-layout/README.md)

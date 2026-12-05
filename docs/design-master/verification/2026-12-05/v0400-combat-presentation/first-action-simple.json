@@ -1,0 +1,45 @@
+[
+  {
+    "type": "turn",
+    "key": "enemy",
+    "at": 3956.8000000000466
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 3957
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 3957
+  },
+  {
+    "type": "card",
+    "key": "9",
+    "at": 5360.800000000047,
+    "card": "wisp",
+    "side": "enemy",
+    "rect": {
+      "x": 205.171875,
+      "y": 212.0625,
+      "width": 242.5,
+      "height": 375.875,
+      "top": 212.0625,
+      "right": 447.671875,
+      "bottom": 587.9375,
+      "left": 205.171875
+    },
+    "text": "1\n위습\n1\n정령\n2",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 5360.90000000014,
+    "phase": "prepare",
+    "kind": "summon",
+    "revision": "9",
+    "aimed": false
+  }
+]

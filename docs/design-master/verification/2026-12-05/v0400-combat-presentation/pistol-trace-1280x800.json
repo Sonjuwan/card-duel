@@ -1,0 +1,89 @@
+[
+  {
+    "type": "turn",
+    "key": "enemy",
+    "at": 3858.4000000001397
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 3858.5
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 3858.5
+  },
+  {
+    "type": "aim",
+    "key": "draw",
+    "at": 5403.5,
+    "source": "weapon",
+    "target": "hero:0",
+    "line": [
+      379.078125,
+      152.46875,
+      379.078125,
+      152.46875
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "hold",
+    "at": 5583.90000000014,
+    "source": "weapon",
+    "target": "hero:0",
+    "line": [
+      379.078125,
+      152.46875,
+      535.0625,
+      556.3984375
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "fade",
+    "at": 6790.800000000047,
+    "source": "weapon",
+    "target": "hero:0",
+    "line": [
+      379.078125,
+      152.46875,
+      535.0625,
+      556.3984375
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "removed",
+    "at": 6934.100000000093
+  },
+  {
+    "type": "motion",
+    "key": "prepare",
+    "at": 6968.300000000047,
+    "aimed": false,
+    "moved": false
+  },
+  {
+    "type": "motion",
+    "key": "projectile",
+    "at": 8134.5,
+    "aimed": false,
+    "moved": false
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 8745.90000000014,
+    "phase": "impact",
+    "kind": "heroAttack",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "health",
+    "key": "28",
+    "at": 8745.90000000014
+  }
+]

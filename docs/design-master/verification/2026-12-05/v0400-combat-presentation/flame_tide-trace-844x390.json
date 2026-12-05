@@ -1,0 +1,110 @@
+[
+  {
+    "type": "turn",
+    "key": "enemy",
+    "at": 4276.199999999953
+  },
+  {
+    "type": "target",
+    "key": "1",
+    "at": 4276.699999999953,
+    "health": 1,
+    "frozen": false
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 4276.699999999953
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 4276.699999999953
+  },
+  {
+    "type": "card",
+    "key": "9",
+    "at": 5418.800000000047,
+    "card": "flame_tide",
+    "side": "enemy",
+    "rect": {
+      "x": 53.85468292236328,
+      "y": 54.28179931640625,
+      "width": 181.5718994140625,
+      "height": 281.4364013671875,
+      "top": 54.28179931640625,
+      "right": 235.42658233642578,
+      "bottom": 335.71820068359375,
+      "left": 53.85468292236328
+    },
+    "text": "7\n불기둥\n모든 적 하수인에게 피해 4.",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 5419.09999999986,
+    "phase": "prepare",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "2",
+    "at": 7106.5,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "target",
+    "key": "-3",
+    "at": 7106.5,
+    "health": -3,
+    "frozen": false
+  },
+  {
+    "type": "fx",
+    "key": "3",
+    "at": 8312.399999999907,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "cardClosed",
+    "key": "9",
+    "at": 8560
+  },
+  {
+    "type": "card",
+    "key": "10",
+    "at": 8788.5,
+    "card": "wisp",
+    "side": "enemy",
+    "rect": {
+      "x": 53.85468292236328,
+      "y": 54.28179931640625,
+      "width": 181.5718994140625,
+      "height": 281.4364013671875,
+      "top": 54.28179931640625,
+      "right": 235.42658233642578,
+      "bottom": 335.71820068359375,
+      "left": 53.85468292236328
+    },
+    "text": "1\n위습\n1\n정령\n2",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "4",
+    "at": 8788.5,
+    "phase": "prepare",
+    "kind": "summon",
+    "revision": "10",
+    "aimed": false
+  }
+]

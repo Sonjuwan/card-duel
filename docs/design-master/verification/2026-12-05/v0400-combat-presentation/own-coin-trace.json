@@ -1,0 +1,94 @@
+[
+  {
+    "type": "turn",
+    "key": "own",
+    "at": 6651.300000000047
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 6651.40000000014
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 6651.5
+  },
+  {
+    "type": "card",
+    "key": "9",
+    "at": 7014.300000000047,
+    "card": "__coin",
+    "side": "own",
+    "rect": {
+      "x": 205.171875,
+      "y": 212.0625,
+      "width": 242.5,
+      "height": 375.875,
+      "top": 212.0625,
+      "right": 447.671875,
+      "bottom": 587.9375,
+      "left": 205.171875
+    },
+    "text": "0\n동전 한 닢\n이번 턴에 마나 1을 얻습니다.",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 7014.300000000047,
+    "phase": "prepare",
+    "kind": "coin",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "mana",
+    "key": "9",
+    "at": 7471.90000000014,
+    "gain": 1,
+    "text": "1\n/1"
+  },
+  {
+    "type": "fx",
+    "key": "2",
+    "at": 7471.90000000014,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "cardClosed",
+    "key": "9",
+    "at": 9037.300000000047
+  },
+  {
+    "type": "card",
+    "key": "10",
+    "at": 9105.700000000186,
+    "card": "deckhand",
+    "side": "own",
+    "rect": {
+      "x": 205.171875,
+      "y": 212.0625,
+      "width": 242.5,
+      "height": 375.875,
+      "top": 212.0625,
+      "right": 447.671875,
+      "bottom": 587.9375,
+      "left": 205.171875
+    },
+    "text": "1\n남쪽바다 갑판원\n무기를 장착한 동안 돌진.\n2\n선원\n1",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "3",
+    "at": 9105.700000000186,
+    "phase": "prepare",
+    "kind": "summon",
+    "revision": "10",
+    "aimed": false
+  }
+]

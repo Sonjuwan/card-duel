@@ -1,0 +1,102 @@
+[
+  {
+    "type": "turn",
+    "key": "enemy",
+    "at": 3193
+  },
+  {
+    "type": "target",
+    "key": "1",
+    "at": 3193.100000000093,
+    "health": 1,
+    "frozen": false
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 3193.100000000093
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 3193.100000000093
+  },
+  {
+    "type": "aim",
+    "key": "draw",
+    "at": 4580.300000000047,
+    "source": "power",
+    "target": "fixture-target",
+    "line": [
+      502.8359375,
+      49.75,
+      502.8359375,
+      49.75
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "hold",
+    "at": 4777.699999999953,
+    "source": "power",
+    "target": "fixture-target",
+    "line": [
+      502.8359375,
+      49.75,
+      418.9921875,
+      240.7421875
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "fade",
+    "at": 6096.100000000093,
+    "source": "power",
+    "target": "fixture-target",
+    "line": [
+      502.8359375,
+      49.75,
+      418.9921875,
+      240.7421875
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "removed",
+    "at": 6277.199999999953
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 6401.899999999907,
+    "phase": "charge",
+    "kind": "power",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "2",
+    "at": 7240.800000000047,
+    "phase": "flight",
+    "kind": "power",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "3",
+    "at": 7797.800000000047,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "target",
+    "key": "0",
+    "at": 7797.800000000047,
+    "health": 0,
+    "frozen": false
+  }
+]

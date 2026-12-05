@@ -1,0 +1,160 @@
+[
+  {
+    "type": "turn",
+    "key": "enemy",
+    "at": 5937.699999999953
+  },
+  {
+    "type": "target",
+    "key": "1",
+    "at": 5937.899999999907,
+    "health": 1,
+    "frozen": false
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 5937.899999999907
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 5938
+  },
+  {
+    "type": "card",
+    "key": "9",
+    "at": 6965,
+    "card": "starlight_barrage",
+    "side": "enemy",
+    "rect": {
+      "x": 53.85468292236328,
+      "y": 54.28179931640625,
+      "width": 181.5718994140625,
+      "height": 281.4364013671875,
+      "top": 54.28179931640625,
+      "right": 235.42658233642578,
+      "bottom": 335.71820068359375,
+      "left": 53.85468292236328
+    },
+    "text": "1\n신비한 화살\n무작위 적에게 피해 1을 세 번 줍니다. 주문 공격력은 발사 횟수에 더해집니다.",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 6965.09999999986,
+    "phase": "charge",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "2",
+    "at": 7770.899999999907,
+    "phase": "flight",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "3",
+    "at": 8282.899999999907,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "target",
+    "key": "0",
+    "at": 8282.899999999907,
+    "health": 0,
+    "frozen": false
+  },
+  {
+    "type": "fx",
+    "key": "4",
+    "at": 8740.399999999907,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "5",
+    "at": 8806.799999999814,
+    "phase": "flight",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "6",
+    "at": 9325.59999999986,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "health",
+    "key": "29",
+    "at": 9325.59999999986
+  },
+  {
+    "type": "fx",
+    "key": "7",
+    "at": 9764.399999999907,
+    "phase": "flight",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "8",
+    "at": 10267.5,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "cardClosed",
+    "key": "9",
+    "at": 11081.09999999986
+  },
+  {
+    "type": "card",
+    "key": "10",
+    "at": 11517.09999999986,
+    "card": "wisp",
+    "side": "enemy",
+    "rect": {
+      "x": 53.85468292236328,
+      "y": 54.28179931640625,
+      "width": 181.5718994140625,
+      "height": 281.4364013671875,
+      "top": 54.28179931640625,
+      "right": 235.42658233642578,
+      "bottom": 335.71820068359375,
+      "left": 53.85468292236328
+    },
+    "text": "1\n위습\n1\n정령\n2",
+    "art": true
+  },
+  {
+    "type": "fx",
+    "key": "9",
+    "at": 11517.199999999953,
+    "phase": "prepare",
+    "kind": "summon",
+    "revision": "10",
+    "aimed": false
+  }
+]

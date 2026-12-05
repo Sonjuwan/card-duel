@@ -1,0 +1,121 @@
+[
+  {
+    "type": "turn",
+    "key": "enemy",
+    "at": 5411.100000000093
+  },
+  {
+    "type": "target",
+    "key": "8",
+    "at": 5411.300000000047,
+    "health": 8,
+    "frozen": false
+  },
+  {
+    "type": "health",
+    "key": "30",
+    "at": 5411.300000000047
+  },
+  {
+    "type": "board",
+    "key": "0",
+    "at": 5411.300000000047
+  },
+  {
+    "type": "card",
+    "key": "9",
+    "at": 6680.800000000047,
+    "card": "ice_shard",
+    "side": "enemy",
+    "rect": {
+      "x": 205.171875,
+      "y": 212.0625,
+      "width": 242.5,
+      "height": 375.875,
+      "top": 212.0625,
+      "right": 447.671875,
+      "bottom": 587.9375,
+      "left": 205.171875
+    },
+    "text": "2\n얼음 화살\n캐릭터 하나에게 피해 3 및 빙결.",
+    "art": true
+  },
+  {
+    "type": "aim",
+    "key": "draw",
+    "at": 6890,
+    "source": "spell",
+    "target": "fixture-target",
+    "line": [
+      535.0625,
+      152.4609375,
+      535.0625,
+      152.4609375
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "hold",
+    "at": 7084.800000000047,
+    "source": "spell",
+    "target": "fixture-target",
+    "line": [
+      535.0625,
+      152.4609375,
+      535.0625,
+      427.21875
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "fade",
+    "at": 8288.199999999953,
+    "source": "spell",
+    "target": "fixture-target",
+    "line": [
+      535.0625,
+      152.4609375,
+      535.0625,
+      427.21875
+    ]
+  },
+  {
+    "type": "aim",
+    "key": "removed",
+    "at": 8440.399999999907
+  },
+  {
+    "type": "fx",
+    "key": "1",
+    "at": 8481.699999999953,
+    "phase": "charge",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "2",
+    "at": 9298.199999999953,
+    "phase": "flight",
+    "kind": "spell",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "fx",
+    "key": "3",
+    "at": 9958.399999999907,
+    "phase": "impact",
+    "kind": "choice",
+    "revision": "9",
+    "aimed": false
+  },
+  {
+    "type": "target",
+    "key": "5",
+    "at": 9958.5,
+    "health": 5,
+    "frozen": true
+  }
+]
