@@ -1,0 +1,86 @@
+{
+  "decisionId": "D388",
+  "taskId": "T132",
+  "status": "CONFIRMED",
+  "appliesTo": [
+    "arena",
+    "arenaPractice"
+  ],
+  "aiLevelFrom": "currentHonorRank",
+  "divisions": [
+    5,
+    4,
+    3,
+    2,
+    1
+  ],
+  "bands": [
+    {
+      "honor": "견습 모험가",
+      "aiLevels": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "honor": "정식 모험가",
+      "aiLevels": [
+        3,
+        4,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "honor": "숙련 모험가",
+      "aiLevels": [
+        6,
+        7,
+        8,
+        8,
+        9
+      ]
+    },
+    {
+      "honor": "정예 모험가",
+      "aiLevels": [
+        9,
+        10,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "honor": "개척자",
+      "aiLevels": [
+        12,
+        13,
+        13,
+        14,
+        15
+      ]
+    }
+  ],
+  "rankPoints": {
+    "win": 2,
+    "loss": -1,
+    "draw": 0,
+    "practice": 0,
+    "limits": "지역 입장 점수 하한과 지역 목표 상한",
+    "atRegionalTarget": "연습전"
+  },
+  "verification": {
+    "baselineGame": "0.400.0",
+    "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+    "table": "data/designs/dawn-crossroads/01-campaign.json",
+    "entry": "packages/campaign/progress.ts",
+    "displayRank": "packages/campaign/design.ts",
+    "battleInput": "apps/client/src/dawn-duel.ts",
+    "status": "정식판 소스의 25칸과 두 전투 진입 분기를 대조함. T132 배포 시 동작 회귀 검증."
+  }
+}

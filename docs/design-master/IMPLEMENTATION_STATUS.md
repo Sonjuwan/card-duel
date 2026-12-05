@@ -1102,3 +1102,5 @@ I244 · T124 · D380 · VERIFIED · v0.399.0. 공개 작은 가로 640×296·844
 I256 · T132 · D386 · DOCUMENTED. v0.400.0(카드 v0.34.0) 소스는 기타 메뉴의 10배 토글, 가속 시 +100, 개발자 모드 명칭 및 3스테이지당 AI 1단계 상승을 사용한다. 새 설계는 기록 완료, 게임 반영·검증·배포 대기. [스토리 XP](prairie/d370-story-xp.json) · [스테이지 AI](prairie/d353-chapter-one-ai-levels.json) · [AI 테스트 표시](ui/d386-ai-test-menu.json)
 
 I257 · T132 · D387 · DOCUMENTED. 새 단위 및 지역별 목표를 기획서에 반영하고 필요 승수를 대조했다. 게임 적용·구 저장 호환 검증·배포 대기. [지역별 목표·정산](prairie/d370-story-xp.json)
+
+I258 · T132 · D388 · DOCUMENTED. 정식 v0.400.0 소스에서 투기장 두 모드의 레벨 결정과 명예 25칸을 대조했다. D386·D387 구현과 통합한 후 게임 내 회귀 검증·정식 배포 대기. [코덱스 구현·배포 명령](orders/2026-12-05-story-xp-and-ai-levels.md)

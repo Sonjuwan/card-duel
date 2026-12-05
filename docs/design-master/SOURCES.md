@@ -1231,3 +1231,7 @@ D346의 남은 이름·비용 보정 순서에 대해 사용자가 “그것은 
 ## D387 · 초원길 경험치 단위
 
 D386의 승리 보상과 지역 목표를 보고 사용자가 “판당경험치 100 1스테이지 경험치 3000이런식으로”라고 정정했다. 기존 지역 묶음과 필요 승수를 기준으로 다음 지역 목표도 같은 비율로 환산한다.
+
+## D388 · 투기장 등급별 AI 유지
+
+정식 v0.400.0의 명예 25칸 배정, 랭크전과 연습전의 동일 난이도, 점수 및 목표 도달 후 연습전 동작을 사용자에게 안내한 뒤 사용자가 “지금까지 내용확정해서 명령어작성”이라고 지시했다. [정식 배정표](https://github.com/Sonjuwan/card-duel/blob/bd1b3495ce6ff257ace2289993f3f9b718e9b4ed/data/designs/dawn-crossroads/01-campaign.json#L165) · [전투 생성·점수 정산](https://github.com/Sonjuwan/card-duel/blob/bd1b3495ce6ff257ace2289993f3f9b718e9b4ed/packages/campaign/progress.ts#L66-L107)

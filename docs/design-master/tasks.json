@@ -3321,12 +3321,15 @@
       "evidence": "prairie/d353-chapter-one-ai-levels.json",
       "relatedEvidence": [
         "prairie/d370-story-xp.json",
-        "ui/d386-ai-test-menu.json"
+        "ui/d386-ai-test-menu.json",
+        "ai/d388-arena-rank-levels.json"
       ],
-      "acceptance": "기존 가속 설정과 관계없이 일반전 1승 +100 XP, 지역 목표 3,000~7,000 XP. 구 저장 진행률 및 해금 보존·중복 환산 방지. 10배 항목 제거, 모드 이름을 AI 테스트로 통일. 스테이지별 일반전·소보스 30개 배정과 종전 체크포인트·진행·해금 보존 검증.",
+      "acceptance": "기존 가속 설정과 관계없이 일반전 1승 +100 XP, 지역 목표 3,000~7,000 XP. 구 저장 진행률 및 해금 보존·중복 환산 방지. 10배 항목 제거, 모드 이름을 AI 테스트로 통일. 스테이지별 일반전·소보스 30개 배정과 종전 체크포인트·진행·해금 보존 검증. 투기장 명예 25개 등급에서 랭크전·연습전이 같은 AI 레벨을 사용하고 명예 정산·지역 목표 동작이 유지되는지 확인한다.",
       "relatedDecisionIds": [
-        "D387"
-      ]
+        "D387",
+        "D388"
+      ],
+      "order": "orders/2026-12-05-story-xp-and-ai-levels.md"
     }
   ]
 }

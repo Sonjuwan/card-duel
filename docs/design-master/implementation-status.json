@@ -4305,6 +4305,18 @@
       "observed": "2026-12-05",
       "scope": "새 단위 및 지역별 목표를 기획서에 반영하고 필요 승수를 대조했다. 게임 적용·구 저장 호환 검증·배포 대기.",
       "evidence": "prairie/d370-story-xp.json"
+    },
+    {
+      "id": "I258",
+      "decisionId": "D388",
+      "taskId": "T132",
+      "area": "투기장 AI",
+      "state": "DOCUMENTED",
+      "observed": "2026-12-05",
+      "scope": "정식 v0.400.0 소스에서 투기장 두 모드의 레벨 결정과 명예 25칸을 대조했다. D386·D387 구현과 통합한 후 게임 내 회귀 검증·정식 배포 대기.",
+      "baselineSource": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+      "evidence": "ai/d388-arena-rank-levels.json",
+      "order": "orders/2026-12-05-story-xp-and-ai-levels.md"
     }
   ]
 }
