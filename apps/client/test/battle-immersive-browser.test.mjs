@@ -812,7 +812,7 @@ test('real worker queues two attacks while a staged battlecry validates its targ
   await drag(wolf,enemyHero);
   assert.equal(await wolf.evaluate(unit=>unit.classList.contains('is-ready')),false);
   // With the shorter playback, this reservation may already have been sent.
-  assert.ok(await wolf.evaluate(unit=>unit.classList.contains('is-preparing')||
+  assert.ok(await wolf.evaluate(unit=>unit.hasAttribute('data-attack-reserved')||
     window.combatActions.some(action=>action.type==='attack'&&action.attackerId==='test-wolf')));
   const hand=page.locator('.folded-hand'),card=page.locator('[data-preview-card="harsh_overseer"].battle-card');
   await hand.tap();

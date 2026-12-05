@@ -1,11 +1,12 @@
 import type {PresentationStep} from '../../../packages/battle-presentation.ts';
 import type {BattleVisualEvent, PlayerId, Target} from '../../../packages/engine/src/index.ts';
 import type {BattleAnimation, RoomView} from '../../../packages/protocol.ts';
-import {DRAW_TIMING,MELEE_TIMING,MISSILE_TIMING,presentationWithReveal,REVEAL_EDGE_MS,SECRET_REVEAL_HOLD_MS,scaledBattleTiming} from '../../../packages/protocol.ts';
+import {AIM_TIMING,CAST_TIMING,DRAW_TIMING,MELEE_TIMING,MISSILE_TIMING,presentationWithReveal,REVEAL_EDGE_MS,SECRET_REVEAL_HOLD_MS,scaledBattleTiming} from '../../../packages/protocol.ts';
 import type {DialogueLine} from './battle-dialogue.ts';
 import type {KeywordGain,PlaybackCue} from './battle-playback.ts';
 
-type Motion = {kind:'prepare'|'lunge'|'projectile'|'contact'|'return'|'cancel';target?:Target;duration:number;elapsedWindup?:number};
+type Motion = {kind:'prepare'|'lunge'|'projectile'|'contact'|'return'|'cancel';target?:Target;duration:number};
+type Aim = {phase:'draw'|'hold'|'fade';target:Target;duration:number};
 type Secret = {kind:'icon'|'card'|'effect';side:PlayerId;cardId:string;revealMs?:number;edgeMs?:number};
 export interface PresentationFrame{
   at:number;
@@ -13,15 +14,16 @@ export interface PresentationFrame{
   dialogue?:DialogueLine|null;
   dialoguePending?:true;
   cardPlayed?:true;
+  aim?:Aim|null;
   motion?:Motion;
   secret?:Secret|null;
   fx?:PlaybackCue;
   turnEnded?:true;
   turn?:{side:PlayerId;duration:number}|null;
 }
-export type PresentationPlan={frames:PresentationFrame[];duration:number};
+export type PresentationPlan={frames:PresentationFrame[];duration:number;effectsEnd:number};
 
-export function makePresentationPlan(before:RoomView,after:RoomView,animation:BattleAnimation,credit:number):PresentationPlan|null{
+export function makePresentationPlan(before:RoomView,after:RoomView,animation:BattleAnimation):PresentationPlan|null{
   const record=animation.presentation;
   if(!record?.complete||record.match!==before.code||record.actionId!==before.code+':'+after.state?.revision||
     record.beforeRevision!==before.state?.revision||record.afterRevision!==after.state?.revision||
@@ -101,24 +103,38 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   const actor=animation.actor===before.seat?before.state?.self:before.state?.opponent;
   const powerProjectile=animation.kind==='power'&&actor?.heroForm!=='jaraxxus'&&
     (actor?.heroClass==='mage'||actor?.heroClass==='hunter'||actor?.heroClass==='pirate'||!!actor?.shadowformLevel);
+  const aimTarget=before.mode==='bot'&&animation.actor!==before.seat&&
+    (attack||animation.kind==='spell'||animation.kind==='power')?intended:undefined;
+  if(aimTarget){
+    if(animation.kind==='spell')at+=ms(REVEAL_EDGE_MS);
+    for(const phase of ['draw','hold','fade'] as const){
+      const duration=ms(AIM_TIMING[phase]);
+      frame({aim:{phase,target:aimTarget,duration}});
+      at+=duration;
+    }
+    frame({aim:null});
+    // Commit an arrow-free frame before an actor or charge is mounted.
+    at+=ms(32);
+  }
   if(attack){
-    const prepare=ms(animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare);
-    const duration=animation.ranged?prepare:Math.max(0,prepare-Math.max(0,Math.min(prepare,credit)));
-    frame({motion:{kind:'prepare',target:intended,duration,...(duration<prepare?{elapsedWindup:prepare-duration}:{})}});
+    const duration=ms(animation.ranged?1150:animation.kind==='heroAttack'?MELEE_TIMING.weaponPrepare:MELEE_TIMING.minionPrepare);
+    frame({motion:{kind:'prepare',target:intended,duration}});
     at+=duration;
-  }else if(missiles){
-    const prepare=ms(MISSILE_TIMING.prepare);
+  }else if(missiles||spellProjectile||powerProjectile){
+    const prepare=ms(missiles?MISSILE_TIMING.prepare:CAST_TIMING.charge);
+    const launch=animation.kind==='power'?record.steps.find(step=>step.event.kind==='powerUsed'):undefined;
+    if(launch){room=stateRoom(launch);frame({room});}
     frame({fx:{animation:{...animation,events:[],presentation:undefined},before,after:before,
       projectileCharge:true,residual:true,duration:prepare,impact:prepare}});
     at+=prepare;
   }else if(animation.kind!=='turn'){
     const timing=scaledBattleTiming({...animation,events:[]},after.animationSpeed);
-    const lead=spellProjectile||powerProjectile?ms(400):animation.kind==='summon'?Math.min(ms(2000),timing.impact):timing.impact;
+    const lead=timing.impact;
     const landing=animation.kind==='summon'?record.steps.find(step=>step.event.kind==='summoned')
       :animation.kind==='power'&&!powerProjectile?record.steps.find(step=>step.event.kind==='summoned'||step.event.kind==='heal'||step.event.kind==='effectSettled'&&step.change):undefined;
     const launch=animation.kind==='power'?record.steps.find(step=>step.event.kind==='powerUsed'):undefined;
     if(launch){room=stateRoom(launch);frame({room});}
-    const opening={animation:{...animation,events:[],presentation:undefined},before,after:landing?stateRoom(landing):before,opening:true,duration:Math.max(lead+ms(120),timing.duration),impact:lead,residual:false};
+    const opening={animation:{...animation,events:[],presentation:undefined},before,after:landing?stateRoom(landing):before,opening:true,duration:lead,impact:lead,residual:false};
     frame({fx:opening});
     at+=lead;
   }
@@ -221,18 +237,22 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       continue;
     }
     if((spellProjectile||powerProjectile)&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')&&step.cause===undefined){
-      const flight=ms(480);
+      const flight=ms(CAST_TIMING.flight);
       frame({fx:{animation:{...animation,target:e.target,events:[],presentation:undefined},before:room,after:room,
-        residual:true,duration:flight,impact:flight}});
+        projectileFlight:true,residual:true,duration:flight,impact:flight}});
       at+=flight;
-      visual([step],false,e.target);
+      const impact=[step];
+      // Frostbolt's following freeze belongs to the same contact, including
+      // when the engine recorded a shield absorb instead of health damage.
+      if(frostbolt&&steps[i+1]?.event.kind==='effectSettled'&&steps[i+1].cause===step.cause)impact.push(steps[++i]);
+      visual(impact,false,e.target);
       if(!frostbolt)at+=ms(240);
       continue;
     }
     if(missiles&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')){
       const flight=ms(MISSILE_TIMING.flight);
       frame({fx:{animation:{...animation,target:e.target,events:[],presentation:undefined},before:room,after:room,
-        residual:true,duration:flight,impact:flight}});
+        projectileFlight:true,residual:true,duration:flight,impact:flight}});
       at+=flight;
       const key=e.target.kind==='hero'?String(e.target.player):e.target.instanceId;
       const sequence=shotCounts.get(key)??0;
@@ -273,5 +293,6 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
   }
   if(missiles)at+=ms(MISSILE_TIMING.finish);
   if(animation.kind==='turn')at=Math.max(at,ms(1000));
-  return {frames:frames.sort((a,b)=>a.at-b.at),duration:presentationWithReveal(animation,Math.max(at,returnDeadline,ms(200)),speed)};
+  const effectsEnd=Math.max(at,returnDeadline,ms(200));
+  return {frames:frames.sort((a,b)=>a.at-b.at),effectsEnd,duration:presentationWithReveal(animation,effectsEnd,speed)};
 }

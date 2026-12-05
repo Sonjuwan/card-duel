@@ -5,6 +5,7 @@ import {applyAction,createGame,getPlayerView,isBotDifficulty,rankBotActions,stra
 import type {Action,GameState,GameSeatOptions,Catalog,Deck,HeroClass,BotDecision,BotDifficulty,BotWeights,PlayerId,DeckStyle} from '../../../packages/engine/src/index.ts';
 import {presentationForSeat,recordBattlePresentation} from '../../../packages/battle-presentation.ts';
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
+import {dawnThinkingMs} from './battle-ai-pacing.ts';
 import {dialogueReadingMs,opponentActionDialogue} from './battle-dialogue.ts';
 import {makePresentationPlan} from './battle-presentation-plan.ts';
 import {scaledBattleTiming,ANIMATION_SPEEDS} from '../../../packages/protocol.ts';
@@ -192,11 +193,18 @@ export class LocalDuel{
     const before=this.previousPresentation,after=this.view();
     const dialogue=before?opponentActionDialogue(before,after,this.state.catalog):[];
     const reading=dialogue.reduce((sum,line)=>sum+dialogueReadingMs(line),0);
-    if(this.input.animationSpeed==='instant')return reading;
-    const plan=before&&makePresentationPlan(before,after,this.animation,0);
-    return (plan?.duration??scaledBattleTiming(this.animation,this.input.animationSpeed).duration)+reading;
+    if(this.input.animationSpeed==='instant')return 0;
+    const plan=before&&makePresentationPlan(before,after,this.animation);
+    return Math.max(plan?.duration??scaledBattleTiming(this.animation,this.input.animationSpeed).duration,
+      reading?reading+(this.input.animationSpeed==='fast'?110:200):0);
   }
   botDelay():number{return Math.max(this.lastPresentationMs(),this.input.animationSpeed==='instant'?35:350);}
+  planTimedBotActions(speed:'normal'|'fast'|'slow'|'instant'=this.input.animationSpeed??'normal') {
+    const situation=this.campaignBotSituation();
+    const decision:BotDecision={legalActions:0,lethal:false};
+    const actions=this.planBotActions(decision);
+    return {actions,duration:dawnThinkingMs(situation,decision,actions[0]?.type==='endTurn',speed,this.input.seed,this.state.revision)};
+  }
   campaignBotSituation(){
     const s=this.state;
     const view=getPlayerView(s,1);

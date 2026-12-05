@@ -345,7 +345,7 @@ test('duplication, skipped revisions, initial connection and mismatched events c
 });
 test('ordinary summons have time to transform and land and retain fast and instant modes',()=>{
   const summon={kind:'summon',actor:0,revision:1,cardId:'wolf'} as const;
-  assert.deepEqual(battleAnimationTiming(summon),{duration:2000,impact:1000});
+  assert.deepEqual(battleAnimationTiming(summon),{duration:2000,impact:1300});
   const before=room(ready(),0);
   const after={...before,state:{...before.state!,revision:before.state!.revision+1},animation:{...summon,revision:before.state!.revision+1}};
   assert.equal(nextPlayback(before,after)?.duration,2000);
@@ -511,7 +511,7 @@ test('embedded voice requires approval and a matching checksum and maps by publi
   assert.equal(await approvedVoiceBytes({...clip,license:''}),undefined);
 });
 
-test('reserved windup credit leaves the travel, contact and return intact',()=>{
+test('accepted melee starts with its full preparation, travel, contact and return',()=>{
   const start=room(ready(),0),end=structuredClone(start);
   end.state!.revision++;
   end.animation={kind:'attack',actor:0,revision:end.state!.revision,attackerId:'public-source'};
@@ -519,12 +519,12 @@ test('reserved windup credit leaves the travel, contact and return intact',()=>{
   const delays:number[]=[];
   const timeline=new PlaybackTimeline(start,()=>{},cue=>{if(cue)cues.push(cue);},{
     schedule:(_fn,ms)=>{delays.push(ms);return delays.length as unknown as ReturnType<typeof setTimeout>;},cancel:()=>{},
-  },()=>900);
+  });
   timeline.receive(end,true);
-  assert.equal(cues[0].windup,0);
-  assert.equal(cues[0].impact,160);
-  assert.equal(cues[0].duration,340);
-  assert.deepEqual(delays,[160,340]);
+  assert.equal(cues[0].windup,650);
+  assert.equal(cues[0].impact,810);
+  assert.equal(cues[0].duration,990);
+  assert.deepEqual(delays,[810,990]);
 });
 
 test('Cruel Taskmaster uses the same valid minion targets on either side',()=>{

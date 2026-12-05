@@ -5,11 +5,11 @@ import {dawnOwnedCards,isDawnArena} from '../../../packages/campaign/progress.ts
 import {dawnOpponentDeck} from '../../../packages/campaign/decks.ts';
 import {isBotDifficulty} from '../../../packages/engine/src/index.ts';
 import type {DawnBattle,DawnSlot} from '../../../packages/campaign/progress.ts';
-import type {Action,BotDecision,Catalog} from '../../../packages/engine/src/index.ts';
+import type {Action,Catalog} from '../../../packages/engine/src/index.ts';
 import type {DawnRequest,DawnResponse,DawnOverview} from './dawn-protocol.ts';
 import {DAWN_DATABASE_NAME,DawnSaveStore} from './dawn-save.ts';
 import type {DawnJourneyRecord} from './dawn-save.ts';
-import {dawnThinkingMs,newDawnDuel,newDawnTrial,restoreDawnDuel} from './dawn-duel.ts';
+import {newDawnDuel,newDawnTrial,restoreDawnDuel} from './dawn-duel.ts';
 import type {LocalDuel} from './local-duel.ts';
 
 let store:DawnSaveStore;
@@ -156,12 +156,9 @@ async function handle(message:DawnRequest){
       if(hiddenAt!==undefined||!duel.botReady())return;
       if(planned?.revision!==revision){
         const start=performance.now();
-        const situation=duel.campaignBotSituation();
-        const decision:BotDecision={legalActions:0,lethal:false};
-        const actions=duel.planBotActions(decision);
-        const target=dawnThinkingMs(situation,decision,actions[0]?.type==='endTurn',trial?'fast':record!.speed,battleDefinition!.seed,revision);
+        const {actions,duration}=duel.planTimedBotActions(trial?'fast':record!.speed);
         const animation=duel.lastPresentationMs();
-        planned={revision,actions,startedAt:performance.timeOrigin+start,readyAt:start+Math.max(target,animation)};
+        planned={revision,actions,startedAt:performance.timeOrigin+start,readyAt:start+Math.max(duration,animation)};
       }
       send({type:'planned',revision,wait:Math.max(0,planned.readyAt-performance.now())});
       return;

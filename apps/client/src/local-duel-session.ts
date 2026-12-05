@@ -51,7 +51,12 @@ function schedule(){
   if(!duel)return;clear();
   const deadline=duel.turnDeadline(),epoch=timerEpoch;
   if(deadline!==undefined)turnTimer=setTimeout(()=>enqueue(async()=>{if(epoch!==timerEpoch)return;if(duel?.expireTurn())await emit();schedule();}),Math.max(1,deadline-Date.now()));
-  if(duel.botReady())botTimer=setTimeout(()=>enqueue(async()=>{if(epoch!==timerEpoch)return;if(duel?.botStep())await emit();schedule();}),duel.botDelay());
+  if(duel.botReady()){
+    const start=performance.now();
+    const {actions,duration}=duel.planTimedBotActions();
+    const wait=Math.max(duel.botDelay(),duration)-(performance.now()-start);
+    botTimer=setTimeout(()=>enqueue(async()=>{if(epoch!==timerEpoch)return;if(duel?.botStep(actions))await emit();schedule();}),Math.max(0,wait));
+  }
 }
 scope.onmessage=({data})=>{
   enqueue(async()=>{try{

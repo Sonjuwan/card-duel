@@ -1,8 +1,8 @@
 import {canResumeCardVersion,savedBattleCatalog} from './saved-battle-catalog.ts';
 import {hasDawnOpponentTuning} from '../../../packages/campaign/opponent-ai.ts';
 import {dawnMatchSetup} from '../../../packages/campaign/match.ts';
-import type {DawnBattle,DawnProgress,DawnSpeed} from '../../../packages/campaign/progress.ts';
-import type {BotDecision,BotDifficulty,Catalog,Deck} from '../../../packages/engine/src/index.ts';
+import type {DawnBattle,DawnProgress} from '../../../packages/campaign/progress.ts';
+import type {BotDifficulty,Catalog,Deck} from '../../../packages/engine/src/index.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
 import type {LocalDuelCheckpoint,LocalDuelInput} from './local-duel.ts';
@@ -28,16 +28,6 @@ export function restoreDawnDuel(progress:DawnProgress,base:Catalog,saved:LocalDu
     throw new Error('이 경기의 카드 데이터나 상대 후보가 변경됐습니다. 원본 저장을 보존했습니다.');
   }
   return LocalDuel.restore({...saved,input:{...saved.input,...input}},catalog,saved.catalogHash);
-}
-type Situation=ReturnType<LocalDuel['campaignBotSituation']>;
-export function dawnThinkingMs(s:Situation,decision:BotDecision,endsTurn:boolean,speed:DawnSpeed,seed:number,revision:number){
-  if(s.phase==='mulligan')return 250;
-  const count=decision.legalActions;
-  const [low,high]=s.acted?[800,2000]
-    :count===0||endsTurn?[1000,2000]:s.danger||decision.lethal?[15000,25000]
-    :count>=12||s.boardCount>=8?[10000,18000]:Math.ceil(s.turn/2)<=3&&count<=3?[3000,6000]:[7000,12000];
-  const value=(Math.imul(seed^0x6eb67175,3266489917)+Math.imul(revision+1,2246822519))>>>0;
-  return Math.round((low+(high-low)*(value/4294967296))*(speed==='fast'?.2:speed==='slow'?2:1));
 }
 export function canDawnBotMove(room:RoomView){
   return room.status!=='finished'&&(room.state?.phase==='playing'&&room.state.activePlayer===1||

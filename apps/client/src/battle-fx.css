@@ -193,11 +193,18 @@
 .summon-reveal .battle-card .card-art .original-art{inset:0;width:100%;height:100%;transform:none}
 .summon-reveal .battle-card .card-art .painted-art{background-size:contain;background-position:center;background-repeat:no-repeat}
 .summon-reveal .battle-card .card-copy{flex:0 0 auto;height:auto;max-height:65%;padding:4px 5px;font-size:clamp(11px,6.2cqi,16px);line-height:1.22}
+.summon-reveal[data-card-caption]{top:43%}
+.summon-card-caption{
+  position:absolute;top:calc(100% + 4px);inset-inline:0;display:grid;gap:2px;
+  padding:4px 6px;border:1px solid #e8bc7f;border-radius:8px;background:#251d23;color:#fff5de;
+  font-size:clamp(13px,2.1dvh,18px);line-height:1.15;overflow-wrap:anywhere;
+}
+.summon-card-caption small{font-size:.72em;font-weight:750;color:#f3ce83}
 @media(orientation:landscape) and (max-height:540px){
   .summon-reveal{width:min(212px,48dvh,30dvw)}
 }
 @media(prefers-reduced-motion:no-preference){
-  .summon-reveal>.battle-card{animation:summon-card-in var(--summon-reveal-edge) both,summon-card-out var(--summon-reveal-edge) calc(var(--summon-reveal-time) - var(--summon-reveal-edge)) forwards}
+  .summon-reveal>:is(.battle-card,.summon-card-caption){animation:summon-card-in var(--summon-reveal-edge) both,summon-card-out var(--summon-reveal-edge) calc(var(--summon-reveal-time) - var(--summon-reveal-edge)) forwards}
 }
 @keyframes summon-card-in{
   from{opacity:0;transform:translateX(-8px) scale(.97)}
@@ -238,6 +245,9 @@
 .secret-counter .sigil {width:19px;height:19px}
 .secret-row[data-secret-reacting] .secret-counter {box-shadow:0 0 12px 3px #d77fee}
 .battle-ranged-projectile {position:absolute;top:0;left:0;width:24px;height:4px;background:linear-gradient(90deg,#c48b0000,#fff4b1);border-radius:50%;filter:drop-shadow(0 0 5px #ffad38);pointer-events:none}
+.battle-ranged-charge{position:absolute;top:-7px;left:-7px;width:14px;height:14px;border:2px solid #ffc577;border-radius:50%;background:#41290c;box-shadow:0 0 10px #ffad38}
+.battle-mana[data-coin-gain] .mana-number{color:#fff3ac;filter:drop-shadow(0 0 6px #fbc66b)}
+.coin-mana-gain{position:absolute;inset:0 0 auto auto;color:#fff2b1;font-weight:900;text-shadow:0 1px 4px #31170a;pointer-events:none}
 
 .battle-opening {display:grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;position:relative;isolation:isolate;min-height:100dvh;background:radial-gradient(ellipse,#303c42,#111a20 74%);color:#fff6df;padding:5dvh 8vw;box-sizing:border-box}
 .battle-opening-seat {width:min(41vw,270px);min-height:65dvh;position:relative;display:grid;place-items:center;align-content:center;gap:10px}

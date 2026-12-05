@@ -17,9 +17,13 @@ export function SummonReveal({cue,catalog,seat,arena,enabled}:{
   if(!card||!action||!cue)return null;
   const edge=Math.round(REVEAL_EDGE_MS*(cue.after.animationSpeed==='fast'?.55:1));
   const duration=cue.duration;
+  const line=cue.cardDialogue;
   return <div key={action.revision} ref={overlay} className="summon-reveal" data-summon-side={action.actor===seat?'own':'enemy'} data-summon-revision={action.revision}
-    style={{'--summon-reveal-time':duration+'ms','--summon-reveal-edge':edge+'ms'} as React.CSSProperties} inert aria-hidden="true">
+    data-card-caption={!!line||undefined} style={{'--summon-reveal-time':duration+'ms','--summon-reveal-edge':edge+'ms'} as React.CSSProperties}>
     <BattleCard card={card} displayOnly/>
+    {line&&<div className="summon-card-caption" data-card-dialogue={line.cardId} role="status">
+      <small>{line.speaker}</small><span>{line.text}</span>
+    </div>}
   </div>;
 }
 

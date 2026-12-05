@@ -178,7 +178,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       const dx=to.x-from.x,dy=to.y-from.y,at=cue.impact/cue.duration,reach=a.blocked ? .60 : .91;
       const box=caster.getBoundingClientRect(),ghost=caster.cloneNode(true) as HTMLElement;
       ghost.removeAttribute('data-preview-minion');ghost.removeAttribute('data-preview-card');ghost.removeAttribute('data-action-source');
-      ghost.classList.add('fx-actor');ghost.classList.remove('is-ready','is-targeted','is-selected','is-hit','is-entering','is-preparing');
+      ghost.classList.add('fx-actor');ghost.classList.remove('is-ready','is-targeted','is-selected','is-hit','is-entering');
       prepareFxGhost(ghost);layer.parentElement?.append(ghost);ghosts.push(ghost);
       const geometry={left:`${box.left-rect.left}px`,top:`${box.top-rect.top}px`,width:`${box.width}px`,height:`${box.height}px`};
       const dies=a.attackerId&&impacts.some(i=>i.kind==='leave'&&i.target.kind==='minion'&&i.target.instanceId===a.attackerId);
@@ -357,6 +357,14 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       if(ctx&&(now-lastPaint>=budget.frameInterval-1||elapsed>=cue.duration)){lastPaint=now;
         refreshScrolledAnchors();
         ctx.clearRect(0,0,rect.width,rect.height);
+        if(!reduced&&!spatialInvalid&&cue.opening&&elapsed<cue.impact&&a.area){
+          const both=spellEffects.some(effect=>effect.kind==='brawl'||'target' in effect&&String(effect.target).startsWith('all'));
+          const allied=spellEffects.some(effect=>'target' in effect&&String(effect.target).startsWith('friendly'));
+          const opposingRow=arena.querySelector(side==='self'?'.enemy-board .minion-row':'.friendly-minions');
+          const zone=intended??(both?{x:rect.width*.5,y:rect.height*.5}:allied?boardCenter:center(opposingRow)??boardCenter);
+          ring(ctx,zone,28+Math.min(120,rect.width*.13)*p,FX_COLORS[theme][1],.4+.4*p,4,both?.9:.38);
+          radial(ctx,zone,32+75*p,FX_COLORS[theme],.32+.25*p);
+        }
         if(!reduced&&!spatialInvalid&&cue.opening&&elapsed<cue.impact&&a.spellMotion&&a.spellMotion!=='projectile'){
           const mark=intended??from;
           if(a.spellMotion==='alteration'){
@@ -370,8 +378,8 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
         }
         if(!reduced&&!spatialInvalid&&elapsed<cue.impact&&(!cue.opening||summon||a.kind==='power'&&!powerProjectile)){
           if(cue.projectileCharge){
-            radial(ctx,from,20+45*p,FX_COLORS[theme],p*.7);
-            ring(ctx,from,18+30*p,FX_COLORS[theme][1],p*.7,3);
+            radial(ctx,from,20+32*p,FX_COLORS[theme],.28+p*.52);
+            ring(ctx,from,40-22*p,FX_COLORS[theme][1],.4+p*.42,3);
           }else if(anchoredSpell||a.kind==='power'&&!powerProjectile){
             if(a.kind==='power')radial(ctx,point(from,to,p),18,FX_COLORS[theme],.7*Math.sin(p*Math.PI));
             radial(ctx,to,18+30*p,FX_COLORS[theme],.55*(1-p));
@@ -384,7 +392,7 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
             }
           }else if(a.kind==='spell'||a.kind==='power'){
             radial(ctx,from,28+20*p,FX_COLORS[theme],.5*(1-p));
-            const travel=clamp((p-.24)/.76);
+            const travel=cue.projectileFlight?p:clamp((p-.24)/.76);
             if(affected.length&&(areaSpell||affected.length>=3)){
               const middle={x:affected.reduce((n,v)=>n+v.x,0)/affected.length,y:affected.reduce((n,v)=>n+v.y,0)/affected.length};
               ring(ctx,middle,35+120*travel,FX_COLORS[theme][1],travel*.8,4,.58);
@@ -466,14 +474,15 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     return()=>{if(!cue.residual)stopBattleHaptics();cancelAnimationFrame(frame);for(const t of timeouts)clearTimeout(t);for(const animation of animations)animation.cancel();for(const ghost of ghosts)ghost.remove();for(const boardRow of rows)boardRow.removeEventListener('scroll',onBoardScroll);window.removeEventListener('resize',onResize);resizeObserver?.disconnect();if(reveal)reveal.style.removeProperty('visibility');ctx?.clearRect(0,0,rect.width,rect.height);};
   },[cue,arenaRef,card,catalog]);
   if(!cue)return null;
-  const a=cue.animation,own=a.actor===cue.before.seat,showCard=!cue.residual&&(!!card||a.kind==='secret');
+  const a=cue.animation,own=a.actor===cue.before.seat,showCard=!cue.residual&&a.kind!=='coin'&&(!!card||a.kind==='secret');
   const transfers=(a.events??[]).flatMap(event=>event.kind==='draw'?[{side:event.side,burned:event.burned,cardId:event.burnedCardId,direction:'out'}]:[]);
   for(const side of [0,1] as const){
     const before=side===cue.before.seat?cue.before.state?.self:cue.before.state?.opponent;
     const after=side===cue.before.seat?cue.after.state?.self:cue.after.state?.opponent;
     if(before&&after&&after.deckCount>before.deckCount)transfers.push({side,burned:false,cardId:undefined,direction:'into'});
   }
-  return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-spell-motion={a.spellMotion} data-draw-flight={cue.drawFlight?cue.duration:undefined} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'} key={a.revision}>
+  return <div className="battle-fx-layer" inert aria-hidden="true" data-fx-revision={a.revision} data-spell-motion={a.spellMotion} data-draw-flight={cue.drawFlight?cue.duration:undefined} data-fx-kind={a.kind} data-fx-side={own?'own':'enemy'}
+    data-fx-phase={cue.projectileCharge?'charge':cue.projectileFlight?'flight':cue.opening?'prepare':cue.impact===0?'impact':undefined} key={a.revision}>
     {transfers.map((transfer,index)=>{
       const burnedCard=transfer.burned&&transfer.cardId?catalog[transfer.cardId]:undefined;
       return <Fragment key={index}>

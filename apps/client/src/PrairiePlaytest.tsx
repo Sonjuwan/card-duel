@@ -6,12 +6,11 @@ import {ChapterOneOpening,ChapterFirstVictory,PrairieArrival} from './ChapterOne
 import {prairieBattleTrack,useChapterScore} from './chapter-music.ts';
 import {PrairieStageMap} from './PrairieStageMap.tsx';
 import {basicDeck} from '../../../packages/basic-decks.ts';
-import type {Action,BotDecision,Catalog,Deck} from '../../../packages/engine/src/index.ts';
+import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
 import {prairieAiLevel,prairieRival,prairieOwned,prairieStage,prairieTicket,prairieVersion,settlePrairie,setupPrairie,validatePrairieDeck} from '../../../packages/campaign/prairie.ts';
 import type {PrairieProgress,PrairieTicket} from '../../../packages/campaign/prairie.ts';
 import type {AnimationSpeed,RoomView} from '../../../packages/protocol.ts';
 import {LocalDuel} from './local-duel.ts';
-import {dawnThinkingMs} from './dawn-duel.ts';
 import {currentSoloNamespace,readSlotReset,slotPrefix} from './solo-slots.ts';
 import type {SoloSlot} from './solo-slots.ts';
 import type {LocalDuelCheckpoint} from './local-duel.ts';
@@ -188,11 +187,7 @@ export function PrairiePlaytest({slot,catalog,hash,animated,animationSpeed,accel
     if(!room?.state||!active||busy||error||!match)return;
     const revision=room.state.revision;
     if(match.botReady()&&planned.current?.revision!==revision){
-      const situation=match.campaignBotSituation();
-      const decision:BotDecision={legalActions:0,lethal:false};
-      const actions=match.planBotActions(decision);
-      const duration=animationSpeed==='instant'?0:dawnThinkingMs(situation,decision,actions[0]?.type==='endTurn',
-        animationSpeed,active.ticket.seed,revision);
+      const {actions,duration}=match.planTimedBotActions(animationSpeed);
       planned.current={revision,actions,readyAt:actionEpoch.current+duration};
     }
     // Planning can overlap playback. Applying independent actions waits for both.

@@ -8,6 +8,8 @@ import {presentationForSeat,recordBattlePresentation} from '../../../packages/ba
 import {describeAcceptedAction} from '../../../packages/battle-animation.ts';
 import {makePresentationPlan} from '../src/battle-presentation-plan.ts';
 import {PlaybackTimeline} from '../src/battle-playback.ts';
+import {dawnThinkingMs} from '../src/battle-ai-pacing.ts';
+import {hasPublicFace} from '../../../packages/protocol.ts';
 import {hasActiveHandBonus} from '../src/hand-conditional-cues.ts';
 
 const {catalog}=new CardStore().read();
@@ -23,16 +25,16 @@ function fixture(secret?:string){
   state.players[1].hand=[{cardId:'sheep_hex',instanceId:'PRIVATE_HAND_KEY'}];
   return state;
 }
-function run(state:GameState,action=attack){
+function run(state:GameState,action=attack,actor:PlayerId=0){
   const capture=recordBattlePresentation(state,'BATTLE');
-  const next=applyAction(state,0,action,{visualFrame:capture.visualFrame,visualEvent:capture.visualEvent});
+  const next=applyAction(state,actor,action,{visualFrame:capture.visualFrame,visualEvent:capture.visualEvent});
   const {events,presentation}=capture.finish(next);
-  assert.deepEqual(next,applyAction(state,0,action),'presentation preserves authoritative result, IDs and RNG');
-  const animation=describeAcceptedAction(state,next,0,action,events,presentation)!;
+  assert.deepEqual(next,applyAction(state,actor,action),'presentation preserves authoritative result, IDs and RNG');
+  const animation=describeAcceptedAction(state,next,actor,action,events,presentation)!;
   assert.equal(presentation.complete,true);
-  return {animation,next,plan:(seat:PlayerId)=>{
+  return {animation,next,plan:(seat:PlayerId,mode:RoomView['mode']='human',animationSpeed:RoomView['animationSpeed']='normal')=>{
     const projected={...animation,presentation:presentationForSeat(presentation,seat)};
-    const result=makePresentationPlan(view(state,seat),view(next,seat,projected),projected,0);
+    const result=makePresentationPlan({...view(state,seat),mode},{...view(next,seat,projected),mode,animationSpeed},projected);
     assert.ok(result);
     return result;
   }};
@@ -105,7 +107,7 @@ test('rejected action, invalid record and disconnect cannot leave presentation c
     const timer={} as ReturnType<typeof setTimeout>;timers.add(timer);return timer;
   },cancel:(timer:ReturnType<typeof setTimeout>)=>{timers.delete(timer);}};
   let latest=origin,invalidations=0;
-  const timeline=new PlaybackTimeline(origin,v=>{latest=v;},()=>{},clock,()=>0,frame=>{if(!frame)invalidations++;});
+  const timeline=new PlaybackTimeline(origin,v=>{latest=v;},()=>{},clock,frame=>{if(!frame)invalidations++;});
   timeline.receive(destination,true);
   assert.ok(timers.size>0);
   timeline.receive(destination,false);
@@ -113,7 +115,7 @@ test('rejected action, invalid record and disconnect cannot leave presentation c
   assert.equal(latest.state?.revision,next.revision);
   assert.equal(invalidations,1);
   const malformed={...animation,presentation:{...animation.presentation!,complete:false}};
-  assert.equal(makePresentationPlan(origin,destination,malformed,0),null);
+  assert.equal(makePresentationPlan(origin,destination,malformed),null);
 });
 
 test('pirate shots reach the target before public damage without moving or marking the shooter immune',async()=>{
@@ -208,7 +210,7 @@ test('D250 Frostbolt flies toward the recorded target before applying damage and
   const target={kind:'minion',instanceId:'target'} as const;
   const result=run(state,{type:'playCard',instanceId:'frostbolt',target});
   const plan=result.plan(0);
-  const flight=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.spellMotion==='projectile');
+  const flight=plan.frames.find(frame=>frame.fx?.projectileFlight&&frame.fx.animation.spellMotion==='projectile');
   assert.ok(flight);
   assert.deepEqual(flight.fx?.animation.target,target);
   assert.equal(flight.fx?.duration,480);
@@ -237,7 +239,7 @@ test('projectile hero powers fly toward their engine-selected targets',()=>{
     const target={kind:'minion',instanceId:'power-target'} as const;
     state.players[1].board=[{cardId:'wolf',instanceId:'power-target',attack:2,health:4,maxHealth:4,attacksRemaining:0}];
     const plan=run(state,{type:'heroPower',...(heroClass==='mage'?{target}:{})}).plan(0);
-    const shot=plan.frames.find(frame=>frame.fx?.residual&&frame.fx.animation.kind==='power');
+    const shot=plan.frames.find(frame=>frame.fx?.projectileFlight&&frame.fx.animation.kind==='power');
     const impact=plan.frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='damage'));
     assert.ok(shot&&impact,heroClass);
     assert.ok(shot.fx?.animation.target);
@@ -326,4 +328,104 @@ test('overdraw identifies only cards actually burned, in order and for both seat
     for(let i=1;i<frames.length;i++)assert.ok(frames[i].at>=frames[i-1].at+frames[i-1].fx!.duration);
   }
   assert.deepEqual(play.next.players.map(player=>[player.hand.length,player.deck.length]),[[10,0],[10,0]]);
+});
+
+test('D381 classifies all first-action ranges and preserves the instant setting',()=>{
+  const situation={phase:'playing',acted:false,boardCount:0,danger:false};
+  const cases=[
+    [1,true,false,500,800],
+    [3,false,false,1000,2000],
+    [6,false,false,2000,3000],
+    [12,false,false,3000,5000],
+    [8,false,true,4000,6000],
+  ] as const;
+  for(const [legalActions,ends,lethal,low,high] of cases){
+    const numbers=Array.from({length:20},(_,i)=>dawnThinkingMs(situation,{legalActions,lethal},ends,'normal',28,i));
+    assert.ok(numbers.every(ms=>ms>=low&&ms<=high),JSON.stringify(numbers));
+    assert.ok(Math.max(...numbers)-Math.min(...numbers)>(high-low)*.7);
+    assert.equal(dawnThinkingMs(situation,{legalActions,lethal},ends,'instant',28,1),0);
+  }
+  assert.equal(dawnThinkingMs({...situation,acted:true},{legalActions:4,lethal:false},false,'normal',28,1),0);
+});
+
+test('D382/D385 starts Frostbolt charge after a full independent AI aim, then applies damage and freeze at contact',()=>{
+  const state=fixture();
+  state.activePlayer=1;
+  state.players[1].heroClass='mage';
+  state.players[1].mana=10;
+  state.players[1].hand=[{cardId:'ice_shard',instanceId:'frostbolt'}];
+  Object.assign(state.players[0].board[0],{health:5,maxHealth:5,transformedBaseHealth:5});
+  const target={kind:'minion',instanceId:'attacker'} as const;
+  const result=run(state,{type:'playCard',instanceId:'frostbolt',target},1);
+  for(const speed of ['normal','fast'] as const){
+    const plan=result.plan(0,'bot',speed);
+    const phases=plan.frames.filter(f=>f.aim!==undefined);
+    const [draw,hold,fade,clear]=phases;
+    const charge=plan.frames.find(f=>f.fx?.projectileCharge)!;
+    const flight=plan.frames.find(f=>f.fx?.projectileFlight)!;
+    const hit=plan.frames.find(f=>f.fx?.animation.events?.some(e=>e.kind==='damage'))!;
+    assert.deepEqual(phases.map(f=>f.aim?.phase??null),['draw','hold','fade',null]);
+    assert.ok(draw.at>0);
+    assert.equal(fade.at-hold.at,speed==='fast'?660:1200);
+    assert.equal(clear.at-fade.at,fade.aim?.duration);
+    assert.ok(clear.at<charge.at);
+    assert.equal(flight.at-charge.at,speed==='fast'?440:800);
+    assert.equal(hit.at-flight.at,speed==='fast'?264:480);
+    assert.equal(hit.room?.state?.self.board[0].health,2);
+    assert.equal(hit.room?.state?.self.board[0].frozenThroughTurn,result.next.players[0].board[0].frozenThroughTurn);
+    assert.notEqual(hit.room?.state?.self.board[0].frozenThroughTurn,undefined);
+  }
+  assert.ok(result.plan(1,'bot').frames.every(f=>f.aim===undefined));
+});
+
+test('D384 reveals each side’s coin and stages the real capped mana change',()=>{
+  for(const actor of [0,1] as const)for(const mana of [1,10]){
+    const state=fixture();
+    state.activePlayer=actor;
+    state.players[actor].maxMana=mana;
+    state.players[actor].mana=mana;
+    state.players[actor].hand=[{cardId:'__coin',instanceId:'test-coin'}];
+    const play=run(state,{type:'playCard',instanceId:'test-coin'},actor);
+    const plan=play.plan(0,'bot');
+    const changed=plan.frames.find(f=>f.room?.state&&f.room.state[actor===0?'self':'opponent'].mana>mana);
+    assert.equal(hasPublicFace(play.animation),true);
+    assert.equal(plan.duration,2000);
+    assert.equal(changed?.at,mana===1?400:undefined);
+    assert.equal(play.next.players[actor].mana,Math.min(10,mana+1));
+  }
+});
+
+test('D381 shows separate AI cards at 2.6s and grants a long effect its 400ms closing beat',()=>{
+  const state=fixture();
+  state.activePlayer=1;
+  state.players[1].mana=10;
+  state.players[1].hand=['__coin','wisp','starlight_barrage','wisp'].map((cardId,index)=>({cardId,instanceId:'paced-'+index}));
+  let time=0,id=0;
+  const timers=new Map<number,{at:number;fn:()=>void}>();
+  const clock={
+    now:()=>time,
+    schedule:(fn:()=>void,ms:number)=>{
+      timers.set(++id,{at:time+ms,fn});
+      return id as unknown as ReturnType<typeof setTimeout>;
+    },
+    cancel:(handle:ReturnType<typeof setTimeout>)=>timers.delete(Number(handle)),
+  };
+  const botView=(s:GameState,animation?:BattleAnimation):RoomView=>({...view(s,0,animation),mode:'bot'});
+  const shown:{card:string;at:number}[]=[];
+  const timeline=new PlaybackTimeline(botView(state),()=>{},cue=>{
+    if(cue?.animation.cardId)shown.push({card:cue.animation.cardId,at:time});
+  },clock);
+  let current=state,long=0;
+  for(let i=0;i<4;i++){
+    const play=run(current,{type:'playCard',instanceId:'paced-'+i},1);
+    if(i===2)long=play.plan(0,'bot').effectsEnd;
+    timeline.receive(botView(play.next,{...play.animation,presentation:presentationForSeat(play.animation.presentation,0)}),true);
+    current=play.next;
+  }
+  while(timers.size){
+    const [handle,beat]=[...timers].sort(([,a],[,b])=>a.at-b.at)[0];
+    timers.delete(handle);time=beat.at;beat.fn();
+  }
+  assert.deepEqual(shown.map(x=>x.card),['__coin','wisp','starlight_barrage','wisp']);
+  assert.deepEqual(shown.map(x=>x.at),[0,2600,5200,5200+long+400]);
 });

@@ -703,8 +703,7 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
 .game-main .duel-screen .is-attack-blocked :is(.minion-medallion,.hero-emblem) { filter:brightness(.62) saturate(.62) }
 .game-main .battle-minion.has-spell-power .minion-medallion { outline:2px solid #cf9cff;box-shadow:0 0 9px 3px #966cf5 }
 .game-main .battle-minion .status-poison { background:#265a42;color:#d5ff9e }
-.game-main .battle-minion.is-preparing .minion-medallion,
-.game-main .hero-portrait.is-preparing .hero-emblem { transform:translateY(7%) rotate(-7deg);filter:brightness(1.2);transition:transform .24s ease-out }
+.game-main [data-attack-reserved] .stat-attack { outline:1px dashed #ffd992;outline-offset:2px }
 .game-main .duel-screen .battle-arena { user-select:none;-webkit-touch-callout:none }
 .game-main .duel-screen .arena-field :is(.zone-caption,.empty-board) { pointer-events:none }
 .game-main .duel-screen .board-segment .battlecry-anchor {

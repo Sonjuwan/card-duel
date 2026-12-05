@@ -1,8 +1,9 @@
-import {useLayoutEffect,useRef} from 'react';
+import {useId,useLayoutEffect,useRef} from 'react';
 import type {RefObject} from 'react';
 import type {Catalog,PlayerId,Target} from '../../../packages/engine/src/index.ts';
 import type {PlaybackCue} from './battle-playback.ts';
 import type {PresentationFrame} from './battle-presentation-plan.ts';
+import type {BattleAnimation} from '../../../packages/protocol.ts';
 import {BattleCard} from './battle-pieces.tsx';
 import {elementFor} from './battle-fx.tsx';
 import {prepareFxGhost} from './battle-fx-ghost.ts';
@@ -16,6 +17,43 @@ const distance=(a:number,b:number,p:number)=>a+(b-a)*p;
 function center(element:HTMLElement,arena:DOMRect):Point{
   const box=element.getBoundingClientRect();
   return {x:box.left+box.width/2-arena.left,y:box.top+box.height/2-arena.top,scale:1};
+}
+
+export function BattleAim({aim,animation,arena,seat}:{aim:NonNullable<PresentationFrame['aim']>;animation:BattleAnimation;arena:Arena;seat:PlayerId}){
+  const line=useRef<SVGLineElement>(null),marker=useId();
+  const attack=animation.kind==='attack'||animation.kind==='heroAttack';
+  useLayoutEffect(()=>{
+    const field=arena.current,node=line.current;
+    if(!field||!node)return;
+    const side=animation.actor===seat?'self':'enemy';
+    const source=animation.attackerId?elementFor(field,{kind:'minion',instanceId:animation.attackerId},seat)
+      :animation.kind==='power'?field.querySelector<HTMLElement>(`.${side}-hero-zone .hero-power`)
+      :animation.ranged?field.querySelector<HTMLElement>(`.${side}-hero-zone .weapon-slot.equipped`)
+      :elementFor(field,{kind:'hero',player:animation.actor},seat);
+    const target=elementFor(field,aim.target,seat);
+    if(!source||!target)return;
+    const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf=0;
+    const paint=(now:number)=>{
+      const rect=field.getBoundingClientRect(),from=center(source,rect),to=center(target,rect);
+      const progress=Math.max(0,Math.min(1,(now-start)/aim.duration));
+      const growth=aim.phase==='draw'&&!reduced?progress:1;
+      node.setAttribute('x1',String(from.x));node.setAttribute('y1',String(from.y));
+      node.setAttribute('x2',String(distance(from.x,to.x,growth)));node.setAttribute('y2',String(distance(from.y,to.y,growth)));
+      node.style.opacity=String(aim.phase==='fade'?1-progress:1);
+      raf=requestAnimationFrame(paint);
+    };
+    paint(start);
+    return()=>cancelAnimationFrame(raf);
+  },[aim,animation,arena,seat]);
+  return <svg className={`aim-overlay playback-aim${attack?' attack-aim':''}${animation.cardId==='ice_shard'?' frost-aim':''}`}
+    data-ai-aim={aim.phase} data-aim-source={animation.attackerId??(animation.ranged?'weapon':animation.kind)}
+    data-aim-target={aim.target.kind==='hero'?`hero:${aim.target.player}`:aim.target.instanceId} aria-hidden="true">
+    <defs><marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="currentColor"/>
+    </marker></defs>
+    <line ref={line} markerEnd={animation.ranged?undefined:`url(#${marker})`} stroke="currentColor" strokeWidth={animation.ranged?4:7} strokeLinecap="round"/>
+  </svg>;
 }
 
 export function KeywordGains({cue,arena}:{cue:PlaybackCue;arena:Arena}){
@@ -71,7 +109,9 @@ export function RangedProjectile({cue,motion,arena}:{cue:PlaybackCue;motion:NonN
     return()=>travel.cancel();
   },[cue,motion,arena]);
   if(motion.kind!=='projectile'&&motion.kind!=='prepare')return null;
-  return <div className="battle-fx-layer"><div ref={shot} className="battle-ranged-projectile" aria-hidden="true"/></div>;
+  return <div className="battle-fx-layer" data-ranged-motion={motion.kind}>
+    <div ref={shot} className={motion.kind==='prepare'?'battle-ranged-charge':'battle-ranged-projectile'} aria-hidden="true"/>
+  </div>;
 }
 
 /** One clone owns the attacking visual until the live board card takes it back. */
@@ -94,7 +134,7 @@ export function PresentationAttack({cue,motion,arena}:{
     prepareFxGhost(ghost);
     for(const attr of ['data-preview-minion','data-preview-card','data-action-source'])ghost.removeAttribute(attr);
     ghost.classList.add('fx-actor','presentation-actor');
-    ghost.classList.remove('is-ready','is-targeted','is-selected','is-hit','is-entering','is-preparing');
+    ghost.classList.remove('is-ready','is-targeted','is-selected','is-hit','is-entering');
     ghost.style.width=box.width+'px';ghost.style.height=box.height+'px';
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let actual:HTMLElement|undefined;
@@ -128,10 +168,7 @@ export function PresentationAttack({cue,motion,arena}:{
       let dest=lastHome,amount=progress;
       if(state.kind==='prepare'){
         dest={x:distance(lastHome.x,aim.x,a.attackerId?-.095:.12),y:distance(lastHome.y,aim.y,a.attackerId?-.095:.12),scale:a.attackerId?1:1.08};
-        // The same lead-in runs while the attack is queued. Its final pose is held until travel.
-        const elapsed=state.elapsedWindup??0;
-        const total=elapsed+state.duration;
-        const advance=total>0?Math.min(1,(elapsed+progress*state.duration)/(total*.38)):1;
+        const advance=Math.min(1,progress/.38);
         amount=advance*(2-advance);
       }else if(state.kind==='lunge'||state.kind==='contact'){
         dest={x:distance(lastHome.x,aim.x,.96),y:distance(lastHome.y,aim.y,.96),scale:a.attackerId?1:1.13};

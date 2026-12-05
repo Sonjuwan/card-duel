@@ -191,16 +191,16 @@ test('D211 resumes an active Dawn journey with its original card printing and un
 });
 
 test('campaign thinking time follows the situation and keeps speed separate from game state',async()=>{
-  const {dawnThinkingMs}=await import('../../../apps/client/src/dawn-duel.ts');
+  const {dawnThinkingMs}=await import('../../../apps/client/src/battle-ai-pacing.ts');
   const turn={phase:'playing' as const,turn:3,acted:false,boardCount:2,danger:false};
   for(const {situation,legalActions,lethal,ends,low,high} of [
-    {situation:turn,legalActions:0,lethal:false,ends:true,low:1000,high:2000},
-    {situation:turn,legalActions:1,lethal:false,ends:false,low:3000,high:6000},
-    {situation:{...turn,turn:9},legalActions:4,lethal:false,ends:false,low:7000,high:12000},
-    {situation:turn,legalActions:12,lethal:false,ends:false,low:10000,high:18000},
-    {situation:turn,legalActions:1,lethal:true,ends:false,low:15000,high:25000},
-    {situation:{...turn,acted:true},legalActions:4,lethal:false,ends:false,low:800,high:2000},
-    {situation:{...turn,acted:true},legalActions:0,lethal:false,ends:true,low:800,high:2000},
+    {situation:turn,legalActions:0,lethal:false,ends:true,low:500,high:800},
+    {situation:turn,legalActions:1,lethal:false,ends:false,low:1000,high:2000},
+    {situation:{...turn,turn:9},legalActions:4,lethal:false,ends:false,low:2000,high:3000},
+    {situation:turn,legalActions:12,lethal:false,ends:false,low:3000,high:5000},
+    {situation:turn,legalActions:1,lethal:true,ends:false,low:4000,high:6000},
+    {situation:{...turn,acted:true},legalActions:4,lethal:false,ends:false,low:0,high:0},
+    {situation:{...turn,acted:true},legalActions:0,lethal:false,ends:true,low:0,high:0},
   ]){
     const decision={legalActions,lethal},normal=dawnThinkingMs(situation,decision,ends,'normal',91,4);
     assert.ok(normal>=low&&normal<=high);

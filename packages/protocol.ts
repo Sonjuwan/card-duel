@@ -12,9 +12,12 @@ export interface BattleAnimation {
 export const REVEAL_EDGE_MS=200,REVEAL_HOLD_MS=1600, SECRET_REVEAL_HOLD_MS=3800;
 export const MISSILE_TIMING={prepare:800,flight:500,read:450,finish:350} as const;
 export const MELEE_TIMING={minionPrepare:650,weaponPrepare:850,travel:160,contact:30,return:150} as const;
+export const AIM_TIMING={draw:180,hold:1200,fade:140} as const;
+export const CAST_TIMING={summon:1300,charge:800,flight:480} as const;
+export const OPPONENT_CARD_TIMING={interval:2600,effectPause:400} as const;
 export const DRAW_TIMING={readable:540,accelerated:280} as const;
 export function hasPublicFace(animation:BattleAnimation){
-  return !!animation.cardId&&['summon','spell','weapon'].includes(animation.kind);
+  return !!animation.cardId&&['summon','spell','weapon','coin'].includes(animation.kind);
 }
 export function presentationWithReveal(animation:BattleAnimation,main:number,scale=1){
   return hasPublicFace(animation)?Math.max(main,Math.round((2*REVEAL_EDGE_MS+REVEAL_HOLD_MS)*scale)):main;
@@ -36,7 +39,7 @@ export function battleAnimationTiming(animation:BattleAnimation):{duration:numbe
       main=animation.cardId==='starlight_barrage'?prepare+projectiles*(flight+read)+finish:impact+(animation.area?1200:240);
       break;
     }
-    case 'summon':impact=animation.heavy?1200:1000;main=impact;break;
+    case 'summon':impact=CAST_TIMING.summon;main=impact;break;
     case 'weapon':case 'power':impact=900;main=1900;break;
     case 'secret':case 'coin':impact=400;main=1000;break;
     case 'turn':impact=180;main=1000;break;

@@ -87,7 +87,7 @@ async function open(t,secret,mobile,behind=false,ranged=false,version=hash,queue
       for(const beat of next){if(beat&&!seen.has(beat)){seen.add(beat);window.battleBeats.push(beat);}}
     };
     const observer=new MutationObserver(scan);
-    observer.observe(document.querySelector('.battle-arena'),{attributes:true,childList:true,subtree:true,attributeFilter:['data-motion','data-secret-reacting','data-secret-phase']});
+    observer.observe(document.querySelector('.battle-arena'),{attributes:true,childList:true,subtree:true,attributeFilter:['data-motion','data-ranged-motion','data-secret-reacting','data-secret-phase']});
     scan();
   });
   const attack=async(id='t006-attacker')=>{
