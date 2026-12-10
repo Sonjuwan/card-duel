@@ -39,6 +39,8 @@ const studies={
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
   kpl:{seed:106104329,repeats:108,arms:['K','Pair'],contrasts:[['Pair','K']]},
   kreach:{seed:118604357,repeats:54,arms:['K','Reach'],contrasts:[['Reach','K']]},
+  'aggro-tempo-cross':{seed:125308127,repeats:432,arms:['S00','S01','S10','S11'],
+    contrasts:[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -51,6 +53,7 @@ const hasMiracle=phase==='acf'||phase==='acfh';
 const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
+const crossedDeck=phase==='aggro-tempo-cross';
 const legendaryClear=phase==='pkl'||pairedClear;
 const opponentTransfer=phase==='pkw'||phase==='pkd';
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
@@ -66,7 +69,7 @@ if(naturalClear){
   assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
 }else assert.equal(seedBase,study.seed);
 const conditions=({seedBase,fixtures,...identity})=>identity;
-const standardMatchups=legendaryClear?4:16;
+const standardMatchups=crossedDeck?1:legendaryClear?4:16;
 const groupCount=hasMiracle?128:standardMatchups*repeats+16*exposureRepeats;
 for(const {plan} of runs){
   assert.deepEqual(conditions(plan.identity),conditions(runs[0].plan.identity));
@@ -79,11 +82,22 @@ if(legendaryClear){
     &&fixture.opponent.cards.filter(id=>id==='doomsayer').length===2));
 }
 if(opponentTransfer)assert(fixtures.every(fixture=>!fixture.featured&&!fixture.clearExposure));
-const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index]));
+const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index])).map(row=>{
+  if(!crossedDeck)return row;
+  assert.equal(row.arm,row.cell.endsWith('1')?'B':'P');
+  return {...row,arm:row.cell};
+});
 assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
 const bySeed=Map.groupBy(rows,row=>row.seed);
 assert.equal(bySeed.size,groupCount*runs.length);
 assert.equal(new Set(fixtures.map(fixture=>fixture.seed)).size,bySeed.size);
+if(crossedDeck){
+  assert(fixtures.every(fixture=>fixture.style==='aggression'&&fixture.opponentStyle==='legendary'
+    &&fixture.variant.heroClass===fixture.candidate.heroClass
+    &&fixture.variant.cards.filter((id,index)=>id!==fixture.candidate.cards[index]).length===1));
+  for(const side of ['candidate','opponent'])assert.deepEqual(
+    [...Map.groupBy(fixtures,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(48));
+}
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
@@ -91,12 +105,13 @@ const groups=fixtures.map(fixture=>{
     const matched=games.filter(row=>row.seat===seat).sort((a,b)=>a.arm.localeCompare(b.arm));
     assert.deepEqual(matched.map(row=>row.arm),arms);
     for(const row of matched){
+      const reference=crossedDeck&&row.arm.startsWith('S1')?matched[2]:matched[0];
       assert.equal(row.id,fixture.id);
       assert.equal(row.style,fixture.style);
       assert.equal(row.opponentStyle,fixture.opponentStyle);
       assert.equal(row.key,hash(JSON.stringify([fixture.planHash,row.id,row.seed,row.seat,row.arm])));
-      assert.deepEqual(row.startingHand,matched[0].startingHand);
-      assert.equal(row.lowFloor,matched[0].lowFloor);
+      assert.deepEqual(row.startingHand,reference.startingHand);
+      assert.equal(row.lowFloor,reference.lowFloor);
       if(phase==='py'&&!row.lowFloor){
         assert.equal(row.firstDifference,undefined);
         assert.equal(row.score,matched[0].score);
@@ -210,8 +225,8 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
       .map(([name,selection])=>[name,paired(selection,contrast)]))}:{}),
 }]));
 const crossed=phase==='turn-draw-cross';
-const difference=score=>(score.Z-score.P)-(score.C-score.A);
-const interaction=crossed?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
+const difference=crossedDeck?score=>(score.S11-score.S01)-(score.S10-score.S00):score=>(score.Z-score.P)-(score.C-score.A);
+const interaction=crossed||crossedDeck?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
   equalCpu:grouped(standardCpu.groups,arms,difference,false,2)}:undefined;
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
 const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'], depth=comparisons['W-P']?.standard;
@@ -243,7 +258,13 @@ const protectiveTradeGate=protectiveTrade?{exactP:exactSignP(protectiveTrade),mi
 const faceReach=comparisons['Reach-K']?.standard;
 const faceReachGate=faceReach?{exactP:exactSignP(faceReach),minGroups:840,minGain:.01,maxExactP:.05,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
-const meetsStudyThreshold=naturalClearGate
+const deckEffect=comparisons['S10-S00']?.standard;
+const aggroTempoGate=deckEffect?{minGroups:420,minGain:.03,minInterval:0,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const meetsStudyThreshold=aggroTempoGate
+  ?deckEffect.groups>=aggroTempoGate.minGroups&&deckEffect.delta>=aggroTempoGate.minGain
+    &&deckEffect.interval[0]>aggroTempoGate.minInterval&&timing.S10.cpuSeconds<=aggroTempoGate.maxCpuRatio*timing.S00.cpuSeconds
+    &&timing.S10.p95Ms<=aggroTempoGate.maxP95Ms
+  :naturalClearGate
   ?clear.naturalClear.groups>=naturalClearGate.minGroups&&clear.naturalClear.delta>=naturalClearGate.minGain
     &&clear.naturalClear.interval[0]>0&&clear.standard.groups>=naturalClearGate.minStandardGroups
     &&clear.standard.delta>=naturalClearGate.minStandard&&timing.K.cpuSeconds<=naturalClearGate.maxCpuRatio*timing.P.cpuSeconds
@@ -293,6 +314,6 @@ const meetsStudyThreshold=naturalClearGate
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));

@@ -30,6 +30,7 @@ const phaseArms = {
   ktr: ['K', 'Trade'],
   kpl: ['K', 'Pair'],
   kreach: ['K', 'Reach'],
+  'aggro-tempo-cross': ['S00', 'S10', 'S01', 'S11'],
   pj: ['P', 'J'],
   px: ['P', 'X'],
   'split-use': ['A', 'M', 'U', 'B'],
@@ -43,6 +44,7 @@ assert.equal(plan.identity.mode, 'holdout');
 assert.equal(plan.planHash, sha256(JSON.stringify(plan.identity)));
 const arms = phaseArms[plan.identity.phase];
 assert(arms, 'Unsupported holdout phase: '+plan.identity.phase);
+const crossedDeck = plan.identity.phase === 'aggro-tempo-cross';
 const jobs = plan.cases.flatMap(fixture => [0, 1].flatMap(seat => arms.map((_, index) => {
   const arm = arms[(index + seat + fixture.seed) % arms.length];
   return { fixture: fixture.id, seed: fixture.seed, seat, arm,
@@ -56,8 +58,9 @@ assert(lines.length <= jobs.length);
 for (const [index, line] of lines.entries()) {
   const row = JSON.parse(line);
   const expected = jobs[index];
+  if (crossedDeck) assert.equal(row.arm, expected.arm.endsWith('1') ? 'B' : 'P');
   assert.deepEqual(
-    { fixture: row.id, seed: row.seed, seat: row.seat, arm: row.arm, key: row.key },
+    { fixture: row.id, seed: row.seed, seat: row.seat, arm: crossedDeck ? row.cell : row.arm, key: row.key },
     expected,
   );
 }
