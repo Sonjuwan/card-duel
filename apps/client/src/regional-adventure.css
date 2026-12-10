@@ -1,0 +1,31 @@
+.regional-adventure{box-sizing:border-box;width:min(100% - 2.5rem,44rem);margin:3rem auto 1rem;padding:clamp(.6rem,2vw,1.4rem);color:#f9edce;background:#261e19ed;border:1px solid #b39a65;border-radius:.75rem;display:grid;justify-items:start;gap:.65rem}
+.regional-adventure h2,.regional-adventure h3,.regional-adventure p{margin:0}
+.regional-adventure button{min-height:40px}
+.regional-grid,.regional-collection{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:.55rem}
+.regional-grid{grid-template-columns:repeat(3,1fr)}
+.regional-grid button{display:grid;text-align:left;gap:.25rem;padding:.5rem}
+.regional-rates{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.3rem 0 0}
+.regional-rates div{background:#473426;border:1px solid #be9e68;border-radius:.4rem;padding:.2rem .6rem;text-align:center}
+.regional-rates dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums}
+.regional-encounter,.regional-awards{display:grid;justify-items:start;gap:.35rem}
+.regional-encounter .battle-card,.regional-collection .battle-card,.regional-awards .battle-card{width:104px;height:144px}
+.regional-awards{justify-items:center}
+.regional-adventure-battle{display:contents}
+@media (orientation:landscape) and (max-height:520px){
+  .regional-adventure{margin:2.1rem auto .5rem;gap:.35rem}
+  .regional-adventure[data-page="explore"]{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .regional-adventure[data-page="explore"]>h2{grid-area:1/1;font-size:1.3rem}
+  .regional-adventure[data-page="explore"]>.regional-explore-back{grid-area:1/2;justify-self:end}
+  .regional-adventure[data-page="explore"]>p[role="alert"],.regional-adventure[data-page="explore"]>section,.regional-encounter{grid-column:1/-1}
+  .regional-adventure[data-page="explore"]>small{justify-self:end}
+  .regional-adventure[data-page="explore"]>section{width:100%}
+  .regional-adventure[data-page="explore"]>section h3{font-size:.95rem}
+  .regional-adventure[data-page="explore"]>button:last-child{grid-column:1/-1}
+  .regional-encounter .battle-card,.regional-awards .battle-card{width:80px;height:110px}
+}
+@media (orientation:landscape) and (max-height:360px){
+  .regional-adventure-battle .result-window{padding-block:.42rem}
+  .regional-adventure-battle .result-window>.sigil{display:none}
+  .regional-awards{gap:0}
+  .regional-awards .battle-card{width:66px;height:90px}
+}
