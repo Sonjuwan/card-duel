@@ -3,9 +3,13 @@ import {createHash} from 'node:crypto';
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 
-const [directory]=process.argv.slice(2);
+const [directory,selection]=process.argv.slice(2);
 if(!directory)throw Error('Supply the directory of completed coverage journals.');
-const panels=[1834567,3379517,5901731,8709643];
+assert(selection===undefined||selection==='d417','Unknown coverage plan.');
+const d417=selection==='d417';
+const panels=d417?[41320387,43390631,45460489,47362753]:[1834567,3379517,5901731,8709643];
+const prefix=d417?'d417-coverage-':'coverage-';
+const version=d417?'v0.38.0':'v0.36.0';
 const arms=['A','B','C','D'];
 const seats=[0,1];
 const contrasts=[['B','A'],['C','A'],['D','B'],['D','C'],['D','A']];
@@ -14,7 +18,7 @@ const read=name=>JSON.parse(readFileSync(join(directory,name),'utf8'));
 const sum=values=>values.reduce((total,value)=>total+value,0);
 const mean=values=>values.length?sum(values)/values.length:null;
 const oldSeeds=new Set();
-for(const file of readdirSync(directory).filter(file=>file.endsWith('.jsonl')&&!file.startsWith('coverage-'))){
+for(const file of readdirSync(directory).filter(file=>file.endsWith('.jsonl')&&!file.startsWith(prefix))){
   for(const line of readFileSync(join(directory,file),'utf8').trim().split('\n').filter(Boolean))oldSeeds.add(JSON.parse(line).seed);
 }
 
@@ -22,7 +26,7 @@ const seedSet=new Set();
 const keys=new Set();
 let commonIdentity;
 const runs=panels.map(base=>{
-  const name='coverage-'+base;
+  const name=prefix+base;
   assert(!existsSync(join(directory,name+'.jsonl.lock')),name+' is still active');
   const plan=read(name+'.jsonl.plan.json');
   const {seedBase,fixtures,...conditions}=plan.identity;
@@ -31,7 +35,7 @@ const runs=panels.map(base=>{
   assert.equal(plan.identity.phase,'all');
   assert.equal(plan.identity.repeats,4);
   assert.equal(plan.identity.pool.activeCards,403);
-  assert.equal(plan.identity.pool.version,'v0.36.0');
+  assert.equal(plan.identity.pool.version,version);
   assert.equal(plan.identity.settings.nodes,36);
   assert.equal(plan.identity.settings.turnCap,54);
   assert.equal(plan.identity.settings.actionCap,650);
@@ -43,16 +47,34 @@ const runs=panels.map(base=>{
   const lines=bytes.toString('utf8').trimEnd().split('\n');
   assert.equal(plan.jobs,544);
   assert.equal(lines.length,plan.jobs);
-  if(base===panels[0]){
+  if(!d417&&base===panels[0]){
     const resume=read(name+'-resume.json');
     assert.equal(resume.stored,128);
     assert.equal(resume.sha256,sha(lines.slice(0,resume.stored).join('\n')+'\n'));
   }
-  const report=read(name+'-complete.json');
-  assert.equal(report.planHash,plan.planHash);
-  assert.equal(report.target,plan.jobs);
-  assert.equal(report.newGames+report.reused,plan.jobs);
-  assert.equal(report.reused,base===panels[0]?128:0);
+  let newGames,reused;
+  if(d417){
+    const dispatches=readFileSync(join(directory,name+'.jsonl.dispatch.jsonl'),'utf8').trimEnd().split('\n')
+      .map(line=>JSON.parse(line)).filter(item=>item.event==='checkpoint'||item.event==='complete');
+    let stored=0;
+    reused=0;
+    for(const run of dispatches){
+      reused+=stored;
+      stored+=run.newGames;
+      assert.equal(run.stored,stored);
+      assert.equal(run.journalSha256,sha(lines.slice(0,stored).join('\n')+'\n'));
+    }
+    assert.equal(dispatches.at(-1)?.event,'complete');
+    assert.equal(stored,lines.length);
+    newGames=stored;
+  }else{
+    const report=read(name+'-complete.json');
+    assert.equal(report.planHash,plan.planHash);
+    assert.equal(report.target,plan.jobs);
+    assert.equal(report.newGames+report.reused,plan.jobs);
+    assert.equal(report.reused,base===panels[0]?128:0);
+    ({newGames,reused}=report);
+  }
 
   const rows=lines.map(line=>JSON.parse(line));
   const bySeed=Map.groupBy(rows,row=>row.seed);
@@ -83,7 +105,7 @@ const runs=panels.map(base=>{
     }
   }
   return {rows,proof:{seedBase,planHash:plan.planHash,journalSha256:sha(bytes),
-    newGames:report.newGames,reopened:report.reused,games:plan.jobs}};
+    newGames,reopened:reused,games:plan.jobs}};
 });
 
 // Interleave fixed panels for the equal-CPU comparison and then use
@@ -152,6 +174,6 @@ const gateFor=(name,arm)=>{
     latency:run.p95Ms<50&&run.p95Ms<=1.25*standardMetrics.A.p95Ms};
 };
 console.log(JSON.stringify({identity:commonIdentity,panels:runs.map(run=>run.proof),newGames:sum(runs.map(run=>run.proof.newGames)),
-  previouslySavedGames:runs[0].proof.reopened,uniqueSeeds:seedSet.size,gameKeys:keys.size,
+  previouslySavedGames:d417?0:runs[0].proof.reopened, reloadedAcrossRuns:sum(runs.map(run=>run.proof.reopened)),uniqueSeeds:seedSet.size,gameKeys:keys.size,
   standard:standardMetrics,miracle:metrics(miracle),commonCpuSeconds:commonCpu/1e6,comparisons,
   gates:{B:gateFor('B-A','B'),C:gateFor('C-A','C'),D:gateFor('D-A','D')}},null,2));
