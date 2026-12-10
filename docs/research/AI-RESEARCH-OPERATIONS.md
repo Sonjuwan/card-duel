@@ -85,3 +85,13 @@ v0.36.0의 Q, R, S, V 신규 실험을 완료해 A를 유지했다. R의 304경�
 세 원장은 각각의 동결 계획과 잠금을 확인하고 계속 실행한다. 공통 집계기는 `scripts/summarize-d421-study.mjs`이다. 실험이 끝나면 결과와 다르게 선택한 실제 플레이를 확인한 뒤 다음 작업으로 이어간다.
 
 [완료한 D417 네 패널](2026-12-11-d417-policy-coverage.md) · [D421 턴 종료와 공통 기준](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-end-turn-study/docs/research/2026-12-11-d421-end-turn-study.md) · [미라클·표준 드로우 대상](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-draw-target-limit/docs/research/2026-12-11-d421-draw-target-limit.md)
+
+### 02시 회차의 진단과 이어갈 연구
+
+D421 A/P 576경기와 D421 공통 A/B/C/D 1,152경기를 완료했다. 단독 P−A +0.69%p는 승점 개선 기준을 충족하지 못했다. 공통 D421에서는 A를 유지한다. 조합을 켠 D−A는 −4.17%p였다.
+
+미라클 드로우 대상 제한 예선 768경기도 완료했다. F−C +4.69%p는 사전 +5%p에 못 미쳐 조건부 독립 확인을 시작하지 않았다. F−A는 −0.78%p였다. 임시 마나 후보 G−P는 신규 576경기에서 +0.69%p였고 근사 구간이 0을 포함했다.
+
+현재 새로 실행한 두 계획은 표본 평가와 일반 수순의 점수를 분리한 A/C/F/H 1,024경기(`d421-draw-continuation-69321031.jsonl`, `codex/ai-d421-draw-continuation@d6c4afb))와 턴 종료·드로우 교차 1,152경기(`d421-draw-cross-71502071.jsonl`, `codex/ai-d421-draw-cross@6c88be8))다. 두 대진은 승인 v0.38.0 카탈로그·편성 파일을 명시한 같은 원장에서 이어간다. 완료 파일과 잠금을 대조하고 완료 전에는 점수를 사용해 판정을 바꾸지 않는다.
+
+[공통 D421 결과](https://github.com/Sonjuwan/card-duel/blob/592e9bb/docs/research/2026-12-11-d421-end-turn-study.md) · [드로우 대상 예선](https://github.com/Sonjuwan/card-duel/blob/8afa9cb/docs/research/2026-12-11-d421-draw-target-limit.md) · [임시 마나](https://github.com/Sonjuwan/card-duel/blob/8199281/docs/research/2026-12-11-d421-temporary-mana.md) · [수순 보존](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-draw-continuation/docs/research/2026-12-11-d421-draw-continuation.md) · [교차 비교](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-draw-cross/docs/research/2026-12-11-d421-draw-cross.md)
