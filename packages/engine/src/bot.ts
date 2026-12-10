@@ -330,22 +330,53 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     for(const n of nodes){const key=adaptive?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
     return result;
   };
+  const targetsClear=(position:GameState,action:Action)=>{
+    if((action.type!=='attack'&&action.type!=='heroAttack')||action.target.kind!=='minion')return false;
+    const id=action.target.instanceId;
+    return position.players[1-actor].board.some(unit=>unit.instanceId===id&&(unit.keywords?.includes('taunt')
+      ||!unit.silenced&&hasUnconditionalStartClear(s.catalog[unit.cardId])));
+  };
+  const pairedClear=projectBoard&&settings.research?.pairedClearAttacks
+    ?frontier.filter(node=>node.state.rng===s.rng&&targetsClear(s,node.first)&&hasVisibleStartClear(node.state,actor)):[];
   frontier=breadth(frontier);
   for(let depth=1;depth<config.depth&&frontier.length&&used<rootLimit&&!expired();depth++){
     const next:SearchNode[]=[];
+    const advance=(node:SearchNode,a:Action,removal=false)=>{
+      const r=legalResult(node.state,actor,a);used++;
+      if(!r||removal&&(r.rng!==s.rng||r.pendingChoice||hasVisibleStartClear(r,actor)
+          ||!r.players[actor].board.some(unit=>unit.attack>0)))return false;
+      const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
+      const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
+      if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
+        if(settings.decision)settings.decision.lethal=true;
+        return true;
+      }
+      if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
+      if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)next.push(child);
+      return false;
+    };
+    const tried=depth===1&&pairedClear.length?new Map<SearchNode,Set<string>>():undefined;
+    if(tried){
+      const pairedLimit=Math.min(rootLimit,used+6);
+      for(const node of pairedClear){
+        if(used>=pairedLimit||expired())break;
+        const attempts=new Set<string>();
+        tried.set(node,attempts);
+        for(const a of getOptions(node.state)){
+          if(used>=pairedLimit||expired())break;
+          if(!targetsClear(node.state,a))continue;
+          attempts.add(JSON.stringify(a));
+          if(advance(node,a,true))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
+        }
+      }
+    }
     for(const node of frontier){
+      const prior=tried?.get(node);
       for(const a of getOptions(node.state)){
         if(used>=rootLimit||expired())break;
         if(a.type==='playCard'&&!known.has(a.instanceId))continue;
-        const r=legalResult(node.state,actor,a);used++;if(!r)continue;
-        const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
-        const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
-        if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
-          if(settings.decision)settings.decision.lethal=true;
-          return[node.first,...[...best.keys()].filter(a=>a!==node.first),end];
-        }
-        if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
-        if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)next.push(child);
+        if(prior?.has(JSON.stringify(a)))continue;
+        if(advance(node,a))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
       }
       if(used>=rootLimit||expired())break;
     }

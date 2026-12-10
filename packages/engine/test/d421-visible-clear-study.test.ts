@@ -40,3 +40,36 @@ test('research scores a visible imminent clear using public card effects and pre
   const silenced=getPlayerView(game,1);
   assert.deepEqual(rankBotActions(silenced,catalog,1,25,candidate),rankBotActions(silenced,catalog,1,25,baseline));
 });
+
+test('paired clear uses two legal attacks from the existing search budget',()=>{
+  let game=createGame(catalog,[starterDeck(catalog,'warrior'),starterDeck(catalog,'mage')],{seed:42,firstPlayer:0});
+  game=applyAction(game,0,{type:'mulligan',replace:[]});
+  game=applyAction(game,1,{type:'mulligan',replace:[]});
+  game.turn=7;
+  game.players[0].mana=5;
+  game.players[1].mana=0;
+  game.players[0].hand=[{instanceId:'knife',cardId:'knife_juggler'}];
+  game.players[1].hand=[];
+  game.players[0].board=[4,3,1].map((attack,index)=>({
+    instanceId:'a'+index,cardId:'knife_juggler',attack,health:3,maxHealth:3,originalOwner:0,attacksRemaining:1,
+  }));
+  game.players[1].board=[
+    {instanceId:'hazard',cardId:'doomsayer',attack:0,health:7,maxHealth:7,originalOwner:1,attacksRemaining:0},
+    {instanceId:'b0',cardId:'knife_juggler',attack:2,health:3,maxHealth:3,originalOwner:1,attacksRemaining:0},
+  ];
+  const pair:BotOptions={...candidate,research:{...candidate.research,pairedClearAttacks:true}};
+  const rank=(g:typeof game,options:BotOptions)=>rankBotActions(getPlayerView(g,0),catalog,0,25,options);
+  assert.deepEqual(rank(game,candidate)[0],{type:'attack',attackerId:'a0',target:{kind:'hero',player:1}});
+  const before=rank(game,pair);
+  assert.deepEqual(before[0],{type:'attack',attackerId:'a0',target:{kind:'minion',instanceId:'hazard'}});
+  game.players[1].deck.reverse();
+  game.rng=991;
+  assert.deepEqual(rank(game,pair),before);
+  const first=applyAction(game,0,before[0]);
+  assert(first.players[1].board.some(unit=>unit.instanceId==='hazard'));
+  const second=rank(first,pair)[0];
+  assert.deepEqual(second,{type:'attack',attackerId:'a1',target:{kind:'minion',instanceId:'hazard'}});
+  assert(!applyAction(first,0,second).players[1].board.some(unit=>unit.instanceId==='hazard'));
+  game.players[1].health=4;
+  assert.deepEqual(rank(game,pair)[0],{type:'attack',attackerId:'a0',target:{kind:'hero',player:1}});
+});
