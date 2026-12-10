@@ -31,6 +31,7 @@ const studies={
   py:{seed:75920891,repeats:36,arms:['P','Y'],contrasts:[['Y','P']]},
   pk:{seed:78110933,repeats:9,arms:['K','P'],contrasts:[['K','P']]},
   pkn:{repeats:36,arms:['K','P'],contrasts:[['K','P']]},
+  pkl:{seed:98104631,repeats:108,arms:['K','P'],contrasts:[['K','P']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
@@ -44,8 +45,9 @@ const {arms,contrasts}=study;
 const hasMiracle=phase==='acf'||phase==='acfh';
 const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
+const legendaryClear=phase==='pkl';
 const incrementalClear=phase==='kn'||phase==='kt';
-const naturalExposure=naturalClear||incrementalClear;
+const naturalExposure=naturalClear||legendaryClear||incrementalClear;
 const exposureRepeats=hasClearExposure?18:0;
 const confirmation=runs.length===4;
 const seedBases=runs.map(run=>run.plan.identity.seedBase);
@@ -57,13 +59,18 @@ if(naturalClear){
   assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
 }else assert.equal(seedBase,study.seed);
 const conditions=({seedBase,fixtures,...identity})=>identity;
-const groupCount=hasMiracle?128:16*(repeats+exposureRepeats);
+const standardMatchups=legendaryClear?4:16;
+const groupCount=hasMiracle?128:standardMatchups*repeats+16*exposureRepeats;
 for(const {plan} of runs){
   assert.deepEqual(conditions(plan.identity),conditions(runs[0].plan.identity));
   assert.equal(plan.jobs,groupCount*2*arms.length);
   assert.equal(plan.cases.length,groupCount);
 }
 const fixtures=runs.flatMap(({plan})=>plan.cases.map(fixture=>({...fixture,planHash:plan.planHash})));
+if(legendaryClear){
+  assert(fixtures.every(fixture=>fixture.opponentStyle==='legendary'&&!fixture.featured&&!fixture.clearExposure
+    &&fixture.opponent.cards.filter(id=>id==='doomsayer').length===2));
+}
 const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index]));
 assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
 const bySeed=Map.groupBy(rows,row=>row.seed);
@@ -104,11 +111,11 @@ const groups=fixtures.map(fixture=>{
 const standard=groups.filter(group=>group.deckStyle!=='miracle'&&!group.clearExposure);
 const clearExposure=groups.filter(group=>group.clearExposure);
 const miracle=groups.filter(group=>group.deckStyle==='miracle');
-assert.equal(standard.length,hasMiracle?64*runs.length:16*repeats*runs.length);
+assert.equal(standard.length,hasMiracle?64*runs.length:standardMatchups*repeats*runs.length);
 assert.equal(clearExposure.length,16*exposureRepeats);
 assert.equal(miracle.length,hasMiracle?64*runs.length:0);
 const matchups=Map.groupBy(standard,group=>group.style);
-assert.equal(matchups.size,16);
+assert.equal(matchups.size,standardMatchups);
 for(const matchup of matchups.values()){
   assert.equal(matchup.length,repeats*runs.length);
   if(!hasMiracle){
@@ -209,8 +216,11 @@ const clearGate=hasClearExposure?{exactP:exactSignP(clear.clearExposure),minGrou
 const expiringAttack=comparisons['J-P']?.standard;
 const expiringAttackGate=expiringAttack?{exactP:exactSignP(expiringAttack),minGroups:410,minGain:.025,maxExactP:.05,
   maxCpuRatio:1.05,maxP95Ms:50}:undefined;
-const naturalClearGate=naturalClear?{minGroups:750,minGain:.03,minStandardGroups:2200,minStandard:-.01,
-  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const naturalClearGate=naturalClear||legendaryClear?{
+  minGroups:legendaryClear?240:750,minGain:legendaryClear ? .05 : .03,
+  minStandardGroups:legendaryClear?420:2200,minStandard:-.01,
+  maxCpuRatio:1.10,maxP95Ms:50,
+}:undefined;
 const clearIncrement=incrementalClear?comparisons[arms[1]+'-K']:undefined;
 const clearIncrementGate=incrementalClear?{minGroups:300,minGain:.03,minStandardGroups:840,minStandard:-.01,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
