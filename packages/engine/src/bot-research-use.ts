@@ -1,6 +1,11 @@
 import {cardRoles} from './deck-strategies.ts';
 import type {Action,Card,Catalog,GameState,PlayerId,PlayerView} from './types.ts';
 
+export function hasUnconditionalStartClear(card: Card | undefined): boolean {
+  return card?.kind === 'minion' && Boolean(card.startTurn?.some(effect =>
+    effect.kind === 'destroy' && effect.target === 'allMinions' && !effect.condition));
+}
+
 export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
   const hand=view.self.hand, fixed=view.self.featuredOpeningId;
   const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;

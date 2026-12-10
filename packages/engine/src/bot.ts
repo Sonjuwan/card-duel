@@ -1,4 +1,4 @@
-import {drawSamples,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {drawSamples,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -235,16 +235,35 @@ function visibleSecretRisk(s:GameState,actor:PlayerId,path:Action[],count:number
   const actual=weightedValue(n,actor,w,true)+count*w.secret;
   return Math.max(-24,Math.min(0,actual-expected));
 }
+function hasVisibleStartClear(state: GameState, actor: PlayerId): boolean {
+  return state.players[1 - actor].board.some(unit => !unit.silenced && hasUnconditionalStartClear(state.catalog[unit.cardId]));
+}
+function projectedOpponentStartBoard(position: GameState, actor: PlayerId): GameState {
+  if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice
+      || !hasVisibleStartClear(position, actor)) return position;
+  const after = legalResult(position, actor, {type:'endTurn'});
+  if (!after || after.phase !== 'playing' || after.pendingChoice || after.rng !== position.rng) return position;
+  return {...position, players:[
+    {...position.players[0], board:after.players[0].board},
+    {...position.players[1], board:after.players[1].board},
+  ]};
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
   const starts=getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
-  const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId)),base=weightedValue(s,actor,w,adaptive);
+  const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
+  const projectBoard=settings.research?.visibleOpponentStartClear && s.turn<=14
+    && view.opponent.secretCount===0 && hasVisibleStartClear(s,actor);
+  const positionValue=(position:GameState)=>weightedValue(
+    projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position,actor,w,adaptive);
+  const base=positionValue(s);
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
-    return weightedValue(r,actor,w,adaptive);
+    return positionValue(r);
   };
   const ownDeck=s.players[actor].deck;
   const pool=settings.research?.knownDrawPool;
