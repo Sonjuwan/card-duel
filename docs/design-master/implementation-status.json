@@ -4662,6 +4662,50 @@
         "미완료 카드 재구성 46종",
         "실제 Android Chrome·iPhone Safari"
       ]
+    },
+    {
+      "id": "I267",
+      "taskIds": [
+        "T164",
+        "T165",
+        "T166",
+        "T167",
+        "T168",
+        "T169"
+      ],
+      "decisionId": "D426",
+      "decisionIds": [
+        "D421",
+        "D422",
+        "D423",
+        "D424",
+        "D425",
+        "D426"
+      ],
+      "state": "VERIFIED",
+      "area": "첫 여행 후속 통합",
+      "observed": "2026-12-11",
+      "scope": "AI 턴 종료·하수인 테두리·도적 단검·새 조우 진입·9지역 전장·9직업 초상",
+      "sourceCommit": "816feb9e4bc696064caa3b06d374e0cc240fbcaf",
+      "deploymentCommit": "42d56f4c2f95df38a90f1350faa3bbd66b8fc0df",
+      "evidence": "verification/2026-12-11/v0407-original-journey-followup/README.md",
+      "deployment": {
+        "gameVersion": "v0.407.0",
+        "cardVersion": "v0.37.0",
+        "regionalCardVersion": "v0.38.0",
+        "designCommit": "8fc1ef17beee83bfc6ba9969a21d08279d5f84e1",
+        "sourceCommit": "816feb9e4bc696064caa3b06d374e0cc240fbcaf",
+        "implementationBranch": "codex/t164-t169-original-journey-followup",
+        "branch": "release/v0.407.0",
+        "deploymentCommit": "42d56f4c2f95df38a90f1350faa3bbd66b8fc0df",
+        "release": "b84d86233f4c4f2e0e59720bc778878c74752e18e4bc053d0982941ef7a84665",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48595523246",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0407-original-journey-followup/README.md"
+      },
+      "pending": [
+        "T162·T163 실제 청감 및 Android Chrome·iPhone Safari 실기"
+      ]
     }
   ]
 }

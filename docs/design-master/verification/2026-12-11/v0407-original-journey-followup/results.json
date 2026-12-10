@@ -1,0 +1,412 @@
+{
+  "record": "I267",
+  "deployment": {
+    "gameVersion": "v0.407.0",
+    "cardVersion": "v0.37.0",
+    "regionalCardVersion": "v0.38.0",
+    "designCommit": "8fc1ef17beee83bfc6ba9969a21d08279d5f84e1",
+    "sourceCommit": "816feb9e4bc696064caa3b06d374e0cc240fbcaf",
+    "implementationBranch": "codex/t164-t169-original-journey-followup",
+    "branch": "release/v0.407.0",
+    "deploymentCommit": "42d56f4c2f95df38a90f1350faa3bbd66b8fc0df",
+    "release": "b84d86233f4c4f2e0e59720bc778878c74752e18e4bc053d0982941ef7a84665",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48595523246",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-11/v0407-original-journey-followup/README.md"
+  },
+  "checks": {
+    "exact-regression": 1203,
+    "exact-pwa": 23,
+    "exact-regional": 3,
+    "exact-audio": 1,
+    "live-regional": 3
+  },
+  "typecheck": true,
+  "webBuild": true,
+  "dataIntegrity": true,
+  "verifiedPublicFiles": 27,
+  "existingInstalledUpdate": {
+    "version": "0.406.0 → 0.407.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true,
+    "regionalCheckpointIdentical": true
+  },
+  "regionalLayouts640": [
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "grassroad",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "woodpath",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "mountain_trade",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "coast",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "abandoned",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "dragon_trail",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "north",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "lost_trade",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    },
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "forbidden",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    }
+  ],
+  "pcLayouts1280": [
+    {
+      "arena": {
+        "x": 97.421875,
+        "y": 2,
+        "width": 1070.140625,
+        "height": 796
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "grassroad",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        632.484375,
+        632.484375
+      ]
+    },
+    {
+      "arena": {
+        "x": 97.421875,
+        "y": 2,
+        "width": 1070.140625,
+        "height": 796
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "forbidden",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        632.484375,
+        632.484375
+      ]
+    }
+  ],
+  "publicBoard640": [
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "grassroad",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    }
+  ],
+  "legacyAndTutorial": [
+    {
+      "mode": "prairie-normal",
+      "own": {
+        "appHeader": 0,
+        "arenaTop": 2,
+        "axes": [
+          422,
+          422
+        ]
+      },
+      "enemy": {
+        "appHeader": 0,
+        "arenaTop": 2,
+        "axes": [
+          422,
+          422
+        ]
+      }
+    },
+    {
+      "mode": "first-tutorial",
+      "playerPortrait": "hero-mage"
+    }
+  ],
+  "expandedHands": [
+    {
+      "mode": "hand",
+      "width": 640,
+      "count": 5
+    },
+    {
+      "mode": "hand",
+      "width": 844,
+      "count": 4
+    }
+  ],
+  "reproducibleBuild": true,
+  "legacyEncounter": {
+    "legacyTicketPreserved": true,
+    "id": "f93253db-949d-4aae-bcef-26221d88ebb4",
+    "reward": "knife_juggler"
+  },
+  "beforeLayout640": {
+    "arena": {
+      "x": 7.671875,
+      "y": 33,
+      "width": 624.65625,
+      "height": 264
+    },
+    "header": {
+      "x": 7.671875,
+      "y": 3,
+      "width": 624.65625,
+      "height": 30
+    },
+    "region": "grassroad",
+    "minions": 14,
+    "visibleFrames": 0,
+    "hitTargets": 14,
+    "corners": 0,
+    "pointerTransparent": true,
+    "cornerOverlaps": [],
+    "heroAxes": [
+      320,
+      320
+    ]
+  },
+  "physicalAndroidVerified": false,
+  "physicalIphoneVerified": false,
+  "subjectiveAudioVerified": false
+}

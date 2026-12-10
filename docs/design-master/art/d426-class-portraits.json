@@ -49,5 +49,13 @@
       "gender": "남",
       "brief": "자주색 비단 안감과 흑철 잠금쇠. 계약서를 접으며 손가락 사이 보랏불을 가둔다."
     }
-  ]
+  ],
+  "v0407Implementation": {
+    "record": "I267",
+    "status": "VERIFIED",
+    "sourceCommit": "816feb9e4bc696064caa3b06d374e0cc240fbcaf",
+    "deploymentCommit": "42d56f4c2f95df38a90f1350faa3bbd66b8fc0df",
+    "evidence": "verification/2026-12-11/v0407-original-journey-followup/README.md",
+    "verification": "9직업의 3:4 원본과 전투 크롭, 마법사 첫 등장 및 사제의 금빛·보랏빛 양쪽 확인."
+  }
 }
