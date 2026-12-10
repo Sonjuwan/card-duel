@@ -1,4 +1,5 @@
 import {drawSamples,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {earlyTacticalNodeBudget} from './bot-profile.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -240,7 +241,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
-  const starts=getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
+  const starts=getOptions(s);
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId)),base=weightedValue(s,actor,w,adaptive);
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
@@ -266,6 +267,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)frontier.push(node);
   }
   if(settings.decision)settings.decision.legalActions=best.size;
+  const nominal=settings.nodeLimit??config.nodes;
+  const budget=settings.research?.adaptiveEarlyBudget&&view.turn<=14?earlyTacticalNodeBudget(nominal,best.size):nominal;
+  const rootLimit=Math.max(starts.length,budget);
   if(sampleable && pool){
     const drawRoots=[...best.values()].filter(node=>node.state.players[actor].deck.length<ownDeck.length
       &&mayDrawWhenPlayed(s,actor,node.first));

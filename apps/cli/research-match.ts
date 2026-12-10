@@ -5,12 +5,13 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-type FixedArm=typeof arms[number]|'M';
-export type Arm=typeof arms[number]|'L'|'Q';
+type FixedArm=typeof arms[number]|'M'|'V';
+export type Arm=FixedArm|'L'|'Q';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:FixedArm,original:Deck,observeDraw?:(n:number)=>void):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile} as const;
   if(arm==='A')return common;
+  if(arm==='V')return {...common,research:{adaptiveEarlyBudget:true}};
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
   return {...common,research:{cardUse:arm==='B'||arm==='D'||(arm==='M'&&view.phase==='mulligan'),openingDeck:original.cards,

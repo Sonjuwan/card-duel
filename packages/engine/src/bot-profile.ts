@@ -31,5 +31,12 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
-  research?:{cardUse?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
+  research?:{cardUse?:boolean;adaptiveEarlyBudget?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
+}
+
+// The opening probe found little benefit in choices with few legal actions.
+export function earlyTacticalNodeBudget(nominal:number,legalActions:number):number{
+  if(legalActions<8)return Math.max(1,nominal-8);
+  if(legalActions>=16)return nominal+16;
+  return nominal;
 }
