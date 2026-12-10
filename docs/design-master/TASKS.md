@@ -847,3 +847,5 @@ T151 · D407 · IN_PROGRESS · 개발 24경기와 별도 덱·시드 160경기�
 T135–T149·T151 · 12-10 통합 명령 실행. 코덱스 개발장 1 · `codex/confirmed-backlog-dec10`, 독립 화면 T146 `codex/t146-card-keyword-details` · 정식 v0.403.0 기준.
 
 T135–T145·T147–T149·T151 · IN_PROGRESS · `8ba2f19`에서 카드·지역 조우·AI 연구 후보와 작업별 남은 범위 기록. [I262 검증](verification/2026-12-10/confirmed-backlog/README.md)
+
+T152 · D408 · DOCUMENTED · 빅덱의 위협 하수인은 본체 능력치에 비해 방치할 때의 손해가 커야 한다. 전장을 선점한 어그로는 기존 하수인으로 처리하거나 영웅을 압박할 수 있고, 전장이 빈 컨트롤은 다음 발동을 막기 위해 제압 자원을 쓸 이유가 생기게 한다. [카드 개발 지침](cards/d406-design-priorities.md)

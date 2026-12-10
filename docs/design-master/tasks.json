@@ -3926,6 +3926,15 @@
         "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
         "tests": "현행, 쓰임새·멀리건, 드로우 표본화, 결합의 개발·탐색 시험"
       }
+    },
+    {
+      "id": "T152",
+      "decisionId": "D408",
+      "area": "카드 기획",
+      "title": "빅덱 하수인의 제압 가치와 대진별 대응",
+      "status": "DOCUMENTED",
+      "doc": "cards/d406-design-priorities.md",
+      "acceptance": "어그로 전장 교환과 컨트롤의 방치 비용을 카드별 설계에서 비교한다."
     }
   ]
 }
