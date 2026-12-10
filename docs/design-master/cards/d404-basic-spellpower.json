@@ -1,0 +1,94 @@
+{
+  "decisionId": "D404",
+  "taskId": "T148",
+  "basis": [
+    "D393",
+    "D401",
+    "D402",
+    "D403"
+  ],
+  "status": "설계 확정·구현 전",
+  "rules": [
+    "이 다섯 ID의 유효 수치와 효과는 아래 카드 본문을 따른다. 합성 카드에서 D401 약화 전함을 제거하고 투척병에서 과거 주문 공격력 속성을 제거한다.",
+    "놈리건은 돌진 설계 참조이며 현행 403종에 독립 슬롯이 없다. 실제 빈 한 자리를 기존 ID로 채우고 기존 저장·덱 참조를 승계한다.",
+    "공용 기본 자체 도발은 4종에서 5종. 기본 133종·전체 403종. 3코 복합 하수인과 2·4·6코 단일 주문 공격력 하수인을 구별한다.",
+    "고릴라의 룬이 새겨진 등판이 앞으로 기울고 어깨가 길을 막는 장면. 투척병은 납추 그물을 적의 무기 팔에 감아 타격을 무디게 한다."
+  ],
+  "cards": [
+    {
+      "id": "silver_gorilla",
+      "name": "룬등 돌격고릴라",
+      "kind": "minion",
+      "rarity": "basic",
+      "class": "neutral",
+      "cost": 3,
+      "attack": 1,
+      "health": 3,
+      "tribe": "beast",
+      "text": "돌진, 도발, 주문 공격력 +1.",
+      "keywords": [
+        "charge",
+        "taunt"
+      ],
+      "spellDamage": 1,
+      "searchAliases": [
+        "은빛털고릴라 우두머리"
+      ]
+    },
+    {
+      "id": "tower_mage",
+      "name": "그물추 투척병",
+      "kind": "minion",
+      "rarity": "basic",
+      "class": "neutral",
+      "cost": 3,
+      "attack": 2,
+      "health": 4,
+      "tribe": "none",
+      "text": "전투의 함성: 적 하수인 하나의 공격력을 2 낮춥니다.",
+      "searchAliases": [
+        "달라란 마법사"
+      ],
+      "resolution": "D401 고릴라의 단일 지속 약화 판정을 승계한다."
+    },
+    {
+      "id": "earth_mage",
+      "name": "대지의 불꽃",
+      "kind": "minion",
+      "rarity": "basic",
+      "class": "neutral",
+      "cost": 2,
+      "attack": 2,
+      "health": 2,
+      "tribe": "elemental",
+      "text": "주문 공격력 +1.",
+      "spellDamage": 1
+    },
+    {
+      "id": "cave_mage",
+      "name": "오우거 마법사",
+      "kind": "minion",
+      "rarity": "basic",
+      "class": "neutral",
+      "cost": 4,
+      "attack": 3,
+      "health": 5,
+      "tribe": "none",
+      "text": "주문 공격력 +1.",
+      "spellDamage": 1
+    },
+    {
+      "id": "high_mage",
+      "name": "대마법사",
+      "kind": "minion",
+      "rarity": "basic",
+      "class": "neutral",
+      "cost": 6,
+      "attack": 4,
+      "health": 8,
+      "tribe": "none",
+      "text": "주문 공격력 +1.",
+      "spellDamage": 1
+    }
+  ]
+}
