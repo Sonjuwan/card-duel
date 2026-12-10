@@ -922,3 +922,5 @@ D289 후속 승인 · 4탄 3턴 지정 드로우는 대지 고리회 선견자(3
 | D412 | 12-10 | 카드 검토 철회 | CONFIRMED | D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 기준을 유지한다. [복원 사양](cards/d412-withdraw-big-review.json) |
 
 | D413 | 12-10 | 모험 진입·조우 | CONFIRMED | 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json) |
+
+| D414 | 12-10 | AI 카드풀·패치 승계 | CONFIRMED | AI 연구는 현재 승인된 기본·오리지널 403종에서 시작한다. 패치별 환경·원장을 분리하고 덱·역할·정책을 출처가 있는 초기 후보로 승계해 변경분과 상호작용을 새 환경에서 검증한다. 기존 경기·저장·연구 기록을 보존한다. [승계 DB](ai/d414-approved-pool-continuity.json) · [코덱스 명령](orders/2026-12-10-ai-approved-pool.md) |

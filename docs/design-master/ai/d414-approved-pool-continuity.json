@@ -1,0 +1,66 @@
+{
+  "decision": "D414",
+  "tasks": [
+    "T139",
+    "T140",
+    "T151",
+    "T153",
+    "T157"
+  ],
+  "status": "CONFIRMED",
+  "designBase": "11e87e6",
+  "order": "orders/2026-12-10-ai-approved-pool.md",
+  "implementation": "REQUESTED",
+  "initialPool": {
+    "source": "8ba2f19c275ef697ac3bb37039258e87166713c3",
+    "version": "v0.36.0",
+    "catalog": "data/cards/v0.36.0.json",
+    "catalogFileSha256": "15cc022aa6f2307a8e0c8a4fd7cac2fcdb7a0c000a74e129c2ec533f2c9f30c5",
+    "roster": "data/designs/dec10-base/roster.json",
+    "rosterFileSha256": "f96919a58882fb94107c8162a814d3b31da9b5f9ae50b8051222b37dbfce5f89",
+    "catalogDefinitions": 632,
+    "active": 403,
+    "basic": 133,
+    "original": 270,
+    "originalNeutral": 135,
+    "classes": 9,
+    "perClass": 25,
+    "finalOverlay": "D412"
+  },
+  "superseded": [
+    "D410",
+    "D411"
+  ],
+  "historicalControl": {
+    "game": "v0.404.1",
+    "cards": "v0.35.0",
+    "developmentGames": 24,
+    "exploratoryGames": 160
+  },
+  "reuseAsSeeds": [
+    "role knowledge",
+    "policy weights",
+    "legal decks",
+    "scenarios",
+    "hypotheses"
+  ],
+  "remeasure": [
+    "baseline",
+    "matchups",
+    "low-floor scores",
+    "latency",
+    "candidate promotion"
+  ],
+  "partition": [
+    "engine rules",
+    "card contents",
+    "active roster",
+    "policy",
+    "decks",
+    "opponent",
+    "seed",
+    "seat",
+    "experiment conditions"
+  ],
+  "futurePoolCount": "from approved roster for the selected patch"
+}
