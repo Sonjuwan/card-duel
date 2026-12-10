@@ -3576,6 +3576,15 @@
       "title": "기본 복합 하수인 및 주문 공격력 곡선",
       "doc": "cards/d404-basic-spellpower.json",
       "acceptance": "기본 133종과 슬롯 ID를 대조하고 세 키워드, 투척병 공격력 감소, 2·4·6코 주문 공격력 수치를 확인한다."
+    },
+    {
+      "id": "T149",
+      "decisionId": "D405",
+      "area": "카드",
+      "status": "DOCUMENTED",
+      "title": "묘역의 투사 광역 약화 수치 하향",
+      "doc": "cards/d401-basic-control.json",
+      "acceptance": "2/2 적 셋이 1/2가 되고 다음 내 턴 시작 시 원래 공격력을 회복하는지 확인한다."
     }
   ]
 }
