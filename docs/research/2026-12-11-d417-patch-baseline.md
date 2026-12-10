@@ -5,3 +5,15 @@
 v0.36.0에서 실행한 모든 비교는 처음의 코드와 데이터 해시로 완료하고 그 환경에 보존한다. v0.38.0의 새 프로그램 환경에서는 D414에 따라 역할·정책·덱·장면의 출처를 보존하고 기존 덱의 합법성을 다시 검사한다. 이전 성적은 새 환경 평가에 더하지 않는다. 기본 등급이나 카드 조정 효과의 인과 추정은 이 대진의 목적과 별개다.
 
 새 A 기준선은 시드 기점 34061801, 표준 16상성 × 4 및 별도 미라클 4묶음, 양 좌석 136경기다. 상대도 같은 엔진의 A를 쓰고 같은 풀의 덱을 생성한다. 예산은 36노드다. 이후 시드와 비교 기준을 별도로 고정해 새 환경에서 후보를 재측정한다.
+
+## 별도 A/B/C/D 예선
+
+A 기준선을 확인한 다음 시드 기점 36461093에서 같은 v0.38.0과 엔진으로 A/B/C/D를 실행한다. 표준 64묶음과 별도 미라클 4묶음이며, 모든 정책과 선후공을 합해 544경기다. B−A, C−A, D−A, D−B, D−C의 표준·저점·미라클을 각각 집계한다. 비교 쌍의 승점에 사전과 같은 95% Hoeffding 구간을 적용한다. 기존 I263의 표본·승점·회귀·완주·지연 기준을 그대로 사용한다. 상성별 초기 표본이 4묶음이므로 이 예선에서 승격하지 않는다.
+
+```sh
+node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
+  /workspace/scratch/wayrune-ai-d417-patch \
+  /workspace/scratch/approved-dec10-runs/d417-patch-abc-d-36461093.jsonl \
+  /workspace/scratch/wayrune-ai-d417-patch/data/cards/v0.38.0.json \
+  /workspace/scratch/wayrune-ai-d417-patch/data/designs/dec10-base/roster-v0.38.0.json
+```
