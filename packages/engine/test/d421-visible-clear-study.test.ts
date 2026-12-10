@@ -40,3 +40,44 @@ test('research scores a visible imminent clear using public card effects and pre
   const silenced=getPlayerView(game,1);
   assert.deepEqual(rankBotActions(silenced,catalog,1,25,candidate),rankBotActions(silenced,catalog,1,25,baseline));
 });
+
+test('research protects another attacker by trading into a persistent public effect',()=>{
+  let game=createGame(catalog,[starterDeck(catalog,'warrior'),starterDeck(catalog,'priest')],{seed:42,firstPlayer:0});
+  game=applyAction(game,0,{type:'mulligan',replace:[]});
+  game=applyAction(game,1,{type:'mulligan',replace:[]});
+  game.turn=7;
+  game.players[0].mana=0;
+  game.players[0].hand=[];
+  game.players[1].mana=0;
+  game.players[1].hand=[];
+  game.players[0].board=[
+    {instanceId:'attacker',cardId:'ogre',attack:3,health:6,maxHealth:6,attacksRemaining:1,originalOwner:0},
+    {instanceId:'ally',cardId:'knife_juggler',attack:2,health:2,maxHealth:2,attacksRemaining:0,originalOwner:0},
+  ];
+  game.players[1].health=15;
+  game.players[1].board=[
+    {instanceId:'engine',cardId:'young_priestess',attack:2,health:1,maxHealth:1,attacksRemaining:0,originalOwner:1},
+  ];
+  const intervention:BotOptions={...candidate,research:{...candidate.research,protectPersistentTrade:true}};
+  const rank=(settings:BotOptions)=>rankBotActions(getPlayerView(game,0),catalog,0,25,settings);
+  assert.deepEqual(rank(candidate)[0],{type:'attack',attackerId:'attacker',target:{kind:'hero',player:1}});
+  const preferred=rank(intervention);
+  assert.deepEqual(preferred[0],{type:'attack',attackerId:'attacker',target:{kind:'minion',instanceId:'engine'}});
+  const traded=applyAction(game,0,preferred[0]);
+  assert.equal(traded.players[1].board.length,0);
+  assert.equal(traded.players[0].board.length,2);
+
+  game.players[1].deck.reverse();
+  game.rng=991;
+  assert.deepEqual(rank(intervention),preferred);
+
+  game.players[1].board[0].cardId='harsh_sergeant';
+  assert.deepEqual(rank(intervention),rank(candidate));
+  game.players[1].board[0].cardId='young_priestess';
+  game.players[1].board[0].silenced=true;
+  assert.deepEqual(rank(intervention),rank(candidate));
+
+  game.players[1].board[0].silenced=false;
+  game.players[1].health=3;
+  assert.deepEqual(rank(intervention)[0],{type:'attack',attackerId:'attacker',target:{kind:'hero',player:1}});
+});

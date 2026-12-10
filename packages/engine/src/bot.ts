@@ -249,6 +249,33 @@ function projectedOpponentStartBoard(position: GameState, actor: PlayerId): Game
   ]};
 }
 
+function protectiveTrade(state:GameState,actor:PlayerId,preferred:Action|undefined,legal:readonly Action[]):Action|undefined {
+  if(preferred?.type!=='attack'||preferred.target.kind!=='hero')return;
+  const own=state.players[actor],opponent=state.players[1-actor];
+  const attacker=own.board.find(unit=>unit.instanceId===preferred.attackerId);
+  if(!attacker||attacker.attack<2||opponent.health+opponent.armor<15
+      ||own.board.some(unit=>unit.keywords?.includes('taunt')&&!unit.keywords?.includes('stealth')))return;
+  const allies=own.board.filter(unit=>unit.instanceId!==attacker.instanceId&&unit.attack>=2
+    &&!unit.keywords?.includes('stealth')&&!unit.keywords?.includes('divineShield'));
+  const threats=opponent.board.filter(unit=>{
+    const card=state.catalog[unit.cardId];
+    if(unit.silenced||unit.frozenThroughTurn!==undefined||unit.attackBlockedThrough!==undefined
+        ||unit.keywords?.includes('stealth')||unit.keywords?.includes('divineShield')
+        ||card?.kind!=='minion'||card.noAttack||card.deathrattle?.length)return false;
+    return Boolean(card.auras?.length||card.triggers?.length||card.startTurn?.length||card.endTurn?.length)
+      &&allies.some(ally=>ally.health<=unit.attack);
+  }).sort((left,right)=>right.attack-left.attack);
+  for(const target of threats){
+    const trade=legal.find(action=>action.type==='attack'&&action.attackerId===attacker.instanceId
+      &&action.target.kind==='minion'&&action.target.instanceId===target.instanceId);
+    if(!trade)continue;
+    const after=legalResult(state,actor,trade);
+    if(after?.phase==='playing'&&after.rng===state.rng&&!after.pendingChoice
+        &&after.players[actor].board.some(unit=>unit.instanceId===attacker.instanceId)
+        &&!after.players[1-actor].board.some(unit=>unit.instanceId===target.instanceId))return trade;
+  }
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
@@ -381,7 +408,13 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const selected=reranked.filter(x=>x.rank>threshold);
     return [...selected.map(x=>x.first),end,...ranked.filter(x=>!selected.some(y=>y.first===x.first)).map(x=>x.first)];
   }
-  return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
+  const ordered=[...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
+  if(settings.research?.protectPersistentTrade&&!projectBoard&&s.turn<=10&&!expired()
+      &&view.opponent.secretCount===0&&view.self.secrets.length===0){
+    const trade=protectiveTrade(s,actor,ordered[0],starts);
+    if(trade)return [trade,...ordered.filter(action=>action!==trade)];
+  }
+  return ordered;
 }
 /** A budget-expired search must still resolve visible combat before passing. */
 function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluated|undefined{
