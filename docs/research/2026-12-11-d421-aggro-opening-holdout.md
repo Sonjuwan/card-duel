@@ -14,6 +14,9 @@ node scripts/run-approved-hour-slot.mjs "$checkout" "$journal" \
   "$checkout/data/designs/dec10-base/roster-v0.38.0.json"
 node scripts/approved-research-checkpoint.mjs "$journal"
 node scripts/summarize-d421-study.mjs "$journal"
+node scripts/replay-d421-aggro-opening-b.mjs "$checkout" "$journal"
 ```
 
 빈 원장을 검산했다. 계획 SHA-256 `ceb2d458e6957e80dda3b5249572038d2cf70a412d5d3d4ca8f123051f197c06`, 첫 시드 `2801144184`·좌석 0·P·키 `37fd0aedb220b83fae3a8c788450e9e2cfb586cb64b0d648a06627c0e5542b39`다. 기존 계획들과 시드·어그로 덱 중복은 각각 0이며, 새 어그로 덱은 756종, 고정 상대 전설형 덱은 9종이다. 승인 풀·규칙·공통 정책 해시는 교차 독립 대진과 일치한다. Node 24 타입 검사를 통과했고 별도 복구 시드 `146708507`에서 4경기 저장 후 8경기 이어쓰기와 다음 경기 키를 검산했다. 독립 실행 0경기 상태에서 이 계획을 기록한다.
+
+고정 실행 리비전 `1765159002f010e3297c3de9aecf96b70c2ffd42`에서 08:42:52.301 KST에 독립 경기를 실제 시작했다. 빈 원장의 첫 경기 키, 실행 기록, 실행기와 원장 잠금을 확인했다. 실험 결과와 별개로 종료 집계기의 통과·실패 조건을 합성 행에서 검사했다. 복구 시험의 실제 게임에서 승점 상승·하락·동일 사례 5좌석을 멀리건부터 다시 실행해 같은 승점을 확인했다.
