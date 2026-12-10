@@ -18,6 +18,7 @@ const phaseArms = {
   acfh: ['A', 'C', 'F', 'H'],
   pg: ['P', 'G'],
   'turn-draw-cross': ['A', 'C', 'P', 'Z'],
+  pw: ['P', 'W'],
   'split-use': ['A', 'M', 'U', 'B'],
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');

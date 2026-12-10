@@ -27,6 +27,7 @@ const studies={
   acfh:{seed:69321031,repeats:4,arms:['A','C','F','H'],contrasts:[['C','A'],['F','C'],['H','F'],['H','A']]},
   pg:{seed:58740613,repeats:9,arms:['G','P'],contrasts:[['G','P']]},
   'turn-draw-cross':{seed:71502071,repeats:9,arms:['A','C','P','Z'],contrasts:[['C','A'],['Z','P'],['P','A'],['Z','C']]},
+  pw:{seed:73610763,repeats:9,arms:['P','W'],contrasts:[['W','P']]},
 };
 const study=studies[phase];
 assert(study);
@@ -140,7 +141,7 @@ const difference=score=>(score.Z-score.P)-(score.C-score.A);
 const interaction=crossed?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
   equalCpu:grouped(standardCpu.groups,arms,difference,false,2)}:undefined;
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
-const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'];
+const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'], depth=comparisons['W-P']?.standard;
 const meetsStudyThreshold=confirmation
   ?draw.miracle.groups>=250&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>.02
     &&draw.miracleEqualCpu.groups>=230&&draw.miracleEqualCpu.delta>.02
@@ -153,6 +154,7 @@ const meetsStudyThreshold=confirmation
   :phase==='acf'?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
     &&draw.standard.delta!==null&&draw.standard.delta>=-.05
     :phase==='pg'?mana.groups>=140&&mana.delta>=.015&&mana.interval[0]>0&&timing.G.cpuSeconds<=1.25*timing.P.cpuSeconds
+    :phase==='pw'?depth.groups>=140&&depth.delta>=.02&&depth.interval[0]>0
     :crossed&&interaction.standard.groups>=140&&Math.abs(interaction.standard.delta)>=.02
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
