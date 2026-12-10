@@ -21,17 +21,19 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
 const controlledClear=phase==='pk';
 const naturalClear=phase==='pkn';
+const roleDrawOpponent=phase==='pkd';
 const deeperOpponent=phase==='pkw';
-const visibleClear=controlledClear||naturalClear||deeperOpponent;
+const fixedOpponent=deeperOpponent?'W':roleDrawOpponent?'D':'A';
+const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent;
 const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=deeperOpponent?27:lowFloorDepth||naturalClear?36:9;
+const expectedRepeats=deeperOpponent||roleDrawOpponent?27:lowFloorDepth||naturalClear?36:9;
 if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -44,7 +46,7 @@ const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;clearExposure?:true};
 const inheritedPath=value('--deck-pair');
-if(deeperOpponent&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
+if((deeperOpponent||roleDrawOpponent)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
 const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
 if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}
@@ -141,7 +143,7 @@ try {
   reused=rows.length;
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
     const {scene,seat,arm,deck,cell}=jobs[index];
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,deeperOpponent?'W':'A'),
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
