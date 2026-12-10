@@ -1,0 +1,52 @@
+{
+  "planHash": "a5104901e7591296eb7888b27eb87b5cd650de003ec140794bcf011e3c5559b2",
+  "seedBase": 13063231,
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "9e3fe03947fd615f1d2c7edb41338cbd06c18cd297afe40cd87a3aa0f9a49b4e",
+    "policyHash": "fa6cc2062496848eae5641fb772af58d1f24457f7780f2e3f871499a5c3f4468",
+    "version": "v0.36.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "15cc022aa6f2307a8e0c8a4fd7cac2fcdb7a0c000a74e129c2ec533f2c9f30c5",
+    "rosterHash": "f96919a58882fb94107c8162a814d3b31da9b5f9ae50b8051222b37dbfce5f89"
+  },
+  "journalSha256": "bf6e26b5a8ddfde65fb7076b4c895849916904242b206cdda81fcfd27b188991",
+  "standard": {
+    "groups": 96,
+    "valid": 96,
+    "mean": 0,
+    "interval": [
+      -0.014512547505097763,
+      0.014512547505097763
+    ],
+    "changedGroups": 2
+  },
+  "miracle": {
+    "groups": 4,
+    "valid": 4,
+    "mean": 0,
+    "interval": [
+      -0.40008332465458574,
+      0.40008332465458574
+    ],
+    "changedGroups": 2
+  },
+  "timing": {
+    "C": {
+      "games": 200,
+      "completed": 200,
+      "sampleCalls": 326,
+      "cpuSeconds": 171.951444,
+      "p95Ms": 63.845420000005106
+    },
+    "E": {
+      "games": 200,
+      "completed": 200,
+      "sampleCalls": 125,
+      "cpuSeconds": 177.750656,
+      "p95Ms": 63.16278600000078
+    }
+  },
+  "eligibleForIndependent": false
+}
