@@ -17,7 +17,7 @@ jobs:
         shell: pwsh
         run: |
           $channel = Get-Content research-channel/latest.json -Raw | ConvertFrom-Json
-          $zip = 'research-channel/Wayrune-AI-Research-1.0.0.zip'
+          $zip = 'research-channel/Wayrune-AI-Research-' + $channel.version + '.zip'
           if ((Get-FileHash $zip).Hash.ToLowerInvariant() -ne $channel.zipSha256) { throw 'ZIP hash mismatch' }
           Expand-Archive $zip bundle
           Set-Location bundle
@@ -31,10 +31,12 @@ jobs:
           if ($LASTEXITCODE) { throw 'Saved stop failed' }
           cmd /c "START-APPROVED-RESEARCH.cmd start progress 1 1"
           if ($LASTEXITCODE) { throw 'Resume failed' }
-          $rows = @(Get-ChildItem progress -Filter 'roles.jsonl' -Recurse | Get-Content | ForEach-Object { $_ | ConvertFrom-Json })
+          $rows = @(Get-ChildItem progress -Filter 'baseline.jsonl' -Recurse | Get-Content | ForEach-Object { $_ | ConvertFrom-Json })
           if ($rows.Count -ne 2 -or $rows[0].key -eq $rows[1].key) { throw 'Missing or duplicate saved game' }
           cmd /c "RESEARCH-UPDATE.cmd rollback research-install progress"
           if ($LASTEXITCODE) { throw 'Rollback failed' }
+          node apps/cli/research-update.mjs latest
+          if ($LASTEXITCODE) { throw 'Latest channel check failed' }
           node apps/cli/research-launch.mjs status progress
           $live = Start-Process node -ArgumentList 'apps/cli/research-session.ts','start','live-progress' -PassThru
           $deadline = (Get-Date).AddSeconds(20)
