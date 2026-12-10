@@ -3982,6 +3982,15 @@
       "status": "REQUESTED",
       "doc": "ai/d414-approved-pool-continuity.json",
       "acceptance": "403종 검증, 구·신 환경 분리, 후보 재사용·영향분 재검증, 실제 Windows 연구 UI와 원장 복원, 신규·재사용 경기 구분 및 통합 명령의 측정 결과를 확인한다."
+    },
+    {
+      "id": "T158",
+      "decisionId": "D415",
+      "status": "REVIEW_REQUIRED",
+      "area": "수집·직업 성장",
+      "title": "비공식판 획득 속도 수치안",
+      "doc": "adventure/d415-free-collection.md",
+      "acceptance": "수치 승인 후 조우·실제 승리와 직업 해금 시간을 구분해서 검증한다."
     }
   ]
 }

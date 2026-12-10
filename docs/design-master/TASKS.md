@@ -861,3 +861,5 @@ D412 · D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 �
 T156 · D413 · REQUESTED · 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json)
 
 T157 · D414 · REQUESTED · 403종 시작 환경과 패치별 연구 승계. T139·T140·T151·T153과 함께 이전 후보에서 구현·검증한다. [승계 DB](ai/d414-approved-pool-continuity.json) · [코덱스 명령](orders/2026-12-10-ai-approved-pool.md)
+
+T158 · D415 · REVIEW_REQUIRED · 비공식판은 현금 유도 없이 일반 플레이로 수집을 완성한다. 지역과 직업 획득 속도 수치는 별도 승인 전 시안이다. [속도 설계](adventure/d415-free-collection.md)

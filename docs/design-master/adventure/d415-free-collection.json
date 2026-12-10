@@ -1,0 +1,28 @@
+{
+  "decisionId": "D415",
+  "taskId": "T158",
+  "direction": "CONFIRMED",
+  "numbers": "PROPOSED",
+  "doc": "adventure/d415-free-collection.md",
+  "baseWeights": [
+    55,
+    28,
+    13,
+    4
+  ],
+  "perNewRewardWin": [
+    -3,
+    1,
+    1,
+    1
+  ],
+  "maxSteps": 6,
+  "firstEpicOrBetterByWin": 4,
+  "firstLegendaryByWin": 8,
+  "proposedClassXP": {
+    "win": 60,
+    "loss": 30,
+    "everyThreeCompleted": 40,
+    "xpPerUnlock": 100
+  }
+}
