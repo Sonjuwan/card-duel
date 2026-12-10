@@ -31,6 +31,24 @@ export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,base
   return replace;
 }
 
+// Replacements come from outside the starting hand. Returned cards are
+// shuffled back only before the natural opening draws.
+export function earlyMinionMissChance(view:PlayerView,catalog:Catalog,deck:readonly string[],replace:readonly string[]):number{
+  const isEarly=(id:string)=>catalog[id]?.kind==='minion'&&catalog[id].cost<=2;
+  const hand=view.self.hand, knownEarly=hand.filter(item=>isEarly(item.cardId));
+  const replaced=new Set(replace);
+  if(knownEarly.some(item=>!replaced.has(item.instanceId)))return 0;
+  const size=deck.length-hand.length;
+  const earlyOutsideHand=deck.filter(isEarly).length-knownEarly.length;
+  if(size<=0||earlyOutsideHand<0)return 1;
+  const chance=(hits:number,draws:number)=>{
+    let miss=1;
+    for(let index=0;index<Math.min(size,draws);index++)miss*=Math.max(0,size-hits-index)/(size-index);
+    return miss;
+  };
+  return chance(earlyOutsideHand,replaced.size)*chance(earlyOutsideHand+knownEarly.length,2);
+}
+
 export function researchUseAdjustment(before:GameState,after:GameState,actor:PlayerId,action:Action):number{
   if(action.type!=='playCard'||after.phase==='finished')return 0;
   const own=before.players[actor],enemy=before.players[actor===0?1:0],item=own.hand.find(card=>card.instanceId===action.instanceId);

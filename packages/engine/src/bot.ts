@@ -1,4 +1,4 @@
-import {drawSamples,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {drawSamples,earlyMinionMissChance,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -417,8 +417,13 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     const threshold=difficulty===1?6:difficulty===2?5:difficulty>=4?3:4;
     const early=view.self.hand.some(h=>catalog[h.cardId].kind==='minion'&&catalog[h.cardId].cost<=2);
     const replace=view.self.hand.filter(h=>h.instanceId!==view.self.featuredOpeningId&&catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId);
-    return [{type:'mulligan',replace:settings.research?.cardUse?researchOpeningReplacements(view,catalog,replace,settings.research.openingDeck,
-      ids=>openingDevelopment(s,actor,ids),actor):replace}];
+    const research=settings.research;
+    if(!research?.cardUse)return [{type:'mulligan',replace}];
+    const deck=research.openingDeck;
+    const proposed=researchOpeningReplacements(view,catalog,replace,deck,ids=>openingDevelopment(s,actor,ids),actor);
+    const losesEarlyChance=research.preserveEarlyDrawChance&&deck
+      &&earlyMinionMissChance(view,catalog,deck,proposed)>earlyMinionMissChance(view,catalog,deck,replace)+1e-9;
+    return [{type:'mulligan',replace:losesEarlyChance?replace:proposed}];
   }
   const featured=view.self.hand.find(card=>card.instanceId===view.self.featuredOpeningId);
   if(featured){
