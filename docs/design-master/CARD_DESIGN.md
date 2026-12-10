@@ -479,3 +479,5 @@ D393의 직업 카드 41개 ID에 원래 웨이룬 카드 정의를 적용한다
 6코 이상 신규 공용 도발 4종 중 3종의 역할을 변경했다. D394 직업 카드 41종 재검토 결과 12종의 수치를 조정하고 29종을 유지한다. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)
 
 새 9지역에 공용 오리지널 135종을 중복 없이 각 일반 6·희귀 4·영웅 3·전설 2종으로 배치한다. 조우별 목표 카드를 상대 30장 덱에 편성하고 실제 사용 우선순위와 동일 ID 승리 보상을 적용한다. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
+
+D397의 9지역·135종·상대 덱과 동일 카드 보상을 확정한다. 지역 일러스트·BGM과 자연스럽게 연결하도록 카드 콘셉트·이미지·표시명을 변경할 수 있다. 카드 ID와 전투 사양은 보존한다. [지역별 그림·음악 설계 DB](art/d398-region-presentation.json)

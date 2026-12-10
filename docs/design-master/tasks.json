@@ -3513,6 +3513,15 @@
       "title": "9지역 135종 공용 카드와 상대 덱",
       "doc": "cards/d397-nine-region-encounters.md",
       "acceptance": "수집 ID가 중복 없이 편성되고 모든 상대 덱이 30장으로 합법이며 목표 실사용·동일 보상이 명세에 연결된다."
+    },
+    {
+      "id": "T142",
+      "decisionId": "D398",
+      "area": "카드·미술·음악",
+      "status": "DOCUMENTED",
+      "title": "9지역과 카드 표현 연계 기준",
+      "doc": "art/d398-region-presentation.json",
+      "acceptance": "지역·조우·카드 ID 일치, 지역별 원화·곡 후보 기록. 새 배치 청음과 적용은 후속."
     }
   ]
 }

@@ -1,0 +1,329 @@
+{
+  "decisionId": "D398",
+  "basis": "D397",
+  "scope": "새 9지역의 공용 135종. D397 지역과 조우·승리 보상을 확정한다. 지역과 시청각 흐름을 위해 카드 표시 이름·이미지·세계관 콘셉트를 변경할 권한을 채팅 기획에 위임한다.",
+  "rules": [
+    "카드 ID로 카드 그림·표시명과 지역·조우·보상을 연결한다. 기존 카드 검색을 위해 바뀐 표시 이름의 이전 이름을 별칭으로 보존한다. 도감·덱·상대 공개·보상에 같은 새 표시명을 쓴다.",
+    "카드 효과와 종족을 그림에서 알아볼 수 있게 한다. 효과·비용·능력치·등급·획득·저장 데이터는 이번 표현 변경의 대상 밖이다.",
+    "기존 삽화가 맞으면 재사용하고, 그림과 이름이 지역 장면을 어긋나게 할 때만 배경·소품·표시명을 바꾼다.",
+    "각 카드가 속한 지역의 일반 조우곡을 전투 단위로 배치한다. 카드 사용 시에는 기존 효과음 규칙을 따른다. 메뉴·투기장 등 다른 화면의 음악은 기존 배정을 따른다."
+  ],
+  "status": "변경 권한·지역 편성 확정. 지역별 원화 지시·표시명 예시와 재사용 음원은 기획 시안. 신규 이미지 제작·새 배치 청음·게임 적용 전.",
+  "regions": [
+    {
+      "regionId": "grassroad",
+      "name": "초원길",
+      "scene": "밀밭에서 나루로 이어지는 낮은 둑길",
+      "motifs": "황금 이삭·수레바퀴 자국",
+      "cardIds": [
+        "harvest_golem",
+        "silver_squire",
+        "young_brewer",
+        "wr1_ash_finch",
+        "wr1_reed_rope",
+        "silver_knight",
+        "angry_chicken",
+        "young_priestess",
+        "light_warden",
+        "knife_juggler",
+        "wr1_toll_ringer",
+        "elite_tauren_chieftain",
+        "hungry_crab",
+        "hogger",
+        "leeroy_jenkins"
+      ],
+      "artExample": {
+        "id": "harvest_golem",
+        "displayName": "허수아비골렘",
+        "brief": "밀밭을 지키던 허수아비의 낡은 몸통 안에서 작은 골렘이 움직인다."
+      },
+      "musicCandidate": {
+        "sourceStage": 2,
+        "title": "Sunset Plains",
+        "artist": "Yoiyami",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "woodpath",
+      "name": "숲속 오솔길",
+      "scene": "나뭇가지가 낮게 드리운 숲길",
+      "motifs": "잎 사이 빛·겹쳐진 발자국",
+      "cardIds": [
+        "pack_wolf",
+        "silent_owl",
+        "jungle_cat",
+        "jungle_tiger",
+        "wr1_reed_moth",
+        "wr1_ferry_elk",
+        "venom_snake",
+        "stampede_kodo",
+        "tiny_summoner",
+        "injured_sword",
+        "king_mukla",
+        "the_beast",
+        "wr1_bell_hart",
+        "cairne_bloodhoof",
+        "ysera"
+      ],
+      "artExample": {
+        "id": "wr1_bell_hart",
+        "displayName": "은종뿔 길잡이",
+        "brief": "뿔의 은종을 흔들며 숲속 무리를 이끄는 사슴."
+      },
+      "musicCandidate": {
+        "sourceStage": 3,
+        "title": "Crossing the Moor",
+        "artist": "Vacuous BGM",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "mountain_trade",
+      "name": "산악 교역로",
+      "scene": "광석 수레가 오르는 산비탈과 불이 켜진 제련소",
+      "motifs": "팽팽한 견인줄·달아오른 철",
+      "cardIds": [
+        "weapon_smith",
+        "venture_merc",
+        "iron_dwarf",
+        "wr1_kiln_guard",
+        "wr1_ridge_ox",
+        "wr1_chalk_warden",
+        "auctioneer",
+        "master_smith",
+        "alarm_bot",
+        "demolisher",
+        "mountain_giant",
+        "gelbin_mekkatorque",
+        "wr1_glass_wing",
+        "tinkmaster_overspark",
+        "baron_geddon"
+      ],
+      "artExample": {
+        "id": "demolisher",
+        "displayName": "고갯길 낙석포",
+        "brief": "호송대 앞에서 낙석을 깨는 포차. 바퀴와 포신을 살린다."
+      },
+      "musicCandidate": {
+        "sourceStage": 8,
+        "title": "Industrious Ferret",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "coast",
+      "name": "해안 마을",
+      "scene": "조수가 빠진 부두와 출항을 기다리는 나룻배",
+      "motifs": "물때 표시·젖은 밧줄",
+      "cardIds": [
+        "blade_raider",
+        "deckhand",
+        "blood_raider",
+        "wr1_shoal_runner",
+        "wr1_ford_smith",
+        "wr1_flint_diver",
+        "cold_oracle",
+        "cold_seer",
+        "tide_caller",
+        "blood_corsair",
+        "murloc_warleader",
+        "southsea_captain",
+        "captain_greenskin",
+        "old_murk_eye",
+        "wr1_ferry_roha"
+      ],
+      "artExample": {
+        "id": "wr1_ferry_roha",
+        "displayName": "마지막 나룻배의 로하",
+        "brief": "한 손으로 배를 붙잡고 다른 손으로 마지막 승객을 부르는 도선사."
+      },
+      "musicCandidate": {
+        "sourceStage": 4,
+        "title": "Village Consort",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "abandoned",
+      "name": "버려진 마을",
+      "scene": "빈집 뒤 우물과 마을 공동묘지",
+      "motifs": "주인 없는 등잔·바랜 문패",
+      "cardIds": [
+        "courier",
+        "battle_watcher",
+        "pain_scholar",
+        "plague_gnome",
+        "heavy_shield",
+        "raging_wolf",
+        "abomination",
+        "mad_alchemist",
+        "tax_collector",
+        "crowd_recruiter",
+        "wr1_weir_keeper",
+        "wr1_lamp_keeper",
+        "nat_pagle",
+        "bloodmage_thalnos",
+        "sylvanas_windrunner"
+      ],
+      "artExample": {
+        "id": "nat_pagle",
+        "displayName": "옛 보의 마지막 낚시꾼",
+        "brief": "폐촌의 옛 보에 홀로 앉아 찌가 움직이기를 기다린다."
+      },
+      "musicCandidate": {
+        "sourceStage": 14,
+        "title": "Heavy Heart",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "dragon_trail",
+      "name": "용의 발자취",
+      "scene": "작은 발자국에서 거대한 둥지로 이어지는 골짜기",
+      "motifs": "흩어진 비늘·절벽 둥지",
+      "cardIds": [
+        "fen_creeper",
+        "young_hawk",
+        "scarlet_knight",
+        "wind_farseer",
+        "faerie_drake",
+        "wr1_ember_carrier",
+        "twilight_drake",
+        "azure_drake",
+        "ancient_mage",
+        "violet_teacher",
+        "lorewalker_cho",
+        "gruul",
+        "millhouse_manastorm",
+        "alexstrasza",
+        "onyxia"
+      ],
+      "artExample": {
+        "id": "azure_drake",
+        "displayName": "하늘빛 비룡",
+        "brief": "관측자의 시선 위로 푸른 날개가 지나간다."
+      },
+      "musicCandidate": {
+        "sourceStage": 10,
+        "title": "Teller of the Tales",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "north",
+      "name": "북부 변경",
+      "scene": "눈보라를 등진 성루와 수비대",
+      "motifs": "서리 낀 방패·눈에 박힌 깃대",
+      "cardIds": [
+        "crystal_sentinel",
+        "scarred_rager",
+        "harsh_sergeant",
+        "wind_harpy",
+        "frost_elemental",
+        "tauren_guard",
+        "banner_captain",
+        "sun_walker",
+        "sun_protector",
+        "silver_champion",
+        "big_game_hunter",
+        "blood_knight",
+        "wr1_gate_winch",
+        "the_black_knight",
+        "malygos"
+      ],
+      "artExample": {
+        "id": "frost_elemental",
+        "displayName": "냉기 정령",
+        "brief": "성벽 밖 눈바람이 정령의 팔과 어깨 모양으로 굳는다."
+      },
+      "musicCandidate": {
+        "sourceStage": 11,
+        "title": "Crowd Hammer",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "lost_trade",
+      "name": "잊힌 교역로",
+      "scene": "물이 차오른 옛 하역장과 쇠사슬에 걸린 봉인 화물",
+      "motifs": "끊어진 견인줄·녹슨 도르래",
+      "cardIds": [
+        "night_cat",
+        "chaos_bomber",
+        "old_brewer",
+        "wr1_lock_bridge",
+        "wr1_sluice_ram",
+        "wr1_marsh_back",
+        "raven_assassin",
+        "quest_adventurer",
+        "secret_keeper",
+        "arcane_golem",
+        "sea_giant",
+        "captains_parrot",
+        "wr1_flood_scribe",
+        "harrison_jones",
+        "ragnaros"
+      ],
+      "artExample": {
+        "id": "wr1_flood_scribe",
+        "displayName": "침수 화물 기록관",
+        "brief": "인양한 상자의 표식과 물에 번진 화물 명부를 대조하는 기록관."
+      },
+      "musicCandidate": {
+        "sourceStage": 12,
+        "title": "Lost Time",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "forbidden",
+      "name": "금단의 폐허",
+      "scene": "경고 표식 너머 균열이 난 지하 제단",
+      "motifs": "깨진 봉인석·틈에서 새는 빛",
+      "cardIds": [
+        "field_medic",
+        "wisp",
+        "spell_breaker",
+        "stone_warden",
+        "moon_priestess",
+        "cult_master",
+        "ancient_watcher",
+        "mana_addict",
+        "imp_master",
+        "wild_pyromancer",
+        "doomsayer",
+        "faceless_manipulator",
+        "molten_giant",
+        "illidan_stormrage",
+        "deathwing"
+      ],
+      "artExample": {
+        "id": "faceless_manipulator",
+        "displayName": "봉인실의 모방자",
+        "brief": "제단 앞에서 맞은편 인물의 윤곽을 따라 몸을 바꾼다."
+      },
+      "musicCandidate": {
+        "sourceStage": 13,
+        "title": "Ruins Beneath the Heather",
+        "artist": "Vacuous BGM",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    }
+  ]
+}

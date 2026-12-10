@@ -823,3 +823,5 @@ T139 · D396 · REQUESTED · 사람다운 AI 판단 및 자동 연구. 멀리건
 T140 · D396 · REQUESTED · Windows 연구 프로그램 업데이트. 현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다. [사람다운 AI 설계](ai/d396-human-play.md)
 
 T141 · D397 · DOCUMENTED · T135 중 지역별 공용 ID 및 조우 덱을 확정했다. 직업 성장 보상·확률표는 별도 진행. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
+
+T142 · D398 · DOCUMENTED · 지역별 그림 방향과 기존 곡 후보를 연결했다. 개별 원화 작업 및 새 배치 청음·구현은 후속이다. [지역별 그림·음악 설계 DB](art/d398-region-presentation.json)
