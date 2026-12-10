@@ -17,3 +17,7 @@ node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
   /workspace/scratch/wayrune-ai-d421-visible-reply-defense/data/cards/v0.38.0.json \
   /workspace/scratch/wayrune-ai-d421-visible-reply-defense/data/designs/dec10-base/roster-v0.38.0.json
 ```
+
+## 고정 전 개발 재생
+
+공개 연속 공격으로 패배하는 선택에서 앞선 대안이 있었던 개발 사례 21석을 새 구현으로 끝까지 재생했다. 14석에서 최초 선택이 달라졌고 6석에서 기준의 패배가 승리로 바뀌었다. 이 기록은 패배 사례를 골라 진행한 개발 재생이다. 원래 덱과 시드를 사용했으며 별도의 독립 계획 1,728경기에는 이 시드를 넣지 않았다.
