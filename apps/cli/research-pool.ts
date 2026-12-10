@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync} from 'node:fs';
 import {createCatalog,HERO_CLASSES,strategicDeck,validateDeck} from '../../packages/engine/src/index.ts';
 import type {Card,Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
+import {hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
 
 const program = JSON.parse(readFileSync(new URL('../../research-program.json', import.meta.url),'utf8')) as {version:string};
 export const programVersion = program.version;
@@ -49,6 +50,26 @@ export function researchDeck(pool: ResearchPool, hero: HeroClass, style: DeckSty
   checkResearchDeck(pool,deck);
   return deck;
 }
+
+export function legendaryDeckWithStartClear(pool:ResearchPool, hero:HeroClass, seed:number):Deck {
+  const base=researchDeck(pool,hero,'legendary',seed);
+  const clear=pool.cards.find(card=>pool.active.has(card.id)&&card.class==='neutral'
+    &&card.rarity!=='legendary'&&hasUnconditionalStartClear(card));
+  if(!clear)throw Error('No approved neutral start-of-turn clear with a two-copy limit.');
+  const cards=[...base.cards];
+  const missing=2-cards.filter(id=>id===clear.id).length;
+  const replacements=cards.map((id,index)=>({card:pool.catalog[id],index}))
+    .filter(({card})=>card.kind==='minion'&&card.id!==clear.id&&card.rarity!=='legendary')
+    .sort((a,b)=>Math.abs(a.card.cost-clear.cost)-Math.abs(b.card.cost-clear.cost)
+      ||cards.filter(id=>id===b.card.id).length-cards.filter(id=>id===a.card.id).length
+      ||a.index-b.index);
+  if(replacements.length<missing)throw Error('Not enough replaceable minions in the legendary deck.');
+  for(const {index} of replacements.slice(0,missing))cards[index]=clear.id;
+  const deck={...base,cards};
+  checkResearchDeck(pool,deck);
+  return deck;
+}
+
 export function checkResearchDeck(pool: ResearchPool, deck: Deck) {
   const missing = deck.cards.filter(id=>!pool.active.has(id));
   if(missing.length) throw Error('Cards outside approved roster: '+[...new Set(missing)].join(', '));
