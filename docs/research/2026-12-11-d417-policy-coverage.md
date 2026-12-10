@@ -13,3 +13,18 @@ node scripts/run-approved-hour-slot.mjs /workspace/scratch/wayrune-ai-d417-patch
   /workspace/scratch/wayrune-ai-d417-patch/data/designs/dec10-base/roster-v0.38.0.json
 node scripts/summarize-approved-coverage.mjs /workspace/scratch/approved-dec10-runs d417
 ```
+
+## 네 패널 완료
+
+신규 2,176경기, 재개에서 재사용된 경기 0건, 완주 2,176경기를 확인했다. 마지막 패널은 01:52 KST에 완료됐다. 02시 회차는 저장된 네 패널을 읽어 계획 해시, 원장 해시, 고유 경기 키 2,176개와 고유 시드 272개를 확인하고 집계했다.
+
+| 정책 | 표준 승점 / 512 | 기준 대비 승점 | 95% Hoeffding 구간 | 같은 CPU 한도 | CPU 초 | Linux p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 251 | 기준 | — | 기준 | 338.89 | 21.85ms |
+| B | 249 | −0.39%p | −17.37~+16.59%p | −0.20%p | 339.23 | 21.91ms |
+| C | 256 | +0.98%p | −16.00~+17.95%p | +0.99%p | 338.05 | 21.96ms |
+| D | 253 | +0.39%p | −16.59~+17.37%p | +0.59%p | 338.00 | 22.01ms |
+
+표준 유효 256묶음, 저점 69묶음, 16상성마다 16묶음이다. 후보별 완주와 지연 요건은 충족했고, 표본이 충분한 상성 중 −10%p를 밑돈 후보 차이는 없었다. 어느 후보도 사전 지정한 +2%p 초과 하한을 얻지 못했다. 기준 A를 유지한다. 별도 미라클 16묶음에서 B−A +3.13%p, C−A −21.88%p, D−A +6.25%p였다. 미라클 구간은 모두 0을 포함했다.
+
+[집계와 해시](2026-12-11-d417-policy-coverage-results.json)

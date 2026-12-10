@@ -12,6 +12,8 @@ const phaseArms = {
   aqr: ['A', 'Q', 'R'],
   aqs: ['A', 'Q', 'S'],
   av: ['A', 'V'],
+  ap: ['A', 'P'],
+  'd421-all': ['A', 'B', 'C', 'D'],
   'split-use': ['A', 'M', 'U', 'B'],
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
