@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync} from 'node:fs';
 import {createCatalog,HERO_CLASSES,strategicDeck,validateDeck} from '../../packages/engine/src/index.ts';
 import type {Card,Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
+import {cardRoles} from '../../packages/engine/src/deck-strategies.ts';
 import {hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
 
 const program = JSON.parse(readFileSync(new URL('../../research-program.json', import.meta.url),'utf8')) as {version:string};
@@ -68,6 +69,35 @@ export function legendaryDeckWithStartClear(pool:ResearchPool, hero:HeroClass, s
   const deck={...base,cards};
   checkResearchDeck(pool,deck);
   return deck;
+}
+
+export function aggressionTempoSwap(pool:ResearchPool){
+  const roles=new Map(pool.cards.map(card=>[card.id,cardRoles(card,pool.catalog)]));
+  const eligible=pool.cards.filter(card=>pool.active.has(card.id)&&card.kind==='minion'&&card.cost>=1&&card.cost<=3);
+  return (deck:Deck):Deck|undefined=>{
+    const counts=new Map<string,number>();
+    for(const id of deck.cards)counts.set(id,(counts.get(id)??0)+1);
+    const candidates=eligible.filter(card=>(card.class==='neutral'||card.class===deck.heroClass)
+      &&(counts.get(card.id)??0)<(card.rarity==='legendary'?1:2));
+    const options=deck.cards.flatMap((id,index)=>{
+      const before=pool.catalog[id],original=roles.get(id)!;
+      if(before.kind!=='minion'||before.cost<1||before.cost>3)return [];
+      return candidates.flatMap(after=>{
+        const role=roles.get(after.id)!;
+        const delta=role.tempo-original.tempo;
+        return after.id!==id&&after.cost===before.cost&&delta>=1
+          &&role.reach>=original.reach-.25&&role.removal>=original.removal-.25&&role.draw>=original.draw-.25
+          ?[{index,id:after.id,delta}]:[];
+      });
+    });
+    const choice=options.sort((a,b)=>b.delta-a.delta||a.index-b.index||a.id.localeCompare(b.id))[0];
+    if(!choice)return;
+    const cards=deck.cards.slice();
+    cards[choice.index]=choice.id;
+    const variant={...deck,cards};
+    checkResearchDeck(pool,variant);
+    return variant;
+  };
 }
 
 export function checkResearchDeck(pool: ResearchPool, deck: Deck) {
