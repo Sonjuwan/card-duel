@@ -13,3 +13,7 @@ run_dir=/workspace/scratch/approved-dec10-runs
 node apps/cli/four-policy-pilot.ts --mode holdout --seed 1834567 --repeats 4 --batch 128 \
   --checkpoint "$run_dir/coverage-1834567.jsonl" --stop-file "$run_dir/coverage-1834567.stop"
 ```
+
+## 첫 실행 저장
+
+첫 패널 신규 128경기와 고유 키 128개를 확인했다. 마지막 완료 시드는 `3818101079`, 다음 시드는 `2177569544`다. 완료 표본은 16묶음이다. 저장 직후 원장 SHA-256은 `9ec9a6efe339b1b49148d7b21abd78efbe575362d3405718e2348163d22984f2`다. 다음 실행은 새 파일을 생성하지 않고 위 체크포인트를 이어 연다.
