@@ -4201,6 +4201,15 @@
         "status": "IN_PROGRESS",
         "scope": "모험 일곱 화면 배치 및 공개 검증"
       }
+    },
+    {
+      "id": "T164",
+      "decisionId": "D421",
+      "status": "REQUESTED",
+      "area": "AI",
+      "title": "무의미한 턴 종료 방지",
+      "doc": "ai/d421-end-turn.json",
+      "acceptance": "난이도별 실제 턴에서 안전한 공격 누락과 합법적인 보류를 구분해 검사한다."
     }
   ]
 }

@@ -887,3 +887,5 @@ T162 · D419 · REQUESTED · 오리지널 9지역은 밝고 호기심 어린 첫
 T163 · D420 · REQUESTED · 모험 7화면의 정보 배치와 D419 지역 음악의 적용·청음 절차를 확정한다. [설계 DB](ui/d420-adventure-presentation.json) · [통합 명령](orders/2026-12-11-original-journey.md)
 
 T160–T163 · 코덱스 개발장 1 · `codex/t163-original-journey` · D417–D420 오리지널 첫 여행 통합. T157의 기존 AI 원장과 담당을 유지한다.
+
+T164 · D421 · REQUESTED · 모든 난이도에서 의미 있는 합법 행동이 남을 때 무작위 조기 종료를 배제한다. 유리한 교환이 없고 공격 보류의 구체적 이득도 없으면 공격 가능한 하수인으로 상대 영웅을 공격한다. [판정 명세](ai/d421-end-turn.json)
