@@ -1,0 +1,262 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "15ef2c2159c063b23bbb0c191ea1bb73146be408aa918ca2b9f22d972c55d23f",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "px",
+  "seedBase": 91603169,
+  "planHash": "bf8ae76387e03c31335c9557077fa419c859671289bc2c0d6826150c04a82f54",
+  "journalSha256": "5fef736dc0f2facb3aa20a28c75069542df8ab21002bd131c02bbdd3ee346f7e",
+  "comparisons": {
+    "X-P": {
+      "standard": {
+        "groups": 432,
+        "delta": 0.004629629629629629,
+        "interval": [
+          -0.000916328968454545,
+          0.010175588227713804
+        ],
+        "improved": 5,
+        "worsened": 1
+      },
+      "low": {
+        "groups": 136,
+        "delta": 0.007352941176470588,
+        "interval": [
+          -0.007058823529411765,
+          0.021764705882352943
+        ],
+        "improved": 1,
+        "worsened": 0
+      },
+      "equalCpu": {
+        "groups": 421,
+        "delta": 0.0035629453681710215,
+        "interval": [
+          -0.0016371938869719402,
+          0.008763084623313983
+        ],
+        "improved": 4,
+        "worsened": 1
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/synergy": {
+          "groups": 27,
+          "delta": 0.037037037037037035,
+          "interval": [
+            -0.013296869657474501,
+            0.08737094373154858
+          ],
+          "improved": 2,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.017777777777777767,
+            0.0548148148148148
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/control": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/legendary": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.017777777777777767,
+            0.0548148148148148
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/synergy": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "groups": 27,
+          "delta": -0.018518518518518517,
+          "interval": [
+            -0.054814814814814795,
+            0.01777777777777776
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/legendary": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.017777777777777767,
+            0.0548148148148148
+          ],
+          "improved": 1,
+          "worsened": 0
+        }
+      }
+    }
+  },
+  "visibleReplyGate": {
+    "exactP": 0.21875,
+    "minGroups": 410,
+    "minGain": 0.015,
+    "maxExactP": 0.05,
+    "maxCpuRatio": 1.1,
+    "maxP95Ms": 50
+  },
+  "timing": {
+    "P": {
+      "games": 864,
+      "completed": 864,
+      "points": 436.5,
+      "cpuSeconds": 599.787955,
+      "p95Ms": 21.395115999970585,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    },
+    "X": {
+      "games": 864,
+      "completed": 864,
+      "points": 440.5,
+      "cpuSeconds": 610.973723,
+      "p95Ms": 22.517163999844342,
+      "firstDifferences": 36,
+      "drawSamples": 0
+    }
+  },
+  "standardTiming": {
+    "P": {
+      "games": 864,
+      "completed": 864,
+      "points": 436.5,
+      "cpuSeconds": 599.787955,
+      "p95Ms": 21.395115999970585,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    },
+    "X": {
+      "games": 864,
+      "completed": 864,
+      "points": 440.5,
+      "cpuSeconds": 610.973723,
+      "p95Ms": 22.517163999844342,
+      "firstDifferences": 36,
+      "drawSamples": 0
+    }
+  },
+  "equalCpuSeconds": 599.787955,
+  "meetsStudyThreshold": false
+}
