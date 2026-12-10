@@ -119,12 +119,15 @@ test('patch continuity keeps old journal bytes, restores parent, and resumes a s
     assert.deepEqual(after.subarray(0,bytes.length),bytes);
     assert.equal(after.toString().trim().split('\n').length,2);
     const paths={catalog:join(root,'patch.json'),roster:join(root,'roster.json')};
-    const next=pool.cards.map(card=>card.id==='gruul'?{...card,cost:9}:card.id==='dream'?{...card,cost:1}:card);
+    const next=pool.cards.map(card=>card.id==='gruul'&&card.kind==='minion'?{...card,cost:9,endAnyTurn:[{kind:'buff' as const,target:'self' as const,attack:2,health:1}]}:card.id==='dream'?{...card,cost:1}:card);
     next.push({...pool.cards.find(card=>card.id==='wolf')!,id:'fixture_added'});
     writeFileSync(paths.catalog,JSON.stringify(next));
     writeFileSync(paths.roster,JSON.stringify({...pool.roster,cardIds:pool.roster.cardIds.filter(id=>id!==retired).concat('fixture_added')}));
     const patched=selectPool(root,readPool(paths));
     assert.equal(patched.parent,original.id);
+    assert.equal(patched.info.version,original.info.version);
+    assert.notEqual(patched.info.catalogHash,original.info.catalogHash);
+    assert.notEqual(patched.info.rosterHash,original.info.rosterHash);
     assert.equal(patched.decks.old.state,'rebuild');
     assert.ok(patched.changes.some(row=>row.id==='dream'));
     assert.ok(patched.changes.some(row=>row.id==='fixture_added'&&row.kind==='added'));
