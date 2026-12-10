@@ -4605,7 +4605,7 @@
       "depthOpponentTransferCompletedGames": 1728,
       "depthOpponentTransferEffectiveExposureGroups": 172,
       "protectiveTradeState": "IN_PROGRESS",
-      "pairedClearState": "INDEPENDENT_PLAN_FROZEN",
+      "pairedClearState": "IN_PROGRESS",
         "depthOpponentTransferTargetGames": 1728,
         "expiringAttackState": "RETAINED_BASELINE",
         "expiringAttackCompletedGames": 1728,
