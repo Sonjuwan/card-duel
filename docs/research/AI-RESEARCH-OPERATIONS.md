@@ -129,3 +129,11 @@ D421 A/P 576경기와 D421 공통 A/B/C/D 1,152경기를 완료했다. 단독 P�
 03:25:36 KST에 P/Y를 2,304경기로 완료했다. 이번 회차 신규 1,717경기와 재사용 587경기, 완료 해시 `62e91b524cb9c04ea0375b3a0c116ec0d4c5921b0ed578e1db39a9351468ab2e`를 확인했다. 표준 +0.26%p, 저점 +1.12%p였고 저점 178묶음·p=0.804로 사전 조건을 충족하지 못했다. P를 유지한다. [완료한 P/Y](https://github.com/Sonjuwan/card-duel/blob/ed1aac3/docs/research/2026-12-11-d421-low-floor-depth.md)
 
 개발 대진 두 개의 P 결과 576건을 기준으로 재사용하고 같은 설정에서 K 576경기를 새로 실행했다. 개발용 288묶음에서 K−P +1.74%p였고 첫 선택은 121좌석에서 달라졌다. 별도 독립 K 대진은 03:25:47 KST에 실제로 시작했다. 시드 기점 `78110933`, 동결 계획 `fe6294db112c0818dcb2cebe47f66ebb14be065b9d0deaee51ffc5990f934728`, 코드 `codex/ai-d421-visible-clear@f1c39e3`, 목표 1,728경기다. `d421-visible-clear-78110933.jsonl`의 잠금과 `.dispatch.jsonl`을 읽고 분리한 두 대진을 완주한 뒤 판정한다. [K 실행 명령과 개발·독립 계획](https://github.com/Sonjuwan/card-duel/blob/f1c39e3/docs/research/2026-12-11-d421-visible-clear.md)
+
+### 12-11 04:00 KST 재개 기준
+
+K 독립 대진은 03:47:53 KST에 신규 1,728경기, 재사용 0건으로 완료했다. K−P는 자연 +0.69%p(95% 근사 −1.86~+3.25%p), 통제 +11.89%p(+7.98~+15.81%p), 통제의 같은 CPU +11.67%p였다. 통제 조건에서 사전 기준을 충족한 K는 자연 노출 독립 검증 후보로 보존했다. 완료 해시는 `18fcc32a48725ab8140151f0885a8b5f6f598329a45ae34b773b9505d54cde78`이다. [K 완료 결과와 재생](https://github.com/Sonjuwan/card-duel/blob/dbb7379/docs/research/2026-12-11-d421-visible-clear.md)
+
+J 독립 대진을 03:47:54 KST에 실제 시작했다. 고정 코드 `codex/ai-d421-temporary-attack-value@4ebb0e2`, 시드 기점 `80640139`, 계획 `5bbcd3b464a9d6a0a2c68ba2971b059be8b50f2c9debd4ac840834a8243d4c07`, 원장 `d421-temporary-attack-value-80640139.jsonl`, 목표 1,728경기다. 승인 카탈로그 및 편성 파일을 명시하고 가장 최근에 확인한 정상 저장 지점부터 이어간다. 같은 원장에 다른 환경을 이어 쓰지 않는다. [J 실행 명령과 판단 기준](https://github.com/Sonjuwan/card-duel/blob/4ebb0e2/docs/research/2026-12-11-d421-temporary-attack-value.md)
+
+K의 자연 노출 확인은 기점 `83403011`, `85503001`, `87602303`, `89502311`의 새 고정 계획이다. 총 9,216경기를 실행하고 네 원장을 완료한 뒤 한 번 집계한다. 이전 37개 계획과 겹치지 않는 2,304개의 새 시드 쌍, 실전과 동일하게 자연 노출을 쓰는 선후공 조건, 예상 노출 표본 및 통계·CPU 기준을 고정했다. 이 네 패널에 기록된 실제 경기 수는 아직 0이다. J를 이어간 뒤 독립 검증을 진행한다. [자연 노출 사전 기준](https://github.com/Sonjuwan/card-duel/blob/3244ad7/docs/research/2026-12-11-d421-natural-clear-confirmation.md)
