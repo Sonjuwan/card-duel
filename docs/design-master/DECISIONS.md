@@ -916,3 +916,5 @@ D289 후속 승인 · 4탄 3턴 지정 드로우는 대지 고리회 선견자(3
 | D409 | 12-10 | AI·연구기 | CONFIRMED | B는 Silverfish의 멀리건과 카드 쓰임새를 참고하고, C는 독립 드로우 표본화, 연구기는 EvoStone을 참고한 덱·판단 정책 분리 평가를 적용한다. [D409 적용 명세](ai/d409-silverfish-draw-evostone.md) |
 
 | D410 | 12-10 | 빅덱 전수 검토 | CONFIRMED | 기본·오리지널 403종 대조. 우람의 생명력 8→5, 세이란·이스렌 10→7. 첫 발동의 방어 효과가 큰 3종은 관찰한다. [전체 검토표](cards/d410-big-deck-review.md) · [설계 DB](cards/d410-big-deck-review.json) |
+
+| D411 | 12-10 | 빅덱 위협 보상 | CONFIRMED | 우람은 8코 7/5에 매 턴 끝 +2/+1, 성난바람 하피는 6코 5/6 질풍으로 조정한다. [최신 수치](cards/d411-big-threat-payoff.json) |

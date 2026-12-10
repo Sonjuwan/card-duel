@@ -5275,5 +5275,6 @@
       "decision": "유지",
       "reason": "2코 2/2의 죽메는 후반 카드를 찾아도 그 카드를 내는 마나까지 주지 않는다."
     }
-  ]
+  ],
+  "followUp": "d411-big-threat-payoff.json"
 }

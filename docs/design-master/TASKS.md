@@ -853,3 +853,5 @@ T152 · D408 · DOCUMENTED · 빅덱의 위협 하수인은 본체 능력치에 
 T153 · D409 · DOCUMENTED · T139·T151의 후속 설계. 카드 역할·멀리건, 대상 고정 후 드로우 평가, 덱·정책 교차 연구와 판정 기준을 기록했다. 구현·정식 독립 심사 및 승격은 미완료. [D409 적용 명세](ai/d409-silverfish-draw-evostone.md)
 
 T154 · D410 · DOCUMENTED · 기본·오리지널 403종 대조. 우람의 생명력 8→5, 세이란·이스렌 10→7. 첫 발동의 방어 효과가 큰 3종은 관찰한다. [전체 검토표](cards/d410-big-deck-review.md) · [설계 DB](cards/d410-big-deck-review.json)
+
+T155 · D411 · DOCUMENTED · 우람은 8코 7/5에 매 턴 끝 +2/+1, 성난바람 하피는 6코 5/6 질풍으로 조정한다. [최신 수치](cards/d411-big-threat-payoff.json)
