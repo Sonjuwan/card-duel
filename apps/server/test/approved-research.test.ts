@@ -4,6 +4,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {applyAction,createGame,getPlayerView,HERO_CLASSES,rankBotActions} from '../../../packages/engine/src/index.ts';
+import {earlyTacticalNodeBudget} from '../../../packages/engine/src/bot-profile.ts';
 import type {Action,GameState,HeroClass,Minion,PlayerId} from '../../../packages/engine/src/index.ts';
 import {approvedEncounters,readPool,researchDeck} from '../../cli/research-pool.ts';
 import {researchOptions,runResearchMatch} from '../../cli/research-match.ts';
@@ -116,6 +117,16 @@ test('low-floor routing reproduces B on a weak opening and A on the other seat',
     assert.equal(routed.lowFloor,seat===1);
     assert.deepEqual(stable(routed),stable(runResearchMatch(pool,seed,candidate,opponent,seat,reference)));
   }
+});
+
+test('the search budget trial keeps normal openings and reallocates nodes by legal choices',()=>{
+  assert.deepEqual([0,7,8,15,16,20].map(count=>earlyTacticalNodeBudget(36,count)),[28,28,36,36,52,52]);
+  const candidate=deck('hunter');
+  const opening=getPlayerView(createGame(pool.catalog,[candidate,deck('warrior')],{seed:83921,firstPlayer:0}),0);
+  const rank=(arm:'A'|'V')=>rankBotActions(opening,pool.catalog,0,25,researchOptions(opening,arm,candidate));
+  assert.deepEqual(rank('A'),rank('V'));
+  assert.equal(researchOptions(opening,'A',candidate).research?.adaptiveEarlyBudget,undefined);
+  assert.equal(researchOptions(opening,'V',candidate).research?.adaptiveEarlyBudget,true);
 });
 
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{

@@ -5,3 +5,9 @@
 후보 V는 A의 멀리건과 평가식을 사용한다. 첫 일곱 라운드의 합법 행동 개수가 8개 미만이면 기본 36에서 8을 줄이고, 16개 이상이면 16을 더한다. 나머지와 이후 라운드는 36이다. 처음의 합법 행동은 모두 검사하므로 가능한 루트 평가 횟수보다 작은 실제 한도를 씌우지 않는다. 알려진 행동과 게임 상태만으로 계산한다. 드로우 표본화는 사용하지 않는다.
 
 시드 기점 31810469, 승인 v0.36.0 403종, 16상성 × 9직업 × 양 좌석 × A/V로 576경기다. 같은 덱·상대·난이도를 사용한다. 유효 140묶음 이상, 표준 승점 차이 +2.00%p 이상, 95% 짝비교 근사 하한 >0, 양쪽 98% 완주, V의 총 CPU ≤ A, 후보 p95 ≤ 기준의 1.25배 조건을 고정한다. 자원과 성적을 둘 다 충족할 때만 별도 검증을 설계한다. 예선에서 승격하지 않는다.
+
+```sh
+node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
+  /workspace/scratch/wayrune-ai-early-search-budget \
+  /workspace/scratch/approved-dec10-runs/early-search-budget-31810469.jsonl
+```

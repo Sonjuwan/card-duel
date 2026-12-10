@@ -1,10 +1,9 @@
 import {drawSamples,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
-import {earlyTacticalNodeBudget} from './bot-profile.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
 import type { Action, CardInstance, Catalog, GameState, HeroClass, Player, PlayerId, PlayerView, PublicPlayer } from './types.ts';
-import { botSearchConfig, DEFAULT_BOT_WEIGHTS } from './bot-profile.ts';
+import { botSearchConfig, DEFAULT_BOT_WEIGHTS, earlyTacticalNodeBudget } from './bot-profile.ts';
 import type { BotOptions, BotWeights } from './bot-profile.ts';
 import { practiceDeck } from './practice-decks.ts';
 import {cardRoles} from './deck-strategies.ts';

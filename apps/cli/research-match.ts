@@ -6,7 +6,7 @@ import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
 type FixedArm=typeof arms[number]|'M'|'V';
-export type Arm=FixedArm|'L'|'Q';
+export type Arm=typeof arms[number]|'L'|'Q'|'V';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:FixedArm,original:Deck,observeDraw?:(n:number)=>void):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile} as const;
@@ -49,7 +49,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor]))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          reason:view.phase==='mulligan'?'opening roles':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          reason:view.phase==='mulligan'?'opening roles':arm==='V'?'search budget':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
       }
     }
     for(const decision of decisions){
