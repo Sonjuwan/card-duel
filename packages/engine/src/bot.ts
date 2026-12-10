@@ -270,7 +270,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const drawRoots=[...best.values()].filter(node=>node.state.players[actor].deck.length<ownDeck.length
       &&mayDrawWhenPlayed(s,actor,node.first));
     const sampleCount=3, followups=2, sampleCost=sampleCount*(1+followups);
-    for(const node of drawRoots){
+    const ordinaryNodes = rootLimit - used;
+    const canSampleAll = drawRoots.length * sampleCost <= Math.floor(ordinaryNodes / 2);
+    const eligible = settings.research?.reserveDrawSearch && !canSampleAll ? [] : drawRoots;
+    for(const node of eligible){
       if(rootLimit-used<sampleCost||expired())break;
       const drawn=ownDeck.length-node.state.players[actor].deck.length;
       const scores:number[]=[];

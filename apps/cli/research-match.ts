@@ -5,7 +5,7 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number];
+export type Arm=typeof arms[number]|'E';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile} as const;
@@ -13,7 +13,7 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
-    ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
+    ...((arm==='C'||arm==='D'||arm==='E')&&known&&remaining?{reserveDrawSearch:arm==='E',knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
 export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
