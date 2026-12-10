@@ -11,3 +11,13 @@ run_dir=/workspace/scratch/approved-dec10-runs
 node apps/cli/four-policy-pilot.ts --mode holdout --phase al --seed 22470571 --repeats 8 \
   --checkpoint "$run_dir/start-floor-routing-22470571.jsonl" --stop-file "$run_dir/start-floor-routing-22470571.stop"
 ```
+
+## 개발 예선 완료
+
+신규 528경기, 재사용 0경기, 모두 완주했다. L−A는 표준 128묶음에서 **+1.95%p**(95% 근사 −0.80~+4.70%p), 저점 40묶음에서 **+13.75%p**(−3.07~+30.57%p)였다. 표준 9묶음이 개선되고 4묶음이 하락했다. 비저점 좌석의 승점과 종료 조건 및 행동 선택이 A와 같았다. 별도 미라클 4묶음의 차이는 0.00%p다. 0 초과 하한을 충족하지 못해 A를 유지하고 L을 승격하지 않는다.
+
+A/L은 각각 전체 264경기에서 CPU 151.86초와 151.33초, 병렬 Linux p95 16.61ms와 17.17ms를 기록했다. L은 전체 264경기 중 35번에서 첫 선택을 바꿨다. 두 좌석의 기준 정책/조건부 정책 일치 재생과 Node 24.22.3 타입 검사를 통과했다.
+
+멀리건·전투 분리 결과를 근거로 저점 멀리건만 사용하는 Q를 주술사 포함 9직업에서 새로 시험한다. L 예선 시드는 Q와 분리했다.
+
+[집계와 파일 해시](2026-12-11-start-floor-routing-results.json) · [9직업 비교](https://github.com/Sonjuwan/card-duel/blob/21ed7bbdcde84bba3196c229d2ce0035b6911830/docs/research/2026-12-11-opening-nine-class-transfer.md)
