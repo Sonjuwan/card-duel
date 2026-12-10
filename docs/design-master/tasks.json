@@ -4403,6 +4403,15 @@
         "status": "IN_PROGRESS",
         "scope": "첫 등장 여성 마법사와 동서양풍 9직업 초상"
       }
+    },
+    {
+      "id": "T170",
+      "decisionId": "D427",
+      "area": "전투 UI",
+      "status": "REQUESTED",
+      "title": "투사체 발사·비행 식별, 카드 이름 정렬, 공격 중 칸 맞춤",
+      "doc": "ui/d427-battle-card-readability.json",
+      "acceptance": "양측 하수인·주문의 발사점과 비행 경로, 같은 크기 카드의 이름 위치, 양측 하수인·영웅의 공격 중 프레임과 복귀 크기를 실제 전투에서 확인한다."
     }
   ]
 }
