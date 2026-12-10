@@ -1,0 +1,193 @@
+{
+  "planHash": "b4f63bca1796c1ae84680053739a6fea807c40bce3d8b2fc7a8213500e35b44b",
+  "seedBase": 19730543,
+  "journalSha256": "72c2dad93eca63d2c57f5149f50f1eaa466e322f8d6a2d0b2c281d4ce9900bce",
+  "policy": {
+    "A": {
+      "games": 136,
+      "completed": 136,
+      "points": 72,
+      "cpuSeconds": 96.369967,
+      "drawCalls": 0
+    },
+    "B": {
+      "games": 136,
+      "completed": 136,
+      "points": 75,
+      "cpuSeconds": 94.792049,
+      "drawCalls": 0
+    },
+    "M": {
+      "games": 136,
+      "completed": 136,
+      "points": 75,
+      "cpuSeconds": 94.980154,
+      "drawCalls": 0
+    },
+    "U": {
+      "games": 136,
+      "completed": 136,
+      "points": 72,
+      "cpuSeconds": 95.306145,
+      "drawCalls": 0
+    }
+  },
+  "comparisons": {
+    "M-A": {
+      "standard": {
+        "valid": 64,
+        "mean": 0.015625,
+        "interval": [
+          -0.3239003789351549,
+          0.3551503789351549
+        ]
+      },
+      "low": {
+        "valid": 21,
+        "mean": 0.2857142857142857,
+        "interval": [
+          -0.30700980926815713,
+          0.8784383806967285
+        ]
+      },
+      "miracle": {
+        "valid": 4,
+        "mean": 0.125,
+        "interval": [
+          -1,
+          1
+        ]
+      }
+    },
+    "U-A": {
+      "standard": {
+        "valid": 64,
+        "mean": 0,
+        "interval": [
+          -0.3395253789351549,
+          0.3395253789351549
+        ]
+      },
+      "low": {
+        "valid": 21,
+        "mean": 0,
+        "interval": [
+          -0.5927240949824428,
+          0.5927240949824428
+        ]
+      },
+      "miracle": {
+        "valid": 4,
+        "mean": 0,
+        "interval": [
+          -1,
+          1
+        ]
+      }
+    },
+    "B-M": {
+      "standard": {
+        "valid": 64,
+        "mean": 0,
+        "interval": [
+          -0.3395253789351549,
+          0.3395253789351549
+        ]
+      },
+      "low": {
+        "valid": 21,
+        "mean": 0,
+        "interval": [
+          -0.5927240949824428,
+          0.5927240949824428
+        ]
+      },
+      "miracle": {
+        "valid": 4,
+        "mean": 0,
+        "interval": [
+          -1,
+          1
+        ]
+      }
+    },
+    "B-U": {
+      "standard": {
+        "valid": 64,
+        "mean": 0.015625,
+        "interval": [
+          -0.3239003789351549,
+          0.3551503789351549
+        ]
+      },
+      "low": {
+        "valid": 21,
+        "mean": 0.2857142857142857,
+        "interval": [
+          -0.30700980926815713,
+          0.8784383806967285
+        ]
+      },
+      "miracle": {
+        "valid": 4,
+        "mean": 0.125,
+        "interval": [
+          -1,
+          1
+        ]
+      }
+    },
+    "B-A": {
+      "standard": {
+        "valid": 64,
+        "mean": 0.015625,
+        "interval": [
+          -0.3239003789351549,
+          0.3551503789351549
+        ]
+      },
+      "low": {
+        "valid": 21,
+        "mean": 0.2857142857142857,
+        "interval": [
+          -0.30700980926815713,
+          0.8784383806967285
+        ]
+      },
+      "miracle": {
+        "valid": 4,
+        "mean": 0.125,
+        "interval": [
+          -1,
+          1
+        ]
+      }
+    },
+    "interaction": {
+      "standard": {
+        "valid": 64,
+        "mean": 0,
+        "interval": [
+          -0.6790507578703098,
+          0.6790507578703098
+        ]
+      },
+      "low": {
+        "valid": 21,
+        "mean": 0,
+        "interval": [
+          -1.1854481899648857,
+          1.1854481899648857
+        ]
+      },
+      "miracle": {
+        "valid": 4,
+        "mean": 0,
+        "interval": [
+          -2,
+          2
+        ]
+      }
+    }
+  }
+}
