@@ -2,14 +2,15 @@
   "schemaVersion": 1,
   "reason": "T112 class card baseline with the D390 rarity swap and frozen AI champions.",
   "files": {
-    "data/cards/active.json": "d1881612ec0fa5c30f152f4a378999debea75d5480373e6b299c50ddfbffd83f",
+    "data/cards/active.json": "8a930ab0f8dd4495da8944565edaa03964e6f39d695b424328ab4e4520366d83",
     "data/cards/v0.23.0.json": "c5908c42bbf2efb197cae400f21505461bddd09aef9a2a13bdf0fae87f50096e",
     "data/progression/online.json": "893d96feb64c840732b5a2c88622a21d6d3b457f00bce6b1c4b0a29f82ea2b56",
     "data/ai-release/03e0c2dcec376377edec9d007a7557646397af2a03fc1b843330fc076b6f5d8f/champion.json": "bd16e7c1dd4d08d94c4d267c4492b7c9474f39f5d039b487307c07a0aab22f7a",
     "data/ai-release/4fda1c70ee9d13b2bafdc894021b7d550081b92c524d5b9aa100904d48307afb/champion.json": "5fcfe984aee202c0cd23fa3bd37f8a0294b39240a092d947adada7ec666e5237",
     "data/playtests/t112-pirate-catalog.json": "2d94c644a8f2d52e2a02cc115435e5b622a5fc5a337bcdead53c14e1fb643c98",
-    "data/cards/v0.35.0.json": "a712bf98a6fd3509edd7234e1ed5878c070192e8c632ea488726939d2e404c3c"
+    "data/cards/v0.37.0.json": "7c1b0f7af90cde79cfd151375cae42ad624e70ef223b30622b20610dabf7c517",
+    "data/cards/v0.38.0.json": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c"
   },
   "expectedActiveCards": 610,
-  "activeCardFile": "v0.35.0.json"
+  "activeCardFile": "v0.37.0.json"
 }

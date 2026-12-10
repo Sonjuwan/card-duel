@@ -79,14 +79,25 @@ function updateGain(){
 const chapterMusicGain=()=>muted?0:.16*masterVolume*musicVolume/10000;
 export function connectChapterMusic(element:HTMLAudioElement){
   unlockBattleSound();
-  if(!context||!compressor||musicBus)return false;
+  if(!context||!compressor)return;
   try{
-    const source=context.createMediaElementSource(element),level=context.createGain(),duck=context.createGain();
-    level.gain.value=chapterMusicGain();
-    source.connect(level).connect(duck).connect(compressor);
-    musicBus=level;musicDuck=duck;
-    return true;
-  }catch{return false;}
+    if(!musicBus||!musicDuck){
+      musicBus=context.createGain();musicDuck=context.createGain();
+      musicBus.gain.value=chapterMusicGain();
+      musicBus.connect(musicDuck).connect(compressor);
+    }
+    const audioContext=context,level=context.createGain();
+    level.gain.value=0;
+    context.createMediaElementSource(element).connect(level).connect(musicBus);
+    return (target:number,seconds:number)=>{
+      if(audioContext.state==='closed')return;
+      const at=audioContext.currentTime,volume=level.gain;
+      if(volume.cancelAndHoldAtTime)volume.cancelAndHoldAtTime(at);
+      else{const held=volume.value;volume.cancelScheduledValues(at);volume.setValueAtTime(held,at);}
+      if(seconds>0)volume.linearRampToValueAtTime(target,at+seconds);
+      else volume.setValueAtTime(target,at);
+    };
+  }catch{return;}
 }
 function softenChapterMusic(seconds:number,level:number){
   if(!musicDuck||!context||context.state!=='running')return;

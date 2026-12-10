@@ -6,7 +6,7 @@ function token(id: string, name: string, attack: number, health: number, extra: 
 export const HERO_TOKENS: MinionCard[] = [
   token('__squire','은빛 보병',1,1),
   token('__stone_totem','바위 토템',0,2,{tribe:'totem',description:'도발',keywords:['taunt']}),
-  token('__flame_totem','불꽃 토템',1,1,{tribe:'totem'}),
+  token('__flame_totem','불꽃 토템',0,2,{tribe:'totem',description:'내 턴 끝에 무작위 적에게 피해 1.',endTurn:[{kind:'damage',target:'randomEnemy',amount:1}]}),
   token('__healing_totem','치유 토템',0,2,{tribe:'totem',description:'내 턴이 끝날 때 모든 아군 하수인의 생명력을 1 회복합니다.',endTurn:[{kind:'heal',target:'friendlyMinions',amount:1}]}),
   token('__magic_totem','마력 토템',0,2,{tribe:'totem',description:'주문 공격력 +1',spellDamage:1})
 ];

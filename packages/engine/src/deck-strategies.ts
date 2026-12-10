@@ -45,11 +45,12 @@ export function effectRoles(e:Effect,catalog:Catalog):CardRole{
     case 'addCard':case 'addRandomCard':if(e.side!=='enemy'){r.draw=e.count*.9;r.value=e.count*.5;}break;
     case 'addCardNextTurn':case 'copySpellToOther':r.value=.7;break;
     case 'summon':{const c=catalog[e.cardId];if(e.side!=='enemy'&&c?.kind==='minion')r.tempo=(c.attack+c.health)*e.count*.45;break;}
-    case 'summonRandom':case 'summonUniqueRandom':{const values=e.cardIds.map(id=>catalog[id]).filter(c=>c?.kind==='minion');r.tempo=values.reduce((sum,c)=>sum+(c.kind==='minion'?c.attack+c.health:0),0)/Math.max(1,values.length)*.6;break;}
+    case 'summonRandom':case 'summonUniqueRandom':{const values=e.cardIds.map(id=>catalog[id]).filter(c=>c?.kind==='minion');r.tempo=values.reduce((sum,c)=>sum+(c.kind==='minion'?c.attack+c.health:0),0)/Math.max(1,values.length)*.6*(e.kind==='summonRandom'?e.count??1:1);break;}
     case 'summonEnemyDeckMinion':case 'copyChosenMinion':case 'reviveEventMinion':r.tempo=3;r.value=1;break;
     case 'buff':r.tempo=(e.attack+e.health)*.6*(area(e.target)||e.target.includes('Minions')?1.5:1);r.synergy=1+(e.per?1:0);break;
     case 'temporaryAttack':case 'heroAttack':r.reach=e.amount*.8;r.tempo=e.amount*.3;break;
     case 'doubleAttack':case 'giveKeyword':case 'grantDeathrattleSummon':case 'grantSpellDamage':case 'multiplyHealth':case 'drawOnAttack':case 'attackToHealth':r.synergy=2;r.value=1;break;
+    case 'loseCrystal':r.tempo=-e.amount*.65;break;
     case 'gainCrystal':case 'gainMana':case 'discountNextSpell':r.tempo=e.amount*.65;r.synergy=1.2;break;
     case 'equip':r.tempo=e.attack*e.durability*.35;r.reach=e.attack*.8;break;
     case 'buffWeapon':r.synergy=2;r.tempo=e.attack+e.durability*.6;break;

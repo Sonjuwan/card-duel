@@ -835,7 +835,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
   const activeProfile=standalone?offlineProfile:account?.profile;
   const onHome=!room&&lobbyView==='home';
   const wallpaper=useWallpaperMode();
-  const enjoyingWallpaper=(onHome||integratedUi&&lobbyView==='more')&&wallpaper.open;
+  const enjoyingWallpaper=onHome&&wallpaper.open;
   const [backgroundMotion,setBackgroundMotion]=useState(readBackgroundMotion);
   const [motionStored,setMotionStored]=useState(true);
   const changeBackgroundMotion=(enabled:boolean)=>{

@@ -6,7 +6,7 @@ import current from '../../../data/cards/v0.35.0.json' with {type:'json'};
 import expansion from '../../../data/progression/t1100-expansion-rewards.json' with {type:'json'};
 import {CardStore} from '../../../apps/server/card-store.ts';
 import {cardSet} from '../../../apps/client/src/card-sets.ts';
-import {PRIEST_PLACEMENT_PREVIOUS_HASH,savedBattleCatalog} from '../../../apps/client/src/saved-battle-catalog.ts';
+import {PRIEST_PLACEMENT_PREVIOUS_HASH,previousFlameTotem,savedBattleCatalog} from '../../../apps/client/src/saved-battle-catalog.ts';
 import {basicDeck} from '../../basic-decks.ts';
 import {dawnPlayerPool,validateDawnPlayerDeck} from '../../campaign/decks.ts';
 import {prairieOwned,prairieStage,prairieTicket,settlePrairie,validatePrairieDeck} from '../../campaign/prairie.ts';
@@ -25,7 +25,7 @@ test('D390 changes only two rarity fields and keeps the 25-card Priest distribut
   assert.equal(cardSet(after.catalog[silence]),'basic');
   assert.equal(cardSet(after.catalog[projection]),'original');
   assert.equal(createHash('sha256').update(JSON.stringify(before.cards)).digest('hex'),PRIEST_PLACEMENT_PREVIOUS_HASH);
-  assert.deepEqual(savedBattleCatalog(after.catalog,PRIEST_PLACEMENT_PREVIOUS_HASH),{...before.catalog});
+  assert.deepEqual(savedBattleCatalog(after.catalog,PRIEST_PLACEMENT_PREVIOUS_HASH),{...before.catalog,__flame_totem:previousFlameTotem});
 });
 
 test('D390 grants Projection once at the second clear and accepts both historical and newly earned decks',()=>{

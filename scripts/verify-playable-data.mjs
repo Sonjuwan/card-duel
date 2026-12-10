@@ -12,8 +12,10 @@ export function verifyPlayableData(baseline,read){
   if(!/^v\d+\.\d+\.\d+\.json$/.test(baseline.activeCardFile))throw Error('Invalid active card revision');
   const activePath='data/cards/'+baseline.activeCardFile;
   const piratePath='data/playtests/t112-pirate-catalog.json';
-  const revised=['v0.34.0.json','v0.35.0.json'].includes(baseline.activeCardFile);
-  const expectedCount=activePath==='data/cards/v0.23.0.json'?5:revised?7:6;
+  const revised=['v0.34.0.json','v0.35.0.json','v0.37.0.json'].includes(baseline.activeCardFile);
+  const regional=baseline.activeCardFile==='v0.37.0.json';
+  if(regional&&!paths.includes('data/cards/v0.38.0.json'))throw Error('Approved regional catalog is missing');
+  const expectedCount=activePath==='data/cards/v0.23.0.json'?5:regional?8:revised?7:6;
   if(revised&&!paths.includes(piratePath))throw Error('Approved pirate catalog is missing');
   if(paths.length!==expectedCount||!paths.includes(activePath)||!paths.includes('data/cards/active.json')||!paths.includes('data/cards/v0.23.0.json')||!paths.includes('data/progression/online.json')||paths.filter(x=>x.startsWith('data/ai-release/')).length!==2)throw Error('Unexpected guarded playable data files');
   const bytes={};

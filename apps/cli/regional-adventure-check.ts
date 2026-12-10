@@ -5,7 +5,7 @@ import type {RegionalEncounter,RegionalProgress} from '../../packages/campaign/r
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
 import type {Deck,GameState,PlayerId} from '../../packages/engine/src/index.ts';
 
-const {catalog}=new CardStore().read('v0.36.0.json');
+const {catalog}=new CardStore().read('v0.38.0.json');
 const player=basicDeck(catalog,'mage');
 const difficulty=15,nodeLimit=18,turnCap=55;
 function random(seed:number){

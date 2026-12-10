@@ -1,29 +1,67 @@
-.regional-adventure{box-sizing:border-box;width:min(100% - 2.5rem,44rem);margin:3rem auto 1rem;padding:clamp(.6rem,2vw,1.4rem);color:#f9edce;background:#261e19ed;border:1px solid #b39a65;border-radius:.75rem;display:grid;justify-items:start;gap:.65rem}
+.regional-adventure {
+  box-sizing:border-box;width:min(100% - 2.5rem,54rem);margin:3rem auto 1rem;
+  padding:clamp(.65rem,2vw,1.4rem);color:#fff1d2;background:#211f1bf2;
+  border:1px solid #b99b66;border-radius:.8rem;display:grid;justify-items:start;gap:.6rem;
+}
 .regional-adventure h2,.regional-adventure h3,.regional-adventure p{margin:0}
+.regional-adventure h2{color:#ffe2a4}
 .regional-adventure button{min-height:40px}
-.regional-grid,.regional-collection{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:.55rem}
-.regional-grid{grid-template-columns:repeat(3,1fr)}
-.regional-grid button{display:grid;text-align:left;gap:.25rem;padding:.5rem}
-.regional-rates{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin:.3rem 0 0}
-.regional-rates div{background:#473426;border:1px solid #be9e68;border-radius:.4rem;padding:.2rem .6rem;text-align:center}
-.regional-rates dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums}
-.regional-encounter,.regional-awards{display:grid;justify-items:start;gap:.35rem}
+.regional-adventure select{max-width:min(62vw,23rem)}
+.regional-set-choice{display:grid;gap:.3rem;justify-items:start;min-width:min(100%,20rem);padding:.8rem 1.15rem}
+.regional-set-choice span{font-size:1.2em;font-weight:bold}
+.regional-grid,.regional-collection{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:.65rem}
+.regional-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.regional-grid button{
+  position:relative;display:grid;align-content:end;text-align:left;isolation:isolate;overflow:hidden;
+  border:1px solid #98774b;min-height:clamp(56px,14dvh,114px);padding:.45rem .55rem;color:#fff4d7;background:#332716;
+}
+.regional-grid button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.regional-grid button::before{position:absolute;inset:0;content:'';background:linear-gradient(0deg,#211a13f5 8%,#211a1350 50%,transparent 90%);z-index:-1}
+.regional-grid button span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;align-items:end;line-height:1.2}
+.regional-grid button small{font-variant-numeric:tabular-nums;color:#ffdda2}
+.regional-adventure [aria-label="다음 상대 출현 확률"]{width:100%}
+.regional-rate-bar{display:flex;overflow:hidden;width:100%;height:.8rem;border-radius:999px;background:#4a3a29;margin:.4rem 0}
+.regional-rate-bar span{flex:none;background:var(--tier-color)}
+.regional-adventure [data-rarity="common"]{--tier-color:#d8cbbb}
+.regional-adventure [data-rarity="rare"]{--tier-color:#63c5f5}
+.regional-adventure [data-rarity="epic"]{--tier-color:#cf9cf6}
+.regional-adventure [data-rarity="legendary"]{--tier-color:#ffc66c}
+.regional-rates{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.25rem 0 0}
+.regional-rates div{display:flex;justify-content:center;align-items:center;gap:.35rem;background:#352b23;border:1px solid #705237;border-radius:.35rem;padding:.25rem .3rem}
+.regional-rates dt::before{display:inline-block;vertical-align:middle;border-radius:50%;width:.5em;height:.5em;background:var(--tier-color);content:'';margin-right:.3em}
+.regional-rates dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums;color:var(--tier-color)}
+.regional-scene{color:#ebd6a8;font-size:.9rem}
+.regional-encounter{display:grid;grid-template-columns:1fr minmax(120px,.65fr);align-items:center;gap:1rem;width:100%}
+.regional-opponent,.regional-encounter>section{display:grid;justify-items:center;align-content:center;gap:.25rem;text-align:center}
+.regional-opponent-portrait{width:clamp(55px,15vmin,126px);aspect-ratio:1;position:relative;overflow:hidden;border:2px solid #caa86b;border-radius:50%;background:#473426}
+.regional-encounter>section,.regional-awards>section{justify-items:center;display:grid;gap:.2rem}
+.regional-awards{display:grid;justify-items:center;gap:.25rem}
 .regional-encounter .battle-card,.regional-collection .battle-card,.regional-awards .battle-card{width:104px;height:144px}
-.regional-awards{justify-items:center}
+.regional-result-count{font-variant-numeric:tabular-nums;color:#ffe4aa}
 .regional-adventure-battle{display:contents}
+.game-main .duel-screen[data-regional-board]{background:linear-gradient(#1b211826,#1b211864),var(--regional-landscape) center/cover}
+.regional-battle-scenery{
+  position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(0deg,#211a1460,transparent 28%,transparent 68%,#211a1440),
+    radial-gradient(ellipse at center,#26251c90,#211a142a 60%,transparent 78%),var(--regional-landscape) center/cover;
+}
+.classic-mulligan>.regional-battle-scenery{z-index:-1}
 @media (orientation:landscape) and (max-height:520px){
   .regional-adventure{margin:2.1rem auto .5rem;gap:.35rem}
-  .regional-adventure[data-page="explore"]{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .regional-adventure[data-page="explore"]>h2{grid-area:1/1;font-size:1.3rem}
-  .regional-adventure[data-page="explore"]>.regional-explore-back{grid-area:1/2;justify-self:end}
+  .regional-adventure:is([data-page="explore"],[data-page="encounter"]){grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .regional-adventure:is([data-page="explore"],[data-page="encounter"])>h2{grid-area:1/1;font-size:1.3rem}
+  .regional-adventure:is([data-page="explore"],[data-page="encounter"])>.regional-explore-back{grid-area:1/2;justify-self:end}
   .regional-adventure[data-page="explore"]>p[role="alert"],.regional-adventure[data-page="explore"]>section,.regional-encounter{grid-column:1/-1}
-  .regional-adventure[data-page="explore"]>small{justify-self:end}
-  .regional-adventure[data-page="explore"]>section{width:100%}
-  .regional-adventure[data-page="explore"]>section h3{font-size:.95rem}
-  .regional-adventure[data-page="explore"]>button:last-child{grid-column:1/-1}
+  .regional-adventure[data-page="explore"]>.regional-scene{grid-column:2;max-width:53vw;text-align:right;font-size:.74rem}
+  .regional-adventure[data-page="explore"]>section h3{font-size:.9rem}
+  .regional-adventure[data-page="explore"]>button:last-child,.regional-adventure[data-page="encounter"]>button:last-child{grid-column:1/-1}
   .regional-encounter .battle-card,.regional-awards .battle-card{width:80px;height:110px}
 }
 @media (orientation:landscape) and (max-height:360px){
+  .regional-adventure{font-size:.86rem;margin-top:1.9rem}
+  .regional-adventure .regional-explore-back{min-height:34px}
+  .regional-adventure[data-page="explore"]>select{min-height:30px}
+  .regional-rates div{padding:.15rem .26rem}
   .regional-adventure-battle .result-window{padding-block:.42rem}
   .regional-adventure-battle .result-window>.sigil{display:none}
   .regional-awards{gap:0}

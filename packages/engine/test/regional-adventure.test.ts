@@ -6,7 +6,7 @@ import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,r
 import type {RegionalEncounter,RegionalProgress} from '../../campaign/regional-adventure.ts';
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
 
-const {catalog}=new CardStore().read('v0.36.0.json');
+const {catalog}=new CardStore().read('v0.38.0.json');
 const deck=basicDeck(catalog,'mage');
 const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
   const values=[roll,pick];

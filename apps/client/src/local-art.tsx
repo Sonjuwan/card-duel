@@ -6,6 +6,8 @@ import type {ArtRecipe,ArtSubject} from './local-art-model.ts';
 import { paintedCardAsset, paintedHeroAsset, paintedPowerAsset } from './painted-art-model.ts';
 import type { PaintedAsset } from './painted-art-model.ts';
 
+const journeyCardArt=import.meta.glob<string>('./assets/original-journey-cards/*.webp',{eager:true,import:'default',query:'?inline'});
+
 type Colors=readonly [string,string,string,string,string];
 const ink='#181e26';
 const metal='#bad0d5';
@@ -149,7 +151,10 @@ function Magic({subject:s,p,v}:{subject:ArtSubject;p:Colors;v:number}){
 }
 
 function PaintedArt({recipe,asset,cardId}:{recipe:ArtRecipe;asset:PaintedAsset;cardId?:string}){
-  return <span className="original-art" data-art-subject={recipe.subject} data-art-seed={recipe.seed} data-art-asset={asset} data-card-art-id={cardId} aria-hidden="true"><span className={`painted-art art-${asset}`}/></span>;
+  const regionalIllustration=cardId?journeyCardArt[`./assets/original-journey-cards/${cardId}.webp`]:undefined;
+  return <span className="original-art" data-art-subject={recipe.subject} data-art-seed={recipe.seed} data-art-asset={asset} data-card-art-id={cardId} aria-hidden="true">
+    <span className={`painted-art art-${asset}`} style={regionalIllustration?{backgroundImage:`url("${regionalIllustration}")`}:undefined}/>
+  </span>;
 }
 // Vector art remains available as a project-owned fallback and regression fixture.
 export function LocalVectorCardArt({card}:{card:Card}){return <ArtFrame recipe={cardArtRecipe(card)}/>;}
