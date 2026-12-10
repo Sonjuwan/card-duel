@@ -821,3 +821,28 @@ test('D390 an old pre-clear slot retains Projection through a single migration',
   await game.home();await game.reach();
   assert.deepEqual(await game.read(),migrated);
 });
+
+for(const mobile of [false,true]){
+  test(`D402 opened collection detail explains keywords once and omits an empty glossary — ${mobile?'mobile':'desktop'}`,{timeout:65000},async t=>{
+    const game=await openBrowser(t,mobile),{page,button,act}=game;
+    for(const [id,name,label] of [['frost_guard','서리 망령','도발'],['ogre','동굴 거인',null]]){
+      await game.home();await act(button('카드 도감'));
+      const catalog=page.locator('.card-browser'),filter=button('카드 필터',catalog);
+      if(await filter.isVisible())await act(filter);
+      await page.getByRole('searchbox',{name:'카드 이름 또는 효과 검색'}).fill(name);
+      const filters=page.getByRole('dialog',{name:'카드 필터'});
+      if(await filters.isVisible())await act(button('닫기',filters));
+      const card=catalog.locator(`[data-preview-card="${id}"]`);
+      if(mobile)await act(button(`${name} 상세 보기`,catalog));else await act(card);
+      const detail=page.getByRole('dialog',{name:'카드 확대 상세'});
+      await detail.waitFor();
+      const glossary=detail.locator('dl[aria-label="키워드 풀이"]');
+      if(label){
+        assert.deepEqual(await glossary.locator('dt').allTextContents(),[label]);
+        assert.match(await glossary.innerText(),/적은 도발 하수인부터/);
+        await game.shot(`d402-detail-${mobile?'mobile':'desktop'}`);
+      }else assert.equal(await glossary.count(),0);
+      await act(button('닫기',detail));
+    }
+  });
+}

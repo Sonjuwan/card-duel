@@ -181,3 +181,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#352b27,#13171f 70%);backgroun
   .own-deck-remaining p { margin: 0; }
   .battle-arena:is(.is-dragging,:has(.is-targeted)) .own-deck-remaining { pointer-events: none; }
 }
+.card-keyword-help{display:grid;gap:.4rem;margin:.55rem 0 0;font-size:.8rem;line-height:1.35}
+.card-keyword-help>div{display:grid;grid-template-columns:minmax(5em,auto) minmax(0,1fr);gap:.5em;align-items:start}
+.card-keyword-help dt{font-weight:700;color:inherit}
+.card-keyword-help dd{margin:0;min-width:0;overflow-wrap:anywhere}

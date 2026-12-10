@@ -1,9 +1,10 @@
+import {CardKeywordHelp,cardKeywordTerms} from './card-keyword-help.tsx';
 import {canAttackMinion} from '../../../packages/engine/src/index.ts';
 import type {Catalog} from '../../../packages/engine/src/index.ts';
 import {CardFace,cardDetailDescription,cardKindLabel,factionLabel,minionTags} from './battle-pieces.tsx';
 import type {Inspectable} from './battle-pieces.tsx';
 import {useCardName} from './card-names.ts';
-import {keywords,keywordHelp,tribes} from './data.ts';
+import {keywords,tribes} from './data.ts';
 
 export function currentBattleCardText({card,minion,spellPower}:Inspectable){
   let liveText=cardDetailDescription(card);
@@ -23,7 +24,7 @@ export function currentBattleCardText({card,minion,spellPower}:Inspectable){
   return liveText;
 }
 
-export function BattleCardComparison({item,catalog}:{item:Inspectable;catalog:Catalog}){
+export function BattleCardComparison({item,catalog,showKeywordHelp=false}:{item:Inspectable;catalog:Catalog;showKeywordHelp?:boolean}){
   const {card,minion,weapon,spellPower,cost,reason}=item;
   const printed=catalog[card.id]??card;
   const name=useCardName(printed);
@@ -51,7 +52,7 @@ export function BattleCardComparison({item,catalog}:{item:Inspectable;catalog:Ca
       <small>{factionLabel(printed)} · {cardKindLabel[printed.kind]} · {rarity}{printed.kind==='minion'&&printed.tribe!=='none'&&' · '+tribes[printed.tribe]}</small>
       <span>마나 {printed.cost}{printed.kind==='minion'&&` · 공격 ${printed.attack} · 체력 ${printed.health}`}{printed.kind==='weapon'&&` · 공격 ${printed.attack} · 내구도 ${printed.durability}`}</span>
       <p className="hover-description">{text}</p>
-      {printed.kind==='minion'&&printed.keywords?.map(k=><small key={k}><b>{keywords[k]}</b> · {keywordHelp[k]}</small>)}
+      {showKeywordHelp&&<CardKeywordHelp terms={[...new Set([...cardKeywordTerms(printed),...cardKeywordTerms(card,minion)])]}/>}
     </section>
   </div>;
 }

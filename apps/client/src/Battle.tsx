@@ -841,7 +841,7 @@ function BattleView({battleCatalog,opponentName,opponentPortraitId,dawnRegion,ar
         else if(e.key==='Tab'){e.preventDefault();inspectCloseRef.current?.focus();}
       }}>
         <button type="button" className="board-inspect-close secondary" ref={inspectCloseRef} onClick={closeBoardInspector}>카드 설명 닫기 <kbd>Esc</kbd></button>
-        <BattleCardComparison item={inspectedOverlay} catalog={catalog}/>
+        <BattleCardComparison item={inspectedOverlay} catalog={catalog} showKeywordHelp/>
       </section>
     </div>;
   const boardArt=prairieStageId ? prairieBoardArt(prairieStageId) : undefined;
