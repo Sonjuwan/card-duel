@@ -1,0 +1,54 @@
+{
+  "decision": "D409",
+  "parents": [
+    "D027",
+    "D396",
+    "D407"
+  ],
+  "tasks": [
+    "T139",
+    "T151",
+    "T153"
+  ],
+  "status": "DESIGN_DOCUMENTED",
+  "candidateBaseline": "8ba2f19",
+  "officialAtReview": {
+    "game": "v0.404.1",
+    "cards": "v0.35.0"
+  },
+  "roleAndMulligan": {
+    "reference": "noHero123/silverfish",
+    "inputs": [
+      "cardRoles",
+      "startingDeckRoleCounts",
+      "observedOpponentClass",
+      "coinTiming",
+      "companionCards",
+      "duplicateRoles",
+      "earliestLegalTurn"
+    ],
+    "drawSamples": 0
+  },
+  "drawSampling": {
+    "reference": "peter1591/hearthstone-ai",
+    "preDrawAction": "commit action and target across samples",
+    "postDrawAction": "choose using revealed information",
+    "unknownPoolFallback": "baseline",
+    "policyRandomIndependent": true
+  },
+  "research": {
+    "reference": "tehqin/EvoStone",
+    "fixedDeckPolicyDelta": "S01-S00",
+    "fixedPolicyDeckDelta": "S10-S00",
+    "interaction": "(S11-S10)-(S01-S00)",
+    "firstStage": "fixed decks A/B/C/D",
+    "promotion": "independent evidence required"
+  },
+  "pending": [
+    "calibrated weights",
+    "sample and CPU budgets",
+    "new implementation evidence",
+    "formal holdout",
+    "promotion"
+  ]
+}

@@ -3935,6 +3935,15 @@
       "status": "DOCUMENTED",
       "doc": "cards/d406-design-priorities.md",
       "acceptance": "어그로 전장 교환과 컨트롤의 방치 비용을 카드별 설계에서 비교한다."
+    },
+    {
+      "id": "T153",
+      "decisionId": "D409",
+      "area": "AI",
+      "title": "Silverfish·드로우 표본화·EvoStone의 웨이룬 적용 명세",
+      "status": "DOCUMENTED",
+      "doc": "ai/d409-silverfish-draw-evostone.md",
+      "acceptance": "B·C의 독립 입력·예외·장면과 덱·정책 효과의 별도 판정 명시. T139·T151 구현·검증 상태 유지."
     }
   ]
 }
