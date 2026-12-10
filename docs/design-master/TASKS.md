@@ -865,3 +865,5 @@ T157 · D414 · REQUESTED · 403종 시작 환경과 패치별 연구 승계. T1
 T158 · D415 · REVIEW_REQUIRED · 비공식판은 현금 유도 없이 일반 플레이로 수집을 완성한다. 지역과 직업 획득 속도 수치는 별도 승인 전 시안이다. [속도 설계](adventure/d415-free-collection.md)
 
 T139·T140·T151·T153·T157 · 코덱스 개발장 1, 연구 브랜치 `codex/ai-approved-pool-dec10`, 기획 기준 `ba9ed29`, 기존 후보 `8ba2f19`에서 승인 풀 연구·검증을 이어간다.
+
+T156·T158 · 코덱스 개발장 1 · `codex/t156-regional-adventure` · `68e2a68` 기준으로 D413 홈·조우와 D415의 후보 수치를 검증한다. T157 AI 연구 담당과 구현 경로는 유지한다.

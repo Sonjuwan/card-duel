@@ -3976,10 +3976,17 @@
       "id": "T156",
       "decisionId": "D413",
       "area": "모험·UI",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "title": "공개 모험 메뉴 교체와 무작위 전용덱·확률 표시",
       "doc": "adventure/d413-regional-adventure.md",
-      "acceptance": "직접 공개 홈에서 진입하여 확률 표시·추첨, 실제 사용·승리 보상·구 저장 호환과 등급별 덱 강도를 검증한다."
+      "acceptance": "직접 공개 홈에서 진입하여 확률 표시·추첨, 실제 사용·승리 보상·구 저장 호환과 등급별 덱 강도를 검증한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t156-regional-adventure",
+        "designCommit": "68e2a687c3542392035f8e8ee21e39f725a4fcca",
+        "status": "IN_PROGRESS",
+        "scope": "D413 홈·9지역·실제 조우와 저장 검증"
+      }
     },
     {
       "id": "T157",
@@ -4004,7 +4011,14 @@
       "area": "수집·직업 성장",
       "title": "비공식판 획득 속도 수치안",
       "doc": "adventure/d415-free-collection.md",
-      "acceptance": "수치 승인 후 조우·실제 승리와 직업 해금 시간을 구분해서 검증한다."
+      "acceptance": "수치 승인 후 조우·실제 승리와 직업 해금 시간을 구분해서 검증한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t156-regional-adventure",
+        "designCommit": "68e2a687c3542392035f8e8ee21e39f725a4fcca",
+        "status": "IN_PROGRESS",
+        "scope": "D415 미승인 획득 속도와 직업 XP의 후보 검증"
+      }
     }
   ]
 }
