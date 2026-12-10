@@ -1,0 +1,260 @@
+{
+  "kind": "development smoke, not independent review",
+  "catalog": "v0.35.0.json",
+  "catalogHash": "5b2b49120a02c3112e68e336acbd498f1576be3eebe24949d658dd8381009a3a",
+  "nodeLimit": 36,
+  "policyVersion": 2,
+  "turnCap": 36,
+  "arms": [
+    {
+      "arm": "A",
+      "completed": 6,
+      "capped": 0,
+      "score": 1,
+      "medianMs": 5.164346000000023,
+      "p95Ms": 27.088774999999714
+    },
+    {
+      "arm": "B",
+      "completed": 6,
+      "capped": 0,
+      "score": 1,
+      "medianMs": 5.276102000003448,
+      "p95Ms": 28.350156999998944
+    },
+    {
+      "arm": "C",
+      "completed": 6,
+      "capped": 0,
+      "score": 1,
+      "medianMs": 7.0739370000001145,
+      "p95Ms": 33.73253900000054
+    },
+    {
+      "arm": "D",
+      "completed": 6,
+      "capped": 0,
+      "score": 1,
+      "medianMs": 6.2269539999997505,
+      "p95Ms": 31.305472999999438
+    }
+  ],
+  "matches": [
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 16,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 16,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 16,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 16,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 15,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 15,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 15,
+      "decisions": 24
+    },
+    {
+      "scenario": "early-pressure",
+      "seed": 39923,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 15,
+      "decisions": 24
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 20,
+      "decisions": 35
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 20,
+      "decisions": 35
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 20,
+      "decisions": 35
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 20,
+      "decisions": 35
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 22,
+      "decisions": 47
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 22,
+      "decisions": 47
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 22,
+      "decisions": 47
+    },
+    {
+      "scenario": "slow-control",
+      "seed": 7811,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 22,
+      "decisions": 47
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 20,
+      "decisions": 48
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 20,
+      "decisions": 48
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 20,
+      "decisions": 48
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 20,
+      "decisions": 48
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 15,
+      "decisions": 33
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 15,
+      "decisions": 32
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 15,
+      "decisions": 32
+    },
+    {
+      "scenario": "board-to-damage",
+      "seed": 5483,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 15,
+      "decisions": 33
+    }
+  ]
+}

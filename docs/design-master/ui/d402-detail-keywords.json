@@ -18,5 +18,19 @@
     },
     "ogre": {}
   },
-  "status": "설계 확정·미구현"
+  "status": "정식 배포·공개 검증",
+  "verification": {
+    "gameVersion": "v0.404.1",
+    "cardVersion": "v0.35.0",
+    "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+    "sourceCommit": "58e06c13e3db4d0764126c81d40ed47bdddaf271",
+    "deploymentCommit": "74d1857e0eb03ac75539cfa75ef46ab4c2432a8d",
+    "branch": "release/v0.404.1",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "a73d34a194479644247d3a193c452dd7bddd868858dd490aecafbcca6972fd89",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48567852030",
+    "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
+    "recordId": "I261",
+    "tests": "전체 회귀 1,193, PWA 23, 공개 상세 동작 3개를 통과했다. 운영 파일 27개가 정식 패키지와 일치했다. v0.404.0에서 만든 초원길 진행 전투를 v0.404.1 업데이트 뒤 오프라인 재실행해 체크포인트가 동일함을 확인했다."
+  }
 }

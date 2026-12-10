@@ -1,0 +1,1812 @@
+{
+  "orderCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+  "comparedSource": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+  "items": [
+    {
+      "id": "T001",
+      "decisionId": "D101",
+      "title": "기본·오리지널 기존 카드 콘셉트·이름·삽화",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "implementation": {
+        "branch": "codex/t030-six-battle-tutorial",
+        "commit": "7f44183a4ec8a2e8a8308689dc4cd615b44bb7ac",
+        "tests": "카탈로그 607장, AI 챔피언 2개, 체크섬 6개 일치",
+        "deployment": "v0.363.0 dawn-playtest · gh-pages@c5d1a8fc0a46ed506e8a705a00a6f8b21cf47ef4",
+        "designBaseline": "c54a6232e7fae641389633c243b319c7c3372f86"
+      },
+      "acceptance": "기존 전투 스펙과 ID 보존. 콘셉트·이름·삽화 및 지역 연결을 검토하고 스테이지에 인계.",
+      "existingRecords": [],
+      "review": "T143의 공용 135종 이름·별칭 후보와 대조했다. 원화 48종 재구성과 22종 신규 제작을 추적한다."
+    },
+    {
+      "id": "T002",
+      "decisionId": "D011",
+      "title": "웨이룬 이름·세계관 및 캐릭터 세부 검토",
+      "status": "IN_PROGRESS",
+      "doc": "WORLD_DESIGN.md",
+      "assignment": {
+        "owner": "이 채팅의 코덱스 개발장",
+        "scope": "D304·D308·D313·D320 챕터 1 확정 대본의 게임 연결",
+        "branch": "codex/chapter-one-story-audio-art",
+        "designCommit": "2b4a7d4a5ca5c61f7701cd47234232067b695f6e",
+        "status": "VERIFIED"
+      },
+      "implementation": null,
+      "acceptance": "D069 다섯 원칙 기록 완료. 대표 조직명·문양·세부 출현 장소·인물·카드 연결과 기존 저장 호환 기준 대조. D070 여섯 기준 및 D071 Q2-1·Q3-1 확정. 개별 소유·소속과 조직명·문양 검토 D084 설정 DB의 승인 범위를 카드·인물·지역 ID로 인계. D313으로 챕터 1의 지역별 장면·요약·대사·카드·미술·사운드와 짧은 경기 경로를 함께 구체화한다. D319·D320로 변경 수비대와 부족의 소집 관계, 챕터 1 대본·장면을 확정했다. 후속 카드가 바뀌면 연결 인물을 다시 대조한다.",
+      "existingRecords": [
+        {
+          "id": "I149",
+          "state": "DOCUMENTED",
+          "evidence": "prairie/d281-solo-traveler.json"
+        },
+        {
+          "id": "I151",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d283-warrior-identity.json"
+        },
+        {
+          "id": "I152",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d284-paladin-identity.json"
+        },
+        {
+          "id": "I172",
+          "state": "DOCUMENTED",
+          "evidence": "prairie/d304-chapter-one.json"
+        },
+        {
+          "id": "I175",
+          "state": "DOCUMENTED",
+          "evidence": "drafts/d304-chapter-one-turn-clues.md"
+        },
+        {
+          "id": "I177",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-04/v0393-chapter-one/README.md",
+          "deployment": {
+            "version": "v0.393.0",
+            "cardVersion": "v0.33.0",
+            "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+            "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+            "release": "bded5b31592a49a4df21f7cd758382494a8a5a08536bfdea0f7043c4569f033c",
+            "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
+          }
+        },
+        {
+          "id": "I182",
+          "state": "DOCUMENTED",
+          "evidence": "drafts/d312-opening-and-stage-summaries.md"
+        },
+        {
+          "id": "I188",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d283-warrior-identity.json"
+        },
+        {
+          "id": "I213",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-04/v0393-chapter-one/README.md",
+          "deployment": {
+            "version": "v0.393.0",
+            "cardVersion": "v0.33.0",
+            "sourceCommit": "3775a7cd421eeb8ac2abf17f2dd22384e10b58de",
+            "deployCommit": "1e34831aee52c11425d83b79388f2e4c1a2f08a5",
+            "release": "bded5b31592a49a4df21f7cd758382494a8a5a08536bfdea0f7043c4569f033c",
+            "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "evidence": "verification/2026-12-04/v0393-chapter-one/README.md"
+          }
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T004",
+      "decisionId": "D028",
+      "title": "v4 연구 데이터 버전별 통계 및 연구 단위 표본",
+      "status": "PAUSED",
+      "doc": "AI_DESIGN.md",
+      "implementation": {
+        "branch": "feature/research-v4 (로컬 확인)",
+        "commit": "2394a3ce64b3d6d1bc421e2488b592b72068012d",
+        "tests": "node --test apps/cli/test/research-statistics.test.ts apps/cli/test/research-v4.test.ts apps/cli/test/research-v2.test.ts (27 통과, Linux)",
+        "deployment": "독립 Windows ZIP 제공; 사용자 기기 실기 및 게임 배포 미확인",
+        "designBaseline": "24af796"
+      },
+      "acceptance": "알고리즘·카드·연구·세션·기간 분리, 공통 예산 비교, 구형 기록 보존, Windows 실기; 실제 Windows V4 리비전, 카드 교차 필터, 연구 신규·계승·재사용·유효 데이터/CPU 및 사이클 617 귀속 확인; AI_DESIGN.md의 대시보드 요약·근거·HTML/JSON/CSV 검증",
+      "existingRecords": [],
+      "review": "별도 연구의 기존 통계·체크포인트를 유지했다. 신규 AI 후보로 재시작하지 않았다."
+    },
+    {
+      "id": "T005",
+      "decisionId": "D064",
+      "title": "기존 UI 보존형 전체 화면 가독성·모험 흐름 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "UI_DESIGN.md",
+      "implementation": {
+        "branch": "codex/t005-navigation-finish",
+        "commit": "5b38af671f4148e5130a62fdfb9866b872480723",
+        "baseCommit": "ed6b54ca25424ea2c1d8a92977eb0d61655afe9c",
+        "designCommit": "1e067957df47c6e0debb2e349e6201a4298fdc74",
+        "version": "v0.365.0",
+        "cardVersion": "v0.31.0",
+        "tests": "타입 검사, 관련 회귀 34/34, 튜토리얼 규칙 13/13, Chromium 통합·덱 알림·카드책 3/3, 모험·투기장 5/5, 튜토리얼 6/6(실제 브라우저 조작 6경기 완주 포함) 통과. 640×300·844×390·1024×768·1280×800, 알림 별도 1366×768. 릴리스 데이터 607 카드·챔피언 2개·체크섬 6개 및 PWA 패키지 313658b91532 무결성 통과.",
+        "deployment": "공개 v0.365.0에서 v0.364.0의 30장 복제 덱과 진행 중 모험 저장을 복원했다. 전투 진입·결과·복귀와 선택한 15번 스테이지로 뒤로가기를 확인했다. 정식 v0.357.0과 ui-preview 자산 보존 확인.",
+        "deploymentCommit": "89f4acaf2b9e6fde7e2aa15989215a16a2f6bc5a",
+        "publicUrl": "https://sonjuwan.github.io/card-duel/dawn-playtest/",
+        "stableUrl": "https://sonjuwan.github.io/card-duel/ui-preview/"
+      },
+      "acceptance": "D072 휴대폰 가로 카드도감·덱메이커 1행×4장 및 D019 큰 UI 2행×4장. 카드 비율, 효과 가독성, 페이지 이동, 덱 추가·제거, 가로 터치 검증. 기존 D034–D044/D049/D052 및 D062–D064 적용. D145 수량 하단 중앙과 카드 크기를 640×300·844×390 및 큰 UI에서 검증.",
+      "existingRecords": [],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T008",
+      "decisionId": "D016",
+      "title": "제1확장 153종 보존·통합 및 후속 기획",
+      "status": "PAUSED",
+      "doc": "EXPANSION_DESIGN.md",
+      "implementation": null,
+      "acceptance": "별도 세트/테마/검증/승인",
+      "existingRecords": [
+        {
+          "id": "I166",
+          "state": "DOCUMENTED",
+          "evidence": "expansion-theme-policy.json"
+        },
+        {
+          "id": "I171",
+          "state": "DOCUMENTED",
+          "evidence": "expansion-story-continuity.json"
+        }
+      ],
+      "review": "보류를 유지한다. 기존 후보·확장 자료를 변경하지 않았다."
+    },
+    {
+      "id": "T009",
+      "decisionId": "D021",
+      "title": "보상의 길 순차 진행 및 보상 UI 확인",
+      "status": "REQUESTED",
+      "doc": "PROGRESSION_DESIGN.md",
+      "implementation": null,
+      "acceptance": "순차 경로·전설 원자적 묶음·현행 등급 XP·기존 저장 보존 및 확장 접근 제한을 대조",
+      "existingRecords": [],
+      "review": "기존 보상 구현은 유지했다. D391의 기존 첫 격파 보상 이전 정책과 희귀도·직업 보상표가 필요하다."
+    },
+    {
+      "id": "T010",
+      "decisionId": "D015",
+      "title": "기획 관리소와 원본 카드 DB 및 검사",
+      "status": "DOCUMENTED",
+      "doc": "README.md",
+      "implementation": null,
+      "acceptance": "기획 브랜치 파일 검증",
+      "existingRecords": [],
+      "review": "기존 동기화·관리 근거를 유지한다. 이번 실행에서 한 작업은 통합 검증 기록에 등록한다."
+    },
+    {
+      "id": "T011",
+      "decisionId": null,
+      "title": "다른 채팅 확정 내용의 누락/충돌 점검",
+      "status": "IN_PROGRESS",
+      "doc": "HANDOFF_PROTOCOL.md",
+      "implementation": null,
+      "acceptance": "채팅별 원문/추가 결정 인계 수집",
+      "existingRecords": [],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T013",
+      "decisionId": "D309",
+      "title": "전투 효과음 품질 개선",
+      "status": "REQUESTED",
+      "doc": "ART_SOUND_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 전투 효과음 품질 개선의 구현 또는 남은 검증"
+      },
+      "implementation": null,
+      "acceptance": "기존 효과음과 개선안을 같은 전투 장면에서 청음해 무기 타격·방패 방어·하수인 소환의 재질과 타격 강도 차이를 확인한다. 명중 연출 동기화, D265 턴 전환음 및 기존 무음·음량 설정을 확인한다.",
+      "existingRecords": [
+        {
+          "id": "I178",
+          "state": "REQUESTED",
+          "evidence": "audio/d309-combat-sound.json"
+        }
+      ],
+      "review": "공개 v0.404.1의 PC·가로 세 크기에서 카드 사용음과 무음·말풍선 회귀 4개를 다시 통과했다. 개별 개선안·실기 청음은 남았다."
+    },
+    {
+      "id": "T014",
+      "decisionId": "D027",
+      "title": "V4 독립 실행·독립 심사·재부팅 및 장시간 검증",
+      "status": "PAUSED",
+      "doc": "AI_DESIGN.md",
+      "implementation": {
+        "branch": "feature/research-v4 (로컬 확인)",
+        "commit": "90e028a5e73af48ec4f950fad81d3d981f576e40",
+        "tests": "Linux 저장 4→8경기, 동일 조건 연속 8경기와 일치",
+        "deployment": "독립 Windows ZIP 제공; 게임 배포 미확인",
+        "designBaseline": "24af796"
+      },
+      "acceptance": "실제 Windows 저장 재개와 자원 계측, 동일 조건 독립 검증, 챔피언 보존; 기존 카드 반영 기능 보존, V4 시험값의 동일 CPU 시간 비교 및 챔피언 보호",
+      "existingRecords": [],
+      "review": "보류를 유지한다. 기존 후보·확장 자료를 변경하지 않았다."
+    },
+    {
+      "id": "T021",
+      "decisionId": "D050",
+      "title": "중후반과 보스 난이도 및 변형별 독립 검증",
+      "status": "IN_PROGRESS",
+      "doc": "AI_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 중후반과 보스 난이도 및 변형별 독립 검증의 구현 또는 남은 검증"
+      },
+      "implementation": null,
+      "acceptance": "자기대전 및 실제 인간 플레이 근거 구분, 구간/덱/선후공·독립 시드별 확인, 승인 카드 유지",
+      "existingRecords": [],
+      "review": "D389/T133의 모험 30개와 투기장 50개 생성 검증을 재사용했다. 사람 플레이의 체감과 보스 변형별 시험이 남았다."
+    },
+    {
+      "id": "T022",
+      "decisionId": "D054",
+      "title": "이 채팅의 확정 기준 동기화 및 이후 인계",
+      "status": "DOCUMENTED",
+      "doc": "HANDOFF_PROTOCOL.md",
+      "implementation": null,
+      "acceptance": "확정·미확정·폐기 분리, 코드·데이터 변경 없이 원격 기획 브랜치 커밋",
+      "existingRecords": [
+        {
+          "id": "I156",
+          "state": "BASELINE",
+          "evidence": "CODEX_WORKFLOW.md"
+        }
+      ],
+      "review": "기존 동기화·관리 근거를 유지한다. 이번 실행에서 한 작업은 통합 검증 기록에 등록한다."
+    },
+    {
+      "id": "T023",
+      "decisionId": "D053",
+      "title": "새 모험의 정식 승격 전 검증",
+      "status": "REVIEW_REQUIRED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "implementation": null,
+      "acceptance": "중후반 난이도와 보스 검증, 실제 공개 버전 및 기능 대조",
+      "existingRecords": [],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T025",
+      "decisionId": "D067",
+      "title": "기본+오리지널 382종 연구 환경 확인",
+      "status": "PAUSED",
+      "doc": "AI_DESIGN.md",
+      "implementation": null,
+      "acceptance": "기존 가져오기 기능, 382 수집 ID·최신 해시·필수 토큰/효과 참조·덱 후보 검증, 535 환경과 연구 분리, 게임 카드/해금 불변; 실제 덱 생성과 교체 입구에서 382/535 집합과 엔진 생성/효과 참조 확인",
+      "existingRecords": [],
+      "review": "보류를 유지한다. 기존 후보·확장 자료를 변경하지 않았다."
+    },
+    {
+      "id": "T026",
+      "decisionId": "D054",
+      "title": "AI 분석 채팅 확정 기준과 관측 인계",
+      "status": "DOCUMENTED",
+      "doc": "AI_DESIGN.md",
+      "implementation": null,
+      "acceptance": "기존 D014/D025~D031 보존, D065~D067 보강, 제안·대체·증거 분리, 문서 전용 커밋",
+      "existingRecords": [],
+      "review": "기존 동기화·관리 근거를 유지한다. 이번 실행에서 한 작업은 통합 검증 기록에 등록한다."
+    },
+    {
+      "id": "T027",
+      "decisionId": "D068",
+      "title": "전투 분석 채팅의 10회 검토·명령 작성·원문 동기화",
+      "status": "DOCUMENTED",
+      "doc": "BATTLE_ANIMATION.md",
+      "implementation": null,
+      "acceptance": "사용자 원문과 조수 산출물 분리, 기존 승인·로컬 구현 보존, 확정/추가 검토/대체 이력 연결, 문서 전용 원격 커밋",
+      "existingRecords": [],
+      "review": "기존 동기화·관리 근거를 유지한다. 이번 실행에서 한 작업은 통합 검증 기록에 등록한다."
+    },
+    {
+      "id": "T028",
+      "decisionId": "D068",
+      "title": "전투 추가 정책·튜닝과 승인 범위 대조",
+      "status": "REVIEW_REQUIRED",
+      "doc": "BATTLE_ANIMATION_PROPOSALS.md",
+      "implementation": null,
+      "acceptance": "승인 D056–D061 보존, 전장 진동 현황과 도입 구분, 추가 정책 및 이미 수행한 회귀 증거 대조, 필요한 실기·청취·최신 통합 확인을 T006과 연결",
+      "existingRecords": [],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T029",
+      "decisionId": "D112",
+      "title": "플레이어블 중장갑 바다 해적의 포격과 방어도 설계",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "implementation": {
+        "branch": "codex/t029-pirate-playtest",
+        "commit": "37047732bf4aa11b987083a6e12de81b051705f4",
+        "designCommit": "032a4557e292e933c7a0f1d531e5805b4ca31563",
+        "tests": "최종 후보 타입 검사·웹 빌드·해적 집중 14건. 전체 회귀 1,128건 통과. 직전 후보 솔로 빌드 및 Chromium 저장·재접속·모험·보상 7건 통과. 합성 일반·모험 덱 각 30장 유지 및 활성 카탈로그 607개·AI 챔피언 2개·체크섬 6개 확인.",
+        "deployment": "isolated CLI candidate"
+      },
+      "acceptance": "D112 승인 명세에 따른 격리 시험전 및 2·5·6번 검증 인계.",
+      "existingRecords": [],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T031",
+      "decisionId": "D104",
+      "title": "V4 기존 설계·실행·집계·판정 대조와 설명",
+      "status": "REQUESTED",
+      "doc": "AI_DESIGN.md",
+      "implementation": null,
+      "acceptance": "D105에 따라 V4의 개발 목적·변경 근거·초기 시험값·성과 기준을 원문에 연결한 설명과 기준표를 먼저 작성한다. 이후 D104의 실행 증거를 대조하고 구현 여부와 미확인 지점을 설명한다.",
+      "existingRecords": [],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T032",
+      "decisionId": "D106",
+      "title": "덱 전략 적응형 AI·덱 연구 재설계",
+      "status": "IN_PROGRESS",
+      "doc": "AI_DESIGN.md",
+      "implementation": {
+        "branch": "codex/t032-research-sync",
+        "commit": "d3ed126c51f9c918cc457c99843610d222863b0e",
+        "tests": "타입 검사 및 연구·엔진 23/23, Linux Chromium, 로컬 Git 원격, Windows ZIP 원본 체크포인트 승계",
+        "deployment": "https://github.com/Sonjuwan/card-duel/actions/runs/46693805444/artifacts/15511687350",
+        "designBaseline": "397fb3f0071c5fc28142d087645b816002215858"
+      },
+      "acceptance": "네 덱 유형의 상대별 대응, 공개 정보 기반 상대 유형 예측, 단계 선별, 복수 모델의 공유·발전, 실용적인 독립 검증, 오프라인 노트북 UI의 제어·진척·카드풀 선택 설계. 신규 연구는 AI 지능 및 덱 평가로 한정. T032 초반 연구는 코덱스가 직접 실행한다. 기존 연구 기록을 이어서 실험하고 결과를 분석해 다음 수정과 재실험까지 진행한다. 사용자가 반복마다 결과를 전달하거나 새 실행판을 받아 돌리는 절차를 생략한다.",
+      "existingRecords": [],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T034",
+      "decisionId": "D241",
+      "title": "튜토리얼 장면 개편과 전투 손패 주문 공격력 표시",
+      "status": "IN_PROGRESS",
+      "doc": "TUTORIAL_DESIGN.md",
+      "assignment": {
+        "owner": "코덱스 개발장 (이 채팅)",
+        "scope": "D243 텍스트 선택·검색 패널 검증",
+        "branch": "codex/d287-workshop-1-10",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "status": "WAITING_FOR_DEVICE",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "pending": [
+        "D243 실제 Android Chrome의 텍스트 선택과 Google 검색 패널 재현 및 수정. 물리 기기와 iOS Safari는 별도 검증 대기.",
+        "D231 실제 CPU 시간과 AI 독립 행동 간격의 상황별 기기 측정 및 각 속도에서 같은 상태·시드의 경기 재생 비교. 기존 로컬 AI는 앞 연출 대기를 적용했다."
+      ],
+      "acceptance": "1탄 가로 결과의 라벨·대비·버튼 경계 입력. 2탄 전장 정리와 8/8 및 화염구 마무리. 4탄 두 위협 정리·8/8 표시·정확한 승리와 재도전. 5탄 손패와 모든 튜토리얼의 빈 주문 10마나. 6탄 멀리건·드로우·손패 표식·완료·기존 저장. 공통 주문력 연출과 모바일 실기 검색 패널 재현. 새 저장 1~6탄과 기존 완료·카드 보유 기록을 검증한다.",
+      "existingRecords": [],
+      "review": "공식 빌드의 전체 회귀에서 기존 튜토리얼 테스트 결과를 재사용했다. 실기 선택창·가로 화면 및 진행 재검증이 남았다."
+    },
+    {
+      "id": "T035",
+      "decisionId": "D245",
+      "title": "전투 준비·타격 시간과 연속 카드 재생",
+      "status": "IN_PROGRESS",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 전투 준비·타격 시간과 연속 카드 재생의 구현 또는 남은 검증"
+      },
+      "pending": [
+        "D231 실제 CPU 시간과 AI 독립 행동 간격의 상황별 기기 측정 및 각 속도에서 같은 상태·시드의 경기 재생 비교. 기존 로컬 AI는 앞 연출 대기를 적용했다.",
+        "도발·돌진과 개별 전투 효과 전부의 시청각 동기 실기 측정."
+      ],
+      "acceptance": "PC와 640×300·844×390에서 카드 공개 3.8초 이상과 A→B→C→턴 종료 검증. 도발·돌진 표식 획득과 사운드 동기 확인. 공격 준비·투사체·광역기·피격 흔들림·사망과 후속 효과의 실제 프레임 순서 확인. 신비한 화살 기본 3발 약 5.2초, 반복 대상과 처치·주문력 조건, 비밀 인터럽트·AI 연속 행동 검증. 기존 저장 복원과 조작·튜토리얼 회귀.",
+      "existingRecords": [],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T039",
+      "decisionId": "D254",
+      "title": "전투 투사체",
+      "status": "IN_PROGRESS",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 전투 투사체의 구현 또는 남은 검증"
+      },
+      "verification": "마법사·사냥꾼·해적 영능 투사체 9조건 통과",
+      "pending": [
+        "개별 카드 원본 재생과 발동 효과 전수 검증"
+      ],
+      "acceptance": "마법사 영웅 능력을 포함해 본편의 모든 투사체 연출을 하스스톤의 대응 효과와 비교해 제작한다. 주문·영웅 능력·원거리 공격·하수인 및 발동 효과에서 투사체가 필요한 경우 발사점에서 실제 대상까지 비행과 명중을 표시한다.",
+      "existingRecords": [
+        {
+          "id": "I127",
+          "state": "DOCUMENTED",
+          "evidence": "IMPLEMENTATION_STATUS.md · I127",
+          "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+          "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T044",
+      "decisionId": "D259",
+      "title": "영웅 근접 무기 준비 동작",
+      "status": "IN_PROGRESS",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 영웅 근접 무기 준비 동작의 구현 또는 남은 검증"
+      },
+      "verification": "영웅 근접 무기 준비 방향을 전진으로 변경",
+      "pending": [
+        "세 화면에서 스킬별 전체 실측"
+      ],
+      "acceptance": "영웅 근접 무기 공격 준비는 하스스톤 무기 연출을 참고해 영웅이 표적 쪽으로 먼저 전진한 뒤 잠깐 멈추고 빠르게 타격한다. 준비 중 뒤로 밀리는 동작을 제거한다. D247·D249 시간 기준 안에서 적용한다.",
+      "existingRecords": [
+        {
+          "id": "I132",
+          "state": "DOCUMENTED",
+          "evidence": "IMPLEMENTATION_STATUS.md · I132",
+          "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+          "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T045",
+      "decisionId": "D260",
+      "title": "하수인 공격 예약과 준비 자세",
+      "status": "IN_PROGRESS",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "owner": "코덱스 개발장 (이 채팅)",
+        "scope": "D260·D290 예약 공격의 복귀·사망 퇴장 경계",
+        "branch": "codex/d287-workshop-1-10",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "status": "COMPLETED",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "verification": "기존 예약 순번·준비 표시 유지 및 준비 경과 시간을 차감",
+      "pending": [
+        "연속 예약·비밀·취소 전체 시청각 실측"
+      ],
+      "acceptance": "하스스톤을 참고해 하수인 근접 공격 예약 순서를 숫자로 표시한다. 예약이 접수된 각 하수인은 앞 공격 중에도 즉시 뒤로 물러나 멈춘 자세로 대기한다. 단독 공격도 후퇴→정지→돌진으로 구분한다. 자기 차례에는 이미 마친 준비를 반복하지 않고 돌진한다. 준비는 겹칠 수 있고 돌진·명중·피해와 후속 판정은 예약 및 엔진 사건 순서를 따른다. 취소·사망 시 해당 예약 표시와 대기 자세를 해제한다.",
+      "existingRecords": [
+        {
+          "id": "I133",
+          "state": "DOCUMENTED",
+          "evidence": "IMPLEMENTATION_STATUS.md · I133",
+          "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+          "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0"
+        },
+        {
+          "id": "I159",
+          "state": "REQUESTED",
+          "evidence": "battle/d288-d293-playtest.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T046",
+      "decisionId": "D261",
+      "title": "시작 대사 완료 후 멀리건",
+      "status": "PAUSED",
+      "doc": "BATTLE_ANIMATION.md",
+      "verification": "시작 대사 재생 상태를 기다린 뒤 다음 단계로 전환",
+      "pending": [
+        "D335 음성 임시 중지 기간의 말풍선 및 행동 순서 검증은 T088에 기록"
+      ],
+      "acceptance": "D192의 양쪽 영웅 시작 대사는 한 번에 한 명씩 끝까지 재생한다. 앞 대사가 끝난 뒤 다음 대사를 시작하고 마지막 대사가 끝난 뒤 멀리건 화면을 연다. 화면 전환으로 대사 끝이 잘리거나 두 대사가 겹치지 않아야 한다.",
+      "existingRecords": [
+        {
+          "id": "I134",
+          "state": "DOCUMENTED",
+          "evidence": "IMPLEMENTATION_STATUS.md · I134",
+          "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+          "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0"
+        }
+      ],
+      "review": "보류를 유지한다. 기존 후보·확장 자료를 변경하지 않았다."
+    },
+    {
+      "id": "T049",
+      "decisionId": "D264",
+      "title": "턴 전환과 무기·영능 조준",
+      "status": "IN_PROGRESS",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 턴 전환과 무기·영능 조준의 구현 또는 남은 검증"
+      },
+      "verification": "턴 전환 배너와 전환음 분리, 영능 발사점·무기 조준 적용",
+      "pending": [
+        "실기기 전환음·연출 동기 확인"
+      ],
+      "acceptance": "보통 속도에서 이전 턴의 마지막 행동·종료 효과 뒤 중앙에 내 턴 또는 상대 턴 배너를 200ms 등장, 600ms 정지, 200ms 퇴장으로 재생한다. 별도 대기 없이 이후 턴 시작 효과·드로우를 판정 순서대로 보여주고 AI 첫 행동을 이어간다. 양쪽 턴에 같은 규칙을 적용한다. 마지막 행동·종료 효과 뒤 낮은음, 다음 턴 배너 등장 시 높은음을 낸다. 두 음의 정확한 간격은 타격음·드로우음과 함께 청음해 조정한다. 영웅 근접 무기 대상 선택은 영웅에서 대상으로 이어지는 화살표, 원거리 무기는 발사점에서 대상으로 이어지는 조준선으로 표시한다. 투사체형 영웅 능력은 영능 버튼에서 실제 표적으로 발사한다. 대상 지정형은 버튼에서 조준하고, 무작위 대상형도 같은 발사점에서 판정된 표적으로 발사한다.",
+      "existingRecords": [
+        {
+          "id": "I137",
+          "state": "DOCUMENTED",
+          "evidence": "IMPLEMENTATION_STATUS.md · I137",
+          "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+          "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T050",
+      "decisionId": "D268",
+      "title": "도발 방패 완성 동기",
+      "status": "IN_PROGRESS",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t119-t126-prairie-follow-up",
+        "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+        "status": "VERIFICATION_IN_PROGRESS",
+        "scope": "승인된 도발 방패 완성 동기의 구현 또는 남은 검증"
+      },
+      "verification": "도발 테두리가 닫힌 후 기존 금속음을 재생하도록 연결",
+      "pending": [
+        "화면·소리의 물리 기기 동기"
+      ],
+      "acceptance": "D245 도발 획득 연출의 남은 구현을 진행한다. 800~1000ms 동안 방패 테두리가 닫히는 동작을 분명히 보여주고 완성 순간에 금속음을 동기화한 뒤 화면·음향을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I138",
+          "state": "DOCUMENTED",
+          "evidence": "IMPLEMENTATION_STATUS.md · I138",
+          "sourceCommit": "a46388301b870b5dc182db057083a42937815cec",
+          "deploymentCommit": "83b1a81644e07ee173ce62c4eb873767186824b0"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T054",
+      "decisionId": "D280",
+      "title": "전장 하수인과 손패 삽화 가독성",
+      "status": "REVIEW_REQUIRED",
+      "doc": "UI_DESIGN.md",
+      "assignment": {
+        "owner": "코덱스 개발장 (이 채팅)",
+        "scope": "D280 기존 e593b45의 후보 검증 및 실기 확인 대기",
+        "branch": "fix/t054-battle-readability",
+        "designCommit": "347cc477c4eb0bb72517a29a012aa0fff7fb3288",
+        "status": "WAITING_FOR_DEVICE",
+        "result": "verification/2026-12-04/v0383-official/README.md"
+      },
+      "acceptance": "큰 화면과 가로 모바일에서 중앙 무늬와 하수인 윤곽이 함께 보이고, 하수인 7장이 나란할 때 각 공·체 배지의 주인이 분명하다. 손패에서 직업색 테두리와 사용 가능 표시를 함께 읽을 수 있고, 같은 크기의 삽화 칸에서 동물·무기·인물의 주요 윤곽을 알아볼 수 있다.",
+      "existingRecords": [
+        {
+          "id": "I148",
+          "state": "REQUESTED",
+          "evidence": "ui/d280-battle-readability.json"
+        },
+        {
+          "id": "I153",
+          "state": "IMPLEMENTED",
+          "evidence": "verification/2026-12-03/t054-fix/README.md"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T055",
+      "decisionId": "D311",
+      "title": "기본판 9종족과 소수 공용 악마·토템",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "기본·오리지널의 기존 공용 악마를 포함해 두 종족의 공용 장수를 소수로 설계한다. 동종 하수인을 넣지 않은 덱에서 독립 채용 근거를 제시하고 개별 장수·효과·해금을 확정한 뒤 반영한다.",
+      "existingRecords": [
+        {
+          "id": "I150",
+          "state": "REQUESTED",
+          "evidence": "cards/d282-base-tribes.json"
+        },
+        {
+          "id": "I154",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d285-class-identity.json"
+        },
+        {
+          "id": "I155",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d282-base-tribes.json"
+        },
+        {
+          "id": "I165",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d282-base-tribes.json"
+        },
+        {
+          "id": "I180",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d282-base-tribes.json",
+          "sourceCommit": "b9c1fc57a69e0a79009f385c239dff753289d733"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T064",
+      "decisionId": "D301",
+      "title": "노즈도르무 교체와 저장 호환",
+      "status": "DESIGN_PENDING",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "대체 전설의 사양 확정 후 활성 풀·13스테이지 상대 덱과 초상·15스테이지 보상에 반영한다. 기존 획득·덱 저장 및 구 버전 AI 연구의 카드 식별을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I169",
+          "state": "REQUESTED",
+          "evidence": "cards/d301-nozdormu-replacement.json"
+        }
+      ],
+      "review": "기존 ID는 후보 자료에 보존했다. 기존 획득 권리·저장 이전의 정식 경로는 남았다."
+    },
+    {
+      "id": "T066",
+      "decisionId": "D305",
+      "title": "전사 기본·챕터 1 카드 4장 후속 밸런스 패치",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "승인 사양의 소집·단일 오른쪽 이웃·광란과 카드 ID·해금 호환을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I174",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d305-warrior-balance.json",
+          "sourceCommit": "99a836ed540941d235ab464516a2914f58a9a02c"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T068",
+      "decisionId": "D309",
+      "title": "AI 음성 프로그램에 입력할 지시문 작성",
+      "status": "PAUSED",
+      "doc": "ART_SOUND_DESIGN.md",
+      "acceptance": "음성 제작을 진행할 때 어시스턴트가 선택한 AI 음성 프로그램에 맞는 입력용 지시문을 작성한다. 챕터 1 일반 상대의 경우 D308 대본에서 해당 인물과 턴에 맞는 대사를 가져온다.",
+      "existingRecords": [],
+      "review": "보류를 유지한다. 기존 후보·확장 자료를 변경하지 않았다."
+    },
+    {
+      "id": "T071",
+      "decisionId": "D314",
+      "title": "성기사 창시합과 승인 카드 두 장 적용·검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "D314의 창시합과 D316 두 장의 승리·동점·패배, 무기 장착과 하수인 직접 플레이·효과 소환, 기존 덱과 기본·9스테이지 해금을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I183",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d314-paladin-joust.json"
+        },
+        {
+          "id": "I185",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d316-paladin-joust-cards.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T074",
+      "decisionId": "D318",
+      "title": "사냥꾼 기본 일제 사격 개편 적용·검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "기존 ID와 기본 해금을 보존하고 적 0·1·2·3기 이상, 중복 피격 방지, 영웅 제외와 주문력 판정을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I187",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d318-hunter-multishot.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T075",
+      "decisionId": "D321",
+      "title": "검투사의 장궁 비용 6 적용·검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "검투사의 장궁의 비용만 7에서 6으로 조정한다. 기존 카드 ID·해금·공격 중 면역, 저격의 현행 사양을 확인한다.",
+      "existingRecords": [
+        {
+          "id": "I190",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d321-hunter-longbow.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T076",
+      "decisionId": "D322",
+      "title": "선조 강림 의식·먼지 악령·갈래 번개 적용과 검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "아군 토템 사망 집계와 손패 최고 비용 하수인 소환, 먼지 악령·갈래 번개 과부하 (1), 기존 덱 ID와 해금을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I191",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d322-shaman-ritual-and-overload.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T077",
+      "decisionId": "D323",
+      "title": "마나 가속 시점 비교와 자연의 징표 승인안 적용·검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "D323의 적기·후반 효율을 비교한다. D324 자연의 징표의 빈 수정 1개와 하수인 +2/+3 선택, 효력의 분리, 마나 상한 및 5스테이지 해금을 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I192",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d323-mana-ramp-timing.json"
+        },
+        {
+          "id": "I193",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d324-druid-mark-of-nature.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T085",
+      "decisionId": "D332",
+      "title": "흑마법사 네 장 제물·악마 개편 적용 및 검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "기본 비용에 따른 제물 소환, 소환·직접 내기 차이, 두 악마의 턴 종료 효과와 지옥수호병 수치, 기존 해금·덱 호환을 검증한다. 임프 기본 비용은 별도 확인하고 생명력 흡수의 2코안은 제외한다.",
+      "existingRecords": [
+        {
+          "id": "I201",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d332-warlock-sacrifice.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T086",
+      "decisionId": "D333",
+      "title": "빅스펠 중심 마법사 카드 후보 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "고비용 주문의 사용 목적과 기존 카드의 차이를 제시한다. 카드별 비용·효과·슬롯 변경은 승인 후 반영한다.",
+      "existingRecords": [
+        {
+          "id": "I202",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d160-mage-big-spell.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T087",
+      "decisionId": "D334",
+      "title": "8/8 골렘의 교체 자리와 비용 판정 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "주문 사용이 없으면 이 효과의 할인은 0이다. 비용 변화가 없는 2·7·4코 주문을 차례로 사용하면 할인은 2·7·7이다. 같은 비용의 주문을 다시 사용해도 할인이 누적되지 않는다. 골렘의 기본 비용, 주문 비용을 세는 시점(기본 비용 또는 사용 시 비용), 교체할 수집 카드와 최종 이름은 미정이다.",
+      "existingRecords": [
+        {
+          "id": "I203",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d334-mage-highest-spell-golem.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T089",
+      "decisionId": "D336",
+      "title": "마법사 비밀 1종의 빅스펠 지원",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "D339에서 확정한 얼음 보호막 자리의 지원 효과와 발동 조건을 검토한다.",
+      "existingRecords": [
+        {
+          "id": "I205",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d160-mage-big-spell.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T090",
+      "decisionId": "D337",
+      "title": "카드 개편 후보와 마나 커브 검토 기준",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "후보마다 성능·채용 또는 콘셉트 근거, 서로 다른 활용 상황과 변경 전후 비용 분포를 검토한다.",
+      "existingRecords": [
+        {
+          "id": "I206",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d337-redesign-criteria.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T091",
+      "decisionId": "D338",
+      "title": "다섯 교체 후보의 역할과 비용 분포 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "D339에서 세 자리의 교체 방향을 확정했다. 냉기 돌풍과 환영 복제의 후보 판단은 별도 검토한다.",
+      "existingRecords": [
+        {
+          "id": "I207",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d160-mage-big-spell.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T092",
+      "decisionId": "D339",
+      "title": "지원 비밀과 대형 주문 두 장 사양 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "얼음 보호막을 빅스펠 지원 비밀로, 눈보라와 불덩이 작렬을 각각 다른 빅스펠로 교체한다. 적 전장 정리는 불기둥, 전체 빙결은 얼음 회오리가 맡는다. 세 대체 카드의 이름·비용·효과와 비밀 발동 조건은 미정이다. 냉기 돌풍과 환영 복제는 교체 후보로 남는다.",
+      "existingRecords": [
+        {
+          "id": "I208",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d160-mage-big-spell.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T093",
+      "decisionId": "D340",
+      "title": "불덩이 작렬 대체 주문의 선택 및 손패 판정 검토",
+      "status": "REVIEW_REQUIRED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "불덩이 작렬 대체 주문은 이번 게임에서 내가 사용한 서로 다른 주문 둘을 골라 각각 0코스트 복사본으로 손에 가져온다. 가져온 주문을 이후 턴에 각각 사용할 수 있게 한다.",
+      "existingRecords": [
+        {
+          "id": "I209",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d160-mage-big-spell.json"
+        }
+      ],
+      "review": "기록된 검토·결정 대기 항목을 유지한다. 별도 확정 근거 없이 적용하지 않았다."
+    },
+    {
+      "id": "T094",
+      "decisionId": "D341",
+      "title": "눈보라 대체 주문의 6코·단일 피해·정령 소환 검증",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "눈보라 자리는 6코 주문으로 적 하나에게 피해 4를 주고 4/4 정령 둘을 소환한다. 적 영웅도 대상으로 선택할 수 있다. 전장에 남은 자리와 적 영웅·하수인 대상 동작을 확인한다.",
+      "existingRecords": [
+        {
+          "id": "I210",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d160-mage-big-spell.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T095",
+      "decisionId": "D342",
+      "title": "심리 조작을 영혼의 형상으로 교체",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "사제 기본판 25장 중 심리 조작 한 장만 영혼의 형상으로 교체한다. 4코 영웅 주문으로 내 손의 하수인 하나를 골라 3/3 복사본을 전장에 소환한다. 원본은 손에 남고 복사본의 지속 능력이 적용되는지 확인한다. 다른 24장과 저장 호환을 보존한다.",
+      "existingRecords": [
+        {
+          "id": "I211",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d342-priest-spirit-form.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T096",
+      "decisionId": "D344",
+      "title": "9직업 복원안 적용 사양 대조·인계",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "직업별 확정값·기존 ID·25장·해금·저장 호환을 대조하고 미결 사양은 분리한다.",
+      "existingRecords": [
+        {
+          "id": "I214",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d344-nine-class-review.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T097",
+      "decisionId": "D345",
+      "title": "영혼의 투영 1/1 소환 및 추적 위치 이동",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "영혼의 투영은 3코 주문으로, 내 덱의 무작위 하수인 하나의 1/1 복사본을 소환한다. 영혼의 형상은 기존 4코·손에서 선택·3/3 그대로다. 추적으로 선택한 카드를 할인한 뒤 세 후보 가운데 덱 위에 가장 가까웠던 위치로 이동한다. D132의 기존 위치 유지 판정을 대체한다.",
+      "existingRecords": [
+        {
+          "id": "I215",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d345-projection-tracking.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T098",
+      "decisionId": "D346",
+      "title": "냉기 돌풍을 다음 주문 비용 절반 3코 1/1 하수인으로 교체",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "마법사 냉기 돌풍 자리를 3코 1/1 하수인으로 교체한다. 내가 다음에 사용하는 주문 한 장의 비용을 절반으로 줄이고, 결과가 소수이면 올림한다. 주문 비용 2·3·4·5·6·7 → 1·2·2·3·3·4. 기존 카드 자리·해금·덱 호환을 확인한다.",
+      "existingRecords": [
+        {
+          "id": "I216",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d346-mage-next-spell-half.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T099",
+      "decisionId": "D347",
+      "title": "룬 세공사 표기와 다음 주문 비용 계산 순서",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "D346 하수인의 이름은 룬 세공사다. 3코 1/1. 다음 주문의 다른 비용 보정을 계산한 뒤 그 비용을 절반으로 나눠 올림한다. 0코는 0코다.",
+      "existingRecords": [
+        {
+          "id": "I217",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d346-mage-next-spell-half.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T100",
+      "decisionId": "D348",
+      "title": "숨은 그물 교체",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "갈고리 투척 자리를 숨은 그물(기본, 2코 비밀)로 교체한다. 상대가 하수인을 낸 후, 모든 적 하수인을 포박한다.",
+      "existingRecords": [
+        {
+          "id": "I218",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d348-pirate-hidden-net.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T101",
+      "decisionId": "D350",
+      "title": "해적 주문 및 등급 조정",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "일제사격 3→2코, 선원소집 2→1코, 함포사격은 2코·적 하나에게 피해 5·지연 +2로 변경. 전리품 거인을 제외하고 해상보급을 일반으로 이동한다. 기본 빈자리의 신규 주문 세부안은 미확정.",
+      "existingRecords": [
+        {
+          "id": "I220",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d350-pirate-spell-revision.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T102",
+      "decisionId": "D351",
+      "title": "포박·지연·희귀 등급 개편",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "갈고리 선원은 전투의 함성으로 적 하수인 하나를 포박하고 이미 포박돼 있으면 대신 처치한다. 함포사격은 지연 +1, 함포 대일제사격은 일반 지연 +2로 두 번째 내 턴 시작에 발사한다. 해상보급은 희귀로 이동한다. 함포 대일제사격에도 함대 지휘관의 새 지연 즉시 발동 및 지연 감소 규칙을 적용한다. 다른 카드의 등급 이동은 미정이다.",
+      "existingRecords": [
+        {
+          "id": "I221",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d351-pirate-bind-and-delay.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T104",
+      "decisionId": "D354",
+      "title": "해적 비밀·등급·편성 변경",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "기본 수송선 호위병 제외. 비상 수송은 상대가 하수인을 내면 발동해 내 손의 무작위 하수인 하나의 비용을 4 줄인다. 손에 하수인이 없어도 비밀을 소모한다. 숨겨 둔 증원은 4/4 선원을 소환한다. 견인 작살은 희귀에서 일반으로 이동한다. 대형 수송선·철갑선 선장·철갑선 돌격대는 리메이크 대상이며 새 효과는 미정이다. 기본 두 자리(기존 신규 주문, 호위병 대체 미정)가 열려 있고 일반 6장·희귀 5장이다.",
+      "existingRecords": [
+        {
+          "id": "I224",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d354-pirate-roster.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T105",
+      "decisionId": "D355",
+      "title": "선발 승선병 및 갈고리포박선 반영",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "선발 승선병은 1코 영웅 선원 3/1, 지연 +1, 돌진. 대형 수송선의 희귀 자리를 7코 6/6 하수인 갈고리포박선으로 교체한다. 효과는 “적 3명을 포박합니다.” 대상 범위·선택 방식·대상 부족 시 처리와 발동 시점은 세부 확정 대기.",
+      "existingRecords": [
+        {
+          "id": "I225",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d355-pirate-boarding.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T106",
+      "decisionId": "D356",
+      "title": "선원소집 즉시 소환",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "선원소집은 1코 기본 주문으로, 지연 없이 1/1 선원 둘을 즉시 소환한다. 기존 예약 제거.",
+      "existingRecords": [
+        {
+          "id": "I226",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d356-pirate-muster.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T107",
+      "decisionId": "D357",
+      "title": "해적 빅덱 하수인 구성 점검",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "해적 빅덱은 별도의 빅하수인 전용 지원 수단보다 지연 빅하수인과 일반 빅하수인의 조합을 우선한다. 개별 카드 변경은 별도 결정한다.",
+      "existingRecords": [
+        {
+          "id": "I227",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d357-pirate-big-deck.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T108",
+      "decisionId": "D358",
+      "title": "D357 오타 정정",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "해적 빅덱은 별도 전용 지원 수단보다 지연 빅하수인과 일반 빅하수인의 조합을 우선한다.",
+      "existingRecords": [
+        {
+          "id": "I228",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d357-pirate-big-deck.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T109",
+      "decisionId": "D359",
+      "title": "갈고리포박선 포박 대상 확정",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "갈고리포박선의 포박 대상은 적 영웅과 적 하수인을 포함한다. 대상 선택 방식·발동 시점·적이 셋 미만일 때의 처리는 미정이다.",
+      "existingRecords": [
+        {
+          "id": "I229",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d355-pirate-boarding.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T110",
+      "decisionId": "D360",
+      "title": "직업 카드 개편 및 세부 판정",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "해적 5장과 갈고리포박선 선택 판정 확정. 고대 비전 골렘 12코 8/8, 비전 거인 취소. 진혼룡 자신 초과 치유, 일기토 가능한 쪽만 소환, 추적 후보 부족·재할인 판정 확정.",
+      "existingRecords": [
+        {
+          "id": "I230",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d360-class-revisions.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T111",
+      "decisionId": "D361",
+      "title": "마법사 두 교체 자리 확정",
+      "status": "REQUESTED",
+      "doc": "CARD_DESIGN.md",
+      "acceptance": "키린 토 마법사를 유지한다. 환영 복제 기본 자리에 별의 폭주(5코 주문), 결계 정령 희귀 자리에 고대 비전 골렘(12코 8/8)을 배치한다. 쌍둥이 성운은 설계 채택 상태로 교체 자리 미정이다.",
+      "existingRecords": [
+        {
+          "id": "I231",
+          "state": "DOCUMENTED",
+          "evidence": "cards/d361-mage-slots.json"
+        }
+      ],
+      "review": "기존 구현·검증 및 후속 결정의 연결을 기록했다. 이 행의 모든 합격 조건을 이번 실행에서 새로 재현한 상태는 아니다."
+    },
+    {
+      "id": "T112",
+      "decisionId": "D362",
+      "title": "9직업 카드 통합 구현·정식 배포",
+      "status": "VERIFIED",
+      "doc": "CARD_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t112-nine-class-cards",
+        "designCommit": "0d8698ca6f17790e54f8dcaba0c618ddab61c767",
+        "status": "VERIFIED",
+        "scope": "D344 및 D362까지의 9직업 확정 카드, 저장 호환, 정식 PWA"
+      },
+      "implementation": {
+        "commit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+        "deployCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+        "branch": "release/v0.395.0",
+        "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md",
+        "tests": "9직업 기본·오리지널 카드 225장과 기존 수집 카드 ID를 대조했다. 전체 회귀 1,182건과 별도 PWA 23건을 통과했다. 공개 PC·가로 Chromium에서 대표 카드와 v0.394.0 저장 경기의 업데이트 및 오프라인 이어하기를 검증했다."
+      },
+      "verification": "9직업 기본·오리지널 카드 225장과 기존 수집 카드 ID를 대조했다. 전체 회귀 1,182건과 별도 PWA 23건을 통과했다. 공개 PC·가로 Chromium에서 대표 카드와 v0.394.0 저장 경기의 업데이트 및 오프라인 이어하기를 검증했다.",
+      "pending": [
+        "실물 Android·iPhone 및 공개 주소의 OS 독립 실행 설치본 업데이트"
+      ],
+      "acceptance": "쌍둥이 성운을 이번 개편에서 폐기한다. 대마법사의 기억은 서로 다른 과거 주문이 둘 미만이면 0장을 가져온다. 망령 결투사는 내 턴에 아군 언데드가 죽었으면 그 턴 동안 공격력 +1. 일기토의 해결 순서는 코덱스에 위임한다.",
+      "existingRecords": [
+        {
+          "id": "I232",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md",
+          "deployment": {
+            "version": "v0.395.0",
+            "cardVersion": "v0.34.0",
+            "sourceCommit": "5afee778db69aa3a7a75455e2c196053c64dc7e9",
+            "deployCommit": "427dc06bdea0cbc7ddb8354e62ed5ddb606dcd86",
+            "release": "431269bde50e13d5f3361043502b2f060732f4f2bdb9896ee5213b83d8e396e4",
+            "sourceBranch": "release/v0.395.0",
+            "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47370804028",
+            "evidence": "verification/2026-12-05/v0395-nine-class-cards/README.md"
+          },
+          "pending": [
+            "실물 Android·iPhone 및 공개 주소의 OS 독립 실행 설치본 업데이트"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T126",
+      "decisionId": "D375",
+      "title": "지역별 첫 도착·첫 격파 장면과 보상·다시보기 연결",
+      "status": "IN_PROGRESS",
+      "doc": "prairie/d375-stage-arrival-and-ending.json",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t126-stage-opening",
+        "designCommit": "1007d5a30288c2f547ad91f60894775925f83083",
+        "status": "IN_PROGRESS",
+        "scope": "D375 2번 바람의 목초지 오프닝과 지역별 진입·다시보기 수정 및 정식 검증"
+      },
+      "implementation": {
+        "commit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+        "deployCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+        "branch": "release/v0.397.0",
+        "tests": "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인.",
+        "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+      },
+      "openingFollowUp": {
+        "status": "VERIFIED",
+        "decisionId": "D375",
+        "scope": "2번 바람의 목초지 도착 장면을 바퀴 자국 근접 그림에서 양 떼와 큰 나무가 있는 지역 원화로 전환한다. 움직임을 끈 경우 정지 그림을 보여 준다. v0.397.0에서 잘못 표시된 2번 방문을 한 번 복구하고, 열린 지역은 선택한 지역의 오프닝을 다시 볼 수 있다.",
+        "deployment": {
+          "version": "v0.398.0",
+          "cardVersion": "v0.34.0",
+          "release": "352d3452dbfa34c95d0b2537b30c8cc778302095206d2dd82a171ed61737c8b4",
+          "designCommit": "1007d5a30288c2f547ad91f60894775925f83083",
+          "sourceCommit": "cb003bd605435f678a01013a7d9335613879e698",
+          "deployCommit": "7aff2821d5ab5e4507f81a67c7f5cf31b3769462",
+          "sourceBranch": "release/v0.398.0",
+          "publicUrl": "https://sonjuwan.github.io/card-duel/ui-preview/",
+          "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47398460133",
+          "evidence": "verification/2026-12-05/v0398-stage-openings/README.md"
+        },
+        "tests": "공개 PC 1280×800·가로 844×390에서 첫 소보스 승리 뒤 1→2, 기존 방문 기록, 움직임 끄기, 지역 다시보기 및 기존 진행 복원을 검증했다."
+      },
+      "verification": "15개 지역의 첫 도착 문구·기존 원화·첫 격파 화면·보상 창·다음 지역 이동 및 독립 다시보기 연결. 결말 원화가 실제로 그려짐을 확인. v0.398.0에서 잘못 기록된 첫 방문 및 지역 오프닝 다시보기를 수정해 공개 검증했다.",
+      "pending": [
+        "각 원고의 인물·행동을 직접 보여주는 별도 컷 원화는 미확보. 현재는 기존 지역 원화 사용."
+      ],
+      "acceptance": "15개 지역의 첫 도착과 실제 결말 그림을 확인한다. 첫 보상·카드 도감 복귀·재접속·다시보기·1→2 및 마지막 지역 이동·정지 그림·중복 지급 방지를 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I246",
+          "state": "IN_PROGRESS",
+          "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md",
+          "sourceCommit": "a8b377aec699a309d3346bb79ec39d806e2e11cf",
+          "deployment": {
+            "gameVersion": "v0.397.0",
+            "cardVersion": "v0.34.0",
+            "designCommit": "75eeed91e4133847fd5e40dbc309fd87ab513e28",
+            "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+            "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345",
+            "release": "f7889a41b2f01f7034e30df35fd1c1919e5b91bd2e715e9579b2d69390c16d46",
+            "branch": "release/v0.397.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47395701023",
+            "evidence": "verification/2026-12-05/v0397-prairie-follow-up/README.md"
+          },
+          "pending": [
+            "각 원고의 인물·행동을 직접 보여주는 별도 컷 원화는 미확보. 현재는 기존 지역 원화 사용."
+          ]
+        }
+      ],
+      "review": "v0.398.0의 공개 PC·모바일 가로 검증을 재사용했다. 승인 결말의 인물·행동을 보여주는 개별 원화는 미확보이며 새 9지역에 이전하지 않았다."
+    },
+    {
+      "id": "T127",
+      "decisionId": "D381",
+      "title": "상대 턴 첫 판단과 연속 카드 간격",
+      "status": "VERIFIED",
+      "doc": "AI_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "VERIFIED",
+        "scope": "상대 턴 첫 판단과 연속 카드 간격"
+      },
+      "implementation": {
+        "commit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deployCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "branch": "release/v0.400.0",
+        "tests": "첫 종료·단순·일반·복잡·승부처를 각각 572, 1404, 2367, 3753, 4764ms로 실측했다. 카드 두 시작 간격은 기본 2,600ms이며 효과 종료+400ms와 대사 종료를 함께 기다린다. 공개 3장 연쇄에서는 3124·2986ms였다.",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "verification": "첫 종료·단순·일반·복잡·승부처를 각각 572, 1404, 2367, 3753, 4764ms로 실측했다. 카드 두 시작 간격은 기본 2,600ms이며 효과 종료+400ms와 대사 종료를 함께 기다린다. 공개 3장 연쇄에서는 3124·2986ms였다.",
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ],
+      "acceptance": "같은 보통 속도에서 첫 행동 5종, 짧은 카드 3장 연속, 긴 연출 뒤 다음 카드, 스토리 말풍선이 겹치는 경우에 각 시작·종료 시각을 기록한다.",
+      "existingRecords": [
+        {
+          "id": "I250",
+          "state": "DOCUMENTED",
+          "evidence": "ai/d231-opponent-turn-pacing.json",
+          "sourceCommit": "325aaf6eff18a07ca7f7548d1687a1ff3c3fc40f",
+          "deploymentCommit": "a20ad4d90fa97cd228b2fa2a8201817827624345"
+        },
+        {
+          "id": "I251",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+          "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+          "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+          "deployment": {
+            "gameVersion": "v0.400.0",
+            "cardVersion": "v0.34.0",
+            "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+            "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+            "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+            "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+            "branch": "release/v0.400.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+            "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+          },
+          "pending": [
+            "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T128",
+      "decisionId": "D382",
+      "title": "카드와 투사체의 준비를 눈으로 읽을 수 있게 확대",
+      "status": "VERIFIED",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "VERIFIED",
+        "scope": "카드와 투사체의 준비를 눈으로 읽을 수 있게 확대"
+      },
+      "implementation": {
+        "commit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deployCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "branch": "release/v0.400.0",
+        "tests": "광역 예고, 일반 소환 1321ms, 얼음 화살·마법사 영능, 신비한 화살 3발의 비행과 명중을 확인했다. 신비한 화살 공개는 4116ms였다.",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "verification": "광역 예고, 일반 소환 1321ms, 얼음 화살·마법사 영능, 신비한 화살 3발의 비행과 명중을 확인했다. 신비한 화살 공개는 4116ms였다.",
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ],
+      "acceptance": "844×390과 큰 화면에서 일반 소환, 얼음 화살, 마법사 영능, 근접, 원거리, 광역과 신비한 화살 3발을 검증한다. 모든 준비가 빈 대기 대신 실제 화면에 보이고 피해는 명중과 일치한다.",
+      "existingRecords": [
+        {
+          "id": "I252",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+          "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+          "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+          "deployment": {
+            "gameVersion": "v0.400.0",
+            "cardVersion": "v0.34.0",
+            "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+            "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+            "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+            "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+            "branch": "release/v0.400.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+            "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+          },
+          "pending": [
+            "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T129",
+      "decisionId": "D383",
+      "title": "일반 카드 등장 대사는 왼쪽, 단서는 오른쪽 위",
+      "status": "VERIFIED",
+      "doc": "UI_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "VERIFIED",
+        "scope": "일반 카드 등장 대사는 왼쪽, 단서는 오른쪽 위"
+      },
+      "implementation": {
+        "commit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deployCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "branch": "release/v0.400.0",
+        "tests": "왼쪽의 카드 이름·삽화 밑에 등장 대사, 오른쪽 위에 스토리 단서가 표시됐다. 단서를 6326ms 동안 보여준 뒤 다음 카드가 한 번 공개됐다.",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "verification": "왼쪽의 카드 이름·삽화 밑에 등장 대사, 오른쪽 위에 스토리 단서가 표시됐다. 단서를 6326ms 동안 보여준 뒤 다음 카드가 한 번 공개됐다.",
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ],
+      "acceptance": "단서가 있는 상대 턴과 없는 턴, 하수인 2장 연속 사용을 검사한다. 왼쪽 카드와 멘트의 화자가 일치하고 오른쪽 단서가 제 시간 동안 한 번 표시된다.",
+      "existingRecords": [
+        {
+          "id": "I253",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+          "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+          "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+          "deployment": {
+            "gameVersion": "v0.400.0",
+            "cardVersion": "v0.34.0",
+            "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+            "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+            "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+            "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+            "branch": "release/v0.400.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+            "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+          },
+          "pending": [
+            "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T130",
+      "decisionId": "D384",
+      "title": "양쪽 동전 사용을 왼쪽에 일반 카드와 같은 규격으로 공개",
+      "status": "VERIFIED",
+      "doc": "UI_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "VERIFIED",
+        "scope": "양쪽 동전 사용을 왼쪽에 일반 카드와 같은 규격으로 공개"
+      },
+      "implementation": {
+        "commit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deployCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "branch": "release/v0.400.0",
+        "tests": "양쪽 동전의 앞면과 임시 마나가 공개됐다. 공개에서 마나 증가까지 내 쪽 458ms, 상대 쪽 409ms였다.",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "verification": "양쪽 동전의 앞면과 임시 마나가 공개됐다. 공개에서 마나 증가까지 내 쪽 458ms, 상대 쪽 409ms였다.",
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ],
+      "acceptance": "내 동전과 상대 동전 각각에서 임시 마나 전후, 이어 낸 카드, 보통 속도 일반 공개 약 2초와 긴 연출 유지, 접힌 손패·큰 화면을 확인한다.",
+      "existingRecords": [
+        {
+          "id": "I254",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+          "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+          "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+          "deployment": {
+            "gameVersion": "v0.400.0",
+            "cardVersion": "v0.34.0",
+            "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+            "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+            "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+            "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+            "branch": "release/v0.400.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+            "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+          },
+          "pending": [
+            "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T131",
+      "decisionId": "D385",
+      "title": "상대 AI 조준이 완전히 사라진 뒤 준비 시작",
+      "status": "VERIFIED",
+      "doc": "BATTLE_ANIMATION.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t127-t131-combat-presentation",
+        "designCommit": "21ee0066267f63f3cb5cb5056ae5a2bcb9f0ab57",
+        "status": "VERIFIED",
+        "scope": "상대 AI 조준이 완전히 사라진 뒤 준비 시작"
+      },
+      "implementation": {
+        "commit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+        "deployCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+        "branch": "release/v0.400.0",
+        "tests": "AI 지정 주문·영능·하수인과 근접·원거리 무기의 선명한 조준, 소멸 뒤 전량 준비, 명중 뒤 실제 체력·빙결을 두 화면에서 확인했다.",
+        "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+      },
+      "verification": "AI 지정 주문·영능·하수인과 근접·원거리 무기의 선명한 조준, 소멸 뒤 전량 준비, 명중 뒤 실제 체력·빙결을 두 화면에서 확인했다.",
+      "pending": [
+        "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+      ],
+      "acceptance": "AI가 내 영웅과 하수인을 각각 조준하는 공격·지정 주문·영능 및 양쪽 무기를 보통 속도로 녹화한다. 화살표 도착→1.2초 유지→완전 소멸→준비 시작→준비 완료→돌진/발사→명중의 순서와 소요 시간을 확인한다. 무효·취소·표적 변경은 기존 전투 판정과 일치하고 한 건의 표시만 남는다.",
+      "existingRecords": [
+        {
+          "id": "I255",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md",
+          "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+          "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+          "deployment": {
+            "gameVersion": "v0.400.0",
+            "cardVersion": "v0.34.0",
+            "sourceCommit": "bd1b3495ce6ff257ace2289993f3f9b718e9b4ed",
+            "deploymentCommit": "06cd234be76040eef5d8e699e70ec44a3759e62b",
+            "designCommit": "325bbf19b4decd14810974d923810e149a76fb8e",
+            "release": "eb570fbb10c2e262aebc6296ee0a9692449fda24992253ad6cc5720b5b296ac0",
+            "branch": "release/v0.400.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47467772265",
+            "evidence": "verification/2026-12-05/v0400-combat-presentation/README.md"
+          },
+          "pending": [
+            "실제 Android Chrome·iPhone Safari 터치와 OS 독립 실행 설치 앱 미검증"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T132",
+      "decisionId": "D386",
+      "title": "스토리 XP 가속 제거·AI 테스트 명칭·스테이지별 AI Lv.1~15",
+      "status": "VERIFIED",
+      "doc": "ADVENTURE_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t132-story-xp-ai-levels",
+        "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea",
+        "status": "VERIFIED",
+        "scope": "D386·D387 구현, D388 실제 전투 생성 회귀 및 정식 배포"
+      },
+      "implementation": {
+        "commit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+        "deployCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+        "branch": "release/v0.401.0",
+        "tests": "초원길 15지역 일반전·소보스 30개 배정이 스테이지 번호와 일치했다. 공개 설정·화면·접근성에 AI 테스트를 표시하고 기존 시험 덱 주소에서 기존 덱을 열었다. 8번 기존 경기 Lv.3과 새 경기 Lv.8을 확인했다. 구 저장 200/300 → 2,000/3,000 → 2,100/3,000, 구 저장 290/300 → 2,900/3,000 → 3,000/3,000을 실제 정산했다. 이미 개방된 소보스, 클리어·카드 지급과 두 탭 재접속을 검증했다. IndexedDB와 실제 경기 생성 함수로 25개 명예 등급의 랭크전·연습전 50개 체크포인트를 확인했다. 승리 +2·패배 −1·무승부 0·연습전 0, 지역 상·하한 및 목표 도달 뒤 연습전을 검증했다.",
+        "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md"
+      },
+      "deployment": {
+        "gameVersion": "v0.401.0",
+        "cardVersion": "v0.34.0",
+        "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+        "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+        "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+        "branch": "release/v0.401.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+        "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+        "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+      },
+      "verification": "초원길 15지역 일반전·소보스 30개 배정이 스테이지 번호와 일치했다. 공개 설정·화면·접근성에 AI 테스트를 표시하고 기존 시험 덱 주소에서 기존 덱을 열었다. 8번 기존 경기 Lv.3과 새 경기 Lv.8을 확인했다. 구 저장 200/300 → 2,000/3,000 → 2,100/3,000, 구 저장 290/300 → 2,900/3,000 → 3,000/3,000을 실제 정산했다. 이미 개방된 소보스, 클리어·카드 지급과 두 탭 재접속을 검증했다. IndexedDB와 실제 경기 생성 함수로 25개 명예 등급의 랭크전·연습전 50개 체크포인트를 확인했다. 승리 +2·패배 −1·무승부 0·연습전 0, 지역 상·하한 및 목표 도달 뒤 연습전을 검증했다.",
+      "pending": [
+        "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+        "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+      ],
+      "acceptance": "기존 가속 설정과 관계없이 일반전 1승 +100 XP, 지역 목표 3,000~7,000 XP. 구 저장 진행률 및 해금 보존·중복 환산 방지. 10배 항목 제거, 모드 이름을 AI 테스트로 통일. 스테이지별 일반전·소보스 30개 배정과 종전 체크포인트·진행·해금 보존 검증. 투기장 명예 25개 등급에서 랭크전·연습전이 같은 AI 레벨을 사용하고 명예 정산·지역 목표 동작이 유지되는지 확인한다.",
+      "existingRecords": [
+        {
+          "id": "I256",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+          "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+          "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+          "deployment": {
+            "gameVersion": "v0.401.0",
+            "cardVersion": "v0.34.0",
+            "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+            "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+            "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+            "branch": "release/v0.401.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+            "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+            "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+          },
+          "pending": [
+            "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+            "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+          ]
+        },
+        {
+          "id": "I257",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+          "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+          "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+          "deployment": {
+            "gameVersion": "v0.401.0",
+            "cardVersion": "v0.34.0",
+            "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+            "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+            "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+            "branch": "release/v0.401.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+            "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+            "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+          },
+          "pending": [
+            "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+            "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+          ]
+        },
+        {
+          "id": "I258",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+          "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+          "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+          "deployment": {
+            "gameVersion": "v0.401.0",
+            "cardVersion": "v0.34.0",
+            "assignmentCommit": "d607df8fd392a36317ba64fc7e6b8e49cdc6ef2c",
+            "sourceCommit": "06cd7e35d9c499cf0b2159cef6613a9776ac74cc",
+            "deploymentCommit": "2c377964b5dccdfcaf404c61da3c0d636f3044dd",
+            "branch": "release/v0.401.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "release": "dfb36351faebd905bb6324e57dd774d8ad7a96019b8972bc4bc778c998219275",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47476575257",
+            "evidence": "verification/2026-12-05/v0401-story-xp-ai/README.md",
+            "designCommit": "447980d43bcedd2463a1b472e55384ced715c5ea"
+          },
+          "pending": [
+            "Android Chrome·iPhone Safari 실기와 OS 독립 실행 설치 앱 미확인",
+            "초원길의 입문·중후반 체감 난이도는 T021에서 추적"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T133",
+      "decisionId": "D389",
+      "title": "모험 Lv.15~20·투기장 Lv.21~25 재배치",
+      "status": "VERIFIED",
+      "doc": "AI_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t133-mode-ai-levels",
+        "designCommit": "7ff7d2b830f5e4888d662ff94b492e829ef73a52",
+        "status": "VERIFIED",
+        "scope": "새 모험 일반전·소보스·연습전은 스테이지에 따라 Lv.15~20, 투기장 랭크전·연습전은 명예 등급군에 따라 Lv.21~25를 적용한다. 진행 중인 전투는 저장된 난이도로 이어간다."
+      },
+      "implementation": {
+        "commit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+        "deployCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+        "branch": "release/v0.402.0",
+        "tests": "초원길 일반전·소보스 30개에 Lv.15~20, 투기장 명예 등급 25개의 랭크전·연습전 50개에 Lv.21~25를 확인했다. 공식 v0.401.0의 모험 Lv.8과 투기장 Lv.5 진행 경기를 v0.402.0으로 업데이트한 뒤 저장 삭제 없이 오프라인에서 이어갔다.",
+        "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md"
+      },
+      "deployment": {
+        "gameVersion": "v0.402.0",
+        "cardVersion": "v0.34.0",
+        "designCommit": "1751ff6e5b7bff9d3dab7ef60620ddc8322e89c2",
+        "sourceCommit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+        "deploymentCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+        "branch": "release/v0.402.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "6b83191adc4a1c256ed311b7add01364fd5ca3af3d12b4e84018e09c09bb99f0",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47505701932",
+        "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md"
+      },
+      "verification": "초원길 일반전·소보스 30개에 Lv.15~20, 투기장 명예 등급 25개의 랭크전·연습전 50개에 Lv.21~25를 확인했다. 공식 v0.401.0의 모험 Lv.8과 투기장 Lv.5 진행 경기를 v0.402.0으로 업데이트한 뒤 저장 삭제 없이 오프라인에서 이어갔다.",
+      "pending": [
+        "Android Chrome·iPhone Safari 실기 및 OS 독립 설치 앱 실행 미확인",
+        "모험 입문·중후반 체감 난이도는 T021에서 추적"
+      ],
+      "acceptance": "모험 15개 지역의 일반전·소보스와 투기장 명예 25등급의 랭크전·연습전을 실제 경기 생성 경로에서 확인한다. 기존 경기 복원, 명예 및 XP 지급, 공개 PWA의 버전 및 대표 새 경기를 검증한다.",
+      "existingRecords": [
+        {
+          "id": "I259",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md",
+          "sourceCommit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+          "deploymentCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+          "deployment": {
+            "gameVersion": "v0.402.0",
+            "cardVersion": "v0.34.0",
+            "designCommit": "1751ff6e5b7bff9d3dab7ef60620ddc8322e89c2",
+            "sourceCommit": "c0c67c95743d4cf6e3fae57ed19be89af73b6719",
+            "deploymentCommit": "f41c28b73f896fa808b6e7816b0a5836d9969a30",
+            "branch": "release/v0.402.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "release": "6b83191adc4a1c256ed311b7add01364fd5ca3af3d12b4e84018e09c09bb99f0",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47505701932",
+            "evidence": "verification/2026-12-05/v0402-mode-ai-levels/README.md"
+          },
+          "pending": [
+            "Android Chrome·iPhone Safari 실기 및 OS 독립 설치 앱 실행 미확인",
+            "모험 입문·중후반 체감 난이도는 T021에서 추적"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    },
+    {
+      "id": "T134",
+      "decisionId": "D390",
+      "title": "영혼의 투영과 침묵 등급·해금 맞교환",
+      "status": "VERIFIED",
+      "doc": "CARD_DESIGN.md",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t134-priest-unlocks",
+        "designCommit": "05a90dca3f83a38784d97d988b57795e7d17c757",
+        "status": "VERIFIED",
+        "scope": "D390 사제 두 카드의 등급·초기 및 2스테이지 해금, 기존 보유·덱 유지 및 정식 배포"
+      },
+      "implementation": {
+        "commit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+        "deployCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+        "branch": "release/v0.403.0",
+        "tests": "침묵은 기본 초기 해금, 영혼의 투영은 일반 등급과 바람의 목초지 첫 격파 보상으로 적용했다. 신규 슬롯의 도감·덱 편집·보상 미리보기 및 실제 지급, 구 슬롯의 보유 카드·덱·진행 경기 보존과 중복 지급 방지를 공개 PWA에서 확인했다.",
+        "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md"
+      },
+      "deployment": {
+        "gameVersion": "v0.403.0",
+        "cardVersion": "v0.35.0",
+        "designCommit": "eda8d5262dccba6d8282e7717f61d25da8ba14d8",
+        "sourceCommit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+        "deploymentCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+        "branch": "release/v0.403.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "611967b5a792ae42ba025b4309ba58b2c2581c3bf55597b079e60e5b8d5ce52e",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47507654680",
+        "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md"
+      },
+      "verification": "침묵은 기본 초기 해금, 영혼의 투영은 일반 등급과 바람의 목초지 첫 격파 보상으로 적용했다. 신규 슬롯의 도감·덱 편집·보상 미리보기 및 실제 지급, 구 슬롯의 보유 카드·덱·진행 경기 보존과 중복 지급 방지를 공개 PWA에서 확인했다.",
+      "pending": [
+        "Android·iPhone 실기 및 OS 독립 설치 앱 실행 미확인"
+      ],
+      "acceptance": "사제 영혼의 투영(mental_glimpse)을 기본에서 일반으로 옮겨 2스테이지 바람의 목초지 사제 보상으로 배치한다. 그 자리의 침묵(silencing_rune)을 기본 초기 해금으로 옮긴다. 카드 ID·효과·비용·직업 25장과 기존 획득 기록을 보존한다.",
+      "existingRecords": [
+        {
+          "id": "I260",
+          "state": "VERIFIED",
+          "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md",
+          "sourceCommit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+          "deploymentCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+          "deployment": {
+            "gameVersion": "v0.403.0",
+            "cardVersion": "v0.35.0",
+            "designCommit": "eda8d5262dccba6d8282e7717f61d25da8ba14d8",
+            "sourceCommit": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+            "deploymentCommit": "aed2f9aed1736663ed240b9dd079357744a0e7b6",
+            "branch": "release/v0.403.0",
+            "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+            "release": "611967b5a792ae42ba025b4309ba58b2c2581c3bf55597b079e60e5b8d5ce52e",
+            "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/47507654680",
+            "evidence": "verification/2026-12-05/v0403-priest-unlocks/README.md"
+          },
+          "pending": [
+            "Android·iPhone 실기 및 OS 독립 설치 앱 실행 미확인"
+          ]
+        }
+      ],
+      "review": "연결된 정식 배포를 재사용한다. 기존 기록에 있는 후속 확인은 해당 작업에서 유지한다."
+    }
+  ]
+}

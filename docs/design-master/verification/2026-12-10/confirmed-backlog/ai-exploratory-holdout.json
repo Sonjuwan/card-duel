@@ -1,0 +1,4184 @@
+{
+  "kind": "untuned decks and seeds, exploratory holdout",
+  "catalog": "v0.35.0.json",
+  "catalogHash": "5b2b49120a02c3112e68e336acbd498f1576be3eebe24949d658dd8381009a3a",
+  "nodeLimit": 36,
+  "policyVersion": 2,
+  "turnCap": 36,
+  "fixtures": [
+    {
+      "id": "aggression/aggression",
+      "seed": 58291,
+      "candidate": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "hungry_crab",
+          "misdirection",
+          "snake_trap",
+          "arcane_golem",
+          "plague_gnome",
+          "chaos_bomber",
+          "hunter_bow",
+          "secret_keeper",
+          "knife_juggler",
+          "harsh_sergeant",
+          "exp1_c_0072",
+          "fire_trap",
+          "young_priestess",
+          "exp1_c_0079",
+          "bestial_wrath",
+          "reef_charger",
+          "iron_dwarf",
+          "wild_arrow",
+          "doomsayer",
+          "arcane_arrow",
+          "old_murk_eye",
+          "exp1_c_0080",
+          "nat_pagle",
+          "hungry_crab",
+          "companion_call",
+          "beast_tamer",
+          "explosive_shot",
+          "river_lizard",
+          "light_warden"
+        ]
+      },
+      "opponent": {
+        "heroClass": "warlock",
+        "cards": [
+          "overpower",
+          "mana_addict",
+          "tempting_fiend",
+          "overpower",
+          "arcane_golem",
+          "exp1_c_0066",
+          "hungry_crab",
+          "frost_guard",
+          "injured_sword",
+          "imp_scout",
+          "doomsayer",
+          "cold_seer",
+          "infernal_fire",
+          "harsh_sergeant",
+          "fel_guard",
+          "exp1_c_0274",
+          "tax_collector",
+          "hungry_crab",
+          "decay_mark",
+          "soul_flame",
+          "chaos_bomber",
+          "secret_keeper",
+          "doom_guard",
+          "infernal_blast",
+          "exp1_c_0080",
+          "master_smith",
+          "imp_scout",
+          "shadow_lance",
+          "exp1_c_0433",
+          "soul_flame"
+        ]
+      }
+    },
+    {
+      "id": "aggression/midrange",
+      "seed": 59508,
+      "candidate": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "hungry_crab",
+          "misdirection",
+          "snake_trap",
+          "arcane_golem",
+          "plague_gnome",
+          "chaos_bomber",
+          "hunter_bow",
+          "secret_keeper",
+          "knife_juggler",
+          "harsh_sergeant",
+          "exp1_c_0072",
+          "fire_trap",
+          "young_priestess",
+          "exp1_c_0079",
+          "bestial_wrath",
+          "reef_charger",
+          "iron_dwarf",
+          "wild_arrow",
+          "doomsayer",
+          "arcane_arrow",
+          "old_murk_eye",
+          "exp1_c_0080",
+          "nat_pagle",
+          "hungry_crab",
+          "companion_call",
+          "beast_tamer",
+          "explosive_shot",
+          "river_lizard",
+          "light_warden"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "forest_wolf",
+          "exp1_c_0239",
+          "scavenger",
+          "forest_wolf",
+          "misdirection",
+          "silver_gorilla",
+          "beast_tamer",
+          "exp1_c_0055",
+          "hunter_bow",
+          "hungry_crab",
+          "pack_wolf",
+          "tundra_beast",
+          "double_volley",
+          "highmane",
+          "exp1_c_0239",
+          "tracking_trail",
+          "exp1_c_0240",
+          "king_mukla",
+          "exp1_c_0243",
+          "companion_call",
+          "secret_keeper",
+          "freeze_trap",
+          "iron_bear",
+          "tundra_beast",
+          "beast_tamer",
+          "snake_trap",
+          "core_hound",
+          "tide_caller",
+          "hound_release"
+        ]
+      }
+    },
+    {
+      "id": "aggression/defense",
+      "seed": 60725,
+      "candidate": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "hungry_crab",
+          "misdirection",
+          "snake_trap",
+          "arcane_golem",
+          "plague_gnome",
+          "chaos_bomber",
+          "hunter_bow",
+          "secret_keeper",
+          "knife_juggler",
+          "harsh_sergeant",
+          "exp1_c_0072",
+          "fire_trap",
+          "young_priestess",
+          "exp1_c_0079",
+          "bestial_wrath",
+          "reef_charger",
+          "iron_dwarf",
+          "wild_arrow",
+          "doomsayer",
+          "arcane_arrow",
+          "old_murk_eye",
+          "exp1_c_0080",
+          "nat_pagle",
+          "hungry_crab",
+          "companion_call",
+          "beast_tamer",
+          "explosive_shot",
+          "river_lizard",
+          "light_warden"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "doomsayer",
+          "cabal_shadow_priest",
+          "stone_warden",
+          "exp1_c_0308",
+          "prophet_velen",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "holy_flame",
+          "radiant_wave",
+          "exp1_c_0310",
+          "mind_burst",
+          "exp1_c_0306",
+          "big_game_hunter",
+          "sylvanas_windrunner",
+          "life_barrier",
+          "mindgames",
+          "stampede_kodo",
+          "giant_sentence",
+          "doomsayer",
+          "mind_claim",
+          "exp1_c_0080",
+          "radiant_wave",
+          "exp1_c_0432",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "gelbin_mekkatorque",
+          "thought_echo",
+          "spirit_doubling",
+          "harrison_jones",
+          "inner_light"
+        ]
+      }
+    },
+    {
+      "id": "aggression/big-deck",
+      "seed": 61942,
+      "candidate": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "hungry_crab",
+          "misdirection",
+          "snake_trap",
+          "arcane_golem",
+          "plague_gnome",
+          "chaos_bomber",
+          "hunter_bow",
+          "secret_keeper",
+          "knife_juggler",
+          "harsh_sergeant",
+          "exp1_c_0072",
+          "fire_trap",
+          "young_priestess",
+          "exp1_c_0079",
+          "bestial_wrath",
+          "reef_charger",
+          "iron_dwarf",
+          "wild_arrow",
+          "doomsayer",
+          "arcane_arrow",
+          "old_murk_eye",
+          "exp1_c_0080",
+          "nat_pagle",
+          "hungry_crab",
+          "companion_call",
+          "beast_tamer",
+          "explosive_shot",
+          "river_lizard",
+          "light_warden"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "archmage_antonidas",
+          "cairne_bloodhoof",
+          "spell_tutor",
+          "river_lizard",
+          "mana_wyrm",
+          "spell_tutor",
+          "harvest_golem",
+          "recruit",
+          "river_lizard",
+          "harvest_golem",
+          "cave_mage",
+          "mana_wyrm",
+          "snow_brute",
+          "silver_squire",
+          "ogre",
+          "recruit",
+          "ice_shard",
+          "arcane_notes",
+          "ice_shard",
+          "arcane_notes",
+          "flame_sphere",
+          "starlight_barrage",
+          "sheep_hex",
+          "flame_tide",
+          "starlight_barrage",
+          "flame_sphere",
+          "flame_tide",
+          "sheep_hex",
+          "ogre",
+          "silver_squire"
+        ]
+      }
+    },
+    {
+      "id": "midrange/aggression",
+      "seed": 63104,
+      "candidate": {
+        "heroClass": "paladin",
+        "cards": [
+          "rust_collector",
+          "arcane_golem",
+          "blood_raider",
+          "exp1_c_0411",
+          "exp1_c_0390",
+          "dawn_mace",
+          "healing_hammer",
+          "exp1_c_0431",
+          "doomsayer",
+          "tide_caller",
+          "harvest_golem",
+          "sovereign_blessing",
+          "exp1_c_0391",
+          "light_guard",
+          "exp1_c_0516",
+          "exp1_c_0418",
+          "exp1_c_0393",
+          "wisdom_blessing",
+          "quest_adventurer",
+          "exp1_c_0421",
+          "exp1_c_0438",
+          "judgment_hammer",
+          "light_warden",
+          "sword_of_justice",
+          "exp1_c_0219",
+          "exp1_c_0425",
+          "restoring_ray",
+          "demolisher",
+          "sun_protector",
+          "redemption"
+        ]
+      },
+      "opponent": {
+        "heroClass": "warlock",
+        "cards": [
+          "overpower",
+          "mana_addict",
+          "tempting_fiend",
+          "overpower",
+          "arcane_golem",
+          "exp1_c_0066",
+          "hungry_crab",
+          "frost_guard",
+          "injured_sword",
+          "imp_scout",
+          "doomsayer",
+          "cold_seer",
+          "infernal_fire",
+          "harsh_sergeant",
+          "fel_guard",
+          "exp1_c_0274",
+          "tax_collector",
+          "hungry_crab",
+          "decay_mark",
+          "soul_flame",
+          "chaos_bomber",
+          "secret_keeper",
+          "doom_guard",
+          "infernal_blast",
+          "exp1_c_0080",
+          "master_smith",
+          "imp_scout",
+          "shadow_lance",
+          "exp1_c_0433",
+          "soul_flame"
+        ]
+      }
+    },
+    {
+      "id": "midrange/midrange",
+      "seed": 64321,
+      "candidate": {
+        "heroClass": "paladin",
+        "cards": [
+          "rust_collector",
+          "arcane_golem",
+          "blood_raider",
+          "exp1_c_0411",
+          "exp1_c_0390",
+          "dawn_mace",
+          "healing_hammer",
+          "exp1_c_0431",
+          "doomsayer",
+          "tide_caller",
+          "harvest_golem",
+          "sovereign_blessing",
+          "exp1_c_0391",
+          "light_guard",
+          "exp1_c_0516",
+          "exp1_c_0418",
+          "exp1_c_0393",
+          "wisdom_blessing",
+          "quest_adventurer",
+          "exp1_c_0421",
+          "exp1_c_0438",
+          "judgment_hammer",
+          "light_warden",
+          "sword_of_justice",
+          "exp1_c_0219",
+          "exp1_c_0425",
+          "restoring_ray",
+          "demolisher",
+          "sun_protector",
+          "redemption"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "forest_wolf",
+          "exp1_c_0239",
+          "scavenger",
+          "forest_wolf",
+          "misdirection",
+          "silver_gorilla",
+          "beast_tamer",
+          "exp1_c_0055",
+          "hunter_bow",
+          "hungry_crab",
+          "pack_wolf",
+          "tundra_beast",
+          "double_volley",
+          "highmane",
+          "exp1_c_0239",
+          "tracking_trail",
+          "exp1_c_0240",
+          "king_mukla",
+          "exp1_c_0243",
+          "companion_call",
+          "secret_keeper",
+          "freeze_trap",
+          "iron_bear",
+          "tundra_beast",
+          "beast_tamer",
+          "snake_trap",
+          "core_hound",
+          "tide_caller",
+          "hound_release"
+        ]
+      }
+    },
+    {
+      "id": "midrange/defense",
+      "seed": 65538,
+      "candidate": {
+        "heroClass": "paladin",
+        "cards": [
+          "rust_collector",
+          "arcane_golem",
+          "blood_raider",
+          "exp1_c_0411",
+          "exp1_c_0390",
+          "dawn_mace",
+          "healing_hammer",
+          "exp1_c_0431",
+          "doomsayer",
+          "tide_caller",
+          "harvest_golem",
+          "sovereign_blessing",
+          "exp1_c_0391",
+          "light_guard",
+          "exp1_c_0516",
+          "exp1_c_0418",
+          "exp1_c_0393",
+          "wisdom_blessing",
+          "quest_adventurer",
+          "exp1_c_0421",
+          "exp1_c_0438",
+          "judgment_hammer",
+          "light_warden",
+          "sword_of_justice",
+          "exp1_c_0219",
+          "exp1_c_0425",
+          "restoring_ray",
+          "demolisher",
+          "sun_protector",
+          "redemption"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "doomsayer",
+          "cabal_shadow_priest",
+          "stone_warden",
+          "exp1_c_0308",
+          "prophet_velen",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "holy_flame",
+          "radiant_wave",
+          "exp1_c_0310",
+          "mind_burst",
+          "exp1_c_0306",
+          "big_game_hunter",
+          "sylvanas_windrunner",
+          "life_barrier",
+          "mindgames",
+          "stampede_kodo",
+          "giant_sentence",
+          "doomsayer",
+          "mind_claim",
+          "exp1_c_0080",
+          "radiant_wave",
+          "exp1_c_0432",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "gelbin_mekkatorque",
+          "thought_echo",
+          "spirit_doubling",
+          "harrison_jones",
+          "inner_light"
+        ]
+      }
+    },
+    {
+      "id": "midrange/big-deck",
+      "seed": 66755,
+      "candidate": {
+        "heroClass": "paladin",
+        "cards": [
+          "rust_collector",
+          "arcane_golem",
+          "blood_raider",
+          "exp1_c_0411",
+          "exp1_c_0390",
+          "dawn_mace",
+          "healing_hammer",
+          "exp1_c_0431",
+          "doomsayer",
+          "tide_caller",
+          "harvest_golem",
+          "sovereign_blessing",
+          "exp1_c_0391",
+          "light_guard",
+          "exp1_c_0516",
+          "exp1_c_0418",
+          "exp1_c_0393",
+          "wisdom_blessing",
+          "quest_adventurer",
+          "exp1_c_0421",
+          "exp1_c_0438",
+          "judgment_hammer",
+          "light_warden",
+          "sword_of_justice",
+          "exp1_c_0219",
+          "exp1_c_0425",
+          "restoring_ray",
+          "demolisher",
+          "sun_protector",
+          "redemption"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "archmage_antonidas",
+          "cairne_bloodhoof",
+          "spell_tutor",
+          "river_lizard",
+          "mana_wyrm",
+          "spell_tutor",
+          "harvest_golem",
+          "recruit",
+          "river_lizard",
+          "harvest_golem",
+          "cave_mage",
+          "mana_wyrm",
+          "snow_brute",
+          "silver_squire",
+          "ogre",
+          "recruit",
+          "ice_shard",
+          "arcane_notes",
+          "ice_shard",
+          "arcane_notes",
+          "flame_sphere",
+          "starlight_barrage",
+          "sheep_hex",
+          "flame_tide",
+          "starlight_barrage",
+          "flame_sphere",
+          "flame_tide",
+          "sheep_hex",
+          "ogre",
+          "silver_squire"
+        ]
+      }
+    },
+    {
+      "id": "defense/aggression",
+      "seed": 67917,
+      "candidate": {
+        "heroClass": "warrior",
+        "cards": [
+          "doomsayer",
+          "exp1_c_0125",
+          "hungry_crab",
+          "twin_cleave",
+          "gorehowl",
+          "citadel_guard",
+          "shield_wall",
+          "exp1_c_0071",
+          "brawl",
+          "sylvanas_windrunner",
+          "fatal_finish",
+          "doomsayer",
+          "exp1_c_0080",
+          "final_stand",
+          "spell_breaker",
+          "great_waraxe",
+          "iron_axe",
+          "tinkmaster_overspark",
+          "shield_slam",
+          "exp1_c_0175",
+          "mortal_blow",
+          "exp1_c_0410",
+          "test_of_steel",
+          "stampede_kodo",
+          "fatal_finish",
+          "king_mukla",
+          "illidan_stormrage",
+          "battle_cry",
+          "twin_cleave",
+          "exp1_c_0082"
+        ]
+      },
+      "opponent": {
+        "heroClass": "warlock",
+        "cards": [
+          "overpower",
+          "mana_addict",
+          "tempting_fiend",
+          "overpower",
+          "arcane_golem",
+          "exp1_c_0066",
+          "hungry_crab",
+          "frost_guard",
+          "injured_sword",
+          "imp_scout",
+          "doomsayer",
+          "cold_seer",
+          "infernal_fire",
+          "harsh_sergeant",
+          "fel_guard",
+          "exp1_c_0274",
+          "tax_collector",
+          "hungry_crab",
+          "decay_mark",
+          "soul_flame",
+          "chaos_bomber",
+          "secret_keeper",
+          "doom_guard",
+          "infernal_blast",
+          "exp1_c_0080",
+          "master_smith",
+          "imp_scout",
+          "shadow_lance",
+          "exp1_c_0433",
+          "soul_flame"
+        ]
+      }
+    },
+    {
+      "id": "defense/midrange",
+      "seed": 69134,
+      "candidate": {
+        "heroClass": "warrior",
+        "cards": [
+          "doomsayer",
+          "exp1_c_0125",
+          "hungry_crab",
+          "twin_cleave",
+          "gorehowl",
+          "citadel_guard",
+          "shield_wall",
+          "exp1_c_0071",
+          "brawl",
+          "sylvanas_windrunner",
+          "fatal_finish",
+          "doomsayer",
+          "exp1_c_0080",
+          "final_stand",
+          "spell_breaker",
+          "great_waraxe",
+          "iron_axe",
+          "tinkmaster_overspark",
+          "shield_slam",
+          "exp1_c_0175",
+          "mortal_blow",
+          "exp1_c_0410",
+          "test_of_steel",
+          "stampede_kodo",
+          "fatal_finish",
+          "king_mukla",
+          "illidan_stormrage",
+          "battle_cry",
+          "twin_cleave",
+          "exp1_c_0082"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "forest_wolf",
+          "exp1_c_0239",
+          "scavenger",
+          "forest_wolf",
+          "misdirection",
+          "silver_gorilla",
+          "beast_tamer",
+          "exp1_c_0055",
+          "hunter_bow",
+          "hungry_crab",
+          "pack_wolf",
+          "tundra_beast",
+          "double_volley",
+          "highmane",
+          "exp1_c_0239",
+          "tracking_trail",
+          "exp1_c_0240",
+          "king_mukla",
+          "exp1_c_0243",
+          "companion_call",
+          "secret_keeper",
+          "freeze_trap",
+          "iron_bear",
+          "tundra_beast",
+          "beast_tamer",
+          "snake_trap",
+          "core_hound",
+          "tide_caller",
+          "hound_release"
+        ]
+      }
+    },
+    {
+      "id": "defense/defense",
+      "seed": 70351,
+      "candidate": {
+        "heroClass": "warrior",
+        "cards": [
+          "doomsayer",
+          "exp1_c_0125",
+          "hungry_crab",
+          "twin_cleave",
+          "gorehowl",
+          "citadel_guard",
+          "shield_wall",
+          "exp1_c_0071",
+          "brawl",
+          "sylvanas_windrunner",
+          "fatal_finish",
+          "doomsayer",
+          "exp1_c_0080",
+          "final_stand",
+          "spell_breaker",
+          "great_waraxe",
+          "iron_axe",
+          "tinkmaster_overspark",
+          "shield_slam",
+          "exp1_c_0175",
+          "mortal_blow",
+          "exp1_c_0410",
+          "test_of_steel",
+          "stampede_kodo",
+          "fatal_finish",
+          "king_mukla",
+          "illidan_stormrage",
+          "battle_cry",
+          "twin_cleave",
+          "exp1_c_0082"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "doomsayer",
+          "cabal_shadow_priest",
+          "stone_warden",
+          "exp1_c_0308",
+          "prophet_velen",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "holy_flame",
+          "radiant_wave",
+          "exp1_c_0310",
+          "mind_burst",
+          "exp1_c_0306",
+          "big_game_hunter",
+          "sylvanas_windrunner",
+          "life_barrier",
+          "mindgames",
+          "stampede_kodo",
+          "giant_sentence",
+          "doomsayer",
+          "mind_claim",
+          "exp1_c_0080",
+          "radiant_wave",
+          "exp1_c_0432",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "gelbin_mekkatorque",
+          "thought_echo",
+          "spirit_doubling",
+          "harrison_jones",
+          "inner_light"
+        ]
+      }
+    },
+    {
+      "id": "defense/big-deck",
+      "seed": 71568,
+      "candidate": {
+        "heroClass": "warrior",
+        "cards": [
+          "doomsayer",
+          "exp1_c_0125",
+          "hungry_crab",
+          "twin_cleave",
+          "gorehowl",
+          "citadel_guard",
+          "shield_wall",
+          "exp1_c_0071",
+          "brawl",
+          "sylvanas_windrunner",
+          "fatal_finish",
+          "doomsayer",
+          "exp1_c_0080",
+          "final_stand",
+          "spell_breaker",
+          "great_waraxe",
+          "iron_axe",
+          "tinkmaster_overspark",
+          "shield_slam",
+          "exp1_c_0175",
+          "mortal_blow",
+          "exp1_c_0410",
+          "test_of_steel",
+          "stampede_kodo",
+          "fatal_finish",
+          "king_mukla",
+          "illidan_stormrage",
+          "battle_cry",
+          "twin_cleave",
+          "exp1_c_0082"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "archmage_antonidas",
+          "cairne_bloodhoof",
+          "spell_tutor",
+          "river_lizard",
+          "mana_wyrm",
+          "spell_tutor",
+          "harvest_golem",
+          "recruit",
+          "river_lizard",
+          "harvest_golem",
+          "cave_mage",
+          "mana_wyrm",
+          "snow_brute",
+          "silver_squire",
+          "ogre",
+          "recruit",
+          "ice_shard",
+          "arcane_notes",
+          "ice_shard",
+          "arcane_notes",
+          "flame_sphere",
+          "starlight_barrage",
+          "sheep_hex",
+          "flame_tide",
+          "starlight_barrage",
+          "flame_sphere",
+          "flame_tide",
+          "sheep_hex",
+          "ogre",
+          "silver_squire"
+        ]
+      }
+    },
+    {
+      "id": "big-deck/aggression",
+      "seed": 72730,
+      "candidate": {
+        "heroClass": "druid",
+        "cards": [
+          "cenarius",
+          "cairne_bloodhoof",
+          "river_lizard",
+          "wolf",
+          "recruit",
+          "harvest_golem",
+          "river_lizard",
+          "silver_squire",
+          "wolf",
+          "ancient_warden",
+          "harvest_golem",
+          "recruit",
+          "snow_brute",
+          "ironwood_guardian",
+          "shape_guardian",
+          "silver_squire",
+          "root_bloom",
+          "wild_mark",
+          "thorn_claw",
+          "raking_storm",
+          "nature_choice",
+          "thorn_claw",
+          "root_bloom",
+          "raking_storm",
+          "ogre",
+          "shape_guardian",
+          "wild_mark",
+          "ironwood_guardian",
+          "ancient_warden",
+          "nature_choice"
+        ]
+      },
+      "opponent": {
+        "heroClass": "warlock",
+        "cards": [
+          "overpower",
+          "mana_addict",
+          "tempting_fiend",
+          "overpower",
+          "arcane_golem",
+          "exp1_c_0066",
+          "hungry_crab",
+          "frost_guard",
+          "injured_sword",
+          "imp_scout",
+          "doomsayer",
+          "cold_seer",
+          "infernal_fire",
+          "harsh_sergeant",
+          "fel_guard",
+          "exp1_c_0274",
+          "tax_collector",
+          "hungry_crab",
+          "decay_mark",
+          "soul_flame",
+          "chaos_bomber",
+          "secret_keeper",
+          "doom_guard",
+          "infernal_blast",
+          "exp1_c_0080",
+          "master_smith",
+          "imp_scout",
+          "shadow_lance",
+          "exp1_c_0433",
+          "soul_flame"
+        ]
+      }
+    },
+    {
+      "id": "big-deck/midrange",
+      "seed": 73947,
+      "candidate": {
+        "heroClass": "druid",
+        "cards": [
+          "cenarius",
+          "cairne_bloodhoof",
+          "river_lizard",
+          "wolf",
+          "recruit",
+          "harvest_golem",
+          "river_lizard",
+          "silver_squire",
+          "wolf",
+          "ancient_warden",
+          "harvest_golem",
+          "recruit",
+          "snow_brute",
+          "ironwood_guardian",
+          "shape_guardian",
+          "silver_squire",
+          "root_bloom",
+          "wild_mark",
+          "thorn_claw",
+          "raking_storm",
+          "nature_choice",
+          "thorn_claw",
+          "root_bloom",
+          "raking_storm",
+          "ogre",
+          "shape_guardian",
+          "wild_mark",
+          "ironwood_guardian",
+          "ancient_warden",
+          "nature_choice"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "forest_wolf",
+          "exp1_c_0239",
+          "scavenger",
+          "forest_wolf",
+          "misdirection",
+          "silver_gorilla",
+          "beast_tamer",
+          "exp1_c_0055",
+          "hunter_bow",
+          "hungry_crab",
+          "pack_wolf",
+          "tundra_beast",
+          "double_volley",
+          "highmane",
+          "exp1_c_0239",
+          "tracking_trail",
+          "exp1_c_0240",
+          "king_mukla",
+          "exp1_c_0243",
+          "companion_call",
+          "secret_keeper",
+          "freeze_trap",
+          "iron_bear",
+          "tundra_beast",
+          "beast_tamer",
+          "snake_trap",
+          "core_hound",
+          "tide_caller",
+          "hound_release"
+        ]
+      }
+    },
+    {
+      "id": "big-deck/defense",
+      "seed": 75164,
+      "candidate": {
+        "heroClass": "druid",
+        "cards": [
+          "cenarius",
+          "cairne_bloodhoof",
+          "river_lizard",
+          "wolf",
+          "recruit",
+          "harvest_golem",
+          "river_lizard",
+          "silver_squire",
+          "wolf",
+          "ancient_warden",
+          "harvest_golem",
+          "recruit",
+          "snow_brute",
+          "ironwood_guardian",
+          "shape_guardian",
+          "silver_squire",
+          "root_bloom",
+          "wild_mark",
+          "thorn_claw",
+          "raking_storm",
+          "nature_choice",
+          "thorn_claw",
+          "root_bloom",
+          "raking_storm",
+          "ogre",
+          "shape_guardian",
+          "wild_mark",
+          "ironwood_guardian",
+          "ancient_warden",
+          "nature_choice"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "doomsayer",
+          "cabal_shadow_priest",
+          "stone_warden",
+          "exp1_c_0308",
+          "prophet_velen",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "holy_flame",
+          "radiant_wave",
+          "exp1_c_0310",
+          "mind_burst",
+          "exp1_c_0306",
+          "big_game_hunter",
+          "sylvanas_windrunner",
+          "life_barrier",
+          "mindgames",
+          "stampede_kodo",
+          "giant_sentence",
+          "doomsayer",
+          "mind_claim",
+          "exp1_c_0080",
+          "radiant_wave",
+          "exp1_c_0432",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "gelbin_mekkatorque",
+          "thought_echo",
+          "spirit_doubling",
+          "harrison_jones",
+          "inner_light"
+        ]
+      }
+    },
+    {
+      "id": "big-deck/big-deck",
+      "seed": 76381,
+      "candidate": {
+        "heroClass": "druid",
+        "cards": [
+          "cenarius",
+          "cairne_bloodhoof",
+          "river_lizard",
+          "wolf",
+          "recruit",
+          "harvest_golem",
+          "river_lizard",
+          "silver_squire",
+          "wolf",
+          "ancient_warden",
+          "harvest_golem",
+          "recruit",
+          "snow_brute",
+          "ironwood_guardian",
+          "shape_guardian",
+          "silver_squire",
+          "root_bloom",
+          "wild_mark",
+          "thorn_claw",
+          "raking_storm",
+          "nature_choice",
+          "thorn_claw",
+          "root_bloom",
+          "raking_storm",
+          "ogre",
+          "shape_guardian",
+          "wild_mark",
+          "ironwood_guardian",
+          "ancient_warden",
+          "nature_choice"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "archmage_antonidas",
+          "cairne_bloodhoof",
+          "spell_tutor",
+          "river_lizard",
+          "mana_wyrm",
+          "spell_tutor",
+          "harvest_golem",
+          "recruit",
+          "river_lizard",
+          "harvest_golem",
+          "cave_mage",
+          "mana_wyrm",
+          "snow_brute",
+          "silver_squire",
+          "ogre",
+          "recruit",
+          "ice_shard",
+          "arcane_notes",
+          "ice_shard",
+          "arcane_notes",
+          "flame_sphere",
+          "starlight_barrage",
+          "sheep_hex",
+          "flame_tide",
+          "starlight_barrage",
+          "flame_sphere",
+          "flame_tide",
+          "sheep_hex",
+          "ogre",
+          "silver_squire"
+        ]
+      }
+    },
+    {
+      "id": "combo/aggression",
+      "seed": 77543,
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "knife_juggler",
+          "exp1_c_0207",
+          "tide_caller",
+          "ambush_dagger",
+          "bloodmage_thalnos",
+          "secret_keeper",
+          "blade_burst",
+          "arcane_golem",
+          "exp1_c_0204",
+          "light_warden",
+          "knife_fan",
+          "banner_captain",
+          "shadow_rapier",
+          "rapid_mission",
+          "twin_strike",
+          "battle_watcher",
+          "cult_master",
+          "night_strike",
+          "edwin_vancleef",
+          "needle_cut",
+          "skull_strike",
+          "hungry_crab",
+          "silent_execution",
+          "exp1_c_0209",
+          "precise_stab",
+          "exp1_c_0392",
+          "weapon_hone",
+          "blood_knight",
+          "shadow_rapier",
+          "ancient_mage"
+        ]
+      },
+      "opponent": {
+        "heroClass": "warlock",
+        "cards": [
+          "overpower",
+          "mana_addict",
+          "tempting_fiend",
+          "overpower",
+          "arcane_golem",
+          "exp1_c_0066",
+          "hungry_crab",
+          "frost_guard",
+          "injured_sword",
+          "imp_scout",
+          "doomsayer",
+          "cold_seer",
+          "infernal_fire",
+          "harsh_sergeant",
+          "fel_guard",
+          "exp1_c_0274",
+          "tax_collector",
+          "hungry_crab",
+          "decay_mark",
+          "soul_flame",
+          "chaos_bomber",
+          "secret_keeper",
+          "doom_guard",
+          "infernal_blast",
+          "exp1_c_0080",
+          "master_smith",
+          "imp_scout",
+          "shadow_lance",
+          "exp1_c_0433",
+          "soul_flame"
+        ]
+      }
+    },
+    {
+      "id": "combo/midrange",
+      "seed": 78760,
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "knife_juggler",
+          "exp1_c_0207",
+          "tide_caller",
+          "ambush_dagger",
+          "bloodmage_thalnos",
+          "secret_keeper",
+          "blade_burst",
+          "arcane_golem",
+          "exp1_c_0204",
+          "light_warden",
+          "knife_fan",
+          "banner_captain",
+          "shadow_rapier",
+          "rapid_mission",
+          "twin_strike",
+          "battle_watcher",
+          "cult_master",
+          "night_strike",
+          "edwin_vancleef",
+          "needle_cut",
+          "skull_strike",
+          "hungry_crab",
+          "silent_execution",
+          "exp1_c_0209",
+          "precise_stab",
+          "exp1_c_0392",
+          "weapon_hone",
+          "blood_knight",
+          "shadow_rapier",
+          "ancient_mage"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "scavenger",
+          "forest_wolf",
+          "exp1_c_0239",
+          "scavenger",
+          "forest_wolf",
+          "misdirection",
+          "silver_gorilla",
+          "beast_tamer",
+          "exp1_c_0055",
+          "hunter_bow",
+          "hungry_crab",
+          "pack_wolf",
+          "tundra_beast",
+          "double_volley",
+          "highmane",
+          "exp1_c_0239",
+          "tracking_trail",
+          "exp1_c_0240",
+          "king_mukla",
+          "exp1_c_0243",
+          "companion_call",
+          "secret_keeper",
+          "freeze_trap",
+          "iron_bear",
+          "tundra_beast",
+          "beast_tamer",
+          "snake_trap",
+          "core_hound",
+          "tide_caller",
+          "hound_release"
+        ]
+      }
+    },
+    {
+      "id": "combo/defense",
+      "seed": 79977,
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "knife_juggler",
+          "exp1_c_0207",
+          "tide_caller",
+          "ambush_dagger",
+          "bloodmage_thalnos",
+          "secret_keeper",
+          "blade_burst",
+          "arcane_golem",
+          "exp1_c_0204",
+          "light_warden",
+          "knife_fan",
+          "banner_captain",
+          "shadow_rapier",
+          "rapid_mission",
+          "twin_strike",
+          "battle_watcher",
+          "cult_master",
+          "night_strike",
+          "edwin_vancleef",
+          "needle_cut",
+          "skull_strike",
+          "hungry_crab",
+          "silent_execution",
+          "exp1_c_0209",
+          "precise_stab",
+          "exp1_c_0392",
+          "weapon_hone",
+          "blood_knight",
+          "shadow_rapier",
+          "ancient_mage"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "doomsayer",
+          "cabal_shadow_priest",
+          "stone_warden",
+          "exp1_c_0308",
+          "prophet_velen",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "holy_flame",
+          "radiant_wave",
+          "exp1_c_0310",
+          "mind_burst",
+          "exp1_c_0306",
+          "big_game_hunter",
+          "sylvanas_windrunner",
+          "life_barrier",
+          "mindgames",
+          "stampede_kodo",
+          "giant_sentence",
+          "doomsayer",
+          "mind_claim",
+          "exp1_c_0080",
+          "radiant_wave",
+          "exp1_c_0432",
+          "weakpoint_sentence",
+          "hungry_crab",
+          "gelbin_mekkatorque",
+          "thought_echo",
+          "spirit_doubling",
+          "harrison_jones",
+          "inner_light"
+        ]
+      }
+    },
+    {
+      "id": "combo/big-deck",
+      "seed": 81194,
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "knife_juggler",
+          "exp1_c_0207",
+          "tide_caller",
+          "ambush_dagger",
+          "bloodmage_thalnos",
+          "secret_keeper",
+          "blade_burst",
+          "arcane_golem",
+          "exp1_c_0204",
+          "light_warden",
+          "knife_fan",
+          "banner_captain",
+          "shadow_rapier",
+          "rapid_mission",
+          "twin_strike",
+          "battle_watcher",
+          "cult_master",
+          "night_strike",
+          "edwin_vancleef",
+          "needle_cut",
+          "skull_strike",
+          "hungry_crab",
+          "silent_execution",
+          "exp1_c_0209",
+          "precise_stab",
+          "exp1_c_0392",
+          "weapon_hone",
+          "blood_knight",
+          "shadow_rapier",
+          "ancient_mage"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "archmage_antonidas",
+          "cairne_bloodhoof",
+          "spell_tutor",
+          "river_lizard",
+          "mana_wyrm",
+          "spell_tutor",
+          "harvest_golem",
+          "recruit",
+          "river_lizard",
+          "harvest_golem",
+          "cave_mage",
+          "mana_wyrm",
+          "snow_brute",
+          "silver_squire",
+          "ogre",
+          "recruit",
+          "ice_shard",
+          "arcane_notes",
+          "ice_shard",
+          "arcane_notes",
+          "flame_sphere",
+          "starlight_barrage",
+          "sheep_hex",
+          "flame_tide",
+          "starlight_barrage",
+          "flame_sphere",
+          "flame_tide",
+          "sheep_hex",
+          "ogre",
+          "silver_squire"
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "comparison": "B-A",
+      "pairs": 19,
+      "pointDifference": 0,
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "comparison": "C-A",
+      "pairs": 19,
+      "pointDifference": 0,
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "comparison": "D-B",
+      "pairs": 19,
+      "pointDifference": 0,
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "comparison": "D-C",
+      "pairs": 19,
+      "pointDifference": 0,
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "arm": "A",
+      "completed": 39,
+      "capped": 1,
+      "score": 16,
+      "noEarlyMinion": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "medianMs": 4.460582000000613,
+      "p95Ms": 10.097531999999774
+    },
+    {
+      "arm": "B",
+      "completed": 39,
+      "capped": 1,
+      "score": 16,
+      "noEarlyMinion": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "medianMs": 4.459161000002496,
+      "p95Ms": 9.8618209999986
+    },
+    {
+      "arm": "C",
+      "completed": 39,
+      "capped": 1,
+      "score": 16,
+      "noEarlyMinion": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "medianMs": 4.492781999997533,
+      "p95Ms": 10.491410999999061
+    },
+    {
+      "arm": "D",
+      "completed": 39,
+      "capped": 1,
+      "score": 16,
+      "noEarlyMinion": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "medianMs": 4.3910089999990305,
+      "p95Ms": 9.905915999999706
+    }
+  ],
+  "matches": [
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "doomsayer",
+        "secret_keeper",
+        "old_murk_eye"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "doomsayer",
+        "secret_keeper",
+        "old_murk_eye"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "doomsayer",
+        "secret_keeper",
+        "old_murk_eye"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "doomsayer",
+        "secret_keeper",
+        "old_murk_eye"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 10,
+      "startingHand": [
+        "doomsayer",
+        "hungry_crab",
+        "wild_arrow",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 18
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 10,
+      "startingHand": [
+        "doomsayer",
+        "hungry_crab",
+        "wild_arrow",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 18
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 10,
+      "startingHand": [
+        "doomsayer",
+        "hungry_crab",
+        "wild_arrow",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 18
+    },
+    {
+      "scenario": "aggression/aggression",
+      "seed": 58291,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 10,
+      "startingHand": [
+        "doomsayer",
+        "hungry_crab",
+        "wild_arrow",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 18
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 11,
+      "startingHand": [
+        "exp1_c_0080",
+        "plague_gnome",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 26
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 11,
+      "startingHand": [
+        "exp1_c_0080",
+        "plague_gnome",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 26
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 11,
+      "startingHand": [
+        "exp1_c_0080",
+        "plague_gnome",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 26
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 11,
+      "startingHand": [
+        "exp1_c_0080",
+        "plague_gnome",
+        "iron_dwarf"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 26
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 14,
+      "startingHand": [
+        "doomsayer",
+        "fire_trap",
+        "beast_tamer",
+        "hunter_bow"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 14,
+      "startingHand": [
+        "doomsayer",
+        "fire_trap",
+        "beast_tamer",
+        "hunter_bow"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 14,
+      "startingHand": [
+        "doomsayer",
+        "fire_trap",
+        "beast_tamer",
+        "hunter_bow"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "aggression/midrange",
+      "seed": 59508,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 14,
+      "startingHand": [
+        "doomsayer",
+        "fire_trap",
+        "beast_tamer",
+        "hunter_bow"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 13,
+      "startingHand": [
+        "iron_dwarf",
+        "exp1_c_0072",
+        "snake_trap"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 13,
+      "startingHand": [
+        "iron_dwarf",
+        "exp1_c_0072",
+        "snake_trap"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 13,
+      "startingHand": [
+        "iron_dwarf",
+        "exp1_c_0072",
+        "snake_trap"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 13,
+      "startingHand": [
+        "iron_dwarf",
+        "exp1_c_0072",
+        "snake_trap"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 21,
+      "startingHand": [
+        "secret_keeper",
+        "doomsayer",
+        "companion_call",
+        "knife_juggler"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 21,
+      "startingHand": [
+        "secret_keeper",
+        "doomsayer",
+        "companion_call",
+        "knife_juggler"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 21,
+      "startingHand": [
+        "secret_keeper",
+        "doomsayer",
+        "companion_call",
+        "knife_juggler"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "aggression/defense",
+      "seed": 60725,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 21,
+      "startingHand": [
+        "secret_keeper",
+        "doomsayer",
+        "companion_call",
+        "knife_juggler"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fire_trap",
+        "harsh_sergeant",
+        "doomsayer"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fire_trap",
+        "harsh_sergeant",
+        "doomsayer"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fire_trap",
+        "harsh_sergeant",
+        "doomsayer"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fire_trap",
+        "harsh_sergeant",
+        "doomsayer"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 20,
+      "startingHand": [
+        "doomsayer",
+        "reef_charger",
+        "harsh_sergeant",
+        "exp1_c_0079"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 20,
+      "startingHand": [
+        "doomsayer",
+        "reef_charger",
+        "harsh_sergeant",
+        "exp1_c_0079"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 20,
+      "startingHand": [
+        "doomsayer",
+        "reef_charger",
+        "harsh_sergeant",
+        "exp1_c_0079"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "aggression/big-deck",
+      "seed": 61942,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 20,
+      "startingHand": [
+        "doomsayer",
+        "reef_charger",
+        "harsh_sergeant",
+        "exp1_c_0079"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 14,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0431",
+        "judgment_hammer"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 21
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 14,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0431",
+        "judgment_hammer"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 21
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 14,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0431",
+        "judgment_hammer"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 21
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 14,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0431",
+        "judgment_hammer"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 21
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "redemption",
+        "exp1_c_0438",
+        "exp1_c_0425",
+        "demolisher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "redemption",
+        "exp1_c_0438",
+        "exp1_c_0425",
+        "demolisher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "redemption",
+        "exp1_c_0438",
+        "exp1_c_0425",
+        "demolisher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "midrange/aggression",
+      "seed": 63104,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "redemption",
+        "exp1_c_0438",
+        "exp1_c_0425",
+        "demolisher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "doomsayer",
+        "exp1_c_0421",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "doomsayer",
+        "exp1_c_0421",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "doomsayer",
+        "exp1_c_0421",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "doomsayer",
+        "exp1_c_0421",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 29
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "exp1_c_0219",
+        "healing_hammer",
+        "exp1_c_0393",
+        "exp1_c_0421"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "exp1_c_0219",
+        "healing_hammer",
+        "exp1_c_0393",
+        "exp1_c_0421"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "exp1_c_0219",
+        "healing_hammer",
+        "exp1_c_0393",
+        "exp1_c_0421"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "midrange/midrange",
+      "seed": 64321,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "exp1_c_0219",
+        "healing_hammer",
+        "exp1_c_0393",
+        "exp1_c_0421"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 24,
+      "startingHand": [
+        "exp1_c_0390",
+        "doomsayer",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 51
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 24,
+      "startingHand": [
+        "exp1_c_0390",
+        "doomsayer",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 51
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 24,
+      "startingHand": [
+        "exp1_c_0390",
+        "doomsayer",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 51
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 24,
+      "startingHand": [
+        "exp1_c_0390",
+        "doomsayer",
+        "light_warden"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 51
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0421",
+        "dawn_mace",
+        "redemption"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0421",
+        "dawn_mace",
+        "redemption"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0421",
+        "dawn_mace",
+        "redemption"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "midrange/defense",
+      "seed": 65538,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "light_guard",
+        "exp1_c_0421",
+        "dawn_mace",
+        "redemption"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0438",
+        "redemption",
+        "blood_raider"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0438",
+        "redemption",
+        "blood_raider"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0438",
+        "redemption",
+        "blood_raider"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0438",
+        "redemption",
+        "blood_raider"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 37
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "demolisher",
+        "rust_collector",
+        "exp1_c_0438",
+        "exp1_c_0516"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "demolisher",
+        "rust_collector",
+        "exp1_c_0438",
+        "exp1_c_0516"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "demolisher",
+        "rust_collector",
+        "exp1_c_0438",
+        "exp1_c_0516"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "midrange/big-deck",
+      "seed": 66755,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "demolisher",
+        "rust_collector",
+        "exp1_c_0438",
+        "exp1_c_0516"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "exp1_c_0071",
+        "shield_slam",
+        "illidan_stormrage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 31
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "exp1_c_0071",
+        "shield_slam",
+        "illidan_stormrage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 31
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "exp1_c_0071",
+        "shield_slam",
+        "illidan_stormrage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 31
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "exp1_c_0071",
+        "shield_slam",
+        "illidan_stormrage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 31
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "shield_wall",
+        "twin_cleave",
+        "king_mukla",
+        "exp1_c_0125"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 18
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "shield_wall",
+        "twin_cleave",
+        "king_mukla",
+        "exp1_c_0125"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 18
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "shield_wall",
+        "twin_cleave",
+        "king_mukla",
+        "exp1_c_0125"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 18
+    },
+    {
+      "scenario": "defense/aggression",
+      "seed": 67917,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "shield_wall",
+        "twin_cleave",
+        "king_mukla",
+        "exp1_c_0125"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 18
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fatal_finish",
+        "illidan_stormrage",
+        "shield_wall"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fatal_finish",
+        "illidan_stormrage",
+        "shield_wall"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fatal_finish",
+        "illidan_stormrage",
+        "shield_wall"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "fatal_finish",
+        "illidan_stormrage",
+        "shield_wall"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 34
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "exp1_c_0080",
+        "citadel_guard",
+        "fatal_finish",
+        "spell_breaker"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 30
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "exp1_c_0080",
+        "citadel_guard",
+        "fatal_finish",
+        "spell_breaker"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 30
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "exp1_c_0080",
+        "citadel_guard",
+        "fatal_finish",
+        "spell_breaker"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 31
+    },
+    {
+      "scenario": "defense/midrange",
+      "seed": 69134,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "exp1_c_0080",
+        "citadel_guard",
+        "fatal_finish",
+        "spell_breaker"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 31
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 0,
+      "arm": "C",
+      "score": null,
+      "turn": 37,
+      "startingHand": [
+        "exp1_c_0080",
+        "king_mukla",
+        "final_stand"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 70
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 0,
+      "arm": "D",
+      "score": null,
+      "turn": 37,
+      "startingHand": [
+        "exp1_c_0080",
+        "king_mukla",
+        "final_stand"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 70
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 0,
+      "arm": "A",
+      "score": null,
+      "turn": 37,
+      "startingHand": [
+        "exp1_c_0080",
+        "king_mukla",
+        "final_stand"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 70
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 0,
+      "arm": "B",
+      "score": null,
+      "turn": 37,
+      "startingHand": [
+        "exp1_c_0080",
+        "king_mukla",
+        "final_stand"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 70
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 23,
+      "startingHand": [
+        "spell_breaker",
+        "stampede_kodo",
+        "twin_cleave",
+        "shield_slam"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 40
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 23,
+      "startingHand": [
+        "spell_breaker",
+        "stampede_kodo",
+        "twin_cleave",
+        "shield_slam"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 40
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 23,
+      "startingHand": [
+        "spell_breaker",
+        "stampede_kodo",
+        "twin_cleave",
+        "shield_slam"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 40
+    },
+    {
+      "scenario": "defense/defense",
+      "seed": 70351,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 23,
+      "startingHand": [
+        "spell_breaker",
+        "stampede_kodo",
+        "twin_cleave",
+        "shield_slam"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 40
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 22,
+      "startingHand": [
+        "twin_cleave",
+        "fatal_finish",
+        "twin_cleave"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 22,
+      "startingHand": [
+        "twin_cleave",
+        "fatal_finish",
+        "twin_cleave"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 22,
+      "startingHand": [
+        "twin_cleave",
+        "fatal_finish",
+        "twin_cleave"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 22,
+      "startingHand": [
+        "twin_cleave",
+        "fatal_finish",
+        "twin_cleave"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 22,
+      "startingHand": [
+        "fatal_finish",
+        "spell_breaker",
+        "hungry_crab",
+        "exp1_c_0071"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 40
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 22,
+      "startingHand": [
+        "fatal_finish",
+        "spell_breaker",
+        "hungry_crab",
+        "exp1_c_0071"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 40
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 22,
+      "startingHand": [
+        "fatal_finish",
+        "spell_breaker",
+        "hungry_crab",
+        "exp1_c_0071"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 41
+    },
+    {
+      "scenario": "defense/big-deck",
+      "seed": 71568,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 22,
+      "startingHand": [
+        "fatal_finish",
+        "spell_breaker",
+        "hungry_crab",
+        "exp1_c_0071"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 41
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "cairne_bloodhoof",
+        "thorn_claw",
+        "raking_storm"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "cairne_bloodhoof",
+        "thorn_claw",
+        "raking_storm"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "cairne_bloodhoof",
+        "thorn_claw",
+        "raking_storm"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "cairne_bloodhoof",
+        "thorn_claw",
+        "raking_storm"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 25
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "harvest_golem",
+        "river_lizard",
+        "root_bloom",
+        "wild_mark"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 30
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "harvest_golem",
+        "river_lizard",
+        "root_bloom",
+        "wild_mark"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 30
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "harvest_golem",
+        "river_lizard",
+        "root_bloom",
+        "wild_mark"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 30
+    },
+    {
+      "scenario": "big-deck/aggression",
+      "seed": 72730,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "harvest_golem",
+        "river_lizard",
+        "root_bloom",
+        "wild_mark"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 30
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "silver_squire",
+        "river_lizard",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 41
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "silver_squire",
+        "river_lizard",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 41
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "silver_squire",
+        "river_lizard",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 41
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 19,
+      "startingHand": [
+        "silver_squire",
+        "river_lizard",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 41
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "harvest_golem",
+        "shape_guardian",
+        "snow_brute",
+        "thorn_claw"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 27
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "harvest_golem",
+        "shape_guardian",
+        "snow_brute",
+        "thorn_claw"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 27
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "harvest_golem",
+        "shape_guardian",
+        "snow_brute",
+        "thorn_claw"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 27
+    },
+    {
+      "scenario": "big-deck/midrange",
+      "seed": 73947,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "harvest_golem",
+        "shape_guardian",
+        "snow_brute",
+        "thorn_claw"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 27
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 15,
+      "startingHand": [
+        "shape_guardian",
+        "recruit",
+        "nature_choice"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 15,
+      "startingHand": [
+        "shape_guardian",
+        "recruit",
+        "nature_choice"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 15,
+      "startingHand": [
+        "shape_guardian",
+        "recruit",
+        "nature_choice"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 15,
+      "startingHand": [
+        "shape_guardian",
+        "recruit",
+        "nature_choice"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 31
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 19,
+      "startingHand": [
+        "snow_brute",
+        "wolf",
+        "raking_storm",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 19,
+      "startingHand": [
+        "snow_brute",
+        "wolf",
+        "raking_storm",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 19,
+      "startingHand": [
+        "snow_brute",
+        "wolf",
+        "raking_storm",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/defense",
+      "seed": 75164,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 19,
+      "startingHand": [
+        "snow_brute",
+        "wolf",
+        "raking_storm",
+        "recruit"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 20,
+      "startingHand": [
+        "nature_choice",
+        "river_lizard",
+        "silver_squire"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 38
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 20,
+      "startingHand": [
+        "nature_choice",
+        "river_lizard",
+        "silver_squire"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 38
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 20,
+      "startingHand": [
+        "nature_choice",
+        "river_lizard",
+        "silver_squire"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 38
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 20,
+      "startingHand": [
+        "nature_choice",
+        "river_lizard",
+        "silver_squire"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 38
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "wolf",
+        "ogre",
+        "ancient_warden",
+        "ironwood_guardian"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "wolf",
+        "ogre",
+        "ancient_warden",
+        "ironwood_guardian"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "wolf",
+        "ogre",
+        "ancient_warden",
+        "ironwood_guardian"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "big-deck/big-deck",
+      "seed": 76381,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 17,
+      "startingHand": [
+        "wolf",
+        "ogre",
+        "ancient_warden",
+        "ironwood_guardian"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 32
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 0,
+      "arm": "A",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "needle_cut",
+        "exp1_c_0207",
+        "precise_stab"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 0,
+      "arm": "B",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "needle_cut",
+        "exp1_c_0207",
+        "precise_stab"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 0,
+      "arm": "C",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "needle_cut",
+        "exp1_c_0207",
+        "precise_stab"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 0,
+      "arm": "D",
+      "score": 1,
+      "turn": 17,
+      "startingHand": [
+        "needle_cut",
+        "exp1_c_0207",
+        "precise_stab"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 38
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0207",
+        "skull_strike",
+        "shadow_rapier",
+        "blade_burst"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0207",
+        "skull_strike",
+        "shadow_rapier",
+        "blade_burst"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0207",
+        "skull_strike",
+        "shadow_rapier",
+        "blade_burst"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/aggression",
+      "seed": 77543,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 18,
+      "startingHand": [
+        "exp1_c_0207",
+        "skull_strike",
+        "shadow_rapier",
+        "blade_burst"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "twin_strike",
+        "blood_knight",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 29
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "twin_strike",
+        "blood_knight",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 29
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "twin_strike",
+        "blood_knight",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 29
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 16,
+      "startingHand": [
+        "twin_strike",
+        "blood_knight",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 29
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 1,
+      "arm": "C",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "blade_burst",
+        "light_warden",
+        "arcane_golem",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 1,
+      "arm": "D",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "blade_burst",
+        "light_warden",
+        "arcane_golem",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 1,
+      "arm": "A",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "blade_burst",
+        "light_warden",
+        "arcane_golem",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "combo/midrange",
+      "seed": 78760,
+      "seat": 1,
+      "arm": "B",
+      "score": 1,
+      "turn": 16,
+      "startingHand": [
+        "blade_burst",
+        "light_warden",
+        "arcane_golem",
+        "ancient_mage"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 33
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "banner_captain",
+        "exp1_c_0209",
+        "battle_watcher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 32
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "banner_captain",
+        "exp1_c_0209",
+        "battle_watcher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 32
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "banner_captain",
+        "exp1_c_0209",
+        "battle_watcher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 32
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "banner_captain",
+        "exp1_c_0209",
+        "battle_watcher"
+      ],
+      "noEarlyMinion": true,
+      "decisions": 32
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 25,
+      "startingHand": [
+        "twin_strike",
+        "bloodmage_thalnos",
+        "weapon_hone",
+        "exp1_c_0209"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 47
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 25,
+      "startingHand": [
+        "twin_strike",
+        "bloodmage_thalnos",
+        "weapon_hone",
+        "exp1_c_0209"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 42
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 25,
+      "startingHand": [
+        "twin_strike",
+        "bloodmage_thalnos",
+        "weapon_hone",
+        "exp1_c_0209"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 42
+    },
+    {
+      "scenario": "combo/defense",
+      "seed": 79977,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 25,
+      "startingHand": [
+        "twin_strike",
+        "bloodmage_thalnos",
+        "weapon_hone",
+        "exp1_c_0209"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 47
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 0,
+      "arm": "D",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "secret_keeper",
+        "twin_strike",
+        "skull_strike"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 0,
+      "arm": "A",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "secret_keeper",
+        "twin_strike",
+        "skull_strike"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 0,
+      "arm": "B",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "secret_keeper",
+        "twin_strike",
+        "skull_strike"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 0,
+      "arm": "C",
+      "score": 0,
+      "turn": 18,
+      "startingHand": [
+        "secret_keeper",
+        "twin_strike",
+        "skull_strike"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 35
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 1,
+      "arm": "A",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "exp1_c_0392",
+        "hungry_crab",
+        "silent_execution",
+        "weapon_hone"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 27
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 1,
+      "arm": "B",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "exp1_c_0392",
+        "hungry_crab",
+        "silent_execution",
+        "weapon_hone"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 27
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 1,
+      "arm": "C",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "exp1_c_0392",
+        "hungry_crab",
+        "silent_execution",
+        "weapon_hone"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 27
+    },
+    {
+      "scenario": "combo/big-deck",
+      "seed": 81194,
+      "seat": 1,
+      "arm": "D",
+      "score": 0,
+      "turn": 15,
+      "startingHand": [
+        "exp1_c_0392",
+        "hungry_crab",
+        "silent_execution",
+        "weapon_hone"
+      ],
+      "noEarlyMinion": false,
+      "decisions": 27
+    }
+  ]
+}

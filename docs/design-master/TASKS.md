@@ -832,7 +832,7 @@ T144 · D400 · DOCUMENTED · 기본·오리지널 403종 중 10종 상향·7종
 
 T145 · D401 · DOCUMENTED · 공용 기본 도발 7종 중 3종을 단일 빙결·단일 지속 약화·광역 한 턴 약화로 전환한다. 심장부 사냥개는 전함 강화, 전쟁 골렘은 죽메 기계 둘로 재설계한다. 묘역의 투사는 카드에 대상·기간·감소량만 표시한다. [카드 명세](cards/d401-basic-control.md) · [설계 DB](cards/d401-basic-control.json)
 
-T146 · D402 · DOCUMENTED · 카드 상세창의 부연 영역에 관련 키워드와 한 문장 풀이를 한 번씩 표시한다. [설계 DB](ui/d402-detail-keywords.json)
+T146 · D402 · VERIFIED · v0.404.1 도감·덱·전투 상세·모바일 비교 키워드 풀이 공개 검증. [설계 DB](ui/d402-detail-keywords.json) · [I261 검증](verification/2026-12-10/confirmed-backlog/README.md)
 
 T147 · D403 · DOCUMENTED · 전쟁 골렘은 7코 6/6, 죽음의 메아리로 2/1 태엽 장치 한 기를 소환한다. D401의 두 기 사양을 대체한다. [설계 DB](cards/d401-basic-control.json)
 
@@ -842,6 +842,8 @@ T149 · D405 · DOCUMENTED · 묘역의 투사(6코 5/6)의 한 턴 광역 공�
 
 T150 · D406 · DOCUMENTED · 기본판과 후속 확장팩 카드 개발에 개발 부담·평상시 쓰임새·대응 여지·역할 다양성·등급별 파워·간결한 설명·지역 연계를 적용한다. [카드 개발 지침](cards/d406-design-priorities.md)
 
-T151 · D407 · DOCUMENTED · 네 후보 검증 명세를 기록했다. T139 구현 및 독립 비교 실험은 대기. [네 후보 검증 명세](ai/d407-four-policy-trial.md)
+T151 · D407 · IN_PROGRESS · 개발 24경기와 별도 덱·시드 160경기를 완료했다. 정식 독립 심사와 승격은 대기. [네 후보 검증 명세](ai/d407-four-policy-trial.md)
 
 T135–T149·T151 · 12-10 통합 명령 실행. 코덱스 개발장 1 · `codex/confirmed-backlog-dec10`, 독립 화면 T146 `codex/t146-card-keyword-details` · 정식 v0.403.0 기준.
+
+T135–T145·T147–T149·T151 · IN_PROGRESS · `8ba2f19`에서 카드·지역 조우·AI 연구 후보와 작업별 남은 범위 기록. [I262 검증](verification/2026-12-10/confirmed-backlog/README.md)

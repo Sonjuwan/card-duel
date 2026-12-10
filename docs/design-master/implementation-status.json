@@ -4430,6 +4430,66 @@
       "pending": [
         "Android·iPhone 실기 및 OS 독립 설치 앱 실행 미확인"
       ]
+    },
+    {
+      "id": "I261",
+      "decisionId": "D402",
+      "taskId": "T146",
+      "state": "VERIFIED",
+      "observed": "2026-12-10",
+      "area": "카드 상세 UI",
+      "scope": "전체 회귀 1,193, PWA 23, 공개 상세 동작 3개를 통과했다. 운영 파일 27개가 정식 패키지와 일치했다. v0.404.0에서 만든 초원길 진행 전투를 v0.404.1 업데이트 뒤 오프라인 재실행해 체크포인트가 동일함을 확인했다.",
+      "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
+      "baselineSource": "e0eb4d8ac4c8bbc75ac4c7eef632316fe9ca5454",
+      "sourceCommit": "58e06c13e3db4d0764126c81d40ed47bdddaf271",
+      "deploymentCommit": "74d1857e0eb03ac75539cfa75ef46ab4c2432a8d",
+      "deployment": {
+        "gameVersion": "v0.404.1",
+        "cardVersion": "v0.35.0",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "sourceCommit": "58e06c13e3db4d0764126c81d40ed47bdddaf271",
+        "deploymentCommit": "74d1857e0eb03ac75539cfa75ef46ab4c2432a8d",
+        "branch": "release/v0.404.1",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "a73d34a194479644247d3a193c452dd7bddd868858dd490aecafbcca6972fd89",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48567852030",
+        "evidence": "verification/2026-12-10/confirmed-backlog/README.md"
+      },
+      "pending": [
+        "Android Chrome·iPhone Safari 실기 및 OS 설치 창에서 독립 실행은 미확인"
+      ]
+    },
+    {
+      "id": "I262",
+      "decisionId": "D406",
+      "taskIds": [
+        "T135",
+        "T136",
+        "T137",
+        "T138",
+        "T139",
+        "T140",
+        "T141",
+        "T142",
+        "T143",
+        "T144",
+        "T145",
+        "T147",
+        "T148",
+        "T149",
+        "T151"
+      ],
+      "state": "IN_PROGRESS",
+      "observed": "2026-12-10",
+      "area": "403종·9지역·AI 통합 후보",
+      "scope": "403종 카드·135개 조우·지역 표현·연구 후보의 격리된 구현과 검증",
+      "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
+      "baselineSource": "58e06c13e3db4d0764126c81d40ed47bdddaf271",
+      "candidateCommit": "8ba2f19c275ef697ac3bb37039258e87166713c3",
+      "candidateBranch": "codex/confirmed-backlog-dec10",
+      "pending": [
+        "작업별 정식 통합 및 미결 정책은 증거의 results.json을 참조한다."
+      ]
     }
   ]
 }
