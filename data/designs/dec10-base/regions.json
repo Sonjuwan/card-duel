@@ -1,0 +1,299 @@
+[
+  {
+    "id": "grassroad",
+    "name": "초원길",
+    "npc": "밀밭의 순회 기사",
+    "heroClass": "paladin",
+    "theme": "밀밭과 나루 사이를 순찰한다. 주민과 작은 하수인을 먼저 내고 축복으로 교환한다.",
+    "identity": "밀밭 지킴이·나루 주민·길 위의 모험가",
+    "slots": {
+      "common": [
+        "harvest_golem",
+        "silver_squire",
+        "young_brewer",
+        "wr1_ash_finch",
+        "wr1_reed_rope",
+        "silver_knight"
+      ],
+      "rare": [
+        "angry_chicken",
+        "young_priestess",
+        "light_warden",
+        "knife_juggler"
+      ],
+      "epic": [
+        "wr1_toll_ringer",
+        "elite_tauren_chieftain",
+        "hungry_crab"
+      ],
+      "legendary": [
+        "hogger",
+        "leeroy_jenkins"
+      ]
+    }
+  },
+  {
+    "id": "woodpath",
+    "name": "숲속 오솔길",
+    "npc": "은종숲 발자국지기",
+    "heroClass": "hunter",
+    "theme": "발자국을 따라 야수를 추적한다. 작은 야수를 조련하고 숲의 큰 짐승으로 마무리한다.",
+    "identity": "숲의 작은 야수·사냥꾼·꿈의 수호자",
+    "slots": {
+      "common": [
+        "pack_wolf",
+        "silent_owl",
+        "jungle_cat",
+        "jungle_tiger",
+        "wr1_reed_moth",
+        "wr1_ferry_elk"
+      ],
+      "rare": [
+        "venom_snake",
+        "stampede_kodo",
+        "tiny_summoner",
+        "injured_sword"
+      ],
+      "epic": [
+        "king_mukla",
+        "the_beast",
+        "wr1_bell_hart"
+      ],
+      "legendary": [
+        "cairne_bloodhoof",
+        "ysera"
+      ]
+    }
+  },
+  {
+    "id": "mountain_trade",
+    "name": "산악 교역로",
+    "npc": "고갯마루 호송대장",
+    "heroClass": "warrior",
+    "theme": "운행 중인 광석 수레와 제련소를 호위한다. 무기로 길을 열고 짐소·수리공·공성기를 지킨다.",
+    "identity": "채굴·제련·실제 운송과 호위",
+    "slots": {
+      "common": [
+        "weapon_smith",
+        "venture_merc",
+        "iron_dwarf",
+        "wr1_kiln_guard",
+        "wr1_ridge_ox",
+        "wr1_chalk_warden"
+      ],
+      "rare": [
+        "auctioneer",
+        "master_smith",
+        "alarm_bot",
+        "demolisher"
+      ],
+      "epic": [
+        "mountain_giant",
+        "gelbin_mekkatorque",
+        "wr1_glass_wing"
+      ],
+      "legendary": [
+        "tinkmaster_overspark",
+        "baron_geddon"
+      ]
+    }
+  },
+  {
+    "id": "coast",
+    "name": "해안 마을",
+    "npc": "두물항 도선장",
+    "heroClass": "rogue",
+    "theme": "어인족 어장과 선원 부두를 오간다. 단검을 장착해 갑판원과 무기 지원 카드를 살린다.",
+    "identity": "어장·부두·선상 전투",
+    "slots": {
+      "common": [
+        "blade_raider",
+        "deckhand",
+        "blood_raider",
+        "wr1_shoal_runner",
+        "wr1_ford_smith",
+        "wr1_flint_diver"
+      ],
+      "rare": [
+        "cold_oracle",
+        "cold_seer",
+        "tide_caller",
+        "blood_corsair"
+      ],
+      "epic": [
+        "murloc_warleader",
+        "southsea_captain",
+        "captain_greenskin"
+      ],
+      "legendary": [
+        "old_murk_eye",
+        "wr1_ferry_roha"
+      ]
+    }
+  },
+  {
+    "id": "abandoned",
+    "name": "버려진 마을",
+    "npc": "폐촌의 장례지기",
+    "heroClass": "priest",
+    "theme": "떠난 주민의 집과 묘지에 남은 자들을 만난다. 회복과 죽음의 메아리로 긴 교환을 한다.",
+    "identity": "역병·장례·떠나지 못한 영혼",
+    "slots": {
+      "common": [
+        "courier",
+        "battle_watcher",
+        "pain_scholar",
+        "plague_gnome",
+        "heavy_shield",
+        "raging_wolf"
+      ],
+      "rare": [
+        "abomination",
+        "mad_alchemist",
+        "tax_collector",
+        "crowd_recruiter"
+      ],
+      "epic": [
+        "wr1_weir_keeper",
+        "wr1_lamp_keeper",
+        "nat_pagle"
+      ],
+      "legendary": [
+        "bloodmage_thalnos",
+        "sylvanas_windrunner"
+      ]
+    }
+  },
+  {
+    "id": "dragon_trail",
+    "name": "용의 발자취",
+    "npc": "비늘골짜기 관측자",
+    "heroClass": "mage",
+    "theme": "비늘과 둥지를 좇는다. 주문으로 시간을 벌어 작은 비룡에서 마지막 고룡으로 이어 간다.",
+    "identity": "비늘 흔적·관측자·고룡과 둥지",
+    "slots": {
+      "common": [
+        "fen_creeper",
+        "young_hawk",
+        "scarlet_knight",
+        "wind_farseer",
+        "faerie_drake",
+        "wr1_ember_carrier"
+      ],
+      "rare": [
+        "twilight_drake",
+        "azure_drake",
+        "ancient_mage",
+        "violet_teacher"
+      ],
+      "epic": [
+        "lorewalker_cho",
+        "gruul",
+        "millhouse_manastorm"
+      ],
+      "legendary": [
+        "alexstrasza",
+        "onyxia"
+      ]
+    }
+  },
+  {
+    "id": "north",
+    "name": "북부 변경",
+    "npc": "눈보루의 변경대장",
+    "heroClass": "shaman",
+    "theme": "눈길의 요새에서 척후대와 맞선다. 방어선을 세운 뒤 질풍과 정령으로 반격한다.",
+    "identity": "겨울 요새·설산 정령·변경 수비",
+    "slots": {
+      "common": [
+        "crystal_sentinel",
+        "scarred_rager",
+        "harsh_sergeant",
+        "wind_harpy",
+        "frost_elemental",
+        "tauren_guard"
+      ],
+      "rare": [
+        "banner_captain",
+        "sun_walker",
+        "sun_protector",
+        "silver_champion"
+      ],
+      "epic": [
+        "big_game_hunter",
+        "blood_knight",
+        "wr1_gate_winch"
+      ],
+      "legendary": [
+        "the_black_knight",
+        "malygos"
+      ]
+    }
+  },
+  {
+    "id": "lost_trade",
+    "name": "잊힌 교역로",
+    "npc": "끊긴 길의 유물 회수단장",
+    "heroClass": "rogue",
+    "theme": "무너진 갑문과 침수된 옛길에서 화물 기록과 유물을 회수한다. 은신으로 먼저 자리를 잡고 전투의 함성 하수인을 손으로 되돌려 다시 쓴다.",
+    "identity": "수몰된 옛 항로·인양·봉인 화물",
+    "slots": {
+      "common": [
+        "night_cat",
+        "chaos_bomber",
+        "old_brewer",
+        "wr1_lock_bridge",
+        "wr1_sluice_ram",
+        "wr1_marsh_back"
+      ],
+      "rare": [
+        "raven_assassin",
+        "quest_adventurer",
+        "secret_keeper",
+        "arcane_golem"
+      ],
+      "epic": [
+        "sea_giant",
+        "captains_parrot",
+        "wr1_flood_scribe"
+      ],
+      "legendary": [
+        "harrison_jones",
+        "ragnaros"
+      ]
+    }
+  },
+  {
+    "id": "forbidden",
+    "name": "금단의 폐허",
+    "npc": "봉인실의 균열 감시자",
+    "heroClass": "warlock",
+    "theme": "봉인과 제단을 조사한다. 자해와 희생으로 힘을 얻고 깨어난 거대 존재를 내보낸다.",
+    "identity": "접근 금지 제단·변이·세계의 균열",
+    "slots": {
+      "common": [
+        "field_medic",
+        "wisp",
+        "spell_breaker",
+        "stone_warden",
+        "moon_priestess",
+        "cult_master"
+      ],
+      "rare": [
+        "ancient_watcher",
+        "mana_addict",
+        "imp_master",
+        "wild_pyromancer"
+      ],
+      "epic": [
+        "doomsayer",
+        "faceless_manipulator",
+        "molten_giant"
+      ],
+      "legendary": [
+        "illidan_stormrage",
+        "deathwing"
+      ]
+    }
+  }
+]

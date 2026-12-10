@@ -341,7 +341,22 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     if(view.self.mulliganDone)return [];
     const threshold=difficulty===1?6:difficulty===2?5:difficulty>=4?3:4;
     const early=view.self.hand.some(h=>catalog[h.cardId].kind==='minion'&&catalog[h.cardId].cost<=2);
-    return [{type:'mulligan',replace:view.self.hand.filter(h=>catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId)}];
+    const replace=view.self.hand.filter(h=>h.instanceId!==view.self.featuredOpeningId&&catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId);
+    return [{type:'mulligan',replace}];
+  }
+  const featured=view.self.hand.find(card=>card.instanceId===view.self.featuredOpeningId);
+  if(featured){
+    const moves=options(s,actor,true);
+    const findPlay=(state:GameState,actions:readonly Action[])=>actions.find(action=>action.type==='playCard'&&action.instanceId===featured.instanceId&&legalResult(state,actor,action));
+    const play=findPlay(s,moves);
+    if(play)return [play,...moves.filter(action=>action!==play)];
+    if(catalog[featured.cardId].kind==='minion'&&s.players[actor].board.length>=7){
+      for(const action of moves)if(action.type==='attack'){
+        const after=legalResult(s,actor,action);
+        if(after?.phase==='playing'&&after.players[actor].board.length<s.players[actor].board.length&&findPlay(after,options(after,actor,true)))
+          return [action,...moves.filter(move=>move!==action)];
+      }
+    }
   }
   if(difficulty>=6)return strongSearch(view,s,actor,difficulty,settings);
   const advanced=difficulty>=4,ranked=evaluate(s,actor,advanced,options(s,actor,advanced));
