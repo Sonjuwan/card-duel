@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {applyAction,createGame,getPlayerView,HERO_CLASSES,rankBotActions} from '../../../packages/engine/src/index.ts';
 import type {Action,GameState,HeroClass,Minion,PlayerId} from '../../../packages/engine/src/index.ts';
 import {approvedEncounters,readPool,researchDeck} from '../../cli/research-pool.ts';
-import {researchOptions} from '../../cli/research-match.ts';
+import {researchOptions,runResearchMatch} from '../../cli/research-match.ts';
 import {recoverLock,runSession,selectPool,sessionStatus} from '../../cli/research-session.ts';
 
 const pool=readPool();
@@ -100,6 +100,21 @@ test('fixed situations exercise direct damage, exact lethal, AoE, ramp and actua
     assert.ok(dry.players[0].fatigue>0);
     const view=getPlayerView(draw,0);
     assert.deepEqual(rankBotActions(view,pool.catalog,0,25,researchOptions(view,'A',source)),rank());
+  }
+});
+
+test('low-floor routing reproduces B on a weak opening and A on the other seat',()=>{
+  const candidate=researchDeck(pool,'hunter','aggression',1834567);
+  const opponent=researchDeck(pool,'warlock','aggression',1834640);
+  const seed=3670174554;
+  const stable=(result:ReturnType<typeof runResearchMatch>)=>{
+    const {arm,times,cpuMicros,...behavior}=result;
+    return behavior;
+  };
+  for(const [seat,reference] of [[0,'A'],[1,'B']] as const){
+    const routed=runResearchMatch(pool,seed,candidate,opponent,seat,'L');
+    assert.equal(routed.lowFloor,seat===1);
+    assert.deepEqual(stable(routed),stable(runResearchMatch(pool,seed,candidate,opponent,seat,reference)));
   }
 });
 

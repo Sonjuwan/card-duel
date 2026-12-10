@@ -5,9 +5,10 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number];
+type FixedArm=typeof arms[number];
+export type Arm=FixedArm|'L';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
-export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void):BotOptions {
+export function researchOptions(view:PlayerView,arm:FixedArm,original:Deck,observeDraw?:(n:number)=>void):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile} as const;
   if(arm==='A')return common;
   const remaining=view.self.deckRemaining;
@@ -28,6 +29,8 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const early=(card:typeof starts[number])=>card.kind==='minion'&&card.cost<=2;
   const floor=curve.filter(early).length>=6?'early-body':'first-three-turn-card';
   const lowFloor=floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
+  // Route from the known original deck and the visible pre-mulligan hand only.
+  const candidateMode:FixedArm=arm==='L'?(lowFloor?'B':'A'):arm;
   const times:number[]=[];
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
   let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;reason:string}|undefined;
@@ -36,11 +39,11 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const view=getPlayerView(state,actor);
     const start=performance.now();
     const before=sampleCalls;
-    const mode=actor===seat?arm:'A',options=researchOptions(view,mode,decks[actor],observeDraw);
+    const mode=actor===seat?candidateMode:'A',options=researchOptions(view,mode,decks[actor],observeDraw);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
     if(actor===seat){
       times.push(performance.now()-start);opportunities++;
-      if(arm!=='A'&&!firstDifference){
+      if(mode!=='A'&&!firstDifference){
         const diagnosticStart=process.threadCpuUsage();
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor]))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
