@@ -386,3 +386,5 @@ D402 · 카드 상세창의 부연 영역에 관련 키워드와 한 문장 풀�
 D413 · 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json)
 
 D418 · 메인 메뉴에 ‘배경화면 보기’ 독립 칸을 두고 기존 기타 목록에서 해당 항목을 옮긴다. 한 번 눌러 기존 감상 화면을 열고 닫으면 메인으로 돌아온다. [UI 명세](ui/d418-home-wallpaper.json)
+
+D420 · 모험 7화면의 정보 배치와 D419 지역 음악의 적용·청음 절차를 확정한다. [설계 DB](ui/d420-adventure-presentation.json) · [통합 명령](orders/2026-12-11-original-journey.md)

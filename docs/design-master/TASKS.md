@@ -881,3 +881,5 @@ T161 · D418 · REQUESTED · 메인 메뉴에 ‘배경화면 보기’ 독립 �
 T156·T158 · 정식 v0.405.0 공개 검증 완료. [I265 검증 기록](verification/2026-12-11/v0405-regional-adventure/README.md)
 
 T162 · D419 · REQUESTED · 오리지널 9지역은 밝고 호기심 어린 첫 여행으로 연출한다. 북부 변경은 풀빛·서늘한 바람·첫서리로 이어지는 기후 경계다. 메뉴 음악은 연속 재생하고 전투 진입은 크로스페이드를 우선 청음한다. [지역별 명세](art/d398-region-presentation.json)
+
+T163 · D420 · REQUESTED · 모험 7화면의 정보 배치와 D419 지역 음악의 적용·청음 절차를 확정한다. [설계 DB](ui/d420-adventure-presentation.json) · [통합 명령](orders/2026-12-11-original-journey.md)
