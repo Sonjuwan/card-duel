@@ -4246,6 +4246,15 @@
       "title": "새 9지역 전장 바닥과 네 모서리 조형물",
       "doc": "art/d425-regional-board.json",
       "acceptance": "각 지역의 네 조형물과 바닥을 확인하고 소형 가로에서 7기·손패·마나·터치가 가려지지 않는지 검사한다."
+    },
+    {
+      "id": "T169",
+      "decisionId": "D426",
+      "area": "영웅 미술",
+      "status": "REQUESTED",
+      "title": "첫 등장 여성 마법사와 동서양풍 9직업 초상",
+      "doc": "art/d426-class-portraits.json",
+      "acceptance": "첫 등장 및 직업 선택·전투에서 같은 초상과 소형 크롭의 표정·직업 가독성을 확인한다."
     }
   ]
 }
