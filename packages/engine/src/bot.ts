@@ -249,6 +249,67 @@ function projectedOpponentStartBoard(position: GameState, actor: PlayerId): Game
   ]};
 }
 
+type ReplyProof = 'lethal' | 'notFound' | 'unresolved';
+
+function attackOnlyReply(position:GameState,actor:PlayerId, expired:()=>boolean):ReplyProof {
+  const enemy=(1-actor) as PlayerId;
+  const start=position.phase==='playing'&&position.activePlayer===actor&&!position.pendingChoice
+    ? legalResult(position,actor,{type:'endTurn'}):position;
+  if(!start||start.rng!==position.rng) return 'unresolved';
+  if(start.phase==='finished') return 'unresolved';
+  if(start.activePlayer!==enemy||start.pendingChoice) return 'unresolved';
+  const projectedRng=start.rng;
+  let remaining=36;
+  function visit(current:GameState,depth:number):ReplyProof {
+    if(current.phase==='finished')return current.winner===enemy?'lethal':'notFound';
+    if(current.pendingChoice||current.activePlayer!==enemy||expired())return 'unresolved';
+    const attacks=optimizedOptions(current,enemy).filter(a=>a.type==='attack'||a.type==='heroAttack');
+    if(!attacks.length)return 'notFound';
+    if(depth>=4)return 'unresolved';
+    let unresolved=false;
+    attacks.sort((a,b)=>Number(b.target.kind==='hero')-Number(a.target.kind==='hero'));
+    for(const attack of attacks){
+      if(remaining--<=0||expired())return 'unresolved';
+      const next=legalResult(current,enemy,attack);
+      if(!next)continue;
+      if(next.rng!==projectedRng){unresolved=true;continue;}
+      const outcome=visit(next,depth+1);
+      if(outcome==='lethal')return outcome;
+      if(outcome==='unresolved')unresolved=true;
+    }
+    return unresolved?'unresolved':'notFound';
+  }
+  return visit(start,0);
+}
+
+function avoidVisibleAttackReply(view:PlayerView,position:GameState,actor:PlayerId,
+  actions:Action[],best:Map<Action,SearchNode>,expired:()=>boolean):Action[] {
+  const own=position.players[actor],enemy=position.players[1-actor];
+  const life=own.health+own.armor;
+  if(life>18||position.turn>24||view.opponent.secretCount||view.self.secrets.length||expired())return actions;
+  const pressure=enemy.board.reduce((sum,unit)=>sum+unit.attack*(unit.keywords?.includes('windfury')?2:1),0)
+    +(enemy.weapon?.attack??0);
+  if(pressure<life-2)return actions;
+  const original=actions[0];
+  if(!original)return actions;
+  const projected=(action:Action)=>action.type==='endTurn'?position:legalResult(position,actor,action);
+  const first=projected(original);
+  if(!first||first.rng!==position.rng||attackOnlyReply(first,actor,expired)!=='lethal')return actions;
+  const plan=best.get(original);
+  if(plan?.path&&plan.path.length>1
+      &&(plan.state.rng!==position.rng||attackOnlyReply(plan.state,actor,expired)!=='lethal'))return actions;
+  for(const action of actions.slice(1,10)){
+    if(action.type==='endTurn'||expired())continue;
+    const result=projected(action);
+    if(result?.phase!=='playing'||result.rng!==position.rng||attackOnlyReply(result,actor,expired)!=='notFound')continue;
+    const alternative=best.get(action);
+    if(alternative?.path&&alternative.path.length>1
+        &&(alternative.state.rng!==position.rng||attackOnlyReply(alternative.state,actor,expired)!=='notFound'))continue;
+    return [action,...actions.filter(candidate=>candidate!==action)];
+  }
+  return actions;
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
@@ -381,7 +442,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     const selected=reranked.filter(x=>x.rank>threshold);
     return [...selected.map(x=>x.first),end,...ranked.filter(x=>!selected.some(y=>y.first===x.first)).map(x=>x.first)];
   }
-  return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
+  const actions=[...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
+  return settings.research?.visibleAttackReply?avoidVisibleAttackReply(view,s,actor,actions,best,expired):actions;
 }
 /** A budget-expired search must still resolve visible combat before passing. */
 function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluated|undefined{
