@@ -1,0 +1,35 @@
+{
+  "deployment": {
+    "gameVersion": "v0.405.0",
+    "cardVersion": "v0.35.0",
+    "regionalCardVersion": "v0.36.0",
+    "designCommit": "77eef5632db5bd8a5c721915fe99d10a823b6387",
+    "sourceCommit": "63f8f2d88fc0e85f3330aa8315f7f4ffaa37b618",
+    "deploymentCommit": "052621f0bf968b2d5d0a1453a9b68767c43ca718",
+    "branch": "release/v0.405.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "cd9d77edc5687dae653a8f8bd5731dd7ba7bc0509687633d43ea3cadd35e9dc3",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48581511274",
+    "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md"
+  },
+  "checks": {
+    "regression": 1197,
+    "serviceWorker": 21,
+    "installer": 2,
+    "localBrowser": 3,
+    "publicBrowser": 3,
+    "typecheck": true,
+    "webBuild": true,
+    "pwaBuild": true,
+    "frozenDataIntegrity": true
+  },
+  "publicFileCount": 27,
+  "existingInstallationUpdate": {
+    "version": "0.404.1 → 0.405.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true
+  },
+  "physicalMobileVerified": false,
+  "screenFixture": "실제 메뉴와 엔진에 들어간 뒤 결정론적인 1체력 마무리 장면으로 보상을 검증했다."
+}

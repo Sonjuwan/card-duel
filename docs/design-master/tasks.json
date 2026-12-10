@@ -3992,7 +3992,7 @@
       "id": "T156",
       "decisionId": "D413",
       "area": "모험·UI",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "title": "공개 모험 메뉴 교체와 무작위 전용덱·확률 표시",
       "doc": "adventure/d413-regional-adventure.md",
       "acceptance": "직접 공개 홈에서 진입하여 확률 표시·추첨, 실제 사용·승리 보상·구 저장 호환과 등급별 덱 강도를 검증한다.",
@@ -4000,7 +4000,7 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t156-regional-adventure",
         "designCommit": "68e2a687c3542392035f8e8ee21e39f725a4fcca",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "D413 홈·9지역·실제 조우와 저장 검증"
       },
       "candidate": {
@@ -4012,17 +4012,36 @@
         },
         "evidence": "verification/2026-12-11/adventure-collection/README.md"
       },
-      "evidence": "verification/2026-12-11/adventure-collection/README.md",
-      "verification": "후보 홈→9지역→상대→전투→보상을 세 화면에서 검증했다. 135개 합법 덱과 실제 사용을 확인했다. 같은 마법사 덱 선후공 270경기의 희귀도 역전은 6개 지역이다. PC에서 이전 초원길 저장·패배와 재탐색을 검사했다.",
+      "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md",
+      "verification": "공개 PC 1280×800 및 가로 844×390·640×300에서 홈·기본판·9지역·확률·무작위 상대·전투·동일 ID 첫 보상·지역 복귀·도감을 확인했다. v0.404.1 설치 캐시를 업데이트한 뒤 같은 진행 경기와 저장 덱을 오프라인으로 복원했다.",
       "pending": [
-        "다른 덱·시드의 역전 재현과 전용덱 편성 검토",
-        "실물 Android Chrome·iPhone Safari",
-        "정식 수치·이전 정책 통합과 공개 검증"
+        "실제 Android Chrome·iPhone Safari 검증 미실행",
+        "135개 덱의 다른 상대·시드 비교 및 역전 6지역의 후속 편성 검토"
       ],
       "releaseApproval": {
         "candidateCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
         "userRequest": "정식배포해",
         "branch": "codex/d413-official-v0405"
+      },
+      "implementation": {
+        "commit": "63f8f2d88fc0e85f3330aa8315f7f4ffaa37b618",
+        "deployCommit": "052621f0bf968b2d5d0a1453a9b68767c43ca718",
+        "branch": "release/v0.405.0",
+        "tests": "공개 PC 1280×800 및 가로 844×390·640×300에서 홈·기본판·9지역·확률·무작위 상대·전투·동일 ID 첫 보상·지역 복귀·도감을 확인했다. v0.404.1 설치 캐시를 업데이트한 뒤 같은 진행 경기와 저장 덱을 오프라인으로 복원했다.",
+        "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md"
+      },
+      "deployment": {
+        "gameVersion": "v0.405.0",
+        "cardVersion": "v0.35.0",
+        "regionalCardVersion": "v0.36.0",
+        "designCommit": "77eef5632db5bd8a5c721915fe99d10a823b6387",
+        "sourceCommit": "63f8f2d88fc0e85f3330aa8315f7f4ffaa37b618",
+        "deploymentCommit": "052621f0bf968b2d5d0a1453a9b68767c43ca718",
+        "branch": "release/v0.405.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "cd9d77edc5687dae653a8f8bd5731dd7ba7bc0509687633d43ea3cadd35e9dc3",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48581511274",
+        "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md"
       }
     },
     {
@@ -4057,7 +4076,7 @@
     {
       "id": "T158",
       "decisionId": "D415",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "area": "수집·직업 성장",
       "title": "비공식판 획득 속도 수치안",
       "doc": "adventure/d415-free-collection.md",
@@ -4066,7 +4085,7 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t156-regional-adventure",
         "designCommit": "68e2a687c3542392035f8e8ee21e39f725a4fcca",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "D415 미승인 획득 속도와 직업 XP의 후보 검증"
       },
       "candidate": {
@@ -4078,16 +4097,36 @@
         },
         "evidence": "verification/2026-12-11/adventure-collection/README.md"
       },
-      "evidence": "verification/2026-12-11/adventure-collection/README.md",
-      "verification": "후보에서 55/28/13/4와 보장, 15승 15종, 3패 130 XP·24판 17승 1,550 XP, 전설 조우·획득을 검사했다.",
+      "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md",
+      "verification": "승인 시작값 55/28/13/4와 보장·정규화·정산을 공식 빌드에 적용했다. 이전 후보의 15승 15종 및 XP 시험을 재사용하고 공개 주소에서 확률, 동일 ID 보상·XP와 중복 지급 방지를 다시 확인했다.",
       "pending": [
-        "확률·보장·직업 XP 최종 수치, 직업 해금 순서, 구 보상 이전 정책 승인 대기",
-        "실제 사용자 플레이 소요 시간 검증 대기"
+        "기존 구 보상의 자동 이전과 승수 환산은 별도 승인",
+        "사용자 실제 플레이 소요 시간 및 모바일 실기 미확인"
       ],
       "releaseApproval": {
         "candidateCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
         "userRequest": "정식배포해",
         "branch": "codex/d413-official-v0405"
+      },
+      "implementation": {
+        "commit": "63f8f2d88fc0e85f3330aa8315f7f4ffaa37b618",
+        "deployCommit": "052621f0bf968b2d5d0a1453a9b68767c43ca718",
+        "branch": "release/v0.405.0",
+        "tests": "승인 시작값 55/28/13/4와 보장·정규화·정산을 공식 빌드에 적용했다. 이전 후보의 15승 15종 및 XP 시험을 재사용하고 공개 주소에서 확률, 동일 ID 보상·XP와 중복 지급 방지를 다시 확인했다.",
+        "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md"
+      },
+      "deployment": {
+        "gameVersion": "v0.405.0",
+        "cardVersion": "v0.35.0",
+        "regionalCardVersion": "v0.36.0",
+        "designCommit": "77eef5632db5bd8a5c721915fe99d10a823b6387",
+        "sourceCommit": "63f8f2d88fc0e85f3330aa8315f7f4ffaa37b618",
+        "deploymentCommit": "052621f0bf968b2d5d0a1453a9b68767c43ca718",
+        "branch": "release/v0.405.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "cd9d77edc5687dae653a8f8bd5731dd7ba7bc0509687633d43ea3cadd35e9dc3",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48581511274",
+        "evidence": "verification/2026-12-11/v0405-regional-adventure/README.md"
       }
     },
     {

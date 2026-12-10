@@ -858,11 +858,11 @@ T155 · D411 · SUPERSEDED (D412) · 우람은 8코 7/5에 매 턴 끝 +2/+1, �
 
 D412 · D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 기준을 유지한다. [복원 사양](cards/d412-withdraw-big-review.json)
 
-T156 · D413 · IN_PROGRESS · 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json)
+T156 · D413 · VERIFIED · 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json)
 
 T157 · D414 · REQUESTED · 403종 시작 환경과 패치별 연구 승계. T139·T140·T151·T153과 함께 이전 후보에서 구현·검증한다. [승계 DB](ai/d414-approved-pool-continuity.json) · [코덱스 명령](orders/2026-12-10-ai-approved-pool.md)
 
-T158 · D415 · IN_PROGRESS · 비공식판은 현금 유도 없이 일반 플레이로 수집을 완성한다. 지역과 직업 획득 속도는 검증 후보의 수치로 정식 배포를 승인했다. 구 보상 자동 이전은 별도 결정으로 남는다. [속도 설계](adventure/d415-free-collection.md)
+T158 · D415 · VERIFIED · 비공식판은 현금 유도 없이 일반 플레이로 수집을 완성한다. 지역과 직업 획득 속도는 검증 후보의 수치로 정식 배포를 승인했다. 구 보상 자동 이전은 별도 결정으로 남는다. [속도 설계](adventure/d415-free-collection.md)
 
 T139·T140·T151·T153·T157 · 코덱스 개발장 1, 연구 브랜치 `codex/ai-approved-pool-dec10`, 기획 기준 `ba9ed29`, 기존 후보 `8ba2f19`에서 승인 풀 연구·검증을 이어간다.
 
@@ -877,3 +877,5 @@ T156·T158 · 후보 `04c9dbd` 검증. D415 수치 및 구 보상 이전 승인 
 T160 · D417 · REQUESTED · 기본 카드는 간결한 본문을 우선한다. 토템의 힘·어둠의 화살과 비수집 불꽃 토템의 변경을 확정하고 나머지 여덟 후보는 현행을 유지한다. [확정 명세](cards/d417-basic-class-identity.json)
 
 T161 · D418 · REQUESTED · 메인 메뉴에 ‘배경화면 보기’ 독립 칸을 두고 기존 기타 목록에서 해당 항목을 옮긴다. 한 번 눌러 기존 감상 화면을 열고 닫으면 메인으로 돌아온다. [UI 명세](ui/d418-home-wallpaper.json)
+
+T156·T158 · 정식 v0.405.0 공개 검증 완료. [I265 검증 기록](verification/2026-12-11/v0405-regional-adventure/README.md)
