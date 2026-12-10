@@ -103,6 +103,24 @@ test('fixed situations exercise direct damage, exact lethal, AoE, ramp and actua
   }
 });
 
+test('opening and combat attribution flips one research setting at a time',()=>{
+  const identities=[deck('hunter'),deck('warrior')] as const;
+  let game=createGame(pool.catalog,[...identities],{seed:813,firstPlayer:0});
+  const view=getPlayerView(game,0);
+  const rank=(state:GameState,arm:'A'|'B'|'M'|'U')=>{
+    const player=getPlayerView(state,0);
+    return rankBotActions(player,pool.catalog,0,25,researchOptions(player,arm,identities[0]));
+  };
+  assert.deepEqual(rank(game,'M'),rank(game,'B'));
+  assert.deepEqual(rank(game,'U'),rank(game,'A'));
+  assert.equal(researchOptions(view,'U',identities[0]).research?.cardUse,false);
+  game=applyAction(game,0,{type:'mulligan',replace:[]});
+  game=applyAction(game,1,{type:'mulligan',replace:[]});
+  assert.deepEqual(rank(game,'M'),rank(game,'A'));
+  assert.deepEqual(rank(game,'U'),rank(game,'B'));
+  assert.equal(researchOptions(getPlayerView(game,0),'M',identities[0]).research?.cardUse,false);
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{
