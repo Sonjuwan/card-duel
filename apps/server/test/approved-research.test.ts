@@ -111,7 +111,7 @@ test('patch continuity keeps old journal bytes, restores parent, and resumes a s
     await runSession(root,1,1);
     const rootFolder=join(root,'environments',original.id,'runs');
     const [{id:run}]=sessionStatus(root).runs;
-    const journal=join(rootFolder,run,'roles.jsonl');
+    const journal=join(rootFolder,run,'baseline.jsonl');
     const bytes=readFileSync(journal);
     writeFileSync(join(root,'stop.flag'),'stop\n');
     await runSession(root,1,1);

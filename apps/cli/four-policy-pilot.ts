@@ -17,9 +17,9 @@ const miracle:Deck={heroClass:'rogue',cards:[
 const opt=process.argv.slice(2);
 const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
-if(!['development','holdout','deck','cross','regions'].includes(mode))throw Error('Unknown research mode.');
+if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['ab','ac','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
@@ -28,11 +28,18 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=phase==='ab'?['A','B']:phase==='ac'?['A','C']:arms;
+const selectedArms:readonly Arm[]=phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string};
-const cases:Fixture[]=regional
+const inheritedPath=value('--deck-pair');
+if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
+const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
+if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}
+const cases:Fixture[]=inherited
+  ? Array.from({length:repeats},(_,index)=>({id:'inherited/'+index,seed:(seedBase+Math.imul(index+1,2654435761))>>>0,
+    ...inherited,style:'inherited',opponentStyle:'inherited'}))
+  : regional
   ? regional.entries.map(row=>({id:row.id,seed:(seedBase+Math.imul(regional.entries.findIndex(entry=>entry.regionId===row.regionId)+1,2654435761))>>>0,
     candidate:planPolicy('hunter','aggression',212),opponent:row.deck,
     style:'aggression',opponentStyle:row.rarity,region:row.regionId,featured:row.featuredCardId}))
@@ -44,7 +51,7 @@ const cases:Fixture[]=regional
         candidate:planPolicy(ownHeroes[index],style,ownSeed),opponent:planPolicy(opposingHeroes[opp],opponentStyle,opponentSeed)};
     })));
 let miracleStatus:string|undefined;
-if(!regional && mode!=='deck' && mode!=='cross' && !opt.includes('--legacy')){
+if(!inherited && !regional && mode!=='deck' && mode!=='cross' && !opt.includes('--legacy')){
   try{checkResearchDeck(pool,miracle);miracleStatus='fixed 30-card research Miracle';}
   catch(error){miracleStatus='rebuild pending: '+(error instanceof Error?error.message:String(error));}
 }
@@ -123,9 +130,13 @@ const commonRows=Object.values(cells).flatMap(cell=>{
   return cell!.filter(row=>(cost+=row.cpuMicros)<=commonCpu);
 });
 function compare(next:string,previous:string,input:Row[],low=false){
-  const pairs=[...Map.groupBy(input.filter(row=>row.cell===next||row.cell===previous),row=>row.id).values()].filter(group=>
-    group.length===4&&group.every(row=>row.score!==null)&&(!low||group.some(row=>row.lowFloor)));
-  const values=pairs.map(group=>group.reduce((sum,row)=>sum+(row.cell===next?1:-1)*row.score!,0)/2);
+  const pairs=[...Map.groupBy(input.filter(row=>(row.cell===next||row.cell===previous)&&(!low||row.style!=='miracle')),row=>row.id).values()];
+  const values=pairs.flatMap(group=>{
+    if(!low)return group.length===4&&group.every(row=>row.score!==null)
+      ?[group.reduce((sum,row)=>sum+(row.cell===next?1:-1)*row.score!,0)/2]:[];
+    const seats=[...Map.groupBy(group,row=>row.seat).values()].filter(seat=>seat.length===2&&seat.every(row=>row.score!==null&&row.lowFloor));
+    return seats.length?[seats.reduce((sum,seat)=>sum+seat.reduce((points,row)=>points+(row.cell===next?1:-1)*row.score!,0),0)/seats.length]:[];
+  });
   const delta=values.length?values.reduce((sum,x)=>sum+x,0)/values.length:null;
   const radius=Math.sqrt(2*Math.log(40)/values.length);
   return {comparison:next+'-'+previous,pairs:values.length,delta,

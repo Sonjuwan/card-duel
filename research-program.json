@@ -1,8 +1,9 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "changes": [
     "D414 403-card approved starting pool and separate patch environments",
     "D409 separate role, sampled draw, fixed-policy deck and crossed comparisons",
-    "Saved stop, resume, failure recovery and manually selected versions"
+    "Saved stop, resume, failure recovery and manually selected versions",
+    "Baseline-first patch runs and direct remeasurement of legal inherited decks"
   ]
 }
