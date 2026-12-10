@@ -4219,6 +4219,15 @@
       "title": "전장 하수인 경계 강조",
       "doc": "ui/d422-board-minion-outline.json",
       "acceptance": "작은 가로 화면에서 양측 7기의 경계·상태·수치·터치 영역을 검증한다."
+    },
+    {
+      "id": "T166",
+      "decisionId": "D423",
+      "status": "REQUESTED",
+      "area": "전투 UI",
+      "title": "도적 단검 표시와 전투 상단 빈 행 수정",
+      "doc": "ui/d423-dagger-and-top-row.json",
+      "acceptance": "상단 공간 전후 비교 및 단검 장착·공격·소진 검증"
     }
   ]
 }
