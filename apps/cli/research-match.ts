@@ -19,7 +19,7 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'W'='A') {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -42,7 +42,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const start=performance.now();
     const before=sampleCalls;
     const candidatePolicy=arm==='Y'?(lowFloor?'W':'P'):arm;
-    const mode=actor===seat?candidatePolicy:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
+    const mode=actor===seat?candidatePolicy:opponentPolicy,options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
     if(actor===seat){
       times.push(performance.now()-start);opportunities++;
