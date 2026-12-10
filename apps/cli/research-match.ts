@@ -5,17 +5,17 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P';
+export type Arm=typeof arms[number]|'P'|'Z';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
-  const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile,...(endTurnD421||arm==='P'?{endTurnD421:true}:{})} as const;
+  const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile,...(endTurnD421||arm==='P'||arm==='Z'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P')return common;
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
-    ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
+    ...((arm==='C'||arm==='D'||arm==='Z')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,opponentEndTurnD421=endTurnD421) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -36,13 +36,14 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const view=getPlayerView(state,actor);
     const start=performance.now();
     const before=sampleCalls;
-    const mode=actor===seat?arm:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
+    const mode=actor===seat?arm:'A';
+    const options=researchOptions(view,mode,decks[actor],observeDraw,actor===seat?endTurnD421:opponentEndTurnD421);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
     if(actor===seat){
       times.push(performance.now()-start);opportunities++;
       if(arm!=='A'&&!firstDifference){
         const diagnosticStart=process.threadCpuUsage();
-        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
+        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421||arm==='Z'))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
           reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};

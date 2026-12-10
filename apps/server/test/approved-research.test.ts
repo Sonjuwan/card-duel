@@ -129,6 +129,16 @@ test('D421 is isolated to the opted-in policy and rechecks legal attacks',()=>{
   assert.equal(rank()[0]?.type,'endTurn');
 });
 
+test('D421 and draw sampling can be enabled independently for the crossed trial',()=>{
+  const original=deck('rogue');
+  const view=getPlayerView(position('rogue',['needle_cut'],2),0);
+  const variants=(['A','C','P','Z'] as const).map(arm=>researchOptions(view,arm,original));
+  assert.deepEqual(variants.map(options=>Boolean(options.endTurnD421)),[false,false,true,true]);
+  assert.deepEqual(variants.map(options=>Boolean(options.research?.knownDrawPool)),[false,true,false,true]);
+  assert.deepEqual(variants[1].research?.knownDrawPool,variants[3].research?.knownDrawPool);
+  assert(variants.every(options=>options.nodeLimit===36));
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{
