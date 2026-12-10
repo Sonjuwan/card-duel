@@ -21,14 +21,16 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
-const visibleClear=phase==='pk';
+const controlledClear=phase==='pk';
+const naturalClear=phase==='pkn';
+const visibleClear=controlledClear||naturalClear;
 const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=lowFloorDepth?36:9;
+const expectedRepeats=lowFloorDepth||naturalClear?36:9;
 if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -61,7 +63,7 @@ const cases:Fixture[]=inherited
       return {id,seed:(seedBase+Math.imul(index*4*repeats+opp*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
         candidate:planPolicy(ownHero,style,ownSeed),opponent:planPolicy(opponentHero,opponentStyle,opponentSeed)};
     })));
-if(visibleClear){
+if(controlledClear){
   const hazard=pool.cards.find(card=>card.class==='neutral'&&pool.active.has(card.id)&&hasUnconditionalStartClear(card));
   if(!hazard)throw Error('No approved neutral start-of-turn board clear in the supplied pool.');
   const controlledRepeats=18;
