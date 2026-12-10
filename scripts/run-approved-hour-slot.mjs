@@ -42,6 +42,8 @@ try {
   const before = verify();
   const { identity } = JSON.parse(readFileSync(journal + '.plan.json', 'utf8'));
   const revision = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: checkout, encoding: 'utf8' }).trim();
+  const trackedEdits = execFileSync('git', ['status', '--porcelain', '--untracked-files=no'],
+    { cwd: checkout, encoding: 'utf8' }).trim().length > 0;
   const hour = 60 * 60 * 1000;
   const deadline = (Math.floor(Date.now() / hour) + 1) * hour - 45_000;
   if (before.next === null) {
@@ -51,7 +53,8 @@ try {
     record('hour-boundary', { stored: before.stored, journalSha256: before.journalSha256 });
     console.log(JSON.stringify({ status: 'hour-boundary', ...before, newGames: 0 }));
   } else {
-    record('dispatch', { revision, stored: before.stored, planHash: before.planHash });
+    record('dispatch', { revision, trackedEdits, stored: before.stored, planHash: before.planHash,
+      runner: identity.runner, rules: identity.pool.rulesHash, policy: identity.pool.policyHash });
     timer = setTimeout(requestStop, deadline - Date.now());
     process.on('SIGINT', requestStop);
     process.on('SIGTERM', requestStop);
