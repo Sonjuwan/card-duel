@@ -103,6 +103,23 @@ test('fixed situations exercise direct damage, exact lethal, AoE, ramp and actua
   }
 });
 
+test('draw reserve skips a partial target set and preserves affordable sampling',()=>{
+  const targeted=position('rogue',['needle_cut'],3);
+  for(let count=0;count<4;count++)board(targeted,1,'wisp');
+  const view=getPlayerView(targeted,0);
+  let oldSamples=0,reservedSamples=0;
+  rankBotActions(view,pool.catalog,0,25,researchOptions(view,'C',deck('rogue'),count=>{oldSamples+=count;}));
+  const reserved=rankBotActions(view,pool.catalog,0,25,researchOptions(view,'E',deck('rogue'),count=>{reservedSamples+=count;}));
+  assert.ok(oldSamples>0);
+  assert.equal(reservedSamples,0);
+  assert.deepEqual(reserved,rankBotActions(view,pool.catalog,0,25,researchOptions(view,'A',deck('rogue'))));
+
+  const simple=position('warrior',['shield_wall'],5);
+  const simpleView=getPlayerView(simple,0);
+  rankBotActions(simpleView,pool.catalog,0,25,researchOptions(simpleView,'E',deck('warrior'),count=>{reservedSamples+=count;}));
+  assert.equal(reservedSamples,3);
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{
