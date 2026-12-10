@@ -3585,17 +3585,19 @@
         "status": "IN_PROGRESS",
         "scope": "사람다운 AI 판단 및 자동 연구"
       },
-      "verification": "독립 토글과 장면 일부, 개발 24경기와 별도 덱·시드 160경기",
+      "verification": "403종 연구기·시험 결과와 Windows 1.0.1 호스팅 검증은 I263",
       "pending": [
-        "여섯 장면군 전체, 네 덱별 전략 범위, 자동 연구 계획 연결 및 정식 독립 심사"
+        "장면별 블라인드 허용 수 전수",
+        "저점·상성 표본 확대",
+        "실제 사용자 기기 지연"
       ],
-      "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
       "candidate": {
-        "branch": "codex/confirmed-backlog-dec10",
-        "commit": "8ba2f19c275ef697ac3bb37039258e87166713c3",
+        "branch": "codex/ai-approved-pool-dec10",
+        "commit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
         "deployment": null,
-        "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
-        "tests": "독립 토글과 장면 일부, 개발 24경기와 별도 덱·시드 160경기"
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+        "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
       }
     },
     {
@@ -3613,17 +3615,17 @@
         "status": "IN_PROGRESS",
         "scope": "Windows 연구 프로그램 업데이트"
       },
-      "verification": "Windows 명령으로 호출 가능한 로컬 업데이터와 Linux 실패 복구 시험",
+      "verification": "403종 연구기·시험 결과와 Windows 1.0.1 호스팅 검증은 I263",
       "pending": [
-        "Windows 실제 UI·실행·체크포인트, 최신 정보와 배포 채널"
+        "사용자 실물 기기 및 장시간 동작"
       ],
-      "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
       "candidate": {
-        "branch": "codex/confirmed-backlog-dec10",
-        "commit": "8ba2f19c275ef697ac3bb37039258e87166713c3",
+        "branch": "codex/ai-approved-pool-dec10",
+        "commit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
         "deployment": null,
-        "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
-        "tests": "Windows 명령으로 호출 가능한 로컬 업데이터와 Linux 실패 복구 시험"
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+        "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
       }
     },
     {
@@ -3914,17 +3916,18 @@
         "status": "IN_PROGRESS",
         "scope": "사람다운 AI 네 후보 검증 명세"
       },
-      "verification": "현행, 쓰임새·멀리건, 드로우 표본화, 결합의 개발·탐색 시험",
+      "verification": "403종 연구기·시험 결과와 Windows 1.0.1 호스팅 검증은 I263",
       "pending": [
-        "사전 고정 독립 심사, CPU 시간·저점군 검증과 승격"
+        "사전 허용 폭을 만족하는 더 큰 독립 표본",
+        "챔피언 승격"
       ],
-      "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
       "candidate": {
-        "branch": "codex/confirmed-backlog-dec10",
-        "commit": "8ba2f19c275ef697ac3bb37039258e87166713c3",
+        "branch": "codex/ai-approved-pool-dec10",
+        "commit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
         "deployment": null,
-        "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
-        "tests": "현행, 쓰임새·멀리건, 드로우 표본화, 결합의 개발·탐색 시험"
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+        "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
       }
     },
     {
@@ -3941,7 +3944,7 @@
       "decisionId": "D409",
       "area": "AI",
       "title": "Silverfish·드로우 표본화·EvoStone의 웨이룬 적용 명세",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "doc": "ai/d409-silverfish-draw-evostone.md",
       "acceptance": "B·C의 독립 입력·예외·장면과 덱·정책 효과의 별도 판정 명시. T139·T151 구현·검증 상태 유지.",
       "assignment": {
@@ -3950,6 +3953,19 @@
         "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
         "status": "IN_PROGRESS",
         "scope": "Silverfish·드로우 표본화·EvoStone의 웨이룬 적용 명세"
+      },
+      "verification": "403종 연구기·시험 결과와 Windows 1.0.1 호스팅 검증은 I263",
+      "pending": [
+        "덱 특화 후보의 추가 독립 확인",
+        "챔피언 승격"
+      ],
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+      "candidate": {
+        "branch": "codex/ai-approved-pool-dec10",
+        "commit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
+        "deployment": null,
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+        "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
       }
     },
     {
@@ -3993,7 +4009,7 @@
       "decisionId": "D414",
       "area": "AI 연구",
       "title": "승인 카드풀 시작 및 패치별 자동 연구 승계",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "ai/d414-approved-pool-continuity.json",
       "acceptance": "403종 검증, 구·신 환경 분리, 후보 재사용·영향분 재검증, 실제 Windows 연구 UI와 원장 복원, 신규·재사용 경기 구분 및 통합 명령의 측정 결과를 확인한다.",
       "assignment": {
@@ -4002,6 +4018,19 @@
         "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
         "status": "IN_PROGRESS",
         "scope": "승인 카드풀 시작 및 패치별 자동 연구 승계"
+      },
+      "verification": "403종 연구기·시험 결과와 Windows 1.0.1 호스팅 검증은 I263",
+      "pending": [
+        "재편성 대기 일곱 덱",
+        "후속 공식 패치 적용 확인"
+      ],
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+      "candidate": {
+        "branch": "codex/ai-approved-pool-dec10",
+        "commit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
+        "deployment": null,
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+        "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
       }
     },
     {

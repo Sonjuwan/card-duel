@@ -10,7 +10,7 @@
   "status": "CONFIRMED",
   "designBase": "11e87e6",
   "order": "orders/2026-12-10-ai-approved-pool.md",
-  "implementation": "REQUESTED",
+  "implementation": "IN_PROGRESS",
   "initialPool": {
     "source": "8ba2f19c275ef697ac3bb37039258e87166713c3",
     "version": "v0.36.0",
@@ -62,5 +62,15 @@
     "seat",
     "experiment conditions"
   ],
-  "futurePoolCount": "from approved roster for the selected patch"
+  "futurePoolCount": "from approved roster for the selected patch",
+  "verification": {
+    "record": "I263",
+    "researchVersion": "1.0.1",
+    "branch": "codex/ai-approved-pool-dec10",
+    "commit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
+    "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+    "promotion": "UNREVIEWED_A_RETAINED",
+    "checkpointIsolation": "verified on isolated patches",
+    "windowsHostedRun": 48578967852
+  }
 }

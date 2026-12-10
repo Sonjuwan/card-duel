@@ -1,0 +1,14 @@
+# I263 · 승인 카드풀 AI 연구
+
+기준은 `780041c`의 작업 지시서와 D396·D407·D409·D414다. 시작 기획은 `ba9ed29`, 기존 후보는 `8ba2f19`, 연구 코드와 집계를 확인한 커밋은 `eefaa7f`다. 최신 대조 `bf3a7a2`의 D416은 빅덱·콤보덱 설계 기준을 추가했다. 해당 결정에 따른 신규 장면은 T159에서 이어간다. 공개판 확인값 v0.404.1·카드 v0.35.0, Pages `74d1857`이다. 연구기는 승인 v0.36.0을 사용한다. [연구 기록과 실행 명령](https://github.com/Sonjuwan/card-duel/blob/eefaa7f000a8addf6537f4c3a787c87ed3502e25/docs/research/2026-12-10-approved-pool.md)
+
+| 작업 | 구현·확인 | 미검증·승격 |
+| --- | --- | --- |
+| T139·T151 | 새 카드풀의 A와 B/C/D, 별도 개발 파일럿, 544경기 독립 대진, CPU·저점·상성 비교를 실행했다. 544경기 완주. | 저점 21묶음, 상성당 4묶음으로 사전 요구량에 미달했다. 장면별 블라인드 허용 수 전수와 실제 사용자 기기 지연이 남았다. A 유지. |
+| T140 | 연구 프로그램 1.0.1과 배포 ZIP. Windows 호스팅에서 최신판 조회, 패키지 적용, 실행 중 저장 중지·재개, 변조 거부 및 롤백 검사를 통과했다. | 사용자 실물 기기 및 장시간 동작은 미확인. |
+| T153 | B 역할·멀리건과 C 드로우 표본화를 분리했다. 고정 정책 덱 시험 64경기와 교차 시험 128경기를 실행했다. | 교차 상호작용 관측치 +21.88%p는 덱 특화 후보로만 보존한다. 판정·승격 대기. |
+| T157 | 승인 403종·정의 632종, D412 엔진 판정, D413의 135덱·270경기를 확인했다. 동일 버전의 비용·효과·생성물·추가·퇴역 변경과 원장 분리, 이전 풀 복귀를 확인했다. 승계 덱 두 개를 새 풀에서 64경기로 재측정했다. | 승계 덱 일곱 개는 원본을 보존하고 재편성 대기로 표시했다. 새 공식 패치와 다른 엔진 조합의 실제 이용은 추적 중이다. |
+
+독립 승점 차이는 B−A −1.47%p, C−A −2.21%p, D−B +1.47%p, D−C +2.21%p였다. 전체 일곱 비교 신규 1,230경기, 재사용 0. 완료 독립 파일을 다시 열었을 때 신규 0, 기저장 544경기였다. 연구 쪽 엔진·관련 회귀 654개, 타입 검사, 통합 기획 검사와 D414 개별 승인 스냅샷 검사를 통과했다. 범용 `--candidate` 게이트는 공개 카드 전체 정의의 기존 승인 형식을 검사하므로 D414 연구 후보 대조는 별도 명령으로 수행한다. [수치와 시드](https://github.com/Sonjuwan/card-duel/blob/eefaa7f000a8addf6537f4c3a787c87ed3502e25/docs/research/2026-12-10-approved-pool-results.json)
+
+[프로그램 1.0.1 ZIP](https://raw.githubusercontent.com/Sonjuwan/card-duel/eefaa7f000a8addf6537f4c3a787c87ed3502e25/research-channel/Wayrune-AI-Research-1.0.1.zip) · [최신 버전과 체크섬](https://github.com/Sonjuwan/card-duel/blob/codex/ai-approved-pool-dec10/research-channel/latest.json) · [Windows 호스팅 증거](https://github.com/Sonjuwan/card-duel/actions/runs/48578967852)

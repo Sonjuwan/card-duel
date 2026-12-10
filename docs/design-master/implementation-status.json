@@ -4490,6 +4490,33 @@
       "pending": [
         "작업별 정식 통합 및 미결 정책은 증거의 results.json을 참조한다."
       ]
+    },
+    {
+      "id": "I263",
+      "decisionId": "D414",
+      "taskIds": [
+        "T139",
+        "T140",
+        "T151",
+        "T153",
+        "T157"
+      ],
+      "state": "IN_PROGRESS",
+      "observed": "2026-12-10",
+      "area": "AI 연구",
+      "scope": "D396·D407·D409·D414, 승인 403종 기반 프로그램·독립 검증·패치 승계",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
+      "baselineSource": "8ba2f19",
+      "candidateCommit": "eefaa7f000a8addf6537f4c3a787c87ed3502e25",
+      "candidateBranch": "codex/ai-approved-pool-dec10",
+      "researchVersion": "1.0.1",
+      "activeCount": 403,
+      "independentGames": 544,
+      "allRecordedNewGames": 1230,
+      "promotion": "UNREVIEWED_A_RETAINED",
+      "pending": [
+        "저점·상성 표본, 장면 전수, 실제 사용자 기기"
+      ]
     }
   ]
 }
