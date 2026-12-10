@@ -4573,7 +4573,8 @@
         "openingDepthGames": 576,
         "totalNewGames": 5824,
         "verifiedResumeReusedGames": 303,
-        "lowFloorDepthPendingGames": 2304,
+        "lowFloorDepthTargetGames": 2304,
+        "lowFloorDepthState": "IN_PROGRESS",
         "publishedRankParityComparisons": 528,
         "promotion": "D421_A_RETAINED",
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-d421-후속"
