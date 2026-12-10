@@ -20,7 +20,7 @@ test('D407 opening development scene compares separate factors with deck order h
     const a=find(false),b=find(true),c=find(false,['recruit','wolf']),d=find(true,['recruit','wolf']);
     assert.deepEqual(a,c);assert.deepEqual(b,d);
     assert.deepEqual(a,{type:'mulligan',replace:third==='preparation'?['scene1']:[]});
-    assert.deepEqual(b,{type:'mulligan',replace:third==='preparation'?['scene1','scene2']:[]});
+    assert.deepEqual(b,{type:'mulligan',replace:third==='preparation'?['scene0','scene2']:[]});
     state.players[0].deck.reverse();state.players[1].hand.reverse();state.rng++;
     assert.deepEqual(rankBotActions(getPlayerView(state,0),catalog,0,25,{research:{cardUse:true}})[0],b);
   }

@@ -2,12 +2,13 @@ import {createHash,randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {copyFileSync,existsSync,lstatSync,mkdirSync,readFileSync,realpathSync,renameSync,rmSync,writeFileSync} from 'node:fs';
 import {dirname,join,relative,resolve,sep} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const hex=/^[a-f0-9]{64}$/;
 const version=/^\d+\.\d+\.\d+$/;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-const entry='apps/cli/ai-training-supervisor.ts';
+const legacyEntry='apps/cli/ai-training-supervisor.ts';
+const approvedEntry='apps/cli/research-session.ts';
 function relativeFile(path){
   return path.split('/').every(part=>/^[\w.-]+$/.test(part)&&part!=='.'&&part!=='..'&&!part.endsWith('.'));
 }
@@ -23,6 +24,7 @@ export function inspectResearchBundle(bundle,expected){
   const root=realpathSync(bundle),raw=readFileSync(join(root,'research-release.json'));
   if(digest(raw)!==expected)throw Error('Research manifest digest mismatch.');
   const manifest=JSON.parse(raw);
+  const entry=manifest.approvedPool?approvedEntry:legacyEntry;
   if(!version.test(manifest.version)||!manifest.changes?.length||!manifest.changes.every(note=>typeof note==='string'&&note.trim())||
     !hex.test(manifest.catalogHash)||!hex.test(manifest.rulesHash)||!manifest.files?.[entry]||!manifest.files?.['package.json'])
     throw Error('Invalid research manifest.');
@@ -36,14 +38,14 @@ export function inspectResearchBundle(bundle,expected){
     if(!lstatSync(file).isFile()||!under(root,realpathSync(file))||digest(readFileSync(file))!==checksum)
       throw Error('Research file digest mismatch: '+path);
   }
-  const program=JSON.parse(readFileSync(join(root,'package.json')));
+  const program=JSON.parse(readFileSync(join(root,manifest.approvedPool?'research-program.json':'package.json')));
   if(program.version!==manifest.version)throw Error('Program version differs from the manifest.');
-  return {root,manifest};
+  return {root,manifest,entry};
 }
 
 export function applyResearchBundle({bundle,expected,install,session,probe}){
-  const {root,manifest}=inspectResearchBundle(bundle,expected);
-  if(existsSync(join(session,'supervisor.lock')))throw Error('Request a saved stop and wait for the supervisor to exit.');
+  const {root,manifest,entry}=inspectResearchBundle(bundle,expected);
+  if((existsSync(join(session,'supervisor.lock'))||existsSync(join(session,'research.lock'))))throw Error('Request a saved stop and wait for the supervisor to exit.');
   const saved=join(session,'session.json');
   if(existsSync(saved)){
     const previous=JSON.parse(readFileSync(saved));
@@ -68,9 +70,9 @@ export function applyResearchBundle({bundle,expected,install,session,probe}){
     copyFileSync(join(root,'research-release.json'),join(stage,'research-release.json'));
     inspectResearchBundle(stage,expected);
     probe(join(stage,entry),session);
-    if(existsSync(join(session,'supervisor.lock')))throw Error('Research restarted during the update.');
+    if((existsSync(join(session,'supervisor.lock'))||existsSync(join(session,'research.lock'))))throw Error('Research restarted during the update.');
     renameSync(stage,destination);installed=true;
-    writeFileSync(next,JSON.stringify({version:manifest.version,entry:join(destination,entry),catalogHash:manifest.catalogHash,rulesHash:manifest.rulesHash,previous},null,2)+'\n',{flag:'wx'});
+    writeFileSync(next,JSON.stringify({version:manifest.version,entry:join(destination,entry),catalogHash:manifest.catalogHash,rulesHash:manifest.rulesHash,manifestSha256:expected,previous},null,2)+'\n',{flag:'wx'});
     renameSync(next,marker);activated=true;
   }finally{
     if(installed&&!activated)rmSync(destination,{recursive:true,force:true});
@@ -84,15 +86,42 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   try{
     if(command==='apply'&&bundle&&expected&&install&&session){
       applyResearchBundle({bundle,expected,install:resolve(install),session:resolve(session),probe(program,progress){
-        const result=spawnSync(process.execPath,[program,'status','--session',progress],{encoding:'utf8',timeout:10000});
+        const status=program.endsWith(approvedEntry.replaceAll('/',sep))?['status',progress]:['status','--session',progress];
+        const result=spawnSync(process.execPath,[program,...status],{encoding:'utf8',timeout:10000});
         if(result.status!==0||result.error)throw Error('Candidate status failed: '+(result.error?.message??result.stderr));
         JSON.parse(result.stdout);
       }});
       console.log('Package verified and selected. The previous program and checkpoint are retained.');
+    }else if(command==='rollback'&&bundle&&expected){
+      const installRoot=resolve(bundle),sessionRoot=resolve(expected);
+      if(existsSync(join(sessionRoot,'research.lock'))||existsSync(join(sessionRoot,'supervisor.lock')))throw Error('Stop research before rolling back.');
+      const marker=join(installRoot,'active-research.json'),saved=JSON.parse(readFileSync(marker));
+      if(!saved.previous){
+        renameSync(marker,join(installRoot,'.retained-'+randomUUID()+'.json'));
+        console.log('The original launcher is selected. Research progress is retained.');
+      }else{
+        const previous=saved.previous;
+        if(previous.manifestSha256)inspectResearchBundle(dirname(dirname(dirname(previous.entry))),previous.manifestSha256);
+        else if(!existsSync(previous.entry))throw Error('Previous program files are unavailable.');
+        const tmp=join(installRoot,'.restore-'+randomUUID()+'.json');
+        writeFileSync(tmp,JSON.stringify(previous,null,2)+'\n',{flag:'wx',flush:true});
+        renameSync(tmp,marker);
+      }
+    }else if(command==='latest'){
+      const here=fileURLToPath(new URL('../../research-program.json',import.meta.url));
+      const marker=expected&&join(resolve(expected),'active-research.json');
+      const current=marker&&existsSync(marker)?JSON.parse(readFileSync(marker)).version:JSON.parse(readFileSync(here)).version;
+      const url=bundle||'https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-approved-pool-dec10/research-channel/latest.json';
+      const response=await fetch(url,{signal:AbortSignal.timeout(10000)});
+      if(!response.ok)throw Error('Research update channel unavailable: HTTP '+response.status);
+      const info=await response.json();
+      if(!version.test(info.version)||!hex.test(info.manifestSha256)||!hex.test(info.zipSha256)
+          ||!Array.isArray(info.changes)||typeof info.download!=='string')throw Error('Invalid research channel information.');
+      console.log(JSON.stringify({current,latest:info},null,2));
     }else if(command==='inspect'&&bundle&&expected){
     const {manifest}=inspectResearchBundle(bundle,expected);
-    console.log(JSON.stringify({current:JSON.parse(readFileSync(new URL('../../package.json',import.meta.url))).version,
+    console.log(JSON.stringify({current:JSON.parse(readFileSync(new URL(manifest.approvedPool?'../../research-program.json':'../../package.json',import.meta.url))).version,
       candidate:manifest.version,changes:manifest.changes,catalog:manifest.catalogHash,rules:manifest.rulesHash},null,2));
-    }else throw Error('Usage: research-update.mjs inspect <bundle> <trusted SHA-256> | apply <bundle> <trusted SHA-256> <install> <session>');
+    }else throw Error('Usage: research-update.mjs inspect <bundle> <trusted SHA-256> | apply <bundle> <trusted SHA-256> <install> <session> | rollback <install> <session> | latest');
   }catch(error){console.error(error.message);process.exitCode=1;}
 }

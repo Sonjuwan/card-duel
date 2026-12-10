@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "changes": [
+    "D414 403-card approved starting pool and separate patch environments",
+    "D409 separate role, sampled draw, fixed-policy deck and crossed comparisons",
+    "Saved stop, resume, failure recovery and manually selected versions"
+  ],
+  "zipSha256": "89075d4bb60ab8fa1aaa7cc44cc5c0573c1ef9a4ea3ba085499f462dced49420",
+  "manifestSha256": "9deb27b8b3d7ab81020e451bcab3d8d0d5068d727b3d78dbdaf0e71c6e5244fe",
+  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-approved-pool-dec10/research-channel/Wayrune-AI-Research-1.0.0.zip"
+}
