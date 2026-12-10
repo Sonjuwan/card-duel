@@ -3531,6 +3531,15 @@
       "title": "공용 135종 지역별 표시명·콘셉트·삽화",
       "doc": "art/d399-regional-card-review.md",
       "acceptance": "135개 ID별 지역·등급·보상 대조. 구명 검색 별칭, 지역별 삽화 지시와 제작 구분을 기록한다."
+    },
+    {
+      "id": "T144",
+      "decisionId": "D400",
+      "area": "카드",
+      "status": "DOCUMENTED",
+      "title": "기본·오리지널 등급별 과성능·저활용 수치 조정",
+      "doc": "cards/d400-rarity-balance.md",
+      "acceptance": "403종 범위 및 ID별 변경 전후 수치를 대조한다. 실제 구현 후 지역 조우와 플레이어 덱 양쪽에서 교환·마무리 경계를 검증한다."
     }
   ]
 }

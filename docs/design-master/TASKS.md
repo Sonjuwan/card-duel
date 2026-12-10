@@ -827,3 +827,5 @@ T141 · D397 · DOCUMENTED · T135 중 지역별 공용 ID 및 조우 덱을 확
 T142 · D398 · DOCUMENTED · 지역별 그림 방향과 기존 곡 후보를 연결했다. 개별 원화 작업 및 새 배치 청음·구현은 후속이다. [지역별 그림·음악 설계 DB](art/d398-region-presentation.json)
 
 T143 · D399 · DOCUMENTED · 공용 135종의 표시명 82종 유지·53종 개편. 카드별 지역 역할과 원화 구도를 지정했다. 기존 ID로 조우·덱·보상을 연결한다. [135종 지역별 검토표](art/d399-regional-card-review.md) · [카드별 설계 DB](art/d399-regional-card-review.json)
+
+T144 · D400 · DOCUMENTED · 기본·오리지널 403종 중 10종 상향·7종 하향. 비용·공격력·생명력 조정 명세를 확정했다. [등급별 검토표](cards/d400-rarity-balance.md) · [403종 검토 범위·변경 DB](cards/d400-rarity-balance.json)

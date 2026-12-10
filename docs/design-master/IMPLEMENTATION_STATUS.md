@@ -1122,3 +1122,5 @@ D395/T138 · 설계 검증 완료. 실전 밸런스·구현·배포 전. [변경
 T141/D397 · 설계 데이터 검증. 실제 AI 플레이 및 보상 지급은 구현 후 검증 대상. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
 
 D399 · 공용 135종의 표시명 82종 유지·53종 개편. 카드별 지역 역할과 원화 구도를 지정했다. 기존 ID로 조우·덱·보상을 연결한다. [135종 지역별 검토표](art/d399-regional-card-review.md) · [카드별 설계 DB](art/d399-regional-card-review.json) 원화 제작·게임 적용은 후속 작업이다.
+
+D400 · 설계 기록. 게임 적용·대전 검증 전. 기본·오리지널 403종 중 10종 상향·7종 하향. 비용·공격력·생명력 조정 명세를 확정했다. [등급별 검토표](cards/d400-rarity-balance.md) · [403종 검토 범위·변경 DB](cards/d400-rarity-balance.json)
