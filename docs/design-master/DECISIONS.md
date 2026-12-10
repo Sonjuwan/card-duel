@@ -920,3 +920,5 @@ D289 후속 승인 · 4탄 3턴 지정 드로우는 대지 고리회 선견자(3
 | D411 | 12-10 | 빅덱 위협 보상 | SUPERSEDED (D412) | 우람은 8코 7/5에 매 턴 끝 +2/+1, 성난바람 하피는 6코 5/6 질풍으로 조정한다. [최신 수치](cards/d411-big-threat-payoff.json) |
 
 | D412 | 12-10 | 카드 검토 철회 | CONFIRMED | D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 기준을 유지한다. [복원 사양](cards/d412-withdraw-big-review.json) |
+
+| D413 | 12-10 | 모험 진입·조우 | CONFIRMED | 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json) |

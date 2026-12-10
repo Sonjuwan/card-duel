@@ -3964,6 +3964,15 @@
       "doc": "cards/d411-big-threat-payoff.json",
       "acceptance": "교환 비용·미처리 다음 공격·질풍 연계 피해를 비교한다.",
       "supersededBy": "D412"
+    },
+    {
+      "id": "T156",
+      "decisionId": "D413",
+      "area": "모험·UI",
+      "status": "REQUESTED",
+      "title": "공개 모험 메뉴 교체와 무작위 전용덱·확률 표시",
+      "doc": "adventure/d413-regional-adventure.md",
+      "acceptance": "직접 공개 홈에서 진입하여 확률 표시·추첨, 실제 사용·승리 보상·구 저장 호환과 등급별 덱 강도를 검증한다."
     }
   ]
 }

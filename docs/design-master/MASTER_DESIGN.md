@@ -259,3 +259,5 @@ D408 · 빅덱의 위협 하수인은 본체 능력치에 비해 방치할 때�
 D409 · 2026-12-10 · B는 Silverfish의 멀리건과 카드 쓰임새를 참고하고, C는 독립 드로우 표본화, 연구기는 EvoStone을 참고한 덱·판단 정책 분리 평가를 적용한다. [D409 적용 명세](ai/d409-silverfish-draw-evostone.md)
 
 D412 · D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 기준을 유지한다. [복원 사양](cards/d412-withdraw-big-review.json)
+
+D413 · 기존 모험모드·투기장 표기를 폐기하고 새 모험에서 세트당 9지역, 무작위 지역 상대, 등급별 전용덱과 실제 출현 확률 UI를 제공한다. [화면·검증](adventure/d413-regional-adventure.md) · [135개 상대 덱](adventure/d413-regional-adventure.json)
