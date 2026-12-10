@@ -26,6 +26,7 @@ export interface BotOptions{
   /** Training and benchmark override only; public difficulty uses its budget. */
   nodeLimit?:number;
   endTurnD421?:boolean;
+  requireTemporaryManaFollowup?:boolean;
   deadlineMs?:number;
   responseLimit?:number;
   /** Pin exact training/benchmark decision semantics across engine releases. */

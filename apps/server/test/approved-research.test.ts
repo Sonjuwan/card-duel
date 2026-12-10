@@ -129,6 +129,29 @@ test('D421 is isolated to the opted-in policy and rechecks legal attacks',()=>{
   assert.equal(rank()[0]?.type,'endTurn');
 });
 
+test('temporary mana fallback skips a wasted coin and retains a coin with a playable follow-up',()=>{
+  for(const fixture of [
+    {seed:1953092399,candidate:researchDeck(pool,'mage','control',51696448),opponent:researchDeck(pool,'priest','aggression',51717625),wanted:false},
+    {seed:1122035907,candidate:researchDeck(pool,'priest','aggression',51703815),opponent:researchDeck(pool,'paladin','legendary',51732111),wanted:true},
+  ]){
+    const decks=[fixture.opponent,fixture.candidate] as const;
+    let state=createGame(pool.catalog,[...decks],{seed:fixture.seed,firstPlayer:0});
+    while(state.revision<5){
+      const actor=(state.phase==='mulligan'?state.revision:state.activePlayer) as PlayerId;
+      const view=getPlayerView(state,actor);
+      const action=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,actor===1?'P':'A',decks[actor]))[0];
+      state=applyAction(state,actor,action);
+    }
+    const view=getPlayerView(state,1);
+    const rank=(arm:'P'|'G')=>rankBotActions(view,pool.catalog,1,25,researchOptions(view,arm,fixture.candidate))[0];
+    const earlier=rank('P'),after=rank('G');
+    assert.equal(earlier.type,'playCard');
+    assert.equal(view.self.hand.find(item=>item.instanceId===earlier.instanceId)?.cardId,'__coin');
+    if(fixture.wanted)assert.deepEqual(after,earlier);
+    else assert.equal(after.type,'endTurn');
+  }
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{

@@ -365,7 +365,29 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
 }
 /** A budget-expired search must still resolve visible combat before passing. */
-function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluated|undefined{
+function hasTemporaryManaFollowup(s:GameState,actor:PlayerId,move:Evaluated,secretCount:number):boolean{
+  const {action,result}=move;
+  if(action.type!=='playCard'||secretCount||result.phase!=='playing'||result.pendingChoice)return true;
+  const before=s.players[actor],after=result.players[actor];
+  const source=before.hand.find(item=>item.instanceId===action.instanceId);
+  const card=source&&s.catalog[source.cardId];
+  if(!card||(card.kind!=='coin'&&card.kind!=='spell')||!card.effects?.length
+    ||!card.effects.every(effect=>effect.kind==='gainMana'))return true;
+  if(after.hand.length!==before.hand.length-1||result.rng!==s.rng||
+    result.players.some((player,seat)=>{
+      const original=s.players[seat];
+      return player.health!==original.health||player.armor!==original.armor||
+        JSON.stringify(player.board)!==JSON.stringify(original.board)||
+        JSON.stringify(player.weapon)!==JSON.stringify(original.weapon);
+    }))return true;
+  if(after.mana<=before.mana)return false;
+  const known=new Set(before.hand.map(item=>item.instanceId));
+  const followups=candidates(result,actor).filter(next=>next.type==='heroPower'||next.type==='playCard'&&known.has(next.instanceId));
+  return evaluate(result,actor,true,followups).some(next=>
+    next.result.phase==='finished'&&next.result.winner===actor&&next.result.rng===result.rng
+    ||next.result.phase==='playing'&&next.score>.15&&after.mana-next.result.players[actor].mana>before.mana);
+}
+function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number,requireManaFollowup=false):Evaluated|undefined{
   const enemy=s.players[1-actor],available=candidates(s,actor);
   const attacks=evaluate(s,actor,true,available.filter(a=>a.type==='attack'||a.type==='heroAttack'));
   return attacks.find(x=>!secretCount&&x.result.phase==='finished'&&x.result.winner===actor&&x.result.rng===s.rng)
@@ -373,7 +395,8 @@ function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluate
     ?? attacks.find(x=>x.action.type==='attack'&&x.action.target.kind==='hero'&&!exposesStealth(s,actor,x.action,secretCount)
       &&x.result.phase==='playing'&&x.result.players[1-actor].health+x.result.players[1-actor].armor<enemy.health+enemy.armor)
     ?? evaluate(s,actor,true,available.filter(a=>a.type==='playCard'||a.type==='heroPower'))
-      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor));
+      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor)&&
+        (!requireManaFollowup||hasTemporaryManaFollowup(s,actor,x,secretCount)));
 }
 function exposesStealth(s:GameState,actor:PlayerId,a:Action,secretCount=0):boolean{
   if(a.type!=='attack'||a.target.kind!=='hero')return false;
@@ -463,7 +486,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     if(!settings.endTurnD421)return actions;
     const allowed=actions.filter(action=>!exposesStealth(s,actor,action,view.opponent.secretCount));
     if(allowed[0]?.type!=='endTurn')return allowed;
-    const fallback=endTurnFallback(s,actor,view.opponent.secretCount);
+    const fallback=endTurnFallback(s,actor,view.opponent.secretCount,settings.requireTemporaryManaFollowup);
     if(!fallback)return allowed;
     const key=JSON.stringify(fallback.action);
     return [fallback.action,...allowed.filter(action=>JSON.stringify(action)!==key)];
