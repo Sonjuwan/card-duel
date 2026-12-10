@@ -21,18 +21,19 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
 const controlledClear=phase==='pk';
 const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
+const faceReach=phase==='kreach';
 const legendaryClear=phase==='pkl'||pairedClear;
 const visibleClear=controlledClear||naturalClear||legendaryClear;
-const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear;
+const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear||faceReach;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=legendaryClear?108:lowFloorDepth||naturalClear?36:9;
+const expectedRepeats=legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
 if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -40,13 +41,13 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:pairedClear?['K','Pair']:visibleClear?['P','K']:arms;
+const selectedArms:readonly Arm[]=phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:pairedClear?['K','Pair']:faceReach?['K','Reach']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 const studyOpponents=legendaryClear?['legendary'] as const:styles;
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;clearExposure?:true};
 const inheritedPath=value('--deck-pair');
-if(legendaryClear&&inheritedPath)throw Error('Supply the frozen legendary variants for this study.');
+if((legendaryClear||faceReach)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
 const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
 if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}
@@ -184,7 +185,7 @@ function compare(next:string,previous:string,input:Row[],low=false){
     interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
 }
 const contrasts=mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
-  :phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:pairedClear?[['Pair','K']]:visibleClear?[['K','P']]
+  :phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:pairedClear?[['Pair','K']]:faceReach?[['Reach','K']]:visibleClear?[['K','P']]
   :[['B','A'],['C','A'],['D','B'],['D','C']];
 const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
   ...compare(a,b,rows),low:compare(a,b,rows,true),cpu:compare(a,b,commonRows),

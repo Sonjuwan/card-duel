@@ -472,6 +472,34 @@ function openingDevelopment(position:GameState,actor:PlayerId,ids:readonly strin
   return score;
 }
 
+function confirmedFaceReach(state: GameState, actor: PlayerId): Action|undefined {
+  const own=state.players[actor],opponent=state.players[1-actor],life=opponent.health+opponent.armor;
+  const heroDamage=own.heroAttack+(own.weapon?.attack??0);
+  const readyDamage=own.board.reduce((total,unit)=>total+unit.attack*unit.attacksRemaining,0)
+    +heroDamage*own.heroAttacksRemaining;
+  if(state.turn>36||life>12||readyDamage<life)return;
+
+  let current=state, first:Action|undefined;
+  for(let depth=0;depth<4;depth++){
+    const player=current.players[actor];
+    const attacks=candidates(current,actor).flatMap(action=>{
+      if((action.type!=='attack'&&action.type!=='heroAttack')||action.target.kind!=='hero')return [];
+      const strength=action.type==='heroAttack'?player.heroAttack+(player.weapon?.attack??0)
+        :player.board.find(unit=>unit.instanceId===action.attackerId)?.attack??0;
+      return [{action,strength}];
+    });
+    const leading=attacks.sort((a,b)=>b.strength-a.strength)[0];
+    if(!leading)return;
+    const next=legalResult(current,actor,leading.action);
+    if(!next||next.pendingChoice||next.rng!==state.rng||
+        next.players.some((player,seat)=>player.deck.length!==state.players[seat].deck.length))return;
+    first??=leading.action;
+    if(next.phase==='finished')return next.winner===actor?first:undefined;
+    if(next.activePlayer!==actor)return;
+    current=next;
+  }
+}
+
 export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,difficulty:BotDifficulty=3,settings:BotOptions={}):Action[]{
   if(settings.decision){settings.decision.legalActions=0;settings.decision.lethal=false;}
   if(view.phase==='finished'||(view.phase==='playing'&&view.activePlayer!==actor))return[];
@@ -518,7 +546,15 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     const key=JSON.stringify(fallback.action);
     return [fallback.action,...allowed.filter(action=>JSON.stringify(action)!==key)];
   };
-  if(difficulty>=6)return finish(strongSearch(view,s,actor,difficulty,settings));
+  if(difficulty>=6){
+    const proven=settings.research?.confirmedFaceReach&&!view.opponent.secretCount&&!view.self.secrets.length
+      ?confirmedFaceReach(s,actor):undefined;
+    const actions=finish(strongSearch(view,s,actor,difficulty,settings));
+    if(!proven)return actions;
+    if(settings.decision)settings.decision.lethal=true;
+    const key=JSON.stringify(proven);
+    return [proven,...actions.filter(action=>JSON.stringify(action)!==key)];
+  }
   const advanced=difficulty>=4,ranked=evaluate(s,actor,advanced,options(s,actor,advanced));
   if(settings.decision){
     settings.decision.legalActions=ranked.length;

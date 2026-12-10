@@ -73,3 +73,47 @@ test('paired clear uses two legal attacks from the existing search budget',()=>{
   game.players[1].health=4;
   assert.deepEqual(rank(game,pair)[0],{type:'attack',attackerId:'a0',target:{kind:'hero',player:1}});
 });
+
+test('a confirmed sequence of three attacks on the opposing hero takes precedence over trades',()=>{
+  let game=createGame(catalog,[starterDeck(catalog,'mage'),starterDeck(catalog,'paladin')],{seed:151,firstPlayer:1});
+  game=applyAction(game,0,{type:'mulligan',replace:[]});
+  game=applyAction(game,1,{type:'mulligan',replace:[]});
+  game.turn=18;
+  const [opponent,own]=game.players;
+  opponent.health=3;
+  opponent.board=[
+    {instanceId:'tutor-a',cardId:'spell_tutor',attack:3,health:2,maxHealth:2,attacksRemaining:0,originalOwner:0},
+    {instanceId:'mage',cardId:'archmage_antonidas',attack:5,health:7,maxHealth:7,attacksRemaining:0,originalOwner:0},
+    {instanceId:'tutor-b',cardId:'spell_tutor',attack:3,health:1,maxHealth:2,attacksRemaining:0,originalOwner:0},
+    {instanceId:'ogre',cardId:'ogre',attack:6,health:1,maxHealth:7,attacksRemaining:0,originalOwner:0},
+  ];
+  own.health=10;
+  own.hand=[{instanceId:'keeper',cardId:'secret_keeper'}];
+  own.mana=9;
+  own.maxMana=9;
+  own.board=[0,1,2].map(index=>({
+    instanceId:'squire-'+index,cardId:'__squire',attack:1,health:1,maxHealth:1,attacksRemaining:1,originalOwner:1 as const,
+  }));
+  const baseline:BotOptions={nodeLimit:36,responseLimit:0,policyVersion:2,endTurnD421:true,
+    research:{visibleOpponentStartClear:true}};
+  const reach:BotOptions={...baseline,research:{...baseline.research,confirmedFaceReach:true}};
+  const rank=(state:typeof game,settings:BotOptions)=>rankBotActions(getPlayerView(state,1),catalog,1,25,settings);
+  const trading=rank(game,baseline)[0];
+  assert(trading.type==='attack'&&trading.target.kind==='minion');
+  const safe=rank(game,reach)[0];
+  assert(safe.type==='attack'&&safe.target.kind==='hero');
+
+  const obscured=structuredClone(game);
+  obscured.players[0].secrets=[{instanceId:'hidden',cardId:'mirror_entity'}];
+  assert.deepEqual(rank(obscured,reach),rank(obscured,baseline));
+  const blocked=structuredClone(game);
+  blocked.players[0].board[0].keywords=['taunt'];
+  assert.deepEqual(rank(blocked,reach),rank(blocked,baseline));
+
+  opponent.deck.reverse();
+  opponent.hand.reverse();
+  game.rng=35271;
+  assert.deepEqual(rank(game,reach)[0],safe);
+  for(let action=0;action<3;action++)game=applyAction(game,1,rank(game,reach)[0]);
+  assert.equal(game.winner,1);
+});

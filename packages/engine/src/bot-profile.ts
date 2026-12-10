@@ -32,5 +32,5 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
-  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;pairedClearAttacks?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
+  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;pairedClearAttacks?:boolean;confirmedFaceReach?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
 }
