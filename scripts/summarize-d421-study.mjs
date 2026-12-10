@@ -33,6 +33,7 @@ const studies={
   pkn:{repeats:36,arms:['K','P'],contrasts:[['K','P']]},
   pkl:{seed:98104631,repeats:108,arms:['K','P'],contrasts:[['K','P']]},
   pkw:{seed:100503709,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
+  pkd:{seed:114307051,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -50,9 +51,9 @@ const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const legendaryClear=phase==='pkl'||pairedClear;
-const depthTransfer=phase==='pkw';
+const opponentTransfer=phase==='pkw'||phase==='pkd';
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
-const naturalExposure=naturalClear||legendaryClear||depthTransfer||incrementalClear;
+const naturalExposure=naturalClear||legendaryClear||opponentTransfer||incrementalClear;
 const exposureRepeats=hasClearExposure?18:0;
 const confirmation=runs.length===4;
 const seedBases=runs.map(run=>run.plan.identity.seedBase);
@@ -76,7 +77,7 @@ if(legendaryClear){
   assert(fixtures.every(fixture=>fixture.opponentStyle==='legendary'&&!fixture.featured&&!fixture.clearExposure
     &&fixture.opponent.cards.filter(id=>id==='doomsayer').length===2));
 }
-if(depthTransfer)assert(fixtures.every(fixture=>!fixture.featured&&!fixture.clearExposure));
+if(opponentTransfer)assert(fixtures.every(fixture=>!fixture.featured&&!fixture.clearExposure));
 const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index]));
 assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
 const bySeed=Map.groupBy(rows,row=>row.seed);
@@ -222,10 +223,10 @@ const clearGate=hasClearExposure?{exactP:exactSignP(clear.clearExposure),minGrou
 const expiringAttack=comparisons['J-P']?.standard;
 const expiringAttackGate=expiringAttack?{exactP:exactSignP(expiringAttack),minGroups:410,minGain:.025,maxExactP:.05,
   maxCpuRatio:1.05,maxP95Ms:50}:undefined;
-const naturalClearGate=naturalClear||legendaryClear&&!pairedClear||depthTransfer?{
-  minGroups:depthTransfer?140:legendaryClear?240:750,
-  minGain:depthTransfer ? .06 : legendaryClear ? .05 : .03,
-  minStandardGroups:legendaryClear||depthTransfer?420:2200,minStandard:-.01,
+const naturalClearGate=naturalClear||legendaryClear&&!pairedClear||opponentTransfer?{
+  minGroups:opponentTransfer?140:legendaryClear?240:750,
+  minGain:opponentTransfer ? .06 : legendaryClear ? .05 : .03,
+  minStandardGroups:legendaryClear||opponentTransfer?420:2200,minStandard:-.01,
   maxCpuRatio:1.10,maxP95Ms:50,
 }:undefined;
 const clearIncrement=incrementalClear?comparisons[arms[1]+'-K']:undefined;
