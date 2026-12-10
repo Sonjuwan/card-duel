@@ -36,6 +36,7 @@ const studies={
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
+  kpl:{seed:106104329,repeats:108,arms:['K','Pair'],contrasts:[['Pair','K']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -47,9 +48,10 @@ const {arms,contrasts}=study;
 const hasMiracle=phase==='acf'||phase==='acfh';
 const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
-const legendaryClear=phase==='pkl';
+const pairedClear=phase==='kpl';
+const legendaryClear=phase==='pkl'||pairedClear;
 const depthTransfer=phase==='pkw';
-const incrementalClear=phase==='kn'||phase==='kt';
+const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
 const naturalExposure=naturalClear||legendaryClear||depthTransfer||incrementalClear;
 const exposureRepeats=hasClearExposure?18:0;
 const confirmation=runs.length===4;
@@ -220,14 +222,15 @@ const clearGate=hasClearExposure?{exactP:exactSignP(clear.clearExposure),minGrou
 const expiringAttack=comparisons['J-P']?.standard;
 const expiringAttackGate=expiringAttack?{exactP:exactSignP(expiringAttack),minGroups:410,minGain:.025,maxExactP:.05,
   maxCpuRatio:1.05,maxP95Ms:50}:undefined;
-const naturalClearGate=naturalClear||legendaryClear||depthTransfer?{
+const naturalClearGate=naturalClear||legendaryClear&&!pairedClear||depthTransfer?{
   minGroups:depthTransfer?140:legendaryClear?240:750,
   minGain:depthTransfer ? .06 : legendaryClear ? .05 : .03,
   minStandardGroups:legendaryClear||depthTransfer?420:2200,minStandard:-.01,
   maxCpuRatio:1.10,maxP95Ms:50,
 }:undefined;
 const clearIncrement=incrementalClear?comparisons[arms[1]+'-K']:undefined;
-const clearIncrementGate=incrementalClear?{minGroups:300,minGain:.03,minStandardGroups:840,minStandard:-.01,
+const clearIncrementGate=incrementalClear?{minGroups:pairedClear?240:300,minGain:.03,
+  minStandardGroups:pairedClear?420:840,minStandard:-.01,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const visibleReply=comparisons['X-P']?.standard;
 const visibleReplyGate=visibleReply?{exactP:exactSignP(visibleReply),minGroups:410,minGain:.015,maxExactP:.05,
@@ -280,6 +283,6 @@ const meetsStudyThreshold=naturalClearGate
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
