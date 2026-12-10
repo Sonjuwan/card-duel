@@ -1116,3 +1116,5 @@ T135는 설계 반영 단계다. 게임 v0.403.0·카드 v0.35.0 이후 이 결�
 D393/T136 · 카드 명세만 작성했다. 기준은 v0.403.0·카드 v0.35.0이며 구현·플레이테스트·배포는 대기. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json)
 
 D394/T137 · 기획 명세 반영. 구현·배포 전. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
+
+D395/T138 · 설계 검증 완료. 실전 밸런스·구현·배포 전. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)

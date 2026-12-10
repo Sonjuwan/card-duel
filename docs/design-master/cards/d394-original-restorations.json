@@ -403,5 +403,6 @@
     }
   ],
   "linkedTokenSource": {},
-  "retained": "D393 순증/전설 교체 공용 22종, 무관한 수치 조정 22종과 등급 이동 9종 유지. D390 침묵 기본·마음의 눈 일반 위치 유지."
+  "retained": "D393 순증/전설 교체 공용 22종, 무관한 수치 조정 22종과 등급 이동 9종 유지. D390 침묵 기본·마음의 눈 일반 위치 유지.",
+  "balanceOverlay": "d395-high-cost-and-class-balance.json"
 }

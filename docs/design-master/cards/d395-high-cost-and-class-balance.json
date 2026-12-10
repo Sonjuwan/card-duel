@@ -1,0 +1,471 @@
+{
+  "decisionId": "D395",
+  "extends": "D393+D394",
+  "status": "DESIGN_ONLY",
+  "method": "인쇄 비용 6 이상 수집 가능 하수인 중 본체 상시 도발. 선택·부여·토큰 소환 제외. 수치 변경은 D394 적용 후 해당 필드에만 적용하며 description/detailDescription의 표시값도 동기화한다. 채용률·승률 실측 전 설계 판단.",
+  "before": {
+    "all": {
+      "all": 56,
+      "taunt": 9
+    },
+    "six": {
+      "all": 24,
+      "taunt": 4
+    },
+    "seven": {
+      "all": 11,
+      "taunt": 0
+    },
+    "eightPlus": {
+      "all": 21,
+      "taunt": 5
+    },
+    "newNeutral": {
+      "all": 7,
+      "taunt": 4
+    }
+  },
+  "after": {
+    "all": {
+      "all": 55,
+      "taunt": 6
+    },
+    "six": {
+      "all": 23,
+      "taunt": 2
+    },
+    "seven": {
+      "all": 11,
+      "taunt": 0
+    },
+    "eightPlus": {
+      "all": 21,
+      "taunt": 4
+    },
+    "newNeutral": {
+      "all": 7,
+      "taunt": 1
+    }
+  },
+  "neutral": [
+    {
+      "id": "wr1_ridge_ox",
+      "name": "돌고개 짐소",
+      "before": {
+        "cost": 6,
+        "attack": 5,
+        "health": 8,
+        "text": "도발."
+      },
+      "after": {
+        "cost": 6,
+        "attack": 6,
+        "health": 6,
+        "text": "죽음의 메아리: 카드를 한 장 뽑습니다.",
+        "role": "교환 후 손패를 보충하는 6마나 야수. 다음 공격을 강제하지 않는다."
+      }
+    },
+    {
+      "id": "wr1_marsh_back",
+      "name": "늪등 큰거북",
+      "before": {
+        "cost": 9,
+        "attack": 8,
+        "health": 12,
+        "text": "도발."
+      },
+      "after": {
+        "cost": 9,
+        "attack": 8,
+        "health": 10,
+        "text": "전투의 함성: 내 영웅의 생명력을 6 회복합니다.",
+        "role": "9마나 야수의 큰 몸집을 살리고, 상대가 영웅 공격과 하수인 교환 중 선택할 수 있게 한다."
+      }
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "name": "옛 보의 파수령",
+      "before": {
+        "cost": 6,
+        "attack": 4,
+        "health": 7,
+        "text": "도발. 죽음의 메아리: 모든 적 하수인에게 피해를 1 줍니다."
+      },
+      "after": {
+        "cost": 6,
+        "attack": 4,
+        "health": 6,
+        "text": "죽음의 메아리: 모든 적 하수인에게 피해를 2 줍니다.",
+        "role": "상대의 공격을 강제하는 대신 교환·희생으로 소형 하수인 여럿을 정리한다."
+      }
+    }
+  ],
+  "classReview": [
+    {
+      "id": "mirage_patrol",
+      "name": "환영 복제",
+      "baseCost": 1,
+      "class": "mage",
+      "action": "유지",
+      "reason": "0공격 환영 둘은 시간을 벌지만 직접 교환해 적을 없애지 못한다."
+    },
+    {
+      "id": "twin_cleave",
+      "name": "회전베기",
+      "baseCost": 2,
+      "class": "warrior",
+      "action": "유지",
+      "reason": "적 둘이 필요한 대신 2마나로 최대 두 번 교환할 수 있다."
+    },
+    {
+      "id": "charge_officer",
+      "name": "전쟁노래 사령관",
+      "baseCost": 3,
+      "class": "warrior",
+      "action": "조정",
+      "field": "cost",
+      "before": 3,
+      "after": 4,
+      "reason": "후속 소형 하수인 여러 기가 즉시 공격할 수 있어 설치 턴과 같은 턴에 낼 하수인 수를 제한한다."
+    },
+    {
+      "id": "dawn_mace",
+      "name": "빛의 정의",
+      "baseCost": 1,
+      "class": "paladin",
+      "action": "유지",
+      "reason": "내구도 4가 여러 턴의 작은 교환을 보상하며 단번에 큰 하수인을 잡기는 어렵다."
+    },
+    {
+      "id": "restoring_ray",
+      "name": "성스러운 빛",
+      "baseCost": 2,
+      "class": "paladin",
+      "action": "유지",
+      "reason": "2마나 회복 6은 전장을 바꾸지 않는 대신 다른 행동과 묶기 쉽다."
+    },
+    {
+      "id": "mental_glimpse",
+      "name": "마음의 눈",
+      "baseCost": 1,
+      "class": "priest",
+      "action": "유지",
+      "reason": "1마나 복사는 불확실한 손패 정보를 주지만 자체적으로 카드 수를 늘리지 않는다."
+    },
+    {
+      "id": "totem_resilience",
+      "name": "토템의 힘",
+      "baseCost": 0,
+      "class": "shaman",
+      "action": "유지",
+      "reason": "0마나라도 토템이 먼저 살아 있어야 하므로 초반 폭발력이 제한된다."
+    },
+    {
+      "id": "decay_mark",
+      "name": "부패",
+      "baseCost": 1,
+      "class": "warlock",
+      "action": "유지",
+      "reason": "저비용 제거의 대가로 상대가 최소 한 번 더 행동할 수 있다."
+    },
+    {
+      "id": "life_siphon",
+      "name": "생명력 흡수",
+      "baseCost": 3,
+      "class": "warlock",
+      "action": "조정",
+      "field": "cost",
+      "before": 3,
+      "after": 2,
+      "reason": "단일 피해 2와 회복 2가 초반 교환에 제때 쓰이게 한다."
+    },
+    {
+      "id": "abyssal_colossus",
+      "name": "공포의 지옥불악마",
+      "baseCost": 6,
+      "class": "warlock",
+      "action": "유지",
+      "reason": "6/6과 광역 피해 1을 함께 얻되 아군도 피해를 받아 전개 순서가 중요하다."
+    },
+    {
+      "id": "double_volley",
+      "name": "일제 사격",
+      "baseCost": 4,
+      "class": "hunter",
+      "action": "조정",
+      "field": "cost",
+      "before": 4,
+      "after": 3,
+      "reason": "적 둘이 있어야 하고 표적도 무작위여서 4마나에는 사용 시점을 놓치기 쉽다."
+    },
+    {
+      "id": "tracking_trail",
+      "name": "추적",
+      "baseCost": 1,
+      "class": "hunter",
+      "action": "유지",
+      "reason": "1마나로 원하는 카드를 찾는 대신 다른 후보를 잃는다."
+    },
+    {
+      "id": "grove_choice",
+      "name": "자연의 징표",
+      "baseCost": 3,
+      "class": "druid",
+      "action": "유지",
+      "reason": "공격력이나 수비 중 하나만 고르고 하수인이 필요하다."
+    },
+    {
+      "id": "final_stand",
+      "name": "지휘의 외침",
+      "baseCost": 2,
+      "class": "warrior",
+      "action": "유지",
+      "reason": "드로우가 최저 효용을 보장하고 생존 효과의 가치는 내 전장에 달려 있다."
+    },
+    {
+      "id": "wild_surge",
+      "name": "야생성",
+      "baseCost": 1,
+      "class": "druid",
+      "action": "조정",
+      "field": "cost",
+      "before": 1,
+      "after": 0,
+      "reason": "영웅 공격력을 먼저 마련해야 한다. 기본 영웅 능력과 묶은 피해 1의 총비용을 3에서 2로 내린다."
+    },
+    {
+      "id": "shadow_lease",
+      "name": "암흑의 광기",
+      "baseCost": 4,
+      "class": "priest",
+      "action": "유지",
+      "reason": "한 장으로 두 적을 교환할 수 있어 공격력 제한과 4마나를 유지한다."
+    },
+    {
+      "id": "temple_guardian",
+      "name": "성전의 치유룡",
+      "baseCost": 6,
+      "class": "priest",
+      "action": "조정",
+      "field": "health",
+      "before": 6,
+      "after": 7,
+      "reason": "아군이 없어 강화 대상을 잃어도 6마나 하수인이 한 차례 더 교환하기 쉽다."
+    },
+    {
+      "id": "mass_dispel",
+      "name": "대규모 무효화",
+      "baseCost": 4,
+      "class": "priest",
+      "action": "유지",
+      "reason": "카드 한 장을 다시 뽑아 상황용 광역 침묵의 손패 부담이 낮다."
+    },
+    {
+      "id": "holy_flame",
+      "name": "신성한 불꽃",
+      "baseCost": 6,
+      "class": "priest",
+      "action": "조정",
+      "field": "cost",
+      "before": 6,
+      "after": 5,
+      "reason": "상대 중형 하수인을 잡으면서 자가 회복하는 사제의 복구 턴을 앞당긴다."
+    },
+    {
+      "id": "cold_cone",
+      "name": "냉기 돌풍",
+      "baseCost": 4,
+      "class": "mage",
+      "action": "유지",
+      "reason": "최대 세 하수인을 한 턴 묶을 수 있어 비용 감소가 연속 빙결을 강화할 수 있다."
+    },
+    {
+      "id": "ice_barrier",
+      "name": "얼음 보호막",
+      "baseCost": 3,
+      "class": "mage",
+      "action": "유지",
+      "reason": "기존 마법사 비밀 비용과 공격 발동 조건을 함께 유지한다."
+    },
+    {
+      "id": "ether_mage",
+      "name": "결계 정령",
+      "baseCost": 4,
+      "class": "mage",
+      "action": "유지",
+      "reason": "4마나 3/3이지만 비밀이 있으면 낸 턴 종료에 5/5가 된다."
+    },
+    {
+      "id": "blizzard",
+      "name": "눈보라",
+      "baseCost": 6,
+      "class": "mage",
+      "action": "유지",
+      "reason": "6마나 광역 피해 2와 빙결이 제거와 한 턴 지연을 함께 제공한다."
+    },
+    {
+      "id": "misdirection",
+      "name": "눈속임",
+      "baseCost": 2,
+      "class": "hunter",
+      "action": "유지",
+      "reason": "2마나 비밀의 위력은 다른 공격 대상과 상대 공격 순서에 좌우된다."
+    },
+    {
+      "id": "eye_for_eye",
+      "name": "눈에는 눈",
+      "baseCost": 1,
+      "class": "paladin",
+      "action": "유지",
+      "reason": "좁은 용도지만 반사량이 받은 피해와 연동된다. 고정 피해 상향은 원래 판정을 바꾸고 0마나는 비밀 비용 원칙과 충돌한다."
+    },
+    {
+      "id": "blessed_champion",
+      "name": "축복받은 용사",
+      "baseCost": 5,
+      "class": "paladin",
+      "action": "유지",
+      "reason": "공격력 두 배가 질풍과 결합할 수 있어 마무리 비용을 낮추지 않는다."
+    },
+    {
+      "id": "bane_of_doom",
+      "name": "파멸의 저주",
+      "baseCost": 5,
+      "class": "warlock",
+      "action": "조정",
+      "field": "cost",
+      "before": 5,
+      "after": 4,
+      "reason": "피해 2로 막타를 내야 하고 악마 결과도 무작위여서 실패했을 때의 마나 손실을 줄인다."
+    },
+    {
+      "id": "pyroblast",
+      "name": "불덩이 작렬",
+      "baseCost": 10,
+      "class": "mage",
+      "action": "유지",
+      "reason": "확정 피해 10은 체력 30의 3분의 1이며 대상과 사용 시점을 직접 고를 수 있다."
+    },
+    {
+      "id": "mindgames",
+      "name": "심리 조작",
+      "baseCost": 4,
+      "class": "priest",
+      "action": "유지",
+      "reason": "상대 덱에 따라 저점과 고점이 모두 커 일괄 할인하면 대형 하수인 조기 소환도 앞당긴다."
+    },
+    {
+      "id": "precise_stab",
+      "name": "기습",
+      "baseCost": 0,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "0마나 시동 카드지만 부상당하지 않은 하수인만 지정하고 영웅은 지정할 수 없다."
+    },
+    {
+      "id": "weapon_hone",
+      "name": "맹독",
+      "baseCost": 1,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "무기와 남은 내구도가 필요하며 광역 연계는 폭풍의 칼날 쪽에서 조정한다."
+    },
+    {
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "baseCost": 0,
+      "class": "rogue",
+      "action": "조정",
+      "field": "effects.0.discount",
+      "before": 2,
+      "after": 1,
+      "reason": "0마나 회수는 유지하고 저비용 전투의 함성을 무료로 반복할 수 있는 범위를 줄인다.",
+      "description": "아군 하수인 하나를 손패로 돌리고 비용을 1 낮춥니다."
+    },
+    {
+      "id": "cold_blade",
+      "name": "냉혈",
+      "baseCost": 1,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "연계와 공격 가능한 하수인이 필요하다. 도적의 주문 할인·회수 약화와 중복 조정을 피한다."
+    },
+    {
+      "id": "smoke_veil",
+      "name": "은폐",
+      "baseCost": 1,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "먼저 전장을 만들어야 하며 광역 효과에는 보호받지 못한다."
+    },
+    {
+      "id": "blade_burst",
+      "name": "폭풍의 칼날",
+      "baseCost": 2,
+      "class": "rogue",
+      "action": "조정",
+      "field": "cost",
+      "before": 2,
+      "after": 3,
+      "reason": "무기 강화 한 번이 광역 정리와 영웅 피해에 함께 적용되는 턴의 잔여 마나를 줄인다."
+    },
+    {
+      "id": "skull_strike",
+      "name": "머리 후려치기",
+      "baseCost": 3,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "영웅 피해 2와 연계 회수는 장기 자원으로 쓸 수 있지만 매번 3마나가 든다."
+    },
+    {
+      "id": "masked_agent",
+      "name": "가면 요원",
+      "baseCost": 4,
+      "class": "rogue",
+      "action": "조정",
+      "field": "health",
+      "before": 4,
+      "after": 5,
+      "reason": "은신을 줄 아군 없이 내더라도 4마나 표준 몸집을 확보한다."
+    },
+    {
+      "id": "preparation",
+      "name": "마음가짐",
+      "baseCost": 0,
+      "class": "rogue",
+      "action": "조정",
+      "field": "effects.0.amount",
+      "before": 3,
+      "after": 2,
+      "reason": "0마나 연계 시동은 살리고 한 턴에 앞당길 수 있는 주문 마나는 하나 줄인다.",
+      "description": "이번 턴에 내는 다음 주문의 비용이 (2) 감소합니다."
+    },
+    {
+      "id": "kidnapper",
+      "name": "납치범",
+      "baseCost": 6,
+      "class": "rogue",
+      "action": "조정",
+      "field": "cost",
+      "before": 6,
+      "after": 5,
+      "reason": "다른 카드를 먼저 써야 하는 5/3이라 연계와 재전개를 같은 턴에 할 여지를 준다."
+    },
+    {
+      "id": "edwin_vancleef",
+      "name": "그림자단 두목",
+      "baseCost": 3,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "앞서 낸 카드가 필요하며 함께 쓰는 마음가짐·그림자 밟기의 할인을 이미 줄였다."
+    },
+    {
+      "id": "ambush_dagger",
+      "name": "전멸의 비수",
+      "baseCost": 3,
+      "class": "rogue",
+      "action": "유지",
+      "reason": "즉발 피해에는 연계가 필요하고 나머지 가치는 무기 공격 두 번에 나뉜다."
+    }
+  ]
+}

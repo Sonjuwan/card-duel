@@ -884,3 +884,5 @@ D289 후속 승인 · 4탄 3턴 지정 드로우는 대지 고리회 선견자(3
 | D393 | 12-10 | 기본판 카드 편성 | CONFIRMED | D392 위임 범위에서 기본·오리지널 403종을 설계했다. 기존 정의 유지 318종, 수치 조정 23종, 영웅 등급 이동 9종, 구 사양 복원 6종, 도적 복귀 25종, 신규 22종이다. 해적 25종과 D301 전설의 이전 버전은 보존한다. 공용 오리지널 135종과 직업별 25종을 확인했다. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json) |
 
 | D394 | 12-10 | 오리지널 카드 복원 | CONFIRMED | D393의 직업 카드 41개 ID에 원래 웨이룬 카드 정의를 적용한다. 쌍둥이 불꽃 7마나 조정은 취소하고 눈보라 6마나로 복원한다. 신규 공용 22종 및 403종 편성은 유지한다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json) |
+
+| D395 | 12-10 | 고비용 도발·복원 직업 카드 밸런스 | CONFIRMED | 6코 이상 신규 공용 도발 4종 중 3종의 역할을 변경했다. D394 직업 카드 41종 재검토 결과 12종의 수치를 조정하고 29종을 유지한다. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json) |

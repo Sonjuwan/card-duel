@@ -3477,6 +3477,15 @@
       "title": "창작 교체 카드를 기존 정의로 복원",
       "doc": "cards/d394-original-restorations.json",
       "acceptance": "403종·직업별 등급 유지, 원래 효과·비용과 버전별 저장 명세 기록."
+    },
+    {
+      "id": "T138",
+      "decisionId": "D395",
+      "status": "DOCUMENTED",
+      "area": "카드",
+      "title": "고비용 도발과 복원 직업 카드 재검토",
+      "doc": "cards/d395-high-cost-and-class-balance.md",
+      "acceptance": "원래 발동·대상과 풀 구성 보존. 설계 수치와 상시 도발 집계 확인."
     }
   ]
 }

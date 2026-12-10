@@ -5914,5 +5914,6 @@
     "decisionId": "D394",
     "overlay": "d394-original-restorations.json",
     "rule": "해당 ID는 D394 정의와 overrides로 대체한다."
-  }
+  },
+  "balanceOverlay": "d395-high-cost-and-class-balance.json"
 }

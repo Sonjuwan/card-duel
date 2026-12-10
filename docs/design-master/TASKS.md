@@ -815,3 +815,5 @@ T135 · D391·D392 · REQUESTED · 지역 수집·직업 성장 및 클래식 9�
 T136 · D393 · DOCUMENTED · T135 중 카드 편성과 D301 대체 카드의 기획 완료. 게임 구현·실전 밸런스·저장 호환 검증은 대기. 지역 ID별 배치와 직업 성장 보상표는 T135 후속이다. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json)
 
 T137 · D394 · DOCUMENTED · 복원 대상별 판본과 수치, 해금 보존, D393 우선순위를 기록했다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
+
+T138 · D395 · DOCUMENTED · 6코 이상 신규 공용 도발 4종 중 3종의 역할을 변경했다. D394 직업 카드 41종 재검토 결과 12종의 수치를 조정하고 29종을 유지한다. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)
