@@ -44,6 +44,11 @@ async function listen(browser,url,region,baseline){
         if(this.buffer?.duration)window.journeyEffects++;
         return start.apply(this,args);
       };
+      const startTone=OscillatorNode.prototype.start;
+      OscillatorNode.prototype.start=function(...args){
+        window.journeyEffects++;
+        return startTone.apply(this,args);
+      };
     });
     const page=await context.newPage();
     page.setDefaultTimeout(25000);
@@ -58,6 +63,7 @@ async function listen(browser,url,region,baseline){
     const startTime=await page.waitForFunction(()=>document.querySelector('audio[data-chapter-music="main"]')?.currentTime>.3);
     await startTime.dispose();
     await page.evaluate(()=>{
+      window.journeyEffects=0;
       window.captureStop=window.beginJourneyCapture();
       window.overlap=false;
       window.capturePoll=setInterval(()=>{
@@ -78,6 +84,7 @@ async function listen(browser,url,region,baseline){
     await b(/^확정/).tap();
     await page.locator('.battle.phase-playing.my-turn').waitFor();
     await b('턴 종료').tap();
+    await page.waitForFunction(()=>window.journeyEffects>0,undefined,{timeout:16000});
     await page.waitForTimeout(3400);
     const measured=await page.evaluate(async()=>{
       clearInterval(window.capturePoll);
