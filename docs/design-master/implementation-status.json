@@ -4513,9 +4513,22 @@
       "activeCount": 403,
       "independentGames": 544,
       "allRecordedNewGames": 1230,
+      "followUpCoverage": {
+        "observed": "2026-12-11",
+        "candidateCommit": "48bd76e37b6b2013327372f0493a3b35374fa361",
+        "standardGames": 2048,
+        "miracleGames": 128,
+        "newGamesThisRun": 2048,
+        "resumedGames": 128,
+        "standardSeedGroups": 256,
+        "lowFloorSeedGroups": 82,
+        "seedGroupsPerMatchup": 16,
+        "promotion": "A_RETAINED",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-추가-독립-검증"
+      },
       "promotion": "UNREVIEWED_A_RETAINED",
       "pending": [
-        "저점·상성 표본, 장면 전수, 실제 사용자 기기"
+        "공통 장면 전수, 실제 사용자 기기 및 새 후보 독립 검증"
       ]
     },
     {

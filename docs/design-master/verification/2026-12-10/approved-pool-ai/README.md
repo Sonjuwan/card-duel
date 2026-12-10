@@ -12,3 +12,11 @@
 독립 승점 차이는 B−A −1.47%p, C−A −2.21%p, D−B +1.47%p, D−C +2.21%p였다. 전체 일곱 비교 신규 1,230경기, 재사용 0. 완료 독립 파일을 다시 열었을 때 신규 0, 기저장 544경기였다. 연구 쪽 엔진·관련 회귀 654개, 타입 검사, 통합 기획 검사와 D414 개별 승인 스냅샷 검사를 통과했다. 범용 `--candidate` 게이트는 공개 카드 전체 정의의 기존 승인 형식을 검사하므로 D414 연구 후보 대조는 별도 명령으로 수행한다. [수치와 시드](https://github.com/Sonjuwan/card-duel/blob/eefaa7f000a8addf6537f4c3a787c87ed3502e25/docs/research/2026-12-10-approved-pool-results.json)
 
 [프로그램 1.0.1 ZIP](https://raw.githubusercontent.com/Sonjuwan/card-duel/eefaa7f000a8addf6537f4c3a787c87ed3502e25/research-channel/Wayrune-AI-Research-1.0.1.zip) · [최신 버전과 체크섬](https://github.com/Sonjuwan/card-duel/blob/codex/ai-approved-pool-dec10/research-channel/latest.json) · [Windows 호스팅 증거](https://github.com/Sonjuwan/card-duel/actions/runs/48578967852)
+
+## 12-11 추가 독립 검증
+
+네 패널에서 승인 v0.36.0의 같은 403종, 36노드, 동일 상대 정책과 선후공 교대를 사용했다. 신규 2,048경기와 저장 경기 128경기를 확인했다. 표준 2,048경기·256묶음과 별도 미라클 128경기·16묶음을 모두 완주했다. 저점 82묶음, 표준 상성별 16묶음으로 I263의 기존 표본 부족을 해소했다. 현행 공개 v0.405.0·기본 카드 v0.35.0·지역 v0.36.0은 I265를 참조한다. [연구 결과](https://github.com/Sonjuwan/card-duel/blob/48bd76e37b6b2013327372f0493a3b35374fa361/docs/research/2026-12-11-approved-pool-coverage.md)
+
+표준 승점 차이는 B−A −1.17%p, C−A −0.39%p, D−A −0.98%p로 모두 95% 구간에 0을 포함했다. B의 저점 차이 +17.07%p에도 0이 포함됐다. 승격은 보류하고 A를 유지한다. 병렬 Linux p95는 기준 A도 50ms를 넘었다. 실제 사용자 기기 지연과 장면 전수 확인은 남았다. [집계와 해시](https://github.com/Sonjuwan/card-duel/blob/48bd76e37b6b2013327372f0493a3b35374fa361/docs/research/2026-12-11-approved-pool-coverage-results.json)
+
+매시간 회차에서 한 실험이 끝나면 원장과 다음 재개 위치를 확인하고 같은 회차에 이어질 실험을 시작한다. 드로우 예산, 멀리건·전투 중 카드 평가 분리, 저점 출발 조건부 정책을 각자 고정한 새 시드로 시험한다. 프로그램 1.0.1과 공식 정책 적용은 기존 기록을 따른다. [연구 저장과 재개](https://github.com/Sonjuwan/card-duel/blob/48bd76e37b6b2013327372f0493a3b35374fa361/docs/research/AI-RESEARCH-OPERATIONS.md)
