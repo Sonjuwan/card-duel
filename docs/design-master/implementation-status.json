@@ -4561,6 +4561,23 @@
         "retainedLegalDecks": 2,
         "retainedDecksPendingRebuild": 7
       },
+      "d421Studies": {
+        "cardVersion": "v0.38.0",
+        "verifiedRelease": "816feb9e4bc696064caa3b06d374e0cc240fbcaf",
+        "endTurnComparisonGames": 576,
+        "commonRulesComparisonGames": 1152,
+        "drawTargetGames": 768,
+        "temporaryManaGames": 576,
+        "drawContinuationGames": 1024,
+        "drawInteractionGames": 1152,
+        "openingDepthGames": 576,
+        "totalNewGames": 5824,
+        "verifiedResumeReusedGames": 303,
+        "lowFloorDepthPendingGames": 2304,
+        "publishedRankParityComparisons": 528,
+        "promotion": "D421_A_RETAINED",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-d421-후속"
+      },
       "promotion": "UNREVIEWED_A_RETAINED",
       "pending": [
         "공통 장면 전수, 실제 사용자 기기, D421 적용 뒤 후보 독립 검증"

@@ -36,3 +36,13 @@ v0.38.0의 9직업 A/Q 신규 576경기도 완주했다. Q−A −0.35%p(95% 근
 승인 v0.38.0에서 네 정책의 신규 2,176경기를 완주했다. 표준 256묶음·저점 69묶음·16상성 각각 16묶음으로 앞선 표본 부족을 보완했다. B−A −0.39%p, C−A +0.98%p, D−A +0.39%p였고, 승격 기준인 +2%p 초과 하한을 달성한 후보는 없었다. 128경기의 별도 미라클은 표준에 합산하지 않았다. [집계, 파일 해시와 기준](https://github.com/Sonjuwan/card-duel/blob/37b1497/docs/research/2026-12-11-d417-policy-coverage.md)
 
 I267에서 이미 확인한 D421을 같은 승인 풀의 별도 정책으로 켠 대진을 시작했다. 정식 D421의 동작과 신규 정책의 승격을 따로 추적한다. [D421 연구](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-end-turn-study/docs/research/2026-12-11-d421-end-turn-study.md)
+
+## 12-11 D421 후속
+
+정식 v0.407.0에서 확인한 D421을 연구 비교에 선택 적용했다. 승인 v0.38.0에서 A/P 576경기의 P−A는 +0.69%p였다. D421을 공통 적용한 새 1,152경기에서 B−A −3.13%p, C−A −1.04%p, D−A −4.17%p였다. D421을 적용한 A를 유지한다. 정식 소스와 연구 정책은 레벨 1·15·25의 선택 순위 528건에서 일치했다. [A/P 및 공통 연구](https://github.com/Sonjuwan/card-duel/blob/592e9bb/docs/research/2026-12-11-d421-end-turn-study.md)
+
+미라클의 드로우 표본 대상을 인스턴스당 하나로 제한한 F는 768경기에서 고정 미라클 F−C +4.69%p였다. 사전 +5%p 조건에 미달했고, F−A는 −0.78%p였다. 임시 마나를 보존하는 후보 G는 새 576경기에서 G−P +0.69%p로 개선 기준을 충족하지 못했다. [F 결과](https://github.com/Sonjuwan/card-duel/blob/8afa9cb/docs/research/2026-12-11-d421-draw-target-limit.md) · [G 결과](https://github.com/Sonjuwan/card-duel/blob/8199281/docs/research/2026-12-11-d421-temporary-mana.md)
+
+드로우 후속 점수와 일반 탐색 수순을 함께 살린 후보 H의 1,024경기에서 미라클 H−F는 −1.56%p(95% 근사 −6.89~+3.77%p), 표준 H−A는 0.00%p였다. 개선을 입증하지 못했다. [수순 보존 결과](https://github.com/Sonjuwan/card-duel/blob/c21f0b2d5828ae2ef8fbc65d21df2c1cf62c374f/docs/research/2026-12-11-d421-draw-continuation.md)
+
+같은 덱과 시드로 턴 종료·드로우만 바꾼 1,152경기에서 상호작용 +0.35%p(95% 근사 −0.83~+1.53%p)는 사전 기준에 미달했다. 초반 36·72노드 비교 576경기는 303경기를 정상 저장하고 이어서 273경기를 완료했다. W−P는 표준 +1.04%p(−2.08~+4.17%p), CPU +8.31%였다. 저점 57묶음에서 관측된 +7.02%p는 정확 양측 부호검정 p=0.125였다. 이 관측으로 저점에서만 노드를 늘린 후보의 새 독립 대진 2,304경기를 시작했다. [교차 대진](https://github.com/Sonjuwan/card-duel/blob/670ba6f/docs/research/2026-12-11-d421-draw-cross.md) · [노드 비교](https://github.com/Sonjuwan/card-duel/blob/8b980d0/docs/research/2026-12-11-d421-opening-depth.md) · [후속 비교](https://github.com/Sonjuwan/card-duel/blob/ba9077b/docs/research/2026-12-11-d421-low-floor-depth.md)
