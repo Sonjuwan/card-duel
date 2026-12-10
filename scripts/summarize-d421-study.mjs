@@ -2,12 +2,21 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync,readFileSync} from 'node:fs';
 
-const [checkpoint]=process.argv.slice(2);
-assert(checkpoint&&!existsSync(checkpoint+'.lock'),'Supply the completed trial journal.');
+const checkpoints=process.argv.slice(2);
+assert(checkpoints.length===1||checkpoints.length===4,'Supply one completed study journal or all four confirmation panels.');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const plan=JSON.parse(readFileSync(checkpoint+'.plan.json','utf8'));
-const {pool,phase,seedBase,mode,repeats,settings}=plan.identity;
-assert.equal(plan.planHash,hash(JSON.stringify(plan.identity)));
+const read=checkpoint=>{
+  assert(!existsSync(checkpoint+'.lock'),'Supply completed journals.');
+  const plan=JSON.parse(readFileSync(checkpoint+'.plan.json','utf8'));
+  assert.equal(plan.planHash,hash(JSON.stringify(plan.identity)));
+  const bytes=readFileSync(checkpoint);
+  assert.equal(bytes.at(-1),10);
+  const rows=bytes.toString('utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
+  assert.equal(rows.length,plan.jobs);
+  return {plan,rows,journalSha256:hash(bytes)};
+};
+const runs=checkpoints.map(read);
+const {pool,phase,seedBase,mode,repeats,settings}=runs[0].plan.identity;
 assert.equal(pool.version,'v0.38.0');
 assert.equal(pool.activeCards,403);
 assert.equal(mode,'holdout');
@@ -19,21 +28,30 @@ const studies={
 };
 const study=studies[phase];
 assert(study);
-assert.equal(seedBase,study.seed);
 assert.equal(repeats,study.repeats);
 assert.equal(settings.nodes,36);
 const {arms,contrasts}=study;
 const hasMiracle=phase==='acf';
-const totalGroups=hasMiracle?128:144;
-const bytes=readFileSync(checkpoint);
-assert.equal(bytes.at(-1),10);
-const rows=bytes.toString('utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
-assert.equal(plan.jobs,totalGroups*2*arms.length);
-assert.equal(rows.length,plan.jobs);
+const confirmation=runs.length===4;
+const seedBases=runs.map(run=>run.plan.identity.seedBase);
+if(confirmation){
+  assert(hasMiracle);
+  assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
+}else assert.equal(seedBase,study.seed);
+const conditions=({seedBase,fixtures,...identity})=>identity;
+const groupCount=hasMiracle?128:144;
+for(const {plan} of runs){
+  assert.deepEqual(conditions(plan.identity),conditions(runs[0].plan.identity));
+  assert.equal(plan.jobs,groupCount*2*arms.length);
+  assert.equal(plan.cases.length,groupCount);
+}
+const fixtures=runs.flatMap(({plan})=>plan.cases.map(fixture=>({...fixture,planHash:plan.planHash})));
+const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index]));
 assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
 const bySeed=Map.groupBy(rows,row=>row.seed);
-assert.equal(bySeed.size,totalGroups);
-const groups=plan.cases.map(fixture=>{
+assert.equal(bySeed.size,groupCount*runs.length);
+assert.equal(new Set(fixtures.map(fixture=>fixture.seed)).size,bySeed.size);
+const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
   const seats=[0,1].map(seat=>{
@@ -43,7 +61,7 @@ const groups=plan.cases.map(fixture=>{
       assert.equal(row.id,fixture.id);
       assert.equal(row.style,fixture.style);
       assert.equal(row.opponentStyle,fixture.opponentStyle);
-      assert.equal(row.key,hash(JSON.stringify([plan.planHash,row.id,row.seed,row.seat,row.arm])));
+      assert.equal(row.key,hash(JSON.stringify([fixture.planHash,row.id,row.seed,row.seat,row.arm])));
       assert.deepEqual(row.startingHand,matched[0].startingHand);
       assert.equal(row.lowFloor,matched[0].lowFloor);
 
@@ -55,18 +73,18 @@ const groups=plan.cases.map(fixture=>{
 });
 const standard=groups.filter(group=>group.deckStyle!=='miracle');
 const miracle=groups.filter(group=>group.deckStyle==='miracle');
-assert.equal(standard.length,hasMiracle?64:144);
-assert.equal(miracle.length,hasMiracle?64:0);
+assert.equal(standard.length,hasMiracle?64*runs.length:144);
+assert.equal(miracle.length,hasMiracle?64*runs.length:0);
 const matchups=Map.groupBy(standard,group=>group.style);
 assert.equal(matchups.size,16);
 for(const matchup of matchups.values()){
-  assert.equal(matchup.length,repeats);
+  assert.equal(matchup.length,repeats*runs.length);
   if(!hasMiracle){
     assert.equal(new Set(matchup.map(group=>group.hero)).size,9);
     assert.equal(new Set(matchup.map(group=>group.opponent)).size,9);
   }
 }
-if(hasMiracle)assert.deepEqual([...Map.groupBy(miracle,group=>group.style).values()].map(group=>group.length),[16,16,16,16]);
+if(hasMiracle)assert.deepEqual([...Map.groupBy(miracle,group=>group.style).values()].map(group=>group.length),Array(4).fill(16*runs.length));
 const sum=values=>values.reduce((total,value)=>total+value,0);
 const mean=values=>values.length?sum(values)/values.length:null;
 function paired(groups,[a,b],low=false){
@@ -103,7 +121,7 @@ function cpuMatched(input,selectedGroups){
     if(cost<=limit)within.add([row.seed,row.seat,row.arm].join('/'));
   }
   const fixed=groups.map((group,index)=>({...group,seats:group.seats.map((seat,side)=>({
-    ...seat,score:Object.fromEntries(arms.map(arm=>[arm,within.has([plan.cases[index].seed,side,arm].join('/'))?seat.score[arm]:null])),
+    ...seat,score:Object.fromEntries(arms.map(arm=>[arm,within.has([fixtures[index].seed,side,arm].join('/'))?seat.score[arm]:null])),
   }))}));
   return {seconds:limit/1e6,groups:fixed.filter(group=>selectedGroups.has(group.deckStyle))};
 }
@@ -115,11 +133,17 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
   ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
 }]));
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
-const meetsStudyThreshold=phase==='ap'
+const meetsStudyThreshold=confirmation
+  ?draw.miracle.groups>=250&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>.02
+    &&draw.miracleEqualCpu.groups>=230&&draw.miracleEqualCpu.delta>.02
+    &&comparisons['F-A'].miracle.delta!==null&&comparisons['F-A'].miracle.delta>=0
+    &&comparisons['F-A'].standard.delta!==null&&comparisons['F-A'].standard.delta>=-.05
+  :phase==='ap'
   ?pairedEndTurn.groups>=140&&pairedEndTurn.delta>=.02&&pairedEndTurn.interval[0]>0
   :hasMiracle?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
     &&draw.standard.delta!==null&&draw.standard.delta>=-.05
     :phase==='pg'&&mana.groups>=140&&mana.delta>=.015&&mana.interval[0]>0&&timing.G.cpuSeconds<=1.25*timing.P.cpuSeconds;
-console.log(JSON.stringify({pool,phase,seedBase,planHash:plan.planHash,journalSha256:hash(bytes),
+const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
+console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
   comparisons,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),meetsStudyThreshold},null,2));
