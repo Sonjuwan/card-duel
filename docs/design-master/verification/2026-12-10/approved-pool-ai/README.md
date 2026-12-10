@@ -20,3 +20,9 @@
 표준 승점 차이는 B−A −1.17%p, C−A −0.39%p, D−A −0.98%p로 모두 95% 구간에 0을 포함했다. B의 저점 차이 +17.07%p에도 0이 포함됐다. 승격은 보류하고 A를 유지한다. 병렬 Linux p95는 기준 A도 50ms를 넘었다. 실제 사용자 기기 지연과 장면 전수 확인은 남았다. [집계와 해시](https://github.com/Sonjuwan/card-duel/blob/48bd76e37b6b2013327372f0493a3b35374fa361/docs/research/2026-12-11-approved-pool-coverage-results.json)
 
 매시간 회차에서 한 실험이 끝나면 원장과 다음 재개 위치를 확인하고 같은 회차에 이어질 실험을 시작한다. 드로우 예산, 멀리건·전투 중 카드 평가 분리, 저점 출발 조건부 정책을 각자 고정한 새 시드로 시험한다. 프로그램 1.0.1과 공식 정책 적용은 기존 기록을 따른다. [연구 저장과 재개](https://github.com/Sonjuwan/card-duel/blob/48bd76e37b6b2013327372f0493a3b35374fa361/docs/research/AI-RESEARCH-OPERATIONS.md)
+
+## 12-11 9직업 및 D417 패치 후속
+
+v0.36.0의 9직업 Q 예선은 저장된 182경기와 신규 394경기를 합해 576경기를 완주했다. Q−A +1.04%p(95% 근사 −1.00~+3.08%p)에서 승격을 보류했다. R 예선 신규 864경기는 R−Q 0.00%p였다. S 예선 신규 864경기는 S−Q −0.35%p, V 예선 신규 576경기는 V−A +0.52%p였다. 고정 판정 기준을 통과한 후보가 없어 A를 유지한다. [Q](https://github.com/Sonjuwan/card-duel/blob/3292400ab0aebfffc2ae51b3c84adf14a3647672/docs/research/2026-12-11-opening-nine-class-transfer.md) · [R](https://github.com/Sonjuwan/card-duel/blob/1ff773fe927800b5a29e89326b5107699f4a9605/docs/research/2026-12-11-opening-early-tempo.md) · [S](https://github.com/Sonjuwan/card-duel/blob/9e347636a4b607e6a913d3d6265f3fe78c3c92fe/docs/research/2026-12-11-opening-draw-odds.md) · [V](https://github.com/Sonjuwan/card-duel/blob/a2ab6ab/docs/research/2026-12-11-early-search-budget.md)
+
+정식 v0.406.0 소스의 D417 전투 규칙과 새 모험 카드 v0.38.0을 연구 브랜치에서 선택했다. 승인 수집 403종을 유지하고 토템의 힘·어둠의 화살 및 비수집 불꽃 토템을 실제 엔진에서 확인했다. 역할 403종을 다시 계산했고, 정책·가설·장면·덱의 출처를 승계했다. 승계 덱은 2개 유효, 7개 재편성 대기다. 신규 A 136경기에서 135경기가 완주했다. v0.36.0의 경기와 승계 원본은 유지한다. [D417 기준선과 파일 해시](https://github.com/Sonjuwan/card-duel/blob/d8e77d9d66648e0ec42d5a7715f8696879b9811d/docs/research/2026-12-11-d417-patch-baseline.md)

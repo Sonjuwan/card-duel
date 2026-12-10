@@ -4526,9 +4526,28 @@
         "promotion": "A_RETAINED",
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-추가-독립-검증"
       },
+      "nineClassFollowUp": {
+        "observed": "2026-12-11",
+        "cardVersion": "v0.36.0",
+        "completedGames": 2880,
+        "newGamesThisRun": 2698,
+        "resumedGames": 182,
+        "promotion": "A_RETAINED",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-9직업-및-d417-패치-후속"
+      },
+      "d417PatchBaseline": {
+        "cardVersion": "v0.38.0",
+        "activeCount": 403,
+        "candidateBranch": "codex/ai-d417-patch-continuity",
+        "candidateCommit": "d8e77d9d66648e0ec42d5a7715f8696879b9811d",
+        "games": 136,
+        "completedGames": 135,
+        "retainedLegalDecks": 2,
+        "retainedDecksPendingRebuild": 7
+      },
       "promotion": "UNREVIEWED_A_RETAINED",
       "pending": [
-        "공통 장면 전수, 실제 사용자 기기 및 새 후보 독립 검증"
+        "공통 장면 전수, 실제 사용자 기기, v0.38.0 후속 대진과 후보 독립 검증"
       ]
     },
     {
