@@ -69,3 +69,19 @@ v0.36.0의 Q, R, S, V 신규 실험을 완료해 A를 유지했다. R의 304경�
 현재 대진은 v0.38.0의 네 범위 확대 패널이다. 시드 기점은 41320387, 43390631, 45460489, 47362753이다. 모든 원장에 실제 경기 행이 들어가는 것을 확인했다. 현재 프로세스가 살아 있으면 출력과 잠금을 점검하고, 작업이 멈춘 패널만 같은 환경에서 재개한다. 네 패널 집계는 원장 전체 2,176경기와 각 완료 증거를 확인한 뒤 한 번 수행한다.
 
 [완료한 v0.38.0 네 정책](https://github.com/Sonjuwan/card-duel/blob/3cfefa5fb985cad9cc3e24551edee3d310fd912f/docs/research/2026-12-11-d417-patch-baseline.md) · [완료한 v0.38.0 9직업](https://github.com/Sonjuwan/card-duel/blob/14aa8c56ad8f7d06c6dcb42d745fe249a7299e68/docs/research/2026-12-11-d417-opening-transfer.md) · [현재 네 패널과 실행 명령](2026-12-11-d417-policy-coverage.md)
+
+## 12-11 02시 예약 발동과 후속 작업
+
+02시 예약 발동 기록은 02:03:36 KST다. 02시 회차에서 읽은 D417 네 패널은 01:52 KST까지 2,176경기를 완료했다. 계획·원장 해시와 고유 키를 대조하고 한 번 집계했다. 표준 256묶음과 저점 69묶음으로 어느 후보도 +2%p 초과 하한을 충족하지 못해 A를 유지했다.
+
+정식 v0.407.0의 D421 규칙을 승인 v0.38.0과 동일한 D417 전투 엔진의 별도 연구 정책으로 시험한다. 정식판의 카드와 챔피언은 각 배포 이력을 따른다. R/F 관련 이전 실험을 중복 실행하지 않는다.
+
+| 비교 | 원장 | 고정 경기 수 | 실행 브랜치 |
+| --- | --- | ---: | --- |
+| 이전 A / D421 P | `d421-end-turn-51629023.jsonl` | 576 | `codex/ai-d421-end-turn-study@2952c1a` |
+| 모두 D421을 켠 A/B/C/D | `d421-common-policies-53740691.jsonl` | 1,152 | `codex/ai-d421-end-turn-study@2952c1a` |
+| D421 공통 A/C/F, 표준과 미라클 | `d421-draw-target-56281037.jsonl` | 768 | `codex/ai-d421-draw-target-limit@3c4bb80` |
+
+세 원장은 각각의 동결 계획과 잠금을 확인하고 계속 실행한다. 공통 집계기는 `scripts/summarize-d421-study.mjs`이다. 실험이 끝나면 결과와 다르게 선택한 실제 플레이를 확인한 뒤 다음 작업으로 이어간다.
+
+[완료한 D417 네 패널](2026-12-11-d417-policy-coverage.md) · [D421 턴 종료와 공통 기준](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-end-turn-study/docs/research/2026-12-11-d421-end-turn-study.md) · [미라클·표준 드로우 대상](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-draw-target-limit/docs/research/2026-12-11-d421-draw-target-limit.md)
