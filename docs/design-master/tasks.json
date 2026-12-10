@@ -3944,6 +3944,15 @@
       "status": "DOCUMENTED",
       "doc": "ai/d409-silverfish-draw-evostone.md",
       "acceptance": "B·C의 독립 입력·예외·장면과 덱·정책 효과의 별도 판정 명시. T139·T151 구현·검증 상태 유지."
+    },
+    {
+      "id": "T154",
+      "decisionId": "D410",
+      "area": "카드",
+      "status": "DOCUMENTED",
+      "title": "403종 빅덱 대진 검토 및 지속 위협 수치 조정",
+      "doc": "cards/d410-big-deck-review.md",
+      "acceptance": "세 본체와 첫·후속 발동을 대조하고 어그로 전장 교환 및 컨트롤 제압 소비를 따로 검증한다."
     }
   ]
 }
