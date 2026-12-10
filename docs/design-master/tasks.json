@@ -3540,6 +3540,15 @@
       "title": "기본·오리지널 등급별 과성능·저활용 수치 조정",
       "doc": "cards/d400-rarity-balance.md",
       "acceptance": "403종 범위 및 ID별 변경 전후 수치를 대조한다. 실제 구현 후 지역 조우와 플레이어 덱 양쪽에서 교환·마무리 경계를 검증한다."
+    },
+    {
+      "id": "T145",
+      "decisionId": "D401",
+      "area": "카드",
+      "status": "DOCUMENTED",
+      "title": "기본 수비와 대형 하수인 역할 분산",
+      "doc": "cards/d401-basic-control.md",
+      "acceptance": "공용 기본의 자체 도발 4종, 빙결·약화 대상과 해제 시점, 전함 대상 부재 및 죽메 토큰 빈칸 처리를 확인한다."
     }
   ]
 }

@@ -341,3 +341,5 @@ D398 · D397의 9지역·135종·상대 덱과 동일 카드 보상을 확정한
 D399 · 공용 135종의 표시명 82종 유지·53종 개편. 카드별 지역 역할과 원화 구도를 지정했다. 기존 ID로 조우·덱·보상을 연결한다. [135종 지역별 검토표](art/d399-regional-card-review.md) · [카드별 설계 DB](art/d399-regional-card-review.json)
 
 D400 · 기본·오리지널 403종 중 10종 상향·7종 하향. 비용·공격력·생명력 조정 명세를 확정했다. [등급별 검토표](cards/d400-rarity-balance.md) · [403종 검토 범위·변경 DB](cards/d400-rarity-balance.json)
+
+D401 · 공용 기본 도발 7종 중 3종을 단일 빙결·단일 지속 약화·광역 한 턴 약화로 전환한다. 심장부 사냥개는 전함 강화, 전쟁 골렘은 죽메 기계 둘로 재설계한다. [카드 명세](cards/d401-basic-control.md) · [설계 DB](cards/d401-basic-control.json)
