@@ -4210,6 +4210,15 @@
       "title": "무의미한 턴 종료 방지",
       "doc": "ai/d421-end-turn.json",
       "acceptance": "난이도별 실제 턴에서 안전한 공격 누락과 합법적인 보류를 구분해 검사한다."
+    },
+    {
+      "id": "T165",
+      "decisionId": "D422",
+      "area": "전투 UI",
+      "status": "REQUESTED",
+      "title": "전장 하수인 경계 강조",
+      "doc": "ui/d422-board-minion-outline.json",
+      "acceptance": "작은 가로 화면에서 양측 7기의 경계·상태·수치·터치 영역을 검증한다."
     }
   ]
 }
