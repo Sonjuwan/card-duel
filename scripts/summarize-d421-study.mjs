@@ -32,6 +32,7 @@ const studies={
   pk:{seed:78110933,repeats:9,arms:['K','P'],contrasts:[['K','P']]},
   pkn:{repeats:36,arms:['K','P'],contrasts:[['K','P']]},
   pkl:{seed:98104631,repeats:108,arms:['K','P'],contrasts:[['K','P']]},
+  pkw:{seed:100503709,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
@@ -46,8 +47,9 @@ const hasMiracle=phase==='acf'||phase==='acfh';
 const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
 const legendaryClear=phase==='pkl';
+const depthTransfer=phase==='pkw';
 const incrementalClear=phase==='kn'||phase==='kt';
-const naturalExposure=naturalClear||legendaryClear||incrementalClear;
+const naturalExposure=naturalClear||legendaryClear||depthTransfer||incrementalClear;
 const exposureRepeats=hasClearExposure?18:0;
 const confirmation=runs.length===4;
 const seedBases=runs.map(run=>run.plan.identity.seedBase);
@@ -71,6 +73,7 @@ if(legendaryClear){
   assert(fixtures.every(fixture=>fixture.opponentStyle==='legendary'&&!fixture.featured&&!fixture.clearExposure
     &&fixture.opponent.cards.filter(id=>id==='doomsayer').length===2));
 }
+if(depthTransfer)assert(fixtures.every(fixture=>!fixture.featured&&!fixture.clearExposure));
 const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index]));
 assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
 const bySeed=Map.groupBy(rows,row=>row.seed);
@@ -216,9 +219,10 @@ const clearGate=hasClearExposure?{exactP:exactSignP(clear.clearExposure),minGrou
 const expiringAttack=comparisons['J-P']?.standard;
 const expiringAttackGate=expiringAttack?{exactP:exactSignP(expiringAttack),minGroups:410,minGain:.025,maxExactP:.05,
   maxCpuRatio:1.05,maxP95Ms:50}:undefined;
-const naturalClearGate=naturalClear||legendaryClear?{
-  minGroups:legendaryClear?240:750,minGain:legendaryClear ? .05 : .03,
-  minStandardGroups:legendaryClear?420:2200,minStandard:-.01,
+const naturalClearGate=naturalClear||legendaryClear||depthTransfer?{
+  minGroups:depthTransfer?140:legendaryClear?240:750,
+  minGain:depthTransfer ? .06 : legendaryClear ? .05 : .03,
+  minStandardGroups:legendaryClear||depthTransfer?420:2200,minStandard:-.01,
   maxCpuRatio:1.10,maxP95Ms:50,
 }:undefined;
 const clearIncrement=incrementalClear?comparisons[arms[1]+'-K']:undefined;
