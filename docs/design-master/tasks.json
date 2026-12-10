@@ -4228,6 +4228,15 @@
       "title": "도적 단검 표시와 전투 상단 빈 행 수정",
       "doc": "ui/d423-dagger-and-top-row.json",
       "acceptance": "상단 공간 전후 비교 및 단검 장착·공격·소진 검증"
+    },
+    {
+      "id": "T167",
+      "decisionId": "D424",
+      "area": "모험 UI",
+      "status": "REQUESTED",
+      "title": "덱 선택 직후 전장 진입과 멀리건 전 상대 카드 공개",
+      "doc": "ui/d424-adventure-entry.json",
+      "acceptance": "취소·중복 터치·재접속 및 기존 경기에서 같은 상대·보상을 유지하고 터치 한 번으로 멀리건에 들어간다."
     }
   ]
 }
