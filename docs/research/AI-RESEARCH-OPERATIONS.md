@@ -34,3 +34,18 @@
 node scripts/run-approved-hour-slot.mjs /workspace/scratch/wayrune-ai-nine-class \
   /workspace/scratch/approved-dec10-runs/opening-nine-class-24761539.jsonl
 ```
+
+### 01시 이후 실제 실행
+
+9직업 A/Q를 182경기에서 재개해 신규 394경기를 마쳤다. 기준 A 대비 표준 승점은 +1.04%p(95% 근사 −1.00~+3.08%p)였다. 승격은 보류했다. 완료 원장에서 중복 없이 0경기로 종료하는 경로를 확인했다.
+
+현재 9직업 후속은 두 가지다. R은 초기 두 턴을 비운 채 세 번째 턴에만 가능한 전개 점수를 줄인다. S는 저비용 하수인을 초기 두 턴에 확보할 확률이 악화되는 교체만 기준 A로 되돌린다. 각 대진은 새 계획 해시와 시드를 사용한다. R은 304경기 정상 저장 후 원장을 다시 열었고 저장된 경기 다음부터 이어졌다.
+
+| 비교 | 청크 이름 | 고정 규모 | 현재 기준 코드 |
+| --- | --- | ---: | --- |
+| A/Q/R | `opening-early-tempo-28281317.jsonl` | 864경기 | `codex/ai-opening-early-tempo@8adf98d` |
+| A/Q/S | `opening-draw-odds-29638163.jsonl` | 864경기 | `codex/ai-opening-draw-odds@f426d21` |
+
+다음 회차에서는 아래 연구 문서와 비공개 원장을 함께 확인한다. 완료된 대진은 새로 실행하지 않는다. 새 후보는 9직업 결과와 같은 손에서 달라진 실제 초반 행동을 대조한 뒤 정한다.
+
+[완료한 Q 비교](https://github.com/Sonjuwan/card-duel/blob/3292400ab0aebfffc2ae51b3c84adf14a3647672/docs/research/2026-12-11-opening-nine-class-transfer.md) · [A/Q/R](https://github.com/Sonjuwan/card-duel/blob/codex/ai-opening-early-tempo/docs/research/2026-12-11-opening-early-tempo.md) · [A/Q/S](https://github.com/Sonjuwan/card-duel/blob/codex/ai-opening-draw-odds/docs/research/2026-12-11-opening-draw-odds.md)
