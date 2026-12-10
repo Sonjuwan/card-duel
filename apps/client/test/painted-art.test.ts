@@ -24,9 +24,8 @@ test('artwork dimensions preserve square 300px card and 400px hero crops',()=>{
 });
 test('D426 each original portrait retains a matching 3:4 source beside its square crop',()=>{
   const portraits='apps/client/src/assets/class-portraits';
-  const classes=HERO_CLASSES.filter(hero=>hero!=='pirate');
-  assert.equal(readdirSync(portraits).length,classes.length);
-  for(const hero of classes){
+  assert.equal(readdirSync(portraits).length,HERO_CLASSES.length);
+  for(const hero of HERO_CLASSES){
     assert.deepEqual(webpDimensions(readFileSync(`${portraits}/${hero}.webp`)),[360,480],hero);
   }
 });
