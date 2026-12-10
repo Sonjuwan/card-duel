@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
  * previous fully verified v0.197 version and can mislead users. */
 export function stampCandidateManifests(packageData,lockData,serial){
   if(typeof serial!=='string'||!/^[1-9]\d{0,5}$/.test(serial))throw Error('Expected numeric candidate version');
-  if(!/^0\.\d+\.0$/.test(packageData?.version)||packageData.version!==lockData?.version||packageData.version!==lockData?.packages?.['']?.version)throw Error('Original package and lock metadata differ');
+  if(!/^0\.\d+\.\d+$/.test(packageData?.version)||packageData.version!==lockData?.version||packageData.version!==lockData?.packages?.['']?.version)throw Error('Original package and lock metadata differ');
   const next=`0.${serial}.0`;
   if(next===packageData.version)throw Error('Candidate must be different from the already built release');
   const manifest={...packageData,version:next};

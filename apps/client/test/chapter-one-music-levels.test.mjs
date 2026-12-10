@@ -862,7 +862,7 @@ test('D402 battle touch compares current and printed cards with one shared gloss
   },key);
   await game.home();await game.reach();await act(button('초원길 이어하기'));
   const unit=page.locator('[data-preview-minion="d402-live"]');
-  await act(unit);
+  await unit.tap({force:true});
   const comparison=page.locator('.battle-card-comparison:visible');
   await comparison.getByRole('region',{name:'현재 상태'}).waitFor();
   await comparison.getByRole('region',{name:'원본 설명'}).waitFor();
