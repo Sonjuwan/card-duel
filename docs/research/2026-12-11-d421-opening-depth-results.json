@@ -1,0 +1,254 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "1910c5389edd6ad106f7d6309d5b9dc5008f505e727e887d27b5554d8cc1cb5e",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "pw",
+  "seedBase": 73610763,
+  "planHash": "8ac8cf48a79b0ad6eb8c705cba534b97e6eb3a0c2e2769f6641f2e1b1ce98b22",
+  "journalSha256": "5412486907510a570c4c206450e41e3d1e84437021905603aa163b767a920a51",
+  "comparisons": {
+    "W-P": {
+      "standard": {
+        "groups": 144,
+        "delta": 0.010416666666666666,
+        "interval": [
+          -0.020832556322896455,
+          0.04166588965622979
+        ],
+        "improved": 12,
+        "worsened": 9
+      },
+      "low": {
+        "groups": 57,
+        "delta": 0.07017543859649122,
+        "interval": [
+          0.003270968910081676,
+          0.1370799082829008
+        ],
+        "improved": 4,
+        "worsened": 0
+      },
+      "equalCpu": {
+        "groups": 132,
+        "delta": 0.007575757575757576,
+        "interval": [
+          -0.025727690428211956,
+          0.04087920557972711
+        ],
+        "improved": 11,
+        "worsened": 9
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            -0.2309882151876055,
+            0.2309882151876055
+          ],
+          "improved": 2,
+          "worsened": 2
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": 0.16666666666666666,
+          "interval": [
+            0.0033333333333332993,
+            0.33
+          ],
+          "improved": 3,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.25515757138018325,
+            0.032935349157961036
+          ],
+          "improved": 0,
+          "worsened": 2
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333336,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        }
+      }
+    }
+  },
+  "timing": {
+    "P": {
+      "games": 288,
+      "completed": 288,
+      "points": 154,
+      "cpuSeconds": 188.224671,
+      "p95Ms": 20.952485000016168,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    },
+    "W": {
+      "games": 288,
+      "completed": 288,
+      "points": 157,
+      "cpuSeconds": 203.877076,
+      "p95Ms": 28.43962200000533,
+      "firstDifferences": 216,
+      "drawSamples": 0
+    }
+  },
+  "standardTiming": {
+    "P": {
+      "games": 288,
+      "completed": 288,
+      "points": 154,
+      "cpuSeconds": 188.224671,
+      "p95Ms": 20.952485000016168,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    },
+    "W": {
+      "games": 288,
+      "completed": 288,
+      "points": 157,
+      "cpuSeconds": 203.877076,
+      "p95Ms": 28.43962200000533,
+      "firstDifferences": 216,
+      "drawSamples": 0
+    }
+  },
+  "equalCpuSeconds": 188.224671,
+  "meetsStudyThreshold": false
+}
