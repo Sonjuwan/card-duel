@@ -1112,3 +1112,5 @@ I260 · T134 · D390 · VERIFIED · v0.403.0. 침묵은 기본 초기 해금, �
 ## 2026-12-10 · D391–D392
 
 T135는 설계 반영 단계다. 게임 v0.403.0·카드 v0.35.0 이후 이 결정의 구현·배포는 미착수다. [설계 DB](cards/d391-d392-collection-and-classes.json)
+
+D393/T136 · 카드 명세만 작성했다. 기준은 v0.403.0·카드 v0.35.0이며 구현·플레이테스트·배포는 대기. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json)
