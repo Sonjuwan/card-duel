@@ -3549,6 +3549,24 @@
       "title": "기본 수비와 대형 하수인 역할 분산",
       "doc": "cards/d401-basic-control.md",
       "acceptance": "공용 기본의 자체 도발 4종, 빙결·약화 대상과 해제 시점, 전함 대상 부재 및 죽메 토큰 빈칸 처리를 확인한다."
+    },
+    {
+      "id": "T146",
+      "decisionId": "D402",
+      "area": "카드 상세 UI",
+      "status": "DOCUMENTED",
+      "title": "카드 상세창의 부연 영역에 관련 키워드와 한 문장 풀이를 한 번씩 표시한다.",
+      "doc": "ui/d402-detail-keywords.json",
+      "acceptance": "상세창의 중복 제거·복수 키워드·키워드 없는 카드를 확인한다."
+    },
+    {
+      "id": "T147",
+      "decisionId": "D403",
+      "area": "기본 카드 밸런스",
+      "status": "DOCUMENTED",
+      "title": "전쟁 골렘은 7코 6/6, 죽음의 메아리로 2/1 태엽 장치 한 기를 소환한다. D401의 두 기 사양을 대체한다.",
+      "doc": "cards/d401-basic-control.json",
+      "acceptance": "본체를 처치하면 빈칸에 2/1 기계 한 기만 생성되는지 확인한다."
     }
   ]
 }

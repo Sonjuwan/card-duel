@@ -831,3 +831,7 @@ T143 · D399 · DOCUMENTED · 공용 135종의 표시명 82종 유지·53종 개
 T144 · D400 · DOCUMENTED · 기본·오리지널 403종 중 10종 상향·7종 하향. 비용·공격력·생명력 조정 명세를 확정했다. [등급별 검토표](cards/d400-rarity-balance.md) · [403종 검토 범위·변경 DB](cards/d400-rarity-balance.json)
 
 T145 · D401 · DOCUMENTED · 공용 기본 도발 7종 중 3종을 단일 빙결·단일 지속 약화·광역 한 턴 약화로 전환한다. 심장부 사냥개는 전함 강화, 전쟁 골렘은 죽메 기계 둘로 재설계한다. 묘역의 투사는 카드에 대상·기간·감소량만 표시한다. [카드 명세](cards/d401-basic-control.md) · [설계 DB](cards/d401-basic-control.json)
+
+T146 · D402 · DOCUMENTED · 카드 상세창의 부연 영역에 관련 키워드와 한 문장 풀이를 한 번씩 표시한다. [설계 DB](ui/d402-detail-keywords.json)
+
+T147 · D403 · DOCUMENTED · 전쟁 골렘은 7코 6/6, 죽음의 메아리로 2/1 태엽 장치 한 기를 소환한다. D401의 두 기 사양을 대체한다. [설계 DB](cards/d401-basic-control.json)
