@@ -103,6 +103,32 @@ test('fixed situations exercise direct damage, exact lethal, AoE, ramp and actua
   }
 });
 
+test('D421 is isolated to the opted-in policy and rechecks legal attacks',()=>{
+  let earlyPasses=0;
+  for(let seed=1;seed<=40;seed++){
+    const current=position('hunter',[],0,seed);
+    current.revision+=seed-1;
+    board(current,0,'river_lizard',{attack:3});
+    const view=getPlayerView(current,0);
+    if(rankBotActions(view,pool.catalog,0,1,researchOptions(view,'A',deck('hunter')))[0]?.type==='endTurn')earlyPasses++;
+    const action=rankBotActions(view,pool.catalog,0,1,researchOptions(view,'P',deck('hunter')))[0];
+    assert.equal(action?.type,'attack');
+    assert.equal(applyAction(current,0,action).players[1].health,27);
+  }
+  assert(earlyPasses>0);
+  const current=position('hunter',[],0);
+  const attacker=board(current,0,'river_lizard',{attack:3});
+  const guard=board(current,1,'river_lizard',{keywords:['taunt']});
+  const rank=()=>{
+    const view=getPlayerView(current,0);
+    return rankBotActions(view,pool.catalog,0,25,researchOptions(view,'P',deck('hunter')));
+  };
+  assert(!rank().some(action=>action.type==='attack'&&action.target.kind==='hero'));
+  assert.doesNotThrow(()=>applyAction(current,0,{type:'attack',attackerId:attacker.instanceId,target:{kind:'minion',instanceId:guard.instanceId}}));
+  attacker.frozenThroughTurn=current.turn;
+  assert.equal(rank()[0]?.type,'endTurn');
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{

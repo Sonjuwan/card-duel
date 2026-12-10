@@ -25,6 +25,7 @@ export interface BotOptions{
   weights?:Readonly<BotWeights>;
   /** Training and benchmark override only; public difficulty uses its budget. */
   nodeLimit?:number;
+  endTurnD421?:boolean;
   deadlineMs?:number;
   responseLimit?:number;
   /** Pin exact training/benchmark decision semantics across engine releases. */
