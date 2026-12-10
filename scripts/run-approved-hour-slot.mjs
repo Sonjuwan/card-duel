@@ -5,10 +5,12 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.umask(0o077);
-const [checkoutPath, journalPath] = process.argv.slice(2);
+const [checkoutPath, journalPath, catalogPath, rosterPath] = process.argv.slice(2);
 assert(checkoutPath && journalPath, 'Supply the frozen checkout and existing holdout journal.');
+assert(Boolean(catalogPath)===Boolean(rosterPath), 'Supply both approved catalog and roster paths.');
 const checkout = resolve(checkoutPath);
 const journal = resolve(journalPath);
+const customPool = catalogPath ? ['--catalog', resolve(catalogPath), '--roster', resolve(rosterPath)] : [];
 const workerLock = journal + '.lock';
 const dispatchLock = journal + '.hour-slot.lock';
 const dispatchLog = journal + '.dispatch.jsonl';
@@ -63,7 +65,7 @@ try {
       await new Promise((done, fail) => {
         const worker = spawn(process.execPath, [join(checkout, 'apps/cli/four-policy-pilot.ts'),
           '--mode', identity.mode, '--phase', identity.phase, '--seed', String(identity.seedBase),
-          '--repeats', String(identity.repeats), '--checkpoint', journal, '--stop-file', stopFile],
+          '--repeats', String(identity.repeats), '--checkpoint', journal, '--stop-file', stopFile, ...customPool],
           { cwd: checkout, stdio: ['ignore', output, 'inherit'] });
         worker.once('error', fail);
         worker.once('close', (code, signal) => {
