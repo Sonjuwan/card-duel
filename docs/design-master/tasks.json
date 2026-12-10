@@ -4107,6 +4107,15 @@
       "title": "기본 직업 카드 2종과 불꽃 토템 변경",
       "doc": "cards/d417-basic-class-identity.json",
       "acceptance": "피해와 수정 파괴, 소환 종류·빈칸, 두 소환 경로와 턴 종료 피해를 검사한다."
+    },
+    {
+      "id": "T161",
+      "decisionId": "D418",
+      "status": "REQUESTED",
+      "area": "메인 UI",
+      "title": "배경화면 보기의 메인 메뉴 직접 진입",
+      "doc": "ui/d418-home-wallpaper.json",
+      "acceptance": "PC·모바일 가로에서 메인 칸으로 진입·복귀하고 기타 목록에 중복 표시되지 않는지 확인한다."
     }
   ]
 }
