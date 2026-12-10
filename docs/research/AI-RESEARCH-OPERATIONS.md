@@ -7,3 +7,9 @@
 - 실험 종료 후에는 검증 기록에서 가장 영향이 큰 다음 문제를 골라 실제 재생, 후보 수정, 새 시드 검증으로 이어간다. 진단에 쓴 시드와 독립 검증용 시드는 분리한다.
 - 정각 전에는 새 작업을 추가할 시간을 가늠하고 저장 여유를 둔다. 실행 중 작업은 지원되는 정상 중지로 현재 경기의 저장을 기다리고, 체크포인트 경로, 해시, 마지막 완료 및 다음 미실행 위치를 확인한다.
 - 원시 경기와 비공개 원장은 승인된 비공개 저장 위치에 둔다. 공개 연구 브랜치에는 재현 코드와 집계, 공개 가능한 근거 및 재개 절차를 기록한다. 사용자 중지 요청이나 승인 범위 변경이 있으면 적용한다.
+
+## 현재 연구
+
+승인 403종 네 패널은 2,176경기로 완료했다. 이어서 드로우 예산, 멀리건·전투 중 카드 평가 분리, 저점 출발 조건부 정책을 서로 다른 시드에서 실행한다. 세 비교는 각 고정 예산을 마친 뒤 한 번씩 판정한다. 연구 프로그램 1.0.1의 배포 이력과 공식 게임은 각자의 검증 기록을 따른다.
+
+[완료한 네 패널](2026-12-11-approved-pool-coverage.md) · [드로우 예산](https://github.com/Sonjuwan/card-duel/blob/codex/ai-draw-target-coverage/docs/research/2026-12-11-draw-search-reserve.md) · [멀리건·카드 사용 분리](https://github.com/Sonjuwan/card-duel/blob/codex/ai-opening-policy-attribution/docs/research/2026-12-11-opening-policy-attribution.md) · [저점 출발 경로](https://github.com/Sonjuwan/card-duel/blob/codex/ai-start-floor-routing/docs/research/2026-12-11-start-floor-routing.md)

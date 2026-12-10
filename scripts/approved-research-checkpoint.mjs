@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+
+const [checkpoint] = process.argv.slice(2);
+const phaseArms = {
+  all: ['A', 'B', 'C', 'D'],
+  ce: ['C', 'E'],
+  al: ['A', 'L'],
+  'split-use': ['A', 'M', 'U', 'B'],
+};
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+
+assert(checkpoint, 'Supply the stopped or completed holdout checkpoint.');
+assert(!existsSync(checkpoint + '.lock'), 'Wait for the research process to close the journal.');
+const plan = JSON.parse(readFileSync(checkpoint + '.plan.json', 'utf8'));
+assert.equal(plan.identity.mode, 'holdout');
+assert.equal(plan.planHash, sha256(JSON.stringify(plan.identity)));
+const arms = phaseArms[plan.identity.phase];
+assert(arms, 'This verifier supports all, al, ce and split-use holdouts.');
+const jobs = plan.cases.flatMap(fixture => [0, 1].flatMap(seat => arms.map((_, index) => {
+  const arm = arms[(index + seat + fixture.seed) % arms.length];
+  return { fixture: fixture.id, seed: fixture.seed, seat, arm,
+    key: sha256(JSON.stringify([plan.planHash, fixture.id, fixture.seed, seat, arm])) };
+})));
+assert.equal(jobs.length, plan.jobs);
+const bytes = readFileSync(checkpoint);
+assert(bytes.length === 0 || bytes.at(-1) === 10, 'Checkpoint has an unterminated row.');
+const lines = bytes.toString('utf8').trimEnd().split('\n').filter(Boolean);
+assert(lines.length <= jobs.length);
+for (const [index, line] of lines.entries()) {
+  const row = JSON.parse(line);
+  const expected = jobs[index];
+  assert.deepEqual(
+    { fixture: row.id, seed: row.seed, seat: row.seat, arm: row.arm, key: row.key },
+    expected,
+  );
+}
+
+console.log(JSON.stringify({
+  checkpoint,
+  phase: plan.identity.phase,
+  seedBase: plan.identity.seedBase,
+  planHash: plan.planHash,
+  journalSha256: sha256(bytes),
+  stored: lines.length,
+  total: jobs.length,
+  last: jobs[lines.length - 1] ?? null,
+  next: jobs[lines.length] ?? null,
+}, null, 2));
