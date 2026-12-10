@@ -841,3 +841,5 @@ T148 · D404 · DOCUMENTED · 공용 기본에 룬등 돌격고릴라(3코 1/3, 
 T149 · D405 · DOCUMENTED · 묘역의 투사(6코 5/6)의 한 턴 광역 공격력 감소를 2에서 1로 하향한다. [설계 DB](cards/d401-basic-control.json)
 
 T150 · D406 · DOCUMENTED · 기본판과 후속 확장팩 카드 개발에 개발 부담·평상시 쓰임새·대응 여지·역할 다양성·등급별 파워·간결한 설명·지역 연계를 적용한다. [카드 개발 지침](cards/d406-design-priorities.md)
+
+T151 · D407 · DOCUMENTED · 네 후보 검증 명세를 기록했다. T139 구현 및 독립 비교 실험은 대기. [네 후보 검증 명세](ai/d407-four-policy-trial.md)

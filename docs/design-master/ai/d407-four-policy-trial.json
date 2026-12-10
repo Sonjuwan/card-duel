@@ -1,0 +1,52 @@
+{
+  "decision": "D407",
+  "parent": "D396",
+  "tasks": [
+    "T139",
+    "T151"
+  ],
+  "status": "DESIGN_ONLY",
+  "factors": [
+    "roleAndMulligan",
+    "drawSampling"
+  ],
+  "arms": {
+    "A": [
+      false,
+      false
+    ],
+    "B": [
+      true,
+      false
+    ],
+    "C": [
+      false,
+      true
+    ],
+    "D": [
+      true,
+      true
+    ]
+  },
+  "pilot": {
+    "status": "proposed",
+    "playerDecks": 3,
+    "opponentDecks": 2,
+    "starts": 4,
+    "seats": 2,
+    "arms": 4,
+    "games": 192
+  },
+  "primary": "preMulliganLowFloorPairedScoreDelta",
+  "requiredComparisons": [
+    "B-A",
+    "C-A",
+    "D-B",
+    "D-C"
+  ],
+  "pending": [
+    "pilot measurements",
+    "holdout margins and budget",
+    "implementation and results"
+  ]
+}
