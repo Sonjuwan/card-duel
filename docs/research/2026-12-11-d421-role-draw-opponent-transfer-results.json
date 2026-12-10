@@ -1,0 +1,290 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "68e1a94f13fc0121f454b91de4d5f0220721ad05d0f76db3e162315a01d5be36",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "pkd",
+  "seedBase": 114307051,
+  "planHash": "41f9ef30d0e88d76d63f5d04e26045fbfe4cd0d56d903969ca57446379839c2c",
+  "journalSha256": "454427c20c1ffb32bbb106519adc7148578c07ea086487faf96dafe50cb18353",
+  "comparisons": {
+    "K-P": {
+      "standard": {
+        "groups": 432,
+        "delta": 0.02662037037037037,
+        "interval": [
+          0.011254331060387032,
+          0.041986409680353706
+        ],
+        "improved": 35,
+        "worsened": 12
+      },
+      "low": {
+        "groups": 152,
+        "delta": 0.006578947368421052,
+        "interval": [
+          -0.01580464087101293,
+          0.028962535607855035
+        ],
+        "improved": 2,
+        "worsened": 1
+      },
+      "equalCpu": {
+        "groups": 431,
+        "delta": 0.02668213457076566,
+        "interval": [
+          0.011280879719950386,
+          0.042083389421580936
+        ],
+        "improved": 35,
+        "worsened": 12
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 27,
+          "delta": 0.1111111111111111,
+          "interval": [
+            0.031208511334307076,
+            0.19101371088791513
+          ],
+          "improved": 6,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "groups": 27,
+          "delta": 0.037037037037037035,
+          "interval": [
+            -0.013296869657474515,
+            0.08737094373154858
+          ],
+          "improved": 2,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.045149396957102864,
+            0.0821864339941399
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "aggression/legendary": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.045149396957102864,
+            0.0821864339941399
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "synergy/synergy": {
+          "groups": 27,
+          "delta": -0.018518518518518517,
+          "interval": [
+            -0.0548148148148148,
+            0.017777777777777767
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "synergy/control": {
+          "groups": 27,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.02434704422124845,
+            0.13545815533235955
+          ],
+          "improved": 4,
+          "worsened": 1
+        },
+        "synergy/legendary": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 27,
+          "delta": 0.1111111111111111,
+          "interval": [
+            0.031208511334307104,
+            0.1910137108879151
+          ],
+          "improved": 6,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.01777777777777778,
+            0.054814814814814816
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "control/control": {
+          "groups": 27,
+          "delta": -0.018518518518518517,
+          "interval": [
+            -0.10091867505473638,
+            0.06388163801769935
+          ],
+          "improved": 2,
+          "worsened": 3
+        },
+        "control/legendary": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 27,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.02434704422124845,
+            0.13545815533235955
+          ],
+          "improved": 4,
+          "worsened": 1
+        },
+        "legendary/synergy": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.045149396957102864,
+            0.0821864339941399
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "legendary/control": {
+          "groups": 27,
+          "delta": 0.018518518518518517,
+          "interval": [
+            -0.07908254773270408,
+            0.11611958476974112
+          ],
+          "improved": 4,
+          "worsened": 3
+        },
+        "legendary/legendary": {
+          "groups": 27,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      },
+      "naturalClear": {
+        "groups": 191,
+        "delta": 0.08638743455497382,
+        "interval": [
+          0.02610852656121125,
+          0.1466663425487364
+        ],
+        "improved": 35,
+        "worsened": 12
+      },
+      "naturalClearEqualCpu": {
+        "groups": 191,
+        "delta": 0.08638743455497382,
+        "interval": [
+          0.02610852656121125,
+          0.1466663425487364
+        ],
+        "improved": 35,
+        "worsened": 12
+      }
+    }
+  },
+  "naturalClearGate": {
+    "minGroups": 140,
+    "minGain": 0.06,
+    "minStandardGroups": 420,
+    "minStandard": -0.01,
+    "maxCpuRatio": 1.1,
+    "maxP95Ms": 50
+  },
+  "timing": {
+    "K": {
+      "games": 864,
+      "completed": 864,
+      "points": 433,
+      "cpuSeconds": 504.961599,
+      "p95Ms": 17.95041599997785,
+      "firstDifferences": 213,
+      "drawSamples": 1978,
+      "exposedMatches": 239,
+      "visibleClearTurns": 255
+    },
+    "P": {
+      "games": 864,
+      "completed": 864,
+      "points": 410,
+      "cpuSeconds": 506.178892,
+      "p95Ms": 18.130011999979615,
+      "firstDifferences": 0,
+      "drawSamples": 1973,
+      "exposedMatches": 239,
+      "visibleClearTurns": 257
+    }
+  },
+  "standardTiming": {
+    "K": {
+      "games": 864,
+      "completed": 864,
+      "points": 433,
+      "cpuSeconds": 504.961599,
+      "p95Ms": 17.95041599997785,
+      "firstDifferences": 213,
+      "drawSamples": 1978,
+      "exposedMatches": 239,
+      "visibleClearTurns": 255
+    },
+    "P": {
+      "games": 864,
+      "completed": 864,
+      "points": 410,
+      "cpuSeconds": 506.178892,
+      "p95Ms": 18.130011999979615,
+      "firstDifferences": 0,
+      "drawSamples": 1973,
+      "exposedMatches": 239,
+      "visibleClearTurns": 257
+    }
+  },
+  "equalCpuSeconds": 504.961599,
+  "meetsStudyThreshold": true
+}
