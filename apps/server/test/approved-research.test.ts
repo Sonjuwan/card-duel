@@ -118,6 +118,24 @@ test('low-floor routing reproduces B on a weak opening and A on the other seat',
   }
 });
 
+test('an opt-in late-only discount changes a weak opening without changing combat evaluation',()=>{
+  const candidate=researchDeck(pool,'druid','aggression',24808284);
+  const opponent=researchDeck(pool,'mage','synergy',24825460);
+  let state=createGame(pool.catalog,[candidate,opponent],{seed:1186592290,firstPlayer:0});
+  const opening=getPlayerView(state,0);
+  const mulligan=(arm:'M'|'T')=>rankBotActions(opening,pool.catalog,0,25,researchOptions(opening,arm,candidate))[0];
+  const ordinary=mulligan('M'), discounted=mulligan('T');
+  assert(ordinary.type==='mulligan'&&discounted.type==='mulligan');
+  assert.equal(ordinary.replace.length,2);
+  assert.deepEqual(discounted.replace,opening.self.hand.map(item=>item.instanceId));
+  state=applyAction(state,0,ordinary);
+  state=applyAction(state,1,{type:'mulligan',replace:[]});
+  const playing=getPlayerView(state,0);
+  const decide=(arm:'A'|'M'|'T')=>rankBotActions(playing,pool.catalog,0,25,researchOptions(playing,arm,candidate));
+  assert.deepEqual(decide('T'),decide('M'));
+  assert.deepEqual(decide('M'),decide('A'));
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{
