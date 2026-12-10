@@ -46,6 +46,6 @@ node scripts/study-d421-aggro-opening-body.mjs /workspace/scratch/wayrune-ai-d42
 
 첫 공격형 개발의 선공 `832234934`에서 P는 `냉기 충격`을 남겼고 BM은 `무너진 태양 성직자`를 남겼다. 양쪽 모두 1턴에 `굶주린 게`를 전개했으며 최종 결과는 패배에서 승리로 바뀌었다. 후공 `2803540728`에서는 BM이 비용이 낮은 주문 셋을 바꾼 뒤 `젊은 양조사`의 첫 전개가 2턴에서 4턴으로 늦어졌고 승리에서 패배로 바뀌었다. 3개 상대 유형에서 승점이 양방향으로 바뀐 여섯 게임쌍을 재생했다.
 
-공격형의 첫 효과 크기는 반복에서 재현되지 않았다. 새 조건으로 다룰 필요가 있는 경우에도 이 개발 시드와 경기 결과를 최종 판정에 합치지 않는다. 원장·계획·실행기는 `/workspace/scratch/approved-dec10-runs`의 `d421-aggro-opening-other-styles-149104967-development*`, `d421-aggro-opening-mirror-153702521-development*`에 보존했다. 전설형 독립 대진이 이를 별도 판정한다. [동결한 독립 계획](2026-12-11-d421-aggro-opening-holdout.md)
+공격형의 첫 효과 크기는 반복에서 재현되지 않았다. 새 조건으로 다룰 필요가 있는 경우에도 이 개발 시드와 경기 결과를 최종 판정에 합치지 않는다. 원장·계획·실행기는 `/workspace/scratch/approved-dec10-runs`의 `d421-aggro-opening-other-styles-149104967-development*`, `d421-aggro-opening-mirror-153702521-development*`에 보존했다. 전설형 상대의 효과는 해당 독립 대진에서 별도로 판정한다. [동결한 독립 계획](2026-12-11-d421-aggro-opening-holdout.md)
 
 카드 ID에 의존하는 B 멀리건 분기를 별도 점검했다. 승인 효과를 그대로 둔 세 카드의 별칭을 만들어 손패를 비교한 도적 62장면에서 P와 B의 교체 결정이 각각 동일했다. 이 결과는 해당 재생 장면을 확인한 자료이며 새 카드나 전체 카드풀에 대한 효과 이전 판정은 남아 있다.
