@@ -13,3 +13,13 @@
 승인 403종 네 패널은 2,176경기로 완료했다. 이어서 드로우 예산, 멀리건·전투 중 카드 평가 분리, 저점 출발 조건부 정책을 서로 다른 시드에서 실행한다. 세 비교는 각 고정 예산을 마친 뒤 한 번씩 판정한다. 연구 프로그램 1.0.1의 배포 이력과 공식 게임은 각자의 검증 기록을 따른다.
 
 [완료한 네 패널](2026-12-11-approved-pool-coverage.md) · [드로우 예산](https://github.com/Sonjuwan/card-duel/blob/codex/ai-draw-target-coverage/docs/research/2026-12-11-draw-search-reserve.md) · [멀리건·카드 사용 분리](https://github.com/Sonjuwan/card-duel/blob/codex/ai-opening-policy-attribution/docs/research/2026-12-11-opening-policy-attribution.md) · [저점 출발 경로](https://github.com/Sonjuwan/card-duel/blob/codex/ai-start-floor-routing/docs/research/2026-12-11-start-floor-routing.md)
+
+## 12-11 01:00 KST 재개
+
+네 패널과 세 후속 비교를 완료했다. 이번 작업 구간에서 완료된 신규 경기는 3,520건이다. 기준 A는 유지한다. 드로우 예산 E는 C와 0.00%p였고, 멀리건만 켠 M은 A 대비 +1.56%p, 저점 한정 L은 A 대비 +1.95%p였다. M과 L의 구간에는 0이 포함됐다.
+
+이어갈 실험은 9직업에서 저점 멀리건만 적용하는 A/Q다. 작업 디렉터리는 `/workspace/scratch/wayrune-ai-nine-class`, 고정 코드 `21ed7bb`, 체크포인트는 `/workspace/scratch/approved-dec10-runs/opening-nine-class-24761539.jsonl`이다. 원장 잠금과 기존 프로세스가 없는 것을 확인하고, 아래 재개 증거에 일치하면 이전 정상 중지용 표식만 치운다. 실험 문서의 명령으로 같은 파일을 열고 576경기가 끝난 뒤 `scripts/summarize-nine-class-transfer.mjs`로 한 번 집계한다. 이미 끝난 경기는 재사용으로 센다. 이후 9직업과 저점의 성적을 확인해 다음 후보를 정한다.
+
+[드로우 E 결과](https://github.com/Sonjuwan/card-duel/blob/3be0d58eba84efb765e1efad65c0bd9e2ee124ae/docs/research/2026-12-11-draw-search-reserve.md) · [멀리건 분리 결과](https://github.com/Sonjuwan/card-duel/blob/3e87954aa69960acee65dca78fcf19c968bb81c2/docs/research/2026-12-11-opening-policy-attribution.md) · [저점 L 결과](https://github.com/Sonjuwan/card-duel/blob/66d7e5bb2e6888025475b7c07d8c97f14c8178ed/docs/research/2026-12-11-start-floor-routing.md) · [9직업 Q 실행](https://github.com/Sonjuwan/card-duel/blob/21ed7bbdcde84bba3196c229d2ce0035b6911830/docs/research/2026-12-11-opening-nine-class-transfer.md)
+
+정상 중지와 잠금 해제를 확인했다. 총 576경기 중 182경기가 저장됐다. 마지막은 시드 `1869722257`·좌석 0·정책 A이며, 다음은 시드 `1869722257`·좌석 1·정책 A이다. 원장 SHA-256은 `ddcfad414b0bb98da6e982f408a27cbfdcef0c934133dbde4e408c4560920dc2`, 계획 해시는 `601a3461fdcda47dba24241c1ccac0c86bcd4a8a4e65e084be335f05ba6cdb5f`다. 다음 회차는 현재 원장이 더 진행됐는지 먼저 확인한다.

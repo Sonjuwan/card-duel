@@ -7,6 +7,7 @@ const phaseArms = {
   all: ['A', 'B', 'C', 'D'],
   ce: ['C', 'E'],
   al: ['A', 'L'],
+  aq: ['A', 'Q'],
   'split-use': ['A', 'M', 'U', 'B'],
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -17,7 +18,7 @@ const plan = JSON.parse(readFileSync(checkpoint + '.plan.json', 'utf8'));
 assert.equal(plan.identity.mode, 'holdout');
 assert.equal(plan.planHash, sha256(JSON.stringify(plan.identity)));
 const arms = phaseArms[plan.identity.phase];
-assert(arms, 'This verifier supports all, al, ce and split-use holdouts.');
+assert(arms, 'This verifier supports all, al, aq, ce and split-use holdouts.');
 const jobs = plan.cases.flatMap(fixture => [0, 1].flatMap(seat => arms.map((_, index) => {
   const arm = arms[(index + seat + fixture.seed) % arms.length];
   return { fixture: fixture.id, seed: fixture.seed, seat, arm,
