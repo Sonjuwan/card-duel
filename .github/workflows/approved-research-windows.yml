@@ -49,3 +49,4 @@ jobs:
           Add-Content research-release.json 'tamper'
           cmd /c "RESEARCH-UPDATE.cmd apply . $valid research-install progress"
           if (!$LASTEXITCODE -or (Test-Path research-install/active-research.json)) { throw 'Tampered update selected a program' }
+          exit 0
