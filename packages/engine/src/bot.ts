@@ -249,6 +249,12 @@ function projectedOpponentStartBoard(position: GameState, actor: PlayerId): Game
   ]};
 }
 
+function readyAttack(position:GameState,actor:PlayerId):number {
+  const player=position.players[actor];
+  return player.board.reduce((total,unit)=>total+unit.attack*unit.attacksRemaining,0)
+    +(player.heroAttack+(player.weapon?.attack??0))*player.heroAttacksRemaining;
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
@@ -330,22 +336,54 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     for(const n of nodes){const key=adaptive?stateKeyV2(n.state):stateKey(n.state);if(seen.has(key)||(counts.get(n.first)??0)>=Math.max(2,Math.ceil(config.beam/3)))continue;seen.add(key);counts.set(n.first,(counts.get(n.first)??0)+1);result.push(n);if(result.length>=config.beam)break;}
     return result;
   };
+  const favorSetup=projectBoard&&settings.research?.visibleClearSetup&&s.players[actor].board.length>0;
+  const readyBefore=favorSetup?readyAttack(s,actor):0;
+  const setupBranches=favorSetup?frontier.filter(node=>(node.first.type==='playCard'||node.first.type==='heroPower')
+    &&node.state.rng===s.rng&&readyAttack(node.state,actor)>readyBefore&&hasVisibleStartClear(node.state,actor)):[];
   frontier=breadth(frontier);
   for(let depth=1;depth<config.depth&&frontier.length&&used<rootLimit&&!expired();depth++){
     const next:SearchNode[]=[];
+    const advance=(node:SearchNode,a:Action,removesClear=false)=>{
+      const r=legalResult(node.state,actor,a);used++;
+      if(!r||removesClear&&(r.rng!==s.rng||r.pendingChoice||hasVisibleStartClear(r,actor)))return false;
+      const path=adaptive?[...node.path??[],a]:[];
+      const bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a);
+      const v=valueFor(r,path)+bonus;
+      const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
+      if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
+        if(settings.decision)settings.decision.lethal=true;
+        return true;
+      }
+      if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
+      if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)next.push(child);
+      return false;
+    };
+    const tried=depth===1&&setupBranches.length?new Map<SearchNode,Set<string>>():undefined;
+    if(tried){
+      // Each proof attempt counts against the original shared node limit.
+      const setupLimit=Math.min(rootLimit,used+6);
+      for(const branch of setupBranches){
+        if(used>=setupLimit||expired())break;
+        const threats=new Set(branch.state.players[1-actor].board.filter(unit=>
+          !unit.silenced&&hasUnconditionalStartClear(s.catalog[unit.cardId])).map(unit=>unit.instanceId));
+        const attempts=new Set<string>();
+        tried.set(branch,attempts);
+        for(const action of getOptions(branch.state)){
+          if(used>=setupLimit||expired())break;
+          if((action.type!=='attack'&&action.type!=='heroAttack')||action.target.kind!=='minion'
+              ||!threats.has(action.target.instanceId))continue;
+          attempts.add(JSON.stringify(action));
+          if(advance(branch,action,true))return [branch.first,...[...best.keys()].filter(a=>a!==branch.first),end];
+        }
+      }
+    }
     for(const node of frontier){
+      const alreadyTried=tried?.get(node);
       for(const a of getOptions(node.state)){
         if(used>=rootLimit||expired())break;
         if(a.type==='playCard'&&!known.has(a.instanceId))continue;
-        const r=legalResult(node.state,actor,a);used++;if(!r)continue;
-        const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
-        const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
-        if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
-          if(settings.decision)settings.decision.lethal=true;
-          return[node.first,...[...best.keys()].filter(a=>a!==node.first),end];
-        }
-        if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
-        if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)next.push(child);
+        if(alreadyTried?.has(JSON.stringify(a)))continue;
+        if(advance(node,a))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
       }
       if(used>=rootLimit||expired())break;
     }
