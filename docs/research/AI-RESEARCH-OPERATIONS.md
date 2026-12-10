@@ -95,3 +95,21 @@ D421 A/P 576경기와 D421 공통 A/B/C/D 1,152경기를 완료했다. 단독 P�
 현재 새로 실행한 두 계획은 표본 평가와 일반 수순의 점수를 분리한 A/C/F/H 1,024경기(`d421-draw-continuation-69321031.jsonl`, `codex/ai-d421-draw-continuation@d6c4afb))와 턴 종료·드로우 교차 1,152경기(`d421-draw-cross-71502071.jsonl`, `codex/ai-d421-draw-cross@6c88be8))다. 두 대진은 승인 v0.38.0 카탈로그·편성 파일을 명시한 같은 원장에서 이어간다. 완료 파일과 잠금을 대조하고 완료 전에는 점수를 사용해 판정을 바꾸지 않는다.
 
 [공통 D421 결과](https://github.com/Sonjuwan/card-duel/blob/592e9bb/docs/research/2026-12-11-d421-end-turn-study.md) · [드로우 대상 예선](https://github.com/Sonjuwan/card-duel/blob/8afa9cb/docs/research/2026-12-11-d421-draw-target-limit.md) · [임시 마나](https://github.com/Sonjuwan/card-duel/blob/8199281/docs/research/2026-12-11-d421-temporary-mana.md) · [수순 보존](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-draw-continuation/docs/research/2026-12-11-d421-draw-continuation.md) · [교차 비교](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-draw-cross/docs/research/2026-12-11-d421-draw-cross.md)
+
+### 12-11 03:00 KST 재개 기준
+
+02시 예약은 02:03:36 KST에 실제 발동했다. 이전 회차의 D417 완료 2,176경기는 증거 네 개와 계획·원장 해시를 확인해 한 번 집계했다. 02시 회차에서 D421의 일곱 고정 대진 5,824경기를 신규로 끝냈다. 이 중 노드 비교는 303경기를 정상 저장하고 이어서 신규 273경기를 완료했다. 303경기는 재개에서 다시 읽은 건수이고 합계에 중복으로 더하지 않는다. 공식 v0.407.0의 D421과 승인 v0.38.0 403종을 사용했다. 현 연구 기준 P(D421 적용 A)를 유지한다.
+
+| 완료 대진 | 신규 경기 | 확인한 결과 |
+| --- | ---: | --- |
+| [종료 A/P](https://github.com/Sonjuwan/card-duel/blob/6536355/docs/research/2026-12-11-d421-end-turn-study.md) | 576 | P−A +0.69%p |
+| [D421 공통 A/B/C/D](https://github.com/Sonjuwan/card-duel/blob/6536355/docs/research/2026-12-11-d421-end-turn-study.md) | 1,152 | A 유지 |
+| [드로우 대상 제한](https://github.com/Sonjuwan/card-duel/blob/8afa9cb/docs/research/2026-12-11-d421-draw-target-limit.md) | 768 | 미라클 F−C +4.69%p, 사전 +5%p에 미달 |
+| [임시 마나](https://github.com/Sonjuwan/card-duel/blob/8199281/docs/research/2026-12-11-d421-temporary-mana.md) | 576 | G−P +0.69%p |
+| [드로우 수순 보존](https://github.com/Sonjuwan/card-duel/blob/c21f0b2/docs/research/2026-12-11-d421-draw-continuation.md) | 1,024 | 미라클 H−F −1.56%p |
+| [턴 종료·드로우 교차](https://github.com/Sonjuwan/card-duel/blob/670ba6f/docs/research/2026-12-11-d421-draw-cross.md) | 1,152 | 상호작용 +0.35%p, 95% 근사 −0.83~+1.53%p |
+| [초반 노드 36·72](https://github.com/Sonjuwan/card-duel/blob/8b980d0/docs/research/2026-12-11-d421-opening-depth.md) | 576 | 표준 +1.04%p, 저점 +7.02%p(p=0.125), CPU +8.31% |
+
+저점에서만 72노드를 적용한 P/Y 후속 비교를 02:49:44 KST에 실제 시작했다. 34개 로컬 비교 계획과 시드가 겹치지 않는 것을 확인했다. 고정 코드 `codex/ai-d421-low-floor-depth@ba9077b`, 시드 기점 `75920891`, 전체 2,304경기다. 동일한 승인 카탈로그·편성 파일을 지정하고 `d421-low-floor-depth-75920891.jsonl`의 잠금과 최근 `.dispatch.jsonl` 기록을 먼저 확인한다. 마지막으로 저장된 다음 경기 키부터 이어간다. 전체 종료 전에는 판정하지 않는다. 저점 최소 180묶음, +5%p 이상, 양측 정확 부호검정 p<0.05, 표준 −2%p 이상, CPU 107% 이하 및 p95 50ms 이하가 고정 조건이다. [동결 대진과 실행 명령](https://github.com/Sonjuwan/card-duel/blob/ba9077b/docs/research/2026-12-11-d421-low-floor-depth.md)
+
+앞선 F의 조건부 독립 검증은 예선 사전 기준에 미달했으므로 대기 계획을 실행하지 않는다. 앞 표의 완료 경기와 원수치는 다시 실행하거나 공개 원격으로 옮기지 않는다.
