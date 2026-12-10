@@ -1120,3 +1120,5 @@ D394/T137 · 기획 명세 반영. 구현·배포 전. [복원표](cards/d394-or
 D395/T138 · 설계 검증 완료. 실전 밸런스·구현·배포 전. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)
 
 T141/D397 · 설계 데이터 검증. 실제 AI 플레이 및 보상 지급은 구현 후 검증 대상. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
+
+D399 · 공용 135종의 표시명 82종 유지·53종 개편. 카드별 지역 역할과 원화 구도를 지정했다. 기존 ID로 조우·덱·보상을 연결한다. [135종 지역별 검토표](art/d399-regional-card-review.md) · [카드별 설계 DB](art/d399-regional-card-review.json) 원화 제작·게임 적용은 후속 작업이다.

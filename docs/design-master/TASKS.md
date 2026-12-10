@@ -825,3 +825,5 @@ T140 · D396 · REQUESTED · Windows 연구 프로그램 업데이트. 현재·�
 T141 · D397 · DOCUMENTED · T135 중 지역별 공용 ID 및 조우 덱을 확정했다. 직업 성장 보상·확률표는 별도 진행. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
 
 T142 · D398 · DOCUMENTED · 지역별 그림 방향과 기존 곡 후보를 연결했다. 개별 원화 작업 및 새 배치 청음·구현은 후속이다. [지역별 그림·음악 설계 DB](art/d398-region-presentation.json)
+
+T143 · D399 · DOCUMENTED · 공용 135종의 표시명 82종 유지·53종 개편. 카드별 지역 역할과 원화 구도를 지정했다. 기존 ID로 조우·덱·보상을 연결한다. [135종 지역별 검토표](art/d399-regional-card-review.md) · [카드별 설계 DB](art/d399-regional-card-review.json)

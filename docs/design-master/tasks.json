@@ -3522,6 +3522,15 @@
       "title": "9지역과 카드 표현 연계 기준",
       "doc": "art/d398-region-presentation.json",
       "acceptance": "지역·조우·카드 ID 일치, 지역별 원화·곡 후보 기록. 새 배치 청음과 적용은 후속."
+    },
+    {
+      "id": "T143",
+      "decisionId": "D399",
+      "area": "카드·미술",
+      "status": "DOCUMENTED",
+      "title": "공용 135종 지역별 표시명·콘셉트·삽화",
+      "doc": "art/d399-regional-card-review.md",
+      "acceptance": "135개 ID별 지역·등급·보상 대조. 구명 검색 별칭, 지역별 삽화 지시와 제작 구분을 기록한다."
     }
   ]
 }
