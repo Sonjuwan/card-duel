@@ -29,8 +29,9 @@
   "openItems": [
     "희귀도 기본 확률·승리별 증가폭·상한 및 초기화 시점",
     "지역 수집 완료 후 재방문 보상",
-    "지역별 카드 ID 및 직업 경험치·퀘스트 보상표",
+    "직업 경험치·퀘스트 보상표",
     "기존 첫 격파 보상과 구 저장의 이전 절차"
   ],
-  "implementationBaseline": "v0.403.0 / cards v0.35.0"
+  "implementationBaseline": "v0.403.0 / cards v0.35.0",
+  "regionalEncounters": "d397-nine-region-encounters.json"
 }

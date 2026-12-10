@@ -3504,6 +3504,15 @@
       "status": "REQUESTED",
       "doc": "ai/d396-human-play.md",
       "acceptance": "현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다."
+    },
+    {
+      "id": "T141",
+      "decisionId": "D397",
+      "area": "지역·조우",
+      "status": "DOCUMENTED",
+      "title": "9지역 135종 공용 카드와 상대 덱",
+      "doc": "cards/d397-nine-region-encounters.md",
+      "acceptance": "수집 ID가 중복 없이 편성되고 모든 상대 덱이 30장으로 합법이며 목표 실사용·동일 보상이 명세에 연결된다."
     }
   ]
 }

@@ -1118,3 +1118,5 @@ D393/T136 · 카드 명세만 작성했다. 기준은 v0.403.0·카드 v0.35.0�
 D394/T137 · 기획 명세 반영. 구현·배포 전. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
 
 D395/T138 · 설계 검증 완료. 실전 밸런스·구현·배포 전. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)
+
+T141/D397 · 설계 데이터 검증. 실제 AI 플레이 및 보상 지급은 구현 후 검증 대상. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)

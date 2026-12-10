@@ -821,3 +821,5 @@ T138 · D395 · DOCUMENTED · 6코 이상 신규 공용 도발 4종 중 3종의 
 T139 · D396 · REQUESTED · 사람다운 AI 판단 및 자동 연구. 멀리건·역할 전환·드로우 판단을 고정 장면과 독립 대전에서 검증한다. 동일 CPU·경기 수별 성과, 하위 출발군, 다른 덱 회귀 및 자동 연구 방향 변경·중단·재개 근거를 확인한다. [사람다운 AI 설계](ai/d396-human-play.md)
 
 T140 · D396 · REQUESTED · Windows 연구 프로그램 업데이트. 현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다. [사람다운 AI 설계](ai/d396-human-play.md)
+
+T141 · D397 · DOCUMENTED · T135 중 지역별 공용 ID 및 조우 덱을 확정했다. 직업 성장 보상·확률표는 별도 진행. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
