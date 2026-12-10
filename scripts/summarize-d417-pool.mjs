@@ -57,7 +57,7 @@ function paired(matchRows,next,baseline,low=false){
   const valid=[...Map.groupBy(matchRows,row=>row.seed).values()].flatMap(group=>{
     const seats=[0,1].flatMap(seat=>{
       const a=group.find(row=>row.seat===seat&&row.arm===next),b=group.find(row=>row.seat===seat&&row.arm===baseline);
-      return a.score!==null&&b.score!==null&&(!low||a.lowFloor&&b.lowFloor)?[a.score-b.score]:[];
+      return a&&b&&a.score!==null&&b.score!==null&&(!low||a.lowFloor&&b.lowFloor)?[a.score-b.score]:[];
     });
     return seats.length>=(low?1:2)?[mean(seats)]:[];
   });
@@ -67,8 +67,29 @@ function paired(matchRows,next,baseline,low=false){
 const standard=rows.filter(row=>row.style!=='miracle');
 const miracle=rows.filter(row=>row.style==='miracle');
 const contrasts=phase==='all'?[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]:[];
+const commonCpu=Math.min(...arms.map(arm=>sum(standard.filter(row=>row.arm===arm).map(row=>row.cpuMicros))));
+const spent=new Map(arms.map(arm=>[arm,0]));
+const equalCpu=standard.filter(row=>{
+  const used=spent.get(row.arm)+row.cpuMicros;
+  spent.set(row.arm,used);
+  return used<=commonCpu;
+});
+const matchups=Map.groupBy(standard,row=>row.style+'/'+row.opponentStyle);
+assert.equal(matchups.size,16);
+const comparisons=Object.fromEntries(contrasts.map(([a,b])=>[a+'-'+b,{
+  standard:paired(standard,a,b),low:paired(standard,a,b,true),miracle:paired(miracle,a,b),
+  equalCpu:paired(equalCpu,a,b),
+  matchups:Object.fromEntries([...matchups].map(([name,rows])=>[name,paired(rows,a,b)])),
+}]));
+const standardArms=summarize(standard);
+const gates=Object.fromEntries(arms.filter(arm=>arm!=='A').map(arm=>{
+  const measured=comparisons[arm+'-A'], run=standardArms[arm];
+  return [arm,{main:measured.standard.groups>=50,low:measured.low.groups>=30,
+    matchupCoverage:Object.values(measured.matchups).every(result=>result.groups>=16),
+    matchupRegression:Object.entries(measured.matchups).filter(([,result])=>result.groups>=16&&result.delta<-.10).map(([name])=>name),
+    score:measured.standard.interval!==null&&measured.standard.interval[0]>.02,
+    completion:run.completed/run.games>=.98,latency:run.p95Ms<50&&run.p95Ms<=1.25*standardArms.A.p95Ms}];
+}));
 console.log(JSON.stringify({pool,phase,seedBase,planHash:plan.planHash,journalSha256:sha256(bytes),
-  standard:summarize(standard),miracle:summarize(miracle),
-  comparisons:Object.fromEntries(contrasts.map(([a,b])=>[a+'-'+b,{
-    standard:paired(standard,a,b),low:paired(standard,a,b,true),miracle:paired(miracle,a,b),
-  }])),promotion:'unreviewed'},null,2));
+  standard:standardArms,miracle:summarize(miracle),commonCpuSeconds:commonCpu/1e6,comparisons,gates,
+  promotion:'unreviewed'},null,2));
