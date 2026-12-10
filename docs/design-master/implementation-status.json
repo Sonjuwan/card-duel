@@ -4574,7 +4574,11 @@
         "totalNewGames": 5824,
         "verifiedResumeReusedGames": 303,
         "lowFloorDepthTargetGames": 2304,
-        "lowFloorDepthState": "IN_PROGRESS",
+        "lowFloorDepthState": "RETAINED_BASELINE",
+        "lowFloorDepthCompletedGames": 2304,
+        "lowFloorDepthEffectiveLowGroups": 178,
+        "visibleClearTargetGames": 1728,
+        "visibleClearState": "IN_PROGRESS",
         "publishedRankParityComparisons": 528,
         "promotion": "D421_A_RETAINED",
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-d421-후속"
