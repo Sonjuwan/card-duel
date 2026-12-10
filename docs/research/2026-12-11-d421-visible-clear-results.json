@@ -1,0 +1,478 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "68e1a94f13fc0121f454b91de4d5f0220721ad05d0f76db3e162315a01d5be36",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "pk",
+  "seedBase": 78110933,
+  "planHash": "fe6294db112c0818dcb2cebe47f66ebb14be065b9d0deaee51ffc5990f934728",
+  "journalSha256": "18fcc32a48725ab8140151f0885a8b5f6f598329a45ae34b773b9505d54cde78",
+  "comparisons": {
+    "K-P": {
+      "standard": {
+        "groups": 144,
+        "delta": 0.006944444444444444,
+        "interval": [
+          -0.018583130099051246,
+          0.03247201898794014
+        ],
+        "improved": 8,
+        "worsened": 6
+      },
+      "low": {
+        "groups": 54,
+        "delta": 0.009259259259259259,
+        "interval": [
+          -0.05674217756418039,
+          0.0752606960826989
+        ],
+        "improved": 2,
+        "worsened": 2
+      },
+      "equalCpu": {
+        "groups": 143,
+        "delta": 0.006993006993006993,
+        "interval": [
+          -0.018713531926603254,
+          0.03269954591261724
+        ],
+        "improved": 8,
+        "worsened": 6
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.14074668055303943,
+            0.25185779166415057
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333336
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.33,
+            -0.0033333333333332993
+          ],
+          "improved": 0,
+          "worsened": 3
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      },
+      "clearExposure": {
+        "groups": 288,
+        "delta": 0.1189236111111111,
+        "interval": [
+          0.0797669307589437,
+          0.1580802914632785
+        ],
+        "improved": 88,
+        "worsened": 28
+      },
+      "clearExposureEqualCpu": {
+        "groups": 285,
+        "delta": 0.11666666666666667,
+        "interval": [
+          0.07758347854896447,
+          0.15574985478436887
+        ],
+        "improved": 87,
+        "worsened": 28
+      },
+      "clearExposureMatchups": {
+        "aggression/aggression": {
+          "groups": 18,
+          "delta": 0.08333333333333333,
+          "interval": [
+            -0.05949752325855033,
+            0.22616418992521697
+          ],
+          "improved": 3,
+          "worsened": 1
+        },
+        "aggression/synergy": {
+          "groups": 18,
+          "delta": 0.2638888888888889,
+          "interval": [
+            0.0679200278911394,
+            0.4598577498866384
+          ],
+          "improved": 8,
+          "worsened": 1
+        },
+        "aggression/control": {
+          "groups": 18,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.15239254142657474,
+            0.2635036525376858
+          ],
+          "improved": 6,
+          "worsened": 5
+        },
+        "aggression/legendary": {
+          "groups": 18,
+          "delta": 0.2222222222222222,
+          "interval": [
+            0.02459210917476226,
+            0.41985233526968213
+          ],
+          "improved": 8,
+          "worsened": 2
+        },
+        "synergy/aggression": {
+          "groups": 18,
+          "delta": 0.08333333333333333,
+          "interval": [
+            -0.08000000000000003,
+            0.2466666666666667
+          ],
+          "improved": 6,
+          "worsened": 3
+        },
+        "synergy/synergy": {
+          "groups": 18,
+          "delta": 0.027777777777777776,
+          "interval": [
+            -0.06835401568240235,
+            0.1239095712379579
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "synergy/control": {
+          "groups": 18,
+          "delta": 0.1111111111111111,
+          "interval": [
+            -0.015544088461565297,
+            0.2377663106837875
+          ],
+          "improved": 3,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "groups": 18,
+          "delta": 0.16666666666666666,
+          "interval": [
+            0.02943921843192171,
+            0.3038941149014116
+          ],
+          "improved": 7,
+          "worsened": 1
+        },
+        "control/aggression": {
+          "groups": 18,
+          "delta": -0.027777777777777776,
+          "interval": [
+            -0.12390957123795786,
+            0.0683540156824023
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "control/synergy": {
+          "groups": 18,
+          "delta": 0,
+          "interval": [
+            -0.13722744823474495,
+            0.13722744823474495
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "control/control": {
+          "groups": 18,
+          "delta": 0.16666666666666666,
+          "interval": [
+            0.008210058309595786,
+            0.3251232750237375
+          ],
+          "improved": 8,
+          "worsened": 2
+        },
+        "control/legendary": {
+          "groups": 18,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.11962481626867705,
+            0.23073592737978815
+          ],
+          "improved": 6,
+          "worsened": 4
+        },
+        "legendary/aggression": {
+          "groups": 18,
+          "delta": 0.16666666666666666,
+          "interval": [
+            -0.010493207218569195,
+            0.34382654055190254
+          ],
+          "improved": 7,
+          "worsened": 2
+        },
+        "legendary/synergy": {
+          "groups": 18,
+          "delta": 0.19444444444444445,
+          "interval": [
+            0.05407637345885688,
+            0.334812515430032
+          ],
+          "improved": 8,
+          "worsened": 1
+        },
+        "legendary/control": {
+          "groups": 18,
+          "delta": 0.19444444444444445,
+          "interval": [
+            0.05407637345885685,
+            0.33481251543003204
+          ],
+          "improved": 8,
+          "worsened": 1
+        },
+        "legendary/legendary": {
+          "groups": 18,
+          "delta": 0.1388888888888889,
+          "interval": [
+            -0.015668365251939625,
+            0.2934461430297174
+          ],
+          "improved": 5,
+          "worsened": 1
+        }
+      }
+    }
+  },
+  "clearGate": {
+    "exactP": 2.0883550312393552e-8,
+    "minGroups": 260,
+    "minGain": 0.03,
+    "maxExactP": 0.05,
+    "minStandard": -0.02,
+    "maxCpuRatio": 1.15,
+    "maxP95Ms": 50
+  },
+  "timing": {
+    "K": {
+      "games": 864,
+      "completed": 864,
+      "points": 470,
+      "cpuSeconds": 488.896768,
+      "p95Ms": 15.630301999975927,
+      "firstDifferences": 518,
+      "drawSamples": 0,
+      "exposedMatches": 592,
+      "visibleClearTurns": 643
+    },
+    "P": {
+      "games": 864,
+      "completed": 864,
+      "points": 399.5,
+      "cpuSeconds": 485.943194,
+      "p95Ms": 14.584453999996185,
+      "firstDifferences": 0,
+      "drawSamples": 0,
+      "exposedMatches": 592,
+      "visibleClearTurns": 644
+    }
+  },
+  "standardTiming": {
+    "K": {
+      "games": 288,
+      "completed": 288,
+      "points": 143,
+      "cpuSeconds": 174.407226,
+      "p95Ms": 18.021829000033904,
+      "firstDifferences": 61,
+      "drawSamples": 0,
+      "exposedMatches": 72,
+      "visibleClearTurns": 78
+    },
+    "P": {
+      "games": 288,
+      "completed": 288,
+      "points": 141,
+      "cpuSeconds": 174.238325,
+      "p95Ms": 17.56251300004078,
+      "firstDifferences": 0,
+      "drawSamples": 0,
+      "exposedMatches": 72,
+      "visibleClearTurns": 78
+    }
+  },
+  "equalCpuSeconds": 174.238325,
+  "clearExposureTiming": {
+    "K": {
+      "games": 576,
+      "completed": 576,
+      "points": 327,
+      "cpuSeconds": 314.489542,
+      "p95Ms": 14.517794999992475,
+      "firstDifferences": 457,
+      "drawSamples": 0,
+      "exposedMatches": 520,
+      "visibleClearTurns": 565
+    },
+    "P": {
+      "games": 576,
+      "completed": 576,
+      "points": 258.5,
+      "cpuSeconds": 311.704869,
+      "p95Ms": 13.625599999912083,
+      "firstDifferences": 0,
+      "drawSamples": 0,
+      "exposedMatches": 520,
+      "visibleClearTurns": 566
+    }
+  },
+  "clearExposureEqualCpuSeconds": 311.704869,
+  "meetsStudyThreshold": true
+}
