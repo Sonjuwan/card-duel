@@ -4237,6 +4237,15 @@
       "title": "덱 선택 직후 전장 진입과 멀리건 전 상대 카드 공개",
       "doc": "ui/d424-adventure-entry.json",
       "acceptance": "취소·중복 터치·재접속 및 기존 경기에서 같은 상대·보상을 유지하고 터치 한 번으로 멀리건에 들어간다."
+    },
+    {
+      "id": "T168",
+      "decisionId": "D425",
+      "area": "미술·전투 UI",
+      "status": "REQUESTED",
+      "title": "새 9지역 전장 바닥과 네 모서리 조형물",
+      "doc": "art/d425-regional-board.json",
+      "acceptance": "각 지역의 네 조형물과 바닥을 확인하고 소형 가로에서 7기·손패·마나·터치가 가려지지 않는지 검사한다."
     }
   ]
 }
