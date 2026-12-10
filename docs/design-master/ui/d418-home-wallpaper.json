@@ -6,5 +6,14 @@
     "D020",
     "D114"
   ],
-  "label": "배경화면 보기"
+  "label": "배경화면 보기",
+  "v0406Implementation": {
+    "taskId": "T161",
+    "status": "VERIFIED",
+    "verification": "공개 세 화면에서 홈의 배경화면 감상과 같은 홈 복귀, 재생 위치 유지를 확인했다.",
+    "pending": [],
+    "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+    "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+    "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+  }
 }

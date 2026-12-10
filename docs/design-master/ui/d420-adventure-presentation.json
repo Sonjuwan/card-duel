@@ -11,5 +11,17 @@
     "완료·다른 지역 선택"
   ],
   "homeAndBattle": "기존 구조 및 D418 적용",
-  "audio": "D398의 9곡으로 구현·청음하고 D419 첫 여행과 D273 기준에 따라 검증 후 선정한다."
+  "audio": "D398의 9곡으로 구현·청음하고 D419 첫 여행과 D273 기준에 따라 검증 후 선정한다.",
+  "v0406Implementation": {
+    "taskId": "T163",
+    "status": "IN_PROGRESS",
+    "verification": "정식 공개 주소에서 3개 크기의 모험 흐름, 확률 막대와 숫자, 보상 삽화 일치, 패배 복귀와 완료 화면, 새·이전 경기와 저장 덱을 확인했다.",
+    "pending": [
+      "곡 청감 평가와 최종 선곡 판단",
+      "실제 Android Chrome 및 iPhone Safari 확인"
+    ],
+    "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+    "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+    "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+  }
 }

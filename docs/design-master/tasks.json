@@ -3701,7 +3701,7 @@
       },
       "verification": "공용 135종 이름·별칭 후보 연결, 원화 지시 파일별 실사",
       "pending": [
-        "유지 65종 외 재구성 48종, 신규 22종 및 정식 화면 전수"
+        "기존 원화 재구성 46종 및 전체 화면 전수 검증"
       ],
       "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
       "candidate": {
@@ -3710,6 +3710,15 @@
         "deployment": null,
         "evidence": "verification/2026-12-10/confirmed-backlog/README.md",
         "tests": "공용 135종 이름·별칭 후보 연결, 원화 지시 파일별 실사"
+      },
+      "journeyArt": {
+        "retained": 65,
+        "new": 22,
+        "recomposed": 2,
+        "remainingRecomposition": 46,
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md",
+        "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525"
       }
     },
     {
@@ -4142,7 +4151,7 @@
       "id": "T160",
       "decisionId": "D417",
       "area": "카드",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "title": "기본 직업 카드 2종과 불꽃 토템 변경",
       "doc": "cards/d417-basic-class-identity.json",
       "acceptance": "피해와 수정 파괴, 소환 종류·빈칸, 두 소환 경로와 턴 종료 피해를 검사한다.",
@@ -4150,14 +4159,37 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t163-original-journey",
         "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "기본 직업 카드 2종과 불꽃 토템 변경"
+      },
+      "verification": "어둠의 화살의 하수인 피해·마나 수정 파괴, 토템의 힘의 빈칸 0·1·2, 기본 불꽃 토템의 턴 끝 피해를 확인했다. 이전 경기의 두 카드 버전을 오프라인으로 복원했다.",
+      "pending": [],
+      "evidence": "verification/2026-12-11/v0406-original-journey/README.md",
+      "deployment": {
+        "gameVersion": "v0.406.0",
+        "cardVersion": "v0.37.0",
+        "regionalCardVersion": "v0.38.0",
+        "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
+        "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "f3d0460c5317a07c5acc078340ca3e9c7c05794341f20ec2e17bcf53dae84b89",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48589051849",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+      },
+      "implementation": {
+        "commit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deployCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "tests": "어둠의 화살의 하수인 피해·마나 수정 파괴, 토템의 힘의 빈칸 0·1·2, 기본 불꽃 토템의 턴 끝 피해를 확인했다. 이전 경기의 두 카드 버전을 오프라인으로 복원했다.",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
       }
     },
     {
       "id": "T161",
       "decisionId": "D418",
-      "status": "IN_PROGRESS",
+      "status": "VERIFIED",
       "area": "메인 UI",
       "title": "배경화면 보기의 메인 메뉴 직접 진입",
       "doc": "ui/d418-home-wallpaper.json",
@@ -4166,8 +4198,31 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t163-original-journey",
         "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "배경화면 보기의 메인 메뉴 직접 진입"
+      },
+      "verification": "공개 세 화면에서 홈의 배경화면 감상과 같은 홈 복귀, 재생 위치 유지를 확인했다.",
+      "pending": [],
+      "evidence": "verification/2026-12-11/v0406-original-journey/README.md",
+      "deployment": {
+        "gameVersion": "v0.406.0",
+        "cardVersion": "v0.37.0",
+        "regionalCardVersion": "v0.38.0",
+        "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
+        "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "f3d0460c5317a07c5acc078340ca3e9c7c05794341f20ec2e17bcf53dae84b89",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48589051849",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+      },
+      "implementation": {
+        "commit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deployCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "tests": "공개 세 화면에서 홈의 배경화면 감상과 같은 홈 복귀, 재생 위치 유지를 확인했다.",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
       }
     },
     {
@@ -4184,6 +4239,31 @@
         "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
         "status": "IN_PROGRESS",
         "scope": "첫 여행 지역 연출과 전투곡 전환 청음"
+      },
+      "verification": "9지역 원화를 지도와 실제 전장에 연결했다. 전환과 9지역의 BGM·효과음 재생을 녹음·계측했다.",
+      "pending": [
+        "음색·대결 리듬·선율 충돌 청감 평가 및 필요 시 공통 화음 시험"
+      ],
+      "evidence": "verification/2026-12-11/v0406-original-journey/README.md",
+      "deployment": {
+        "gameVersion": "v0.406.0",
+        "cardVersion": "v0.37.0",
+        "regionalCardVersion": "v0.38.0",
+        "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
+        "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "f3d0460c5317a07c5acc078340ca3e9c7c05794341f20ec2e17bcf53dae84b89",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48589051849",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+      },
+      "implementation": {
+        "commit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deployCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "tests": "9지역 원화를 지도와 실제 전장에 연결했다. 전환과 9지역의 BGM·효과음 재생을 녹음·계측했다.",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
       }
     },
     {
@@ -4200,6 +4280,32 @@
         "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
         "status": "IN_PROGRESS",
         "scope": "모험 일곱 화면 배치 및 공개 검증"
+      },
+      "verification": "정식 공개 주소에서 3개 크기의 모험 흐름, 확률 막대와 숫자, 보상 삽화 일치, 패배 복귀와 완료 화면, 새·이전 경기와 저장 덱을 확인했다.",
+      "pending": [
+        "곡 청감 평가와 최종 선곡 판단",
+        "실제 Android Chrome 및 iPhone Safari 확인"
+      ],
+      "evidence": "verification/2026-12-11/v0406-original-journey/README.md",
+      "deployment": {
+        "gameVersion": "v0.406.0",
+        "cardVersion": "v0.37.0",
+        "regionalCardVersion": "v0.38.0",
+        "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
+        "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "f3d0460c5317a07c5acc078340ca3e9c7c05794341f20ec2e17bcf53dae84b89",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48589051849",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+      },
+      "implementation": {
+        "commit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+        "deployCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+        "branch": "release/v0.406.0",
+        "tests": "정식 공개 주소에서 3개 크기의 모험 흐름, 확률 막대와 숫자, 보상 삽화 일치, 패배 복귀와 완료 화면, 새·이전 경기와 저장 덱을 확인했다.",
+        "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
       }
     },
     {

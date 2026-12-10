@@ -32,5 +32,14 @@
     "mana_burst",
     "sacred_spark",
     "silent_execution"
-  ]
+  ],
+  "v0406Implementation": {
+    "taskId": "T160",
+    "status": "VERIFIED",
+    "verification": "어둠의 화살의 하수인 피해·마나 수정 파괴, 토템의 힘의 빈칸 0·1·2, 기본 불꽃 토템의 턴 끝 피해를 확인했다. 이전 경기의 두 카드 버전을 오프라인으로 복원했다.",
+    "pending": [],
+    "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+    "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+    "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+  }
 }

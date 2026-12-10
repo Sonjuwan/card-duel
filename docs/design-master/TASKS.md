@@ -876,15 +876,15 @@ T139·T151·T153·T157 · I263 후속 · IN_PROGRESS. 승인 403종 고정 대�
 
 T156·T158 · 후보 `04c9dbd` 검증. D415 수치 및 구 보상 이전 승인 대기. 공개판 v0.404.1 유지. [I264](verification/2026-12-11/adventure-collection/README.md)
 
-T160 · D417 · REQUESTED · 기본 카드는 간결한 본문을 우선한다. 토템의 힘·어둠의 화살과 비수집 불꽃 토템의 변경을 확정하고 나머지 여덟 후보는 현행을 유지한다. [확정 명세](cards/d417-basic-class-identity.json)
+T160 · D417 · VERIFIED · 기본 카드는 간결한 본문을 우선한다. 토템의 힘·어둠의 화살과 비수집 불꽃 토템의 변경을 확정하고 나머지 여덟 후보는 현행을 유지한다. [확정 명세](cards/d417-basic-class-identity.json)
 
-T161 · D418 · REQUESTED · 메인 메뉴에 ‘배경화면 보기’ 독립 칸을 두고 기존 기타 목록에서 해당 항목을 옮긴다. 한 번 눌러 기존 감상 화면을 열고 닫으면 메인으로 돌아온다. [UI 명세](ui/d418-home-wallpaper.json)
+T161 · D418 · VERIFIED · 메인 메뉴에 ‘배경화면 보기’ 독립 칸을 두고 기존 기타 목록에서 해당 항목을 옮긴다. 한 번 눌러 기존 감상 화면을 열고 닫으면 메인으로 돌아온다. [UI 명세](ui/d418-home-wallpaper.json)
 
 T156·T158 · 정식 v0.405.0 공개 검증 완료. [I265 검증 기록](verification/2026-12-11/v0405-regional-adventure/README.md)
 
-T162 · D419 · REQUESTED · 오리지널 9지역은 밝고 호기심 어린 첫 여행으로 연출한다. 북부 변경은 풀빛·서늘한 바람·첫서리로 이어지는 기후 경계다. 메뉴 음악은 연속 재생하고 전투 진입은 크로스페이드를 우선 청음한다. [지역별 명세](art/d398-region-presentation.json)
+T162 · D419 · IN_PROGRESS · 오리지널 9지역은 밝고 호기심 어린 첫 여행으로 연출한다. 북부 변경은 풀빛·서늘한 바람·첫서리로 이어지는 기후 경계다. 메뉴 음악은 연속 재생하고 전투 진입은 크로스페이드를 우선 청음한다. [지역별 명세](art/d398-region-presentation.json)
 
-T163 · D420 · REQUESTED · 모험 7화면의 정보 배치와 D419 지역 음악의 적용·청음 절차를 확정한다. [설계 DB](ui/d420-adventure-presentation.json) · [통합 명령](orders/2026-12-11-original-journey.md)
+T163 · D420 · IN_PROGRESS · 모험 7화면의 정보 배치와 D419 지역 음악의 적용·청음 절차를 확정한다. [설계 DB](ui/d420-adventure-presentation.json) · [통합 명령](orders/2026-12-11-original-journey.md)
 
 T160–T163 · 코덱스 개발장 1 · `codex/t163-original-journey` · D417–D420 오리지널 첫 여행 통합. T157의 기존 AI 원장과 담당을 유지한다.
 
@@ -899,3 +899,5 @@ T167 · D424 · REQUESTED · 지역에서 게임 시작 → 내 덱 선택 → �
 T168 · D425 · REQUESTED · 새 9지역 선택·탐색은 선명한 원화와 글자 뒤 반투명 패널, 전장은 단순한 바닥 질감과 네 모서리의 지역 조형물 각 1개를 쓴다. [명세](art/d425-regional-board.json)
 
 T169 · D426 · REQUESTED · 첫 등장 직업 마법사는 성인 여성으로 표현한다. 9직업 대표 초상은 동서양 복식·공예가 섞인 웨이룬 여행자 차림과 균형 잡힌 성별 배치를 적용한다. [9직업 아트 명세](art/d426-class-portraits.json)
+
+T160–T163 · 정식 v0.406.0 공개 검증. 카드·홈 감상 완료. T162·T163의 청감과 실기 확인은 별도 추적. [I266](verification/2026-12-11/v0406-original-journey/README.md)

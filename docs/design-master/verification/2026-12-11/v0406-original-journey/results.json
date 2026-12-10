@@ -1,0 +1,45 @@
+{
+  "deployment": {
+    "gameVersion": "v0.406.0",
+    "cardVersion": "v0.37.0",
+    "regionalCardVersion": "v0.38.0",
+    "designCommit": "27ecdb59ace0aefa61e8f1708659bf4236997a63",
+    "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
+    "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
+    "branch": "release/v0.406.0",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "f3d0460c5317a07c5acc078340ca3e9c7c05794341f20ec2e17bcf53dae84b89",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48589051849",
+    "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+  },
+  "typecheck": true,
+  "webBuild": true,
+  "pwaBuild": true,
+  "frozenDataIntegrity": true,
+  "checks": {
+    "regression": 1201,
+    "serviceWorker": 21,
+    "installer": 2,
+    "localBrowser": 3,
+    "publicBrowser": 3,
+    "audioMix": 1
+  },
+  "publicFileCount": 27,
+  "existingInstallationUpdate": {
+    "version": "0.405.0 → 0.406.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true,
+    "regionalCheckpointIdentical": true
+  },
+  "verificationHarness": "3c4322b1b111787ec0bd6dc1f4b1cd2e1b73c3a0",
+  "assets": {
+    "regionalBackgrounds": 9,
+    "cardArtRetained": 65,
+    "cardArtNew": 22,
+    "cardArtRecomposed": 2,
+    "cardArtRecompositionPending": 46
+  },
+  "subjectiveAudioVerified": false,
+  "physicalMobileVerified": false
+}

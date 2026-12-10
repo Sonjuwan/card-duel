@@ -1,0 +1,1217 @@
+[
+  {
+    "id": "harvest_golem",
+    "displayName": "허수아비골렘",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/harvest_golem.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "silver_squire",
+    "displayName": "첫 순찰의 종자",
+    "regionId": "grassroad",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/silver_squire.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "young_brewer",
+    "displayName": "젊은 양조사",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/young_brewer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_ash_finch",
+    "displayName": "재둑 방울새",
+    "regionId": "grassroad",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_ash_finch.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_reed_rope",
+    "displayName": "갈대밧줄지기",
+    "regionId": "grassroad",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_reed_rope.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "silver_knight",
+    "displayName": "들길의 순회 기사",
+    "regionId": "grassroad",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/silver_knight.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "angry_chicken",
+    "displayName": "화난 닭",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/angry_chicken.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "young_priestess",
+    "displayName": "젊은 여사제",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/young_priestess.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "light_warden",
+    "displayName": "빛의 감시자",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/light_warden.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "knife_juggler",
+    "displayName": "단검 곡예사",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/knife_juggler.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_toll_ringer",
+    "displayName": "여울 종잡이",
+    "regionId": "grassroad",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_toll_ringer.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "elite_tauren_chieftain",
+    "displayName": "밀밭 장날의 북지기",
+    "regionId": "grassroad",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/elite_tauren_chieftain.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "hungry_crab",
+    "displayName": "굶주린 게",
+    "regionId": "grassroad",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/hungry_crab.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "hogger",
+    "displayName": "둑길의 놀 두목",
+    "regionId": "grassroad",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/hogger.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "leeroy_jenkins",
+    "displayName": "알둥지를 깨운 돌격수",
+    "regionId": "grassroad",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/leeroy_jenkins.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "pack_wolf",
+    "displayName": "광포한 늑대 우두머리",
+    "regionId": "woodpath",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/pack_wolf.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "silent_owl",
+    "displayName": "무쇠부리 올빼미",
+    "regionId": "woodpath",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/silent_owl.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "jungle_cat",
+    "displayName": "밀림 표범",
+    "regionId": "woodpath",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/jungle_cat.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "jungle_tiger",
+    "displayName": "가시덤불 호랑이",
+    "regionId": "woodpath",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/jungle_tiger.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_reed_moth",
+    "displayName": "갈대등 나방",
+    "regionId": "woodpath",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_reed_moth.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_ferry_elk",
+    "displayName": "여울뿔 사슴",
+    "regionId": "woodpath",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_ferry_elk.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "venom_snake",
+    "displayName": "황제 코브라",
+    "regionId": "woodpath",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/venom_snake.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "stampede_kodo",
+    "displayName": "숲길을 여는 코도",
+    "regionId": "woodpath",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/stampede_kodo.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "tiny_summoner",
+    "displayName": "자그마한 소환사",
+    "regionId": "woodpath",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/tiny_summoner.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "injured_sword",
+    "displayName": "가시길의 선발 검객",
+    "regionId": "woodpath",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/injured_sword.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "king_mukla",
+    "displayName": "과실숲의 외눈왕",
+    "regionId": "woodpath",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/king_mukla.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "the_beast",
+    "displayName": "덫사냥꾼을 삼킨 짐승",
+    "regionId": "woodpath",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/the_beast.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "wr1_bell_hart",
+    "displayName": "은종뿔 길잡이",
+    "regionId": "woodpath",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_bell_hart.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "cairne_bloodhoof",
+    "displayName": "두 세대의 길지기 아람",
+    "regionId": "woodpath",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/cairne_bloodhoof.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "ysera",
+    "displayName": "꿈숲의 숨결 세이란",
+    "regionId": "woodpath",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/ysera.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "weapon_smith",
+    "displayName": "원한 맺힌 대장장이",
+    "regionId": "mountain_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/weapon_smith.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "venture_merc",
+    "displayName": "고갯길 통행세 징수인",
+    "regionId": "mountain_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/venture_merc.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "iron_dwarf",
+    "displayName": "검은무쇠 드워프",
+    "regionId": "mountain_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/iron_dwarf.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_kiln_guard",
+    "displayName": "가마터 돌지기",
+    "regionId": "mountain_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_kiln_guard.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_ridge_ox",
+    "displayName": "돌고개 짐소",
+    "regionId": "mountain_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_ridge_ox.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_chalk_warden",
+    "displayName": "백악절벽 문지기",
+    "regionId": "mountain_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_chalk_warden.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "auctioneer",
+    "displayName": "광석 계량소의 경매인",
+    "regionId": "mountain_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/auctioneer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "master_smith",
+    "displayName": "검 제작의 대가",
+    "regionId": "mountain_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/master_smith.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "alarm_bot",
+    "displayName": "노움 자동경보기",
+    "regionId": "mountain_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/alarm_bot.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "demolisher",
+    "displayName": "고갯길 낙석포",
+    "regionId": "mountain_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/demolisher.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "mountain_giant",
+    "displayName": "산악 거인",
+    "regionId": "mountain_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/mountain_giant.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "gelbin_mekkatorque",
+    "displayName": "갱도 발명가 모란",
+    "regionId": "mountain_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/gelbin_mekkatorque.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "wr1_glass_wing",
+    "displayName": "유리날개 보초",
+    "regionId": "mountain_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_glass_wing.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "tinkmaster_overspark",
+    "displayName": "형틀장인 베르코",
+    "regionId": "mountain_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/tinkmaster_overspark.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "baron_geddon",
+    "displayName": "노심의 주인 붉은맥",
+    "regionId": "mountain_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/baron_geddon.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "blade_raider",
+    "displayName": "공포의 해적",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/blade_raider.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "deckhand",
+    "displayName": "남쪽바다 갑판원",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/deckhand.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "blood_raider",
+    "displayName": "붉은해적단 약탈자",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/blood_raider.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_shoal_runner",
+    "displayName": "여울길 연락병",
+    "regionId": "coast",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_shoal_runner.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_ford_smith",
+    "displayName": "나룻쇠 수리공",
+    "regionId": "coast",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_ford_smith.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_flint_diver",
+    "displayName": "부싯돌 잠수부",
+    "regionId": "coast",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_flint_diver.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "cold_oracle",
+    "displayName": "시린빛 점쟁이",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/cold_oracle.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "cold_seer",
+    "displayName": "시린빛 예언자",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/cold_seer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "tide_caller",
+    "displayName": "어인족 파도술사",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/tide_caller.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "blood_corsair",
+    "displayName": "붉은해적단 바다사냥꾼",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/blood_corsair.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "murloc_warleader",
+    "displayName": "어인족 전투대장",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/murloc_warleader.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "southsea_captain",
+    "displayName": "남쪽바다 선장",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/southsea_captain.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "captain_greenskin",
+    "displayName": "녹청항의 칼장이 선장",
+    "regionId": "coast",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/captain_greenskin.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "old_murk_eye",
+    "displayName": "갯골의 늙은 거먹눈",
+    "regionId": "coast",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/old_murk_eye.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_ferry_roha",
+    "displayName": "마지막 나룻배의 로하",
+    "regionId": "coast",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_ferry_roha.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "courier",
+    "displayName": "망자의 수집가",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/courier.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "battle_watcher",
+    "displayName": "굶주린 식인 구울",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/battle_watcher.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "pain_scholar",
+    "displayName": "상흔 기록사",
+    "regionId": "abandoned",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/pain_scholar.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "plague_gnome",
+    "displayName": "역병 망자",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/plague_gnome.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "heavy_shield",
+    "displayName": "해골 방패병",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/heavy_shield.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "raging_wolf",
+    "displayName": "흉포한 늑대인간",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/raging_wolf.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "abomination",
+    "displayName": "누더기골렘",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/abomination.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "mad_alchemist",
+    "displayName": "광기의 연금술사",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/mad_alchemist.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "tax_collector",
+    "displayName": "마나 망령",
+    "regionId": "abandoned",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/tax_collector.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "crowd_recruiter",
+    "displayName": "폐촌의 신호 조작공",
+    "regionId": "abandoned",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/crowd_recruiter.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "wr1_weir_keeper",
+    "displayName": "옛 보의 파수령",
+    "regionId": "abandoned",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_weir_keeper.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_lamp_keeper",
+    "displayName": "등잔 심지꾼",
+    "regionId": "abandoned",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_lamp_keeper.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "nat_pagle",
+    "displayName": "옛 보의 마지막 낚시꾼",
+    "regionId": "abandoned",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/nat_pagle.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "bloodmage_thalnos",
+    "displayName": "우물 아래의 혈문지기",
+    "regionId": "abandoned",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/bloodmage_thalnos.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "sylvanas_windrunner",
+    "displayName": "빈집의 주인 세이라",
+    "regionId": "abandoned",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/sylvanas_windrunner.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "fen_creeper",
+    "displayName": "늪지 비룡",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/fen_creeper.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "young_hawk",
+    "displayName": "어린 용매",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/young_hawk.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "scarlet_knight",
+    "displayName": "진홍 비룡",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/scarlet_knight.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wind_farseer",
+    "displayName": "협곡의 맞바람잡이",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/wind_farseer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "faerie_drake",
+    "displayName": "요정용",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/faerie_drake.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_ember_carrier",
+    "displayName": "잔불 등짐거인",
+    "regionId": "dragon_trail",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_ember_carrier.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "twilight_drake",
+    "displayName": "황혼의 비룡",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/twilight_drake.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "azure_drake",
+    "displayName": "하늘빛 비룡",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/azure_drake.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "ancient_mage",
+    "displayName": "고대의 마법사",
+    "regionId": "dragon_trail",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/ancient_mage.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "violet_teacher",
+    "displayName": "발자국 학교의 교사",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/violet_teacher.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "lorewalker_cho",
+    "displayName": "메아리 필사관 초연",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/lorewalker_cho.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "gruul",
+    "displayName": "탈피석 거인 우람",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/gruul.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "millhouse_manastorm",
+    "displayName": "맥문을 연 리오",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/millhouse_manastorm.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "alexstrasza",
+    "displayName": "숨결의 계량자 아라",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/alexstrasza.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "onyxia",
+    "displayName": "골짜기 어미 네라",
+    "regionId": "dragon_trail",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/onyxia.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "crystal_sentinel",
+    "displayName": "서리유리 수호병",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/crystal_sentinel.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "scarred_rager",
+    "displayName": "상처눈 광전사",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/scarred_rager.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "harsh_sergeant",
+    "displayName": "가혹한 하사관",
+    "regionId": "north",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/harsh_sergeant.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wind_harpy",
+    "displayName": "성난바람 하피",
+    "regionId": "north",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/wind_harpy.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "frost_elemental",
+    "displayName": "냉기 정령",
+    "regionId": "north",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/frost_elemental.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "tauren_guard",
+    "displayName": "뿔투구 성문병",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/tauren_guard.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "banner_captain",
+    "displayName": "망루의 삼열대장",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/banner_captain.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "sun_walker",
+    "displayName": "태양길잡이",
+    "regionId": "north",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/sun_walker.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "sun_protector",
+    "displayName": "새벽 교대 파수병",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/sun_protector.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "silver_champion",
+    "displayName": "서리능선 기병대장",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/silver_champion.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "big_game_hunter",
+    "displayName": "변경의 거수 사냥꾼",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/big_game_hunter.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "blood_knight",
+    "displayName": "혈기사",
+    "regionId": "north",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/blood_knight.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_gate_winch",
+    "displayName": "눈보루 성문 견인기",
+    "regionId": "north",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_gate_winch.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "the_black_knight",
+    "displayName": "흑기사",
+    "regionId": "north",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/the_black_knight.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "malygos",
+    "displayName": "극광룡 이스렌",
+    "regionId": "north",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/malygos.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "night_cat",
+    "displayName": "늑대인간 침투요원",
+    "regionId": "lost_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/night_cat.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "chaos_bomber",
+    "displayName": "수몰창고 발파공",
+    "regionId": "lost_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/chaos_bomber.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "old_brewer",
+    "displayName": "고대의 양조사",
+    "regionId": "lost_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/old_brewer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_lock_bridge",
+    "displayName": "갑문 경비조장",
+    "regionId": "lost_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_lock_bridge.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_sluice_ram",
+    "displayName": "수문 충각기",
+    "regionId": "lost_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_sluice_ram.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_marsh_back",
+    "displayName": "늪등 큰거북",
+    "regionId": "lost_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_marsh_back.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "raven_assassin",
+    "displayName": "침수회랑의 잠복자",
+    "regionId": "lost_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/raven_assassin.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "quest_adventurer",
+    "displayName": "퀘스트 중인 모험가",
+    "regionId": "lost_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/quest_adventurer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "secret_keeper",
+    "displayName": "비밀지기",
+    "regionId": "lost_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/secret_keeper.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "arcane_golem",
+    "displayName": "갑문 축전 골렘",
+    "regionId": "lost_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/arcane_golem.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "sea_giant",
+    "displayName": "바다 거인",
+    "regionId": "lost_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/sea_giant.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "captains_parrot",
+    "displayName": "선장의 앵무새",
+    "regionId": "lost_trade",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/captains_parrot.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wr1_flood_scribe",
+    "displayName": "침수 화물 기록관",
+    "regionId": "lost_trade",
+    "artAction": "개별 원화 제작",
+    "deliveryAsset": "apps/client/src/assets/original-journey-cards/wr1_flood_scribe.webp",
+    "newInPatch": true,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "harrison_jones",
+    "displayName": "인양감정사 로엔",
+    "regionId": "lost_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/harrison_jones.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "ragnaros",
+    "displayName": "봉인 화물의 잔화왕",
+    "regionId": "lost_trade",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/ragnaros.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "field_medic",
+    "displayName": "균열가의 치료사",
+    "regionId": "forbidden",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/wayrune-card-art/field_medic.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "wisp",
+    "displayName": "위습",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/wisp.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "spell_breaker",
+    "displayName": "주문파괴자",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/spell_breaker.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "stone_warden",
+    "displayName": "바위의 감시령",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/stone_warden.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "moon_priestess",
+    "displayName": "월정의 여사제",
+    "regionId": "forbidden",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/moon_priestess.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "cult_master",
+    "displayName": "이교도 지도자",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/cult_master.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "ancient_watcher",
+    "displayName": "고대의 감시자",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/ancient_watcher.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "mana_addict",
+    "displayName": "마나 중독자",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/mana_addict.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "imp_master",
+    "displayName": "임프 소환사",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/imp_master.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "wild_pyromancer",
+    "displayName": "광기의 화염술사",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/wild_pyromancer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "doomsayer",
+    "displayName": "파멸의 예언자",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/doomsayer.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "faceless_manipulator",
+    "displayName": "봉인실의 모방자",
+    "regionId": "forbidden",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/faceless_manipulator.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "molten_giant",
+    "displayName": "용암 거인",
+    "regionId": "forbidden",
+    "artAction": "기존 삽화 유지",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/molten_giant.webp",
+    "newInPatch": false,
+    "remainingRecomposition": false
+  },
+  {
+    "id": "illidan_stormrage",
+    "displayName": "불씨지기 자르엔",
+    "regionId": "forbidden",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/illidan_stormrage.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  },
+  {
+    "id": "deathwing",
+    "displayName": "마지막 봉인의 파열룡",
+    "regionId": "forbidden",
+    "artAction": "기존 원화 기반 재구성",
+    "deliveryAsset": "apps/client/src/assets/t1100-card-art/deathwing.webp",
+    "newInPatch": false,
+    "remainingRecomposition": true
+  }
+]
