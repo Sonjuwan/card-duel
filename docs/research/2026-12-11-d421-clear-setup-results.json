@@ -1,0 +1,290 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "15f6a32e7ae5402f8dd354cd45467a45253d472b93949cae49d5525a078115df",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "kt",
+  "seedBase": 95804333,
+  "planHash": "ef4c1e81c050702df882d48adc544c0ad9f6c00bc29003430cc690a6635251af",
+  "journalSha256": "5e6001e2a2528ea46a8b2d8ad2ba44ca442addd4df1018c436d8741248bd6104",
+  "comparisons": {
+    "T-K": {
+      "standard": {
+        "groups": 864,
+        "delta": 0,
+        "interval": [
+          0,
+          0
+        ],
+        "improved": 0,
+        "worsened": 0
+      },
+      "low": {
+        "groups": 282,
+        "delta": 0,
+        "interval": [
+          0,
+          0
+        ],
+        "improved": 0,
+        "worsened": 0
+      },
+      "equalCpu": {
+        "groups": 858,
+        "delta": 0,
+        "interval": [
+          0,
+          0
+        ],
+        "improved": 0,
+        "worsened": 0
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/synergy": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/control": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/legendary": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/synergy": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "groups": 54,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      },
+      "naturalClear": {
+        "groups": 359,
+        "delta": 0,
+        "interval": [
+          0,
+          0
+        ],
+        "improved": 0,
+        "worsened": 0
+      },
+      "naturalClearEqualCpu": {
+        "groups": 359,
+        "delta": 0,
+        "interval": [
+          0,
+          0
+        ],
+        "improved": 0,
+        "worsened": 0
+      }
+    }
+  },
+  "clearSetupGate": {
+    "minGroups": 300,
+    "minGain": 0.03,
+    "minStandardGroups": 840,
+    "minStandard": -0.01,
+    "maxCpuRatio": 1.1,
+    "maxP95Ms": 50
+  },
+  "timing": {
+    "K": {
+      "games": 1728,
+      "completed": 1728,
+      "points": 944.5,
+      "cpuSeconds": 955.725012,
+      "p95Ms": 16.917895000005956,
+      "firstDifferences": 395,
+      "drawSamples": 0,
+      "exposedMatches": 462,
+      "visibleClearTurns": 517
+    },
+    "T": {
+      "games": 1728,
+      "completed": 1728,
+      "points": 944.5,
+      "cpuSeconds": 950.407982,
+      "p95Ms": 16.90567699999974,
+      "firstDifferences": 18,
+      "drawSamples": 0,
+      "exposedMatches": 462,
+      "visibleClearTurns": 516
+    }
+  },
+  "standardTiming": {
+    "K": {
+      "games": 1728,
+      "completed": 1728,
+      "points": 944.5,
+      "cpuSeconds": 955.725012,
+      "p95Ms": 16.917895000005956,
+      "firstDifferences": 395,
+      "drawSamples": 0,
+      "exposedMatches": 462,
+      "visibleClearTurns": 517
+    },
+    "T": {
+      "games": 1728,
+      "completed": 1728,
+      "points": 944.5,
+      "cpuSeconds": 950.407982,
+      "p95Ms": 16.90567699999974,
+      "firstDifferences": 18,
+      "drawSamples": 0,
+      "exposedMatches": 462,
+      "visibleClearTurns": 516
+    }
+  },
+  "equalCpuSeconds": 950.407982,
+  "meetsStudyThreshold": false
+}
