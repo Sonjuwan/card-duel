@@ -13,3 +13,11 @@ node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
   /workspace/scratch/wayrune-ai-d421-mana/data/cards/v0.38.0.json \
   /workspace/scratch/wayrune-ai-d421-mana/data/designs/dec10-base/roster-v0.38.0.json
 ```
+
+## 예선 결과
+
+신규 576경기, 재사용 0경기, 모두 완주했다. 표준 144묶음의 G−P **+0.69%p**(95% 근사 −0.67~+2.06%p), 같은 CPU 한도 +0.70%p였다. 저점 46묶음의 관측 승점은 동일했다. 새 정책의 288경기 중 첫 행동이 달라진 10경기는 3건 상승·1건 하락·6건 동일이었다. 사전 개선 기준을 충족하지 못했다.
+
+시드 3100453291에서 P는 동전을 쓰고 패배했고 G는 턴을 종료하고 승리했다. 시드 1868780122에서는 같은 종류의 변화가 반대로 나타났다. 실제 재생으로 양쪽 사례를 확인했다. CPU는 P/G 177.08/178.44초, Linux p95 23.08/22.39ms였다. 같은 턴에 마나를 쓰지 못한 장면과 후속 수가 있는 장면의 테스트, Node 24 타입 검사와 엔진·연구 회귀 646건을 통과했다.
+
+[집계와 원장 해시](2026-12-11-d421-temporary-mana-results.json)
