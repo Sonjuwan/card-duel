@@ -58,3 +58,7 @@ I267에서 이미 확인한 D421을 같은 승인 풀의 별도 정책으로 켠
 완료한 K의 실제 플레이를 재생해 전장 정리 직전 재검사와 강화 후 공격 수순에서 각각 반복되는 선택 문제를 확인했다. 재검사 후보 N은 05:21:30 KST, 강화 후 공격 후보 T는 05:32:59.853 KST부터 K와 동일 조건의 독립 3,456경기를 각각 시작했다. 두 후보는 서로 다른 시드를 쓰고 효과가 독립 검증되지 않은 상태다. [N 사전 기준](https://github.com/Sonjuwan/card-duel/blob/b90d588/docs/research/2026-12-11-d421-clear-fallback.md) · [T 사전 기준](https://github.com/Sonjuwan/card-duel/blob/8edfc33/docs/research/2026-12-11-d421-clear-setup.md)
 
 05:43:59.645 KST에 공개 연속 공격 방어 X의 신규 1,728경기를 완료했다. 유효 432묶음의 전체 X−P는 +0.46%p(95% 근사 −0.09~+1.02%p, p=0.219)였고 사전 개선 기준에 미달했다. K는 독립 검증된 연구 후보, N·T는 별도 검증 중이다. [X 집계와 실제 재생](https://github.com/Sonjuwan/card-duel/blob/978e2e3/docs/research/2026-12-11-d421-visible-reply-defense.md)
+
+06:18:11.104 KST에 N, 06:22:06.784 KST에 T의 독립 3,456경기를 각각 완료했다. 실제 노출은 N 354묶음, T 359묶음으로 두 정책 모두 K 대비 0.00%p였다. 전체 864묶음의 차이도 각각 0.00%p였다. K를 유지한다. [N 결과](https://github.com/Sonjuwan/card-duel/blob/1226869/docs/research/2026-12-11-d421-clear-fallback.md) · [T 결과](https://github.com/Sonjuwan/card-duel/blob/b72549c/docs/research/2026-12-11-d421-clear-setup.md)
+
+K의 별도 적용 범위를 확인하는 전설 연구 덱 변형 독립 1,728경기를 06:18:12.745 KST, 초반 72노드 고정 상대 독립 1,728경기를 06:22:10.567 KST에 시작했다. 각각 다른 계획의 승인 v0.38.0 403종과 D421을 사용한다. [전설 덱 변형](https://github.com/Sonjuwan/card-duel/blob/8c6bcf4/docs/research/2026-12-11-d421-legendary-clear-transfer.md) · [72노드 상대](https://github.com/Sonjuwan/card-duel/blob/8964f65/docs/research/2026-12-11-d421-depth-opponent-transfer.md)
