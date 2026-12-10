@@ -366,7 +366,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
 }
 /** Difficulty changes decisions, never resources or rules. The expert searches
  * two consecutive actions in a bounded beam, then replans after the real result. */
-function openingDevelopment(position:GameState,actor:PlayerId,ids:readonly string[]):number{
+function openingDevelopment(position:GameState,actor:PlayerId,ids:readonly string[],discountLateOpening=false):number{
   const ready=new Set(ids), players=[...position.players] as GameState['players'];
   players[actor]={...players[actor],hand:players[actor].hand.filter(item=>ready.has(item.instanceId))};
   let state:GameState={...position,players,phase:'playing',activePlayer:actor};
@@ -374,6 +374,7 @@ function openingDevelopment(position:GameState,actor:PlayerId,ids:readonly strin
   const coinCard=Object.values(state.catalog).find(card=>card.kind==='coin');
   if(coin&&coinCard)players[actor].hand.push({instanceId:'__opening_coin',cardId:coinCard.id});
   for(let mana=1;mana<=3;mana++){
+    const developmentValue=(1.25+.25*(4-mana))*(discountLateOpening&&mana===3&&score===0?.5:1);
     const own=state.players[actor];
     state={...state,turn:2*mana-1+Number(actor!==position.firstPlayer)};
     own.mana=Math.max(0,mana-own.pendingOverload);own.maxMana=mana;own.pendingOverload=0;own.cardsPlayedThisTurn=0;
@@ -391,7 +392,7 @@ function openingDevelopment(position:GameState,actor:PlayerId,ids:readonly strin
         if(choice)coin=false;
       }
       if(!choice)break;
-      state=choice;score+=1.25+.25*(4-mana);
+      state=choice;score+=developmentValue;
     }
   }
   return score;
@@ -418,7 +419,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     const early=view.self.hand.some(h=>catalog[h.cardId].kind==='minion'&&catalog[h.cardId].cost<=2);
     const replace=view.self.hand.filter(h=>h.instanceId!==view.self.featuredOpeningId&&catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId);
     return [{type:'mulligan',replace:settings.research?.cardUse?researchOpeningReplacements(view,catalog,replace,settings.research.openingDeck,
-      ids=>openingDevelopment(s,actor,ids),actor):replace}];
+      ids=>openingDevelopment(s,actor,ids,settings.research?.discountLateOpening),actor):replace}];
   }
   const featured=view.self.hand.find(card=>card.instanceId===view.self.featuredOpeningId);
   if(featured){

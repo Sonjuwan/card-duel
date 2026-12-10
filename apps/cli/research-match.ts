@@ -5,15 +5,16 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-type FixedArm=typeof arms[number]|'M';
-export type Arm=typeof arms[number]|'L'|'Q';
+type FixedArm=typeof arms[number]|'M'|'T';
+export type Arm=typeof arms[number]|'L'|'Q'|'R';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:FixedArm,original:Deck,observeDraw?:(n:number)=>void):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile} as const;
   if(arm==='A')return common;
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
-  return {...common,research:{cardUse:arm==='B'||arm==='D'||(arm==='M'&&view.phase==='mulligan'),openingDeck:original.cards,
+  return {...common,research:{cardUse:arm==='B'||arm==='D'||((arm==='M'||arm==='T')&&view.phase==='mulligan'),openingDeck:original.cards,
+    ...(arm==='T'?{discountLateOpening:true}:{}),
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
 export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string) {
@@ -30,7 +31,8 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const floor=curve.filter(early).length>=6?'early-body':'first-three-turn-card';
   const lowFloor=floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
   // Route from the known original deck and the visible pre-mulligan hand only.
-  const candidateMode:FixedArm=arm==='L'?(lowFloor?'B':'A'):arm==='Q'?(lowFloor?'M':'A'):arm;
+  const candidateMode:FixedArm=arm==='L'?(lowFloor?'B':'A'):
+    arm==='Q'?(lowFloor?'M':'A'):arm==='R'?(lowFloor?'T':'A'):arm;
   const times:number[]=[];
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
   let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;reason:string}|undefined;
