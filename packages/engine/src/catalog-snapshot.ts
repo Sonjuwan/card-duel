@@ -23,7 +23,7 @@ export function snapshotBattleCatalog(catalog:Catalog):Catalog{
   if(battleSnapshots.has(catalog))return catalog;
   const immutable=snapshots.has(catalog);
   if(immutable){const cached=battleByFrozen.get(catalog);if(cached)return cached;}
-  const battle=snapshotCatalog({...catalog,...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card]))});
+  const battle=snapshotCatalog({...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card])),...catalog});
   battleSnapshots.add(battle);
   if(immutable)battleByFrozen.set(catalog,battle);
   return battle;

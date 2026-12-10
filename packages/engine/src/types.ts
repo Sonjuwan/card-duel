@@ -126,7 +126,7 @@ export type Effect =
   | { kind:'addRandomCard'; cardIds:string[]; count:number; side?:'friendly'|'enemy'|'both'; condition?:EffectCondition }
   | { kind: 'summon'; attack?:number;health?:number; cardId: string; count: number; countMax?:number; limit?:number; side?:'friendly'|'enemy'; per?:'enemyMinions'|'sourceAttack'|'missingHeroHealth'|'friendlyShields'|'deployedTypes'|'spellsPlayed'; tribe?:Tribe; plus?:number; divisor?:number; keyword?:Keyword; inheritAttack?:boolean; buffAttack?:number; buffHealth?:number; temporaryTaunt?:boolean; temporaryCharge?:boolean; condition?:EffectCondition }
   | { kind: 'summonUniqueRandom'; cardIds: string[]; buff?:{attack:number;health:number}; condition?: EffectCondition }
-  | { kind: 'summonRandom'; cardIds: string[]; condition?: EffectCondition }
+  | { kind: 'summonRandom'; cardIds: string[]; count?:number; condition?: EffectCondition }
   | { kind: 'equip'; attack: number; durability: number; cardId?:string; condition?: EffectCondition }
   | { kind: 'cancelEvent'; condition?: EffectCondition };
 export interface CardBase {
