@@ -1,0 +1,123 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {existsSync,readFileSync} from 'node:fs';
+
+const [checkpoint]=process.argv.slice(2);
+assert(checkpoint&&!existsSync(checkpoint+'.lock'),'Supply the completed trial journal.');
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const plan=JSON.parse(readFileSync(checkpoint+'.plan.json','utf8'));
+const {pool,phase,seedBase,mode,repeats,settings}=plan.identity;
+assert.equal(plan.planHash,hash(JSON.stringify(plan.identity)));
+assert.equal(pool.version,'v0.38.0');
+assert.equal(pool.activeCards,403);
+assert.equal(mode,'holdout');
+const studies={
+  ap:{seed:51629023,repeats:9,arms:['A','P'],contrasts:[['P','A']]},
+  'd421-all':{seed:53740691,repeats:9,arms:['A','B','C','D'],contrasts:[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]},
+  acf:{seed:56281037,repeats:4,arms:['A','C','F'],contrasts:[['C','A'],['F','C'],['F','A']]},
+};
+const study=studies[phase];
+assert(study);
+assert.equal(seedBase,study.seed);
+assert.equal(repeats,study.repeats);
+assert.equal(settings.nodes,36);
+const {arms,contrasts}=study;
+const hasMiracle=phase==='acf';
+const totalGroups=hasMiracle?128:144;
+const bytes=readFileSync(checkpoint);
+assert.equal(bytes.at(-1),10);
+const rows=bytes.toString('utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
+assert.equal(plan.jobs,totalGroups*2*arms.length);
+assert.equal(rows.length,plan.jobs);
+assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
+const bySeed=Map.groupBy(rows,row=>row.seed);
+assert.equal(bySeed.size,totalGroups);
+const groups=plan.cases.map(fixture=>{
+  const games=bySeed.get(fixture.seed);
+  assert.equal(games?.length,arms.length*2);
+  const seats=[0,1].map(seat=>{
+    const matched=games.filter(row=>row.seat===seat).sort((a,b)=>a.arm.localeCompare(b.arm));
+    assert.deepEqual(matched.map(row=>row.arm),arms);
+    for(const row of matched){
+      assert.equal(row.id,fixture.id);
+      assert.equal(row.style,fixture.style);
+      assert.equal(row.opponentStyle,fixture.opponentStyle);
+      assert.equal(row.key,hash(JSON.stringify([plan.planHash,row.id,row.seed,row.seat,row.arm])));
+      assert.deepEqual(row.startingHand,matched[0].startingHand);
+      assert.equal(row.lowFloor,matched[0].lowFloor);
+
+    }
+    return {low:matched[0].lowFloor,score:Object.fromEntries(matched.map(row=>[row.arm,row.score]))};
+  });
+  return {style:fixture.style+'/'+fixture.opponentStyle,deckStyle:fixture.style,hero:fixture.candidate.heroClass,
+    opponent:fixture.opponent.heroClass,seats};
+});
+const standard=groups.filter(group=>group.deckStyle!=='miracle');
+const miracle=groups.filter(group=>group.deckStyle==='miracle');
+assert.equal(standard.length,hasMiracle?64:144);
+assert.equal(miracle.length,hasMiracle?64:0);
+const matchups=Map.groupBy(standard,group=>group.style);
+assert.equal(matchups.size,16);
+for(const matchup of matchups.values()){
+  assert.equal(matchup.length,repeats);
+  if(!hasMiracle){
+    assert.equal(new Set(matchup.map(group=>group.hero)).size,9);
+    assert.equal(new Set(matchup.map(group=>group.opponent)).size,9);
+  }
+}
+if(hasMiracle)assert.deepEqual([...Map.groupBy(miracle,group=>group.style).values()].map(group=>group.length),[16,16,16,16]);
+const sum=values=>values.reduce((total,value)=>total+value,0);
+const mean=values=>values.length?sum(values)/values.length:null;
+function paired(groups,[a,b],low=false){
+  const values=groups.flatMap(({seats})=>{
+    const scored=seats.filter(seat=>(!low||seat.low)&&seat.score[a]!==null&&seat.score[b]!==null);
+    return scored.length>=(low?1:2)?[mean(scored.map(seat=>seat.score[a]-seat.score[b]))]:[];
+  });
+  const count=values.length,delta=mean(values);
+  const radius=count>1?1.96*Math.sqrt(sum(values.map(value=>(value-delta)**2))/(count*(count-1))):null;
+  return {groups:count,delta,interval:radius===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)],
+    improved:values.filter(value=>value>0).length,worsened:values.filter(value=>value<0).length};
+}
+function metrics(input){
+  return Object.fromEntries(arms.map(arm=>{
+  const matches=input.filter(row=>row.arm===arm);
+  const times=matches.flatMap(row=>row.times).sort((a,b)=>a-b);
+  const finished=matches.filter(row=>row.score!==null);
+  return [arm,{games:matches.length,completed:finished.length,points:sum(finished.map(row=>row.score)),
+    cpuSeconds:sum(matches.map(row=>row.cpuMicros))/1e6,
+    p95Ms:times[Math.ceil(.95*times.length)-1],
+    firstDifferences:matches.filter(row=>row.firstDifference).length,drawSamples:sum(matches.map(row=>row.sampleCalls))}];
+  }));
+}
+const timing=metrics(rows);
+const standardRows=rows.filter(row=>row.style!=='miracle');
+const miracleRows=rows.filter(row=>row.style==='miracle');
+function cpuMatched(input,selectedGroups){
+  const limit=Math.min(...arms.map(arm=>sum(input.filter(row=>row.arm===arm).map(row=>row.cpuMicros))));
+  const spent=new Map(arms.map(arm=>[arm,0]));
+  const within=new Set();
+  for(const row of input){
+    const cost=spent.get(row.arm)+row.cpuMicros;
+    spent.set(row.arm,cost);
+    if(cost<=limit)within.add([row.seed,row.seat,row.arm].join('/'));
+  }
+  const fixed=groups.map((group,index)=>({...group,seats:group.seats.map((seat,side)=>({
+    ...seat,score:Object.fromEntries(arms.map(arm=>[arm,within.has([plan.cases[index].seed,side,arm].join('/'))?seat.score[arm]:null])),
+  }))}));
+  return {seconds:limit/1e6,groups:fixed.filter(group=>selectedGroups.has(group.deckStyle))};
+}
+const standardCpu=cpuMatched(standardRows,new Set(standard.map(group=>group.deckStyle)));
+const miracleCpu=hasMiracle?cpuMatched(miracleRows,new Set(['miracle'])):null;
+const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-'),{
+  standard:paired(standard,contrast),low:paired(standard,contrast,true),equalCpu:paired(standardCpu.groups,contrast),
+  matchups:Object.fromEntries([...matchups].map(([name,groups])=>[name,paired(groups,contrast)])),
+  ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
+}]));
+const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'];
+const meetsStudyThreshold=phase==='ap'
+  ?pairedEndTurn.groups>=140&&pairedEndTurn.delta>=.02&&pairedEndTurn.interval[0]>0
+  :hasMiracle?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
+    &&draw.standard.delta!==null&&draw.standard.delta>=-.05:false;
+console.log(JSON.stringify({pool,phase,seedBase,planHash:plan.planHash,journalSha256:hash(bytes),
+  comparisons,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),meetsStudyThreshold},null,2));
