@@ -27,7 +27,9 @@ export function selectPool(root:string,pool:ResearchPool,inventory?:Inventory,so
   if(existsSync(join(root,'research.lock')))throw Error('Stop research before changing the active card environment.');
   const previous=current(root),folder=dir(root,pool.id),paths=pathFor(folder);
   const previousEnv=previous?load(root,previous):undefined;
-  const ancestor=previousEnv?readPool(pathFor(dir(root,previousEnv.id))):undefined;
+  const priorFiles=previousEnv?pathFor(dir(root,previousEnv.id)):undefined;
+  const ancestor=priorFiles?{cards:read<ResearchPool['cards']>(priorFiles.catalog),
+    active:new Set(read<ResearchPool['roster']>(priorFiles.roster).cardIds)}:undefined;
   const carried=inventory??previousEnv?.inventory??read<Inventory>(fileURLToPath(new URL('../../data/designs/dec10-base/research-inventory.json',import.meta.url)));
   if(!existsSync(join(folder,'environment.json'))){
     mkdirSync(folder,{recursive:true});
@@ -65,8 +67,8 @@ export function selectPool(root:string,pool:ResearchPool,inventory?:Inventory,so
   return load(root,pool.id);
 }
 
-type Stage={name:string;phase?:string;mode?:string;seed:number};
-const initial:Stage[]=[{name:'roles',phase:'ab',seed:120010},{name:'draw',phase:'ac',seed:320010},
+type Stage={name:string;phase?:string;mode?:string;seed:number;repeats?:number};
+const initial:Stage[]=[{name:'baseline',phase:'a',seed:100010},{name:'roles',phase:'ab',seed:120010},{name:'draw',phase:'ac',seed:320010},
   {name:'baseline-and-candidates',phase:'all',mode:'holdout',seed:931221}];
 const gameFile=(work:string,name:string)=>join(work,name+'.jsonl');
 const alive=(pid:number)=>{try{process.kill(pid,0);return true;}catch(error){return (error as NodeJS.ErrnoException).code!=='ESRCH';}};
@@ -94,6 +96,14 @@ export async function runSession(root:string,batch=4,maxBatches=Infinity) {
     if(existsSync(stop))unlinkSync(stop);
     const planPath=join(work,'plan.json');
     const plan=existsSync(planPath)?read<Stage[]>(planPath):initial.map(stage=>({...stage}));
+    const pairPath=join(work,'inherited-pair.json');
+    const ready=Object.values(load(root,id).decks).filter(item=>item.state==='ready').map(item=>item.deck);
+    if(!existsSync(pairPath)&&ready.length>=2)atomic(pairPath,{candidate:ready[0],opponent:ready[1]});
+    if(!existsSync(planPath)&&existsSync(pairPath)){
+      plan.splice(1,0,{name:'inherited-baseline',phase:'a',mode:'inherited',seed:101010,repeats:4});
+      plan.push({name:'inherited-validation',mode:'inherited',seed:994121,repeats:8});
+    }
+    if(!existsSync(planPath))atomic(planPath,plan);
     for(let cursor=0,count=0;count<maxBatches&&!existsSync(stop);){
       const stage=plan[cursor],report=join(work,stage.name+'.json'),checkpoint=gameFile(work,stage.name);
       const before=existsSync(report)?read<{target:number;newGames:number;reused:number}>(report):undefined;
@@ -115,7 +125,8 @@ export async function runSession(root:string,batch=4,maxBatches=Infinity) {
       }
       if(existsSync(checkpoint+'.lock'))recoverLock(checkpoint+'.lock');
       const args=[entry,'--catalog',paths.catalog,'--roster',paths.roster,'--seed',String(stage.seed),'--batch',String(batch),
-        '--checkpoint',checkpoint,'--stop-file',stop,'--phase',stage.phase??'all','--mode',stage.mode??'development'];
+        '--checkpoint',checkpoint,'--stop-file',stop,'--phase',stage.phase??'all','--mode',stage.mode??'development',
+        ...(stage.repeats?['--repeats',String(stage.repeats)]:[]),...(stage.mode==='inherited'?['--deck-pair',pairPath]:[])];
       const result=await new Promise<string>((done,failed)=>{
         const child=spawn(process.execPath,args,{stdio:['ignore','pipe','inherit']});
         childPid=child.pid;

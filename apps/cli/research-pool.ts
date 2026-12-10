@@ -3,7 +3,8 @@ import {readdirSync,readFileSync} from 'node:fs';
 import {createCatalog,HERO_CLASSES,strategicDeck,validateDeck} from '../../packages/engine/src/index.ts';
 import type {Card,Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
 
-export const programVersion = '1.0.0';
+const program = JSON.parse(readFileSync(new URL('../../research-program.json', import.meta.url),'utf8')) as {version:string};
+export const programVersion = program.version;
 export const hash = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 const root = new URL('../../', import.meta.url);
 const bundled = {catalog:new URL('data/cards/v0.36.0.json',root),roster:new URL('data/designs/dec10-base/roster.json',root)};

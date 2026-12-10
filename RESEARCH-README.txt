@@ -1,4 +1,4 @@
-WAYRUNE AI Approved Pool Research 1.0.0
+WAYRUNE AI Approved Pool Research 1.0.1
 Windows with Node.js 24.x. No npm install or API key is needed.
 
 Extract the whole ZIP. Run START-APPROVED-RESEARCH.cmd.
