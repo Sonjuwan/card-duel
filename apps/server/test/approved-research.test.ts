@@ -134,13 +134,16 @@ test('one draw target per card preserves the eligible choice instead of resampli
   board(current,1,'river_lizard');
   board(current,1,'stone_warden');
   const view=getPlayerView(current,0);
-  const counts=(mode:'C'|'F')=>{
+  const counts=(mode:'C'|'F'|'H')=>{
     const sizes:number[]=[];
     rankBotActions(view,pool.catalog,0,25,researchOptions(view,mode,deck('rogue'),size=>sizes.push(size),true));
     return sizes;
   };
   assert(counts('C').length>1);
   assert.deepEqual(counts('F'),[3]);
+  assert.deepEqual(counts('H'),[3]);
+  assert.equal(researchOptions(view,'H',deck('rogue')).research?.preserveDrawContinuation,true);
+  assert.equal(researchOptions(view,'F',deck('rogue')).research?.preserveDrawContinuation,false);
 });
 
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{

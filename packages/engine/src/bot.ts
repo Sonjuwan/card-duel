@@ -266,6 +266,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)frontier.push(node);
   }
   if(settings.decision)settings.decision.legalActions=best.size;
+  const drawValueChange=new Map<Action,number>();
   if(sampleable && pool){
     const drawRoots=[...best.values()].filter(node=>node.state.players[actor].deck.length<ownDeck.length
       &&mayDrawWhenPlayed(s,actor,node.first));
@@ -279,9 +280,27 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       }
       sampleRoots=[...bestByCard.values()];
     }
-    const sampleCount=3, followups=2, sampleCost=sampleCount*(1+followups);
+    const sampleCount=3, followups=2;
+    const preserve=settings.research?.preserveDrawContinuation;
+    const sampleCost=sampleCount*(1+followups)+(preserve?followups:0);
+    const continuationValue=(outcome:GameState)=>{
+      let score=outcome.phase==='finished'&&outcome.winner===actor?base+16:weightedValue(outcome,actor,w,adaptive);
+      if(outcome.phase==='playing'&&outcome.activePlayer===actor&&!outcome.pendingChoice){
+        const available=getOptions(outcome).filter(action=>action.type!=='endTurn');
+        const newPlays=available.filter(action=>action.type==='playCard'&&!known.has(action.instanceId));
+        const actions=[...newPlays,...available.filter(action=>!newPlays.includes(action))].slice(0,followups);
+        for(const action of actions){
+          if(expired())break;
+          used++;
+          const after=legalResult(outcome,actor,action);
+          if(after&&after.rng===s.rng)score=Math.max(score,after.phase==='finished'&&after.winner===actor?base+16:weightedValue(after,actor,w,adaptive));
+        }
+      }
+      return score;
+    };
     for(const node of sampleRoots){
       if(rootLimit-used<sampleCost||expired())break;
+      if(preserve&&node.state.rng!==s.rng)continue;
       const drawn=ownDeck.length-node.state.players[actor].deck.length;
       const scores:number[]=[];
       for(let sample=0;sample<sampleCount&&!expired();sample++){
@@ -291,26 +310,19 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         used++;
         const outcome=legalResult({...s,players},actor,node.first);
         if(!outcome||outcome.rng!==s.rng)break;
-        let score=outcome.phase==='finished'&&outcome.winner===actor?base+16:weightedValue(outcome,actor,w,adaptive);
-        if(outcome.phase==='playing'&&outcome.activePlayer===actor&&!outcome.pendingChoice){
-          const available=getOptions(outcome).filter(action=>action.type!=='endTurn');
-          const newPlays=available.filter(action=>action.type==='playCard'&&!known.has(action.instanceId));
-          const actions=[...newPlays,...available.filter(action=>!newPlays.includes(action))].slice(0,followups);
-          for(const action of actions){
-            if(expired())break;
-            used++;
-            const after=legalResult(outcome,actor,action);
-            if(after&&after.rng===s.rng)score=Math.max(score,after.phase==='finished'&&after.winner===actor?base+16:weightedValue(after,actor,w,adaptive));
-          }
-        }
-        scores.push(score+node.bonus);
+        scores.push(continuationValue(outcome)+node.bonus);
       }
       settings.research?.observeDraw?.(scores.length);
       if(scores.length===sampleCount&&!expired()){
         const value=scores.reduce((sum,score)=>sum+score,0)/sampleCount;
-        best.set(node.first,{...node,value,rank:value});
-        // A placeholder draw must not overwrite the fixed-target sample average.
-        frontier=frontier.filter(branch=>branch.first!==node.first);
+        if(preserve){
+          const reference=continuationValue(node.state)+node.bonus;
+          if(!expired())drawValueChange.set(node.first,value-reference);
+        }else{
+          best.set(node.first,{...node,value,rank:value});
+          // A placeholder draw must not overwrite the fixed-target sample average.
+          frontier=frontier.filter(branch=>branch.first!==node.first);
+        }
       }
     }
   }
@@ -342,7 +354,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     }
     frontier=breadth(next);
   }
-  const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
+  const ranked=[...best.values()].map(node=>{
+    const change=drawValueChange.get(node.first);
+    return change===undefined?node:{...node,value:node.value+change};
+  }).sort((a,b)=>b.value-a.value);
   const responses=Math.min(settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),cap=(x:number)=>Math.max(-14,x),sampleSalts=difficulty>=20?[43,991]:[43];

@@ -5,15 +5,15 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'F';
+export type Arm=typeof arms[number]|'P'|'F'|'H';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile,...(endTurnD421||arm==='P'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P')return common;
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
-  return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,oneDrawTargetPerCard:arm==='F',
-    ...((arm==='C'||arm==='D'||arm==='F')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
+  return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,oneDrawTargetPerCard:arm==='F'||arm==='H',preserveDrawContinuation:arm==='H',
+    ...((arm==='C'||arm==='D'||arm==='F'||arm==='H')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
 export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
