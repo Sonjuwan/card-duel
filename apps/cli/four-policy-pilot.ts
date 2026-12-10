@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -30,11 +30,12 @@ const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const faceReach=phase==='kreach';
 const aggroTempoCross=phase==='aggro-tempo-cross';
+const aggroOpening=phase==='aggro-opening-b';
 const legendaryClear=phase==='pkl'||pairedClear;
 const visibleClear=controlledClear||naturalClear||legendaryClear;
-const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear||faceReach||aggroTempoCross;
+const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear||faceReach||aggroTempoCross||aggroOpening;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
+const expectedRepeats=aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
 if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -42,11 +43,11 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:pairedClear?['K','Pair']:faceReach?['K','Reach']:visibleClear?['P','K']:arms;
+const selectedArms:readonly Arm[]=aggroOpening?['P','BM']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:pairedClear?['K','Pair']:faceReach?['K','Reach']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
-const studyStyles=aggroTempoCross?['aggression'] as const:styles;
-const studyOpponents=legendaryClear||aggroTempoCross?['legendary'] as const:styles;
+const studyStyles=aggroTempoCross||aggroOpening?['aggression'] as const:styles;
+const studyOpponents=legendaryClear||aggroTempoCross||aggroOpening?['legendary'] as const:styles;
 type Fixture={id:string;seed:number;candidate:Deck;variant?:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;clearExposure?:true};
 const tempoSwap=aggroTempoCross?aggressionTempoSwap(pool):undefined;
 function studyDeck(hero:HeroClass,style:DeckStyle,seed:number):Pick<Fixture,'candidate'|'variant'>{
@@ -59,7 +60,7 @@ function studyDeck(hero:HeroClass,style:DeckStyle,seed:number):Pick<Fixture,'can
   throw Error('Unable to generate an eligible aggression tempo-swap fixture.');
 }
 const inheritedPath=value('--deck-pair');
-if((legendaryClear||faceReach||aggroTempoCross)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
+if((legendaryClear||faceReach||aggroTempoCross||aggroOpening)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
 const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
 if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}
@@ -75,10 +76,10 @@ const cases:Fixture[]=inherited
       const opp=styles.indexOf(opponentStyle);
       const id=style+'/'+opponentStyle+'/'+repeat;
       const ownHero=nineClasses?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
-      const opponentRotation=aggroTempoCross?Math.floor(repeat/HERO_CLASSES.length):1+opp;
+      const opponentRotation=aggroTempoCross||aggroOpening?Math.floor(repeat/HERO_CLASSES.length):1+opp;
       const opponentHero=nineClasses?HERO_CLASSES[(repeat+opponentRotation)%HERO_CLASSES.length]:opposingHeroes[opp];
-      const ownSeed=seedBase+index*991+(nineClasses?repeat*9349:0);
-      const opponentSeed=seedBase+opp*613+73+(nineClasses?repeat*12647:0);
+      const ownSeed=seedBase+index*991+(aggroOpening?repeat*196613:nineClasses?repeat*9349:0);
+      const opponentSeed=seedBase+opp*613+73+(aggroOpening?HERO_CLASSES.indexOf(opponentHero)*12647:nineClasses?repeat*12647:0);
       return {id,seed:(seedBase+Math.imul(index*studyOpponents.length*repeats+studyIndex*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
         ...studyDeck(ownHero,style,ownSeed),opponent:legendaryClear
           ?legendaryDeckWithStartClear(pool,opponentHero,opponentSeed):planPolicy(opponentHero,opponentStyle,opponentSeed)};
@@ -202,7 +203,7 @@ function compare(next:string,previous:string,input:Row[],low=false){
   return {comparison:next+'-'+previous,pairs:values.length,delta,
     interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
 }
-const contrasts=aggroTempoCross?[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]:mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
+const contrasts=aggroOpening?[['BM','P']]:aggroTempoCross?[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]:mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
   :phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:pairedClear?[['Pair','K']]:faceReach?[['Reach','K']]:visibleClear?[['K','P']]
   :[['B','A'],['C','A'],['D','B'],['D','C']];
 const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
