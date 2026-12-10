@@ -49,3 +49,15 @@ node scripts/run-approved-hour-slot.mjs /workspace/scratch/wayrune-ai-nine-class
 다음 회차에서는 아래 연구 문서와 비공개 원장을 함께 확인한다. 완료된 대진은 새로 실행하지 않는다. 새 후보는 9직업 결과와 같은 손에서 달라진 실제 초반 행동을 대조한 뒤 정한다.
 
 [완료한 Q 비교](https://github.com/Sonjuwan/card-duel/blob/3292400ab0aebfffc2ae51b3c84adf14a3647672/docs/research/2026-12-11-opening-nine-class-transfer.md) · [A/Q/R](https://github.com/Sonjuwan/card-duel/blob/codex/ai-opening-early-tempo/docs/research/2026-12-11-opening-early-tempo.md) · [A/Q/S](https://github.com/Sonjuwan/card-duel/blob/codex/ai-opening-draw-odds/docs/research/2026-12-11-opening-draw-odds.md)
+
+### 12-11 01시 회차의 v0.38.0 패치 이어가기
+
+v0.36.0의 Q, R, S, V 신규 실험을 완료해 A를 유지했다. R의 304경기 정상 중지 및 560경기 이어쓰기를 검증했다. 공식 v0.406.0에서 승인된 D417 전투 변경을 별도 연구 환경으로 만들고, 이전 연구의 역할·정책·가설·장면과 덱을 승계했다. 새 환경의 A 기준선 136경기와 독립 비교는 이전 환경에 합산하지 않는다.
+
+| v0.38.0 계획 | 원장 | 재개 문서 |
+| --- | --- | --- |
+| A 기준선, 완료 | `d417-patch-baseline-34061801.jsonl` | [기준선과 승계](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d417-patch-continuity/docs/research/2026-12-11-d417-patch-baseline.md) |
+| A/B/C/D 예선 | `d417-patch-abc-d-36461093.jsonl` | [네 정책](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d417-patch-continuity/docs/research/2026-12-11-d417-patch-baseline.md#별도-abcd-예선) |
+| 9직업 A/Q 이전 검증 | `d417-opening-transfer-38641253.jsonl` | [저점 멀리건](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d417-opening-transfer/docs/research/2026-12-11-d417-opening-transfer.md) |
+
+새 카드 환경은 승인 v0.38.0 카탈로그와 편성 파일 둘 다 명시해 연다. 해시·시드·게임 키가 맞는 기존 체크포인트를 이어간다. 예약 활성과 다음 발생 시각은 설정 상태다. 실제 시작과 저장은 로컬 실행기 기록과 경기 원장으로 확인한다.
