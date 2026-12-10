@@ -1,0 +1,95 @@
+{
+  "baseline": {
+    "pool": {
+      "programVersion": "1.0.1",
+      "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+      "policyHash": "5b490a3a79fbd6a06c091dffc9dcdc2a4ee958274428e6bd82584322c684ed6d",
+      "version": "v0.38.0",
+      "activeCards": 403,
+      "definitions": 632,
+      "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+      "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+    },
+    "phase": "a",
+    "seedBase": 34061801,
+    "planHash": "d21716134e34aadcde4fca05d817714d9db75945084bdab3217e3548e6c52c68",
+    "journalSha256": "2b99a27a4ab9aaf444df106e2111639111d41898ffe9ab17f658951496335ee9",
+    "standard": {
+      "A": {
+        "games": 128,
+        "completed": 127,
+        "points": 75,
+        "cpuSeconds": 102.012116,
+        "p95Ms": 29.01604099999531,
+        "firstDifferences": 0
+      }
+    },
+    "miracle": {
+      "A": {
+        "games": 8,
+        "completed": 8,
+        "points": 3,
+        "cpuSeconds": 6.706236,
+        "p95Ms": 31.05720099998871,
+        "firstDifferences": 0
+      }
+    },
+    "comparisons": {},
+    "promotion": "unreviewed"
+  },
+  "mechanics": {
+    "lanceDamage": 7,
+    "crystalLoss": 1,
+    "totemSpaces": [
+      0,
+      1,
+      2
+    ],
+    "flameStats": [
+      0,
+      2
+    ],
+    "endTurnDamage": 1
+  },
+  "continuity": {
+    "parent": {
+      "programVersion": "1.0.1",
+      "rulesHash": "9e3fe03947fd615f1d2c7edb41338cbd06c18cd297afe40cd87a3aa0f9a49b4e",
+      "policyHash": "5b490a3a79fbd6a06c091dffc9dcdc2a4ee958274428e6bd82584322c684ed6d",
+      "version": "v0.36.0",
+      "activeCards": 403,
+      "definitions": 632,
+      "catalogHash": "15cc022aa6f2307a8e0c8a4fd7cac2fcdb7a0c000a74e129c2ec533f2c9f30c5",
+      "rosterHash": "f96919a58882fb94107c8162a814d3b31da9b5f9ae50b8051222b37dbfce5f89"
+    },
+    "child": {
+      "programVersion": "1.0.1",
+      "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+      "policyHash": "5b490a3a79fbd6a06c091dffc9dcdc2a4ee958274428e6bd82584322c684ed6d",
+      "version": "v0.38.0",
+      "activeCards": 403,
+      "definitions": 632,
+      "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+      "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+    },
+    "parentSnapshot": "3bf1f3d531534e0a17c8926dd2510f34f11d0ccfc206d7f61f0b3913f9821d33",
+    "childSnapshot": "93534d14ea520219bdb800f7346178864bcb984343c29e88f66b21fba54acd26",
+    "preservedInventory": [
+      "policies",
+      "roles",
+      "decks",
+      "hypotheses",
+      "scenarios"
+    ],
+    "ready": 2,
+    "rebuild": 7,
+    "originalCatalogAndRosterHashesMatch": true,
+    "changedActive": [
+      "totem_resilience",
+      "shadow_lance"
+    ],
+    "activeWeightsRecomputed": 403
+  },
+  "newGames": 136,
+  "reused": 0
+}
