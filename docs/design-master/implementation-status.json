@@ -4517,6 +4517,33 @@
       "pending": [
         "저점·상성 표본, 장면 전수, 실제 사용자 기기"
       ]
+    },
+    {
+      "id": "I264",
+      "decisionId": "D413",
+      "taskIds": [
+        "T156",
+        "T158"
+      ],
+      "state": "IN_PROGRESS",
+      "observed": "2026-12-11",
+      "area": "공개 모험 진입·비공식판 수집",
+      "scope": "홈과 9지역, 135개 조우, 후보 확률 및 직업 XP, 보상과 오프라인 복원",
+      "evidence": "verification/2026-12-11/adventure-collection/README.md",
+      "candidate": {
+        "branch": "codex/t156-regional-adventure",
+        "sourceCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
+        "build": {
+          "version": "0.404.1",
+          "release": "a251567562d2ac193308c8767b20e45ed37234d8a4b68de0fc39f539e0ad7792"
+        },
+        "evidence": "verification/2026-12-11/adventure-collection/README.md"
+      },
+      "pending": [
+        "다른 덱·시드의 역전 재현과 전용덱 편성 검토",
+        "실물 Android Chrome·iPhone Safari",
+        "정식 수치·이전 정책 통합과 공개 검증"
+      ]
     }
   ]
 }

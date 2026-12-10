@@ -1,0 +1,4669 @@
+{
+  "difficulty": 15,
+  "nodeLimit": 18,
+  "turnCap": 55,
+  "player": {
+    "heroClass": "mage",
+    "cards": [
+      "starlight_barrage",
+      "starlight_barrage",
+      "mirage_patrol",
+      "mirage_patrol",
+      "ice_shard",
+      "ice_shard",
+      "arcane_notes",
+      "arcane_notes",
+      "flame_sphere",
+      "flame_sphere",
+      "sheep_hex",
+      "sheep_hex",
+      "flame_tide",
+      "flame_tide",
+      "reef_scout",
+      "reef_scout",
+      "river_lizard",
+      "river_lizard",
+      "reef_guard",
+      "reef_guard",
+      "tower_mage",
+      "tower_mage",
+      "iron_bear",
+      "iron_bear",
+      "cave_mage",
+      "cave_mage",
+      "citadel_knight",
+      "citadel_knight",
+      "ogre",
+      "ogre"
+    ]
+  },
+  "elapsedMs": 101877.000942,
+  "table": [
+    {
+      "id": "grassroad",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0.3333333333333333
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0.25
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.3333333333333333
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0
+        }
+      ],
+      "reversals": [
+        [
+          "common",
+          "rare"
+        ],
+        [
+          "epic",
+          "legendary"
+        ]
+      ]
+    },
+    {
+      "id": "woodpath",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0.125
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.5
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0
+        }
+      ],
+      "reversals": [
+        [
+          "epic",
+          "legendary"
+        ]
+      ]
+    },
+    {
+      "id": "mountain_trade",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0.16666666666666666
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0.5
+        }
+      ],
+      "reversals": [
+        [
+          "common",
+          "rare"
+        ]
+      ]
+    },
+    {
+      "id": "coast",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0.25
+        }
+      ],
+      "reversals": []
+    },
+    {
+      "id": "abandoned",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0.25
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0.375
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.5
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0.5
+        }
+      ],
+      "reversals": []
+    },
+    {
+      "id": "dragon_trail",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0.3333333333333333
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0.5
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.3333333333333333
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0.5
+        }
+      ],
+      "reversals": [
+        [
+          "rare",
+          "epic"
+        ]
+      ]
+    },
+    {
+      "id": "north",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0.25
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0.25
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.3333333333333333
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0
+        }
+      ],
+      "reversals": [
+        [
+          "epic",
+          "legendary"
+        ]
+      ]
+    },
+    {
+      "id": "lost_trade",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0.16666666666666666
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0.25
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.5
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0.25
+        }
+      ],
+      "reversals": [
+        [
+          "epic",
+          "legendary"
+        ]
+      ]
+    },
+    {
+      "id": "forbidden",
+      "tiers": [
+        {
+          "rarity": "common",
+          "matches": 12,
+          "completed": 12,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "rare",
+          "matches": 8,
+          "completed": 8,
+          "opponentScore": 0
+        },
+        {
+          "rarity": "epic",
+          "matches": 6,
+          "completed": 6,
+          "opponentScore": 0.16666666666666666
+        },
+        {
+          "rarity": "legendary",
+          "matches": 4,
+          "completed": 4,
+          "opponentScore": 0.25
+        }
+      ],
+      "reversals": []
+    }
+  ],
+  "rows": [
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__harvest_golem",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 34,
+      "actions": 148,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__harvest_golem",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 85,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__silver_squire",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 25,
+      "actions": 119,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__silver_squire",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 75,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__young_brewer",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 71,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__young_brewer",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 14,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__wr1_ash_finch",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 23,
+      "actions": 93,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__wr1_ash_finch",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 70,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__wr1_reed_rope",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 25,
+      "actions": 111,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__wr1_reed_rope",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__silver_knight",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 83,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__silver_knight",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 76,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__angry_chicken",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 13,
+      "actions": 50,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__angry_chicken",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 16,
+      "actions": 58,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__young_priestess",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 82,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__young_priestess",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 100,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__light_warden",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 80,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__light_warden",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 31,
+      "actions": 120,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__knife_juggler",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__knife_juggler",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__wr1_toll_ringer",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__wr1_toll_ringer",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 77,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__elite_tauren_chieftain",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 63,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__elite_tauren_chieftain",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 24,
+      "actions": 95,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__hungry_crab",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 13,
+      "actions": 49,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__hungry_crab",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 66,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__hogger",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 98,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__hogger",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 91,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": false
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__leeroy_jenkins",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 34,
+      "actions": 139,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "grassroad",
+      "encounterId": "grassroad__leeroy_jenkins",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 31847,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 35,
+      "actions": 129,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__pack_wolf",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 73,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__pack_wolf",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 53,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__silent_owl",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 79,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__silent_owl",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 66,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__jungle_cat",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 69,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__jungle_cat",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 46,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__jungle_tiger",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__jungle_tiger",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 70,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__wr1_reed_moth",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 64,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__wr1_reed_moth",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 52,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__wr1_ferry_elk",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 85,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__wr1_ferry_elk",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 58,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__venom_snake",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 13,
+      "actions": 43,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__venom_snake",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 60,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__stampede_kodo",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 77,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__stampede_kodo",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 31,
+      "actions": 113,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__tiny_summoner",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 83,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__tiny_summoner",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 92,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__injured_sword",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 67,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__injured_sword",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 69,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__king_mukla",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__king_mukla",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 65,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__the_beast",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 14,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__the_beast",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 16,
+      "actions": 56,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__wr1_bell_hart",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 19,
+      "actions": 66,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__wr1_bell_hart",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 30,
+      "actions": 117,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__cairne_bloodhoof",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 62,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__cairne_bloodhoof",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 62,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__ysera",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 48,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "woodpath",
+      "encounterId": "woodpath__ysera",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 33876,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 78,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__weapon_smith",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__weapon_smith",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 56,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__venture_merc",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__venture_merc",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__iron_dwarf",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 59,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__iron_dwarf",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 62,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_kiln_guard",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 19,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_kiln_guard",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 98,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_ridge_ox",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 14,
+      "actions": 44,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_ridge_ox",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 11,
+      "actions": 42,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_chalk_warden",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 82,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_chalk_warden",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 26,
+      "actions": 100,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__auctioneer",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 58,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__auctioneer",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 93,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__master_smith",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__master_smith",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 41,
+      "actions": 162,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__alarm_bot",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 106,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__alarm_bot",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 27,
+      "actions": 102,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__demolisher",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 105,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__demolisher",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 35,
+      "actions": 139,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__mountain_giant",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__mountain_giant",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 82,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__gelbin_mekkatorque",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 79,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__gelbin_mekkatorque",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 27,
+      "actions": 106,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_glass_wing",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 14,
+      "actions": 53,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__wr1_glass_wing",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 27,
+      "actions": 109,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__tinkmaster_overspark",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 51,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__tinkmaster_overspark",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 28,
+      "actions": 91,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__baron_geddon",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 49,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "mountain_trade",
+      "encounterId": "mountain_trade__baron_geddon",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 35905,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 30,
+      "actions": 111,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__blade_raider",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 65,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__blade_raider",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 69,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__deckhand",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 107,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__deckhand",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 68,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__blood_raider",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 105,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__blood_raider",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 74,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_shoal_runner",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 94,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_shoal_runner",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 48,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_ford_smith",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 86,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_ford_smith",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 52,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_flint_diver",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_flint_diver",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__cold_oracle",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 73,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__cold_oracle",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 56,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__cold_seer",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 71,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__cold_seer",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 13,
+      "actions": 51,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__tide_caller",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 89,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__tide_caller",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 75,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__blood_corsair",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 97,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__blood_corsair",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 62,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__murloc_warleader",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__murloc_warleader",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 51,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__southsea_captain",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 80,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__southsea_captain",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 67,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__captain_greenskin",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 38,
+      "actions": 137,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__captain_greenskin",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 60,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__old_murk_eye",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 53,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__old_murk_eye",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 51,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_ferry_roha",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 23,
+      "actions": 82,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "coast",
+      "encounterId": "coast__wr1_ferry_roha",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 37934,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 79,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__courier",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 27,
+      "actions": 120,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__courier",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 101,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__battle_watcher",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__battle_watcher",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 28,
+      "actions": 114,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__pain_scholar",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 63,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__pain_scholar",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 27,
+      "actions": 116,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__plague_gnome",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 94,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__plague_gnome",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 101,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__heavy_shield",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 41,
+      "actions": 159,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__heavy_shield",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 104,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__raging_wolf",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 78,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__raging_wolf",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 106,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__abomination",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 23,
+      "actions": 82,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__abomination",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 84,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__mad_alchemist",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 39,
+      "actions": 155,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__mad_alchemist",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 29,
+      "actions": 109,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__tax_collector",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 63,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__tax_collector",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 93,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__crowd_recruiter",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 25,
+      "actions": 98,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__crowd_recruiter",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 29,
+      "actions": 110,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__wr1_weir_keeper",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 58,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__wr1_weir_keeper",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 22,
+      "actions": 86,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__wr1_lamp_keeper",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 70,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__wr1_lamp_keeper",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 108,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__nat_pagle",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 23,
+      "actions": 92,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__nat_pagle",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 28,
+      "actions": 118,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__bloodmage_thalnos",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__bloodmage_thalnos",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 18,
+      "actions": 71,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__sylvanas_windrunner",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 21,
+      "actions": 73,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "abandoned",
+      "encounterId": "abandoned__sylvanas_windrunner",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 39963,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 79,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__fen_creeper",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 30,
+      "actions": 113,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__fen_creeper",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 20,
+      "actions": 67,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__young_hawk",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__young_hawk",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__scarlet_knight",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 97,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__scarlet_knight",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 20,
+      "actions": 76,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__wind_farseer",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 85,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__wind_farseer",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 20,
+      "actions": 70,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__faerie_drake",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 103,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__faerie_drake",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 22,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__wr1_ember_carrier",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 66,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__wr1_ember_carrier",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 58,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__twilight_drake",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 25,
+      "actions": 86,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__twilight_drake",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__azure_drake",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 27,
+      "actions": 95,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__azure_drake",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 64,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__ancient_mage",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 29,
+      "actions": 111,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__ancient_mage",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 22,
+      "actions": 74,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__violet_teacher",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 28,
+      "actions": 108,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__violet_teacher",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 25,
+      "actions": 96,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": false
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__lorewalker_cho",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 83,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__lorewalker_cho",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 37,
+      "actions": 142,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__gruul",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 27,
+      "actions": 102,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__gruul",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 20,
+      "actions": 61,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": false
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__millhouse_manastorm",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 32,
+      "actions": 136,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__millhouse_manastorm",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 27,
+      "actions": 106,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__alexstrasza",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 53,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__alexstrasza",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 43,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__onyxia",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 21,
+      "actions": 73,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "dragon_trail",
+      "encounterId": "dragon_trail__onyxia",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 41992,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 26,
+      "actions": 93,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__crystal_sentinel",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 94,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__crystal_sentinel",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 95,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__scarred_rager",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 27,
+      "actions": 105,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__scarred_rager",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__harsh_sergeant",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 85,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__harsh_sergeant",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 86,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__wind_harpy",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 14,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__wind_harpy",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 20,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__frost_elemental",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 67,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__frost_elemental",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 20,
+      "actions": 81,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__tauren_guard",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__tauren_guard",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 56,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__banner_captain",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 94,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__banner_captain",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 13,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__sun_walker",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 19,
+      "actions": 76,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__sun_walker",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 59,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__sun_protector",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 87,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__sun_protector",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 52,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__silver_champion",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 19,
+      "actions": 75,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__silver_champion",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 13,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": false
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__big_game_hunter",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__big_game_hunter",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__blood_knight",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 110,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__blood_knight",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 16,
+      "actions": 62,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__wr1_gate_winch",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 38,
+      "actions": 152,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__wr1_gate_winch",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 22,
+      "actions": 84,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__the_black_knight",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 79,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__the_black_knight",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 13,
+      "actions": 40,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__malygos",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 80,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "north",
+      "encounterId": "north__malygos",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 44021,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 57,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__night_cat",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 15,
+      "actions": 61,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__night_cat",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 68,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__chaos_bomber",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 100,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__chaos_bomber",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__old_brewer",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 61,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__old_brewer",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 56,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_lock_bridge",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 19,
+      "actions": 75,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_lock_bridge",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 56,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_sluice_ram",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 14,
+      "actions": 52,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_sluice_ram",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 57,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_marsh_back",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 78,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_marsh_back",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 57,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__raven_assassin",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 17,
+      "actions": 64,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__raven_assassin",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 53,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__quest_adventurer",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 73,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__quest_adventurer",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 54,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__secret_keeper",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 61,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__secret_keeper",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 18,
+      "actions": 62,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__arcane_golem",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 63,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__arcane_golem",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 60,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__sea_giant",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 17,
+      "actions": 54,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__sea_giant",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__captains_parrot",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 19,
+      "actions": 76,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__captains_parrot",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 65,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_flood_scribe",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 29,
+      "actions": 118,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__wr1_flood_scribe",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 44,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__harrison_jones",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 46,
+      "actions": 173,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__harrison_jones",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 18,
+      "actions": 60,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__ragnaros",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 60,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "lost_trade",
+      "encounterId": "lost_trade__ragnaros",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 46050,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 31,
+      "actions": 106,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__field_medic",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 84,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__field_medic",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 55,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__wisp",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 26,
+      "actions": 110,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__wisp",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 80,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__spell_breaker",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 16,
+      "actions": 63,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__spell_breaker",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 19,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__stone_warden",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 66,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__stone_warden",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 85,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__moon_priestess",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 88,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__moon_priestess",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 37,
+      "actions": 156,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__cult_master",
+      "rarity": "common",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 71,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__cult_master",
+      "rarity": "common",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 51,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__ancient_watcher",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 74,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__ancient_watcher",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 13,
+      "actions": 49,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__mana_addict",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 32,
+      "actions": 122,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__mana_addict",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 17,
+      "actions": 59,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__imp_master",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 18,
+      "actions": 70,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__imp_master",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 21,
+      "actions": 83,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__wild_pyromancer",
+      "rarity": "rare",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 24,
+      "actions": 93,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__wild_pyromancer",
+      "rarity": "rare",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 89,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__doomsayer",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 30,
+      "actions": 108,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__doomsayer",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 30,
+      "actions": 105,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__faceless_manipulator",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 34,
+      "actions": 137,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__faceless_manipulator",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 54,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__molten_giant",
+      "rarity": "epic",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 22,
+      "actions": 73,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__molten_giant",
+      "rarity": "epic",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__illidan_stormrage",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 20,
+      "actions": 72,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__illidan_stormrage",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 23,
+      "actions": 84,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__deathwing",
+      "rarity": "legendary",
+      "opponentSeat": 0,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 1
+      },
+      "turn": 27,
+      "actions": 96,
+      "featuredPlayed": true,
+      "otherRegionalPlayed": true
+    },
+    {
+      "regionId": "forbidden",
+      "encounterId": "forbidden__deathwing",
+      "rarity": "legendary",
+      "opponentSeat": 1,
+      "seed": 48079,
+      "result": {
+        "phase": "finished",
+        "reason": "health",
+        "winner": 0
+      },
+      "turn": 15,
+      "actions": 49,
+      "featuredPlayed": false,
+      "otherRegionalPlayed": false
+    }
+  ]
+}

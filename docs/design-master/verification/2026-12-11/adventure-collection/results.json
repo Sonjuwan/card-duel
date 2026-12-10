@@ -1,0 +1,75 @@
+{
+  "orderCommit": "68e2a687c3542392035f8e8ee21e39f725a4fcca",
+  "latestDesignReviewed": "8f3ebe5b6ef2ae0654e61cd4677d2cfab6a557ee",
+  "assignmentCommit": "86387318177c3bd8a83c3657835163ba749a7762",
+  "public": {
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "version": "0.404.1",
+    "release": "a73d34a194479644247d3a193c452dd7bddd868858dd490aecafbcca6972fd89",
+    "hasLegacyMenu": true,
+    "gameVersion": "v0.404.1",
+    "cardVersion": "v0.35.0",
+    "sourceCommit": "58e06c13e3db4d0764126c81d40ed47bdddaf271",
+    "deployCommit": "74d1857e0eb03ac75539cfa75ef46ab4c2432a8d",
+    "newDeployment": false
+  },
+  "candidate": {
+    "branch": "codex/t156-regional-adventure",
+    "sourceCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
+    "build": {
+      "version": "0.404.1",
+      "release": "a251567562d2ac193308c8767b20e45ed37234d8a4b68de0fc39f539e0ad7792"
+    },
+    "evidence": "verification/2026-12-11/adventure-collection/README.md",
+    "regionalCardVersion": "v0.36.0",
+    "legacyCardVersion": "v0.35.0",
+    "deployment": null
+  },
+  "checks": {
+    "regression": 1204,
+    "browser": 3,
+    "serviceWorker": 21,
+    "installer": 2,
+    "typecheck": true,
+    "frozenBaselineIntegrity": true
+  },
+  "D413": {
+    "taskId": "T156",
+    "validatedDecks": 135,
+    "controlledFeaturedPlays": 135,
+    "controlledRegionalOtherPlays": 135,
+    "pairedGames": 270,
+    "featuredPlays": 262,
+    "otherRegionalPlays": 265,
+    "reversalRegions": 6,
+    "client": [
+      "1280×800",
+      "844×390",
+      "640×300"
+    ],
+    "oldPrairieCheckpoint": true,
+    "offline": true,
+    "lossAndRetry": true,
+    "pending": [
+      "다른 덱·시드의 역전 재현과 전용덱 편성 검토",
+      "실물 Android Chrome·iPhone Safari",
+      "정식 수치·이전 정책 통합과 공개 검증"
+    ]
+  },
+  "D415": {
+    "taskId": "T158",
+    "direction": "CONFIRMED",
+    "probabilityXpAndUnlockOrder": "CANDIDATE_ONLY",
+    "legacyRewardMigration": "PENDING_APPROVAL",
+    "commonCardsIn15Wins": 15,
+    "xpAfterThreeLosses": 130,
+    "xpAfter24GamesAnd17Wins": 1550,
+    "progressionRuns": 4
+  },
+  "outOfScope": [
+    "D414/T157",
+    "D416/T159",
+    "D212",
+    "D213"
+  ]
+}

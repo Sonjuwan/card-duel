@@ -1,0 +1,489 @@
+{
+  "difficulty": 15,
+  "nodeLimit": 18,
+  "turnCap": 55,
+  "runs": [
+    {
+      "region": "grassroad",
+      "seed": 37122,
+      "games": [
+        {
+          "game": 1,
+          "rarity": "common",
+          "encounterId": "grassroad__wr1_ash_finch",
+          "receipt": "wr1_ash_finch",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 24,
+          "actions": 93,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 2,
+          "rarity": "epic",
+          "encounterId": "grassroad__wr1_toll_ringer",
+          "receipt": "wr1_toll_ringer",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 21,
+          "actions": 81,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 3,
+          "rarity": "common",
+          "encounterId": "grassroad__harvest_golem",
+          "receipt": "harvest_golem",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 26,
+          "actions": 110,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 4,
+          "rarity": "common",
+          "encounterId": "grassroad__young_brewer",
+          "receipt": "young_brewer",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 17,
+          "actions": 69,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 5,
+          "rarity": "common",
+          "encounterId": "grassroad__silver_knight",
+          "receipt": "silver_knight",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 24,
+          "actions": 95,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 6,
+          "rarity": "common",
+          "encounterId": "grassroad__wr1_reed_rope",
+          "receipt": "wr1_reed_rope",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 29,
+          "actions": 118,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 7,
+          "rarity": "epic",
+          "encounterId": "grassroad__elite_tauren_chieftain",
+          "receipt": "elite_tauren_chieftain",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 18,
+          "actions": 72,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 8,
+          "rarity": "legendary",
+          "encounterId": "grassroad__hogger",
+          "receipt": null,
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 1
+          },
+          "turn": 20,
+          "actions": 85,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 9,
+          "rarity": "legendary",
+          "encounterId": "grassroad__hogger",
+          "receipt": "hogger",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 18,
+          "actions": 65,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        }
+      ],
+      "firstEpicMeeting": {
+        "game": 2,
+        "winsBefore": 1,
+        "minimumElapsedMs": 300000
+      },
+      "firstEpicWin": {
+        "game": 2,
+        "win": 2,
+        "turn": 21
+      },
+      "firstLegendaryMeeting": {
+        "game": 8,
+        "winsBefore": 7,
+        "minimumElapsedMs": 2100000
+      },
+      "firstLegendaryWin": {
+        "game": 9,
+        "win": 8,
+        "turn": 18
+      },
+      "wins": 8,
+      "measuredComputeMs": 4567.867837
+    },
+    {
+      "region": "woodpath",
+      "seed": 61239,
+      "games": [
+        {
+          "game": 1,
+          "rarity": "epic",
+          "encounterId": "woodpath__wr1_bell_hart",
+          "receipt": null,
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 1
+          },
+          "turn": 25,
+          "actions": 96,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 2,
+          "rarity": "common",
+          "encounterId": "woodpath__wr1_reed_moth",
+          "receipt": "wr1_reed_moth",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 23,
+          "actions": 91,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 3,
+          "rarity": "epic",
+          "encounterId": "woodpath__wr1_bell_hart",
+          "receipt": null,
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 1
+          },
+          "turn": 27,
+          "actions": 100,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 4,
+          "rarity": "common",
+          "encounterId": "woodpath__wr1_ferry_elk",
+          "receipt": "wr1_ferry_elk",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 17,
+          "actions": 68,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 5,
+          "rarity": "common",
+          "encounterId": "woodpath__jungle_cat",
+          "receipt": "jungle_cat",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 16,
+          "actions": 70,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 6,
+          "rarity": "legendary",
+          "encounterId": "woodpath__cairne_bloodhoof",
+          "receipt": "cairne_bloodhoof",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 21,
+          "actions": 80,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": false
+        }
+      ],
+      "firstEpicMeeting": {
+        "game": 1,
+        "winsBefore": 0,
+        "minimumElapsedMs": 0
+      },
+      "firstEpicWin": {
+        "game": 6,
+        "win": 4,
+        "turn": 21
+      },
+      "firstLegendaryMeeting": {
+        "game": 6,
+        "winsBefore": 3,
+        "minimumElapsedMs": 1500000
+      },
+      "firstLegendaryWin": {
+        "game": 6,
+        "win": 4,
+        "turn": 21
+      },
+      "wins": 4,
+      "measuredComputeMs": 3110.3405840000005
+    },
+    {
+      "region": "mountain_trade",
+      "seed": 81131,
+      "games": [
+        {
+          "game": 1,
+          "rarity": "common",
+          "encounterId": "mountain_trade__wr1_chalk_warden",
+          "receipt": null,
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 1
+          },
+          "turn": 25,
+          "actions": 92,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 2,
+          "rarity": "common",
+          "encounterId": "mountain_trade__weapon_smith",
+          "receipt": "weapon_smith",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 25,
+          "actions": 91,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 3,
+          "rarity": "common",
+          "encounterId": "mountain_trade__venture_merc",
+          "receipt": "venture_merc",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 16,
+          "actions": 56,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 4,
+          "rarity": "common",
+          "encounterId": "mountain_trade__iron_dwarf",
+          "receipt": "iron_dwarf",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 19,
+          "actions": 70,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 5,
+          "rarity": "legendary",
+          "encounterId": "mountain_trade__tinkmaster_overspark",
+          "receipt": "tinkmaster_overspark",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 22,
+          "actions": 70,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        }
+      ],
+      "firstEpicMeeting": {
+        "game": 5,
+        "winsBefore": 3,
+        "minimumElapsedMs": 1200000
+      },
+      "firstEpicWin": {
+        "game": 5,
+        "win": 4,
+        "turn": 22
+      },
+      "firstLegendaryMeeting": {
+        "game": 5,
+        "winsBefore": 3,
+        "minimumElapsedMs": 1200000
+      },
+      "firstLegendaryWin": {
+        "game": 5,
+        "win": 4,
+        "turn": 22
+      },
+      "wins": 4,
+      "measuredComputeMs": 1662.2881900000002
+    },
+    {
+      "region": "coast",
+      "seed": 98819,
+      "games": [
+        {
+          "game": 1,
+          "rarity": "common",
+          "encounterId": "coast__blade_raider",
+          "receipt": "blade_raider",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 18,
+          "actions": 67,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 2,
+          "rarity": "epic",
+          "encounterId": "coast__southsea_captain",
+          "receipt": "southsea_captain",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 15,
+          "actions": 54,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        },
+        {
+          "game": 3,
+          "rarity": "legendary",
+          "encounterId": "coast__old_murk_eye",
+          "receipt": "old_murk_eye",
+          "result": {
+            "phase": "finished",
+            "reason": "health",
+            "winner": 0
+          },
+          "turn": 22,
+          "actions": 91,
+          "featuredPlayed": true,
+          "otherRegionalPlayed": true
+        }
+      ],
+      "firstEpicMeeting": {
+        "game": 2,
+        "winsBefore": 1,
+        "minimumElapsedMs": 300000
+      },
+      "firstEpicWin": {
+        "game": 2,
+        "win": 2,
+        "turn": 15
+      },
+      "firstLegendaryMeeting": {
+        "game": 3,
+        "winsBefore": 2,
+        "minimumElapsedMs": 600000
+      },
+      "firstLegendaryWin": {
+        "game": 3,
+        "win": 3,
+        "turn": 22
+      },
+      "wins": 3,
+      "measuredComputeMs": 1003.2609520000005
+    }
+  ],
+  "elapsedMs": 10343.854718,
+  "allWins": {
+    "epic": {
+      "mean": 3.033417,
+      "rounds": {
+        "1": 0.17,
+        "2": 0.15770000000000003,
+        "3": 0.14118300000000003,
+        "4": 0.5311170000000001
+      }
+    },
+    "legendary": {
+      "mean": 6.086484526529774,
+      "rounds": {
+        "1": 0.04,
+        "2": 0.048,
+        "3": 0.054720000000000005,
+        "4": 0.18448662210000008,
+        "5": 0.05398942299640001,
+        "6": 0.05654048097053687,
+        "7": 0.058919754139948266,
+        "8": 0.5033437197931143
+      }
+    }
+  }
+}
