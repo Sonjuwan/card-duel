@@ -269,8 +269,18 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   if(sampleable && pool){
     const drawRoots=[...best.values()].filter(node=>node.state.players[actor].deck.length<ownDeck.length
       &&mayDrawWhenPlayed(s,actor,node.first));
+    let sampleRoots=drawRoots;
+    if(settings.research?.oneDrawTargetPerCard){
+      const bestByCard=new Map<string,SearchNode>();
+      for(const node of drawRoots){
+        if(node.first.type!=='playCard')continue;
+        const id=node.first.instanceId,previous=bestByCard.get(id);
+        if(!previous||node.value>previous.value)bestByCard.set(id,node);
+      }
+      sampleRoots=[...bestByCard.values()];
+    }
     const sampleCount=3, followups=2, sampleCost=sampleCount*(1+followups);
-    for(const node of drawRoots){
+    for(const node of sampleRoots){
       if(rootLimit-used<sampleCost||expired())break;
       const drawn=ownDeck.length-node.state.players[actor].deck.length;
       const scores:number[]=[];
