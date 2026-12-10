@@ -4,6 +4,7 @@ import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {applyAction,createGame,getPlayerView,HERO_CLASSES,rankBotActions} from '../../../packages/engine/src/index.ts';
+import {earlyMinionMissChance} from '../../../packages/engine/src/bot-research-use.ts';
 import type {Action,GameState,HeroClass,Minion,PlayerId} from '../../../packages/engine/src/index.ts';
 import {approvedEncounters,readPool,researchDeck} from '../../cli/research-pool.ts';
 import {researchOptions,runResearchMatch} from '../../cli/research-match.ts';
@@ -115,6 +116,29 @@ test('low-floor routing reproduces B on a weak opening and A on the other seat',
     const routed=runResearchMatch(pool,seed,candidate,opponent,seat,'L');
     assert.equal(routed.lowFloor,seat===1);
     assert.deepEqual(stable(routed),stable(runResearchMatch(pool,seed,candidate,opponent,seat,reference)));
+  }
+});
+
+test('early draw-odds guard keeps helpful replacements and rejects a lower chance',()=>{
+  for(const scene of [
+    {seed:4228304968,seat:1,hero:'rogue',style:'aggression',deckSeed:24780237,
+      opponent:'druid',opponentStyle:'control',opponentSeed:24788132,accept:false},
+    {seed:1186592290,seat:0,hero:'druid',style:'aggression',deckSeed:24808284,
+      opponent:'mage',opponentStyle:'synergy',opponentSeed:24825460,accept:true},
+  ] as const){
+    const candidate=researchDeck(pool,scene.hero,scene.style,scene.deckSeed);
+    const opponent=researchDeck(pool,scene.opponent,scene.opponentStyle,scene.opponentSeed);
+    const state=createGame(pool.catalog,scene.seat===0?[candidate,opponent]:[opponent,candidate],{seed:scene.seed,firstPlayer:0});
+    const opening=getPlayerView(state,scene.seat);
+    const rank=(policy:'A'|'M'|'H')=>rankBotActions(opening,pool.catalog,scene.seat,25,researchOptions(opening,policy,candidate))[0];
+    const baseline=rank('A'), proposal=rank('M'), guarded=rank('H');
+    assert(baseline.type==='mulligan'&&proposal.type==='mulligan');
+    assert.notDeepEqual(baseline,proposal);
+    const baselineMiss=earlyMinionMissChance(opening,pool.catalog,candidate.cards,baseline.replace);
+    const proposalMiss=earlyMinionMissChance(opening,pool.catalog,candidate.cards,proposal.replace);
+    if(scene.accept)assert(proposalMiss<baselineMiss);
+    else assert(proposalMiss>baselineMiss);
+    assert.deepEqual(guarded,scene.accept?proposal:baseline);
   }
 });
 
