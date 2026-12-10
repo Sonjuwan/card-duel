@@ -13,3 +13,13 @@ node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
   /workspace/scratch/wayrune-ai-d421-draw-cont/data/cards/v0.38.0.json \
   /workspace/scratch/wayrune-ai-d421-draw-cont/data/designs/dec10-base/roster-v0.38.0.json
 ```
+
+## 예선 결과
+
+신규 1,024경기, 재사용 0경기, 완주 1,024경기다. 미라클 64묶음에서 H−F는 **−1.56%p**(95% 근사 −6.89~+3.77%p), H−A는 **−3.91%p**였다. 같은 CPU 한도에서 H−F는 −1.61%p였다. 표준 H−A는 0.00%p였다. F−C는 미라클에서 +2.34%p였다. H는 사전 기준을 충족하지 못했다.
+
+시드 1583507490에서 H는 굶주린 게 대신 붉은해적단 약탈자를 내고 이겼다. 시드 3850666334에서는 독칼로 파멸수호병을 겨냥한 F가 이겼고 전력 질주를 쓴 H가 졌다. 수정에 사용한 이전 F 패배 10건에서는 H가 두 건을 승리로 바꿨다. 기존 F 정책의 첫 차이, 점수와 표본 호출 수도 모두 재현했다. 이전 재생과 새 경기 결과는 서로 합산하지 않았다.
+
+A/C/F/H CPU는 163.92/162.17/165.17/163.96초, Linux p95는 22.47/22.29/23.36/22.31ms였다. Node 24 타입 검사와 엔진·연구 회귀 646건을 통과했다. D421을 적용한 A를 유지한다.
+
+[집계와 원장 해시](2026-12-11-d421-draw-continuation-results.json)
