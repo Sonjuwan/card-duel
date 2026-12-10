@@ -873,3 +873,5 @@ T159 · D416 · DOCUMENTED · 빅덱과 콤보덱은 초반 전장을 양보해 
 T139·T140·T151·T153·T157 · I263 · IN_PROGRESS. 승인 403종 연구 패키지 1.0.1, Windows 호스팅 확인, 덱·정책 효과 분리 및 독립 544경기를 기록했다. 저점·상성 표본과 승격은 계속 추적한다. [검증과 재개](verification/2026-12-10/approved-pool-ai/README.md)
 
 T156·T158 · 후보 `04c9dbd` 검증. D415 수치 및 구 보상 이전 승인 대기. 공개판 v0.404.1 유지. [I264](verification/2026-12-11/adventure-collection/README.md)
+
+T160 · D417 · REQUESTED · 기본 카드는 간결한 본문을 우선한다. 토템의 힘·어둠의 화살과 비수집 불꽃 토템의 변경을 확정하고 나머지 여덟 후보는 현행을 유지한다. [확정 명세](cards/d417-basic-class-identity.json)

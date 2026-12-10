@@ -1,0 +1,36 @@
+{
+  "decisionId": "D417",
+  "taskId": "T160",
+  "status": "CONFIRMED",
+  "changes": [
+    {
+      "id": "totem_resilience",
+      "cost": 0,
+      "text": "무작위 기본 토템 둘을 소환합니다.",
+      "detail": "네 기본형 중 서로 다른 두 종류를 추첨한다. 기존 전장과 같은 종류는 허용하며 빈칸 하나면 한 기만 소환한다. 기존 생명력 강화 효과를 교체한다."
+    },
+    {
+      "id": "shadow_lance",
+      "cost": 3,
+      "text": "하수인 하나에게 피해 7을 주고 내 마나 수정 하나를 파괴합니다."
+    },
+    {
+      "id": "__flame_totem",
+      "collectible": false,
+      "attack": 0,
+      "health": 2,
+      "text": "내 턴 끝에 무작위 적에게 피해 1.",
+      "detail": "적 영웅 포함. 영웅 능력과 주문 소환이 같은 정의를 사용한다. 수집 카드 ember_totem은 유지한다."
+    }
+  ],
+  "retain": [
+    "life_siphon",
+    "restoring_ray",
+    "verdant_touch",
+    "vanguard_elite",
+    "arcane_arrow",
+    "mana_burst",
+    "sacred_spark",
+    "silent_execution"
+  ]
+}

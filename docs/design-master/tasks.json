@@ -4088,6 +4088,15 @@
       "title": "빅덱·콤보덱의 공통 상성 및 승리 방식",
       "doc": "cards/d406-design-priorities.md",
       "acceptance": "초반 투자와 두 덱의 서로 다른 후반 보상을 카드 검토에 반영한다."
+    },
+    {
+      "id": "T160",
+      "decisionId": "D417",
+      "area": "카드",
+      "status": "REQUESTED",
+      "title": "기본 직업 카드 2종과 불꽃 토템 변경",
+      "doc": "cards/d417-basic-class-identity.json",
+      "acceptance": "피해와 수정 파괴, 소환 종류·빈칸, 두 소환 경로와 턴 종료 피해를 검사한다."
     }
   ]
 }
