@@ -1,0 +1,227 @@
+{
+  "stages": [
+    {
+      "seedBase": 120706751,
+      "groups": 36,
+      "completedGroups": 36,
+      "newGames": 288,
+      "roles": {
+        "meanTempoGain": 1.9805555555555558,
+        "distinctSwaps": 20
+      },
+      "coverage": {
+        "warrior": 4,
+        "shaman": 4,
+        "rogue": 4,
+        "paladin": 4,
+        "hunter": 4,
+        "druid": 4,
+        "warlock": 4,
+        "mage": 4,
+        "priest": 4
+      },
+      "contrasts": {
+        "deck at P": {
+          "groups": 36,
+          "delta": 0.041666666666666664,
+          "intervalApprox": [
+            -0.02065335196476687,
+            0.1039866852981002
+          ],
+          "improved": 4,
+          "worsened": 1
+        },
+        "deck at B": {
+          "groups": 36,
+          "delta": 0.027777777777777776,
+          "intervalApprox": [
+            -0.028611111111111087,
+            0.08416666666666664
+          ],
+          "improved": 3,
+          "worsened": 1
+        },
+        "policy at base": {
+          "groups": 36,
+          "delta": -0.027777777777777776,
+          "intervalApprox": [
+            -0.16155822025769873,
+            0.10600266470214319
+          ],
+          "improved": 7,
+          "worsened": 9
+        },
+        "policy at variant": {
+          "groups": 36,
+          "delta": -0.041666666666666664,
+          "intervalApprox": [
+            -0.17192029212271465,
+            0.08858695878938133
+          ],
+          "improved": 6,
+          "worsened": 9
+        },
+        "interaction": {
+          "groups": 36,
+          "delta": -0.013888888888888888,
+          "intervalApprox": [
+            -0.07765002323487127,
+            0.049872245457093504
+          ],
+          "improved": 2,
+          "worsened": 3
+        }
+      },
+      "cpuSeconds": {
+        "P-base": 30.343357,
+        "P-deck": 30.067543,
+        "B-base": 30.611818,
+        "B-deck": 29.989193
+      }
+    },
+    {
+      "seedBase": 123005039,
+      "groups": 36,
+      "completedGroups": 36,
+      "newGames": 288,
+      "roles": {
+        "meanTempoGain": 1.975277777777777,
+        "distinctSwaps": 24
+      },
+      "coverage": {
+        "warrior": 4,
+        "shaman": 4,
+        "rogue": 4,
+        "paladin": 4,
+        "hunter": 4,
+        "druid": 4,
+        "warlock": 4,
+        "mage": 4,
+        "priest": 4
+      },
+      "contrasts": {
+        "deck at P": {
+          "groups": 36,
+          "delta": 0.027777777777777776,
+          "intervalApprox": [
+            -0.05253574751951576,
+            0.10809130307507131
+          ],
+          "improved": 4,
+          "worsened": 1
+        },
+        "deck at B": {
+          "groups": 36,
+          "delta": 0.013888888888888888,
+          "intervalApprox": [
+            -0.035408215238114785,
+            0.06318599301589256
+          ],
+          "improved": 2,
+          "worsened": 1
+        },
+        "policy at base": {
+          "groups": 36,
+          "delta": -0.027777777777777776,
+          "intervalApprox": [
+            -0.1732692288863532,
+            0.11771367333079764
+          ],
+          "improved": 8,
+          "worsened": 9
+        },
+        "policy at variant": {
+          "groups": 36,
+          "delta": -0.041666666666666664,
+          "intervalApprox": [
+            -0.17805319357538374,
+            0.09471986024205042
+          ],
+          "improved": 7,
+          "worsened": 10
+        },
+        "interaction": {
+          "groups": 36,
+          "delta": -0.013888888888888888,
+          "intervalApprox": [
+            -0.11687720552819286,
+            0.08909942775041507
+          ],
+          "improved": 1,
+          "worsened": 4
+        }
+      },
+      "cpuSeconds": {
+        "P-base": 44.686145,
+        "P-deck": 42.388981,
+        "B-base": 44.846285,
+        "B-deck": 42.75595
+      }
+    }
+  ],
+  "games": 576,
+  "groups": 72,
+  "contrasts": {
+    "deck at P": {
+      "delta": 0.034722222222222224,
+      "interval": [
+        -0.01487903402896791,
+        0.08432347847341236
+      ],
+      "sd": 0.21107352848899602,
+      "n": 72,
+      "improved": 8,
+      "worsened": 2
+    },
+    "deck at B": {
+      "delta": 0.020833333333333332,
+      "interval": [
+        -0.015729183804150417,
+        0.05739585047081708
+      ],
+      "sd": 0.1555883879949696,
+      "n": 72,
+      "improved": 5,
+      "worsened": 2
+    },
+    "policy at base": {
+      "delta": -0.027777777777777776,
+      "interval": [
+        -0.12416350064478787,
+        0.06860794508923232
+      ],
+      "sd": 0.41016047090569774,
+      "n": 72,
+      "improved": 15,
+      "worsened": 18
+    },
+    "policy at variant": {
+      "delta": -0.041666666666666664,
+      "interval": [
+        -0.13363628076741396,
+        0.050302947434080626
+      ],
+      "sd": 0.3913681311559578,
+      "n": 72,
+      "improved": 13,
+      "worsened": 19
+    },
+    "interaction": {
+      "delta": -0.013888888888888888,
+      "interval": [
+        -0.07295858605415262,
+        0.04518080827637484
+      ],
+      "sd": 0.2513655973612463,
+      "n": 72,
+      "improved": 3,
+      "worsened": 7
+    }
+  },
+  "cpuSeconds": {
+    "P-base": 75.029502,
+    "P-deck": 72.456524,
+    "B-base": 75.458103,
+    "B-deck": 72.745143
+  }
+}
