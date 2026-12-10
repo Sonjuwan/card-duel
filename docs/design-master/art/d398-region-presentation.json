@@ -13,7 +13,7 @@
     {
       "regionId": "grassroad",
       "name": "초원길",
-      "scene": "밀밭에서 나루로 이어지는 낮은 둑길",
+      "scene": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
       "motifs": "황금 이삭·수레바퀴 자국",
       "cardIds": [
         "harvest_golem",
@@ -43,12 +43,13 @@
         "artist": "Yoiyami",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "느긋한 걸음 위에 짧은 선율이 응답한다."
     },
     {
       "regionId": "woodpath",
       "name": "숲속 오솔길",
-      "scene": "나뭇가지가 낮게 드리운 숲길",
+      "scene": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
       "motifs": "잎 사이 빛·겹쳐진 발자국",
       "cardIds": [
         "pack_wolf",
@@ -78,12 +79,13 @@
         "artist": "Vacuous BGM",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "가벼운 목관의 짧은 물음과 쉼."
     },
     {
       "regionId": "mountain_trade",
       "name": "산악 교역로",
-      "scene": "광석 수레가 오르는 산비탈과 불이 켜진 제련소",
+      "scene": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
       "motifs": "팽팽한 견인줄·달아오른 철",
       "cardIds": [
         "weapon_smith",
@@ -113,12 +115,13 @@
         "artist": "Kevin MacLeod",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "수레바퀴처럼 구르는 작은 타악 박자."
     },
     {
       "regionId": "coast",
       "name": "해안 마을",
-      "scene": "조수가 빠진 부두와 출항을 기다리는 나룻배",
+      "scene": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
       "motifs": "물때 표시·젖은 밧줄",
       "cardIds": [
         "blade_raider",
@@ -148,12 +151,13 @@
         "artist": "Kevin MacLeod",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "물결처럼 완만히 흔들리는 밝은 현 선율."
     },
     {
       "regionId": "abandoned",
       "name": "버려진 마을",
-      "scene": "빈집 뒤 우물과 마을 공동묘지",
+      "scene": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
       "motifs": "주인 없는 등잔·바랜 문패",
       "cardIds": [
         "courier",
@@ -183,12 +187,13 @@
         "artist": "Kevin MacLeod",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "조용하고 따뜻한 뜯는 현, 프레이즈 사이 긴 여백."
     },
     {
       "regionId": "dragon_trail",
       "name": "용의 발자취",
-      "scene": "작은 발자국에서 거대한 둥지로 이어지는 골짜기",
+      "scene": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
       "motifs": "흩어진 비늘·절벽 둥지",
       "cardIds": [
         "fen_creeper",
@@ -218,13 +223,14 @@
         "artist": "Kevin MacLeod",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "발견할 때 살짝 솟는 가벼운 선율."
     },
     {
       "regionId": "north",
       "name": "북부 변경",
-      "scene": "눈보라를 등진 성루와 수비대",
-      "motifs": "서리 낀 방패·눈에 박힌 깃대",
+      "scene": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+      "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천",
       "cardIds": [
         "crystal_sentinel",
         "scarred_rager",
@@ -245,7 +251,7 @@
       "artExample": {
         "id": "frost_elemental",
         "displayName": "냉기 정령",
-        "brief": "성벽 밖 눈바람이 정령의 팔과 어깨 모양으로 굳는다."
+        "brief": "그늘에 남은 첫서리가 작은 바람을 따라 모여 냉기 정령의 팔 윤곽이 드러난다."
       },
       "musicCandidate": {
         "sourceStage": 11,
@@ -253,12 +259,13 @@
         "artist": "Kevin MacLeod",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "따뜻한 현의 맥박 위로 가는 목관이 들어와 공기가 서늘해지는 느낌."
     },
     {
       "regionId": "lost_trade",
       "name": "잊힌 교역로",
-      "scene": "물이 차오른 옛 하역장과 쇠사슬에 걸린 봉인 화물",
+      "scene": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
       "motifs": "끊어진 견인줄·녹슨 도르래",
       "cardIds": [
         "night_cat",
@@ -288,12 +295,13 @@
         "artist": "Kevin MacLeod",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "물방울 같은 간격을 둔 음과 가벼운 노 젓는 박자."
     },
     {
       "regionId": "forbidden",
       "name": "금단의 폐허",
-      "scene": "경고 표식 너머 균열이 난 지하 제단",
+      "scene": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
       "motifs": "깨진 봉인석·틈에서 새는 빛",
       "cardIds": [
         "field_medic",
@@ -323,7 +331,13 @@
         "artist": "Vacuous BGM",
         "creditSource": "audio/d269-region-music.json",
         "status": "새 지역 전투 배치 후보·청음 대기"
-      }
+      },
+      "musicDirectionD419": "밝은 잔향과 끝을 살짝 열어 둔 짧은 동기."
     }
-  ]
+  ],
+  "d419": {
+    "scope": "오리지널 첫 여행의 9지역. 일상적인 길에서 낯선 기후·흔적을 조금씩 발견한다. 수평 선택 가능한 지역마다 입구에서 경험하는 변화다.",
+    "music": "D273의 가독성·효과음 여백, 생각할 리듬, 지역 음색 순서와 완곡 선호를 유지한다. 기존 9곡은 새 방향으로 다시 청음할 후보이며, 긴장·비애가 주된 인상이면 재선정한다.",
+    "transition": "같은 음악 묶음은 재생 위치를 공유한다. 메뉴와 실제 전투 사이에는 화면을 지연시키지 않고 짧은 크로스페이드를 우선 시험한다. Skye Cuillin에서 Sunset Plains로 들어가는 장면을 먼저 듣고 화성이 부딪힐 때만 실제 구간에 맞춘 짧은 공통 화음을 비교한다. 실시간 화성 분석은 기본 요건이 아니다."
+  }
 }

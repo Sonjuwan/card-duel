@@ -4155,6 +4155,15 @@
       "title": "배경화면 보기의 메인 메뉴 직접 진입",
       "doc": "ui/d418-home-wallpaper.json",
       "acceptance": "PC·모바일 가로에서 메인 칸으로 진입·복귀하고 기타 목록에 중복 표시되지 않는지 확인한다."
+    },
+    {
+      "id": "T162",
+      "decisionId": "D419",
+      "status": "REQUESTED",
+      "area": "지역·음악",
+      "title": "첫 여행 지역 연출과 전투곡 전환 청음",
+      "doc": "art/d398-region-presentation.json",
+      "acceptance": "9지역 배경과 후보 음원을 실제 장면에서 확인하고 동일 묶음 왕복 및 전투 진입 청음을 기록한다."
     }
   ]
 }
