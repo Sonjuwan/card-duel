@@ -813,3 +813,5 @@ T134 · D390 · VERIFIED · v0.403.0. 침묵은 기본 초기 해금, 영혼의 
 T135 · D391·D392 · REQUESTED · 지역 수집·직업 성장 및 클래식 9직업 카드 편성 후속 설계. 지역·직업 보상표, 기존 획득·덱·진행 보존 방안, 카드 ID별 수치·효과와 조정 근거, 신규 카드 명세와 등급·비용 분포를 채팅에서 설계한다. 코덱스는 명세의 구현과 테스트를 맡는다. [설계 DB](cards/d391-d392-collection-and-classes.json)
 
 T136 · D393 · DOCUMENTED · T135 중 카드 편성과 D301 대체 카드의 기획 완료. 게임 구현·실전 밸런스·저장 호환 검증은 대기. 지역 ID별 배치와 직업 성장 보상표는 T135 후속이다. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json)
+
+T137 · D394 · DOCUMENTED · 복원 대상별 판본과 수치, 해금 보존, D393 우선순위를 기록했다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)

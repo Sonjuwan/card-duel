@@ -82,3 +82,5 @@ D389 · 새 경기의 D386 스테이지별 Lv.1~15 및 D388 투기장 Lv.1~15 �
 새 기본판의 직업 편성에서 도인·해적 직업과 도적의 연계 대체 전제는 D392로 대체한다. 관련 카드 기록은 보존한다. 새 수집판은 D391을 따르며 D373·D390 등 기존 첫 격파 보상은 v0.403.0의 구현·저장 이력으로 유지한다. [설계 DB](cards/d391-d392-collection-and-classes.json)
 
 D393 · 새 기본판의 전사 2·성기사 3·주술사 1개 슬롯에서 D305·D314·D316·D322·D360의 해당 개별 카드 정의를 대체한다. 구 버전은 보존한다. D301의 대체 전설 기획을 완료했다. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json)
+
+D394가 D393 등 앞선 개별 카드 기록의 중복 ID를 대체한다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)

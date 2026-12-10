@@ -3468,6 +3468,15 @@
       "status": "DOCUMENTED",
       "doc": "cards/d393-original-review.md",
       "acceptance": "기존 풀 판정과 카드별 변경값, 신규 카드 효과, 최종 등급 수량을 검증한다. 실전 승률 검증과 구현은 후속."
+    },
+    {
+      "id": "T137",
+      "decisionId": "D394",
+      "status": "DOCUMENTED",
+      "area": "카드",
+      "title": "창작 교체 카드를 기존 정의로 복원",
+      "doc": "cards/d394-original-restorations.json",
+      "acceptance": "403종·직업별 등급 유지, 원래 효과·비용과 버전별 저장 명세 기록."
     }
   ]
 }
