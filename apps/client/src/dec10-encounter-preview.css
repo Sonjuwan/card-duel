@@ -6,3 +6,5 @@
 .dec10-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.8rem;margin-top:.8rem}
 .dec10-preview-grid section{display:grid;justify-items:center;gap:.4rem;border:1px solid #826247;padding:.5rem;border-radius:.35rem}
 .dec10-preview-grid .battle-card{height:160px;width:116px}
+.dec10-reward{display:grid;justify-items:center;margin:.35rem auto}
+.dec10-reward .battle-card{width:clamp(74px,25vh,116px);height:clamp(102px,34vh,160px)}
