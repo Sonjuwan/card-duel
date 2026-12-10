@@ -13,3 +13,13 @@ node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
   /workspace/scratch/wayrune-ai-opening-odds \
   /workspace/scratch/approved-dec10-runs/opening-draw-odds-29638163.jsonl
 ```
+
+## 예선 완료
+
+신규 864경기, 재사용 0경기, 모두 완주했다. 표준 144묶음에서 S−Q는 **−0.35%p**(95% 근사 −1.87~+1.18%p), S−A는 **+0.35%p**(−1.18~+1.87%p)다. Q−A는 +0.69%p(−1.46~+2.85%p)였다. 저점 39묶음은 고정 기준 40묶음에 미달했다. A를 유지하고 S를 승격하지 않는다.
+
+S와 Q의 첫 선택이 달라진 19경기 중 2경기에서 승점이 늘고 3경기에서 줄었다. 시드 3036429632에서는 남쪽바다 선장을 함께 교체해 패배가 승리로 바뀌었다. 시드 3628135732에서는 사냥개조련사를 함께 교체해 승리가 패배로 바뀌었다. 선택과 게임 종료를 양 정책에서 재현했다.
+
+A/Q/S CPU는 각각 211.37/207.76/209.60초, Linux p95는 25.00/25.01/25.43ms다. Node 24.22.3 타입 검사, 확률이 상승한 제안을 유지하고 하락한 제안을 거르는 고정 장면, 엔진·연구 회귀 646건을 통과했다.
+
+[집계와 원장 해시](2026-12-11-opening-draw-odds-results.json)

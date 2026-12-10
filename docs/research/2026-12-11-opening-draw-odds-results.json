@@ -1,0 +1,596 @@
+{
+  "seedBase": 29638163,
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "9e3fe03947fd615f1d2c7edb41338cbd06c18cd297afe40cd87a3aa0f9a49b4e",
+    "policyHash": "6df46af92a4ed4e5e081a36ee1f6e9b2bbf8ca44deb9cd36d41acae39af66870",
+    "version": "v0.36.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "15cc022aa6f2307a8e0c8a4fd7cac2fcdb7a0c000a74e129c2ec533f2c9f30c5",
+    "rosterHash": "f96919a58882fb94107c8162a814d3b31da9b5f9ae50b8051222b37dbfce5f89"
+  },
+  "planHash": "a73e7b029cc9f24209d05b3d8022e268359f3e58205394a1e8eda5bbc8361473",
+  "journalSha256": "bfc6d6c09422d2f882a36df39e53c34170548a29d1c894918c93535a5d8fc7b0",
+  "comparisons": {
+    "Q-A": {
+      "standard": {
+        "valid": 144,
+        "delta": 0.006944444444444444,
+        "interval": [
+          -0.014621713663012775,
+          0.028510602551901663
+        ],
+        "improved": 6,
+        "worsened": 4
+      },
+      "low": {
+        "valid": 39,
+        "delta": 0.0641025641025641,
+        "interval": [
+          -0.07616121038479451,
+          0.2043663385899227
+        ],
+        "improved": 6,
+        "worsened": 4
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "valid": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "valid": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "synergy/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "control/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/control": {
+          "valid": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.053333333333333344
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "legendary/synergy": {
+          "valid": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333336,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "valid": 9,
+          "delta": 0.1111111111111111,
+          "interval": [
+            -0.032935349157961036,
+            0.25515757138018325
+          ],
+          "improved": 2,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      }
+    },
+    "S-Q": {
+      "standard": {
+        "valid": 144,
+        "delta": -0.003472222222222222,
+        "interval": [
+          -0.01873241465146895,
+          0.011787970207024509
+        ],
+        "improved": 2,
+        "worsened": 3
+      },
+      "low": {
+        "valid": 39,
+        "delta": -0.038461538461538464,
+        "interval": [
+          -0.14270733317657103,
+          0.06578425625349411
+        ],
+        "improved": 2,
+        "worsened": 3
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "valid": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/control": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "legendary/synergy": {
+          "valid": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333336
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/control": {
+          "valid": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      }
+    },
+    "S-A": {
+      "standard": {
+        "valid": 144,
+        "delta": 0.003472222222222222,
+        "interval": [
+          -0.011787970207024495,
+          0.018732414651468937
+        ],
+        "improved": 3,
+        "worsened": 2
+      },
+      "low": {
+        "valid": 39,
+        "delta": 0.02564102564102564,
+        "interval": [
+          -0.06925965202100962,
+          0.12054170330306088
+        ],
+        "improved": 3,
+        "worsened": 2
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "valid": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "control/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/control": {
+          "valid": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.053333333333333344
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/synergy": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "valid": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333333,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "valid": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      }
+    }
+  },
+  "timing": {
+    "A": {
+      "games": 288,
+      "completed": 288,
+      "points": 140,
+      "firstDifferences": 0,
+      "cpuSeconds": 211.366541,
+      "p95Ms": 24.99907799999346
+    },
+    "Q": {
+      "games": 288,
+      "completed": 288,
+      "points": 142,
+      "firstDifferences": 37,
+      "cpuSeconds": 207.757326,
+      "p95Ms": 25.009330000029877
+    },
+    "S": {
+      "games": 288,
+      "completed": 288,
+      "points": 141,
+      "firstDifferences": 18,
+      "cpuSeconds": 209.596137,
+      "p95Ms": 25.42728299999726
+    }
+  },
+  "eligibleForIndependent": false
+}
