@@ -23,7 +23,9 @@ test('research scores a visible imminent clear using public card effects and pre
   assert.equal(swept.players[1].board.length,0);
   assert.deepEqual(rankBotActions(view,catalog,1,25,candidate)[0],{type:'heroPower',target:{kind:'hero',player:0}});
 
-  const alternateCard={...catalog.doomsayer,id:'unseen_public_clear',name:'다른 전장 정리 효과'};
+  const original=catalog.doomsayer;
+  assert.equal(original.kind,'minion');
+  const alternateCard={...original,id:'unseen_public_clear',name:'다른 전장 정리 효과'};
   const alternateCatalog={...catalog,[alternateCard.id]:alternateCard};
   const renamed=structuredClone(game);
   renamed.players[0].board=[{...clear,cardId:alternateCard.id}];
