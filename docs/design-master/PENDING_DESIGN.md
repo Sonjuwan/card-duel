@@ -177,4 +177,4 @@ D396 후속 검토 · 수치 임계값, 장면별 허용 수 검수, 업데이�
 
 D397에서 D391의 지역별 공용 카드 ID 배치를 완료했다. 직업 경험치·퀘스트 보상표와 확률 세부 수치는 계속 미정이다. [지역 배치표](cards/d397-nine-region-encounters.md) · [135개 덱 DB](cards/d397-nine-region-encounters.json)
 
-D415 수치안 · 비공식판은 현금 유도 없이 일반 플레이로 수집을 완성한다. 지역과 직업 획득 속도 수치는 별도 승인 전 시안이다. [속도 설계](adventure/d415-free-collection.md)
+D415 후속 · 검증 후보의 지역·직업 획득 수치는 정식 배포가 승인됐다. 구 보상 자동 이전과 승수 환산은 별도 결정으로 남는다. [속도 설계](adventure/d415-free-collection.md)

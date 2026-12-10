@@ -4018,7 +4018,12 @@
         "다른 덱·시드의 역전 재현과 전용덱 편성 검토",
         "실물 Android Chrome·iPhone Safari",
         "정식 수치·이전 정책 통합과 공개 검증"
-      ]
+      ],
+      "releaseApproval": {
+        "candidateCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
+        "userRequest": "정식배포해",
+        "branch": "codex/d413-official-v0405"
+      }
     },
     {
       "id": "T157",
@@ -4052,7 +4057,7 @@
     {
       "id": "T158",
       "decisionId": "D415",
-      "status": "REVIEW_REQUIRED",
+      "status": "IN_PROGRESS",
       "area": "수집·직업 성장",
       "title": "비공식판 획득 속도 수치안",
       "doc": "adventure/d415-free-collection.md",
@@ -4078,7 +4083,12 @@
       "pending": [
         "확률·보장·직업 XP 최종 수치, 직업 해금 순서, 구 보상 이전 정책 승인 대기",
         "실제 사용자 플레이 소요 시간 검증 대기"
-      ]
+      ],
+      "releaseApproval": {
+        "candidateCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
+        "userRequest": "정식배포해",
+        "branch": "codex/d413-official-v0405"
+      }
     },
     {
       "id": "T159",

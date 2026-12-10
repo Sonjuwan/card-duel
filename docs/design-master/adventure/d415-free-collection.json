@@ -2,7 +2,7 @@
   "decisionId": "D415",
   "taskId": "T158",
   "direction": "CONFIRMED",
-  "numbers": "PROPOSED",
+  "numbers": "CONFIRMED",
   "doc": "adventure/d415-free-collection.md",
   "baseWeights": [
     55,
@@ -24,5 +24,11 @@
     "loss": 30,
     "everyThreeCompleted": 40,
     "xpPerUnlock": 100
+  },
+  "releaseApproval": {
+    "userRequest": "정식배포해",
+    "candidateCommit": "04c9dbd13d7b78900eaa5474dee173c42a13af76",
+    "policy": "검증한 D415 확률·보장·직업 XP·카드 명단 순서를 쓰는 새 모험의 정식 배포",
+    "legacySaves": "구 카드·덱·진행·보상을 같은 저장소의 이전 저장 메뉴로 유지한다. 자동 이전과 구 승수 환산은 적용하지 않는다."
   }
 }
