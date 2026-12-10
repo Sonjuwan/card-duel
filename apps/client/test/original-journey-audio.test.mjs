@@ -58,8 +58,9 @@ async function listen(browser,url,region,baseline){
     await b(baseline?'기본판':/^기본판 오리지널 수집/).tap();
     const tile=page.locator('.regional-grid button').filter({hasText:region.name});
     const art=baseline?null:await tile.locator('img').getAttribute('src');
-    await tile.tap();await b('지역 탐색').tap();
-    await b('전투 시작').waitFor();
+    await tile.tap();
+    if(baseline){await b('지역 탐색').tap();await b('전투 시작').waitFor();}
+    else{await b('게임 시작').tap();await b('이 덱으로 시작').waitFor();}
     const startTime=await page.waitForFunction(()=>document.querySelector('audio[data-chapter-music="main"]')?.currentTime>.3);
     await startTime.dispose();
     await page.evaluate(()=>{
@@ -72,7 +73,7 @@ async function listen(browser,url,region,baseline){
       },15);
     });
     await page.waitForTimeout(1000);
-    await b('전투 시작').tap();
+    await b(baseline?'전투 시작':'이 덱으로 시작').tap();
     const board=page.locator('.battle');
     await board.waitFor();
     const target='stage-'+String(region.musicCandidate.sourceStage).padStart(2,'0');
@@ -80,6 +81,8 @@ async function listen(browser,url,region,baseline){
     if(!baseline){
       assert.equal(await board.getAttribute('data-regional-board'),region.regionId);
       assert.equal(await board.evaluate(b=>b.style.getPropertyValue('--regional-landscape')),`url("${art}")`);
+      assert.equal(await board.locator('.regional-battle-scenery img').count(),4);
+      await b('첫 손패 고르기').tap();
     }
     await b(/^확정/).tap();
     await page.locator('.battle.phase-playing.my-turn').waitFor();

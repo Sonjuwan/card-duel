@@ -42,16 +42,29 @@ test('AI ignores hidden enemy hand, deck order and server RNG; ends an empty tur
   assert.deepEqual(rankBotActions(getPlayerView(s,1),s.catalog,1),[{type:'endTurn'}]);
   assert.deepEqual(rankBotActions(getPlayerView(s,0),s.catalog,0),[]);
 });
-test('beginner sometimes misses lethal; normal and expert always take visible immediate lethal',()=>{
+test('D421 beginner takes a visible immediate win on every former random-pass seed',()=>{
   const s=ready();s.players[0].health=3;s.players[1].board=[minion('lethal',4,4)];
-  let passed=0;
-  for(let i=0;i<40;i++){
-    s.revision=i;
-    const view=getPlayerView(s,1);
-    if(rankBotActions(view,s.catalog,1,1)[0].type==='endTurn')passed++;
-    for(const difficulty of [3,4,5] as const)assert.equal(applyAction(s,1,rankBotActions(view,s.catalog,1,difficulty)[0]).winner,1);
+  for(let revision=0;revision<40;revision++){
+    s.revision=revision;
+    const action=rankBotActions(getPlayerView(s,1),s.catalog,1,1)[0];
+    assert.equal(applyAction(s,1,action).winner,1,`revision ${revision}`);
   }
-  assert.ok(passed>0&&passed<40);
+});
+test('D421 replans after legal face or guard contact and allows a justified pass',()=>{
+  for(const level of BOT_DIFFICULTIES){
+    const s=ready();s.revision=2;s.players[1].board=[minion('wolf',3,4)];
+    const pick=(state:GameState)=>rankBotActions(getPlayerView(state,1),state.catalog,1,level,{nodeLimit:1,deadlineMs:50,responseLimit:0})[0];
+    const face=pick(s);assert.deepEqual(face,{type:'attack',attackerId:'wolf',target:{kind:'hero',player:0}});
+    assert.equal(pick(applyAction(s,1,face)).type,'endTurn');
+    s.players[0].board=[{...minion('guard',1,2),originalOwner:0,keywords:['taunt']}];
+    const blocked=pick(s);assert.deepEqual(blocked,{type:'attack',attackerId:'wolf',target:{kind:'minion',instanceId:'guard'}});
+    assert.equal(pick(applyAction(s,1,blocked)).type,'endTurn');
+    s.players[1].board[0].frozenThroughTurn=s.turn;
+    assert.equal(pick(s).type,'endTurn');
+  }
+  const s=ready();s.players[0].board=[{...minion('visible-answer',4,9),originalOwner:0}];
+  s.players[1].board=[{...minion('stealth',3,2),keywords:['stealth']}];
+  for(const level of [1,15,25] as const)assert.equal(rankBotActions(getPlayerView(s,1),s.catalog,1,level)[0].type,'endTurn');
 });
 test('easy varies among beneficial actions while normal selects the best immediate one',()=>{
   const s=ready();s.players[1].board=[minion('big',5,6),minion('small',2,4)];

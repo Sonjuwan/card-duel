@@ -29,7 +29,7 @@ function legacySave(){
 }
 
 for(const [width,height] of [[1280,800],[844,390],[640,300]]){
-  test(`D413 actual home through reward and offline resume at ${width}×${height}`,{timeout:200000},async t=>{
+  test(`D424 actual home through reward and offline resume at ${width}×${height}`,{timeout:200000},async t=>{
     const publicUrl=process.env.WAYRUNE_VERIFY_URL;
     const server=publicUrl?null:createSoloAppServer(process.env.CARD_DUEL_SOLO_APP_DIST_DIR);
     if(server){
@@ -49,6 +49,11 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const click=locator=>width<1000?locator.tap():locator.click();
     const go=()=>page.goto(url,{waitUntil:'domcontentloaded'});
     const save=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),profileKey);
+    const deck=page.getByRole('dialog',{name:'내 덱 선택'});
+    const intro=page.getByRole('dialog',{name:'이번 조우'});
+    const mulligan=page.getByRole('heading',{name:'첫 손패를 선택하세요'});
+    const resume=async()=>{await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));};
+    const start=async()=>{await click(button('게임 시작'));await deck.waitFor();await click(deck.getByRole('button',{name:'이 덱으로 시작'}));await intro.waitFor();};
     const shot=async stage=>{
       if(evidence){await mkdir(evidence,{recursive:true});await page.screenshot({path:`${evidence}/${width}-${stage}.jpg`,quality:84});}
     };
@@ -90,11 +95,18 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.deepEqual(await odds.locator('dd').allTextContents(),['55%','28%','13%','4%']);
     assert.ok(await page.locator('audio[data-chapter-music="main"]').evaluate(audio=>audio.currentTime)>=beforeWallpaper);
     assert.deepEqual(await odds.locator('.regional-rate-bar span').evaluateAll(spans=>spans.map(span=>Number(span.dataset.basisPoints))),[5500,2800,1300,400]);
-    const ratesBox=await odds.boundingBox(),searchBox=await button('지역 탐색').boundingBox();
+    const ratesBox=await odds.boundingBox(),searchBox=await button('게임 시작').boundingBox();
     assert.ok(ratesBox.y+ratesBox.height<=searchBox.y&&searchBox.y+searchBox.height<=height,'odds and the search control fit above the fold');
     await shot('04-odds');
-    await click(button('지역 탐색'));
-    await button('전투 시작').waitFor();
+    const beforePicker=await save();
+    await click(button('게임 시작'));await deck.waitFor();await shot('04-deck');
+    await click(deck.getByRole('button',{name:'취소'}));await deck.waitFor({state:'hidden'});
+    assert.deepEqual(await save(),beforePicker);
+    await click(button('게임 시작'));await deck.waitFor();
+    await deck.getByRole('button',{name:'이 덱으로 시작'}).evaluate(button=>{button.click();button.click();});
+    await intro.waitFor();
+    assert.equal(await mulligan.count(),0);
+    assert.equal((await save()).introPending,true);
     const ticket=(await save()).progress.active;
     const matchup=opponents.encounters.find(row=>row.id===ticket.encounterId);
     assert.equal(ticket.opponentDeck.heroClass,matchup.heroClass);
@@ -102,18 +114,23 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await page.getByRole('heading',{name:matchup.opponent}).waitFor();
     const rewardPreview=page.getByRole('region',{name:'승리로 얻는 카드'});
     const artBefore=await rewardPreview.locator('.painted-art').first().evaluate(art=>getComputedStyle(art).backgroundImage);
-    const rivalBox=await page.locator('.regional-opponent').boundingBox(),previewBox=await rewardPreview.boundingBox();
+    const rivalBox=await page.locator('.regional-intro-opponent').boundingBox(),previewBox=await rewardPreview.boundingBox();
     assert.ok(rivalBox.x+rivalBox.width<=previewBox.x);
     await shot('05-opponent');
-    await go();await click(button('모험'));await click(button('지역 조우 이어하기'));
+    const beforeIntro=await save();
+    await go();await resume();await intro.waitFor();assert.deepEqual(await save(),beforeIntro);
+    await click(intro.getByRole('button',{name:'첫 손패 고르기'}));await mulligan.waitFor();
+    assert.equal((await save()).introPending,undefined);
+    assert.equal((await save()).checkpoint.state.players[0].mulliganDone,false);
     assert.deepEqual((await save()).progress.active,ticket);
-    await click(button('전투 시작'));
-    await page.getByRole('heading',{name:'첫 손패를 선택하세요'}).waitFor();
+    await go();await resume();await mulligan.waitFor();assert.equal(await intro.count(),0);
     await click(button(/^확정/));
     await page.locator('.battle.phase-playing').waitFor();
     assert.deepEqual((await save()).checkpoint.input.practiceOpponentDeck,ticket.opponentDeck);
     assert.equal(await page.locator('.battle').getAttribute('data-regional-board'),'grassroad');
     assert.equal(await page.locator('.battle').evaluate(board=>board.style.getPropertyValue('--regional-landscape')),`url("${imageSources[0]}")`);
+    assert.equal(await page.locator('.regional-battle-scenery img').count(),4);
+    assert.equal(await page.locator('.app-header').evaluate(header=>getComputedStyle(header).display),'none');
     await shot('06-battle');
     await context.setOffline(true);
     await go();await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));
@@ -158,7 +175,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       assert.equal(await button(/^지역 재탐색/).isDisabled(),true);
       await page.clock.setFixedTime(new Date(afterWin.nextSearchAt+1000));
       await go();await click(button('모험'));await click(button(/^기본판 오리지널 수집/));await click(button(/^초원길/));
-      await click(button('지역 탐색'));await click(button('전투 시작'));await click(button(/^확정/));
+      await start();await click(intro.getByRole('button',{name:'첫 손패 고르기'}));await click(button(/^확정/));
       await page.locator('.battle.phase-playing').waitFor();
       const retry=(await save()).progress.active;
       assert.notEqual(retry.rewardCardId,ticket.rewardCardId);
@@ -181,8 +198,8 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       await page.getByText('공용 1/15종',{exact:true}).waitFor();
       assert.equal(await button(/^지역 재탐색/).isDisabled(),true);
       await page.clock.setFixedTime(new Date((await save()).progress.nextSearchAt+1000));
-      await button('지역 탐색').waitFor();
-      assert.equal(await button('지역 탐색').isEnabled(),true);
+      await button('게임 시작').waitFor();
+      assert.equal(await button('게임 시작').isEnabled(),true);
       await go();await click(button('모험'));
       await click(page.getByText('이전 저장 이어하기',{exact:true}));
       await click(button('이전 지역 경기'));
@@ -201,7 +218,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       },{profileKey,full});
       await click(button('모험'));await click(button(/^기본판 오리지널 수집/));await click(button(/^초원길/));
       await page.getByRole('status').filter({hasText:'지역 수집 완료 · 15/15'}).waitFor();
-      assert.equal(await button('지역 탐색').count(),0);
+      assert.equal(await button('게임 시작').count(),0);
       await shot('10-complete');
       await click(button('다른 지역 선택'));
       await page.getByRole('heading',{name:'기본판 · 9지역'}).waitFor();

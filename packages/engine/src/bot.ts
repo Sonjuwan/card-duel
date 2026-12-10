@@ -320,6 +320,31 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   }
   return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
 }
+/** A budget-expired search must still resolve visible combat before passing. */
+function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluated|undefined{
+  const enemy=s.players[1-actor],available=candidates(s,actor);
+  const attacks=evaluate(s,actor,true,available.filter(a=>a.type==='attack'||a.type==='heroAttack'));
+  return attacks.find(x=>!secretCount&&x.result.phase==='finished'&&x.result.winner===actor&&x.result.rng===s.rng)
+    ?? attacks.find(x=>(x.action.type==='attack'||x.action.type==='heroAttack')&&x.action.target.kind==='minion'&&x.score>.06&&x.result.phase==='playing')
+    ?? attacks.find(x=>x.action.type==='attack'&&x.action.target.kind==='hero'&&!exposesStealth(s,actor,x.action,secretCount)
+      &&x.result.phase==='playing'&&x.result.players[1-actor].health+x.result.players[1-actor].armor<enemy.health+enemy.armor)
+    ?? evaluate(s,actor,true,available.filter(a=>a.type==='playCard'||a.type==='heroPower'))
+      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor));
+}
+function exposesStealth(s:GameState,actor:PlayerId,a:Action,secretCount=0):boolean{
+  if(a.type!=='attack'||a.target.kind!=='hero')return false;
+  const attacker=s.players[actor].board.find(m=>m.instanceId===a.attackerId);
+  if(!attacker?.keywords?.includes('stealth')||attacker.keywords.includes('divineShield'))return false;
+  const enemy=s.players[1-actor];
+  if(attacker.attack>=enemy.health+enemy.armor&&!secretCount)return false;
+  if(s.players[actor].board.some(m=>m.keywords?.includes('taunt')&&!m.keywords.includes('stealth')))return false;
+  return enemy.board.some(m=>{
+    const card=s.catalog[m.cardId];
+    return m.attack>=attacker.health&&(m.frozenThroughTurn===undefined||m.frozenThroughTurn<s.turn+1)
+      &&m.attackBlockedThrough===undefined&&(m.silenced||card.kind!=='minion'||!card.noAttack);
+  })||(enemy.weapon?.attack??0)>=attacker.health&&(enemy.heroFrozenThroughTurn===undefined||enemy.heroFrozenThroughTurn<s.turn+1);
+}
+
 /** Difficulty changes decisions, never resources or rules. The expert searches
  * two consecutive actions in a bounded beam, then replans after the real result. */
 export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,difficulty:BotDifficulty=3,settings:BotOptions={}):Action[]{
@@ -358,7 +383,15 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
       }
     }
   }
-  if(difficulty>=6)return strongSearch(view,s,actor,difficulty,settings);
+  const finish=(actions:Action[])=>{
+    const allowed=actions.filter(action=>!exposesStealth(s,actor,action,view.opponent.secretCount));
+    if(allowed[0]?.type!=='endTurn')return allowed;
+    const fallback=endTurnFallback(s,actor,view.opponent.secretCount);
+    if(!fallback)return allowed;
+    const key=JSON.stringify(fallback.action);
+    return [fallback.action,...allowed.filter(action=>JSON.stringify(action)!==key)];
+  };
+  if(difficulty>=6)return finish(strongSearch(view,s,actor,difficulty,settings));
   const advanced=difficulty>=4,ranked=evaluate(s,actor,advanced,options(s,actor,advanced));
   if(settings.decision){
     settings.decision.legalActions=ranked.length;
@@ -367,12 +400,13 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
   const positive=ranked.filter(x=>x.score>.15);
   const random=randomFor(view,actor);
   if(difficulty===1){
-    // Beginner can overlook good moves or pass early, but won't choose
-    // a visibly immediately losing move.
-    const choices=ranked.filter(x=>(x.score>=-.75&&x.result.phase!=='finished')||(x.result.phase==='finished'&&x.result.winner===actor));
+    const win=ranked.find(x=>x.result.phase==='finished'&&x.result.winner===actor&&x.result.rng===s.rng&&!view.opponent.secretCount);
+    if(win)return [win.action,end];
+    // Keep the beginner's varied choices among useful moves.
+    const choices=positive.filter(x=>x.result.phase==='playing'||x.result.winner===actor);
     for(let i=choices.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
     const actions=choices.map(x=>x.action);
-    return random()<.28?[end,...actions]:[...actions,end];
+    return finish([...actions,end]);
   }
   if(difficulty===2&&positive.length>1){
     const index=Math.min(positive.length-1,random()<.55?0:random()<.65?1:2);
@@ -394,7 +428,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
       const improvement=follow?Math.max(0,value(follow.result,actor,true)-value(x.result,actor,true)):0;
       return {action:x.action,score:wins?1e6:value(x.result,actor,true)-base+.85*improvement+.1*x.score};
     }).filter(x=>x.score>.15).sort((a,b)=>b.score-a.score);
-    return [...searched.map(x=>x.action),...positive.filter(x=>!searched.some(y=>y.action===x.action)).map(x=>x.action),end];
+    return finish([...searched.map(x=>x.action),...positive.filter(x=>!searched.some(y=>y.action===x.action)).map(x=>x.action),end]);
   }
-  return [...positive.map(x=>x.action),end];
+  return finish([...positive.map(x=>x.action),end]);
 }

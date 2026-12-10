@@ -787,8 +787,12 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   max-width:none;max-height:none;aspect-ratio:auto;
   border-radius:inherit;border-color:transparent;overflow:hidden;
 }
+.game-main .duel-screen .arena-field .battle-minion>.minion-outline{
+  position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;
+  border:1px solid #e1d3b7;box-shadow:inset 0 0 0 1px #22252b;
+}
 .game-main .duel-screen .arena-field .minion-medallion>.original-art{
-  position:absolute;inset:0;overflow:hidden;border-radius:inherit;
+  position:absolute;inset:2px;overflow:hidden;border-radius:inherit;
 }
 .game-main .duel-screen .arena-field .minion-medallion .painted-art{
   inset:0;width:100%;height:100%;border-radius:inherit;
@@ -805,16 +809,22 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
   background-size:var(--hero-crop-size,cover);
   background-position:var(--hero-crop-position,center 41%);
 }
-/* Frame each portrait in battle and in the short class-selection slot. */
-.art-hero-warrior { --hero-crop-size:132% auto;--hero-crop-position:47% 4%;--hero-choice-focus:11% }
-.art-hero-shaman  { --hero-crop-size:128% auto;--hero-crop-position:63% 8%;--hero-choice-focus:12% }
-.art-hero-rogue   { --hero-crop-size:127% auto;--hero-crop-position:48% 9%;--hero-choice-focus:20% }
-.art-hero-paladin { --hero-crop-size:126% auto;--hero-crop-position:50% 9%;--hero-choice-focus:8% }
-.art-hero-hunter  { --hero-crop-size:130% auto;--hero-crop-position:45% 5%;--hero-choice-focus:14% }
-.art-hero-druid   { --hero-crop-size:128% auto;--hero-crop-position:59% 12%;--hero-choice-focus:18% }
-.art-hero-warlock { --hero-crop-size:127% auto;--hero-crop-position:40% 8%;--hero-choice-focus:15% }
-.art-hero-mage    { --hero-crop-size:126% auto;--hero-crop-position:59% 12%;--hero-choice-focus:16% }
-.art-hero-priest  { --hero-crop-size:125% auto;--hero-crop-position:50% 10%;--hero-choice-focus:16% }
+/* These 3:4 portraits share a centre crop tuned for facial expressions. */
+.painted-art:is(.art-hero-warrior,.art-hero-shaman,.art-hero-rogue,.art-hero-paladin,.art-hero-hunter,.art-hero-druid,.art-hero-warlock,.art-hero-mage,.art-hero-priest){
+  --hero-crop-size:100% auto;--hero-crop-position:50% 14%;--hero-choice-focus:30%;
+}
+.painted-art:is(.art-hero-paladin,.art-hero-warrior){--hero-crop-position:center top}
+.painted-art.art-hero-priest{--hero-crop-position:50% 26%;--hero-choice-focus:40%}
+.original-art[data-full-portrait]>.art-hero-mage{--hero-full-image:url("./assets/class-portraits/mage.webp")}
+.original-art[data-full-portrait]>.art-hero-warrior{--hero-full-image:url("./assets/class-portraits/warrior.webp")}
+.original-art[data-full-portrait]>.art-hero-paladin{--hero-full-image:url("./assets/class-portraits/paladin.webp")}
+.original-art[data-full-portrait]>.art-hero-hunter{--hero-full-image:url("./assets/class-portraits/hunter.webp")}
+.original-art[data-full-portrait]>.art-hero-rogue{--hero-full-image:url("./assets/class-portraits/rogue.webp")}
+.original-art[data-full-portrait]>.art-hero-shaman{--hero-full-image:url("./assets/class-portraits/shaman.webp")}
+.original-art[data-full-portrait]>.art-hero-druid{--hero-full-image:url("./assets/class-portraits/druid.webp")}
+.original-art[data-full-portrait]>.art-hero-priest{--hero-full-image:url("./assets/class-portraits/priest.webp")}
+.original-art[data-full-portrait]>.art-hero-warlock{--hero-full-image:url("./assets/class-portraits/warlock.webp")}
+.original-art[data-full-portrait]>.painted-art[class*="art-hero-"]{background-image:var(--hero-full-image);background-size:contain;background-position:center}
 .chosen-spell-anchor {
   position:absolute;z-index:40;left:50%;top:0;translate:-50% -50%;
   min-width:36px;min-height:36px;display:grid;place-items:center;

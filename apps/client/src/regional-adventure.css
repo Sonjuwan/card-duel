@@ -16,7 +16,6 @@
   border:1px solid #98774b;min-height:clamp(56px,14dvh,114px);padding:.45rem .55rem;color:#fff4d7;background:#332716;
 }
 .regional-grid button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.regional-grid button::before{position:absolute;inset:0;content:'';background:linear-gradient(0deg,#211a13f5 8%,#211a1350 50%,transparent 90%);z-index:-1}
 .regional-grid button span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem;align-items:end;line-height:1.2}
 .regional-grid button small{font-variant-numeric:tabular-nums;color:#ffdda2}
 .regional-adventure [aria-label="다음 상대 출현 확률"]{width:100%}
@@ -31,19 +30,13 @@
 .regional-rates dt::before{display:inline-block;vertical-align:middle;border-radius:50%;width:.5em;height:.5em;background:var(--tier-color);content:'';margin-right:.3em}
 .regional-rates dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums;color:var(--tier-color)}
 .regional-scene{color:#ebd6a8;font-size:.9rem}
-.regional-encounter{display:grid;grid-template-columns:1fr minmax(120px,.65fr);align-items:center;gap:1rem;width:100%}
-.regional-opponent,.regional-encounter>section{display:grid;justify-items:center;align-content:center;gap:.25rem;text-align:center}
 .regional-opponent-portrait{width:clamp(55px,15vmin,126px);aspect-ratio:1;position:relative;overflow:hidden;border:2px solid #caa86b;border-radius:50%;background:#473426}
-.regional-encounter>section,.regional-awards>section{justify-items:center;display:grid;gap:.2rem}
+.regional-awards>section{justify-items:center;display:grid;gap:.2rem}
 .regional-awards{display:grid;justify-items:center;gap:.25rem}
-.regional-encounter .battle-card,.regional-collection .battle-card,.regional-awards .battle-card{width:104px;height:144px}
+.regional-collection .battle-card,.regional-awards .battle-card{width:104px;height:144px}
 .regional-result-count{font-variant-numeric:tabular-nums;color:#ffe4aa}
-.regional-adventure-battle{display:contents}
-.game-main .duel-screen[data-regional-board]{background:linear-gradient(#1b211826,#1b211864),var(--regional-landscape) center/cover}
 .regional-battle-scenery{
   position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(0deg,#211a1460,transparent 28%,transparent 68%,#211a1440),
-    radial-gradient(ellipse at center,#26251c90,#211a142a 60%,transparent 78%),var(--regional-landscape) center/cover;
 }
 .classic-mulligan>.regional-battle-scenery{z-index:-1}
 @media (orientation:landscape) and (max-height:520px){
@@ -51,19 +44,83 @@
   .regional-adventure:is([data-page="explore"],[data-page="encounter"]){grid-template-columns:minmax(0,1fr) auto;align-items:center}
   .regional-adventure:is([data-page="explore"],[data-page="encounter"])>h2{grid-area:1/1;font-size:1.3rem}
   .regional-adventure:is([data-page="explore"],[data-page="encounter"])>.regional-explore-back{grid-area:1/2;justify-self:end}
-  .regional-adventure[data-page="explore"]>p[role="alert"],.regional-adventure[data-page="explore"]>section,.regional-encounter{grid-column:1/-1}
+  .regional-adventure[data-page="explore"]>p[role="alert"],.regional-adventure[data-page="explore"]>section{grid-column:1/-1}
   .regional-adventure[data-page="explore"]>.regional-scene{grid-column:2;max-width:53vw;text-align:right;font-size:.74rem}
   .regional-adventure[data-page="explore"]>section h3{font-size:.9rem}
-  .regional-adventure[data-page="explore"]>button:last-child,.regional-adventure[data-page="encounter"]>button:last-child{grid-column:1/-1}
-  .regional-encounter .battle-card,.regional-awards .battle-card{width:80px;height:110px}
+  .regional-adventure[data-page="explore"]>.regional-start,.regional-adventure[data-page="encounter"]>button:last-child{grid-column:1/-1}
+  .regional-awards .battle-card{width:80px;height:110px}
 }
 @media (orientation:landscape) and (max-height:360px){
   .regional-adventure{font-size:.86rem;margin-top:1.9rem}
   .regional-adventure .regional-explore-back{min-height:34px}
   .regional-adventure[data-page="explore"]>select{min-height:30px}
   .regional-rates div{padding:.15rem .26rem}
-  .regional-adventure-battle .result-window{padding-block:.42rem}
-  .regional-adventure-battle .result-window>.sigil{display:none}
+  .duel-screen[data-regional-board] .result-window{padding-block:.42rem}
+  .duel-screen[data-regional-board] .result-window>.sigil{display:none}
   .regional-awards{gap:0}
   .regional-awards .battle-card{width:66px;height:90px}
 }
+
+/* Keep the regional paintings visible between text and controls. */
+.regional-grid button span{justify-self:stretch;background:#211a13c9;border-radius:4px;padding:.23rem .38rem}
+.regional-adventure[data-page="explore"]{background:var(--regional-landscape) center/cover}
+.regional-adventure[data-page="explore"]> :is(h2,p),
+.regional-adventure[data-page="explore"]>section> :is(h3,p){
+  width:fit-content;max-width:100%;background:#1b1814d9;border-radius:5px;padding:.25rem .5rem;
+}
+.regional-deck-picker{
+  width:min(90vw,24rem);max-height:calc(100dvh - 20px);padding:12px;border:1px solid #c6a86b;
+  border-radius:10px;color:#fff1d2;background:#27201a;overflow:auto;
+}
+.regional-deck-picker::backdrop{background:#0e1119b8}
+.regional-deck-picker>*+*{margin-top:.4rem}
+.regional-deck-picker label{display:block}
+.regional-deck-portrait{position:relative;width:clamp(54px,30dvh,150px);aspect-ratio:3/4;margin-inline:auto}
+.regional-battle-intro{
+  position:absolute;z-index:10;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:.25rem;
+  padding:.45rem clamp(1.1rem,12vw,8rem);background:#111723c9;text-align:center;
+}
+.regional-battle-intro :is(h3,p){margin:.15rem 0}
+.regional-battle-intro section{display:grid;justify-items:center;gap:.18rem}
+.regional-battle-intro section>span{font-weight:750;color:#ffdfa1}
+.regional-battle-intro .battle-card{width:clamp(94px,32dvh,187px);height:auto;aspect-ratio:5/7;cursor:inherit;opacity:1}
+.regional-battle-intro>button{grid-column:1/-1;min-height:40px}
+.regional-intro-opponent{display:grid;justify-items:center}
+.regional-opponent-portrait .painted-art{background-position:var(--hero-crop-position,center top)}
+.game-main .duel-screen.regional-intro-board>.mulligan-arena.classic-mulligan{isolation:isolate}
+
+/* Use the panorama as a faint outer backdrop, with a quiet floor under both rows. */
+.game-main .duel-screen[data-regional-board]{
+  background:linear-gradient(#161815af,#161815bf),var(--regional-landscape) center/cover;
+  --regional-floor-light:#9d8054;--regional-floor-dark:#53422a;
+  --regional-floor-texture:repeating-linear-gradient(8deg,#fff1 0 1px,transparent 1px 8px);
+}
+.game-main .duel-screen[data-regional-board="woodpath"]{--regional-floor-light:#81905b;--regional-floor-dark:#46533a;--regional-floor-texture:repeating-linear-gradient(7deg,#41552a25 0 2px,transparent 3px 12px)}
+.game-main .duel-screen[data-regional-board="mountain_trade"]{--regional-floor-light:#96938c;--regional-floor-dark:#514b44;--regional-floor-texture:repeating-linear-gradient(139deg,#201d1925 0 1px,transparent 2px 31px)}
+.game-main .duel-screen[data-regional-board="coast"]{--regional-floor-light:#a39369;--regional-floor-dark:#50605b;--regional-floor-texture:repeating-linear-gradient(2deg,#f5e5af29 0 1px,transparent 2px 6px)}
+.game-main .duel-screen[data-regional-board="abandoned"]{--regional-floor-light:#9c8667;--regional-floor-dark:#634b3a;--regional-floor-texture:repeating-linear-gradient(92deg,#2c211f24 0 3px,transparent 3px 42px)}
+.game-main .duel-screen[data-regional-board="dragon_trail"]{--regional-floor-light:#ac8765;--regional-floor-dark:#614436;--regional-floor-texture:repeating-linear-gradient(-11deg,#66442c25 0 1px,transparent 2px 19px)}
+.game-main .duel-screen[data-regional-board="north"]{--regional-floor-light:#8e916d;--regional-floor-dark:#4b5343;--regional-floor-texture:repeating-linear-gradient(25deg,#d9e6d522 0 1px,transparent 1px 12px)}
+.game-main .duel-screen[data-regional-board="lost_trade"]{--regional-floor-light:#8d9690;--regional-floor-dark:#495a59;--regional-floor-texture:repeating-linear-gradient(3deg,#a1d1bd2b 0 2px,transparent 2px 18px)}
+.game-main .duel-screen[data-regional-board="forbidden"]{--regional-floor-light:#81858d;--regional-floor-dark:#484653;--regional-floor-texture:repeating-linear-gradient(151deg,#29262b2a 0 1px,transparent 1px 29px)}
+.regional-battle-scenery{
+  background:var(--regional-floor-texture),
+    radial-gradient(ellipse at center,var(--regional-floor-light),var(--regional-floor-dark));
+}
+.regional-battle-scenery>img{
+  position:absolute;width:clamp(42px,15dvh,134px);height:clamp(34px,18dvh,158px);
+  object-fit:contain;filter:drop-shadow(0 3px 3px #19140db3);pointer-events:none;
+}
+.regional-battle-scenery>[data-corner="1"]{top:4%;left:3%}
+.regional-battle-scenery>[data-corner="2"]{top:4%;right:9%}
+.regional-battle-scenery>[data-corner="3"]{bottom:4%;left:3%}
+.regional-battle-scenery>[data-corner="4"]{bottom:4%;right:9%}
+@media (orientation:landscape) and (max-height:520px){
+  .regional-battle-scenery>img{width:clamp(44px,14dvh,71px);height:clamp(36px,15dvh,77px)}
+  .regional-battle-scenery>[data-corner="1"]{top:3%;left:23%}
+  .regional-battle-scenery>[data-corner="2"]{top:3%;right:9%}
+  .regional-battle-scenery>[data-corner="3"]{bottom:3%;left:9%}
+  .regional-battle-scenery>[data-corner="4"]{bottom:3%;right:19%}
+}
+.regional-intro-board .regional-battle-intro :is(.battle-card,.regional-opponent-portrait){flex:none}

@@ -14,7 +14,7 @@ import {ownedDeck} from '../../../packages/progression.ts';
 
 export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:HeroClass)=>void;label?:string}){
   return <section className="preview-hero-choice" aria-label={label}><div className="preview-hero-grid">
-    {selectableHeroes().map(hero=><button type="button" key={hero} className={`preview-hero-tile faction-${hero}`} onClick={()=>onChoose(hero)}><span className="preview-hero-art"><LocalHeroArt heroClass={hero}/></span><strong>{className[hero]}</strong></button>)}
+    {selectableHeroes().map(hero=><button type="button" key={hero} className={`preview-hero-tile faction-${hero}`} onClick={()=>onChoose(hero)}><span className="preview-hero-art"><LocalHeroArt heroClass={hero} fullPortrait/></span><strong>{className[hero]}</strong></button>)}
   </div></section>;
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
