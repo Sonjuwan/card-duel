@@ -1,0 +1,325 @@
+{
+  "seedBase": 38641253,
+  "planHash": "233018f105cba0cec51dd037c6546527c26d0d21e0d145a70009cc6429e77452",
+  "journalSha256": "66a1badb56ca72f8ff7beb3c5cda69af90604865b993522e1a6938df2b1e8222",
+  "standard": {
+    "groups": 144,
+    "valid": 144,
+    "delta": -0.003472222222222222,
+    "interval": [
+      -0.028089071047638768,
+      0.021144626603194328
+    ],
+    "improved": 6,
+    "worsened": 7
+  },
+  "low": {
+    "groups": 144,
+    "valid": 53,
+    "delta": -0.009433962264150943,
+    "interval": [
+      -0.13181817377397204,
+      0.11295024924567014
+    ],
+    "improved": 6,
+    "worsened": 7
+  },
+  "timing": {
+    "A": {
+      "games": 288,
+      "completed": 288,
+      "lowFloor": 59,
+      "firstDifferences": 0,
+      "cpuSeconds": 164.69442,
+      "p95Ms": 18.013558000006014
+    },
+    "Q": {
+      "games": 288,
+      "completed": 288,
+      "lowFloor": 59,
+      "firstDifferences": 42,
+      "cpuSeconds": 163.97875,
+      "p95Ms": 18.02015600001323
+    }
+  },
+  "classes": {
+    "warrior": {
+      "groups": 16,
+      "valid": 16,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "shaman": {
+      "groups": 16,
+      "valid": 16,
+      "delta": -0.03125,
+      "interval": [
+        -0.139669997386706,
+        0.07716999738670599
+      ],
+      "improved": 1,
+      "worsened": 2
+    },
+    "rogue": {
+      "groups": 16,
+      "valid": 16,
+      "delta": -0.03125,
+      "interval": [
+        -0.139669997386706,
+        0.07716999738670599
+      ],
+      "improved": 1,
+      "worsened": 2
+    },
+    "paladin": {
+      "groups": 16,
+      "valid": 16,
+      "delta": -0.03125,
+      "interval": [
+        -0.0925,
+        0.03
+      ],
+      "improved": 0,
+      "worsened": 1
+    },
+    "hunter": {
+      "groups": 16,
+      "valid": 16,
+      "delta": 0.03125,
+      "interval": [
+        -0.03,
+        0.0925
+      ],
+      "improved": 1,
+      "worsened": 0
+    },
+    "druid": {
+      "groups": 16,
+      "valid": 16,
+      "delta": 0.0625,
+      "interval": [
+        -0.021183431255336713,
+        0.14618343125533673
+      ],
+      "improved": 2,
+      "worsened": 0
+    },
+    "warlock": {
+      "groups": 16,
+      "valid": 16,
+      "delta": 0.03125,
+      "interval": [
+        -0.03,
+        0.0925
+      ],
+      "improved": 1,
+      "worsened": 0
+    },
+    "mage": {
+      "groups": 16,
+      "valid": 16,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "priest": {
+      "groups": 16,
+      "valid": 16,
+      "delta": -0.0625,
+      "interval": [
+        -0.14618343125533673,
+        0.021183431255336713
+      ],
+      "improved": 0,
+      "worsened": 2
+    }
+  },
+  "matchups": {
+    "aggression/aggression": {
+      "groups": 9,
+      "valid": 9,
+      "delta": -0.05555555555555555,
+      "interval": [
+        -0.16444444444444445,
+        0.053333333333333344
+      ],
+      "improved": 0,
+      "worsened": 1
+    },
+    "aggression/synergy": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0.05555555555555555,
+      "interval": [
+        -0.053333333333333344,
+        0.16444444444444445
+      ],
+      "improved": 1,
+      "worsened": 0
+    },
+    "aggression/control": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0.05555555555555555,
+      "interval": [
+        -0.053333333333333344,
+        0.16444444444444445
+      ],
+      "improved": 1,
+      "worsened": 0
+    },
+    "aggression/legendary": {
+      "groups": 9,
+      "valid": 9,
+      "delta": -0.05555555555555555,
+      "interval": [
+        -0.16444444444444445,
+        0.05333333333333333
+      ],
+      "improved": 0,
+      "worsened": 1
+    },
+    "synergy/aggression": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "synergy/synergy": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "synergy/control": {
+      "groups": 9,
+      "valid": 9,
+      "delta": -0.05555555555555555,
+      "interval": [
+        -0.16444444444444445,
+        0.05333333333333336
+      ],
+      "improved": 0,
+      "worsened": 1
+    },
+    "synergy/legendary": {
+      "groups": 9,
+      "valid": 9,
+      "delta": -0.05555555555555555,
+      "interval": [
+        -0.16444444444444445,
+        0.053333333333333344
+      ],
+      "improved": 0,
+      "worsened": 1
+    },
+    "control/aggression": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "control/synergy": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "control/control": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "control/legendary": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "legendary/aggression": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0.05555555555555555,
+      "interval": [
+        -0.14074668055303943,
+        0.25185779166415057
+      ],
+      "improved": 2,
+      "worsened": 1
+    },
+    "legendary/synergy": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0,
+      "interval": [
+        0,
+        0
+      ],
+      "improved": 0,
+      "worsened": 0
+    },
+    "legendary/control": {
+      "groups": 9,
+      "valid": 9,
+      "delta": 0.05555555555555555,
+      "interval": [
+        -0.053333333333333344,
+        0.16444444444444445
+      ],
+      "improved": 1,
+      "worsened": 0
+    },
+    "legendary/legendary": {
+      "groups": 9,
+      "valid": 9,
+      "delta": -0.05555555555555555,
+      "interval": [
+        -0.25185779166415057,
+        0.14074668055303943
+      ],
+      "improved": 1,
+      "worsened": 2
+    }
+  },
+  "eligibleForIndependent": false
+}
