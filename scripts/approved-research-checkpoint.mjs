@@ -29,6 +29,7 @@ const phaseArms = {
   kt: ['K', 'T'],
   ktr: ['K', 'Trade'],
   kpl: ['K', 'Pair'],
+  kreach: ['K', 'Reach'],
   pj: ['P', 'J'],
   px: ['P', 'X'],
   'split-use': ['A', 'M', 'U', 'B'],

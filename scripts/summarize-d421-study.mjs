@@ -38,6 +38,7 @@ const studies={
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
   kpl:{seed:106104329,repeats:108,arms:['K','Pair'],contrasts:[['Pair','K']]},
+  kreach:{seed:118604357,repeats:54,arms:['K','Reach'],contrasts:[['Reach','K']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -239,6 +240,9 @@ const visibleReplyGate=visibleReply?{exactP:exactSignP(visibleReply),minGroups:4
 const protectiveTrade=comparisons['Trade-K']?.standard;
 const protectiveTradeGate=protectiveTrade?{exactP:exactSignP(protectiveTrade),minGroups:410,minGain:.015,maxExactP:.05,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const faceReach=comparisons['Reach-K']?.standard;
+const faceReachGate=faceReach?{exactP:exactSignP(faceReach),minGroups:840,minGain:.01,maxExactP:.05,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const meetsStudyThreshold=naturalClearGate
   ?clear.naturalClear.groups>=naturalClearGate.minGroups&&clear.naturalClear.delta>=naturalClearGate.minGain
     &&clear.naturalClear.interval[0]>0&&clear.standard.groups>=naturalClearGate.minStandardGroups
@@ -250,6 +254,11 @@ const meetsStudyThreshold=naturalClearGate
     &&clearIncrement.standard.delta>=clearIncrementGate.minStandard
     &&timing[arms[1]].cpuSeconds<=clearIncrementGate.maxCpuRatio*timing.K.cpuSeconds
     &&timing[arms[1]].p95Ms<=clearIncrementGate.maxP95Ms
+  :faceReachGate
+  ?faceReach.groups>=faceReachGate.minGroups&&faceReach.delta>=faceReachGate.minGain
+    &&faceReachGate.exactP<faceReachGate.maxExactP
+    &&timing.Reach.cpuSeconds<=faceReachGate.maxCpuRatio*timing.K.cpuSeconds
+    &&timing.Reach.p95Ms<=faceReachGate.maxP95Ms
   :protectiveTradeGate
   ?protectiveTrade.groups>=protectiveTradeGate.minGroups&&protectiveTrade.delta>=protectiveTradeGate.minGain
     &&protectiveTradeGate.exactP<protectiveTradeGate.maxExactP
@@ -284,6 +293,6 @@ const meetsStudyThreshold=naturalClearGate
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
