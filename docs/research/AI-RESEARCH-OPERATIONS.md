@@ -23,3 +23,14 @@
 [드로우 E 결과](https://github.com/Sonjuwan/card-duel/blob/3be0d58eba84efb765e1efad65c0bd9e2ee124ae/docs/research/2026-12-11-draw-search-reserve.md) · [멀리건 분리 결과](https://github.com/Sonjuwan/card-duel/blob/3e87954aa69960acee65dca78fcf19c968bb81c2/docs/research/2026-12-11-opening-policy-attribution.md) · [저점 L 결과](https://github.com/Sonjuwan/card-duel/blob/66d7e5bb2e6888025475b7c07d8c97f14c8178ed/docs/research/2026-12-11-start-floor-routing.md) · [9직업 Q 실행](https://github.com/Sonjuwan/card-duel/blob/21ed7bbdcde84bba3196c229d2ce0035b6911830/docs/research/2026-12-11-opening-nine-class-transfer.md)
 
 정상 중지와 잠금 해제를 확인했다. 총 576경기 중 182경기가 저장됐다. 마지막은 시드 `1869722257`·좌석 0·정책 A이며, 다음은 시드 `1869722257`·좌석 1·정책 A이다. 원장 SHA-256은 `ddcfad414b0bb98da6e982f408a27cbfdcef0c934133dbde4e408c4560920dc2`, 계획 해시는 `601a3461fdcda47dba24241c1ccac0c86bcd4a8a4e65e084be335f05ba6cdb5f`다. 다음 회차는 현재 원장이 더 진행됐는지 먼저 확인한다.
+
+## 12-11 01시 예약 실행 확인
+
+01:05 KST 확인 시 매시간 예약은 활성 상태였고 다음 예약은 02:00이었다. 01시 실행을 확인할 기록은 없었다. 182경기 원장의 해시와 행 순서가 앞선 저장과 일치했고, 경기 실행 잠금도 없었다. 예약 누락 원인은 확인하지 못했다. 기존 원장을 열어 나머지 경기만 직접 실행했다.
+
+앞으로 동결한 대진을 재개할 때는 아래 실행기로 중복 실행과 실제 착수를 확인한다. 실행기는 원장의 동결 조건을 읽고 활성 잠금이 있으면 기다릴 수 있도록 상태를 반환한다. 실제 실행과 끝난 뒤에 확인한 신규 수·저장 해시를 비공개 디렉터리의 `.dispatch.jsonl`에 남긴다. 다음 정각 45초 전에는 정상 저장을 요청한다. 예약 상태와 실제 경기 진행은 별개로 확인한다.
+
+```sh
+node scripts/run-approved-hour-slot.mjs /workspace/scratch/wayrune-ai-nine-class \
+  /workspace/scratch/approved-dec10-runs/opening-nine-class-24761539.jsonl
+```
