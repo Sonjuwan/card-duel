@@ -15,6 +15,7 @@ const studies={
   ap:{seed:51629023,repeats:9,arms:['A','P'],contrasts:[['P','A']]},
   'd421-all':{seed:53740691,repeats:9,arms:['A','B','C','D'],contrasts:[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]},
   acf:{seed:56281037,repeats:4,arms:['A','C','F'],contrasts:[['C','A'],['F','C'],['F','A']]},
+  pg:{seed:58740613,repeats:9,arms:['G','P'],contrasts:[['G','P']]},
 };
 const study=studies[phase];
 assert(study);
@@ -113,11 +114,12 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
   matchups:Object.fromEntries([...matchups].map(([name,groups])=>[name,paired(groups,contrast)])),
   ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
 }]));
-const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'];
+const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
 const meetsStudyThreshold=phase==='ap'
   ?pairedEndTurn.groups>=140&&pairedEndTurn.delta>=.02&&pairedEndTurn.interval[0]>0
   :hasMiracle?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
-    &&draw.standard.delta!==null&&draw.standard.delta>=-.05:false;
+    &&draw.standard.delta!==null&&draw.standard.delta>=-.05
+    :phase==='pg'&&mana.groups>=140&&mana.delta>=.015&&mana.interval[0]>0&&timing.G.cpuSeconds<=1.25*timing.P.cpuSeconds;
 console.log(JSON.stringify({pool,phase,seedBase,planHash:plan.planHash,journalSha256:hash(bytes),
   comparisons,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),meetsStudyThreshold},null,2));
