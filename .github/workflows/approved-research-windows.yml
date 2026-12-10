@@ -1,0 +1,38 @@
+name: Approved research Windows smoke
+on:
+  push:
+    branches: [codex/ai-approved-pool-windows-check]
+permissions:
+  contents: read
+jobs:
+  portable-program:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Exercise the distributed package and saved session
+        shell: pwsh
+        run: |
+          $channel = Get-Content research-channel/latest.json -Raw | ConvertFrom-Json
+          $zip = 'research-channel/Wayrune-AI-Research-1.0.0.zip'
+          if ((Get-FileHash $zip).Hash.ToLowerInvariant() -ne $channel.zipSha256) { throw 'ZIP hash mismatch' }
+          Expand-Archive $zip bundle
+          Set-Location bundle
+          cmd /c "START-APPROVED-RESEARCH.cmd start progress 1 1"
+          if ($LASTEXITCODE) { throw 'First run failed' }
+          cmd /c "RESEARCH-UPDATE.cmd inspect . $($channel.manifestSha256)"
+          if ($LASTEXITCODE) { throw 'Inspect failed' }
+          cmd /c "RESEARCH-UPDATE.cmd apply . $($channel.manifestSha256) research-install progress"
+          if ($LASTEXITCODE) { throw 'Apply failed' }
+          cmd /c "START-APPROVED-RESEARCH.cmd stop progress"
+          if ($LASTEXITCODE) { throw 'Saved stop failed' }
+          cmd /c "START-APPROVED-RESEARCH.cmd start progress 1 1"
+          if ($LASTEXITCODE) { throw 'Resume failed' }
+          $rows = @(Get-ChildItem progress -Filter 'roles.jsonl' -Recurse | Get-Content | ForEach-Object { $_ | ConvertFrom-Json })
+          if ($rows.Count -ne 2 -or $rows[0].key -eq $rows[1].key) { throw 'Missing or duplicate saved game' }
+          cmd /c "RESEARCH-UPDATE.cmd rollback research-install progress"
+          if ($LASTEXITCODE) { throw 'Rollback failed' }
+          node apps/cli/research-launch.mjs status progress
