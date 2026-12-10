@@ -1,0 +1,1066 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "1910c5389edd6ad106f7d6309d5b9dc5008f505e727e887d27b5554d8cc1cb5e",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "d421-all",
+  "seedBase": 53740691,
+  "planHash": "be3b47929dc15494165281f3b14df215bab23133b6f3b6419bb2754fa58639b7",
+  "journalSha256": "6b7b452a2d80950ae44bc8eaf91c9e47d256c12566dd371945d72808e04834f8",
+  "comparisons": {
+    "B-A": {
+      "standard": {
+        "groups": 144,
+        "delta": -0.03125,
+        "interval": [
+          -0.08255511846446395,
+          0.020055118464463957
+        ],
+        "improved": 19,
+        "worsened": 29
+      },
+      "low": {
+        "groups": 45,
+        "delta": 0.03333333333333333,
+        "interval": [
+          -0.06711093233201221,
+          0.1337775989986789
+        ],
+        "improved": 4,
+        "worsened": 2
+      },
+      "equalCpu": {
+        "groups": 141,
+        "delta": -0.028368794326241134,
+        "interval": [
+          -0.0803539423099179,
+          0.023616353657435626
+        ],
+        "improved": 19,
+        "worsened": 28
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.2475782819763012,
+            0.3586893930874123
+          ],
+          "improved": 2,
+          "worsened": 2
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.38333333333333336,
+            0.16111111111111115
+          ],
+          "improved": 2,
+          "worsened": 4
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": 0.1111111111111111,
+          "interval": [
+            -0.10666666666666669,
+            0.3288888888888889
+          ],
+          "improved": 3,
+          "worsened": 1
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.39765488185427217,
+            0.06432154852093885
+          ],
+          "improved": 1,
+          "worsened": 4
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.19981152470149785,
+            0.3109226358126089
+          ],
+          "improved": 3,
+          "worsened": 2
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.3976548818542722,
+            0.06432154852093888
+          ],
+          "improved": 0,
+          "worsened": 2
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.28878134521833454,
+            0.3998924563294457
+          ],
+          "improved": 3,
+          "worsened": 3
+        }
+      }
+    },
+    "C-A": {
+      "standard": {
+        "groups": 144,
+        "delta": -0.010416666666666666,
+        "interval": [
+          -0.028404477386674648,
+          0.007571144053341314
+        ],
+        "improved": 2,
+        "worsened": 5
+      },
+      "low": {
+        "groups": 45,
+        "delta": -0.044444444444444446,
+        "interval": [
+          -0.10533731462321252,
+          0.01644842573432364
+        ],
+        "improved": 0,
+        "worsened": 2
+      },
+      "equalCpu": {
+        "groups": 141,
+        "delta": -0.0070921985815602835,
+        "interval": [
+          -0.024137276503179095,
+          0.009952879340058528
+        ],
+        "improved": 2,
+        "worsened": 4
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.053333333333333344
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.053333333333333344
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.05333333333333336,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333336
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        }
+      }
+    },
+    "D-A": {
+      "standard": {
+        "groups": 144,
+        "delta": -0.041666666666666664,
+        "interval": [
+          -0.09587263232808357,
+          0.012539298994750245
+        ],
+        "improved": 20,
+        "worsened": 32
+      },
+      "low": {
+        "groups": 45,
+        "delta": -0.011111111111111112,
+        "interval": [
+          -0.12966778846988497,
+          0.10744556624766276
+        ],
+        "improved": 4,
+        "worsened": 4
+      },
+      "equalCpu": {
+        "groups": 141,
+        "delta": -0.03900709219858156,
+        "interval": [
+          -0.09399213527416753,
+          0.015977950877004404
+        ],
+        "improved": 20,
+        "worsened": 31
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.2475782819763012,
+            0.3586893930874123
+          ],
+          "improved": 2,
+          "worsened": 2
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.38333333333333336,
+            0.16111111111111115
+          ],
+          "improved": 2,
+          "worsened": 4
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            -0.2309882151876055,
+            0.2309882151876055
+          ],
+          "improved": 2,
+          "worsened": 2
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.19981152470149785,
+            0.3109226358126089
+          ],
+          "improved": 3,
+          "worsened": 2
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.3976548818542722,
+            0.06432154852093888
+          ],
+          "improved": 0,
+          "worsened": 2
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.39765488185427217,
+            0.06432154852093885
+          ],
+          "improved": 1,
+          "worsened": 4
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.19981152470149785,
+            0.3109226358126089
+          ],
+          "improved": 3,
+          "worsened": 2
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.3976548818542722,
+            0.06432154852093888
+          ],
+          "improved": 0,
+          "worsened": 2
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.28878134521833454,
+            0.3998924563294457
+          ],
+          "improved": 3,
+          "worsened": 3
+        }
+      }
+    },
+    "D-B": {
+      "standard": {
+        "groups": 144,
+        "delta": -0.010416666666666666,
+        "interval": [
+          -0.025591724861609145,
+          0.004758391528275813
+        ],
+        "improved": 1,
+        "worsened": 4
+      },
+      "low": {
+        "groups": 45,
+        "delta": -0.044444444444444446,
+        "interval": [
+          -0.10533731462321255,
+          0.016448425734323667
+        ],
+        "improved": 0,
+        "worsened": 2
+      },
+      "equalCpu": {
+        "groups": 143,
+        "delta": -0.01048951048951049,
+        "interval": [
+          -0.025770385258065798,
+          0.004791364279044818
+        ],
+        "improved": 1,
+        "worsened": 4
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.053333333333333344,
+            0.16444444444444445
+          ],
+          "improved": 1,
+          "worsened": 0
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.053333333333333344
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.25515757138018325,
+            0.032935349157961036
+          ],
+          "improved": 0,
+          "worsened": 2
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        }
+      }
+    },
+    "D-C": {
+      "standard": {
+        "groups": 144,
+        "delta": -0.03125,
+        "interval": [
+          -0.08345626517891913,
+          0.020956265178919124
+        ],
+        "improved": 20,
+        "worsened": 30
+      },
+      "low": {
+        "groups": 45,
+        "delta": 0.03333333333333333,
+        "interval": [
+          -0.08485911374115004,
+          0.15152578040781672
+        ],
+        "improved": 5,
+        "worsened": 3
+      },
+      "equalCpu": {
+        "groups": 143,
+        "delta": -0.03496503496503497,
+        "interval": [
+          -0.08702379814298822,
+          0.017093728212918276
+        ],
+        "improved": 19,
+        "worsened": 30
+      },
+      "matchups": {
+        "aggression/aggression": {
+          "groups": 9,
+          "delta": 0.05555555555555555,
+          "interval": [
+            -0.2475782819763012,
+            0.3586893930874123
+          ],
+          "improved": 2,
+          "worsened": 2
+        },
+        "aggression/synergy": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.38333333333333336,
+            0.16111111111111115
+          ],
+          "improved": 2,
+          "worsened": 4
+        },
+        "aggression/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "aggression/legendary": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            -0.16333333333333333,
+            0.16333333333333333
+          ],
+          "improved": 1,
+          "worsened": 1
+        },
+        "synergy/synergy": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.25185779166415057,
+            0.14074668055303943
+          ],
+          "improved": 1,
+          "worsened": 2
+        },
+        "synergy/legendary": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "improved": 0,
+          "worsened": 0
+        },
+        "control/synergy": {
+          "groups": 9,
+          "delta": 0.1111111111111111,
+          "interval": [
+            -0.16111111111111115,
+            0.38333333333333336
+          ],
+          "improved": 4,
+          "worsened": 2
+        },
+        "control/control": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.3288888888888889,
+            0.10666666666666666
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "control/legendary": {
+          "groups": 9,
+          "delta": -0.16666666666666666,
+          "interval": [
+            -0.39765488185427217,
+            0.06432154852093885
+          ],
+          "improved": 1,
+          "worsened": 4
+        },
+        "legendary/aggression": {
+          "groups": 9,
+          "delta": 0,
+          "interval": [
+            -0.2309882151876055,
+            0.2309882151876055
+          ],
+          "improved": 2,
+          "worsened": 2
+        },
+        "legendary/synergy": {
+          "groups": 9,
+          "delta": -0.1111111111111111,
+          "interval": [
+            -0.25515757138018325,
+            0.032935349157961036
+          ],
+          "improved": 0,
+          "worsened": 2
+        },
+        "legendary/control": {
+          "groups": 9,
+          "delta": -0.05555555555555555,
+          "interval": [
+            -0.16444444444444445,
+            0.05333333333333333
+          ],
+          "improved": 0,
+          "worsened": 1
+        },
+        "legendary/legendary": {
+          "groups": 9,
+          "delta": 0.1111111111111111,
+          "interval": [
+            -0.24590498632310898,
+            0.4681272085453312
+          ],
+          "improved": 4,
+          "worsened": 3
+        }
+      }
+    }
+  },
+  "timing": {
+    "A": {
+      "games": 288,
+      "completed": 288,
+      "points": 152,
+      "cpuSeconds": 184.900646,
+      "p95Ms": 20.152246000012383,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    },
+    "B": {
+      "games": 288,
+      "completed": 288,
+      "points": 143,
+      "cpuSeconds": 183.283915,
+      "p95Ms": 20.052034000051208,
+      "firstDifferences": 175,
+      "drawSamples": 0
+    },
+    "C": {
+      "games": 288,
+      "completed": 288,
+      "points": 149,
+      "cpuSeconds": 182.799519,
+      "p95Ms": 19.59325599996373,
+      "firstDifferences": 53,
+      "drawSamples": 725
+    },
+    "D": {
+      "games": 288,
+      "completed": 288,
+      "points": 140,
+      "cpuSeconds": 182.411419,
+      "p95Ms": 19.96795399999246,
+      "firstDifferences": 200,
+      "drawSamples": 734
+    }
+  },
+  "standardTiming": {
+    "A": {
+      "games": 288,
+      "completed": 288,
+      "points": 152,
+      "cpuSeconds": 184.900646,
+      "p95Ms": 20.152246000012383,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    },
+    "B": {
+      "games": 288,
+      "completed": 288,
+      "points": 143,
+      "cpuSeconds": 183.283915,
+      "p95Ms": 20.052034000051208,
+      "firstDifferences": 175,
+      "drawSamples": 0
+    },
+    "C": {
+      "games": 288,
+      "completed": 288,
+      "points": 149,
+      "cpuSeconds": 182.799519,
+      "p95Ms": 19.59325599996373,
+      "firstDifferences": 53,
+      "drawSamples": 725
+    },
+    "D": {
+      "games": 288,
+      "completed": 288,
+      "points": 140,
+      "cpuSeconds": 182.411419,
+      "p95Ms": 19.96795399999246,
+      "firstDifferences": 200,
+      "drawSamples": 734
+    }
+  },
+  "equalCpuSeconds": 182.411419,
+  "meetsStudyThreshold": false
+}
