@@ -26,6 +26,7 @@ const studies={
   acf:{seed:56281037,repeats:4,arms:['A','C','F'],contrasts:[['C','A'],['F','C'],['F','A']]},
   acfh:{seed:69321031,repeats:4,arms:['A','C','F','H'],contrasts:[['C','A'],['F','C'],['H','F'],['H','A']]},
   pg:{seed:58740613,repeats:9,arms:['G','P'],contrasts:[['G','P']]},
+  'turn-draw-cross':{seed:71502071,repeats:9,arms:['A','C','P','Z'],contrasts:[['C','A'],['Z','P'],['P','A'],['Z','C']]},
 };
 const study=studies[phase];
 assert(study);
@@ -88,16 +89,17 @@ for(const matchup of matchups.values()){
 if(hasMiracle)assert.deepEqual([...Map.groupBy(miracle,group=>group.style).values()].map(group=>group.length),Array(4).fill(16*runs.length));
 const sum=values=>values.reduce((total,value)=>total+value,0);
 const mean=values=>values.length?sum(values)/values.length:null;
-function paired(groups,[a,b],low=false){
+function grouped(groups,labels,calculate,low=false,limit=1){
   const values=groups.flatMap(({seats})=>{
-    const scored=seats.filter(seat=>(!low||seat.low)&&seat.score[a]!==null&&seat.score[b]!==null);
-    return scored.length>=(low?1:2)?[mean(scored.map(seat=>seat.score[a]-seat.score[b]))]:[];
+    const scored=seats.filter(seat=>(!low||seat.low)&&labels.every(label=>seat.score[label]!==null));
+    return scored.length>=(low?1:2)?[mean(scored.map(seat=>calculate(seat.score)))]:[];
   });
   const count=values.length,delta=mean(values);
   const radius=count>1?1.96*Math.sqrt(sum(values.map(value=>(value-delta)**2))/(count*(count-1))):null;
-  return {groups:count,delta,interval:radius===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)],
+  return {groups:count,delta,interval:radius===null?null:[Math.max(-limit,delta-radius),Math.min(limit,delta+radius)],
     improved:values.filter(value=>value>0).length,worsened:values.filter(value=>value<0).length};
 }
+const paired=(groups,[a,b],low=false)=>grouped(groups,[a,b],score=>score[a]-score[b],low);
 function metrics(input){
   return Object.fromEntries(arms.map(arm=>{
   const matches=input.filter(row=>row.arm===arm);
@@ -133,6 +135,10 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
   matchups:Object.fromEntries([...matchups].map(([name,groups])=>[name,paired(groups,contrast)])),
   ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
 }]));
+const crossed=phase==='turn-draw-cross';
+const difference=score=>(score.Z-score.P)-(score.C-score.A);
+const interaction=crossed?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
+  equalCpu:grouped(standardCpu.groups,arms,difference,false,2)}:undefined;
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
 const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'];
 const meetsStudyThreshold=confirmation
@@ -146,8 +152,10 @@ const meetsStudyThreshold=confirmation
     &&continuationBaseline.standard.delta!==null&&continuationBaseline.standard.delta>=-.05
   :phase==='acf'?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
     &&draw.standard.delta!==null&&draw.standard.delta>=-.05
-    :phase==='pg'&&mana.groups>=140&&mana.delta>=.015&&mana.interval[0]>0&&timing.G.cpuSeconds<=1.25*timing.P.cpuSeconds;
+    :phase==='pg'?mana.groups>=140&&mana.delta>=.015&&mana.interval[0]>0&&timing.G.cpuSeconds<=1.25*timing.P.cpuSeconds
+    :crossed&&interaction.standard.groups>=140&&Math.abs(interaction.standard.delta)>=.02
+      &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),meetsStudyThreshold},null,2));
