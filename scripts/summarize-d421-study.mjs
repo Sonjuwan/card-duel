@@ -24,6 +24,7 @@ const studies={
   ap:{seed:51629023,repeats:9,arms:['A','P'],contrasts:[['P','A']]},
   'd421-all':{seed:53740691,repeats:9,arms:['A','B','C','D'],contrasts:[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]},
   acf:{seed:56281037,repeats:4,arms:['A','C','F'],contrasts:[['C','A'],['F','C'],['F','A']]},
+  acfh:{seed:69321031,repeats:4,arms:['A','C','F','H'],contrasts:[['C','A'],['F','C'],['H','F'],['H','A']]},
   pg:{seed:58740613,repeats:9,arms:['G','P'],contrasts:[['G','P']]},
 };
 const study=studies[phase];
@@ -31,11 +32,11 @@ assert(study);
 assert.equal(repeats,study.repeats);
 assert.equal(settings.nodes,36);
 const {arms,contrasts}=study;
-const hasMiracle=phase==='acf';
+const hasMiracle=phase==='acf'||phase==='acfh';
 const confirmation=runs.length===4;
 const seedBases=runs.map(run=>run.plan.identity.seedBase);
 if(confirmation){
-  assert(hasMiracle);
+  assert.equal(phase,'acf');
   assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
 }else assert.equal(seedBase,study.seed);
 const conditions=({seedBase,fixtures,...identity})=>identity;
@@ -133,6 +134,7 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
   ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
 }]));
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
+const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'];
 const meetsStudyThreshold=confirmation
   ?draw.miracle.groups>=250&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>.02
     &&draw.miracleEqualCpu.groups>=230&&draw.miracleEqualCpu.delta>.02
@@ -140,7 +142,9 @@ const meetsStudyThreshold=confirmation
     &&comparisons['F-A'].standard.delta!==null&&comparisons['F-A'].standard.delta>=-.05
   :phase==='ap'
   ?pairedEndTurn.groups>=140&&pairedEndTurn.delta>=.02&&pairedEndTurn.interval[0]>0
-  :hasMiracle?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
+  :phase==='acfh'?continuation.miracle.groups>=60&&continuation.miracle.delta>=.05&&continuation.miracle.interval[0]>0
+    &&continuationBaseline.standard.delta!==null&&continuationBaseline.standard.delta>=-.05
+  :phase==='acf'?draw.miracle.groups>=60&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>0
     &&draw.standard.delta!==null&&draw.standard.delta>=-.05
     :phase==='pg'&&mana.groups>=140&&mana.delta>=.015&&mana.interval[0]>0&&timing.G.cpuSeconds<=1.25*timing.P.cpuSeconds;
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));

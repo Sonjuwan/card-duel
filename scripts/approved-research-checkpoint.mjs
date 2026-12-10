@@ -15,6 +15,7 @@ const phaseArms = {
   ap: ['A', 'P'],
   'd421-all': ['A', 'B', 'C', 'D'],
   acf: ['A', 'C', 'F'],
+  acfh: ['A', 'C', 'F', 'H'],
   pg: ['P', 'G'],
   'split-use': ['A', 'M', 'U', 'B'],
 };
