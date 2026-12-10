@@ -21,6 +21,7 @@ const phaseArms = {
   pw: ['P', 'W'],
   py: ['P', 'Y'],
   pk: ['P', 'K'],
+  pj: ['P', 'J'],
   'split-use': ['A', 'M', 'U', 'B'],
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');

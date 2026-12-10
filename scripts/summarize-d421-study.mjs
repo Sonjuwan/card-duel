@@ -30,6 +30,7 @@ const studies={
   pw:{seed:73610763,repeats:9,arms:['P','W'],contrasts:[['W','P']]},
   py:{seed:75920891,repeats:36,arms:['P','Y'],contrasts:[['Y','P']]},
   pk:{seed:78110933,repeats:9,arms:['K','P'],contrasts:[['K','P']]},
+  pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
 };
 const study=studies[phase];
 assert(study);
@@ -184,6 +185,9 @@ const lowFloorGate=lowDepth?{exactP:exactSignP(lowDepth.low),minGroups:180,minGa
 const clear=comparisons['K-P'];
 const clearGate=clear?{exactP:exactSignP(clear.clearExposure),minGroups:260,minGain:.03,maxExactP:.05,
   minStandard:-.02,maxCpuRatio:1.15,maxP95Ms:50}:undefined;
+const expiringAttack=comparisons['J-P']?.standard;
+const expiringAttackGate=expiringAttack?{exactP:exactSignP(expiringAttack),minGroups:410,minGain:.025,maxExactP:.05,
+  maxCpuRatio:1.05,maxP95Ms:50}:undefined;
 const meetsStudyThreshold=confirmation
   ?draw.miracle.groups>=250&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>.02
     &&draw.miracleEqualCpu.groups>=230&&draw.miracleEqualCpu.delta>.02
@@ -203,10 +207,13 @@ const meetsStudyThreshold=confirmation
     :clearGate?clear.clearExposure.groups>=clearGate.minGroups&&clear.clearExposure.delta>=clearGate.minGain
     &&clearGate.exactP<clearGate.maxExactP&&clear.standard.delta!==null&&clear.standard.delta>=clearGate.minStandard
     &&timing.K.cpuSeconds<=clearGate.maxCpuRatio*timing.P.cpuSeconds&&timing.K.p95Ms<=clearGate.maxP95Ms
+    :expiringAttackGate?expiringAttack.groups>=expiringAttackGate.minGroups&&expiringAttack.delta>=expiringAttackGate.minGain
+    &&expiringAttackGate.exactP<expiringAttackGate.maxExactP
+    &&timing.J.cpuSeconds<=expiringAttackGate.maxCpuRatio*timing.P.cpuSeconds&&timing.J.p95Ms<=expiringAttackGate.maxP95Ms
     :crossed&&interaction.standard.groups>=140&&Math.abs(interaction.standard.delta)>=.02
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,interaction,lowFloorGate,clearGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,lowFloorGate,clearGate,expiringAttackGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
