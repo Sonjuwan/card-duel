@@ -4621,6 +4621,8 @@
         "confirmedFaceReachReloadedGames": 1791,
         "aggroTempoCrossState": "IN_PROGRESS",
         "aggroTempoCrossTargetGames": 3456,
+        "aggroOpeningBState": "IN_PROGRESS",
+        "aggroOpeningBTargetGames": 3024,
         "confirmedFaceReachTargetGames": 3456,
         "depthOpponentTransferTargetGames": 1728,
         "expiringAttackState": "RETAINED_BASELINE",
