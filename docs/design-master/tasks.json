@@ -3486,6 +3486,24 @@
       "title": "고비용 도발과 복원 직업 카드 재검토",
       "doc": "cards/d395-high-cost-and-class-balance.md",
       "acceptance": "원래 발동·대상과 풀 구성 보존. 설계 수치와 상시 도발 집계 확인."
+    },
+    {
+      "id": "T139",
+      "decisionId": "D396",
+      "area": "AI",
+      "title": "사람다운 AI 판단 및 자동 연구",
+      "status": "REQUESTED",
+      "doc": "ai/d396-human-play.md",
+      "acceptance": "멀리건·역할 전환·드로우 판단을 고정 장면과 독립 대전에서 검증한다. 동일 CPU·경기 수별 성과, 하위 출발군, 다른 덱 회귀 및 자동 연구 방향 변경·중단·재개 근거를 확인한다."
+    },
+    {
+      "id": "T140",
+      "decisionId": "D396",
+      "area": "AI",
+      "title": "Windows 연구 프로그램 업데이트",
+      "status": "REQUESTED",
+      "doc": "ai/d396-human-play.md",
+      "acceptance": "현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다."
     }
   ]
 }

@@ -817,3 +817,7 @@ T136 · D393 · DOCUMENTED · T135 중 카드 편성과 D301 대체 카드의 �
 T137 · D394 · DOCUMENTED · 복원 대상별 판본과 수치, 해금 보존, D393 우선순위를 기록했다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
 
 T138 · D395 · DOCUMENTED · 6코 이상 신규 공용 도발 4종 중 3종의 역할을 변경했다. D394 직업 카드 41종 재검토 결과 12종의 수치를 조정하고 29종을 유지한다. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)
+
+T139 · D396 · REQUESTED · 사람다운 AI 판단 및 자동 연구. 멀리건·역할 전환·드로우 판단을 고정 장면과 독립 대전에서 검증한다. 동일 CPU·경기 수별 성과, 하위 출발군, 다른 덱 회귀 및 자동 연구 방향 변경·중단·재개 근거를 확인한다. [사람다운 AI 설계](ai/d396-human-play.md)
+
+T140 · D396 · REQUESTED · Windows 연구 프로그램 업데이트. 현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다. [사람다운 AI 설계](ai/d396-human-play.md)

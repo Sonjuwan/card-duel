@@ -1,0 +1,46 @@
+{
+  "decision": "D396",
+  "designBaseline": "ad5a02f",
+  "status": "CONFIRMED",
+  "implementation": "REQUESTED",
+  "tasks": [
+    "T139",
+    "T140"
+  ],
+  "goal": "사람다운 판단과 적은 계산으로 덱별 저점 확보",
+  "knowledge": [
+    "효과에서 일반 역할 추출",
+    "복수 쓰임새와 보관·소비 조건",
+    "첫 패 조합과 덱 유형",
+    "공개 압박에 따른 계획 전환"
+  ],
+  "research": [
+    "후보 생성",
+    "짝비교 선별",
+    "개선율·퇴행·CPU 진단",
+    "후속 실험 재배정",
+    "독립 검증",
+    "연구용 채택 또는 유지"
+  ],
+  "versions": [
+    "program",
+    "policy",
+    "cardHash"
+  ],
+  "preserve": [
+    "카드 밸런스",
+    "저장·덱",
+    "원장·체크포인트·기존 모델",
+    "확장팩 이력"
+  ],
+  "codexEffortGuidance": {
+    "initialDesign": "high",
+    "routine": "medium",
+    "complexDiagnosis": "high"
+  },
+  "reviewOnly": [
+    "장면별 허용 행동 집합",
+    "표본·시간·승격 임계값",
+    "업데이트 패키지 형식"
+  ]
+}

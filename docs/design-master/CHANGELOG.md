@@ -331,3 +331,5 @@ D390 · 사제 영혼의 투영(mental_glimpse)을 기본에서 일반으로 옮
 D393의 직업 카드 41개 ID에 원래 웨이룬 카드 정의를 적용한다. 쌍둥이 불꽃 7마나 조정은 취소하고 눈보라 6마나로 복원한다. 신규 공용 22종 및 403종 편성은 유지한다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
 
 6코 이상 신규 공용 도발 4종 중 3종의 역할을 변경했다. D394 직업 카드 41종 재검토 결과 12종의 수치를 조정하고 29종을 유지한다. [변경·유지 41종 및 도발 분포](cards/d395-high-cost-and-class-balance.md) · [설계 DB](cards/d395-high-cost-and-class-balance.json)
+
+D396 · 2026-12-10 · 카드 쓰임새·덱의 승리 계획·역할 전환으로 저점을 확보하고 중요한 선택에 탐색을 집중한다. 오프라인 연구기가 개선율을 분석해 실험 방향을 조절하며, 검증된 연구 후보와 정식 게임 적용을 분리한다. Windows 연구 UI에서 최신판 확인·적용 및 연구 복원을 제공한다. [사람다운 AI 설계](ai/d396-human-play.md)
