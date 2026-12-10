@@ -3580,8 +3580,8 @@
       "acceptance": "멀리건·역할 전환·드로우 판단을 고정 장면과 독립 대전에서 검증한다. 동일 CPU·경기 수별 성과, 하위 출발군, 다른 덱 회귀 및 자동 연구 방향 변경·중단·재개 근거를 확인한다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
-        "branch": "codex/confirmed-backlog-dec10",
-        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "branch": "codex/ai-approved-pool-dec10",
+        "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
         "status": "IN_PROGRESS",
         "scope": "사람다운 AI 판단 및 자동 연구"
       },
@@ -3608,8 +3608,8 @@
       "acceptance": "현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
-        "branch": "codex/confirmed-backlog-dec10",
-        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "branch": "codex/ai-approved-pool-dec10",
+        "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
         "status": "IN_PROGRESS",
         "scope": "Windows 연구 프로그램 업데이트"
       },
@@ -3909,8 +3909,8 @@
       "acceptance": "두 기능을 독립 통제하고 짝지은 장면·대전, 자원·심사·보류 기준을 명시한다. 구현 및 경기 결과는 T139 후속.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
-        "branch": "codex/confirmed-backlog-dec10",
-        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "branch": "codex/ai-approved-pool-dec10",
+        "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
         "status": "IN_PROGRESS",
         "scope": "사람다운 AI 네 후보 검증 명세"
       },
@@ -3943,7 +3943,14 @@
       "title": "Silverfish·드로우 표본화·EvoStone의 웨이룬 적용 명세",
       "status": "DOCUMENTED",
       "doc": "ai/d409-silverfish-draw-evostone.md",
-      "acceptance": "B·C의 독립 입력·예외·장면과 덱·정책 효과의 별도 판정 명시. T139·T151 구현·검증 상태 유지."
+      "acceptance": "B·C의 독립 입력·예외·장면과 덱·정책 효과의 별도 판정 명시. T139·T151 구현·검증 상태 유지.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-approved-pool-dec10",
+        "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
+        "status": "IN_PROGRESS",
+        "scope": "Silverfish·드로우 표본화·EvoStone의 웨이룬 적용 명세"
+      }
     },
     {
       "id": "T154",
@@ -3981,7 +3988,14 @@
       "title": "승인 카드풀 시작 및 패치별 자동 연구 승계",
       "status": "REQUESTED",
       "doc": "ai/d414-approved-pool-continuity.json",
-      "acceptance": "403종 검증, 구·신 환경 분리, 후보 재사용·영향분 재검증, 실제 Windows 연구 UI와 원장 복원, 신규·재사용 경기 구분 및 통합 명령의 측정 결과를 확인한다."
+      "acceptance": "403종 검증, 구·신 환경 분리, 후보 재사용·영향분 재검증, 실제 Windows 연구 UI와 원장 복원, 신규·재사용 경기 구분 및 통합 명령의 측정 결과를 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-approved-pool-dec10",
+        "designCommit": "ba9ed29d5ab03e65cd7064dbe63dc70f22947173",
+        "status": "IN_PROGRESS",
+        "scope": "승인 카드풀 시작 및 패치별 자동 연구 승계"
+      }
     },
     {
       "id": "T158",
