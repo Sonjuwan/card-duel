@@ -40,3 +40,37 @@ test('research scores a visible imminent clear using public card effects and pre
   const silenced=getPlayerView(game,1);
   assert.deepEqual(rankBotActions(silenced,catalog,1,25,candidate),rankBotActions(silenced,catalog,1,25,baseline));
 });
+
+test('clear-aware fallback does not bring back an immediately doomed deployment',()=>{
+  let game=createGame(catalog,[starterDeck(catalog,'warrior'),starterDeck(catalog,'priest')],{seed:804,firstPlayer:1});
+  game=applyAction(game,0,{type:'mulligan',replace:[]});
+  game=applyAction(game,1,{type:'mulligan',replace:[]});
+  game.players[1].hand=[
+    {instanceId:'body',cardId:'knife_juggler'},
+    {instanceId:'removal',cardId:'weakpoint_sentence'},
+  ];
+  game.players[1].mana=2;
+  game.players[0].board=[
+    {instanceId:'clear',cardId:'doomsayer',attack:0,health:6,maxHealth:6,attacksRemaining:0,originalOwner:0},
+  ];
+  const focused:BotOptions={...candidate,research:{...candidate.research,visibleClearFallback:true}};
+  const rank=(options:BotOptions)=>rankBotActions(getPlayerView(game,1),catalog,1,25,options);
+  assert.equal(rank({...candidate,endTurnD421:false})[0].type,'endTurn');
+  const ordinary=rank(candidate)[0];
+  assert.equal(ordinary.type,'playCard');
+  assert.equal(ordinary.instanceId,'body');
+  assert.deepEqual(applyAction(applyAction(game,1,ordinary),1,{type:'endTurn'}).players[1].board,[]);
+  const removal=rank(focused)[0];
+  assert.equal(removal.type,'playCard');
+  assert.equal(removal.instanceId,'removal');
+  assert.deepEqual(applyAction(game,1,removal).players[0].board,[]);
+
+  const prior=rank(focused);
+  game.players[0].hand.reverse();
+  game.players[0].deck.reverse();
+  game.rng=991;
+  assert.deepEqual(rank(focused),prior);
+
+  game.players[0].board=[];
+  assert.deepEqual(rank(focused),rank(candidate));
+});
