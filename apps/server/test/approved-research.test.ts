@@ -129,6 +129,17 @@ test('D421 is isolated to the opted-in policy and rechecks legal attacks',()=>{
   assert.equal(rank()[0]?.type,'endTurn');
 });
 
+test('opening depth probe changes only the node budget during its fixed playing rounds',()=>{
+  const deck0=deck('hunter');
+  const opening=getPlayerView(createGame(pool.catalog,[deck0,deck('warrior')],{seed:4451,firstPlayer:0}),0);
+  assert.deepEqual(researchOptions(opening,'W',deck0),researchOptions(opening,'P',deck0));
+  const view=getPlayerView(position('hunter',[],1),0);
+  const baseline=researchOptions(view,'P',deck0);
+  assert.equal(baseline.nodeLimit,36);
+  assert.deepEqual(researchOptions(view,'W',deck0),{...baseline,nodeLimit:72});
+  assert.deepEqual(researchOptions({...view,turn:15},'W',deck0),baseline);
+});
+
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{
   const root=mkdtempSync(join(tmpdir(),'wayrune-patch-'));
   try{
