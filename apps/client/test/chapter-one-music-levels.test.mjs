@@ -846,3 +846,27 @@ for(const mobile of [false,true]){
     }
   });
 }
+
+test('D402 battle touch compares current and printed cards with one shared glossary',{timeout:70000},async t=>{
+  const game=await openBrowser(t,true),{page,button,act}=game;
+  await page.setViewportSize({width:844,height:390});
+  await game.home();await game.seed(1);await game.home();await game.reach();await game.choose(false);
+  await act(button(/^확정/));
+  await page.locator('.battle.phase-playing.my-turn:not(.is-playing-fx)').waitFor({timeout:40000});
+  await page.evaluate(key=>{
+    const save=JSON.parse(localStorage.getItem(key));
+    const state=save.pending.checkpoint.state,m=state.players[0];
+    m.board=[{instanceId:'d402-live',cardId:'frost_elemental',enteredOrder:state.nextEntryOrder++,attack:5,health:5,
+      maxHealth:5,attacksRemaining:0,summonedTurn:state.turn,frozenThroughTurn:state.turn,keywords:[]}];
+    localStorage.setItem(key,JSON.stringify(save));
+  },key);
+  await game.home();await game.reach();await act(button('초원길 이어하기'));
+  const unit=page.locator('[data-preview-minion="d402-live"]');
+  await act(unit);
+  const comparison=page.locator('.battle-card-comparison:visible');
+  await comparison.getByRole('region',{name:'현재 상태'}).waitFor();
+  await comparison.getByRole('region',{name:'원본 설명'}).waitFor();
+  const labels=await comparison.locator('.card-keyword-help dt').allTextContents();
+  assert.deepEqual(labels,['전투의 함성','빙결']);
+  await game.shot('d402-battle-comparison');
+});

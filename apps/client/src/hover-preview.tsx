@@ -29,7 +29,7 @@ export function CardHoverPanel({preview,example=false,battleCatalog}:{preview:Ca
     </aside>;
   }
   if(battleCatalog)return <aside className={`card-hover-panel comparison-hover hover-${preview.side}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
-    <BattleCardComparison item={preview.item} catalog={battleCatalog}/>
+    <BattleCardComparison item={preview.item} catalog={battleCatalog} showKeywordHelp/>
   </aside>;
   return <aside className={`card-hover-panel hover-${preview.side}${example?' hover-example':''}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
     <div className={`battle-card hover-large-card faction-${card.kind==='coin'?'coin':card.class} kind-${card.kind} rarity-${rarity}`}>
