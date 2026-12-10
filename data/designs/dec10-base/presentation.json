@@ -1,0 +1,2047 @@
+{
+  "cards": [
+    {
+      "id": "harvest_golem",
+      "regionId": "grassroad",
+      "rarity": "common",
+      "previousName": "허수아비골렘",
+      "displayName": "허수아비골렘",
+      "searchAliases": [],
+      "concept": "수확이 끝난 밀밭을 지키는 낡은 농기계.",
+      "illustration": "밀짚 가슴판 사이로 안쪽의 작은 기계 머리가 보이게 한다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/harvest_golem.webp"
+    },
+    {
+      "id": "silver_squire",
+      "regionId": "grassroad",
+      "rarity": "common",
+      "previousName": "은빛십자군 종자",
+      "displayName": "첫 순찰의 종자",
+      "searchAliases": [
+        "은빛십자군 종자"
+      ],
+      "concept": "첫 단독 순찰에 나선 마을 기사 견습생.",
+      "illustration": "길목의 이정표 앞에서 작은 원형 보호막이 돌멩이 하나를 튕겨낸다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/silver_squire.webp"
+    },
+    {
+      "id": "young_brewer",
+      "regionId": "grassroad",
+      "rarity": "common",
+      "previousName": "젊은 양조사",
+      "displayName": "젊은 양조사",
+      "searchAliases": [],
+      "concept": "수확철 길가 쉼터를 운영하는 양조사.",
+      "illustration": "술통 옆 덧문을 열어 지친 동료가 안으로 돌아오게 한다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/young_brewer.webp"
+    },
+    {
+      "id": "wr1_ash_finch",
+      "regionId": "grassroad",
+      "rarity": "common",
+      "previousName": "재둑 방울새",
+      "displayName": "재둑 방울새",
+      "searchAliases": [],
+      "concept": "재둑 풀씨를 물어 나르는 농가의 작은 새.",
+      "illustration": "다친 길손 손바닥에 붉은 열매 하나를 놓고 날아오르는 순간을 잡는다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_reed_rope",
+      "regionId": "grassroad",
+      "rarity": "common",
+      "previousName": "갈대밧줄지기",
+      "displayName": "갈대밧줄지기",
+      "searchAliases": [],
+      "concept": "나루가 범람하면 먼저 길을 막는 밧줄지기.",
+      "illustration": "허리 높이의 갈대 밧줄을 두 손으로 당겨 수레 앞을 가로막는다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "silver_knight",
+      "regionId": "grassroad",
+      "rarity": "common",
+      "previousName": "은빛 성기사단 기사",
+      "displayName": "들길의 순회 기사",
+      "searchAliases": [
+        "은빛 성기사단 기사"
+      ],
+      "concept": "종자를 데리고 농가 사이를 도는 순회 기사.",
+      "illustration": "말에서 내리는 기사와 고삐를 받아 드는 작은 종자를 한 그림에 넣는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/silver_knight.webp"
+    },
+    {
+      "id": "angry_chicken",
+      "regionId": "grassroad",
+      "rarity": "rare",
+      "previousName": "화난 닭",
+      "displayName": "화난 닭",
+      "searchAliases": [],
+      "concept": "밀알을 건드리면 덤비는 방앗간 닭.",
+      "illustration": "흩어진 낟알 앞에서 깃을 바짝 세운 닭을 낮은 시점으로 잡는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/angry_chicken.webp"
+    },
+    {
+      "id": "young_priestess",
+      "regionId": "grassroad",
+      "rarity": "rare",
+      "previousName": "젊은 여사제",
+      "displayName": "젊은 여사제",
+      "searchAliases": [],
+      "concept": "해 질 무렵 마지막 순례객까지 돌보는 여사제.",
+      "illustration": "마을 우물가에서 지친 행인의 어깨에 따뜻한 천을 둘러 준다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/young_priestess.webp"
+    },
+    {
+      "id": "light_warden",
+      "regionId": "grassroad",
+      "rarity": "rare",
+      "previousName": "빛의 감시자",
+      "displayName": "빛의 감시자",
+      "searchAliases": [],
+      "concept": "회복의 빛을 받아 힘을 얻는 길목 수호자.",
+      "illustration": "뒤에서 상처가 아물자 앞에 선 감시자의 무기에 같은 빛이 번진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/light_warden.webp"
+    },
+    {
+      "id": "knife_juggler",
+      "regionId": "grassroad",
+      "rarity": "rare",
+      "previousName": "단검 곡예사",
+      "displayName": "단검 곡예사",
+      "searchAliases": [],
+      "concept": "장날에 구경꾼이 모일수록 신이 나는 곡예사.",
+      "illustration": "새 구경꾼이 천막을 젖히는 순간 칼 한 자루가 과녁에 꽂힌다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/knife_juggler.webp"
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "regionId": "grassroad",
+      "rarity": "epic",
+      "previousName": "여울 종잡이",
+      "displayName": "여울 종잡이",
+      "searchAliases": [],
+      "concept": "여울이 불어나면 가까운 마을에 사람을 부르는 종잡이.",
+      "illustration": "밧줄이 손에서 풀린 뒤에도 종이 흔들리고 둑 너머 작은 조력자가 달려온다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "regionId": "grassroad",
+      "rarity": "epic",
+      "previousName": "정예 타우렌 족장",
+      "displayName": "밀밭 장날의 북지기",
+      "searchAliases": [
+        "정예 타우렌 족장"
+      ],
+      "concept": "길 양쪽의 손님 모두를 공연에 끌어들이는 축제 악사.",
+      "illustration": "북을 가운데 두고 양쪽 관객이 서로 다른 빛깔의 공연 표를 받아 든다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/elite_tauren_chieftain.webp"
+    },
+    {
+      "id": "hungry_crab",
+      "regionId": "grassroad",
+      "rarity": "epic",
+      "previousName": "굶주린 게",
+      "displayName": "굶주린 게",
+      "searchAliases": [],
+      "concept": "나루 얕은 물에서 어인족의 발을 노리는 큰 게.",
+      "illustration": "갈대 그림자 아래 집게 하나와 놀라 뒷걸음치는 물갈퀴 발을 마주 놓는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/hungry_crab.webp"
+    },
+    {
+      "id": "hogger",
+      "regionId": "grassroad",
+      "rarity": "legendary",
+      "previousName": "들창코",
+      "displayName": "둑길의 놀 두목",
+      "searchAliases": [
+        "들창코"
+      ],
+      "concept": "곡물 수레에 통행세를 물리는 둑길의 놀 우두머리.",
+      "illustration": "두목이 휘파람을 불자 둑 아래에서 나무 방패를 든 부하가 올라온다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/hogger.webp"
+    },
+    {
+      "id": "leeroy_jenkins",
+      "regionId": "grassroad",
+      "rarity": "legendary",
+      "previousName": "리로이 젠킨스",
+      "displayName": "알둥지를 깨운 돌격수",
+      "searchAliases": [
+        "리로이 젠킨스"
+      ],
+      "concept": "길을 내겠다고 달려들었다가 길 건너 둥지까지 깨운 마을의 사고뭉치.",
+      "illustration": "돌격수가 수레를 뛰어넘고 상대편 울타리에서 새끼용 두 마리가 막 깨어난다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/leeroy_jenkins.webp"
+    },
+    {
+      "id": "pack_wolf",
+      "regionId": "woodpath",
+      "rarity": "common",
+      "previousName": "광포한 늑대 우두머리",
+      "displayName": "광포한 늑대 우두머리",
+      "searchAliases": [],
+      "concept": "좁은 길에서 무리의 양옆을 맞춰 달리는 늑대.",
+      "illustration": "우두머리를 중심으로 양옆의 두 늑대가 같은 보폭으로 뛰는 모습을 둔다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/pack_wolf.webp"
+    },
+    {
+      "id": "silent_owl",
+      "regionId": "woodpath",
+      "rarity": "common",
+      "previousName": "무쇠부리 올빼미",
+      "displayName": "무쇠부리 올빼미",
+      "searchAliases": [],
+      "concept": "날개 소리 없이 주문의 기척을 끊는 야행성 맹금.",
+      "illustration": "큰 날개가 지나간 자리에 빛나던 룬 하나가 어두워진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/silent_owl.webp"
+    },
+    {
+      "id": "jungle_cat",
+      "regionId": "woodpath",
+      "rarity": "common",
+      "previousName": "밀림 표범",
+      "displayName": "밀림 표범",
+      "searchAliases": [],
+      "concept": "그늘의 낮은 가지를 사냥길로 쓰는 표범.",
+      "illustration": "나뭇잎 사이로 눈과 앞발만 드러내고 몸의 윤곽은 그늘에 묻는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/jungle_cat.webp"
+    },
+    {
+      "id": "jungle_tiger",
+      "regionId": "woodpath",
+      "rarity": "common",
+      "previousName": "가시덤불 호랑이",
+      "displayName": "가시덤불 호랑이",
+      "searchAliases": [],
+      "concept": "가시덤불 뒤에서 긴 도약을 준비하는 호랑이.",
+      "illustration": "덩굴의 줄무늬와 호랑이 털의 줄무늬가 이어지게 잡는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/jungle_tiger.webp"
+    },
+    {
+      "id": "wr1_reed_moth",
+      "regionId": "woodpath",
+      "rarity": "common",
+      "previousName": "갈대등 나방",
+      "displayName": "갈대등 나방",
+      "searchAliases": [],
+      "concept": "숲의 물길을 따라 흔적을 남기는 나방.",
+      "illustration": "날개에서 떨어진 은빛 가루가 이끼 위에 다음 갈림길을 그린다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "regionId": "woodpath",
+      "rarity": "common",
+      "previousName": "여울뿔 사슴",
+      "displayName": "여울뿔 사슴",
+      "searchAliases": [],
+      "concept": "침입자를 보자마자 물을 박차고 달리는 사슴.",
+      "illustration": "여울을 가로지르는 앞발과 물보라 뒤의 추격 대상을 한눈에 보이게 한다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "venom_snake",
+      "regionId": "woodpath",
+      "rarity": "rare",
+      "previousName": "황제 코브라",
+      "displayName": "황제 코브라",
+      "searchAliases": [],
+      "concept": "따뜻한 고목 밑동에 몸을 숨긴 독사.",
+      "illustration": "세운 목과 독 한 방울에 초점을 두고 숲 바닥은 낮게 흐린다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/venom_snake.webp"
+    },
+    {
+      "id": "stampede_kodo",
+      "regionId": "woodpath",
+      "rarity": "rare",
+      "previousName": "날뛰는 코도",
+      "displayName": "숲길을 여는 코도",
+      "searchAliases": [
+        "날뛰는 코도"
+      ],
+      "concept": "넘어진 나무와 작은 장애물을 밀어내는 거대한 야수.",
+      "illustration": "코도의 어깨가 썩은 줄기를 부수고 작은 적 하나가 길 밖으로 밀려난다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/stampede_kodo.webp"
+    },
+    {
+      "id": "tiny_summoner",
+      "regionId": "woodpath",
+      "rarity": "rare",
+      "previousName": "자그마한 소환사",
+      "displayName": "자그마한 소환사",
+      "searchAliases": [],
+      "concept": "아침마다 첫 짐승에게 지름길을 열어 주는 숲의 소환사.",
+      "illustration": "나무뿌리 틈에 작은 문을 열고 첫 발자국이 건너오는 장면을 담는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/tiny_summoner.webp"
+    },
+    {
+      "id": "injured_sword",
+      "regionId": "woodpath",
+      "rarity": "rare",
+      "previousName": "부상당한 검귀",
+      "displayName": "가시길의 선발 검객",
+      "searchAliases": [
+        "부상당한 검귀"
+      ],
+      "concept": "일행보다 먼저 가시덤불을 뚫다가 상처를 입은 길잡이 검사.",
+      "illustration": "베인 팔로 덤불을 젖히며 등 뒤의 깨끗한 길을 열어 준다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/injured_sword.webp"
+    },
+    {
+      "id": "king_mukla",
+      "regionId": "woodpath",
+      "rarity": "epic",
+      "previousName": "왕 무클라",
+      "displayName": "과실숲의 외눈왕",
+      "searchAliases": [
+        "왕 무클라"
+      ],
+      "concept": "열매나무를 독차지하고 지나가는 상대에게 익은 바나나를 내던지는 거대 유인원.",
+      "illustration": "굵은 가지에 걸터앉은 왕과 길 반대편으로 떨어지는 바나나 두 개를 크게 잡는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/king_mukla.webp"
+    },
+    {
+      "id": "the_beast",
+      "regionId": "woodpath",
+      "rarity": "epic",
+      "previousName": "괴수",
+      "displayName": "덫사냥꾼을 삼킨 짐승",
+      "searchAliases": [
+        "괴수"
+      ],
+      "concept": "사라진 사냥꾼을 산 채로 삼킨 숲의 포식자.",
+      "illustration": "벌어진 입 안에서 사냥꾼의 장갑과 등불이 보여 짐승이 쓰러진 뒤 튀어나올 존재를 예고한다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/the_beast.webp"
+    },
+    {
+      "id": "wr1_bell_hart",
+      "regionId": "woodpath",
+      "rarity": "epic",
+      "previousName": "은종뿔 길잡이",
+      "displayName": "은종뿔 길잡이",
+      "searchAliases": [],
+      "concept": "은종 소리로 뒤따르는 작은 짐승에게 안전한 길을 알려 주는 사슴.",
+      "illustration": "뿔에 걸린 작은 종 아래로 발굽 자국을 밟는 어린 짐승을 배치한다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "regionId": "woodpath",
+      "rarity": "legendary",
+      "previousName": "케른 블러드후프",
+      "displayName": "두 세대의 길지기 아람",
+      "searchAliases": [
+        "케른 블러드후프"
+      ],
+      "concept": "숲의 길을 지키는 지팡이를 후계자에게 물려주는 노장.",
+      "illustration": "전경의 늙은 길지기가 지팡이를 놓고 뒤의 후계자가 같은 손잡이를 잡는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/cairne_bloodhoof.webp"
+    },
+    {
+      "id": "ysera",
+      "regionId": "woodpath",
+      "rarity": "legendary",
+      "previousName": "이세라",
+      "displayName": "꿈숲의 숨결 세이란",
+      "searchAliases": [
+        "이세라"
+      ],
+      "concept": "숲이 잠드는 시간마다 꿈 하나를 나누어 주는 용.",
+      "illustration": "이끼 낀 가지 위에 감긴 용의 숨에서 작은 사슴 모양의 꿈이 떨어진다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/ysera.webp"
+    },
+    {
+      "id": "weapon_smith",
+      "regionId": "mountain_trade",
+      "rarity": "common",
+      "previousName": "원한 맺힌 대장장이",
+      "displayName": "원한 맺힌 대장장이",
+      "searchAliases": [],
+      "concept": "호송대의 무기를 현장에서 다시 벼리는 대장장이.",
+      "illustration": "긁힌 팔에 천을 묶고 식기 전의 무기 날을 한 번 더 두드린다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/weapon_smith.webp"
+    },
+    {
+      "id": "venture_merc",
+      "regionId": "mountain_trade",
+      "rarity": "common",
+      "previousName": "투자개발회사 용병",
+      "displayName": "고갯길 통행세 징수인",
+      "searchAliases": [
+        "투자개발회사 용병"
+      ],
+      "concept": "힘은 세지만 뒤따르는 아군에게도 통행료를 거두는 고용인.",
+      "illustration": "거대한 징수인이 저울을 들고 수레 대열 전체를 멈춰 세운다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/venture_merc.webp"
+    },
+    {
+      "id": "iron_dwarf",
+      "regionId": "mountain_trade",
+      "rarity": "common",
+      "previousName": "검은무쇠 드워프",
+      "displayName": "검은무쇠 드워프",
+      "searchAliases": [],
+      "concept": "하루 운행을 마치기 전에 동료의 날을 급히 세워 주는 산악 장인.",
+      "illustration": "바퀴가 도는 수레 옆에서 붉게 달군 숫돌을 동료에게 건넨다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/iron_dwarf.webp"
+    },
+    {
+      "id": "wr1_kiln_guard",
+      "regionId": "mountain_trade",
+      "rarity": "common",
+      "previousName": "가마터 돌지기",
+      "displayName": "가마터 돌지기",
+      "searchAliases": [],
+      "concept": "제련소의 따뜻한 가마 입구를 지키는 돌 정령.",
+      "illustration": "거친 돌팔로 길을 막고 등 뒤의 호송대원은 가마 열에 언 손을 녹인다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_ridge_ox",
+      "regionId": "mountain_trade",
+      "rarity": "common",
+      "previousName": "돌고개 짐소",
+      "displayName": "돌고개 짐소",
+      "searchAliases": [],
+      "concept": "다음 행선지의 물자 명세를 싣고 고개를 넘는 짐소.",
+      "illustration": "옆구리의 가죽 주머니에서 다음 배달표가 살짝 드러나게 한다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_chalk_warden",
+      "regionId": "mountain_trade",
+      "rarity": "common",
+      "previousName": "백악절벽 문지기",
+      "displayName": "백악절벽 문지기",
+      "searchAliases": [],
+      "concept": "백악절벽의 좁은 고갯마루 자체가 일어선 파수 정령.",
+      "illustration": "흰 절벽과 한 덩이인 어깨가 길을 가로막고 발치에 작은 수레를 둔다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "auctioneer",
+      "regionId": "mountain_trade",
+      "rarity": "rare",
+      "previousName": "가젯잔 경매인",
+      "displayName": "광석 계량소의 경매인",
+      "searchAliases": [
+        "가젯잔 경매인"
+      ],
+      "concept": "거래 신호가 올 때마다 다음 광석 표본을 꺼내는 산길 경매인.",
+      "illustration": "주문 인장이 반짝이자 서랍에서 새 광석 표찰을 뽑는 손을 잡는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/auctioneer.webp"
+    },
+    {
+      "id": "master_smith",
+      "regionId": "mountain_trade",
+      "rarity": "rare",
+      "previousName": "검 제작의 대가",
+      "displayName": "검 제작의 대가",
+      "searchAliases": [],
+      "concept": "호송대가 쉬는 밤마다 동료 한 사람의 무기를 손보는 장인.",
+      "illustration": "등잔 하나 켜진 작업대에 여러 무기가 놓이고 한 자루만 불꽃을 튀긴다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/master_smith.webp"
+    },
+    {
+      "id": "alarm_bot",
+      "regionId": "mountain_trade",
+      "rarity": "rare",
+      "previousName": "노움 자동경보기",
+      "displayName": "노움 자동경보기",
+      "searchAliases": [],
+      "concept": "선두 초소에서 다음 근무자와 자리를 바꾸는 경보 기계.",
+      "illustration": "철제 막대종이 울리고 커다란 교대 인물이 고갯길 굽이에서 다가온다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/alarm_bot.webp"
+    },
+    {
+      "id": "demolisher",
+      "regionId": "mountain_trade",
+      "rarity": "rare",
+      "previousName": "파괴전차",
+      "displayName": "고갯길 낙석포",
+      "searchAliases": [
+        "파괴전차"
+      ],
+      "concept": "호송대 앞의 낙석을 걷어내는 포차.",
+      "illustration": "팽팽한 견인줄 너머 포신을 산 위로 기울이고 바위 파편이 위험 지대로 떨어진다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/demolisher.webp"
+    },
+    {
+      "id": "mountain_giant",
+      "regionId": "mountain_trade",
+      "rarity": "epic",
+      "previousName": "산악 거인",
+      "displayName": "산악 거인",
+      "searchAliases": [],
+      "concept": "광석 수레가 줄지어 모이면 고갯마루에 모습을 드러내는 거인.",
+      "illustration": "돌등성이가 어깨로 드러나고 발 아래 수레 여러 대가 모인다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/mountain_giant.webp"
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "regionId": "mountain_trade",
+      "rarity": "epic",
+      "previousName": "겔빈 멕카토크",
+      "displayName": "갱도 발명가 모란",
+      "searchAliases": [
+        "겔빈 멕카토크"
+      ],
+      "concept": "광산 입구에서 매번 다른 시제품을 시험하는 현장 발명가.",
+      "illustration": "설계 두루마리 여러 장 사이에서 갓 펼쳐진 장치 하나를 들여다본다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/gelbin_mekkatorque.webp"
+    },
+    {
+      "id": "wr1_glass_wing",
+      "regionId": "mountain_trade",
+      "rarity": "epic",
+      "previousName": "유리날개 보초",
+      "displayName": "유리날개 보초",
+      "searchAliases": [],
+      "concept": "불꽃과 낙석 사이로 먼저 날아가는 유리날개 정찰 기계.",
+      "illustration": "유리 날개의 보호광에 돌 하나가 튕기고 날카로운 기수가 계속 전진한다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "regionId": "mountain_trade",
+      "rarity": "legendary",
+      "previousName": "수석땜장이 오버스파크",
+      "displayName": "형틀장인 베르코",
+      "searchAliases": [
+        "수석땜장이 오버스파크"
+      ],
+      "concept": "제련소의 크기 조절 형틀을 시험하다 생물의 모습까지 바꾸는 기술자.",
+      "illustration": "작은 다람쥐 형틀과 거대 도마뱀 형틀 사이에서 변환 손잡이가 튄다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/tinkmaster_overspark.webp"
+    },
+    {
+      "id": "baron_geddon",
+      "regionId": "mountain_trade",
+      "rarity": "legendary",
+      "previousName": "남작 게돈",
+      "displayName": "노심의 주인 붉은맥",
+      "searchAliases": [
+        "남작 게돈"
+      ],
+      "concept": "제련로 바닥에서 새어 나와 주변 전체에 열기를 퍼뜨리는 불 정령.",
+      "illustration": "노심을 중심으로 둥근 열파가 번지고 양쪽 작업대의 철판이 함께 달아오른다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/baron_geddon.webp"
+    },
+    {
+      "id": "blade_raider",
+      "regionId": "coast",
+      "rarity": "common",
+      "previousName": "공포의 해적",
+      "displayName": "공포의 해적",
+      "searchAliases": [],
+      "concept": "부두 입구를 틀어막는 해적.",
+      "illustration": "짧은 판자를 발로 고정하고 뱃전 너머의 칼을 보고 씩 웃는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/blade_raider.webp"
+    },
+    {
+      "id": "deckhand",
+      "regionId": "coast",
+      "rarity": "common",
+      "previousName": "남쪽바다 갑판원",
+      "displayName": "남쪽바다 갑판원",
+      "searchAliases": [],
+      "concept": "무장 신호를 기다리는 갑판 일꾼.",
+      "illustration": "허리 높이에 번쩍이는 칼을 본 순간 밧줄을 놓고 뛰어내린다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/deckhand.webp"
+    },
+    {
+      "id": "blood_raider",
+      "regionId": "coast",
+      "rarity": "common",
+      "previousName": "붉은해적단 약탈자",
+      "displayName": "붉은해적단 약탈자",
+      "searchAliases": [],
+      "concept": "선장의 무장에 맞춰 약탈대를 이끄는 해적.",
+      "illustration": "두 칼날이 같은 방향을 가리키고 뒤로 젖은 부두가 보인다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/blood_raider.webp"
+    },
+    {
+      "id": "wr1_shoal_runner",
+      "regionId": "coast",
+      "rarity": "common",
+      "previousName": "여울길 연락병",
+      "displayName": "여울길 연락병",
+      "searchAliases": [],
+      "concept": "썰물 때 갯골을 건너 동료에게 구호품을 전하는 어인족.",
+      "illustration": "물갈퀴 발로 진흙을 박차며 마른 붕대를 건넨다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_ford_smith",
+      "regionId": "coast",
+      "rarity": "common",
+      "previousName": "나룻쇠 수리공",
+      "displayName": "나룻쇠 수리공",
+      "searchAliases": [],
+      "concept": "나룻배 철물을 두드려 선체와 승객을 보호하는 수리공.",
+      "illustration": "구명정 가장자리에 휘어진 철판을 덧댄다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_flint_diver",
+      "regionId": "coast",
+      "rarity": "common",
+      "previousName": "부싯돌 잠수부",
+      "displayName": "부싯돌 잠수부",
+      "searchAliases": [],
+      "concept": "물속에서 모아 온 돌을 무기로 쓰는 어인족 잠수부.",
+      "illustration": "부싯돌이 젖은 손을 떠나 부표 옆 표적에 튀는 순간.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "cold_oracle",
+      "regionId": "coast",
+      "rarity": "rare",
+      "previousName": "시린빛 점쟁이",
+      "displayName": "시린빛 점쟁이",
+      "searchAliases": [],
+      "concept": "두 배의 선원에게 같은 조류 예보를 들려주는 어인족.",
+      "illustration": "양쪽 배에 선원 둘씩 몸을 기울이고 가운데 발광 조개를 밝힌다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/cold_oracle.webp"
+    },
+    {
+      "id": "cold_seer",
+      "regionId": "coast",
+      "rarity": "rare",
+      "previousName": "시린빛 예언자",
+      "displayName": "시린빛 예언자",
+      "searchAliases": [],
+      "concept": "양편 어인족이 함께 받는 물살의 축복을 부르는 예언자.",
+      "illustration": "수면 아래 양쪽 무리의 아가미에 같은 빛줄기가 흐른다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/cold_seer.webp"
+    },
+    {
+      "id": "tide_caller",
+      "regionId": "coast",
+      "rarity": "rare",
+      "previousName": "멀록 파도술사",
+      "displayName": "어인족 파도술사",
+      "searchAliases": [
+        "멀록 파도술사"
+      ],
+      "concept": "부둣가에 동족이 모일수록 큰 파도를 일으키는 술사.",
+      "illustration": "여러 물갈퀴가 일으킨 잔물결이 한 손 아래에서 솟구친다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/tide_caller.webp"
+    },
+    {
+      "id": "blood_corsair",
+      "regionId": "coast",
+      "rarity": "rare",
+      "previousName": "붉은해적단 바다사냥꾼",
+      "displayName": "붉은해적단 바다사냥꾼",
+      "searchAliases": [],
+      "concept": "상대 무기를 상하게 하는 해적 선원.",
+      "illustration": "갈고리로 상대 칼의 손잡이 고정쇠를 비틀어 뺀다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/blood_corsair.webp"
+    },
+    {
+      "id": "murloc_warleader",
+      "regionId": "coast",
+      "rarity": "epic",
+      "previousName": "멀록 전투대장",
+      "displayName": "어인족 전투대장",
+      "searchAliases": [
+        "멀록 전투대장"
+      ],
+      "concept": "갯골 양편에 들리는 북으로 동족의 전열을 정돈한다.",
+      "illustration": "얕은 물 가운데 북을 치고 양쪽 어깨 너머로 작살이 일어선다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/murloc_warleader.webp"
+    },
+    {
+      "id": "southsea_captain",
+      "regionId": "coast",
+      "rarity": "epic",
+      "previousName": "남쪽바다 선장",
+      "displayName": "남쪽바다 선장",
+      "searchAliases": [],
+      "concept": "항구에 흩어진 선원들을 한 배로 불러 모으는 선장.",
+      "illustration": "뱃머리에서 손을 올리자 뒤의 선원들이 갈고리와 노를 함께 세운다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/southsea_captain.webp"
+    },
+    {
+      "id": "captain_greenskin",
+      "regionId": "coast",
+      "rarity": "epic",
+      "previousName": "선장 그린스킨",
+      "displayName": "녹청항의 칼장이 선장",
+      "searchAliases": [
+        "선장 그린스킨"
+      ],
+      "concept": "전투 전에 선장의 공구로 무기를 보강하는 항해자.",
+      "illustration": "칼등에 청동 띠를 씌우고 젖은 숫돌로 날을 세운다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/captain_greenskin.webp"
+    },
+    {
+      "id": "old_murk_eye",
+      "regionId": "coast",
+      "rarity": "legendary",
+      "previousName": "늙은 거먹눈 멀록",
+      "displayName": "갯골의 늙은 거먹눈",
+      "searchAliases": [
+        "늙은 거먹눈 멀록"
+      ],
+      "concept": "조수가 바뀌기 직전 무리를 가르고 돌진하는 늙은 어인족.",
+      "illustration": "낮은 수면에서 검은 한쪽 눈과 뒤로 갈라지는 물보라를 잡는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/old_murk_eye.webp"
+    },
+    {
+      "id": "wr1_ferry_roha",
+      "regionId": "coast",
+      "rarity": "legendary",
+      "previousName": "마지막 나룻배의 로하",
+      "displayName": "마지막 나룻배의 로하",
+      "searchAliases": [],
+      "concept": "마지막 배가 뜨기 전 가장 무거운 짐까지 태우는 도선사.",
+      "illustration": "한 손에 계류줄을 감고 다른 손으로 부두 끝의 마지막 승객을 부른다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "courier",
+      "regionId": "abandoned",
+      "rarity": "common",
+      "previousName": "망자의 수집가",
+      "displayName": "망자의 수집가",
+      "searchAliases": [],
+      "concept": "떠난 주민의 유품을 모으는 망자.",
+      "illustration": "헤진 가방의 매듭이 풀려 봉인된 편지 한 통이 떨어진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/courier.webp"
+    },
+    {
+      "id": "battle_watcher",
+      "regionId": "abandoned",
+      "rarity": "common",
+      "previousName": "굶주린 식인 구울",
+      "displayName": "굶주린 식인 구울",
+      "searchAliases": [],
+      "concept": "공동묘지 주변을 떠나지 않는 구울.",
+      "illustration": "갓 꺼진 등잔 옆에서 마른 어깨를 펴고 새 흔적을 맡는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/battle_watcher.webp"
+    },
+    {
+      "id": "pain_scholar",
+      "regionId": "abandoned",
+      "rarity": "common",
+      "previousName": "고통의 수행사제",
+      "displayName": "상흔 기록사",
+      "searchAliases": [
+        "고통의 수행사제"
+      ],
+      "concept": "상처를 입을 때마다 역병의 진행을 기록하는 생존자.",
+      "illustration": "감은 팔에 번진 검은 자국을 새 종이에 탁본한다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/pain_scholar.webp"
+    },
+    {
+      "id": "plague_gnome",
+      "regionId": "abandoned",
+      "rarity": "common",
+      "previousName": "역병 망자",
+      "displayName": "역병 망자",
+      "searchAliases": [],
+      "concept": "문턱 너머까지 역병을 퍼뜨리는 망자.",
+      "illustration": "몸에서 빠져나온 병든 숨이 맞은편 문틈으로 흐른다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/plague_gnome.webp"
+    },
+    {
+      "id": "heavy_shield",
+      "regionId": "abandoned",
+      "rarity": "common",
+      "previousName": "해골 방패병",
+      "displayName": "해골 방패병",
+      "searchAliases": [],
+      "concept": "주민이 사라진 뒤에도 대문을 막는 방패병.",
+      "illustration": "뼈 손가락이 빗장을 대신해 문짝 방패를 붙든다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/heavy_shield.webp"
+    },
+    {
+      "id": "raging_wolf",
+      "regionId": "abandoned",
+      "rarity": "common",
+      "previousName": "흉포한 늑대인간",
+      "displayName": "흉포한 늑대인간",
+      "searchAliases": [],
+      "concept": "상처를 입으면 거칠어지는 폐촌의 추적자.",
+      "illustration": "찢어진 소매 아래에서 두 손톱이 서로 다른 각도로 번뜩인다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/raging_wolf.webp"
+    },
+    {
+      "id": "abomination",
+      "regionId": "abandoned",
+      "rarity": "rare",
+      "previousName": "누더기골렘",
+      "displayName": "누더기골렘",
+      "searchAliases": [],
+      "concept": "무너진 진료소 앞을 지키는 봉합된 시체.",
+      "illustration": "터져 가는 봉합선 앞뒤로 같은 노란 연기가 번진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/abomination.webp"
+    },
+    {
+      "id": "mad_alchemist",
+      "regionId": "abandoned",
+      "rarity": "rare",
+      "previousName": "광기의 연금술사",
+      "displayName": "광기의 연금술사",
+      "searchAliases": [],
+      "concept": "폐약방에서 힘과 생기를 바꾸는 배합을 시험한다.",
+      "illustration": "굵고 짧은 병과 가늘고 긴 병의 액체가 교차하는 관을 지난다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/mad_alchemist.webp"
+    },
+    {
+      "id": "tax_collector",
+      "regionId": "abandoned",
+      "rarity": "rare",
+      "previousName": "마나 망령",
+      "displayName": "마나 망령",
+      "searchAliases": [],
+      "concept": "빈집에서 산 자의 통행 대가를 거두는 망령.",
+      "illustration": "서로 마주 보는 두 행렬의 등불에서 한 방울씩 빛을 걷는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/tax_collector.webp"
+    },
+    {
+      "id": "crowd_recruiter",
+      "regionId": "abandoned",
+      "rarity": "rare",
+      "previousName": "정신 지배 기술자",
+      "displayName": "폐촌의 신호 조작공",
+      "searchAliases": [
+        "정신 지배 기술자"
+      ],
+      "concept": "사람이 몰린 틈에 신호기를 바꿔 한 명을 잘못된 길로 유인한다.",
+      "illustration": "네 등불 중 하나만 거울에 비친 유도등을 따라 골목을 돈다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/crowd_recruiter.webp"
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "regionId": "abandoned",
+      "rarity": "epic",
+      "previousName": "옛 보의 파수령",
+      "displayName": "옛 보의 파수령",
+      "searchAliases": [],
+      "concept": "무너지면서 묵은 물을 쏟는 보의 정령.",
+      "illustration": "금 간 돌 어깨가 풀리며 앞쪽 둑 아래로 급류가 터진다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "regionId": "abandoned",
+      "rarity": "epic",
+      "previousName": "등잔 심지꾼",
+      "displayName": "등잔 심지꾼",
+      "searchAliases": [],
+      "concept": "침묵한 거리에서 동료의 출발을 알리는 심지꾼.",
+      "illustration": "뒤에서 갓을 열어 동료의 발밑부터 앞길까지 한 줄로 비춘다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "nat_pagle",
+      "regionId": "abandoned",
+      "rarity": "epic",
+      "previousName": "내트 페이글",
+      "displayName": "옛 보의 마지막 낚시꾼",
+      "searchAliases": [
+        "내트 페이글"
+      ],
+      "concept": "빈 마을의 옛 보에서 아직 움직이는 찌를 기다린다.",
+      "illustration": "빈 살림집이 비친 수면에 찌가 한 번 잠기고 손가락이 줄에 닿는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/nat_pagle.webp"
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "regionId": "abandoned",
+      "rarity": "legendary",
+      "previousName": "혈법사 탈노스",
+      "displayName": "우물 아래의 혈문지기",
+      "searchAliases": [
+        "혈법사 탈노스"
+      ],
+      "concept": "우물 벽에 주문의 획과 마지막 증언을 남긴 망자.",
+      "illustration": "붉은 획이 뼈 손끝에서 돌벽으로 이어지고 낱장 하나가 떨어진다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/bloodmage_thalnos.webp"
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "regionId": "abandoned",
+      "rarity": "legendary",
+      "previousName": "실바나스 윈드러너",
+      "displayName": "빈집의 주인 세이라",
+      "searchAliases": [
+        "실바나스 윈드러너"
+      ],
+      "concept": "죽는 순간 집 열쇠를 다른 이의 손에 쥐여 그를 붙드는 망령.",
+      "illustration": "무너지는 유령의 손에서 녹슨 열쇠가 적 한 명의 손목에 걸린다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/sylvanas_windrunner.webp"
+    },
+    {
+      "id": "fen_creeper",
+      "regionId": "dragon_trail",
+      "rarity": "common",
+      "previousName": "늪지 비룡",
+      "displayName": "늪지 비룡",
+      "searchAliases": [],
+      "concept": "골짜기 입구의 늪을 가로막은 비룡.",
+      "illustration": "갈대 사이 날개를 펴서 좁은 징검다리를 가린다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/fen_creeper.webp"
+    },
+    {
+      "id": "young_hawk",
+      "regionId": "dragon_trail",
+      "rarity": "common",
+      "previousName": "어린 용매",
+      "displayName": "어린 용매",
+      "searchAliases": [],
+      "concept": "용의 흔적 위로 사냥하는 작은 맹금.",
+      "illustration": "깃털과 발톱을 드러내고 두 번 꺾인 비행 궤적을 남긴다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/young_hawk.webp"
+    },
+    {
+      "id": "scarlet_knight",
+      "regionId": "dragon_trail",
+      "rarity": "common",
+      "previousName": "진홍 비룡",
+      "displayName": "진홍 비룡",
+      "searchAliases": [],
+      "concept": "알껍질 같은 광막을 두른 어린 비룡.",
+      "illustration": "진홍 비늘 앞의 얇은 막에 작은 돌이 부딪쳐 튄다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/scarlet_knight.webp"
+    },
+    {
+      "id": "wind_farseer",
+      "regionId": "dragon_trail",
+      "rarity": "common",
+      "previousName": "스랄마 선견자",
+      "displayName": "협곡의 맞바람잡이",
+      "searchAliases": [
+        "스랄마 선견자"
+      ],
+      "concept": "두 갈래 상승풍을 타고 연이어 공격하는 길잡이.",
+      "illustration": "양손의 바람띠가 절벽 양쪽에서 차례로 휘어 들어온다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/wind_farseer.webp"
+    },
+    {
+      "id": "faerie_drake",
+      "regionId": "dragon_trail",
+      "rarity": "common",
+      "previousName": "요정용",
+      "displayName": "요정용",
+      "searchAliases": [],
+      "concept": "비늘의 반사광으로 표적을 흐리는 숲 가장자리의 작은 용.",
+      "illustration": "보이는 몸과 물웅덩이 반영이 반 걸음 비껴선다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/faerie_drake.webp"
+    },
+    {
+      "id": "wr1_ember_carrier",
+      "regionId": "dragon_trail",
+      "rarity": "common",
+      "previousName": "잔불 등짐거인",
+      "displayName": "잔불 등짐거인",
+      "searchAliases": [],
+      "concept": "용 둥지에서 식지 않은 돌을 나르는 거인.",
+      "illustration": "등짐에서 꺼낸 숯돌 하나가 표적 앞에 떨어져 불티가 튄다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "twilight_drake",
+      "regionId": "dragon_trail",
+      "rarity": "rare",
+      "previousName": "황혼의 비룡",
+      "displayName": "황혼의 비룡",
+      "searchAliases": [],
+      "concept": "겹겹의 황혼빛 아래 자라는 골짜기 비룡.",
+      "illustration": "접힌 날개 뒤에 저녁 능선이 여러 겹 포개진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/twilight_drake.webp"
+    },
+    {
+      "id": "azure_drake",
+      "regionId": "dragon_trail",
+      "rarity": "rare",
+      "previousName": "하늘빛 비룡",
+      "displayName": "하늘빛 비룡",
+      "searchAliases": [],
+      "concept": "비늘빛을 관측 기록에 남기는 푸른 비룡.",
+      "illustration": "관측자의 열린 수첩 위로 푸른 날개가 지나간다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/azure_drake.webp"
+    },
+    {
+      "id": "ancient_mage",
+      "regionId": "dragon_trail",
+      "rarity": "rare",
+      "previousName": "고대의 마법사",
+      "displayName": "고대의 마법사",
+      "searchAliases": [],
+      "concept": "용이 남긴 흔적을 양옆의 제자에게 읽어 주는 마법사.",
+      "illustration": "가운데 지팡이에서 두 제자의 석판으로 한 획씩 빛이 이어진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/ancient_mage.webp"
+    },
+    {
+      "id": "violet_teacher",
+      "regionId": "dragon_trail",
+      "rarity": "rare",
+      "previousName": "보랏빛 여교사",
+      "displayName": "발자국 학교의 교사",
+      "searchAliases": [
+        "보랏빛 여교사"
+      ],
+      "concept": "주문 시범을 보이면 관측 실습생이 곁에 합류한다.",
+      "illustration": "분필로 발톱 자국을 밝히자 수첩 든 학생 하나가 원 안으로 들어온다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/violet_teacher.webp"
+    },
+    {
+      "id": "lorewalker_cho",
+      "regionId": "dragon_trail",
+      "rarity": "epic",
+      "previousName": "전승지기 초",
+      "displayName": "메아리 필사관 초연",
+      "searchAliases": [
+        "전승지기 초"
+      ],
+      "concept": "양편의 주문을 서로 들리는 말로 옮기는 골짜기 필사관.",
+      "illustration": "절벽을 사이에 둔 두 책장에 같은 빛의 획이 맺힌다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/lorewalker_cho.webp"
+    },
+    {
+      "id": "gruul",
+      "regionId": "dragon_trail",
+      "rarity": "epic",
+      "previousName": "그룰",
+      "displayName": "탈피석 거인 우람",
+      "searchAliases": [
+        "그룰"
+      ],
+      "concept": "낮과 밤이 지날 때마다 굳은 용 비늘을 몸에 더하는 거인.",
+      "illustration": "등의 비늘 층에 밝은 층과 어두운 층이 번갈아 쌓인다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/gruul.webp"
+    },
+    {
+      "id": "millhouse_manastorm",
+      "regionId": "dragon_trail",
+      "rarity": "epic",
+      "previousName": "밀하우스 마나스톰",
+      "displayName": "맥문을 연 리오",
+      "searchAliases": [
+        "밀하우스 마나스톰"
+      ],
+      "concept": "봉인된 지맥을 잘못 열어 맞은편 술사에게 힘을 흘려보낸 조사원.",
+      "illustration": "발밑의 마개가 빠지고 절벽 건너 빈 주문진들이 동시에 켜진다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/millhouse_manastorm.webp"
+    },
+    {
+      "id": "alexstrasza",
+      "regionId": "dragon_trail",
+      "rarity": "legendary",
+      "previousName": "알렉스트라자",
+      "displayName": "숨결의 계량자 아라",
+      "searchAliases": [
+        "알렉스트라자"
+      ],
+      "concept": "과하거나 모자란 생기를 한 호흡의 기준으로 맞추는 용.",
+      "illustration": "한쪽은 넘치고 한쪽은 마른 돌눈금 가운데에 숨결이 닿는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/alexstrasza.webp"
+    },
+    {
+      "id": "onyxia",
+      "regionId": "dragon_trail",
+      "rarity": "legendary",
+      "previousName": "오닉시아",
+      "displayName": "골짜기 어미 네라",
+      "searchAliases": [
+        "오닉시아"
+      ],
+      "concept": "발자국이 끝나는 둥지의 어미 용.",
+      "illustration": "커다란 날개 밑 빈 바위턱마다 알이 하나씩 깨져 새끼가 얼굴을 내민다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/onyxia.webp"
+    },
+    {
+      "id": "crystal_sentinel",
+      "regionId": "north",
+      "rarity": "common",
+      "previousName": "실버문 수호병",
+      "displayName": "서리유리 수호병",
+      "searchAliases": [
+        "실버문 수호병"
+      ],
+      "concept": "첫 타격을 흘리는 유리 방패로 성루 입구를 지킨다.",
+      "illustration": "깨진 투명 껍질 너머로 온전한 보초의 얼굴을 보인다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/crystal_sentinel.webp"
+    },
+    {
+      "id": "scarred_rager",
+      "regionId": "north",
+      "rarity": "common",
+      "previousName": "아마니 광전사",
+      "displayName": "상처눈 광전사",
+      "searchAliases": [
+        "아마니 광전사"
+      ],
+      "concept": "눈보라 속 상처를 전투의 신호로 삼는 변경 전사.",
+      "illustration": "팔에 감은 천이 풀리면서 도끼를 쥔 손에 힘이 들어간다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/scarred_rager.webp"
+    },
+    {
+      "id": "harsh_sergeant",
+      "regionId": "north",
+      "rarity": "common",
+      "previousName": "가혹한 하사관",
+      "displayName": "가혹한 하사관",
+      "searchAliases": [],
+      "concept": "성벽 위에서 한 병사에게 짧은 반격 명령을 내린다.",
+      "illustration": "입김을 뿜으며 지휘봉으로 단 한 명의 창끝을 밀어 올린다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/harsh_sergeant.webp"
+    },
+    {
+      "id": "wind_harpy",
+      "regionId": "north",
+      "rarity": "common",
+      "previousName": "성난바람 하피",
+      "displayName": "성난바람 하피",
+      "searchAliases": [],
+      "concept": "성벽 너머 맞바람에 몸을 실어 재차 덮치는 하피.",
+      "illustration": "깃털이 날리는 망루 옆에 방향이 다른 두 발톱 자국을 남긴다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/wind_harpy.webp"
+    },
+    {
+      "id": "frost_elemental",
+      "regionId": "north",
+      "rarity": "common",
+      "previousName": "냉기 정령",
+      "displayName": "냉기 정령",
+      "searchAliases": [],
+      "concept": "성벽 밖 눈바람이 뭉쳐 생긴 정령.",
+      "illustration": "바람이 팔과 어깨로 굳고 손이 가리킨 표적의 발에 서리가 맺힌다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/frost_elemental.webp"
+    },
+    {
+      "id": "tauren_guard",
+      "regionId": "north",
+      "rarity": "common",
+      "previousName": "타우렌 전사",
+      "displayName": "뿔투구 성문병",
+      "searchAliases": [
+        "타우렌 전사"
+      ],
+      "concept": "상처를 입어도 성문을 비우지 않는 큰 체구의 문지기.",
+      "illustration": "뿔 난 투구 아래 갈라진 방패를 내리고 창끝을 들어 올린다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/tauren_guard.webp"
+    },
+    {
+      "id": "banner_captain",
+      "regionId": "north",
+      "rarity": "rare",
+      "previousName": "아르거스의 수호자",
+      "displayName": "망루의 삼열대장",
+      "searchAliases": [
+        "아르거스의 수호자"
+      ],
+      "concept": "양옆 동료를 한 줄 방어진에 세우는 대장.",
+      "illustration": "중앙 깃대를 기준으로 좌우 병사가 방패 모서리를 맞물린다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/banner_captain.webp"
+    },
+    {
+      "id": "sun_walker",
+      "regionId": "north",
+      "rarity": "rare",
+      "previousName": "태양길잡이",
+      "displayName": "태양길잡이",
+      "searchAliases": [],
+      "concept": "긴 밤 끝의 햇빛을 방패에 받아 고개를 지킨다.",
+      "illustration": "낮게 뜬 해가 방패 바깥에 얇은 두 번째 테를 만든다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/sun_walker.webp"
+    },
+    {
+      "id": "sun_protector",
+      "regionId": "north",
+      "rarity": "rare",
+      "previousName": "성난태양 파수병",
+      "displayName": "새벽 교대 파수병",
+      "searchAliases": [
+        "성난태양 파수병"
+      ],
+      "concept": "성루의 신호패로 좌우 교대병에게 경계 위치를 알린다.",
+      "illustration": "가운데 보초가 두 개의 반사판을 양옆 초소로 돌린다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/sun_protector.webp"
+    },
+    {
+      "id": "silver_champion",
+      "regionId": "north",
+      "rarity": "rare",
+      "previousName": "은빛십자군 부대장",
+      "displayName": "서리능선 기병대장",
+      "searchAliases": [
+        "은빛십자군 부대장"
+      ],
+      "concept": "성문이 열리는 순간 빙판 위로 뛰어나가는 선봉장.",
+      "illustration": "빛의 막을 두른 기수가 성문 그림자를 막 벗어난다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/silver_champion.webp"
+    },
+    {
+      "id": "big_game_hunter",
+      "regionId": "north",
+      "rarity": "epic",
+      "previousName": "나 이런 사냥꾼이야",
+      "displayName": "변경의 거수 사냥꾼",
+      "searchAliases": [
+        "나 이런 사냥꾼이야"
+      ],
+      "concept": "보통 짐승을 보내고 거대한 위협만 골라 잡는 초소 사수.",
+      "illustration": "작은 발자국 너머 성벽만 한 발자국에 조준선을 맞춘다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/big_game_hunter.webp"
+    },
+    {
+      "id": "blood_knight",
+      "regionId": "north",
+      "rarity": "epic",
+      "previousName": "혈기사",
+      "displayName": "혈기사",
+      "searchAliases": [],
+      "concept": "전장의 보호광을 거두어 자기 갑주를 강화하는 기사.",
+      "illustration": "성벽 양편의 부서진 빛 조각이 붉은 흉갑 홈에 박힌다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/blood_knight.webp"
+    },
+    {
+      "id": "wr1_gate_winch",
+      "regionId": "north",
+      "rarity": "epic",
+      "previousName": "범람문 견인기",
+      "displayName": "눈보루 성문 견인기",
+      "searchAliases": [
+        "범람문 견인기"
+      ],
+      "concept": "빙결된 문을 열고 장갑판을 방벽으로 남기는 견인 기계.",
+      "illustration": "눈밭으로 돌진하는 궤도 뒤에 떨어진 넓은 철판이 엄폐물이 된다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "the_black_knight",
+      "regionId": "north",
+      "rarity": "legendary",
+      "previousName": "흑기사",
+      "displayName": "흑기사",
+      "searchAliases": [],
+      "concept": "방패로 길을 막은 상대를 찾아내는 공성 기사.",
+      "illustration": "성루의 흰 눈을 배경으로 검은 검끝이 방패 이음매를 파고든다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/the_black_knight.webp"
+    },
+    {
+      "id": "malygos",
+      "regionId": "north",
+      "rarity": "legendary",
+      "previousName": "말리고스",
+      "displayName": "극광룡 이스렌",
+      "searchAliases": [
+        "말리고스"
+      ],
+      "concept": "북방의 극광을 한 줄기로 모아 주문을 증폭하는 용.",
+      "illustration": "푸른 용의 양 날개 사이로 모인 오색광이 성루의 작은 주문을 크게 밝힌다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/malygos.webp"
+    },
+    {
+      "id": "night_cat",
+      "regionId": "lost_trade",
+      "rarity": "common",
+      "previousName": "늑대인간 침투요원",
+      "displayName": "늑대인간 침투요원",
+      "searchAliases": [],
+      "concept": "잠긴 하역장에 소리 없이 들어가는 정찰자.",
+      "illustration": "젖은 발자국이 끊긴 지점 너머 기둥 그림자에 눈 한 쌍만 남긴다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/night_cat.webp"
+    },
+    {
+      "id": "chaos_bomber",
+      "regionId": "lost_trade",
+      "rarity": "common",
+      "previousName": "정신 나간 폭격수",
+      "displayName": "수몰창고 발파공",
+      "searchAliases": [
+        "정신 나간 폭격수"
+      ],
+      "concept": "무너진 창고를 열려다 파편이 사방으로 튀는 인양대원.",
+      "illustration": "수면 바로 위에서 리벳 셋이 서로 다른 방향으로 튄다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/chaos_bomber.webp"
+    },
+    {
+      "id": "old_brewer",
+      "regionId": "lost_trade",
+      "rarity": "common",
+      "previousName": "고대의 양조사",
+      "displayName": "고대의 양조사",
+      "searchAliases": [],
+      "concept": "옛 술창고에서 일행을 배로 불러들이는 양조사.",
+      "illustration": "통 뗏목에서 동료의 팔을 잡아 물 밖으로 끌어들인다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/old_brewer.webp"
+    },
+    {
+      "id": "wr1_lock_bridge",
+      "regionId": "lost_trade",
+      "rarity": "common",
+      "previousName": "갑문 경비조장",
+      "displayName": "갑문 경비조장",
+      "searchAliases": [],
+      "concept": "건널 수 있는 갑문을 골라 동료 한 명에게 지키게 한다.",
+      "illustration": "경비조장이 통행 방패를 옆 사람 손에 쥐여 준다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "regionId": "lost_trade",
+      "rarity": "common",
+      "previousName": "수문 충각기",
+      "displayName": "수문 충각기",
+      "searchAliases": [],
+      "concept": "잔해 사이로 곧장 밀고 들어가는 수문 정비 기계.",
+      "illustration": "낮은 충각이 물을 양쪽으로 가르고 걸린 문짝을 밀어낸다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "wr1_marsh_back",
+      "regionId": "lost_trade",
+      "rarity": "common",
+      "previousName": "늪등 큰거북",
+      "displayName": "늪등 큰거북",
+      "searchAliases": [],
+      "concept": "등 위의 마른 땅에서 인양 대원이 숨을 돌리는 거북.",
+      "illustration": "구조된 사람이 거북 등에서 물을 뱉고 크게 숨을 들이쉰다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "raven_assassin",
+      "regionId": "lost_trade",
+      "rarity": "rare",
+      "previousName": "라벤홀트 암살자",
+      "displayName": "침수회랑의 잠복자",
+      "searchAliases": [
+        "라벤홀트 암살자"
+      ],
+      "concept": "물에 비친 그림자까지 감추는 옛 창고의 매복자.",
+      "illustration": "뒤집힌 배 밑 검은 공간에서 단검에 물 한 방울이 맺힌다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/raven_assassin.webp"
+    },
+    {
+      "id": "quest_adventurer",
+      "regionId": "lost_trade",
+      "rarity": "rare",
+      "previousName": "퀘스트 중인 모험가",
+      "displayName": "퀘스트 중인 모험가",
+      "searchAliases": [],
+      "concept": "흩어진 화물의 단서를 모으며 노련해지는 탐험가.",
+      "illustration": "허리띠에 늘어선 회수 표찰 옆에 새 표찰을 단다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/quest_adventurer.webp"
+    },
+    {
+      "id": "secret_keeper",
+      "regionId": "lost_trade",
+      "rarity": "rare",
+      "previousName": "비밀지기",
+      "displayName": "비밀지기",
+      "searchAliases": [],
+      "concept": "누가 설치했든 숨은 경보장치의 위치를 읽는 옛 관리인.",
+      "illustration": "양쪽 부교 아래 감긴 신호줄을 한 손에 한 가닥씩 쥔다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/secret_keeper.webp"
+    },
+    {
+      "id": "arcane_golem",
+      "regionId": "lost_trade",
+      "rarity": "rare",
+      "previousName": "비전 골렘",
+      "displayName": "갑문 축전 골렘",
+      "searchAliases": [
+        "비전 골렘"
+      ],
+      "concept": "돌진할 때 건너편 갑문에도 전력을 흘리는 낡은 운반 기계.",
+      "illustration": "앞바퀴가 물을 가르며 맞은편의 빈 축전기에 불이 켜진다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/arcane_golem.webp"
+    },
+    {
+      "id": "sea_giant",
+      "regionId": "lost_trade",
+      "rarity": "epic",
+      "previousName": "바다 거인",
+      "displayName": "바다 거인",
+      "searchAliases": [],
+      "concept": "인양 인부가 모이면 가라앉은 도크로 다가오는 거인.",
+      "illustration": "작업 등불이 늘어선 수면 위로 거대한 어깨가 떠오른다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/sea_giant.webp"
+    },
+    {
+      "id": "captains_parrot",
+      "regionId": "lost_trade",
+      "rarity": "epic",
+      "previousName": "선장의 앵무새",
+      "displayName": "선장의 앵무새",
+      "searchAliases": [],
+      "concept": "옛 선원의 호출 신호를 기억해 인양대에 길을 알려 주는 새.",
+      "illustration": "녹슨 종 위에서 부리를 벌리자 배 뒤편에서 선원이 고개를 내민다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/captains_parrot.webp"
+    },
+    {
+      "id": "wr1_flood_scribe",
+      "regionId": "lost_trade",
+      "rarity": "epic",
+      "previousName": "홍수기록 서기",
+      "displayName": "침수 화물 기록관",
+      "searchAliases": [
+        "홍수기록 서기"
+      ],
+      "concept": "양측 인양단에 명부를 나누고 원본 한 장은 따로 보관한다.",
+      "illustration": "건진 상자의 표식과 물에 번진 쌍지 명부를 대조한다.",
+      "artAction": "개별 원화 제작",
+      "existingAsset": null
+    },
+    {
+      "id": "harrison_jones",
+      "regionId": "lost_trade",
+      "rarity": "legendary",
+      "previousName": "해리슨 존스",
+      "displayName": "인양감정사 로엔",
+      "searchAliases": [
+        "해리슨 존스"
+      ],
+      "concept": "위험한 무기를 해체해 남은 부품에서 단서를 얻는 감정사.",
+      "illustration": "무기 조각을 마른 천 위에 차례로 놓고 각각 꼬리표를 단다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/harrison_jones.webp"
+    },
+    {
+      "id": "ragnaros",
+      "regionId": "lost_trade",
+      "rarity": "legendary",
+      "previousName": "불의 군주 라그나로스",
+      "displayName": "봉인 화물의 잔화왕",
+      "searchAliases": [
+        "불의 군주 라그나로스"
+      ],
+      "concept": "교역로 붕괴의 단서인 봉인 화물 속에서 아직도 열을 뿜는 불 정령.",
+      "illustration": "쇠사슬에 묶인 상자 틈에서 한 줄기 불이 물 건너 부표를 증발시킨다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/ragnaros.webp"
+    },
+    {
+      "id": "field_medic",
+      "regionId": "forbidden",
+      "rarity": "common",
+      "previousName": "대지 고리회 선견자",
+      "displayName": "균열가의 치료사",
+      "searchAliases": [
+        "대지 고리회 선견자"
+      ],
+      "concept": "폐허 경계에서 되돌아온 탐사자의 상처를 봉합한다.",
+      "illustration": "바위틈 약초를 손바닥에 찧어 횃불 아래 상처에 얹는다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/wayrune-card-art/field_medic.webp"
+    },
+    {
+      "id": "wisp",
+      "regionId": "forbidden",
+      "rarity": "common",
+      "previousName": "위습",
+      "displayName": "위습",
+      "searchAliases": [],
+      "concept": "봉인 바깥에 남은 작은 정령 불빛.",
+      "illustration": "커다란 경고 각인 앞에서 손톱만 한 불빛 하나가 떠돈다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/wisp.webp"
+    },
+    {
+      "id": "spell_breaker",
+      "regionId": "forbidden",
+      "rarity": "common",
+      "previousName": "주문파괴자",
+      "displayName": "주문파괴자",
+      "searchAliases": [],
+      "concept": "폐허에서 발동한 주문을 끊는 해제 전문가.",
+      "illustration": "끊긴 문양의 끝에서 빛이 꺼지고 석벽의 글자가 돌빛으로 돌아온다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/spell_breaker.webp"
+    },
+    {
+      "id": "stone_warden",
+      "regionId": "forbidden",
+      "rarity": "common",
+      "previousName": "바위의 감시령",
+      "displayName": "바위의 감시령",
+      "searchAliases": [],
+      "concept": "금지선을 넘는 자를 가로막는 석문 정령.",
+      "illustration": "기둥에서 떨어져 나온 돌팔이 좁은 통로를 닫는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/stone_warden.webp"
+    },
+    {
+      "id": "moon_priestess",
+      "regionId": "forbidden",
+      "rarity": "common",
+      "previousName": "엘룬의 여사제",
+      "displayName": "월정의 여사제",
+      "searchAliases": [
+        "엘룬의 여사제"
+      ],
+      "concept": "갈라진 천장으로 달빛이 들 때 동행한 영웅을 치료한다.",
+      "illustration": "달빛 한 줄기를 물그릇에 받아 부상자의 얼굴로 반사한다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/moon_priestess.webp"
+    },
+    {
+      "id": "cult_master",
+      "regionId": "forbidden",
+      "rarity": "common",
+      "previousName": "이교도 지도자",
+      "displayName": "이교도 지도자",
+      "searchAliases": [],
+      "concept": "쓰러진 신도의 마지막 증언을 새 계시에 덧붙이는 지도자.",
+      "illustration": "바닥에 놓인 빈 가면 위로 새 기록지를 펼친다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/cult_master.webp"
+    },
+    {
+      "id": "ancient_watcher",
+      "regionId": "forbidden",
+      "rarity": "rare",
+      "previousName": "고대의 감시자",
+      "displayName": "고대의 감시자",
+      "searchAliases": [],
+      "concept": "제단에 묶여 움직일 수 없는 옛 감시상.",
+      "illustration": "뜬 눈 아래 두 발이 석좌와 한 덩어리인 구도를 잡는다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/ancient_watcher.webp"
+    },
+    {
+      "id": "mana_addict",
+      "regionId": "forbidden",
+      "rarity": "rare",
+      "previousName": "마나 중독자",
+      "displayName": "마나 중독자",
+      "searchAliases": [],
+      "concept": "주문이 지나갈 때만 몸에 힘이 도는 폐허의 탐닉자.",
+      "illustration": "허공의 주문 획이 팔뚝을 잠시 밝히고 손끝부터 꺼져 간다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/mana_addict.webp"
+    },
+    {
+      "id": "imp_master",
+      "regionId": "forbidden",
+      "rarity": "rare",
+      "previousName": "임프 소환사",
+      "displayName": "임프 소환사",
+      "searchAliases": [],
+      "concept": "자기 피를 대가로 봉인 틈에서 하급 악마를 끌어낸다.",
+      "illustration": "손가락의 핏방울 바로 아래로 작은 임프 한 마리가 기어 나온다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/imp_master.webp"
+    },
+    {
+      "id": "wild_pyromancer",
+      "regionId": "forbidden",
+      "rarity": "rare",
+      "previousName": "광기의 화염술사",
+      "displayName": "광기의 화염술사",
+      "searchAliases": [],
+      "concept": "주문 끝에 남은 열을 통제하지 못하는 탐사단 술사.",
+      "illustration": "자신의 발밑에서 동심원 불길이 양쪽 대열까지 번진다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/wild_pyromancer.webp"
+    },
+    {
+      "id": "doomsayer",
+      "regionId": "forbidden",
+      "rarity": "epic",
+      "previousName": "파멸의 예언자",
+      "displayName": "파멸의 예언자",
+      "searchAliases": [],
+      "concept": "제단 붕괴 시각을 알고 다음 새벽을 기다리는 예언자.",
+      "illustration": "마지막 모래가 떨어지는 모래시계 뒤로 양쪽 바닥에 금이 간다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/doomsayer.webp"
+    },
+    {
+      "id": "faceless_manipulator",
+      "regionId": "forbidden",
+      "rarity": "epic",
+      "previousName": "얼굴 없는 배후자",
+      "displayName": "봉인실의 모방자",
+      "searchAliases": [
+        "얼굴 없는 배후자"
+      ],
+      "concept": "봉인실에 들어선 상대의 몸을 본뜨는 형체.",
+      "illustration": "반쯤 굳은 몸 한쪽에 맞은편 인물의 어깨와 손 모양이 먼저 생긴다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/faceless_manipulator.webp"
+    },
+    {
+      "id": "molten_giant",
+      "regionId": "forbidden",
+      "rarity": "epic",
+      "previousName": "용암 거인",
+      "displayName": "용암 거인",
+      "searchAliases": [],
+      "concept": "영웅의 생기가 쇠할수록 봉인 밖으로 다가오는 용암 거인.",
+      "illustration": "전경에서 희미해지는 생명의 불빛 뒤로 거인의 얼굴이 틈을 메운다.",
+      "artAction": "기존 삽화 유지",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/molten_giant.webp"
+    },
+    {
+      "id": "illidan_stormrage",
+      "regionId": "forbidden",
+      "rarity": "legendary",
+      "previousName": "일리단 스톰레이지",
+      "displayName": "불씨지기 자르엔",
+      "searchAliases": [
+        "일리단 스톰레이지"
+      ],
+      "concept": "카드가 쓰일 때마다 제단의 심지에서 불꽃 하수인을 일으키는 악마.",
+      "illustration": "뿔 달린 감시자가 심지에 손톱을 대자 분리된 불씨가 두 발로 일어선다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/illidan_stormrage.webp"
+    },
+    {
+      "id": "deathwing",
+      "regionId": "forbidden",
+      "rarity": "legendary",
+      "previousName": "데스윙",
+      "displayName": "마지막 봉인의 파열룡",
+      "searchAliases": [
+        "데스윙"
+      ],
+      "concept": "봉인을 깨고 솟아올라 제단과 탐사 기록까지 휩쓰는 용.",
+      "illustration": "갈라진 제단 양편의 형체와 전경의 낱장이 한꺼번에 재로 흩어진다.",
+      "artAction": "기존 원화 기반 재구성",
+      "existingAsset": "apps/client/src/assets/t1100-card-art/deathwing.webp"
+    }
+  ],
+  "regions": [
+    {
+      "regionId": "grassroad",
+      "name": "초원길",
+      "scene": "밀밭에서 나루로 이어지는 낮은 둑길",
+      "motifs": "황금 이삭·수레바퀴 자국",
+      "cardIds": [
+        "harvest_golem",
+        "silver_squire",
+        "young_brewer",
+        "wr1_ash_finch",
+        "wr1_reed_rope",
+        "silver_knight",
+        "angry_chicken",
+        "young_priestess",
+        "light_warden",
+        "knife_juggler",
+        "wr1_toll_ringer",
+        "elite_tauren_chieftain",
+        "hungry_crab",
+        "hogger",
+        "leeroy_jenkins"
+      ],
+      "artExample": {
+        "id": "harvest_golem",
+        "displayName": "허수아비골렘",
+        "brief": "밀밭을 지키던 허수아비의 낡은 몸통 안에서 작은 골렘이 움직인다."
+      },
+      "musicCandidate": {
+        "sourceStage": 2,
+        "title": "Sunset Plains",
+        "artist": "Yoiyami",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "woodpath",
+      "name": "숲속 오솔길",
+      "scene": "나뭇가지가 낮게 드리운 숲길",
+      "motifs": "잎 사이 빛·겹쳐진 발자국",
+      "cardIds": [
+        "pack_wolf",
+        "silent_owl",
+        "jungle_cat",
+        "jungle_tiger",
+        "wr1_reed_moth",
+        "wr1_ferry_elk",
+        "venom_snake",
+        "stampede_kodo",
+        "tiny_summoner",
+        "injured_sword",
+        "king_mukla",
+        "the_beast",
+        "wr1_bell_hart",
+        "cairne_bloodhoof",
+        "ysera"
+      ],
+      "artExample": {
+        "id": "wr1_bell_hart",
+        "displayName": "은종뿔 길잡이",
+        "brief": "뿔의 은종을 흔들며 숲속 무리를 이끄는 사슴."
+      },
+      "musicCandidate": {
+        "sourceStage": 3,
+        "title": "Crossing the Moor",
+        "artist": "Vacuous BGM",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "mountain_trade",
+      "name": "산악 교역로",
+      "scene": "광석 수레가 오르는 산비탈과 불이 켜진 제련소",
+      "motifs": "팽팽한 견인줄·달아오른 철",
+      "cardIds": [
+        "weapon_smith",
+        "venture_merc",
+        "iron_dwarf",
+        "wr1_kiln_guard",
+        "wr1_ridge_ox",
+        "wr1_chalk_warden",
+        "auctioneer",
+        "master_smith",
+        "alarm_bot",
+        "demolisher",
+        "mountain_giant",
+        "gelbin_mekkatorque",
+        "wr1_glass_wing",
+        "tinkmaster_overspark",
+        "baron_geddon"
+      ],
+      "artExample": {
+        "id": "demolisher",
+        "displayName": "고갯길 낙석포",
+        "brief": "호송대 앞에서 낙석을 깨는 포차. 바퀴와 포신을 살린다."
+      },
+      "musicCandidate": {
+        "sourceStage": 8,
+        "title": "Industrious Ferret",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "coast",
+      "name": "해안 마을",
+      "scene": "조수가 빠진 부두와 출항을 기다리는 나룻배",
+      "motifs": "물때 표시·젖은 밧줄",
+      "cardIds": [
+        "blade_raider",
+        "deckhand",
+        "blood_raider",
+        "wr1_shoal_runner",
+        "wr1_ford_smith",
+        "wr1_flint_diver",
+        "cold_oracle",
+        "cold_seer",
+        "tide_caller",
+        "blood_corsair",
+        "murloc_warleader",
+        "southsea_captain",
+        "captain_greenskin",
+        "old_murk_eye",
+        "wr1_ferry_roha"
+      ],
+      "artExample": {
+        "id": "wr1_ferry_roha",
+        "displayName": "마지막 나룻배의 로하",
+        "brief": "한 손으로 배를 붙잡고 다른 손으로 마지막 승객을 부르는 도선사."
+      },
+      "musicCandidate": {
+        "sourceStage": 4,
+        "title": "Village Consort",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "abandoned",
+      "name": "버려진 마을",
+      "scene": "빈집 뒤 우물과 마을 공동묘지",
+      "motifs": "주인 없는 등잔·바랜 문패",
+      "cardIds": [
+        "courier",
+        "battle_watcher",
+        "pain_scholar",
+        "plague_gnome",
+        "heavy_shield",
+        "raging_wolf",
+        "abomination",
+        "mad_alchemist",
+        "tax_collector",
+        "crowd_recruiter",
+        "wr1_weir_keeper",
+        "wr1_lamp_keeper",
+        "nat_pagle",
+        "bloodmage_thalnos",
+        "sylvanas_windrunner"
+      ],
+      "artExample": {
+        "id": "nat_pagle",
+        "displayName": "옛 보의 마지막 낚시꾼",
+        "brief": "폐촌의 옛 보에 홀로 앉아 찌가 움직이기를 기다린다."
+      },
+      "musicCandidate": {
+        "sourceStage": 14,
+        "title": "Heavy Heart",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "dragon_trail",
+      "name": "용의 발자취",
+      "scene": "작은 발자국에서 거대한 둥지로 이어지는 골짜기",
+      "motifs": "흩어진 비늘·절벽 둥지",
+      "cardIds": [
+        "fen_creeper",
+        "young_hawk",
+        "scarlet_knight",
+        "wind_farseer",
+        "faerie_drake",
+        "wr1_ember_carrier",
+        "twilight_drake",
+        "azure_drake",
+        "ancient_mage",
+        "violet_teacher",
+        "lorewalker_cho",
+        "gruul",
+        "millhouse_manastorm",
+        "alexstrasza",
+        "onyxia"
+      ],
+      "artExample": {
+        "id": "azure_drake",
+        "displayName": "하늘빛 비룡",
+        "brief": "관측자의 시선 위로 푸른 날개가 지나간다."
+      },
+      "musicCandidate": {
+        "sourceStage": 10,
+        "title": "Teller of the Tales",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "north",
+      "name": "북부 변경",
+      "scene": "눈보라를 등진 성루와 수비대",
+      "motifs": "서리 낀 방패·눈에 박힌 깃대",
+      "cardIds": [
+        "crystal_sentinel",
+        "scarred_rager",
+        "harsh_sergeant",
+        "wind_harpy",
+        "frost_elemental",
+        "tauren_guard",
+        "banner_captain",
+        "sun_walker",
+        "sun_protector",
+        "silver_champion",
+        "big_game_hunter",
+        "blood_knight",
+        "wr1_gate_winch",
+        "the_black_knight",
+        "malygos"
+      ],
+      "artExample": {
+        "id": "frost_elemental",
+        "displayName": "냉기 정령",
+        "brief": "성벽 밖 눈바람이 정령의 팔과 어깨 모양으로 굳는다."
+      },
+      "musicCandidate": {
+        "sourceStage": 11,
+        "title": "Crowd Hammer",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "lost_trade",
+      "name": "잊힌 교역로",
+      "scene": "물이 차오른 옛 하역장과 쇠사슬에 걸린 봉인 화물",
+      "motifs": "끊어진 견인줄·녹슨 도르래",
+      "cardIds": [
+        "night_cat",
+        "chaos_bomber",
+        "old_brewer",
+        "wr1_lock_bridge",
+        "wr1_sluice_ram",
+        "wr1_marsh_back",
+        "raven_assassin",
+        "quest_adventurer",
+        "secret_keeper",
+        "arcane_golem",
+        "sea_giant",
+        "captains_parrot",
+        "wr1_flood_scribe",
+        "harrison_jones",
+        "ragnaros"
+      ],
+      "artExample": {
+        "id": "wr1_flood_scribe",
+        "displayName": "침수 화물 기록관",
+        "brief": "인양한 상자의 표식과 물에 번진 화물 명부를 대조하는 기록관."
+      },
+      "musicCandidate": {
+        "sourceStage": 12,
+        "title": "Lost Time",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    },
+    {
+      "regionId": "forbidden",
+      "name": "금단의 폐허",
+      "scene": "경고 표식 너머 균열이 난 지하 제단",
+      "motifs": "깨진 봉인석·틈에서 새는 빛",
+      "cardIds": [
+        "field_medic",
+        "wisp",
+        "spell_breaker",
+        "stone_warden",
+        "moon_priestess",
+        "cult_master",
+        "ancient_watcher",
+        "mana_addict",
+        "imp_master",
+        "wild_pyromancer",
+        "doomsayer",
+        "faceless_manipulator",
+        "molten_giant",
+        "illidan_stormrage",
+        "deathwing"
+      ],
+      "artExample": {
+        "id": "faceless_manipulator",
+        "displayName": "봉인실의 모방자",
+        "brief": "제단 앞에서 맞은편 인물의 윤곽을 따라 몸을 바꾼다."
+      },
+      "musicCandidate": {
+        "sourceStage": 13,
+        "title": "Ruins Beneath the Heather",
+        "artist": "Vacuous BGM",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      }
+    }
+  ]
+}

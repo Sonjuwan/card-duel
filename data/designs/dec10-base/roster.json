@@ -1,0 +1,579 @@
+{
+  "version": "v0.36.0",
+  "designCommit": "13e82ff",
+  "cardIds": [
+    "recruit",
+    "wolf",
+    "ogre",
+    "swift_horse",
+    "archer",
+    "shield_wall",
+    "iron_axe",
+    "wild_arrow",
+    "wild_growth",
+    "soul_flame",
+    "flame_sphere",
+    "ice_shard",
+    "sheep_hex",
+    "storm_retreat",
+    "root_bloom",
+    "light_guard",
+    "battle_cry",
+    "war_banner",
+    "reef_scout",
+    "reef_guard",
+    "wild_tracker",
+    "winter_field",
+    "rust_collector",
+    "healing_scholar",
+    "mind_claim",
+    "humbling_light",
+    "wind_blessing",
+    "fatal_finish",
+    "precise_stab",
+    "weakpoint_sentence",
+    "giant_sentence",
+    "weapon_hone",
+    "healing_hammer",
+    "great_waraxe",
+    "starlight_barrage",
+    "mirage_patrol",
+    "mana_burst",
+    "arcane_notes",
+    "flame_tide",
+    "glacial_construct",
+    "blade_cyclone",
+    "twin_cleave",
+    "champion_strike",
+    "charge_officer",
+    "vanguard_elite",
+    "valor_blessing",
+    "dawn_mace",
+    "restoring_ray",
+    "judgment_hammer",
+    "sovereign_blessing",
+    "hallowed_ground",
+    "crown_sentinel",
+    "moon_spark",
+    "thorn_claw",
+    "wild_mark",
+    "verdant_touch",
+    "forest_roar",
+    "raking_storm",
+    "star_fall",
+    "ironwood_guardian",
+    "sacred_spark",
+    "mental_glimpse",
+    "life_barrier",
+    "spirit_doubling",
+    "mind_burst",
+    "radiant_wave",
+    "night_strike",
+    "needle_cut",
+    "knife_fan",
+    "silent_execution",
+    "shadow_rapier",
+    "smoke_escape",
+    "rapid_mission",
+    "ancestral_renewal",
+    "totem_resilience",
+    "frost_jolt",
+    "stone_edge",
+    "ember_totem",
+    "toad_curse",
+    "wind_oracle",
+    "blood_ritual",
+    "flame_spirit",
+    "demon_pact",
+    "decay_mark",
+    "life_thread",
+    "void_sentinel",
+    "tempting_fiend",
+    "life_siphon",
+    "shadow_lance",
+    "infernal_blast",
+    "abyssal_colossus",
+    "prey_mark",
+    "arcane_arrow",
+    "forest_wolf",
+    "companion_call",
+    "double_volley",
+    "beast_tamer",
+    "tundra_beast",
+    "tracking_trail",
+    "reef_oracle",
+    "wild_boar",
+    "herb_doctor",
+    "reef_charger",
+    "frost_guard",
+    "earth_mage",
+    "junior_inventor",
+    "river_lizard",
+    "tower_mage",
+    "mountain_rifleman",
+    "iron_bear",
+    "lava_rager",
+    "boar_trapper",
+    "dawn_cleric",
+    "silver_gorilla",
+    "snow_brute",
+    "clockwork_smith",
+    "senior_inventor",
+    "oasis_turtle",
+    "cave_mage",
+    "citadel_guard",
+    "citadel_knight",
+    "port_guard",
+    "moon_healer",
+    "frost_commander",
+    "arena_berserker",
+    "shadow_blade",
+    "peak_commando",
+    "high_mage",
+    "arena_master",
+    "rocket_raider",
+    "core_hound",
+    "citadel_champion",
+    "war_construct",
+    "crystal_sentinel",
+    "night_cat",
+    "venom_snake",
+    "field_medic",
+    "courier",
+    "tripwire",
+    "forest_blessing",
+    "imp_scout",
+    "arcane_barrier",
+    "silencing_rune",
+    "twin_strike",
+    "lightning_debt",
+    "banner_captain",
+    "pack_wolf",
+    "battle_watcher",
+    "blood_veteran",
+    "thunderstorm",
+    "shadow_duelist",
+    "fire_trap",
+    "nature_wave",
+    "nature_choice",
+    "ancient_warden",
+    "grove_choice",
+    "thought_echo",
+    "final_stand",
+    "scarred_rager",
+    "spell_tutor",
+    "tax_collector",
+    "blade_raider",
+    "hunter_bow",
+    "storm_mace",
+    "ambush_dagger",
+    "chaos_bomber",
+    "test_of_steel",
+    "shadow_lease",
+    "crowd_recruiter",
+    "hidden_arrow",
+    "inner_wrath",
+    "battle_frenzy",
+    "battle_rage",
+    "harsh_overseer",
+    "war_smith",
+    "frenzy_fighter",
+    "mortal_blow",
+    "weapon_upgrade",
+    "return_to_earth",
+    "forest_soul",
+    "shape_guardian",
+    "wild_surge",
+    "fanged_bite",
+    "fertile_land",
+    "shadow_step",
+    "cold_blade",
+    "smoke_veil",
+    "treachery",
+    "bandit_leader",
+    "blade_burst",
+    "skull_strike",
+    "masked_agent",
+    "dust_wraith",
+    "earth_shock",
+    "forked_bolt",
+    "storm_elemental",
+    "lava_burst",
+    "spirit_pack",
+    "mana_tide",
+    "ancestor_spirit",
+    "blood_imp",
+    "overpower",
+    "demon_seek",
+    "demon_gate",
+    "infernal_fire",
+    "fel_guard",
+    "void_devourer",
+    "shadow_flame",
+    "doom_guard",
+    "soul_drain",
+    "healing_circle",
+    "light_entity",
+    "temple_guardian",
+    "inner_light",
+    "light_well",
+    "shadow_healer",
+    "mass_dispel",
+    "holy_flame",
+    "ice_lance",
+    "mana_wyrm",
+    "cold_cone",
+    "ice_barrier",
+    "mirror_entity",
+    "vaporize",
+    "ether_mage",
+    "blizzard",
+    "scavenger",
+    "freeze_trap",
+    "hound_release",
+    "misdirection",
+    "highmane",
+    "explosive_shot",
+    "flare",
+    "eye_for_eye",
+    "noble_sacrifice",
+    "redemption",
+    "repentance",
+    "wisdom_blessing",
+    "silver_protector",
+    "equality",
+    "divine_favor",
+    "peacekeeper",
+    "blessed_champion",
+    "holy_wrath",
+    "fen_creeper",
+    "deckhand",
+    "silver_knight",
+    "young_hawk",
+    "harsh_sergeant",
+    "silent_owl",
+    "weapon_smith",
+    "venture_merc",
+    "wisp",
+    "pain_scholar",
+    "silver_squire",
+    "jungle_cat",
+    "scarlet_knight",
+    "wind_farseer",
+    "jungle_tiger",
+    "plague_gnome",
+    "wind_harpy",
+    "iron_dwarf",
+    "spell_breaker",
+    "young_brewer",
+    "old_brewer",
+    "frost_elemental",
+    "tauren_guard",
+    "stone_warden",
+    "heavy_shield",
+    "raging_wolf",
+    "harvest_golem",
+    "moon_priestess",
+    "cult_master",
+    "blood_raider",
+    "faerie_drake",
+    "raven_assassin",
+    "injured_sword",
+    "light_warden",
+    "young_priestess",
+    "alarm_bot",
+    "angry_chicken",
+    "sun_walker",
+    "twilight_drake",
+    "quest_adventurer",
+    "ancient_watcher",
+    "cold_oracle",
+    "mana_addict",
+    "sun_protector",
+    "mad_alchemist",
+    "silver_champion",
+    "tiny_summoner",
+    "secret_keeper",
+    "arcane_golem",
+    "auctioneer",
+    "abomination",
+    "demolisher",
+    "cold_seer",
+    "azure_drake",
+    "tide_caller",
+    "ancient_mage",
+    "imp_master",
+    "knife_juggler",
+    "wild_pyromancer",
+    "blood_corsair",
+    "violet_teacher",
+    "master_smith",
+    "stampede_kodo",
+    "kirin_mage",
+    "brawl",
+    "shield_slam",
+    "gorehowl",
+    "far_sight",
+    "doomhammer",
+    "earth_elemental",
+    "preparation",
+    "patient_assassin",
+    "kidnapper",
+    "lay_on_hands",
+    "avenging_wrath",
+    "sword_of_justice",
+    "bestial_wrath",
+    "snake_trap",
+    "gladiators_longbow",
+    "force_of_nature",
+    "ancient_of_lore",
+    "ancient_of_war",
+    "twisting_nether",
+    "bane_of_doom",
+    "pit_lord",
+    "pyroblast",
+    "ice_block",
+    "spellbender",
+    "shadowform",
+    "cabal_shadow_priest",
+    "mindgames",
+    "doomsayer",
+    "big_game_hunter",
+    "blood_knight",
+    "faceless_manipulator",
+    "murloc_warleader",
+    "southsea_captain",
+    "hungry_crab",
+    "sea_giant",
+    "mountain_giant",
+    "molten_giant",
+    "captains_parrot",
+    "grommash_hellscream",
+    "alakir",
+    "edwin_vancleef",
+    "tirion_fordring",
+    "king_krush",
+    "cenarius",
+    "lord_jaraxxus",
+    "archmage_antonidas",
+    "prophet_velen",
+    "bloodmage_thalnos",
+    "lorewalker_cho",
+    "millhouse_manastorm",
+    "nat_pagle",
+    "king_mukla",
+    "tinkmaster_overspark",
+    "old_murk_eye",
+    "captain_greenskin",
+    "harrison_jones",
+    "leeroy_jenkins",
+    "cairne_bloodhoof",
+    "the_black_knight",
+    "sylvanas_windrunner",
+    "hogger",
+    "illidan_stormrage",
+    "baron_geddon",
+    "gruul",
+    "ragnaros",
+    "alexstrasza",
+    "malygos",
+    "onyxia",
+    "ysera",
+    "deathwing",
+    "gelbin_mekkatorque",
+    "elite_tauren_chieftain",
+    "the_beast",
+    "wr1_reed_rope",
+    "wr1_ash_finch",
+    "wr1_shoal_runner",
+    "wr1_ford_smith",
+    "wr1_reed_moth",
+    "wr1_kiln_guard",
+    "wr1_lock_bridge",
+    "wr1_ferry_elk",
+    "wr1_flint_diver",
+    "wr1_ridge_ox",
+    "wr1_sluice_ram",
+    "wr1_chalk_warden",
+    "wr1_ember_carrier",
+    "wr1_marsh_back",
+    "wr1_lamp_keeper",
+    "wr1_toll_ringer",
+    "wr1_glass_wing",
+    "wr1_flood_scribe",
+    "wr1_bell_hart",
+    "wr1_weir_keeper",
+    "wr1_gate_winch",
+    "wr1_ferry_roha"
+  ],
+  "retiredCardIds": [
+    "nozdormu"
+  ],
+  "aliases": {
+    "silver_squire": [
+      "은빛십자군 종자"
+    ],
+    "silver_knight": [
+      "은빛 성기사단 기사"
+    ],
+    "elite_tauren_chieftain": [
+      "정예 타우렌 족장"
+    ],
+    "hogger": [
+      "들창코"
+    ],
+    "leeroy_jenkins": [
+      "리로이 젠킨스"
+    ],
+    "stampede_kodo": [
+      "날뛰는 코도"
+    ],
+    "injured_sword": [
+      "부상당한 검귀"
+    ],
+    "king_mukla": [
+      "왕 무클라"
+    ],
+    "the_beast": [
+      "괴수"
+    ],
+    "cairne_bloodhoof": [
+      "케른 블러드후프"
+    ],
+    "ysera": [
+      "이세라"
+    ],
+    "venture_merc": [
+      "투자개발회사 용병"
+    ],
+    "auctioneer": [
+      "가젯잔 경매인"
+    ],
+    "demolisher": [
+      "파괴전차"
+    ],
+    "gelbin_mekkatorque": [
+      "겔빈 멕카토크"
+    ],
+    "tinkmaster_overspark": [
+      "수석땜장이 오버스파크"
+    ],
+    "baron_geddon": [
+      "남작 게돈"
+    ],
+    "tide_caller": [
+      "멀록 파도술사"
+    ],
+    "murloc_warleader": [
+      "멀록 전투대장"
+    ],
+    "captain_greenskin": [
+      "선장 그린스킨"
+    ],
+    "old_murk_eye": [
+      "늙은 거먹눈 멀록"
+    ],
+    "pain_scholar": [
+      "고통의 수행사제"
+    ],
+    "crowd_recruiter": [
+      "정신 지배 기술자"
+    ],
+    "nat_pagle": [
+      "내트 페이글"
+    ],
+    "bloodmage_thalnos": [
+      "혈법사 탈노스"
+    ],
+    "sylvanas_windrunner": [
+      "실바나스 윈드러너"
+    ],
+    "wind_farseer": [
+      "스랄마 선견자"
+    ],
+    "violet_teacher": [
+      "보랏빛 여교사"
+    ],
+    "lorewalker_cho": [
+      "전승지기 초"
+    ],
+    "gruul": [
+      "그룰"
+    ],
+    "millhouse_manastorm": [
+      "밀하우스 마나스톰"
+    ],
+    "alexstrasza": [
+      "알렉스트라자"
+    ],
+    "onyxia": [
+      "오닉시아"
+    ],
+    "crystal_sentinel": [
+      "실버문 수호병"
+    ],
+    "scarred_rager": [
+      "아마니 광전사"
+    ],
+    "tauren_guard": [
+      "타우렌 전사"
+    ],
+    "banner_captain": [
+      "아르거스의 수호자"
+    ],
+    "sun_protector": [
+      "성난태양 파수병"
+    ],
+    "silver_champion": [
+      "은빛십자군 부대장"
+    ],
+    "big_game_hunter": [
+      "나 이런 사냥꾼이야"
+    ],
+    "wr1_gate_winch": [
+      "범람문 견인기"
+    ],
+    "malygos": [
+      "말리고스"
+    ],
+    "chaos_bomber": [
+      "정신 나간 폭격수"
+    ],
+    "raven_assassin": [
+      "라벤홀트 암살자"
+    ],
+    "arcane_golem": [
+      "비전 골렘"
+    ],
+    "wr1_flood_scribe": [
+      "홍수기록 서기"
+    ],
+    "harrison_jones": [
+      "해리슨 존스"
+    ],
+    "ragnaros": [
+      "불의 군주 라그나로스"
+    ],
+    "field_medic": [
+      "대지 고리회 선견자"
+    ],
+    "moon_priestess": [
+      "엘룬의 여사제"
+    ],
+    "faceless_manipulator": [
+      "얼굴 없는 배후자"
+    ],
+    "illidan_stormrage": [
+      "일리단 스톰레이지"
+    ],
+    "deathwing": [
+      "데스윙"
+    ],
+    "silver_gorilla": [
+      "은빛털고릴라 우두머리"
+    ],
+    "tower_mage": [
+      "달라란 마법사"
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import dec10Roster from '../../../data/designs/dec10-base/roster.json' with {type:'json'};
 import {createContext,useContext} from 'react';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
 import oldClassCards from '../../../data/cards/v0.33.0.json' with {type:'json'};
@@ -18,6 +19,7 @@ const wayruneNames:Readonly<Partial<Record<string,string>>>={
   ...chapterNames,
 };
 const preT112Names=new Map(oldClassCards.map(card=>[card.id,card.name]));
+const dec10Aliases:Readonly<Partial<Record<string,readonly string[]>>>=dec10Roster.aliases;
 const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));
 
 /** Prefer the Wayrune presentation labels, then the existing T2350 name policy. */
@@ -42,7 +44,7 @@ const searchFields=new WeakMap<Card,readonly string[]>();
 function indexSearchFields(card:Card):readonly string[]{
   const cached=searchFields.get(card);
   if(cached)return cached;
-  const fields=[card.id,card.name,displayCardName(card,true)];
+  const fields=[card.id,card.name,displayCardName(card,true),...(dec10Aliases[card.id]??[])];
   const previous=previousNames.get(card.id);
   if(previous)fields.push(previous);
   fields.push(card.kind==='coin'?coinDescription:card.description);

@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdirSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {test} from 'node:test';
+import {applyResearchBundle,inspectResearchBundle} from '../../cli/research-update.mjs';
+const hash=(value)=>createHash('sha256').update(value).digest('hex');
+
+test('T140 staged research prototype keeps the previous program and session on a failed start',t=>{
+  const root=mkdtempSync(join(tmpdir(),'wayrune-update-'));t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const bundle=join(root,'bundle'),install=join(root,'app'),session=join(root,'session');
+  mkdirSync(join(bundle,'apps/cli'),{recursive:true});mkdirSync(install);mkdirSync(session);
+  const entry='apps/cli/ai-training-supervisor.ts';
+  const rulesHash='a'.repeat(64),catalogHash='b'.repeat(64);
+  const pkg='{"version":"0.404.1"}';
+  const source='console.log("fixture");';
+  writeFileSync(join(bundle,entry),source);writeFileSync(join(bundle,'package.json'),pkg);
+  const manifest=JSON.stringify({version:'0.404.1',changes:['pilot'],rulesHash,catalogHash,files:{[entry]:hash(source),'package.json':hash(pkg)}});
+  writeFileSync(join(bundle,'research-release.json'),manifest);
+  const expected=hash(manifest),marker=join(install,'active-research.json'),current=JSON.stringify({version:'0.404.0',rulesHash});
+  writeFileSync(marker,current);
+  const original=JSON.stringify({catalogHash,rulesHash,initialGames:200});
+  writeFileSync(join(session,'session.json'),original);
+  assert.throws(()=>inspectResearchBundle(bundle,'c'.repeat(64)),/digest mismatch/);
+  assert.throws(()=>applyResearchBundle({bundle,expected,install,session,probe(){throw Error('mock boot failure');}}),/mock boot failure/);
+  assert.equal(readFileSync(marker,'utf8'),current);
+  assert.equal(readFileSync(join(session,'session.json'),'utf8'),original);
+  writeFileSync(join(session,'supervisor.lock'),'live');
+  assert.throws(()=>applyResearchBundle({bundle,expected,install,session,probe(){assert.fail();}}),/saved stop/);
+  rmSync(join(session,'supervisor.lock'));
+  applyResearchBundle({bundle,expected,install,session,probe(candidate){assert.equal(readFileSync(candidate,'utf8'),source);}});
+  assert.equal(JSON.parse(readFileSync(marker,'utf8')).version,'0.404.1');
+  assert.equal(readFileSync(join(session,'session.json'),'utf8'),original);
+});

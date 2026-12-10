@@ -178,6 +178,13 @@ function startTurn(s: GameState, id: PlayerId): void {
   if(p.freeSpellsNextTurn){p.freeSpellsThisTurn=true;delete p.freeSpellsNextTurn;}
   p.heroAttacksMadeThisTurn=0;p.heroAttacksRemaining=heroAttackLimit(s,id); p.heroPowerUsed=false; p.heroAttack=0;
   for (const m of p.board){m.attacksRemaining = hasKeyword(m,'windfury')?2:1;m.attacksMadeThisTurn=0;}
+  for(const player of s.players)for(const minion of player.board)if(minion.attackLossUntilStart){
+    minion.attackLossUntilStart=minion.attackLossUntilStart.filter(loss=>{
+      if(loss.owner!==id)return true;
+      minion.attack+=loss.amount;return false;
+    });
+    if(!minion.attackLossUntilStart.length)delete minion.attackLossUntilStart;
+  }
   for(const player of s.players)for(const m of player.board){if(m.stealthUntilStartOf===id)delete m.stealthUntilStartOf;if(m.buffer?.until===id)delete m.buffer;if(m.tauntUntilStartOf===id){m.keywords=m.keywords?.filter(k=>k!=='taunt');delete m.tauntUntilStartOf;}if(m.startTurnAttackBonus?.player===id){m.attack=Math.max(0,m.attack+(m.appliedAttackDebuff??0)-m.startTurnAttackBonus.amount);delete m.appliedAttackDebuff;delete m.startTurnAttackBonus;}}
   for(const player of s.players)for(const m of player.board)if(m.destroyAtStartOf?.includes(id))destroyTimed(s,m,id);
   resolution(s).settle();if(s.phase==='finished')return;
@@ -207,6 +214,7 @@ export interface GameSeatOptions {
   skipDrawRounds?:readonly number[];
   practiceFiller?:string;
   openingOrder?:readonly string[];
+  featuredOpeningCard?:string;
   power?:import('./types.ts').HeroPower;
   generationPool?:readonly string[];
 }
@@ -257,6 +265,17 @@ export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { see
     const openingSize=config?.openingHandSize??(id===s.firstPlayer?3:4);
     requireRule(integer(openingSize,0,RULES.maxHand),'잘못된 시작 손패 수');
     for(let i=0;i<openingSize;i++)draw(s,id);
+    if(config?.featuredOpeningCard){
+      const dealt=p.hand.find(card=>card.cardId===config.featuredOpeningCard);
+      if(dealt)p.featuredOpeningId=dealt.instanceId;
+      else {
+        const index=p.deck.findIndex(card=>card.cardId===config.featuredOpeningCard);
+        requireRule(p.hand.length>0&&index>=0,'조우 목표 카드가 시작 덱에 없습니다.');
+        const slot=Math.floor(random(s)*p.hand.length),featured=p.deck[index];
+        p.deck[index]=p.hand[slot];p.hand[slot]=featured;p.featuredOpeningId=featured.instanceId;
+      }
+    }
+
   }
   return s;
 }
@@ -266,6 +285,7 @@ function mulligan(s: GameState, id: PlayerId, replacement: unknown): void {
   requireRule(Array.isArray(replacement) && replacement.every(i => typeof i === 'string'), '잘못된 멀리건 목록');
   const ids = new Set<string>(replacement);
   requireRule(ids.size === replacement.length && [...ids].every(i => p.hand.some(c => c.instanceId === i)), '자신의 손패만 한 번씩 선택할 수 있습니다.');
+  requireRule(!p.featuredOpeningId||!ids.has(p.featuredOpeningId),'조우 목표 카드는 첫 손패에 남습니다.');
   const returned = p.hand.filter(c => ids.has(c.instanceId));
   p.hand = p.hand.filter(c => !ids.has(c.instanceId));
   for (const _ of returned) draw(s, id);
@@ -675,6 +695,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
     requireRule(p.secrets.length<RULES.maxSecrets,'비밀은 최대 5개입니다.');
     requireRule(!p.secrets.some(c=>c.cardId===def.id),'같은 비밀은 동시에 사용할 수 없습니다.');
   }
+  if(p.featuredOpeningId===card.instanceId)delete p.featuredOpeningId;
   if(observingCombat(s))emitCombat(s,{kind:'play',owner:id,card:def,paid:cost});
   p.mana -= cost;if(def.kind==='secret')delete p.nextSecretFree;if(def.kind==='spell'||def.kind==='coin'||def.kind==='secret')delete p.nextSpellDiscount;
   if(def.kind==='spell')delete p.halfNextSpell;
@@ -999,7 +1020,7 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
         if(s.phase==='playing')for(const player of s.players)for(const m of player.board)if(m.destroyAtEndOf?.includes(actor))destroyTimed(s,m,actor);
         resolution(s).settle();
         for(const player of s.players)for(const m of player.board){
-          delete m.temporaryCharge;
+          delete m.temporaryCharge;delete m.temporaryRush;
           if(m.temporaryWindfury?.turn===s.turn){if(m.temporaryWindfury.grant)m.keywords=m.keywords?.filter(k=>k!=='windfury');delete m.temporaryWindfury;}
           if(m.armorOnKill?.turn===s.turn)delete m.armorOnKill;
           if(m.temporaryHealth){m.maxHealth=Math.max(1,m.maxHealth-m.temporaryHealth);m.health=Math.min(m.health,m.maxHealth);delete m.temporaryHealth;}
@@ -1060,5 +1081,5 @@ export function getPlayerView(s: GameState, viewer: PlayerId): PlayerView {
     const reservations=boardReservations(s,side);
     return reservations.length?{boardReservations:reservations}:{};
   };
-  return { phase: s.phase, activePlayer: s.activePlayer, firstPlayer: s.firstPlayer, turn: s.turn, winner: s.winner, reason: s.reason, revision: s.revision,history:s.history.map(({turn,player,message})=>({turn,player,message})), ...(s.pendingChoice?{choicePending:true}:{}), self: { ...publicPlayer(self),deckRemaining:countDeckCards(self.deck),...markers(viewer), ...(self.startingLargeMinions!==undefined?{startingLargeMinions:self.startingLargeMinions}:{}), ...privateBattleProgress(self),...(self.resolvedSpellIds?{resolvedSpellIds:[...self.resolvedSpellIds]}:{}),...(self.friendlyDeathCards?{friendlyDeathCards:[...self.friendlyDeathCards]}:{}), hand: structuredClone(self.hand),secrets:structuredClone(self.secrets), ...(s.pendingChoice?.owner===viewer?{pendingChoice:structuredClone(s.pendingChoice.cards),...(s.pendingChoice.bottomOthers?{bottomChoiceOthers:true}:{}),...(s.pendingChoice.handDiscount||s.pendingChoice.copyStats?{handChoice:true}:{}),...(s.pendingChoice.scoutDiscount?{choiceKind:'scout' as const}:s.pendingChoice.copyStats?{choiceKind:'copy' as const}:s.pendingChoice.recoverRemaining?{choiceKind:'recover' as const}:{})}:{}) }, opponent: {...publicPlayer(s.players[other(viewer)]),...markers(other(viewer))} };
+  return { phase: s.phase, activePlayer: s.activePlayer, firstPlayer: s.firstPlayer, turn: s.turn, winner: s.winner, reason: s.reason, revision: s.revision,history:s.history.map(({turn,player,message})=>({turn,player,message})), ...(s.pendingChoice?{choicePending:true}:{}), self: { ...publicPlayer(self),deckRemaining:countDeckCards(self.deck),...(self.featuredOpeningId?{featuredOpeningId:self.featuredOpeningId}:{}),...markers(viewer), ...(self.startingLargeMinions!==undefined?{startingLargeMinions:self.startingLargeMinions}:{}), ...privateBattleProgress(self),...(self.resolvedSpellIds?{resolvedSpellIds:[...self.resolvedSpellIds]}:{}),...(self.friendlyDeathCards?{friendlyDeathCards:[...self.friendlyDeathCards]}:{}), hand: structuredClone(self.hand),secrets:structuredClone(self.secrets), ...(s.pendingChoice?.owner===viewer?{pendingChoice:structuredClone(s.pendingChoice.cards),...(s.pendingChoice.bottomOthers?{bottomChoiceOthers:true}:{}),...(s.pendingChoice.handDiscount||s.pendingChoice.copyStats?{handChoice:true}:{}),...(s.pendingChoice.scoutDiscount?{choiceKind:'scout' as const}:s.pendingChoice.copyStats?{choiceKind:'copy' as const}:s.pendingChoice.recoverRemaining?{choiceKind:'recover' as const}:{})}:{}) }, opponent: {...publicPlayer(s.players[other(viewer)]),...markers(other(viewer))} };
 }

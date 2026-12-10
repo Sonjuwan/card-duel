@@ -1,3 +1,4 @@
+import {drawSamples,drawsFromOwnDeck,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -245,13 +246,32 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
     return weightedValue(r,actor,w,adaptive);
   };
+  const samples=drawSamples(settings.research?.knownDrawPool??[],view.revision).filter(id=>s.catalog[id]);
+  const drawBonus=(after:GameState,action:Action)=>{
+    if(!samples.length||after.phase!=='playing'||action.type!=='playCard')return 0;
+    const played=s.players[actor].hand.find(item=>item.instanceId===action.instanceId);
+    if(!played||!drawsFromOwnDeck(s.catalog[played.cardId]))return 0;
+    const player=after.players[actor];
+    const drawn=player.hand.find(item=>!known.has(item.instanceId));
+    if(!drawn)return 0;
+    let playable=0;
+    for(const id of samples){
+      const replacement={...drawn,cardId:id},hand=player.hand.map(item=>item===drawn?replacement:item);
+      const players=[...after.players] as GameState['players'];
+      players[actor]={...player,hand};
+      const sample={...after,players};
+      if(options(sample,actor,false).some(move=>move.type==='playCard'&&move.instanceId===drawn.instanceId&&legalResult(sample,actor,move)))playable++;
+    }
+    return .8*playable/samples.length;
+  };
+  const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a):0;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
     // Real-time clients may have unusually many targets on a full board. A
     // partially evaluated legal root is better than blocking the entire game.
     if(used>0&&expired())break;
     const r=legalResult(s,actor,a);used++;if(!r)continue;
-    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor),v=valueFor(r,path)+bonus;
+    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a)+drawBonus(r,a),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
       if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=best.size;}
@@ -275,7 +295,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         if(used>=rootLimit||expired())break;
         if(a.type==='playCard'&&!known.has(a.instanceId))continue;
         const r=legalResult(node.state,actor,a);used++;if(!r)continue;
-        const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor),v=valueFor(r,path)+bonus;
+        const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
         const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
         if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
           if(settings.decision)settings.decision.lethal=true;
@@ -341,7 +361,22 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     if(view.self.mulliganDone)return [];
     const threshold=difficulty===1?6:difficulty===2?5:difficulty>=4?3:4;
     const early=view.self.hand.some(h=>catalog[h.cardId].kind==='minion'&&catalog[h.cardId].cost<=2);
-    return [{type:'mulligan',replace:view.self.hand.filter(h=>catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId)}];
+    const replace=view.self.hand.filter(h=>h.instanceId!==view.self.featuredOpeningId&&catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId);
+    return [{type:'mulligan',replace:settings.research?.cardUse?researchOpeningReplacements(view,catalog,replace):replace}];
+  }
+  const featured=view.self.hand.find(card=>card.instanceId===view.self.featuredOpeningId);
+  if(featured){
+    const moves=options(s,actor,true);
+    const findPlay=(state:GameState,actions:readonly Action[])=>actions.find(action=>action.type==='playCard'&&action.instanceId===featured.instanceId&&legalResult(state,actor,action));
+    const play=findPlay(s,moves);
+    if(play)return [play,...moves.filter(action=>action!==play)];
+    if(catalog[featured.cardId].kind==='minion'&&s.players[actor].board.length>=7){
+      for(const action of moves)if(action.type==='attack'){
+        const after=legalResult(s,actor,action);
+        if(after?.phase==='playing'&&after.players[actor].board.length<s.players[actor].board.length&&findPlay(after,options(after,actor,true)))
+          return [action,...moves.filter(move=>move!==action)];
+      }
+    }
   }
   if(difficulty>=6)return strongSearch(view,s,actor,difficulty,settings);
   const advanced=difficulty>=4,ranked=evaluate(s,actor,advanced,options(s,actor,advanced));

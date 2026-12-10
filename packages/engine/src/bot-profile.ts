@@ -31,4 +31,5 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
+  research?:{cardUse?:boolean;knownDrawPool?:readonly string[]};
 }

@@ -1,3 +1,4 @@
+import {Dec10EncounterPreview} from './Dec10EncounterPreview.tsx';
 /// <reference types="vite/client" />
 import {createRoot} from 'react-dom/client';
 import {App} from './App.tsx';
@@ -16,8 +17,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)unlockBatt
 try{
   // Validate the exact bundled catalog before rendering. A failed validation
   // must be visible and recoverable rather than a blank standalone/PWA screen.
-  loadPublicCatalog(__OFFLINE_CARDS__,__OFFLINE_PROFILE__.catalogHash,true);
-  createRoot(document.getElementById('root')!).render(<App standalone workerFactory={()=>new InlineWorker()} initialAiProfile={__OFFLINE_PROFILE__}/>);
+  const candidate=import.meta.env.VITE_WAYRUNE_DEC10_CANDIDATE==='1';
+  loadPublicCatalog(__OFFLINE_CARDS__,__OFFLINE_PROFILE__.catalogHash,!candidate);
+  createRoot(document.getElementById('root')!).render(candidate?<Dec10EncounterPreview/>:<App standalone workerFactory={()=>new InlineWorker()} initialAiProfile={__OFFLINE_PROFILE__}/>);
 }catch{
   const host=document.getElementById('root');
   if(host)showOfflineBootFailure(document,host,()=>window.location.reload());

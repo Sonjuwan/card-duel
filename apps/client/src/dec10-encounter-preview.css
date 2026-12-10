@@ -1,0 +1,8 @@
+.dec10-preview{padding:1rem;color:#f3e8cc;background:#211c20;min-height:100dvh}
+.dec10-preview header{display:flex;align-items:center;gap:1rem}
+.dec10-preview nav{display:flex;overflow-x:auto;gap:.5rem;padding-block:.5rem}
+.dec10-preview nav button{flex:none}
+.dec10-preview nav [aria-pressed="true"]{outline:2px solid #ffe1aa}
+.dec10-preview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.8rem;margin-top:.8rem}
+.dec10-preview-grid section{display:grid;justify-items:center;gap:.4rem;border:1px solid #826247;padding:.5rem;border-radius:.35rem}
+.dec10-preview-grid .battle-card{height:160px;width:116px}
