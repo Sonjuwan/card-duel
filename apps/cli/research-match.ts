@@ -5,13 +5,14 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'W'|'Y';
+export type Arm=typeof arms[number]|'P'|'W'|'Y'|'J';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const deeperOpening=arm==='W'&&view.phase==='playing'&&view.turn<=14;
   const common={nodeLimit:deeperOpening?72:settings.nodes,responseLimit:0,policyVersion:settings.profile,
-    ...(endTurnD421||arm==='P'||arm==='W'?{endTurnD421:true}:{})} as const;
+    ...(endTurnD421||arm==='P'||arm==='W'||arm==='J'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P'||arm==='W')return common;
+  if(arm==='J')return {...common,research:{separateExpiringAttack:true}};
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
@@ -48,7 +49,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='J'?'expiring attack separated':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
       }
     }
     for(const decision of decisions){

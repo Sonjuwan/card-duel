@@ -107,22 +107,25 @@ function persistentValue(catalog:Catalog,id:string):number{
   const estimate=Math.min(10,Math.max(0,ongoing.tempo*.72+ongoing.draw*.85+ongoing.removal*.65+ongoing.value*.5+ongoing.sustain*.35+ongoing.reach*.75+ongoing.synergy*.25-.6));
   cache.set(id,estimate);return estimate;
 }
-function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptive=false):number{
+function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptive=false,separateExpiringAttack=false):number{
   if(s.phase==='finished')return s.winner===actor?100000:s.winner===null?0:-100000;
+  const durableAttack=(piece:{attack:number;temporaryAttack?:number})=>separateExpiringAttack
+    ? Math.max(0,piece.attack-(piece.temporaryAttack??0)):piece.attack;
   const side=(p:Player,own:boolean)=>{
     const hp=p.health+p.armor;
     let score=hp*w.health-Math.max(0,15-hp)*w.lowHealth-Math.max(0,7-hp)*w.criticalHealth;
     for(const m of p.board){
       const c=s.catalog[m.cardId],d=c?.kind==='minion'&&!m.silenced?c:undefined;
       const ability=d?((d.spellDamage??0)*.8+(d.deathrattle?.length??0)*.75+(d.triggers?.length??0)*.9+(d.auras?.length??0)*.8+(d.freezeOnCombatDamage?.valueOf()?1:0)+(d.enrageAttack??0)*.2+(adaptive?persistentValue(s.catalog,d.id)+(d.spellAndPowerMultiplier??1)-1:0)):0;
-      const keys=(m.keywords??[]).reduce((a,k)=>a+({taunt:.9,charge:.15,rush:.1,divineShield:1.8,windfury:Math.max(.6,m.attack*.65),stealth:.75,poisonous:1.4,lifesteal:0}[k]??0),0);
-      score+=w.body+m.attack*w.attack+m.health*w.durability+ability*w.ability+keys*w.keyword-(m.frozenThroughTurn===undefined?0:Math.max(.5,m.attack*.35));
+      const attack=durableAttack(m);
+      const keys=(m.keywords??[]).reduce((a,k)=>a+({taunt:.9,charge:.15,rush:.1,divineShield:1.8,windfury:Math.max(.6,attack*.65),stealth:.75,poisonous:1.4,lifesteal:0}[k]??0),0);
+      score+=w.body+attack*w.attack+m.health*w.durability+ability*w.ability+keys*w.keyword-(m.frozenThroughTurn===undefined?0:Math.max(.5,attack*.35));
       // No-attack bodies still absorb buffs and trade damage, but don't
       // contribute lane pressure until their effect is removed.
-      if(d?.noAttack)score-=m.attack*w.attack*(adaptive?1:.70);
+      if(d?.noAttack)score-=attack*w.attack*(adaptive?1:.70);
       if(m.attacksRemaining>0&&m.frozenThroughTurn===undefined)score+=m.attack*w.initiative;
     }
-    if(p.weapon)score+=p.weapon.attack*(.75+p.weapon.durability*.64)*w.weapon;
+    if(p.weapon)score+=durableAttack(p.weapon)*(.75+p.weapon.durability*.64)*w.weapon;
     score+=p.hand.length*w.hand+p.secrets.length*w.secret+p.maxMana*w.mana-p.pendingOverload*w.overload-p.fatigue*w.fatigue;
     if(own)for(const h of p.hand)if(!h.instanceId.startsWith('__bot_')){
       const c=s.catalog[h.cardId];if(c)score+=w.handQuality*(Math.min(5,c.cost)*.22+(c.kind==='minion'?Math.min(5,c.attack+c.health)*.16:c.kind==='spell'?1:0));
@@ -132,7 +135,7 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
   const own=s.players[actor],enemy=s.players[(1-actor) as PlayerId];
   const threat=(p:Player,against:Player)=>{
     const guard=p.board.filter(m=>m.keywords?.includes('taunt')&&!m.keywords?.includes('stealth')).reduce((n,m)=>n+m.health+(m.keywords?.includes('divineShield')?2:0),0);
-    const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?m.attack*(m.keywords?.includes('windfury')?2:1):0);},0)+(against.weapon?.attack??0)+(against.heroAttack??0);
+    const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?durableAttack(m)*(m.keywords?.includes('windfury')?2:1):0);},0)+(against.weapon?durableAttack(against.weapon):0)+(against.heroAttack??0);
     const pressure=Math.max(0,raw-guard),hp=p.health+p.armor;
     return (Math.max(0,pressure-hp*.5)*1.15+Math.max(0,pressure-hp+1)*2.8)*w.pressure;
   };
@@ -241,10 +244,13 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const getOptions=(s:GameState)=>adaptive?optimizedOptions(s,actor):options(s,actor,true);
   const deadline=settings.deadlineMs===undefined?Infinity:performance.now()+Math.max(50,settings.deadlineMs);
   const starts=getOptions(s),rootLimit=Math.max(starts.length,settings.nodeLimit??config.nodes);
-  const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId)),base=weightedValue(s,actor,w,adaptive);
+  const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
+  const separateAttack=settings.research?.separateExpiringAttack&&s.turn<=14;
+  const positionValue=(position:GameState)=>weightedValue(position,actor,w,adaptive,separateAttack);
+  const base=positionValue(s);
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
-    return weightedValue(r,actor,w,adaptive);
+    return positionValue(r);
   };
   const ownDeck=s.players[actor].deck;
   const pool=settings.research?.knownDrawPool;
