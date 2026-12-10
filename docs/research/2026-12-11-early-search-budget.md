@@ -11,3 +11,11 @@ node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
   /workspace/scratch/wayrune-ai-early-search-budget \
   /workspace/scratch/approved-dec10-runs/early-search-budget-31810469.jsonl
 ```
+
+## 예선 완료
+
+신규 576경기, 재사용 0경기, 완주 576경기다. 표준 144묶음에서 V−A **+0.52%p**(95% 근사 −1.32~+2.36%p), 저점 46묶음에서 **−1.09%p**였다. V의 첫 선택은 108/288경기에서 달랐고 그중 5경기에서 승점이 늘고 3경기에서 줄었으며 100경기는 같았다.
+
+A/V CPU는 207.46/208.68초, Linux p95는 23.45/23.93ms였다. 사전 지정한 승점과 CPU 조건을 충족하지 못해 V를 승격하지 않는다. 시드 419087386의 10턴에서 A는 가마터 돌지기를 냈고 V는 야생의 벗을 사용했다. 후자의 경기는 승리했다. 시드 862866961에서는 동전과 굶주린 게 사이의 다른 선택에 따라 A가 이기고 V가 졌다. 실제 공통 장면과 게임 종료를 두 정책으로 재생했다. Node 24.22.3 타입 검사와 엔진·연구 회귀 646건이 통과했다.
+
+[집계와 원장 해시](2026-12-11-early-search-budget-results.json)
