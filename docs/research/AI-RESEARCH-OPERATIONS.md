@@ -125,3 +125,7 @@ D421 A/P 576경기와 D421 공통 A/B/C/D 1,152경기를 완료했다. 단독 P�
 완료된 D421 대진을 재생해 상대 전장에 턴 시작 정리 효과가 있는 채 하수인을 내는 선택을 확인했다. 공개 효과로 예상 전장을 평가하는 K의 새 시드 1,728경기를 고정했다. 자연 576경기와 노출 통제 1,152경기의 성적을 별도로 판단한다. 테스트 648건과 타입 검사를 통과했고, 432개 시드가 과거 35개 로컬 계획과 겹치지 않는다. [K 실행 코드와 사전 기준](https://github.com/Sonjuwan/card-duel/blob/a5cdc6f/docs/research/2026-12-11-d421-visible-clear.md)
 
 턴 종료 시 소멸하는 공격력을 분리한 J는 이미 완료한 개발 경기에서 관찰한 71건을 근거로 만들었다. 새 432묶음은 과거 36개 계획과 겹치지 않으며 시드 기점은 `80640139`다. K와 결합하기 전에 J 단독 차이를 확인하는 별도 계획이다. [J 실행 코드와 사전 기준](https://github.com/Sonjuwan/card-duel/blob/4ebb0e2/docs/research/2026-12-11-d421-temporary-attack-value.md)
+
+03:25:36 KST에 P/Y를 2,304경기로 완료했다. 이번 회차 신규 1,717경기와 재사용 587경기, 완료 해시 `62e91b524cb9c04ea0375b3a0c116ec0d4c5921b0ed578e1db39a9351468ab2e`를 확인했다. 표준 +0.26%p, 저점 +1.12%p였고 저점 178묶음·p=0.804로 사전 조건을 충족하지 못했다. P를 유지한다. [완료한 P/Y](https://github.com/Sonjuwan/card-duel/blob/ed1aac3/docs/research/2026-12-11-d421-low-floor-depth.md)
+
+개발 대진 두 개의 P 결과 576건을 기준으로 재사용하고 같은 설정에서 K 576경기를 새로 실행했다. 개발용 288묶음에서 K−P +1.74%p였고 첫 선택은 121좌석에서 달라졌다. 별도 독립 K 대진은 03:25:47 KST에 실제로 시작했다. 시드 기점 `78110933`, 동결 계획 `fe6294db112c0818dcb2cebe47f66ebb14be065b9d0deaee51ffc5990f934728`, 코드 `codex/ai-d421-visible-clear@f1c39e3`, 목표 1,728경기다. `d421-visible-clear-78110933.jsonl`의 잠금과 `.dispatch.jsonl`을 읽고 분리한 두 대진을 완주한 뒤 판정한다. [K 실행 명령과 개발·독립 계획](https://github.com/Sonjuwan/card-duel/blob/f1c39e3/docs/research/2026-12-11-d421-visible-clear.md)
