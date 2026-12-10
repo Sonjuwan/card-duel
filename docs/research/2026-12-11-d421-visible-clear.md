@@ -23,3 +23,7 @@ node /workspace/scratch/wayrune-ai-dec10/scripts/run-approved-hour-slot.mjs \
   /workspace/scratch/wayrune-ai-d421-visible-clear/data/cards/v0.38.0.json \
   /workspace/scratch/wayrune-ai-d421-visible-clear/data/designs/dec10-base/roster-v0.38.0.json
 ```
+
+## 보존한 개발 대진 전체의 전이 재생
+
+위에서 장면을 확인한 두 개발 대진의 기존 36노드 576경기를 기준으로 재사용하고 K 후보 576경기를 같은 조건에서 별도로 실행했다. 유효 288묶음 기준 K−P는 +1.74%p(95% 짝비교 근사 +0.08~+3.39%p)였다. 첫 선택 차이는 121좌석, 승점 상승은 17좌석, 하락은 7좌석이다. 초반 전장 정리 선택을 실제로 마주친 후보 경기는 139개였다. 초반 노드 대진의 +2.78%p와 공통 정책 대진의 +0.69%p는 기존 시드에서의 개발 결과다. 새 독립 시드와 합산하지 않는다.
