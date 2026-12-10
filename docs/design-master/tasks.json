@@ -4019,6 +4019,15 @@
         "status": "IN_PROGRESS",
         "scope": "D415 미승인 획득 속도와 직업 XP의 후보 검증"
       }
+    },
+    {
+      "id": "T159",
+      "decisionId": "D416",
+      "status": "DOCUMENTED",
+      "area": "카드 기획",
+      "title": "빅덱·콤보덱의 공통 상성 및 승리 방식",
+      "doc": "cards/d406-design-priorities.md",
+      "acceptance": "초반 투자와 두 덱의 서로 다른 후반 보상을 카드 검토에 반영한다."
     }
   ]
 }
