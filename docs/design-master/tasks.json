@@ -3451,140 +3451,245 @@
       "id": "T135",
       "area": "성장·카드",
       "title": "지역 수집·직업 성장 및 클래식 9직업 카드 편성",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "cards/d391-d392-collection-and-classes.json",
       "decisionId": "D391",
       "decisionIds": [
         "D391",
         "D392"
       ],
-      "acceptance": "지역·직업 보상표, 기존 획득·덱·진행 보존 방안, 카드 ID별 수치·효과와 조정 근거, 신규 카드 명세와 등급·비용 분포를 채팅에서 설계한다. 코덱스는 명세의 구현과 테스트를 맡는다."
+      "acceptance": "지역·직업 보상표, 기존 획득·덱·진행 보존 방안, 카드 ID별 수치·효과와 조정 근거, 신규 카드 명세와 등급·비용 분포를 채팅에서 설계한다. 코덱스는 명세의 구현과 테스트를 맡는다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "지역 수집·직업 성장 및 클래식 9직업 카드 편성"
+      }
     },
     {
       "id": "T136",
       "decisionId": "D393",
       "area": "카드",
       "title": "기본·오리지널 403종 카드 명세",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "doc": "cards/d393-original-review.md",
-      "acceptance": "기존 풀 판정과 카드별 변경값, 신규 카드 효과, 최종 등급 수량을 검증한다. 실전 승률 검증과 구현은 후속."
+      "acceptance": "기존 풀 판정과 카드별 변경값, 신규 카드 효과, 최종 등급 수량을 검증한다. 실전 승률 검증과 구현은 후속.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "기본·오리지널 403종 카드 명세"
+      }
     },
     {
       "id": "T137",
       "decisionId": "D394",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "area": "카드",
       "title": "창작 교체 카드를 기존 정의로 복원",
       "doc": "cards/d394-original-restorations.json",
-      "acceptance": "403종·직업별 등급 유지, 원래 효과·비용과 버전별 저장 명세 기록."
+      "acceptance": "403종·직업별 등급 유지, 원래 효과·비용과 버전별 저장 명세 기록.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "창작 교체 카드를 기존 정의로 복원"
+      }
     },
     {
       "id": "T138",
       "decisionId": "D395",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "area": "카드",
       "title": "고비용 도발과 복원 직업 카드 재검토",
       "doc": "cards/d395-high-cost-and-class-balance.md",
-      "acceptance": "원래 발동·대상과 풀 구성 보존. 설계 수치와 상시 도발 집계 확인."
+      "acceptance": "원래 발동·대상과 풀 구성 보존. 설계 수치와 상시 도발 집계 확인.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "고비용 도발과 복원 직업 카드 재검토"
+      }
     },
     {
       "id": "T139",
       "decisionId": "D396",
       "area": "AI",
       "title": "사람다운 AI 판단 및 자동 연구",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "ai/d396-human-play.md",
-      "acceptance": "멀리건·역할 전환·드로우 판단을 고정 장면과 독립 대전에서 검증한다. 동일 CPU·경기 수별 성과, 하위 출발군, 다른 덱 회귀 및 자동 연구 방향 변경·중단·재개 근거를 확인한다."
+      "acceptance": "멀리건·역할 전환·드로우 판단을 고정 장면과 독립 대전에서 검증한다. 동일 CPU·경기 수별 성과, 하위 출발군, 다른 덱 회귀 및 자동 연구 방향 변경·중단·재개 근거를 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "사람다운 AI 판단 및 자동 연구"
+      }
     },
     {
       "id": "T140",
       "decisionId": "D396",
       "area": "AI",
       "title": "Windows 연구 프로그램 업데이트",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "doc": "ai/d396-human-play.md",
-      "acceptance": "현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다."
+      "acceptance": "현재·최신 버전 확인, 수동 적용, 오프라인·실패 복구, 기존 연구 승계와 판단 규칙 변경 시 별도 기록을 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "Windows 연구 프로그램 업데이트"
+      }
     },
     {
       "id": "T141",
       "decisionId": "D397",
       "area": "지역·조우",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "9지역 135종 공용 카드와 상대 덱",
       "doc": "cards/d397-nine-region-encounters.md",
-      "acceptance": "수집 ID가 중복 없이 편성되고 모든 상대 덱이 30장으로 합법이며 목표 실사용·동일 보상이 명세에 연결된다."
+      "acceptance": "수집 ID가 중복 없이 편성되고 모든 상대 덱이 30장으로 합법이며 목표 실사용·동일 보상이 명세에 연결된다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "9지역 135종 공용 카드와 상대 덱"
+      }
     },
     {
       "id": "T142",
       "decisionId": "D398",
       "area": "카드·미술·음악",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "9지역과 카드 표현 연계 기준",
       "doc": "art/d398-region-presentation.json",
-      "acceptance": "지역·조우·카드 ID 일치, 지역별 원화·곡 후보 기록. 새 배치 청음과 적용은 후속."
+      "acceptance": "지역·조우·카드 ID 일치, 지역별 원화·곡 후보 기록. 새 배치 청음과 적용은 후속.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "9지역과 카드 표현 연계 기준"
+      }
     },
     {
       "id": "T143",
       "decisionId": "D399",
       "area": "카드·미술",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "공용 135종 지역별 표시명·콘셉트·삽화",
       "doc": "art/d399-regional-card-review.md",
-      "acceptance": "135개 ID별 지역·등급·보상 대조. 구명 검색 별칭, 지역별 삽화 지시와 제작 구분을 기록한다."
+      "acceptance": "135개 ID별 지역·등급·보상 대조. 구명 검색 별칭, 지역별 삽화 지시와 제작 구분을 기록한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "공용 135종 지역별 표시명·콘셉트·삽화"
+      }
     },
     {
       "id": "T144",
       "decisionId": "D400",
       "area": "카드",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "기본·오리지널 등급별 과성능·저활용 수치 조정",
       "doc": "cards/d400-rarity-balance.md",
-      "acceptance": "403종 범위 및 ID별 변경 전후 수치를 대조한다. 실제 구현 후 지역 조우와 플레이어 덱 양쪽에서 교환·마무리 경계를 검증한다."
+      "acceptance": "403종 범위 및 ID별 변경 전후 수치를 대조한다. 실제 구현 후 지역 조우와 플레이어 덱 양쪽에서 교환·마무리 경계를 검증한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "기본·오리지널 등급별 과성능·저활용 수치 조정"
+      }
     },
     {
       "id": "T145",
       "decisionId": "D401",
       "area": "카드",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "기본 수비와 대형 하수인 역할 분산",
       "doc": "cards/d401-basic-control.md",
-      "acceptance": "공용 기본의 자체 도발 4종, 빙결·약화 대상과 해제 시점, 전함 대상 부재 및 죽메 토큰 빈칸 처리를 확인한다."
+      "acceptance": "공용 기본의 자체 도발 4종, 빙결·약화 대상과 해제 시점, 전함 대상 부재 및 죽메 토큰 빈칸 처리를 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "기본 수비와 대형 하수인 역할 분산"
+      }
     },
     {
       "id": "T146",
       "decisionId": "D402",
       "area": "카드 상세 UI",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "카드 상세창의 부연 영역에 관련 키워드와 한 문장 풀이를 한 번씩 표시한다.",
       "doc": "ui/d402-detail-keywords.json",
-      "acceptance": "상세창의 중복 제거·복수 키워드·키워드 없는 카드를 확인한다."
+      "acceptance": "상세창의 중복 제거·복수 키워드·키워드 없는 카드를 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t146-card-keyword-details",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "카드 상세창의 부연 영역에 관련 키워드와 한 문장 풀이를 한 번씩 표시한다."
+      }
     },
     {
       "id": "T147",
       "decisionId": "D403",
       "area": "기본 카드 밸런스",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "전쟁 골렘은 7코 6/6, 죽음의 메아리로 2/1 태엽 장치 한 기를 소환한다. D401의 두 기 사양을 대체한다.",
       "doc": "cards/d401-basic-control.json",
-      "acceptance": "본체를 처치하면 빈칸에 2/1 기계 한 기만 생성되는지 확인한다."
+      "acceptance": "본체를 처치하면 빈칸에 2/1 기계 한 기만 생성되는지 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "전쟁 골렘은 7코 6/6, 죽음의 메아리로 2/1 태엽 장치 한 기를 소환한다. D401의 두 기 사양을 대체한다."
+      }
     },
     {
       "id": "T148",
       "decisionId": "D404",
       "area": "카드",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "기본 복합 하수인 및 주문 공격력 곡선",
       "doc": "cards/d404-basic-spellpower.json",
-      "acceptance": "기본 133종과 슬롯 ID를 대조하고 세 키워드, 투척병 공격력 감소, 2·4·6코 주문 공격력 수치를 확인한다."
+      "acceptance": "기본 133종과 슬롯 ID를 대조하고 세 키워드, 투척병 공격력 감소, 2·4·6코 주문 공격력 수치를 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "기본 복합 하수인 및 주문 공격력 곡선"
+      }
     },
     {
       "id": "T149",
       "decisionId": "D405",
       "area": "카드",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "title": "묘역의 투사 광역 약화 수치 하향",
       "doc": "cards/d401-basic-control.json",
-      "acceptance": "2/2 적 셋이 1/2가 되고 다음 내 턴 시작 시 원래 공격력을 회복하는지 확인한다."
+      "acceptance": "2/2 적 셋이 1/2가 되고 다음 내 턴 시작 시 원래 공격력을 회복하는지 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "묘역의 투사 광역 약화 수치 하향"
+      }
     },
     {
       "id": "T150",
@@ -3600,9 +3705,16 @@
       "area": "AI",
       "decisionId": "D407",
       "title": "사람다운 AI 네 후보 검증 명세",
-      "status": "DOCUMENTED",
+      "status": "IN_PROGRESS",
       "doc": "ai/d407-four-policy-trial.md",
-      "acceptance": "두 기능을 독립 통제하고 짝지은 장면·대전, 자원·심사·보류 기준을 명시한다. 구현 및 경기 결과는 T139 후속."
+      "acceptance": "두 기능을 독립 통제하고 짝지은 장면·대전, 자원·심사·보류 기준을 명시한다. 구현 및 경기 결과는 T139 후속.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/confirmed-backlog-dec10",
+        "designCommit": "13e82ff9455b7dedc6e29980ceae01a7b50726d0",
+        "status": "IN_PROGRESS",
+        "scope": "사람다운 AI 네 후보 검증 명세"
+      }
     }
   ]
 }

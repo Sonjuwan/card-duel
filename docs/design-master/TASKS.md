@@ -843,3 +843,5 @@ T149 · D405 · DOCUMENTED · 묘역의 투사(6코 5/6)의 한 턴 광역 공�
 T150 · D406 · DOCUMENTED · 기본판과 후속 확장팩 카드 개발에 개발 부담·평상시 쓰임새·대응 여지·역할 다양성·등급별 파워·간결한 설명·지역 연계를 적용한다. [카드 개발 지침](cards/d406-design-priorities.md)
 
 T151 · D407 · DOCUMENTED · 네 후보 검증 명세를 기록했다. T139 구현 및 독립 비교 실험은 대기. [네 후보 검증 명세](ai/d407-four-policy-trial.md)
+
+T135–T149·T151 · 12-10 통합 명령 실행. 코덱스 개발장 1 · `codex/confirmed-backlog-dec10`, 독립 화면 T146 `codex/t146-card-keyword-details` · 정식 v0.403.0 기준.
