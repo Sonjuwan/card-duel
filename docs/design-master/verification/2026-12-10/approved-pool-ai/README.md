@@ -30,3 +30,9 @@ v0.36.0의 9직업 Q 예선은 저장된 182경기와 신규 394경기를 합해
 v0.38.0 A/B/C/D는 신규 544경기를 완주했다. 표준 64묶음에서 B−A +0.78%p, C−A 0.00%p, D−A +1.56%p였다. 같은 CPU에서 D−A는 0.00%p였고, 저점과 상성별 표본 요건은 충족하지 못했다. A를 유지한다. [D417 네 정책 비교](https://github.com/Sonjuwan/card-duel/blob/3cfefa5fb985cad9cc3e24551edee3d310fd912f/docs/research/2026-12-11-d417-patch-baseline.md#a-b-c-d-예선-완료)
 
 v0.38.0의 9직업 A/Q 신규 576경기도 완주했다. Q−A −0.35%p(95% 근사 −2.81~+2.11%p), 저점 53묶음 −0.94%p였다. 이 환경에서 이전의 상승이 재현되지 않아 A를 유지한다. 별도로 동일한 v0.38.0 조건에서 표준 256묶음과 미라클 16묶음을 고정한 네 패널 실행을 시작했다. [9직업 이전 검증](https://github.com/Sonjuwan/card-duel/blob/14aa8c56ad8f7d06c6dcb42d745fe249a7299e68/docs/research/2026-12-11-d417-opening-transfer.md) · [현재 네 패널](https://github.com/Sonjuwan/card-duel/blob/1ebc9db53956f69f0302f1db145a5d27995c7eba/docs/research/2026-12-11-d417-policy-coverage.md)
+
+## 12-11 D417 범위 확대
+
+승인 v0.38.0에서 네 정책의 신규 2,176경기를 완주했다. 표준 256묶음·저점 69묶음·16상성 각각 16묶음으로 앞선 표본 부족을 보완했다. B−A −0.39%p, C−A +0.98%p, D−A +0.39%p였고, 승격 기준인 +2%p 초과 하한을 달성한 후보는 없었다. 128경기의 별도 미라클은 표준에 합산하지 않았다. [집계, 파일 해시와 기준](https://github.com/Sonjuwan/card-duel/blob/37b1497/docs/research/2026-12-11-d417-policy-coverage.md)
+
+I267에서 이미 확인한 D421을 같은 승인 풀의 별도 정책으로 켠 대진을 시작했다. 정식 D421의 동작과 신규 정책의 승격을 따로 추적한다. [D421 연구](https://github.com/Sonjuwan/card-duel/blob/codex/ai-d421-end-turn-study/docs/research/2026-12-11-d421-end-turn-study.md)

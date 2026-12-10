@@ -4546,6 +4546,15 @@
         "nineClassOpeningGames": 576,
         "nineClassOpeningCommit": "14aa8c56ad8f7d06c6dcb42d745fe249a7299e68",
         "nineClassOpeningDelta": -0.003472222222222222,
+        "coverage": {
+          "newGames": 2176,
+          "completedGames": 2176,
+          "standardSeedGroups": 256,
+          "lowFloorSeedGroups": 69,
+          "seedGroupsPerMatchup": 16,
+          "promotion": "A_RETAINED",
+          "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-d417-범위-확대"
+        },
         "lowFloorSeedGroups": 20,
         "seedGroupsPerMatchup": 4,
         "promotion": "A_RETAINED",
@@ -4554,7 +4563,7 @@
       },
       "promotion": "UNREVIEWED_A_RETAINED",
       "pending": [
-        "공통 장면 전수, 실제 사용자 기기, v0.38.0 후속 대진과 후보 독립 검증"
+        "공통 장면 전수, 실제 사용자 기기, D421 적용 뒤 후보 독립 검증"
       ]
     },
     {
