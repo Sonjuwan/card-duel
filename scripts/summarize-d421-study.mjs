@@ -31,6 +31,7 @@ const studies={
   py:{seed:75920891,repeats:36,arms:['P','Y'],contrasts:[['Y','P']]},
   pk:{seed:78110933,repeats:9,arms:['K','P'],contrasts:[['K','P']]},
   pkn:{repeats:36,arms:['K','P'],contrasts:[['K','P']]},
+  kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -42,6 +43,8 @@ const {arms,contrasts}=study;
 const hasMiracle=phase==='acf'||phase==='acfh';
 const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
+const clearFallback=phase==='kn';
+const naturalExposure=naturalClear||clearFallback;
 const exposureRepeats=hasClearExposure?18:0;
 const confirmation=runs.length===4;
 const seedBases=runs.map(run=>run.plan.identity.seedBase);
@@ -84,11 +87,11 @@ const groups=fixtures.map(fixture=>{
       }
     }
     const exposed=matched[0].visibleClearTurns>0;
-    if(naturalClear){
+    if(naturalExposure){
       assert(matched.every(row=>Number.isSafeInteger(row.visibleClearTurns)&&row.visibleClearTurns>=0));
       assert(matched.every(row=>(row.visibleClearTurns>0)===exposed));
       if(!exposed){
-        assert(matched.every(row=>!row.firstDifference));
+        assert((clearFallback?matched.filter(row=>row.arm==='N'):matched).every(row=>!row.firstDifference));
         assert.equal(matched[0].score,matched[1].score);
       }
     }
@@ -154,7 +157,7 @@ function metrics(input){
     cpuSeconds:sum(matches.map(row=>row.cpuMicros))/1e6,
     p95Ms:times[Math.ceil(.95*times.length)-1],
     firstDifferences:matches.filter(row=>row.firstDifference).length,drawSamples:sum(matches.map(row=>row.sampleCalls)),
-    ...(hasClearExposure||naturalClear?{exposedMatches:matches.filter(row=>row.visibleClearTurns>0).length,
+    ...(hasClearExposure||naturalExposure?{exposedMatches:matches.filter(row=>row.visibleClearTurns>0).length,
       visibleClearTurns:sum(matches.map(row=>row.visibleClearTurns))}: {})}];
   }));
 }
@@ -183,7 +186,7 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
   standard:paired(standard,contrast),low:paired(standard,contrast,true),equalCpu:paired(standardCpu.groups,contrast),
   matchups:Object.fromEntries([...matchups].map(([name,groups])=>[name,paired(groups,contrast)])),
   ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
-  ...(naturalClear?{naturalClear:paired(standard,contrast,'visible'),
+  ...(naturalExposure?{naturalClear:paired(standard,contrast,'visible'),
     naturalClearEqualCpu:paired(standardCpu.groups,contrast,'visible')}:{}),
   ...(hasClearExposure?{clearExposure:paired(clearExposure,contrast),
     clearExposureEqualCpu:paired(exposureCpu.groups,contrast),
@@ -207,6 +210,9 @@ const expiringAttackGate=expiringAttack?{exactP:exactSignP(expiringAttack),minGr
   maxCpuRatio:1.05,maxP95Ms:50}:undefined;
 const naturalClearGate=naturalClear?{minGroups:750,minGain:.03,minStandardGroups:2200,minStandard:-.01,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const fallback=comparisons['N-K'];
+const clearFallbackGate=clearFallback?{minGroups:300,minGain:.03,minStandardGroups:840,minStandard:-.01,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const visibleReply=comparisons['X-P']?.standard;
 const visibleReplyGate=visibleReply?{exactP:exactSignP(visibleReply),minGroups:410,minGain:.015,maxExactP:.05,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
@@ -215,6 +221,11 @@ const meetsStudyThreshold=naturalClearGate
     &&clear.naturalClear.interval[0]>0&&clear.standard.groups>=naturalClearGate.minStandardGroups
     &&clear.standard.delta>=naturalClearGate.minStandard&&timing.K.cpuSeconds<=naturalClearGate.maxCpuRatio*timing.P.cpuSeconds
     &&timing.K.p95Ms<=naturalClearGate.maxP95Ms
+  :clearFallbackGate
+  ?fallback.naturalClear.groups>=clearFallbackGate.minGroups&&fallback.naturalClear.delta>=clearFallbackGate.minGain
+    &&fallback.naturalClear.interval[0]>0&&fallback.standard.groups>=clearFallbackGate.minStandardGroups
+    &&fallback.standard.delta>=clearFallbackGate.minStandard&&timing.N.cpuSeconds<=clearFallbackGate.maxCpuRatio*timing.K.cpuSeconds
+    &&timing.N.p95Ms<=clearFallbackGate.maxP95Ms
   :confirmation
   ?draw.miracle.groups>=250&&draw.miracle.delta>=.05&&draw.miracle.interval[0]>.02
     &&draw.miracleEqualCpu.groups>=230&&draw.miracleEqualCpu.delta>.02
@@ -244,6 +255,6 @@ const meetsStudyThreshold=naturalClearGate
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,expiringAttackGate,visibleReplyGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,clearFallbackGate,expiringAttackGate,visibleReplyGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));

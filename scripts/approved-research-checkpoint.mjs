@@ -22,6 +22,7 @@ const phaseArms = {
   py: ['P', 'Y'],
   pk: ['P', 'K'],
   pkn: ['P', 'K'],
+  kn: ['K', 'N'],
   pj: ['P', 'J'],
   px: ['P', 'X'],
   'split-use': ['A', 'M', 'U', 'B'],
