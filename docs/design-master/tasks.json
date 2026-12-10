@@ -3949,19 +3949,21 @@
       "id": "T154",
       "decisionId": "D410",
       "area": "카드",
-      "status": "DOCUMENTED",
+      "status": "SUPERSEDED",
       "title": "403종 빅덱 대진 검토 및 지속 위협 수치 조정",
       "doc": "cards/d410-big-deck-review.md",
-      "acceptance": "세 본체와 첫·후속 발동을 대조하고 어그로 전장 교환 및 컨트롤 제압 소비를 따로 검증한다."
+      "acceptance": "세 본체와 첫·후속 발동을 대조하고 어그로 전장 교환 및 컨트롤 제압 소비를 따로 검증한다.",
+      "supersededBy": "D412"
     },
     {
       "id": "T155",
       "decisionId": "D411",
-      "status": "DOCUMENTED",
+      "status": "SUPERSEDED",
       "area": "카드",
       "title": "우람의 성장과 하피의 후속 공격 보강",
       "doc": "cards/d411-big-threat-payoff.json",
-      "acceptance": "교환 비용·미처리 다음 공격·질풍 연계 피해를 비교한다."
+      "acceptance": "교환 비용·미처리 다음 공격·질풍 연계 피해를 비교한다.",
+      "supersededBy": "D412"
     }
   ]
 }

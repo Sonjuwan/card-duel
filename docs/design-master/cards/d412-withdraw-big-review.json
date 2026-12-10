@@ -1,0 +1,47 @@
+{
+  "decisionId": "D412",
+  "supersedes": [
+    "D410",
+    "D411"
+  ],
+  "closedTasks": [
+    "T154",
+    "T155"
+  ],
+  "basis": "D408 이전 카드 사양 및 D408 설계 기준 승계. D409는 별도 AI 연구 결정.",
+  "restored": [
+    {
+      "id": "wind_harpy",
+      "name": "성난바람 하피",
+      "cost": 6,
+      "attack": 4,
+      "health": 6,
+      "description": "질풍"
+    },
+    {
+      "id": "gruul",
+      "name": "탈피석 거인 우람",
+      "cost": 8,
+      "attack": 7,
+      "health": 8,
+      "description": "매 턴이 끝날 때 +1/+1."
+    },
+    {
+      "id": "malygos",
+      "name": "극광룡 이스렌",
+      "cost": 9,
+      "attack": 5,
+      "health": 10,
+      "description": "주문 공격력 +5."
+    },
+    {
+      "id": "ysera",
+      "name": "꿈숲의 숨결 세이란",
+      "cost": 9,
+      "attack": 5,
+      "health": 10,
+      "description": "내 턴이 끝날 때 무작위 꿈 카드 한 장 추가."
+    }
+  ],
+  "scope": "403종 재검토의 판정·관찰 목록과 후속 밸런스 조정을 철회한다. 차기 구현·검증 인계에서 두 검토를 제외한다."
+}

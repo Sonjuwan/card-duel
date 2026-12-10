@@ -84,3 +84,5 @@ D389 · 새 경기의 D386 스테이지별 Lv.1~15 및 D388 투기장 Lv.1~15 �
 D393 · 새 기본판의 전사 2·성기사 3·주술사 1개 슬롯에서 D305·D314·D316·D322·D360의 해당 개별 카드 정의를 대체한다. 구 버전은 보존한다. D301의 대체 전설 기획을 완료했다. [403종 검토표](cards/d393-original-review.md) · [카드별 DB](cards/d393-original-roster.json)
 
 D394가 D393 등 앞선 개별 카드 기록의 중복 ID를 대체한다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
+
+D412 · D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 기준을 유지한다. [복원 사양](cards/d412-withdraw-big-review.json)
