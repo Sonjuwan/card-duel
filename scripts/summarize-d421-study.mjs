@@ -41,6 +41,7 @@ const studies={
   kreach:{seed:118604357,repeats:54,arms:['K','Reach'],contrasts:[['Reach','K']]},
   'aggro-tempo-cross':{seed:125308127,repeats:432,arms:['S00','S01','S10','S11'],
     contrasts:[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]},
+  'aggro-opening-b':{seed:146708423,repeats:756,arms:['BM','P'],contrasts:[['BM','P']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -54,6 +55,7 @@ const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const crossedDeck=phase==='aggro-tempo-cross';
+const aggroOpening=phase==='aggro-opening-b';
 const legendaryClear=phase==='pkl'||pairedClear;
 const opponentTransfer=phase==='pkw'||phase==='pkd';
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
@@ -69,7 +71,7 @@ if(naturalClear){
   assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
 }else assert.equal(seedBase,study.seed);
 const conditions=({seedBase,fixtures,...identity})=>identity;
-const standardMatchups=crossedDeck?1:legendaryClear?4:16;
+const standardMatchups=crossedDeck||aggroOpening?1:legendaryClear?4:16;
 const groupCount=hasMiracle?128:standardMatchups*repeats+16*exposureRepeats;
 for(const {plan} of runs){
   assert.deepEqual(conditions(plan.identity),conditions(runs[0].plan.identity));
@@ -98,6 +100,11 @@ if(crossedDeck){
   for(const side of ['candidate','opponent'])assert.deepEqual(
     [...Map.groupBy(fixtures,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(48));
 }
+if(aggroOpening){
+  assert(fixtures.every(fixture=>fixture.style==='aggression'&&fixture.opponentStyle==='legendary'&&!fixture.variant&&!fixture.featured));
+  for(const side of ['candidate','opponent'])assert.deepEqual(
+    [...Map.groupBy(fixtures,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(84));
+}
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
@@ -116,6 +123,11 @@ const groups=fixtures.map(fixture=>{
         assert.equal(row.firstDifference,undefined);
         assert.equal(row.score,matched[0].score);
       }
+    }
+    if(aggroOpening){
+      assert.equal(matched[1].firstDifference,undefined);
+      if(matched[0].firstDifference)assert.equal(matched[0].firstDifference.reason,'opening roles');
+      else assert.equal(matched[0].score,matched[1].score);
     }
     const exposed=matched[0].visibleClearTurns>0;
     if(naturalExposure){
@@ -260,7 +272,13 @@ const faceReachGate=faceReach?{exactP:exactSignP(faceReach),minGroups:840,minGai
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const deckEffect=comparisons['S10-S00']?.standard;
 const aggroTempoGate=deckEffect?{minGroups:420,minGain:.03,minInterval:0,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
-const meetsStudyThreshold=aggroTempoGate
+const openingEffect=comparisons['BM-P']?.standard;
+const aggroOpeningGate=openingEffect?{minGroups:735,minGain:.02,minInterval:0,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const meetsStudyThreshold=aggroOpeningGate
+  ?openingEffect.groups>=aggroOpeningGate.minGroups&&openingEffect.delta>=aggroOpeningGate.minGain
+    &&openingEffect.interval[0]>aggroOpeningGate.minInterval&&timing.BM.cpuSeconds<=aggroOpeningGate.maxCpuRatio*timing.P.cpuSeconds
+    &&timing.BM.p95Ms<=aggroOpeningGate.maxP95Ms
+  :aggroTempoGate
   ?deckEffect.groups>=aggroTempoGate.minGroups&&deckEffect.delta>=aggroTempoGate.minGain
     &&deckEffect.interval[0]>aggroTempoGate.minInterval&&timing.S10.cpuSeconds<=aggroTempoGate.maxCpuRatio*timing.S00.cpuSeconds
     &&timing.S10.p95Ms<=aggroTempoGate.maxP95Ms
@@ -314,6 +332,6 @@ const meetsStudyThreshold=aggroTempoGate
       &&(interaction.standard.interval[0]>0||interaction.standard.interval[1]<0);
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
-  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,aggroOpeningGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));

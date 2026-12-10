@@ -31,6 +31,7 @@ const phaseArms = {
   kpl: ['K', 'Pair'],
   kreach: ['K', 'Reach'],
   'aggro-tempo-cross': ['S00', 'S10', 'S01', 'S11'],
+  'aggro-opening-b': ['P', 'BM'],
   pj: ['P', 'J'],
   px: ['P', 'X'],
   'split-use': ['A', 'M', 'U', 'B'],
