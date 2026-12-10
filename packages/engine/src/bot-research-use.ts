@@ -1,24 +1,34 @@
+import {cardRoles} from './deck-strategies.ts';
 import type {Action,Card,Catalog,GameState,PlayerId,PlayerView} from './types.ts';
 
-export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[]):string[]{
-  const hand=view.self.hand;
-  const replacement=new Set(baseline);
-  const earlyBody=hand.some(item=>{
-    const card=catalog[item.cardId];
-    return card?.kind==='minion'&&card.cost<=2;
-  });
-  const earlyDiscountTarget=hand.some(item=>{
-    const card=catalog[item.cardId];
-    return card?.kind==='spell'&&card.cost>=2&&card.cost<=4
-      &&card.effects?.some(effect=>effect.kind==='draw'||effect.kind==='damage'&&effect.target==='chosen');
-  });
-  for(const item of hand){
-    if(item.instanceId===view.self.featuredOpeningId)continue;
-    const card=catalog[item.cardId];
-    if(card?.kind==='minion'&&card.cost<=2)replacement.delete(item.instanceId);
-    if(item.cardId==='preparation'&&(!earlyDiscountTarget||!earlyBody))replacement.add(item.instanceId);
+export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
+  const hand=view.self.hand, fixed=view.self.featuredOpeningId;
+  const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;
+  const opportunity=(deck??[]).map(id=>catalog[id]).filter(card=>card&&early(card)).length/Math.max(deck?.length??0,1);
+  const aggressive=['hunter','rogue','pirate'].includes(view.opponent.heroClass);
+  const behind=view.firstPlayer!==actor;
+  const roles=hand.map(item=>cardRoles(catalog[item.cardId],catalog));
+  let best=-Infinity, replace=[...baseline];
+  for(let mask=0;mask<2**hand.length;mask++){
+    const keep=hand.map((_,index)=>Boolean(mask&(1<<index)));
+    if(fixed && !keep[hand.findIndex(item=>item.instanceId===fixed)])continue;
+    const cards=hand.filter((_,index)=>keep[index]).map(item=>catalog[item.cardId]);
+    const removal=roles.filter((role,index)=>keep[index]&&role.removal>0&&catalog[hand[index].cardId].cost<=3).length;
+    const bodies=cards.filter(early);
+    const discount=cards.some(card=>card.id==='preparation')&&cards.some(card=>card.kind==='spell'&&card.cost>=2&&card.cost<=4);
+    const paired=cards.some(card=>card.id==='precise_stab')&&cards.some(card=>card.id==='shadow_duelist')&&bodies.some(card=>card.cost<3);
+    const costs=bodies.map(card=>card.cost).sort((a,b)=>a-b);
+    const curve=[1,2,3];
+    if(behind&&costs[0]===2)curve[0]=2;
+    let score=(hand.length-cards.length)*(.35+.65*opportunity)+(paired?1.05:0)+(discount?.65:0);
+    if(legalCurve)score+=legalCurve(hand.filter((_,index)=>keep[index]).map(item=>item.instanceId));
+    else for (const mana of curve) if(costs.length&&costs[0]<=mana){score+=1.25+.25*(4-mana);costs.shift();}
+    score+=removal?aggressive?.95:.55:0;
+    score-=Math.max(0,removal-1)*.40;
+    score+=roles.reduce((n,role,index)=>n+(keep[index]&&catalog[hand[index].cardId].kind==='weapon'&&catalog[hand[index].cardId].cost<=3?Math.min(1.1,role.tempo*.45):0),0);
+    if(score>best){best=score;replace=hand.filter((_,index)=>!keep[index]).map(item=>item.instanceId);}
   }
-  return hand.filter(item=>replacement.has(item.instanceId)).map(item=>item.instanceId);
+  return replace;
 }
 
 export function researchUseAdjustment(before:GameState,after:GameState,actor:PlayerId,action:Action):number{
@@ -36,6 +46,18 @@ export function researchUseAdjustment(before:GameState,after:GameState,actor:Pla
 
 export function drawsFromOwnDeck(card:Card):boolean{
   return card.kind==='spell'&&!!card.effects?.some(e=>e.kind==='draw'&&e.side!=='enemy');
+}
+
+export function mayDrawWhenPlayed(state:GameState,actor:PlayerId,action:Action):boolean{
+  if(action.type!=='playCard')return false;
+  const own=state.players[actor], played=own.hand.find(item=>item.instanceId===action.instanceId);
+  const card=played&&state.catalog[played.cardId];
+  return !!card&&(drawsFromOwnDeck(card)||card.kind==='spell'&&own.board.some(minion=>{
+    const source=state.catalog[minion.cardId];
+    return !minion.silenced&&source.kind==='minion'&&source.triggers?.some(trigger=>
+      ['friendlySpellCast','friendlySpellPlayed','anySpellPlayed'].includes(trigger.event)
+      &&trigger.effects.some(effect=>effect.kind==='draw'&&effect.side!=='enemy'));
+  }));
 }
 
 /** A development-only, reproducible sample of explicitly supplied known cards.

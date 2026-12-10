@@ -1,96 +1,146 @@
-import {createHash} from 'node:crypto';
-import {CardStore} from '../server/card-store.ts';
-import {basicDeck} from '../../packages/basic-decks.ts';
-import {strategicDeck} from '../../packages/engine/src/deck-strategies.ts';
-import type {DeckStyle} from '../../packages/engine/src/deck-strategies.ts';
-import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
-import type {Deck,GameState,HeroClass,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
-import type {BotOptions} from '../../packages/engine/src/bot-profile.ts';
+import {appendFileSync,closeSync,existsSync,openSync,readFileSync,truncateSync,unlinkSync,writeFileSync} from 'node:fs';
+import {setImmediate} from 'node:timers/promises';
+import {approvedEncounters,checkResearchDeck,hash,readPool,researchDeck} from './research-pool.ts';
+import {arms,runResearchMatch,settings} from './research-match.ts';
+import type {Arm} from './research-match.ts';
+import type {Deck,DeckStyle,HeroClass,PlayerId} from '../../packages/engine/src/index.ts';
 
-const {catalog,cards,version}=new CardStore().read('v0.35.0.json');
-const arms=['A','B','C','D'] as const;
-type Arm=typeof arms[number];
-const budget=36;
-const policyVersion=2;
-const limit=36;
-const scenario=[
-  {id:'early-pressure',candidate:'hunter',opponent:'warrior',seed:39923},
-  {id:'slow-control',candidate:'mage',opponent:'priest',seed:7811},
-  {id:'board-to-damage',candidate:'rogue',opponent:'paladin',seed:5483},
-] as const;
-const holdout=process.argv.includes('--holdout');
-const holdoutDecks=[
-  ['aggression','hunter','aggression',16069],
-  ['midrange','paladin','synergy',81123],
-  ['defense','warrior','control',46501],
-  ['big-deck','druid','legendary',91771],
-  ['combo','rogue','combo',75583],
-] as const satisfies readonly (readonly [string,HeroClass,DeckStyle,number])[];
-const holdoutOpponents=[
-  ['aggression','warlock','aggression',27743],
-  ['midrange','hunter','synergy',30029],
-  ['defense','priest','control',39079],
-  ['big-deck','mage','legendary',47543],
-] as const satisfies readonly (readonly [string,HeroClass,DeckStyle,number])[];
-const cases=holdout?holdoutDecks.flatMap(([profile,hero,style,deckSeed],index)=>
-  holdoutOpponents.map(([opponentProfile,opponentHero,opponentStyle,opponentSeed],opponentIndex)=>({
-    id:`${profile}/${opponentProfile}`,seed:58291+index*4813+opponentIndex*1217,
-    candidate:strategicDeck(catalog,hero,style,deckSeed),opponent:strategicDeck(catalog,opponentHero,opponentStyle,opponentSeed),
-  }))):scenario.map(scene=>({id:scene.id,seed:scene.seed,candidate:basicDeck(catalog,scene.candidate),opponent:basicDeck(catalog,scene.opponent)}));
-function research(view:PlayerView,arm:Arm,original:Deck):BotOptions['research']{
-  const remaining=view.self.deckRemaining??[];
-  // Use only the player's own unordered, UI-visible counts in these fixtures.
-  // Cards that cannot be attributed to the starting deck disable sampling.
-  const known=remaining.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
-  return {cardUse:arm==='B'||arm==='D',
-    ...((arm==='C'||arm==='D')&&known?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id))}:{})};
+const styles=['aggression','synergy','control','legendary'] as const satisfies readonly DeckStyle[];
+const ownHeroes=['hunter','paladin','warrior','druid'] as const;
+const opposingHeroes=['warlock','hunter','priest','mage'] as const;
+const miracle:Deck={heroClass:'rogue',cards:[
+  'mana_addict','light_warden','battle_watcher','sun_protector','weapon_hone','ambush_dagger','blood_raider','knife_fan',
+  'secret_keeper','needle_cut','shadow_rapier','masked_agent','arcane_golem','cold_blade','twin_strike','silent_execution',
+  'shadow_duelist','rapid_mission','tide_caller','preparation','doomsayer','shadow_rapier','southsea_captain','smoke_escape',
+  'hungry_crab','treachery','stone_warden','precise_stab','blade_burst','auctioneer',
+]};
+const opt=process.argv.slice(2);
+const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
+const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
+if(!['development','holdout','deck','cross','regions'].includes(mode))throw Error('Unknown research mode.');
+const phase=value('--phase')??'all';
+if(!['ab','ac','all'].includes(phase))throw Error('Unknown phase.');
+const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
+const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
+const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
+if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
+const card=value('--catalog'),roster=value('--roster');
+if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
+const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
+const sessions=value('--checkpoint'), stopFile=value('--stop-file');
+const selectedArms:readonly Arm[]=phase==='ab'?['A','B']:phase==='ac'?['A','C']:arms;
+const regional=mode==='regions'?approvedEncounters(pool):undefined;
+const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
+type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string};
+const cases:Fixture[]=regional
+  ? regional.entries.map(row=>({id:row.id,seed:(seedBase+Math.imul(regional.entries.findIndex(entry=>entry.regionId===row.regionId)+1,2654435761))>>>0,
+    candidate:planPolicy('hunter','aggression',212),opponent:row.deck,
+    style:'aggression',opponentStyle:row.rarity,region:row.regionId,featured:row.featuredCardId}))
+  : styles.flatMap((style,index)=>styles.flatMap((opponentStyle,opp)=>
+    Array.from({length:repeats},(_,repeat)=>{
+      const id=style+'/'+opponentStyle+'/'+repeat;
+      const ownSeed=seedBase+index*991, opponentSeed=seedBase+opp*613+73;
+      return {id,seed:(seedBase+Math.imul(index*4*repeats+opp*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
+        candidate:planPolicy(ownHeroes[index],style,ownSeed),opponent:planPolicy(opposingHeroes[opp],opponentStyle,opponentSeed)};
+    })));
+let miracleStatus:string|undefined;
+if(!regional && mode!=='deck' && mode!=='cross' && !opt.includes('--legacy')){
+  try{checkResearchDeck(pool,miracle);miracleStatus='fixed 30-card research Miracle';}
+  catch(error){miracleStatus='rebuild pending: '+(error instanceof Error?error.message:String(error));}
 }
-function pick(state:GameState,actor:PlayerId,arm:Arm,deck:Deck){
-  const view=getPlayerView(state,actor),tuning={nodeLimit:budget,responseLimit:0,policyVersion} as const;
-  return rankBotActions(view,catalog,actor,25,{...tuning,...(arm!=='A'?{research:research(view,arm,deck)}:{})});
+if(miracleStatus==='fixed 30-card research Miracle'){
+  for(const [index,opponentStyle] of styles.entries())cases.push({id:'miracle/'+opponentStyle,style:'miracle',opponentStyle,
+    seed:(seedBase+Math.imul(97+index,2654435761))>>>0,candidate:miracle,opponent:planPolicy(opposingHeroes[index],opponentStyle,seedBase+791)});
 }
-function match(seed:number,candidate:Deck,opponent:Deck,seat:PlayerId,arm:Arm){
-  const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
-  let state=createGame(catalog,decks,{seed,firstPlayer:0});
-  const startingHand=state.players[seat].hand.map(card=>card.cardId);
-  const noEarlyMinion=startingHand.every(id=>catalog[id].kind!=='minion'||catalog[id].cost>2);
-  const samples:number[]=[];
-  for(const actor of [0,1] as const)state=applyAction(state,actor,pick(state,actor,actor===seat?arm:'A',decks[actor])[0]);
-  for(let action=0;action<500&&state.phase!=='finished'&&state.turn<=limit;action++){
-    const actor=state.activePlayer,start=performance.now();
-    const next=pick(state,actor,actor===seat?arm:'A',decks[actor])[0];
-    if(actor===seat)samples.push(performance.now()-start);
-    state=applyAction(state,actor,next);
+
+const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
+  if(mode==='regions')return [{scene,seat,cell:'A',arm:'A' as const,deck:scene.candidate}];
+  if(mode==='deck'||mode==='cross'){
+    const deck=planPolicy(scene.candidate.heroClass,scene.style as DeckStyle,(scene.seed^0x3b9891)>>>0);
+    const crossed: {cell:string;arm:Arm;deck:Deck}[]=[{cell:'S00',arm:'A' as const,deck:scene.candidate},{cell:'S10',arm:'A' as const,deck}];
+    if(mode==='cross')crossed.push({cell:'S01',arm:'B',deck:scene.candidate},{cell:'S11',arm:'B',deck});
+    return crossed.map(job=>({scene,seat,...job}));
   }
-  return {score:state.phase!=='finished'?null:state.winner===null?.5:state.winner===seat?1:0,turn:state.turn,samples,startingHand,noEarlyMinion};
-}
-const rows:(ReturnType<typeof match>&{scenario:string;seed:number;seat:PlayerId;arm:Arm})[]=[];
-for(const [index,scene] of cases.entries())for(const seat of [0,1] as const){
-  for(let i=0;i<arms.length;i++){
-    const arm=arms[(i+index+seat)%arms.length];
-    rows.push({scenario:scene.id,seed:scene.seed,seat,arm,...match(scene.seed,scene.candidate,scene.opponent,seat,arm)});
+  return selectedArms.map((_,i)=>selectedArms[(i+seat+scene.seed)%selectedArms.length]).map(arm=>({scene,seat,cell:arm,arm,deck:scene.candidate}));
+}));
+const identity={pool:pool.info,mode,phase,seedBase,repeats,settings,regional:regional?.hash,
+  runner:hash(Buffer.concat(['four-policy-pilot.ts','research-match.ts','research-pool.ts'].map(file=>readFileSync(new URL(file,import.meta.url))))),
+  fixtures:hash(JSON.stringify(jobs)),miracle:miracleStatus};
+const planHash=hash(JSON.stringify(identity));
+const keys=jobs.map(({scene,seat,cell})=>hash(JSON.stringify([planHash,scene.id,scene.seed,seat,cell])));
+type Row=ReturnType<typeof runResearchMatch>&{id:string;key:string;cell:string;style:string;opponentStyle:string;region?:string};
+const rows:Row[]=[];
+const lease=sessions?openSync(sessions+'.lock','wx'):undefined;
+let stop=false;
+const requestStop=()=>{stop=true;};
+process.once('SIGINT',requestStop);process.once('SIGTERM',requestStop);
+let reused=0;
+try {
+  if(sessions && lease!==undefined){
+    writeFileSync(lease,String(process.pid),{flush:true});
+    const header=sessions+'.plan.json';
+    if(!existsSync(header))writeFileSync(header,JSON.stringify({planHash,identity,cases,jobs:jobs.length},null,2),{flag:'wx',flush:true});
+    if(JSON.parse(readFileSync(header,'utf8')).planHash!==planHash)throw Error('Start a new checkpoint for changed research conditions.');
+    if(existsSync(sessions)){
+      const journal=readFileSync(sessions,'utf8'), end=journal.lastIndexOf('\n')+1;
+      for(const line of journal.slice(0,end).split('\n').filter(Boolean)){
+        const row=JSON.parse(line) as Row;
+        if(row.key!==keys[rows.length])throw Error('Unexpected or duplicated research game key.');
+        rows.push(row);
+      }
+      if(end<journal.length){
+        writeFileSync(sessions+'.partial-'+Date.now(),journal.slice(end),{flag:'wx',flush:true});
+        truncateSync(sessions,Buffer.byteLength(journal.slice(0,end)));
+      }
+    }
   }
+  reused=rows.length;
+  for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
+    const {scene,seat,arm,deck,cell}=jobs[index];
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured),
+      key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
+    if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
+    rows.push(row);
+    await setImmediate();
+  }
+}finally{
+  if(sessions&&lease!==undefined){closeSync(lease);unlinkSync(sessions+'.lock');}
+  process.off('SIGINT',requestStop);process.off('SIGTERM',requestStop);
 }
-const percentile=(values:number[],fraction:number)=>values.toSorted((a,b)=>a-b)[Math.ceil(values.length*fraction)-1];
-const comparisons=[['B','A'],['C','A'],['D','B'],['D','C']] as const;
-const pairs=comparisons.map(([next,previous])=>{
-  const changes=cases.flatMap(({id})=>{
-    const a=rows.filter(r=>r.scenario===id&&r.arm===next);
-    const b=rows.filter(r=>r.scenario===id&&r.arm===previous);
-    if([...a,...b].some(r=>r.score===null))return [];
-    return [(a[0].score!+a[1].score!-b[0].score!-b[1].score!)/2];
-  });
-  return {comparison:`${next}-${previous}`,pairs:changes.length,
-    pointDifference:changes.length?100*changes.reduce((total,value)=>total+value,0)/changes.length:null,
-    changes};
+function summarize(rows:Row[]) {
+  const times=rows.flatMap(row=>row.times).sort((a,b)=>a-b), completed=rows.filter(row=>row.score!==null);
+  return {games:rows.length,completed:completed.length,capped:rows.length-completed.length,
+    score:completed.reduce((sum,row)=>sum+row.score!,0),lowFloor:completed.filter(row=>row.lowFloor).map(row=>row.score),
+    cpuMicros:rows.reduce((sum,row)=>sum+row.cpuMicros,0),p95:times[Math.ceil(times.length*.95)-1]??null,
+    overBudget:times.filter(ms=>ms>settings.latencyMs).length,decisions:times.length,
+    drawCalls:rows.reduce((sum,row)=>sum+row.sampleCalls,0),changed:rows.filter(row=>row.firstDifference).length};
+}
+const cells=Object.groupBy(rows,row=>row.cell);
+const budgets=Object.values(cells).map(cell=>summarize(cell!).cpuMicros);
+const commonCpu=Math.min(...budgets);
+const commonRows=Object.values(cells).flatMap(cell=>{
+  let cost=0;
+  return cell!.filter(row=>(cost+=row.cpuMicros)<=commonCpu);
 });
-console.log(JSON.stringify({kind:holdout?'untuned decks and seeds, exploratory holdout':'development smoke',catalog:version,
-  catalogHash:createHash('sha256').update(JSON.stringify(cards)).digest('hex'),nodeLimit:budget,policyVersion,turnCap:limit,
-  fixtures:cases,pairs,
-  arms:arms.map(arm=>{
-    const cases=rows.filter(row=>row.arm===arm),times=cases.flatMap(c=>c.samples);
-    const completed=cases.filter(c=>c.score!==null);
-    return {arm,completed:completed.length,capped:cases.length-completed.length,score:completed.reduce((total,r)=>total+r.score!,0),
-      noEarlyMinion:completed.filter(row=>row.noEarlyMinion).map(row=>row.score),
-      medianMs:percentile(times,.5),p95Ms:percentile(times,.95)};
-  }),matches:rows.map(({samples,...row})=>({...row,decisions:samples.length}))},null,2));
+function compare(next:string,previous:string,input:Row[],low=false){
+  const pairs=[...Map.groupBy(input.filter(row=>row.cell===next||row.cell===previous),row=>row.id).values()].filter(group=>
+    group.length===4&&group.every(row=>row.score!==null)&&(!low||group.some(row=>row.lowFloor)));
+  const values=pairs.map(group=>group.reduce((sum,row)=>sum+(row.cell===next?1:-1)*row.score!,0)/2);
+  const delta=values.length?values.reduce((sum,x)=>sum+x,0)/values.length:null;
+  const radius=Math.sqrt(2*Math.log(40)/values.length);
+  return {comparison:next+'-'+previous,pairs:values.length,delta,
+    interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
+}
+const contrasts=mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
+  :[['B','A'],['C','A'],['D','B'],['D','C']];
+const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
+  ...compare(a,b,rows),low:compare(a,b,rows,true),cpu:compare(a,b,commonRows),
+  matchups:Object.fromEntries([...Map.groupBy(rows,row=>row.style+'/'+row.opponentStyle)].map(([key,subset])=>[key,compare(a,b,subset)])),
+}));
+const interaction=mode==='cross'?comparisons.find(row=>row.comparison==='S11-S10')?.delta??null:null;
+const policyEffect=comparisons.find(row=>row.comparison==='S01-S00')?.delta??null;
+console.log(JSON.stringify({planHash,identity,checkpoint:sessions,reused,newGames:rows.length-reused,target:jobs.length,
+  arms:Object.fromEntries(Object.entries(cells).map(([arm,values])=>[arm,summarize(values!)])),comparisons,
+  commonCpu:Number.isFinite(commonCpu)?commonCpu:null,interaction:interaction!==null&&policyEffect!==null?interaction-policyEffect:null,
+  ...(mode==='regions'?{tiers:Object.fromEntries([...Map.groupBy(rows,row=>row.opponentStyle)].map(([key,list])=>[key,summarize(list)]))}:{}),
+  promotion:'unreviewed',matches:rows.map(({times,...row})=>row)},null,2));

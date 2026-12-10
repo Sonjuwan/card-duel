@@ -1,4 +1,4 @@
-import {drawSamples,drawsFromOwnDeck,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {drawSamples,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -246,24 +246,10 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
     return weightedValue(r,actor,w,adaptive);
   };
-  const samples=drawSamples(settings.research?.knownDrawPool??[],view.revision).filter(id=>s.catalog[id]);
-  const drawBonus=(after:GameState,action:Action)=>{
-    if(!samples.length||after.phase!=='playing'||action.type!=='playCard')return 0;
-    const played=s.players[actor].hand.find(item=>item.instanceId===action.instanceId);
-    if(!played||!drawsFromOwnDeck(s.catalog[played.cardId]))return 0;
-    const player=after.players[actor];
-    const drawn=player.hand.find(item=>!known.has(item.instanceId));
-    if(!drawn)return 0;
-    let playable=0;
-    for(const id of samples){
-      const replacement={...drawn,cardId:id},hand=player.hand.map(item=>item===drawn?replacement:item);
-      const players=[...after.players] as GameState['players'];
-      players[actor]={...player,hand};
-      const sample={...after,players};
-      if(options(sample,actor,false).some(move=>move.type==='playCard'&&move.instanceId===drawn.instanceId&&legalResult(sample,actor,move)))playable++;
-    }
-    return .8*playable/samples.length;
-  };
+  const ownDeck=s.players[actor].deck;
+  const pool=settings.research?.knownDrawPool;
+  const sampleable=!!pool?.length&&pool.length===ownDeck.length&&pool.every(id=>s.catalog[id])
+    &&view.opponent.secretCount===0;
   const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a):0;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
@@ -271,7 +257,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     // partially evaluated legal root is better than blocking the entire game.
     if(used>0&&expired())break;
     const r=legalResult(s,actor,a);used++;if(!r)continue;
-    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a)+drawBonus(r,a),v=valueFor(r,path)+bonus;
+    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
       if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=best.size;}
@@ -280,6 +266,44 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if(r.phase==='playing'&&r.activePlayer===actor&&!r.pendingChoice)frontier.push(node);
   }
   if(settings.decision)settings.decision.legalActions=best.size;
+  if(sampleable && pool){
+    const drawRoots=[...best.values()].filter(node=>node.state.players[actor].deck.length<ownDeck.length
+      &&mayDrawWhenPlayed(s,actor,node.first));
+    const sampleCount=3, followups=2, sampleCost=sampleCount*(1+followups);
+    for(const node of drawRoots){
+      if(rootLimit-used<sampleCost||expired())break;
+      const drawn=ownDeck.length-node.state.players[actor].deck.length;
+      const scores:number[]=[];
+      for(let sample=0;sample<sampleCount&&!expired();sample++){
+        const ids=drawSamples(pool,(view.revision^Math.imul(sample+1,0x9e3779b1))>>>0,drawn);
+        const players=[...s.players] as GameState['players'];
+        players[actor]={...players[actor],deck:ownDeck.map((card,index)=>index<ids.length?{...card,cardId:ids[index]}:card)};
+        used++;
+        const outcome=legalResult({...s,players},actor,node.first);
+        if(!outcome||outcome.rng!==s.rng)break;
+        let score=outcome.phase==='finished'&&outcome.winner===actor?base+16:weightedValue(outcome,actor,w,adaptive);
+        if(outcome.phase==='playing'&&outcome.activePlayer===actor&&!outcome.pendingChoice){
+          const available=getOptions(outcome).filter(action=>action.type!=='endTurn');
+          const newPlays=available.filter(action=>action.type==='playCard'&&!known.has(action.instanceId));
+          const actions=[...newPlays,...available.filter(action=>!newPlays.includes(action))].slice(0,followups);
+          for(const action of actions){
+            if(expired())break;
+            used++;
+            const after=legalResult(outcome,actor,action);
+            if(after&&after.rng===s.rng)score=Math.max(score,after.phase==='finished'&&after.winner===actor?base+16:weightedValue(after,actor,w,adaptive));
+          }
+        }
+        scores.push(score+node.bonus);
+      }
+      settings.research?.observeDraw?.(scores.length);
+      if(scores.length===sampleCount&&!expired()){
+        const value=scores.reduce((sum,score)=>sum+score,0)/sampleCount;
+        best.set(node.first,{...node,value,rank:value});
+        // A placeholder draw must not overwrite the fixed-target sample average.
+        frontier=frontier.filter(branch=>branch.first!==node.first);
+      }
+    }
+  }
   const breadth=(nodes:SearchNode[])=>{
     nodes.sort((a,b)=>b.rank-a.rank);
     // Preserve root diversity rather than spending every branch on one trade.
@@ -342,6 +366,37 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
 }
 /** Difficulty changes decisions, never resources or rules. The expert searches
  * two consecutive actions in a bounded beam, then replans after the real result. */
+function openingDevelopment(position:GameState,actor:PlayerId,ids:readonly string[]):number{
+  const ready=new Set(ids), players=[...position.players] as GameState['players'];
+  players[actor]={...players[actor],hand:players[actor].hand.filter(item=>ready.has(item.instanceId))};
+  let state:GameState={...position,players,phase:'playing',activePlayer:actor};
+  let score=0,coin=actor!==position.firstPlayer;
+  const coinCard=Object.values(state.catalog).find(card=>card.kind==='coin');
+  if(coin&&coinCard)players[actor].hand.push({instanceId:'__opening_coin',cardId:coinCard.id});
+  for(let mana=1;mana<=3;mana++){
+    const own=state.players[actor];
+    state={...state,turn:2*mana-1+Number(actor!==position.firstPlayer)};
+    own.mana=Math.max(0,mana-own.pendingOverload);own.maxMana=mana;own.pendingOverload=0;own.cardsPlayedThisTurn=0;
+    const developed=(node:GameState)=>options(node,actor,false).filter(action=>{
+      if(action.type!=='playCard'||!ready.has(action.instanceId))return false;
+      const item=node.players[actor].hand.find(card=>card.instanceId===action.instanceId)!;
+      const card=node.catalog[item.cardId];
+      return card.kind==='minion'||card.kind==='weapon';
+    });
+    for(let actions=0;actions<ids.length;actions++){
+      let choice=developed(state).map(action=>legalResult(state,actor,action)).find(result=>result?.phase==='playing'&&!result.pendingChoice);
+      if(!choice&&coin&&coinCard){
+        const boosted=legalResult(state,actor,{type:'playCard',instanceId:'__opening_coin'});
+        choice=boosted&&developed(boosted).map(action=>legalResult(boosted,actor,action)).find(result=>result?.phase==='playing'&&!result.pendingChoice)||null;
+        if(choice)coin=false;
+      }
+      if(!choice)break;
+      state=choice;score+=1.25+.25*(4-mana);
+    }
+  }
+  return score;
+}
+
 export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,difficulty:BotDifficulty=3,settings:BotOptions={}):Action[]{
   if(settings.decision){settings.decision.legalActions=0;settings.decision.lethal=false;}
   if(view.phase==='finished'||(view.phase==='playing'&&view.activePlayer!==actor))return[];
@@ -362,7 +417,8 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     const threshold=difficulty===1?6:difficulty===2?5:difficulty>=4?3:4;
     const early=view.self.hand.some(h=>catalog[h.cardId].kind==='minion'&&catalog[h.cardId].cost<=2);
     const replace=view.self.hand.filter(h=>h.instanceId!==view.self.featuredOpeningId&&catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId);
-    return [{type:'mulligan',replace:settings.research?.cardUse?researchOpeningReplacements(view,catalog,replace):replace}];
+    return [{type:'mulligan',replace:settings.research?.cardUse?researchOpeningReplacements(view,catalog,replace,settings.research.openingDeck,
+      ids=>openingDevelopment(s,actor,ids),actor):replace}];
   }
   const featured=view.self.hand.find(card=>card.instanceId===view.self.featuredOpeningId);
   if(featured){
