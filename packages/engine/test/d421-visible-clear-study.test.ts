@@ -53,8 +53,8 @@ test('visible clear setup searches a public boost followed by an attack within t
     {instanceId:'body',cardId:'knife_juggler'},
   ];
   game.players[0].board=[
-    {instanceId:'own0',cardId:'knife_juggler',attack:3,health:3,maxHealth:3,attacksRemaining:1,originalOwner:0,enteredTurn:3},
-    {instanceId:'own1',cardId:'knife_juggler',attack:2,health:3,maxHealth:3,attacksRemaining:1,originalOwner:0,enteredTurn:3},
+    {instanceId:'own0',cardId:'knife_juggler',attack:3,health:3,maxHealth:3,attacksRemaining:1,originalOwner:0},
+    {instanceId:'own1',cardId:'knife_juggler',attack:2,health:3,maxHealth:3,attacksRemaining:1,originalOwner:0},
   ];
   game.players[1].board=[
     {instanceId:'hazard',cardId:'doomsayer',attack:0,health:6,maxHealth:6,attacksRemaining:0,originalOwner:1},
