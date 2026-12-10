@@ -3585,6 +3585,15 @@
       "title": "묘역의 투사 광역 약화 수치 하향",
       "doc": "cards/d401-basic-control.json",
       "acceptance": "2/2 적 셋이 1/2가 되고 다음 내 턴 시작 시 원래 공격력을 회복하는지 확인한다."
+    },
+    {
+      "id": "T150",
+      "decisionId": "D406",
+      "area": "카드 기획",
+      "status": "DOCUMENTED",
+      "title": "카드 개발 공통 지침과 최신 결정 통합",
+      "doc": "cards/d406-design-priorities.md",
+      "acceptance": "카드 설계 및 확장팩 템플릿에서 공통 우선순위와 최신 승인 기준을 참조할 수 있다."
     }
   ]
 }
