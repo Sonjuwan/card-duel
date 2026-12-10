@@ -36,3 +36,16 @@ jobs:
           cmd /c "RESEARCH-UPDATE.cmd rollback research-install progress"
           if ($LASTEXITCODE) { throw 'Rollback failed' }
           node apps/cli/research-launch.mjs status progress
+          $live = Start-Process node -ArgumentList 'apps/cli/research-session.ts','start','live-progress' -PassThru
+          $deadline = (Get-Date).AddSeconds(20)
+          while (!(Test-Path live-progress/research.lock) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 150 }
+          if (!(Test-Path live-progress/research.lock)) { throw 'Program did not start' }
+          cmd /c "START-APPROVED-RESEARCH.cmd stop live-progress"
+          if ($LASTEXITCODE -or !$live.WaitForExit(30000) -or $live.ExitCode) { throw 'Live stop failed' }
+          if (Test-Path live-progress/research.lock) { throw 'Live lock remained after stop' }
+          cmd /c "START-APPROVED-RESEARCH.cmd start live-progress 1 1"
+          if ($LASTEXITCODE) { throw 'Resume after live stop failed' }
+          $valid = (Get-FileHash research-release.json).Hash.ToLowerInvariant()
+          Add-Content research-release.json 'tamper'
+          cmd /c "RESEARCH-UPDATE.cmd apply . $valid research-install progress"
+          if (!$LASTEXITCODE -or (Test-Path research-install/active-research.json)) { throw 'Tampered update selected a program' }
