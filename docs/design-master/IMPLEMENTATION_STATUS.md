@@ -1174,6 +1174,8 @@ D421 턴 종료를 과거 연구 기준과 짝비교하고, 새 종료 규칙과
 
 고정 C 상대의 TD 대 K 독립 2,304경기를 완료했다. 유효 576묶음의 전체 승점 차이는 +1.35%p(95% 근사 −0.50%p~+3.19%p), 같은 CPU +1.55%p였다. 사전 기준 미충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/83a620e/docs/research/2026-12-11-d421-own-timed-removal-opponent-c.md#독립-검증-완료)
 
+공개 전장 정리·자기 예정 제거 교차의 TD 대 P 독립 3,456경기를 완료했다. 유효 432묶음의 전체 승점 차이는 +3.70%p(95% 근사 +1.39%p~+6.02%p), 같은 CPU +3.94%p였다. 사전 기준 충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/f00cbcc/docs/research/2026-12-11-d421-own-timed-removal-cross.md#독립-검증-완료)
+
 ## I264 · D413/T156·D415/T158 후보 실행
 
 후보 `04c9dbd`의 홈·탐색·보상과 구 경기 복원을 검증했다. D415 수치는 후보에 적용했고 공개 v0.404.1을 유지했다. [화면·검사·커밋](verification/2026-12-11/adventure-collection/README.md)
