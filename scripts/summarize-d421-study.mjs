@@ -45,6 +45,8 @@ const studies={
   ptdc:{seed:297104419,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptdf:{seed:310905119,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfc:{seed:321309817,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
+  ptdfx:{seed:326606609,repeats:27,arms:['K','KF','TD','TF'],
+    contrasts:[['TF','K'],['KF','K'],['TD','K'],['TF','TD'],['TF','KF']]},
   ptdx:{seed:306108377,repeats:27,arms:['K','P','TD','TO'],
     contrasts:[['TD','P'],['K','P'],['TO','P'],['TD','K'],['TD','TO']]},
   ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
@@ -81,7 +83,8 @@ const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
 const randomStartHoldout=phase==='prsd';
 const timedRemovalAgainstDrawPolicy=phase==='ptdc';
 const timedRemovalCross=phase==='ptdx';
-const timedFallbackAgainstDrawPolicy=phase==='ptdfc';
+const timedFallbackCross=phase==='ptdfx';
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross;
 const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
@@ -228,12 +231,14 @@ const groups=fixtures.map(fixture=>{
     }
     if(timedRemovalHoldout){
       const reference=label=>matched.find(row=>row.arm===label);
-      const timerPairs=timedRemovalCross?[['K','TD'],['P','TO']]:timedFallbackHoldout?[['TD','TF']]:[['K','TD']];
+      const timerPairs=timedRemovalCross?[['K','TD'],['P','TO']]
+        :timedFallbackCross?[['K','KF'],['K','TD'],['TD','TF']]
+        :timedFallbackHoldout?[['TD','TF']]:[['K','TD']];
       assert.equal(reference(timedRemovalCross?'P':timerPairs[0][0]).firstDifference,undefined);
       for(const [baselineArm,candidateArm] of timerPairs){
         const baseline=reference(baselineArm),candidate=reference(candidateArm);
         if(candidate.firstDifference){
-          assert.equal(candidate.firstDifference.reason,timedFallbackHoldout?'timed removal fallback':'visible own timed removal');
+          assert.equal(candidate.firstDifference.reason,['KF','TF'].includes(candidateArm)?'timed removal fallback':'visible own timed removal');
           assert(candidate.firstDifference.turn>=1&&candidate.firstDifference.turn<=14);
         }else assert.equal(candidate.score,baseline.score);
       }
@@ -360,9 +365,10 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
       .map(([name,selection])=>[name,paired(selection,contrast)]))}:{}),
 }]));
 const crossed=phase==='turn-draw-cross';
-const difference=timedRemovalCross?score=>(score.TD-score.K)-(score.TO-score.P)
+const difference=timedFallbackCross?score=>(score.TF-score.TD)-(score.KF-score.K)
+  :timedRemovalCross?score=>(score.TD-score.K)-(score.TO-score.P)
   :crossedDeck?score=>(score.S11-score.S01)-(score.S10-score.S00):score=>(score.Z-score.P)-(score.C-score.A);
-const interaction=crossed||crossedDeck||timedRemovalCross?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
+const interaction=crossed||crossedDeck||timedRemovalCross||timedFallbackCross?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
   equalCpu:grouped(standardCpu.groups,arms,difference,false,2)}:undefined;
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
 const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'], depth=comparisons['W-P']?.standard;
@@ -432,16 +438,16 @@ const temporaryReturnGate=temporaryReturnHoldout?{minGroups:560,minGain:.015,min
 const timedCrossGate=timedRemovalCross?{minGroups:420,minGain:.03,minEqualCpuGroups:380,
   minEqualCpuGain:.015,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const timedCrossComparison=comparisons['TD-P'];
-const timedFallbackGate=timedFallbackHoldout?{minGroups:560,minGain:.04,minInterval:.02,minEqualCpuGroups:500,
+const timedFallbackGate=timedFallbackHoldout?{minGroups:timedFallbackCross?420:560,minGain:.04,minInterval:.02,minEqualCpuGroups:timedFallbackCross?380:500,
   minEqualCpuGain:.02,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
-const timedFallbackComparison=comparisons['TF-TD'];
+const timedFallbackComparison=comparisons[timedFallbackCross?'TF-K':'TF-TD'];
 const meetsStudyThreshold=timedFallbackGate
   ?timedFallbackComparison.standard.groups>=timedFallbackGate.minGroups
     &&timedFallbackComparison.standard.delta>=timedFallbackGate.minGain
     &&timedFallbackComparison.standard.interval[0]>timedFallbackGate.minInterval
     &&timedFallbackComparison.equalCpu.groups>=timedFallbackGate.minEqualCpuGroups
     &&timedFallbackComparison.equalCpu.delta>=timedFallbackGate.minEqualCpuGain
-    &&timing.TF.cpuSeconds<=timedFallbackGate.maxCpuRatio*timing.TD.cpuSeconds&&timing.TF.p95Ms<=timedFallbackGate.maxP95Ms
+    &&timing.TF.cpuSeconds<=timedFallbackGate.maxCpuRatio*timing[timedFallbackCross?'K':'TD'].cpuSeconds&&timing.TF.p95Ms<=timedFallbackGate.maxP95Ms
     &&opponentActivated
   :timedCrossGate
   ?timedCrossComparison.standard.groups>=timedCrossGate.minGroups
