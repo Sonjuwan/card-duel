@@ -4729,6 +4729,45 @@
         "linuxActualUpdateNewGames": 132,
         "manifestSha256": "bb094a5ae1b4912225fe733b4a078fcc7a70e843b0ce473656246dc5e2618f39",
         "zipSha256": "c95fdbeb1dcb6d1aa616ef3de61407090a1072e5dbc66e197852e2a5040c983b"
+      },
+      "comboRuntime": {
+        "state": "WINDOWS_HOSTED_VERIFIED",
+        "taskIds": [
+          "T178",
+          "T179",
+          "T181",
+          "T182"
+        ],
+        "orderCommit": "7952c703df824f3991d712af2db803f38e146543",
+        "candidateCommit": "0b6c0e0814e99888a2535a6914da59c0502ed67f",
+        "candidateBranch": "codex/ai-combo-runtime",
+        "resultsCommit": "98c95e6f10f2e074ee29671c9c6d3aac325b6534",
+        "researchVersion": "1.2.0",
+        "approvedCardVersion": "v0.38.0",
+        "activeCount": 403,
+        "engineRule": "D421",
+        "standardMatchups": 16,
+        "standardSeedGroups": 48,
+        "standardGames": 384,
+        "naturalComboGames": 192,
+        "selectedComboLowGames": 256,
+        "independentGames": 832,
+        "independentReused": 0,
+        "promotion": "A_RETAINED",
+        "windowsHostedRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353",
+        "windowsArtifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353/artifacts/16504632407",
+        "legacyGamesPreserved": 4,
+        "buttonTestVersion": "1.2.1",
+        "buttonStudyReused": 9,
+        "buttonStudyNew": 255,
+        "followUpNew": 128,
+        "zipSha256": "1217ddb6e7f4da5f03bbb2e843f9247bb8ec309489a7aae3a979a5699bbdcce9",
+        "manifestSha256": "82584931600d72521e978f3ddcad13665e564c99e0820ec42d07b35e6db7183f",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-120",
+        "pending": [
+          "사용자 Windows 실물과 디스크 부족 상황의 직접 시험",
+          "콤보 후보의 저점 개선 입증과 승격"
+        ]
       }
     },
     {

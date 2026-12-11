@@ -5045,19 +5045,55 @@
       "id": "T178",
       "decisionId": "D434",
       "area": "Windows AI 연구기",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "연구 시작 화면에서 무제한 실행 시간 선택",
       "doc": "ai/d434-research-duration.json",
-      "acceptance": "무제한을 한 번 선택해 숫자 없이 시작한다. 시간 지정·24시간 경계·CPU와 실험 한도·중지 사유·저장 후 재개 및 기존 기록 호환을 확인한다."
+      "acceptance": "무제한을 한 번 선택해 숫자 없이 시작한다. 시간 지정·24시간 경계·CPU와 실험 한도·중지 사유·저장 후 재개 및 기존 기록 호환을 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-combo-runtime",
+        "designCommit": "7952c703df824f3991d712af2db803f38e146543",
+        "status": "VERIFIED",
+        "scope": "연구 시작 화면에서 무제한 실행 시간 선택"
+      },
+      "implementation": {
+        "branch": "codex/ai-combo-runtime",
+        "commit": "0b6c0e0814e99888a2535a6914da59c0502ed67f",
+        "version": "1.2.0",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353",
+          "https://github.com/Sonjuwan/card-duel/blob/98c95e6f10f2e074ee29671c9c6d3aac325b6534/docs/research/2026-12-11-combo-runtime.md"
+        ]
+      },
+      "verification": "1.2.0의 기본 120분과 시간 지정을 유지하고 무제한 선택을 추가했다. Windows UI에서 분 입력 없이 시작·저장·재개했고, 제어 시계로 24시간 경계와 CPU·실험 한도를 검증했다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-120"
     },
     {
       "id": "T179",
       "decisionId": "D407",
       "area": "Windows AI 연구기",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "자동 연구 대진을 D407의 네 전략으로 복구",
       "doc": "ai/d407-four-policy-trial.md",
-      "acceptance": "양쪽 덱 생성과 후속 실험에서 전략별 실제 덱 구성·운영과 16상성 조합을 확인한다. 미라클과 승계 덱은 별도 표기하고 구 대진 결과는 보존·분리한다. 기존 연구 재개 시 원래 계획을 보존하고 수정 대진은 새 계획으로 생성한다."
+      "acceptance": "양쪽 덱 생성과 후속 실험에서 전략별 실제 덱 구성·운영과 16상성 조합을 확인한다. 미라클과 승계 덱은 별도 표기하고 구 대진 결과는 보존·분리한다. 기존 연구 재개 시 원래 계획을 보존하고 수정 대진은 새 계획으로 생성한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-combo-runtime",
+        "designCommit": "7952c703df824f3991d712af2db803f38e146543",
+        "status": "VERIFIED",
+        "scope": "자동 연구 대진을 D407의 네 전략으로 복구"
+      },
+      "implementation": {
+        "branch": "codex/ai-combo-runtime",
+        "commit": "0b6c0e0814e99888a2535a6914da59c0502ed67f",
+        "version": "1.2.0",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353",
+          "https://github.com/Sonjuwan/card-duel/blob/98c95e6f10f2e074ee29671c9c6d3aac325b6534/docs/research/2026-12-11-combo-runtime.md"
+        ]
+      },
+      "verification": "어그로·미드레인지·수비·빅덱의 합법 30장 덱으로 양쪽을 편성했다. 표준 16상성 독립 384경기, 별도 콤보와 구 원장 보존을 확인했다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-120"
     },
     {
       "id": "T180",
@@ -5071,20 +5107,56 @@
     {
       "id": "T181",
       "decisionId": "D436",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "area": "AI 연구기",
       "title": "미라클 별도 검증과 콤보덱 저점 확보",
       "doc": "ai/d436-combo-floor.json",
-      "acceptance": "도적 미라클을 별도 검증하고, 다른 콤보덱에도 카드 역할·보관·생존·대체 운영 판단을 적용해 같은 계산 예산에서 저점을 평가한다. 표준 4×4는 D407을 따른다. 사전 정의 저점·짝 장면·미사용 덱과 시드로 비교하고 불확실성과 비용을 보고한다."
+      "acceptance": "도적 미라클을 별도 검증하고, 다른 콤보덱에도 카드 역할·보관·생존·대체 운영 판단을 적용해 같은 계산 예산에서 저점을 평가한다. 표준 4×4는 D407을 따른다. 사전 정의 저점·짝 장면·미사용 덱과 시드로 비교하고 불확실성과 비용을 보고한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-combo-runtime",
+        "designCommit": "7952c703df824f3991d712af2db803f38e146543",
+        "status": "IN_PROGRESS",
+        "scope": "미라클 별도 검증과 콤보덱 저점 확보"
+      },
+      "implementation": {
+        "branch": "codex/ai-combo-runtime",
+        "commit": "0b6c0e0814e99888a2535a6914da59c0502ed67f",
+        "version": "1.2.0",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353",
+          "https://github.com/Sonjuwan/card-duel/blob/98c95e6f10f2e074ee29671c9c6d3aac325b6534/docs/research/2026-12-11-combo-runtime.md"
+        ]
+      },
+      "verification": "도적 미라클과 사제 생명력 연계의 카드 역할 판단을 구현했다. 별도 자연 192경기와 저점 선별 256경기를 검증했으며 독립 개선은 미판정으로 기준 A를 유지한다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-120"
     },
     {
       "id": "T182",
       "decisionId": "D437",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "area": "Windows AI 연구기",
       "title": "앱 내 원클릭 업데이트 및 최초 전환",
       "doc": "orders/2026-12-11-ai-combo-runtime.md",
-      "acceptance": "Windows에서 1.1.1 최초 인계와 버튼 탑재판 사이의 업데이트, 양 프로세스 재실행, 연구 상태 복원과 실패 롤백을 검증한다."
+      "acceptance": "Windows에서 1.1.1 최초 인계와 버튼 탑재판 사이의 업데이트, 양 프로세스 재실행, 연구 상태 복원과 실패 롤백을 검증한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-combo-runtime",
+        "designCommit": "7952c703df824f3991d712af2db803f38e146543",
+        "status": "VERIFIED",
+        "scope": "앱 내 원클릭 업데이트 및 최초 전환"
+      },
+      "implementation": {
+        "branch": "codex/ai-combo-runtime",
+        "commit": "0b6c0e0814e99888a2535a6914da59c0502ed67f",
+        "version": "1.2.0",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353",
+          "https://github.com/Sonjuwan/card-duel/blob/98c95e6f10f2e074ee29671c9c6d3aac325b6534/docs/research/2026-12-11-combo-runtime.md"
+        ]
+      },
+      "verification": "공식 채널 조회와 새 버전 및 변경점 표시를 연결했다. 호스팅 Windows에서 1.1.1 최초 전환, 1.2.0→시험판 1.2.1 원클릭 설치·재실행·호환 재개, 3종 실패 복구와 중복 방지를 확인했다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-120"
     },
     {
       "id": "T183",

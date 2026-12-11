@@ -130,3 +130,14 @@ RC의 초반 첫 행동별 탐색 배정 독립 대진을 11:02:55.177 KST에 2,
 이번 인계 시험은 독립 승격을 판정할 표본으로 사용하지 않는다. 연구 기준 A와 정식판 챔피언을 유지한다. 실물 Windows 노트북의 설치·장시간 지연과 사용자 저장본은 미확인이다.
 
 1.1.0의 반복 시험에서 Windows가 상태 파일 교체를 일시 거부했다. 1.1.1에 원자적 교체 재시도를 넣고 호스팅 Windows Server 2025, Node v24.22.3에서 새 ZIP을 검증했다. 첫 A/B/C/D 대진 136경기 뒤 B의 예선 하락이 관측돼 A를 고정한 덱 단독 대진 128경기를 자동으로 골라 완료했다. 두 실험은 신규 264경기, 재사용 0경기였고 A 유지로 끝났다. 별도 저장·업데이트 시험은 3경기 재사용·신규 133경기와 중복 키 0을 확인했다. Linux의 실제 1.1.0 → 1.1.1 업데이트는 저장한 4경기를 유지하며 신규 132경기를 완료했다. [패키지와 집계 기록](https://github.com/Sonjuwan/card-duel/blob/cd85ab0/docs/research/2026-12-11-autonomous-handoff.md) · [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48743246214) · [실험 원장과 화면](https://github.com/Sonjuwan/card-duel/actions/runs/48743246214/artifacts/16500496509)
+
+
+## 12-11 Windows 1.2.0
+
+기획 `7952c703df824f3991d712af2db803f38e146543`, 배포 소스 `0b6c0e0814e99888a2535a6914da59c0502ed67f`, 연구 기록 `98c95e6f10f2e074ee29671c9c6d3aac325b6534`, 연구기 브랜치 `codex/ai-combo-runtime`다. 승인 v0.38.0 403종·D421을 사용했다. T178의 경과 시간 선택과 T179의 표준 4×4 교정, T181의 도적 미라클·사제 생명력 연계의 공개 정보 역할 판단과 저점 집계, T182의 공식 채널 자동 업데이트를 연결했다. 연구판의 체계가 바뀐 구 원장은 해당 실행본을 보존하고 새 표준 집계에서 분리했다.
+
+호스팅 Windows에서 1.1.1의 저장 경기 4건을 보존하며 최초 전환했다. 1.2.0에서 [업데이트] 한 번으로 시험판 1.2.1의 UI·작업 프로세스를 열어 신규 255경기와 재사용 9경기로 첫 실험을 끝냈다. 자동 선택한 덱 대진 128경기도 끝냈으며 키 중복은 없었다. 네트워크, ZIP 검증, 재실행 실패 복구를 확인했다. 사용자 Windows 실물과 디스크 부족 상황의 직접 시험은 남았다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48753738353) · [검증 산출물](https://github.com/Sonjuwan/card-duel/actions/runs/48753738353/artifacts/16504632407)
+
+독립 신규 832경기는 표준 384, 콤보 자연 192, 별도 저점 선별 256으로 구성했다. 후보 개선은 미판정이고 연구 기준 A를 유지한다. 정식 게임 AI 승격은 별도다. [항목별 상세 검증](https://github.com/Sonjuwan/card-duel/blob/98c95e6f10f2e074ee29671c9c6d3aac325b6534/docs/research/2026-12-11-combo-runtime.md)
+
+Windows 연구기 배포본의 SHA-256은 `1217ddb6e7f4da5f03bbb2e843f9247bb8ec309489a7aae3a979a5699bbdcce9`다. [공식 채널](https://github.com/Sonjuwan/card-duel/blob/codex/ai-combo-runtime/research-channel/latest.json) · [1.2.0 ZIP](https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.2.0.zip) · [1.1.1 최초 전환 CMD](https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/WAYRUNE-RESEARCH-TRANSITION.cmd)
