@@ -276,8 +276,8 @@
     }
   },
   "scopeRevision": {
-    "decisionId": "D477",
-    "status": "이전 전체 403종 분포는 역사 기록. 공용 목표 대조에는 D477 적용.",
+    "decisionId": "D479",
+    "status": "D477 공용 범위 및 D479 기본 포함 기준 적용. 기존 전체 카드풀 표는 이력.",
     "currentSource": "../expansion-card-distribution.json"
   }
 }

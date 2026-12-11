@@ -1,0 +1,104 @@
+{
+  "decisionId": "D479",
+  "policyStatus": "CONFIRMED",
+  "scope": "공용 수집 카드의 1~9코 분포에 기본을 포함한다. 각 비용에서 기본≥일반≥희귀≥영웅≥전설, 각 등급에서 1코부터 9코까지 비증가(동률 허용)를 목표로 하고 저·고비용 장수 격차를 완화한다. 0코·10코 이상은 별도 집계하고 직업 카드는 직업별로 분석한다.",
+  "source": "expansion-card-distribution.json",
+  "statusOfNumbers": "PROPOSED",
+  "observedByRarity": [
+    43,
+    54,
+    36,
+    24,
+    17
+  ],
+  "fixedPoolScenario": {
+    "rarityOrder": [
+      "basic",
+      "common",
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "countsCost1To9": [
+      [
+        7,
+        7,
+        5,
+        3,
+        2
+      ],
+      [
+        7,
+        7,
+        5,
+        3,
+        2
+      ],
+      [
+        7,
+        6,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        6,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        6,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        6,
+        3,
+        3,
+        2
+      ],
+      [
+        4,
+        4,
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        2,
+        2,
+        1
+      ]
+    ],
+    "netCommonToBasic": 6,
+    "implication": "기본 49·일반 48. D391의 기본판 9지역 각 일반 6종과 충돌. 지역별 보상 재배정 승인 필요."
+  },
+  "preserveRegionalSlotsAlternative": "현재 카드의 1~9코/특수 비용 구분과 135개 오리지널 슬롯을 유지하고 추가만 하면 공용 기본 11종 이상 필요(기본54·일반54). 합계 조건의 하한으로 개별 비용 배치 별도 검토.",
+  "basic2Candidates": [
+    {
+      "id": "lava_rager",
+      "name": "용암 정령",
+      "proposal": "3코 5/2 → 2코 3/2, 추가 효과 없음"
+    },
+    {
+      "id": "tower_mage",
+      "name": "그물추 투척병",
+      "proposal": "3코 2/4 → 2코 2/2. 전투의 함성으로 적 하수인 하나의 공격력 -1."
+    }
+  ],
+  "scopeOfApproval": "정책만 확정. 카드 이동·신규 제작·지역 슬롯·지급 조건은 미확정."
+}

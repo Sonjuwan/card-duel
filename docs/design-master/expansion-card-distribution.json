@@ -1,5 +1,5 @@
 {
-  "decisionId": "D477",
+  "decisionId": "D479",
   "status": "CONFIRMED",
   "reference": "release/v0.412.0:data/cards/v0.41.0.json",
   "totalCollectible": 178,
@@ -80,8 +80,8 @@
       1
     ]
   ],
-  "policy": "공용 분포는 활성 수집 가능 공용 카드만 집계한다. 1~9코를 비교하고 0코와 10코 이상은 별도로 표시한다. 직업 카드는 직업별로 분석한다. 기본판·확장팩 공통 적용. D466~D468 혼합 목표의 공용 분포 적용을 대체한다.",
-  "application": "표는 공용 현황이다. 새 확장팩 목표는 공용 규모와 등급 구성에 맞춰 검토한다. 기본 43종과 일반 54종의 총량 때문에 1~9코 모든 행에서 기본≥일반을 강제하는 것은 불가능하다. 개별 재배치는 별도 승인.",
+  "policy": "공용 수집 카드의 1~9코 분포에 기본을 포함한다. 각 비용에서 기본≥일반≥희귀≥영웅≥전설, 각 등급에서 1코부터 9코까지 비증가(동률 허용)를 목표로 하고 저·고비용 장수 격차를 완화한다. 0코·10코 이상은 별도 집계하고 직업 카드는 직업별로 분석한다.",
+  "application": "실측표는 D477 기준 현황이다. 확장팩은 해당 세트의 공용 수집 가능 카드만 사용하며 기본도 포함해 비교한다. 기본 등급을 별도 제공하지 않는 세트는 그 사실을 명시하고 세트 구조와 목표를 결정한다. 등급 총량·초기 지급·지역별 보상 슬롯 변경안은 별도 승인한다.",
   "v0412Implementation": {
     "T202": {
       "decisions": [
@@ -107,5 +107,9 @@
   },
   "referenceStatus": "OBSERVED",
   "scope": "neutral collectible",
-  "excludedClassCards": 225
+  "excludedClassCards": 225,
+  "observedViolations": {
+    "acrossRarity": 15,
+    "downCost": 14
+  }
 }
