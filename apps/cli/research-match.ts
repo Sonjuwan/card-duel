@@ -22,6 +22,14 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
+export function researchOpeningFloor(catalog:ResearchPool['catalog'],deck:Deck,startingHand:string[]) {
+  const early=(card:typeof catalog[string])=>card.kind==='minion'&&card.cost<=2;
+  const floor=deck.cards.map(id=>catalog[id]).filter(early).length>=6?'early-body':'first-three-turn-card';
+  const starts=startingHand.map(id=>catalog[id]);
+  const lowFloor=floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
+  return {floor,lowFloor};
+}
+
 export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false,compareTimedFallback=false) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
@@ -31,11 +39,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     seats:seat===0?[mine,theirs]:[theirs,mine],
   }:{})});
   const startingHand=state.players[seat].hand.map(card=>card.cardId);
-  const starts=startingHand.map(id=>pool.catalog[id]);
-  const curve=candidate.cards.map(id=>pool.catalog[id]);
-  const early=(card:typeof starts[number])=>card.kind==='minion'&&card.cost<=2;
-  const floor=curve.filter(early).length>=6?'early-body':'first-three-turn-card';
-  const lowFloor=floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
+  const {floor,lowFloor}=researchOpeningFloor(pool.catalog,candidate,startingHand);
   const times:number[]=[];
   const clearTurns=new Set<number>();
   const ownEndTurns=ownFeatured||trackOwnEndDamage?new Set<number>():undefined;

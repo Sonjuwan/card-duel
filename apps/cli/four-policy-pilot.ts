@@ -1,7 +1,7 @@
 import {appendFileSync,closeSync,existsSync,openSync,readFileSync,truncateSync,unlinkSync,writeFileSync} from 'node:fs';
 import {setImmediate} from 'node:timers/promises';
 import {approvedEncounters,checkResearchDeck,hash,readPool,researchDeck} from './research-pool.ts';
-import {arms,runResearchMatch,settings} from './research-match.ts';
+import {arms,researchOpeningFloor,runResearchMatch,settings} from './research-match.ts';
 import type {Arm} from './research-match.ts';
 import {canMarkOwnEndRemoval,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
 import {createGame,HERO_CLASSES} from '../../packages/engine/src/index.ts';
@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','ptdfl','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -32,7 +32,8 @@ const deeperOpponent=phase==='pkw';
 const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207247},pkk:{arm:'K',seed:219909097}} as const;
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
-const timedFallbackAgainstDrawPolicy=phase==='ptdfc';
+const timedFallbackLowOpening=phase==='ptdfl';
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackLowOpening;
 const fixedOpponent=timedFallbackAgainstDrawPolicy?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
 if(ownEndDevelopment&&(mode!=='development'||repeats!==9||seedBase!==228104279))throw Error('Use the registered own-end development plan.');
@@ -49,7 +50,7 @@ const timedRemovalHoldout=phase==='ptd';
 const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy;
 if(timedFallbackDevelopment&&(mode!=='development'||repeats!==18||seedBase!==301707499))
   throw Error('Use the registered timed removal fallback development plan.');
-if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackAgainstDrawPolicy?321309817:310905119)))
+if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackLowOpening?339807113:timedFallbackAgainstDrawPolicy?321309817:310905119)))
   throw Error('Use the registered timed removal fallback holdout.');
 if(timedRemoval&&!timedRemovalHoldout&&!timedFallbackStudy&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');
@@ -129,6 +130,17 @@ if(timedRemoval){
       scene.candidate.cards[slot.index]=source.id;
     }
     checkResearchDeck(pool,scene.candidate);
+    if(timedFallbackLowOpening){
+      // Freeze a pre-mulligan low opening before any policy runs.
+      const dealSeeds=Array.from({length:256},(_,attempt)=>(seedBase+Math.imul(1+index*256+attempt,2654435761))>>>0);
+      const eligible=dealSeeds.find(seed=>([0,1] as const).some(seat=>{
+        const decks:[Deck,Deck]=seat===0?[scene.candidate,scene.opponent]:[scene.opponent,scene.candidate];
+        const hand=createGame(pool.catalog,decks,{seed,firstPlayer:0}).players[seat].hand.map(card=>card.cardId);
+        return researchOpeningFloor(pool.catalog,scene.candidate,hand).lowFloor;
+      }));
+      if(eligible===undefined)throw Error('No low opening in the registered seed block.');
+      scene.seed=eligible;
+    }
     if(timedRemovalHoldout||timedFallbackStudy)continue;
     if(!timedRemovalNatural){
       scene.ownFeatured=source.id;
@@ -188,6 +200,7 @@ const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
 }));
 const identity={pool:pool.info,mode,phase,seedBase,repeats,settings,regional:regional?.hash,
   ...(registered||timedFallbackAgainstDrawPolicy?{fixedOpponent,deckSeedBase}:{}),
+  ...(timedFallbackLowOpening?{selectLowOpening:true}:{}),
   runner:hash(Buffer.concat(['four-policy-pilot.ts','research-match.ts','research-pool.ts'].map(file=>readFileSync(new URL(file,import.meta.url))))),
   fixtures:hash(JSON.stringify(jobs)),miracle:miracleStatus};
 const planHash=hash(JSON.stringify(identity));
@@ -260,7 +273,7 @@ function compare(next:string,previous:string,input:Row[],low=false){
     interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
 }
 const contrasts=mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
-  :timedRemoval?[['TD','K']]:ownEndDamage?[['EOD','K']]:ownEndDevelopment?[['EO','K']]:phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:visibleClear?[['K','P']]
+  :timedFallbackStudy?[['TF','TD']]:timedRemoval?[['TD','K']]:ownEndDamage?[['EOD','K']]:ownEndDevelopment?[['EO','K']]:phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:visibleClear?[['K','P']]
   :[['B','A'],['C','A'],['D','B'],['D','C']];
 const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
   ...compare(a,b,rows),low:compare(a,b,rows,true),cpu:compare(a,b,commonRows),
