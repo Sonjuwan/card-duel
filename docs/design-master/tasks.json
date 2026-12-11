@@ -5788,6 +5788,15 @@
       "status": "REQUESTED",
       "doc": "cards/d465-high-cost-roster.json",
       "acceptance": "카드 ID·소유·저장 덱·진행 경기 호환, 소환물·효과·기본 비용 피해·공격력 감소 만료 및 최신 403종 분포 검증. 비용 상승만을 이유로 덱을 경량화하지 않는다."
+    },
+    {
+      "id": "T202",
+      "decisionId": "D466",
+      "area": "카드 분포",
+      "title": "양방향 분포 역전 해소 및 저·고비용 격차 완화",
+      "status": "REQUESTED",
+      "doc": "cards/d466-cost-rarity-policy.json",
+      "acceptance": "D465 기준 전체 인접 칸 역전을 추적하고 단계별 후보의 분포·역할·덱 영향을 비교한다. 수치 목표·개별 카드 패치는 별도 승인."
     }
   ]
 }
