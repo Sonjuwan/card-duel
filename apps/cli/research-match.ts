@@ -1,5 +1,5 @@
 import {comboOpening,comboPressure,comboRoles,comboUse} from '../../packages/engine/src/bot-research-combo.ts';
-import type {ComboPlan} from '../../packages/engine/src/bot-research-combo.ts';
+import type {ComboPlan,ComboTuning} from '../../packages/engine/src/bot-research-combo.ts';
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
 import type {Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
 import type {BotOptions} from '../../packages/engine/src/bot-profile.ts';
@@ -9,15 +9,15 @@ import type {ResearchPool} from './research-pool.ts';
 export const arms=['A','B','C','D'] as const;
 export type Arm=typeof arms[number]|'P';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
-export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false,combo?:ComboPlan):BotOptions {
+export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false,combo?:ComboPlan,tuning?:ComboTuning):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile,...(endTurnD421||arm==='P'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P')return common;
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
-  return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,...(arm==='B'||arm==='D'?{combo}:{}),
+  return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,...(arm==='B'||arm==='D'?{combo,comboTuning:tuning}:{}),
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,combo?:ComboPlan) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,combo?:ComboPlan,tuning?:ComboTuning,reference?:ComboTuning) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -40,13 +40,13 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const view=getPlayerView(state,actor);
     const start=performance.now();
     const before=sampleCalls;
-    const mode=actor===seat?arm:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421,actor===seat?combo:undefined);
+    const mode=actor===seat?arm:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421,actor===seat?combo:undefined,actor===seat?tuning:undefined);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
     if(actor===seat){
       times.push(performance.now()-start);opportunities++;
       if(arm!=='A'&&!firstDifference){
         const diagnosticStart=process.threadCpuUsage();
-        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
+        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,reference?'B':'A',decks[actor],undefined,endTurnD421,reference?combo:undefined,reference))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         const cardName=(action:typeof base)=>{
           const id=action?.type==='playCard'?action.instanceId:action?.type==='attack'?action.attackerId:undefined;
@@ -54,7 +54,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
           return card?pool.catalog[card.cardId]?.name:undefined;
         };
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          fromCard:cardName(base),toCard:cardName(decisions[0]),reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          fromCard:cardName(base),toCard:cardName(decisions[0]),reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':sampleCalls>before?'draw sampled; other enabled factors may contribute':tuning?'combo-role tuning':'card-use adjustment'};
       }
     }
     for(const decision of decisions){

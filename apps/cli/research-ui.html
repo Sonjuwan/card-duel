@@ -16,7 +16,8 @@ button[type=submit]{background:var(--accent);color:#251c10;font-weight:700;borde
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .panel{margin:0 0 14px}
 .panel h2{margin-bottom:9px}.panel p+p{margin-top:6px}progress{accent-color:var(--accent);width:100%;height:13px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:8px;text-align:left;border-bottom:1px solid var(--line)}
-tr:last-child td{border-bottom:0}a{color:var(--accent)}#error{color:#ffb6a6}details{margin-top:8px;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}a{color:var(--accent)}#error,#github-error{color:#ffb6a6}details{margin-top:8px;overflow-wrap:anywhere}
+input.github-field{width:min(100%,360px)}#github-form>label{margin:8px 0}#github-links{margin-bottom:0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:18px 12px}}
 </style>
 <script src="/app.js" defer></script>
@@ -33,6 +34,22 @@ tr:last-child td{border-bottom:0}a{color:var(--accent)}#error{color:#ffb6a6}deta
 <label>실험 한도<input name="experiments" type="number" min="1" max="30" value="8" required></label>
 <button type="submit" id="start">연구 시작</button><button type="button" id="stop" disabled>저장 후 중지</button>
 </form><p id="error" role="alert"></p></section>
+<section class="panel"><h2>비공개 GitHub 동기화</h2>
+<p id="github-state" role="status">연결하면 저장한 실험을 자동으로 올립니다.</p>
+<p id="github-error" role="alert"></p>
+<button type="button" id="github-connect">GitHub 연결</button>
+<button type="button" id="github-retry" hidden>지금 동기화</button>
+<form id="github-form" hidden>
+<p>GitHub에서 대상 비공개 저장소 하나와 Contents 읽기·쓰기를 선택해 승인한 뒤, 발급한 토큰을 한 번 입력하세요.</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new?name=Wayrune%20Research&amp;contents=write&amp;description=Sync%20completed%20research%20in%20one%20private%20repository" target="_blank" rel="noopener noreferrer">GitHub에서 저장소 승인 열기</a></p>
+<label>소유자/저장소<input class="github-field" id="github-repository" name="repository" required placeholder="소유자/비공개-연구" maxlength="140" spellcheck="false"></label>
+<label>승인 토큰<input class="github-field" name="credential" type="password" required autocomplete="off" maxlength="270"></label>
+<button type="submit" id="github-save">연결 저장</button>
+</form>
+<ul id="github-links"></ul>
+<details><summary>ChatGPT·Codex에서 결과 읽기</summary>
+<p>각 서비스의 GitHub 연결 설정에서 이 비공개 저장소를 선택해 읽기 접근을 허용하세요. 채팅에 저장소 이름과 실험 링크를 알려주면 분석할 수 있습니다.</p></details>
+</section>
 <div class="grid">
 <section class="panel"><h2>현재 실험</h2><p id="current">대기</p><progress id="games" value="0" max="1"></progress><p id="progress" class="muted"></p><p id="remaining"></p><p id="save"></p></section>
 <section class="panel"><h2>후속 선택</h2><p id="next">대기</p><p id="reason" class="muted"></p><details><summary>고려한 대안</summary><ul id="alternatives"></ul></details></section>

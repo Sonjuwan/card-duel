@@ -7,7 +7,7 @@ const program = JSON.parse(readFileSync(new URL('../../research-program.json', i
 export const programVersion = program.version;
 export const hash = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 const root = new URL('../../', import.meta.url);
-const bundled = {catalog:new URL('data/cards/v0.38.0.json',root),roster:new URL('data/designs/dec10-base/roster-v0.38.0.json',root)};
+const bundled = {catalog:new URL('data/cards/v0.39.0.json',root),roster:new URL('data/designs/dec10-base/roster-v0.39.0.json',root)};
 const engine = new URL('packages/engine/src/',root);
 const fingerprint = (files: URL[]) => hash(files.map(file=>hash(readFileSync(file))).join('\n'));
 export const rulesHash = fingerprint(readdirSync(engine).filter(name=>name.endsWith('.ts')&&!/^bot(?:-.*)?\.ts$/.test(name)).sort().map(name=>new URL(name,engine)));

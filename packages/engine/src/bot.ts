@@ -251,7 +251,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const pool=settings.research?.knownDrawPool;
   const sampleable=!!pool?.length&&pool.length===ownDeck.length&&pool.every(id=>s.catalog[id])
     &&view.opponent.secretCount===0;
-  const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a)+(settings.research.combo?comboUse(before,after,actor,a,settings.research.combo).bonus:0):0;
+  const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a)+(settings.research.combo?comboUse(before,after,actor,a,settings.research.combo,settings.research.comboTuning).bonus:0):0;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
     // Real-time clients may have unusually many targets on a full board. A

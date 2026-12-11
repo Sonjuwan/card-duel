@@ -6,6 +6,7 @@ import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {setTimeout} from 'node:timers/promises';
 import {autonomousStatus,canResumeAutonomous} from './research-autonomous.ts';
+import {researchSync} from './research-github.mjs';
 import {validateBudget} from './research-budget.mjs';
 import {installOnline,newerVersion,requestSavedStop,updateSource} from './research-online.mjs';
 
@@ -15,8 +16,11 @@ const script=readFileSync(new URL('research-ui-browser.js',import.meta.url));
 const program=JSON.parse(readFileSync(new URL('../../research-program.json',import.meta.url),'utf8')).version;
 const errorText=error=>error instanceof Error?error.message:String(error);
 
-export function startResearchUI({root=process.cwd(),session='wayrune-research-session',noOpen=false,source=updateSource(),resume,relaunch}={}){
+export function startResearchUI({root=process.cwd(),session='wayrune-research-session',noOpen=false,source=updateSource(),resume,relaunch,syncOptions}={}){
   const progress=resolve(root,session),token=randomBytes(24).toString('hex'),lock=join(progress,'research.lock');
+  const sync=researchSync(progress,syncOptions);
+  const syncTimer=setInterval(()=>void sync.tick(),6000).unref();
+  void sync.tick();
   const installLock=join(root,'research-install','online-update.lock');
   let run,workerError='',stopQueued=false, notice='',updating=false,upgrade={state:'준비'};
   function stop(){
@@ -63,13 +67,23 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
         res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});res.end(script);return;
       }
       if(req.method==='GET'&&req.url==='/status'){
-        return json(200,{...autonomousStatus(progress),program,launching:!!run,workerError,notice,session:progress,updating,upgrade});
+        return json(200,{...autonomousStatus(progress),program,launching:!!run,workerError,notice,session:progress,updating,upgrade,sync:sync.status()});
       }
       if(req.method==='GET'&&req.url==='/updates'){
         const info=await source.latest();
         return json(200,{current:program,latest:info.version,changes:info.changes,available:newerVersion(info.version,program)});
       }
       if(req.method!=='POST'||req.headers['x-wayrune-token']!==token)return json(404,{error:'요청을 찾을 수 없습니다.'});
+      if(req.url==='/github/connect'){
+        let body='';
+        for await(const chunk of req){body+=chunk;if(body.length>2048)return json(413,{error:'요청이 너무 큽니다.'});}
+        try{
+          const {repository,credential}=JSON.parse(body);
+          await sync.connect(repository,credential);
+          return json(202,{ok:true});
+        }catch(error){return json(400,{error:errorText(error)});}
+      }
+      if(req.url==='/github/retry'){void sync.tick();return json(202,{ok:true});}
       if(req.url==='/stop'){stop();return json(202,{ok:true});}
       if(req.url==='/update'){
         if(updating||upgrade.url)return json(409,{error:'이미 업데이트를 요청했습니다.'});
@@ -93,7 +107,7 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
   });
   const onInterrupt=()=>{if(run)stop();else server.close();};
   process.on('SIGINT',onInterrupt);
-  server.on('close',()=>{clearInterval(timer);process.off('SIGINT',onInterrupt);});
+  server.on('close',()=>{clearInterval(timer);clearInterval(syncTimer);sync.close();process.off('SIGINT',onInterrupt);});
   server.listen(0,'127.0.0.1',()=>{
     const url=`http://127.0.0.1:${server.address().port}/`;
     console.log('WAYRUNE research UI '+url);

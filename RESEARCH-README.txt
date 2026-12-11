@@ -1,4 +1,4 @@
-WAYRUNE AI Research 1.2.0
+WAYRUNE AI Research 1.3.0
 Windows with Node.js 24.x. The local research run needs no npm install or API key.
 
 Existing 1.1.1: place the one-time WAYRUNE-RESEARCH-TRANSITION.cmd in the
@@ -32,3 +32,17 @@ The manual checksum inspector and apply commands remain available.
 
 This research program uses the approved 403-card roster; research results
 do not change the public game AI.
+
+GitHub sync: in the dashboard click [GitHub 연결]. Open the GitHub
+approval link and create a fine-grained token for the one selected private
+repository, with Contents read/write. Enter the repository and token once.
+The token is stored with Windows CurrentUser DPAPI. Completed experiments
+are stored locally first and sync in the background while the dashboard is
+running. A pending result is resumed automatically after restart. Grant
+read access to this private repository separately in ChatGPT or Codex.
+The dashboard shows its repository and links to the hash-verified commits.
+
+With the v0.39.0 card pool the 1.2.0 journal stays in its original directory.
+[연구 시작] starts or resumes the compatible campaign. Verified old
+development results can seed a new judgment candidate. Independent results
+and seeds are excluded from candidate tuning, and promotion remains separate.

@@ -15,6 +15,7 @@ import type {Arm} from './research-match.ts';
 import {analyze,compare} from './research-evidence.ts';
 import type {Batch,Match} from './research-evidence.ts';
 import {atomic,selectPool} from './research-session.ts';
+import {chooseTuning} from './research-tuning.ts';
 import {candidates,captions,choose,gate,judge,source} from './research-planner.ts';
 import type {Decision,Estimate,Finding} from './research-planner.ts';
 
@@ -23,30 +24,30 @@ const allStyles=standardStyles;
 const homeHeroes=['hunter','druid','priest','warlock'] as const;
 const awayHeroes=['rogue','paladin','warrior','mage'] as const;
 const transposedHeroes=['shaman','hunter','mage','druid'] as const;
-const scienceVersion=2;
-const density={baseline:1,replay:2,extend:4,deck:2,cross:2,transfer:4,independent:16};
+const scienceVersion=3;
+const density={baseline:1,replay:2,extend:4,deck:2,cross:2,transfer:4,independent:16,tune:1,confirm:16};
 const forecastMicros=2_000_000; // Conservative allowance, actual use governs stopping.
-const gameVersion='v0.409.0';
+const gameVersion='v0.410.0';
 export {defaultBudget};
 type Fixture={seed:number;style:string;combo?:'spell-chain'|'health-conversion';deck:Deck;opponent:Deck;variant?:Deck};
 type Plan={version:number;id:string;parentId:string|null;source:string;hash:string;decision:Decision;createdAt:string;
   pool:{id:string;catalogHash:string;rosterHash:string;rulesHash:string;policyHash:string}; fixture:Fixture[];
   cells:{cell:string;arm:Arm;useVariant:boolean}[];mode:'development'|'independent';baseline:'A';opponent:'A';
   settings:typeof settings;gate:typeof gate;stopConditions:readonly string[];expectedGames:number;expectedCpuMicros:number;
-  startBudget:Budget;previousJournal?:string; replay?:{parent:string;game:number};};
+  startBudget:Budget;programVersion?:string;cardVersion?:string;runnerHash?:string;rulesVersion?:string;previousJournal?:string; replay?:{parent:string;game:number};};
 type Summary=Finding & {id:string;parentId:string|null;planHash:string;journalHash:string;endedAt:string;startedAt:string;
   decision:Decision;newGames:number;reused:number;cpuMicros:number;elapsedMs:number;verdict:string;policy:'A';
-  firstChange:Match['firstDifference']|null;cohorts:Record<string,unknown>;contrasts:Record<string,Estimate>;crossInteraction:number|null;replay:unknown;};
-type Campaign={seedRoot:number;version:number;pool:Plan['pool'];runner:string};
+  parentChange?:Match['firstDifference']|null;firstChange:Match['firstDifference']|null;cohorts:Record<string,unknown>;contrasts:Record<string,Estimate>;crossInteraction:number|null;replay:unknown;};
+type Campaign={seedRoot:number;legacyPool?:string;legacyCount?:number;version:number;pool:Plan['pool'];runner:string};
 const threadCpu=(start:NodeJS.CpuUsage)=>{const used=process.threadCpuUsage(start);return used.user+used.system;};
 const poolIdentity=(pool:ResearchPool)=>({id:pool.id,catalogHash:pool.info.catalogHash,rosterHash:pool.info.rosterHash,
   rulesHash:pool.info.rulesHash,policyHash:pool.info.policyHash});
 function runnerIdentity(){
-  const names=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts','research-pool.ts','research-decks.ts','research-budget.mjs'];
+  const names=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts','research-pool.ts','research-decks.ts','research-budget.mjs','research-tuning.ts'];
   return hash(Buffer.concat(names.map(name=>readFileSync(new URL(name,import.meta.url)))));
 }
 function savedFolder(root:string,id:string){return join(root,'environments',id);}
-function workFolder(root:string,id:string){return join(savedFolder(root,id),'autonomous-v2');}
+function workFolder(root:string,id:string){return join(savedFolder(root,id),'autonomous-v3');}
 function paths(root:string,id:string){
   const folder=savedFolder(root,id);
   return {catalog:join(folder,'catalog.json'),roster:join(folder,'roster.json')};
@@ -54,12 +55,13 @@ function paths(root:string,id:string){
 function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:Decision,parents:Plan[],ready:Deck[]){
   const repeat=density[decision.kind];
   const reuse=decision.kind==='extend'||decision.kind==='replay';
-  const fresh=decision.kind==='transfer'||decision.kind==='independent';
+  const sealed=decision.kind==='independent'||decision.kind==='confirm';
+  const fresh=decision.kind==='transfer'||sealed;
   const prior=parents.flatMap(p=>p.fixture);
   const deckCode=(deck:Deck)=>hash(JSON.stringify([deck.heroClass,[...deck.cards].sort()]));
   const possibleDecks=new Set(prior.flatMap(f=>[f.deck,f.opponent,f.variant].flatMap(deck=>deck?[deckCode(deck)]:[])));
   const allowed=(deck:Deck,exclude?:Deck)=>!(exclude&&deckCode(deck)===deckCode(exclude))&&
-    (decision.kind!=='independent'||!possibleDecks.has(deckCode(deck)));
+    (!sealed||!possibleDecks.has(deckCode(deck)));
   const roles=new Map<string,ReturnType<typeof cardRoles>>();
   function role(id:string){
     let value=roles.get(id);
@@ -102,16 +104,16 @@ function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:
       ?earlier?.variant??deck(original.heroClass,style,seedAt(i*137+3000),original):undefined;
     return Array.from({length:repeat},(_,n)=>({style:name,seed:seedAt((i*4+j)*1024+n),deck:original,opponent,variant}));
   }));
-  if(decision.kind==='baseline'||decision.kind==='independent'){
+  if(decision.kind==='baseline'||sealed||decision.kind==='tune'){
     for(const [k,kind] of comboKinds.entries()){
       let own=comboDeck(pool,kind,seedAt(10100+k));
-      if(decision.kind==='independent'){
+      if(sealed){
         for(let i=1;i<=64&&possibleDecks.has(deckCode(own));i++)own=comboDeck(pool,kind,seedAt(11100+k*64+i));
         if(possibleDecks.has(deckCode(own)))throw Error('개발과 다른 승인 콤보덱을 구성하지 못했습니다.');
       }
       for(const [j,style] of allStyles.entries()){
         const opponent=deck(fresh?transposedHeroes[j]:j===3?'druid':awayHeroes[j],style,seedAt(j*41+2000));
-        const repetitions=decision.kind==='independent'?repeat:2;
+        const repetitions=sealed?repeat:2;
         for(let n=0;n<repetitions;n++)fixtures.push({style:kind+'/'+style,seed:seedAt((k*4+j)*1024+64+n),
           deck:own,opponent,combo:k===0?'spell-chain':'health-conversion',variant:undefined});
       }
@@ -126,7 +128,7 @@ function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:
 }
 function plansIn(work:string):Plan[]{
   if(!existsSync(work))return [];
-  return readdirSync(work).filter(name=>/^study-\d{4}$/.test(name)&&existsSync(join(work,name,'plan.json'))).sort()
+  return readdirSync(work).filter(name=>/^study-\d{4,}$/.test(name)&&existsSync(join(work,name,'plan.json'))).sort()
     .map(name=>{
       const plan=read<Plan>(join(work,name,'plan.json'));
       const {hash:stored,...frozen}=plan;
@@ -135,6 +137,8 @@ function plansIn(work:string):Plan[]{
     });
 }
 function namedCells(decision:Decision):Plan['cells']{
+  if(decision.kind==='tune'||decision.kind==='confirm')return [{cell:'A',arm:'A',useVariant:false},
+    {cell:'R',arm:'B',useVariant:false},{cell:'T',arm:'B',useVariant:false}];
   if(decision.kind==='deck')return [{cell:'S00',arm:'A',useVariant:false},{cell:'S10',arm:'A',useVariant:true}];
   if(decision.kind==='cross')return [
     {cell:'S00',arm:'A',useVariant:false},{cell:'S10',arm:'A',useVariant:true},
@@ -148,6 +152,12 @@ function jobsFor(plan:Plan){
   })));
 }
 type Job=ReturnType<typeof jobsFor>[number];
+function researchGame(pool:ResearchPool,plan:Plan,job:Job){
+  const deck=job.useVariant?job.fixture.variant!:job.fixture.deck;
+  const tuning=job.cell==='T'?plan.decision.tuning:job.cell==='R'?plan.decision.parent?.tuning:undefined;
+  const reference=job.cell==='T'?plan.decision.parent?.tuning:undefined;
+  return runResearchMatch(pool,job.fixture.seed,deck,job.fixture.opponent,job.seat,job.arm,undefined,true,job.fixture.combo,tuning,reference);
+}
 const gameName=(i:number)=>String(i).padStart(6,'0')+'.json';
 function gameRows(folder:string,jobs:Job[]){
   const names=readdirSync(folder).filter(name=>/^\d{6}\.json$/.test(name)).sort();
@@ -167,40 +177,78 @@ function summarize(plan:Plan,rows:Match[],reused:number,extra:unknown):Summary{
   const jobs=jobsFor(plan),batches:(Batch&{combo?:Fixture['combo']})[]=plan.fixture.map(({style,seed,combo})=>({seed,style,combo,matches:[]}));
   rows.forEach((row,index)=>batches[jobs[index].group].matches.push(row));
   const sealed=plan.mode==='independent';
+  const tuned=plan.decision.kind==='tune'||plan.decision.kind==='confirm';
   const comparable=batches.filter(batch=>batch.style!=='inherited'&&!batch.combo);
   const cohorts=Object.fromEntries(comboKinds.flatMap(kind=>{
     const group=batches.filter(batch=>batch.style.startsWith(kind+'/'));
     if(!group.length)return [];
     return [[kind,{fixtures:group.length,verdict:'미판정',
-      evidence:plan.cells.filter(cell=>cell.arm!=='A'&&cell.arm!=='P').map(cell=>analyze(group,cell.arm as 'B'|'C'|'D',cell.cell,'A',sealed)),
-      observations:Object.fromEntries([...Map.groupBy(group.flatMap(batch=>batch.matches),m=>m.arm)].map(([arm,matches])=>[arm,{
+      evidence:plan.cells.filter(cell=>tuned?cell.cell==='T':cell.arm!=='A'&&cell.arm!=='P').map(cell=>analyze(group,cell.arm as 'B'|'C'|'D',cell.cell,'A',sealed)),
+      ...(tuned?{parentComparison:compare(group,'T','R',{sealed}),parentLow:compare(group,'T','R',{sealed,low:true})}:{}),
+      observations:Object.fromEntries([...Map.groupBy(group.flatMap(batch=>batch.matches),m=>tuned?m.cell:m.arm)].map(([arm,matches])=>[arm,{
         spentWithoutPurpose:sum(matches.map(m=>m.combo?.spentWithoutPurpose??0)),
         answeredDanger:sum(matches.map(m=>m.combo?.answeredDanger??0)),
         passedWithSurvival:sum(matches.map(m=>m.combo?.passedWithSurvival??0)),
         diedAfterHolding:sum(matches.map(m=>m.combo?.diedAfterHolding??0))}])),
-      firstChange:group.flatMap(batch=>batch.matches).find(row=>row.firstDifference)?.firstDifference??null}]];
+      firstChange:group.flatMap(batch=>batch.matches).find(row=>(!tuned||row.cell==='T')&&row.firstDifference)?.firstDifference??null}]];
   }));
   const cross=plan.decision.kind==='cross';
   const evaluations=plan.decision.kind==='baseline'?candidates:[plan.decision.candidate];
-  const evidence=plan.decision.kind==='deck'?[]:evaluations.map(c=>analyze(comparable,c,cross?'S01':c,cross?'S00':'A',sealed));
+  const evidence=tuned?[analyze(comparable,'B','T','A',sealed)]:plan.decision.kind==='deck'?[]:evaluations.map(c=>analyze(comparable,c,cross?'S01':c,cross?'S00':'A',sealed));
   const deckEffect=plan.decision.kind==='deck'||cross?compare(comparable,'S10','S00'):null;
   const crossGroups=cross?comparable.map(batch=>({...batch,matches:batch.matches.map(row=>{
     const other=batch.matches.find(m=>m.seat===row.seat&&m.cell===(row.cell==='S11'?'S10':'S00'));
     return row.cell==='S11'||row.cell==='S01'?{...row,score:row.score===null||other?.score==null?null:(row.score-other.score+1)/2}:row;
   })})):null;
   const interaction=crossGroups?compare(crossGroups,'S11','S01').delta:null;
-  const requested=plan.decision.kind==='baseline'?[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]
+  const requested=tuned?[['T','A'],['T','R'],['R','A']]:plan.decision.kind==='baseline'?[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]
     :cross?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
     :plan.decision.kind==='deck'?[['S10','S00']]:[[plan.decision.candidate,'A']];
   const contrasts=Object.fromEntries(requested.map(([candidate,baseline])=>[
-    candidate+'−'+baseline,compare(comparable,candidate,baseline,{sealed})]));
+    candidate+'−'+baseline,compare(tuned?batches:comparable,candidate,baseline,{sealed})]));
+  const comboBatches=batches.filter(batch=>batch.combo);
+  if(tuned&&comboBatches.length){
+    contrasts['ComboT−R']=compare(comboBatches,'T','R',{sealed});
+    contrasts['LowT−R']=compare(comboBatches,'T','R',{sealed,low:true});
+  }
   const verdict=sealed?judge(evidence[0]):'미판정 · 기준 A 유지';
   return {kind:plan.decision.kind,candidate:plan.decision.candidate,id:plan.id,parentId:plan.parentId,planHash:plan.hash,
     journalHash:journalHash(rows),startedAt:plan.createdAt,endedAt:new Date().toISOString(),decision:plan.decision,newGames:rows.length-reused,reused,
     cpuMicros:sum(rows.map(row=>row.cpuSpent)),elapsedMs:sum(rows.map(row=>row.elapsedMs)),verdict,policy:'A',evidence,deckEffect,
+    parentChange:tuned?rows.find(row=>row.cell==='T'&&row.firstDifference)?.firstDifference??null:undefined,
     firstChange:rows.find((row,i)=>!jobs[i].fixture.combo&&row.firstDifference)?.firstDifference??null,cohorts,contrasts,crossInteraction:interaction===null?null:interaction*2,replay:extra};
 }
-const nextDecision=(results:Summary[])=>choose(results.at(-1),results);
+function validatedReports(work:string,plans:Plan[]){
+  const reports=plans.flatMap(plan=>existsSync(join(work,plan.id,'result.json'))?[read<Summary>(join(work,plan.id,'result.json'))]:[]);
+  if(reports.some((report,index)=>report.id!==plans[index]?.id||report.planHash!==plans[index].hash))
+    throw Error('완료 결과와 동결 계획의 순서가 다릅니다.');
+  return reports;
+}
+function previousCampaign(root:string,preferred?:string){
+  const home=join(root,'environments');
+  if(!existsSync(home))return;
+  const candidates=readdirSync(home).filter(id=>/^[a-f0-9]{64}$/.test(id)).map(id=>{
+    const work=join(home,id,'autonomous-v2'),plans=plansIn(work),reports=validatedReports(work,plans);
+    return {id,work,plans,reports};
+  }).filter(entry=>entry.reports.length&&(!preferred||entry.id===preferred));
+  candidates.sort((a,b)=>b.reports.at(-1)!.endedAt.localeCompare(a.reports.at(-1)!.endedAt));
+  return candidates[0];
+}
+function inheritDevelopment(legacy:ReturnType<typeof previousCampaign>){
+  if(!legacy)return [];
+  return legacy.reports.filter(row=>row.kind!=='independent').map(row=>{
+    const plan=legacy.plans.find(p=>p.id===row.id)!;
+    const rows=gameRows(join(legacy.work,plan.id,'games'),jobsFor(plan));
+    if(rows.length!==plan.expectedGames||journalHash(rows)!==row.journalHash)
+      throw Error('상속할 개발 원장 해시 또는 경기 수가 다릅니다.');
+    return row;
+  });
+}
+function nextDecision(results:Summary[],inherited:Summary[]){
+  const standard=results.filter(row=>row.kind!=='tune'&&row.kind!=='confirm');
+  if(inherited.length||results.some(row=>row.kind==='tune'))return chooseTuning([...inherited,...results],results);
+  return choose(standard.at(-1),standard)??chooseTuning(results,results);
+}
 export function canResumeAutonomous(root:string){
   const pointer=join(root,'active-pool.json');
   if(!existsSync(pointer))return false;
@@ -222,7 +270,7 @@ export function autonomousStatus(root:string){
   const locked=existsSync(join(root,'research.lock'));
   const state=(!locked&&progress?.state==='실행 중')?'저장 후 재개 대기':progress?.state??'준비';
   return {program:readPool().info.programVersion,approved:info,active:id,gameVersion,standardStyles,state,running:locked,progress,
-    latest,history,canResume:canResumeAutonomous(root),previousLedger:existsSync(join(savedFolder(root,id),'autonomous','campaign.json')),next:progress?.state==='완료'?null:progress?.next};
+    latest,history,canResume:canResumeAutonomous(root),previousLedger:existsSync(join(savedFolder(root,id),'autonomous','campaign.json'))||!!previousCampaign(root),next:progress?.state==='완료'?null:progress?.next};
 }
 
 export async function runAutonomous(root:string,budget:Budget=defaultBudget){
@@ -237,39 +285,44 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
     const bundled=readPool(),pointer=join(root,'active-pool.json');
     const previous=existsSync(pointer)?read<{id:string}>(pointer).id:undefined;
     const selected=previous?readPool(paths(root,previous)):bundled;
-    const pool=selected.id===previous||!previous?selected:bundled;
+    const pool=previous&&selected.id===previous&&selected.info.version!=='v0.38.0'?selected:bundled;
     if(pool.info.activeCards!==403)throw Error('이 실행기는 승인 403종 연구 환경에서 실행됩니다.');
     const saved=selectPool(root,pool,undefined,undefined,true);
     const ready=Object.values(saved.decks).filter(item=>item.state==='ready').map(item=>item.deck);
     const work=workFolder(root,pool.id);
     mkdirSync(work,{recursive:true});
     const config=join(work,'campaign.json');
-    if(!existsSync(config))atomic(config,{version:scienceVersion,pool:poolIdentity(pool),seedRoot:randomInt(1,0x100000000),runner:runnerIdentity()} satisfies Campaign);
+    if(!existsSync(config)){
+      const legacy=previousCampaign(root);
+      atomic(config,{version:scienceVersion,pool:poolIdentity(pool),seedRoot:randomInt(1,0x100000000),runner:runnerIdentity(),
+        ...(legacy?{legacyPool:legacy.id,legacyCount:legacy.reports.length}:{})} satisfies Campaign);
+    }
     const campaign=read<Campaign>(config);
     if(campaign.version!==scienceVersion||campaign.runner!==runnerIdentity()||JSON.stringify(campaign.pool)!==JSON.stringify(poolIdentity(pool)))
       throw Error('실험 코드가 달라졌습니다. 원장을 이어가려면 이전 프로그램으로 돌아가세요.');
     const start=performance.now(),cpu=process.threadCpuUsage();
+    const legacy=campaign.legacyPool?previousCampaign(root,campaign.legacyPool):undefined;
+    const inherited=inheritDevelopment(legacy?{...legacy,reports:legacy.reports.slice(0,campaign.legacyCount)}:undefined);
+    const reservedPlans=legacy?.plans??[];
     let completed=0;
     const remaining=()=>elapsedBudget(budget,performance.now()-start,threadCpu(cpu),completed,existsSync(stop));
     const stopReason=()=>remaining().reason;
     for(;;){
       const plans=plansIn(work);
-      const reports=plans.flatMap(plan=>existsSync(join(work,plan.id,'result.json'))?[read<Summary>(join(work,plan.id,'result.json'))]:[]);
-      if(reports.some((report,index)=>report.id!==plans[index]?.id||report.planHash!==plans[index].hash))
-        throw Error('완료 결과와 동결 계획의 순서가 다릅니다.');
+      const reports=validatedReports(work,plans);
       const previousPlan=plans.at(-1),parent=reports.at(-1);
       let plan=plans[reports.length];
-      const next=plan?.decision??nextDecision(reports);
+      const next=plan?.decision??nextDecision(reports,inherited);
       const reason=stopReason();
       if(reason||!next){
-        atomic(progressFile(work),{state:next?'저장됨':'완료',workerProgram:pool.info.programVersion,reason:reason??'승인 범위에 추가 후보가 없습니다.',
+        atomic(progressFile(work),{state:next?'저장됨':'완료',workerProgram:pool.info.programVersion,reason:reason??'개발 원장에서 반복 근거가 있는 새 판단 조정이 소진됐습니다. 연구 기준 A를 유지합니다.',
           policy:'A',completed,next,remaining:remaining(),current:plan?.id,latest:parent?.id,
           ...(plan?{stored:readdirSync(join(work,plan.id,'games')).filter(n=>/^\d{6}\.json$/.test(n)).length,total:plan.expectedGames}:{})});
         return;
       }
       if(!plan){
-        const fixture=pickFixtures(pool,campaign,plans.length,next,plans,ready);
-        const cells=namedCells(next),id='study-'+String(plans.length+1).padStart(4,'0');
+        const fixture=pickFixtures(pool,campaign,plans.length,next,[...reservedPlans,...plans],ready);
+        const cells=namedCells(next),id='study-'+String((campaign.legacyCount??0)+plans.length+1).padStart(4,'0');
         const expectedGames=fixture.length*cells.length*2;
         let replayIndex=-1;
         if(next.kind==='replay'&&previousPlan){
@@ -279,11 +332,12 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
           replayIndex=earlier.findIndex((job,index)=>eligible(job)&&rows[index].firstDifference);
           if(replayIndex===-1)replayIndex=earlier.findIndex(eligible);
         }
-        const frozen={version:scienceVersion,id,parentId:parent?.id??null,source,decision:next,createdAt:new Date().toISOString(),
-          pool:campaign.pool,fixture,cells,startBudget:budget,mode:next.kind==='independent'?'independent':'development',
+        const frozen={version:scienceVersion,id,parentId:next.parent?.id??parent?.id??null,source,decision:next,createdAt:new Date().toISOString(),
+          pool:campaign.pool,fixture,cells,startBudget:budget,mode:next.kind==='independent'||next.kind==='confirm'?'independent':'development',
+          programVersion:pool.info.programVersion,cardVersion:pool.info.version,runnerHash:campaign.runner,rulesVersion:'D421',
           baseline:'A',opponent:'A',settings,gate,expectedGames,expectedCpuMicros:expectedGames*forecastMicros,
           stopConditions:['사용자 저장 중지','경과 시간 한도','CPU 한도','이번 실행의 실험 한도'],
-          previousJournal:parent?.journalHash,
+          previousJournal:next.parent?.journal??parent?.journalHash,
           ...(replayIndex>=0&&previousPlan?{replay:{parent:previousPlan.id,game:replayIndex}}:{})} as const;
         plan={...frozen,hash:hash(JSON.stringify(frozen))};
         mkdirSync(join(work,id,'games'),{recursive:true});
@@ -299,8 +353,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
         if(!origin)throw Error('원래 장면의 계획을 찾을 수 없습니다.');
         const originalJobs=jobsFor(origin),original=originalJobs[plan.replay.game];
         const originalMatch=read<Match>(join(work,origin.id,'games',gameName(plan.replay.game)));
-        const result=runResearchMatch(pool,original.fixture.seed,original.useVariant?original.fixture.variant!:original.fixture.deck,
-          original.fixture.opponent,original.seat,original.arm,undefined,true,original.fixture.combo);
+        const result=researchGame(pool,origin,original);
         if(originalMatch.key!==original.key||JSON.stringify(result.firstDifference)!==JSON.stringify(originalMatch.firstDifference)
             ||result.score!==originalMatch.score)throw Error('재생 장면의 실제 행동이나 승점이 저장 근거와 다릅니다.');
         replay={parentId:origin.id,gameKey:original.key,seed:result.seed,seat:result.seat,decision:result.firstDifference??null,score:result.score,
@@ -317,9 +370,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
         const reason=stopReason();
         if(reason){checkpoint('저장됨',reason);return;}
         const job=jobs[i],startCpu=process.threadCpuUsage(),startWall=performance.now();
-        const deck=job.useVariant?job.fixture.variant!:job.fixture.deck;
-        checkResearchDeck(pool,deck);
-        const result=runResearchMatch(pool,job.fixture.seed,deck,job.fixture.opponent,job.seat,job.arm,undefined,true,job.fixture.combo);
+        const result=researchGame(pool,plan,job);
         const row={...result,key:job.key,cell:job.cell,cpuSpent:threadCpu(startCpu),elapsedMs:performance.now()-startWall};
         atomic(join(folder,gameName(i)),row);
         rows.push(row);
@@ -330,7 +381,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
       atomic(join(stage,'result.json'),result);
       completed++;
       atomic(progressFile(work),{state:'저장됨',workerProgram:pool.info.programVersion,latest:plan.id,policy:'A',stored:rows.length,total:jobs.length,
-        verdict:result.verdict,next:nextDecision([...reports,result]),remaining:remaining()});
+        verdict:result.verdict,next:nextDecision([...reports,result],inherited),remaining:remaining()});
     }
   }finally{
     process.off('SIGTERM',requestStop);process.off('SIGINT',requestStop);

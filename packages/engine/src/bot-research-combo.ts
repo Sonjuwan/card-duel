@@ -1,6 +1,7 @@
 import type {Action,Card,Catalog,GameState,PlayerId} from './types.ts';
 
 export type ComboPlan='spell-chain'|'health-conversion';
+export type ComboTuning=Readonly<{survival?:number;preserve?:number;fallback?:number}>;
 type Roles={starter:boolean;link:boolean;payoff:boolean;cycle:boolean;defense:boolean};
 export function comboRoles(card:Card,plan:ComboPlan):Roles{
   const effects=card.kind==='spell'?card.effects??[]:card.kind==='minion'?card.battlecry??[]:[];
@@ -28,7 +29,7 @@ export function comboPressure(own:Force,enemy:Force){
   const blockers=own.board.reduce((sum,minion)=>sum+(minion.keywords?.includes('taunt')?minion.health:0),0);
   return attack-blockers-own.health-own.armor;
 }
-export function comboUse(before:GameState,after:GameState,actor:PlayerId,action:Action,plan:ComboPlan){
+export function comboUse(before:GameState,after:GameState,actor:PlayerId,action:Action,plan:ComboPlan,tuning?:ComboTuning){
   const empty={bonus:0,spentWithoutPurpose:false,answeredDanger:false};
   if(action.type!=='playCard')return empty;
   const own=before.players[actor],enemy=before.players[actor===0?1:0],afterOwn=after.players[actor],afterEnemy=after.players[actor===0?1:0];
@@ -37,7 +38,10 @@ export function comboUse(before:GameState,after:GameState,actor:PlayerId,action:
   const card=before.catalog[instance.cardId],role=comboRoles(card,plan);
   const priorPressure=comboPressure(own,enemy),nextPressure=comboPressure(afterOwn,afterEnemy);
   const answeredDanger=priorPressure>=0&&nextPressure<0;
-  if(!role.starter&&!role.payoff)return {bonus:answeredDanger?.8:0,spentWithoutPurpose:false,answeredDanger};
+  if(!role.starter&&!role.payoff){
+    const develops=card.kind==='minion'&&card.cost<=3&&own.board.length<3&&afterOwn.board.length>own.board.length;
+    return {bonus:answeredDanger?.8+(tuning?.survival??0):develops?(tuning?.fallback??0):0,spentWithoutPurpose:false,answeredDanger};
+  }
   const useful=enemy.health-afterEnemy.health>0||enemy.board.length>afterEnemy.board.length||afterOwn.hand.length>=own.hand.length;
   const boardPartner=plan==='spell-chain'&&role.starter&&own.board.some(minion=>!minion.silenced&&comboRoles(before.catalog[minion.cardId],plan).payoff);
   const rest=own.hand.filter(item=>item.instanceId!==instance.instanceId).map(item=>before.catalog[item.cardId]);
@@ -51,5 +55,5 @@ export function comboUse(before:GameState,after:GameState,actor:PlayerId,action:
   const actualWindow=boardPartner||partner&&usableBody;
   const spending=card.kind==='spell'||role.payoff;
   const spentWithoutPurpose=spending&&!useful&&!actualWindow&&!answeredDanger&&after.phase!=='finished';
-  return {bonus:answeredDanger?1.15:actualWindow?.55:spentWithoutPurpose?(priorPressure>=0?-.2:-.9):0,spentWithoutPurpose,answeredDanger};
+  return {bonus:answeredDanger?1.15+(tuning?.survival??0):actualWindow?.55:spentWithoutPurpose?(priorPressure>=0?-.2:-.9-(tuning?.preserve??0)):0,spentWithoutPurpose,answeredDanger};
 }

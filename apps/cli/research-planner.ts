@@ -1,12 +1,14 @@
+import type {ComboTuning} from '../../packages/engine/src/bot-research-combo.ts';
+import type {Parent} from './research-tuning.ts';
 import type {Arm} from './research-match.ts';
 
 export type Candidate = Exclude<Arm,'A'|'P'>;
 export const candidates = ['B','C','D'] as const;
-export const kinds = ['baseline','replay','extend','deck','cross','transfer','independent'] as const;
+export const kinds = ['baseline','replay','extend','deck','cross','transfer','independent','tune','confirm'] as const;
 export type Kind = typeof kinds[number];
 export const captions: Record<Kind,string> = {
   baseline:'A/B/C/D 공통 대진',replay:'실제 판단 장면 재생과 노출 대진',extend:'짝표본 보강',deck:'덱 변경 단독',
-  cross:'덱과 판단 교차',transfer:'새 덱과 상성 전이',independent:'새 덱·시드 독립 심사',
+  cross:'덱과 판단 교차',transfer:'새 덱과 상성 전이',independent:'새 덱·시드 독립 심사',tune:'새 판단 후보 개발',confirm:'새 판단 후보 독립 심사',
 };
 const meanings: Record<Kind,string> = {
   baseline:'승인 카드풀의 A와 B/C/D를 동일 덱·상대에서 처음 측정합니다.',
@@ -16,6 +18,7 @@ const meanings: Record<Kind,string> = {
   cross:'동일 상대에서 기준 덱과 후보 덱에 기준 정책과 후보 정책을 교차합니다.',
   transfer:'상승과 퇴행이 발생한 유형에 새로운 생성 덱과 시드를 적용합니다.',
   independent:'개발에 사용하지 않은 덱·시드에서 사전에 고정한 기준을 적용합니다.',
+  tune:'개발 근거에서 새 후보를 만듭니다.',confirm:'새 후보를 미사용 덱과 시드에서 독립 심사합니다.',
 };
 export const source = '79decbc · D025/D027/D396/D407/D409/D414/D421 · I263';
 export type Estimate={pairs:number;delta:number|null;interval:[number,number]|null};
@@ -25,10 +28,10 @@ export type Evidence={
   opportunities:number; changed:number; observedGames:number; sampledGames:number;
   cpuRatio:number; proposedP95:number; baselineP95:number; completion:number;
 };
-export type Decision={kind:Kind;candidate:Candidate;reason:string;scope:string[];alternatives:{kind:Kind;reason:string}[]};
+export type Decision={kind:Kind;candidate:Candidate;reason:string;scope:string[];alternatives:{kind:Kind;reason:string}[];tuning?:ComboTuning;candidateHash?:string;generation?:number;parent?:Parent;problem?:keyof ComboTuning;expected?:string};
 export type Finding={kind:Kind;candidate:Candidate;evidence:Evidence[];deckEffect:Estimate|null};
 export const gate=Object.freeze({minPairs:50,minLowPairs:30,minMatchupPairs:16,minLower:.02,maxRegression:.10,
-  minCompletion:.98,maxCpuRatio:1.10,maxP95Ms:50,maxP95Ratio:1.25,familyAlpha:.05,independentCandidates:3});
+  minCompletion:.98,maxCpuRatio:1.10,maxP95Ms:50,maxP95Ratio:1.25,familyAlpha:.05,independentCandidates:6});
 
 export function judge(e:Evidence) {
   const enough=e.overall.pairs>=gate.minPairs&&e.low.pairs>=gate.minLowPairs

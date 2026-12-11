@@ -1,4 +1,4 @@
-import type {ComboPlan} from './bot-research-combo.ts';
+import type {ComboPlan,ComboTuning} from './bot-research-combo.ts';
 /** Tunable, interpretable evaluation coefficients. Evolution optimizes these
  * through complete legal games; no private data or external model is needed. */
 export const BOT_WEIGHT_KEYS=['health','lowHealth','criticalHealth','body','attack','durability','ability','keyword','weapon','hand','handQuality','secret','mana','overload','fatigue','pressure','initiative','trade','face'] as const;
@@ -33,5 +33,5 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
-  research?:{cardUse?:boolean;combo?:ComboPlan;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
+  research?:{cardUse?:boolean;combo?:ComboPlan;comboTuning?:ComboTuning;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
 }
