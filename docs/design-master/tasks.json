@@ -5468,12 +5468,24 @@
       "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130",
       "followUp": {
         "title": "1.4.2 · 콤보 저점 진단으로 중간 종료 보완",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "assignment": {
           "workshop": "코덱스 개발장 1",
           "branch": "codex/ai-research-continuation",
-          "designCommit": "207b71df2eba9040e41a99e694f1a699185ae263"
-        }
+          "designCommit": "207b71df2eba9040e41a99e694f1a699185ae263",
+          "status": "VERIFIED"
+        },
+        "implementation": {
+          "branch": "codex/ai-research-continuation",
+          "commit": "d1a95e252b4057bd8692379849126e4d186c2170",
+          "version": "1.4.2",
+          "deploymentCommit": "fa322a3e505ab8ce8da47c7e56c4053abe65bdf7",
+          "tests": [
+            "https://github.com/Sonjuwan/card-duel/actions/runs/48830462091",
+            "https://github.com/Sonjuwan/card-duel/blob/14adcba2ab870c06ede5daa452b1c36ef3d70acc/docs/research/2026-12-12-research-continuation.md"
+          ]
+        },
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-12-연구기-중간-종료-보완"
       }
     },
     {

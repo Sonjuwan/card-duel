@@ -159,3 +159,7 @@ D462/T198. 소스 `0b762be76f57e8bc92d8f40f2a20816df10d7f58`, 배포 `e7b4ae11dc
 호스팅 Windows는 구 대진 5경기를 보존하고 새 16상성 기준선 264경기·재사용 0건을 검증했다. 게시 대기와 손상 파일은 전환 없이 처리했고 같은 카드풀 확인은 연구 중단 없이 완료했다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48815607796) · [검증 산출물](https://github.com/Sonjuwan/card-duel/actions/runs/48815607796/artifacts/16539052690)
 
 ZIP SHA-256 `2cc301ba96eb3dd46e254b8dd0c10f2dc5bc93d582441d43dc054e1f6314922f`. 사용자 Windows 실기는 미확인이다. [공식 업데이트 채널](https://github.com/Sonjuwan/card-duel/blob/codex/ai-combo-runtime/research-channel/latest.json)
+
+## 12-12 연구기 중간 종료 보완
+
+Windows 호스팅에서 1.4.1 업데이트 후 저장 경기부터 이어 썼다. 불리한 시작 패 진단 두 대진에서 신규 324경기와 재사용 6경기를 검산했다. 기존 1.4.1 패키지의 원래 계획 해시와 경기 파일의 해시를 보존했다. 제한된 시드 탐색으로 찾은 불리한 시작 패를 실제로 대전하고 중지·재개와 후속 대진 자동 시작을 확인했다. 기존 설치에서 [업데이트]로 받을 수 있다. [호스팅 Windows](https://github.com/Sonjuwan/card-duel/actions/runs/48830462091) · [검증 기록](https://github.com/Sonjuwan/card-duel/blob/14adcba2ab870c06ede5daa452b1c36ef3d70acc/docs/research/2026-12-12-research-continuation.md) · [공식 다운로드](https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.4.2.zip)

@@ -4803,6 +4803,29 @@
           "사용자 Windows 실기와 study-0006 원본"
         ]
       },
+      "researchContinuation": {
+        "state": "WINDOWS_HOSTED_AND_LIVE_CHANNEL_VERIFIED",
+        "taskId": "T189",
+        "decisionId": "D444",
+        "designChecked": "3e3760b99571212345ab135899a95d94eb8008f4",
+        "candidateBranch": "codex/ai-research-continuation",
+        "candidateCommit": "d1a95e252b4057bd8692379849126e4d186c2170",
+        "verifiedCommit": "14adcba2ab870c06ede5daa452b1c36ef3d70acc",
+        "deploymentBranch": "codex/ai-combo-runtime",
+        "deploymentCommit": "fa322a3e505ab8ce8da47c7e56c4053abe65bdf7",
+        "researchVersion": "1.4.2",
+        "cardVersion": "v0.40.0",
+        "windowsRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48830462091",
+        "diagnosticNewGames": 324,
+        "diagnosticReusedGames": 6,
+        "uniqueGameKeys": 330,
+        "zipSha256": "c719dfc7666cea70be529465b9043a1e4c055d0a1d740bebc0b475ee6f562131",
+        "manifestSha256": "652b24b1d5823149017813792cf3d1fae4cc2985c75d666093303e2ed89c8709",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-12-연구기-중간-종료-보완",
+        "pending": [
+          "사용자 Windows 실기"
+        ]
+      },
       "officialCardPoolSync": {
         "state": "WINDOWS_HOSTED_AND_LIVE_CHANNEL_VERIFIED",
         "taskId": "T198",
