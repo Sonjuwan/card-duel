@@ -4629,6 +4629,8 @@
         "aggroOpeningBTargetGames": 3024,
         "aggroOpeningBTransferState": "IN_PROGRESS",
         "aggroOpeningBTransferTargetGames": 3024,
+        "aggroOpeningShamanState": "IN_PROGRESS",
+        "aggroOpeningShamanTargetGames": 1152,
         "confirmedFaceReachTargetGames": 3456,
         "depthOpponentTransferTargetGames": 1728,
         "expiringAttackState": "RETAINED_BASELINE",
