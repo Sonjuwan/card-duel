@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -35,8 +35,10 @@ if(registered&&seedBase!==registered.seed)throw Error('Use the registered game s
 const fixedOpponent=deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
 if(ownEndDevelopment&&(mode!=='development'||repeats!==9||seedBase!==228104279))throw Error('Use the registered own-end development plan.');
-const ownEndDamage=phase==='peod';
-if(ownEndDamage&&(mode!=='holdout'||repeats!==108||seedBase!==236801419))throw Error('Use the registered own-end damage holdout.');
+const ownEndForcedDamage=phase==='peod',ownEndNatural=phase==='peon';
+const ownEndDamage=ownEndForcedDamage||ownEndNatural;
+if(ownEndForcedDamage&&(mode!=='holdout'||repeats!==108||seedBase!==236801419))throw Error('Use the registered own-end damage holdout.');
+if(ownEndNatural&&(mode!=='holdout'||repeats!==54||seedBase!==256806613))throw Error('Use the registered non-forced own-end trial.');
 const ownEndStudy=ownEndDevelopment||ownEndDamage;
 const deckSeedBase=registered?202103941:seedBase;
 const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent||Boolean(registered);
@@ -54,6 +56,20 @@ const selectedArms:readonly Arm[]=ownEndDamage?['K','EOD']:ownEndDevelopment?['K
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;ownFeatured?:string;clearExposure?:true};
+function includeOwnEndSource(generated:Deck,id:string,kind:'all'|'damage'):Deck {
+  const source=pool.catalog[id];
+  if(!pool.active.has(id)||source?.kind!=='minion'||source.class!=='neutral'||!hasKnownOwnEndBoardEffect(source,kind))throw Error('The own-end fixture needs an approved effect source.');
+  if(generated.cards.includes(id))return generated;
+  const cards=generated.cards.slice();
+  const slot=cards.map((cardId,index)=>({card:pool.catalog[cardId],index}))
+    .filter(row=>row.card.kind==='minion'&&row.card.rarity!=='legendary')
+    .sort((a,b)=>Math.abs(a.card.cost-source.cost)-Math.abs(b.card.cost-source.cost))[0];
+  if(!slot)throw Error('The own-end fixture needs a replaceable minion.');
+  cards[slot.index]=id;
+  const deck={...generated,cards};
+  checkResearchDeck(pool,deck);
+  return deck;
+}
 const inheritedPath=value('--deck-pair');
 if((deeperOpponent||roleDrawOpponent||registered||ownEndStudy)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
@@ -66,33 +82,25 @@ const cases:Fixture[]=inherited
   ? regional.entries.map(row=>({id:row.id,seed:(seedBase+Math.imul(regional.entries.findIndex(entry=>entry.regionId===row.regionId)+1,2654435761))>>>0,
     candidate:planPolicy('hunter','aggression',212),opponent:row.deck,
     style:'aggression',opponentStyle:row.rarity,region:row.regionId,featured:row.featuredCardId}))
-  : ownEndStudy
+  : ownEndStudy&&!ownEndNatural
   ? (ownEndDamage?['baron_geddon']:['imp_master','hogger','baron_geddon']).flatMap((id,index)=>styles.flatMap((opponentStyle,opp)=>Array.from({length:repeats},(_,repeat)=>{
       const hero=HERO_CLASSES[repeat%HERO_CLASSES.length];
-      const offset=index*4*repeats+opp*repeats+repeat,style=styles[(index+opp+repeat)%styles.length],source=pool.catalog[id];
-      if(!pool.active.has(id)||source?.kind!=='minion'||source.class!=='neutral'||!hasKnownOwnEndBoardEffect(source,ownEndDamage?'damage':'all'))throw Error('The own-end fixture needs an approved effect source.');
-      const generated=planPolicy(hero,style,seedBase+offset*9349),cards=generated.cards.slice();
-      if(!cards.includes(id)){
-        const slot=cards.map((cardId,index)=>({card:pool.catalog[cardId],index}))
-          .filter(row=>row.card.kind==='minion'&&row.card.rarity!=='legendary')
-          .sort((a,b)=>Math.abs(a.card.cost-source.cost)-Math.abs(b.card.cost-source.cost))[0];
-        if(!slot)throw Error('The own-end fixture needs a replaceable minion.');
-        cards[slot.index]=id;
-      }
-      const candidate={...generated,cards};
-      checkResearchDeck(pool,candidate);
+      const offset=index*4*repeats+opp*repeats+repeat,style=styles[(index+opp+repeat)%styles.length];
+      const candidate=includeOwnEndSource(planPolicy(hero,style,seedBase+offset*9349),id,ownEndDamage?'damage':'all');
       return { id:id+'/'+opponentStyle+'/'+hero+(ownEndDamage?'/'+Math.floor(repeat/HERO_CLASSES.length):''),seed:(seedBase+Math.imul(offset+1,2654435761))>>>0,style,opponentStyle,candidate,
         opponent:planPolicy(HERO_CLASSES[(repeat+opp+1)%9],opponentStyle,seedBase+offset*12647),ownFeatured:id };
     })))
   : styles.flatMap((style,index)=>styles.flatMap((opponentStyle,opp)=>
     Array.from({length:repeats},(_,repeat)=>{
       const id=style+'/'+opponentStyle+'/'+repeat;
-      const ownHero=nineClasses?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
-      const opponentHero=nineClasses?HERO_CLASSES[(repeat+1+opp)%HERO_CLASSES.length]:opposingHeroes[opp];
-      const ownSeed=deckSeedBase+index*991+(nineClasses?repeat*9349:0);
-      const opponentSeed=deckSeedBase+opp*613+73+(nineClasses?repeat*12647:0);
+      const allHeroes=nineClasses||ownEndNatural;
+      const ownHero=allHeroes?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
+      const opponentHero=allHeroes?HERO_CLASSES[(repeat+1+opp)%HERO_CLASSES.length]:opposingHeroes[opp];
+      const ownSeed=deckSeedBase+index*991+(allHeroes?repeat*9349:0);
+      const opponentSeed=deckSeedBase+opp*613+73+(allHeroes?repeat*12647:0);
+      const generated=planPolicy(ownHero,style,ownSeed);
       return {id,seed:(seedBase+Math.imul(index*4*repeats+opp*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
-        candidate:planPolicy(ownHero,style,ownSeed),opponent:planPolicy(opponentHero,opponentStyle,opponentSeed)};
+        candidate:ownEndNatural?includeOwnEndSource(generated,'baron_geddon','damage'):generated,opponent:planPolicy(opponentHero,opponentStyle,opponentSeed)};
     })));
 if(controlledClear){
   const hazard=pool.cards.find(card=>card.class==='neutral'&&pool.active.has(card.id)&&hasUnconditionalStartClear(card));
@@ -171,7 +179,7 @@ try {
   reused=rows.length;
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
     const {scene,seat,arm,deck,cell}=jobs[index];
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured),
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
