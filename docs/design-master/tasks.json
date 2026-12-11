@@ -5770,6 +5770,15 @@
       "title": "10장 비용·희귀도 조정 적용",
       "doc": "cards/d463-cost-rarity-balance.json",
       "acceptance": "403종 분포와 지역 슬롯, 기존 보유·저장 덱 호환, 전설 편입 한도, 로하 핵심 드로우 및 세이란 두 장 장기전 검증."
+    },
+    {
+      "id": "T200",
+      "decisionId": "D464",
+      "area": "지역 조우 덱",
+      "title": "보상 카드 중심으로 135개 전용덱 재검토·편성",
+      "status": "REQUESTED",
+      "doc": "adventure/d413-regional-adventure.json",
+      "acceptance": "135개 신규 조우의 보상 ID 실물 포함, 카드별 연계, 직업·30장·복수 편성 제한, 희귀도별 전용덱과 기존 AI 레벨, 동일 ID 지급·구 경기 재개를 검증한다."
     }
   ]
 }
