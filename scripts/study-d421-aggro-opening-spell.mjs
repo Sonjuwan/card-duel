@@ -5,9 +5,11 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setImmediate } from 'node:timers/promises';
 import { replaceOneOpeningDamageSpell } from '../apps/cli/research-opening-spell-ablation.ts';
+import { retainOneOpeningThreeCostBody } from '../apps/cli/research-opening-curve-ablation.ts';
 
-const [checkout, directory] = process.argv.slice(2);
+const [checkout, directory, study = 'replace-spell'] = process.argv.slice(2);
 assert(checkout && directory, 'Expected frozen D421 checkout and private run directory.');
+assert(['replace-spell', 'keep-three'].includes(study), 'Unknown opening development study.');
 const root = pathToFileURL(resolve(checkout) + '/');
 const runDirectory = resolve(directory);
 const { applyAction, createGame, getPlayerView, HERO_CLASSES, rankBotActions } = await import(new URL('packages/engine/src/index.ts', root));
@@ -18,11 +20,17 @@ const pool = readPool({
   roster: fileURLToPath(new URL('data/designs/dec10-base/roster-v0.38.0.json', root)),
 });
 assert.equal(pool.info.activeCards, 403);
-const seedBase = 170814817;
 const groups = 72;
-const testedClasses = ['shaman', 'mage', 'rogue'];
-const arms = ['P', 'B-opening', 'P-one-damage-spell'];
-const stem = `d421-aggro-opening-spell-ablation-${seedBase}-development`;
+const experiment = study === 'keep-three' ? {
+  seedBase: 174004169, slug: 'curve-ablation', arm: 'P-keep-three', testedClasses: HERO_CLASSES,
+  pick: retainOneOpeningThreeCostBody, file: 'research-opening-curve-ablation.ts',
+} : {
+  seedBase: 170814817, slug: 'spell-ablation', arm: 'P-one-damage-spell', testedClasses: ['shaman', 'mage', 'rogue'],
+  pick: replaceOneOpeningDamageSpell, file: 'research-opening-spell-ablation.ts',
+};
+const { seedBase, testedClasses, arm: ablationArm } = experiment;
+const arms = ['P', 'B-opening', ablationArm];
+const stem = `d421-aggro-opening-${experiment.slug}-${seedBase}-development`;
 const planPath = join(runDirectory, `${stem}.plan.json`);
 const journal = join(runDirectory, `${stem}.jsonl`);
 const lock = `${journal}.lock`;
@@ -54,7 +62,7 @@ function openingChoices(view, decks, seat) {
   const use = actions(view, decks, seat, 'B')[0];
   assert.equal(baseline.type, 'mulligan');
   assert.equal(use.type, 'mulligan');
-  const ablation = replaceOneOpeningDamageSpell(view, pool.catalog, baseline, use);
+  const ablation = experiment.pick(view, pool.catalog, baseline, use);
   return [baseline, use, ablation];
 }
 function isExposed(fixture, seat) {
@@ -65,7 +73,7 @@ function isExposed(fixture, seat) {
     game = applyAction(game, 0, opponentOpening);
   }
   const [baseline, , ablation] = openingChoices(getPlayerView(game, seat), decks, seat);
-  return ablation.replace.length > baseline.replace.length;
+  return ablation.replace.length !== baseline.replace.length;
 }
 function selectCases() {
   return Array.from({ length: groups }, (_, index) => {
@@ -97,7 +105,7 @@ try {
   writeFileSync(lease, String(process.pid), { flush: true });
   const fingerprint = digest(Buffer.concat([
     readFileSync(new URL(import.meta.url)),
-    readFileSync(new URL('../apps/cli/research-opening-spell-ablation.ts', import.meta.url)),
+    readFileSync(new URL(`../apps/cli/${experiment.file}`, import.meta.url)),
   ]));
   const frozen = { seedBase, arms, groups, testedClasses, settings, pool: pool.info, fingerprint };
   const identity = { ...frozen, cases: existsSync(planPath)
@@ -122,7 +130,7 @@ try {
     await setImmediate();
   }
   const complete = rows.filter(row => row.seats.every(seat => arms.every(arm => seat[arm].score !== null)));
-  const comparisons = [['P-one-damage-spell', 'B-opening'], ['P-one-damage-spell', 'P'], ['B-opening', 'P']];
+  const comparisons = [[ablationArm, 'B-opening'], [ablationArm, 'P'], ['B-opening', 'P']];
   const contrasts = Object.fromEntries(comparisons.map(([a, b]) => {
     const differences = complete.map(row => row.seats.reduce((sum, seat) => sum + seat[a].score - seat[b].score, 0) / 2);
     const n = differences.length;
@@ -149,7 +157,7 @@ function play(fixture, seat, arm) {
     let ranked;
     if (actor === seat && view.phase === 'mulligan' && arm !== 'P') {
       const [, use, ablation] = openingChoices(view, decks, seat);
-      ranked = [arm === 'P-one-damage-spell' ? ablation : use];
+      ranked = [arm === ablationArm ? ablation : use];
     } else {
       ranked = actions(view, decks, actor, mode);
     }
