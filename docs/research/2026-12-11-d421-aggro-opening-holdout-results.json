@@ -1,0 +1,377 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "433a4f9c40f5c0e02279df82cec98bd5d739db3b654597b4a9103b496040946b",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "aggro-opening-b",
+  "seedBase": 146708423,
+  "planHash": "ceb2d458e6957e80dda3b5249572038d2cf70a412d5d3d4ca8f123051f197c06",
+  "journalSha256": "11d940a3c7eb76acc3f6ebfa666ad2be801d2a65e9b3e5a52320bde693264f80",
+  "comparisons": {
+    "BM-P": {
+      "standard": {
+        "groups": 756,
+        "delta": 0.02447089947089947,
+        "interval": [
+          -0.00011314364673993202,
+          0.049054942588538875
+        ],
+        "improved": 155,
+        "worsened": 125
+      },
+      "low": {
+        "groups": 203,
+        "delta": 0.03694581280788178,
+        "interval": [
+          -0.03449109400444731,
+          0.10838271962021087
+        ],
+        "improved": 32,
+        "worsened": 25
+      },
+      "equalCpu": {
+        "groups": 741,
+        "delta": 0.02631578947368421,
+        "interval": [
+          0.0015939332945250594,
+          0.051037645652843355
+        ],
+        "improved": 153,
+        "worsened": 120
+      },
+      "matchups": {
+        "aggression/legendary": {
+          "groups": 756,
+          "delta": 0.02447089947089947,
+          "interval": [
+            -0.00011314364673993202,
+            0.049054942588538875
+          ],
+          "improved": 155,
+          "worsened": 125
+        }
+      }
+    }
+  },
+  "aggroOpeningGate": {
+    "minGroups": 735,
+    "minGain": 0.02,
+    "minInterval": 0,
+    "maxCpuRatio": 1.1,
+    "maxP95Ms": 50
+  },
+  "timing": {
+    "BM": {
+      "games": 1512,
+      "completed": 1512,
+      "points": 511,
+      "cpuSeconds": 764.4051,
+      "p95Ms": 13.583492000005208,
+      "firstDifferences": 1081,
+      "drawSamples": 0
+    },
+    "P": {
+      "games": 1512,
+      "completed": 1512,
+      "points": 474,
+      "cpuSeconds": 749.367125,
+      "p95Ms": 13.0758679999999,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    }
+  },
+  "standardTiming": {
+    "BM": {
+      "games": 1512,
+      "completed": 1512,
+      "points": 511,
+      "cpuSeconds": 764.4051,
+      "p95Ms": 13.583492000005208,
+      "firstDifferences": 1081,
+      "drawSamples": 0
+    },
+    "P": {
+      "games": 1512,
+      "completed": 1512,
+      "points": 474,
+      "cpuSeconds": 749.367125,
+      "p95Ms": 13.0758679999999,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    }
+  },
+  "equalCpuSeconds": 749.367125,
+  "meetsStudyThreshold": false,
+  "openingDescriptive": {
+    "planHash": "ceb2d458e6957e80dda3b5249572038d2cf70a412d5d3d4ca8f123051f197c06",
+    "journalSha256": "11d940a3c7eb76acc3f6ebfa666ad2be801d2a65e9b3e5a52320bde693264f80",
+    "totalSeats": 1512,
+    "scenarios": {
+      "changed": {
+        "seats": 1081,
+        "groups": 686,
+        "delta": 0.02988338192419825,
+        "interval": [
+          -0.006467892669768601,
+          0.0662346565181651
+        ],
+        "plus": 207,
+        "minus": 170,
+        "ties": 704,
+        "net": 37
+      },
+      "unchanged": {
+        "seats": 431,
+        "groups": 361,
+        "delta": 0,
+        "interval": [
+          0,
+          0
+        ],
+        "plus": 0,
+        "minus": 0,
+        "ties": 431,
+        "net": 0
+      },
+      "low": {
+        "seats": 211,
+        "groups": 203,
+        "delta": 0.03694581280788178,
+        "interval": [
+          -0.03449109400444731,
+          0.10838271962021087
+        ],
+        "plus": 32,
+        "minus": 25,
+        "ties": 154,
+        "net": 7
+      },
+      "notLow": {
+        "seats": 1301,
+        "groups": 748,
+        "delta": 0.022058823529411766,
+        "interval": [
+          -0.005427472022174123,
+          0.04954511908099765
+        ],
+        "plus": 175,
+        "minus": 145,
+        "ties": 981,
+        "net": 30
+      },
+      "addsReplacements": {
+        "seats": 910,
+        "groups": 628,
+        "delta": 0.021496815286624203,
+        "interval": [
+          -0.019641063193882997,
+          0.0626346937671314
+        ],
+        "plus": 183,
+        "minus": 152,
+        "ties": 575,
+        "net": 31
+      },
+      "removesReplacements": {
+        "seats": 74,
+        "groups": 73,
+        "delta": 0.07534246575342465,
+        "interval": [
+          -0.053849278836411024,
+          0.20453421034326033
+        ],
+        "plus": 15,
+        "minus": 9,
+        "ties": 50,
+        "net": 6
+      },
+      "changesButSameCount": {
+        "seats": 97,
+        "groups": 93,
+        "delta": 0.005376344086021506,
+        "interval": [
+          -0.08262339633916063,
+          0.09337608451120363
+        ],
+        "plus": 9,
+        "minus": 9,
+        "ties": 79,
+        "net": 0
+      },
+      "throwsAnEarlyBody": {
+        "seats": 85,
+        "groups": 81,
+        "delta": -0.05555555555555555,
+        "interval": [
+          -0.17729703433054406,
+          0.06618592321943294
+        ],
+        "plus": 11,
+        "minus": 15,
+        "ties": 59,
+        "net": -4
+      },
+      "keepsAnEarlyBody": {
+        "seats": 0,
+        "groups": 0,
+        "delta": null,
+        "interval": null,
+        "plus": 0,
+        "minus": 0,
+        "ties": 0,
+        "net": 0
+      },
+      "firstSeat": {
+        "seats": 756,
+        "groups": 756,
+        "delta": 0.01455026455026455,
+        "interval": [
+          -0.019556754214261174,
+          0.04865728331479027
+        ],
+        "plus": 92,
+        "minus": 81,
+        "ties": 583,
+        "net": 11
+      },
+      "secondSeat": {
+        "seats": 756,
+        "groups": 756,
+        "delta": 0.03439153439153439,
+        "interval": [
+          -0.002581311625255399,
+          0.07136438040832419
+        ],
+        "plus": 115,
+        "minus": 89,
+        "ties": 552,
+        "net": 26
+      }
+    },
+    "byHero": {
+      "warrior": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.05357142857142857,
+        "interval": [
+          -0.03109244735892438,
+          0.1382353045017815
+        ],
+        "plus": 28,
+        "minus": 19,
+        "ties": 121,
+        "net": 9
+      },
+      "shaman": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.10714285714285714,
+        "interval": [
+          0.034656880102674564,
+          0.1796288341830397
+        ],
+        "plus": 32,
+        "minus": 14,
+        "ties": 122,
+        "net": 18
+      },
+      "rogue": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.005952380952380952,
+        "interval": [
+          -0.06733233275874406,
+          0.07923709466350595
+        ],
+        "plus": 23,
+        "minus": 22,
+        "ties": 123,
+        "net": 1
+      },
+      "paladin": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.011904761904761904,
+        "interval": [
+          -0.05014738181993132,
+          0.07395690562945513
+        ],
+        "plus": 17,
+        "minus": 15,
+        "ties": 136,
+        "net": 2
+      },
+      "hunter": {
+        "seats": 168,
+        "groups": 84,
+        "delta": -0.02976190476190476,
+        "interval": [
+          -0.10823354204633423,
+          0.0487097325225247
+        ],
+        "plus": 21,
+        "minus": 26,
+        "ties": 121,
+        "net": -5
+      },
+      "druid": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.011904761904761904,
+        "interval": [
+          -0.06936939524959602,
+          0.09317891905911983
+        ],
+        "plus": 28,
+        "minus": 26,
+        "ties": 114,
+        "net": 2
+      },
+      "warlock": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.017857142857142856,
+        "interval": [
+          -0.05533800807843434,
+          0.09105229379272006
+        ],
+        "plus": 19,
+        "minus": 16,
+        "ties": 133,
+        "net": 3
+      },
+      "mage": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0.041666666666666664,
+        "interval": [
+          -0.025157194192964992,
+          0.10849052752629831
+        ],
+        "plus": 19,
+        "minus": 12,
+        "ties": 137,
+        "net": 7
+      },
+      "priest": {
+        "seats": 168,
+        "groups": 84,
+        "delta": 0,
+        "interval": [
+          -0.0684363509879522,
+          0.0684363509879522
+        ],
+        "plus": 20,
+        "minus": 20,
+        "ties": 128,
+        "net": 0
+      }
+    }
+  }
+}
