@@ -4658,10 +4658,10 @@
       "id": "T176",
       "decisionId": "D433",
       "area": "지역 미술",
-      "status": "DESIGN_PENDING",
+      "status": "REQUESTED",
       "title": "9지역 대표색·재질 구분",
       "doc": "art/d433-region-colors.json",
-      "acceptance": "지역별 배색 시안을 비교하고 세부 배색 승인 후 원화·전장 검증."
+      "acceptance": "지역명이 가려진 작은 선택 타일 및 하수인 7기씩 놓인 전장에서 장소를 구별하고 카드 윤곽과 숫자가 읽히는지 비교한다."
     },
     {
       "id": "T177",
