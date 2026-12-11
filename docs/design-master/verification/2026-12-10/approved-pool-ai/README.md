@@ -84,3 +84,5 @@ B 멀리건 독립 대진은 09:23:56.821 KST에 3,024경기를 완료했다. �
 전설형 상대의 완주와 실제 재생을 확인한 뒤, 09:24:18.555 KST에 새 시드 `157006631`으로 상대 유형 확장 3,024경기를 시작했다. 공격형·시너지형·컨트롤형의 새 756묶음을 사전 기준으로 판정한다. 기존 전설형·개발 원장은 별도로 유지한다. [확장 대진의 고정 조건과 근거](https://github.com/Sonjuwan/card-duel/blob/a9e3f37/docs/research/2026-12-11-d421-aggro-opening-other-styles-holdout.md)
 
 처음 전설형 대진의 직업별 기술 집계에서 주술사 84묶음 +10.71%p가 관측됐다. 독립 판정을 새로 하도록 겹치지 않는 주술사 어그로 덱·시드 288묶음을 동결했으며, 09:32:56.591 KST에 기점 `167208973`으로 1,152경기를 실제 시작했다. 정식 정책 승격에 적용하지 않은 연구 대진이다. [범위·검정 기준·복구](https://github.com/Sonjuwan/card-duel/blob/393e245/docs/research/2026-12-11-d421-shaman-opening-confirmation.md)
+
+주술사 어그로 독립 대진은 09:48:45.205 KST에 1,152경기를 완료했다. 유효 288묶음의 BM−P는 −1.91%p(95% 근사 −6.09%p~+2.27%p)이며 사전 기준에 미달해 연구 기준 P를 유지한다. 이전의 9직업 기술 집계와 경기·시드를 합치지 않았다. [완료 결과와 실제 재생](https://github.com/Sonjuwan/card-duel/blob/0aca7014e6327550c17bded9207609976f6b84f9/docs/research/2026-12-11-d421-shaman-opening-confirmation.md#독립-검증-완료)
