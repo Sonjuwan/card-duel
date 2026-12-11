@@ -249,11 +249,15 @@ function projectedOpponentStartBoard(position: GameState, actor: PlayerId): Game
   ]};
 }
 
-function projectedOwnEndBoard(position: GameState, actor: PlayerId): GameState | undefined {
+function projectedOwnEndBoard(position: GameState, actor: PlayerId, kind: 'all'|'damage'): GameState | undefined {
   const owner = position.players[actor], enemy = position.players[1 - actor];
   if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice
       || owner.secrets.length || enemy.secrets.length || !enemy.deck.length
-      || !owner.board.some(unit => !unit.silenced && hasKnownOwnEndBoardEffect(position.catalog[unit.cardId]))) return;
+      || !owner.board.some(unit => !unit.silenced && hasKnownOwnEndBoardEffect(position.catalog[unit.cardId],kind))) return;
+  if (kind === 'damage' && owner.board.some(unit => {
+    const card = position.catalog[unit.cardId];
+    return !unit.silenced && card?.kind === 'minion' && card.endTurn?.length && !hasKnownOwnEndBoardEffect(card,kind);
+  })) return;
   // The engine advances to the next seat. Leave visible opponent start effects
   // to the separate opponent-start policy instead of assigning them to our end.
   if (enemy.board.some(unit => {
@@ -282,11 +286,12 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
   const projectBoard=settings.research?.visibleOpponentStartClear && s.turn<=14
     && view.opponent.secretCount===0 && hasVisibleStartClear(s,actor);
-  const projectOwnEnd=settings.research?.visibleOwnEndBoard&&s.turn<=14&&view.opponent.secretCount===0
-    && (view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(s.catalog[unit.cardId]))
-      ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId])));
+  const ownEndKind=settings.research?.visibleOwnEndBoard;
+  const projectOwnEnd=ownEndKind&&s.turn<=14&&view.opponent.secretCount===0
+    && (view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(s.catalog[unit.cardId],ownEndKind))
+      ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId],ownEndKind)));
   const positionValue=(position:GameState)=>{
-    const own=projectOwnEnd&&!expired()?projectedOwnEndBoard(position,actor):undefined;
+    const own=projectOwnEnd&&ownEndKind&&!expired()?projectedOwnEndBoard(position,actor,ownEndKind):undefined;
     const projected=own??(projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position);
     return weightedValue(projected,actor,w,adaptive);
   };

@@ -6,9 +6,9 @@ export function hasUnconditionalStartClear(card: Card | undefined): boolean {
     effect.kind === 'destroy' && effect.target === 'allMinions' && !effect.condition));
 }
 
-export function hasKnownOwnEndBoardEffect(card: Card | undefined): boolean {
+export function hasKnownOwnEndBoardEffect(card: Card | undefined, kind: 'all' | 'damage' = 'all'): boolean {
   return card?.kind === 'minion' && Boolean(card.endTurn?.length && card.endTurn.every(effect =>
-    !effect.condition && (effect.kind === 'summon' || effect.kind === 'damage' &&
+    !effect.condition && ((kind === 'all' && effect.kind === 'summon') || effect.kind === 'damage' &&
       (effect.target === 'self' || effect.target === 'otherCharacters') && effect.amountMax === undefined)));
 }
 
