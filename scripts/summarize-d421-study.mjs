@@ -43,6 +43,8 @@ const studies={
   prsd:{seed:261107113,repeats:36,arms:['K','RS'],contrasts:[['RS','K']]},
   ptd:{seed:279502163,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptdc:{seed:297104419,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
+  ptdx:{seed:306108377,repeats:27,arms:['K','P','TD','TO'],
+    contrasts:[['TD','P'],['K','P'],['TO','P'],['TD','K'],['TD','TO']]},
   ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
@@ -75,7 +77,8 @@ const rootCoverage=phase==='prc';
 const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
 const randomStartHoldout=phase==='prsd';
 const timedRemovalAgainstDrawPolicy=phase==='ptdc';
-const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy;
+const timedRemovalCross=phase==='ptdx';
+const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross;
 const temporaryReturnHoldout=phase==='ptr';
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
@@ -215,12 +218,16 @@ const groups=fixtures.map(fixture=>{
       }else assert.equal(candidate.score,baseline.score);
     }
     if(timedRemovalHoldout){
-      const [baseline,candidate]=matched;
-      assert.equal(baseline.firstDifference,undefined);
-      if(candidate.firstDifference){
-        assert.equal(candidate.firstDifference.reason,'visible own timed removal');
-        assert(candidate.firstDifference.turn>=1&&candidate.firstDifference.turn<=14);
-      }else assert.equal(candidate.score,baseline.score);
+      const reference=label=>matched.find(row=>row.arm===label);
+      const timerPairs=timedRemovalCross?[['K','TD'],['P','TO']]:[['K','TD']];
+      assert.equal(reference(timedRemovalCross?'P':'K').firstDifference,undefined);
+      for(const [baselineArm,candidateArm] of timerPairs){
+        const baseline=reference(baselineArm),candidate=reference(candidateArm);
+        if(candidate.firstDifference){
+          assert.equal(candidate.firstDifference.reason,'visible own timed removal');
+          assert(candidate.firstDifference.turn>=1&&candidate.firstDifference.turn<=14);
+        }else assert.equal(candidate.score,baseline.score);
+      }
     }
     if(temporaryReturnHoldout){
       const [baseline,candidate]=matched;
@@ -344,8 +351,9 @@ const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-')
       .map(([name,selection])=>[name,paired(selection,contrast)]))}:{}),
 }]));
 const crossed=phase==='turn-draw-cross';
-const difference=crossedDeck?score=>(score.S11-score.S01)-(score.S10-score.S00):score=>(score.Z-score.P)-(score.C-score.A);
-const interaction=crossed||crossedDeck?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
+const difference=timedRemovalCross?score=>(score.TD-score.K)-(score.TO-score.P)
+  :crossedDeck?score=>(score.S11-score.S01)-(score.S10-score.S00):score=>(score.Z-score.P)-(score.C-score.A);
+const interaction=crossed||crossedDeck||timedRemovalCross?{standard:grouped(standard,arms,difference,false,2),low:grouped(standard,arms,difference,true,2),
   equalCpu:grouped(standardCpu.groups,arms,difference,false,2)}:undefined;
 const pairedEndTurn=comparisons['P-A']?.standard, draw=comparisons['F-C'], mana=comparisons['G-P']?.standard;
 const continuation=comparisons['H-F'], continuationBaseline=comparisons['H-A'], depth=comparisons['W-P']?.standard;
@@ -407,12 +415,21 @@ const randomStartComparison=comparisons['RS-K'];
 const randomStartGate=randomStartHoldout?{minGroups:560,minGain:.015,minEqualCpuGroups:500,minEqualCpuGain:.0075,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const timedRemovalComparison=comparisons['TD-K'];
-const timedRemovalGate=timedRemovalHoldout?{minGroups:560,minGain:.02,minEqualCpuGroups:500,minEqualCpuGain:.01,
+const timedRemovalGate=timedRemovalHoldout&&!timedRemovalCross?{minGroups:560,minGain:.02,minEqualCpuGroups:500,minEqualCpuGain:.01,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const temporaryReturnComparison=comparisons['TR-K'];
 const temporaryReturnGate=temporaryReturnHoldout?{minGroups:560,minGain:.015,minEqualCpuGroups:500,minEqualCpuGain:.0075,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
-const meetsStudyThreshold=temporaryReturnGate
+const timedCrossGate=timedRemovalCross?{minGroups:420,minGain:.03,minEqualCpuGroups:380,
+  minEqualCpuGain:.015,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const timedCrossComparison=comparisons['TD-P'];
+const meetsStudyThreshold=timedCrossGate
+  ?timedCrossComparison.standard.groups>=timedCrossGate.minGroups
+    &&timedCrossComparison.standard.delta>=timedCrossGate.minGain&&timedCrossComparison.standard.interval[0]>0
+    &&timedCrossComparison.equalCpu.groups>=timedCrossGate.minEqualCpuGroups
+    &&timedCrossComparison.equalCpu.delta>=timedCrossGate.minEqualCpuGain
+    &&timing.TD.cpuSeconds<=timedCrossGate.maxCpuRatio*timing.P.cpuSeconds&&timing.TD.p95Ms<=timedCrossGate.maxP95Ms
+  :temporaryReturnGate
   ?temporaryReturnComparison.standard.groups>=temporaryReturnGate.minGroups
     &&temporaryReturnComparison.standard.delta>=temporaryReturnGate.minGain&&temporaryReturnComparison.standard.interval[0]>0
     &&temporaryReturnComparison.equalCpu.groups>=temporaryReturnGate.minEqualCpuGroups
@@ -504,7 +521,7 @@ console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panel
   comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,aggroOpeningGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),...(ownEndDamage?{ownEndDamageGate}:{}),
   ...(randomStartHoldout?{randomStartGate}:{}),
-  ...(timedRemovalHoldout?{timedRemovalGate}:{}),
+  ...(timedRemovalGate?{timedRemovalGate}:{}),...(timedCrossGate?{timedCrossGate}:{}),
   ...(temporaryReturnHoldout?{temporaryReturnGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
