@@ -45,7 +45,7 @@ for (const row of examples) {
   const p = play(fixture, row.seat, row.p);
   const bm = play(fixture, row.seat, row.bm);
   assert.deepEqual(p.opening, bm.opening);
-  assert.notDeepEqual(p.replaced, bm.replaced);
+  assert.notDeepEqual(p.replacedInstances, bm.replacedInstances);
   console.log(JSON.stringify({ seed: row.seed, seat: row.seat, hero: fixture.candidate.heroClass, opponentStyle: fixture.opponentStyle, direction: row.direction, p, bm }));
 }
 
@@ -54,7 +54,7 @@ function play(fixture, seat, expected) {
   let state = createGame(pool.catalog, decks, { seed: fixture.seed, firstPlayer: 0 });
   const name = id => pool.catalog[id].name;
   const opening = state.players[seat].hand.map(card => name(card.cardId));
-  let replaced = [], firstEarlyBody;
+  let replaced = [], replacedInstances = [], firstEarlyBody;
   function step(actor) {
     const view = getPlayerView(state, actor);
     const options = researchOptions(view, actor === seat ? expected.arm : 'A', decks[actor], undefined, true);
@@ -63,6 +63,7 @@ function play(fixture, seat, expected) {
         const next = applyAction(state, actor, action);
         if (actor === seat && action.type === 'mulligan') {
           replaced = view.self.hand.filter(card => action.replace.includes(card.instanceId)).map(card => name(card.cardId));
+          replacedInstances = [...action.replace].sort();
         }
         if (actor === seat && action.type === 'playCard' && !firstEarlyBody) {
           const item = view.self.hand.find(card => card.instanceId === action.instanceId);
@@ -82,5 +83,5 @@ function play(fixture, seat, expected) {
   }
   const score = state.phase !== 'finished' ? null : state.winner === null ? 0.5 : Number(state.winner === seat);
   assert.equal(score, expected.score);
-  return { opening, replaced, firstEarlyBody, score };
+  return { opening, replaced, replacedInstances, firstEarlyBody, score };
 }
