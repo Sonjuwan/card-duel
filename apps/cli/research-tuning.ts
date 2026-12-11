@@ -6,7 +6,7 @@ import {gate} from './research-planner.ts';
 
 export type Parent={id:string;journal:string;hash?:string;tuning:ComboTuning;scene?:Match['firstDifference']};
 export type TuningRecord=Finding & {id:string;journalHash:string;decision:Decision;firstChange?:Match['firstDifference']|null;
-  cohorts?:Record<string,unknown>;contrasts?:Record<string,Estimate>};
+  parentChange?:Match['firstDifference']|null;cohorts?:Record<string,unknown>;contrasts?:Record<string,Estimate>};
 type Observations={diedAfterHolding?:number;spentWithoutPurpose?:number;answeredDanger?:number;passedWithSurvival?:number};
 type ComboCohort={fixtures:number;observations?:Record<string,Observations>;firstChange?:Match['firstDifference']};
 const settings={
@@ -34,7 +34,7 @@ export function chooseTuning(history:TuningRecord[], series:TuningRecord[]):Deci
   const trials=series.filter(row=>row.kind==='tune');
   const confirmed=new Set(series.filter(row=>row.kind==='confirm').map(row=>row.decision.candidateHash));
   const parentGain=(row:TuningRecord)=>row.contrasts?.['ComboT−R']?.delta??0;
-  const promising=trials.find(row=>!confirmed.has(row.decision.candidateHash)&&parentGain(row)>=.02
+  const promising=trials.find(row=>!confirmed.has(row.decision.candidateHash)&&parentGain(row)>=.02&&row.parentChange
     && (row.contrasts?.['LowT−R']?.delta??0)>=.02&&row.evidence.some(e=>(e.overall.delta??-1)>=0&&e.cpuRatio<=gate.maxCpuRatio
       &&e.proposedP95<=gate.maxP95Ms&&e.matchup.every(m=>(m.score.delta??0)>=-.15)));
   if(promising)return {...promising.decision,kind:'confirm',reason:'개발에서 부모보다 승점과 저점이 올라 미사용 덱과 시드로 독립 심사합니다.'};

@@ -17,6 +17,8 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 28
     steps:
+      - name: Preserve the source bytes used in research fingerprints
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:

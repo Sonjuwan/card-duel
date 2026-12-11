@@ -211,7 +211,14 @@ function summarize(plan:Plan,rows:Match[],reused:number,extra:unknown):Summary{
     contrasts['ComboT−R']=compare(comboBatches,'T','R',{sealed});
     contrasts['LowT−R']=compare(comboBatches,'T','R',{sealed,low:true});
   }
-  const verdict=sealed?judge(evidence[0]):'미판정 · 기준 A 유지';
+  let verdict=sealed?judge(evidence[0]):'미판정 · 기준 A 유지';
+  if(sealed&&tuned){
+    const low=contrasts['LowT−R'];
+    const groupCosts=Object.values(cohorts).flatMap(group=>group.evidence);
+    if((low?.pairs??0)<gate.minLowPairs)verdict='미판정';
+    else if((low.interval?.[0]??-1)<=gate.minLower||(contrasts['ComboT−R']?.delta??-1)<0
+        ||groupCosts.some(e=>e.cpuRatio>gate.maxCpuRatio||e.proposedP95>gate.maxP95Ms))verdict='기각';
+  }
   return {kind:plan.decision.kind,candidate:plan.decision.candidate,id:plan.id,parentId:plan.parentId,planHash:plan.hash,
     journalHash:journalHash(rows),startedAt:plan.createdAt,endedAt:new Date().toISOString(),decision:plan.decision,newGames:rows.length-reused,reused,
     cpuMicros:sum(rows.map(row=>row.cpuSpent)),elapsedMs:sum(rows.map(row=>row.elapsedMs)),verdict,policy:'A',evidence,deckEffect,

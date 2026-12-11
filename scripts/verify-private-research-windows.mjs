@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
 import {release} from 'node:os';
@@ -61,7 +62,20 @@ function activeFolder(work){
   return join(session,'environments',read(join(session,'active-pool.json')).id,work);
 }
 try{
-  await app(join(root,'apps','cli'));
+  const legacyCli=join(root,'apps','cli');
+  execFileSync(process.execPath,[join(legacyCli,'research-session.ts'),'select',session],{cwd:root});
+  const legacyId=read(join(session,'active-pool.json')).id;
+  const legacyBase=join(session,'environments',legacyId);
+  const {info}=read(join(legacyBase,'environment.json'));
+  const legacyWork=join(legacyBase,'autonomous-v2');
+  mkdirSync(legacyWork,{recursive:true});
+  const files=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts',
+    'research-pool.ts','research-decks.ts','research-budget.mjs'];
+  const runner=checksum(Buffer.concat(files.map(name=>readFileSync(join(legacyCli,name)))));
+  const {catalogHash,rosterHash,rulesHash,policyHash}=info;
+  writeFileSync(join(legacyWork,'campaign.json'),JSON.stringify({version:2,seedRoot:3921086084,runner,
+    pool:{id:legacyId,catalogHash,rosterHash,rulesHash,policyHash}}));
+  await app(legacyCli);
   await page.goto(url);
   await start(1);
   const legacy=await until(v=>v.history?.length===1&&!v.running&&!v.launching);

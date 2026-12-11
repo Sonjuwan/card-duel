@@ -1,7 +1,7 @@
 import {spawn} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
-import {join} from 'node:path';
+import {dirname,join} from 'node:path';
 import {replaceResearchFile} from './research-files.mjs';
 
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -106,6 +106,8 @@ export function completedResearch(root){
 export function bundleResearch(study){
   const {env,campaign,id,path,environment}=study;
   const plan=read(join(path,'plan.json')),result=read(join(path,'result.json')),info=read(environment).info;
+  const campaignFile=join(dirname(path),'campaign.json');
+  const metadata=existsSync(campaignFile)?read(campaignFile):null;
   const {hash,...frozen}=plan;
   if(id!==plan.id||id!==result.id||env!==plan.pool.id||hash!==digest(JSON.stringify(frozen))
       ||hash!==result.planHash||!hashPattern.test(result.journalHash)
@@ -135,9 +137,9 @@ export function bundleResearch(study){
   const change=plan.decision.tuning;
   const payload={
     schema:1,experimentId:digest(JSON.stringify([env,campaign,hash])),study:id,campaign,mode:word(plan.mode),
-    environment:{id:env,poolVersion:word(plan.cardVersion??info.version),program:word(plan.programVersion??(campaign==='autonomous-v2'?'1.2.0':campaign==='autonomous'?'1.1.1':null)),
+    environment:{id:env,poolVersion:word(plan.cardVersion??info.version),program:word(plan.programVersion),environmentProgram:word(info.programVersion),
       rulesVersion:word(plan.rulesVersion??(plan.settings?.profile===2?'D421':null)),
-      catalogHash:word(plan.pool.catalogHash),rosterHash:word(plan.pool.rosterHash),rulesHash:word(plan.pool.rulesHash),policyHash:word(plan.pool.policyHash),runnerHash:word(plan.runnerHash)},
+      catalogHash:word(plan.pool.catalogHash),rosterHash:word(plan.pool.rosterHash),rulesHash:word(plan.pool.rulesHash),policyHash:word(plan.pool.policyHash),runnerHash:word(plan.runnerHash??(metadata?.pool?.id===env?metadata.runner:null))},
     lineage:{parentStudy:word(plan.decision.parent?.id??plan.parentId),parentJournalHash:word(plan.decision.parent?.journal??plan.previousJournal),
       parentCandidate:word(plan.decision.parent?.hash),candidateHash:word(plan.decision.candidateHash),generation:number(plan.decision.generation)},
     judgment:{kind:word(plan.decision.kind),candidate:word(plan.decision.candidate),reason:plain(plan.decision.reason),
