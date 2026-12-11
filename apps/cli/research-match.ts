@@ -23,7 +23,7 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'|'TF'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false,compareTimedFallback:boolean|'cross'=false) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'|'TF'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false,compareTimedFallback:boolean|'cross'|'mirror'=false) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -46,7 +46,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   let opponentMulliganChanged=false;
   let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;reason:string}|undefined;
   const observeDraw=(n:number)=>{sampleCalls++;sampleOutcomes+=n;};
-  const referencePolicy=compareTimedFallback==='cross'?(arm==='TF'?'TD':'K')
+  const referencePolicy=compareTimedFallback==='mirror'?'K':compareTimedFallback==='cross'?(arm==='TF'?'TD':'K')
     :compareTimedFallback?'TD':ownFeatured||trackOwnEndDamage||trackTimedRemoval?'K':'A';
   function turn(actor:PlayerId) {
     const view=getPlayerView(state,actor);

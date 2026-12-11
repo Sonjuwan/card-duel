@@ -229,7 +229,7 @@ try {
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
     const {scene,seat,arm,deck,cell}=jobs[index];
     const opponentPolicy=timedFallbackMirror?opposingPolicyByArm[arm as keyof typeof opposingPolicyByArm]:fixedOpponent;
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,opponentPolicy,scene.ownFeatured,ownEndNatural,timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy,timedFallbackCross||timedFallbackMirror?'cross':timedFallbackStudy),
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,opponentPolicy,scene.ownFeatured,ownEndNatural,timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy,timedFallbackMirror?'mirror':timedFallbackCross?'cross':timedFallbackStudy),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
