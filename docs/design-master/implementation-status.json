@@ -4627,6 +4627,8 @@
         "aggroOpeningBCompletedGames": 3024,
         "aggroOpeningBEffectiveGroups": 756,
         "aggroOpeningBTargetGames": 3024,
+        "aggroOpeningBTransferState": "IN_PROGRESS",
+        "aggroOpeningBTransferTargetGames": 3024,
         "confirmedFaceReachTargetGames": 3456,
         "depthOpponentTransferTargetGames": 1728,
         "expiringAttackState": "RETAINED_BASELINE",
