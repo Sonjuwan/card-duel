@@ -374,3 +374,7 @@ B 멀리건 독립 대진은 09:23:56.821 KST에 3,024경기를 완료했다. �
 상대 역시 B 멀리건을 쓰는지를 교차하는 개발 576경기를 09:28:33 KST에 실제 시작했다. 별도 기점 `164307347`, 실행 `351b391`, 전설형 상대 및 동일 덱을 상대 A/BM과 자신 P/BM 네 셀로 고정했다. 이 결과는 완료된 전설형 독립 대진과 현재 확장 대진에서 분리한다. [교차 개발 계획](https://github.com/Sonjuwan/card-duel/blob/351b391/docs/research/2026-12-11-d421-opening-opponent-adaptation.md)
 
 주술사 확인 대진은 09:32:56.591 KST에 `codex/ai-d421-shaman-opening-confirmation@393e245`로 실제 시작했다. 기점 `167208973`, 계획 `44dea651e0cf928f5b952ca95666cdb02a7938e8bb56e7c883b266e3e1681b5e`, 첫 키 `9c5760e1724cb5aa0edba3ba66477373dbcc93256985217a0cc048d3d2fb475a`다. 실제 시작 기록과 두 잠금, 첫 경기를 검산했다. 복구 시험의 8경기와 새로 이어 쓴 4경기는 별도 시드다. [주술사 고정 조건](https://github.com/Sonjuwan/card-duel/blob/393e245/docs/research/2026-12-11-d421-shaman-opening-confirmation.md)
+
+상대 멀리건 네 셀 개발은 신규 576경기에서 자신의 BM−P가 상대 A에서 +0.69%p, 상대 BM에서 +3.47%p였다. 상호작용은 +2.78%p(95% 근사 −5.79~+11.35%p)로 불확실하며 양방향 실제 수순을 재생했다. [개발 결과](https://github.com/Sonjuwan/card-duel/blob/822bd37/docs/research/2026-12-11-d421-opening-opponent-adaptation.md#개발-완료)
+
+주술사 기술 집계에서 저비용 피해 주문을 추가 교체하며 저비용 하수인을 남긴 19좌석의 순이득은 6승점이었다. P에서 저비용 주문 한 장 교체만 분리한 개발 432경기를 새 기점 `170814817`로 09:36:32.468 KST에 실제 시작했다. 이 설계는 실제 조건이 발생하는 표본을 골라 손패 역할을 비교하고 현재 독립 대진의 승격 판단과 분리한다. [주문 한 장을 분리한 개발](2026-12-11-d421-opening-damage-spell-ablation.md)
