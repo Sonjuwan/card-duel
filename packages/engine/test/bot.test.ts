@@ -152,3 +152,28 @@ test('opponent sampling cache preserves fixed-node ranking and never shares muta
   }
   assert.deepEqual(view,original);
 });
+
+test('borrowed trade continuation uses public moves and the remaining node budget',()=>{
+  const approved=createCatalog(JSON.parse(readFileSync(new URL('../../../data/cards/v0.38.0.json',import.meta.url),'utf8')));
+  let state=createGame(approved,[starterDeck(approved,'mage'),starterDeck(approved,'priest')],{seed:271,firstPlayer:1});
+  state=applyAction(state,0,{type:'mulligan',replace:[]});
+  state=applyAction(state,1,{type:'mulligan',replace:[]});
+  state.players[1].mana=4;
+  state.players[1].heroPowerUsed=true;
+  state.players[1].hand=[{instanceId:'borrow',cardId:'shadow_lease'}];
+  state.players[0].board=[{...minion('strong',3,3),originalOwner:0},{...minion('guard',2,1),originalOwner:0,keywords:['taunt']}];
+  const tr={nodeLimit:36,responseLimit:0,policyVersion:2,endTurnD421:true,
+    research:{visibleOpponentStartClear:true,visibleOwnEndBoard:'return'}} as const;
+  const rt={...tr,research:{...tr.research,borrowedTradePriority:true}};
+  const view=getPlayerView(state,1);
+  assert.deepEqual(rankBotActions(view,approved,1,25,{...rt,nodeLimit:1}),
+    rankBotActions(view,approved,1,25,{...tr,nodeLimit:1}));
+  const choices=rankBotActions(view,approved,1,25,rt);
+  assert(choices.length>0);
+  const moved=applyAction(state,1,choices[0]);
+  assert.equal(moved.revision,state.revision+1);
+  state.players[0].hand.reverse();
+  state.players[0].deck.reverse();
+  state.rng^=23187317;
+  assert.deepEqual(rankBotActions(getPlayerView(state,1),approved,1,25,rt),choices);
+});

@@ -383,6 +383,46 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
       }
     }
   }
+  // One or two public borrowed attacks share the existing continuation budget.
+  const checkedBorrowedAttacks=settings.research?.borrowedTradePriority?new Map<SearchNode,Set<string>>():undefined;
+  const borrowedChildren:SearchNode[]=[];
+  const borrowedTradeKey=(action:Action)=>action.type==='attack'&&action.target.kind==='minion'
+    ?action.attackerId+'/'+action.target.instanceId:undefined;
+  if(checkedBorrowedAttacks&&projectOwnEnd&&ownEndKind==='return'&&used<rootLimit&&!expired()){
+    const opponent=(1-actor) as PlayerId;
+    const previouslyBorrowed=new Set(s.players[actor].board.filter(unit=>unit.returnController===opponent).map(unit=>unit.instanceId));
+    const opportunities=frontier.flatMap(node=>{
+      if(node.first.type!=='playCard')return [];
+      const borrowed=node.state.players[actor].board.find(unit=>unit.returnController===opponent
+        &&!previouslyBorrowed.has(unit.instanceId)&&unit.attacksRemaining>0);
+      if(!borrowed)return [];
+      return getOptions(node.state).flatMap(action=>{
+        if(action.type!=='attack'||action.attackerId!==borrowed.instanceId||action.target.kind!=='minion')return [];
+        const targetId=action.target.instanceId;
+        const defender=node.state.players[opponent].board.find(unit=>unit.instanceId===targetId);
+        if(!defender||defender.immuneThisTurn||defender.keywords?.includes('divineShield')||defender.health>borrowed.attack)return [];
+        return [{node,action,targetId,priority:defender.attack+defender.health}];
+      });
+    }).sort((a,b)=>b.priority-a.priority);
+    for(const {node,action,targetId} of opportunities.slice(0,2)){
+      if(used>=rootLimit||expired())break;
+      const result=legalResult(node.state,actor,action);
+      used++;
+      if(!result||result.phase!=='playing'||result.pendingChoice||result.rng!==node.state.rng
+          ||result.players[opponent].board.some(unit=>unit.instanceId===targetId))continue;
+      const checked=checkedBorrowedAttacks.get(node)??new Set<string>();
+      const key=borrowedTradeKey(action);
+      if(key)checked.add(key);
+      checkedBorrowedAttacks.set(node,checked);
+      const path=adaptive?[...node.path??[],action]:[];
+      const bonus=node.bonus+actionBonus(node.state,action,actor)+useBonus(node.state,result,action);
+      const v=valueFor(result,path)+bonus;
+      const child={state:result,first:node.first,value:v,bonus,rank:v+(30-result.players[opponent].health)*.08,
+        ...(adaptive?{path}:{})};
+      if(v>(best.get(node.first)?.value??-Infinity))best.set(node.first,child);
+      borrowedChildren.push(child);
+    }
+  }
   const breadth=(nodes:SearchNode[])=>{
     nodes.sort((a,b)=>b.rank-a.rank);
     // Preserve root diversity rather than spending every branch on one trade.
@@ -392,10 +432,12 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   };
   frontier=breadth(frontier);
   for(let depth=1;depth<config.depth&&frontier.length&&used<rootLimit&&!expired();depth++){
-    const next:SearchNode[]=[];
+    const next:SearchNode[]=depth===1?borrowedChildren:[];
     for(const node of frontier){
       for(const a of getOptions(node.state)){
         if(used>=rootLimit||expired())break;
+        const borrowedKey=checkedBorrowedAttacks?.size?borrowedTradeKey(a):undefined;
+        if(borrowedKey&&checkedBorrowedAttacks?.get(node)?.has(borrowedKey))continue;
         if(a.type==='playCard'&&!known.has(a.instanceId))continue;
         const r=legalResult(node.state,actor,a);used++;if(!r)continue;
         const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
