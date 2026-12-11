@@ -1,0 +1,9 @@
+{
+  "decisionId": "D445",
+  "taskId": "T190",
+  "status": "CONFIRMED",
+  "goal": "Windows 연구기는 사용자 승인 후 완료 실험별 결과를 지정한 비공개 GitHub 저장소에 자동 저장한다. 최초 연결 시 기존 결과도 동기화하며 오프라인 연구와 복구 후 중복 없는 전송을 지원한다.",
+  "unit": "완료 실험당 한 커밋",
+  "sourceOfTruth": "로컬 연구 원장",
+  "order": "../orders/2026-12-11-ai-private-github-sync.md"
+}

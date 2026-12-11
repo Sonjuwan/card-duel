@@ -5448,6 +5448,15 @@
       "title": "기존 결과 기반 세대별 후보 자동 생성",
       "doc": "ai/d444-continuous-candidates.json",
       "acceptance": "완료 세션에서 시작 한 번으로 서로 다른 두 후속 세대를 실제 평가하고 원장 보존·중복 방지·정상 중지를 Windows에서 검증한다."
+    },
+    {
+      "id": "T190",
+      "decisionId": "D445",
+      "status": "REQUESTED",
+      "area": "Windows AI 연구기",
+      "title": "실험 결과 비공개 GitHub 자동 동기화",
+      "doc": "ai/d445-github-sync.json",
+      "acceptance": "기존·신규 결과의 원격 해시 일치, 오프라인 후 전송, 동시 실행·재시도 중복 0건과 로컬 원장 보존을 확인한다."
     }
   ]
 }
