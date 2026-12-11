@@ -1186,6 +1186,8 @@ D421 턴 종료를 과거 연구 기준과 짝비교하고, 새 종료 규칙과
 
 예정 제거 탐색·보충 판단 교차 TF 대 K 독립 3,456경기를 완료했다. 유효 432묶음의 주 승점 차이는 +7.06%p(95% 근사 +4.76%p~+9.36%p), 같은 CPU +7.06%p였다. 사전 기준 충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/9e9f3c1/docs/research/2026-12-11-d421-timed-removal-fallback-cross.md#독립-검증-완료)
 
+Windows 연구기 1.1.0의 무인 인계를 codex/ai-autonomous-handoff@7941d63에 연결했다. 호스팅 Windows에서 시작 버튼 한 번으로 A/B/C/D 136경기와 결과에 따른 새 덱 전이 64경기를 완료했다. 별도 중지·업데이트 시험은 3경기 재사용과 신규 133경기를 검산했다. 사용자 실기·장기 연구와 독립 승격 심사는 대기한다. [무인 인계 근거](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계)
+
 ## I264 · D413/T156·D415/T158 후보 실행
 
 후보 `04c9dbd`의 홈·탐색·보상과 구 경기 복원을 검증했다. D415 수치는 후보에 적용했고 공개 v0.404.1을 유지했다. [화면·검사·커밋](verification/2026-12-11/adventure-collection/README.md)

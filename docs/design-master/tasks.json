@@ -3598,6 +3598,13 @@
         "deployment": null,
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
         "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
+      },
+      "autonomousHandoff": {
+        "status": "WINDOWS_HOSTED_VERIFIED",
+        "candidateBranch": "codex/ai-autonomous-handoff",
+        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
+        "userWindowsHardware": "UNVERIFIED"
       }
     },
     {
@@ -3626,6 +3633,13 @@
         "deployment": null,
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
         "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
+      },
+      "autonomousHandoff": {
+        "status": "WINDOWS_HOSTED_VERIFIED",
+        "candidateBranch": "codex/ai-autonomous-handoff",
+        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
+        "userWindowsHardware": "UNVERIFIED"
       }
     },
     {
@@ -3937,6 +3951,13 @@
         "deployment": null,
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
         "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
+      },
+      "autonomousHandoff": {
+        "status": "WINDOWS_HOSTED_VERIFIED",
+        "candidateBranch": "codex/ai-autonomous-handoff",
+        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
+        "userWindowsHardware": "UNVERIFIED"
       }
     },
     {
@@ -3975,6 +3996,13 @@
         "deployment": null,
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
         "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
+      },
+      "autonomousHandoff": {
+        "status": "WINDOWS_HOSTED_VERIFIED",
+        "candidateBranch": "codex/ai-autonomous-handoff",
+        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
+        "userWindowsHardware": "UNVERIFIED"
       }
     },
     {
@@ -4080,6 +4108,13 @@
         "deployment": null,
         "evidence": "verification/2026-12-10/approved-pool-ai/README.md",
         "tests": "엔진·연구 654건, Node 24, Windows 호스팅, 1,230경기"
+      },
+      "autonomousHandoff": {
+        "status": "WINDOWS_HOSTED_VERIFIED",
+        "candidateBranch": "codex/ai-autonomous-handoff",
+        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
+        "userWindowsHardware": "UNVERIFIED"
       }
     },
     {

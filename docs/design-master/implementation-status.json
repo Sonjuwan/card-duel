@@ -4700,7 +4700,29 @@
       "promotion": "UNREVIEWED_A_RETAINED",
       "pending": [
         "공통 장면 전수, 실제 사용자 기기, D421 적용 뒤 후보 독립 검증"
-      ]
+      ],
+      "autonomousHandoff": {
+        "state": "WINDOWS_HOSTED_VERIFIED",
+        "orderCommit": "79decbce7fd41563c2c2e2de110406fc1655cec0",
+        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateBranch": "codex/ai-autonomous-handoff",
+        "researchVersion": "1.1.0",
+        "approvedCardVersion": "v0.38.0",
+        "activeCount": 403,
+        "windowsHostedRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48742272721",
+        "completedLinkedStudies": 2,
+        "newHandoffGames": 200,
+        "reusedHandoffGames": 0,
+        "recoveryReusedGames": 3,
+        "recoveryNewGames": 133,
+        "previousProgramJournalRetained": true,
+        "officialPromotion": "A_RETAINED",
+        "pending": [
+          "사용자 Windows 실물 기기·장기 지연",
+          "독립 기준 및 승인 장면별 허용 수 심사"
+        ],
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계"
+      }
     },
     {
       "id": "I264",

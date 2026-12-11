@@ -120,3 +120,11 @@ RC의 초반 첫 행동별 탐색 배정 독립 대진을 11:02:55.177 KST에 2,
 고정 C 시작 패 저점의 TF 대 TD 대진은 16:03:44.234 KST에 누적 2,304경기를 완료했다. 이번 신규 11경기와 재사용 2,293경기를 검산했다. 주 판정 +6.60%p(95% 근사 +4.27%p~+8.92%p)로 사전 기준 충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/0b386e1/docs/research/2026-12-11-d421-timed-removal-fallback-low-opening.md#독립-검증-완료)
 
 예정 제거 탐색·보충 판단 교차 TF 대 K 대진은 16:18:38.835 KST에 누적 3,456경기를 완료했다. 이번 신규 807경기와 재사용 2,649경기를 검산했다. 주 판정 +7.06%p(95% 근사 +4.76%p~+9.36%p)로 사전 기준 충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/9e9f3c1/docs/research/2026-12-11-d421-timed-removal-fallback-cross.md#독립-검증-완료)
+
+## 12-11 Windows 무인 인계
+
+연구 브랜치 codex/ai-autonomous-handoff@7941d63의 사용자용 패키지 1.1.0을 검증했다. 승인 v0.38.0의 403종과 정식 v0.407.0에서 확인한 D421을 공통으로 사용한다. [연구기와 다운로드](https://github.com/Sonjuwan/card-duel/blob/codex/ai-autonomous-handoff/docs/research/2026-12-11-autonomous-handoff.md)
+
+호스팅 Windows Server 2025에서 CMD를 열고 [연구 시작]을 한 번 눌렀다. A/B/C/D 136경기 후 상성별 효과가 달랐다는 결과로 새 덱 전이 64경기를 자동 시작해 완주했다. 두 연구의 신규 합계는 200경기, 재사용은 0경기다. 별도 시험에서 3경기를 안전 저장했고, 패키징만 바꾼 시험 업데이트 후 3경기 재사용과 신규 133경기를 확인했다. 손상된 업데이트는 거부됐고 롤백 후 경기 키와 원장은 동일했다. 이전 v0.36.0 원장도 보존했다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48742272721) · [실험 원장과 화면](https://github.com/Sonjuwan/card-duel/actions/runs/48742272721/artifacts/16499771437)
+
+이번 인계 시험은 독립 승격을 판정할 표본으로 사용하지 않는다. 연구 기준 A와 정식판 챔피언을 유지한다. 실물 Windows 노트북의 설치·장시간 지연과 사용자 저장본은 미확인이다.
