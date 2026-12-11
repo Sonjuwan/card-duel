@@ -38,6 +38,7 @@ const studies={
   pkc:{seed:207207247,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   pkk:{seed:219909097,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   pkv:{seed:232609391,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
+  peod:{seed:236801419,repeats:108,arms:['EOD','K'],contrasts:[['EOD','K']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -66,6 +67,7 @@ const openingTransfer=phase==='aggro-opening-b-transfer';
 const shamanOpening=phase==='opening-shaman-b';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer||shamanOpening;
 const rootCoverage=phase==='prc';
+const ownEndDamage=phase==='peod';
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
 const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
@@ -82,7 +84,7 @@ if(naturalClear){
   assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
 }else assert.equal(seedBase,study.seed);
 const conditions=({seedBase,fixtures,...identity})=>identity;
-const standardMatchups=openingTransfer?3:crossedDeck||aggroOpening?1:legendaryClear?4:16;
+const standardMatchups=openingTransfer?3:crossedDeck||aggroOpening?1:legendaryClear||ownEndDamage?4:16;
 const groupCount=hasMiracle?128:standardMatchups*repeats+16*exposureRepeats;
 for(const {plan} of runs){
   assert.deepEqual(conditions(plan.identity),conditions(runs[0].plan.identity));
@@ -129,6 +131,10 @@ if(aggroOpening){
   for(const matchup of byStyle.values())for(const side of shamanOpening?['opponent']:['candidate','opponent'])assert.deepEqual(
     [...Map.groupBy(matchup,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(repeats/9));
 }
+if(ownEndDamage){
+  assert(fixtures.every(fixture=>fixture.ownFeatured==='baron_geddon'&&fixture.candidate.cards.includes(fixture.ownFeatured)));
+  assert(rows.every(row=>row.startingHand.includes('baron_geddon')&&row.sampleCalls===0));
+}
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
@@ -162,6 +168,14 @@ const groups=fixtures.map(fixture=>{
         assert(candidate.firstDifference.turn>=3&&candidate.firstDifference.turn<=12);
       }else assert.equal(candidate.score,baseline.score);
     }
+    if(ownEndDamage){
+      const [candidate,baseline]=matched;
+      assert.equal(baseline.firstDifference,undefined);
+      if(candidate.firstDifference){
+        assert.equal(candidate.firstDifference.reason,'visible own end-turn damage');
+        assert(candidate.firstDifference.turn>=3&&candidate.firstDifference.turn<=14);
+      }else assert.equal(candidate.score,baseline.score);
+    }
     const exposed=matched[0].visibleClearTurns>0;
     if(naturalExposure){
       assert(matched.every(row=>Number.isSafeInteger(row.visibleClearTurns)&&row.visibleClearTurns>=0));
@@ -182,7 +196,7 @@ const miracle=groups.filter(group=>group.deckStyle==='miracle');
 assert.equal(standard.length,hasMiracle?64*runs.length:standardMatchups*repeats*runs.length);
 assert.equal(clearExposure.length,16*exposureRepeats);
 assert.equal(miracle.length,hasMiracle?64*runs.length:0);
-const matchups=Map.groupBy(standard,group=>group.style);
+const matchups=Map.groupBy(standard,group=>ownEndDamage?group.style.split('/')[1]:group.style);
 assert.equal(matchups.size,standardMatchups);
 for(const matchup of matchups.values()){
   assert.equal(matchup.length,repeats*runs.length);
@@ -324,7 +338,16 @@ const rootCoverageGate=rootCoverage?{minGroups:848,minGain:.015,minGroupsPerOppo
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const rootCoverageOpponents=rootCoverage?Object.fromEntries([...Map.groupBy(standard,group=>group.style.split('/')[1])]
   .map(([name,groups])=>[name,paired(groups,['RC','P'])])):undefined;
-const meetsStudyThreshold=rootCoverageGate
+const ownEndDamageComparison=comparisons['EOD-K'];
+const ownEndDamageGate=ownEndDamage?{minGroups:420,minGain:.03,minEqualCpuGroups:380,minEqualCpuGain:.015,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const meetsStudyThreshold=ownEndDamageGate
+  ?ownEndDamageComparison.standard.groups>=ownEndDamageGate.minGroups
+    &&ownEndDamageComparison.standard.delta>=ownEndDamageGate.minGain&&ownEndDamageComparison.standard.interval[0]>0
+    &&ownEndDamageComparison.equalCpu.groups>=ownEndDamageGate.minEqualCpuGroups
+    &&ownEndDamageComparison.equalCpu.delta>=ownEndDamageGate.minEqualCpuGain
+    &&timing.EOD.cpuSeconds<=ownEndDamageGate.maxCpuRatio*timing.K.cpuSeconds&&timing.EOD.p95Ms<=ownEndDamageGate.maxP95Ms
+  :rootCoverageGate
   ?rootComparison.groups>=rootCoverageGate.minGroups&&rootComparison.delta>=rootCoverageGate.minGain
     &&rootComparison.interval[0]>0&&timing.RC.cpuSeconds<=rootCoverageGate.maxCpuRatio*timing.P.cpuSeconds
     &&timing.RC.p95Ms<=rootCoverageGate.maxP95Ms&&Object.values(rootCoverageOpponents).every(
@@ -389,7 +412,7 @@ const meetsStudyThreshold=rootCoverageGate
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
   comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,aggroOpeningGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
-  ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),
+  ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),...(ownEndDamage?{ownEndDamageGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
