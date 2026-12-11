@@ -192,13 +192,13 @@
           "gruul"
         ],
         "epic": [
-          "lorewalker_cho",
+          "onyxia",
           "violet_teacher",
           "millhouse_manastorm"
         ],
         "legendary": [
           "alexstrasza",
-          "onyxia"
+          "lorewalker_cho"
         ]
       }
     },
@@ -3713,5 +3713,5 @@
       }
     }
   ],
-  "rarityRevision": "D457"
+  "rarityRevision": "D458"
 }

@@ -112,5 +112,15 @@
         "demoted": "imp_master"
       }
     ]
+  },
+  "followup": {
+    "decisionId": "D458",
+    "taskId": "T196",
+    "promoted": "lorewalker_cho",
+    "demoted": "onyxia",
+    "region": "dragon_trail",
+    "from": "epic",
+    "to": "legendary",
+    "rule": "용의 발자취에서 메아리 필사관 초연(3코 1/4)은 영웅→전설, 골짜기 어미 네라(9코 7/8)는 전설→영웅으로 맞교환한다. 비용·공체·효과는 유지한다. D457과 합산해 13쌍 26장이다."
   }
 }
