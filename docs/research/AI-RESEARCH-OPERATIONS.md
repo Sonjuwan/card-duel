@@ -706,3 +706,11 @@ TF 고정 C 상대 독립은 **15:21:33.487 KST**에 신규 974경기, 재사용
 고정 A TF 독립의 처음 세 재생과 겹치지 않는 상승 8·하락 6좌석에서 첫 차이와 상대 턴을 재생했다. 시드 `3339278037`에서 TD는 공격을 마친 지옥수호병에게 제거가 예정되는 강화를 쓰고 끝냈다. 다음 상대 턴에 영웅을 두 번 공격받았다. 같은 자리에서 TF는 바로 끝내 도발을 남겼고 두 공격을 받지 않았다. 표본은 원인 추적용이다.
 
 고정 C의 보조 저점 관측에 따라 **15:24:36.624 KST**에 새로운 저점 조건의 TF 독립을 시작했다. 기점 `339807113`, 고정 실행 `e392d3ed3b375e58d702a431755b75da1009a161`, 원장 `d421-timed-removal-fallback-low-opening-339807113.jsonl`, 계획 `85c3ca92ae88648e30c2ac9dad0107f10db07d9ec8f68193c1c4478fb83e96e4`이다. 초기 배분만 읽어 묶음당 저점 좌석을 확보하고, 이후 두 정책에 동일한 덱·시드와 일반 플레이를 적용한다. 576묶음·2,304경기의 첫 신규 키, 저점 태그와 두 잠금을 검증했다. [사전 조건](https://github.com/Sonjuwan/card-duel/blob/e392d3e/docs/research/2026-12-11-d421-timed-removal-fallback-low-opening.md)
+
+자연 생성 덱 SB 개발은 **15:35:23.594 KST**에 신규 1,152경기·288유효 묶음을 완료했다. **SB−K +2.95%p**(95% 근사 +0.96~+4.94%p), 같은 CPU 282묶음 +3.01%p, 신규 스레드 CPU 687.48초였다. 첫 행동 변경 146좌석에서 승점 상승 28·하락 11·동일 107을 확인했다. 원천 없는 조합은 이 대진의 점수 차이가 0이었다. 원천 포함 사제 제어형 32묶음의 −3.13%p는 하위 관측이다. 실제 상승·하락·동일을 재생했다. [개발 결과](https://github.com/Sonjuwan/card-duel/blob/9de23b3/docs/research/2026-12-11-d421-natural-spell-boundaries.md#개발-결과)
+
+SB의 자연 생성 덱 고정 D 독립은 **15:35:30.413 KST**에 시작했다. 기점 `345607889`, 고정 실행 `b4106c7fc85e150f4ee42ded695fbac9523ba5a3`, 원장 `d421-natural-spell-boundaries-holdout-345607889.jsonl`, 계획 `c9f800609226160e47ac62d33a0b61c1b71516136ef3b53695b6ca9e8ae12ff1`이다. 576묶음·3,456경기의 첫 경기와 잠금을 확인했다. P를 주 기준으로 삼고 K의 보조 비교로 차이를 검산한다. [사전 판정과 범위](https://github.com/Sonjuwan/card-duel/blob/b4106c7/docs/research/2026-12-11-d421-natural-spell-boundaries-holdout.md)
+
+TR 고정 C에서 승점이 갈린 새 24좌석의 첫 차이와 일시 조종 수를 재생했다. K의 일시 조종이 실제 나온 23좌석 중 TR 하락 12곳에서 빌린 하수인이 상대 하수인을 제거한 사례는 11건, TR 상승 11곳에서는 4건이었다. 이를 근거로 기존 연속 탐색 예산에서 공개 제거 수순을 최대 두 개 먼저 살피는 RT를 작성했다.
+
+RT와 TR의 고정 C 개발은 **15:40:47.645 KST**에 시작했다. 기점 `350207699`, 실행 `b8445efa6a503624ce7facbd9fa3e843b9c7ff8e`, 원장 `d421-borrowed-trade-continuation-350207699.jsonl`, 계획 `b4f411b2492ee065ca244e565986c7e3b862dcbe1bff94be891bc53b3a3b956b`의 신규 288묶음·1,152경기다. 두 잠금·첫 신규 경기와 Node 24 타입 및 남은 탐색 예산·숨은 정보 회귀를 확인했다. [실제 재생 근거와 개발 조건](https://github.com/Sonjuwan/card-duel/blob/b8445ef/docs/research/2026-12-11-d421-borrowed-trade-continuation.md)
