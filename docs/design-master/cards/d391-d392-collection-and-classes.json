@@ -33,5 +33,10 @@
     "기존 첫 격파 보상과 구 저장의 이전 절차"
   ],
   "implementationBaseline": "v0.403.0 / cards v0.35.0",
-  "regionalEncounters": "d397-nine-region-encounters.json"
+  "regionalEncounters": "d397-nine-region-encounters.json",
+  "classLevelUnlocks": {
+    "decisionId": "D446",
+    "rule": "성장으로 얻는 직업 카드는 해당 직업 레벨에 따라 해금한다. 직업 경험치는 퀘스트 달성이 주된 획득 경로이며 전투 승리는 보조 경로다. 승리 조건이 없는 퀘스트는 패배해도 충족한 조건을 인정한다.",
+    "scope": "기본 지급·기보유 카드와 저장 덱을 보존한다. 직업별 레벨 요구치, 카드 배치, 퀘스트와 승리의 구체적인 경험치 배분은 미확정이다."
+  }
 }

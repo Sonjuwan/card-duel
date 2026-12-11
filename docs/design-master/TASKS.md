@@ -970,3 +970,5 @@ T189 · D444 · REQUESTED · [연구 시작] 한 번으로 기존 개발 결과�
 T180·T183–T188 · 정식 v0.410.0 공개 검증 [I270](verification/2026-12-11/v0410-regional-encounters/README.md)
 
 T190 · D445 · REQUESTED · Windows 연구기는 사용자 승인 후 완료 실험별 결과를 지정한 비공개 GitHub 저장소에 자동 저장한다. 최초 연결 시 기존 결과도 동기화하며 오프라인 연구와 복구 후 중복 없는 전송을 지원한다. [통합 구현 명령](orders/2026-12-11-ai-private-github-sync.md)
+
+T191 · D446 · DESIGN_PENDING · 직업별 해금표·경험치 배분 설계.
