@@ -1,0 +1,29 @@
+{
+  "decisionId": "D429",
+  "taskId": "T172",
+  "goal": "모험 → 기본판 → 새 모험 도감에서 첫 카드부터 마지막 카드까지 읽고 지역 선택으로 돌아갈 수 있어야 한다.",
+  "reproduction": {
+    "version": "v0.407.0",
+    "deployment": "42d56f4c2f95df38a90f1350faa3bbd66b8fc0df",
+    "method": "공개 HTML의 무결성 값과 일치하는 JS·CSS를 로컬 Chromium에서 실행해 모험·기본판·새 모험 도감 순으로 진입. 초기 카드 133장.",
+    "observed": "카드 격자는 내용 높이만큼 늘어나고 상위 .screen-content는 overflow-y: hidden이다. 휠과 터치 스와이프 후에도 마지막 카드가 표시 영역 아래에 남았다.",
+    "measurements": [
+      {
+        "viewport": "640x300",
+        "containerClientHeight": 294,
+        "containerScrollHeight": 5367
+      },
+      {
+        "viewport": "844x390",
+        "containerClientHeight": 382,
+        "containerScrollHeight": 3688
+      },
+      {
+        "viewport": "1280x800",
+        "containerClientHeight": 784,
+        "containerScrollHeight": 3725
+      }
+    ]
+  },
+  "acceptance": "640×300·844×390 가로 터치와 1280×800 PC에서 목록 끝까지 이동해 마지막 줄의 카드 하단까지 확인하고, 처음으로 돌아가 지역 선택을 누른다. 기본 카드만 있을 때와 획득 카드가 추가된 목록을 확인한다."
+}
