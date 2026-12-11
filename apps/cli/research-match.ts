@@ -1,20 +1,21 @@
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
 import type {Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
 import type {BotOptions} from '../../packages/engine/src/bot-profile.ts';
-import {hasKnownOwnEndBoardEffect,hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
+import {canMarkOwnEndRemoval,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
 import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'EO'|'EOD';
+export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'EO'|'EOD'|'TD';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const deeperOpening=arm==='W'&&view.phase==='playing'&&view.turn<=14;
   const common={nodeLimit:deeperOpening?72:settings.nodes,responseLimit:0,policyVersion:settings.profile,
-    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='EO'||arm==='EOD'?{endTurnD421:true}:{})} as const;
+    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='EO'||arm==='EOD'||arm==='TD'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P'||arm==='W')return common;
   if(arm==='K')return {...common,research:{visibleOpponentStartClear:true}};
   if(arm==='EO'||arm==='EOD')return {...common,research:{visibleOpponentStartClear:true,visibleOwnEndBoard:arm==='EOD'?'damage':'all'}};
+  if(arm==='TD')return {...common,research:{visibleOpponentStartClear:true,visibleOwnEndBoard:'timed'}};
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
@@ -37,6 +38,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const times:number[]=[];
   const clearTurns=new Set<number>();
   const ownEndTurns=ownFeatured||trackOwnEndDamage?new Set<number>():undefined;
+  const timedRemovalTurns=ownFeatured&&canMarkOwnEndRemoval(pool.catalog[ownFeatured])?new Set<number>():undefined;
   const opponentClearTurns=opponentPolicy==='K'?new Set<number>():undefined;
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
   let opponentMulliganChanged=false;
@@ -62,6 +64,8 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     }
     if(actor===seat){
       times.push(elapsed);opportunities++;
+      if(timedRemovalTurns&&view.phase==='playing'&&view.turn<=14
+          &&view.self.board.some(unit=>unit.destroyAtEndOf?.includes(actor)))timedRemovalTurns.add(view.turn);
       if(ownEndTurns&&view.phase==='playing'&&view.turn<=14&&!view.choicePending&&view.opponent.secretCount===0
           &&view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(pool.catalog[unit.cardId],trackOwnEndDamage?'damage':'all')))ownEndTurns.add(view.turn);
       if(arm!=='A'&&!firstDifference){
@@ -69,7 +73,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,ownFeatured||trackOwnEndDamage?'K':'A',decks[actor],undefined,endTurnD421))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='EO'?'visible own end-turn effects':mode==='EOD'?'visible own end-turn damage':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='EO'?'visible own end-turn effects':mode==='EOD'?'visible own end-turn damage':mode==='TD'?'visible own timed removal':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
       }
     }
     for(const decision of decisions){
@@ -86,5 +90,6 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='K'?{opponentPolicy,opponentMulliganChanged}:{}),
     ...(opponentClearTurns?{opponentClearTurns:opponentClearTurns.size}:{}),
     ...(ownEndTurns?{ownEndTurns:ownEndTurns.size}:{}),
+    ...(timedRemovalTurns?{timedRemovalTurns:timedRemovalTurns.size}:{}),
     sampleCalls,sampleOutcomes,firstDifference,times,...(trackClearExposure?{visibleClearTurns:clearTurns.size}:{}),cpuMicros:user+system-diagnosticCpu};
 }

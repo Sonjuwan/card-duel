@@ -12,6 +12,11 @@ export function hasKnownOwnEndBoardEffect(card: Card | undefined, kind: 'all' | 
       (effect.target === 'self' || effect.target === 'otherCharacters') && effect.amountMax === undefined)));
 }
 
+export function canMarkOwnEndRemoval(card: Card | undefined): boolean {
+  return card?.kind==='spell'&&card.targetRule==='friendlyMinion'&&Boolean(card.effects?.some(effect=>
+    effect.kind==='deferredDestroy'&&effect.target==='chosen'&&effect.timing==='endTurn'&&!effect.condition));
+}
+
 export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
   const hand=view.self.hand, fixed=view.self.featuredOpeningId;
   const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;
