@@ -1,0 +1,40 @@
+{
+  "decisionId": "D480",
+  "taskId": "T208",
+  "status": "CONFIRMED",
+  "policy": "직전 미승인 공용 30장안은 철회한다. 공용 카드는 현행 역할과 과거 판본을 다른 ID·직업 카드까지 대조하고, 어그로·미드레인지·컨트롤·빅·콤보의 기존 플레이와 대응을 검토해 처음부터 설계한다. D479의 1~9코 양방향 기준은 결과 점검에 사용한다.",
+  "baseline": "release/v0.412.0@a234a6ab6cf408a3edeaf3803b780555dcca0a4e / v0.41.0",
+  "review": [
+    "현행 카드를 쓸 때와 보류할 때, 어떤 덱이 사용·대응하는지 기록한다.",
+    "이름·ID와 무관하게 현재·과거의 비용/공체/효과 및 실제 사용 결정을 비교한다. 기존 역할의 이관·복원에 의도가 있는 경우 근거와 영향을 명시한다.",
+    "후보 하나씩 비교한 뒤 필요한 묶음으로 검증한다. 고정 덱·상대·시드 및 선후공 교대, 표준 4×4와 별도 콤보 평가(D407·D416·D436)를 참조한다. 단순 조우 편성 집계와 대전 성능 증거를 구분한다."
+  ],
+  "withdrawnExamples": [
+    {
+      "candidate": "밀림 표범 1코 2/1 은신",
+      "sameGameplay": "D467 이전 늑대인간 침투요원 1코 2/1 은신",
+      "scope": "비용·공체·본문 일치"
+    },
+    {
+      "candidate": "협곡의 맞바람잡이 1코 1/2 질풍",
+      "sameGameplay": "D467 이전 어린 용매 1코 1/2 질풍",
+      "scope": "비용·공체·본문 일치"
+    },
+    {
+      "candidate": "가혹한 하사관 1코 1/1 임시 공격력 +2",
+      "sameGameplay": "같은 ID의 D467 이전 1코 2/1 임시 공격력 +2",
+      "scope": "기능 회귀, 공체 다름"
+    }
+  ],
+  "counterfactual": {
+    "source": "release/v0.412.0:data/designs/dec10-base/d413-encounters.json",
+    "description": "철회한 30장안의 비용만 현행 135개 덱에 적용. 덱 구성·매수·조우 수 고정, 미실행 전투.",
+    "totalDecks": 135,
+    "containsChangedCards": 97,
+    "lessMana": 59,
+    "equalMana": 42,
+    "moreMana": 34,
+    "minimumDeckCostDelta": -12,
+    "maximumDeckCostDelta": 15
+  }
+}
