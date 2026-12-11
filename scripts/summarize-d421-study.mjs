@@ -42,6 +42,7 @@ const studies={
   peon:{seed:256806613,repeats:54,arms:['EOD','K'],contrasts:[['EOD','K']]},
   prsd:{seed:261107113,repeats:36,arms:['K','RS'],contrasts:[['RS','K']]},
   ptd:{seed:279502163,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
+  ptdc:{seed:297104419,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
@@ -73,7 +74,8 @@ const aggroOpening=phase==='aggro-opening-b'||openingTransfer||shamanOpening;
 const rootCoverage=phase==='prc';
 const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
 const randomStartHoldout=phase==='prsd';
-const timedRemovalHoldout=phase==='ptd';
+const timedRemovalAgainstDrawPolicy=phase==='ptdc';
+const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy;
 const temporaryReturnHoldout=phase==='ptr';
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
@@ -150,7 +152,13 @@ if(randomStartHoldout){
 if(timedRemovalHoldout){
   assert(fixtures.every(fixture=>fixture.candidate.heroClass==='warlock'&&fixture.candidate.cards.includes('overpower')
     &&!fixture.ownFeatured&&!fixture.featured));
-  assert(rows.every(row=>row.sampleCalls===0&&Number.isSafeInteger(row.timedRemovalTurns)));
+  assert(rows.every(row=>Number.isSafeInteger(row.timedRemovalTurns)));
+  if(timedRemovalAgainstDrawPolicy){
+    assert.equal(runs[0].plan.identity.fixedOpponent,'C');
+    assert.equal(runs[0].plan.identity.deckSeedBase,seedBase);
+    assert(rows.every(row=>row.opponentPolicy==='C'&&!row.opponentMulliganChanged));
+    assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.sampleCalls>0&&row.sampleOutcomes>0)));
+  }else assert(rows.every(row=>row.sampleCalls===0));
 }
 if(temporaryReturnHoldout){
   assert(fixtures.every(fixture=>fixture.candidate.heroClass==='priest'&&fixture.candidate.cards.includes('shadow_lease')
@@ -376,15 +384,16 @@ const aggroOpeningGate=openingEffect?{minGroups:shamanOpening ? 280 : 735,minGai
   ...(openingTransfer?{minGroupsPerStyle:245,allowedStyleDrop:-.05}:{})}:undefined;
 const openingStyleGate=!openingTransfer||Object.values(comparisons['BM-P'].matchups).every(
   result=>result.groups>=aggroOpeningGate.minGroupsPerStyle&&result.delta>=aggroOpeningGate.allowedStyleDrop);
-const opponentEvidence=registeredOpponent?{
+const opponentEvidence=registeredOpponent||timedRemovalAgainstDrawPolicy?{
   fixedOpponent:runs[0].plan.identity.fixedOpponent,
   mulliganDifferences:rows.filter(row=>row.opponentMulliganChanged).length,
   gamesWithDrawSamples:rows.filter(row=>row.sampleCalls>0).length,
   sampleCalls:sum(rows.map(row=>row.sampleCalls)),
   ...(registeredOpponent==='K'?{gamesWithOpponentClear:rows.filter(row=>row.opponentClearTurns>0).length}:{}),
 }:undefined;
-const opponentActivated=!opponentEvidence||(registeredOpponent==='B'?opponentEvidence.mulliganDifferences
-  :registeredOpponent==='C'?opponentEvidence.gamesWithDrawSamples:opponentEvidence.gamesWithOpponentClear)>0;
+const evidenceArm=opponentEvidence?.fixedOpponent;
+const opponentActivated=!opponentEvidence||(evidenceArm==='B'?opponentEvidence.mulliganDifferences
+  :evidenceArm==='C'?opponentEvidence.gamesWithDrawSamples:opponentEvidence.gamesWithOpponentClear)>0;
 const rootComparison=comparisons['RC-P']?.standard;
 const rootCoverageGate=rootCoverage?{minGroups:848,minGain:.015,minGroupsPerOpponent:208,allowedOpponentDrop:-.05,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
@@ -415,6 +424,7 @@ const meetsStudyThreshold=temporaryReturnGate
     &&timedRemovalComparison.equalCpu.groups>=timedRemovalGate.minEqualCpuGroups
     &&timedRemovalComparison.equalCpu.delta>=timedRemovalGate.minEqualCpuGain
     &&timing.TD.cpuSeconds<=timedRemovalGate.maxCpuRatio*timing.K.cpuSeconds&&timing.TD.p95Ms<=timedRemovalGate.maxP95Ms
+    &&opponentActivated
   :randomStartGate
   ?randomStartComparison.standard.groups>=randomStartGate.minGroups
     &&randomStartComparison.standard.delta>=randomStartGate.minGain&&randomStartComparison.standard.interval[0]>0
