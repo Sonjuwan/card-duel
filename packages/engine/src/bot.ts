@@ -4,7 +4,7 @@ import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
 import type { Action, CardInstance, Catalog, GameState, HeroClass, Player, PlayerId, PlayerView, PublicPlayer } from './types.ts';
 import { botSearchConfig, DEFAULT_BOT_WEIGHTS } from './bot-profile.ts';
-import type { BotOptions, BotWeights } from './bot-profile.ts';
+import type { BotOpeningCoverage, BotOptions, BotWeights } from './bot-profile.ts';
 import { practiceDeck } from './practice-decks.ts';
 import {cardRoles} from './deck-strategies.ts';
 
@@ -139,6 +139,20 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
   return side(own,true)-side(enemy,false)+threat(enemy,own)-threat(own,enemy)+w.face*(30-enemy.health)+w.trade*(own.board.length-enemy.board.length);
 }
 type SearchNode={state:GameState;first:Action;value:number;bonus:number;rank:number;path?:Action[]};
+function* roundRobinContinuations(nodes:SearchNode[], options:(node:SearchNode)=>Iterable<Action>) {
+  let rows=nodes.map(node=>({node,actions:undefined as Iterator<Action>|undefined}));
+  while(rows.length){
+    const remaining:typeof rows=[];
+    for(const row of rows){
+      row.actions??=options(row.node)[Symbol.iterator]();
+      const item=row.actions.next();
+      if(item.done)continue;
+      yield {node:row.node,action:item.value};
+      remaining.push(row);
+    }
+    rows=remaining;
+  }
+}
 function stateKey(s:GameState):string{
   return JSON.stringify([s.phase,s.activePlayer,s.winner,s.players.map(p=>[p.health,p.armor,p.mana,p.heroAttack,p.heroAttacksRemaining,p.heroPowerUsed,p.pendingOverload,p.cardsPlayedThisTurn,p.weapon,p.hand.map(h=>[h.cardId,h.costDiscount??0,h.startDeckOwner,h.handAttack,h.handHealth,h.handKeywords,h.noPartRecursion]).sort(),p.secrets.map(h=>h.cardId).sort(),p.board.map(m=>[m.cardId,m.attack,m.health,m.maxHealth,m.attacksRemaining,m.frozenThroughTurn,m.silenced,[...m.keywords??[]].sort()]),p.deck.length,p.lastElementalPlayTurn,p.elementalStreak,p.heroAttackedMinionThisTurn,p.spellsPlayedThisTurn,p.collectibleDeaths,p.undeadDiedOwnTurn,p.undeadDiedOpponentTurn,p.partsPlayedThisTurn,p.partIdsThisTurn,p.partIdsUsed,p.reservedCosts,p.deployments])]);
 }
@@ -339,9 +353,18 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const pairedClear=projectBoard&&settings.research?.pairedClearAttacks
     ?frontier.filter(node=>node.state.rng===s.rng&&targetsClear(s,node.first)&&hasVisibleStartClear(node.state,actor)):[];
   frontier=breadth(frontier);
+  const observeOpeningCoverage=settings.research?.observeOpeningCoverage;
+  const openingCoverage:BotOpeningCoverage|undefined=observeOpeningCoverage?{
+    candidates:starts.length,forwardBudget:rootLimit-used,
+    roots:frontier.map(node=>({action:node.first,value:node.value,attempted:0})),
+  }:undefined;
   for(let depth=1;depth<config.depth&&frontier.length&&used<rootLimit&&!expired();depth++){
     const next:SearchNode[]=[];
     const advance=(node:SearchNode,a:Action,removal=false)=>{
+      if(depth===1&&openingCoverage){
+        const root=openingCoverage.roots.find(root=>root.action===node.first);
+        if(root)root.attempted++;
+      }
       const r=legalResult(node.state,actor,a);used++;
       if(!r||removal&&(r.rng!==s.rng||r.pendingChoice||hasVisibleStartClear(r,actor)
           ||!r.players[actor].board.some(unit=>unit.attack>0)))return false;
@@ -370,18 +393,28 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         }
       }
     }
-    for(const node of frontier){
-      const prior=tried?.get(node);
-      for(const a of getOptions(node.state)){
+    if(depth===1&&s.turn>=3&&s.turn<=12&&frontier.length>1&&settings.research?.openingRoundRobin){
+      const alternatives=(node:SearchNode)=>getOptions(node.state).filter(action=>
+        !(action.type==='playCard'&&!known.has(action.instanceId))&&!tried?.get(node)?.has(JSON.stringify(action)));
+      for(const {node,action} of roundRobinContinuations(frontier,alternatives)){
         if(used>=rootLimit||expired())break;
-        if(a.type==='playCard'&&!known.has(a.instanceId))continue;
-        if(prior?.has(JSON.stringify(a)))continue;
-        if(advance(node,a))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
+        if(advance(node,action))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
       }
-      if(used>=rootLimit||expired())break;
+    }else{
+      for(const node of frontier){
+        const prior=tried?.get(node);
+        for(const a of getOptions(node.state)){
+          if(used>=rootLimit||expired())break;
+          if(a.type==='playCard'&&!known.has(a.instanceId))continue;
+          if(prior?.has(JSON.stringify(a)))continue;
+          if(advance(node,a))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
+        }
+        if(used>=rootLimit||expired())break;
+      }
     }
     frontier=breadth(next);
   }
+  if(openingCoverage)observeOpeningCoverage?.(openingCoverage);
   const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
   const responses=Math.min(settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
