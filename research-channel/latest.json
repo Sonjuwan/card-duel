@@ -1,11 +1,11 @@
 {
-  "version": "1.4.1",
+  "version": "1.4.2",
   "changes": [
-    "정식 게임 v0.411.0의 전투 규칙과 카드 v0.40.0 반영",
-    "이전 대진을 저장하고 새 카드풀에서 기준선을 별도로 시작",
-    "최신 정식 카드 동기화와 비공개 GitHub 대기열 보존"
+    "행동이 달라지고 부모 대비 승점 하락이 없는 콤보 후보의 불리한 시작 패를 새 시드로 진단",
+    "1.4.1에서 저장한 호환 연구를 마지막 경기부터 이어서 실행",
+    "연구 시작 화면에 종료 이유와 남은 실험 한도 표시"
   ],
-  "zipSha256": "2cc301ba96eb3dd46e254b8dd0c10f2dc5bc93d582441d43dc054e1f6314922f",
-  "manifestSha256": "685e43e95ee9291f076c6c605718b25c26a778fcfaa7fd411a0ccda972ee7541",
-  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.4.1.zip"
+  "zipSha256": "c719dfc7666cea70be529465b9043a1e4c055d0a1d740bebc0b475ee6f562131",
+  "manifestSha256": "652b24b1d5823149017813792cf3d1fae4cc2985c75d666093303e2ed89c8709",
+  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.4.2.zip"
 }
