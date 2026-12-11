@@ -1156,6 +1156,8 @@ D421 턴 종료를 과거 연구 기준과 짝비교하고, 새 종료 규칙과
 
 같은 36노드에서 초반 첫 행동별 후속 탐색을 분산한 RC의 독립 3,456경기를 완료했다. 유효 864묶음 RC−P는 −1.68%p(95% 근사 −3.01~−0.34%p), 같은 CPU에서도 −1.68%p로, 연구 기준 P를 유지한다. [완료한 독립 대진과 실제 재생](https://github.com/Sonjuwan/card-duel/blob/1015345/docs/research/2026-12-11-d421-opening-root-coverage.md#독립-검증-완료)
 
+고정 B와 C 상대의 독립 1,728경기씩에서 공개 정리 K가 각각 사전 기준을 충족했다. 실제 노출은 B 169묶음 +7.99%p(95% 근사 +1.81~+14.16%p), C 160묶음 +8.75%p(+2.63~+14.87%p)였다. 전체 승점 차이는 B +2.31%p, C +1.74%p였다. 해당 범위에서 K를 연구 후보로 보존한다. [두 대진의 실제 재생과 판정](https://github.com/Sonjuwan/card-duel/blob/f5de504/docs/research/2026-12-11-d421-clear-factor-opponents.md)
+
 ## I264 · D413/T156·D415/T158 후보 실행
 
 후보 `04c9dbd`의 홈·탐색·보상과 구 경기 복원을 검증했다. D415 수치는 후보에 적용했고 공개 v0.404.1을 유지했다. [화면·검사·커밋](verification/2026-12-11/adventure-collection/README.md)
