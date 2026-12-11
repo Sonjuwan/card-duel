@@ -134,6 +134,7 @@
   justify-items:center;padding:6px 6px 14px;box-sizing:border-box;scrollbar-gutter:stable;
 }
 .regional-collection .battle-card{max-width:100%;touch-action:pan-y}
+.regional-collection .battle-card .card-copy{overscroll-behavior-y:auto}
 .game-main .duel-screen.preview-compact[data-regional-board] .arena-field>.arena-board:not(.drop-ready){
   background:transparent;box-shadow:none;border-color:transparent;
 }

@@ -90,6 +90,15 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       await totems.getByText('토템의 힘',{exact:true}).waitFor();
       await totems.getByText('무작위 기본 토템 둘을 소환합니다.',{exact:true}).waitFor();
       await page.locator('[data-preview-card=shadow_lance]').getByText(/피해 7을 주고 내 마나 수정 하나를 파괴/).waitFor();
+      const collection=page.locator('.regional-collection');
+      await collection.locator('.card-copy').first().hover();
+      const collectionBottom=()=>collection.evaluate(el=>el.scrollHeight-el.clientHeight-el.scrollTop);
+      assert.ok(await collectionBottom()>0);
+      for(let turn=0;turn<12&&await collectionBottom()>2;turn++){
+        await page.mouse.wheel(0,650);
+        await page.waitForTimeout(120);
+      }
+      assert.ok(await collectionBottom()<=2,'wheel over card text reaches the end of the list');
       await click(button('지역 선택'));
     }
     await click(button(/^초원길/));
