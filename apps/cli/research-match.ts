@@ -6,14 +6,15 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'Pair'|'Reach'|'BM'|'RC';
+export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'Pair'|'Reach'|'BM'|'RC'|'FH';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const deeperOpening=arm==='W'&&view.phase==='playing'&&view.turn<=14;
   const common={nodeLimit:deeperOpening?72:settings.nodes,responseLimit:0,policyVersion:settings.profile,
-    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='Pair'||arm==='Reach'||arm==='BM'||arm==='RC'?{endTurnD421:true}:{})} as const;
+    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='Pair'||arm==='Reach'||arm==='BM'||arm==='RC'||arm==='FH'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P'||arm==='W')return common;
   if(arm==='RC')return {...common,research:{openingRoundRobin:true}};
+  if(arm==='FH')return {...common,research:{frozenHeroPressure:true}};
   if(arm==='BM')return view.phase==='mulligan'
     ? {...common,research:{cardUse:true,openingDeck:original.cards}}:common;
   if(arm==='K'||arm==='Pair'||arm==='Reach')return {...common,research:{visibleOpponentStartClear:true,

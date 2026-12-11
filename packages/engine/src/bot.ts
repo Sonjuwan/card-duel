@@ -107,7 +107,7 @@ function persistentValue(catalog:Catalog,id:string):number{
   const estimate=Math.min(10,Math.max(0,ongoing.tempo*.72+ongoing.draw*.85+ongoing.removal*.65+ongoing.value*.5+ongoing.sustain*.35+ongoing.reach*.75+ongoing.synergy*.25-.6));
   cache.set(id,estimate);return estimate;
 }
-function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptive=false):number{
+function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptive=false,frozenHeroPressure=false):number{
   if(s.phase==='finished')return s.winner===actor?100000:s.winner===null?0:-100000;
   const side=(p:Player,own:boolean)=>{
     const hp=p.health+p.armor;
@@ -129,14 +129,17 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
     }
     return score;
   };
-  const own=s.players[actor],enemy=s.players[(1-actor) as PlayerId];
-  const threat=(p:Player,against:Player)=>{
+  const enemyId=(1-actor) as PlayerId,own=s.players[actor],enemy=s.players[enemyId];
+  const threat=(p:Player,against:Player,againstId:PlayerId)=>{
     const guard=p.board.filter(m=>m.keywords?.includes('taunt')&&!m.keywords?.includes('stealth')).reduce((n,m)=>n+m.health+(m.keywords?.includes('divineShield')?2:0),0);
-    const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?m.attack*(m.keywords?.includes('windfury')?2:1):0);},0)+(against.weapon?.attack??0)+(against.heroAttack??0);
+    const attackTurn=s.turn+Number(s.activePlayer!==againstId);
+    const frozen=frozenHeroPressure&&against.heroFrozenThroughTurn!==undefined&&against.heroFrozenThroughTurn>=attackTurn;
+    const heroDamage=frozen?0:(against.weapon?.attack??0)+(against.heroAttack??0);
+    const raw=against.board.reduce((n,m)=>{const c=s.catalog[m.cardId];return n+(m.frozenThroughTurn===undefined&&!(c?.kind==='minion'&&c.noAttack&&!m.silenced)?m.attack*(m.keywords?.includes('windfury')?2:1):0);},0)+heroDamage;
     const pressure=Math.max(0,raw-guard),hp=p.health+p.armor;
     return (Math.max(0,pressure-hp*.5)*1.15+Math.max(0,pressure-hp+1)*2.8)*w.pressure;
   };
-  return side(own,true)-side(enemy,false)+threat(enemy,own)-threat(own,enemy)+w.face*(30-enemy.health)+w.trade*(own.board.length-enemy.board.length);
+  return side(own,true)-side(enemy,false)+threat(enemy,own,actor)-threat(own,enemy,enemyId)+w.face*(30-enemy.health)+w.trade*(own.board.length-enemy.board.length);
 }
 type SearchNode={state:GameState;first:Action;value:number;bonus:number;rank:number;path?:Action[]};
 function* roundRobinContinuations(nodes:SearchNode[], options:(node:SearchNode)=>Iterable<Action>) {
@@ -272,8 +275,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
   const projectBoard=settings.research?.visibleOpponentStartClear && s.turn<=14
     && view.opponent.secretCount===0 && hasVisibleStartClear(s,actor);
+  const frozenHeroPressure=settings.research?.frozenHeroPressure===true&&s.turn<=14;
   const positionValue=(position:GameState)=>weightedValue(
-    projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position,actor,w,adaptive);
+    projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position,actor,w,adaptive,frozenHeroPressure);
   const base=positionValue(s);
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;
