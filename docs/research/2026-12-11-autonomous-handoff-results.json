@@ -1,0 +1,1116 @@
+{
+  "implementationCommit": "98f070dae42e9371c07d253e094a1d80114af887",
+  "orderCommit": "79decbc",
+  "windowsRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48743246214",
+  "windowsArtifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48743246214/artifacts/16500496509",
+  "program": {
+    "version": "1.1.1",
+    "changes": [
+      "Retry atomic checkpoint replacement during transient Windows sharing conflicts",
+      "One-start local research, with result-driven decisions and sealed validation",
+      "Browser dashboard, bounded runtime and saved stop",
+      "Approved v0.38.0 403-card research pool with D421",
+      "Versioned local ledgers, fixed deck/policy comparisons and verified update rollback"
+    ],
+    "zipSha256": "c95fdbeb1dcb6d1aa616ef3de61407090a1072e5dbc66e197852e2a5040c983b",
+    "manifestSha256": "bb094a5ae1b4912225fe733b4a078fcc7a70e843b0ce473656246dc5e2618f39",
+    "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-autonomous-handoff/research-channel/Wayrune-AI-Research-1.1.1.zip"
+  },
+  "windows": {
+    "platform": "win32",
+    "osRelease": "10.0.26100",
+    "architecture": "x64",
+    "node": "v24.22.3",
+    "launcher": "packaged CMD + local dashboard",
+    "startedAt": "2026-12-11T08:16:53.982Z",
+    "wallSeconds": 241.4346612,
+    "program": "1.1.1",
+    "manifestSha256": "bb094a5ae1b4912225fe733b4a078fcc7a70e843b0ce473656246dc5e2618f39",
+    "pool": {
+      "programVersion": "1.1.1",
+      "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+      "policyHash": "1910c5389edd6ad106f7d6309d5b9dc5008f505e727e887d27b5554d8cc1cb5e",
+      "version": "v0.38.0",
+      "activeCards": 403,
+      "definitions": 632,
+      "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+      "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+    },
+    "firstStartRequests": 1,
+    "outboundBrowserRequests": [],
+    "results": [
+      {
+        "id": "study-0001",
+        "parentId": null,
+        "kind": "baseline",
+        "candidate": "B",
+        "startedAt": "2026-12-11T08:16:56.275Z",
+        "endedAt": "2026-12-11T08:18:16.607Z",
+        "newGames": 136,
+        "reused": 0,
+        "cpuMicros": 78842000,
+        "journalHash": "5446b3c88610adc9e574c67f7931267c6232c2836975b23215cafc4b4b2de2d2",
+        "planHash": "f3436c41ddd3a8d04c80d63b7d28e277188061bce83d0685365b3391e13a224b",
+        "verdict": "미판정 · 기준 A 유지",
+        "decision": {
+          "kind": "baseline",
+          "candidate": "B",
+          "reason": "승인 카드풀의 A와 B/C/D를 동일 덱·상대에서 처음 측정합니다.",
+          "scope": [],
+          "alternatives": [
+            {
+              "kind": "replay",
+              "reason": "발동이 드문 장면을 재생하고 변화가 관측된 상성을 새 시드로 확인합니다."
+            },
+            {
+              "kind": "extend",
+              "reason": "기존 덱과 고정 상대에서 새 시드로 짝표본을 보강합니다."
+            },
+            {
+              "kind": "deck",
+              "reason": "A를 고정해 합법적으로 생성한 덱의 효과만 측정합니다."
+            },
+            {
+              "kind": "cross",
+              "reason": "동일 상대에서 기준 덱과 후보 덱에 기준 정책과 후보 정책을 교차합니다."
+            },
+            {
+              "kind": "transfer",
+              "reason": "상승과 퇴행이 발생한 유형에 새로운 생성 덱과 시드를 적용합니다."
+            },
+            {
+              "kind": "independent",
+              "reason": "개발에 사용하지 않은 덱·시드에서 사전에 고정한 기준을 적용합니다."
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "candidate": "B",
+            "overall": {
+              "pairs": 16,
+              "delta": -0.0625,
+              "interval": [
+                -0.7415507578703098,
+                0.6165507578703098
+              ]
+            },
+            "low": {
+              "pairs": 4,
+              "delta": 0,
+              "interval": [
+                -1,
+                1
+              ]
+            },
+            "changed": 20,
+            "observedGames": 32,
+            "proposedP95": 12.35859999999957,
+            "cpuRatio": 0.972442931012738
+          },
+          {
+            "candidate": "C",
+            "overall": {
+              "pairs": 16,
+              "delta": 0,
+              "interval": [
+                -0.6790507578703098,
+                0.6790507578703098
+              ]
+            },
+            "low": {
+              "pairs": 4,
+              "delta": 0,
+              "interval": [
+                -1,
+                1
+              ]
+            },
+            "changed": 7,
+            "observedGames": 32,
+            "proposedP95": 11.85229999999865,
+            "cpuRatio": 0.9928742590490605
+          },
+          {
+            "candidate": "D",
+            "overall": {
+              "pairs": 16,
+              "delta": -0.0625,
+              "interval": [
+                -0.7415507578703098,
+                0.6165507578703098
+              ]
+            },
+            "low": {
+              "pairs": 4,
+              "delta": 0,
+              "interval": [
+                -1,
+                1
+              ]
+            },
+            "changed": 23,
+            "observedGames": 32,
+            "proposedP95": 12.506099999998696,
+            "cpuRatio": 0.9644343548997352
+          }
+        ]
+      },
+      {
+        "id": "study-0002",
+        "parentId": "study-0001",
+        "kind": "deck",
+        "candidate": "B",
+        "startedAt": "2026-12-11T08:18:16.81Z",
+        "endedAt": "2026-12-11T08:19:23.856Z",
+        "newGames": 128,
+        "reused": 0,
+        "cpuMicros": 65767000,
+        "journalHash": "6408511aaf4b0c7422b202da1e4208713f6b057743375e083d048dad29fa730c",
+        "planHash": "a191e0910f284e4d501889ebfad769b3113f6f00c9822832adac9b71a16d887b",
+        "verdict": "미판정 · 기준 A 유지",
+        "decision": {
+          "kind": "deck",
+          "candidate": "B",
+          "reason": "비용 초과 또는 관측된 퇴행으로 A를 유지하고 덱 효과만 확인합니다.",
+          "scope": [],
+          "alternatives": [
+            {
+              "kind": "replay",
+              "reason": "발동이 드문 장면을 재생하고 변화가 관측된 상성을 새 시드로 확인합니다."
+            },
+            {
+              "kind": "extend",
+              "reason": "기존 덱과 고정 상대에서 새 시드로 짝표본을 보강합니다."
+            },
+            {
+              "kind": "cross",
+              "reason": "동일 상대에서 기준 덱과 후보 덱에 기준 정책과 후보 정책을 교차합니다."
+            },
+            {
+              "kind": "transfer",
+              "reason": "상승과 퇴행이 발생한 유형에 새로운 생성 덱과 시드를 적용합니다."
+            },
+            {
+              "kind": "independent",
+              "reason": "개발에 사용하지 않은 덱·시드에서 사전에 고정한 기준을 적용합니다."
+            }
+          ]
+        },
+        "evidence": []
+      }
+    ],
+    "recovery": {
+      "saved": 3,
+      "resumed": 133,
+      "reused": 3,
+      "programFixture": "1.1.2",
+      "prefixSha256": "b8d5f6e50655255068d4d6b00d9733109f8e5ba52440d3cd577616002801ebe5",
+      "finalSha256": "431a31e914683df1c7056debaf44209009b91b65ddd70d490298462e911926f1",
+      "corruptUpdateRejected": true,
+      "rollbackKeptAllGames": true
+    },
+    "migration": {
+      "prior": "v0.36.0",
+      "next": "v0.38.0",
+      "oldJournalSha256": "3281cb670ac967dccf926f55d11023312d718654e087a6b36f40e93f0807cafb",
+      "carriedDecks": 9
+    }
+  },
+  "linuxActualUpgrade": {
+    "platform": "linux",
+    "realVersionFrom": "1.1.0",
+    "realVersionTo": "1.1.1",
+    "reused": 4,
+    "newGames": 132,
+    "complete": 136,
+    "manifestSha256": "bb094a5ae1b4912225fe733b4a078fcc7a70e843b0ce473656246dc5e2618f39",
+    "journalHash": "0955252207b4086414b4df9d3b9ed3322e55fa6c1251edb0e3cd5c1efe24029f",
+    "unchangedPrefix": true
+  },
+  "linuxPriorHandoff": {
+    "platform": "linux",
+    "program": "1.1.0",
+    "manifestSha256": "4768666d68c44b3403b9f23258b506dcfb1d8d9e29d7e0e330768977294f0680",
+    "wallSeconds": 287.835992495,
+    "results": [
+      {
+        "kind": "baseline",
+        "candidate": "B",
+        "id": "study-0001",
+        "parentId": null,
+        "planHash": "fc565f54e7b383d1257ef253c4ba086921880c017ad0387ff6a6aa4e5392b701",
+        "journalHash": "b1e553a9e0f8123cee78e5bbd34be7b6ab59bc44791e7bc2e60e64cf0e0028f8",
+        "startedAt": "2026-12-11T08:09:07.249Z",
+        "endedAt": "2026-12-11T08:10:54.663Z",
+        "decision": {
+          "kind": "baseline",
+          "candidate": "B",
+          "reason": "승인 카드풀의 A와 B/C/D를 동일 덱·상대에서 처음 측정합니다.",
+          "scope": [],
+          "alternatives": [
+            {
+              "kind": "replay",
+              "reason": "발동이 드문 장면을 재생하고 변화가 관측된 상성을 새 시드로 확인합니다."
+            },
+            {
+              "kind": "extend",
+              "reason": "기존 덱과 고정 상대에서 새 시드로 짝표본을 보강합니다."
+            },
+            {
+              "kind": "deck",
+              "reason": "A를 고정해 합법적으로 생성한 덱의 효과만 측정합니다."
+            },
+            {
+              "kind": "cross",
+              "reason": "동일 상대에서 기준 덱과 후보 덱에 기준 정책과 후보 정책을 교차합니다."
+            },
+            {
+              "kind": "transfer",
+              "reason": "상승과 퇴행이 발생한 유형에 새로운 생성 덱과 시드를 적용합니다."
+            },
+            {
+              "kind": "independent",
+              "reason": "개발에 사용하지 않은 덱·시드에서 사전에 고정한 기준을 적용합니다."
+            }
+          ]
+        },
+        "newGames": 136,
+        "reused": 0,
+        "cpuMicros": 103302172,
+        "elapsedMs": 106779.46480300002,
+        "verdict": "미판정 · 기준 A 유지",
+        "policy": "A",
+        "evidence": [
+          {
+            "candidate": "B",
+            "overall": {
+              "pairs": 16,
+              "delta": -0.09375,
+              "interval": [
+                -0.7728007578703098,
+                0.5853007578703098
+              ]
+            },
+            "low": {
+              "pairs": 7,
+              "delta": 0.14285714285714285,
+              "interval": [
+                -0.883771104522729,
+                1
+              ]
+            },
+            "equalCpu": {
+              "pairs": 15,
+              "delta": -0.1,
+              "interval": [
+                -0.8013206070563292,
+                0.6013206070563293
+              ]
+            },
+            "matchup": [
+              {
+                "name": "aggression/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "aggression/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "aggression/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "aggression/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "synergy/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "synergy/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "control/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "control/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "legendary/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "legendary/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              }
+            ],
+            "opportunities": 1040,
+            "observedGames": 32,
+            "changed": 23,
+            "sampledGames": 0,
+            "cpuRatio": 1.0212669381091082,
+            "proposedP95": 20.421995000000607,
+            "baselineP95": 19.238509000002523,
+            "completion": 1
+          },
+          {
+            "candidate": "C",
+            "overall": {
+              "pairs": 16,
+              "delta": -0.03125,
+              "interval": [
+                -0.7103007578703098,
+                0.6478007578703098
+              ]
+            },
+            "low": {
+              "pairs": 7,
+              "delta": 0,
+              "interval": [
+                -1,
+                1
+              ]
+            },
+            "equalCpu": {
+              "pairs": 15,
+              "delta": -0.03333333333333333,
+              "interval": [
+                -0.7346539403896626,
+                0.6679872737229959
+              ]
+            },
+            "matchup": [
+              {
+                "name": "aggression/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "aggression/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "aggression/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "aggression/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "synergy/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "control/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "legendary/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "legendary/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              }
+            ],
+            "opportunities": 1049,
+            "observedGames": 32,
+            "changed": 11,
+            "sampledGames": 17,
+            "cpuRatio": 1.0134209597084411,
+            "proposedP95": 18.77040500000021,
+            "baselineP95": 19.238509000002523,
+            "completion": 1
+          },
+          {
+            "candidate": "D",
+            "overall": {
+              "pairs": 16,
+              "delta": -0.0625,
+              "interval": [
+                -0.7415507578703098,
+                0.6165507578703098
+              ]
+            },
+            "low": {
+              "pairs": 7,
+              "delta": 0.14285714285714285,
+              "interval": [
+                -0.883771104522729,
+                1
+              ]
+            },
+            "equalCpu": {
+              "pairs": 15,
+              "delta": -0.06666666666666667,
+              "interval": [
+                -0.7679872737229959,
+                0.6346539403896626
+              ]
+            },
+            "matchup": [
+              {
+                "name": "aggression/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "aggression/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "aggression/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "aggression/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "synergy/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "synergy/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 0
+              },
+              {
+                "name": "synergy/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "control/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "control/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "control/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 1
+              },
+              {
+                "name": "legendary/aggression",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/synergy",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/control",
+                "score": {
+                  "pairs": 1,
+                  "delta": -0.5,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              },
+              {
+                "name": "legendary/legendary",
+                "score": {
+                  "pairs": 1,
+                  "delta": 0,
+                  "interval": [
+                    -1,
+                    1
+                  ]
+                },
+                "changed": 2
+              }
+            ],
+            "opportunities": 1039,
+            "observedGames": 32,
+            "changed": 25,
+            "sampledGames": 16,
+            "cpuRatio": 0.9814448932557324,
+            "proposedP95": 19.62701499999821,
+            "baselineP95": 19.238509000002523,
+            "completion": 1
+          }
+        ],
+        "deckEffect": null,
+        "firstChange": {
+          "turn": 0,
+          "revision": 0,
+          "from": {
+            "type": "mulligan",
+            "replace": []
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c22"
+            ]
+          },
+          "reason": "opening roles"
+        },
+        "contrasts": {
+          "B−A": {
+            "pairs": 16,
+            "delta": -0.09375,
+            "interval": [
+              -0.7728007578703098,
+              0.5853007578703098
+            ]
+          },
+          "C−A": {
+            "pairs": 16,
+            "delta": -0.03125,
+            "interval": [
+              -0.7103007578703098,
+              0.6478007578703098
+            ]
+          },
+          "D−A": {
+            "pairs": 16,
+            "delta": -0.0625,
+            "interval": [
+              -0.7415507578703098,
+              0.6165507578703098
+            ]
+          },
+          "D−B": {
+            "pairs": 16,
+            "delta": 0.03125,
+            "interval": [
+              -0.6478007578703098,
+              0.7103007578703098
+            ]
+          },
+          "D−C": {
+            "pairs": 16,
+            "delta": -0.03125,
+            "interval": [
+              -0.7103007578703098,
+              0.6478007578703098
+            ]
+          }
+        },
+        "crossInteraction": null
+      },
+      {
+        "kind": "deck",
+        "candidate": "B",
+        "id": "study-0002",
+        "parentId": "study-0001",
+        "planHash": "676b4fed0b5e8edd5aa5431357aa1fad3bfc0750a067f6e12a28f7287213ca87",
+        "journalHash": "f7c3a097158f83f10c3d1f536d297d827028e4394e4d9d7aeb643dfdadc11725",
+        "startedAt": "2026-12-11T08:10:54.902Z",
+        "endedAt": "2026-12-11T08:12:14.118Z",
+        "decision": {
+          "kind": "deck",
+          "candidate": "B",
+          "reason": "비용 초과 또는 관측된 퇴행으로 A를 유지하고 덱 효과만 확인합니다.",
+          "scope": [],
+          "alternatives": [
+            {
+              "kind": "replay",
+              "reason": "발동이 드문 장면을 재생하고 변화가 관측된 상성을 새 시드로 확인합니다."
+            },
+            {
+              "kind": "extend",
+              "reason": "기존 덱과 고정 상대에서 새 시드로 짝표본을 보강합니다."
+            },
+            {
+              "kind": "cross",
+              "reason": "동일 상대에서 기준 덱과 후보 덱에 기준 정책과 후보 정책을 교차합니다."
+            },
+            {
+              "kind": "transfer",
+              "reason": "상승과 퇴행이 발생한 유형에 새로운 생성 덱과 시드를 적용합니다."
+            },
+            {
+              "kind": "independent",
+              "reason": "개발에 사용하지 않은 덱·시드에서 사전에 고정한 기준을 적용합니다."
+            }
+          ]
+        },
+        "newGames": 128,
+        "reused": 0,
+        "cpuMicros": 77450047,
+        "elapsedMs": 78561.7546929999,
+        "verdict": "미판정 · 기준 A 유지",
+        "policy": "A",
+        "evidence": [],
+        "deckEffect": {
+          "pairs": 32,
+          "delta": 0.046875,
+          "interval": [
+            -0.43328639565996035,
+            0.5270363956599604
+          ]
+        },
+        "firstChange": null,
+        "contrasts": {
+          "S10−S00": {
+            "pairs": 32,
+            "delta": 0.046875,
+            "interval": [
+              -0.43328639565996035,
+              0.5270363956599604
+            ]
+          }
+        },
+        "crossInteraction": null
+      }
+    ],
+    "recovery": {
+      "saved": 3,
+      "resumed": 133,
+      "reused": 3,
+      "programFixture": "1.1.1",
+      "prefixSha256": "124b82aff83f15da00ebd91a184eb557783fab3c594d3ea1f744986c8a4d7ac4",
+      "finalSha256": "e24e2d7390ef8a11f2540e41ea50c9594613a0b2badee799f2f2cf384bf3cda5",
+      "corruptUpdateRejected": true,
+      "rollbackKeptAllGames": true
+    },
+    "migration": {
+      "prior": "v0.36.0",
+      "next": "v0.38.0",
+      "oldJournalSha256": "9839cf351b6ff0ee1ae52e4e498110a3ccf6bbcd6ad4ff5cadc1cb891d677b78",
+      "carriedDecks": 9
+    }
+  }
+}

@@ -6,7 +6,7 @@ D025·D027·D396·D407·D409·D414·D421, I263와 T139·T140·T151·T153·T157�
 
 1.0.1의 CMD 메뉴에서 1을 입력하면 `research-launch.mjs`가 선택된 설치본의 `research-session.ts`를 실행했다. 기존 파일럿이 대전을 실행하고 원장을 저장했으며, 초반 정해진 대진 이후 결과 크기로 덱·교차·독립 대진 유형을 제한적으로 골랐다. 코덱스는 개별 후보, 분석, 재생, 새 조건과 기점을 별도 스크립트로 정했다.
 
-1.1.0에서 `START-APPROVED-RESEARCH.cmd`가 로컬 화면을 열고, [연구 시작]이 `research-launch.mjs → research-session.ts → research-autonomous.ts`로 이어진다. `research-match.ts`의 실제 대전과 기존 A/B/C/D를 사용한다. 실험 선택은 `research-planner.ts`, 동일 CPU·저점·상성별 짝비교는 `research-evidence.ts`가 담당한다. 프로그램은 외부 모델 호출 없이 실행된다.
+1.1.1에서 `START-APPROVED-RESEARCH.cmd`가 로컬 화면을 열고, [연구 시작]이 `research-launch.mjs → research-session.ts → research-autonomous.ts`로 이어진다. `research-match.ts`의 실제 대전과 기존 A/B/C/D를 사용한다. 실험 선택은 `research-planner.ts`, 동일 CPU·저점·상성별 짝비교는 `research-evidence.ts`가 담당한다. 프로그램은 외부 모델 호출 없이 실행된다.
 
 ## 자동 변경 범위
 
@@ -29,3 +29,20 @@ node --test apps/server/test/research-planner.test.ts apps/server/test/research-
 node scripts/package-approved-research.mjs <새_패키지_폴더>
 node scripts/verify-autonomous-research.mjs <압축_해제_폴더> <증거_폴더> <기존_1.0.1_폴더>
 ```
+
+## 배포 패키지 인계 시험
+
+Windows Server 2025 10.0.26100 x64·Node v24.22.3에서 ZIP을 압축 해제하고 CMD의 [연구 시작]을 한 번 눌렀다. 이후 자동 선택으로 두 실험을 완료했다. 검증 전체 소요 시간은 241.4초였다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48743246214) · [두 실험 원장과 UI](https://github.com/Sonjuwan/card-duel/actions/runs/48743246214/artifacts/16500496509)
+
+| 실험 | 부모 | 실제 시작 → 완료 KST | 신규·재사용 경기 | 스레드 CPU | 종료 판정 |
+| --- | --- | --- | ---: | ---: | --- |
+| study-0001 · A/B/C/D 공통 대진 | — | 17:16:56 → 17:18:16 | 136 · 0 | 78.84초 | 미판정 · 기준 A 유지 |
+| study-0002 · 덱 변경 단독 | study-0001 | 17:18:16 → 17:19:23 | 128 · 0 | 65.77초 | 미판정 · 기준 A 유지 |
+
+후속 study-0002의 선택 이유는 “비용 초과 또는 관측된 퇴행으로 A를 유지하고 덱 효과만 확인합니다.”였다. 두 계획과 원장 SHA-256, 시작·완주 시각, 행동 차이와 저점·자원 측정은 [집계 기록](2026-12-11-autonomous-handoff-results.json)에 남겼다.
+
+별도 Windows 저장 중지·재시작에서는 3경기를 안전 저장하고 시험 업데이트 후 3경기를 재사용했으며 133경기를 새로 실행했다. 중복 키는 0이었다. 손상된 업데이트 거부와 롤백 후 경기 바이트 일치를 확인했다. 이전 v0.36.0 원장 및 승계 덱 9개 기록을 보존했다.
+
+Windows 1.1.0의 반복 실행에서 진행 파일을 읽는 도중 교체가 거부됐다. 1.1.1은 이전 저장본을 유지하며 원자적 교체를 재시도한다. Linux에서 실제 1.1.0 → 1.1.1 패키지 적용 후 4경기의 기존 바이트를 유지하고 신규 132경기로 같은 원장을 완료했다. Linux 1.1.0 인계에서는 첫 136경기 후 Windows 첫 시험과 다른 덱 단독 대진 128경기를 골랐다.
+
+분기 시험은 같은 개발 기록에 희소 노출·표본 부족·퇴행·상성 전이·유망 결과를 입력해 다섯 선택을 각각 확인했다. 승격 근거가 부족하면 A를 유지한다. 사용자 실물 노트북과 장기간의 지연은 미확인이다.
