@@ -40,3 +40,31 @@ test('research scores a visible imminent clear using public card effects and pre
   const silenced=getPlayerView(game,1);
   assert.deepEqual(rankBotActions(silenced,catalog,1,25,candidate),rankBotActions(silenced,catalog,1,25,baseline));
 });
+
+test('research fallback preserves a spell until after a certain public clear',()=>{
+  let game=createGame(catalog,[starterDeck(catalog,'warrior'),starterDeck(catalog,'warrior')],{seed:42,firstPlayer:1});
+  for(const seat of [0,1] as const)game=applyAction(game,seat,{type:'mulligan',replace:[]});
+  game.players[1].hand=[{instanceId:'spell',cardId:'blade_cyclone'}];
+  game.players[1].mana=2;
+  game.players[1].heroPowerUsed=true;
+  game.players[1].board=[{instanceId:'own',cardId:'frenzy_fighter',attack:3,health:4,maxHealth:4,attacksRemaining:0,originalOwner:1}];
+  const clear={instanceId:'clear',cardId:'doomsayer',attack:0,health:7,maxHealth:7,attacksRemaining:0,originalOwner:0} as const;
+  game.players[0].board=[clear];
+  const view=getPlayerView(game,1);
+  for(const mode of [undefined,'minion'] as const){
+    assert.equal(rankBotActions(view,catalog,1,25,{...candidate,research:{visibleOpponentStartClear:true,visibleClearFallback:mode}})[0].type,'playCard');
+  }
+  const guard:BotOptions={...candidate,research:{visibleOpponentStartClear:true,visibleClearFallback:'resource'}};
+  assert.deepEqual(rankBotActions(view,catalog,1,25,guard)[0],{type:'endTurn'});
+  const passed=applyAction(game,1,{type:'endTurn'});
+  assert.equal(passed.players[0].board.length+passed.players[1].board.length,0);
+  assert.equal(passed.players[1].hand[0].cardId,'blade_cyclone');
+
+  const card=catalog.doomsayer;
+  const alias={...card,id:'alternate_clear_source'};
+  game.players[0].board=[{...clear,cardId:alias.id}];
+  game.players[0].hand.reverse();
+  game.players[0].deck.reverse();
+  game.rng=4531;
+  assert.deepEqual(rankBotActions(getPlayerView(game,1),{...catalog,[alias.id]:alias},1,25,guard)[0],{type:'endTurn'});
+});

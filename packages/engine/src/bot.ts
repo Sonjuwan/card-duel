@@ -384,7 +384,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
 }
 /** A budget-expired search must still resolve visible combat before passing. */
-function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluated|undefined{
+function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number,canDevelop?:(move:Evaluated)=>boolean):Evaluated|undefined{
   const enemy=s.players[1-actor],available=candidates(s,actor);
   const attacks=evaluate(s,actor,true,available.filter(a=>a.type==='attack'||a.type==='heroAttack'));
   return attacks.find(x=>!secretCount&&x.result.phase==='finished'&&x.result.winner===actor&&x.result.rng===s.rng)
@@ -392,7 +392,26 @@ function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluate
     ?? attacks.find(x=>x.action.type==='attack'&&x.action.target.kind==='hero'&&!exposesStealth(s,actor,x.action,secretCount)
       &&x.result.phase==='playing'&&x.result.players[1-actor].health+x.result.players[1-actor].armor<enemy.health+enemy.armor)
     ?? evaluate(s,actor,true,available.filter(a=>a.type==='playCard'||a.type==='heroPower'))
-      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor));
+      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor)&&(!canDevelop||canDevelop(x)));
+}
+function clearingFallbackFilter(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptive:boolean,
+  mode:'minion'|'resource'):(move:Evaluated)=>boolean {
+  const before=projectedOpponentStartBoard(s,actor);
+  const baseline=weightedValue(before,actor,w,adaptive);
+  return ({action,result})=>{
+    if(result.phase!=='playing'||result.rng!==s.rng)return true;
+    if(mode==='resource'&&(before===s||hasVisibleStartClear(before,actor)
+        ||result.players[actor].mana>s.players[actor].mana))return true;
+    const projected=projectedOpponentStartBoard(result,actor);
+    if(projected===result)return true;
+    if(mode==='minion'){
+      const played=action.type==='playCard'&&s.players[actor].hand.find(card=>card.instanceId===action.instanceId);
+      if(!played||s.catalog[played.cardId].kind!=='minion'
+          ||!result.players[actor].board.some(unit=>unit.instanceId===played.instanceId)
+          ||projected.players[actor].board.some(unit=>unit.instanceId===played.instanceId))return true;
+    }else if(hasVisibleStartClear(projected,actor))return true;
+    return weightedValue(projected,actor,w,adaptive)>baseline+.06;
+  };
 }
 function exposesStealth(s:GameState,actor:PlayerId,a:Action,secretCount=0):boolean{
   if(a.type!=='attack'||a.target.kind!=='hero')return false;
@@ -482,7 +501,12 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     if(!settings.endTurnD421)return actions;
     const allowed=actions.filter(action=>!exposesStealth(s,actor,action,view.opponent.secretCount));
     if(allowed[0]?.type!=='endTurn')return allowed;
-    const fallback=endTurnFallback(s,actor,view.opponent.secretCount);
+    const clearMode=settings.research?.visibleClearFallback;
+    const filter=clearMode&&settings.research?.visibleOpponentStartClear
+      &&s.turn<=14&&view.opponent.secretCount===0&&hasVisibleStartClear(s,actor)
+      ?clearingFallbackFilter(s,actor,settings.weights??DEFAULT_BOT_WEIGHTS,(settings.policyVersion??(difficulty===25?2:1))>=2,clearMode)
+      :undefined;
+    const fallback=endTurnFallback(s,actor,view.opponent.secretCount,filter);
     if(!fallback)return allowed;
     const key=JSON.stringify(fallback.action);
     return [fallback.action,...allowed.filter(action=>JSON.stringify(action)!==key)];
