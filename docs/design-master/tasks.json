@@ -4727,6 +4727,15 @@
         "status": "IN_PROGRESS",
         "scope": "메인 도감 및 덱 편집의 현행 카드 풀 연결"
       }
+    },
+    {
+      "id": "T178",
+      "decisionId": "D434",
+      "area": "Windows AI 연구기",
+      "status": "REQUESTED",
+      "title": "연구 시작 화면에서 무제한 실행 시간 선택",
+      "doc": "ai/d434-research-duration.json",
+      "acceptance": "무제한을 한 번 선택해 숫자 없이 시작한다. 시간 지정·24시간 경계·CPU와 실험 한도·중지 사유·저장 후 재개 및 기존 기록 호환을 확인한다."
     }
   ]
 }
