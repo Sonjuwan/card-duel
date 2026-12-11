@@ -1,0 +1,11 @@
+{
+  "version": "1.4.2",
+  "changes": [
+    "행동이 달라지고 부모 대비 승점 하락이 없는 콤보 후보의 불리한 시작 패를 새 시드로 진단",
+    "1.4.1에서 저장한 호환 연구를 마지막 경기부터 이어서 실행",
+    "연구 시작 화면에 종료 이유와 남은 실험 한도 표시"
+  ],
+  "zipSha256": "c719dfc7666cea70be529465b9043a1e4c055d0a1d740bebc0b475ee6f562131",
+  "manifestSha256": "652b24b1d5823149017813792cf3d1fae4cc2985c75d666093303e2ed89c8709",
+  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.4.2.zip"
+}

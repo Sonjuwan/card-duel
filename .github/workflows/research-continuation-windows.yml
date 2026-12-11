@@ -1,0 +1,37 @@
+name: Wayrune research continuation Windows
+on:
+  push:
+    branches: [codex/ai-research-continuation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Preserve source fingerprint bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install test dependencies
+        run: npm ci --ignore-scripts
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Verify planner and checkpoint regressions
+        run: node --test apps/server/test/research-continuous.test.ts apps/server/test/research-combo-runtime.test.ts apps/server/test/research-private-sync.test.mjs
+      - name: Verify and unpack the original package
+        shell: pwsh
+        run: |
+          $original = 'research-channel/Wayrune-AI-Research-1.4.1.zip'
+          if ((Get-FileHash $original).Hash.ToLowerInvariant() -ne '2cc301ba96eb3dd46e254b8dd0c10f2dc5bc93d582441d43dc054e1f6314922f') { throw 'Original ZIP changed' }
+          Expand-Archive $original original-wayrune
+      - name: Upgrade an active campaign and continue after a planner stop
+        run: node scripts/verify-research-continuation.mjs original-wayrune research-channel continuation-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wayrune-research-continuation-proof
+          path: continuation-proof

@@ -1,14 +1,16 @@
 import {hash} from './research-pool.ts';
 import type {ComboTuning} from '../../packages/engine/src/bot-research-combo.ts';
 import type {Match} from './research-evidence.ts';
-import type {Decision,Estimate,Finding} from './research-planner.ts';
+import type {Decision,Estimate,Evidence,Finding} from './research-planner.ts';
 import {gate} from './research-planner.ts';
+import {comboKinds} from './research-decks.ts';
 
 export type Parent={id:string;journal:string;hash?:string;tuning:ComboTuning;scene?:Match['firstDifference']};
 export type TuningRecord=Finding & {id:string;journalHash:string;decision:Decision;firstChange?:Match['firstDifference']|null;
   parentChange?:Match['firstDifference']|null;cohorts?:Record<string,unknown>;contrasts?:Record<string,Estimate>};
 type Observations={diedAfterHolding?:number;spentWithoutPurpose?:number;answeredDanger?:number;passedWithSurvival?:number};
-type ComboCohort={fixtures:number;observations?:Record<string,Observations>;firstChange?:Match['firstDifference']};
+type ComboCohort={fixtures:number;observations?:Record<string,Observations>;firstChange?:Match['firstDifference'];
+  evidence?:Evidence[];parentComparison?:Estimate;parentLow?:Estimate};
 const settings={
   survival:{increment:.7,reason:'생존 수를 쓰지 않고 패배한 공개 장면이 반복됐습니다.',expected:'즉시 위협을 해소하는 부품 사용을 더 높게 평가합니다.'},
   preserve:{increment:.55,reason:'연결이나 생존에 기여하지 않은 핵심 부품 사용이 반복됐습니다.',expected:'위험이 낮고 연결할 수 없을 때 보관 비용을 줄입니다.'},
@@ -29,6 +31,28 @@ function score(report:TuningRecord,arm:string){
   };
 }
 
+export function chooseFloorDiagnostic(series:TuningRecord[]):Decision|null{
+  const assessed=new Set(series.filter(row=>row.kind==='diagnose'||row.kind==='confirm').map(row=>row.decision.candidateHash));
+  const trials=series.filter(row=>row.kind==='tune'&&row.decision.candidateHash&&!assessed.has(row.decision.candidateHash));
+  const targets=trials.flatMap(trial=>comboKinds.flatMap(combo=>{
+    const cohort=trial.cohorts?.[combo] as ComboCohort|undefined;
+    const parent=cohort?.parentComparison,lowPairs=cohort?.parentLow?.pairs??0;
+    const evidence=cohort?.evidence?.[0];
+    if(!evidence||evidence.changed<2||parent?.delta==null||parent.delta<0||lowPairs>=gate.minLowPairs
+      ||evidence.cpuRatio>gate.maxCpuRatio||evidence.proposedP95>gate.maxP95Ms
+      ||evidence.proposedP95>evidence.baselineP95*gate.maxP95Ratio)return [];
+    return [{trial,combo,lowPairs,changed:evidence.changed,delta:parent.delta}];
+  })).sort((a,b)=>b.delta-a.delta||a.lowPairs-b.lowPairs||b.changed-a.changed);
+  const best=targets[0];
+  if(!best)return null;
+  const {trial,combo,lowPairs,changed}=best;
+  const name=combo==='miracle'?'도적 미라클':'사제 생명력 연계';
+  return {...trial.decision,kind:'diagnose',diagnostic:{study:trial.id,combo,lowPairs,changed},
+    reason:`${trial.id}의 ${name}에서 행동이 ${changed}경기 달라졌고 부모 대비 승점 하락은 관측되지 않았습니다. 불리한 시작 패 ${lowPairs}묶음을 새 개발 시드에서 보강합니다.`,
+    expected:'멀리건 전 불리한 시작 패의 선택과 승점을 비교합니다. 이 진단은 독립 심사나 새 후보로 집계하지 않습니다.',
+    alternatives:[]};
+}
+
 export function chooseTuning(history:TuningRecord[], series:TuningRecord[]):Decision|null{
   const development=history.filter(row=>row.kind!=='independent'&&row.kind!=='confirm');
   const trials=series.filter(row=>row.kind==='tune');
@@ -41,12 +65,13 @@ export function chooseTuning(history:TuningRecord[], series:TuningRecord[]):Deci
   if(trials.length>=tuningLimit)return null;
   const considered=new Set(trials.map(row=>row.decision.problem));
   const untested=(values:ReturnType<typeof score>)=>knobs.filter(key=>!considered.has(key)&&values[key]>=2);
-  const source=development.findLast(row=>untested(score(row,row.kind==='tune'?'T':'B')).length>0);
+  const arm=(row:TuningRecord)=>row.kind==='tune'||row.kind==='diagnose'?'T':'B';
+  const source=development.findLast(row=>untested(score(row,arm(row))).length>0);
   if(!source)return null;
   const acceptedParent=trials.findLast(row=>parentGain(row)>=.02&&row.evidence.some(e=>(e.overall.delta??-1)>=0&&(e.low.delta??-1)>=0));
   const parent:Parent={id:(acceptedParent??source).id,journal:(acceptedParent??source).journalHash,
     hash:acceptedParent?.decision.candidateHash,tuning:acceptedParent?.decision.tuning??{}};
-  const observation=score(source,source.kind==='tune'?'T':'B');
+  const observation=score(source,arm(source));
   parent.scene=observation.scene;
   const available=untested(observation)
     .sort((a,b)=>observation[b]-observation[a]);

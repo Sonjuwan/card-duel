@@ -1,4 +1,4 @@
-WAYRUNE AI Research 1.3.0
+WAYRUNE AI Research 1.4.2
 Windows with Node.js 24.x. The local research run needs no npm install or API key.
 
 Existing 1.1.1: place the one-time WAYRUNE-RESEARCH-TRANSITION.cmd in the
@@ -54,3 +54,9 @@ running. For a new compatible pool the dashboard saves the active match
 journal and selects a separate environment. Press [연구 시작] to measure
 the new A/B/C/D baseline. The previous environment and its GitHub results
 stay available. Use [업데이트] when the new card pool needs a newer rules engine.
+
+Research continuation: when a combo candidate changes play without an
+observed loss to its parent and has too few unfavorable starts, the dashboard
+can schedule a targeted development study automatically. It uses fresh
+seeds with the same decks and measures the candidate, parent, and A.
+The controls show the stop reason and remaining experiment allowance.

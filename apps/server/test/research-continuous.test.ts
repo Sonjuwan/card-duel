@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {chooseTuning} from '../../cli/research-tuning.ts';
+import {chooseFloorDiagnostic,chooseTuning} from '../../cli/research-tuning.ts';
 import type {TuningRecord} from '../../cli/research-tuning.ts';
 import type {Evidence} from '../../cli/research-planner.ts';
 
@@ -33,4 +33,25 @@ test('the old policy stays in place once there is no distinct evidenced adjustme
   assert.equal(output?.generation,2);
   const second:TuningRecord={...base,kind:'tune',decision:output!};
   assert.equal(chooseTuning([base,first,second],[first,second]),null);
+});
+
+test('a changed combo with neutral parent score and zero low openings gets one development diagnostic',()=>{
+  const base=observations({spentWithoutPurpose:12});
+  const source=chooseTuning([base],[])!;
+  const trial:TuningRecord={...base,id:'study-0010',kind:'tune',decision:source,cohorts:{
+    miracle:{fixtures:8,evidence:[{...evidence,changed:3}],parentComparison:{...estimate,delta:0},
+      parentLow:{pairs:0,delta:null,interval:null}},
+    'health-burst':{fixtures:8,evidence:[evidence],parentComparison:{...estimate,delta:-.2}},
+  }};
+  const decision=chooseFloorDiagnostic([trial])!;
+  assert.equal(decision.kind,'diagnose');
+  assert.deepEqual(decision.diagnostic,{study:'study-0010',combo:'miracle',lowPairs:0,changed:3});
+  assert.equal(decision.candidateHash,source.candidateHash);
+  assert.deepEqual(decision.tuning,source.tuning);
+  const diagnostic={...trial,kind:decision.kind,decision};
+  assert.equal(chooseFloorDiagnostic([trial,diagnostic]),null);
+  assert.equal(chooseFloorDiagnostic([trial,{...diagnostic,kind:'confirm'}]),null);
+  assert.equal(chooseFloorDiagnostic([{...trial,kind:'independent'}]),null);
+  const healthy={...trial.cohorts!.miracle as object,parentLow:{...estimate,pairs:30}};
+  assert.equal(chooseFloorDiagnostic([{...trial,cohorts:{miracle:healthy}}]),null);
 });

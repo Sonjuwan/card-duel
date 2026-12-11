@@ -31,12 +31,12 @@ input.github-field{width:min(100%,360px)}#github-form>label{margin:8px 0}#github
 <p id="official-card-state" role="status">공식 카드풀을 확인하는 중입니다.</p>
 <button type="button" id="official-card-sync">최신 정식 카드 동기화</button></section>
 <section class="panel"><h2>이번 실행 자원</h2><form class="controls">
-<fieldset><legend>실행 시간</legend><label><input type="radio" name="duration" value="timed" checked>시간 지정</label><label><input type="radio" name="duration" value="unlimited">무제한</label></fieldset>
+<fieldset><legend>경과 시간</legend><label><input type="radio" name="duration" value="timed" checked>시간 지정</label><label><input type="radio" name="duration" value="unlimited">시간 무제한</label></fieldset>
 <label>시간(분)<input name="minutes" type="number" min="1" max="1440" value="120" required></label>
 <label>CPU(분)<input name="cpuMinutes" type="number" min="1" max="1440" value="60" required></label>
 <label>실험 한도<input name="experiments" type="number" min="1" max="30" value="8" required></label>
 <button type="submit" id="start">연구 시작</button><button type="button" id="stop" disabled>저장 후 중지</button>
-</form><p id="error" role="alert"></p></section>
+</form><p id="run-outcome" role="status"></p><p id="error" role="alert"></p></section>
 <section class="panel"><h2>비공개 GitHub 동기화</h2>
 <p id="github-state" role="status">연결하면 저장한 실험을 자동으로 올립니다.</p>
 <p id="github-error" role="alert"></p>

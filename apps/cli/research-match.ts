@@ -1,7 +1,7 @@
 import {comboOpening,comboPressure,comboRoles,comboUse} from '../../packages/engine/src/bot-research-combo.ts';
 import type {ComboPlan,ComboTuning} from '../../packages/engine/src/bot-research-combo.ts';
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
-import type {Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
+import type {Card,Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
 import type {BotOptions} from '../../packages/engine/src/bot-profile.ts';
 import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
@@ -9,6 +9,17 @@ import type {ResearchPool} from './research-pool.ts';
 export const arms=['A','B','C','D'] as const;
 export type Arm=typeof arms[number]|'P';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
+function comboLowOpening(cards:readonly Card[],combo:ComboPlan){
+  const {early,connected}=comboOpening(cards,combo);
+  return !early&&!connected;
+}
+export function hasComboLowOpening(pool:ResearchPool,seed:number,candidate:Deck,opponent:Deck,combo:ComboPlan){
+  return ([0,1] as const).some(seat=>{
+    const state=createGame(pool.catalog,seat===0?[candidate,opponent]:[opponent,candidate],{seed,firstPlayer:0});
+    const {hand}=state.players[seat];
+    return comboLowOpening(hand.map(card=>pool.catalog[card.cardId]),combo);
+  });
+}
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false,combo?:ComboPlan,tuning?:ComboTuning):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile,...(endTurnD421||arm==='P'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P')return common;
@@ -28,9 +39,8 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const starts=startingHand.map(id=>pool.catalog[id]);
   const curve=candidate.cards.map(id=>pool.catalog[id]);
   const early=(card:typeof starts[number])=>card.kind==='minion'&&card.cost<=2;
-  const opening=combo?comboOpening(starts,combo):undefined;
   const floor=combo?'combo-opening':curve.filter(early).length>=6?'early-body':'first-three-turn-card';
-  const lowFloor=opening?!opening.early&&!opening.connected:floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
+  const lowFloor=combo?comboLowOpening(starts,combo):floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
   const times:number[]=[];
   let spentWithoutPurpose=0,answeredDanger=0,passedWithSurvival=0,dangerPassTurn=-1;
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
