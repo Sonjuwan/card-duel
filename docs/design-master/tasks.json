@@ -5187,12 +5187,12 @@
     },
     {
       "id": "T186",
-      "decisionId": "D440",
+      "decisionId": "D442",
       "area": "카드",
-      "status": "DESIGN_PENDING",
-      "title": "항구의 방패 선원 수비 효율 하향 수치 결정",
-      "doc": "PENDING_DESIGN.md",
-      "acceptance": "사용자가 구체적 능력치를 승인하면 카드 DB에 기록한다."
+      "status": "REQUESTED",
+      "title": "항구의 방패 선원 5코 4/5 도발 적용",
+      "doc": "cards/approved-changes.json",
+      "acceptance": "신규 경기에서 항구의 방패 선원이 5코 4/5 도발이며 피해 5로 제거되는지 확인한다."
     },
     {
       "id": "T187",

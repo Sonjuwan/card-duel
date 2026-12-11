@@ -10383,6 +10383,41 @@
         ]
       },
       "evidence": "cards/d332-warlock-sacrifice.json"
+    },
+    {
+      "id": "port_guard",
+      "decisionId": "D442",
+      "before": {
+        "id": "port_guard",
+        "name": "항구의 방패 선원",
+        "kind": "minion",
+        "class": "neutral",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "도발.",
+        "attack": 4,
+        "health": 6,
+        "tribe": "pirate",
+        "keywords": [
+          "taunt"
+        ]
+      },
+      "after": {
+        "id": "port_guard",
+        "name": "항구의 방패 선원",
+        "kind": "minion",
+        "class": "neutral",
+        "rarity": "basic",
+        "cost": 5,
+        "description": "도발.",
+        "attack": 4,
+        "health": 5,
+        "tribe": "pirate",
+        "keywords": [
+          "taunt"
+        ]
+      },
+      "evidence": "CARD_DESIGN.md · D442"
     }
   ],
   "note": "신규 기획 변경 승인만 기록. 각 항목 id, decisionId, before, after(전체 카드 객체; 추가/삭제는 null), evidence 필요. 기존 T2250/T2350은 이미 기준 카탈로그에 포함된 기록이며 재적용 금지."
