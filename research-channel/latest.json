@@ -1,12 +1,12 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "changes": [
-    "공식 채널 한 번 클릭 업데이트, 검증·저장·설치·재실행과 실패 복구",
-    "기존 1.1.1 설치에서 파일 복사 없이 전환",
-    "경과 시간 무제한 선택, CPU·실험 한도와 안전 저장",
-    "어그로·미드레인지·수비·빅덱 표준 16상성과 콤보 별도 저점 평가"
+    "완료 실험을 승인한 비공개 GitHub 저장소에 자동 동기화",
+    "오프라인 대기열과 업데이트 후 복구, 실험별 해시 검증",
+    "이전 개발 결과로 콤보 판단 후보를 생성하고 기준과 부모를 자동 비교",
+    "현행 v0.39.0 승인 403종과 표준 16상성·별도 콤보 평가"
   ],
-  "zipSha256": "1217ddb6e7f4da5f03bbb2e843f9247bb8ec309489a7aae3a979a5699bbdcce9",
-  "manifestSha256": "82584931600d72521e978f3ddcad13665e564c99e0820ec42d07b35e6db7183f",
-  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.2.0.zip"
+  "zipSha256": "f7dfd9ec41251e97fa20909aacb7ceddc04fb2941417ed7017e30b4520426dcc",
+  "manifestSha256": "2963c52d321f54d2041c6ea0fc8c346396d2fb193209f5c6ef301e08f5c48e39",
+  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.3.0.zip"
 }
