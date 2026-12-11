@@ -19,7 +19,7 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'W'='A') {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'='A') {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -34,6 +34,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const lowFloor=floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
   const times:number[]=[];
   const clearTurns=new Set<number>();
+  const opponentClearTurns=opponentPolicy==='K'?new Set<number>():undefined;
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
   let opponentMulliganChanged=false;
   let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;reason:string}|undefined;
@@ -45,16 +46,19 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const candidatePolicy=arm==='Y'?(lowFloor?'W':'P'):arm;
     const mode=actor===seat?candidatePolicy:opponentPolicy,options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
+    const elapsed=performance.now()-start;
     if(actor!==seat&&view.phase==='mulligan'&&(opponentPolicy==='B'||opponentPolicy==='C')){
       const diagnosticStart=process.threadCpuUsage();
       const baseline=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
       const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
       opponentMulliganChanged=JSON.stringify(baseline)!==JSON.stringify(decisions[0]);
     }
+    if((actor===seat?trackClearExposure:opponentClearTurns)&&view.phase==='playing'&&view.turn<=14&&!view.choicePending&&view.opponent.secretCount===0
+        &&view.opponent.board.some(unit=>!unit.silenced&&hasUnconditionalStartClear(pool.catalog[unit.cardId]))){
+      (actor===seat?clearTurns:opponentClearTurns)?.add(view.turn);
+    }
     if(actor===seat){
-      times.push(performance.now()-start);opportunities++;
-      if(trackClearExposure&&view.phase==='playing'&&view.turn<=14&&!view.choicePending&&view.opponent.secretCount===0
-          &&view.opponent.board.some(unit=>!unit.silenced&&hasUnconditionalStartClear(pool.catalog[unit.cardId])))clearTurns.add(view.turn);
+      times.push(elapsed);opportunities++;
       if(arm!=='A'&&!firstDifference){
         const diagnosticStart=process.threadCpuUsage();
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
@@ -74,6 +78,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const {user,system}=process.threadCpuUsage(cpuStart);
   return {seed,seat,arm,startingHand,floor,lowFloor,score:state.phase!=='finished'?null:state.winner===null?.5:state.winner===seat?1:0,
     end:state.phase==='finished'?state.reason:actionCount===settings.actionCap?'action cap':'turn cap',turn:state.turn,opportunities,
-    ...(opponentPolicy==='B'||opponentPolicy==='C'?{opponentPolicy,opponentMulliganChanged}:{}),
+    ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='K'?{opponentPolicy,opponentMulliganChanged}:{}),
+    ...(opponentClearTurns?{opponentClearTurns:opponentClearTurns.size}:{}),
     sampleCalls,sampleOutcomes,firstDifference,times,...(trackClearExposure?{visibleClearTurns:clearTurns.size}:{}),cpuMicros:user+system-diagnosticCpu};
 }
