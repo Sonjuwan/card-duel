@@ -306,7 +306,16 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.ok(center(death)>center(attack)&&center(death)<center(health));
     assert.ok(!overlaps(death,attack)&&!overlaps(death,health));
     await page.locator('[data-preview-minion=finisher] .regional-card-mark').waitFor();
+    assert.equal(await page.locator('.hidden-hand [data-preview-card],.hidden-hand .regional-card-mark').count(),0);
     await shot('11-battle-region-and-death');
+    if(width<1000)await marks.tap({force:true});else await marks.hover();
+    const preview=page.locator('[data-hover-preview]');
+    await preview.waitFor();
+    if(width<1000)await preview.getByText('출신 지역 · 초원길',{exact:true}).waitFor();
+    else await preview.getByText('초원길',{exact:true}).waitFor();
+    await shot('11-region-detail');
+    await page.keyboard.press('Escape');
+    await preview.waitFor({state:'hidden'});
     await page.locator('[data-preview-minion=finisher]').press('Enter');
     await page.locator('.enemy-hero-zone .hero-portrait.is-targeted').press('Enter');
     await click(result.getByRole('button',{name:'덱도감으로 이동하기'}));

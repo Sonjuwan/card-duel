@@ -123,13 +123,13 @@ type Interactive={enabled?:boolean;ready?:boolean;selected?:boolean;targeted?:bo
 const dawnExclusiveLabel=(card:Card)=>card.id.startsWith('prairie_s')?'모험 전용':'AI 전용';
 const isDawnExclusive=(card:Card)=>/^(?:adv_base_s\d{2}_c\d{2}|prairie_s\d{2}_[a-z]+_(?:aggro|midrange|control|big))$/.test(card.id);
 
-function RegionalCardMark({cardId}:{cardId:string}){
+function RegionalCardMark({cardId,fullName=false}:{cardId:string;fullName?:boolean}){
   const region=regionalCardOrigin(cardId);
-  return region?<span className="regional-card-mark" aria-label={`출신 지역 ${region.name}`} title={region.name}>지역</span>:null;
+  return region?<span className="regional-card-mark" aria-label={`출신 지역 ${region.name}`} title={region.name}>{fullName?region.name:'지역'}</span>:null;
 }
 
-export function CardFace({card,name,cost=card.cost,attack,health,compact=false,copy}:{
-  card:Card;name:string;cost?:number;attack?:number;health?:number;compact?:boolean;copy?:string;
+export function CardFace({card,name,cost=card.cost,attack,health,compact=false,copy,showRegionalName=false}:{
+  card:Card;name:string;cost?:number;attack?:number;health?:number;compact?:boolean;copy?:string;showRegionalName?:boolean;
 }){
   const rarity=card.kind==='coin'?'basic':card.rarity;
   const stats=card.kind==='minion'||card.kind==='weapon'?
@@ -137,7 +137,7 @@ export function CardFace({card,name,cost=card.cost,attack,health,compact=false,c
   return <>
     <span className={`card-mana${cost<card.cost?' discounted':cost>card.cost?' increased':''}`}>{cost}</span>
     <span className="card-art"><LocalCardArt card={card}/></span>
-    <RegionalCardMark cardId={card.id}/>
+    <RegionalCardMark cardId={card.id} fullName={showRegionalName}/>
     {isDawnExclusive(card)&&<span className="dawn-exclusive-mark">{dawnExclusiveLabel(card)}</span>}
     <span className="card-name" data-rarity={rarity}>{!compact&&<Sigil kind={cardFaction(card)} className="card-faction-mark"/>}{name}</span>
     {!compact&&<span className="card-copy">{copy??(card.kind==='coin'?coinDescription:tribeEffectText(card,card.description??''))}</span>}

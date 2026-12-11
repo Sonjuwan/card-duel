@@ -24,7 +24,7 @@ export function CardHoverPanel({preview,example=false,battleCatalog}:{preview:Ca
     return <aside className={`card-hover-panel battle-hover-single hover-${preview.side}`} role="tooltip" aria-label={`${name} 확대 카드`} data-hover-preview>
       <div className={`battle-card hover-large-card faction-${card.kind==='coin'?'coin':card.class} kind-${card.kind} rarity-${rarity}`}>
         <CardFace card={card} name={name} cost={cost} attack={minion?.attack??weapon?.attack} health={minion?.health??weapon?.durability}
-          copy={[liveText,...states].filter(Boolean).join('\n')||'효과 없음'}/>
+          showRegionalName copy={[liveText,...states].filter(Boolean).join('\n')||'효과 없음'}/>
       </div>
     </aside>;
   }

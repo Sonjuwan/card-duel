@@ -141,7 +141,7 @@
 .regional-encounter-list li[data-owned="false"] small{color:#cab7a1}
 .regional-encounter-list .battle-card{width:clamp(76px,14vw,115px);height:auto;aspect-ratio:5/7}
 .regional-card-mark{display:none}
-.game-main .regional-card-mark{
+.game-main .regional-card-mark,.battle-hover-single .regional-card-mark{
   position:absolute;display:block;z-index:4;top:4px;right:4px;pointer-events:none;
   font-size:clamp(7px,1.4dvh,12px);line-height:1.1;padding:2px 3px;
   border:1px solid #d4b673;border-radius:4px;color:#ffe8af;background:#291d12e8;
