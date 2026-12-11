@@ -55,7 +55,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const mode=actor===seat?candidatePolicy:opponentPolicy,options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
     const elapsed=performance.now()-start;
-    if(actor!==seat&&view.phase==='mulligan'&&(opponentPolicy==='B'||opponentPolicy==='C')){
+    if(actor!==seat&&view.phase==='mulligan'&&(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='D')){
       const diagnosticStart=process.threadCpuUsage();
       const baseline=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
       const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
@@ -75,7 +75,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
           &&view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(pool.catalog[unit.cardId],trackOwnEndDamage?'damage':'all')))ownEndTurns.add(view.turn);
       if(arm!=='A'&&!firstDifference){
         const diagnosticStart=process.threadCpuUsage();
-        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,ownFeatured||trackOwnEndDamage||trackTimedRemoval||trackTemporaryReturn?'K':'A',decks[actor],undefined,endTurnD421))[0];
+        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,arm==='P'&&trackTimedRemoval&&trackTemporaryReturn?'P':ownFeatured||trackOwnEndDamage||trackTimedRemoval||trackTemporaryReturn?'K':'A',decks[actor],undefined,endTurnD421))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
           reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='EO'?'visible own end-turn effects':mode==='EOD'?'visible own end-turn damage':mode==='TD'?'visible own timed removal':mode==='TR'?'visible temporary control return':mode==='SB'?'visible spell boundary':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
@@ -92,7 +92,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const {user,system}=process.threadCpuUsage(cpuStart);
   return {seed,seat,arm,startingHand,floor,lowFloor,score:state.phase!=='finished'?null:state.winner===null?.5:state.winner===seat?1:0,
     end:state.phase==='finished'?state.reason:actionCount===settings.actionCap?'action cap':'turn cap',turn:state.turn,opportunities,
-    ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='K'?{opponentPolicy,opponentMulliganChanged}:{}),
+    ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='D'||opponentPolicy==='K'?{opponentPolicy,opponentMulliganChanged}:{}),
     ...(opponentClearTurns?{opponentClearTurns:opponentClearTurns.size}:{}),
     ...(ownEndTurns?{ownEndTurns:ownEndTurns.size}:{}),
     ...(timedRemovalTurns?{timedRemovalTurns:timedRemovalTurns.size}:{}),

@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptr-dev','ptr','ptrc','psb-dev','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptr-dev','ptr','ptrc','psb-dev','psbx','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -33,8 +33,9 @@ const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
-const naturalSpellBoundaries=phase==='psb-dev';
-const fixedOpponent=temporaryReturnAgainstDrawPolicy||naturalSpellBoundaries?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
+const naturalSpellHoldout=phase==='psbx';
+const naturalSpellBoundaries=phase==='psb-dev'||naturalSpellHoldout;
+const fixedOpponent=naturalSpellHoldout?'D':temporaryReturnAgainstDrawPolicy||naturalSpellBoundaries?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
 if(ownEndDevelopment&&(mode!=='development'||repeats!==9||seedBase!==228104279))throw Error('Use the registered own-end development plan.');
 const ownEndForcedDamage=phase==='peod',ownEndNatural=phase==='peon';
@@ -52,7 +53,9 @@ if(temporaryReturnDevelopment&&(mode!=='development'||repeats!==9||seedBase!==28
   throw Error('Use the registered temporary control return development plan.');
 if(temporaryReturnHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(temporaryReturnAgainstDrawPolicy?316204763:292505491)))
   throw Error('Use the registered temporary control return holdout.');
-if(naturalSpellBoundaries&&(mode!=='development'||repeats!==18||seedBase!==334806529))
+if(naturalSpellHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==345607889))
+  throw Error('Use the registered natural spell boundary holdout.');
+if(naturalSpellBoundaries&&!naturalSpellHoldout&&(mode!=='development'||repeats!==18||seedBase!==334806529))
   throw Error('Use the registered natural spell boundary development plan.');
 const spellBoundaryStudy=timedRemoval||temporaryReturn||naturalSpellBoundaries;
 const deckSeedBase=registered?202103941:seedBase;
@@ -67,7 +70,7 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=naturalSpellBoundaries?['K','SB']:temporaryReturn?['K','TR']:timedRemoval?['K','TD']:ownEndDamage?['K','EOD']:ownEndDevelopment?['K','EO']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
+const selectedArms:readonly Arm[]=naturalSpellHoldout?['K','P','SB']:naturalSpellBoundaries?['K','SB']:temporaryReturn?['K','TR']:timedRemoval?['K','TD']:ownEndDamage?['K','EOD']:ownEndDevelopment?['K','EO']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;ownFeatured?:string;clearExposure?:true};
@@ -109,7 +112,7 @@ const cases:Fixture[]=inherited
     Array.from({length:repeats},(_,repeat)=>{
       const id=style+'/'+opponentStyle+'/'+repeat;
       const allHeroes=nineClasses||ownEndNatural||spellBoundaryStudy;
-      const ownHero=naturalSpellBoundaries?(repeat<9?'warlock':'priest'):temporaryReturn?'priest':timedRemoval?'warlock':allHeroes?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
+      const ownHero=naturalSpellBoundaries?(repeat%18<9?'warlock':'priest'):temporaryReturn?'priest':timedRemoval?'warlock':allHeroes?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
       const opponentHero=allHeroes?HERO_CLASSES[(repeat+1+opp)%HERO_CLASSES.length]:opposingHeroes[opp];
       const ownSeed=deckSeedBase+index*991+(allHeroes?repeat*9349:0);
       const opponentSeed=deckSeedBase+opp*613+73+(allHeroes?repeat*12647:0);
@@ -262,7 +265,7 @@ function compare(next:string,previous:string,input:Row[],low=false){
     interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
 }
 const contrasts=mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
-  :naturalSpellBoundaries?[['SB','K']]:temporaryReturn?[['TR','K']]:timedRemoval?[['TD','K']]:ownEndDamage?[['EOD','K']]:ownEndDevelopment?[['EO','K']]:phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:visibleClear?[['K','P']]
+  :naturalSpellHoldout?[['SB','P'],['SB','K'],['K','P']]:naturalSpellBoundaries?[['SB','K']]:temporaryReturn?[['TR','K']]:timedRemoval?[['TD','K']]:ownEndDamage?[['EOD','K']]:ownEndDevelopment?[['EO','K']]:phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:visibleClear?[['K','P']]
   :[['B','A'],['C','A'],['D','B'],['D','C']];
 const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
   ...compare(a,b,rows),low:compare(a,b,rows,true),cpu:compare(a,b,commonRows),
