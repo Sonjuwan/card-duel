@@ -84,3 +84,30 @@ test('T181 both plans rate cheap defense or development before a payoff with no 
     assert(comboOpening([pool.catalog[early]],plan).early);
   }
 });
+
+test('T181 B develops a cheap body while the Miracle engine is unavailable',()=>{
+  const {game,deck}=scene('miracle',['auctioneer','mana_addict','silver_squire'],2,[],[]);
+  const view=getPlayerView(game,0);
+  const action=rankBotActions(view,pool.catalog,0,25,researchOptions(view,'B',deck,undefined,true,'spell-chain'))[0];
+  assert.equal(action.type,'playCard');
+  if(action.type!=='playCard')return;
+  assert(['hand-1','hand-2'].includes(action.instanceId));
+  const after=applyAction(game,0,action);
+  assert(after.players[0].hand.some(card=>card.cardId==='auctioneer'));
+  assert.equal(after.players[0].board.length,1);
+});
+
+test('T181 B spends both conversion pieces in order for a legal lethal',()=>{
+  const {game,deck}=scene('health-burst',['spirit_doubling','inner_light'],3,[piece('body','stone_warden',3,8,0)],[]);
+  game.players[1].health=16;
+  let current=game;
+  const sequence=[];
+  for(let i=0;i<3;i++){
+    const view=getPlayerView(current,0);
+    const action=rankBotActions(view,pool.catalog,0,25,researchOptions(view,'B',deck,undefined,true,'health-conversion'))[0];
+    sequence.push(action.type==='playCard'?action.instanceId:action.type);
+    current=applyAction(current,0,action);
+  }
+  assert.deepEqual(sequence,['hand-0','hand-1','attack']);
+  assert.equal(current.winner,0);
+});
