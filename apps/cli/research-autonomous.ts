@@ -2,6 +2,8 @@ import {randomInt} from 'node:crypto';
 import {closeSync,existsSync,mkdirSync,openSync,readFileSync,readdirSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {setImmediate} from 'node:timers/promises';
+import {cardRoles} from '../../packages/engine/src/deck-strategies.ts';
+import {maxCardCopies} from '../../packages/engine/src/rules.ts';
 import type {Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
 import {checkResearchDeck,hash,readPool,researchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
@@ -58,14 +60,36 @@ function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:
   const prior=parents.flatMap(p=>p.fixture);
   const deckCode=(deck:Deck)=>hash(JSON.stringify([deck.heroClass,[...deck.cards].sort()]));
   const possibleDecks=new Set(prior.flatMap(f=>[f.deck,f.opponent,f.variant].flatMap(deck=>deck?[deckCode(deck)]:[])));
-  const deck=(hero:HeroClass,style:DeckStyle,seed:number,exclude?:Deck)=>{
-    for(let attempt=0;attempt<256;attempt++){
-      const result=researchDeck(pool,hero,style,seed+attempt*17239);
-      if(exclude&&deckCode(result)===deckCode(exclude))continue;
-      if(decision.kind!=='independent'||!possibleDecks.has(deckCode(result)))return result;
+  const allowed=(deck:Deck,exclude?:Deck)=>!(exclude&&deckCode(deck)===deckCode(exclude))&&
+    (decision.kind!=='independent'||!possibleDecks.has(deckCode(deck)));
+  const roles=new Map<string,ReturnType<typeof cardRoles>>();
+  function role(id:string){
+    let value=roles.get(id);
+    if(!value){value=cardRoles(pool.catalog[id],pool.catalog);roles.set(id,value);}
+    return Object.values(value);
+  }
+  function deck(hero:HeroClass,style:DeckStyle,seed:number,exclude?:Deck){
+    const generated=researchDeck(pool,hero,style,seed);
+    if(allowed(generated,exclude))return generated;
+    // Some archetypes, including the legendary library, use a fixed list.
+    // Change one legal slot while preferring the same curve and card role.
+    const original=exclude??generated;
+    const counts=new Map([...Map.groupBy(original.cards,id=>id)].map(([id,ids])=>[id,ids.length]));
+    const choices=pool.cards.filter(card=>pool.active.has(card.id)&&(card.class===hero||card.class==='neutral')
+      &&(counts.get(card.id)??0)<maxCardCopies(card));
+    const alternatives=original.cards.flatMap((id,slot)=>{
+      const old=pool.catalog[id],before=role(id);
+      return choices.filter(card=>card.kind===old.kind&&card.id!==id).map(card=>({slot,id:card.id,
+        rank:Math.abs(card.cost-old.cost)*3+Number(card.rarity!==old.rarity)
+          +role(card.id).reduce((sum,value,i)=>sum+Math.abs(value-before[i]),0)}));
+    }).sort((a,b)=>a.rank-b.rank||a.slot-b.slot||a.id.localeCompare(b.id));
+    for(const edit of alternatives){
+      const candidate={heroClass:hero,cards:original.cards.with(edit.slot,edit.id)};
+      if(!allowed(candidate,exclude))continue;
+      try{checkResearchDeck(pool,candidate);return candidate;}catch{ /* Consider the next legal slot. */ }
     }
-    throw Error('개발에 사용하지 않은 독립 덱을 편성하지 못했습니다.');
-  };
+    throw Error('승인 카드풀에 비교할 수 있는 다른 합법 덱이 없습니다.');
+  }
   const seedAt=(offset:number)=>((campaign.seedRoot+Math.imul(index*16384+offset+1,2654435761))>>>0);
   const fixtures=allStyles.flatMap((style,i)=>allStyles.flatMap((enemy,j)=>{
     const name=style+'/'+enemy;

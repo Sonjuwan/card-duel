@@ -6,7 +6,7 @@
     "Approved v0.38.0 403-card research pool with D421",
     "Versioned local ledgers, fixed deck/policy comparisons and verified update rollback"
   ],
-  "zipSha256": "0abf9dbd1d819003eb9dea0d490fc1dcf2ccbe762fba573ddbfa2a449ef48178",
-  "manifestSha256": "0060d773ae41a3be6caa362272c0724f31933a8575b9bed18b1e8b05b056a2f3",
+  "zipSha256": "b3cf1b902e04ee47486f7661cf91f669a6dc1f5cbdf7a856c7392f2beee2a392",
+  "manifestSha256": "4768666d68c44b3403b9f23258b506dcfb1d8d9e29d7e0e330768977294f0680",
   "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-autonomous-handoff/research-channel/Wayrune-AI-Research-1.1.0.zip"
 }
