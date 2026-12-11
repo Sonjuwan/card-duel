@@ -23,7 +23,7 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false,compareTimedFallback:boolean|'cross'=false) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'|'TF'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false,compareTimedFallback:boolean|'cross'=false) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -91,7 +91,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const {user,system}=process.threadCpuUsage(cpuStart);
   return {seed,seat,arm,startingHand,floor,lowFloor,score:state.phase!=='finished'?null:state.winner===null?.5:state.winner===seat?1:0,
     end:state.phase==='finished'?state.reason:actionCount===settings.actionCap?'action cap':'turn cap',turn:state.turn,opportunities,
-    ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='K'?{opponentPolicy,opponentMulliganChanged}:{}),
+    ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='K'||opponentPolicy==='TF'?{opponentPolicy,opponentMulliganChanged}:{}),
     ...(opponentClearTurns?{opponentClearTurns:opponentClearTurns.size}:{}),
     ...(ownEndTurns?{ownEndTurns:ownEndTurns.size}:{}),
     ...(timedRemovalTurns?{timedRemovalTurns:timedRemovalTurns.size}:{}),
