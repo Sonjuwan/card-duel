@@ -33,6 +33,7 @@ const phaseArms = {
   'aggro-tempo-cross': ['S00', 'S10', 'S01', 'S11'],
   'aggro-opening-b': ['P', 'BM'],
   'aggro-opening-b-transfer': ['P', 'BM'],
+  'opening-shaman-b': ['P', 'BM'],
   pj: ['P', 'J'],
   px: ['P', 'X'],
   'split-use': ['A', 'M', 'U', 'B'],

@@ -10,7 +10,7 @@ assert(checkout && journal, 'Supply the frozen checkout and completed B-opening 
 assert(!existsSync(journal + '.hour-slot.lock'));
 const verifier = fileURLToPath(new URL('approved-research-checkpoint.mjs', import.meta.url));
 const proof = JSON.parse(execFileSync(process.execPath, [verifier, journal], { encoding: 'utf8' }));
-assert(['aggro-opening-b', 'aggro-opening-b-transfer'].includes(proof.phase));
+assert(['aggro-opening-b', 'aggro-opening-b-transfer', 'opening-shaman-b'].includes(proof.phase));
 assert.equal(proof.stored, proof.total);
 assert.equal(proof.next, null);
 const plan = JSON.parse(readFileSync(journal + '.plan.json', 'utf8'));
@@ -39,7 +39,7 @@ const cases = [...pairs.values()].flatMap(pair => {
 });
 const examples = [...Map.groupBy(cases, row => fixtures.get(row.seed).opponentStyle).values()].flatMap(matchup =>
   [1, -1, 0].flatMap(direction => matchup.filter(row => row.direction === direction)
-    .slice(0, proof.phase === 'aggro-opening-b' ? 3 : 1)));
+    .slice(0, proof.phase === 'aggro-opening-b-transfer' ? 1 : 3)));
 for (const row of examples) {
   const fixture = fixtures.get(row.seed);
   const p = play(fixture, row.seat, row.p);
