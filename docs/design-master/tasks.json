@@ -4648,6 +4648,15 @@
       "title": "영웅별 비밀 표식의 직업색과 명암 대비",
       "doc": "battle/d432-secret-class-visibility.json",
       "acceptance": "640×300·844×390·1280×800에서 밝고 어두운 전장, 양측 비밀 1개·여러 개·마지막 발동을 검증한다. 직업색과 별도로 문양과 ×N을 읽을 수 있고 영능·무기·생명력을 가리지 않아야 한다. 내 비밀 상세와 상대 비밀의 발동 전 익명성을 유지한다."
+    },
+    {
+      "id": "T176",
+      "decisionId": "D433",
+      "area": "지역 미술",
+      "status": "DESIGN_PENDING",
+      "title": "9지역 대표색·재질 구분",
+      "doc": "art/d433-region-colors.json",
+      "acceptance": "지역별 배색 시안을 비교하고 세부 배색 승인 후 원화·전장 검증."
     }
   ]
 }
