@@ -5779,6 +5779,15 @@
       "status": "REQUESTED",
       "doc": "adventure/d413-regional-adventure.json",
       "acceptance": "135개 신규 조우의 보상 ID 실물 포함, 카드별 연계, 직업·30장·복수 편성 제한, 희귀도별 전용덱과 기존 AI 레벨, 동일 ID 지급·구 경기 재개를 검증한다."
+    },
+    {
+      "id": "T201",
+      "decisionId": "D465",
+      "area": "카드",
+      "title": "7장 고비용 재설계 적용",
+      "status": "REQUESTED",
+      "doc": "cards/d465-high-cost-roster.json",
+      "acceptance": "카드 ID·소유·저장 덱·진행 경기 호환, 소환물·효과·기본 비용 피해·공격력 감소 만료 및 최신 403종 분포 검증. 비용 상승만을 이유로 덱을 경량화하지 않는다."
     }
   ]
 }

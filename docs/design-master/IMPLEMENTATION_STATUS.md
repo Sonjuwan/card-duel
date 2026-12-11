@@ -1245,3 +1245,5 @@ I271 · T192–T197 · VERIFIED · 현행 카드 v0.40.0. 소스 `6c88fcb365a072
 [I271 공개 검증 근거](verification/2026-12-11/v0411-regional-collection/README.md)
 
 D463/T199 · 설계 확정 및 분포 검산. 게임 적용·배포 대기.
+
+D465/T201 · 설계 확정, 구현·배포 대기.

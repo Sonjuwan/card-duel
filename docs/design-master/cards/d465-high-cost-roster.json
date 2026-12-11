@@ -1,0 +1,246 @@
+{
+  "decisionId": "D465",
+  "taskId": "T201",
+  "baseline": "D463",
+  "status": "CONFIRMED",
+  "changes": [
+    {
+      "id": "heavy_shield",
+      "name": "해골 방패병",
+      "before": {
+        "cost": 1,
+        "description": "도발",
+        "attack": 0,
+        "health": 4
+      },
+      "after": {
+        "cost": 7,
+        "description": "도발. 전투의 함성: 적 하수인 하나의 공격력을 상대의 다음 턴 종료까지 2 낮춥니다.",
+        "attack": 4,
+        "health": 8
+      }
+    },
+    {
+      "id": "wr1_shoal_runner",
+      "name": "여울길 연락병",
+      "before": {
+        "cost": 2,
+        "description": "전투의 함성: 다른 아군 하수인 하나의 생명력을 2 높입니다.",
+        "attack": 2,
+        "health": 1
+      },
+      "after": {
+        "cost": 7,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 +2/+2를 부여합니다.",
+        "attack": 6,
+        "health": 7
+      }
+    },
+    {
+      "id": "demolisher",
+      "name": "고갯길 낙석포",
+      "before": {
+        "cost": 3,
+        "description": "내 턴 시작 시 무작위 적에게 피해 2.",
+        "attack": 1,
+        "health": 4
+      },
+      "after": {
+        "cost": 8,
+        "description": "내 턴이 끝날 때마다 무작위 적 하수인 하나에게 피해를 3 줍니다.",
+        "attack": 6,
+        "health": 8
+      }
+    },
+    {
+      "id": "plague_gnome",
+      "name": "역병 망자",
+      "before": {
+        "cost": 1,
+        "description": "죽메: 적 영웅 피해 2.",
+        "attack": 1,
+        "health": 1
+      },
+      "after": {
+        "cost": 9,
+        "description": "죽음의 메아리: 3/2 역병 망령 둘을 소환합니다.",
+        "attack": 8,
+        "health": 8
+      }
+    },
+    {
+      "id": "stampede_kodo",
+      "name": "숲길을 여는 코도",
+      "before": {
+        "cost": 5,
+        "description": "전함: 공격력 2 이하 무작위 적 하수인 제거.",
+        "attack": 3,
+        "health": 5
+      },
+      "after": {
+        "cost": 7,
+        "description": "전투의 함성: 공격력이 3 이하인 무작위 적 하수인 하나를 처치합니다.",
+        "attack": 6,
+        "health": 7
+      }
+    },
+    {
+      "id": "holy_wrath",
+      "name": "신의 격노",
+      "before": {
+        "cost": 5,
+        "description": "카드 한 장을 뽑고 그 기본 비용만큼 대상에게 피해."
+      },
+      "after": {
+        "cost": 9,
+        "description": "6/6 수호기사를 소환하고 카드 한 장을 뽑습니다. 무작위 적 하수인 하나에게 그 카드의 기본 비용만큼 피해를 줍니다."
+      }
+    },
+    {
+      "id": "clockwork_smith",
+      "name": "기계용 정비사",
+      "before": {
+        "cost": 4,
+        "description": "전함: 2/1 태엽 장치 소환.",
+        "attack": 2,
+        "health": 4
+      },
+      "after": {
+        "cost": 8,
+        "description": "전투의 함성: 2/1 태엽 장치를 둘 소환합니다.",
+        "attack": 5,
+        "health": 6
+      }
+    }
+  ],
+  "deckPolicy": "일반 4장·희귀 2장·기본 1장을 고비용으로 재설계한다. 기존 덱의 비용 상승을 수용하며 이 패치 때문에 저코 카드로 보정하지 않는다. D464의 보상 카드 전략 중심 편성은 별도 진행한다.",
+  "rarityOrder": [
+    "basic",
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "distribution": [
+    {
+      "cost": 0,
+      "counts": [
+        4,
+        5,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "cost": 1,
+      "counts": [
+        28,
+        25,
+        9,
+        6,
+        1
+      ]
+    },
+    {
+      "cost": 2,
+      "counts": [
+        29,
+        22,
+        16,
+        7,
+        2
+      ]
+    },
+    {
+      "cost": 3,
+      "counts": [
+        25,
+        20,
+        18,
+        11,
+        4
+      ]
+    },
+    {
+      "cost": 4,
+      "counts": [
+        19,
+        13,
+        14,
+        6,
+        2
+      ]
+    },
+    {
+      "cost": 5,
+      "counts": [
+        12,
+        7,
+        12,
+        6,
+        3
+      ]
+    },
+    {
+      "cost": 6,
+      "counts": [
+        8,
+        7,
+        5,
+        6,
+        2
+      ]
+    },
+    {
+      "cost": 7,
+      "counts": [
+        5,
+        4,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "cost": 8,
+      "counts": [
+        2,
+        3,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "cost": 9,
+      "counts": [
+        1,
+        2,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "cost": 10,
+      "counts": [
+        0,
+        0,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "cost": 18,
+      "counts": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
