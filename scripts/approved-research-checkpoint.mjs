@@ -31,6 +31,7 @@ const phaseArms = {
   pkv: ['P', 'K'],
   peod: ['K', 'EOD'],
   peon: ['K', 'EOD'],
+  prsd: ['K', 'RS'],
   'prsd-dev': ['K', 'RS'],
   kn: ['K', 'N'],
   kt: ['K', 'T'],

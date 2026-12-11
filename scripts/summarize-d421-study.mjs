@@ -40,6 +40,7 @@ const studies={
   pkv:{seed:232609391,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   peod:{seed:236801419,repeats:108,arms:['EOD','K'],contrasts:[['EOD','K']]},
   peon:{seed:256806613,repeats:54,arms:['EOD','K'],contrasts:[['EOD','K']]},
+  prsd:{seed:261107113,repeats:36,arms:['K','RS'],contrasts:[['RS','K']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -69,6 +70,7 @@ const shamanOpening=phase==='opening-shaman-b';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer||shamanOpening;
 const rootCoverage=phase==='prc';
 const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
+const randomStartHoldout=phase==='prsd';
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
 const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
@@ -137,6 +139,10 @@ if(ownEndDamage){
     &&(ownEndNatural?!fixture.ownFeatured&&!fixture.featured:fixture.ownFeatured==='baron_geddon')));
   assert(rows.every(row=>(ownEndNatural||row.startingHand.includes('baron_geddon'))&&row.sampleCalls===0));
 }
+if(randomStartHoldout){
+  assert(fixtures.every(fixture=>fixture.featured==='demolisher'&&fixture.opponent.cards.includes(fixture.featured)&&!fixture.ownFeatured));
+  assert(rows.every(row=>row.sampleCalls===0&&Number.isSafeInteger(row.randomStartTurns)));
+}
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
@@ -175,6 +181,14 @@ const groups=fixtures.map(fixture=>{
       assert.equal(baseline.firstDifference,undefined);
       if(candidate.firstDifference){
         assert.equal(candidate.firstDifference.reason,'visible own end-turn damage');
+        assert(candidate.firstDifference.turn>=3&&candidate.firstDifference.turn<=14);
+      }else assert.equal(candidate.score,baseline.score);
+    }
+    if(randomStartHoldout){
+      const [baseline,candidate]=matched;
+      assert.equal(baseline.firstDifference,undefined);
+      if(candidate.firstDifference){
+        assert.equal(candidate.firstDifference.reason,'visible random start-turn damage');
         assert(candidate.firstDifference.turn>=3&&candidate.firstDifference.turn<=14);
       }else assert.equal(candidate.score,baseline.score);
     }
@@ -251,6 +265,7 @@ function metrics(input){
     firstDifferences:matches.filter(row=>row.firstDifference).length,drawSamples:sum(matches.map(row=>row.sampleCalls)),
     ...(ownEndDamage?{ownEndExposedMatches:matches.filter(row=>row.ownEndTurns>0).length,
       startingSourceMatches:matches.filter(row=>row.startingHand.includes('baron_geddon')).length}:{}),
+    ...(randomStartHoldout?{randomStartExposedMatches:matches.filter(row=>row.randomStartTurns>0).length}:{}),
     ...(hasClearExposure||naturalExposure?{exposedMatches:matches.filter(row=>row.visibleClearTurns>0).length,
       visibleClearTurns:sum(matches.map(row=>row.visibleClearTurns))}: {})}];
   }));
@@ -346,7 +361,16 @@ const ownEndDamageComparison=comparisons['EOD-K'];
 const ownEndDamageGate=ownEndDamage?{minGroups:ownEndNatural?848:420,minGain:ownEndNatural ? .015 : .03,
   minEqualCpuGroups:ownEndNatural?780:380,minEqualCpuGain:ownEndNatural ? .0075 : .015,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
-const meetsStudyThreshold=ownEndDamageGate
+const randomStartComparison=comparisons['RS-K'];
+const randomStartGate=randomStartHoldout?{minGroups:560,minGain:.015,minEqualCpuGroups:500,minEqualCpuGain:.0075,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const meetsStudyThreshold=randomStartGate
+  ?randomStartComparison.standard.groups>=randomStartGate.minGroups
+    &&randomStartComparison.standard.delta>=randomStartGate.minGain&&randomStartComparison.standard.interval[0]>0
+    &&randomStartComparison.equalCpu.groups>=randomStartGate.minEqualCpuGroups
+    &&randomStartComparison.equalCpu.delta>=randomStartGate.minEqualCpuGain
+    &&timing.RS.cpuSeconds<=randomStartGate.maxCpuRatio*timing.K.cpuSeconds&&timing.RS.p95Ms<=randomStartGate.maxP95Ms
+  :ownEndDamageGate
   ?ownEndDamageComparison.standard.groups>=ownEndDamageGate.minGroups
     &&ownEndDamageComparison.standard.delta>=ownEndDamageGate.minGain&&ownEndDamageComparison.standard.interval[0]>0
     &&ownEndDamageComparison.equalCpu.groups>=ownEndDamageGate.minEqualCpuGroups
@@ -418,6 +442,7 @@ const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
   comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,aggroOpeningGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),...(ownEndDamage?{ownEndDamageGate}:{}),
+  ...(randomStartHoldout?{randomStartGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
