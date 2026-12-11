@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','opening-opponent-cross','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -30,13 +30,15 @@ const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const faceReach=phase==='kreach';
 const aggroTempoCross=phase==='aggro-tempo-cross';
-const aggroOpening=phase==='aggro-opening-b';
+const openingOpponentCross=phase==='opening-opponent-cross';
+const aggroOpening=phase==='aggro-opening-b'||openingOpponentCross;
 const legendaryClear=phase==='pkl'||pairedClear;
 const visibleClear=controlledClear||naturalClear||legendaryClear;
 const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear||faceReach||aggroTempoCross||aggroOpening;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
-if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
+const expectedRepeats=openingOpponentCross?72:aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
+const expectedMode=openingOpponentCross?'development':'holdout';
+if(nineClasses&&(mode!==expectedMode||repeats!==expectedRepeats))throw Error(`Use --mode ${expectedMode} --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
 const card=value('--catalog'),roster=value('--roster');
@@ -116,8 +118,15 @@ if(miracleStatus==='fixed 30-card research Miracle'){
     seed:(seedBase+Math.imul(97+index,2654435761))>>>0,candidate:miracle,opponent:planPolicy(opposingHeroes[index],opponentStyle,seedBase+791)});
 }
 
-const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
+type Job={scene:Fixture;seat:PlayerId;cell:string;arm:Arm;deck:Deck;opponentArm?:Arm};
+const jobs:Job[]=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
   if(mode==='regions')return [{scene,seat,cell:'A',arm:'A' as const,deck:scene.candidate}];
+  if(openingOpponentCross){
+    const paired=[{cell:'S00',arm:'P',opponentArm:'A'},{cell:'S10',arm:'BM',opponentArm:'A'},
+      {cell:'S01',arm:'P',opponentArm:'BM'},{cell:'S11',arm:'BM',opponentArm:'BM'}] as const;
+    return paired.map((_,index)=>({scene,seat,deck:scene.candidate,...paired[(index+seat+scene.seed)%paired.length]}));
+  }
+
   if(scene.variant){
     const crossed=[{cell:'S00',arm:'P' as const,deck:scene.candidate},{cell:'S10',arm:'P' as const,deck:scene.variant},
       {cell:'S01',arm:'B' as const,deck:scene.candidate},{cell:'S11',arm:'B' as const,deck:scene.variant}];
@@ -164,8 +173,9 @@ try {
   }
   reused=rows.length;
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
-    const {scene,seat,arm,deck,cell}=jobs[index];
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear),
+    const {scene,seat,arm,deck,cell,opponentArm}=jobs[index];
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,opponentArm),
+      ...(opponentArm?{opponentArm}:{}),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
@@ -203,7 +213,7 @@ function compare(next:string,previous:string,input:Row[],low=false){
   return {comparison:next+'-'+previous,pairs:values.length,delta,
     interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
 }
-const contrasts=aggroOpening?[['BM','P']]:aggroTempoCross?[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]:mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
+const contrasts=openingOpponentCross?[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]:aggroOpening?[['BM','P']]:aggroTempoCross?[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]:mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
   :phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:pairedClear?[['Pair','K']]:faceReach?[['Reach','K']]:visibleClear?[['K','P']]
   :[['B','A'],['C','A'],['D','B'],['D','C']];
 const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
