@@ -1,0 +1,111 @@
+{
+  "pool": {
+    "programVersion": "1.0.1",
+    "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+    "policyHash": "433a4f9c40f5c0e02279df82cec98bd5d739db3b654597b4a9103b496040946b",
+    "version": "v0.38.0",
+    "activeCards": 403,
+    "definitions": 632,
+    "catalogHash": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "rosterHash": "a783de6b48d8465dcf09b7b8b83abcaff27f1545de4f3066fd49947767772d4a"
+  },
+  "phase": "opening-shaman-b",
+  "seedBase": 167208973,
+  "planHash": "44dea651e0cf928f5b952ca95666cdb02a7938e8bb56e7c883b266e3e1681b5e",
+  "journalSha256": "d805001d44a57850281e22e71c2d843ec504d13dd7428cc314bad7d2eb7806d1",
+  "comparisons": {
+    "BM-P": {
+      "standard": {
+        "groups": 288,
+        "delta": -0.019097222222222224,
+        "interval": [
+          -0.06092572596034183,
+          0.02273128151589738
+        ],
+        "improved": 56,
+        "worsened": 65
+      },
+      "low": {
+        "groups": 82,
+        "delta": -0.018292682926829267,
+        "interval": [
+          -0.11809841883810993,
+          0.08151305298445138
+        ],
+        "improved": 8,
+        "worsened": 10
+      },
+      "equalCpu": {
+        "groups": 281,
+        "delta": -0.008896797153024912,
+        "interval": [
+          -0.0509544105716262,
+          0.03316081626557638
+        ],
+        "improved": 56,
+        "worsened": 59
+      },
+      "matchups": {
+        "aggression/legendary": {
+          "groups": 288,
+          "delta": -0.019097222222222224,
+          "interval": [
+            -0.06092572596034183,
+            0.02273128151589738
+          ],
+          "improved": 56,
+          "worsened": 65
+        }
+      }
+    }
+  },
+  "aggroOpeningGate": {
+    "minGroups": 280,
+    "minGain": 0.04,
+    "minInterval": 0,
+    "maxCpuRatio": 1.1,
+    "maxP95Ms": 50
+  },
+  "timing": {
+    "BM": {
+      "games": 576,
+      "completed": 576,
+      "points": 206,
+      "cpuSeconds": 346.790516,
+      "p95Ms": 18.728318999987096,
+      "firstDifferences": 405,
+      "drawSamples": 0
+    },
+    "P": {
+      "games": 576,
+      "completed": 576,
+      "points": 217,
+      "cpuSeconds": 352.739044,
+      "p95Ms": 18.760003000003053,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    }
+  },
+  "standardTiming": {
+    "BM": {
+      "games": 576,
+      "completed": 576,
+      "points": 206,
+      "cpuSeconds": 346.790516,
+      "p95Ms": 18.728318999987096,
+      "firstDifferences": 405,
+      "drawSamples": 0
+    },
+    "P": {
+      "games": 576,
+      "completed": 576,
+      "points": 217,
+      "cpuSeconds": 352.739044,
+      "p95Ms": 18.760003000003053,
+      "firstDifferences": 0,
+      "drawSamples": 0
+    }
+  },
+  "equalCpuSeconds": 346.790516,
+  "meetsStudyThreshold": false
+}
