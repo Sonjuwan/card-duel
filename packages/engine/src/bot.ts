@@ -1,4 +1,4 @@
-import {drawSamples,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {drawSamples,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear,mayDrawWhenPlayed,publicRandomStartDamage,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -277,6 +277,39 @@ function projectedOwnEndBoard(position: GameState, actor: PlayerId, kind: 'all'|
   return { ...position, players: [project(0), project(1)] };
 }
 
+function expectedRandomStartValue(position:GameState,actor:PlayerId,value:(state:GameState)=>number,expired:()=>boolean):number|undefined {
+  if(position.phase!=='playing'||position.activePlayer!==actor||position.pendingChoice)return;
+  const own=position.players[actor],enemy=position.players[1-actor];
+  if(own.secrets.length||enemy.secrets.length||!enemy.deck.length||enemy.prairieMark)return;
+  const starts=enemy.board.filter(unit=>{
+    const card=position.catalog[unit.cardId];
+    return !unit.silenced&&card?.kind==='minion'&&card.startTurn?.length;
+  });
+  const damage=starts.length===1?publicRandomStartDamage(position.catalog[starts[0].cardId]):undefined;
+  if(!damage||(own.health+own.armor>damage&&!own.board.some(unit=>unit.health<=damage)))return;
+  if(position.players.some(player=>player.board.some(unit=>{
+    const card=position.catalog[unit.cardId];
+    return unit.destroyAtStartOf?.length||unit.destroyAtEndOf?.length||unit.returnController!==undefined
+      ||!unit.silenced&&card?.kind==='minion'&&(card.endTurn?.length||card.endAnyTurn?.length);
+  })))return;
+  const victims=own.board.length+1;
+  let sum=0;
+  for(let index=0;index<victims;index++){
+    if(expired())return;
+    let draws=0;
+    const after=applyAction(position,actor,{type:'endTurn'},{random:()=>{draws++;return (index+.5)/victims;}});
+    if(draws!==1||after.pendingChoice||after.turn!==position.turn+1)return;
+    if(after.phase==='finished'){sum+=value(after);continue;}
+    const restore=(id:PlayerId):GameState['players'][PlayerId]=>{
+      const before=position.players[id],result=after.players[id];
+      return {...before,health:result.health,armor:result.armor,board:result.board.map(unit=>({...unit,
+        attacksRemaining:before.board.find(original=>original.instanceId===unit.instanceId)?.attacksRemaining??0}))};
+    };
+    sum+=value({...position,players:[restore(0),restore(1)]});
+  }
+  return sum/victims;
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
@@ -290,10 +323,19 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const projectOwnEnd=ownEndKind&&s.turn<=14&&view.opponent.secretCount===0
     && (view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(s.catalog[unit.cardId],ownEndKind))
       ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId],ownEndKind)));
+  const projectRandomStart=settings.research?.opponentRandomStartDamage&&s.turn<=14&&view.opponent.secretCount===0
+    &&view.opponent.board.some(unit=>!unit.silenced&&publicRandomStartDamage(s.catalog[unit.cardId]));
+  const weigh=(position:GameState)=>weightedValue(position,actor,w,adaptive);
+  const projectedStart=projectRandomStart?new WeakMap<GameState,number|null>():undefined;
+  const randomValue=(position:GameState)=>{
+    if(!projectedStart||expired())return;
+    if(!projectedStart.has(position))projectedStart.set(position,expectedRandomStartValue(position,actor,weigh,expired)??null);
+    return projectedStart.get(position)??undefined;
+  };
   const positionValue=(position:GameState)=>{
     const own=projectOwnEnd&&ownEndKind&&!expired()?projectedOwnEndBoard(position,actor,ownEndKind):undefined;
     const projected=own??(projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position);
-    return weightedValue(projected,actor,w,adaptive);
+    return randomValue(position)??weigh(projected);
   };
   const base=positionValue(s);
   const valueFor=(r:GameState,path:Action[]):number=>{
@@ -311,7 +353,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     // partially evaluated legal root is better than blocking the entire game.
     if(used>0&&expired())break;
     const r=legalResult(s,actor,a);used++;if(!r)continue;
-    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a),v=valueFor(r,path)+bonus;
+    const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a),v=((a.type==='endTurn'?randomValue(s):undefined)??valueFor(r,path))+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
       if(settings.decision){settings.decision.lethal=true;settings.decision.legalActions=best.size;}
@@ -373,7 +415,8 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         if(used>=rootLimit||expired())break;
         if(a.type==='playCard'&&!known.has(a.instanceId))continue;
         const r=legalResult(node.state,actor,a);used++;if(!r)continue;
-        const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
+        const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a);
+        const v=((a.type==='endTurn'?randomValue(node.state):undefined)??valueFor(r,path))+bonus;
         const child={state:r,first:node.first,value:v,bonus,rank:v+(30-r.players[(1-actor) as PlayerId].health)*.08,...(adaptive?{path}:{})};
         if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
           if(settings.decision)settings.decision.lethal=true;

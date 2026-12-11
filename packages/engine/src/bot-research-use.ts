@@ -12,6 +12,13 @@ export function hasKnownOwnEndBoardEffect(card: Card | undefined, kind: 'all' | 
       (effect.target === 'self' || effect.target === 'otherCharacters') && effect.amountMax === undefined)));
 }
 
+export function publicRandomStartDamage(card: Card | undefined): number | undefined {
+  if(card?.kind!=='minion'||card.startTurn?.length!==1)return;
+  const [effect]=card.startTurn;
+  if(effect.kind==='damage'&&effect.target==='randomEnemy'
+    &&Object.keys(effect).every(key=>key==='kind'||key==='target'||key==='amount'))return effect.amount;
+}
+
 export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
   const hand=view.self.hand, fixed=view.self.featuredOpeningId;
   const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;
