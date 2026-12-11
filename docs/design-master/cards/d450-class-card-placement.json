@@ -72,12 +72,13 @@
       "toOriginal": "double_volley",
       "toBasic": "tripwire",
       "buffTarget": "double_volley",
-      "buffSpecification": null,
-      "placementStatus": "CONFIRMED"
+      "buffSpecification": "3코. 서로 다른 적 하수인을 최대 둘 선택해 각각 피해 3을 줍니다.",
+      "placementStatus": "CONFIRMED",
+      "buffDecisionId": "D454"
     }
   ],
   "compatibility": "기존 ID·보유·저장 덱 보존. 버프 수치·효과는 추후 승인.",
-  "latestDecisionId": "D452",
+  "latestDecisionId": "D454",
   "additionalBuffTargets": [
     {
       "id": "mental_glimpse",
@@ -85,7 +86,7 @@
       "buffSpecification": null
     }
   ],
-  "buffStatus": "D451 10종 중 회전베기 세부 확정, 나머지 9종 세부안 승인 대기.",
+  "buffStatus": "D451 10종 중 회전베기와 일제 사격 명세 확정, 나머지 8종 승인 대기.",
   "proposedBuffs": {
     "demon_pact": "내 악마를 대상으로 하면 카드 1장 뽑기 추가",
     "humbling_light": "비용 1→0",
@@ -94,14 +95,12 @@
     "mental_glimpse": "복사한 카드 비용 1 감소(최소 0)",
     "mind_burst": "적 영웅 피해 5에 내 영웅 생명력 2 회복 추가",
     "night_strike": "연계 시 적 영웅에게 피해 3을 준 뒤 내 영웅 공격력 이번 턴 +1",
-    "mirage_patrol": "두 도발 환영 중 하나를 0/3으로 소환",
-    "double_volley": "적 하수인이 하나면 그 하나에게 피해 3"
+    "mirage_patrol": "두 도발 환영 중 하나를 0/3으로 소환"
   },
   "additionalBalanceDecision": {
-    "decisionId": "D452",
+    "decisionId": "D454",
     "id": "forked_bolt",
-    "status": "BUFF_DIRECTION_CONFIRMED",
-    "proposal": "1코. 서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 과부하 삭제.",
-    "specification": null
+    "status": "CONFIRMED",
+    "specification": "1코. 서로 다른 무작위 적 하수인 둘에게 각각 피해 2를 줍니다. 과부하 없음."
   }
 }
