@@ -5761,6 +5761,15 @@
           "https://github.com/Sonjuwan/card-duel/blob/bbfe8d1f674df56c8e0ea0a938bd6077d0d79fcb/docs/research/2026-12-12-official-card-pool-sync.md"
         ]
       }
+    },
+    {
+      "id": "T199",
+      "decisionId": "D463",
+      "status": "REQUESTED",
+      "area": "카드",
+      "title": "10장 비용·희귀도 조정 적용",
+      "doc": "cards/d463-cost-rarity-balance.json",
+      "acceptance": "403종 분포와 지역 슬롯, 기존 보유·저장 덱 호환, 전설 편입 한도, 로하 핵심 드로우 및 세이란 두 장 장기전 검증."
     }
   ]
 }
