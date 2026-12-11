@@ -1,0 +1,56 @@
+{
+  "decisionId": "D450",
+  "taskId": "T194",
+  "pairs": [
+    {
+      "cardClass": "warlock",
+      "toOriginal": "demon_pact",
+      "toBasic": "imp_scout",
+      "buffTarget": "demon_pact",
+      "buffSpecification": null,
+      "placementStatus": "CONFIRMED"
+    },
+    {
+      "cardClass": "paladin",
+      "toOriginal": "humbling_light",
+      "toBasic": "peacekeeper",
+      "buffTarget": "humbling_light",
+      "buffSpecification": null,
+      "placementStatus": "CONFIRMED"
+    },
+    {
+      "cardClass": "druid",
+      "toOriginal": "moon_spark",
+      "toBasic": "nature_choice",
+      "buffTarget": "moon_spark",
+      "buffSpecification": null,
+      "placementStatus": "CONFIRMED"
+    },
+    {
+      "cardClass": "shaman",
+      "toOriginal": "ancestral_renewal",
+      "toBasic": "spirit_pack",
+      "buffTarget": "ancestral_renewal",
+      "buffSpecification": null,
+      "placementStatus": "CONFIRMED"
+    },
+    {
+      "cardClass": "priest",
+      "toOriginal": "mental_glimpse",
+      "toBasic": "thought_echo",
+      "buffTarget": "mental_glimpse",
+      "buffSpecification": null,
+      "placementStatus": "NEEDS_BASIC_SLOT"
+    },
+    {
+      "cardClass": "warrior",
+      "toOriginal": "twin_cleave",
+      "toBasic": "test_of_steel",
+      "buffTarget": "twin_cleave",
+      "buffSpecification": null,
+      "placementStatus": "CONFIRMED"
+    }
+  ],
+  "priestConflict": "마음의 눈은 D390·D394에 따라 이미 일반 보상이다. 생각 훔치기의 기본 편입 방향과 마음의 눈 버프 방향은 승인됐으며, 기본에서 나갈 사제 카드는 추가 결정이 필요하다. 침묵을 임의 이동하지 않는다.",
+  "compatibility": "기존 ID·보유·저장 덱 보존. 버프 수치·효과는 추후 승인."
+}
