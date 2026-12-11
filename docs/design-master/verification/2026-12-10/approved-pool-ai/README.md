@@ -98,3 +98,7 @@ RC의 초반 첫 행동별 탐색 배정 독립 대진을 11:02:55.177 KST에 2,
 같은 승인 카드풀에서 양쪽 덱의 하수인 세 장씩을 교체한 고정 C 대진은 12:42:50.449 KST에 신규 1,728경기를 완료했다. 새 고유 편성 788개와 새 시드 432개를 사용했다. K−P는 실제 노출 175묶음 +6.57%p, 전체 +1.97%p, 같은 CPU 전체 +1.98%p로 사전 기준을 충족했다. 기준 P와 공식 챔피언은 유지하고 K를 연구 후보로 보존한다. [교체 방식, 불확실성과 재생](https://github.com/Sonjuwan/card-duel/blob/443364c/docs/research/2026-12-11-d421-clear-altered-decks.md#독립-검증-완료)
 
 확정 자기 턴 종료 피해 EOD 대 K의 통제 독립 1,728경기는 12:47:27.146 KST에 모두 완료됐다. 전체 432묶음 +3.13%p(95% 근사 +1.78~+4.47%p), 같은 CPU +3.08%p로 사전 기준에 도달했다. 양쪽에 같은 시작 효과 카드를 지정했다. 개발 시드와는 겹치지 않는다. [통제 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/05fc84f/docs/research/2026-12-11-d421-own-end-effects.md#독립-검증-완료)
+
+상대 시작 패에 피해 원천을 둔 RS 대 K 대진은 13:42:10.037 KST에 누적 2,304경기를 완료했다. 이번 신규 2,304경기와 재사용 0경기를 검산했다. 전체 +0.35%p(95% 근사 −1.21%p~+1.91%p)로 사전 기준 미충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/5d18ba2/docs/research/2026-12-11-d421-random-start-damage-holdout.md#독립-검증-완료)
+
+시작 패를 고정하지 않은 EOD 대 K 대진은 13:49:27.378 KST에 누적 3,456경기를 완료했다. 이번 신규 2,946경기와 재사용 510경기를 검산했다. 전체 +0.93%p(95% 근사 +0.19%p~+1.67%p)로 사전 기준 미충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/ba7e71f/docs/research/2026-12-11-d421-own-end-damage-unforced.md#독립-검증-완료)

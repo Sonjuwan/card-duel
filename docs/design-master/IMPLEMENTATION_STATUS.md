@@ -1164,6 +1164,10 @@ D421 턴 종료를 과거 연구 기준과 짝비교하고, 새 종료 규칙과
 
 확정 자기 턴 종료 피해 EOD는 효과 원천을 시작 패에 지정한 독립 1,728경기에서 K 대비 +3.13%p(95% 근사 +1.78~+4.47%p), 같은 CPU +3.08%p로 사전 기준을 충족했다. 통제 조건의 연구 후보로 보존한다. 시작 패를 지정하지 않은 대진은 별도 검증으로 진행한다. [통제 조건, 집계와 실제 수순](https://github.com/Sonjuwan/card-duel/blob/05fc84f/docs/research/2026-12-11-d421-own-end-effects.md#독립-검증-완료)
 
+상대 시작 패에 피해 원천을 둔 RS 대 K 독립 2,304경기를 완료했다. 유효 576묶음의 전체 승점 차이는 +0.35%p(95% 근사 −1.21%p~+1.91%p), 같은 CPU +0.64%p였다. 사전 기준 미충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/5d18ba2/docs/research/2026-12-11-d421-random-start-damage-holdout.md#독립-검증-완료)
+
+시작 패를 고정하지 않은 EOD 대 K 독립 3,456경기를 완료했다. 유효 863묶음의 전체 승점 차이는 +0.93%p(95% 근사 +0.19%p~+1.67%p), 같은 CPU +0.93%p였다. 사전 기준 미충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/ba7e71f/docs/research/2026-12-11-d421-own-end-damage-unforced.md#독립-검증-완료)
+
 ## I264 · D413/T156·D415/T158 후보 실행
 
 후보 `04c9dbd`의 홈·탐색·보상과 구 경기 복원을 검증했다. D415 수치는 후보에 적용했고 공개 v0.404.1을 유지했다. [화면·검사·커밋](verification/2026-12-11/adventure-collection/README.md)
