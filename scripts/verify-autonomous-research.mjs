@@ -135,7 +135,7 @@ try{
     mkdirSync(join(updated,...parts.slice(0,-1)),{recursive:true});
     cpSync(join(bundle,name),join(updated,name));
   }
-  const fixtureVersion='1.1.1';
+  const fixtureVersion=manifest.version.replace(/\d+$/,patch=>String(Number(patch)+1));
   const candidateProgram={...read(join(updated,'research-program.json')),version:fixtureVersion};
   const programBytes=JSON.stringify(candidateProgram,null,2)+'\n';
   writeFileSync(join(updated,'research-program.json'),programBytes);

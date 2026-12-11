@@ -1,4 +1,5 @@
 import {spawn} from 'node:child_process';
+import {replaceResearchFile} from './research-files.mjs';
 import {randomUUID} from 'node:crypto';
 import {closeSync,existsSync,mkdirSync,openSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
@@ -12,7 +13,7 @@ const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
 export function atomic(path:string,data:unknown){
   const stage=path+'.'+randomUUID()+'.tmp';
   writeFileSync(stage,JSON.stringify(data,null,2)+'\n',{flag:'wx',flush:true});
-  renameSync(stage,path);
+  replaceResearchFile(stage,path);
 }
 
 type Inventory={policies?:unknown;roles?:unknown;scenarios?:unknown;hypotheses?:unknown;decks?:Record<string,Deck>};

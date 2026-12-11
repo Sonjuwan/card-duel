@@ -10,7 +10,7 @@ mkdirSync(root,{recursive:false});
 const program=JSON.parse(readFileSync('research-program.json','utf8'));
 const names=[
   'START-APPROVED-RESEARCH.cmd','RESEARCH-UPDATE.cmd','check-node.cmd','RESEARCH-README.txt','research-program.json',
-  ...['research-pool.ts','four-policy-pilot.ts','research-match.ts','research-session.ts','research-launch.mjs','research-update.mjs','research-autonomous.ts','research-evidence.ts','research-planner.ts','research-ui.mjs','research-ui.html','research-ui-browser.js']
+  ...['research-pool.ts','four-policy-pilot.ts','research-match.ts','research-session.ts','research-files.mjs','research-launch.mjs','research-update.mjs','research-autonomous.ts','research-evidence.ts','research-planner.ts','research-ui.mjs','research-ui.html','research-ui-browser.js']
     .map(file=>'apps/cli/'+file),
   ...readdirSync('packages/engine/src').filter(file=>file.endsWith('.ts')).map(file=>'packages/engine/src/'+file),
   ...['cards/v0.35.0.json','cards/v0.36.0.json','cards/v0.38.0.json','designs/dec10-base/roster.json','designs/dec10-base/roster-v0.38.0.json','designs/dec10-base/regional-encounters.json',

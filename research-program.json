@@ -1,6 +1,7 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "changes": [
+    "Retry atomic checkpoint replacement during transient Windows sharing conflicts",
     "One-start local research, with result-driven decisions and sealed validation",
     "Browser dashboard, bounded runtime and saved stop",
     "Approved v0.38.0 403-card research pool with D421",

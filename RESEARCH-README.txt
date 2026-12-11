@@ -1,4 +1,4 @@
-WAYRUNE AI Research 1.1.0
+WAYRUNE AI Research 1.1.1
 Windows with Node.js 24.x. Research runs locally without npm install or API keys.
 
 Extract the whole ZIP. Run START-APPROVED-RESEARCH.cmd. In the local
@@ -22,7 +22,7 @@ Stop research and wait for the research lock to clear, then inspect and apply:
   RESEARCH-UPDATE.cmd apply "NEW_FOLDER" MANIFEST_SHA256 research-install wayrune-research-session
 The new launcher can also start a copied session with:
   START-APPROVED-RESEARCH.cmd ui "SESSION_FOLDER"
-For a 1.0.1 installation, run the 1.1.0 launcher against the saved session
+For a 1.0.1 installation, run the 1.1.1 launcher against the saved session
 to open the dashboard. Keep 1.0.1 and its old catalog for legacy replays.
 Same-runner updates resume committed game keys. Incompatible research
 code requires the original package to finish that experiment.

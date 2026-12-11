@@ -1,5 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {replaceResearchFile} from './research-files.mjs';
 import {closeSync,copyFileSync,existsSync,lstatSync,mkdirSync,openSync,readFileSync,realpathSync,renameSync,rmSync,unlinkSync,writeFileSync} from 'node:fs';
 import {dirname,join,relative,resolve,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -90,7 +91,7 @@ function activateResearchBundle({expected,install,session,probe},{root,manifest,
     if(existsSync(join(session,'supervisor.lock')))throw Error('Research restarted during the update.');
     renameSync(stage,destination);installed=true;
     writeFileSync(next,JSON.stringify({version:manifest.version,entry:join(destination,entry),catalogHash:manifest.catalogHash,rulesHash:manifest.rulesHash,manifestSha256:expected,previous},null,2)+'\n',{flag:'wx',flush:true});
-    renameSync(next,marker);activated=true;
+    replaceResearchFile(next,marker);activated=true;
   }finally{
     if(installed&&!activated)rmSync(destination,{recursive:true,force:true});
     rmSync(stage,{recursive:true,force:true});
@@ -122,7 +123,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
           else if(!existsSync(previous.entry))throw Error('Previous program files are unavailable.');
           const tmp=join(installRoot,'.restore-'+randomUUID()+'.json');
           writeFileSync(tmp,JSON.stringify(previous,null,2)+'\n',{flag:'wx',flush:true});
-          renameSync(tmp,marker);
+          replaceResearchFile(tmp,marker);
         }
       });
     }else if(command==='latest'){
