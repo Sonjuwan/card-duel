@@ -1184,6 +1184,8 @@ D421 턴 종료를 과거 연구 기준과 짝비교하고, 새 종료 규칙과
 
 고정 C 시작 패 저점의 TF 대 TD 독립 2,304경기를 완료했다. 유효 576묶음의 주 승점 차이는 +6.60%p(95% 근사 +4.27%p~+8.92%p), 같은 CPU +6.32%p였다. 사전 기준 충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/0b386e1/docs/research/2026-12-11-d421-timed-removal-fallback-low-opening.md#독립-검증-완료)
 
+예정 제거 탐색·보충 판단 교차 TF 대 K 독립 3,456경기를 완료했다. 유효 432묶음의 주 승점 차이는 +7.06%p(95% 근사 +4.76%p~+9.36%p), 같은 CPU +7.06%p였다. 사전 기준 충족이다. [독립 판정과 실제 수순](https://github.com/Sonjuwan/card-duel/blob/9e9f3c1/docs/research/2026-12-11-d421-timed-removal-fallback-cross.md#독립-검증-완료)
+
 ## I264 · D413/T156·D415/T158 후보 실행
 
 후보 `04c9dbd`의 홈·탐색·보상과 구 경기 복원을 검증했다. D415 수치는 후보에 적용했고 공개 v0.404.1을 유지했다. [화면·검사·커밋](verification/2026-12-11/adventure-collection/README.md)
