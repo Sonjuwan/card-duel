@@ -13,5 +13,9 @@
     "deploymentCommit": "42d56f4c2f95df38a90f1350faa3bbd66b8fc0df",
     "evidence": "verification/2026-12-11/v0407-original-journey-followup/README.md",
     "verification": "덱 취소·중복 입력·소개/멀리건 각각 복원, 같은 덱·보상 ID·삽화·수집량·복귀를 공개 세 크기에서 확인."
+  },
+  "currentDeckAndIntro": {
+    "decisionId": "D431",
+    "rule": "지역의 게임 시작은 기존 모험 덱 선택 화면을 연다. 왼쪽 기본 덱과 3×3 저장 덱 목록, 페이지 전환, 오른쪽 선택 정보·시작, 뒤로 복귀를 그대로 사용한다. 멀리건 전 조우 소개의 상대는 조우 카드 자체다. NPC 초상·직업과 승리 보상 카드를 나란히 보여 주던 구성을 대체하고, 상대 카드 한 장을 화면의 주인공으로 크게 표시한다."
   }
 }
