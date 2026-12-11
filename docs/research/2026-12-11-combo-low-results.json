@@ -1,0 +1,1315 @@
+{
+  "planHash": "7915c7c6e148f52e080f87a16f25763475e02e58d6111ef1b4bacb0188daf853",
+  "seedSelection": "at least one low pre-mulligan seat",
+  "seedRoot": 523719171,
+  "developmentPlan": "628da5a1ad50f51e245e74d8e0a03e22d221a44f3890634f107a4de86297575b",
+  "newGames": 256,
+  "reused": 0,
+  "cohorts": {
+    "miracle": {
+      "fixtures": 16,
+      "newGames": 128,
+      "reused": 0,
+      "representative": [
+        {
+          "seed": 876074879,
+          "seat": 0,
+          "arm": "D",
+          "score": 1,
+          "turn": 0,
+          "revision": 0,
+          "from": {
+            "type": "mulligan",
+            "replace": [
+              "c16",
+              "c15"
+            ]
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c16",
+              "c7",
+              "c15"
+            ]
+          },
+          "reason": "opening roles"
+        },
+        {
+          "seed": 876074879,
+          "seat": 0,
+          "arm": "B",
+          "score": 1,
+          "turn": 0,
+          "revision": 0,
+          "from": {
+            "type": "mulligan",
+            "replace": [
+              "c16",
+              "c15"
+            ]
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c16",
+              "c7",
+              "c15"
+            ]
+          },
+          "reason": "opening roles"
+        },
+        {
+          "seed": 876074879,
+          "seat": 1,
+          "arm": "B",
+          "score": 0,
+          "turn": 0,
+          "revision": 1,
+          "from": {
+            "type": "mulligan",
+            "replace": []
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c40"
+            ]
+          },
+          "reason": "opening roles"
+        }
+      ],
+      "evidence": [
+        {
+          "candidate": "B",
+          "overall": {
+            "pairs": 16,
+            "delta": 0,
+            "interval": [
+              -0.7735867552173807,
+              0.7735867552173807
+            ]
+          },
+          "low": {
+            "pairs": 16,
+            "delta": -0.0625,
+            "interval": [
+              -0.8360867552173807,
+              0.7110867552173807
+            ]
+          },
+          "equalCpu": {
+            "pairs": 14,
+            "delta": 0.03571428571428571,
+            "interval": [
+              -0.7912847419913136,
+              0.862713313419885
+            ]
+          },
+          "matchup": [
+            {
+              "name": "miracle/aggression",
+              "score": {
+                "pairs": 4,
+                "delta": 0.25,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            },
+            {
+              "name": "miracle/midrange",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 5
+            },
+            {
+              "name": "miracle/control",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 6
+            },
+            {
+              "name": "miracle/big",
+              "score": {
+                "pairs": 4,
+                "delta": -0.25,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 5
+            }
+          ],
+          "opportunities": 1269,
+          "observedGames": 32,
+          "changed": 23,
+          "sampledGames": 0,
+          "cpuRatio": 1.1132554569000586,
+          "proposedP95": 47.67087299999912,
+          "baselineP95": 52.30848799999512,
+          "completion": 1,
+          "cpuSeconds": 29.954161,
+          "combo": {
+            "spentWithoutPurpose": 19,
+            "passedWithSurvival": 0,
+            "diedAfterHolding": 0
+          },
+          "verdict": "미판정"
+        },
+        {
+          "candidate": "C",
+          "overall": {
+            "pairs": 16,
+            "delta": -0.03125,
+            "interval": [
+              -0.8048367552173807,
+              0.7423367552173807
+            ]
+          },
+          "low": {
+            "pairs": 16,
+            "delta": 0,
+            "interval": [
+              -0.7735867552173807,
+              0.7735867552173807
+            ]
+          },
+          "equalCpu": {
+            "pairs": 15,
+            "delta": -0.03333333333333333,
+            "interval": [
+              -0.8322902986142797,
+              0.7656236319476131
+            ]
+          },
+          "matchup": [
+            {
+              "name": "miracle/aggression",
+              "score": {
+                "pairs": 4,
+                "delta": 0.125,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 3
+            },
+            {
+              "name": "miracle/midrange",
+              "score": {
+                "pairs": 4,
+                "delta": -0.25,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 6
+            },
+            {
+              "name": "miracle/control",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 5
+            },
+            {
+              "name": "miracle/big",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            }
+          ],
+          "opportunities": 1225,
+          "observedGames": 32,
+          "changed": 21,
+          "sampledGames": 23,
+          "cpuRatio": 1.0312669602873958,
+          "proposedP95": 46.26664699999674,
+          "baselineP95": 52.30848799999512,
+          "completion": 1,
+          "cpuSeconds": 30.751308,
+          "combo": {
+            "spentWithoutPurpose": 23,
+            "passedWithSurvival": 0,
+            "diedAfterHolding": 0
+          },
+          "verdict": "미판정"
+        },
+        {
+          "candidate": "D",
+          "overall": {
+            "pairs": 16,
+            "delta": 0.09375,
+            "interval": [
+              -0.6798367552173807,
+              0.8673367552173807
+            ]
+          },
+          "low": {
+            "pairs": 16,
+            "delta": -0.0625,
+            "interval": [
+              -0.8360867552173807,
+              0.7110867552173807
+            ]
+          },
+          "equalCpu": {
+            "pairs": 14,
+            "delta": 0.14285714285714285,
+            "interval": [
+              -0.6841418848484564,
+              0.9698561705627422
+            ]
+          },
+          "matchup": [
+            {
+              "name": "miracle/aggression",
+              "score": {
+                "pairs": 4,
+                "delta": 0.375,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 8
+            },
+            {
+              "name": "miracle/midrange",
+              "score": {
+                "pairs": 4,
+                "delta": 0.125,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            },
+            {
+              "name": "miracle/control",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 6
+            },
+            {
+              "name": "miracle/big",
+              "score": {
+                "pairs": 4,
+                "delta": -0.125,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            }
+          ],
+          "opportunities": 1284,
+          "observedGames": 32,
+          "changed": 28,
+          "sampledGames": 25,
+          "cpuRatio": 1.101353518900261,
+          "proposedP95": 50.192880999995396,
+          "baselineP95": 52.30848799999512,
+          "completion": 1,
+          "cpuSeconds": 28.148526,
+          "combo": {
+            "spentWithoutPurpose": 23,
+            "passedWithSurvival": 0,
+            "diedAfterHolding": 0
+          },
+          "verdict": "미판정"
+        }
+      ]
+    },
+    "health-burst": {
+      "fixtures": 16,
+      "newGames": 128,
+      "reused": 0,
+      "representative": [
+        {
+          "seed": 3002100777,
+          "seat": 0,
+          "arm": "B",
+          "score": 1,
+          "turn": 0,
+          "revision": 0,
+          "from": {
+            "type": "mulligan",
+            "replace": [
+              "c20",
+              "c9"
+            ]
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c4",
+              "c20",
+              "c9"
+            ]
+          },
+          "reason": "opening roles"
+        },
+        {
+          "seed": 3002100777,
+          "seat": 0,
+          "arm": "D",
+          "score": 1,
+          "turn": 0,
+          "revision": 0,
+          "from": {
+            "type": "mulligan",
+            "replace": [
+              "c20",
+              "c9"
+            ]
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c4",
+              "c20",
+              "c9"
+            ]
+          },
+          "reason": "opening roles"
+        },
+        {
+          "seed": 2354315896,
+          "seat": 0,
+          "arm": "B",
+          "score": 1,
+          "turn": 0,
+          "revision": 0,
+          "from": {
+            "type": "mulligan",
+            "replace": [
+              "c8",
+              "c14"
+            ]
+          },
+          "to": {
+            "type": "mulligan",
+            "replace": [
+              "c8",
+              "c14",
+              "c2"
+            ]
+          },
+          "reason": "opening roles"
+        }
+      ],
+      "evidence": [
+        {
+          "candidate": "B",
+          "overall": {
+            "pairs": 16,
+            "delta": -0.09375,
+            "interval": [
+              -0.8673367552173807,
+              0.6798367552173807
+            ]
+          },
+          "low": {
+            "pairs": 16,
+            "delta": 0.03125,
+            "interval": [
+              -0.7423367552173807,
+              0.8048367552173807
+            ]
+          },
+          "equalCpu": {
+            "pairs": 15,
+            "delta": -0.03333333333333333,
+            "interval": [
+              -0.8322902986142797,
+              0.7656236319476131
+            ]
+          },
+          "matchup": [
+            {
+              "name": "health-burst/aggression",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            },
+            {
+              "name": "health-burst/midrange",
+              "score": {
+                "pairs": 4,
+                "delta": -0.125,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 8
+            },
+            {
+              "name": "health-burst/control",
+              "score": {
+                "pairs": 4,
+                "delta": 0.25,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 6
+            },
+            {
+              "name": "health-burst/big",
+              "score": {
+                "pairs": 4,
+                "delta": -0.5,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            }
+          ],
+          "opportunities": 1083,
+          "observedGames": 32,
+          "changed": 28,
+          "sampledGames": 0,
+          "cpuRatio": 1.008786569158262,
+          "proposedP95": 38.27945699999691,
+          "baselineP95": 37.99648499999603,
+          "completion": 1,
+          "cpuSeconds": 21.099366,
+          "combo": {
+            "spentWithoutPurpose": 46,
+            "passedWithSurvival": 0,
+            "diedAfterHolding": 0
+          },
+          "verdict": "미판정"
+        },
+        {
+          "candidate": "C",
+          "overall": {
+            "pairs": 16,
+            "delta": 0.03125,
+            "interval": [
+              -0.7423367552173807,
+              0.8048367552173807
+            ]
+          },
+          "low": {
+            "pairs": 16,
+            "delta": 0.0625,
+            "interval": [
+              -0.7110867552173807,
+              0.8360867552173807
+            ]
+          },
+          "equalCpu": {
+            "pairs": 15,
+            "delta": 0.03333333333333333,
+            "interval": [
+              -0.7656236319476131,
+              0.8322902986142797
+            ]
+          },
+          "matchup": [
+            {
+              "name": "health-burst/aggression",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 1
+            },
+            {
+              "name": "health-burst/midrange",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 3
+            },
+            {
+              "name": "health-burst/control",
+              "score": {
+                "pairs": 4,
+                "delta": 0.125,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 3
+            },
+            {
+              "name": "health-burst/big",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 4
+            }
+          ],
+          "opportunities": 1017,
+          "observedGames": 32,
+          "changed": 11,
+          "sampledGames": 24,
+          "cpuRatio": 0.958359147456853,
+          "proposedP95": 37.58362699999998,
+          "baselineP95": 37.99648499999603,
+          "completion": 1,
+          "cpuSeconds": 25.716293,
+          "combo": {
+            "spentWithoutPurpose": 47,
+            "passedWithSurvival": 0,
+            "diedAfterHolding": 0
+          },
+          "verdict": "미판정"
+        },
+        {
+          "candidate": "D",
+          "overall": {
+            "pairs": 16,
+            "delta": 0,
+            "interval": [
+              -0.7735867552173807,
+              0.7735867552173807
+            ]
+          },
+          "low": {
+            "pairs": 16,
+            "delta": 0.15625,
+            "interval": [
+              -0.6173367552173807,
+              0.9298367552173807
+            ]
+          },
+          "equalCpu": {
+            "pairs": 15,
+            "delta": 0.06666666666666667,
+            "interval": [
+              -0.7322902986142797,
+              0.865623631947613
+            ]
+          },
+          "matchup": [
+            {
+              "name": "health-burst/aggression",
+              "score": {
+                "pairs": 4,
+                "delta": 0,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            },
+            {
+              "name": "health-burst/midrange",
+              "score": {
+                "pairs": 4,
+                "delta": 0.125,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 8
+            },
+            {
+              "name": "health-burst/control",
+              "score": {
+                "pairs": 4,
+                "delta": 0.375,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            },
+            {
+              "name": "health-burst/big",
+              "score": {
+                "pairs": 4,
+                "delta": -0.5,
+                "interval": [
+                  -1,
+                  1
+                ]
+              },
+              "changed": 7
+            }
+          ],
+          "opportunities": 1069,
+          "observedGames": 32,
+          "changed": 29,
+          "sampledGames": 23,
+          "cpuRatio": 0.9975972272481877,
+          "proposedP95": 39.06057100000908,
+          "baselineP95": 37.99648499999603,
+          "completion": 1,
+          "cpuSeconds": 20.703168,
+          "combo": {
+            "spentWithoutPurpose": 48,
+            "passedWithSurvival": 0,
+            "diedAfterHolding": 0
+          },
+          "verdict": "미판정"
+        }
+      ]
+    }
+  },
+  "deckLists": [
+    {
+      "style": "miracle/aggression",
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "auctioneer",
+          "auctioneer",
+          "mana_addict",
+          "mana_addict",
+          "quest_adventurer",
+          "preparation",
+          "preparation",
+          "needle_cut",
+          "needle_cut",
+          "knife_fan",
+          "shadow_step",
+          "twin_strike",
+          "doomsayer",
+          "doomsayer",
+          "abomination",
+          "big_game_hunter",
+          "tinkmaster_overspark",
+          "big_game_hunter",
+          "stone_warden",
+          "hungry_crab",
+          "hungry_crab",
+          "cold_seer",
+          "cold_oracle",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "heavy_shield",
+          "blood_corsair",
+          "heavy_shield",
+          "shadow_step"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "chaos_bomber",
+          "wild_pyromancer",
+          "harsh_sergeant",
+          "tripwire",
+          "arcane_golem",
+          "hungry_crab",
+          "snake_trap",
+          "hunter_bow",
+          "silver_squire",
+          "doomsayer",
+          "archer",
+          "reef_charger",
+          "companion_call",
+          "secret_keeper",
+          "master_smith",
+          "hunter_bow",
+          "wr1_reed_rope",
+          "millhouse_manastorm",
+          "hound_release",
+          "beast_tamer",
+          "wild_boar",
+          "freeze_trap",
+          "swift_horse",
+          "leeroy_jenkins",
+          "citadel_knight",
+          "bestial_wrath",
+          "cold_seer",
+          "nat_pagle",
+          "citadel_guard",
+          "tracking_trail"
+        ]
+      },
+      "intent": "저비용 주문으로 드로우·강화 연계를 이어감"
+    },
+    {
+      "style": "miracle/midrange",
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "auctioneer",
+          "auctioneer",
+          "mana_addict",
+          "mana_addict",
+          "quest_adventurer",
+          "preparation",
+          "preparation",
+          "needle_cut",
+          "needle_cut",
+          "knife_fan",
+          "shadow_step",
+          "twin_strike",
+          "doomsayer",
+          "doomsayer",
+          "abomination",
+          "big_game_hunter",
+          "tinkmaster_overspark",
+          "big_game_hunter",
+          "stone_warden",
+          "hungry_crab",
+          "hungry_crab",
+          "cold_seer",
+          "cold_oracle",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "heavy_shield",
+          "blood_corsair",
+          "heavy_shield",
+          "shadow_step"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "baron_geddon",
+          "temple_guardian",
+          "doomsayer",
+          "doomsayer",
+          "faceless_manipulator",
+          "faceless_manipulator",
+          "venture_merc",
+          "stampede_kodo",
+          "captain_greenskin",
+          "old_brewer",
+          "big_game_hunter",
+          "old_brewer",
+          "tinkmaster_overspark",
+          "injured_sword",
+          "big_game_hunter",
+          "hungry_crab",
+          "king_mukla",
+          "injured_sword",
+          "hungry_crab",
+          "king_mukla",
+          "crystal_sentinel",
+          "crowd_recruiter",
+          "crowd_recruiter",
+          "chaos_bomber",
+          "cold_seer",
+          "arcane_golem",
+          "chaos_bomber",
+          "millhouse_manastorm",
+          "young_brewer",
+          "healing_scholar"
+        ]
+      },
+      "intent": "저비용 주문으로 드로우·강화 연계를 이어감"
+    },
+    {
+      "style": "miracle/control",
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "auctioneer",
+          "auctioneer",
+          "mana_addict",
+          "mana_addict",
+          "quest_adventurer",
+          "preparation",
+          "preparation",
+          "needle_cut",
+          "needle_cut",
+          "knife_fan",
+          "shadow_step",
+          "twin_strike",
+          "doomsayer",
+          "doomsayer",
+          "abomination",
+          "big_game_hunter",
+          "tinkmaster_overspark",
+          "big_game_hunter",
+          "stone_warden",
+          "hungry_crab",
+          "hungry_crab",
+          "cold_seer",
+          "cold_oracle",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "heavy_shield",
+          "blood_corsair",
+          "heavy_shield",
+          "shadow_step"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "doomsayer",
+          "blizzard",
+          "wr1_chalk_warden",
+          "flame_sphere",
+          "hungry_crab",
+          "winter_field",
+          "doomsayer",
+          "flame_tide",
+          "spell_breaker",
+          "ice_barrier",
+          "ragnaros",
+          "sheep_hex",
+          "harrison_jones",
+          "hungry_crab",
+          "mana_burst",
+          "vaporize",
+          "baron_geddon",
+          "stone_warden",
+          "ice_shard",
+          "fen_creeper",
+          "starlight_barrage",
+          "field_medic",
+          "blizzard",
+          "ancient_mage",
+          "ice_lance",
+          "faceless_manipulator",
+          "wild_pyromancer",
+          "winter_field",
+          "cold_cone",
+          "the_black_knight"
+        ]
+      },
+      "intent": "저비용 주문으로 드로우·강화 연계를 이어감"
+    },
+    {
+      "style": "miracle/big",
+      "candidate": {
+        "heroClass": "rogue",
+        "cards": [
+          "auctioneer",
+          "auctioneer",
+          "mana_addict",
+          "mana_addict",
+          "quest_adventurer",
+          "preparation",
+          "preparation",
+          "needle_cut",
+          "needle_cut",
+          "knife_fan",
+          "shadow_step",
+          "twin_strike",
+          "doomsayer",
+          "doomsayer",
+          "abomination",
+          "big_game_hunter",
+          "tinkmaster_overspark",
+          "big_game_hunter",
+          "stone_warden",
+          "hungry_crab",
+          "hungry_crab",
+          "cold_seer",
+          "cold_oracle",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "heavy_shield",
+          "blood_corsair",
+          "heavy_shield",
+          "shadow_step"
+        ]
+      },
+      "opponent": {
+        "heroClass": "druid",
+        "cards": [
+          "root_bloom",
+          "root_bloom",
+          "wild_growth",
+          "onyxia",
+          "doomsayer",
+          "doomsayer",
+          "wr1_marsh_back",
+          "wr1_marsh_back",
+          "gruul",
+          "gruul",
+          "cenarius",
+          "molten_giant",
+          "alexstrasza",
+          "wr1_chalk_warden",
+          "mountain_giant",
+          "raking_storm",
+          "raking_storm",
+          "abomination",
+          "star_fall",
+          "abomination",
+          "big_game_hunter",
+          "tinkmaster_overspark",
+          "big_game_hunter",
+          "hungry_crab",
+          "return_to_earth",
+          "hungry_crab",
+          "verdant_touch",
+          "fanged_bite",
+          "crowd_recruiter",
+          "demolisher"
+        ]
+      },
+      "intent": "저비용 주문으로 드로우·강화 연계를 이어감"
+    },
+    {
+      "style": "health-burst/aggression",
+      "candidate": {
+        "heroClass": "priest",
+        "cards": [
+          "spirit_doubling",
+          "spirit_doubling",
+          "inner_light",
+          "inner_light",
+          "life_barrier",
+          "life_barrier",
+          "radiant_wave",
+          "temple_guardian",
+          "light_entity",
+          "silver_squire",
+          "silver_squire",
+          "river_lizard",
+          "river_lizard",
+          "stone_warden",
+          "oasis_turtle",
+          "doomsayer",
+          "doomsayer",
+          "baron_geddon",
+          "abomination",
+          "harrison_jones",
+          "abomination",
+          "wr1_kiln_guard",
+          "hungry_crab",
+          "tinkmaster_overspark",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "arcane_golem",
+          "healing_circle",
+          "cold_oracle"
+        ]
+      },
+      "opponent": {
+        "heroClass": "hunter",
+        "cards": [
+          "chaos_bomber",
+          "wild_pyromancer",
+          "harsh_sergeant",
+          "tripwire",
+          "arcane_golem",
+          "hungry_crab",
+          "snake_trap",
+          "hunter_bow",
+          "silver_squire",
+          "doomsayer",
+          "archer",
+          "reef_charger",
+          "companion_call",
+          "secret_keeper",
+          "master_smith",
+          "hunter_bow",
+          "wr1_reed_rope",
+          "millhouse_manastorm",
+          "hound_release",
+          "beast_tamer",
+          "wild_boar",
+          "freeze_trap",
+          "swift_horse",
+          "leeroy_jenkins",
+          "citadel_knight",
+          "bestial_wrath",
+          "cold_seer",
+          "nat_pagle",
+          "citadel_guard",
+          "tracking_trail"
+        ]
+      },
+      "intent": "생명력 버프·배증 후 공격 전환, 압박 시 제압과 수비"
+    },
+    {
+      "style": "health-burst/midrange",
+      "candidate": {
+        "heroClass": "priest",
+        "cards": [
+          "spirit_doubling",
+          "spirit_doubling",
+          "inner_light",
+          "inner_light",
+          "life_barrier",
+          "life_barrier",
+          "radiant_wave",
+          "temple_guardian",
+          "light_entity",
+          "silver_squire",
+          "silver_squire",
+          "river_lizard",
+          "river_lizard",
+          "stone_warden",
+          "oasis_turtle",
+          "doomsayer",
+          "doomsayer",
+          "baron_geddon",
+          "abomination",
+          "harrison_jones",
+          "abomination",
+          "wr1_kiln_guard",
+          "hungry_crab",
+          "tinkmaster_overspark",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "arcane_golem",
+          "healing_circle",
+          "cold_oracle"
+        ]
+      },
+      "opponent": {
+        "heroClass": "priest",
+        "cards": [
+          "baron_geddon",
+          "temple_guardian",
+          "doomsayer",
+          "doomsayer",
+          "faceless_manipulator",
+          "faceless_manipulator",
+          "venture_merc",
+          "stampede_kodo",
+          "captain_greenskin",
+          "old_brewer",
+          "big_game_hunter",
+          "old_brewer",
+          "tinkmaster_overspark",
+          "injured_sword",
+          "big_game_hunter",
+          "hungry_crab",
+          "king_mukla",
+          "injured_sword",
+          "hungry_crab",
+          "king_mukla",
+          "crystal_sentinel",
+          "crowd_recruiter",
+          "crowd_recruiter",
+          "chaos_bomber",
+          "cold_seer",
+          "arcane_golem",
+          "chaos_bomber",
+          "millhouse_manastorm",
+          "young_brewer",
+          "healing_scholar"
+        ]
+      },
+      "intent": "생명력 버프·배증 후 공격 전환, 압박 시 제압과 수비"
+    },
+    {
+      "style": "health-burst/control",
+      "candidate": {
+        "heroClass": "priest",
+        "cards": [
+          "spirit_doubling",
+          "spirit_doubling",
+          "inner_light",
+          "inner_light",
+          "life_barrier",
+          "life_barrier",
+          "radiant_wave",
+          "temple_guardian",
+          "light_entity",
+          "silver_squire",
+          "silver_squire",
+          "river_lizard",
+          "river_lizard",
+          "stone_warden",
+          "oasis_turtle",
+          "doomsayer",
+          "doomsayer",
+          "baron_geddon",
+          "abomination",
+          "harrison_jones",
+          "abomination",
+          "wr1_kiln_guard",
+          "hungry_crab",
+          "tinkmaster_overspark",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "arcane_golem",
+          "healing_circle",
+          "cold_oracle"
+        ]
+      },
+      "opponent": {
+        "heroClass": "mage",
+        "cards": [
+          "doomsayer",
+          "blizzard",
+          "wr1_chalk_warden",
+          "flame_sphere",
+          "hungry_crab",
+          "winter_field",
+          "doomsayer",
+          "flame_tide",
+          "spell_breaker",
+          "ice_barrier",
+          "ragnaros",
+          "sheep_hex",
+          "harrison_jones",
+          "hungry_crab",
+          "mana_burst",
+          "vaporize",
+          "baron_geddon",
+          "stone_warden",
+          "ice_shard",
+          "fen_creeper",
+          "starlight_barrage",
+          "field_medic",
+          "blizzard",
+          "ancient_mage",
+          "ice_lance",
+          "faceless_manipulator",
+          "wild_pyromancer",
+          "winter_field",
+          "cold_cone",
+          "the_black_knight"
+        ]
+      },
+      "intent": "생명력 버프·배증 후 공격 전환, 압박 시 제압과 수비"
+    },
+    {
+      "style": "health-burst/big",
+      "candidate": {
+        "heroClass": "priest",
+        "cards": [
+          "spirit_doubling",
+          "spirit_doubling",
+          "inner_light",
+          "inner_light",
+          "life_barrier",
+          "life_barrier",
+          "radiant_wave",
+          "temple_guardian",
+          "light_entity",
+          "silver_squire",
+          "silver_squire",
+          "river_lizard",
+          "river_lizard",
+          "stone_warden",
+          "oasis_turtle",
+          "doomsayer",
+          "doomsayer",
+          "baron_geddon",
+          "abomination",
+          "harrison_jones",
+          "abomination",
+          "wr1_kiln_guard",
+          "hungry_crab",
+          "tinkmaster_overspark",
+          "young_brewer",
+          "chaos_bomber",
+          "crowd_recruiter",
+          "arcane_golem",
+          "healing_circle",
+          "cold_oracle"
+        ]
+      },
+      "opponent": {
+        "heroClass": "druid",
+        "cards": [
+          "root_bloom",
+          "root_bloom",
+          "wild_growth",
+          "onyxia",
+          "doomsayer",
+          "doomsayer",
+          "wr1_marsh_back",
+          "wr1_marsh_back",
+          "gruul",
+          "gruul",
+          "cenarius",
+          "molten_giant",
+          "alexstrasza",
+          "wr1_chalk_warden",
+          "mountain_giant",
+          "raking_storm",
+          "raking_storm",
+          "abomination",
+          "star_fall",
+          "abomination",
+          "big_game_hunter",
+          "tinkmaster_overspark",
+          "big_game_hunter",
+          "hungry_crab",
+          "return_to_earth",
+          "hungry_crab",
+          "verdant_touch",
+          "fanged_bite",
+          "crowd_recruiter",
+          "demolisher"
+        ]
+      },
+      "intent": "생명력 버프·배증 후 공격 전환, 압박 시 제압과 수비"
+    }
+  ],
+  "journalHash": "d2306d4d7516d5b625a1471162788b2242f0aadd12e041bc55e17ba6780f3f8d",
+  "promotion": "A retained"
+}

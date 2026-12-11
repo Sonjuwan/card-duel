@@ -1,0 +1,59 @@
+{
+  "platform": "win32",
+  "os": "10.0.26100",
+  "arch": "x64",
+  "node": "v24.22.3",
+  "wallSeconds": 131.373,
+  "transition": {
+    "from": "1.1.1",
+    "to": "1.2.0",
+    "saved": 4,
+    "journalHash": "e4fe12059d50f3ec0b987c7a433abfb44db3621c5edbef0241ded57f37f912fa",
+    "didNotAutoStart": true
+  },
+  "button": {
+    "from": "1.2.0",
+    "to": "1.2.1",
+    "manifest": "e8e82d47047e5778b8d8cb07f87b768a8cecd485523d4dd9c497e802699aba56",
+    "clicks": 1,
+    "saved": 8,
+    "reused": 9,
+    "newGames": 255,
+    "sharedSession": true,
+    "unlimited": true,
+    "workerProgram": "1.2.1",
+    "failures": [
+      "시험 네트워크 단절",
+      "다운로드 ZIP의 SHA-256이 일치하지 않습니다.",
+      "시험 재실행 실패"
+    ],
+    "results": [
+      {
+        "id": "study-0001",
+        "parentId": null,
+        "kind": "baseline",
+        "planHash": "7c60675316af308205d4d5b238e858731c0696a7bc5df24c9a2de11e262527d5",
+        "journalHash": "cf9586b47a91ea97c847c6700a1d9dd55b1b0d811ca221406311b8787d212d63",
+        "newGames": 255,
+        "reused": 9,
+        "reason": "승인 카드풀의 A와 B/C/D를 동일 덱·상대에서 처음 측정합니다.",
+        "verdict": "미판정 · 기준 A 유지"
+      },
+      {
+        "id": "study-0002",
+        "parentId": "study-0001",
+        "kind": "deck",
+        "planHash": "b5bae6b0c0e13cec11186e3c036d37f520217ac1f2e38ec7d73e5c8320a8368e",
+        "journalHash": "fab85270947f0b858b54f2ea9ae179a9cab19f9544c40300ce7fdbe16adc0830",
+        "newGames": 128,
+        "reused": 0,
+        "reason": "비용 초과 또는 관측된 퇴행으로 A를 유지하고 덱 효과만 확인합니다.",
+        "verdict": "미판정 · 기준 A 유지"
+      }
+    ]
+  },
+  "sourceCommit": "0b6c0e0814e99888a2535a6914da59c0502ed67f",
+  "run": "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353",
+  "artifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48753738353/artifacts/16504632407",
+  "artifactSha256": "8948bf5471ba571d129b5d40ac85db35df74d6ca0fda011fe92c0498b9d14708"
+}
