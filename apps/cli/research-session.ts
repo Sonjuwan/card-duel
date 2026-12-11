@@ -163,7 +163,7 @@ export function sessionStatus(root:string){
     remeasure:['A baseline','B/C/D matchup results','promotion'],running:existsSync(join(root,'research.lock')),runs};
 }
 
-if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+async function main(){
   const [command,session='wayrune-research-session',first,second,inventory]=process.argv.slice(2),root=resolve(session);
   try{
     if(command==='status'){
@@ -185,3 +185,5 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
     }else throw Error('research-session.ts start|stop|status|recover|select [session-directory]');
   }catch(error){console.error(error instanceof Error?error.message:String(error));process.exitCode=1;}
 }
+
+if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url)void main();
