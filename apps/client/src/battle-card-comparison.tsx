@@ -1,3 +1,4 @@
+import {regionalCardOrigin} from '../../../packages/campaign/regional-adventure.ts';
 import {CardKeywordHelp,cardKeywordTerms} from './card-keyword-help.tsx';
 import {canAttackMinion} from '../../../packages/engine/src/index.ts';
 import type {Catalog} from '../../../packages/engine/src/index.ts';
@@ -28,6 +29,7 @@ export function BattleCardComparison({item,catalog,showKeywordHelp=false}:{item:
   const {card,minion,weapon,spellPower,cost,reason}=item;
   const printed=catalog[card.id]??card;
   const name=useCardName(printed);
+  const origin=regionalCardOrigin(printed.id);
   const text=cardDetailDescription(printed);
   const rarity=printed.kind==='coin'?'기본':({basic:'기본',common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'})[printed.rarity];
   const liveTags=minion?minionTags(minion):card.kind==='minion'?(card.keywords??[]).map(k=>keywords[k]):[];
@@ -51,6 +53,7 @@ export function BattleCardComparison({item,catalog,showKeywordHelp=false}:{item:
       <strong>원본 설명</strong><b>{name}</b>
       <small>{factionLabel(printed)} · {cardKindLabel[printed.kind]} · {rarity}{printed.kind==='minion'&&printed.tribe!=='none'&&' · '+tribes[printed.tribe]}</small>
       <span>마나 {printed.cost}{printed.kind==='minion'&&` · 공격 ${printed.attack} · 체력 ${printed.health}`}{printed.kind==='weapon'&&` · 공격 ${printed.attack} · 내구도 ${printed.durability}`}</span>
+      {origin&&<small className="card-origin-detail">출신 지역 · {origin.name}</small>}
       <p className="hover-description">{text}</p>
       {showKeywordHelp&&<CardKeywordHelp terms={[...new Set([...cardKeywordTerms(printed),...cardKeywordTerms(card,minion)])]}/>}
     </section>

@@ -85,7 +85,12 @@ export function spellSelectsTwoTargets(card:Card,choice?:number):boolean{
   if(card.kind!=='spell')return false;
   if(card.id==='pirate_trial_grappling_hooks')return true;
   const effects=choice===undefined?card.effects:card.choices?.[choice]?.effects;
-  return effects?.some(e=>e.kind==='damageSplit'&&e.second==='chosen')??false;
+  return effects?.some(e=>e.kind==='damageSplit'&&e.second!=='random')??false;
+}
+export function spellAllowsSingleTarget(card:Card,choice?:number):boolean{
+  if(card.kind!=='spell')return false;
+  const effects=choice===undefined?card.effects:card.choices?.[choice]?.effects;
+  return effects?.some(e=>e.kind==='damageSplit'&&e.second==='optionalChosen')??false;
 }
 export function effectiveTargetRule(card:Card,comboActive:boolean,choiceIndex?:number,history?:{player:Pick<Player,'undeadDiedOwnTurn'|'undeadDiedOpponentTurn'>;turn:number}):TargetRule|undefined{
   if(card.kind!=='spell'&&card.kind!=='minion'&&card.kind!=='weapon')return;
@@ -242,7 +247,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='copySpellToOther')requireRule(context==='event','주문 복사는 이벤트 전용');
     else if(e.kind==='missiles')requireRule(['randomEnemy','randomEnemyMinion','randomOtherCharacter'].some(t=>t===e.target)&&integer(e.count,1,20)&&integer(e.amount,1,20)&&(e.cap===undefined||integer(e.cap,1,100))&&(e.spellPowerFirstHit===undefined||typeof e.spellPowerFirstHit==='boolean')&&(e.per===undefined||['lockedMana','totalOverload','weaponDurabilityUsed'].some(k=>k===e.per)),'잘못된 연속 무작위 피해');
     else if(e.kind==='damageDistinct')requireRule(integer(e.count,1,7)&&integer(e.amount,1,100)&&(e.allowFewer===undefined||typeof e.allowFewer==='boolean'),'잘못된 다중 무작위 피해');
-    else if(e.kind==='damageSplit')requireRule(context==='spell'&&rule==='enemyMinion'&&raw.length===1&&e.condition===undefined&&integer(e.amount,1,100)&&(e.second==='chosen'||e.second==='random'),'잘못된 분할 피해 주문');
+    else if(e.kind==='damageSplit')requireRule(context==='spell'&&rule==='enemyMinion'&&raw.length===1&&e.condition===undefined&&integer(e.amount,1,100)&&(e.second==='chosen'||e.second==='optionalChosen'||e.second==='random'),'잘못된 분할 피해 주문');
     else if(e.kind==='damageSplash')requireRule(e.target==='chosen'&&((rule==='enemyCharacter'&&e.scope==='enemyCharacters')||(rule==='enemyMinion'&&e.scope==='enemyMinions')||(rule==='anyCharacter'&&e.scope==='enemyNeighbors')||(rule?.endsWith('Minion')&&(e.scope==='chosenAndAdjacent'||e.scope==='chosenAndRight')))&&integer(e.amount,1,100)&&integer(e.splash,1,100),'잘못된 범위 피해');
     else if(e.kind==='gainCrystal')requireRule(integer(e.amount,1,100)&&(e.overflowCardId===undefined||typeof e.overflowCardId==='string'&&Object.hasOwn(catalog,e.overflowCardId))&&(e.filled===undefined||typeof e.filled==='boolean')&&(e.drawAtCap===undefined||typeof e.drawAtCap==='boolean')&&(e.side===undefined||e.side==='friendly'||e.side==='enemy'),'잘못된 마나 수정 또는 초과 카드');
     else if(e.kind==='modifyLargeHand')requireRule((e.mode==='all'||e.mode==='random'||e.mode==='choose')&&integer(e.discount,1,10)&&(e.shield===undefined||e.mode!=='choose'&&typeof e.shield==='boolean')&&(e.mode!=='choose'||context==='spell'&&!rule&&raw.length===1)&&e.condition===undefined,'잘못된 손패 강화');

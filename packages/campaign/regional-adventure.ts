@@ -5,6 +5,8 @@ import {validateDeck} from '../engine/src/index.ts';
 import type {BotDifficulty,Catalog,Deck,HeroClass,GameState} from '../engine/src/index.ts';
 
 export const collectionRegions=regionSlots;
+const cardRegions=new Map(collectionRegions.flatMap(region=>Object.values(region.slots).flat().map(id=>[id,region] as const)));
+export const regionalCardOrigin=(id:string)=>cardRegions.get(id);
 export const regionalRarities=['common','rare','epic','legendary'] as const;
 export type RegionalRarity=(typeof regionalRarities)[number];
 export const regionalDifficulty:Readonly<Record<RegionalRarity,BotDifficulty>>={common:10,rare:15,epic:20,legendary:25};
@@ -27,6 +29,8 @@ export type RegionalProgress={
   regionWins:Partial<Record<string,number>>;
   classes:Partial<Record<HeroClass,ClassProgress>>;
   classCards:string[];
+  unreadCards?:string[];
+  placementVersion?:1;
   nextSearchAt:number;
   active?:RegionalTicket;
 };
@@ -112,6 +116,8 @@ export function settleRegionalBattle(progress:RegionalProgress,id:string,state:P
     next.classes={...next.classes,[hero]:{xp:old.xp+xp,games}};
     next.classCards=[...next.classCards,...classCards];
   }
+  const acquired=[...(commonCard?[commonCard]:[]),...classCards];
+  if(acquired.length)next.unreadCards=[...new Set([...(next.unreadCards??[]),...acquired])];
   return {progress:next,commonCard,classCards,xp};
 }
 

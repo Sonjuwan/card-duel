@@ -1,3 +1,4 @@
+import {regionalCardOrigin} from '../../../packages/campaign/regional-adventure.ts';
 import {CardKeywordHelp,cardKeywordTerms} from './card-keyword-help.tsx';
 import {InstructorArt} from './InstructorArt.tsx';
 import type {BoardReservation} from '../../../packages/engine/src/pirate-trial.ts';
@@ -122,6 +123,11 @@ type Interactive={enabled?:boolean;ready?:boolean;selected?:boolean;targeted?:bo
 const dawnExclusiveLabel=(card:Card)=>card.id.startsWith('prairie_s')?'모험 전용':'AI 전용';
 const isDawnExclusive=(card:Card)=>/^(?:adv_base_s\d{2}_c\d{2}|prairie_s\d{2}_[a-z]+_(?:aggro|midrange|control|big))$/.test(card.id);
 
+function RegionalCardMark({cardId}:{cardId:string}){
+  const region=regionalCardOrigin(cardId);
+  return region?<span className="regional-card-mark" aria-label={`출신 지역 ${region.name}`} title={region.name}>지역</span>:null;
+}
+
 export function CardFace({card,name,cost=card.cost,attack,health,compact=false,copy}:{
   card:Card;name:string;cost?:number;attack?:number;health?:number;compact?:boolean;copy?:string;
 }){
@@ -131,6 +137,7 @@ export function CardFace({card,name,cost=card.cost,attack,health,compact=false,c
   return <>
     <span className={`card-mana${cost<card.cost?' discounted':cost>card.cost?' increased':''}`}>{cost}</span>
     <span className="card-art"><LocalCardArt card={card}/></span>
+    <RegionalCardMark cardId={card.id}/>
     {isDawnExclusive(card)&&<span className="dawn-exclusive-mark">{dawnExclusiveLabel(card)}</span>}
     <span className="card-name" data-rarity={rarity}>{!compact&&<Sigil kind={cardFaction(card)} className="card-faction-mark"/>}{name}</span>
     {!compact&&<span className="card-copy">{copy??(card.kind==='coin'?coinDescription:tribeEffectText(card,card.description??''))}</span>}
@@ -178,6 +185,7 @@ export function BattleMinion({card,minion,catalog,ownTurn,turn,enabled=false,rea
   return <button type="button" className={`battle-minion faction-${cardFaction(card)}${ready?' is-ready':''}${selected?' is-selected':''}${targeted?' is-targeted':''}${dropTarget?' is-drop-target':''}${taunt?' has-taunt':''}${shield?' has-shield':''}${stealth?' has-stealth':''}${wind?' has-windfury':''}${frozen?' is-frozen':''}${enrage?' has-enrage':''}${minion.silenced?' is-silenced':''}${minion.immuneThisTurn?' is-immune':''}${entering?' is-entering':''}${blocked?' is-attack-blocked':''}${magic?' has-spell-power':''}${delta<0?' is-hit':delta>0?' is-healed':''}`} data-taunt-target={priorityTaunt||undefined} data-preview-card={card.id} data-preview-minion={minion.instanceId} data-attack-reserved={reserved||undefined} data-action-source={sourceId} aria-disabled={!enabled} aria-pressed={sourceId&&!targeted?selected:undefined} aria-description={[minion.silenced?'침묵 (효과 제거)':cardDescription(card),targeted?'선택 가능한 대상':selected?'공격 선택 중, 다시 누르면 취소':ready?'공격 가능':''].filter(Boolean).join(' · ')} aria-label={`${displayName}, 공격력 ${minion.attack}, 생명력 ${minion.health}, ${[...tags,status].join(', ')}`} onClick={e=>{if(hover.consumeTouchClick(e.nativeEvent))return;hover.clear();if(enabled)onClick?.(e.detail===0);}} onFocus={e=>{onInspect?.(info);if(e.currentTarget.matches(':focus-visible'))hover.start(e.currentTarget);}} onBlur={hover.leave} onPointerEnter={e=>{onInspect?.(info);if(e.pointerType!=='touch')hover.start(e.currentTarget);}} onPointerLeave={hover.leave} onContextMenu={e=>{if(e.nativeEvent instanceof PointerEvent&&e.nativeEvent.pointerType!=='mouse')e.preventDefault();}} {...hover.touchProps} draggable={enabled&&!!onDragStart} onDragStart={e=>{hover.clear();onDragStart?.(e);}} onDragEnd={onDragEnd} onDragOver={onDragOver} onDrop={onDrop}>
     <span className="minion-medallion"><LocalCardArt card={card}/>{card.id.startsWith('prairie_s')&&isDawnExclusive(card)&&<span className="dawn-exclusive-mark">지역</span>}<span className="stealth-veil" aria-hidden="true"/></span>
     <span className="minion-outline" aria-hidden="true"/>
+    <RegionalCardMark cardId={card.id}/>
     {shield&&<span className="shield-ring" aria-hidden="true"/>}
     {taunt&&<span className="minion-taunt-frame" aria-hidden="true">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 3 73 6 96 14V57L87 76 70 88 50 98 30 88 13 76 4 57V14L27 6Z"/></svg>
@@ -190,14 +198,13 @@ export function BattleMinion({card,minion,catalog,ownTurn,turn,enabled=false,rea
       {wind&&<MinionMark id="wind" glyph="wind" count={ownTurn?remainingAttacks:undefined}/>}
       {charge&&<MinionMark id="charge" glyph="charge"/>}
       {poison&&<MinionMark id="poison" glyph="poison"/>}
-      {death&&<MinionMark id="death" glyph="pirate"/>}
       {enrage&&<MinionMark id="enrage" glyph="enrage"/>}
       {minion.silenced&&<MinionMark id="silence" glyph="silence"/>}
       {magic&&<MinionMark id="magic" glyph="spell"/>}
       {waiting&&<i className="status-wait" data-minion-status="wait">Zz</i>}
       {persistent&&<MinionMark id="persistent" glyph="neutral"/>}
     </span>
-    <span className="minion-statline" aria-hidden="true"><span className="stat stat-attack" data-stat-tone={attackTone} data-stat-changed={attackChanged||undefined}>{minion.attack}</span><span className={`stat stat-health${minion.health<minion.maxHealth?' damaged':''}`} data-stat-tone={healthTone} data-stat-changed={delta!==0||undefined}>{minion.health}</span></span>{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
+    <span className="minion-statline" aria-hidden="true"><span className="stat stat-attack" data-stat-tone={attackTone} data-stat-changed={attackChanged||undefined}>{minion.attack}</span>{death&&<span className="minion-death-mark"><MinionMark id="death" glyph="pirate"/></span>}<span className={`stat stat-health${minion.health<minion.maxHealth?' damaged':''}`} data-stat-tone={healthTone} data-stat-changed={delta!==0||undefined}>{minion.health}</span></span>{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
   </button>;
 }
 export function HeroPortrait({player,label,portrait,instructor=false,suppressImmune,mastery=0,shatter=false,enabled=false,ready=false,selected=false,targeted=false,dropTarget=false,onClick,onDragStart,onDragEnd,onDragOver,onDrop,sourceId,delta=0,blocked=false,reserved=false}:Interactive&{blocked?:boolean;reserved?:boolean;player:PublicPlayer;label:string;portrait?:Card;instructor?:boolean;suppressImmune?:boolean;delta?:number;shatter?:boolean;mastery?:number}){
@@ -309,7 +316,8 @@ export function CardInspector({item,catalog}:{item:Inspectable|null;catalog:Cata
 }
 function InspectedCard({item,catalog}:{item:Inspectable;catalog:Catalog}){
   const {card,minion,weapon,cost,reason}=item;const displayName=useCardName(card);
-  return <div className={`card-inspector faction-${cardFaction(card)}`} role="group" aria-label="카드 상세"><div className="inspect-heading"><span className="inspect-sigil"><LocalCardArt card={card}/></span><div><strong>{displayName}</strong><small>{factionLabel(card)} · {cardKindLabel[card.kind]}{isDawnExclusive(card)?' · '+dawnExclusiveLabel(card):card.kind!=='coin'?` · ${rarityLabel[card.rarity]}`:''}</small></div></div><div className="inspect-stats"><span>마나 <b>{cost??card.cost}</b></span>{card.kind==='minion'&&<><span>공격 <b>{minion?.attack??card.attack}</b></span><span>체력 <b>{minion?.health??card.health}</b>{minion&&<small> / {minion.maxHealth}</small>}</span></>}{card.kind==='weapon'&&<><span>공격 <b>{weapon?.attack??card.attack}</b></span><span>내구 <b>{weapon?.durability??card.durability}</b></span></>}</div><p>{minion?.silenced?'침묵 (효과 제거)':cardDetailDescription(card)}</p><CardKeywordHelp terms={cardKeywordTerms(card,minion)}/>{minion&&card.kind==='minion'&&(minion.attack!==card.attack||minion.maxHealth!==card.health)&&<small className="inspect-status">기본 공격/체력 {card.attack}/{card.health}</small>}{minion&&!minion.silenced&&card.kind==='minion'&&!!((card.spellDamage??0)+(minion.bonusSpellDamage??0))&&<small>주문 공격력 +{(card.spellDamage??0)+(minion.bonusSpellDamage??0)}</small>}{minion&&<small className="inspect-status">{minionTags(minion).join(' · ')||'추가 상태 없음'}</small>}{weapon&&<small className="inspect-status">현재 장착 중 · 기본 {card.kind==='weapon'?`${card.attack}/${card.durability}`:'—'}</small>}{item.spellPower&&<small>주문 공격력 +{item.spellPower.bonus}{item.spellPower.effective!==undefined&&` · 대상당 피해 ${item.spellPower.effective}`}</small>}{reason&&<small className="inspect-reason">{reason}</small>}{card.kind==='minion'&&card.tribe!=='none'&&<small>{tribes[card.tribe]}</small>}{minion&&canAttackMinion(minion,catalog)&&<small>남은 공격 {minion.attacksRemaining}회</small>}</div>;
+  const origin=regionalCardOrigin(card.id);
+  return <div className={`card-inspector faction-${cardFaction(card)}`} role="group" aria-label="카드 상세"><div className="inspect-heading"><span className="inspect-sigil"><LocalCardArt card={card}/></span><div><strong>{displayName}</strong><small>{factionLabel(card)} · {cardKindLabel[card.kind]}{isDawnExclusive(card)?' · '+dawnExclusiveLabel(card):card.kind!=='coin'?` · ${rarityLabel[card.rarity]}`:''}</small></div></div><div className="inspect-stats"><span>마나 <b>{cost??card.cost}</b></span>{card.kind==='minion'&&<><span>공격 <b>{minion?.attack??card.attack}</b></span><span>체력 <b>{minion?.health??card.health}</b>{minion&&<small> / {minion.maxHealth}</small>}</span></>}{card.kind==='weapon'&&<><span>공격 <b>{weapon?.attack??card.attack}</b></span><span>내구 <b>{weapon?.durability??card.durability}</b></span></>}</div>{origin&&<small className="card-origin-detail">출신 지역 · {origin.name}</small>}<p>{minion?.silenced?'침묵 (효과 제거)':cardDetailDescription(card)}</p><CardKeywordHelp terms={cardKeywordTerms(card,minion)}/>{minion&&card.kind==='minion'&&(minion.attack!==card.attack||minion.maxHealth!==card.health)&&<small className="inspect-status">기본 공격/체력 {card.attack}/{card.health}</small>}{minion&&!minion.silenced&&card.kind==='minion'&&!!((card.spellDamage??0)+(minion.bonusSpellDamage??0))&&<small>주문 공격력 +{(card.spellDamage??0)+(minion.bonusSpellDamage??0)}</small>}{minion&&<small className="inspect-status">{minionTags(minion).join(' · ')||'추가 상태 없음'}</small>}{weapon&&<small className="inspect-status">현재 장착 중 · 기본 {card.kind==='weapon'?`${card.attack}/${card.durability}`:'—'}</small>}{item.spellPower&&<small>주문 공격력 +{item.spellPower.bonus}{item.spellPower.effective!==undefined&&` · 대상당 피해 ${item.spellPower.effective}`}</small>}{reason&&<small className="inspect-reason">{reason}</small>}{card.kind==='minion'&&card.tribe!=='none'&&<small>{tribes[card.tribe]}</small>}{minion&&canAttackMinion(minion,catalog)&&<small>남은 공격 {minion.attacksRemaining}회</small>}</div>;
 }
 
 export function ReservationMarker({marker,card}:{marker:BoardReservation;card?:Card}){

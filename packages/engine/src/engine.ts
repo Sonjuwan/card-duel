@@ -5,7 +5,7 @@ import type {CombatCause,CombatSource} from './combat-observation.ts';
 import type { Card, CardInstance, Catalog, Deck, GameState, HeroClass, Minion, Player, PlayerId, PlayerView, PublicPlayer, SecretTrigger, Effect, Weapon, Target, Trigger } from './types.ts';
 import { RULES, HERO_CLASSES, TRIBES, RuleError, requireRule, record, integer, isClass, other, validPlayer, random, setRuntime, opaqueId, emitVisual,emitVisualBoundary,withVisualCause,log,maxCardCopies } from './rules.ts';
 import type { RuntimeOptions } from './rules.ts';
-import { availableTargets, canAttackHeroOnEntry, chooseTarget, discountHeldCard, largeHandCards, spellSelectsTwoTargets, isPart, effectiveTargetRule, hasDeathrattle, hasKeyword, hero, lookupTarget, resolveEffects, TARGET_RULES, KEYWORDS, validateEffects, minionDamageResult } from './effects.ts';
+import { availableTargets, canAttackHeroOnEntry, chooseTarget, discountHeldCard, largeHandCards, spellSelectsTwoTargets,spellAllowsSingleTarget, isPart, effectiveTargetRule, hasDeathrattle, hasKeyword, hero, lookupTarget, resolveEffects, TARGET_RULES, KEYWORDS, validateEffects, minionDamageResult } from './effects.ts';
 import type { Character, EffectContext, EffectOps, DeathPlacement, DeathSlot } from './effects.ts';
 import { getHeroPower, HERO_TOKENS } from './hero-powers.ts';
 import { refreshAuras } from './auras.ts';
@@ -685,7 +685,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   if(chosenTargets)requireRule(new Set(chosenTargets.map(c=>c.kind==='hero'?c.player:c.minion.instanceId)).size===chosenTargets.length,'서로 다른 적을 선택해야 합니다.');
   const needsSecond=spellSelectsTwoTargets(def,choiceIndex as number|undefined)&&rule!==undefined&&availableTargets(s,id,rule,true).length>1;
   let secondChosen:Character|undefined;
-  const optionalSecond=def.id===pirateTrialId('grappling_hooks');
+  const optionalSecond=def.id===pirateTrialId('grappling_hooks')||spellAllowsSingleTarget(def,choiceIndex as number|undefined);
   if(needsSecond&&(!optionalSecond||secondTarget!==undefined)){
     secondChosen=chooseTarget(s,id,rule,secondTarget,false,true);
     requireRule(chosen?.kind==='minion'&&secondChosen?.kind==='minion'&&chosen.minion!==secondChosen.minion,'서로 다른 적 하수인을 선택해야 합니다.');

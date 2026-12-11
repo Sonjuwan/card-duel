@@ -1,6 +1,6 @@
 import {boardSize,boardSlotForIndex} from './pirate-trial.ts';
 import { applyAction, createGame, RuleError } from './engine.ts';
-import { canAttackHeroOnEntry, availableTargets, hasKeyword, effectiveTargetRule, spellSelectsTwoTargets } from './effects.ts';
+import { canAttackHeroOnEntry, availableTargets, hasKeyword, effectiveTargetRule, spellSelectsTwoTargets,spellAllowsSingleTarget } from './effects.ts';
 import type { Character } from './effects.ts';
 import { getHeroPower } from './hero-powers.ts';
 import { currentCost } from './costs.ts';
@@ -33,7 +33,8 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
       const action={type:'playCard' as const,instanceId,target,position:position===undefined?undefined:boardSlotForIndex(s,actor,position),...(choice===undefined?{}:{choice})};
       if(paired){
         for(const secondTarget of legal.slice(index+1))list.push({...action,secondTarget});
-      }else list.push(action);
+      }
+      if(!paired||spellAllowsSingleTarget(card,choice))list.push(action);
     }
   }
   for(const h of p.hand){

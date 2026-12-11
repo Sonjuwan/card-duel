@@ -1,5 +1,5 @@
 import {isDelayedPirateMinion,isPirateMuster,publicBoardSize,publicBoardIndex} from '../../../packages/engine/src/pirate-trial.ts';
-import {getHeroPower,heroPowerReason,legalPublicTargets,publicCardCost,publicCardReason,sameTarget} from '../../../packages/engine/src/index.ts';
+import {spellAllowsSingleTarget,getHeroPower,heroPowerReason,legalPublicTargets,publicCardCost,publicCardReason,sameTarget} from '../../../packages/engine/src/index.ts';
 import type {Action,Catalog,PlayerId,PlayerView} from '../../../packages/engine/src/index.ts';
 import {planAttack,planCard,planPower,targetAction,targetIntent} from './battle-actions.ts';
 
@@ -61,7 +61,7 @@ export function validateBattleIntent(view:PlayerView,seat:PlayerId,catalog:Catal
     }
     if(action.target){
       const first=targetIntent(view,seat,catalog,plan?.selection??null,action.target);
-      if(first?.action&&action.secondTarget===undefined)return;
+      if(action.secondTarget===undefined&&(first?.action||first?.selection&&spellAllowsSingleTarget(card,action.choice)))return;
       if(first?.selection&&action.secondTarget&&targetAction(view,seat,catalog,first.selection,action.secondTarget))return;
     }else if(action.secondTarget===undefined&&plan?.action)return;
     return '카드의 대상이나 효과 선택이 유효하지 않습니다.';

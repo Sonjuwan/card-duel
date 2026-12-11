@@ -4,9 +4,9 @@ import {CardStore} from '../../../apps/server/card-store.ts';
 import {basicDeck} from '../../basic-decks.ts';
 import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
 import type {RegionalEncounter,RegionalProgress} from '../../campaign/regional-adventure.ts';
-import {applyAction,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
+import {applyAction,canAttackMinion,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
 
-const {catalog}=new CardStore().read('v0.39.0.json');
+const {catalog}=new CardStore().read('v0.40.0.json');
 const deck=basicDeck(catalog,'mage');
 const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
   const values=[roll,pick];
@@ -60,9 +60,14 @@ test('D413 all 135 canonical decks are legal and their featured and regional car
     const paid=settleRegionalBattle(restored,open.active!.id,win,catalog);
     assert.equal(paid.commonCard,e.rewardCardId,e.id);
     assert.deepEqual(paid.progress.collected,[e.rewardCardId],e.id);
+    assert.deepEqual(paid.progress.unreadCards,[e.rewardCardId],e.id);
     assert.equal(settleRegionalBattle(paid.progress,open.active!.id,win,catalog).commonCard,undefined);
   }
   assert.equal(seen.size,135);
+  assert.equal(regionalOpponents.filter(e=>e.rarity==='legendary'&&catalog[e.featuredCardId].cost<=3).length,7);
+  for(const region of collectionRegions){
+    assert.deepEqual(Object.values(region.slots).map(ids=>ids.length),[6,4,3,2]);
+  }
 });
 
 test('D415 exact distribution, spending exhaustion, guarantee retention, and one card on each of 15 wins',()=>{
@@ -145,6 +150,7 @@ test('D415 odds shown by the balanced rounding are the exact roll boundaries',()
 
 
 test('D439–D442 change only four regional stats and preserve the previous catalog',()=>{
+  const {catalog}=new CardStore().read('v0.39.0.json');
   const {catalog:before}=new CardStore().read('v0.38.0.json');
   const planned={
     citadel_knight:{attack:2,health:5},
@@ -185,4 +191,128 @@ test('D439–D442 change only four regional stats and preserve the previous cata
   assert.deepEqual([reed.attack,reed.health,voidwalker.attack,voidwalker.health],[0,4,1,3]);
   const previous=play(playable('mage','citadel_knight',before)).players[0].board[0];
   assert.deepEqual([previous.attack,previous.health],[3,4]);
+});
+
+const ready=(hero:'warrior'|'hunter'|'shaman'='warrior')=>{
+  let s=createGame(catalog,[basicDeck(catalog,hero),deck],{seed:147,firstPlayer:0});
+  for(const side of [0,1] as const)s=applyAction(s,side,{type:'mulligan',replace:[]});
+  s.players[0].maxMana=s.players[0].mana=10;
+  s.players[0].hand=[];
+  s.players[0].board=[];
+  s.players[1].board=[];
+  return s;
+};
+const target=(instanceId:string)=>({kind:'minion' as const,instanceId});
+const minion=(id:string,cardId='wolf')=>({instanceId:id,cardId,attack:2,health:10,maxHealth:10,attacksRemaining:1});
+const playCard=(s:ReturnType<typeof ready>,cardId:string,first?:string,second?:string)=>{
+  s.players[0].hand=[{cardId,instanceId:'played'}];
+  return applyAction(s,0,{type:'playCard',instanceId:'played',...(first?{target:target(first)}:{}),...(second?{secondTarget:target(second)}:{})});
+};
+
+test('D450 and D451 swap nine starter pairs while preserving class totals and unresolved effects',()=>{
+  const previous=new CardStore().read('v0.39.0.json').catalog;
+  const pairs=[
+    ['warlock','demon_pact','imp_scout'],['paladin','humbling_light','peacekeeper'],['druid','moon_spark','nature_choice'],
+    ['shaman','ancestral_renewal','spirit_pack'],['priest','mind_burst','thought_echo'],['warrior','twin_cleave','test_of_steel'],
+    ['rogue','night_strike','twin_strike'],['mage','mirage_patrol','mana_wyrm'],['hunter','double_volley','tripwire'],
+  ] as const;
+  for(const [hero,promotedToOriginal,promotedToBasic] of pairs){
+    const demoted=catalog[promotedToOriginal],promoted=catalog[promotedToBasic];
+    assert.ok(demoted.kind!=='coin'&&demoted.rarity!=='basic',promotedToOriginal);
+    assert.ok(promoted.kind!=='coin'&&promoted.rarity==='basic',promotedToBasic);
+    const counts=(pool:typeof catalog)=>Object.values(pool).filter(c=>c.kind!=='coin'&&c.collectible!==false&&c.class===hero).map(c=>c.rarity).sort();
+    assert.deepEqual(counts(catalog),counts(previous),hero);
+    const starter=basicDeck(catalog,hero);
+    assert.equal(starter.cards.length,30);
+    assert.ok(starter.cards.every(id=>{const card=catalog[id];return card.kind!=='coin'&&card.rarity==='basic';}));
+    if(promotedToOriginal!=='twin_cleave'&&promotedToOriginal!=='double_volley'){
+      const original=previous[promotedToOriginal];
+      assert.deepEqual(demoted,{...original,rarity:demoted.rarity});
+    }
+  }
+  assert.deepEqual(catalog.mental_glimpse,previous.mental_glimpse);
+});
+
+test('D452 and D455 distinct targets, damage, and next-turn overload',()=>{
+  for(const n of [1,2,3,4,7]){
+    const s=ready();
+    s.players[1].board=Array.from({length:n},(_,index)=>minion('enemy'+index));
+    const next=playCard(s,'twin_cleave');
+    assert.equal(next.players[0].mana,8);
+    assert.deepEqual(next.players[1].board.map(m=>m.health).sort(),[...Array(n-Math.min(n,3)).fill(10),...Array(Math.min(n,3)).fill(8)]);
+  }
+  const s=ready('shaman');
+  s.players[1].board=[minion('a'),minion('b'),minion('c')];
+  const bolt=playCard(s,'forked_bolt');
+  assert.deepEqual(bolt.players[1].board.map(m=>m.health).sort(),[10,8,8]);
+  assert.equal(bolt.players[0].mana,9);
+  assert.equal(bolt.players[0].pendingOverload,1);
+  const next=applyAction(applyAction(bolt,0,{type:'endTurn'}),1,{type:'endTurn'});
+  assert.equal(next.players[0].lockedMana,1);
+  assert.equal(next.players[0].mana,9);
+});
+
+test('D454 volley accepts one or two different minions and AI considers legal pairs',()=>{
+  const s=ready('hunter');
+  s.players[1].board=[minion('enemy-a'),minion('enemy-b'),minion('enemy-c')];
+  s.players[0].board=[minion('ally')];
+  assert.deepEqual(playCard(s,'double_volley','enemy-b').players[1].board.map(m=>m.health),[10,7,10]);
+  assert.deepEqual(playCard(s,'double_volley','enemy-b','enemy-c').players[1].board.map(m=>m.health),[10,7,7]);
+  assert.throws(()=>playCard(s,'double_volley','enemy-b','enemy-b'),/서로 다른/);
+  assert.throws(()=>playCard(s,'double_volley','ally'),/대상/);
+  const ranked=rankBotActions(getPlayerView(s,0),catalog,0,25);
+  assert.ok(ranked.some(a=>a.type==='playCard'&&a.instanceId==='played'&&a.target?.kind==='minion'&&!a.secondTarget));
+  const best=ranked.find(a=>a.type==='playCard'&&a.instanceId==='played');
+  assert.ok(best?.type==='playCard'&&best.target&&best.secondTarget);
+  assert.doesNotThrow(()=>applyAction(s,0,best));
+});
+
+test('D456 and D461 preserve dual-seat shields, Murlocs, and legendary triggers',()=>{
+  for(let n=0;n<=2;n++){
+    const s=ready();
+    if(n>=1)s.players[0].board=[{...minion('ally'),keywords:['divineShield']}];
+    if(n>=2)s.players[1].board=[{...minion('enemy'),keywords:['divineShield']}];
+    const after=playCard(s,'blood_knight');
+    const knight=after.players[0].board.at(-1)!;
+    assert.deepEqual([knight.attack,knight.health],[3+3*n,3+3*n]);
+    for(const owner of after.players)assert.ok(owner.board.every(m=>!m.keywords?.includes('divineShield')));
+  }
+  {
+    const s=ready();
+    s.players[0].board=[minion('friendly-murloc','concert_murloc')];
+    s.players[1].board=[minion('opposing-murloc','concert_murloc'),minion('wolf')];
+    const after=playCard(s,'cold_seer');
+    assert.deepEqual(after.players.map(p=>p.board.map(m=>m.health)),[[12,3],[12,10]]);
+  }
+  {
+    const s=ready();
+    const after=playCard(s,'knife_juggler');
+    assert.equal(after.players[1].health,30);
+    assert.equal(after.players[0].board[0].attack,3);
+    assert.equal(playCard(after,'wolf').players[1].health,29);
+  }
+  {
+    const s=ready();
+    const after=playCard(playCard(playCard(s,'quest_adventurer'),'wolf'),'recruit');
+    assert.deepEqual([after.players[0].board[0].attack,after.players[0].board[0].health],[4,5]);
+  }
+});
+
+test('D459 end-turn and deathrattle emit the approved damage and token stats',()=>{
+  const ragnaros=playCard(ready(),'ragnaros');
+  assert.equal(ragnaros.players[0].mana,3);
+  assert.equal(canAttackMinion({...ragnaros.players[0].board[0],attacksRemaining:1},catalog),false);
+  assert.equal(applyAction(ragnaros,0,{type:'endTurn'}).players[1].health,24);
+  const hogger=playCard(ready(),'hogger');
+  assert.equal(hogger.players[0].mana,5);
+  const gnoll=applyAction(hogger,0,{type:'endTurn'}).players[0].board[1];
+  assert.deepEqual([gnoll.cardId,gnoll.attack,gnoll.health],['hogger_gnoll',1,2]);
+  assert.ok(gnoll.keywords?.includes('taunt'));
+  const cairne=playCard(ready(),'cairne_bloodhoof');
+  assert.equal(cairne.players[0].mana,5);
+  cairne.players[1].board=[{...minion('attacker'),attack:6}];
+  const battle=applyAction(cairne,0,{type:'endTurn'});
+  const descendant=applyAction(battle,1,{type:'attack',attackerId:'attacker',target:target(battle.players[0].board[0].instanceId)}).players[0].board[0];
+  assert.deepEqual([descendant.cardId,descendant.attack,descendant.health],['baine_bloodhoof',3,4]);
+  assert.equal(catalog.malygos.kind==='minion'&&catalog.malygos.spellDamage,5);
 });

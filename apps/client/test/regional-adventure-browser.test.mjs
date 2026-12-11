@@ -30,7 +30,7 @@ function legacySave(){
 }
 
 for(const [width,height] of [[1280,800],[844,390],[640,300]]){
-  test(`D424 actual home through reward and offline resume at ${width}×${height}`,{timeout:200000},async t=>{
+  test(`T192–T193 actual home, collection, and offline resume at ${width}×${height}`,{timeout:200000},async t=>{
     const publicUrl=process.env.WAYRUNE_VERIFY_URL;
     const server=publicUrl?null:createSoloAppServer(process.env.CARD_DUEL_SOLO_APP_DIST_DIR);
     if(server){
@@ -42,8 +42,9 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const proxy=proxyUrl?{server:proxyUrl.origin,...(proxyUrl.username?{username:decodeURIComponent(proxyUrl.username),password:decodeURIComponent(proxyUrl.password)}:{})}:undefined;
     const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined,proxy,args:publicUrl?['--ignore-certificate-errors']:[]});
     t.after(async()=>{await browser.close();server?.closeAllConnections();server?.close();});
-    const context=await browser.newContext({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,ignoreHTTPSErrors:Boolean(publicUrl)});
+    const context=await browser.newContext({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,deviceScaleFactor:width<1000?2:1,ignoreHTTPSErrors:Boolean(publicUrl)});
     const page=await context.newPage();
+    page.setDefaultTimeout(22000);
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     const url=publicUrl??`http://127.0.0.1:${server.address().port}/ui-preview/`;
     const button=name=>page.getByRole('button',{name,exact:typeof name==='string'});
@@ -54,9 +55,9 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const intro=page.getByRole('dialog',{name:'이번 조우'});
     const mulligan=page.getByRole('heading',{name:'첫 손패를 선택하세요'});
     const resume=async()=>{await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));};
-    const pickMage=async()=>{await click(deck.getByRole('button',{name:/^기본 덱/}));await click(deck.getByRole('button',{name:'마법사',exact:true}));};
+    const pickBasic=async(hero='마법사')=>{await click(deck.getByRole('button',{name:/^기본 덱/}));await click(deck.getByRole('button',{name:hero,exact:true}));};
     const launch=()=>deck.getByRole('button',{name:'시작',exact:true});
-    const start=async()=>{await click(button('게임 시작'));await deck.waitFor();await pickMage();await click(launch());await intro.waitFor();};
+    const start=async hero=>{await click(button('게임 시작'));await deck.waitFor();await pickBasic(hero);await click(launch());await intro.waitFor();};
     const shot=async stage=>{
       if(evidence){await mkdir(evidence,{recursive:true});await page.screenshot({path:`${evidence}/${width}-${stage}.jpg`,quality:84});}
     };
@@ -120,6 +121,17 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       span.getBoundingClientRect().width-span.parentElement.getBoundingClientRect().width*Number(span.dataset.basisPoints)/10000)));
     assert.ok(barWidths.every(error=>error<.1));
     await shot('04-odds');
+    await click(button('등장 카드'));
+    const encounterList=page.getByRole('dialog',{name:'등장 카드'}).locator('.regional-encounter-list');
+    await encounterList.waitFor();
+    assert.equal(await encounterList.locator('li[data-owned=false]').count(),15);
+    for(const [rarity,count] of [['common',6],['rare',4],['epic',3],['legendary',2]]){
+      assert.equal(await encounterList.locator(`section[data-rarity=${rarity}] li`).count(),count);
+    }
+    assert.equal(await encounterList.locator('section[data-rarity=legendary] [data-encounter-card=knife_juggler]').count(),1);
+    assert.equal(await encounterList.locator('section[data-rarity=rare] [data-encounter-card=hogger]').count(),1);
+    await shot('04-encounter-list');
+    await click(page.getByRole('dialog',{name:'등장 카드'}).getByRole('button',{name:'닫기'}));
     const beforePicker=await save();
     await click(button('게임 시작'));await deck.waitFor();await shot('04-deck');
     await click(deck.getByRole('button',{name:'새 덱 만들기',exact:true}));
@@ -131,7 +143,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await click(deck.getByRole('button',{name:'뒤로',exact:true}));await deck.waitFor({state:'hidden'});
     assert.deepEqual(await save(),beforePicker);
     await click(button('게임 시작'));await deck.waitFor();
-    await pickMage();await launch().evaluate(button=>{button.click();button.click();});
+    await pickBasic();await launch().evaluate(button=>{button.click();button.click();});
     await intro.waitFor();
     assert.equal(await mulligan.count(),0);
     assert.equal((await save()).introPending,true);
@@ -198,11 +210,16 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.deepEqual((await save()).progress.collected,[ticket.rewardCardId]);
     await shot('07-reward');
     await go();await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));
-    await click(result.getByRole('button',{name:'지역 복귀'}));
+    await click(result.getByRole('button',{name:'건너뛰기'}));
     await page.getByText('공용 1/15종',{exact:true}).waitFor();
     assert.deepEqual((await save()).progress.collected,[ticket.rewardCardId]);
     assert.equal((await save()).progress.classes.mage.xp,60);
     await shot('08-return');
+    assert.deepEqual((await save()).progress.unreadCards,[ticket.rewardCardId]);
+    await click(button('등장 카드'));
+    await encounterList.locator(`[data-owned=true][data-encounter-card="${ticket.rewardCardId}"]`).getByText('보유',{exact:true}).waitFor();
+    await click(page.getByRole('dialog',{name:'등장 카드'}).getByRole('button',{name:'닫기'}));
+    const firstWinSave=await save();
     await click(button('뒤로'));await click(button('새 모험 도감'));
     assert.equal(await page.locator(`[data-preview-card="${ticket.rewardCardId}"]`).count(),1);
     await go();await click(button('모험'));assert.deepEqual((await save()).progress.collected,[ticket.rewardCardId]);
@@ -261,6 +278,56 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       await click(button('뒤로'));
       await page.getByRole('heading',{name:'기본판 · 9지역'}).waitFor();
     }
+    await go();
+    await page.evaluate(({profileKey,firstWinSave})=>localStorage.setItem(profileKey,JSON.stringify(firstWinSave)),{profileKey,firstWinSave});
+    await page.clock.setFixedTime(new Date(firstWinSave.progress.nextSearchAt+1000));
+    await click(button('모험'));await click(button(/^기본판 오리지널 수집/));await click(button(/^초원길/));await start('사냥꾼');
+    await click(intro.getByRole('button',{name:'첫 손패 고르기'}));await click(button(/^확정/));
+    await page.locator('.battle.phase-playing').waitFor();
+    const second=(await save()).progress.active.rewardCardId;
+    assert.notEqual(second,ticket.rewardCardId);
+    await go();
+    await page.evaluate(key=>{
+      const stored=JSON.parse(localStorage.getItem(key));
+      const state=stored.checkpoint.state;
+      state.activePlayer=0;
+      state.players[0].board=[{cardId:'hogger',instanceId:'finisher',attack:4,health:5,maxHealth:5,attacksRemaining:1}];
+      state.players[1].board=[{cardId:'harvest_golem',instanceId:'marked',attack:2,health:3,maxHealth:3,attacksRemaining:0,keywords:['divineShield']}];
+      state.players[1].health=1;state.players[1].armor=0;
+      localStorage.setItem(key,JSON.stringify(stored));
+    },profileKey);
+    await resume();
+    const marks=page.locator('[data-preview-minion=marked]');
+    const death=await marks.locator('.minion-death-mark').boundingBox();
+    const attack=await marks.locator('.stat-attack').boundingBox(),health=await marks.locator('.stat-health').boundingBox();
+    assert.ok(death);
+    const center=box=>box.x+box.width/2;
+    const overlaps=(a,b)=>a.x<b.x+b.width-1&&a.x+a.width>b.x+1&&a.y<b.y+b.height-1&&a.y+a.height>b.y+1;
+    assert.ok(center(death)>center(attack)&&center(death)<center(health));
+    assert.ok(!overlaps(death,attack)&&!overlaps(death,health));
+    await page.locator('[data-preview-minion=finisher] .regional-card-mark').waitFor();
+    await shot('11-battle-region-and-death');
+    await page.locator('[data-preview-minion=finisher]').press('Enter');
+    await page.locator('.enemy-hero-zone .hero-portrait.is-targeted').press('Enter');
+    await click(result.getByRole('button',{name:'덱도감으로 이동하기'}));
+    const item=id=>page.locator('.collection-item').filter({has:page.locator(`[data-preview-card="${id}"]`)});
+    await item(second).locator('.new-card-badge').waitFor();
+    assert.equal(await item(second).locator('.new-card-badge').innerText(),'신규');
+    assert.deepEqual((await save()).progress.unreadCards,[ticket.rewardCardId,second]);
+    await shot('12-unread');
+    await click(item(second).locator('[data-preview-card]'));
+    await page.waitForFunction(({profileKey,second})=>!JSON.parse(localStorage.getItem(profileKey)).progress.unreadCards.includes(second),{profileKey,second});
+    assert.deepEqual((await save()).progress.unreadCards,[ticket.rewardCardId]);
+    assert.deepEqual((await save()).progress.collected,[ticket.rewardCardId,second]);
+    await shot('13-read-card');
+    await go();await click(button('카드 도감'));
+    if(width<1000)await click(button('카드 필터'));
+    await page.getByText('신규 카드만 보기 (1)',{exact:true}).waitFor();
+    await page.getByRole('checkbox',{name:'신규 카드만 보기 (1)'}).check();
+    if(width<1000)await click(page.getByRole('dialog',{name:'카드 필터'}).getByRole('button',{name:'닫기'}));
+    await item(ticket.rewardCardId).locator('.new-card-badge').waitFor();
+    assert.equal(await item(second).count(),0);
+    await shot('14-unread-after-reload');
     assert.deepEqual(errors,[]);
     t.diagnostic(JSON.stringify({viewport:[width,height],opponent:matchup.id,reward:ticket.rewardCardId,offline:true}));
   });
