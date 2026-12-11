@@ -47,6 +47,7 @@ const phaseArms = {
   ptr: ['K', 'TR'],
   ptrc: ['K', 'TR'],
   'psb-dev': ['K', 'SB'],
+  psbx: ['K', 'P', 'SB'],
   kn: ['K', 'N'],
   kt: ['K', 'T'],
   ktr: ['K', 'Trade'],

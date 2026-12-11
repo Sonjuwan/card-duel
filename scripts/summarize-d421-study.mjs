@@ -52,6 +52,7 @@ const studies={
     contrasts:[['TD','P'],['K','P'],['TO','P'],['TD','K'],['TD','TO']]},
   ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
   ptrc:{seed:316204763,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
+  psbx:{seed:345607889,repeats:36,arms:['K','P','SB'],contrasts:[['SB','P'],['SB','K'],['K','P']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -91,6 +92,7 @@ const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
 const temporaryReturnHoldout=phase==='ptr'||temporaryReturnAgainstDrawPolicy;
+const naturalSpellHoldout=phase==='psbx';
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
 const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
@@ -182,6 +184,16 @@ if(fixedDrawForOwnEffect){
   assert(rows.every(row=>row.opponentPolicy==='C'&&!row.opponentMulliganChanged));
   assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.sampleCalls>0&&row.sampleOutcomes>0)));
 }
+if(naturalSpellHoldout){
+  assert.equal(runs[0].plan.identity.fixedOpponent,'D');
+  assert.equal(runs[0].plan.identity.deckSeedBase,seedBase);
+  assert(fixtures.every(fixture=>!fixture.featured&&!fixture.ownFeatured
+    &&['warlock','priest'].includes(fixture.candidate.heroClass)));
+  assert(rows.every(row=>row.opponentPolicy==='D'&&Number.isSafeInteger(row.timedRemovalTurns)
+    &&Number.isSafeInteger(row.temporaryReturnTurns)));
+  assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.sampleCalls>0&&row.sampleOutcomes>0)));
+  assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.opponentMulliganChanged)));
+}
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
@@ -245,6 +257,15 @@ const groups=fixtures.map(fixture=>{
         }else assert.equal(candidate.score,baseline.score);
       }
     }
+    if(naturalSpellHoldout){
+      const [k,p,sb]=matched;
+      assert.equal(k.firstDifference,undefined);
+      assert.equal(p.firstDifference,undefined);
+      if(sb.firstDifference){
+        assert.equal(sb.firstDifference.reason,'visible spell boundary');
+        assert(sb.firstDifference.turn>=1&&sb.firstDifference.turn<=14);
+      }else assert.equal(sb.score,k.score);
+    }
     if(temporaryReturnHoldout){
       const [baseline,candidate]=matched;
       assert.equal(baseline.firstDifference,undefined);
@@ -282,7 +303,7 @@ assert.equal(matchups.size,standardMatchups);
 for(const matchup of matchups.values()){
   assert.equal(matchup.length,repeats*runs.length);
   if(!hasMiracle){
-    assert.equal(new Set(matchup.map(group=>group.hero)).size,shamanOpening||timedRemovalHoldout||temporaryReturnHoldout?1:9);
+    assert.equal(new Set(matchup.map(group=>group.hero)).size,naturalSpellHoldout?2:shamanOpening||timedRemovalHoldout||temporaryReturnHoldout?1:9);
     assert.equal(new Set(matchup.map(group=>group.opponent)).size,9);
   }
 }
@@ -450,7 +471,27 @@ const timedFallbackGate=timedFallbackHoldout?{minGroups:timedFallbackCross?420:5
 const timedFallbackComparison=comparisons[timedFallbackCross?'TF-K':'TF-TD'];
 const timedFallbackPrimary=timedFallbackLowOpening?timedFallbackComparison.low:timedFallbackComparison?.standard;
 const timedFallbackEqualCpu=timedFallbackLowOpening?timedFallbackComparison.lowEqualCpu:timedFallbackComparison?.equalCpu;
-const meetsStudyThreshold=timedFallbackGate
+const naturalSpellGate=naturalSpellHoldout?{minGroups:560,minGain:.03,minEqualCpuGroups:500,minEqualCpuGain:.015,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const naturalSpellComparison=comparisons['SB-P'];
+const naturalSpellEvidence=naturalSpellHoldout?{
+  fixedOpponent:'D',
+  gamesWithDrawSamples:rows.filter(row=>row.sampleCalls>0).length,
+  sampleCalls:sum(rows.map(row=>row.sampleCalls)),
+  opponentMulliganDifferences:rows.filter(row=>row.opponentMulliganChanged).length,
+  sourceDecks:Object.fromEntries(['warlock','priest'].map(hero=>{
+    const own=fixtures.filter(f=>f.candidate.heroClass===hero);
+    return [hero,{total:own.length,present:own.filter(f=>f.candidate.cards.includes(hero==='warlock'?'overpower':'shadow_lease')).length}];
+  })),
+}:undefined;
+const meetsStudyThreshold=naturalSpellGate
+  ?naturalSpellComparison.standard.groups>=naturalSpellGate.minGroups
+    &&naturalSpellComparison.standard.delta>=naturalSpellGate.minGain
+    &&naturalSpellComparison.standard.interval[0]>0
+    &&naturalSpellComparison.equalCpu.groups>=naturalSpellGate.minEqualCpuGroups
+    &&naturalSpellComparison.equalCpu.delta>=naturalSpellGate.minEqualCpuGain
+    &&timing.SB.cpuSeconds<=naturalSpellGate.maxCpuRatio*timing.P.cpuSeconds&&timing.SB.p95Ms<=naturalSpellGate.maxP95Ms
+  :timedFallbackGate
   ?timedFallbackPrimary.groups>=timedFallbackGate.minGroups
     &&timedFallbackPrimary.delta>=timedFallbackGate.minGain
     &&timedFallbackPrimary.interval[0]>timedFallbackGate.minInterval
@@ -561,5 +602,6 @@ console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panel
   ...(timedRemovalGate?{timedRemovalGate}:{}),...(timedCrossGate?{timedCrossGate}:{}),...(timedFallbackGate?{timedFallbackGate}:{}),
   ...(temporaryReturnHoldout?{temporaryReturnGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
+  ...(naturalSpellEvidence?{naturalSpellEvidence,naturalSpellGate}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
