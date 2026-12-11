@@ -180,7 +180,7 @@
       5
     ]
   ],
-  "scenarioStatus": "PROPOSED",
+  "scenarioStatus": "CONFIRMED",
   "scenarioAssumptions": "403종·등급별 총량 고정. 1코 69종 이하, 1~3코 205종 이하, 7~9코 48종 이상은 비교용 가정. 셀 간 이동 카드 수 최소화. 0코·10코 이상 수량 고정.",
   "candidateCosts1To9": {
     "rows": [
@@ -249,5 +249,7 @@
       ]
     ],
     "minMoves": 31
-  }
+  },
+  "scenarioApproval": "D467",
+  "approvedCardSpecification": "cards/d467-cost-rarity-patch.json"
 }

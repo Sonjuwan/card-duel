@@ -1,0 +1,603 @@
+{
+  "decisionId": "D467",
+  "taskId": "T202",
+  "status": "CONFIRMED",
+  "baseline": "D463+D465",
+  "changes": [
+    {
+      "id": "reef_scout",
+      "name": "멀록 약탈꾼",
+      "rarity": "basic",
+      "before": {
+        "cost": 1,
+        "description": "",
+        "attack": 2,
+        "health": 1
+      },
+      "after": {
+        "cost": 5,
+        "description": "전투의 함성: 1/1 멀록 하나를 소환합니다.",
+        "attack": 5,
+        "health": 5
+      }
+    },
+    {
+      "id": "archer",
+      "name": "묘지 궁수",
+      "rarity": "basic",
+      "before": {
+        "cost": 1,
+        "description": "전함: 캐릭터 하나에게 피해 1.",
+        "attack": 1,
+        "health": 1
+      },
+      "after": {
+        "cost": 5,
+        "description": "전투의 함성: 하수인 하나에게 피해 3.",
+        "attack": 4,
+        "health": 4
+      }
+    },
+    {
+      "id": "wolf",
+      "name": "회색 늑대",
+      "rarity": "basic",
+      "before": {
+        "cost": 2,
+        "description": "",
+        "attack": 3,
+        "health": 2
+      },
+      "after": {
+        "cost": 5,
+        "description": "",
+        "attack": 6,
+        "health": 5
+      }
+    },
+    {
+      "id": "recruit",
+      "name": "비늘 견습룡",
+      "rarity": "basic",
+      "before": {
+        "cost": 1,
+        "description": "도발.",
+        "attack": 1,
+        "health": 2
+      },
+      "after": {
+        "cost": 8,
+        "description": "도발. 전투의 함성: 2/2 새끼용 하나를 소환합니다.",
+        "attack": 5,
+        "health": 9
+      }
+    },
+    {
+      "id": "frost_guard",
+      "name": "서리 망령",
+      "rarity": "basic",
+      "before": {
+        "cost": 2,
+        "description": "전투의 함성: 적 하수인 하나를 빙결시킵니다.",
+        "attack": 2,
+        "health": 2
+      },
+      "after": {
+        "cost": 8,
+        "description": "전투의 함성: 서로 다른 적 하수인 최대 둘을 선택해 빙결시킵니다.",
+        "attack": 6,
+        "health": 7
+      }
+    },
+    {
+      "id": "river_lizard",
+      "name": "강의 도마뱀",
+      "rarity": "basic",
+      "before": {
+        "cost": 2,
+        "description": "",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 9,
+        "description": "속공.",
+        "attack": 9,
+        "health": 10
+      }
+    },
+    {
+      "id": "rust_collector",
+      "name": "고철 회수기",
+      "rarity": "basic",
+      "before": {
+        "cost": 2,
+        "description": "전투의 함성: 상대 무기를 파괴합니다.",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 9,
+        "description": "전투의 함성: 방어도 5를 얻고 상대 무기를 파괴합니다.",
+        "attack": 8,
+        "health": 8
+      }
+    },
+    {
+      "id": "night_cat",
+      "name": "늑대인간 침투요원",
+      "rarity": "common",
+      "before": {
+        "cost": 1,
+        "description": "은신",
+        "attack": 2,
+        "health": 1
+      },
+      "after": {
+        "cost": 5,
+        "description": "은신. 은신이 풀린 뒤 처음 공격한 하수인에게 추가 피해 2.",
+        "attack": 5,
+        "health": 4
+      }
+    },
+    {
+      "id": "harsh_sergeant",
+      "name": "가혹한 하사관",
+      "rarity": "common",
+      "before": {
+        "cost": 1,
+        "description": "전함: 하수인 하나 이번 턴 공격력 +2.",
+        "attack": 2,
+        "health": 1
+      },
+      "after": {
+        "cost": 5,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 공격력 +4.",
+        "attack": 4,
+        "health": 5
+      }
+    },
+    {
+      "id": "wisp",
+      "name": "위습",
+      "rarity": "common",
+      "before": {
+        "cost": 1,
+        "description": "",
+        "attack": 1,
+        "health": 2
+      },
+      "after": {
+        "cost": 5,
+        "description": "전투의 함성: 1/1 위습 둘을 소환합니다.",
+        "attack": 3,
+        "health": 3
+      }
+    },
+    {
+      "id": "wr1_ash_finch",
+      "name": "재둑 방울새",
+      "rarity": "common",
+      "before": {
+        "cost": 2,
+        "description": "죽음의 메아리: 내 영웅의 생명력을 2 회복합니다.",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 5,
+        "description": "죽음의 메아리: 내 영웅의 생명력을 5 회복합니다.",
+        "attack": 4,
+        "health": 5
+      }
+    },
+    {
+      "id": "chaos_bomber",
+      "name": "수몰창고 발파공",
+      "rarity": "common",
+      "before": {
+        "cost": 2,
+        "description": "전함: 자신 제외 무작위 캐릭터에게 피해 1씩 3회.",
+        "attack": 3,
+        "health": 2
+      },
+      "after": {
+        "cost": 5,
+        "description": "전투의 함성: 무작위 적 하수인들에게 피해 1을 네 번 나누어 줍니다.",
+        "attack": 4,
+        "health": 4
+      }
+    },
+    {
+      "id": "young_hawk",
+      "name": "어린 용매",
+      "rarity": "common",
+      "before": {
+        "cost": 1,
+        "description": "질풍",
+        "attack": 1,
+        "health": 2
+      },
+      "after": {
+        "cost": 9,
+        "description": "질풍. 전투의 함성: 적 하수인 하나에게 피해 3.",
+        "attack": 6,
+        "health": 9
+      }
+    },
+    {
+      "id": "scarred_rager",
+      "name": "상처눈 광전사",
+      "rarity": "rare",
+      "before": {
+        "cost": 2,
+        "description": "격노: 공격력 +3.",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 1,
+        "description": "피해를 받은 상태면 공격력 +2.",
+        "attack": 1,
+        "health": 3
+      }
+    },
+    {
+      "id": "sun_protector",
+      "name": "새벽 교대 파수병",
+      "rarity": "rare",
+      "before": {
+        "cost": 2,
+        "description": "전함: 양옆 아군 도발 부여.",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 1,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다.",
+        "attack": 1,
+        "health": 2
+      }
+    },
+    {
+      "id": "light_well",
+      "name": "묘역의 치유등",
+      "rarity": "rare",
+      "before": {
+        "cost": 2,
+        "description": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복.",
+        "attack": 0,
+        "health": 5
+      },
+      "after": {
+        "cost": 1,
+        "description": "내 턴 시작 시 피해 입은 무작위 아군 캐릭터 하나의 생명력을 2 회복합니다.",
+        "attack": 0,
+        "health": 3
+      }
+    },
+    {
+      "id": "venom_snake",
+      "name": "황제 코브라",
+      "rarity": "rare",
+      "before": {
+        "cost": 3,
+        "description": "독성",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 1,
+        "description": "독성.",
+        "attack": 1,
+        "health": 1
+      }
+    },
+    {
+      "id": "wr1_glass_wing",
+      "name": "유리날개 보초",
+      "rarity": "rare",
+      "before": {
+        "cost": 3,
+        "description": "천상의 보호막, 속공.",
+        "attack": 2,
+        "health": 3
+      },
+      "after": {
+        "cost": 6,
+        "description": "천상의 보호막, 속공.",
+        "attack": 4,
+        "health": 4
+      }
+    },
+    {
+      "id": "crowd_recruiter",
+      "name": "폐촌의 신호 조작공",
+      "rarity": "rare",
+      "before": {
+        "cost": 3,
+        "description": "전투의 함성: 적 하수인이 4개 이상이면 무작위 하나 가져오기.",
+        "attack": 3,
+        "health": 3
+      },
+      "after": {
+        "cost": 7,
+        "description": "전투의 함성: 적 하수인이 4기 이상이면 그중 공격력이 가장 낮은 하나를 가져옵니다. 동률이면 무작위입니다.",
+        "attack": 5,
+        "health": 6
+      }
+    },
+    {
+      "id": "fel_guard",
+      "name": "지옥수호병",
+      "rarity": "rare",
+      "before": {
+        "cost": 3,
+        "description": "도발. 전투의 함성: 내 마나 수정 1개 잃음.",
+        "attack": 4,
+        "health": 6
+      },
+      "after": {
+        "cost": 7,
+        "description": "도발. 전투의 함성: 내 마나 수정 하나를 파괴합니다.",
+        "attack": 7,
+        "health": 9
+      }
+    },
+    {
+      "id": "ancient_mage",
+      "name": "고대의 마법사",
+      "rarity": "rare",
+      "before": {
+        "cost": 4,
+        "description": "전함: 양옆 하수인 주문 공격력 +1.",
+        "attack": 3,
+        "health": 5
+      },
+      "after": {
+        "cost": 8,
+        "description": "전투의 함성: 양옆 아군 하수인에게 각각 주문 공격력 +2를 부여합니다.",
+        "attack": 6,
+        "health": 7
+      }
+    },
+    {
+      "id": "arcane_golem",
+      "name": "갑문 축전 골렘",
+      "rarity": "rare",
+      "before": {
+        "cost": 3,
+        "description": "돌진. 전투의 함성: 상대 빈 마나 수정 1개 증가.",
+        "attack": 4,
+        "health": 3
+      },
+      "after": {
+        "cost": 9,
+        "description": "속공. 전투의 함성: 상대에게 빈 마나 수정 하나를 줍니다.",
+        "attack": 8,
+        "health": 9
+      }
+    },
+    {
+      "id": "far_sight",
+      "name": "천리안",
+      "rarity": "epic",
+      "before": {
+        "cost": 3,
+        "description": "카드를 1장 뽑습니다. 그 카드의 비용이 (3) 감소합니다."
+      },
+      "after": {
+        "cost": 1,
+        "description": "카드 한 장을 뽑습니다. 그 카드의 기본 비용이 5 이상이면 비용을 1 줄입니다."
+      }
+    },
+    {
+      "id": "pain_scholar",
+      "name": "상흔 기록사",
+      "rarity": "epic",
+      "before": {
+        "cost": 3,
+        "description": "피해 받을 때마다 카드 1장 뽑기.",
+        "attack": 1,
+        "health": 4
+      },
+      "after": {
+        "cost": 4,
+        "description": "피해를 받을 때마다 카드 한 장을 뽑습니다.",
+        "attack": 2,
+        "health": 5
+      }
+    },
+    {
+      "id": "injured_sword",
+      "name": "가시길의 선발 검객",
+      "rarity": "epic",
+      "before": {
+        "cost": 3,
+        "description": "전함: 자신에게 피해 4.",
+        "attack": 4,
+        "health": 7
+      },
+      "after": {
+        "cost": 7,
+        "description": "전투의 함성: 자신에게 피해 4.",
+        "attack": 8,
+        "health": 10
+      }
+    },
+    {
+      "id": "sword_of_justice",
+      "name": "정의의 칼날",
+      "rarity": "epic",
+      "before": {
+        "cost": 3,
+        "description": "내가 하수인을 소환할 때마다 그 하수인에게 +1/+1을 부여하고 내구도가 1 감소합니다.",
+        "attack": 1,
+        "durability": 5
+      },
+      "after": {
+        "cost": 8,
+        "description": "아군 하수인을 소환할 때마다 그 하수인에게 +2/+2를 부여하고 내구도가 1 감소합니다.",
+        "attack": 3,
+        "durability": 4
+      }
+    },
+    {
+      "id": "cenarius",
+      "name": "세나리우스",
+      "rarity": "legendary",
+      "before": {
+        "cost": 9,
+        "description": "선택: 다른 아군 하수인 +2/+2 또는 도발 2/2 나무정령 둘 소환.",
+        "attack": 5,
+        "health": 8
+      },
+      "after": {
+        "cost": 1,
+        "description": "선택: 1/1 나무정령 하나를 소환하거나, 다른 아군 하수인 하나에게 +1/+1을 부여합니다.",
+        "attack": 1,
+        "health": 2
+      }
+    },
+    {
+      "id": "alexstrasza",
+      "name": "숨결의 계량자 아라",
+      "rarity": "legendary",
+      "before": {
+        "cost": 9,
+        "description": "전투의 함성: 선택한 영웅의 생명력을 15로 설정.",
+        "attack": 7,
+        "health": 9
+      },
+      "after": {
+        "cost": 1,
+        "description": "전투의 함성: 생명력이 더 낮은 영웅의 생명력을 3 회복합니다. 동률이면 발동하지 않습니다.",
+        "attack": 1,
+        "health": 3
+      }
+    },
+    {
+      "id": "edwin_vancleef",
+      "name": "그림자단 두목",
+      "rarity": "legendary",
+      "before": {
+        "cost": 3,
+        "description": "연계: 이번 턴 앞서 사용한 카드마다 +2/+2.",
+        "attack": 2,
+        "health": 2
+      },
+      "after": {
+        "cost": 2,
+        "description": "연계: 이번 턴 앞서 사용한 카드 하나당 +1/+1.",
+        "attack": 2,
+        "health": 2
+      }
+    },
+    {
+      "id": "king_krush",
+      "name": "왕 크루쉬",
+      "rarity": "legendary",
+      "before": {
+        "cost": 9,
+        "description": "돌진.",
+        "attack": 8,
+        "health": 9
+      },
+      "after": {
+        "cost": 4,
+        "description": "속공. 전투의 함성: 다른 아군 야수가 있으면 이번 턴 돌진을 얻습니다.",
+        "attack": 4,
+        "health": 4
+      }
+    },
+    {
+      "id": "baron_geddon",
+      "name": "노심의 주인 붉은맥",
+      "rarity": "legendary",
+      "before": {
+        "cost": 7,
+        "description": "내 턴이 끝날 때 다른 모든 캐릭터에게 피해 2.",
+        "attack": 6,
+        "health": 6
+      },
+      "after": {
+        "cost": 6,
+        "description": "내 턴이 끝날 때 다른 모든 캐릭터에게 피해 1.",
+        "attack": 5,
+        "health": 6
+      }
+    }
+  ],
+  "rarityOrder": [
+    "basic",
+    "common",
+    "rare",
+    "epic",
+    "legendary"
+  ],
+  "countsCost1To9": [
+    [
+      25,
+      21,
+      13,
+      7,
+      3
+    ],
+    [
+      25,
+      20,
+      13,
+      7,
+      3
+    ],
+    [
+      25,
+      20,
+      13,
+      7,
+      3
+    ],
+    [
+      19,
+      13,
+      13,
+      7,
+      3
+    ],
+    [
+      15,
+      12,
+      12,
+      6,
+      3
+    ],
+    [
+      8,
+      7,
+      6,
+      6,
+      3
+    ],
+    [
+      5,
+      4,
+      4,
+      4,
+      3
+    ],
+    [
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      3,
+      2,
+      2,
+      2
+    ]
+  ]
+}

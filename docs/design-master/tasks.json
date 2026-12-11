@@ -5791,12 +5791,12 @@
     },
     {
       "id": "T202",
-      "decisionId": "D466",
+      "decisionId": "D467",
       "area": "카드 분포",
-      "title": "양방향 분포 역전 해소 및 저·고비용 격차 완화",
+      "title": "31장 비용·효과 적용 및 1~9코 분포 검증",
       "status": "REQUESTED",
-      "doc": "cards/d466-cost-rarity-policy.json",
-      "acceptance": "D465 기준 전체 인접 칸 역전을 추적하고 단계별 후보의 분포·역할·덱 영향을 비교한다. 수치 목표·개별 카드 패치는 별도 승인."
+      "doc": "cards/d467-cost-rarity-patch.json",
+      "acceptance": "403종·45칸·가로세로 역전 0, ID·보유·저장 경기 보존, 영향 조우 덱과 4개 집중 시험 카드 검증."
     }
   ]
 }
