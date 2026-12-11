@@ -23,5 +23,9 @@
     "sourceCommit": "628fe1a16bad3f1b4784cdfa2980d618c11aa13c",
     "deploymentCommit": "06631e67b51f6dce786733a86e9365a9ba94e525",
     "evidence": "verification/2026-12-11/v0406-original-journey/README.md"
+  },
+  "rewardActions": {
+    "decisionId": "D447",
+    "rule": "카드 획득 결과 화면에 ‘덱도감으로 이동하기’와 ‘건너뛰기’를 표시한다. 첫 버튼은 기존 덱도감을 열고 두 번째는 보상 화면을 닫아 기존 복귀 흐름을 따른다. 어느 쪽을 눌러도 획득한 카드는 보존한다."
   }
 }
