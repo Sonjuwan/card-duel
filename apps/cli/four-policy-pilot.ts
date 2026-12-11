@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','aggro-opening-b-transfer','prc-dev','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','aggro-opening-b-transfer','prc-dev','prc','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -30,15 +30,17 @@ const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const faceReach=phase==='kreach';
 const aggroTempoCross=phase==='aggro-tempo-cross';
-const rootCoverage=phase==='prc-dev';
+const rootCoverageHoldout=phase==='prc';
+const rootCoverage=phase==='prc-dev'||rootCoverageHoldout;
+if(rootCoverageHoldout&&seedBase!==181007521)throw Error('Use the registered independent opening coverage seed.');
 const openingTransfer=phase==='aggro-opening-b-transfer';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer;
 const legendaryClear=phase==='pkl'||pairedClear;
 const visibleClear=controlledClear||naturalClear||legendaryClear;
 const nineClasses=rootCoverage||phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear||faceReach||aggroTempoCross||aggroOpening;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=openingTransfer?252:aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
-const expectedMode=rootCoverage?'development':'holdout';
+const expectedRepeats=rootCoverageHoldout?54:openingTransfer?252:aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
+const expectedMode=phase==='prc-dev'?'development':'holdout';
 if(nineClasses&&(mode!==expectedMode||repeats!==expectedRepeats))throw Error(`Use --mode ${expectedMode} --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -64,7 +66,7 @@ function studyDeck(hero:HeroClass,style:DeckStyle,seed:number):Pick<Fixture,'can
   throw Error('Unable to generate an eligible aggression tempo-swap fixture.');
 }
 const inheritedPath=value('--deck-pair');
-if((legendaryClear||faceReach||aggroTempoCross||aggroOpening)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
+if((legendaryClear||faceReach||aggroTempoCross||aggroOpening||rootCoverage)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
 const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
 if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}
@@ -89,7 +91,7 @@ const cases:Fixture[]=inherited
         ...studyDeck(ownHero,style,ownSeed),opponent:legendaryClear
           ?legendaryDeckWithStartClear(pool,opponentHero,opponentSeed):planPolicy(opponentHero,opponentStyle,opponentSeed)};
     })));
-if(openingTransfer){
+if(openingTransfer||rootCoverageHoldout){
   const repeatNumber=(fixture:Fixture)=>Number(fixture.id.split('/').at(-1));
   cases.sort((a,b)=>repeatNumber(a)-repeatNumber(b)||a.opponentStyle.localeCompare(b.opponentStyle));
 }
