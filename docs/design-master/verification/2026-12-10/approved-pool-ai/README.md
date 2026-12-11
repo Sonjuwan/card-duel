@@ -116,3 +116,5 @@ RC의 초반 첫 행동별 탐색 배정 독립 대진을 11:02:55.177 KST에 2,
 고정 C 상대의 TF 대 TD 대진은 15:21:33.487 KST에 누적 2,304경기를 완료했다. 이번 신규 974경기와 재사용 1,330경기를 검산했다. 전체 +3.56%p(95% 근사 +1.94%p~+5.18%p)로 사전 기준 미충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/81a1540/docs/research/2026-12-11-d421-timed-removal-fallback-opponent-c.md#독립-검증-완료)
 
 고정 C 상대의 TR 대 K 대진은 15:21:50.437 KST에 누적 2,304경기를 완료했다. 이번 신규 828경기와 재사용 1,476경기를 검산했다. 전체 +2.21%p(95% 근사 +0.85%p~+3.58%p)로 사전 기준 충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/a82f5fc/docs/research/2026-12-11-d421-temporary-control-return-opponent-c.md#독립-검증-완료)
+
+고정 C 시작 패 저점의 TF 대 TD 대진은 16:03:44.234 KST에 누적 2,304경기를 완료했다. 이번 신규 11경기와 재사용 2,293경기를 검산했다. 주 판정 +6.60%p(95% 근사 +4.27%p~+8.92%p)로 사전 기준 충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/0b386e1/docs/research/2026-12-11-d421-timed-removal-fallback-low-opening.md#독립-검증-완료)
