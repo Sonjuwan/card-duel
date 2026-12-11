@@ -38,5 +38,14 @@
     "placementRows": "평상시 양측 하수인 배치 줄은 투명하게 두어 바닥이 이어져 보이게 하고, 카드를 끄는 동안에는 배치 위치를 안내한다.",
     "smallLandscape": "작은 가로 화면에서도 네 조형물을 가장자리로 축소 배치하여 손패·마나와 터치 자리를 확보한다.",
     "acceptance": "9지역의 일반 전투에서 중앙·가장자리의 지면 연결과 하수인 윤곽을 확인하고, 평상시와 배치 드래그 중 화면을 비교한다. 큰 화면과 작은 가로 화면에서 네 조형물 및 조작 영역을 확인한다."
+  },
+  "v0408Implementation": {
+    "record": "I268",
+    "taskId": "T171",
+    "status": "VERIFIED",
+    "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+    "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+    "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+    "verification": "중앙의 지역 바닥과 양쪽 하수인 줄을 연결했다. 가로 화면에서 9지역 7대7 전장과 네 모서리 조형물, 하수인 14개의 터치 좌표를 대조했다."
   }
 }

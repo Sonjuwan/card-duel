@@ -12,5 +12,14 @@
     "D382",
     "D422"
   ],
-  "acceptance": "양측 하수인·주문의 발사점과 비행 경로, 같은 크기 카드의 이름 위치, 양측 하수인·영웅의 공격 중 프레임과 복귀 크기를 실제 전투에서 확인한다."
+  "acceptance": "양측 하수인·주문의 발사점과 비행 경로, 같은 크기 카드의 이름 위치, 양측 하수인·영웅의 공격 중 프레임과 복귀 크기를 실제 전투에서 확인한다.",
+  "v0408Implementation": {
+    "record": "I268",
+    "taskId": "T170",
+    "status": "VERIFIED",
+    "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+    "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+    "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+    "verification": "양측 지정 주문과 하수인 투사체 네 장면의 발사·명중 좌표를 대조했다. 주문과 하수인 이름 행을 맞추고 공격 중 하수인·영웅 크기를 측정했다."
+  }
 }

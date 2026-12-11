@@ -1,0 +1,1304 @@
+{
+  "record": "I268",
+  "deployment": {
+    "gameVersion": "v0.408.0",
+    "cardVersion": "v0.38.0",
+    "legacyCardVersion": "v0.37.0",
+    "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+    "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+    "implementationBranch": "codex/t170-t177-current-pool",
+    "branch": "release/v0.408.0",
+    "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+    "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+  },
+  "checks": {
+    "regression": 1203,
+    "serviceWorker": 21,
+    "installer": 2,
+    "regionalRelease": 3
+  },
+  "typecheck": true,
+  "webBuild": true,
+  "dataIntegrity": true,
+  "verifiedPublicFiles": 27,
+  "currentCardAudit": {
+    "activeCardCount": 403,
+    "basic": 133,
+    "original": 270,
+    "classCounts": {
+      "neutral": 178,
+      "warrior": 25,
+      "hunter": 25,
+      "druid": 25,
+      "warlock": 25,
+      "mage": 25,
+      "rogue": 25,
+      "paladin": 25,
+      "priest": 25,
+      "shaman": 25
+    },
+    "pirateTribeCount": 11,
+    "versionComparison": {
+      "동일": 260,
+      "정의 차이": 121,
+      "구판에 없음": 22
+    },
+    "approvedPriorChanges": [
+      "totem_resilience",
+      "shadow_lance"
+    ],
+    "regions": 9,
+    "encounterDecks": 135,
+    "encountersWithMatchingReward": 135,
+    "activeDefinitionsSha256": "eb2faf2207303f128dd8b6375c3b613a0587acfb9ffc446374736af0831162af"
+  },
+  "publicBrowserFlows": [
+    {
+      "viewport": {
+        "width": 640,
+        "height": 300
+      },
+      "slot": 1,
+      "legacyDeckPreserved": false,
+      "otherSlotIsolated": false,
+      "tutorialFromHome": true,
+      "reward": "harvest_golem",
+      "featuredActuallyDeployed": true,
+      "deckSaved": true
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "slot": 2,
+      "legacyDeckPreserved": true,
+      "otherSlotIsolated": true,
+      "tutorialFromHome": true,
+      "reward": "harvest_golem",
+      "featuredActuallyDeployed": true,
+      "deckSaved": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "slot": 1,
+      "legacyDeckPreserved": false,
+      "otherSlotIsolated": false,
+      "tutorialFromHome": true,
+      "reward": "harvest_golem",
+      "featuredActuallyDeployed": true,
+      "deckSaved": true
+    }
+  ],
+  "publicBattle": [
+    {
+      "arena": {
+        "x": 3,
+        "y": 2,
+        "width": 634,
+        "height": 296
+      },
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "region": "grassroad",
+      "minions": 14,
+      "visibleFrames": 14,
+      "hitTargets": 14,
+      "corners": 4,
+      "pointerTransparent": true,
+      "cornerOverlaps": [],
+      "heroAxes": [
+        320,
+        320
+      ]
+    }
+  ],
+  "publicVisual844": [
+    {
+      "width": 844,
+      "label": "name-baseline",
+      "baseline": [
+        {
+          "id": "ice_shard",
+          "top": 73.078125,
+          "height": 129.21875,
+          "offset": 71,
+          "css": "",
+          "art": 69.078125,
+          "kind": "battle-card faction-mage kind-spell rarity-basic is-ready",
+          "padding": "2px",
+          "border": "2px",
+          "transform": "none"
+        },
+        {
+          "id": "wolf",
+          "top": 73.078125,
+          "height": 129.21875,
+          "offset": 71,
+          "css": "",
+          "art": 69.078125,
+          "kind": "battle-card faction-neutral kind-minion rarity-basic is-ready",
+          "padding": "2px",
+          "border": "2px",
+          "transform": "none"
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "label": "own-spell-projectile",
+      "from": [
+        419,
+        336
+      ],
+      "to": [
+        419,
+        145
+      ],
+      "coords": [
+        "419,336",
+        "419,145"
+      ]
+    },
+    {
+      "width": 844,
+      "label": "opponent-spell-projectile",
+      "from": [
+        419,
+        50
+      ],
+      "to": [
+        419,
+        241
+      ],
+      "coords": [
+        "419,50",
+        "419,241"
+      ]
+    },
+    {
+      "width": 844,
+      "label": "own-minion-projectile",
+      "from": [
+        381,
+        241
+      ],
+      "to": [
+        419,
+        50
+      ],
+      "coords": [
+        "381,241",
+        "419,50"
+      ]
+    },
+    {
+      "width": 844,
+      "label": "opponent-minion-projectile",
+      "from": [
+        457,
+        145
+      ],
+      "to": [
+        419,
+        336
+      ],
+      "coords": [
+        "457,145",
+        "419,336"
+      ]
+    },
+    {
+      "width": 844,
+      "label": "minion",
+      "idle": [
+        72.140625,
+        91.640625
+      ],
+      "moving": [
+        72.140625,
+        91.64060974121094
+      ]
+    },
+    {
+      "width": 844,
+      "label": "hero",
+      "idle": [
+        106.90625,
+        90.59375
+      ],
+      "moving": [
+        106.90625,
+        90.59375
+      ]
+    }
+  ],
+  "publicSecret844": {
+    "width": 844,
+    "own": "mage",
+    "enemy": "hunter",
+    "colors": [
+      "rgb(146, 201, 107)",
+      "rgb(143, 201, 237)"
+    ],
+    "counters": [
+      2,
+      1,
+      0
+    ],
+    "opponentAnonymous": true
+  },
+  "publicCollectionScroll": [
+    {
+      "width": 640,
+      "cardCount": 133,
+      "input": "touch",
+      "inputCount": 9,
+      "lastCardFullyVisible": true
+    },
+    {
+      "width": 844,
+      "cardCount": 134,
+      "input": "touch",
+      "inputCount": 6,
+      "lastCardFullyVisible": true
+    },
+    {
+      "width": 1280,
+      "cardCount": 134,
+      "input": "wheel",
+      "inputCount": 6,
+      "lastCardFullyVisible": true
+    }
+  ],
+  "publicInstalledUpdate": {
+    "version": "0.407.0 → 0.408.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true,
+    "regionalCheckpointIdentical": true
+  },
+  "browserMeasurements": {
+    "battle844": [
+      {
+        "width": 844,
+        "label": "name-baseline",
+        "baseline": [
+          {
+            "id": "ice_shard",
+            "top": 73.078125,
+            "height": 129.21875,
+            "offset": 71,
+            "css": "",
+            "art": 69.078125,
+            "kind": "battle-card faction-mage kind-spell rarity-basic is-ready",
+            "padding": "2px",
+            "border": "2px",
+            "transform": "none"
+          },
+          {
+            "id": "wolf",
+            "top": 73.078125,
+            "height": 129.21875,
+            "offset": 71,
+            "css": "",
+            "art": 69.078125,
+            "kind": "battle-card faction-neutral kind-minion rarity-basic is-ready",
+            "padding": "2px",
+            "border": "2px",
+            "transform": "none"
+          }
+        ]
+      },
+      {
+        "width": 844,
+        "label": "own-spell-projectile",
+        "from": [
+          419,
+          336
+        ],
+        "to": [
+          419,
+          145
+        ],
+        "coords": [
+          "419,336",
+          "419,145"
+        ]
+      },
+      {
+        "width": 844,
+        "label": "opponent-spell-projectile",
+        "from": [
+          419,
+          50
+        ],
+        "to": [
+          419,
+          241
+        ],
+        "coords": [
+          "419,50",
+          "419,241"
+        ]
+      },
+      {
+        "width": 844,
+        "label": "own-minion-projectile",
+        "from": [
+          381,
+          241
+        ],
+        "to": [
+          419,
+          50
+        ],
+        "coords": [
+          "381,241",
+          "419,50"
+        ]
+      },
+      {
+        "width": 844,
+        "label": "opponent-minion-projectile",
+        "from": [
+          457,
+          145
+        ],
+        "to": [
+          419,
+          336
+        ],
+        "coords": [
+          "457,145",
+          "419,336"
+        ]
+      },
+      {
+        "width": 844,
+        "label": "minion",
+        "idle": [
+          72.140625,
+          91.640625
+        ],
+        "moving": [
+          72.140625,
+          91.64060974121094
+        ]
+      },
+      {
+        "width": 844,
+        "label": "hero",
+        "idle": [
+          106.90625,
+          90.59375
+        ],
+        "moving": [
+          106.90625,
+          90.59375
+        ]
+      }
+    ],
+    "beforeBattle844": {
+      "version": "0.407.0",
+      "cardNameOffsets": [
+        {
+          "id": "ice_shard",
+          "nameOffset": 107
+        },
+        {
+          "id": "wolf",
+          "nameOffset": 90
+        }
+      ]
+    },
+    "board640": [
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "grassroad",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "woodpath",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "mountain_trade",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "coast",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "abandoned",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "dragon_trail",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "north",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "lost_trade",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 634,
+          "height": 296
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "forbidden",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          320,
+          320
+        ]
+      }
+    ],
+    "board844": [
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "grassroad",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "woodpath",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "mountain_trade",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "coast",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "abandoned",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "dragon_trail",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "north",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "lost_trade",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      },
+      {
+        "arena": {
+          "x": 3,
+          "y": 2,
+          "width": 838,
+          "height": 386
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "forbidden",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          422,
+          422
+        ]
+      }
+    ],
+    "legacyRegional": {
+      "hash": "aff7bddb40a18f6951a41effbcb9f6c00f4d15e71de87cce700d3ba468a423c1",
+      "damage": 4,
+      "maxMana": 5,
+      "remainingMana": 2
+    },
+    "secrets640": {
+      "width": 640,
+      "own": "mage",
+      "enemy": "paladin",
+      "colors": [
+        "rgb(240, 206, 100)",
+        "rgb(143, 201, 237)"
+      ],
+      "counters": [
+        2,
+        1,
+        0
+      ],
+      "opponentAnonymous": true
+    },
+    "secrets844": {
+      "width": 844,
+      "own": "mage",
+      "enemy": "hunter",
+      "colors": [
+        "rgb(146, 201, 107)",
+        "rgb(143, 201, 237)"
+      ],
+      "counters": [
+        2,
+        1,
+        0
+      ],
+      "opponentAnonymous": true
+    },
+    "motion844": [
+      {
+        "width": 844,
+        "side": "own",
+        "kind": "minion",
+        "rest": [
+          72.140625,
+          91.640625
+        ],
+        "frames": {
+          "prepare": [
+            72.140625,
+            91.64060974121094
+          ],
+          "lunge": [
+            72.140625,
+            91.640625
+          ],
+          "contact": [
+            72.140625,
+            91.640625
+          ],
+          "return": [
+            72.140625,
+            91.640625
+          ]
+        },
+        "returned": [
+          72.140625,
+          91.640625
+        ]
+      },
+      {
+        "width": 844,
+        "side": "own",
+        "kind": "hero",
+        "rest": [
+          106.90625,
+          90.59375
+        ],
+        "frames": {
+          "prepare": [
+            106.90625,
+            90.59375
+          ],
+          "lunge": [
+            106.90625,
+            90.59375
+          ],
+          "contact": [
+            106.90625,
+            90.59375
+          ],
+          "return": [
+            106.90625,
+            90.59375
+          ]
+        },
+        "returned": [
+          106.90625,
+          90.59375
+        ]
+      },
+      {
+        "width": 844,
+        "side": "enemy",
+        "kind": "minion",
+        "rest": [
+          72.140625,
+          91.640625
+        ],
+        "frames": {
+          "prepare": [
+            72.140625,
+            91.640625
+          ],
+          "lunge": [
+            72.140625,
+            91.64061737060547
+          ],
+          "contact": [
+            72.140625,
+            91.640625
+          ],
+          "return": [
+            72.140625,
+            91.640625
+          ]
+        },
+        "returned": [
+          72.140625,
+          91.640625
+        ]
+      },
+      {
+        "width": 844,
+        "side": "enemy",
+        "kind": "hero",
+        "rest": [
+          106.90625,
+          90.59375
+        ],
+        "frames": {
+          "prepare": [
+            106.90625,
+            90.59375
+          ],
+          "lunge": [
+            106.90625,
+            90.59375
+          ],
+          "contact": [
+            106.90625,
+            90.59375
+          ],
+          "return": [
+            106.90625,
+            90.59375
+          ]
+        },
+        "returned": [
+          106.90625,
+          90.59375
+        ]
+      }
+    ],
+    "summonDrag640": {
+      "width": 640,
+      "idle": "rgba(0, 0, 0, 0)",
+      "hover": "rgba(255, 244, 195, 0.11)",
+      "summoned": true
+    },
+    "board1280": [
+      {
+        "arena": {
+          "x": 97.421875,
+          "y": 2,
+          "width": 1070.140625,
+          "height": 796
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "grassroad",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          632.484375,
+          632.484375
+        ]
+      },
+      {
+        "arena": {
+          "x": 97.421875,
+          "y": 2,
+          "width": 1070.140625,
+          "height": 796
+        },
+        "header": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "region": "forbidden",
+        "minions": 14,
+        "visibleFrames": 14,
+        "hitTargets": 14,
+        "corners": 4,
+        "pointerTransparent": true,
+        "cornerOverlaps": [],
+        "heroAxes": [
+          632.484375,
+          632.484375
+        ]
+      }
+    ],
+    "visual1280": [
+      {
+        "width": 1280,
+        "label": "name-baseline",
+        "baseline": [
+          {
+            "id": "ice_shard",
+            "top": 99.375,
+            "height": 167.96875,
+            "offset": 96,
+            "css": "",
+            "art": 92.375,
+            "kind": "battle-card faction-mage kind-spell rarity-basic is-ready",
+            "padding": "5px 5px 3px",
+            "border": "3px",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          },
+          {
+            "id": "wolf",
+            "top": 99.375,
+            "height": 167.96875,
+            "offset": 96,
+            "css": "",
+            "art": 92.375,
+            "kind": "battle-card faction-neutral kind-minion rarity-basic is-ready",
+            "padding": "5px 5px 3px",
+            "border": "3px",
+            "transform": "matrix(1, 0, 0, 1, 0, 0)"
+          }
+        ]
+      },
+      {
+        "width": 1280,
+        "label": "own-spell-projectile",
+        "from": [
+          535,
+          556
+        ],
+        "to": [
+          535,
+          282
+        ],
+        "coords": [
+          "535,556",
+          "535,282"
+        ]
+      },
+      {
+        "width": 1280,
+        "label": "opponent-spell-projectile",
+        "from": [
+          535,
+          152
+        ],
+        "to": [
+          535,
+          427
+        ],
+        "coords": [
+          "535,152",
+          "535,427"
+        ]
+      },
+      {
+        "width": 1280,
+        "label": "own-minion-projectile",
+        "from": [
+          480,
+          427
+        ],
+        "to": [
+          535,
+          152
+        ],
+        "coords": [
+          "480,427",
+          "535,152"
+        ]
+      },
+      {
+        "width": 1280,
+        "label": "opponent-minion-projectile",
+        "from": [
+          591,
+          282
+        ],
+        "to": [
+          535,
+          556
+        ],
+        "coords": [
+          "591,282",
+          "535,556"
+        ]
+      },
+      {
+        "width": 1280,
+        "label": "minion",
+        "idle": [
+          103.1875,
+          134
+        ],
+        "moving": [
+          103.1875,
+          134
+        ]
+      },
+      {
+        "width": 1280,
+        "label": "hero",
+        "idle": [
+          148.796875,
+          117.1875
+        ],
+        "moving": [
+          148.796875,
+          117.1875
+        ]
+      }
+    ],
+    "secret1280": [
+      {
+        "width": 1280,
+        "own": "mage",
+        "enemy": "paladin",
+        "colors": [
+          "rgb(240, 206, 100)",
+          "rgb(143, 201, 237)"
+        ],
+        "counters": [
+          2,
+          1,
+          0
+        ],
+        "opponentAnonymous": true
+      }
+    ]
+  },
+  "audioBrowserPassed": true,
+  "audioBrowser": [
+    {
+      "region": "grassroad",
+      "track": "stage-02",
+      "overlap": false,
+      "effectSources": 6
+    },
+    {
+      "region": "grassroad",
+      "track": "stage-02",
+      "overlap": true,
+      "effectSources": 6
+    },
+    {
+      "region": "woodpath",
+      "track": "stage-03",
+      "overlap": true,
+      "effectSources": 3
+    },
+    {
+      "region": "mountain_trade",
+      "track": "stage-08",
+      "overlap": true,
+      "effectSources": 6
+    },
+    {
+      "region": "coast",
+      "track": "stage-04",
+      "overlap": true,
+      "effectSources": 9
+    },
+    {
+      "region": "abandoned",
+      "track": "stage-14",
+      "overlap": true,
+      "effectSources": 3
+    },
+    {
+      "region": "dragon_trail",
+      "track": "stage-10",
+      "overlap": true,
+      "effectSources": 3
+    },
+    {
+      "region": "north",
+      "track": "stage-11",
+      "overlap": true,
+      "effectSources": 11
+    },
+    {
+      "region": "lost_trade",
+      "track": "stage-12",
+      "overlap": true,
+      "effectSources": 26
+    },
+    {
+      "region": "forbidden",
+      "track": "stage-13",
+      "overlap": true,
+      "effectSources": 6
+    }
+  ],
+  "physicalAndroidVerified": false,
+  "physicalIphoneVerified": false,
+  "subjectiveListeningVerified": false,
+  "fixtures": "정식 주소의 실제 메뉴로 진입한 뒤 전투 저장에 대상·마나·공격 가능한 하수인을 배치해 검증했다. 빌드와 엔진, 보상 정산은 변경하지 않았다."
+}

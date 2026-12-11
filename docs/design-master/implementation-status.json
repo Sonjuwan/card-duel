@@ -4880,6 +4880,55 @@
       "pending": [
         "T162·T163 실제 청감 및 Android Chrome·iPhone Safari 실기"
       ]
+    },
+    {
+      "id": "I268",
+      "taskIds": [
+        "T170",
+        "T171",
+        "T172",
+        "T173",
+        "T174",
+        "T175",
+        "T176",
+        "T177"
+      ],
+      "decisionId": "D433",
+      "decisionIds": [
+        "D427",
+        "D428",
+        "D429",
+        "D430",
+        "D431",
+        "D432",
+        "D433",
+        "D395"
+      ],
+      "state": "VERIFIED",
+      "area": "현행 카드 풀과 새 모험 전장 통합",
+      "observed": "2026-12-11",
+      "scope": "T170–T177의 전투 표시·9지역·모험 UX·403종과 슬롯 보유 통합의 정식 PWA 검증.",
+      "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+      "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "pending": [
+        "Android Chrome 및 iPhone Safari 실기 터치·설치 후 재실행",
+        "T162·T163 실제 스피커·이어폰 청감"
+      ]
     }
   ]
 }

@@ -25,5 +25,14 @@
       }
     ]
   },
-  "acceptance": "640×300·844×390 가로 터치와 1280×800 PC에서 목록 끝까지 이동해 마지막 줄의 카드 하단까지 확인하고, 처음으로 돌아가 지역 선택을 누른다. 기본 카드만 있을 때와 획득 카드가 추가된 목록을 확인한다."
+  "acceptance": "640×300·844×390 가로 터치와 1280×800 PC에서 목록 끝까지 이동해 마지막 줄의 카드 하단까지 확인하고, 처음으로 돌아가 지역 선택을 누른다. 기본 카드만 있을 때와 획득 카드가 추가된 목록을 확인한다.",
+  "v0408Implementation": {
+    "record": "I268",
+    "taskId": "T172",
+    "status": "VERIFIED",
+    "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+    "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+    "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+    "verification": "기본 133장과 보상 카드 추가 슬롯에서 실제 목록을 스크롤하고 마지막 카드 하단과 지역 복귀를 확인했다. 가로 화면은 연속 터치, PC는 목록 여백의 휠 입력으로 끝까지 이동했다."
+  }
 }

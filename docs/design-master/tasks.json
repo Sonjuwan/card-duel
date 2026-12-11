@@ -4313,6 +4313,15 @@
           "청감 평가",
           "Android Chrome·iPhone Safari 실기"
         ]
+      },
+      "followupVerificationV0408": {
+        "gameVersion": "v0.408.0",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+        "browserAudioPassed": true,
+        "pending": [
+          "Android Chrome 및 iPhone Safari 실기 터치·설치 후 재실행",
+          "T162·T163 실제 스피커·이어폰 청감"
+        ]
       }
     },
     {
@@ -4363,6 +4372,15 @@
         "pending": [
           "청감 평가",
           "Android Chrome·iPhone Safari 실기"
+        ]
+      },
+      "followupVerificationV0408": {
+        "gameVersion": "v0.408.0",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+        "browserAudioPassed": true,
+        "pending": [
+          "Android Chrome 및 iPhone Safari 실기 터치·설치 후 재실행",
+          "T162·T163 실제 스피커·이어폰 청감"
         ]
       }
     },
@@ -4604,7 +4622,7 @@
       "id": "T170",
       "decisionId": "D427",
       "area": "전투 UI",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "투사체 발사·비행 식별, 카드 이름 정렬, 공격 중 칸 맞춤",
       "doc": "ui/d427-battle-card-readability.json",
       "acceptance": "양측 하수인·주문의 발사점과 비행 경로, 같은 크기 카드의 이름 위치, 양측 하수인·영웅의 공격 중 프레임과 복귀 크기를 실제 전투에서 확인한다.",
@@ -4612,15 +4630,38 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "투사체 발사·비행 식별, 카드 이름 정렬, 공격 중 칸 맞춤"
+      },
+      "verification": "양측 지정 주문과 하수인 투사체 네 장면의 발사·명중 좌표를 대조했다. 주문과 하수인 이름 행을 맞추고 공격 중 하수인·영웅 크기를 측정했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "양측 지정 주문과 하수인 투사체 네 장면의 발사·명중 좌표를 대조했다. 주문과 하수인 이름 행을 맞추고 공격 중 하수인·영웅 크기를 측정했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T171",
       "decisionId": "D428",
       "area": "지역 전장 미술·UI",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "오리지널 9지역에 초원길 스테이지 전장 구성 적용",
       "doc": "art/d425-regional-board.json",
       "acceptance": "9지역의 일반 전투에서 중앙·가장자리의 지면 연결과 하수인 윤곽을 확인하고, 평상시와 배치 드래그 중 화면을 비교한다. 큰 화면과 작은 가로 화면에서 네 조형물 및 조작 영역을 확인한다.",
@@ -4628,15 +4669,38 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "오리지널 9지역에 초원길 스테이지 전장 구성 적용"
+      },
+      "verification": "중앙의 지역 바닥과 양쪽 하수인 줄을 연결했다. 가로 화면에서 9지역 7대7 전장과 네 모서리 조형물, 하수인 14개의 터치 좌표를 대조했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "중앙의 지역 바닥과 양쪽 하수인 줄을 연결했다. 가로 화면에서 9지역 7대7 전장과 네 모서리 조형물, 하수인 14개의 터치 좌표를 대조했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T172",
       "decisionId": "D429",
       "area": "새 모험 도감 UI",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "새 모험 도감 목록 잘림 수정",
       "doc": "ui/d429-regional-collection-viewport.json",
       "acceptance": "640×300·844×390 가로 터치와 1280×800 PC에서 목록 끝까지 이동해 마지막 줄의 카드 하단까지 확인하고, 처음으로 돌아가 지역 선택을 누른다. 기본 카드만 있을 때와 획득 카드가 추가된 목록을 확인한다.",
@@ -4644,14 +4708,37 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "새 모험 도감 목록 잘림 수정"
+      },
+      "verification": "기본 133장과 보상 카드 추가 슬롯에서 실제 목록을 스크롤하고 마지막 카드 하단과 지역 복귀를 확인했다. 가로 화면은 연속 터치, PC는 목록 여백의 휠 입력으로 끝까지 이동했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "기본 133장과 보상 카드 추가 슬롯에서 실제 목록을 스크롤하고 마지막 카드 하단과 지역 복귀를 확인했다. 가로 화면은 연속 터치, PC는 목록 여백의 휠 입력으로 끝까지 이동했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T173",
       "decisionId": "D430",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "area": "모험 UI",
       "title": "지역 원화 가시성·덱 선택 위치·메인 튜토리얼",
       "doc": "ui/d430-region-selection.json",
@@ -4660,15 +4747,38 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "지역 원화 가시성·덱 선택 위치·메인 튜토리얼"
+      },
+      "verification": "작은 가로 화면에서도 지역 원화·이름·수집량 9세트를 확인했다. 지역 게임 시작으로 기존 3×3 덱 선택을 열고 홈에서 튜토리얼 지도에 진입했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "작은 가로 화면에서도 지역 원화·이름·수집량 9세트를 확인했다. 지역 게임 시작으로 기존 3×3 덱 선택을 열고 홈에서 튜토리얼 지도에 진입했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T174",
       "decisionId": "D431",
       "area": "모험 전투 진입·직업 연출",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "기존 덱 선택·직업 연출 복원 및 조우 카드 확대",
       "doc": "ui/d431-region-rival.json",
       "acceptance": "큰 화면과 가로 소형 화면에서 현재판보다 상대 카드가 크고 이름·삽화·효과·수치가 잘리지 않는지 확인한다. 한 번 눌러 멀리건으로 들어간다. 실제 상대 덱의 직업, 조우 카드 사용, 승리 시 같은 카드 지급 및 재접속 복원을 확인한다.",
@@ -4676,15 +4786,38 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "기존 덱 선택·직업 연출 복원 및 조우 카드 확대"
+      },
+      "verification": "v0.406.0 직업 초상과 크롭을 복원했다. 조우 카드 선택, 멀리건, 상대 카드 사용, 동일 ID 보상, 재접속과 저장 덱 페이지 이동을 검사했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "v0.406.0 직업 초상과 크롭을 복원했다. 조우 카드 선택, 멀리건, 상대 카드 사용, 동일 ID 보상, 재접속과 저장 덱 페이지 이동을 검사했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T175",
       "decisionId": "D432",
       "area": "전투 UI",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "영웅별 비밀 표식의 직업색과 명암 대비",
       "doc": "battle/d432-secret-class-visibility.json",
       "acceptance": "640×300·844×390·1280×800에서 밝고 어두운 전장, 양측 비밀 1개·여러 개·마지막 발동을 검증한다. 직업색과 별도로 문양과 ×N을 읽을 수 있고 영능·무기·생명력을 가리지 않아야 한다. 내 비밀 상세와 상대 비밀의 발동 전 익명성을 유지한다.",
@@ -4692,15 +4825,38 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "영웅별 비밀 표식의 직업색과 명암 대비"
+      },
+      "verification": "비밀 직업색·문양과 ×N을 적용했다. 상대 익명성과 내 상세, 발동에 따른 상대 ×2→×1→제거를 확인했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "비밀 직업색·문양과 ×N을 적용했다. 상대 익명성과 내 상세, 발동에 따른 상대 ×2→×1→제거를 확인했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T176",
       "decisionId": "D433",
       "area": "지역 미술",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "9지역 대표색·재질 구분",
       "doc": "art/d433-region-colors.json",
       "acceptance": "지역명이 가려진 작은 선택 타일 및 하수인 7기씩 놓인 전장에서 장소를 구별하고 카드 윤곽과 숫자가 읽히는지 비교한다.",
@@ -4708,15 +4864,38 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "9지역 대표색·재질 구분"
+      },
+      "verification": "9지역의 선택 원화와 실제 전장 배색·재질을 맞췄다. 산악의 청회색 암반·구리 지붕과 잊힌 교역로의 남청색 물·녹슨 도르래, 북부의 풀과 첫서리를 확인했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "9지역의 선택 원화와 실제 전장 배색·재질을 맞췄다. 산악의 청회색 암반·구리 지붕과 잊힌 교역로의 남청색 물·녹슨 도르래, 북부의 풀과 첫서리를 확인했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
       "id": "T177",
       "decisionId": "D395",
       "area": "카드 도감",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "메인 도감 및 덱 편집의 현행 카드 풀 연결",
       "doc": "ui/t177-main-catalog.json",
       "acceptance": "메인 도감·상세·검색, 새 덱 직업 선택·덱 편집·저장, 새 모험에서 같은 슬롯의 현행 카드 403종과 획득 상태가 일치하는지 대조한다. 신규 슬롯과 이전 저장에서 각각 확인하고, 진행 중 구판 경기와 연구 원장은 원본을 보존한다.",
@@ -4724,8 +4903,31 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t170-t177-current-pool",
         "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
-        "status": "IN_PROGRESS",
+        "status": "VERIFIED",
         "scope": "메인 도감 및 덱 편집의 현행 카드 풀 연결"
+      },
+      "verification": "v0.38.0의 403종과 슬롯 보유 상태를 메인 도감·덱 편집·새 모험에서 공유한다. 신규·기존 슬롯의 도적 덱과 보상 재편성, 구판 덱과 진행 경기 복원을 확인했다.",
+      "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
+      "deployment": {
+        "gameVersion": "v0.408.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "approvedDesignCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "sourceCommit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "implementationBranch": "codex/t170-t177-current-pool",
+        "branch": "release/v0.408.0",
+        "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "release": "485397f4abfd9e1b783d9ed1765b151ed998321af1187232f382674e9ea8ff36",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48748426067",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "implementation": {
+        "commit": "5c095d43b75ce921b1ca0e4f22177bc9f1b87b1b",
+        "deployCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
+        "branch": "codex/t170-t177-current-pool",
+        "tests": "v0.38.0의 403종과 슬롯 보유 상태를 메인 도감·덱 편집·새 모험에서 공유한다. 신규·기존 슬롯의 도적 덱과 보상 재편성, 구판 덱과 진행 경기 복원을 확인했다.",
+        "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
       }
     },
     {
