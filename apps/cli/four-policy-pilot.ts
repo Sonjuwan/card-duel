@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -41,12 +41,16 @@ if(ownEndForcedDamage&&(mode!=='holdout'||repeats!==108||seedBase!==236801419))t
 if(ownEndNatural&&(mode!=='holdout'||repeats!==54||seedBase!==256806613))throw Error('Use the registered non-forced own-end trial.');
 const ownEndStudy=ownEndDevelopment||ownEndDamage;
 const timedFallbackDevelopment=phase==='ptdf-dev';
+const timedFallbackHoldout=phase==='ptdf';
+const timedFallbackStudy=timedFallbackDevelopment||timedFallbackHoldout;
 const timedRemovalNatural=phase==='ptn-dev';
 const timedRemovalHoldout=phase==='ptd';
-const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout||timedFallbackDevelopment;
+const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy;
 if(timedFallbackDevelopment&&(mode!=='development'||repeats!==18||seedBase!==301707499))
   throw Error('Use the registered timed removal fallback development plan.');
-if(timedRemoval&&!timedRemovalHoldout&&!timedFallbackDevelopment&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
+if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==310905119))
+  throw Error('Use the registered timed removal fallback holdout.');
+if(timedRemoval&&!timedRemovalHoldout&&!timedFallbackStudy&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');
 if(timedRemovalHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==279502163))
   throw Error('Use the registered ordinary-deal timed removal holdout.');
@@ -62,7 +66,7 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=timedFallbackDevelopment?['TD','TF']:timedRemoval?['K','TD']:ownEndDamage?['K','EOD']:ownEndDevelopment?['K','EO']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
+const selectedArms:readonly Arm[]=timedFallbackStudy?['TD','TF']:timedRemoval?['K','TD']:ownEndDamage?['K','EOD']:ownEndDevelopment?['K','EO']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;ownFeatured?:string;clearExposure?:true};
@@ -124,7 +128,7 @@ if(timedRemoval){
       scene.candidate.cards[slot.index]=source.id;
     }
     checkResearchDeck(pool,scene.candidate);
-    if(timedRemovalHoldout||timedFallbackDevelopment)continue;
+    if(timedRemovalHoldout||timedFallbackStudy)continue;
     if(!timedRemovalNatural){
       scene.ownFeatured=source.id;
       continue;
@@ -216,7 +220,7 @@ try {
   reused=rows.length;
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
     const {scene,seat,arm,deck,cell}=jobs[index];
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural,timedRemovalNatural||timedRemovalHoldout||timedFallbackDevelopment,timedFallbackDevelopment),
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural,timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy,timedFallbackStudy),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
