@@ -41,5 +41,9 @@
       "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
       "evidence": "verification/2026-12-11/v0411-regional-collection/README.md"
     }
+  },
+  "d473": {
+    "taskId": "T205",
+    "rule": "지역 ‘등장 카드’는 지역 전체를 표기 비용 오름차순으로 나열한다. 개별 희귀도와 보유 여부를 표시하고 조우 추첨 규칙은 유지한다."
   }
 }
