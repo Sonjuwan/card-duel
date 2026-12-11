@@ -1,0 +1,404 @@
+ID,현행 표시명,v0.37과 v0.38 비교,차이 필드
+recruit,비늘 견습룡,동일,
+wolf,회색 늑대,동일,
+ogre,동굴 거인,동일,
+swift_horse,해안의 습격자,동일,
+archer,묘지 궁수,동일,
+shield_wall,방패 올리기,동일,
+iron_axe,이글거리는 전쟁 도끼,동일,
+wild_arrow,살상 명령,동일,
+wild_growth,정신 자극,동일,
+soul_flame,영혼의 불꽃,정의 차이,cost
+flame_sphere,화염구,동일,
+ice_shard,얼음 화살,동일,
+sheep_hex,변이,동일,
+storm_retreat,혼절시키기,동일,
+root_bloom,급속 성장,동일,
+light_guard,보호의 손길,동일,
+battle_cry,돌진,동일,
+war_banner,공격대장,동일,
+reef_scout,멀록 약탈꾼,동일,
+reef_guard,멀록 바다사냥꾼,동일,
+wild_tracker,굶주린 대머리수리,정의 차이,cost
+winter_field,얼음 회오리,동일,
+rust_collector,고철 회수기,동일,
+healing_scholar,북녘골 성직자,동일,
+mind_claim,정신 지배,정의 차이,cost
+humbling_light,겸손,동일,
+wind_blessing,질풍,동일,
+fatal_finish,마무리 일격,동일,
+precise_stab,기습,정의 차이,"description,targetRule"
+weakpoint_sentence,어둠의 권능: 고통,동일,
+giant_sentence,어둠의 권능: 죽음,동일,
+weapon_hone,맹독,정의 차이,"description,effects"
+healing_hammer,용사의 진은검,동일,
+great_waraxe,아케이나이트 도끼,동일,
+starlight_barrage,신비한 화살,동일,
+mirage_patrol,환영 복제,정의 차이,"cost,description,effects,name"
+mana_burst,신비한 폭발,동일,
+arcane_notes,신비한 지능,동일,
+flame_tide,불기둥,동일,
+glacial_construct,빙하의 수호령,동일,
+blade_cyclone,소용돌이,동일,
+twin_cleave,회전베기,정의 차이,"description,effects,targetRule"
+champion_strike,영웅의 일격,동일,
+charge_officer,전쟁노래 사령관,정의 차이,"attack,cost,deathrattle,description,health,triggers"
+vanguard_elite,망령 선봉대,동일,
+valor_blessing,힘의 축복,동일,
+dawn_mace,빛의 정의,정의 차이,"attack,battlecry,cost,description,durability,name"
+restoring_ray,성스러운 빛,정의 차이,"cost,description,effects,name,targetRule"
+judgment_hammer,천벌의 망치,정의 차이,cost
+sovereign_blessing,왕의 축복,동일,
+hallowed_ground,신성화,동일,
+crown_sentinel,왕관의 수호룡,동일,
+moon_spark,달빛섬광,동일,
+thorn_claw,할퀴기,동일,
+wild_mark,야생의 징표,동일,
+verdant_touch,치유의 손길,정의 차이,cost
+forest_roar,야생의 포효,동일,
+raking_storm,휘둘러치기,동일,
+star_fall,별빛섬광,정의 차이,cost
+ironwood_guardian,무쇠껍질 수호정령,동일,
+sacred_spark,성스러운 일격,동일,
+mental_glimpse,마음의 눈,정의 차이,"cost,description,effects,name"
+life_barrier,신의 권능: 보호막,동일,
+spirit_doubling,천상의 정신,동일,
+mind_burst,정신 분열,동일,
+radiant_wave,신성한 폭발,동일,
+night_strike,사악한 일격,동일,
+needle_cut,독칼,동일,
+knife_fan,칼날 부채,동일,
+silent_execution,암살,동일,
+shadow_rapier,암살자의 검,동일,
+smoke_escape,소멸,동일,
+rapid_mission,전력 질주,동일,
+ancestral_renewal,선인의 치유력,동일,
+totem_resilience,토템의 힘,동일,
+frost_jolt,냉기 충격,동일,
+stone_edge,대지의 무기,동일,
+ember_totem,불꽃의 토템,동일,
+toad_curse,사술,동일,
+wind_oracle,산호의 전령,정의 차이,health
+blood_ritual,피의 욕망,동일,
+flame_spirit,불의 정령,동일,
+demon_pact,희생의 서약,동일,
+decay_mark,부패,정의 차이,"cost,description,effects,name,targetRule"
+life_thread,필멸의 고리,동일,
+void_sentinel,공허방랑자,동일,
+tempting_fiend,지옥파수견,동일,
+life_siphon,생명력 흡수,정의 차이,"cost,description,effects,targetRule"
+shadow_lance,어둠의 화살,동일,
+infernal_blast,지옥의 불길,동일,
+abyssal_colossus,공포의 지옥불악마,정의 차이,"battlecry,description,detailDescription,endTurn"
+prey_mark,사냥꾼의 징표,정의 차이,cost
+arcane_arrow,신비한 사격,동일,
+forest_wolf,회갈색 늑대,동일,
+companion_call,야생의 벗,동일,
+double_volley,일제 사격,정의 차이,"cost,description,effects"
+beast_tamer,사냥개조련사,동일,
+tundra_beast,툰드라 코뿔소,동일,
+tracking_trail,추적,정의 차이,"attack,battlecry,description,effects,health,kind,name,tribe"
+reef_oracle,성난비늘 수련사,동일,
+wild_boar,돌엄니멧돼지,동일,
+herb_doctor,샘의 정령,동일,
+reef_charger,푸른아가미 전사,동일,
+frost_guard,서리 망령,정의 차이,"battlecry,description,health,keywords,targetRule"
+earth_mage,대지의 불꽃,동일,
+junior_inventor,풋내기 기술자,동일,
+river_lizard,강의 도마뱀,동일,
+tower_mage,그물추 투척병,정의 차이,"attack,battlecry,description,name,spellDamage,targetRule"
+mountain_rifleman,산악 비룡,동일,
+iron_bear,무쇠가죽 불곰,동일,
+lava_rager,용암 정령,동일,
+boar_trapper,가시덩굴 사냥꾼,동일,
+dawn_cleric,무너진 태양 성직자,동일,
+silver_gorilla,룬등 돌격고릴라,정의 차이,"description,health,keywords,name,spellDamage"
+snow_brute,설산 정령,동일,
+clockwork_smith,기계용 정비사,동일,
+senior_inventor,노움 발명가,동일,
+oasis_turtle,오아시스 무쇠턱거북,동일,
+cave_mage,오우거 마법사,동일,
+citadel_guard,센진 방패대가,동일,
+citadel_knight,망령 기사,동일,
+port_guard,항구의 방패 선원,동일,
+moon_healer,어둠비늘 치유사,동일,
+frost_commander,서리늑대 전쟁군주,동일,
+arena_berserker,구루바시 광전사,동일,
+shadow_blade,묘역의 칼잡이,동일,
+peak_commando,고산의 화염룡,정의 차이,health
+high_mage,대마법사,정의 차이,health
+arena_master,묘역의 투사,정의 차이,"attack,battlecry,description,keywords"
+rocket_raider,못 말리는 로켓병,동일,
+core_hound,심장부 사냥개,정의 차이,"attack,battlecry,description,detailDescription,targetRule"
+citadel_champion,스톰윈드 용사,동일,
+war_construct,전쟁 골렘,정의 차이,"attack,deathrattle,description,health"
+crystal_sentinel,서리유리 수호병,정의 차이,name
+night_cat,늑대인간 침투요원,동일,
+venom_snake,황제 코브라,동일,
+field_medic,균열가의 치료사,정의 차이,name
+courier,망자의 수집가,동일,
+tripwire,저격,동일,
+forest_blessing,야생의 힘,동일,
+imp_scout,화염 임프,동일,
+arcane_barrier,마법 차단,동일,
+silencing_rune,침묵,동일,
+twin_strike,절개,동일,
+lightning_debt,번개 화살,동일,
+banner_captain,망루의 삼열대장,정의 차이,name
+pack_wolf,광포한 늑대 우두머리,동일,
+battle_watcher,굶주린 식인 구울,동일,
+blood_veteran,방어구 제작자,동일,
+thunderstorm,번개 폭풍,동일,
+shadow_duelist,SI:7 요원,동일,
+fire_trap,폭발의 덫,동일,
+nature_wave,별똥별,동일,
+nature_choice,천벌,동일,
+ancient_warden,숲의 수호령,동일,
+grove_choice,자연의 징표,정의 차이,"choices,description"
+thought_echo,생각 훔치기,동일,
+final_stand,지휘의 외침,정의 차이,"cost,description,detailDescription,effects"
+scarred_rager,상처눈 광전사,정의 차이,name
+spell_tutor,마술사의 수습생,동일,
+tax_collector,마나 망령,동일,
+blade_raider,공포의 해적,동일,
+hunter_bow,독수리뿔 장궁,동일,
+storm_mace,폭풍으로 벼려낸 도끼,동일,
+ambush_dagger,전멸의 비수,정의 차이,"battlecry,description,detailDescription,targetRule"
+chaos_bomber,수몰창고 발파공,정의 차이,name
+test_of_steel,격돌,동일,
+shadow_lease,암흑의 광기,정의 차이,"attack,attackAfterUndeadDeath,cost,description,effects,health,kind,name,targetRule,tribe"
+crowd_recruiter,폐촌의 신호 조작공,정의 차이,name
+hidden_arrow,치명적인 사격,동일,
+inner_wrath,내면의 분노,동일,
+battle_frenzy,광란,동일,
+battle_rage,전투 격노,동일,
+harsh_overseer,갑판 감독관,동일,
+war_smith,함선 대장장이,동일,
+frenzy_fighter,거품 무는 광전사,동일,
+mortal_blow,필사의 일격,동일,
+weapon_upgrade,강화!,동일,
+return_to_earth,자연화,동일,
+forest_soul,숲의 영혼,동일,
+shape_guardian,발톱의 드루이드,동일,
+wild_surge,야생성,정의 차이,"cost,description,effects"
+fanged_bite,물기,동일,
+fertile_land,육성,동일,
+shadow_step,그림자 밟기,정의 차이,"cost,description,effects"
+cold_blade,냉혈,정의 차이,"description,effects,targetRule"
+smoke_veil,은폐,정의 차이,"description,effects,targetRule"
+treachery,배신,동일,
+bandit_leader,도적단 두목,동일,
+blade_burst,폭풍의 칼날,정의 차이,"cost,description,effects"
+skull_strike,머리 후려치기,정의 차이,"cost,description,detailDescription,effects,targetRule"
+masked_agent,가면 요원,정의 차이,"battlecry,description,detailDescription,health,tribe"
+dust_wraith,먼지 악령,동일,
+earth_shock,대지 충격,동일,
+forked_bolt,갈래 번개,동일,
+storm_elemental,속박 풀린 정령,동일,
+lava_burst,용암 폭발,동일,
+spirit_pack,야수 정령,동일,
+mana_tide,마나 해일 토템,동일,
+ancestor_spirit,고대의 영혼,동일,
+blood_imp,피의 임프,동일,
+overpower,압도적인 힘,동일,
+demon_seek,악마 감지,동일,
+demon_gate,묘역의 문지기,동일,
+infernal_fire,악마의 불꽃,동일,
+fel_guard,지옥수호병,정의 차이,health
+void_devourer,공허의 괴물,동일,
+shadow_flame,암흑불길,동일,
+doom_guard,파멸수호병,동일,
+soul_drain,영혼 착취,동일,
+healing_circle,치유의 마법진,동일,
+light_entity,빛의 정령,동일,
+temple_guardian,성전의 치유룡,정의 차이,"attack,battlecry,cost,description,detailDescription,health,name,targetRule,triggers"
+inner_light,내면의 열정,동일,
+light_well,묘역의 치유등,동일,
+shadow_healer,아키나이 영혼사제,동일,
+mass_dispel,대규모 무효화,정의 차이,"cost,description,detailDescription,effects,name"
+holy_flame,신성한 불꽃,정의 차이,"cost,description,effects,name,targetRule"
+ice_lance,얼음창,동일,
+mana_wyrm,마력 불씨,정의 차이,health
+cold_cone,냉기 돌풍,정의 차이,"attack,battlecry,cost,description,effects,health,kind,name,targetRule,tribe"
+ice_barrier,얼음 보호막,정의 차이,"description,effects,name,trigger"
+mirror_entity,거울상,동일,
+vaporize,증발시키기,동일,
+ether_mage,결계 정령,정의 차이,"attack,cost,description,detailDescription,discountBy,endTurn,health,name,tribe"
+blizzard,눈보라,정의 차이,"description,effects,name,targetRule"
+scavenger,청소부 하이에나,동일,
+freeze_trap,빙결의 덫,동일,
+hound_release,개들을 풀어라,동일,
+misdirection,눈속임,정의 차이,"afterMinionKill,afterMinionKillOnce,attack,description,durability,effects,kind,name,trigger"
+highmane,사바나 사자,동일,
+explosive_shot,폭발 사격,동일,
+flare,섬광,동일,
+eye_for_eye,눈에는 눈,정의 차이,"description,effects,name,trigger"
+noble_sacrifice,고귀한 희생,동일,
+redemption,구원,동일,
+repentance,참회,동일,
+wisdom_blessing,지혜의 축복,동일,
+silver_protector,은빛 새끼용,동일,
+equality,평등,동일,
+divine_favor,신의 은총,정의 차이,cost
+peacekeeper,알도르 평화감시단,동일,
+blessed_champion,축복받은 용사,정의 차이,"attack,battlecry,cost,description,effects,health,keywords,kind,name,targetRule,tribe"
+holy_wrath,신의 격노,동일,
+fen_creeper,늪지 비룡,정의 차이,health
+deckhand,남쪽바다 갑판원,동일,
+silver_knight,들길의 순회 기사,정의 차이,name
+young_hawk,어린 용매,정의 차이,health
+harsh_sergeant,가혹한 하사관,동일,
+silent_owl,무쇠부리 올빼미,동일,
+weapon_smith,원한 맺힌 대장장이,동일,
+venture_merc,고갯길 통행세 징수인,정의 차이,name
+wisp,위습,동일,
+pain_scholar,상흔 기록사,정의 차이,name
+silver_squire,첫 순찰의 종자,정의 차이,name
+jungle_cat,밀림 표범,동일,
+scarlet_knight,진홍 비룡,동일,
+wind_farseer,협곡의 맞바람잡이,정의 차이,name
+jungle_tiger,가시덤불 호랑이,동일,
+plague_gnome,역병 망자,정의 차이,attack
+wind_harpy,성난바람 하피,동일,
+iron_dwarf,검은무쇠 드워프,동일,
+spell_breaker,주문파괴자,동일,
+young_brewer,젊은 양조사,동일,
+old_brewer,고대의 양조사,동일,
+frost_elemental,냉기 정령,동일,
+tauren_guard,뿔투구 성문병,정의 차이,name
+stone_warden,바위의 감시령,정의 차이,attack
+heavy_shield,해골 방패병,동일,
+raging_wolf,흉포한 늑대인간,동일,
+harvest_golem,허수아비골렘,동일,
+moon_priestess,월정의 여사제,정의 차이,"health,name"
+cult_master,이교도 지도자,동일,
+blood_raider,붉은해적단 약탈자,동일,
+faerie_drake,요정용,동일,
+raven_assassin,침수회랑의 잠복자,정의 차이,"attack,name"
+injured_sword,가시길의 선발 검객,정의 차이,name
+light_warden,빛의 감시자,동일,
+young_priestess,젊은 여사제,동일,
+alarm_bot,노움 자동경보기,정의 차이,health
+angry_chicken,화난 닭,정의 차이,health
+sun_walker,태양길잡이,동일,
+twilight_drake,황혼의 비룡,동일,
+quest_adventurer,퀘스트 중인 모험가,동일,
+ancient_watcher,고대의 감시자,동일,
+cold_oracle,시린빛 점쟁이,동일,
+mana_addict,마나 중독자,동일,
+sun_protector,새벽 교대 파수병,정의 차이,name
+mad_alchemist,광기의 연금술사,동일,
+silver_champion,서리능선 기병대장,정의 차이,name
+tiny_summoner,자그마한 소환사,동일,
+secret_keeper,비밀지기,동일,
+arcane_golem,갑문 축전 골렘,정의 차이,name
+auctioneer,광석 계량소의 경매인,정의 차이,"cost,name"
+abomination,누더기골렘,동일,
+demolisher,고갯길 낙석포,정의 차이,name
+cold_seer,시린빛 예언자,동일,
+azure_drake,하늘빛 비룡,동일,
+tide_caller,어인족 파도술사,정의 차이,name
+ancient_mage,고대의 마법사,정의 차이,attack
+imp_master,임프 소환사,동일,
+knife_juggler,단검 곡예사,정의 차이,health
+wild_pyromancer,광기의 화염술사,동일,
+blood_corsair,붉은해적단 바다사냥꾼,동일,
+violet_teacher,발자국 학교의 교사,정의 차이,name
+master_smith,검 제작의 대가,동일,
+stampede_kodo,숲길을 여는 코도,정의 차이,name
+kirin_mage,키린 토 마법사,동일,
+brawl,난투,동일,
+shield_slam,방패 밀쳐내기,동일,
+gorehowl,피의 울음소리,동일,
+far_sight,천리안,동일,
+doomhammer,둠해머,동일,
+earth_elemental,대지의 정령,동일,
+preparation,마음가짐,정의 차이,"cost,description,effects"
+patient_assassin,망령 암살자,동일,
+kidnapper,납치범,정의 차이,"attack,battlecry,cost,description,detailDescription,health,targetRule"
+lay_on_hands,신의 축복,동일,
+avenging_wrath,응징의 격노,동일,
+sword_of_justice,정의의 칼날,동일,
+bestial_wrath,야수의 격노,동일,
+snake_trap,뱀 덫,동일,
+gladiators_longbow,검투사의 장궁,동일,
+force_of_nature,자연의 군대,동일,
+ancient_of_lore,지식의 고대정령,동일,
+ancient_of_war,산림의 용,동일,
+twisting_nether,뒤틀린 황천,동일,
+bane_of_doom,파멸의 저주,정의 차이,"attack,cost,description,effects,endTurn,health,kind,name,targetRule,tribe"
+pit_lord,지옥의 군주,정의 차이,health
+pyroblast,불덩이 작렬,정의 차이,"description,effects,name,targetRule"
+ice_block,얼음 방패,동일,
+spellbender,주문왜곡사,동일,
+shadowform,어둠의 형상,동일,
+cabal_shadow_priest,망자의 집행자,동일,
+mindgames,심리 조작,정의 차이,"description,effects,name"
+doomsayer,파멸의 예언자,동일,
+big_game_hunter,변경의 거수 사냥꾼,정의 차이,name
+blood_knight,혈기사,동일,
+faceless_manipulator,봉인실의 모방자,정의 차이,name
+murloc_warleader,어인족 전투대장,정의 차이,name
+southsea_captain,남쪽바다 선장,동일,
+hungry_crab,굶주린 게,동일,
+sea_giant,바다 거인,동일,
+mountain_giant,산악 거인,동일,
+molten_giant,용암 거인,정의 차이,cost
+captains_parrot,선장의 앵무새,동일,
+grommash_hellscream,그롬마쉬 헬스크림,동일,
+alakir,바람의 군주 알아키르,동일,
+edwin_vancleef,그림자단 두목,정의 차이,"attack,battlecry,cost,description,detailDescription,health,name,tribe,triggers"
+tirion_fordring,티리온 폴드링,동일,
+king_krush,왕 크루쉬,정의 차이,health
+cenarius,세나리우스,동일,
+lord_jaraxxus,군주 자락서스,동일,
+archmage_antonidas,별빛의 용 아르키온,동일,
+prophet_velen,예언자 벨렌,동일,
+bloodmage_thalnos,우물 아래의 혈문지기,정의 차이,name
+lorewalker_cho,메아리 필사관 초연,정의 차이,"name,rarity"
+millhouse_manastorm,맥문을 연 리오,정의 차이,"cost,name,rarity"
+nat_pagle,옛 보의 마지막 낚시꾼,정의 차이,"name,rarity"
+king_mukla,과실숲의 외눈왕,정의 차이,"name,rarity"
+tinkmaster_overspark,형틀장인 베르코,정의 차이,name
+old_murk_eye,갯골의 늙은 거먹눈,정의 차이,"attack,name"
+captain_greenskin,녹청항의 칼장이 선장,정의 차이,"name,rarity"
+harrison_jones,인양감정사 로엔,정의 차이,name
+leeroy_jenkins,알둥지를 깨운 돌격수,정의 차이,name
+cairne_bloodhoof,두 세대의 길지기 아람,정의 차이,name
+the_black_knight,흑기사,동일,
+sylvanas_windrunner,빈집의 주인 세이라,정의 차이,name
+hogger,둑길의 놀 두목,정의 차이,name
+illidan_stormrage,불씨지기 자르엔,정의 차이,"health,name"
+baron_geddon,노심의 주인 붉은맥,정의 차이,name
+gruul,탈피석 거인 우람,정의 차이,"name,rarity"
+ragnaros,봉인 화물의 잔화왕,정의 차이,name
+alexstrasza,숨결의 계량자 아라,정의 차이,name
+malygos,극광룡 이스렌,정의 차이,name
+onyxia,골짜기 어미 네라,정의 차이,name
+ysera,꿈숲의 숨결 세이란,정의 차이,name
+deathwing,마지막 봉인의 파열룡,정의 차이,name
+gelbin_mekkatorque,갱도 발명가 모란,정의 차이,"name,rarity"
+elite_tauren_chieftain,밀밭 장날의 북지기,정의 차이,"name,rarity"
+the_beast,덫사냥꾼을 삼킨 짐승,정의 차이,"attack,name,rarity"
+wr1_reed_rope,갈대밧줄지기,구판에 없음,
+wr1_ash_finch,재둑 방울새,구판에 없음,
+wr1_shoal_runner,여울길 연락병,구판에 없음,
+wr1_ford_smith,나룻쇠 수리공,구판에 없음,
+wr1_reed_moth,갈대등 나방,구판에 없음,
+wr1_kiln_guard,가마터 돌지기,구판에 없음,
+wr1_lock_bridge,갑문 경비조장,구판에 없음,
+wr1_ferry_elk,여울뿔 사슴,구판에 없음,
+wr1_flint_diver,부싯돌 잠수부,구판에 없음,
+wr1_ridge_ox,돌고개 짐소,구판에 없음,
+wr1_sluice_ram,수문 충각기,구판에 없음,
+wr1_chalk_warden,백악절벽 문지기,구판에 없음,
+wr1_ember_carrier,잔불 등짐거인,구판에 없음,
+wr1_marsh_back,늪등 큰거북,구판에 없음,
+wr1_lamp_keeper,등잔 심지꾼,구판에 없음,
+wr1_toll_ringer,여울 종잡이,구판에 없음,
+wr1_glass_wing,유리날개 보초,구판에 없음,
+wr1_flood_scribe,침수 화물 기록관,구판에 없음,
+wr1_bell_hart,은종뿔 길잡이,구판에 없음,
+wr1_weir_keeper,옛 보의 파수령,구판에 없음,
+wr1_gate_winch,눈보루 성문 견인기,구판에 없음,
+wr1_ferry_roha,마지막 나룻배의 로하,구판에 없음,
