@@ -39,5 +39,5 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
-  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;pairedClearAttacks?:boolean;confirmedFaceReach?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void;observeOpeningCoverage?:(coverage:BotOpeningCoverage)=>void;openingRoundRobin?:boolean};
+  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;pairedClearAttacks?:boolean;confirmedFaceReach?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void;observeOpeningCoverage?:(coverage:BotOpeningCoverage)=>void;openingRoundRobin?:boolean;retryIllegalOpening?:boolean;observeSearchLegality?:(stage:'root'|'followup',action:Action,legal:boolean)=>void};
 }

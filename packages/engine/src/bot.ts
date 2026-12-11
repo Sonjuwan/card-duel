@@ -284,12 +284,19 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const sampleable=!!pool?.length&&pool.length===ownDeck.length&&pool.every(id=>s.catalog[id])
     &&view.opponent.secretCount===0;
   const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a):0;
+  const observeSearchLegality=settings.research?.observeSearchLegality;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
-  for(const a of starts){
+  let retries=settings.research?.retryIllegalOpening&&s.turn>=3&&s.turn<=12?4:0;
+  const charge=(stage:'root'|'followup',action:Action,result:GameState|null)=>{
+    if(!result&&retries>0)retries--;
+    else used++;
+    observeSearchLegality?.(stage,action,!!result);
+  };
+  for(const [index,a] of starts.entries()){
     // Real-time clients may have unusually many targets on a full board. A
     // partially evaluated legal root is better than blocking the entire game.
-    if(used>0&&expired())break;
-    const r=legalResult(s,actor,a);used++;if(!r)continue;
+    if(index>0&&expired())break;
+    const r=legalResult(s,actor,a);charge('root',a,r);if(!r)continue;
     const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
@@ -365,7 +372,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
         const root=openingCoverage.roots.find(root=>root.action===node.first);
         if(root)root.attempted++;
       }
-      const r=legalResult(node.state,actor,a);used++;
+      const r=legalResult(node.state,actor,a);charge('followup',a,r);
       if(!r||removal&&(r.rng!==s.rng||r.pendingChoice||hasVisibleStartClear(r,actor)
           ||!r.players[actor].board.some(unit=>unit.attack>0)))return false;
       const path=adaptive?[...node.path??[],a]:[],bonus=node.bonus+actionBonus(node.state,a,actor)+useBonus(node.state,r,a),v=valueFor(r,path)+bonus;
