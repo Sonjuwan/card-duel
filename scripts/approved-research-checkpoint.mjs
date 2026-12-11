@@ -30,6 +30,7 @@ const phaseArms = {
   pkk: ['P', 'K'],
   pkv: ['P', 'K'],
   peod: ['K', 'EOD'],
+  'prsd-dev': ['K', 'RS'],
   kn: ['K', 'N'],
   kt: ['K', 'T'],
   ktr: ['K', 'Trade'],
@@ -49,7 +50,7 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 assert(checkpoint, 'Supply the stopped or completed holdout checkpoint.');
 assert(!existsSync(checkpoint + '.lock'), 'Wait for the research process to close the journal.');
 const plan = JSON.parse(readFileSync(checkpoint + '.plan.json', 'utf8'));
-assert.equal(plan.identity.mode, 'holdout');
+assert.equal(plan.identity.mode, plan.identity.phase === 'prsd-dev' ? 'development' : 'holdout');
 assert.equal(plan.planHash, sha256(JSON.stringify(plan.identity)));
 const arms = phaseArms[plan.identity.phase];
 assert(arms, 'Unsupported holdout phase: '+plan.identity.phase);
