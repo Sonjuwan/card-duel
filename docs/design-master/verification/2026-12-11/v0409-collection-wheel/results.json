@@ -1,0 +1,99 @@
+{
+  "record": "I269",
+  "deployment": {
+    "gameVersion": "v0.409.0",
+    "cardVersion": "v0.38.0",
+    "legacyCardVersion": "v0.37.0",
+    "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+    "implementationBranch": "codex/t172-collection-wheel-followup",
+    "branch": "release/v0.409.0",
+    "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+    "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
+  },
+  "checks": {
+    "regression": 1203,
+    "pwa": 23,
+    "regional": 3
+  },
+  "typecheck": true,
+  "dataIntegrity": true,
+  "verifiedPublicFiles": 27,
+  "centeredWheel": {
+    "width": 1280,
+    "cardCount": 134,
+    "input": "wheel",
+    "inputCount": 6,
+    "lastCardFullyVisible": true
+  },
+  "previousWheelStall": {
+    "width": 1280,
+    "target": "card-copy",
+    "remainingPx": 1589
+  },
+  "publicBrowserFlows": [
+    {
+      "viewport": {
+        "width": 640,
+        "height": 300
+      },
+      "slot": 1,
+      "legacyDeckPreserved": false,
+      "otherSlotIsolated": false,
+      "tutorialFromHome": true,
+      "reward": "harvest_golem",
+      "featuredActuallyDeployed": true,
+      "deckSaved": true
+    },
+    {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "slot": 2,
+      "legacyDeckPreserved": true,
+      "otherSlotIsolated": true,
+      "tutorialFromHome": true,
+      "reward": "harvest_golem",
+      "featuredActuallyDeployed": true,
+      "deckSaved": true
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "slot": 1,
+      "legacyDeckPreserved": false,
+      "otherSlotIsolated": false,
+      "tutorialFromHome": true,
+      "reward": "harvest_golem",
+      "featuredActuallyDeployed": true,
+      "deckSaved": true
+    }
+  ],
+  "publicInstalledUpdate": {
+    "version": "0.408.0 → 0.409.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true,
+    "regionalCheckpointIdentical": true
+  },
+  "localDirectUpdateFrom0407": {
+    "version": "0.407.0 → 0.409.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true,
+    "regionalCheckpointIdentical": true
+  },
+  "touchOverCard640": {
+    "width": 640,
+    "cardCount": 133,
+    "input": "touch",
+    "inputCount": 11,
+    "lastCardFullyVisible": true
+  },
+  "initialReleaseEvidence": "verification/2026-12-11/v0408-current-pool/README.md"
+}

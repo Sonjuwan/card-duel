@@ -4655,6 +4655,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "양측 지정 주문과 하수인 투사체 네 장면의 발사·명중 좌표를 대조했다. 주문과 하수인 이름 행을 맞추고 공격 중 하수인·영웅 크기를 측정했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4694,6 +4707,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "중앙의 지역 바닥과 양쪽 하수인 줄을 연결했다. 가로 화면에서 9지역 7대7 전장과 네 모서리 조형물, 하수인 14개의 터치 좌표를 대조했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4711,7 +4737,7 @@
         "status": "VERIFIED",
         "scope": "새 모험 도감 목록 잘림 수정"
       },
-      "verification": "기본 133장과 보상 카드 추가 슬롯에서 실제 목록을 스크롤하고 마지막 카드 하단과 지역 복귀를 확인했다. 가로 화면은 연속 터치, PC는 목록 여백의 휠 입력으로 끝까지 이동했다.",
+      "verification": "PC에서 카드 설명 안의 스크롤이 끝나면 도감 목록이 이어서 움직인다. 공개 주소의 카드 설명 위에서 휠로 마지막 줄의 카드 하단까지 이동했다.",
       "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
       "deployment": {
         "gameVersion": "v0.408.0",
@@ -4733,6 +4759,26 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "기본 133장과 보상 카드 추가 슬롯에서 실제 목록을 스크롤하고 마지막 카드 하단과 지역 복귀를 확인했다. 가로 화면은 연속 터치, PC는 목록 여백의 휠 입력으로 끝까지 이동했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
+      },
+      "followupImplementation": {
+        "commit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "deployCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "branch": "codex/t172-collection-wheel-followup",
+        "tests": "PC에서 카드 설명 안의 스크롤이 끝나면 도감 목록이 이어서 움직인다. 공개 주소의 카드 설명 위에서 휠로 마지막 줄의 카드 하단까지 이동했다.",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4772,6 +4818,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "작은 가로 화면에서도 지역 원화·이름·수집량 9세트를 확인했다. 지역 게임 시작으로 기존 3×3 덱 선택을 열고 홈에서 튜토리얼 지도에 진입했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4811,6 +4870,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "v0.406.0 직업 초상과 크롭을 복원했다. 조우 카드 선택, 멀리건, 상대 카드 사용, 동일 ID 보상, 재접속과 저장 덱 페이지 이동을 검사했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4850,6 +4922,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "비밀 직업색·문양과 ×N을 적용했다. 상대 익명성과 내 상세, 발동에 따른 상대 ×2→×1→제거를 확인했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4889,6 +4974,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "9지역의 선택 원화와 실제 전장 배색·재질을 맞췄다. 산악의 청회색 암반·구리 지붕과 잊힌 교역로의 남청색 물·녹슨 도르래, 북부의 풀과 첫서리를 확인했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {
@@ -4928,6 +5026,19 @@
         "branch": "codex/t170-t177-current-pool",
         "tests": "v0.38.0의 403종과 슬롯 보유 상태를 메인 도감·덱 편집·새 모험에서 공유한다. 신규·기존 슬롯의 도적 덱과 보상 재편성, 구판 덱과 진행 경기 복원을 확인했다.",
         "evidence": "verification/2026-12-11/v0408-current-pool/README.md"
+      },
+      "latestPublicVerification": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
       }
     },
     {

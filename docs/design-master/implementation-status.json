@@ -4929,6 +4929,37 @@
         "Android Chrome 및 iPhone Safari 실기 터치·설치 후 재실행",
         "T162·T163 실제 스피커·이어폰 청감"
       ]
+    },
+    {
+      "id": "I269",
+      "taskIds": [
+        "T172"
+      ],
+      "decisionId": "D429",
+      "state": "VERIFIED",
+      "area": "새 모험 도감 휠 처리",
+      "observed": "2026-12-11",
+      "scope": "PC에서 카드 설명 안의 스크롤이 끝나면 도감 목록이 이어서 움직인다. 공개 주소의 카드 설명 위에서 휠로 마지막 줄의 카드 하단까지 이동했다.",
+      "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+      "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+      "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md",
+      "deployment": {
+        "gameVersion": "v0.409.0",
+        "cardVersion": "v0.38.0",
+        "legacyCardVersion": "v0.37.0",
+        "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+        "implementationBranch": "codex/t172-collection-wheel-followup",
+        "branch": "release/v0.409.0",
+        "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+        "release": "7a3a359ef36cdf9747fe3b1a9089248bd592e0321023aa0af157fa17da5ca9b9",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48750302818",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md"
+      },
+      "pending": [
+        "Android Chrome·iPhone Safari 실기 터치와 설치 후 재실행",
+        "T162·T163 기기 스피커와 이어폰으로 청감 평가"
+      ]
     }
   ]
 }

@@ -34,3 +34,7 @@ Chromium에서 9지역의 배정 BGM과 효과음 발생, 스카이 큐일린에
 
 - Android Chrome 및 iPhone Safari 실기 터치·설치 후 재실행
 - T162·T163 실제 스피커·이어폰 청감
+
+## 후속 v0.409.0
+
+PC에서 카드 설명 위 휠이 멈추는 경우를 추가로 재현해 수정했다. [I269 공개 재검증](../v0409-collection-wheel/README.md)

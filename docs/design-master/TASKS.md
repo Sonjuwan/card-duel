@@ -948,3 +948,5 @@ D436 · T181 · REQUESTED · 도적 미라클을 별도 검증하고, 다른 콤
 T170–T177 · 정식 v0.408.0 공개 검증 [I268](verification/2026-12-11/v0408-current-pool/README.md)
 
 T182 · D437 · REQUESTED · Windows 연구기에서 [업데이트]를 한 번 누르면 프로그램이 다운로드·검증·설치·재실행하고 기존 연구 세션을 보존한다. [다음 버전 통합 명령](orders/2026-12-11-ai-combo-runtime.md)
+
+T172 · D429 · 정식 v0.409.0에서 카드 설명 위 휠 조작 추가 검증. [I269](verification/2026-12-11/v0409-collection-wheel/README.md)

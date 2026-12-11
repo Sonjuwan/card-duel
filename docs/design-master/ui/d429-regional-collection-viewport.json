@@ -34,5 +34,13 @@
     "deploymentCommit": "ed914dad749d9c0ea3d325a106c3ccca12bd7d23",
     "evidence": "verification/2026-12-11/v0408-current-pool/README.md",
     "verification": "기본 133장과 보상 카드 추가 슬롯에서 실제 목록을 스크롤하고 마지막 카드 하단과 지역 복귀를 확인했다. 가로 화면은 연속 터치, PC는 목록 여백의 휠 입력으로 끝까지 이동했다."
+  },
+  "v0409Implementation": {
+    "record": "I269",
+    "status": "VERIFIED",
+    "sourceCommit": "3d4194cdcca19b443773d6f2bcc27a4e4c51bbe8",
+    "deploymentCommit": "f0d32e8cf5d41986eeeae3084460c78b59479eaa",
+    "evidence": "verification/2026-12-11/v0409-collection-wheel/README.md",
+    "verification": "PC에서 카드 설명 안의 스크롤이 끝나면 도감 목록이 이어서 움직인다. 공개 주소의 카드 설명 위에서 휠로 마지막 줄의 카드 하단까지 이동했다."
   }
 }
