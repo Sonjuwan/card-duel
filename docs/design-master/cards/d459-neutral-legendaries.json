@@ -1,0 +1,60 @@
+{
+  "decisionId": "D459",
+  "taskId": "T197",
+  "status": "CONFIRMED",
+  "changes": [
+    {
+      "cardId": "ragnaros",
+      "cost": [
+        8,
+        7
+      ],
+      "endTurnDamage": [
+        8,
+        6
+      ]
+    },
+    {
+      "cardId": "cairne_bloodhoof",
+      "cost": [
+        6,
+        5
+      ],
+      "deathrattleTokenStats": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "cardId": "hogger",
+      "cost": [
+        6,
+        5
+      ],
+      "endTurnTauntTokenStats": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "retained": {
+    "cardId": "malygos",
+    "cost": 9,
+    "attack": 5,
+    "health": 10,
+    "spellDamage": 5
+  },
+  "scope": "봉인 화물의 잔화왕은 7코 7/8, 공격할 수 없음, 내 턴 끝 무작위 적 피해 6. 두 세대의 길지기 아람은 5코 4/6, 죽음의 메아리로 3/4 후계자 소환. 둑길의 놀 두목은 5코 4/5, 내 턴 끝에 1/2 도발 놀 소환. 극광룡 이스렌은 주문 연계의 폭발력을 살려 현행 9코 5/10 주문 공격력 +5 유지."
+}
