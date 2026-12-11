@@ -86,3 +86,5 @@ B 멀리건 독립 대진은 09:23:56.821 KST에 3,024경기를 완료했다. �
 처음 전설형 대진의 직업별 기술 집계에서 주술사 84묶음 +10.71%p가 관측됐다. 독립 판정을 새로 하도록 겹치지 않는 주술사 어그로 덱·시드 288묶음을 동결했으며, 09:32:56.591 KST에 기점 `167208973`으로 1,152경기를 실제 시작했다. 정식 정책 승격에 적용하지 않은 연구 대진이다. [범위·검정 기준·복구](https://github.com/Sonjuwan/card-duel/blob/393e245/docs/research/2026-12-11-d421-shaman-opening-confirmation.md)
 
 주술사 어그로 독립 대진은 09:48:45.205 KST에 1,152경기를 완료했다. 유효 288묶음의 BM−P는 −1.91%p(95% 근사 −6.09%p~+2.27%p)이며 사전 기준에 미달해 연구 기준 P를 유지한다. 이전의 9직업 기술 집계와 경기·시드를 합치지 않았다. [완료 결과와 실제 재생](https://github.com/Sonjuwan/card-duel/blob/0aca7014e6327550c17bded9207609976f6b84f9/docs/research/2026-12-11-d421-shaman-opening-confirmation.md#독립-검증-완료)
+
+B 멀리건 상대 유형 확장 독립 대진은 10:11:34.934 KST에 3,024경기를 완료했다. 유효 756묶음의 BM−P는 +1.75%p(95% 근사 −0.76%p~+4.26%p)이며 사전 기준에 미달해 연구 기준 P를 유지한다. 이전의 9직업 기술 집계와 경기·시드를 합치지 않았다. [완료 결과와 실제 재생](https://github.com/Sonjuwan/card-duel/blob/b07f6c1c650e0828e30f4d4bfc1b7bb5a2955c28/docs/research/2026-12-11-d421-aggro-opening-other-styles-holdout.md#독립-검증-완료)
