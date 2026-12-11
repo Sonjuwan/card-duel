@@ -9,8 +9,9 @@ import {selectPool} from '../../cli/research-session.ts';
 
 const bundle=readPool(),certifiedCommit='a'.repeat(40);
 function fixture(){
-  const cards=JSON.parse(bundle.raw.toString());
+  const cards=JSON.parse(bundle.raw.toString()) as {id:string;health:number}[];
   const card=cards.find(c=>c.id==='citadel_champion');
+  assert(card);
   card.health+=1;
   const catalog=Buffer.from(JSON.stringify(cards));
   const roster=Buffer.from(JSON.stringify({...bundle.roster,version:'v0.40.0'}));
@@ -70,6 +71,7 @@ test('official card sync verifies the two sources and keeps all old checkpoint b
     const switched=await synchronizeOfficialCards(root,source,stop);
     assert.equal(switched.changed,true);
     assert.equal(stops,1);
+    assert('changedDefinitions' in switched);
     assert.equal(switched.changedDefinitions,1);
     const active=JSON.parse(readFileSync(pointer,'utf8')).id;
     assert.notEqual(active,previous.id);

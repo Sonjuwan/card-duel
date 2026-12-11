@@ -65,7 +65,7 @@ function work(pool){
 const study=workDir=>join(workDir,'study-0001');
 const games=workDir=>readdirSync(join(study(workDir),'games')).filter(name=>/^\d{6}\.json$/.test(name)).sort();
 const gameHashes=(workDir,names)=>names.map(name=>sha(readFileSync(join(study(workDir),'games',name))));
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,executablePath:process.env.WAYRUNE_CHROMIUM||undefined});
 const page=await browser.newPage();
 async function start(){
   await page.locator('[value=unlimited]').check();
