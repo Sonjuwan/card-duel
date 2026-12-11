@@ -51,19 +51,23 @@ export function choose(last:Finding|undefined, history:Finding[]):Decision|null 
         meanings[item]}))};
   }
   if(!last)return decision('baseline','B',meanings.baseline);
-  // Sealed outcomes are terminal checks for their candidate. Other candidates
-  // are selected only from existing development evidence.
+  // Development evidence is the only input for candidate selection. Once
+  // sealed, a candidate cannot get another attempt in this environment.
   const input=last.kind==='independent'?history.filter(item=>item.kind!=='independent').at(-1):last;
-  const evidence=[...(input?.evidence??[])].filter(row=>!used('independent',row.candidate))
-    .sort((a,b)=>(b.low.delta??b.overall.delta??-1)-(a.low.delta??a.overall.delta??-1)
+  const development=[...history.filter(item=>item.kind!=='independent')];
+  if(last.kind!=='independent'&&development.at(-1)!==last)development.push(last);
+  const evidence=candidates.flatMap(candidate=>{
+    const latest=development.findLast(result=>result.evidence.some(row=>row.candidate===candidate));
+    return latest&&!used('independent',candidate)?latest.evidence.filter(row=>row.candidate===candidate):[];
+  }).sort((a,b)=>(b.low.delta??b.overall.delta??-1)-(a.low.delta??a.overall.delta??-1)
       || candidates.indexOf(a.candidate)-candidates.indexOf(b.candidate));
+  if(input?.kind==='deck'&&(input.deckEffect?.delta??0)>=.02&&!used('cross',input.candidate))
+    return decision('cross',input.candidate,'A 고정 덱 대진에서 +2%p 이상의 덱 효과가 관측됐습니다. 판단 효과와 상호작용을 확인합니다.');
   for(const e of evidence){
     const c=e.candidate;
     const ranked=[...e.matchup].sort((a,b)=>b.changed-a.changed||b.score.pairs-a.score.pairs||a.name.localeCompare(b.name));
     const varied=[...e.matchup].sort((a,b)=>(a.score.delta??0)-(b.score.delta??0));
     const worst=varied[0],best=varied.at(-1);
-    if(input?.kind==='deck'&&(input.deckEffect?.delta??0)>=.02&&!used('cross',c))
-      return decision('cross',c,'A 고정 덱 대진에서 +2%p 이상의 덱 효과가 관측됐습니다. 판단 효과와 상호작용을 확인합니다.');
     if(e.cpuRatio>gate.maxCpuRatio||e.proposedP95>gate.maxP95Ms
         ||(e.overall.delta??0)<=-.05||(worst?.score.pairs>=4&&(worst.score.delta??0)<-.15)){
       if(!used('deck',c))return decision('deck',c,'비용 초과 또는 관측된 퇴행으로 A를 유지하고 덱 효과만 확인합니다.');

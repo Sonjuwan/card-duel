@@ -11,7 +11,7 @@ import {analyze,compare} from './research-evidence.ts';
 import type {Batch,Match} from './research-evidence.ts';
 import {atomic,selectPool} from './research-session.ts';
 import {candidates,captions,choose,gate,judge,source} from './research-planner.ts';
-import type {Decision,Finding} from './research-planner.ts';
+import type {Decision,Estimate,Finding} from './research-planner.ts';
 
 const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
 const allStyles=['aggression','synergy','control','legendary'] as const;
@@ -29,10 +29,10 @@ type Plan={version:number;id:string;parentId:string|null;source:string;hash:stri
   pool:{id:string;catalogHash:string;rosterHash:string;rulesHash:string;policyHash:string}; fixture:Fixture[];
   cells:{cell:string;arm:Arm;useVariant:boolean}[];mode:'development'|'independent';baseline:'A';opponent:'A';
   settings:typeof settings;gate:typeof gate;stopConditions:readonly string[];expectedGames:number;expectedCpuMicros:number;
-  previousJournal?:string; replay?:{parent:string;game:number};};
+  startBudget:Budget;previousJournal?:string; replay?:{parent:string;game:number};};
 type Summary=Finding & {id:string;parentId:string|null;planHash:string;journalHash:string;endedAt:string;startedAt:string;
   decision:Decision;newGames:number;reused:number;cpuMicros:number;elapsedMs:number;verdict:string;policy:'A';
-  firstChange:Match['firstDifference']|null;crossInteraction:number|null;replay:unknown;};
+  firstChange:Match['firstDifference']|null;contrasts:Record<string,Estimate>;crossInteraction:number|null;replay:unknown;};
 type Campaign={seedRoot:number;version:number;pool:Plan['pool'];runner:string};
 const threadCpu=(start:NodeJS.CpuUsage)=>{const used=process.threadCpuUsage(start);return used.user+used.system;};
 const poolIdentity=(pool:ResearchPool)=>({id:pool.id,catalogHash:pool.info.catalogHash,rosterHash:pool.info.rosterHash,
@@ -140,18 +140,18 @@ function summarize(plan:Plan,rows:Match[],reused:number,extra:unknown):Summary{
     return row.cell==='S11'||row.cell==='S01'?{...row,score:row.score===null||other?.score==null?null:(row.score-other.score+1)/2}:row;
   })})):null;
   const interaction=crossGroups?compare(crossGroups,'S11','S01').delta:null;
+  const requested=plan.decision.kind==='baseline'?[['B','A'],['C','A'],['D','A'],['D','B'],['D','C']]
+    :cross?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
+    :plan.decision.kind==='deck'?[['S10','S00']]:[[plan.decision.candidate,'A']];
+  const contrasts=Object.fromEntries(requested.map(([candidate,baseline])=>[
+    candidate+'−'+baseline,compare(comparable,candidate,baseline,{sealed})]));
   const verdict=sealed?judge(evidence[0]):'미판정 · 기준 A 유지';
   return {kind:plan.decision.kind,candidate:plan.decision.candidate,id:plan.id,parentId:plan.parentId,planHash:plan.hash,
     journalHash:journalHash(rows),startedAt:plan.createdAt,endedAt:new Date().toISOString(),decision:plan.decision,newGames:rows.length-reused,reused,
     cpuMicros:sum(rows.map(row=>row.cpuSpent)),elapsedMs:sum(rows.map(row=>row.elapsedMs)),verdict,policy:'A',evidence,deckEffect,
-    firstChange:rows.find(row=>row.firstDifference)?.firstDifference??null,crossInteraction:interaction===null?null:interaction*2,replay:extra};
+    firstChange:rows.find(row=>row.firstDifference)?.firstDifference??null,contrasts,crossInteraction:interaction===null?null:interaction*2,replay:extra};
 }
-function nextDecision(plan:Plan|undefined,results:Summary[]){
-  const previous=results.at(-1);
-  // A deck-only test retains the last measured policy evidence for routing.
-  const input=previous?.kind==='deck'?{...previous,evidence:results.filter(r=>r.evidence.length&&r.kind!=='independent').at(-1)?.evidence??[]}:previous;
-  return input&&!plan?undefined:choose(input,results);
-}
+const nextDecision=(results:Summary[])=>choose(results.at(-1),results);
 export function autonomousStatus(root:string){
   const pointer=join(root,'active-pool.json');
   if(!existsSync(pointer))return {program:readPool().info.programVersion,approved:readPool().info,state:'준비',history:[]};
@@ -201,7 +201,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
         throw Error('완료 결과와 동결 계획의 순서가 다릅니다.');
       const previousPlan=plans.at(-1),parent=reports.at(-1);
       let plan=plans[reports.length];
-      const next=plan?.decision??nextDecision(previousPlan,reports);
+      const next=plan?.decision??nextDecision(reports);
       const reason=stopReason()??(completed>=budget.experiments?'이번 실행의 실험 한도':null);
       if(reason||!next){
         atomic(progressFile(work),{state:next?'저장됨':'완료',reason:reason??'승인 범위에 추가 후보가 없습니다.',
@@ -222,7 +222,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
           if(replayIndex===-1)replayIndex=earlier.findIndex(eligible);
         }
         const frozen={version:scienceVersion,id,parentId:parent?.id??null,source,decision:next,createdAt:new Date().toISOString(),
-          pool:campaign.pool,fixture,cells,mode:next.kind==='independent'?'independent':'development',
+          pool:campaign.pool,fixture,cells,startBudget:budget,mode:next.kind==='independent'?'independent':'development',
           baseline:'A',opponent:'A',settings,gate,expectedGames,expectedCpuMicros:expectedGames*forecastMicros,
           stopConditions:['사용자 저장 중지','경과 시간 한도','CPU 한도','이번 실행의 실험 한도'],
           previousJournal:parent?.journalHash,
@@ -272,7 +272,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
       atomic(join(stage,'result.json'),result);
       completed++;
       atomic(progressFile(work),{state:'저장됨',latest:plan.id,policy:'A',stored:rows.length,total:jobs.length,
-        verdict:result.verdict,next:nextDecision(plan,[...reports,result]),remaining:remaining()});
+        verdict:result.verdict,next:nextDecision([...reports,result]),remaining:remaining()});
     }
   }finally{
     process.off('SIGTERM',requestStop);process.off('SIGINT',requestStop);

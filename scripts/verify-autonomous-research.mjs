@@ -17,6 +17,11 @@ const children=new Set();
 let browser;
 const program='START-APPROVED-RESEARCH.cmd', updater='RESEARCH-UPDATE.cmd';
 const startAt=new Date().toISOString(),clock=performance.now();
+function closeUI(child){
+  if(child.exitCode!==null||child.signalCode!==null)return;
+  if(windows&&child.pid)spawnSync('taskkill.exe',['/pid',String(child.pid),'/t','/f'],{stdio:'ignore',timeout:10_000});
+  else child.kill();
+}
 function run(cwd,bat,args){
   const invocation=windows?['cmd.exe',['/d','/c',bat,...args]]
     :[process.execPath,[bat===updater?'apps/cli/research-update.mjs':'apps/cli/research-launch.mjs',...args]];
@@ -118,7 +123,7 @@ try{
   assert(prefix.length>=2&&prefix.length<stopped.progress.total);
   assert.equal(stopped.progress.stored,prefix.length);
   await before.page.close();
-  before.processHandle.kill();
+  closeUI(before.processHandle);
 
   // A packaging-only update exercises the same committed game science under
   // another program version. Its files and metadata exist only in this test.
@@ -198,5 +203,5 @@ try{
     recovery:proof.recovery,migration},null,2));
 }finally{
   await browser?.close();
-  for(const child of children)child.kill();
+  for(const child of children)closeUI(child);
 }
