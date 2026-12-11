@@ -488,10 +488,11 @@
       },
       "after": {
         "cost": 2,
-        "description": "연계: 이번 턴 앞서 사용한 카드 하나당 +1/+1.",
-        "attack": 2,
-        "health": 2
-      }
+        "description": "연계: 이번 턴 앞서 사용한 카드 하나당 +2/+2.",
+        "attack": 1,
+        "health": 1
+      },
+      "revisionDecisionId": "D470"
     },
     {
       "id": "king_krush",
@@ -505,10 +506,11 @@
       },
       "after": {
         "cost": 4,
-        "description": "속공. 전투의 함성: 다른 아군 야수가 있으면 이번 턴 돌진을 얻습니다.",
+        "description": "돌진.",
         "attack": 4,
         "health": 4
-      }
+      },
+      "revisionDecisionId": "D470"
     },
     {
       "id": "baron_geddon",
