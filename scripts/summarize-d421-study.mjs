@@ -36,6 +36,7 @@ const studies={
   pkd:{seed:114307051,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   pkb:{seed:203107717,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   pkc:{seed:207207247,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
+  pkk:{seed:219909097,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -65,8 +66,8 @@ const shamanOpening=phase==='opening-shaman-b';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer||shamanOpening;
 const rootCoverage=phase==='prc';
 const legendaryClear=phase==='pkl'||pairedClear;
-const factorOpponent=phase==='pkb'||phase==='pkc';
-const opponentTransfer=phase==='pkw'||phase==='pkd'||factorOpponent;
+const registeredOpponent={pkb:'B',pkc:'C',pkk:'K'}[phase];
+const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
 const naturalExposure=naturalClear||legendaryClear||opponentTransfer||incrementalClear;
 const exposureRepeats=hasClearExposure?18:0;
@@ -98,13 +99,14 @@ const rows=runs[0].rows.flatMap((_,index)=>runs.map(run=>run.rows[index])).map(r
   assert.equal(row.arm,row.cell.endsWith('1')?'B':'P');
   return {...row,arm:row.cell};
 });
-if(factorOpponent){
+if(registeredOpponent){
   const {fixedOpponent,deckSeedBase}=runs[0].plan.identity;
-  assert.equal(fixedOpponent,phase==='pkb'?'B':'C');
+  assert.equal(fixedOpponent,registeredOpponent);
   assert.equal(deckSeedBase,202103941);
   assert(rows.every(row=>row.opponentPolicy===fixedOpponent&&typeof row.opponentMulliganChanged==='boolean'));
-  if(fixedOpponent==='B')assert(rows.every(row=>row.sampleCalls===0&&row.sampleOutcomes===0));
-  else assert(rows.every(row=>!row.opponentMulliganChanged));
+  if(fixedOpponent!=='C')assert(rows.every(row=>row.sampleCalls===0&&row.sampleOutcomes===0));
+  if(fixedOpponent!=='B')assert(rows.every(row=>!row.opponentMulliganChanged));
+  if(fixedOpponent==='K')assert(rows.every(row=>Number.isSafeInteger(row.opponentClearTurns)&&row.opponentClearTurns>=0));
 }
 assert.equal(new Set(rows.map(row=>row.key)).size,rows.length);
 const bySeed=Map.groupBy(rows,row=>row.seed);
@@ -306,12 +308,15 @@ const aggroOpeningGate=openingEffect?{minGroups:shamanOpening ? 280 : 735,minGai
   ...(openingTransfer?{minGroupsPerStyle:245,allowedStyleDrop:-.05}:{})}:undefined;
 const openingStyleGate=!openingTransfer||Object.values(comparisons['BM-P'].matchups).every(
   result=>result.groups>=aggroOpeningGate.minGroupsPerStyle&&result.delta>=aggroOpeningGate.allowedStyleDrop);
-const opponentEvidence=factorOpponent?{
+const opponentEvidence=registeredOpponent?{
   fixedOpponent:runs[0].plan.identity.fixedOpponent,
   mulliganDifferences:rows.filter(row=>row.opponentMulliganChanged).length,
   gamesWithDrawSamples:rows.filter(row=>row.sampleCalls>0).length,
   sampleCalls:sum(rows.map(row=>row.sampleCalls)),
+  ...(registeredOpponent==='K'?{gamesWithOpponentClear:rows.filter(row=>row.opponentClearTurns>0).length}:{}),
 }:undefined;
+const opponentActivated=!opponentEvidence||(registeredOpponent==='B'?opponentEvidence.mulliganDifferences
+  :registeredOpponent==='C'?opponentEvidence.gamesWithDrawSamples:opponentEvidence.gamesWithOpponentClear)>0;
 const rootComparison=comparisons['RC-P']?.standard;
 const rootCoverageGate=rootCoverage?{minGroups:848,minGain:.015,minGroupsPerOpponent:208,allowedOpponentDrop:-.05,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
@@ -335,7 +340,7 @@ const meetsStudyThreshold=rootCoverageGate
     &&clear.naturalClear.interval[0]>0&&clear.standard.groups>=naturalClearGate.minStandardGroups
     &&clear.standard.delta>=naturalClearGate.minStandard&&timing.K.cpuSeconds<=naturalClearGate.maxCpuRatio*timing.P.cpuSeconds
     &&timing.K.p95Ms<=naturalClearGate.maxP95Ms
-    &&(!opponentEvidence||(opponentEvidence.fixedOpponent==='B'?opponentEvidence.mulliganDifferences:opponentEvidence.gamesWithDrawSamples)>0)
+    &&opponentActivated
   :clearIncrementGate
   ?clearIncrement.naturalClear.groups>=clearIncrementGate.minGroups&&clearIncrement.naturalClear.delta>=clearIncrementGate.minGain
     &&clearIncrement.naturalClear.interval[0]>0&&clearIncrement.standard.groups>=clearIncrementGate.minStandardGroups
