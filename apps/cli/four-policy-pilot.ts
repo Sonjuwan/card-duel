@@ -1,6 +1,6 @@
 import {appendFileSync,closeSync,existsSync,openSync,readFileSync,truncateSync,unlinkSync,writeFileSync} from 'node:fs';
 import {setImmediate} from 'node:timers/promises';
-import {approvedEncounters,checkResearchDeck,hash,readPool,researchDeck} from './research-pool.ts';
+import {approvedEncounters,checkResearchDeck,hash,readPool,researchDeck,researchMinionSubstitutions} from './research-pool.ts';
 import {arms,runResearchMatch,settings} from './research-match.ts';
 import type {Arm} from './research-match.ts';
 import {hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','pkv','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -29,7 +29,7 @@ const controlledClear=phase==='pk';
 const naturalClear=phase==='pkn';
 const roleDrawOpponent=phase==='pkd';
 const deeperOpponent=phase==='pkw';
-const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207247},pkk:{arm:'K',seed:219909097}} as const;
+const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207247},pkk:{arm:'K',seed:219909097},pkv:{arm:'C',seed:232609391}} as const;
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
 const fixedOpponent=deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
@@ -44,6 +44,7 @@ if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error(
 const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
+const changeDeck=phase==='pkv'?researchMinionSubstitutions(pool):undefined;
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
 const selectedArms:readonly Arm[]=phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
@@ -68,8 +69,10 @@ const cases:Fixture[]=inherited
       const opponentHero=nineClasses?HERO_CLASSES[(repeat+1+opp)%HERO_CLASSES.length]:opposingHeroes[opp];
       const ownSeed=deckSeedBase+index*991+(nineClasses?repeat*9349:0);
       const opponentSeed=deckSeedBase+opp*613+73+(nineClasses?repeat*12647:0);
-      return {id,seed:(seedBase+Math.imul(index*4*repeats+opp*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
-        candidate:planPolicy(ownHero,style,ownSeed),opponent:planPolicy(opponentHero,opponentStyle,opponentSeed)};
+      const seed=(seedBase+Math.imul(index*4*repeats+opp*repeats+repeat+1,2654435761))>>>0;
+      const candidate=planPolicy(ownHero,style,ownSeed),opponent=planPolicy(opponentHero,opponentStyle,opponentSeed);
+      return {id,seed,style,opponentStyle,candidate:changeDeck?changeDeck(candidate,seed):candidate,
+        opponent:changeDeck?changeDeck(opponent,seed^0x9e3779b9):opponent};
     })));
 if(controlledClear){
   const hazard=pool.cards.find(card=>card.class==='neutral'&&pool.active.has(card.id)&&hasUnconditionalStartClear(card));
@@ -115,6 +118,7 @@ const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
 }));
 const identity={pool:pool.info,mode,phase,seedBase,repeats,settings,regional:regional?.hash,
   ...(registered?{fixedOpponent,deckSeedBase}:{}),
+  ...(changeDeck?{minionSubstitutionsPerDeck:3}:{}),
   runner:hash(Buffer.concat(['four-policy-pilot.ts','research-match.ts','research-pool.ts'].map(file=>readFileSync(new URL(file,import.meta.url))))),
   fixtures:hash(JSON.stringify(jobs)),miracle:miracleStatus};
 const planHash=hash(JSON.stringify(identity));

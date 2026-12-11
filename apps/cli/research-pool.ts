@@ -2,6 +2,9 @@ import {createHash} from 'node:crypto';
 import {readdirSync,readFileSync} from 'node:fs';
 import {createCatalog,HERO_CLASSES,strategicDeck,validateDeck} from '../../packages/engine/src/index.ts';
 import type {Card,Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
+import {hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
+import {cardRoles} from '../../packages/engine/src/deck-strategies.ts';
+import type {CardRole} from '../../packages/engine/src/deck-strategies.ts';
 
 const program = JSON.parse(readFileSync(new URL('../../research-program.json', import.meta.url),'utf8')) as {version:string};
 export const programVersion = program.version;
@@ -53,6 +56,38 @@ export function checkResearchDeck(pool: ResearchPool, deck: Deck) {
   const missing = deck.cards.filter(id=>!pool.active.has(id));
   if(missing.length) throw Error('Cards outside approved roster: '+[...new Set(missing)].join(', '));
   validateDeck(deck,pool.catalog);
+}
+
+export function researchMinionSubstitutions(pool:ResearchPool) {
+  const eligible=pool.cards.filter(card=>card.kind==='minion'&&pool.active.has(card.id)
+    &&card.rarity!=='legendary'&&!hasUnconditionalStartClear(card));
+  const groupKey=(card:Card)=>card.kind==='minion'?JSON.stringify([card.cost,card.class,card.tribe]):'';
+  const groups=Map.groupBy(eligible,groupKey);
+  const roles=new Map(eligible.map(card=>[card.id,cardRoles(card,pool.catalog)]));
+  function distance(source:CardRole,target:CardRole){
+    return (Object.keys(source) as (keyof CardRole)[]).reduce((sum,key)=>sum+Math.abs(source[key]-target[key]),0);
+  }
+  return (deck:Deck,seed:number):Deck=>{
+    const original=new Set(deck.cards),added=new Set<string>(),cards=[...deck.cards];
+    const order=deck.cards.map((id,index)=>({id,index,tie:hash(`${seed}/${index}`)})).sort((a,b)=>a.tie.localeCompare(b.tie));
+    for(const {id,index} of order){
+      const role=roles.get(id);
+      if(!role)continue;
+      const alternatives=(groups.get(groupKey(pool.catalog[id]))??[])
+        .filter(card=>!original.has(card.id)&&!added.has(card.id))
+        .map(card=>({id:card.id,distance:distance(role,roles.get(card.id)!),tie:hash(`${seed}/${index}/${card.id}`)}))
+        .sort((a,b)=>a.distance-b.distance||a.tie.localeCompare(b.tie));
+      const first=alternatives[0];
+      if(!first)continue;
+      cards[index]=first.id;
+      added.add(first.id);
+      if(added.size===3)break;
+    }
+    if(added.size!==3)throw Error('The study requires three legal same-curve minion substitutions in every deck.');
+    const changed={...deck,cards};
+    checkResearchDeck(pool,changed);
+    return changed;
+  };
 }
 
 type Encounter = {id:string; regionId:string; rarity:string; heroClass:HeroClass; opponent:string;
