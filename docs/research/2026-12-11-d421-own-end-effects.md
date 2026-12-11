@@ -33,3 +33,22 @@ node apps/cli/four-policy-pilot.ts --mode development --phase peo-dev --seed 228
 node apps/cli/four-policy-pilot.ts --mode holdout --phase peod --seed 236801419 --repeats 108 \
   --checkpoint "$journal" --catalog data/cards/v0.38.0.json --roster data/designs/dec10-base/roster-v0.38.0.json
 ```
+
+## 독립 검증 완료
+
+12:25:21 KST에 시작해 12:47:27 KST에 1,728경기를 완료했다. 신규 1,728경기, 재사용 0경기, 이번 스레드 CPU 907.71초다. 계획 SHA-256 `9a66b3f86d871fd5df820cdae7209f152b1a2efe8d30854f369700fe42e25c9c`, 원장 SHA-256 `e0a36f16bf279dcd17e82ba630a0796740c8d55fcf8fb35c6528080ab3239ae0`와 경기 키 및 잠금 해제를 검산했다.
+
+| 비교 EOD−K | 유효 독립 묶음 | 승점 차이 | 95% 근사 구간 |
+| --- | ---: | ---: | ---: |
+| 전체 | 432 | +3.13%p | +1.78%p~+4.47%p |
+| 전체, 같은 CPU | 422 | +3.08%p | +1.72%p~+4.44%p |
+
+K CPU 449.37초, 결정 p95 17.66ms, EOD CPU 458.34초, 결정 p95 18.29ms였다. 같은 CPU의 상한은 449.37초다.
+
+사전 기준 충족이다. 통제된 시작 패 범위에서 EOD를 후속 연구 후보로 보존한다.
+
+첫 선택 변경 288좌석에서 승점 상승 31·하락 4·동일 253을 기록했다.
+
+- 시드 `1011355253`, 좌석 1, 14턴. K 갑문 경비조장 / 대상 수몰창고 발파공 → EOD 갑문 경비조장 / 대상 고대의 양조사, 승점 0 → 1.
+- 시드 `801827999`, 좌석 1, 14턴. K 부싯돌 잠수부 / 대상 영웅 → EOD 부싯돌 잠수부 / 대상 설산 정령, 승점 1 → 0.
+- 시드 `1250705645`, 좌석 0, 11턴. K 어인족 파도술사 / 대상 영웅 → EOD 어인족 파도술사 / 대상 갑문 축전 골렘, 승점 0 → 0.
