@@ -433,7 +433,7 @@
     },
     {
       "id": "citadel_knight",
-      "decisionId": "D211",
+      "decisionId": "D439",
       "before": {
         "id": "citadel_knight",
         "name": "망령 기사",
@@ -456,15 +456,15 @@
         "class": "neutral",
         "rarity": "basic",
         "cost": 4,
-        "attack": 3,
-        "health": 4,
+        "attack": 2,
+        "health": 5,
         "tribe": "undead",
         "description": "돌진",
         "keywords": [
           "charge"
         ]
       },
-      "evidence": "cards/d211-neutral-source-audit.json · VAN_CS2_131"
+      "evidence": "CARD_DESIGN.md · D439 / cards/d211-neutral-source-audit.json · D211"
     },
     {
       "id": "citadel_champion",

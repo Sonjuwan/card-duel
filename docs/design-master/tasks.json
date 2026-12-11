@@ -5094,6 +5094,15 @@
       "title": "지역 확률 패널·단계별 뒤로가기·상대 카드 초상",
       "doc": "ui/d438-region-panel-navigation.json",
       "acceptance": "640×300·844×390·1280×800에서 네 등급의 실제 확률과 막대 길이, 시작 버튼, 단계별 복귀와 진행 보존, 멀리건·전투·재접속·보상의 동일 카드 ID 및 상대 직업 영웅 능력을 확인한다."
+    },
+    {
+      "id": "T184",
+      "decisionId": "D439",
+      "status": "REQUESTED",
+      "area": "카드",
+      "title": "망령 기사 2/5 돌진 적용",
+      "doc": "cards/approved-changes.json",
+      "acceptance": "신규 경기에서 4마나 2/5 언데드와 소환 턴 돌진을 확인한다."
     }
   ]
 }

@@ -952,3 +952,5 @@ T182 · D437 · REQUESTED · Windows 연구기에서 [업데이트]를 한 번 �
 T172 · D429 · 정식 v0.409.0에서 카드 설명 위 휠 조작 추가 검증. [I269](verification/2026-12-11/v0409-collection-wheel/README.md)
 
 T183 · D438 · REQUESTED · 640×300·844×390·1280×800에서 네 등급의 실제 확률과 막대 길이, 시작 버튼, 단계별 복귀와 진행 보존, 멀리건·전투·재접속·보상의 동일 카드 ID 및 상대 직업 영웅 능력을 확인한다. [지역 화면 명세](ui/d438-region-panel-navigation.json)
+
+T184 · D439 · REQUESTED · 망령 기사(`citadel_knight`)는 4마나 3/4에서 **4마나 2/5**로 변경한다. 돌진과 언데드 종족을 유지한다.
