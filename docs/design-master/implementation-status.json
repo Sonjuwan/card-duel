@@ -4999,6 +4999,53 @@
         "Android Chrome·iPhone Safari 실기 터치와 설치 후 재실행",
         "T162·T163 기기 스피커와 이어폰으로 청감 평가"
       ]
+    },
+    {
+      "id": "I270",
+      "taskIds": [
+        "T180",
+        "T183",
+        "T184",
+        "T185",
+        "T186",
+        "T187",
+        "T188"
+      ],
+      "decisionId": "D443",
+      "decisionIds": [
+        "D435",
+        "D438",
+        "D439",
+        "D440",
+        "D442",
+        "D441",
+        "D443"
+      ],
+      "state": "VERIFIED",
+      "area": "지역 전장·조우 UI·AI 레벨·현행 카드",
+      "observed": "2026-12-11",
+      "scope": "9지역 전장과 실제 모험 진입·동일 조우 보상, 새 AI 레벨 및 v0.39.0 카드 네 장의 공개 검증.",
+      "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+      "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+      "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md",
+      "deployment": {
+        "gameVersion": "v0.410.0",
+        "cardVersion": "v0.39.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "approvedDesignCommit": "8e70e2407eceb25963cb6714be6cb5abc3b3c74e",
+        "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+        "implementationBranch": "codex/t180-t183-t188-regional-boards",
+        "branch": "release/v0.410.0",
+        "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+        "release": "689a7ef93067d0e2f30cf6b818010ed113265e8b4910f43377a6432209788837",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48763369716",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md"
+      },
+      "pending": [
+        "실제 Android Chrome·iPhone Safari의 터치·설치 후 재실행",
+        "T162·T163 기기 스피커와 이어폰으로 BGM 청감 평가"
+      ]
     }
   ]
 }

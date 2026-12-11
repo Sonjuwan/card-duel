@@ -8,5 +8,14 @@
     "epic": 20,
     "legendary": 25
   },
-  "acceptance": "네 등급의 신규 전투에서 실제 AI 판단 입력과 저장된 레벨을 확인하고, 재접속과 기존 진행 전투는 저장 당시 난이도를 재사용한다. D413 전용덱과 D415 출현 확률을 유지한다."
+  "acceptance": "네 등급의 신규 전투에서 실제 AI 판단 입력과 저장된 레벨을 확인하고, 재접속과 기존 진행 전투는 저장 당시 난이도를 재사용한다. D413 전용덱과 D415 출현 확률을 유지한다.",
+  "v0410Implementation": {
+    "record": "I270",
+    "taskId": "T180",
+    "status": "VERIFIED",
+    "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+    "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+    "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md",
+    "verification": "일반 10·희귀 15·영웅 20·전설 25로 새 전투를 시작했다. 실제 AI 행동과 생성·저장·복원 레벨을 확인했다. 기존 레벨 15 저장을 그대로 재개했다."
+  }
 }

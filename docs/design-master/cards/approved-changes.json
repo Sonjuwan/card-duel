@@ -464,7 +464,16 @@
           "charge"
         ]
       },
-      "evidence": "CARD_DESIGN.md · D439 / cards/d211-neutral-source-audit.json · D211"
+      "evidence": "CARD_DESIGN.md · D439 / cards/d211-neutral-source-audit.json · D211",
+      "v0410Implementation": {
+        "record": "I270",
+        "taskId": "T184",
+        "status": "VERIFIED",
+        "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+        "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+        "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md",
+        "verification": "망령 기사의 4마나 2/5·돌진·언데드를 도감·덱 편집·실제 소환에서 확인했다. 이전 판본의 지역 저장에서 3/4로 소환했다."
+      }
     },
     {
       "id": "citadel_champion",
@@ -507,7 +516,16 @@
           }
         ]
       },
-      "evidence": "CARD_DESIGN.md · D440 / cards/d211-neutral-source-audit.json · D211"
+      "evidence": "CARD_DESIGN.md · D440 / cards/d211-neutral-source-audit.json · D211",
+      "v0410Implementation": {
+        "record": "I270",
+        "taskId": "T185",
+        "status": "VERIFIED",
+        "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+        "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+        "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md",
+        "verification": "스톰윈드 용사의 7마나 5/6을 확인했다. 실제 소환 뒤 다른 아군 하수인은 3/2에서 4/3으로 바뀌었다."
+      }
     },
     {
       "id": "war_construct",
@@ -10417,7 +10435,16 @@
           "taunt"
         ]
       },
-      "evidence": "CARD_DESIGN.md · D442"
+      "evidence": "CARD_DESIGN.md · D442",
+      "v0410Implementation": {
+        "record": "I270",
+        "taskId": "T186",
+        "status": "VERIFIED",
+        "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+        "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+        "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md",
+        "verification": "항구의 방패 선원의 5마나 4/5·도발을 확인하고 실제 엔진에서 피해 5로 제거했다."
+      }
     }
   ],
   "note": "신규 기획 변경 승인만 기록. 각 항목 id, decisionId, before, after(전체 카드 객체; 추가/삭제는 null), evidence 필요. 기존 T2250/T2350은 이미 기준 카탈로그에 포함된 기록이며 재적용 금지."

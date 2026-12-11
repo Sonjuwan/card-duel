@@ -27,5 +27,14 @@
     "role": "초반 방어",
     "kind": "minion",
     "class": "neutral"
+  },
+  "v0410Implementation": {
+    "record": "I270",
+    "taskId": "T187",
+    "status": "VERIFIED",
+    "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
+    "deploymentCommit": "57d33dd19604af4793ea0b89651885e4a7edff6c",
+    "evidence": "verification/2026-12-11/v0410-regional-encounters/README.md",
+    "verification": "갈대밧줄지기 1마나 0/4와 공허방랑자 1마나 1/3을 도감·덱 편집·실제 소환에서 확인했다. 두 하수인 모두 도발을 유지한다."
   }
 }
