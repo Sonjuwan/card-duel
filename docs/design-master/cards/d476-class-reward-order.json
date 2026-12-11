@@ -1,0 +1,565 @@
+{
+  "decisionId": "D476",
+  "source": "release/v0.412.0@a234a6a; regionalClassUnlockOrder; v0.41.0",
+  "orderMeaning": "각 배열의 첫 항목이 1번째",
+  "classes": {
+    "paladin": [
+      {
+        "id": "humbling_light",
+        "name": "겸손"
+      },
+      {
+        "id": "eye_for_eye",
+        "name": "눈에는 눈"
+      },
+      {
+        "id": "noble_sacrifice",
+        "name": "고귀한 희생"
+      },
+      {
+        "id": "redemption",
+        "name": "구원"
+      },
+      {
+        "id": "repentance",
+        "name": "참회"
+      },
+      {
+        "id": "wisdom_blessing",
+        "name": "지혜의 축복"
+      },
+      {
+        "id": "silver_protector",
+        "name": "은빛 새끼용"
+      },
+      {
+        "id": "equality",
+        "name": "평등"
+      },
+      {
+        "id": "divine_favor",
+        "name": "신의 은총"
+      },
+      {
+        "id": "blessed_champion",
+        "name": "축복받은 용사"
+      },
+      {
+        "id": "holy_wrath",
+        "name": "신의 격노"
+      },
+      {
+        "id": "lay_on_hands",
+        "name": "신의 축복"
+      },
+      {
+        "id": "avenging_wrath",
+        "name": "응징의 격노"
+      },
+      {
+        "id": "sword_of_justice",
+        "name": "정의의 칼날"
+      },
+      {
+        "id": "tirion_fordring",
+        "name": "티리온 폴드링"
+      }
+    ],
+    "mage": [
+      {
+        "id": "mirage_patrol",
+        "name": "환영 복제"
+      },
+      {
+        "id": "arcane_barrier",
+        "name": "마법 차단"
+      },
+      {
+        "id": "spell_tutor",
+        "name": "마술사의 수습생"
+      },
+      {
+        "id": "ice_lance",
+        "name": "얼음창"
+      },
+      {
+        "id": "cold_cone",
+        "name": "냉기 돌풍"
+      },
+      {
+        "id": "ice_barrier",
+        "name": "얼음 보호막"
+      },
+      {
+        "id": "mirror_entity",
+        "name": "거울상"
+      },
+      {
+        "id": "vaporize",
+        "name": "증발시키기"
+      },
+      {
+        "id": "ether_mage",
+        "name": "결계 정령"
+      },
+      {
+        "id": "blizzard",
+        "name": "눈보라"
+      },
+      {
+        "id": "kirin_mage",
+        "name": "키린 토 마법사"
+      },
+      {
+        "id": "pyroblast",
+        "name": "불덩이 작렬"
+      },
+      {
+        "id": "ice_block",
+        "name": "얼음 방패"
+      },
+      {
+        "id": "spellbender",
+        "name": "주문왜곡사"
+      },
+      {
+        "id": "archmage_antonidas",
+        "name": "별빛의 용 아르키온"
+      }
+    ],
+    "warrior": [
+      {
+        "id": "twin_cleave",
+        "name": "회전베기"
+      },
+      {
+        "id": "blood_veteran",
+        "name": "방어구 제작자"
+      },
+      {
+        "id": "final_stand",
+        "name": "지휘의 외침"
+      },
+      {
+        "id": "inner_wrath",
+        "name": "내면의 분노"
+      },
+      {
+        "id": "battle_frenzy",
+        "name": "광란"
+      },
+      {
+        "id": "battle_rage",
+        "name": "전투 격노"
+      },
+      {
+        "id": "harsh_overseer",
+        "name": "갑판 감독관"
+      },
+      {
+        "id": "war_smith",
+        "name": "함선 대장장이"
+      },
+      {
+        "id": "frenzy_fighter",
+        "name": "거품 무는 광전사"
+      },
+      {
+        "id": "mortal_blow",
+        "name": "필사의 일격"
+      },
+      {
+        "id": "weapon_upgrade",
+        "name": "강화!"
+      },
+      {
+        "id": "brawl",
+        "name": "난투"
+      },
+      {
+        "id": "shield_slam",
+        "name": "방패 밀쳐내기"
+      },
+      {
+        "id": "gorehowl",
+        "name": "피의 울음소리"
+      },
+      {
+        "id": "grommash_hellscream",
+        "name": "그롬마쉬 헬스크림"
+      }
+    ],
+    "druid": [
+      {
+        "id": "moon_spark",
+        "name": "달빛섬광"
+      },
+      {
+        "id": "forest_blessing",
+        "name": "야생의 힘"
+      },
+      {
+        "id": "nature_wave",
+        "name": "별똥별"
+      },
+      {
+        "id": "ancient_warden",
+        "name": "숲의 수호령"
+      },
+      {
+        "id": "grove_choice",
+        "name": "자연의 징표"
+      },
+      {
+        "id": "return_to_earth",
+        "name": "자연화"
+      },
+      {
+        "id": "forest_soul",
+        "name": "숲의 영혼"
+      },
+      {
+        "id": "shape_guardian",
+        "name": "발톱의 드루이드"
+      },
+      {
+        "id": "wild_surge",
+        "name": "야생성"
+      },
+      {
+        "id": "fanged_bite",
+        "name": "물기"
+      },
+      {
+        "id": "fertile_land",
+        "name": "육성"
+      },
+      {
+        "id": "force_of_nature",
+        "name": "자연의 군대"
+      },
+      {
+        "id": "ancient_of_lore",
+        "name": "지식의 고대정령"
+      },
+      {
+        "id": "ancient_of_war",
+        "name": "산림의 용"
+      },
+      {
+        "id": "cenarius",
+        "name": "세나리우스"
+      }
+    ],
+    "priest": [
+      {
+        "id": "mental_glimpse",
+        "name": "마음의 눈"
+      },
+      {
+        "id": "mind_burst",
+        "name": "정신 분열"
+      },
+      {
+        "id": "shadow_lease",
+        "name": "암흑의 광기"
+      },
+      {
+        "id": "healing_circle",
+        "name": "치유의 마법진"
+      },
+      {
+        "id": "light_entity",
+        "name": "빛의 정령"
+      },
+      {
+        "id": "temple_guardian",
+        "name": "성전의 치유룡"
+      },
+      {
+        "id": "inner_light",
+        "name": "내면의 열정"
+      },
+      {
+        "id": "light_well",
+        "name": "묘역의 치유등"
+      },
+      {
+        "id": "shadow_healer",
+        "name": "아키나이 영혼사제"
+      },
+      {
+        "id": "mass_dispel",
+        "name": "대규모 무효화"
+      },
+      {
+        "id": "holy_flame",
+        "name": "신성한 불꽃"
+      },
+      {
+        "id": "shadowform",
+        "name": "어둠의 형상"
+      },
+      {
+        "id": "cabal_shadow_priest",
+        "name": "망자의 집행자"
+      },
+      {
+        "id": "mindgames",
+        "name": "심리 조작"
+      },
+      {
+        "id": "prophet_velen",
+        "name": "예언자 벨렌"
+      }
+    ],
+    "rogue": [
+      {
+        "id": "night_strike",
+        "name": "사악한 일격"
+      },
+      {
+        "id": "shadow_duelist",
+        "name": "SI:7 요원"
+      },
+      {
+        "id": "ambush_dagger",
+        "name": "전멸의 비수"
+      },
+      {
+        "id": "shadow_step",
+        "name": "그림자 밟기"
+      },
+      {
+        "id": "cold_blade",
+        "name": "냉혈"
+      },
+      {
+        "id": "smoke_veil",
+        "name": "은폐"
+      },
+      {
+        "id": "treachery",
+        "name": "배신"
+      },
+      {
+        "id": "bandit_leader",
+        "name": "도적단 두목"
+      },
+      {
+        "id": "blade_burst",
+        "name": "폭풍의 칼날"
+      },
+      {
+        "id": "skull_strike",
+        "name": "머리 후려치기"
+      },
+      {
+        "id": "masked_agent",
+        "name": "가면 요원"
+      },
+      {
+        "id": "preparation",
+        "name": "마음가짐"
+      },
+      {
+        "id": "patient_assassin",
+        "name": "망령 암살자"
+      },
+      {
+        "id": "kidnapper",
+        "name": "납치범"
+      },
+      {
+        "id": "edwin_vancleef",
+        "name": "그림자단 두목"
+      }
+    ],
+    "shaman": [
+      {
+        "id": "ancestral_renewal",
+        "name": "선인의 치유력"
+      },
+      {
+        "id": "lightning_debt",
+        "name": "번개 화살"
+      },
+      {
+        "id": "thunderstorm",
+        "name": "번개 폭풍"
+      },
+      {
+        "id": "storm_mace",
+        "name": "폭풍으로 벼려낸 도끼"
+      },
+      {
+        "id": "dust_wraith",
+        "name": "먼지 악령"
+      },
+      {
+        "id": "earth_shock",
+        "name": "대지 충격"
+      },
+      {
+        "id": "forked_bolt",
+        "name": "갈래 번개"
+      },
+      {
+        "id": "storm_elemental",
+        "name": "속박 풀린 정령"
+      },
+      {
+        "id": "lava_burst",
+        "name": "용암 폭발"
+      },
+      {
+        "id": "mana_tide",
+        "name": "마나 해일 토템"
+      },
+      {
+        "id": "ancestor_spirit",
+        "name": "고대의 영혼"
+      },
+      {
+        "id": "far_sight",
+        "name": "천리안"
+      },
+      {
+        "id": "doomhammer",
+        "name": "둠해머"
+      },
+      {
+        "id": "earth_elemental",
+        "name": "대지의 정령"
+      },
+      {
+        "id": "alakir",
+        "name": "바람의 군주 알아키르"
+      }
+    ],
+    "warlock": [
+      {
+        "id": "demon_pact",
+        "name": "희생의 서약"
+      },
+      {
+        "id": "blood_imp",
+        "name": "피의 임프"
+      },
+      {
+        "id": "overpower",
+        "name": "압도적인 힘"
+      },
+      {
+        "id": "demon_seek",
+        "name": "악마 감지"
+      },
+      {
+        "id": "demon_gate",
+        "name": "묘역의 문지기"
+      },
+      {
+        "id": "infernal_fire",
+        "name": "악마의 불꽃"
+      },
+      {
+        "id": "fel_guard",
+        "name": "지옥수호병"
+      },
+      {
+        "id": "void_devourer",
+        "name": "공허의 괴물"
+      },
+      {
+        "id": "shadow_flame",
+        "name": "암흑불길"
+      },
+      {
+        "id": "doom_guard",
+        "name": "파멸수호병"
+      },
+      {
+        "id": "soul_drain",
+        "name": "영혼 착취"
+      },
+      {
+        "id": "twisting_nether",
+        "name": "뒤틀린 황천"
+      },
+      {
+        "id": "bane_of_doom",
+        "name": "파멸의 저주"
+      },
+      {
+        "id": "pit_lord",
+        "name": "지옥의 군주"
+      },
+      {
+        "id": "lord_jaraxxus",
+        "name": "군주 자락서스"
+      }
+    ],
+    "hunter": [
+      {
+        "id": "double_volley",
+        "name": "일제 사격"
+      },
+      {
+        "id": "fire_trap",
+        "name": "폭발의 덫"
+      },
+      {
+        "id": "hunter_bow",
+        "name": "독수리뿔 장궁"
+      },
+      {
+        "id": "hidden_arrow",
+        "name": "치명적인 사격"
+      },
+      {
+        "id": "scavenger",
+        "name": "청소부 하이에나"
+      },
+      {
+        "id": "freeze_trap",
+        "name": "빙결의 덫"
+      },
+      {
+        "id": "hound_release",
+        "name": "개들을 풀어라"
+      },
+      {
+        "id": "misdirection",
+        "name": "눈속임"
+      },
+      {
+        "id": "highmane",
+        "name": "사바나 사자"
+      },
+      {
+        "id": "explosive_shot",
+        "name": "폭발 사격"
+      },
+      {
+        "id": "flare",
+        "name": "섬광"
+      },
+      {
+        "id": "bestial_wrath",
+        "name": "야수의 격노"
+      },
+      {
+        "id": "snake_trap",
+        "name": "뱀 덫"
+      },
+      {
+        "id": "gladiators_longbow",
+        "name": "검투사의 장궁"
+      },
+      {
+        "id": "king_krush",
+        "name": "왕 크루쉬"
+      }
+    ]
+  }
+}
