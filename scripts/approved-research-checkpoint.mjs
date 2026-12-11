@@ -28,6 +28,7 @@ const phaseArms = {
   pkb: ['P', 'K'],
   pkc: ['P', 'K'],
   pkk: ['P', 'K'],
+  pkv: ['P', 'K'],
   kn: ['K', 'N'],
   kt: ['K', 'T'],
   ktr: ['K', 'Trade'],

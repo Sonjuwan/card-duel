@@ -37,6 +37,7 @@ const studies={
   pkb:{seed:203107717,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   pkc:{seed:207207247,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   pkk:{seed:219909097,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
+  pkv:{seed:232609391,repeats:27,arms:['K','P'],contrasts:[['K','P']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -66,7 +67,7 @@ const shamanOpening=phase==='opening-shaman-b';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer||shamanOpening;
 const rootCoverage=phase==='prc';
 const legendaryClear=phase==='pkl'||pairedClear;
-const registeredOpponent={pkb:'B',pkc:'C',pkk:'K'}[phase];
+const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
 const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
 const naturalExposure=naturalClear||legendaryClear||opponentTransfer||incrementalClear;
@@ -103,6 +104,7 @@ if(registeredOpponent){
   const {fixedOpponent,deckSeedBase}=runs[0].plan.identity;
   assert.equal(fixedOpponent,registeredOpponent);
   assert.equal(deckSeedBase,202103941);
+  if(phase==='pkv')assert.equal(runs[0].plan.identity.minionSubstitutionsPerDeck,3);
   assert(rows.every(row=>row.opponentPolicy===fixedOpponent&&typeof row.opponentMulliganChanged==='boolean'));
   if(fixedOpponent!=='C')assert(rows.every(row=>row.sampleCalls===0&&row.sampleOutcomes===0));
   if(fixedOpponent!=='B')assert(rows.every(row=>!row.opponentMulliganChanged));
