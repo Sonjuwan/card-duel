@@ -172,7 +172,9 @@ test('timed removal research checks lasting value in the end-turn fallback',()=>
   assert.deepEqual(rankBotActions(view,approved,1,25,candidate)[0],{type:'endTurn'});
 
   const alias='equivalent_end_removal';
-  const renamed={...approved,[alias]:{...approved.overpower,id:alias,name:'동일한 턴 종료 제거 효과'}};
+  const timedSpell=approved.overpower;
+  assert(timedSpell.kind==='spell');
+  const renamed={...approved,[alias]:{...timedSpell,id:alias,name:'동일한 턴 종료 제거 효과'}};
   owner.hand[0].cardId=alias;
   state.players[0].hand.reverse();
   state.players[0].deck.reverse();
