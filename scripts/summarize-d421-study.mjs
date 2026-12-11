@@ -45,6 +45,7 @@ const studies={
   ptdc:{seed:297104419,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptdf:{seed:310905119,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfc:{seed:321309817,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
+  ptdfl:{seed:339807113,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfx:{seed:326606609,repeats:27,arms:['K','KF','TD','TF'],
     contrasts:[['TF','K'],['KF','K'],['TD','K'],['TF','TD'],['TF','KF']]},
   ptdx:{seed:306108377,repeats:27,arms:['K','P','TD','TO'],
@@ -84,7 +85,8 @@ const randomStartHoldout=phase==='prsd';
 const timedRemovalAgainstDrawPolicy=phase==='ptdc';
 const timedRemovalCross=phase==='ptdx';
 const timedFallbackCross=phase==='ptdfx';
-const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross;
+const timedFallbackLowOpening=phase==='ptdfl';
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross||timedFallbackLowOpening;
 const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
@@ -266,6 +268,10 @@ const groups=fixtures.map(fixture=>{
     opponent:fixture.opponent.heroClass,seats};
 });
 const standard=groups.filter(group=>group.deckStyle!=='miracle'&&!group.clearExposure);
+if(timedFallbackLowOpening){
+  assert.equal(runs[0].plan.identity.selectLowOpening,true);
+  assert(standard.every(group=>group.seats.some(seat=>seat.low)));
+}
 const clearExposure=groups.filter(group=>group.clearExposure);
 const miracle=groups.filter(group=>group.deckStyle==='miracle');
 assert.equal(standard.length,hasMiracle?64*runs.length:standardMatchups*repeats*runs.length);
@@ -355,6 +361,7 @@ const miracleCpu=hasMiracle?cpuMatched(miracleRows,group=>group.deckStyle==='mir
 const exposureCpu=hasClearExposure?cpuMatched(exposureRows,group=>group.clearExposure):null;
 const comparisons=Object.fromEntries(contrasts.map(contrast=>[contrast.join('-'),{
   standard:paired(standard,contrast),low:paired(standard,contrast,true),equalCpu:paired(standardCpu.groups,contrast),
+  ...(timedFallbackLowOpening?{lowEqualCpu:paired(standardCpu.groups,contrast,true)}:{}),
   matchups:Object.fromEntries([...matchups].map(([name,groups])=>[name,paired(groups,contrast)])),
   ...(hasMiracle?{miracle:paired(miracle,contrast),miracleEqualCpu:paired(miracleCpu.groups,contrast)}:{}),
   ...(naturalExposure?{naturalClear:paired(standard,contrast,'visible'),
@@ -439,14 +446,17 @@ const timedCrossGate=timedRemovalCross?{minGroups:420,minGain:.03,minEqualCpuGro
   minEqualCpuGain:.015,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const timedCrossComparison=comparisons['TD-P'];
 const timedFallbackGate=timedFallbackHoldout?{minGroups:timedFallbackCross?420:560,minGain:.04,minInterval:.02,minEqualCpuGroups:timedFallbackCross?380:500,
-  minEqualCpuGain:.02,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+  minEqualCpuGain:.02,maxCpuRatio:1.10,maxP95Ms:50,...(timedFallbackLowOpening?{minOverall:-.01}:{})}:undefined;
 const timedFallbackComparison=comparisons[timedFallbackCross?'TF-K':'TF-TD'];
+const timedFallbackPrimary=timedFallbackLowOpening?timedFallbackComparison.low:timedFallbackComparison?.standard;
+const timedFallbackEqualCpu=timedFallbackLowOpening?timedFallbackComparison.lowEqualCpu:timedFallbackComparison?.equalCpu;
 const meetsStudyThreshold=timedFallbackGate
-  ?timedFallbackComparison.standard.groups>=timedFallbackGate.minGroups
-    &&timedFallbackComparison.standard.delta>=timedFallbackGate.minGain
-    &&timedFallbackComparison.standard.interval[0]>timedFallbackGate.minInterval
-    &&timedFallbackComparison.equalCpu.groups>=timedFallbackGate.minEqualCpuGroups
-    &&timedFallbackComparison.equalCpu.delta>=timedFallbackGate.minEqualCpuGain
+  ?timedFallbackPrimary.groups>=timedFallbackGate.minGroups
+    &&timedFallbackPrimary.delta>=timedFallbackGate.minGain
+    &&timedFallbackPrimary.interval[0]>timedFallbackGate.minInterval
+    &&timedFallbackEqualCpu.groups>=timedFallbackGate.minEqualCpuGroups
+    &&timedFallbackEqualCpu.delta>=timedFallbackGate.minEqualCpuGain
+    &&(!timedFallbackLowOpening||timedFallbackComparison.standard.delta>=timedFallbackGate.minOverall)
     &&timing.TF.cpuSeconds<=timedFallbackGate.maxCpuRatio*timing[timedFallbackCross?'K':'TD'].cpuSeconds&&timing.TF.p95Ms<=timedFallbackGate.maxP95Ms
     &&opponentActivated
   :timedCrossGate
