@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','ptdfl','ptdflw','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','ptdfl','ptdflw','ptdfln','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -33,7 +33,8 @@ const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
 const timedFallbackLowSearchOpponent=phase==='ptdflw';
-const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent;
+const timedFallbackNativeDecks=phase==='ptdfln';
+const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent||timedFallbackNativeDecks;
 const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackLowOpening;
 const fixedOpponent=timedFallbackLowSearchOpponent?'W':timedFallbackAgainstDrawPolicy?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
@@ -51,7 +52,7 @@ const timedRemovalHoldout=phase==='ptd';
 const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy;
 if(timedFallbackDevelopment&&(mode!=='development'||repeats!==18||seedBase!==301707499))
   throw Error('Use the registered timed removal fallback development plan.');
-if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackLowSearchOpponent?355013873:timedFallbackLowOpening?339807113:timedFallbackAgainstDrawPolicy?321309817:310905119)))
+if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackNativeDecks?364907123:timedFallbackLowSearchOpponent?355013873:timedFallbackLowOpening?339807113:timedFallbackAgainstDrawPolicy?321309817:310905119)))
   throw Error('Use the registered timed removal fallback holdout.');
 if(timedRemoval&&!timedRemovalHoldout&&!timedFallbackStudy&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');
@@ -123,7 +124,7 @@ if(timedRemoval){
   const source=pool.cards.find(card=>pool.active.has(card.id)&&card.class==='warlock'&&canMarkOwnEndRemoval(card));
   if(!source)throw Error('The timed removal study needs an approved Warlock spell.');
   for(const [index,scene] of cases.entries()){
-    if(!scene.candidate.cards.includes(source.id)){
+    if(!timedFallbackNativeDecks&&!scene.candidate.cards.includes(source.id)){
       const slot=scene.candidate.cards.map((id,index)=>({index,card:pool.catalog[id]}))
         .filter(({card})=>card.kind==='spell'&&card.rarity!=='legendary')
         .sort((a,b)=>Math.abs(a.card.cost-source.cost)-Math.abs(b.card.cost-source.cost))[0];
@@ -202,6 +203,7 @@ const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
 const identity={pool:pool.info,mode,phase,seedBase,repeats,settings,regional:regional?.hash,
   ...(registered||timedFallbackAgainstDrawPolicy?{fixedOpponent,deckSeedBase}:{}),
   ...(timedFallbackLowOpening?{selectLowOpening:true}:{}),
+  ...(timedFallbackNativeDecks?{unmodifiedGeneratedDecks:true}:{}),
   runner:hash(Buffer.concat(['four-policy-pilot.ts','research-match.ts','research-pool.ts'].map(file=>readFileSync(new URL(file,import.meta.url))))),
   fixtures:hash(JSON.stringify(jobs)),miracle:miracleStatus};
 const planHash=hash(JSON.stringify(identity));
