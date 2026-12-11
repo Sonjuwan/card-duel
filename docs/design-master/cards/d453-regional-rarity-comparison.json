@@ -1,0 +1,19 @@
+{
+  "decisionId": "D453",
+  "taskId": "T196",
+  "scope": "설계 비교안 승인·실전 검증 대기",
+  "rule": "공용 카드 희귀도는 실전 성능과 효과의 성격을 함께 본다. 단독 사용의 안정성, 준비·연계가 만드는 추가 보상을 비교한다. 등급 이동만으로 공격력·생명력을 일괄 조정하지 않는다.",
+  "pairs": [
+    {
+      "region": "mountain_trade",
+      "rareToEpic": "alarm_bot",
+      "epicToRare": "wr1_glass_wing"
+    },
+    {
+      "region": "north",
+      "rareToEpic": "banner_captain",
+      "epicToRare": "wr1_gate_winch"
+    }
+  ],
+  "acceptance": "지역당 6/4/3/2 보존, 희귀·영웅 조우 레벨 15·20 및 등장 빈도 변화, 자동경보기의 손패 구성과 삼열대장의 양옆 배치 확인."
+}

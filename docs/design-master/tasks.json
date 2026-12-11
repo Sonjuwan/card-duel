@@ -5516,6 +5516,15 @@
       "title": "회전베기 세 대상 적용 및 갈래 번개 버프 설계",
       "doc": "cards/d450-class-card-placement.json",
       "acceptance": "회전베기 2코, 적 하수인 1~3기면 전원, 4기 이상이면 서로 다른 무작위 셋에게 각 2피해. 갈래 번개의 세부 명세는 승인 후 적용."
+    },
+    {
+      "id": "T196",
+      "decisionId": "D453",
+      "status": "REQUESTED",
+      "area": "공용 카드",
+      "title": "공체 고정·두 지역 희귀도 맞교환 비교",
+      "doc": "cards/d453-regional-rarity-comparison.json",
+      "acceptance": "지역당 6/4/3/2 보존, 희귀·영웅 조우 레벨 15·20 및 등장 빈도 변화, 자동경보기의 손패 구성과 삼열대장의 양옆 배치 확인."
     }
   ]
 }
