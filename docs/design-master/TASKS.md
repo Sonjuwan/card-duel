@@ -967,6 +967,8 @@ T180·T183–T188 · 코덱스 개발장 1 · `codex/t180-t183-t188-regional-boa
 
 T189 · D444 · VERIFIED · 호스팅 Windows에서 1.2.0 개발 결과를 읽고 판단을 바꾼 두 세대의 대진을 자동 실행했다. 기준 A를 유지한다. [검증 및 배포](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130)
 
+T189 후속 · 1.4.2 · 검증 중 · 코덱스 개발장 1 · `codex/ai-research-continuation` · 기준 기획 `207b71d`. 콤보의 불리한 시작 패 표본이 부족하면 기존 원장을 보존하며 진단을 이어간다.
+
 T180·T183–T188 · 정식 v0.410.0 공개 검증 [I270](verification/2026-12-11/v0410-regional-encounters/README.md)
 
 T190 · D445 · IN_PROGRESS · Windows DPAPI, 격리 API의 소급 저장·오프라인·재시작·업데이트·중복 방지를 확인했다. 실제 비공개 GitHub 저장소 검증은 미완료다. [검증 및 배포](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130)

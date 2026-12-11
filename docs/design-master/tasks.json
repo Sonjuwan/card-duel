@@ -5465,7 +5465,16 @@
         ]
       },
       "verification": "호스팅 Windows에서 1.2.0 개발 결과를 읽고 판단을 바꾼 두 세대의 대진을 자동 실행했다. 기준 A를 유지한다.",
-      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130"
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130",
+      "followUp": {
+        "title": "1.4.2 · 콤보 저점 진단으로 중간 종료 보완",
+        "status": "IN_PROGRESS",
+        "assignment": {
+          "workshop": "코덱스 개발장 1",
+          "branch": "codex/ai-research-continuation",
+          "designCommit": "207b71df2eba9040e41a99e694f1a699185ae263"
+        }
+      }
     },
     {
       "id": "T190",
