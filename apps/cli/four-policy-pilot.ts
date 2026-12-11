@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','opening-shaman-b','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -30,12 +30,13 @@ const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const faceReach=phase==='kreach';
 const aggroTempoCross=phase==='aggro-tempo-cross';
-const aggroOpening=phase==='aggro-opening-b';
+const shamanOpening=phase==='opening-shaman-b';
+const aggroOpening=phase==='aggro-opening-b'||shamanOpening;
 const legendaryClear=phase==='pkl'||pairedClear;
 const visibleClear=controlledClear||naturalClear||legendaryClear;
 const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear||faceReach||aggroTempoCross||aggroOpening;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
+const expectedRepeats=shamanOpening?288:aggroOpening?756:aggroTempoCross?432:legendaryClear?108:faceReach?54:lowFloorDepth||naturalClear?36:9;
 if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -50,7 +51,18 @@ const studyStyles=aggroTempoCross||aggroOpening?['aggression'] as const:styles;
 const studyOpponents=legendaryClear||aggroTempoCross||aggroOpening?['legendary'] as const:styles;
 type Fixture={id:string;seed:number;candidate:Deck;variant?:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;clearExposure?:true};
 const tempoSwap=aggroTempoCross?aggressionTempoSwap(pool):undefined;
+const shamanDecks=new Set<string>();
 function studyDeck(hero:HeroClass,style:DeckStyle,seed:number):Pick<Fixture,'candidate'|'variant'>{
+  if(shamanOpening){
+    for(let attempt=0;attempt<128;attempt++){
+      const candidate=planPolicy(hero,style,(seed+attempt*146239)>>>0);
+      const key=JSON.stringify([...candidate.cards].sort());
+      if(shamanDecks.has(key))continue;
+      shamanDecks.add(key);
+      return {candidate};
+    }
+    throw Error('Unable to generate a fresh shaman aggression deck.');
+  }
   if(!tempoSwap)return {candidate:planPolicy(hero,style,seed)};
   for(let attempt=0;attempt<64;attempt++){
     const candidate=planPolicy(hero,style,(seed+attempt*104729)>>>0);
@@ -75,10 +87,10 @@ const cases:Fixture[]=inherited
     Array.from({length:repeats},(_,repeat)=>{
       const opp=styles.indexOf(opponentStyle);
       const id=style+'/'+opponentStyle+'/'+repeat;
-      const ownHero=nineClasses?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
+      const ownHero=shamanOpening?'shaman':nineClasses?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
       const opponentRotation=aggroTempoCross||aggroOpening?Math.floor(repeat/HERO_CLASSES.length):1+opp;
       const opponentHero=nineClasses?HERO_CLASSES[(repeat+opponentRotation)%HERO_CLASSES.length]:opposingHeroes[opp];
-      const ownSeed=seedBase+index*991+(aggroOpening?repeat*196613:nineClasses?repeat*9349:0);
+      const ownSeed=seedBase+index*991+(shamanOpening?repeat*421061:aggroOpening?repeat*196613:nineClasses?repeat*9349:0);
       const opponentSeed=seedBase+opp*613+73+(aggroOpening?HERO_CLASSES.indexOf(opponentHero)*12647:nineClasses?repeat*12647:0);
       return {id,seed:(seedBase+Math.imul(index*studyOpponents.length*repeats+studyIndex*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
         ...studyDeck(ownHero,style,ownSeed),opponent:legendaryClear
