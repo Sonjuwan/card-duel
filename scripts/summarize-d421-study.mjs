@@ -42,6 +42,7 @@ const studies={
   peon:{seed:256806613,repeats:54,arms:['EOD','K'],contrasts:[['EOD','K']]},
   prsd:{seed:261107113,repeats:36,arms:['K','RS'],contrasts:[['RS','K']]},
   ptd:{seed:279502163,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
+  ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -73,6 +74,7 @@ const rootCoverage=phase==='prc';
 const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
 const randomStartHoldout=phase==='prsd';
 const timedRemovalHoldout=phase==='ptd';
+const temporaryReturnHoldout=phase==='ptr';
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
 const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
@@ -150,6 +152,11 @@ if(timedRemovalHoldout){
     &&!fixture.ownFeatured&&!fixture.featured));
   assert(rows.every(row=>row.sampleCalls===0&&Number.isSafeInteger(row.timedRemovalTurns)));
 }
+if(temporaryReturnHoldout){
+  assert(fixtures.every(fixture=>fixture.candidate.heroClass==='priest'&&fixture.candidate.cards.includes('shadow_lease')
+    &&!fixture.ownFeatured&&!fixture.featured));
+  assert(rows.every(row=>row.sampleCalls===0&&Number.isSafeInteger(row.temporaryReturnTurns)));
+}
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
   assert.equal(games?.length,arms.length*2);
@@ -207,6 +214,14 @@ const groups=fixtures.map(fixture=>{
         assert(candidate.firstDifference.turn>=1&&candidate.firstDifference.turn<=14);
       }else assert.equal(candidate.score,baseline.score);
     }
+    if(temporaryReturnHoldout){
+      const [baseline,candidate]=matched;
+      assert.equal(baseline.firstDifference,undefined);
+      if(candidate.firstDifference){
+        assert.equal(candidate.firstDifference.reason,'visible temporary control return');
+        assert(candidate.firstDifference.turn>=1&&candidate.firstDifference.turn<=14);
+      }else assert.equal(candidate.score,baseline.score);
+    }
     const exposed=matched[0].visibleClearTurns>0;
     if(naturalExposure){
       assert(matched.every(row=>Number.isSafeInteger(row.visibleClearTurns)&&row.visibleClearTurns>=0));
@@ -232,7 +247,7 @@ assert.equal(matchups.size,standardMatchups);
 for(const matchup of matchups.values()){
   assert.equal(matchup.length,repeats*runs.length);
   if(!hasMiracle){
-    assert.equal(new Set(matchup.map(group=>group.hero)).size,shamanOpening||timedRemovalHoldout?1:9);
+    assert.equal(new Set(matchup.map(group=>group.hero)).size,shamanOpening||timedRemovalHoldout||temporaryReturnHoldout?1:9);
     assert.equal(new Set(matchup.map(group=>group.opponent)).size,9);
   }
 }
@@ -283,6 +298,7 @@ function metrics(input){
     ...(randomStartHoldout?{randomStartExposedMatches:matches.filter(row=>row.randomStartTurns>0).length}:{}),
     ...(timedRemovalHoldout?{timedRemovalExposedMatches:matches.filter(row=>row.timedRemovalTurns>0).length,
       timedRemovalStartingSource:matches.filter(row=>row.startingHand.includes('overpower')).length}:{}),
+    ...(temporaryReturnHoldout?{temporaryReturnExposedMatches:matches.filter(row=>row.temporaryReturnTurns>0).length}:{}),
     ...(hasClearExposure||naturalExposure?{exposedMatches:matches.filter(row=>row.visibleClearTurns>0).length,
       visibleClearTurns:sum(matches.map(row=>row.visibleClearTurns))}: {})}];
   }));
@@ -384,7 +400,16 @@ const randomStartGate=randomStartHoldout?{minGroups:560,minGain:.015,minEqualCpu
 const timedRemovalComparison=comparisons['TD-K'];
 const timedRemovalGate=timedRemovalHoldout?{minGroups:560,minGain:.02,minEqualCpuGroups:500,minEqualCpuGain:.01,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
-const meetsStudyThreshold=timedRemovalGate
+const temporaryReturnComparison=comparisons['TR-K'];
+const temporaryReturnGate=temporaryReturnHoldout?{minGroups:560,minGain:.015,minEqualCpuGroups:500,minEqualCpuGain:.0075,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const meetsStudyThreshold=temporaryReturnGate
+  ?temporaryReturnComparison.standard.groups>=temporaryReturnGate.minGroups
+    &&temporaryReturnComparison.standard.delta>=temporaryReturnGate.minGain&&temporaryReturnComparison.standard.interval[0]>0
+    &&temporaryReturnComparison.equalCpu.groups>=temporaryReturnGate.minEqualCpuGroups
+    &&temporaryReturnComparison.equalCpu.delta>=temporaryReturnGate.minEqualCpuGain
+    &&timing.TR.cpuSeconds<=temporaryReturnGate.maxCpuRatio*timing.K.cpuSeconds&&timing.TR.p95Ms<=temporaryReturnGate.maxP95Ms
+  :timedRemovalGate
   ?timedRemovalComparison.standard.groups>=timedRemovalGate.minGroups
     &&timedRemovalComparison.standard.delta>=timedRemovalGate.minGain&&timedRemovalComparison.standard.interval[0]>0
     &&timedRemovalComparison.equalCpu.groups>=timedRemovalGate.minEqualCpuGroups
@@ -470,6 +495,7 @@ console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panel
   ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),...(ownEndDamage?{ownEndDamageGate}:{}),
   ...(randomStartHoldout?{randomStartGate}:{}),
   ...(timedRemovalHoldout?{timedRemovalGate}:{}),
+  ...(temporaryReturnHoldout?{temporaryReturnGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
