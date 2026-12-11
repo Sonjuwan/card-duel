@@ -965,11 +965,11 @@ T188 · D443 · VERIFIED · 큰 화면과 작은 가로 화면에서 9지역 전
 
 T180·T183–T188 · 코덱스 개발장 1 · `codex/t180-t183-t188-regional-boards` · 설계 `8e70e24`, 정식 v0.409.0 기준으로 통합 구현과 검증을 시작했다.
 
-T189 · D444 · IMPLEMENTING · [연구 시작] 한 번으로 기존 개발 결과를 읽고, 승인 범위에서 판단을 바꾼 새 후보를 세대별로 자동 생성·대전·평가한다. [다음 버전 명령](orders/2026-12-11-ai-continuous-candidates.md)
+T189 · D444 · VERIFIED · 호스팅 Windows에서 1.2.0 개발 결과를 읽고 판단을 바꾼 두 세대의 대진을 자동 실행했다. 기준 A를 유지한다. [검증 및 배포](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130)
 
 T180·T183–T188 · 정식 v0.410.0 공개 검증 [I270](verification/2026-12-11/v0410-regional-encounters/README.md)
 
-T190 · D445 · IMPLEMENTING · Windows 연구기는 사용자 승인 후 완료 실험별 결과를 지정한 비공개 GitHub 저장소에 자동 저장한다. 최초 연결 시 기존 결과도 동기화하며 오프라인 연구와 복구 후 중복 없는 전송을 지원한다. [통합 구현 명령](orders/2026-12-11-ai-private-github-sync.md)
+T190 · D445 · IN_PROGRESS · Windows DPAPI, 격리 API의 소급 저장·오프라인·재시작·업데이트·중복 방지를 확인했다. 실제 비공개 GitHub 저장소 검증은 미완료다. [검증 및 배포](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130)
 
 T191 · D446 · DESIGN_PENDING · 직업별 해금표·경험치 배분 설계.
 

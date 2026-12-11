@@ -141,3 +141,12 @@ RC의 초반 첫 행동별 탐색 배정 독립 대진을 11:02:55.177 KST에 2,
 독립 신규 832경기는 표준 384, 콤보 자연 192, 별도 저점 선별 256으로 구성했다. 후보 개선은 미판정이고 연구 기준 A를 유지한다. 정식 게임 AI 승격은 별도다. [항목별 상세 검증](https://github.com/Sonjuwan/card-duel/blob/98c95e6f10f2e074ee29671c9c6d3aac325b6534/docs/research/2026-12-11-combo-runtime.md)
 
 Windows 연구기 배포본의 SHA-256은 `1217ddb6e7f4da5f03bbb2e843f9247bb8ec309489a7aae3a979a5699bbdcce9`다. [공식 채널](https://github.com/Sonjuwan/card-duel/blob/codex/ai-combo-runtime/research-channel/latest.json) · [1.2.0 ZIP](https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.2.0.zip) · [1.1.1 최초 전환 CMD](https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/WAYRUNE-RESEARCH-TRANSITION.cmd)
+
+
+## 12-11 Windows 1.3.0
+
+연구 구현 `85fa7bc27fab85fa588686ffedbba9ce27646f99`, 배포 `0c3b4f873061d4b4890399185197932060db3364`. Windows 1.2.0 완료 결과를 보존하고 v0.39.0 승인 403종의 새 환경에서 판단을 바꾼 두 세대 384경기를 실행했다. 연구 기준 A를 유지한다. [연구 및 사용 기록](https://github.com/Sonjuwan/card-duel/blob/8cb927aecc798126cc28ae257f4599f5667281f6/docs/research/2026-12-11-private-github-sync.md)
+
+호스팅 Windows에서 DPAPI, 1.2.0 소급 저장, 1.3.1 시험 업데이트, 재연결·권한 거절·응답 유실·동시 쓰기를 검증했다. 격리 API의 결과 3건을 되읽어 일치했고 중복 커밋은 0건이었다. 실제 비공개 GitHub 저장소에 대한 쓰기·권한 회수 및 사용자 기기에서의 확인은 남아 있다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48804355175) · [시험 증거](https://github.com/Sonjuwan/card-duel/actions/runs/48804355175/artifacts/16534291424)
+
+ZIP SHA-256 `f7dfd9ec41251e97fa20909aacb7ceddc04fb2941417ed7017e30b4520426dcc`. [공식 업데이트 채널](https://github.com/Sonjuwan/card-duel/blob/codex/ai-combo-runtime/research-channel/latest.json)

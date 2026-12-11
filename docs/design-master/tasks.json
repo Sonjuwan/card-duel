@@ -5443,7 +5443,7 @@
     {
       "id": "T189",
       "decisionId": "D444",
-      "status": "IMPLEMENTING",
+      "status": "VERIFIED",
       "area": "Windows AI 연구기",
       "title": "기존 결과 기반 세대별 후보 자동 생성",
       "doc": "ai/d444-continuous-candidates.json",
@@ -5452,14 +5452,25 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/ai-private-sync",
         "designCommit": "19fc10eba4b734f5bb5a027e619d9c2f421b5ad9",
-        "status": "IMPLEMENTING",
+        "status": "VERIFIED",
         "scope": "기존 결과 기반 세대별 후보 자동 생성"
-      }
+      },
+      "implementation": {
+        "commit": "85fa7bc27fab85fa588686ffedbba9ce27646f99",
+        "branch": "codex/ai-private-sync",
+        "version": "1.3.0",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48804355175",
+          "https://github.com/Sonjuwan/card-duel/blob/8cb927aecc798126cc28ae257f4599f5667281f6/docs/research/2026-12-11-private-github-sync.md"
+        ]
+      },
+      "verification": "호스팅 Windows에서 1.2.0 개발 결과를 읽고 판단을 바꾼 두 세대의 대진을 자동 실행했다. 기준 A를 유지한다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130"
     },
     {
       "id": "T190",
       "decisionId": "D445",
-      "status": "IMPLEMENTING",
+      "status": "IN_PROGRESS",
       "area": "Windows AI 연구기",
       "title": "실험 결과 비공개 GitHub 자동 동기화",
       "doc": "ai/d445-github-sync.json",
@@ -5468,9 +5479,20 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/ai-private-sync",
         "designCommit": "19fc10eba4b734f5bb5a027e619d9c2f421b5ad9",
-        "status": "IMPLEMENTING",
+        "status": "IN_PROGRESS",
         "scope": "실험 결과 비공개 GitHub 자동 동기화"
-      }
+      },
+      "implementation": {
+        "commit": "85fa7bc27fab85fa588686ffedbba9ce27646f99",
+        "branch": "codex/ai-private-sync",
+        "version": "1.3.0",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48804355175",
+          "https://github.com/Sonjuwan/card-duel/blob/8cb927aecc798126cc28ae257f4599f5667281f6/docs/research/2026-12-11-private-github-sync.md"
+        ]
+      },
+      "verification": "Windows DPAPI, 격리 API의 소급 저장·오프라인·재시작·업데이트·중복 방지를 확인했다. 실제 비공개 GitHub 저장소 검증은 미완료다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130"
     },
     {
       "id": "T191",

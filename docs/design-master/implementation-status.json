@@ -4768,6 +4768,40 @@
           "사용자 Windows 실물과 디스크 부족 상황의 직접 시험",
           "콤보 후보의 저점 개선 입증과 승격"
         ]
+      },
+      "privateSyncAndGenerations": {
+        "state": "WINDOWS_HOSTED_AND_ISOLATED_REMOTE_VERIFIED",
+        "taskIds": [
+          "T189",
+          "T190"
+        ],
+        "orderCommit": "d441acff",
+        "designChecked": "0091b2b49d476f5d647325905adc736681c41eab",
+        "candidateCommit": "85fa7bc27fab85fa588686ffedbba9ce27646f99",
+        "candidateBranch": "codex/ai-private-sync",
+        "deploymentCommit": "0c3b4f873061d4b4890399185197932060db3364",
+        "deploymentBranch": "codex/ai-combo-runtime",
+        "researchVersion": "1.3.0",
+        "cardVersion": "v0.39.0",
+        "activeCards": 403,
+        "rulesVersion": "D421",
+        "windowsRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48804355175",
+        "windowsArtifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48804355175/artifacts/16534291424",
+        "windowsNewDevelopmentGames": 384,
+        "windowsLegacyGamesPreserved": 264,
+        "trialUpdaterVersion": "1.3.1",
+        "queueAfterUpdate": 2,
+        "isolatedVerifiedResults": 3,
+        "isolatedDuplicateCommits": 0,
+        "privateGitHubRepositoryVerified": false,
+        "promotion": "A_RETAINED",
+        "zipSha256": "f7dfd9ec41251e97fa20909aacb7ceddc04fb2941417ed7017e30b4520426dcc",
+        "manifestSha256": "2963c52d321f54d2041c6ea0fc8c346396d2fb193209f5c6ef301e08f5c48e39",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-130",
+        "pending": [
+          "승인된 실제 비공개 GitHub 저장소에서 연결, 커밋, 되읽기 및 권한 회수 시험",
+          "사용자 Windows 실기와 study-0006 원본"
+        ]
       }
     },
     {
