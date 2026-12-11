@@ -7,6 +7,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {setTimeout} from 'node:timers/promises';
 import {autonomousStatus,canResumeAutonomous} from './research-autonomous.ts';
 import {researchSync} from './research-github.mjs';
+import {officialCardSource,officialCardStatus,synchronizeOfficialCards} from './research-card-sync.ts';
 import {validateBudget} from './research-budget.mjs';
 import {installOnline,newerVersion,requestSavedStop,updateSource} from './research-online.mjs';
 
@@ -16,13 +17,13 @@ const script=readFileSync(new URL('research-ui-browser.js',import.meta.url));
 const program=JSON.parse(readFileSync(new URL('../../research-program.json',import.meta.url),'utf8')).version;
 const errorText=error=>error instanceof Error?error.message:String(error);
 
-export function startResearchUI({root=process.cwd(),session='wayrune-research-session',noOpen=false,source=updateSource(),resume,relaunch,syncOptions}={}){
+export function startResearchUI({root=process.cwd(),session='wayrune-research-session',noOpen=false,source=updateSource(),cardSource=officialCardSource(),resume,relaunch,syncOptions}={}){
   const progress=resolve(root,session),token=randomBytes(24).toString('hex'),lock=join(progress,'research.lock');
   const sync=researchSync(progress,syncOptions);
   const syncTimer=setInterval(()=>void sync.tick(),6000).unref();
   void sync.tick();
   const installLock=join(root,'research-install','online-update.lock');
-  let run,workerError='',stopQueued=false, notice='',updating=false,upgrade={state:'준비'};
+  let run,workerError='',stopQueued=false, notice='',updating=false,upgrade={state:'준비'},cardSyncing=false,cardSync={state:'idle'};
   function stop(){
     mkdirSync(progress,{recursive:true});
     if(run&&!existsSync(lock))stopQueued=true;
@@ -32,8 +33,8 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
     if(stopQueued&&existsSync(lock)){stopQueued=false;stop();}
   },100).unref();
   function start(budget){
-    if(run||existsSync(lock)||existsSync(installLock))throw Error('이 원장 또는 설치를 사용 중입니다.');
-    workerError='';stopQueued=false;
+    if(cardSyncing||run||existsSync(lock)||existsSync(installLock))throw Error('이 원장 또는 설치를 사용 중입니다.');
+    workerError='';stopQueued=false;notice='';
     const child=spawn(process.execPath,[launcher,'start',progress,String(budget.minutes??'unlimited'),String(budget.cpuMinutes),String(budget.experiments)],
       {cwd:root,windowsHide:true,stdio:['ignore','ignore','pipe']});
     const closed=new Promise(done=>child.once('close',done));
@@ -67,7 +68,11 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
         res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});res.end(script);return;
       }
       if(req.method==='GET'&&req.url==='/status'){
-        return json(200,{...autonomousStatus(progress),program,launching:!!run,workerError,notice,session:progress,updating,upgrade,sync:sync.status()});
+        return json(200,{...autonomousStatus(progress),program,launching:!!run,workerError,notice,session:progress,updating,upgrade,cardSyncing,cardSync,sync:sync.status()});
+      }
+      if(req.method==='GET'&&req.url==='/official-cards'){
+        try{return json(200,await officialCardStatus(progress,cardSource));}
+        catch(error){return json(502,{error:'공식 카드풀을 확인하지 못했습니다. '+errorText(error)});}
       }
       if(req.method==='GET'&&req.url==='/updates'){
         const info=await source.latest();
@@ -84,9 +89,22 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
         }catch(error){return json(400,{error:errorText(error)});}
       }
       if(req.url==='/github/retry'){void sync.tick();return json(202,{ok:true});}
+      if(req.url==='/official-cards/sync'){
+        if(cardSyncing||updating||upgrade.url||existsSync(installLock))return json(409,{error:'다른 업데이트 또는 동기화가 진행 중입니다.'});
+        cardSyncing=true;cardSync={state:'checking'};
+        void synchronizeOfficialCards(progress,cardSource,()=>{
+          cardSync={state:'saving'};
+          return savedResume();
+        }).then(result=>{
+          cardSync=result;
+          if(result.changed)notice='이전 대진을 보관했습니다. [연구 시작]을 누르면 새 카드풀의 기준선을 측정합니다.';
+        }).catch(error=>{cardSync={state:'error',error:'카드풀 동기화에 실패했습니다. '+errorText(error)};})
+          .finally(()=>{cardSyncing=false;});
+        return json(202,{ok:true});
+      }
       if(req.url==='/stop'){stop();return json(202,{ok:true});}
       if(req.url==='/update'){
-        if(updating||upgrade.url)return json(409,{error:'이미 업데이트를 요청했습니다.'});
+        if(cardSyncing||updating||upgrade.url)return json(409,{error:'이미 업데이트를 요청했습니다.'});
         updating=true;upgrade={state:'확인 중'};
         void installOnline({root,session:progress,current:program,source,quiesce:savedResume,launcher:relaunch,progress:state=>{upgrade={state};}})
           .then(({version,url})=>{upgrade={state:'완료',version,url};setTimeout(15000,null,{ref:false}).then(()=>server.close());})
@@ -94,7 +112,7 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
         return json(202,{ok:true});
       }
       if(req.url==='/start'){
-        if(updating||upgrade.url||run||existsSync(lock)||existsSync(installLock))return json(409,{error:'이 원장을 사용 중입니다.'});
+        if(cardSyncing||updating||upgrade.url||run||existsSync(lock)||existsSync(installLock))return json(409,{error:'이 원장을 사용 중입니다.'});
         let body='';
         for await(const chunk of req){body+=chunk;if(body.length>2048)return json(413,{error:'요청이 너무 큽니다.'});}
         let budget;

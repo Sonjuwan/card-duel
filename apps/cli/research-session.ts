@@ -24,6 +24,9 @@ const load=(root:string,id:string)=>read<Env>(join(dir(root,id),'environment.jso
 const pathFor=(folder:string)=>({catalog:join(folder,'catalog.json'),roster:join(folder,'roster.json')});
 const current=(root:string)=>existsSync(join(root,'active-pool.json'))?read<{id:string}>(join(root,'active-pool.json')).id:undefined;
 
+export const officialPoolSourcePrefix='official-pool:';
+export const isOfficialPoolTransition=(source?:string)=>source?.startsWith(officialPoolSourcePrefix)??false;
+
 export function selectPool(root:string,pool:ResearchPool,inventory?:Inventory,source?:string,underLease=false){
   if(!underLease&&existsSync(join(root,'research.lock')))throw Error('Stop research before changing the active card environment.');
   const previous=current(root),folder=dir(root,pool.id),paths=pathFor(folder);

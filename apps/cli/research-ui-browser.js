@@ -17,10 +17,11 @@ async function update(){
     const p=status.progress??{},active=status.running||status.launching;
     if(status.upgrade.url){location.assign(status.upgrade.url);return;}
     if(status.upgrade.state!=='준비')write('update-state',status.upgrade.error??status.upgrade.state);
-    byId('update').disabled=status.updating;
+    byId('update').disabled=status.updating||status.cardSyncing;
+    showOfficialCards(status);
     write('pool',`프로그램 ${status.program} · 승인 카드 ${status.approved.version} · ${status.approved.activeCards}종`);
     write('status',active?'실행 중':status.state);
-    byId('start').disabled=active||status.updating;byId('stop').disabled=!active;
+    byId('start').disabled=active||status.updating||status.cardSyncing;byId('stop').disabled=!active;
     write('error',status.workerError);
     write('current',p.current?`${p.current} · ${p.caption??''}${p.source?.generation?' · 세대 '+p.source.generation+' · 부모 '+(p.parent??'기준 B'):''}`:'대기');
     byId('games').max=p.total||1;byId('games').value=p.stored||0;
@@ -87,6 +88,36 @@ byId('update').addEventListener('click',async()=>{
   byId('update').disabled=true;
   try{await send('/update',{});}catch(error){write('update-state',error.message);byId('update').disabled=false;}
 });
+let officialCardStatus={};
+const officialCardMessages={
+  current:'최신 정식 카드풀을 사용 중입니다.',available:'새 카드풀이 있습니다. 연구가 실행 중이면 완료한 경기까지 저장한 뒤 전환합니다.',
+  pending:'최신 정식 배포용 연구 카드풀이 게시되면 동기화할 수 있습니다.',
+  incompatible:'이 카드풀은 새 연구기 버전이 필요합니다. [업데이트]에서 확인하세요.',
+  older:'현재 연구 카드 버전이 더 높습니다.',
+  checking:'정식 배포와 카드 파일을 확인 중입니다.',saving:'진행 중인 연구를 저장하는 중입니다.',
+};
+function showOfficialCards(status){
+  const result=status.cardSync?.state==='idle'?officialCardStatus:(status.cardSync??officialCardStatus);
+  const source=result.gameVersion?' · 정식 게임 '+result.gameVersion+(result.cardVersion?' / 카드 '+result.cardVersion:''):'';
+  write('official-card-versions','연구 카드 '+status.approved.version+source);
+  const message=result.changed?'새 카드풀을 적용했습니다. [연구 시작]으로 새 기준선을 측정하세요.':
+    result.error??officialCardMessages[result.state]??'공식 카드풀을 확인하는 중입니다.';
+  write('official-card-state',message);
+  byId('official-card-sync').disabled=status.cardSyncing||status.updating;
+}
+async function checkOfficialCards(){
+  try{
+    const response=await fetch('/official-cards'),info=await response.json();
+    if(!response.ok)throw Error(info.error);
+    officialCardStatus=info;
+  }catch(error){officialCardStatus={state:'error',error:error.message};}
+  await update();
+}
+byId('official-card-sync').addEventListener('click',async()=>{
+  byId('official-card-sync').disabled=true;
+  try{await send('/official-cards/sync',{});}
+  catch(error){write('official-card-state',error.message);byId('official-card-sync').disabled=false;}
+});
 let connectionError='';
 function showGitHub(sync){
   if(!sync)return;
@@ -118,4 +149,4 @@ byId('github-form').addEventListener('submit',async event=>{
   finally{form.elements.credential.value='';byId('github-save').disabled=false;}
 });
 byId('github-retry').addEventListener('click',()=>send('/github/retry',{}).catch(error=>write('github-error',error.message)));
-selectedDuration();update();checkUpdate();setInterval(update,800);
+selectedDuration();update();checkUpdate();checkOfficialCards();setInterval(update,800);

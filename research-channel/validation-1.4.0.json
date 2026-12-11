@@ -1,0 +1,11 @@
+{
+  "version": "1.4.0",
+  "changes": [
+    "최신 정식 게임과 대조한 승인 카드풀을 버튼으로 동기화",
+    "이전 대진을 저장하고 새 카드풀에서 기준선을 별도로 시작",
+    "같은 카드풀의 연구, 비공개 GitHub 연결과 대기열 보존"
+  ],
+  "zipSha256": "09babcc3f7404746df9e82cd19f6b08662b4097f267a12a6cfda2f276f6c0d38",
+  "manifestSha256": "8bca2b4b3133fb8b64b4adf901ccc61c06a414bf01307a08dff15a16bdc8c04b",
+  "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.4.0.zip"
+}

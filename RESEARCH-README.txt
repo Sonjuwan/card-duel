@@ -46,3 +46,11 @@ With the v0.39.0 card pool the 1.2.0 journal stays in its original directory.
 [연구 시작] starts or resumes the compatible campaign. Verified old
 development results can seed a new judgment candidate. Independent results
 and seeds are excluded from candidate tuning, and promotion remains separate.
+
+
+Official card pool: use [최신 정식 카드 동기화] to check the live official
+game against the approved published card manifest. Matching pools keep
+running. For a new compatible pool the dashboard saves the active match
+journal and selects a separate environment. Press [연구 시작] to measure
+the new A/B/C/D baseline. The previous environment and its GitHub results
+stay available. Use [업데이트] when the new card pool needs a newer rules engine.

@@ -189,11 +189,14 @@ export function bundleResearch(study){
   }
   if(journal.digest('hex')!==result.journalHash)throw Error(id+'의 원장 해시가 일치하지 않습니다.');
   const change=plan.decision.tuning;
+  const official=typeof plan.officialPoolSource==='string'?
+    plan.officialPoolSource.match(/^official-pool:(v\d+\.\d+\.\d+):([a-f0-9]{40}):([a-f0-9]{64})$/):null;
   const payload={
     schema:1,experimentId:digest(JSON.stringify([env,campaign,hash])),study:id,campaign,mode:word(plan.mode),
     environment:{id:env,poolVersion:word(plan.cardVersion??info.version),program:word(plan.programVersion),environmentProgram:word(info.programVersion),
       rulesVersion:word(plan.rulesVersion??(plan.settings?.profile===2?'D421':null)),
-      catalogHash:word(plan.pool.catalogHash),rosterHash:word(plan.pool.rosterHash),rulesHash:word(plan.pool.rulesHash),policyHash:word(plan.pool.policyHash),runnerHash:word(plan.runnerHash??(metadata?.pool?.id===env?metadata.runner:null))},
+      catalogHash:word(plan.pool.catalogHash),rosterHash:word(plan.pool.rosterHash),rulesHash:word(plan.pool.rulesHash),policyHash:word(plan.pool.policyHash),runnerHash:word(plan.runnerHash??(metadata?.pool?.id===env?metadata.runner:null)),
+      ...(official?{officialGameVersion:official[1],officialSourceCommit:official[2],officialBuild:official[3]}:{})},
     lineage:{parentStudy:word(plan.decision.parent?.id??plan.parentId),parentJournalHash:word(plan.decision.parent?.journal??plan.previousJournal),
       parentCandidate:word(plan.decision.parent?.hash),candidateHash:word(plan.decision.candidateHash),generation:number(plan.decision.generation)},
     judgment:{kind:word(plan.decision.kind),candidate:word(plan.decision.candidate),reason:plain(plan.decision.reason),

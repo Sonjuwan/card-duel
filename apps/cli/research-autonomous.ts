@@ -14,7 +14,7 @@ import {runResearchMatch,settings} from './research-match.ts';
 import type {Arm} from './research-match.ts';
 import {analyze,compare} from './research-evidence.ts';
 import type {Batch,Match} from './research-evidence.ts';
-import {atomic,selectPool} from './research-session.ts';
+import {atomic,isOfficialPoolTransition,selectPool} from './research-session.ts';
 import {chooseTuning} from './research-tuning.ts';
 import {candidates,captions,choose,gate,judge,source} from './research-planner.ts';
 import type {Decision,Estimate,Finding} from './research-planner.ts';
@@ -25,6 +25,8 @@ const homeHeroes=['hunter','druid','priest','warlock'] as const;
 const awayHeroes=['rogue','paladin','warrior','mage'] as const;
 const transposedHeroes=['shaman','hunter','mage','druid'] as const;
 const scienceVersion=3;
+// 1.4.0 adds official pool selection without changing the existing v3 games or plan format.
+const compatibleV130='a4098278d5d95b2cfd724b07f8a7e573f15a875c6933a9f90d17e80f5d41d996';
 const density={baseline:1,replay:2,extend:4,deck:2,cross:2,transfer:4,independent:16,tune:1,confirm:16};
 const forecastMicros=2_000_000; // Conservative allowance, actual use governs stopping.
 const gameVersion='v0.410.0';
@@ -34,7 +36,7 @@ type Plan={version:number;id:string;parentId:string|null;source:string;hash:stri
   pool:{id:string;catalogHash:string;rosterHash:string;rulesHash:string;policyHash:string}; fixture:Fixture[];
   cells:{cell:string;arm:Arm;useVariant:boolean}[];mode:'development'|'independent';baseline:'A';opponent:'A';
   settings:typeof settings;gate:typeof gate;stopConditions:readonly string[];expectedGames:number;expectedCpuMicros:number;
-  startBudget:Budget;programVersion?:string;cardVersion?:string;runnerHash?:string;rulesVersion?:string;previousJournal?:string; replay?:{parent:string;game:number};};
+  startBudget:Budget;programVersion?:string;cardVersion?:string;runnerHash?:string;rulesVersion?:string;officialPoolSource?:string;previousJournal?:string; replay?:{parent:string;game:number};};
 type Summary=Finding & {id:string;parentId:string|null;planHash:string;journalHash:string;endedAt:string;startedAt:string;
   decision:Decision;newGames:number;reused:number;cpuMicros:number;elapsedMs:number;verdict:string;policy:'A';
   parentChange?:Match['firstDifference']|null;firstChange:Match['firstDifference']|null;cohorts:Record<string,unknown>;contrasts:Record<string,Estimate>;crossInteraction:number|null;replay:unknown;};
@@ -45,6 +47,10 @@ const poolIdentity=(pool:ResearchPool)=>({id:pool.id,catalogHash:pool.info.catal
 function runnerIdentity(){
   const names=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts','research-pool.ts','research-decks.ts','research-budget.mjs','research-tuning.ts'];
   return hash(Buffer.concat(names.map(name=>readFileSync(new URL(name,import.meta.url)))));
+}
+function matchingCampaign(campaign:Campaign,pool:ResearchPool,runner=runnerIdentity()){
+  return campaign.version===scienceVersion&&(campaign.runner===runner||campaign.runner===compatibleV130)
+    &&JSON.stringify(campaign.pool)===JSON.stringify(poolIdentity(pool));
 }
 function savedFolder(root:string,id:string){return join(root,'environments',id);}
 function workFolder(root:string,id:string){return join(savedFolder(root,id),'autonomous-v3');}
@@ -263,8 +269,7 @@ export function canResumeAutonomous(root:string){
   if(!existsSync(config))return false;
   const campaign=read<Campaign>(config);
   const pool=readPool(paths(root,id));
-  return campaign.version===scienceVersion&&campaign.runner===runnerIdentity()
-    &&JSON.stringify(campaign.pool)===JSON.stringify(poolIdentity(pool));
+  return matchingCampaign(campaign,pool);
 }
 export function autonomousStatus(root:string){
   const pointer=join(root,'active-pool.json');
@@ -298,14 +303,14 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
     const ready=Object.values(saved.decks).filter(item=>item.state==='ready').map(item=>item.deck);
     const work=workFolder(root,pool.id);
     mkdirSync(work,{recursive:true});
-    const config=join(work,'campaign.json');
+    const config=join(work,'campaign.json'),runner=runnerIdentity();
     if(!existsSync(config)){
-      const legacy=previousCampaign(root);
-      atomic(config,{version:scienceVersion,pool:poolIdentity(pool),seedRoot:randomInt(1,0x100000000),runner:runnerIdentity(),
+      const legacy=isOfficialPoolTransition(saved.source)?undefined:previousCampaign(root);
+      atomic(config,{version:scienceVersion,pool:poolIdentity(pool),seedRoot:randomInt(1,0x100000000),runner,
         ...(legacy?{legacyPool:legacy.id,legacyCount:legacy.reports.length}:{})} satisfies Campaign);
     }
     const campaign=read<Campaign>(config);
-    if(campaign.version!==scienceVersion||campaign.runner!==runnerIdentity()||JSON.stringify(campaign.pool)!==JSON.stringify(poolIdentity(pool)))
+    if(!matchingCampaign(campaign,pool,runner))
       throw Error('실험 코드가 달라졌습니다. 원장을 이어가려면 이전 프로그램으로 돌아가세요.');
     const start=performance.now(),cpu=process.threadCpuUsage();
     const legacy=campaign.legacyPool?previousCampaign(root,campaign.legacyPool):undefined;
@@ -341,7 +346,8 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
         }
         const frozen={version:scienceVersion,id,parentId:next.parent?.id??parent?.id??null,source,decision:next,createdAt:new Date().toISOString(),
           pool:campaign.pool,fixture,cells,startBudget:budget,mode:next.kind==='independent'||next.kind==='confirm'?'independent':'development',
-          programVersion:pool.info.programVersion,cardVersion:pool.info.version,runnerHash:campaign.runner,rulesVersion:'D421',
+          programVersion:pool.info.programVersion,cardVersion:pool.info.version,runnerHash:runner,rulesVersion:'D421',
+          ...(isOfficialPoolTransition(saved.source)?{officialPoolSource:saved.source}:{}),
           baseline:'A',opponent:'A',settings,gate,expectedGames,expectedCpuMicros:expectedGames*forecastMicros,
           stopConditions:['사용자 저장 중지','경과 시간 한도','CPU 한도','이번 실행의 실험 한도'],
           previousJournal:next.parent?.journal??parent?.journalHash,
