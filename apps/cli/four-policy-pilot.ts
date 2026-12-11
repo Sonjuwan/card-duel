@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','ptdfx','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -32,7 +32,8 @@ const deeperOpponent=phase==='pkw';
 const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207247},pkk:{arm:'K',seed:219909097}} as const;
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
-const timedFallbackAgainstDrawPolicy=phase==='ptdfc';
+const timedFallbackCross=phase==='ptdfx';
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross;
 const fixedOpponent=timedFallbackAgainstDrawPolicy?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
 if(ownEndDevelopment&&(mode!=='development'||repeats!==9||seedBase!==228104279))throw Error('Use the registered own-end development plan.');
@@ -49,7 +50,8 @@ const timedRemovalHoldout=phase==='ptd';
 const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy;
 if(timedFallbackDevelopment&&(mode!=='development'||repeats!==18||seedBase!==301707499))
   throw Error('Use the registered timed removal fallback development plan.');
-if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackAgainstDrawPolicy?321309817:310905119)))
+if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==(timedFallbackCross?27:36)
+    ||seedBase!==(timedFallbackCross?326606609:timedFallbackAgainstDrawPolicy?321309817:310905119)))
   throw Error('Use the registered timed removal fallback holdout.');
 if(timedRemoval&&!timedRemovalHoldout&&!timedFallbackStudy&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');
@@ -67,7 +69,7 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=timedFallbackStudy?['TD','TF']:timedRemoval?['K','TD']:ownEndDamage?['K','EOD']:ownEndDevelopment?['K','EO']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
+const selectedArms:readonly Arm[]=timedFallbackCross?['K','KF','TD','TF']:timedFallbackStudy?['TD','TF']:timedRemoval?['K','TD']:ownEndDamage?['K','EOD']:ownEndDevelopment?['K','EO']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;ownFeatured?:string;clearExposure?:true};
@@ -221,7 +223,7 @@ try {
   reused=rows.length;
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
     const {scene,seat,arm,deck,cell}=jobs[index];
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural,timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy,timedFallbackStudy),
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural,timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy,timedFallbackCross?'cross':timedFallbackStudy),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
@@ -260,7 +262,7 @@ function compare(next:string,previous:string,input:Row[],low=false){
     interval:delta===null?null:[Math.max(-1,delta-radius),Math.min(1,delta+radius)]};
 }
 const contrasts=mode==='deck'?[['S10','S00']]:mode==='cross'?[['S01','S00'],['S10','S00'],['S11','S10'],['S11','S01']]
-  :timedRemoval?[['TD','K']]:ownEndDamage?[['EOD','K']]:ownEndDevelopment?[['EO','K']]:phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:visibleClear?[['K','P']]
+  :timedFallbackCross?[['TF','K'],['KF','K'],['TD','K'],['TF','TD'],['TF','KF']]:timedRemoval?[['TD','K']]:ownEndDamage?[['EOD','K']]:ownEndDevelopment?[['EO','K']]:phase==='ap'?[['P','A']]:phase==='pw'?[['W','P']]:lowFloorDepth?[['Y','P']]:visibleClear?[['K','P']]
   :[['B','A'],['C','A'],['D','B'],['D','C']];
 const comparisons=contrasts.filter(([a,b])=>cells[a]&&cells[b]).map(([a,b])=>({
   ...compare(a,b,rows),low:compare(a,b,rows,true),cpu:compare(a,b,commonRows),
