@@ -17,6 +17,11 @@ export function canMarkOwnEndRemoval(card: Card | undefined): boolean {
     effect.kind==='deferredDestroy'&&effect.target==='chosen'&&effect.timing==='endTurn'&&!effect.condition));
 }
 
+export function canBorrowAnOpponentMinion(card: Card | undefined): boolean {
+  return card?.kind==='spell'&&Boolean(card.effects?.some(effect=>
+    effect.kind==='temporaryControl'&&effect.target==='chosen'&&!effect.condition));
+}
+
 export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
   const hand=view.self.hand, fixed=view.self.featuredOpeningId;
   const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;

@@ -6,22 +6,23 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'EO'|'EOD'|'TD';
+export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'EO'|'EOD'|'TD'|'TR';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const deeperOpening=arm==='W'&&view.phase==='playing'&&view.turn<=14;
   const common={nodeLimit:deeperOpening?72:settings.nodes,responseLimit:0,policyVersion:settings.profile,
-    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='EO'||arm==='EOD'||arm==='TD'?{endTurnD421:true}:{})} as const;
+    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='EO'||arm==='EOD'||arm==='TD'||arm==='TR'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P'||arm==='W')return common;
   if(arm==='K')return {...common,research:{visibleOpponentStartClear:true}};
   if(arm==='EO'||arm==='EOD')return {...common,research:{visibleOpponentStartClear:true,visibleOwnEndBoard:arm==='EOD'?'damage':'all'}};
   if(arm==='TD')return {...common,research:{visibleOpponentStartClear:true,visibleOwnEndBoard:'timed'}};
+  if(arm==='TR')return {...common,research:{visibleOpponentStartClear:true,visibleOwnEndBoard:'return'}};
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false,opponentPolicy:'A'|'B'|'C'|'D'|'K'|'W'='A', ownFeatured?:string,trackOwnEndDamage=false,trackTimedRemoval=false,trackTemporaryReturn=false) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -39,6 +40,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const clearTurns=new Set<number>();
   const ownEndTurns=ownFeatured||trackOwnEndDamage?new Set<number>():undefined;
   const timedRemovalTurns=trackTimedRemoval||(ownFeatured&&canMarkOwnEndRemoval(pool.catalog[ownFeatured]))?new Set<number>():undefined;
+  const temporaryReturnTurns=trackTemporaryReturn?new Set<number>():undefined;
   const opponentClearTurns=opponentPolicy==='K'?new Set<number>():undefined;
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
   let opponentMulliganChanged=false;
@@ -66,14 +68,16 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
       times.push(elapsed);opportunities++;
       if(timedRemovalTurns&&view.phase==='playing'&&view.turn<=14
           &&view.self.board.some(unit=>unit.destroyAtEndOf?.includes(actor)))timedRemovalTurns.add(view.turn);
+      if(temporaryReturnTurns&&view.phase==='playing'&&view.turn<=14
+          &&view.self.board.some(unit=>unit.returnController===1-actor))temporaryReturnTurns.add(view.turn);
       if(ownEndTurns&&view.phase==='playing'&&view.turn<=14&&!view.choicePending&&view.opponent.secretCount===0
           &&view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(pool.catalog[unit.cardId],trackOwnEndDamage?'damage':'all')))ownEndTurns.add(view.turn);
       if(arm!=='A'&&!firstDifference){
         const diagnosticStart=process.threadCpuUsage();
-        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,ownFeatured||trackOwnEndDamage||trackTimedRemoval?'K':'A',decks[actor],undefined,endTurnD421))[0];
+        const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,ownFeatured||trackOwnEndDamage||trackTimedRemoval||trackTemporaryReturn?'K':'A',decks[actor],undefined,endTurnD421))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='EO'?'visible own end-turn effects':mode==='EOD'?'visible own end-turn damage':mode==='TD'?'visible own timed removal':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='EO'?'visible own end-turn effects':mode==='EOD'?'visible own end-turn damage':mode==='TD'?'visible own timed removal':mode==='TR'?'visible temporary control return':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
       }
     }
     for(const decision of decisions){
@@ -91,5 +95,6 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     ...(opponentClearTurns?{opponentClearTurns:opponentClearTurns.size}:{}),
     ...(ownEndTurns?{ownEndTurns:ownEndTurns.size}:{}),
     ...(timedRemovalTurns?{timedRemovalTurns:timedRemovalTurns.size}:{}),
+    ...(temporaryReturnTurns?{temporaryReturnTurns:temporaryReturnTurns.size}:{}),
     sampleCalls,sampleOutcomes,firstDifference,times,...(trackClearExposure?{visibleClearTurns:clearTurns.size}:{}),cpuMicros:user+system-diagnosticCpu};
 }

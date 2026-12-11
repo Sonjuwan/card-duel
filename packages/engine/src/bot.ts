@@ -1,4 +1,4 @@
-import {canMarkOwnEndRemoval,drawSamples,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {canBorrowAnOpponentMinion,canMarkOwnEndRemoval,drawSamples,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -249,18 +249,28 @@ function projectedOpponentStartBoard(position: GameState, actor: PlayerId): Game
   ]};
 }
 
-function projectedOwnEndBoard(position: GameState, actor: PlayerId, kind: 'all'|'damage'|'timed'): GameState | undefined {
-  const owner = position.players[actor], enemy = position.players[1 - actor];
+function projectedOwnEndBoard(position: GameState, actor: PlayerId, kind: 'all'|'damage'|'timed'|'return'): GameState | undefined {
+  const opponent=actor===0?1:0;
+  const owner = position.players[actor], enemy = position.players[opponent];
   if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice
       || owner.secrets.length || enemy.secrets.length || !enemy.deck.length) return;
-  if (kind === 'timed') {
-    if (!owner.board.some(unit => unit.destroyAtEndOf?.includes(actor))
-        || enemy.board.some(unit => unit.destroyAtEndOf?.includes(actor)) || enemy.prairieMark) return;
-    if (position.players.some(player => player.board.some(unit => {
+  if (kind === 'timed'||kind==='return') {
+    const hasStart=(unit: GameState['players'][PlayerId]['board'][number])=>{
       const card=position.catalog[unit.cardId];
-      return unit.returnController!==undefined || unit.destroyAtStartOf?.includes((1-actor) as PlayerId)
-        || (!unit.silenced && card?.kind==='minion' && (card.endTurn?.length || card.endAnyTurn?.length));
-    }))) return;
+      return !unit.silenced&&card?.kind==='minion'&&!!card.startTurn?.length;
+    };
+    const relevant=kind==='timed'
+      ?owner.board.some(unit=>unit.destroyAtEndOf?.includes(actor))
+      :owner.board.some(unit=>unit.returnController===opponent);
+    if(!relevant||enemy.prairieMark
+      ||enemy.board.some(unit=>unit.destroyAtEndOf?.includes(actor)||unit.returnController!==undefined)
+      ||position.players.some(player=>player.board.some(unit=>{
+        const card=position.catalog[unit.cardId];
+        return unit.destroyAtStartOf?.includes(opponent)
+          ||(!unit.silenced&&card?.kind==='minion'&&(card.endTurn?.length||card.endAnyTurn?.length))
+          ||(kind==='timed'?unit.returnController!==undefined:
+            unit.destroyAtEndOf?.includes(actor)||(unit.returnController===opponent&&hasStart(unit)));
+      })))return;
   } else if (!owner.board.some(unit => !unit.silenced && hasKnownOwnEndBoardEffect(position.catalog[unit.cardId],kind))) return;
   if (kind === 'damage' && owner.board.some(unit => {
     const card = position.catalog[unit.cardId];
@@ -278,7 +288,8 @@ function projectedOwnEndBoard(position: GameState, actor: PlayerId, kind: 'all'|
   const project = (id: PlayerId): GameState['players'][PlayerId] => {
     const before = position.players[id], result = after.players[id];
     const board = id === actor ? result.board : result.board.map(unit => ({
-      ...unit, attacksRemaining: before.board.find(previous => previous.instanceId === unit.instanceId)?.attacksRemaining ?? 0,
+      ...unit, attacksRemaining: before.board.find(previous => previous.instanceId === unit.instanceId)?.attacksRemaining
+        ?? (kind==='return'?unit.attacksRemaining:0),
     }));
     return { ...before, board, health: result.health, armor: result.armor };
   };
@@ -299,6 +310,9 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     && (ownEndKind==='timed'
       ?view.self.board.some(unit=>unit.destroyAtEndOf?.includes(actor))
         ||view.self.hand.some(item=>canMarkOwnEndRemoval(s.catalog[item.cardId]))
+      :ownEndKind==='return'
+      ?view.self.board.some(unit=>unit.returnController===1-actor)
+        ||view.self.hand.some(item=>canBorrowAnOpponentMinion(s.catalog[item.cardId]))
       :view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(s.catalog[unit.cardId],ownEndKind))
         ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId],ownEndKind)));
   const positionValue=(position:GameState)=>{
