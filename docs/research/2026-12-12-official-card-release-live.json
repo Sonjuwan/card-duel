@@ -1,0 +1,16 @@
+{
+  "installed": "1.4.1",
+  "liveChannel": true,
+  "official": {
+    "gameVersion": "v0.411.0",
+    "cardVersion": "v0.40.0",
+    "state": "current"
+  },
+  "verifiedTransition": {
+    "from": "v0.39.0",
+    "to": "v0.40.0",
+    "changedDefinitions": 53,
+    "cardSha256": "16b35840caadfaab40568298c6e9b346bdcc10be8bbf2a5a4f2b1584dfbe742b"
+  },
+  "archivePreserved": true
+}

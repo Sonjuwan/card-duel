@@ -1,0 +1,43 @@
+{
+  "platform": "win32",
+  "os": "10.0.26100",
+  "node": "v24.23.0",
+  "upgrade": [
+    "1.4.0",
+    "1.4.1"
+  ],
+  "archived": {
+    "cardVersion": "v0.39.0",
+    "games": 5,
+    "planHash": "7d1382a72fff58345626363fd2b941bd2398db6cd504c413523e3f3fe9d24a61",
+    "previousRulesPreserved": true
+  },
+  "pendingPublication": {
+    "keptOldEnvironment": true
+  },
+  "corruptedDownload": {
+    "rejected": true,
+    "keptOldEnvironment": true
+  },
+  "currentPool": {
+    "keptRunning": true
+  },
+  "official": {
+    "gameVersion": "v0.411.0",
+    "cardVersion": "v0.40.0",
+    "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+    "catalogSha256": "16b35840caadfaab40568298c6e9b346bdcc10be8bbf2a5a4f2b1584dfbe742b",
+    "rulesHash": "d6a7d985544a096bea8ad240af56371736d924d033a180bf882371c336a2320d",
+    "actualCardFiles": true,
+    "transport": "isolated fixture for verified official bytes",
+    "newGames": 264,
+    "reused": 0,
+    "standardMatchups": 16,
+    "planHash": "a070064e37af2a5911aafa4f6f2371e51e51190ee9027aa0a02aad8b65537389",
+    "journalHash": "3471e2f2784e9012029e12dc7c7989389aec0c5ce483379c8d444dfcabf9ce73"
+  },
+  "sourceCommit": "0b762be76f57e8bc92d8f40f2a20816df10d7f58",
+  "run": "https://github.com/Sonjuwan/card-duel/actions/runs/48815607796",
+  "artifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48815607796/artifacts/16539052690",
+  "artifactDigest": "sha256:aeddae35bf66812038873a3a4b4ba4b982a9d50f6970b1606130727474be7a49"
+}
