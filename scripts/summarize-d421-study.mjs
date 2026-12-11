@@ -90,7 +90,7 @@ const timedFallbackCross=phase==='ptdfx';
 const timedFallbackLowSearchOpponent=phase==='ptdflw';
 const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent;
 const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross||phase==='ptdfl';
-const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy;
+const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy||timedFallbackLowSearchOpponent;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
 const temporaryReturnHoldout=phase==='ptr'||temporaryReturnAgainstDrawPolicy;
