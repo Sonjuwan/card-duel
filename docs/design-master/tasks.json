@@ -5501,7 +5501,14 @@
       "title": "지역 모험 직업별 무기한 반복 5승 퀘스트 적용",
       "area": "직업 성장",
       "doc": "cards/d391-d392-collection-and-classes.json",
-      "acceptance": "0 XP에서 같은 직업 3승 뒤 1종·20 XP, 5승 뒤 누적 5종·0 XP·다음 퀘스트 0/5. 직업 전환·날짜 변경·재접속·동일 경기 중복 정산·기보유 카드·저장 덱 보존 검증."
+      "acceptance": "0 XP에서 같은 직업 3승 뒤 1종·20 XP, 5승 뒤 누적 5종·0 XP·다음 퀘스트 0/5. 직업 전환·날짜 변경·재접속·동일 경기 중복 정산·기보유 카드·저장 덱 보존 검증.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "지역 모험 직업별 무기한 반복 5승 퀘스트 적용"
+      }
     },
     {
       "id": "T192",
@@ -5769,7 +5776,14 @@
       "area": "카드",
       "title": "10장 비용·희귀도 조정 적용",
       "doc": "cards/d463-cost-rarity-balance.json",
-      "acceptance": "403종 분포와 지역 슬롯, 기존 보유·저장 덱 호환, 전설 편입 한도, 로하 핵심 드로우 및 세이란 두 장 장기전 검증."
+      "acceptance": "403종 분포와 지역 슬롯, 기존 보유·저장 덱 호환, 전설 편입 한도, 로하 핵심 드로우 및 세이란 두 장 장기전 검증.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "10장 비용·희귀도 조정 적용"
+      }
     },
     {
       "id": "T200",
@@ -5778,7 +5792,14 @@
       "title": "보상 카드 중심으로 135개 전용덱 재검토·편성",
       "status": "REQUESTED",
       "doc": "adventure/d413-regional-adventure.json",
-      "acceptance": "135개 신규 조우의 보상 ID 실물 포함, 카드별 연계, 직업·30장·복수 편성 제한, 희귀도별 전용덱과 기존 AI 레벨, 동일 ID 지급·구 경기 재개를 검증한다."
+      "acceptance": "135개 신규 조우의 보상 ID 실물 포함, 카드별 연계, 직업·30장·복수 편성 제한, 희귀도별 전용덱과 기존 AI 레벨, 동일 ID 지급·구 경기 재개를 검증한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "보상 카드 중심으로 135개 전용덱 재검토·편성"
+      }
     },
     {
       "id": "T201",
@@ -5787,7 +5808,14 @@
       "title": "7장 고비용 재설계 적용",
       "status": "REQUESTED",
       "doc": "cards/d465-high-cost-roster.json",
-      "acceptance": "카드 ID·소유·저장 덱·진행 경기 호환, 소환물·효과·기본 비용 피해·공격력 감소 만료 및 최신 403종 분포 검증. 비용 상승만을 이유로 덱을 경량화하지 않는다."
+      "acceptance": "카드 ID·소유·저장 덱·진행 경기 호환, 소환물·효과·기본 비용 피해·공격력 감소 만료 및 최신 403종 분포 검증. 비용 상승만을 이유로 덱을 경량화하지 않는다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "7장 고비용 재설계 적용"
+      }
     },
     {
       "id": "T202",
@@ -5796,7 +5824,14 @@
       "title": "31장 비용·효과 적용 및 1~9코 분포 검증",
       "status": "REQUESTED",
       "doc": "cards/d467-cost-rarity-patch.json",
-      "acceptance": "403종·45칸·가로세로 역전 0, ID·보유·저장 경기 보존, 영향 조우 덱과 4개 집중 시험 카드 검증. D470 두목 선행 0~3장 1/1·3/3·5/5·7/7, 왕 크루쉬 단독 소환 턴 영웅 공격 가능 여부 확인."
+      "acceptance": "403종·45칸·가로세로 역전 0, ID·보유·저장 경기 보존, 영향 조우 덱과 4개 집중 시험 카드 검증. D470 두목 선행 0~3장 1/1·3/3·5/5·7/7, 왕 크루쉬 단독 소환 턴 영웅 공격 가능 여부 확인.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "31장 비용·효과 적용 및 1~9코 분포 검증"
+      }
     },
     {
       "id": "T203",
@@ -5805,7 +5840,14 @@
       "status": "REQUESTED",
       "title": "플레이 간 대기 5분 실경로 확인",
       "doc": "adventure/d469-play-interval.json",
-      "acceptance": "사용자가 보고한 10분 대기를 공개판 게임 시작·결과 복귀·재접속 경로에서 재현 확인한다. 2분 경기 뒤 약 3분, 5분 이상 경기 뒤 즉시 시작 가능 여부와 UI 표시를 실제 시각으로 대조한다. 확인된 차이만 수정한다."
+      "acceptance": "사용자가 보고한 10분 대기를 공개판 게임 시작·결과 복귀·재접속 경로에서 재현 확인한다. 2분 경기 뒤 약 3분, 5분 이상 경기 뒤 즉시 시작 가능 여부와 UI 표시를 실제 시각으로 대조한다. 확인된 차이만 수정한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "플레이 간 대기 5분 실경로 확인"
+      }
     },
     {
       "id": "T204",
@@ -5814,7 +5856,14 @@
       "area": "덱도감·덱 편집",
       "title": "보유·전체 카드 전환과 미보유 상세·획득 경로",
       "doc": "ui/d471-collection-ownership.json",
-      "acceptance": "두 보기의 카드 ID 및 필터 유지, 미보유 상세·획득 데이터와 편입 제한, D447 보상 진입과 D448 신규 표시 해제 조건을 확인한다."
+      "acceptance": "두 보기의 카드 ID 및 필터 유지, 미보유 상세·획득 데이터와 편입 제한, D447 보상 진입과 D448 신규 표시 해제 조건을 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t191-t199-t204-card-growth",
+        "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "status": "IN_PROGRESS",
+        "scope": "보유·전체 카드 전환과 미보유 상세·획득 경로"
+      }
     }
   ]
 }
