@@ -78,7 +78,7 @@
     }
   ],
   "compatibility": "기존 ID·보유·저장 덱 보존. 버프 수치·효과는 추후 승인.",
-  "latestDecisionId": "D454",
+  "latestDecisionId": "D455",
   "additionalBuffTargets": [
     {
       "id": "mental_glimpse",
@@ -98,9 +98,9 @@
     "mirage_patrol": "두 도발 환영 중 하나를 0/3으로 소환"
   },
   "additionalBalanceDecision": {
-    "decisionId": "D454",
+    "decisionId": "D455",
     "id": "forked_bolt",
     "status": "CONFIRMED",
-    "specification": "1코. 서로 다른 무작위 적 하수인 둘에게 각각 피해 2를 줍니다. 과부하 없음."
+    "specification": "1코. 서로 다른 무작위 적 하수인 둘에게 각각 피해 2를 줍니다. 과부하 (1)."
   }
 }

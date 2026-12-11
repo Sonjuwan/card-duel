@@ -86,3 +86,5 @@ D393 · 새 기본판의 전사 2·성기사 3·주술사 1개 슬롯에서 D305
 D394가 D393 등 앞선 개별 카드 기록의 중복 ID를 대체한다. [복원표](cards/d394-original-restorations.md) · [ID별 사양](cards/d394-original-restorations.json)
 
 D412 · D410·D411 전체 검토와 수치 조정을 철회하고 D408 설계 기준을 유지한다. [복원 사양](cards/d412-withdraw-big-review.json)
+
+D454의 갈래 번개 과부하 삭제는 D455로 대체했다.
