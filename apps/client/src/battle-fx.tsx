@@ -114,6 +114,10 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
     const caster=cue.source?.kind==='minion'?elementFor(arena,{kind:'minion',instanceId:cue.source.instanceId},seat):attack&&a.attackerId?elementFor(arena,{kind:'minion',instanceId:a.attackerId},seat):a.kind==='power'?arena.querySelector<HTMLElement>(side==='self'?'.self-hero-zone .hero-power':'.enemy-hero-zone .hero-power'):elementFor(arena,heroTarget,seat);
     const from=center(caster)??boardCenter;
     const intended=a.target?center(elementFor(arena,a.target,seat)):undefined;
+    if(cue.projectileFlight&&intended){
+      layer.dataset.projectileOrigin=`${Math.round(from.x)},${Math.round(from.y)}`;
+      layer.dataset.projectileImpact=`${Math.round(intended.x)},${Math.round(intended.y)}`;
+    }
     const impacts=cue.opening?[]:impactChanges(cue.before.state,cue.after.state,seat,a.events);
     const spellEffects=card?.kind==='spell'?(card.choices?.[a.choice??-1]?.effects??card.effects??[]):[];
     const areaSpell=spellEffects.some(effect=>effect.kind==='damageSplash'||effect.kind==='brawl'||
@@ -186,8 +190,8 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
       const hold=(cue.contact??cue.impact)/cue.duration;
       const returned=(cue.returnAt??cue.duration)/cue.duration;
       const stance=a.kind==='heroAttack'?.12:-.095;
-      const prepared='translate('+(dx*stance)+'px,'+(dy*stance)+'px) scale('+(a.kind==='heroAttack'?1.08:1)+')';
-      const collided='translate('+(dx*reach)+'px,'+(dy*reach)+'px) scale(1.13)';
+      const prepared='translate('+(dx*stance)+'px,'+(dy*stance)+'px) scale(1)';
+      const collided='translate('+(dx*reach)+'px,'+(dy*reach)+'px) scale(1)';
       animations.push(caster.animate([{opacity:0},{opacity:0}],{duration:cue.duration,fill:'none'}));
       animations.push(ghost.animate([
         {...geometry,transform:windup?'translate(0,0) scale(1)':prepared,opacity:1,offset:0},
@@ -392,6 +396,12 @@ export const BattleEffects=memo(function BattleEffects({cue,arenaRef,catalog}:{c
             }
           }else if(a.kind==='spell'||a.kind==='power'){
             radial(ctx,from,28+20*p,FX_COLORS[theme],.5*(1-p));
+            if(cue.projectileFlight){
+              const tip=point(from,to,p);
+              ring(ctx,from,9+12*p,FX_COLORS[theme][0],.85-.55*p,2);
+              ctx.save();ctx.strokeStyle=FX_COLORS[theme][1];ctx.lineWidth=2;ctx.globalAlpha=.55;
+              ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(tip.x,tip.y);ctx.stroke();ctx.restore();
+            }
             const travel=cue.projectileFlight?p:clamp((p-.24)/.76);
             if(affected.length&&(areaSpell||affected.length>=3)){
               const middle={x:affected.reduce((n,v)=>n+v.x,0)/affected.length,y:affected.reduce((n,v)=>n+v.y,0)/affected.length};

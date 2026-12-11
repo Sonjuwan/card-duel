@@ -241,9 +241,9 @@
 .battle-public-detail {max-width:min(85vw,420px);max-height:90dvh;overflow:auto;background:#1d272a;color:#fff3d2;border:2px solid #b89558;border-radius:10px;padding:14px}
 .battle-public-detail:modal::backdrop {background:#090d12b0}
 .battle-public-detail p {line-height:1.4}
-.secret-counter {display:inline-flex;align-items:center;gap:3px;background:#261344;border:1px solid #efcef5;color:#fff3fe;border-radius:12px;padding:2px 6px;min-height:24px;font:800 14px/1 system-ui}
-.secret-counter .sigil {width:19px;height:19px}
-.secret-row[data-secret-reacting] .secret-counter {box-shadow:0 0 12px 3px #d77fee}
+.secret-counter {display:inline-flex;align-items:center;gap:3px;background:#151b25;border:2px solid var(--faction,#d8c3a1);color:#fff8e8;border-radius:12px;padding:2px 6px;min-height:24px;font:800 14px/1 system-ui}
+.secret-counter .sigil {width:17px;height:17px;color:var(--faction,#d8c3a1)}
+.secret-row[data-secret-reacting] .secret-counter {box-shadow:0 0 12px 3px var(--faction,#d8c3a1)}
 .battle-ranged-projectile {position:absolute;top:0;left:0;width:24px;height:4px;background:linear-gradient(90deg,#c48b0000,#fff4b1);border-radius:50%;filter:drop-shadow(0 0 5px #ffad38);pointer-events:none}
 .battle-ranged-charge{position:absolute;top:-7px;left:-7px;width:14px;height:14px;border:2px solid #ffc577;border-radius:50%;background:#41290c;box-shadow:0 0 10px #ffad38}
 .battle-mana[data-coin-gain] .mana-number{color:#fff3ac;filter:drop-shadow(0 0 6px #fbc66b)}

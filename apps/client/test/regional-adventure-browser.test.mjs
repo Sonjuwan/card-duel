@@ -49,11 +49,13 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const click=locator=>width<1000?locator.tap():locator.click();
     const go=()=>page.goto(url,{waitUntil:'domcontentloaded'});
     const save=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),profileKey);
-    const deck=page.getByRole('dialog',{name:'내 덱 선택'});
+    const deck=page.getByRole('dialog',{name:'모험 덱 선택'});
     const intro=page.getByRole('dialog',{name:'이번 조우'});
     const mulligan=page.getByRole('heading',{name:'첫 손패를 선택하세요'});
     const resume=async()=>{await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));};
-    const start=async()=>{await click(button('게임 시작'));await deck.waitFor();await click(deck.getByRole('button',{name:'이 덱으로 시작'}));await intro.waitFor();};
+    const pickMage=async()=>{await click(deck.getByRole('button',{name:/^기본 덱/}));await click(deck.getByRole('button',{name:'마법사'}));};
+    const launch=()=>deck.getByRole('button',{name:'시작',exact:true});
+    const start=async()=>{await click(button('게임 시작'));await deck.waitFor();await pickMage();await click(launch());await intro.waitFor();};
     const shot=async stage=>{
       if(evidence){await mkdir(evidence,{recursive:true});await page.screenshot({path:`${evidence}/${width}-${stage}.jpg`,quality:84});}
     };
@@ -100,10 +102,10 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await shot('04-odds');
     const beforePicker=await save();
     await click(button('게임 시작'));await deck.waitFor();await shot('04-deck');
-    await click(deck.getByRole('button',{name:'취소'}));await deck.waitFor({state:'hidden'});
+    await click(deck.getByRole('button',{name:'지역으로 돌아가기'}));await deck.waitFor({state:'hidden'});
     assert.deepEqual(await save(),beforePicker);
     await click(button('게임 시작'));await deck.waitFor();
-    await deck.getByRole('button',{name:'이 덱으로 시작'}).evaluate(button=>{button.click();button.click();});
+    await pickMage();await launch().evaluate(button=>{button.click();button.click();});
     await intro.waitFor();
     assert.equal(await mulligan.count(),0);
     assert.equal((await save()).introPending,true);
@@ -111,11 +113,10 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const matchup=opponents.encounters.find(row=>row.id===ticket.encounterId);
     assert.equal(ticket.opponentDeck.heroClass,matchup.heroClass);
     assert.equal(ticket.opponentDeck.cards.length,30);
-    await page.getByRole('heading',{name:matchup.opponent}).waitFor();
-    const rewardPreview=page.getByRole('region',{name:'승리로 얻는 카드'});
+    const rewardPreview=intro.getByRole('region',{name:'이번 상대 카드'});
+    assert.equal(await rewardPreview.locator('[data-preview-card]').getAttribute('data-preview-card'),ticket.featuredCardId);
     const artBefore=await rewardPreview.locator('.painted-art').first().evaluate(art=>getComputedStyle(art).backgroundImage);
-    const rivalBox=await page.locator('.regional-intro-opponent').boundingBox(),previewBox=await rewardPreview.boundingBox();
-    assert.ok(rivalBox.x+rivalBox.width<=previewBox.x);
+    assert.ok((await rewardPreview.locator('.battle-card').boundingBox()).width>=145);
     await shot('05-opponent');
     const beforeIntro=await save();
     await go();await resume();await intro.waitFor();assert.deepEqual(await save(),beforeIntro);

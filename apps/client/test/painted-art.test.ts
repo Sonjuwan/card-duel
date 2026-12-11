@@ -22,13 +22,6 @@ test('artwork dimensions preserve square 300px card and 400px hero crops',()=>{
     assert.deepEqual(webpDimensions(readFileSync(dir+'/'+asset+'.webp')),[size,size],asset);
   }
 });
-test('D426 each original portrait retains a matching 3:4 source beside its square crop',()=>{
-  const portraits='apps/client/src/assets/class-portraits';
-  assert.equal(readdirSync(portraits).length,HERO_CLASSES.length);
-  for(const hero of HERO_CLASSES){
-    assert.deepEqual(webpDimensions(readFileSync(`${portraits}/${hero}.webp`)),[360,480],hero);
-  }
-});
 test('every declared illustration exists locally as a WebP, with matching CSS and no remote URL',()=>{
   const css=readFileSync('apps/client/src/painted-art.css','utf8');assert.equal(PAINTED_ASSETS.length,458);assert.equal(new Set(PAINTED_ASSETS).size,458);
   assert.equal(readdirSync(dir).length,PAINTED_ASSETS.length);

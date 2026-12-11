@@ -135,7 +135,19 @@ export function PresentationAttack({cue,motion,arena}:{
     for(const attr of ['data-preview-minion','data-preview-card','data-action-source'])ghost.removeAttribute(attr);
     ghost.classList.add('fx-actor','presentation-actor');
     ghost.classList.remove('is-ready','is-targeted','is-selected','is-hit','is-entering');
-    ghost.style.width=box.width+'px';ghost.style.height=box.height+'px';
+    ghost.style.width=box.width+'px';ghost.style.height=box.height+'px';ghost.style.boxSizing='border-box';
+    const appearance=getComputedStyle(source);
+    ghost.style.borderRadius=appearance.borderRadius;
+    ghost.style.borderWidth=appearance.borderWidth;
+    for(const selector of ['.hero-emblem','.minion-medallion','.minion-outline','.minion-statline','.hero-health','.hero-armor','.hero-attack']){
+      const original=source.querySelector<HTMLElement>(selector),copy=ghost.querySelector<HTMLElement>(selector);
+      if(!original||!copy)continue;
+      const measured=original.getBoundingClientRect();
+      Object.assign(copy.style,{position:'absolute',inset:'auto',left:`${measured.left-box.left}px`,top:`${measured.top-box.top}px`,
+        width:`${measured.width}px`,height:`${measured.height}px`,maxWidth:'none',maxHeight:'none',margin:'0',transform:'none',scale:'1'});
+      const oldArt=original.querySelector<HTMLElement>('.painted-art'),newArt=copy.querySelector<HTMLElement>('.painted-art');
+      if(oldArt&&newArt){const style=getComputedStyle(oldArt);newArt.style.backgroundSize=style.backgroundSize;newArt.style.backgroundPosition=style.backgroundPosition;}
+    }
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let actual:HTMLElement|undefined;
     let pos=center(source,board.getBoundingClientRect()),lastHome=pos;
@@ -167,11 +179,11 @@ export function PresentationAttack({cue,motion,arena}:{
       const returning=state.kind==='return'||state.kind==='cancel';
       let dest=lastHome,amount=progress;
       if(state.kind==='prepare'){
-        dest={x:distance(lastHome.x,aim.x,a.attackerId?-.095:.12),y:distance(lastHome.y,aim.y,a.attackerId?-.095:.12),scale:a.attackerId?1:1.08};
+        dest={x:distance(lastHome.x,aim.x,a.attackerId?-.095:.12),y:distance(lastHome.y,aim.y,a.attackerId?-.095:.12),scale:1};
         const advance=Math.min(1,progress/.38);
         amount=advance*(2-advance);
       }else if(state.kind==='lunge'||state.kind==='contact'){
-        dest={x:distance(lastHome.x,aim.x,.96),y:distance(lastHome.y,aim.y,.96),scale:a.attackerId?1:1.13};
+        dest={x:distance(lastHome.x,aim.x,.96),y:distance(lastHome.y,aim.y,.96),scale:1};
         amount=state.kind==='contact'?1:progress*progress;
       }else amount=1-(1-progress)*(1-progress);
       pos={x:distance(from.x,dest.x,amount),y:distance(from.y,dest.y,amount),scale:distance(from.scale,dest.scale,amount)};

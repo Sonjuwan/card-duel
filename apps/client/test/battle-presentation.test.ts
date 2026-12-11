@@ -51,6 +51,26 @@ test('ordinary contact follows the full windup and lunge and stays readable',()=
   assert.equal(impact?.at,810);
 });
 
+test('a visible minion trigger launches at the actual victim before applying impact on either side',()=>{
+  for(const actor of [0,1] as const){
+    const state=fixture();state.activePlayer=actor;
+    state.players[actor].board=[{cardId:'knife_juggler',instanceId:'shooter',attack:3,health:2,maxHealth:2,attacksRemaining:0}];
+    state.players[1-actor].board=[];
+    state.players[actor].hand=[{cardId:'wolf',instanceId:'recruit'}];state.players[actor].mana=10;
+    const playback=run(state,{type:'playCard',instanceId:'recruit',position:1},actor);
+    for(const seat of [0,1] as const){
+      const frames=playback.plan(seat).frames;
+      const flight=frames.find(frame=>frame.fx?.projectileFlight);
+      assert.equal(flight?.fx?.source?.kind,'minion');
+      assert.equal(flight?.fx?.source?.kind==='minion'&&flight.fx.source.instanceId,'shooter');
+      assert.deepEqual(flight?.fx?.animation.target,{kind:'hero',player:1-actor});
+      const hit=frames.find(frame=>frame.fx?.animation.events?.some(event=>event.kind==='damage'&&event.side===1-actor));
+      assert.equal(hit?.at,flight!.at+flight!.fx!.duration);
+      assert.equal(playback.next.players[1-actor].health,29);
+    }
+  }
+});
+
 test('freeze trap reveals only the triggered secret, shows the bounce and cancels without contact for either seat',()=>{
   const state=fixture('freeze_trap'),play=run(state),payload=JSON.stringify(play.animation);
   assert.doesNotMatch(payload,/PRIVATE_|sheep_hex|ice_block/);

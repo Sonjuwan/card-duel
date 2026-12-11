@@ -60,7 +60,7 @@ async function listen(browser,url,region,baseline){
     const art=baseline?null:await tile.locator('img').getAttribute('src');
     await tile.tap();
     if(baseline){await b('지역 탐색').tap();await b('전투 시작').waitFor();}
-    else{await b('게임 시작').tap();await b('이 덱으로 시작').waitFor();}
+    else{await b('게임 시작').tap();await b('기본 덱').tap();await b('마법사').tap();await b('시작').waitFor();}
     const startTime=await page.waitForFunction(()=>document.querySelector('audio[data-chapter-music="main"]')?.currentTime>.3);
     await startTime.dispose();
     await page.evaluate(()=>{
@@ -73,7 +73,7 @@ async function listen(browser,url,region,baseline){
       },15);
     });
     await page.waitForTimeout(1000);
-    await b(baseline?'전투 시작':'이 덱으로 시작').tap();
+    await b(baseline?'전투 시작':'시작').tap();
     const board=page.locator('.battle');
     await board.waitFor();
     const target='stage-'+String(region.musicCandidate.sourceStage).padStart(2,'0');

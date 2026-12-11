@@ -289,12 +289,12 @@ export function DeckPile({player,label}:{player:PublicPlayer;label:string}){
 const DeckReadout=memo(function DeckReadout({deckCount,fatigue,label}:Pick<PublicPlayer,'deckCount'|'fatigue'>&{label:string}){
   return <div className={`deck-pile${!deckCount?' empty':''}`} aria-label={`${label} 덱 ${deckCount}장${fatigue?`, 탈진 ${fatigue}`:''}`} title={`${label} 덱 ${deckCount}장${fatigue?` · 탈진 ${fatigue}`:''}`}><span className="deck-stack" aria-hidden="true" style={{'--deck-depth':Math.min(9,Math.ceil(deckCount/4)) + 'px'} as React.CSSProperties}>{deckCount>0&&<LocalCardBack/>}</span><span className="deck-number">{deckCount}</span><small>{fatigue?`탈진 ${fatigue}`:`${label} 덱`}</small></div>;
 });
-export function Secrets({count,names,cards,reacting}:{count:number;names?:string[];cards?:Card[];reacting?:boolean}){
+export function Secrets({count,hero,names,cards,reacting}:{count:number;hero:HeroClass;names?:string[];cards?:Card[];reacting?:boolean}){
   const detail=useRef<HTMLDialogElement>(null);
   const label=`${names?'내 비밀':'상대 비밀'} ${count}개`;
   if(!count)return <span className="secret-row" aria-hidden="true"/>;
-  const icon=<><Sigil kind="secret"/><strong>x{count}</strong></>;
-  return <div className="secret-row" data-secret-reacting={reacting||undefined}>
+  const icon=<><Sigil kind={hero}/><strong>×{count}</strong></>;
+  return <div className={`secret-row faction-${hero}`} data-secret-class={hero} data-secret-reacting={reacting||undefined}>
     {names?<button type="button" className="secret-counter" aria-label={label} onClick={()=>detail.current?.showModal()}>{icon}</button>
       :<span className="secret-counter" aria-label={label} role="img">{icon}</span>}
     {names&&<dialog ref={detail} className="battle-public-detail" aria-label="내 비밀 상세" onClick={event=>event.stopPropagation()}>

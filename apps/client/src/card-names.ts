@@ -1,6 +1,7 @@
 import {createContext,useContext} from 'react';
 import type {Card,Catalog} from '../../../packages/engine/src/index.ts';
 import oldClassCards from '../../../data/cards/v0.33.0.json' with {type:'json'};
+import roster from '../../../data/designs/dec10-base/roster.json' with {type:'json'};
 import selectedNames from '../../../data/designs/t2350/card-names.json' with {type:'json'};
 import nameChanges from '../../../data/designs/t2350/changes.json' with {type:'json'};
 import chapterNames from '../../../data/prairie/story/presentation-names.json' with {type:'json'};
@@ -18,6 +19,7 @@ const wayruneNames:Readonly<Partial<Record<string,string>>>={
   ...chapterNames,
 };
 const preT112Names=new Map(oldClassCards.map(card=>[card.id,card.name]));
+const regionalAliases:Readonly<Partial<Record<string,readonly string[]>>>=roster.aliases;
 const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));
 
 /** Prefer the Wayrune presentation labels, then the existing T2350 name policy. */
@@ -42,7 +44,7 @@ const searchFields=new WeakMap<Card,readonly string[]>();
 function indexSearchFields(card:Card):readonly string[]{
   const cached=searchFields.get(card);
   if(cached)return cached;
-  const fields=[card.id,card.name,displayCardName(card,true)];
+  const fields=[card.id,card.name,displayCardName(card,true),...(regionalAliases[card.id]??[])];
   const previous=previousNames.get(card.id);
   if(previous)fields.push(previous);
   fields.push(card.kind==='coin'?coinDescription:card.description);
@@ -51,6 +53,7 @@ function indexSearchFields(card:Card):readonly string[]{
     if(card.description.includes('속공')||card.kind==='minion'&&card.keywords?.includes('rush'))fields.push('돌파');
   }
   if(card.kind==='minion'){
+    if(card.tribe==='pirate')fields.push('해적');
     fields.push(tribes[card.tribe],...((card.keywords??[]).map(k=>keywords[k])));
     if(card.battlecry?.length)fields.push('전투의 함성');
     if(card.deathrattle?.length)fields.push('죽음의 메아리');

@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import type {Deck,HeroClass} from '../../../packages/engine/src/index.ts';
+import type {Catalog,Deck,HeroClass} from '../../../packages/engine/src/index.ts';
 import {validateDeck} from '../../../packages/engine/src/index.ts';
 import type {AccountProfile} from '../../../packages/account-protocol.ts';
 import type {SlotStorage} from './solo-slots.ts';
@@ -12,18 +12,18 @@ import type {LocalSaveSummary} from './local-duel.ts';
 import {basicDeck} from '../../../packages/basic-decks.ts';
 import {ownedDeck} from '../../../packages/progression.ts';
 
-export function HeroChoice({onChoose,label='직업 선택'}:{onChoose:(value:HeroClass)=>void;label?:string}){
+export function HeroChoice({onChoose,label='직업 선택',heroes=selectableHeroes()}:{onChoose:(value:HeroClass)=>void;label?:string;heroes?:readonly HeroClass[]}){
   return <section className="preview-hero-choice" aria-label={label}><div className="preview-hero-grid">
-    {selectableHeroes().map(hero=><button type="button" key={hero} className={`preview-hero-tile faction-${hero}`} onClick={()=>onChoose(hero)}><span className="preview-hero-art"><LocalHeroArt heroClass={hero} fullPortrait/></span><strong>{className[hero]}</strong></button>)}
+    {heroes.map(hero=><button type="button" key={hero} className={`preview-hero-tile faction-${hero}`} onClick={()=>onChoose(hero)}><span className="preview-hero-art"><LocalHeroArt heroClass={hero}/></span><strong>{className[hero]}</strong></button>)}
   </div></section>;
 }
 export type PendingMatch={save:LocalSaveSummary;available?:boolean;onResume:()=>void;onRestart:()=>void};
 export type DeckSelection={kind:'saved';name:string;identity?:string}|{kind:'basic';hero:HeroClass};
-type PickerProps={integratedPicker?:boolean;savedPage?:number;onPage?:(page:number)=>void;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
+type PickerProps={activeCatalog?:Catalog;ownedCards?:readonly string[];integratedPicker?:boolean;savedPage?:number;onPage?:(page:number)=>void;validateSelection?:(deck:Deck)=>void;editBasicForTutorial?:boolean;storage:SlotStorage;selection:DeckSelection|null;onSelect:(value:DeckSelection|null)=>void;
   profile?:AccountProfile;requireOwned?:boolean;ready?:boolean;blocked?:boolean;busy?:boolean;
   pending?:PendingMatch;onStart?:(deck:Deck)=>void;onBuild:()=>void;onBasic:()=>void;onEdit:(entry:NamedDeck)=>void};
 
-export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
+export function DeckPicker({activeCatalog,ownedCards,integratedPicker=false,savedPage,onPage,validateSelection,editBasicForTutorial=false,storage,selection,onSelect,profile,requireOwned,ready=true,blocked,busy,pending,onStart,onBuild,onBasic,onEdit}:PickerProps){
   const [library,setLibrary]=useState(()=>checkedDeckLibrary([],storage));
   const saved=library.decks;
   const selected=selection?.kind==='saved'?saved.find(item=>selection.identity?deckIdentity(item)===selection.identity:item.name===selection.name):undefined;
@@ -40,15 +40,18 @@ export function DeckPicker({integratedPicker=false,savedPage,onPage,validateSele
     onChange:decks=>{setLibrary({decks,warning:null});},
     onError:warning=>setLibrary(current=>({...current,warning})),
     onRecovered:()=>setLibrary(current=>({...current,warning:null}))}),[storage,deleting]);
+  const cards=activeCatalog??catalog;
   const basicHero=selection?.kind==='basic'?selection.hero:undefined;
-  const active=selected?.deck??(basicHero?basicDeck(catalog,basicHero):undefined);
+  const active=selected?.deck??(basicHero?basicDeck(cards,basicHero):undefined);
   let valid=false,invalidReason='';
   if(active){
     try{
-      validateDeck(active,catalog);
-      if(requireOwned&&profile)ownedDeck(active,catalog,profile,true);
+      if(activeCatalog&&active.heroClass==='pirate')throw Error('이전 판본의 해적 직업 덱');
+      validateDeck(active,cards);
+      if(activeCatalog&&ownedCards)validateDeck(active,Object.fromEntries(ownedCards.map(id=>[id,cards[id]])));
+      else if(requireOwned&&profile)ownedDeck(active,cards,profile,true);
       validateSelection?.(active);
-      valid=!!validateSelection||!requireOwned||!!profile;
+      valid=!!activeCatalog||!!validateSelection||!requireOwned||!!profile;
     }catch(error){invalidReason=error instanceof Error?error.message:String(error);}
   }
   const playable=valid&&ready&&!blocked&&!busy&&!deleting&&!library.warning;

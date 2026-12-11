@@ -11,7 +11,7 @@ export function BattleOpening({view,portrait,instructor,onDone}:{view:PlayerView
   },[stage]);
   return <section className="battle-opening" data-opening-stage={['decks','self-light','opponent-light'][stage]} aria-label="전투 시작">
     {[view.self,view.opponent].map((hero,index)=><div key={index} className="battle-opening-seat" data-spotlight={stage===index+1||undefined}>
-      <div className="battle-opening-portrait">{index===1&&instructor?<InstructorArt/>:index===1&&portrait?<LocalCardArt card={portrait}/>:<LocalHeroArt heroClass={hero.heroClass} fullPortrait/>}</div>
+      <div className="battle-opening-portrait">{index===1&&instructor?<InstructorArt/>:index===1&&portrait?<LocalCardArt card={portrait}/>:<LocalHeroArt heroClass={hero.heroClass}/>}</div>
       <div className="battle-opening-deck" aria-hidden="true">{Array.from({length:4},(_,card)=><span key={card}><LocalCardBack/></span>)}</div>
 
     </div>)}

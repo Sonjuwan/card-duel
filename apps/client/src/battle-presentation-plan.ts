@@ -236,6 +236,21 @@ export function makePresentationPlan(before:RoomView,after:RoomView,animation:Ba
       if(e.kind==='attackCanceled')at=returnDeadline;
       continue;
     }
+    const opened=step.cause===undefined?undefined:steps[step.cause]?.event;
+    const source=opened?.kind==='causeOpened'?opened.source:undefined;
+    if(source?.kind==='minion'&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')&&
+      (e.target.kind!=='minion'||e.target.instanceId!==source.instanceId)&&
+      room.state&&[...room.state.self.board,...room.state.opponent.board].some(unit=>unit.instanceId===source.instanceId)&&
+      steps.filter(item=>item.cause===step.cause&&['damage','shield','prevented'].includes(item.event.kind)).length===1){
+      const flight=ms(390);
+      frame({fx:{animation:{...animation,actor:source.side,kind:'spell',cardId:undefined,spellMotion:'projectile',
+        target:e.target,area:false,events:[],presentation:undefined},before:room,after:room,source,
+        projectileFlight:true,residual:true,duration:flight,impact:flight}});
+      at+=flight;
+      visual([step],false,e.target);
+      at+=ms(180);
+      continue;
+    }
     if((spellProjectile||powerProjectile)&&(e.kind==='damage'||e.kind==='shield'||e.kind==='prevented')&&step.cause===undefined){
       const flight=ms(CAST_TIMING.flight);
       frame({fx:{animation:{...animation,target:e.target,events:[],presentation:undefined},before:room,after:room,

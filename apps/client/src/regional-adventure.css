@@ -6,7 +6,6 @@
 .regional-adventure h2,.regional-adventure h3,.regional-adventure p{margin:0}
 .regional-adventure h2{color:#ffe2a4}
 .regional-adventure button{min-height:40px}
-.regional-adventure select{max-width:min(62vw,23rem)}
 .regional-set-choice{display:grid;gap:.3rem;justify-items:start;min-width:min(100%,20rem);padding:.8rem 1.15rem}
 .regional-set-choice span{font-size:1.2em;font-weight:bold}
 .regional-grid,.regional-collection{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:.65rem}
@@ -30,7 +29,6 @@
 .regional-rates dt::before{display:inline-block;vertical-align:middle;border-radius:50%;width:.5em;height:.5em;background:var(--tier-color);content:'';margin-right:.3em}
 .regional-rates dd{margin:0;font-weight:bold;font-variant-numeric:tabular-nums;color:var(--tier-color)}
 .regional-scene{color:#ebd6a8;font-size:.9rem}
-.regional-opponent-portrait{width:clamp(55px,15vmin,126px);aspect-ratio:1;position:relative;overflow:hidden;border:2px solid #caa86b;border-radius:50%;background:#473426}
 .regional-awards>section{justify-items:center;display:grid;gap:.2rem}
 .regional-awards{display:grid;justify-items:center;gap:.25rem}
 .regional-collection .battle-card,.regional-awards .battle-card{width:104px;height:144px}
@@ -53,7 +51,6 @@
 @media (orientation:landscape) and (max-height:360px){
   .regional-adventure{font-size:.86rem;margin-top:1.9rem}
   .regional-adventure .regional-explore-back{min-height:34px}
-  .regional-adventure[data-page="explore"]>select{min-height:30px}
   .regional-rates div{padding:.15rem .26rem}
   .duel-screen[data-regional-board] .result-window{padding-block:.42rem}
   .duel-screen[data-regional-board] .result-window>.sigil{display:none}
@@ -68,42 +65,33 @@
 .regional-adventure[data-page="explore"]>section> :is(h3,p){
   width:fit-content;max-width:100%;background:#1b1814d9;border-radius:5px;padding:.25rem .5rem;
 }
-.regional-deck-picker{
-  width:min(90vw,24rem);max-height:calc(100dvh - 20px);padding:12px;border:1px solid #c6a86b;
-  border-radius:10px;color:#fff1d2;background:#27201a;overflow:auto;
-}
-.regional-deck-picker::backdrop{background:#0e1119b8}
-.regional-deck-picker>*+*{margin-top:.4rem}
-.regional-deck-picker label{display:block}
-.regional-deck-portrait{position:relative;width:clamp(54px,30dvh,150px);aspect-ratio:3/4;margin-inline:auto}
 .regional-battle-intro{
-  position:absolute;z-index:10;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  position:absolute;z-index:10;inset:0;display:grid;grid-template-columns:minmax(0,1fr);
   grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:.25rem;
   padding:.45rem clamp(1.1rem,12vw,8rem);background:#111723c9;text-align:center;
 }
-.regional-battle-intro :is(h3,p){margin:.15rem 0}
 .regional-battle-intro section{display:grid;justify-items:center;gap:.18rem}
 .regional-battle-intro section>span{font-weight:750;color:#ffdfa1}
-.regional-battle-intro .battle-card{width:clamp(94px,32dvh,187px);height:auto;aspect-ratio:5/7;cursor:inherit;opacity:1}
+.regional-battle-intro .battle-card{width:clamp(145px,57dvh,270px);height:auto;aspect-ratio:5/7;cursor:inherit;opacity:1}
+.regional-battle-intro .battle-card .card-art{height:49cqh}
+.regional-battle-intro .battle-card .card-copy{font-size:clamp(11px,3.8dvh,17px)}
 .regional-battle-intro>button{grid-column:1/-1;min-height:40px}
-.regional-intro-opponent{display:grid;justify-items:center}
-.regional-opponent-portrait .painted-art{background-position:var(--hero-crop-position,center top)}
 .game-main .duel-screen.regional-intro-board>.mulligan-arena.classic-mulligan{isolation:isolate}
 
 /* Use the panorama as a faint outer backdrop, with a quiet floor under both rows. */
 .game-main .duel-screen[data-regional-board]{
   background:linear-gradient(#161815af,#161815bf),var(--regional-landscape) center/cover;
-  --regional-floor-light:#9d8054;--regional-floor-dark:#53422a;
-  --regional-floor-texture:repeating-linear-gradient(8deg,#fff1 0 1px,transparent 1px 8px);
+  --regional-floor-light:#b09a70;--regional-floor-dark:#6d5338;
+  --regional-floor-texture:repeating-linear-gradient(8deg,#fff6c316 0 1px,transparent 1px 8px);
 }
-.game-main .duel-screen[data-regional-board="woodpath"]{--regional-floor-light:#81905b;--regional-floor-dark:#46533a;--regional-floor-texture:repeating-linear-gradient(7deg,#41552a25 0 2px,transparent 3px 12px)}
-.game-main .duel-screen[data-regional-board="mountain_trade"]{--regional-floor-light:#96938c;--regional-floor-dark:#514b44;--regional-floor-texture:repeating-linear-gradient(139deg,#201d1925 0 1px,transparent 2px 31px)}
-.game-main .duel-screen[data-regional-board="coast"]{--regional-floor-light:#a39369;--regional-floor-dark:#50605b;--regional-floor-texture:repeating-linear-gradient(2deg,#f5e5af29 0 1px,transparent 2px 6px)}
-.game-main .duel-screen[data-regional-board="abandoned"]{--regional-floor-light:#9c8667;--regional-floor-dark:#634b3a;--regional-floor-texture:repeating-linear-gradient(92deg,#2c211f24 0 3px,transparent 3px 42px)}
-.game-main .duel-screen[data-regional-board="dragon_trail"]{--regional-floor-light:#ac8765;--regional-floor-dark:#614436;--regional-floor-texture:repeating-linear-gradient(-11deg,#66442c25 0 1px,transparent 2px 19px)}
-.game-main .duel-screen[data-regional-board="north"]{--regional-floor-light:#8e916d;--regional-floor-dark:#4b5343;--regional-floor-texture:repeating-linear-gradient(25deg,#d9e6d522 0 1px,transparent 1px 12px)}
-.game-main .duel-screen[data-regional-board="lost_trade"]{--regional-floor-light:#8d9690;--regional-floor-dark:#495a59;--regional-floor-texture:repeating-linear-gradient(3deg,#a1d1bd2b 0 2px,transparent 2px 18px)}
-.game-main .duel-screen[data-regional-board="forbidden"]{--regional-floor-light:#81858d;--regional-floor-dark:#484653;--regional-floor-texture:repeating-linear-gradient(151deg,#29262b2a 0 1px,transparent 1px 29px)}
+.game-main .duel-screen[data-regional-board="woodpath"]{--regional-floor-light:#698963;--regional-floor-dark:#37524a;--regional-floor-texture:repeating-linear-gradient(7deg,#cdee9f25 0 2px,transparent 3px 12px)}
+.game-main .duel-screen[data-regional-board="mountain_trade"]{--regional-floor-light:#8695a6;--regional-floor-dark:#4b586b;--regional-floor-texture:repeating-linear-gradient(139deg,#e5a5672a 0 1px,transparent 2px 31px)}
+.game-main .duel-screen[data-regional-board="coast"]{--regional-floor-light:#82a6a2;--regional-floor-dark:#447e80;--regional-floor-texture:repeating-linear-gradient(2deg,#fff6da29 0 1px,transparent 2px 6px)}
+.game-main .duel-screen[data-regional-board="abandoned"]{--regional-floor-light:#ab9197;--regional-floor-dark:#685a68;--regional-floor-texture:repeating-linear-gradient(92deg,#e7d9c424 0 3px,transparent 3px 42px)}
+.game-main .duel-screen[data-regional-board="dragon_trail"]{--regional-floor-light:#ae795f;--regional-floor-dark:#653f59;--regional-floor-texture:repeating-linear-gradient(-11deg,#b081a22a 0 1px,transparent 2px 19px)}
+.game-main .duel-screen[data-regional-board="north"]{--regional-floor-light:#80948b;--regional-floor-dark:#496472;--regional-floor-texture:repeating-linear-gradient(25deg,#cee6e322 0 1px,transparent 1px 12px)}
+.game-main .duel-screen[data-regional-board="lost_trade"]{--regional-floor-light:#677d9e;--regional-floor-dark:#344964;--regional-floor-texture:repeating-linear-gradient(3deg,#b6714429 0 2px,transparent 2px 18px)}
+.game-main .duel-screen[data-regional-board="forbidden"]{--regional-floor-light:#9b91ac;--regional-floor-dark:#61576f;--regional-floor-texture:repeating-linear-gradient(151deg,#f9e5cc22 0 1px,transparent 1px 29px)}
 .regional-battle-scenery{
   background:var(--regional-floor-texture),
     radial-gradient(ellipse at center,var(--regional-floor-light),var(--regional-floor-dark));
@@ -123,4 +111,49 @@
   .regional-battle-scenery>[data-corner="3"]{bottom:3%;left:9%}
   .regional-battle-scenery>[data-corner="4"]{bottom:3%;right:19%}
 }
-.regional-intro-board .regional-battle-intro :is(.battle-card,.regional-opponent-portrait){flex:none}
+
+/* Region navigation uses one compact toolbar above three equal rows. */
+.regional-adventure[data-page="regions"]{
+  width:min(calc(100% - 1rem),70rem);height:calc(100% - 1rem);max-height:calc(100dvh - 52px);
+  min-height:0;margin:.45rem auto;padding:clamp(5px,1.5dvh,15px);gap:clamp(4px,1.15dvh,11px);
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:center;
+}
+.regional-region-tools{display:flex;flex-wrap:wrap;gap:5px;justify-self:end;padding-inline-start:5px}
+.regional-adventure .regional-region-tools button{min-height:29px;padding:3px 10px}
+.regional-adventure[data-page="regions"] .regional-grid{
+  grid-column:1/-1;height:100%;min-height:0;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(4px,1.4dvh,10px);
+}
+.regional-adventure[data-page="regions"] .regional-grid button{min-height:0;padding:3px;align-content:end}
+.regional-adventure[data-page="regions"] h2{font-size:clamp(15px,3.1dvh,25px);margin-inline-start:clamp(32px,9vw,72px)}
+.regional-adventure[data-page="collection"]{
+  box-sizing:border-box;height:calc(100% - 10px);max-height:calc(100dvh - 47px);min-height:0;margin:.3rem auto;
+  grid-template-rows:auto auto minmax(0,1fr);gap:.35rem;
+}
+.regional-collection{
+  min-height:0;max-height:100%;overflow-y:auto;touch-action:pan-y;overscroll-behavior-y:contain;
+  justify-items:center;padding:6px 6px 14px;box-sizing:border-box;scrollbar-gutter:stable;
+}
+.regional-collection .battle-card{max-width:100%;touch-action:pan-y}
+.game-main .duel-screen.preview-compact[data-regional-board] .arena-field>.arena-board:not(.drop-ready){
+  background:transparent;box-shadow:none;border-color:transparent;
+}
+.game-main .duel-screen.preview-compact[data-regional-board] .arena-field>.arena-board.drop-ready{
+  background:#fff4c31c;box-shadow:inset 0 0 0 1px #fae8ac8f;
+}
+.game-main .duel-screen.preview-compact[data-regional-board] .battle-divider>span:not(.divider-emblem){background:#e9dcca52}
+.game-main [data-regional-board="north"] .regional-battle-scenery{
+  background:linear-gradient(90deg,#e6f6f433,transparent 19% 81%,#ecf5f436),var(--regional-floor-texture),
+    radial-gradient(ellipse at center,#6f896f,var(--regional-floor-dark));
+}
+@media (orientation:landscape) and (max-height:520px){
+  .regional-adventure[data-page="collection"]{padding:6px;grid-template-rows:auto auto minmax(0,1fr)}
+  .regional-adventure[data-page="collection"]>h2{margin-inline-start:63px;font-size:1rem}
+  .regional-adventure[data-page="collection"]>button{min-height:30px;padding-block:2px}
+  .regional-battle-intro{padding:4px 8px;gap:0}
+  .regional-battle-intro>button{min-height:32px;padding-block:3px}
+}
+
+.game-main [data-regional-board="north"] .regional-battle-scenery::before{
+  content:"";position:absolute;inset:15% auto 15% 0;width:8%;pointer-events:none;
+  opacity:.38;background:url('./assets/original-journey/north-frost-edge.webp') left center / contain repeat-y;
+}
