@@ -2,7 +2,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {closeSync,existsSync,mkdirSync,mkdtempSync,openSync,readFileSync,rmSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
-import {setTimeout} from 'node:timers/promises';
+import {setTimeout as delay} from 'node:timers/promises';
 import {applyResearchBundle,inspectResearchBundle,rollbackResearch} from './research-update.mjs';
 import {extractResearchZip} from './research-zip.mjs';
 
@@ -113,6 +113,6 @@ export async function installOnline({root,session,current,source=updateSource(),
 export async function requestSavedStop(session){
   const lock=join(session,'research.lock'),deadline=Date.now()+120_000;
   if(existsSync(lock))writeFileSync(join(session,'stop.flag'),'update\n',{flush:true});
-  while(existsSync(lock)&&Date.now()<deadline)await setTimeout(125);
+  while(existsSync(lock)&&Date.now()<deadline)await delay(125);
   if(existsSync(lock))throw Error('연구가 아직 저장 중입니다. 잠금이 해제되면 업데이트를 다시 시작하세요.');
 }

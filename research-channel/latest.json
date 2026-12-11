@@ -6,7 +6,7 @@
     "경과 시간 무제한 선택, CPU·실험 한도와 안전 저장",
     "어그로·미드레인지·수비·빅덱 표준 16상성과 콤보 별도 저점 평가"
   ],
-  "zipSha256": "ef5c1fd9f32dfa263649c33902cb2f78ed313611fac938a0b951cce6d920b845",
-  "manifestSha256": "b84f7c37211744bd36fbe15e437bb14e673bacb5946658f5d1755c5ceac3bea7",
+  "zipSha256": "1217ddb6e7f4da5f03bbb2e843f9247bb8ec309489a7aae3a979a5699bbdcce9",
+  "manifestSha256": "82584931600d72521e978f3ddcad13665e564c99e0820ec42d07b35e6db7183f",
   "download": "https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-combo-runtime/research-channel/Wayrune-AI-Research-1.2.0.zip"
 }
