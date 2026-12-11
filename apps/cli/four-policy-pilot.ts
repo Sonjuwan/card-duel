@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptr-dev','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptr-dev','ptr','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -44,9 +44,12 @@ const timedRemovalNatural=phase==='ptn-dev';
 const timedRemoval=phase==='ptd-dev'||timedRemovalNatural;
 if(timedRemoval&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');
-const temporaryReturn=phase==='ptr-dev';
-if(temporaryReturn&&(mode!=='development'||repeats!==9||seedBase!==284203163))
-  throw Error('Use the registered temporary control return plan.');
+const temporaryReturnDevelopment=phase==='ptr-dev',temporaryReturnHoldout=phase==='ptr';
+const temporaryReturn=temporaryReturnDevelopment||temporaryReturnHoldout;
+if(temporaryReturnDevelopment&&(mode!=='development'||repeats!==9||seedBase!==284203163))
+  throw Error('Use the registered temporary control return development plan.');
+if(temporaryReturnHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==292505491))
+  throw Error('Use the registered temporary control return holdout.');
 const spellBoundaryStudy=timedRemoval||temporaryReturn;
 const deckSeedBase=registered?202103941:seedBase;
 const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent||Boolean(registered);
