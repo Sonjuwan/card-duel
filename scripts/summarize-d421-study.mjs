@@ -46,6 +46,7 @@ const studies={
   ptdf:{seed:310905119,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfc:{seed:321309817,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfl:{seed:339807113,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
+  ptdfln:{seed:364907123,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdflw:{seed:355013873,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfx:{seed:326606609,repeats:27,arms:['K','KF','TD','TF'],
     contrasts:[['TF','K'],['KF','K'],['TD','K'],['TF','TD'],['TF','KF']]},
@@ -88,8 +89,9 @@ const timedRemovalAgainstDrawPolicy=phase==='ptdc';
 const timedRemovalCross=phase==='ptdx';
 const timedFallbackCross=phase==='ptdfx';
 const timedFallbackLowSearchOpponent=phase==='ptdflw';
-const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent;
-const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross||phase==='ptdfl';
+const timedFallbackNativeDecks=phase==='ptdfln';
+const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent||timedFallbackNativeDecks;
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross||phase==='ptdfl'||timedFallbackNativeDecks;
 const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy||timedFallbackLowSearchOpponent;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
@@ -168,7 +170,7 @@ if(randomStartHoldout){
   assert(rows.every(row=>row.sampleCalls===0&&Number.isSafeInteger(row.randomStartTurns)));
 }
 if(timedRemovalHoldout){
-  assert(fixtures.every(fixture=>fixture.candidate.heroClass==='warlock'&&fixture.candidate.cards.includes('overpower')
+  assert(fixtures.every(fixture=>fixture.candidate.heroClass==='warlock'&&(timedFallbackNativeDecks||fixture.candidate.cards.includes('overpower'))
     &&!fixture.ownFeatured&&!fixture.featured));
   assert(rows.every(row=>Number.isSafeInteger(row.timedRemovalTurns)));
   if(!timedRemovalAgainstDrawPolicy&&!timedFallbackAgainstDrawPolicy)assert(rows.every(row=>row.sampleCalls===0));
@@ -202,6 +204,13 @@ if(timedFallbackLowSearchOpponent){
   assert(rows.every(row=>row.opponentPolicy==='W'&&Number.isSafeInteger(row.opponentOpeningSearches)
     &&row.opponentOpeningSearches>=0&&row.sampleCalls===0));
   assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.opponentOpeningSearches>0)));
+}
+const nativeDeckEvidence=timedFallbackNativeDecks?Object.fromEntries([...Map.groupBy(fixtures,fixture=>fixture.style)]
+  .map(([style,cohort])=>[style,{groups:cohort.length,groupsWithSource:cohort.filter(fixture=>fixture.candidate.cards.includes('overpower')).length}])):undefined;
+if(nativeDeckEvidence){
+  assert.equal(runs[0].plan.identity.unmodifiedGeneratedDecks,true);
+  assert(Object.values(nativeDeckEvidence).some(row=>row.groupsWithSource>0));
+  assert(Object.values(nativeDeckEvidence).some(row=>row.groupsWithSource<row.groups));
 }
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
@@ -615,6 +624,7 @@ console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panel
   ...(timedRemovalGate?{timedRemovalGate}:{}),...(timedCrossGate?{timedCrossGate}:{}),...(timedFallbackGate?{timedFallbackGate}:{}),
   ...(temporaryReturnHoldout?{temporaryReturnGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
+  ...(nativeDeckEvidence?{nativeDeckEvidence}:{}),
   ...(naturalSpellEvidence?{naturalSpellEvidence,naturalSpellGate}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));
