@@ -46,6 +46,7 @@ const studies={
   ptdf:{seed:310905119,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfc:{seed:321309817,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfl:{seed:339807113,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
+  ptdflw:{seed:355013873,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdfx:{seed:326606609,repeats:27,arms:['K','KF','TD','TF'],
     contrasts:[['TF','K'],['KF','K'],['TD','K'],['TF','TD'],['TF','KF']]},
   ptdx:{seed:306108377,repeats:27,arms:['K','P','TD','TO'],
@@ -86,8 +87,9 @@ const randomStartHoldout=phase==='prsd';
 const timedRemovalAgainstDrawPolicy=phase==='ptdc';
 const timedRemovalCross=phase==='ptdx';
 const timedFallbackCross=phase==='ptdfx';
-const timedFallbackLowOpening=phase==='ptdfl';
-const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross||timedFallbackLowOpening;
+const timedFallbackLowSearchOpponent=phase==='ptdflw';
+const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent;
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackCross||phase==='ptdfl';
 const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
@@ -193,6 +195,13 @@ if(naturalSpellHoldout){
     &&Number.isSafeInteger(row.temporaryReturnTurns)));
   assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.sampleCalls>0&&row.sampleOutcomes>0)));
   assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.opponentMulliganChanged)));
+}
+if(timedFallbackLowSearchOpponent){
+  assert.equal(runs[0].plan.identity.fixedOpponent,'W');
+  assert.equal(runs[0].plan.identity.deckSeedBase,seedBase);
+  assert(rows.every(row=>row.opponentPolicy==='W'&&Number.isSafeInteger(row.opponentOpeningSearches)
+    &&row.opponentOpeningSearches>=0&&row.sampleCalls===0));
+  assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.opponentOpeningSearches>0)));
 }
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
@@ -441,10 +450,14 @@ const opponentEvidence=registeredOpponent||fixedDrawForOwnEffect?{
   gamesWithDrawSamples:rows.filter(row=>row.sampleCalls>0).length,
   sampleCalls:sum(rows.map(row=>row.sampleCalls)),
   ...(registeredOpponent==='K'?{gamesWithOpponentClear:rows.filter(row=>row.opponentClearTurns>0).length}:{}),
+}:timedFallbackLowSearchOpponent?{
+  fixedOpponent:'W',gamesWithOpeningSearch:rows.filter(row=>row.opponentOpeningSearches>0).length,
+  openingSearches:sum(rows.map(row=>row.opponentOpeningSearches)),
 }:undefined;
 const evidenceArm=opponentEvidence?.fixedOpponent;
 const opponentActivated=!opponentEvidence||(evidenceArm==='B'?opponentEvidence.mulliganDifferences
-  :evidenceArm==='C'?opponentEvidence.gamesWithDrawSamples:opponentEvidence.gamesWithOpponentClear)>0;
+  :evidenceArm==='C'?opponentEvidence.gamesWithDrawSamples
+  :evidenceArm==='W'?opponentEvidence.gamesWithOpeningSearch:opponentEvidence.gamesWithOpponentClear)>0;
 const rootComparison=comparisons['RC-P']?.standard;
 const rootCoverageGate=rootCoverage?{minGroups:848,minGain:.015,minGroupsPerOpponent:208,allowedOpponentDrop:-.05,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;

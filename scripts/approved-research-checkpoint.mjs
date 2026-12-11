@@ -42,6 +42,7 @@ const phaseArms = {
   ptdf: ['TD', 'TF'],
   ptdfc: ['TD', 'TF'],
   ptdfl: ['TD', 'TF'],
+  ptdflw: ['TD', 'TF'],
   ptdfx: ['K', 'KF', 'TD', 'TF'],
   'ptr-dev': ['K', 'TR'],
   ptr: ['K', 'TR'],

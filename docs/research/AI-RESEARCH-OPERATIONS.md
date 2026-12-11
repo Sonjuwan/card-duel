@@ -763,3 +763,9 @@ TR 고정 C 상대 연구는 15:21:50 KST에 2,304경기를 완료했다. 전체
 TF 고정 C 상대 연구는 15:21:33 KST에 2,304경기를 완료했다. 전체 +3.56%p이며 사전 기준 미충족이다. 전체 승점 차이의 95% 근사 구간은 +1.94%p~+5.18%p이다.
 
 개발 SB 자연 생성 덱는 15:35:23 KST에 신규 1,152경기를 완료했다. 288묶음의 전체는 +2.95%p(95% 근사 +0.96%p~+4.94%p)였다. 독립 대진과 합산하지 않는다.
+
+16시 회차에서 네 원장을 **16:02:55 KST**에 실제로 이어갔다. TF 교차 2,650번째, TF 고정 C 저점 2,294번째, SB 고정 D 1,237번째, RT 개발 703번째의 직전 원장 SHA-256과 다음 키를 확인했다. 승인 v0.38.0 403종과 D421 규칙을 고정했다.
+
+TF 고정 C 저점 독립은 **16:03:44.234 KST**에 신규 11경기와 재사용 2,293경기로 2,304경기를 완료했다. 저점 유효 576묶음의 **TF−TD +6.60%p**(95% 근사 +4.27~+8.92%p), 같은 CPU 570묶음 +6.32%p였다. 두 좌석 전체는 +6.81%p였으며 사전 기준을 충족했다. 이번 신규 스레드 CPU는 11.15초, TF p95는 21.65ms였다. 상승·하락·동일 장면에서 첫 행동만 바꾼 경우도 재생했다. [독립 결과](https://github.com/Sonjuwan/card-duel/blob/0b386e1/docs/research/2026-12-11-d421-timed-removal-fallback-low-opening.md#독립-검증-완료) · [I263](https://github.com/Sonjuwan/card-duel/blob/7ac8a64/docs/design-master/IMPLEMENTATION_STATUS.md#i263--t139t140t151t153t157-승인-카드풀-연구)
+
+저점 검증에서 상대의 초반 탐색 예산을 높이는 신규 대진을 **16:06:07.799 KST**에 시작했다. 기점 `355013873`, 실행 `e6ddb9e0d8124433fcec97f488e4f8a7a8acdb62`, 원장 `d421-timed-removal-fallback-low-search-355013873.jsonl`, 계획 `b21c86815f81366acbbd205a871e2289246ed64bb8f34e3031944d49aa46475b`의 신규 576묶음·2,304경기다. 첫 TF 좌석의 저점 태그, 상대 W의 72노드 검색 32회, 첫 키와 두 잠금을 검산했다. [탐색 예산 전이 사전 기준](https://github.com/Sonjuwan/card-duel/blob/e6ddb9e/docs/research/2026-12-11-d421-timed-removal-fallback-low-search.md)
