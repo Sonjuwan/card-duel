@@ -468,7 +468,7 @@
     },
     {
       "id": "citadel_champion",
-      "decisionId": "D211",
+      "decisionId": "D440",
       "before": {
         "id": "citadel_champion",
         "name": "스톰윈드 용사",
@@ -496,7 +496,7 @@
         "rarity": "basic",
         "cost": 7,
         "attack": 5,
-        "health": 7,
+        "health": 6,
         "tribe": "none",
         "description": "다른 아군 하수인에게 +1/+1.",
         "auras": [
@@ -507,7 +507,7 @@
           }
         ]
       },
-      "evidence": "cards/d211-neutral-source-audit.json · VAN_CS2_222"
+      "evidence": "CARD_DESIGN.md · D440 / cards/d211-neutral-source-audit.json · D211"
     },
     {
       "id": "war_construct",

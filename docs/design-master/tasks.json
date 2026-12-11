@@ -5103,6 +5103,24 @@
       "title": "망령 기사 2/5 돌진 적용",
       "doc": "cards/approved-changes.json",
       "acceptance": "신규 경기에서 4마나 2/5 언데드와 소환 턴 돌진을 확인한다."
+    },
+    {
+      "id": "T185",
+      "decisionId": "D440",
+      "area": "카드",
+      "status": "REQUESTED",
+      "title": "스톰윈드 용사 생명력 조정",
+      "doc": "cards/approved-changes.json",
+      "acceptance": "신규 경기에서 7코 5/6과 다른 아군 +1/+1을 확인한다."
+    },
+    {
+      "id": "T186",
+      "decisionId": "D440",
+      "area": "카드",
+      "status": "DESIGN_PENDING",
+      "title": "항구의 방패 선원 수비 효율 하향 수치 결정",
+      "doc": "PENDING_DESIGN.md",
+      "acceptance": "사용자가 구체적 능력치를 승인하면 카드 DB에 기록한다."
     }
   ]
 }
