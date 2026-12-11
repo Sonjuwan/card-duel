@@ -1,0 +1,2205 @@
+[
+  {
+    "encounterId": "grassroad__harvest_golem",
+    "hero": "paladin",
+    "feature": "harvest_golem",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__silver_squire",
+    "hero": "paladin",
+    "feature": "silver_squire",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__young_brewer",
+    "hero": "rogue",
+    "feature": "young_brewer",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__wr1_ash_finch",
+    "hero": "hunter",
+    "feature": "wr1_ash_finch",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__wr1_reed_rope",
+    "hero": "paladin",
+    "feature": "wr1_reed_rope",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__silver_knight",
+    "hero": "paladin",
+    "feature": "silver_knight",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__angry_chicken",
+    "hero": "hunter",
+    "feature": "angry_chicken",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__young_priestess",
+    "hero": "priest",
+    "feature": "young_priestess",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__light_warden",
+    "hero": "priest",
+    "feature": "light_warden",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__knife_juggler",
+    "hero": "paladin",
+    "feature": "knife_juggler",
+    "rarity": "legendary",
+    "changed": true,
+    "review": [
+      {
+        "role": "추가 소환 비용 5 이하",
+        "copies": 8,
+        "cards": [
+          "harvest_golem",
+          "noble_sacrifice",
+          "boar_trapper",
+          "cairne_bloodhoof",
+          "hogger"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__wr1_toll_ringer",
+    "hero": "paladin",
+    "feature": "wr1_toll_ringer",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__elite_tauren_chieftain",
+    "hero": "shaman",
+    "feature": "elite_tauren_chieftain",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__hungry_crab",
+    "hero": "hunter",
+    "feature": "hungry_crab",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__hogger",
+    "hero": "paladin",
+    "feature": "hogger",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "grassroad__leeroy_jenkins",
+    "hero": "warrior",
+    "feature": "leeroy_jenkins",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__pack_wolf",
+    "hero": "hunter",
+    "feature": "pack_wolf",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__silent_owl",
+    "hero": "hunter",
+    "feature": "silent_owl",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__jungle_cat",
+    "hero": "rogue",
+    "feature": "jungle_cat",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__jungle_tiger",
+    "hero": "druid",
+    "feature": "jungle_tiger",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__wr1_reed_moth",
+    "hero": "druid",
+    "feature": "wr1_reed_moth",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__wr1_ferry_elk",
+    "hero": "hunter",
+    "feature": "wr1_ferry_elk",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__venom_snake",
+    "hero": "hunter",
+    "feature": "venom_snake",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__stampede_kodo",
+    "hero": "druid",
+    "feature": "stampede_kodo",
+    "rarity": "rare",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "thorn_claw",
+          "verdant_touch",
+          "iron_bear",
+          "return_to_earth"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 8,
+        "cards": [
+          "wr1_reed_moth",
+          "nature_choice",
+          "root_bloom",
+          "return_to_earth"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__tiny_summoner",
+    "hero": "druid",
+    "feature": "tiny_summoner",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__injured_sword",
+    "hero": "priest",
+    "feature": "injured_sword",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "radiant_wave",
+          "weakpoint_sentence",
+          "iron_bear",
+          "giant_sentence"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 6,
+        "cards": [
+          "wr1_reed_moth",
+          "healing_scholar",
+          "life_barrier"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__king_mukla",
+    "hero": "hunter",
+    "feature": "king_mukla",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__the_beast",
+    "hero": "hunter",
+    "feature": "the_beast",
+    "rarity": "rare",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "double_volley",
+          "explosive_shot",
+          "hidden_arrow",
+          "abomination"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "wr1_reed_moth",
+          "flare"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__wr1_bell_hart",
+    "hero": "druid",
+    "feature": "wr1_bell_hart",
+    "rarity": "legendary",
+    "changed": true,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__cairne_bloodhoof",
+    "hero": "druid",
+    "feature": "cairne_bloodhoof",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "woodpath__ysera",
+    "hero": "druid",
+    "feature": "ysera",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "raking_storm",
+          "thorn_claw",
+          "verdant_touch",
+          "return_to_earth"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 12,
+        "cards": [
+          "wr1_reed_moth",
+          "fertile_land",
+          "ancient_of_lore",
+          "nature_choice",
+          "root_bloom",
+          "return_to_earth"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__weapon_smith",
+    "hero": "warrior",
+    "feature": "weapon_smith",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__venture_merc",
+    "hero": "warrior",
+    "feature": "venture_merc",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__iron_dwarf",
+    "hero": "warrior",
+    "feature": "iron_dwarf",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__wr1_kiln_guard",
+    "hero": "shaman",
+    "feature": "wr1_kiln_guard",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__wr1_ridge_ox",
+    "hero": "druid",
+    "feature": "wr1_ridge_ox",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__wr1_chalk_warden",
+    "hero": "warrior",
+    "feature": "wr1_chalk_warden",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "wr1_kiln_guard",
+          "shield_wall",
+          "iron_bear",
+          "blood_veteran"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "shield_wall",
+          "senior_inventor"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__auctioneer",
+    "hero": "rogue",
+    "feature": "auctioneer",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__master_smith",
+    "hero": "warrior",
+    "feature": "master_smith",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__alarm_bot",
+    "hero": "druid",
+    "feature": "alarm_bot",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__demolisher",
+    "hero": "warrior",
+    "feature": "demolisher",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "shield_wall",
+          "iron_bear",
+          "blood_veteran",
+          "brawl"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 5,
+        "cards": [
+          "test_of_steel",
+          "shield_wall",
+          "senior_inventor"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__mountain_giant",
+    "hero": "warlock",
+    "feature": "mountain_giant",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "soul_drain",
+          "void_sentinel",
+          "life_siphon",
+          "demon_pact"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "life_thread",
+          "demon_seek"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__gelbin_mekkatorque",
+    "hero": "shaman",
+    "feature": "gelbin_mekkatorque",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__wr1_glass_wing",
+    "hero": "paladin",
+    "feature": "wr1_glass_wing",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__tinkmaster_overspark",
+    "hero": "mage",
+    "feature": "tinkmaster_overspark",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "mountain_trade__baron_geddon",
+    "hero": "warrior",
+    "feature": "baron_geddon",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__blade_raider",
+    "hero": "rogue",
+    "feature": "blade_raider",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__deckhand",
+    "hero": "rogue",
+    "feature": "deckhand",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__blood_raider",
+    "hero": "warrior",
+    "feature": "blood_raider",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__wr1_shoal_runner",
+    "hero": "shaman",
+    "feature": "wr1_shoal_runner",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "frost_jolt",
+          "iron_bear",
+          "earth_elemental",
+          "forked_bolt"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "cold_oracle",
+          "senior_inventor"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__wr1_ford_smith",
+    "hero": "warrior",
+    "feature": "wr1_ford_smith",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__wr1_flint_diver",
+    "hero": "shaman",
+    "feature": "wr1_flint_diver",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__cold_oracle",
+    "hero": "rogue",
+    "feature": "cold_oracle",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__cold_seer",
+    "hero": "shaman",
+    "feature": "cold_seer",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__tide_caller",
+    "hero": "shaman",
+    "feature": "tide_caller",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__blood_corsair",
+    "hero": "rogue",
+    "feature": "blood_corsair",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__murloc_warleader",
+    "hero": "shaman",
+    "feature": "murloc_warleader",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__southsea_captain",
+    "hero": "rogue",
+    "feature": "southsea_captain",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__captain_greenskin",
+    "hero": "warrior",
+    "feature": "captain_greenskin",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__old_murk_eye",
+    "hero": "shaman",
+    "feature": "old_murk_eye",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "coast__wr1_ferry_roha",
+    "hero": "druid",
+    "feature": "wr1_ferry_roha",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "핵심 드로우 후보",
+        "copies": 4,
+        "cards": [
+          "ancient_of_war",
+          "ancient_of_lore"
+        ]
+      },
+      {
+        "role": "핵심 카드 드로우 지원",
+        "copies": 8,
+        "cards": [
+          "wr1_ford_smith",
+          "raking_storm",
+          "thorn_claw",
+          "verdant_touch"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__courier",
+    "hero": "priest",
+    "feature": "courier",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__battle_watcher",
+    "hero": "warlock",
+    "feature": "battle_watcher",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__pain_scholar",
+    "hero": "warrior",
+    "feature": "pain_scholar",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__plague_gnome",
+    "hero": "warlock",
+    "feature": "plague_gnome",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "iron_bear",
+          "demon_pact",
+          "life_siphon",
+          "soul_drain"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 7,
+        "cards": [
+          "courier",
+          "life_thread",
+          "senior_inventor",
+          "bloodmage_thalnos"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__heavy_shield",
+    "hero": "priest",
+    "feature": "heavy_shield",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "weakpoint_sentence",
+          "iron_bear",
+          "giant_sentence",
+          "healing_circle"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 7,
+        "cards": [
+          "courier",
+          "life_barrier",
+          "senior_inventor",
+          "bloodmage_thalnos"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__raging_wolf",
+    "hero": "warrior",
+    "feature": "raging_wolf",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__abomination",
+    "hero": "warlock",
+    "feature": "abomination",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__mad_alchemist",
+    "hero": "priest",
+    "feature": "mad_alchemist",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__tax_collector",
+    "hero": "rogue",
+    "feature": "tax_collector",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__crowd_recruiter",
+    "hero": "priest",
+    "feature": "crowd_recruiter",
+    "rarity": "rare",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "radiant_wave",
+          "weakpoint_sentence",
+          "iron_bear",
+          "giant_sentence"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 6,
+        "cards": [
+          "pain_scholar",
+          "healing_scholar",
+          "life_barrier"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__wr1_weir_keeper",
+    "hero": "shaman",
+    "feature": "wr1_weir_keeper",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__wr1_lamp_keeper",
+    "hero": "paladin",
+    "feature": "wr1_lamp_keeper",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__nat_pagle",
+    "hero": "priest",
+    "feature": "nat_pagle",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__bloodmage_thalnos",
+    "hero": "rogue",
+    "feature": "bloodmage_thalnos",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "abandoned__sylvanas_windrunner",
+    "hero": "priest",
+    "feature": "sylvanas_windrunner",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__fen_creeper",
+    "hero": "druid",
+    "feature": "fen_creeper",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__young_hawk",
+    "hero": "hunter",
+    "feature": "young_hawk",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "iron_bear",
+          "double_volley",
+          "explosive_shot",
+          "hidden_arrow"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "senior_inventor",
+          "flare"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__scarlet_knight",
+    "hero": "paladin",
+    "feature": "scarlet_knight",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__wind_farseer",
+    "hero": "shaman",
+    "feature": "wind_farseer",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__faerie_drake",
+    "hero": "druid",
+    "feature": "faerie_drake",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__wr1_ember_carrier",
+    "hero": "shaman",
+    "feature": "wr1_ember_carrier",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "frost_jolt",
+          "iron_bear",
+          "earth_elemental",
+          "forked_bolt"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "senior_inventor",
+          "far_sight"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__twilight_drake",
+    "hero": "warlock",
+    "feature": "twilight_drake",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__azure_drake",
+    "hero": "mage",
+    "feature": "azure_drake",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__ancient_mage",
+    "hero": "mage",
+    "feature": "ancient_mage",
+    "rarity": "rare",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "ice_shard",
+          "iron_bear",
+          "blizzard",
+          "cold_cone"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "arcane_notes",
+          "arcane_golem"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__violet_teacher",
+    "hero": "druid",
+    "feature": "violet_teacher",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__lorewalker_cho",
+    "hero": "priest",
+    "feature": "lorewalker_cho",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__gruul",
+    "hero": "druid",
+    "feature": "gruul",
+    "rarity": "rare",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "raking_storm",
+          "thorn_claw",
+          "verdant_touch",
+          "return_to_earth"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 10,
+        "cards": [
+          "fertile_land",
+          "ancient_of_lore",
+          "nature_choice",
+          "root_bloom",
+          "return_to_earth"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__millhouse_manastorm",
+    "hero": "warrior",
+    "feature": "millhouse_manastorm",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__alexstrasza",
+    "hero": "mage",
+    "feature": "alexstrasza",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "dragon_trail__onyxia",
+    "hero": "druid",
+    "feature": "onyxia",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "raking_storm",
+          "thorn_claw",
+          "verdant_touch",
+          "return_to_earth"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 10,
+        "cards": [
+          "fertile_land",
+          "ancient_of_lore",
+          "nature_choice",
+          "root_bloom",
+          "return_to_earth"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "north__crystal_sentinel",
+    "hero": "paladin",
+    "feature": "crystal_sentinel",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__scarred_rager",
+    "hero": "warrior",
+    "feature": "scarred_rager",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__harsh_sergeant",
+    "hero": "warrior",
+    "feature": "harsh_sergeant",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__wind_harpy",
+    "hero": "shaman",
+    "feature": "wind_harpy",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__frost_elemental",
+    "hero": "mage",
+    "feature": "frost_elemental",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__tauren_guard",
+    "hero": "warrior",
+    "feature": "tauren_guard",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__banner_captain",
+    "hero": "paladin",
+    "feature": "banner_captain",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__sun_walker",
+    "hero": "paladin",
+    "feature": "sun_walker",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__sun_protector",
+    "hero": "warlock",
+    "feature": "sun_protector",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__silver_champion",
+    "hero": "paladin",
+    "feature": "silver_champion",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__big_game_hunter",
+    "hero": "hunter",
+    "feature": "big_game_hunter",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__blood_knight",
+    "hero": "paladin",
+    "feature": "blood_knight",
+    "rarity": "legendary",
+    "changed": true,
+    "review": [
+      {
+        "role": "천상의 보호막",
+        "copies": 8,
+        "cards": [
+          "crystal_sentinel",
+          "silver_protector",
+          "light_guard",
+          "tirion_fordring",
+          "scarlet_knight"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "north__wr1_gate_winch",
+    "hero": "warrior",
+    "feature": "wr1_gate_winch",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "tauren_guard",
+          "fatal_finish",
+          "blood_veteran",
+          "shield_wall"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "test_of_steel",
+          "shield_wall"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "north__the_black_knight",
+    "hero": "warrior",
+    "feature": "the_black_knight",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "north__malygos",
+    "hero": "mage",
+    "feature": "malygos",
+    "rarity": "legendary",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "tauren_guard",
+          "ice_lance",
+          "blizzard",
+          "ice_shard"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "arcane_notes",
+          "arcane_golem"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__night_cat",
+    "hero": "rogue",
+    "feature": "night_cat",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__chaos_bomber",
+    "hero": "warrior",
+    "feature": "chaos_bomber",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__old_brewer",
+    "hero": "rogue",
+    "feature": "old_brewer",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__wr1_lock_bridge",
+    "hero": "paladin",
+    "feature": "wr1_lock_bridge",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__wr1_sluice_ram",
+    "hero": "warrior",
+    "feature": "wr1_sluice_ram",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "shield_wall",
+          "iron_bear",
+          "blood_veteran",
+          "brawl"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 7,
+        "cards": [
+          "arcane_golem",
+          "shield_wall",
+          "senior_inventor",
+          "captains_parrot"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__wr1_marsh_back",
+    "hero": "druid",
+    "feature": "wr1_marsh_back",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "thorn_claw",
+          "verdant_touch",
+          "iron_bear",
+          "return_to_earth"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 8,
+        "cards": [
+          "captains_parrot",
+          "arcane_golem",
+          "senior_inventor",
+          "return_to_earth"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__raven_assassin",
+    "hero": "rogue",
+    "feature": "raven_assassin",
+    "rarity": "common",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "iron_bear",
+          "silent_execution",
+          "abomination",
+          "alexstrasza",
+          "big_game_hunter"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 5,
+        "cards": [
+          "arcane_golem",
+          "needle_cut",
+          "captains_parrot"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__quest_adventurer",
+    "hero": "rogue",
+    "feature": "quest_adventurer",
+    "rarity": "legendary",
+    "changed": true,
+    "review": [
+      {
+        "role": "같은 턴 연속 사용 비용 0–2",
+        "copies": 14,
+        "cards": [
+          "precise_stab",
+          "bandit_leader",
+          "twin_strike",
+          "night_strike",
+          "needle_cut",
+          "weapon_hone",
+          "captains_parrot",
+          "bloodmage_thalnos"
+        ]
+      },
+      {
+        "role": "패 보충",
+        "copies": 6,
+        "cards": [
+          "arcane_golem",
+          "needle_cut",
+          "captains_parrot",
+          "bloodmage_thalnos"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__secret_keeper",
+    "hero": "hunter",
+    "feature": "secret_keeper",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__arcane_golem",
+    "hero": "rogue",
+    "feature": "arcane_golem",
+    "rarity": "rare",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "iron_bear",
+          "silent_execution",
+          "abomination",
+          "alexstrasza",
+          "big_game_hunter"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "needle_cut",
+          "captains_parrot",
+          "knife_fan"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__sea_giant",
+    "hero": "warlock",
+    "feature": "sea_giant",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "soul_drain",
+          "void_sentinel",
+          "life_siphon",
+          "demon_pact"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 5,
+        "cards": [
+          "arcane_golem",
+          "life_thread",
+          "captains_parrot"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__captains_parrot",
+    "hero": "rogue",
+    "feature": "captains_parrot",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "pirate 연계",
+        "copies": 5,
+        "cards": [
+          "bandit_leader",
+          "blade_raider",
+          "blood_corsair"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__wr1_flood_scribe",
+    "hero": "priest",
+    "feature": "wr1_flood_scribe",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__harrison_jones",
+    "hero": "warrior",
+    "feature": "harrison_jones",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "lost_trade__ragnaros",
+    "hero": "shaman",
+    "feature": "ragnaros",
+    "rarity": "legendary",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "frost_jolt",
+          "earth_elemental",
+          "forked_bolt",
+          "abomination"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "arcane_golem",
+          "captains_parrot",
+          "far_sight"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__field_medic",
+    "hero": "shaman",
+    "feature": "field_medic",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__wisp",
+    "hero": "druid",
+    "feature": "wisp",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__spell_breaker",
+    "hero": "priest",
+    "feature": "spell_breaker",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__stone_warden",
+    "hero": "shaman",
+    "feature": "stone_warden",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__moon_priestess",
+    "hero": "priest",
+    "feature": "moon_priestess",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__cult_master",
+    "hero": "warlock",
+    "feature": "cult_master",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__ancient_watcher",
+    "hero": "warlock",
+    "feature": "ancient_watcher",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__mana_addict",
+    "hero": "mage",
+    "feature": "mana_addict",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__imp_master",
+    "hero": "warlock",
+    "feature": "imp_master",
+    "rarity": "common",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__wild_pyromancer",
+    "hero": "priest",
+    "feature": "wild_pyromancer",
+    "rarity": "rare",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__doomsayer",
+    "hero": "mage",
+    "feature": "doomsayer",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__faceless_manipulator",
+    "hero": "priest",
+    "feature": "faceless_manipulator",
+    "rarity": "epic",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__molten_giant",
+    "hero": "warlock",
+    "feature": "molten_giant",
+    "rarity": "epic",
+    "changed": true,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "field_medic",
+          "soul_drain",
+          "void_sentinel",
+          "life_siphon"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 4,
+        "cards": [
+          "life_thread",
+          "demon_seek"
+        ]
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__illidan_stormrage",
+    "hero": "warlock",
+    "feature": "illidan_stormrage",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "자체 효과 중심. 직업·매수·대표 카드 검증",
+        "copies": 30
+      }
+    ]
+  },
+  {
+    "encounterId": "forbidden__deathwing",
+    "hero": "druid",
+    "feature": "deathwing",
+    "rarity": "legendary",
+    "changed": false,
+    "review": [
+      {
+        "role": "고비용 도달 전 방어",
+        "copies": 8,
+        "cards": [
+          "field_medic",
+          "raking_storm",
+          "thorn_claw",
+          "verdant_touch"
+        ]
+      },
+      {
+        "role": "드로우 또는 마나 가속",
+        "copies": 8,
+        "cards": [
+          "fertile_land",
+          "ancient_of_lore",
+          "nature_choice",
+          "root_bloom"
+        ]
+      }
+    ]
+  }
+]

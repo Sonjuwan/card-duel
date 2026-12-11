@@ -62,11 +62,11 @@
         "epic": [
           "king_mukla",
           "injured_sword",
-          "wr1_bell_hart"
+          "ysera"
         ],
         "legendary": [
           "cairne_bloodhoof",
-          "ysera"
+          "wr1_bell_hart"
         ]
       }
     },
@@ -3736,6 +3736,26 @@
       "approvedDesignCommit": "e66ce4d6e12c432fd7b1cd07a5b8fe2ed9b6d15e",
       "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
       "evidence": "verification/2026-12-11/v0411-regional-collection/README.md"
+    }
+  },
+  "v0412Implementation": {
+    "T200": {
+      "decisions": [
+        "D464"
+      ],
+      "verification": "135개 덱 전수 검증, 29개 편성 수정, 106개 재사용. 전용 덱의 직업·30장·전설 1장/비전설 2장 한도, 실제 대표 카드 사용과 승리 보상 ID, 공개판의 등급별 AI 레벨 10/15/20/25를 대조했다. 단검 곡예사의 추가 소환, 혈기사의 보호막, 모험가의 저비용 연계, 고비용 대표 카드의 방어와 드로우를 검토했다.",
+      "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+      "gameVersion": "v0.412.0",
+      "cardVersion": "v0.41.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "implementationBranch": "codex/t191-t199-t204-card-growth",
+      "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+      "branch": "release/v0.412.0",
+      "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+      "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
     }
   }
 }

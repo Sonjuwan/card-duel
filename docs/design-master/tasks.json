@@ -5506,7 +5506,7 @@
     {
       "id": "T191",
       "decisionId": "D472",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "지역 모험 직업별 무기한 반복 5승 퀘스트 적용",
       "area": "직업 성장",
       "doc": "cards/d391-d392-collection-and-classes.json",
@@ -5515,8 +5515,24 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "지역 모험 직업별 무기한 반복 5승 퀘스트 적용"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "직업별 5승 누적과 자동 반복. 공개판 3승에서 1종·잔여 20 XP, PC 5승에서 누적 5종·잔여 0 XP·다음 0/5를 확인했다. 엔진에서 직업 교체, 날짜 변경, 패배·포기·무승부, 해금 카드 부족·소진, 중복 정산을 검사했다."
       }
     },
     {
@@ -5781,7 +5797,7 @@
     {
       "id": "T199",
       "decisionId": "D463",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "area": "카드",
       "title": "10장 비용·희귀도 조정 적용",
       "doc": "cards/d463-cost-rarity-balance.json",
@@ -5790,8 +5806,24 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "10장 비용·희귀도 조정 적용"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "10장 승인값을 적용했다. 로하는 가장 비싼 하수인을 뽑았고, 길잡이와 세이란의 최종 등급을 숲속 오솔길의 조우에 적용했다. 길잡이 최대 한 장, 세이란 조우 덱 두 장을 확인했다. 세이란을 서로 다른 턴에 내고 턴 종료 효과로 꿈 카드가 누적 3장 생성되는 것을 재현했다."
       }
     },
     {
@@ -5799,15 +5831,31 @@
       "decisionId": "D464",
       "area": "지역 조우 덱",
       "title": "보상 카드 중심으로 135개 전용덱 재검토·편성",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "adventure/d413-regional-adventure.json",
       "acceptance": "135개 신규 조우의 보상 ID 실물 포함, 카드별 연계, 직업·30장·복수 편성 제한, 희귀도별 전용덱과 기존 AI 레벨, 동일 ID 지급·구 경기 재개를 검증한다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "보상 카드 중심으로 135개 전용덱 재검토·편성"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "135개 덱 전수 검증, 29개 편성 수정, 106개 재사용. 전용 덱의 직업·30장·전설 1장/비전설 2장 한도, 실제 대표 카드 사용과 승리 보상 ID, 공개판의 등급별 AI 레벨 10/15/20/25를 대조했다. 단검 곡예사의 추가 소환, 혈기사의 보호막, 모험가의 저비용 연계, 고비용 대표 카드의 방어와 드로우를 검토했다."
       }
     },
     {
@@ -5815,15 +5863,31 @@
       "decisionId": "D465",
       "area": "카드",
       "title": "7장 고비용 재설계 적용",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "cards/d465-high-cost-roster.json",
       "acceptance": "카드 ID·소유·저장 덱·진행 경기 호환, 소환물·효과·기본 비용 피해·공격력 감소 만료 및 최신 403종 분포 검증. 비용 상승만을 이유로 덱을 경량화하지 않는다.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "7장 고비용 재설계 적용"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "7장 비용·공체·효과를 적용했다. 공격력 감소 만료, 턴 종료 피해, 소환물과 기본 비용 피해를 고정 전투에서 재현했다. 비용 상승을 상쇄하는 카드 교체는 적용 범위에 포함하지 않았다."
       }
     },
     {
@@ -5831,22 +5895,38 @@
       "decisionId": "D467",
       "area": "카드 분포",
       "title": "31장 비용·효과 적용 및 1~9코 분포 검증",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "doc": "cards/d467-cost-rarity-patch.json",
       "acceptance": "403종·45칸·가로세로 역전 0, ID·보유·저장 경기 보존, 영향 조우 덱과 4개 집중 시험 카드 검증. D470 두목 선행 0~3장 1/1·3/3·5/5·7/7, 왕 크루쉬 단독 소환 턴 영웅 공격 가능 여부 확인.",
       "assignment": {
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "31장 비용·효과 적용 및 1~9코 분포 검증"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "31장 최종값, 전체 48개 고유 변경 ID, 403종의 45칸 승인값 일치와 장수 증가 0을 검증했다. 두목의 선행 0~3장과 왕 크루쉬의 소환 턴 영웅 공격, 서리 망령의 공개판 640×300 터치 선택을 확인했다. 확장팩은 동일 집계와 기준 비율 비교를 기록했다."
       }
     },
     {
       "id": "T203",
       "decisionId": "D469",
       "area": "모험",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "플레이 간 대기 5분 실경로 확인",
       "doc": "adventure/d469-play-interval.json",
       "acceptance": "사용자가 보고한 10분 대기를 공개판 게임 시작·결과 복귀·재접속 경로에서 재현 확인한다. 2분 경기 뒤 약 3분, 5분 이상 경기 뒤 즉시 시작 가능 여부와 UI 표시를 실제 시각으로 대조한다. 확인된 차이만 수정한다.",
@@ -5854,14 +5934,30 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "플레이 간 대기 5분 실경로 확인"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "v0.411.0 공개판과 v0.412.0 후보·공개판의 조우 시작→결과→지역 복귀→재접속을 대조했다. 브라우저 가상시계에서 2:00 종료 뒤 3:00, 4:59에는 1초, 5:00 활성화 및 5:01 종료 뒤 즉시 시작을 확인했다. 이전 공개판에서는 실제 경과 시간으로도 대조했다."
       }
     },
     {
       "id": "T204",
       "decisionId": "D471",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "area": "덱도감·덱 편집",
       "title": "보유·전체 카드 전환과 미보유 상세·획득 경로",
       "doc": "ui/d471-collection-ownership.json",
@@ -5870,8 +5966,24 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/t191-t199-t204-card-growth",
         "designCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
-        "status": "IN_PROGRESS",
+        "status": "COMPLETE",
         "scope": "보유·전체 카드 전환과 미보유 상세·획득 경로"
+      },
+      "implementation": {
+        "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+        "gameVersion": "v0.412.0",
+        "cardVersion": "v0.41.0",
+        "legacyOnlineCardVersion": "v0.37.0",
+        "implementationBranch": "codex/t191-t199-t204-card-growth",
+        "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+        "branch": "release/v0.412.0",
+        "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+        "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+        "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "evidence": "verification/2026-12-11/v0412-card-growth/README.md",
+        "statusRecord": "I272",
+        "verification": "세 화면에서 보유 기본값, 전체 보기에서 필터 유지와 미보유 공용 카드 획득 지역을 확인했다. 덱 편집에서 미보유 직업 카드 해금 조건과 추가 비활성, 보유 카드 추가를 확인했다. 보상 이동·건너뛰기와 카드별 신규 표시 해제를 회귀 검증했다."
       }
     }
   ]

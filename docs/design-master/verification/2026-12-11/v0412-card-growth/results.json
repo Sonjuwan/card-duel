@@ -1,0 +1,252 @@
+{
+  "record": "I272",
+  "deployment": {
+    "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+    "gameVersion": "v0.412.0",
+    "cardVersion": "v0.41.0",
+    "legacyOnlineCardVersion": "v0.37.0",
+    "implementationBranch": "codex/t191-t199-t204-card-growth",
+    "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+    "branch": "release/v0.412.0",
+    "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+    "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+    "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
+  },
+  "checks": {
+    "regression": 1218,
+    "pwa-final": 23,
+    "engine": 19,
+    "regional-local": 1,
+    "public-regional": 1
+  },
+  "typecheck": true,
+  "webBuild": true,
+  "dataIntegrity": true,
+  "verifiedPublicFiles": 27,
+  "baselineCooldown": {
+    "version": "0.411.0",
+    "width": 844,
+    "scenario": "cooldown",
+    "started": 1797004800000,
+    "ended": 1797004920000,
+    "unlock": 1797005100000,
+    "nextStart": 1797005100000,
+    "nextEnd": 1797005401000,
+    "remainingAtTwoMinutes": 180,
+    "remainingAtFiveMinutesPlus": 0,
+    "reloaded": true
+  },
+  "wallClockCooldown": [
+    {
+      "version": "0.411.0",
+      "width": 844,
+      "startedAt": "2026-12-11T16:39:19.206Z",
+      "resultAt": "2026-12-11T16:41:26.777Z",
+      "returnedAt": "2026-12-11T16:41:26.915Z",
+      "unlockAt": "2026-12-11T16:44:19.206Z",
+      "elapsedSeconds": 128,
+      "remaining": 173,
+      "reloaded": true
+    },
+    {
+      "version": "0.411.0",
+      "width": 844,
+      "startedAt": "2026-12-11T16:39:19.076Z",
+      "resultAt": "2026-12-11T16:44:22.456Z",
+      "returnedAt": "2026-12-11T16:44:22.535Z",
+      "unlockAt": "2026-12-11T16:44:19.076Z",
+      "elapsedSeconds": 303,
+      "remaining": 0,
+      "reloaded": true
+    }
+  ],
+  "publicBrowser": [
+    {
+      "version": "0.412.0",
+      "width": 640,
+      "scenario": "cooldown",
+      "started": 1797004800000,
+      "ended": 1797004920000,
+      "unlock": 1797005100000,
+      "nextStart": 1797005100000,
+      "nextEnd": 1797005401000,
+      "remainingAtTwoMinutes": 180,
+      "remainingAtFiveMinutesPlus": 0,
+      "reloaded": true
+    },
+    {
+      "version": "0.412.0",
+      "width": 640,
+      "scenario": "quest-and-catalog",
+      "first": {
+        "xp": 40,
+        "wins": 1,
+        "carryXp": 40
+      },
+      "third": {
+        "xp": 120,
+        "wins": 3,
+        "carryXp": 20
+      },
+      "end": {
+        "xp": 120,
+        "wins": 3,
+        "carryXp": 20
+      },
+      "ownershipFiltersPreserved": true,
+      "featuredId": "wr1_bell_hart"
+    },
+    {
+      "version": "0.412.0",
+      "width": 844,
+      "scenario": "cooldown",
+      "started": 1797004800000,
+      "ended": 1797004920000,
+      "unlock": 1797005100000,
+      "nextStart": 1797005100000,
+      "nextEnd": 1797005401000,
+      "remainingAtTwoMinutes": 180,
+      "remainingAtFiveMinutesPlus": 0,
+      "reloaded": true
+    },
+    {
+      "version": "0.412.0",
+      "width": 844,
+      "scenario": "quest-and-catalog",
+      "first": {
+        "xp": 40,
+        "wins": 1,
+        "carryXp": 40
+      },
+      "third": {
+        "xp": 120,
+        "wins": 3,
+        "carryXp": 20
+      },
+      "end": {
+        "xp": 120,
+        "wins": 3,
+        "carryXp": 20
+      },
+      "ownershipFiltersPreserved": true,
+      "featuredId": "wr1_bell_hart"
+    },
+    {
+      "version": "0.412.0",
+      "width": 1280,
+      "scenario": "cooldown",
+      "started": 1797004800000,
+      "ended": 1797004920000,
+      "unlock": 1797005100000,
+      "nextStart": 1797005100000,
+      "nextEnd": 1797005401000,
+      "remainingAtTwoMinutes": 180,
+      "remainingAtFiveMinutesPlus": 0,
+      "reloaded": true
+    },
+    {
+      "version": "0.412.0",
+      "width": 1280,
+      "scenario": "quest-and-catalog",
+      "first": {
+        "xp": 40,
+        "wins": 1,
+        "carryXp": 40
+      },
+      "third": {
+        "xp": 120,
+        "wins": 3,
+        "carryXp": 20
+      },
+      "end": {
+        "xp": 500,
+        "wins": 5,
+        "carryXp": 0
+      },
+      "ownershipFiltersPreserved": true,
+      "featuredId": "wr1_bell_hart"
+    }
+  ],
+  "publicEditor": {
+    "width": 844,
+    "unownedInsight": true,
+    "unownedDisabled": true,
+    "ownedAdd": true
+  },
+  "publicFrost": {
+    "width": 640,
+    "frozen": [
+      "first",
+      "second"
+    ],
+    "heroTargetable": false
+  },
+  "publicAiLevels": [
+    {
+      "rarity": "common",
+      "generated": 10,
+      "saved": 10,
+      "restored": 10,
+      "afterAiAction": 10,
+      "action": "attackHero",
+      "damage": 3,
+      "card": "harvest_golem"
+    },
+    {
+      "rarity": "rare",
+      "generated": 15,
+      "saved": 15,
+      "restored": 15,
+      "afterAiAction": 15,
+      "action": "attackHero",
+      "damage": 3,
+      "card": "angry_chicken"
+    },
+    {
+      "rarity": "epic",
+      "generated": 20,
+      "saved": 20,
+      "restored": 20,
+      "afterAiAction": 20,
+      "action": "attackHero",
+      "damage": 3,
+      "card": "light_warden"
+    },
+    {
+      "rarity": "legendary",
+      "generated": 25,
+      "saved": 25,
+      "restored": 25,
+      "afterAiAction": 25,
+      "action": "attackHero",
+      "damage": 3,
+      "card": "knife_juggler"
+    }
+  ],
+  "twoYsera": {
+    "rarity": "epic",
+    "deckCopies": 2,
+    "playedAcrossTurns": 2,
+    "dreamCardsAfterSecondEndTurn": 3
+  },
+  "installedUpdate": {
+    "version": "0.411.0 → 0.412.0",
+    "offline": true,
+    "checkpointIdentical": true,
+    "deckIdentical": true,
+    "regionalCheckpointIdentical": true
+  },
+  "physicalAndroidVerified": false,
+  "physicalIphoneVerified": false,
+  "researchCompatibility": {
+    "researchBranch": "bbfe8d1f674df56c8e0ea0a938bd6077d0d79fcb",
+    "researchRulesHash": "d6a7d985544a096bea8ad240af56371736d924d033a180bf882371c336a2320d",
+    "releaseSource": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+    "releaseRulesHash": "ac1154641cddddbc2af9276f23e3b0050c899d8e9b0a16df59b284ac3e63179e"
+  },
+  "uniqueChangedCollectibleCards": 48,
+  "reviewedDecks": 135,
+  "updatedDecks": 29
+}

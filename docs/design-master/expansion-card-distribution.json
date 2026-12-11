@@ -81,5 +81,28 @@
     ]
   ],
   "policy": "모든 후속 확장팩은 수집 카드 ID를 한 번씩 집계하고 표기 비용 1~9코의 비용×희귀도 분포를 기본판 승인 비율과 비교한다. 0코·10코 이상은 별도 집계한다. 가로·세로 모두 장수가 증가하지 않게 하며 동률을 허용한다. 저코와 고코의 격차를 완화하면서 저코의 공격·수비·후반 준비, 중반 전장 개입, 고코 마무리 역할을 함께 검토한다.",
-  "application": "확장팩의 1~9코 수집 카드 수에 셀 비율을 곱해 정수 배분 시안을 만든다. 해당 세트에서 사용하는 등급 열만 비교하고 그 열의 기본판 합계로 다시 정규화한다. 반올림 후 세트 총량·등급 배정·양방향 분포를 함께 검산한다. 실제 세트별 배치와 개별 카드 수정은 승인 이력으로 관리한다."
+  "application": "확장팩의 1~9코 수집 카드 수에 셀 비율을 곱해 정수 배분 시안을 만든다. 해당 세트에서 사용하는 등급 열만 비교하고 그 열의 기본판 합계로 다시 정규화한다. 반올림 후 세트 총량·등급 배정·양방향 분포를 함께 검산한다. 실제 세트별 배치와 개별 카드 수정은 승인 이력으로 관리한다.",
+  "v0412Implementation": {
+    "T202": {
+      "decisions": [
+        "D466",
+        "D467",
+        "D468",
+        "D470"
+      ],
+      "verification": "31장 최종값, 전체 48개 고유 변경 ID, 403종의 45칸 승인값 일치와 장수 증가 0을 검증했다. 두목의 선행 0~3장과 왕 크루쉬의 소환 턴 영웅 공격, 서리 망령의 공개판 640×300 터치 선택을 확인했다. 확장팩은 동일 집계와 기준 비율 비교를 기록했다.",
+      "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+      "gameVersion": "v0.412.0",
+      "cardVersion": "v0.41.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "implementationBranch": "codex/t191-t199-t204-card-growth",
+      "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+      "branch": "release/v0.412.0",
+      "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+      "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
+    }
+  }
 }

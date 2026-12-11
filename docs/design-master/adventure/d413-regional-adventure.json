@@ -23,7 +23,7 @@
         "harvest_golem": 2,
         "young_brewer": 2,
         "wr1_ash_finch": 2,
-        "knife_juggler": 2,
+        "knife_juggler": 1,
         "light_guard": 2,
         "dawn_mace": 2,
         "restoring_ray": 2,
@@ -34,7 +34,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "wr1_toll_ringer": 2
+        "wr1_toll_ringer": 2,
+        "angry_chicken": 1
       }
     },
     {
@@ -60,7 +61,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "knife_juggler": 2
+        "knife_juggler": 1,
+        "wr1_toll_ringer": 1
       }
     },
     {
@@ -75,7 +77,7 @@
         "young_brewer": 2,
         "harvest_golem": 2,
         "wr1_ash_finch": 2,
-        "knife_juggler": 2,
+        "knife_juggler": 1,
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
@@ -86,7 +88,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "wr1_toll_ringer": 2
+        "wr1_toll_ringer": 2,
+        "angry_chicken": 1
       }
     },
     {
@@ -138,7 +141,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "knife_juggler": 2
+        "knife_juggler": 1,
+        "wr1_toll_ringer": 1
       }
     },
     {
@@ -164,7 +168,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "knife_juggler": 2
+        "knife_juggler": 1,
+        "wr1_toll_ringer": 1
       }
     },
     {
@@ -224,7 +229,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 기록사",
       "heroClass": "priest",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "light_warden",
       "rewardCardId": "light_warden",
       "deck": {
@@ -250,11 +255,11 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "rare",
+      "rarity": "legendary",
       "featuredCardId": "knife_juggler",
       "rewardCardId": "knife_juggler",
       "deck": {
-        "knife_juggler": 2,
+        "knife_juggler": 1,
         "harvest_golem": 2,
         "young_brewer": 2,
         "wr1_ash_finch": 2,
@@ -264,11 +269,13 @@
         "light_guard": 2,
         "dawn_mace": 2,
         "restoring_ray": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "wr1_toll_ringer": 1,
+        "cairne_bloodhoof": 1,
+        "hogger": 1
       }
     },
     {
@@ -302,7 +309,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 정령술사",
       "heroClass": "shaman",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "elite_tauren_chieftain",
       "rewardCardId": "elite_tauren_chieftain",
       "deck": {
@@ -354,7 +361,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "legendary",
+      "rarity": "rare",
       "featuredCardId": "hogger",
       "rewardCardId": "hogger",
       "deck": {
@@ -597,7 +604,6 @@
         "stampede_kodo": 2,
         "jungle_cat": 2,
         "wr1_reed_moth": 2,
-        "venom_snake": 2,
         "nature_choice": 2,
         "root_bloom": 2,
         "shape_guardian": 2,
@@ -608,7 +614,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "return_to_earth": 2
       }
     },
     {
@@ -642,7 +649,7 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 기록사",
       "heroClass": "priest",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "injured_sword",
       "rewardCardId": "injured_sword",
       "deck": {
@@ -659,8 +666,8 @@
         "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "giant_sentence": 2
       }
     },
     {
@@ -694,25 +701,25 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 추적자",
       "heroClass": "hunter",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "the_beast",
       "rewardCardId": "the_beast",
       "deck": {
         "the_beast": 2,
-        "jungle_cat": 2,
         "wr1_reed_moth": 2,
-        "venom_snake": 2,
         "wild_arrow": 2,
         "hunter_bow": 2,
         "freeze_trap": 2,
         "companion_call": 2,
         "beast_tamer": 2,
         "tripwire": 2,
-        "arcane_arrow": 2,
         "tracking_trail": 2,
         "forest_wolf": 2,
-        "archer": 2,
-        "river_lizard": 2
+        "double_volley": 2,
+        "explosive_shot": 2,
+        "hidden_arrow": 2,
+        "abomination": 2,
+        "flare": 2
       }
     },
     {
@@ -720,11 +727,11 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 숲지기",
       "heroClass": "druid",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "wr1_bell_hart",
       "rewardCardId": "wr1_bell_hart",
       "deck": {
-        "wr1_bell_hart": 2,
+        "wr1_bell_hart": 1,
         "jungle_cat": 2,
         "wr1_reed_moth": 2,
         "venom_snake": 2,
@@ -738,7 +745,8 @@
         "wild_mark": 2,
         "verdant_touch": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "nature_wave": 1
       }
     },
     {
@@ -773,14 +781,13 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 숲지기",
       "heroClass": "druid",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "ysera",
       "rewardCardId": "ysera",
       "deck": {
-        "ysera": 1,
-        "jungle_cat": 2,
+        "ysera": 2,
+        "jungle_cat": 1,
         "wr1_reed_moth": 2,
-        "venom_snake": 2,
         "wild_growth": 2,
         "ancient_of_war": 2,
         "cenarius": 1,
@@ -792,7 +799,8 @@
         "shape_guardian": 2,
         "thorn_claw": 2,
         "wild_mark": 2,
-        "verdant_touch": 2
+        "verdant_touch": 2,
+        "return_to_earth": 2
       }
     },
     {
@@ -800,7 +808,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "weapon_smith",
       "rewardCardId": "weapon_smith",
       "deck": {
@@ -942,7 +950,6 @@
         "wr1_chalk_warden": 2,
         "wr1_kiln_guard": 2,
         "baron_geddon": 1,
-        "alarm_bot": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
         "champion_strike": 2,
@@ -954,7 +961,8 @@
         "senior_inventor": 2,
         "ogre": 2,
         "demolisher": 2,
-        "wr1_glass_wing": 1
+        "wr1_glass_wing": 1,
+        "blood_veteran": 2
       }
     },
     {
@@ -1014,7 +1022,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 숲지기",
       "heroClass": "druid",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "alarm_bot",
       "rewardCardId": "alarm_bot",
       "deck": {
@@ -1041,12 +1049,11 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "demolisher",
       "rewardCardId": "demolisher",
       "deck": {
         "demolisher": 2,
-        "alarm_bot": 2,
         "wr1_glass_wing": 2,
         "tinkmaster_overspark": 1,
         "iron_axe": 2,
@@ -1055,12 +1062,13 @@
         "shield_wall": 2,
         "blade_cyclone": 2,
         "champion_strike": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
         "snow_brute": 2,
-        "senior_inventor": 1
+        "senior_inventor": 1,
+        "blood_veteran": 2,
+        "brawl": 2
       }
     },
     {
@@ -1073,7 +1081,6 @@
       "rewardCardId": "mountain_giant",
       "deck": {
         "mountain_giant": 2,
-        "alarm_bot": 2,
         "demolisher": 2,
         "wr1_glass_wing": 2,
         "infernal_blast": 2,
@@ -1085,8 +1092,9 @@
         "life_thread": 2,
         "shadow_lance": 2,
         "decay_mark": 2,
-        "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "demon_pact": 2,
+        "demon_seek": 2
       }
     },
     {
@@ -1120,7 +1128,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 수호기사",
       "heroClass": "paladin",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "wr1_glass_wing",
       "rewardCardId": "wr1_glass_wing",
       "deck": {
@@ -1290,15 +1298,15 @@
         "frost_jolt": 2,
         "stone_edge": 2,
         "wind_blessing": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
         "old_murk_eye": 1,
-        "wr1_flint_diver": 1
+        "wr1_flint_diver": 1,
+        "earth_elemental": 2,
+        "forked_bolt": 2
       }
     },
     {
@@ -1384,7 +1392,7 @@
       "regionId": "coast",
       "opponent": "해안 마을 정령술사",
       "heroClass": "shaman",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "cold_seer",
       "rewardCardId": "cold_seer",
       "deck": {
@@ -1514,7 +1522,7 @@
       "regionId": "coast",
       "opponent": "해안 마을 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "captain_greenskin",
       "rewardCardId": "captain_greenskin",
       "deck": {
@@ -1648,7 +1656,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 호위대장",
       "heroClass": "warrior",
-      "rarity": "common",
+      "rarity": "epic",
       "featuredCardId": "pain_scholar",
       "rewardCardId": "pain_scholar",
       "deck": {
@@ -1679,9 +1687,7 @@
       "rewardCardId": "plague_gnome",
       "deck": {
         "plague_gnome": 2,
-        "battle_watcher": 2,
         "courier": 2,
-        "tax_collector": 2,
         "life_thread": 2,
         "shadow_lance": 2,
         "decay_mark": 2,
@@ -1691,9 +1697,11 @@
         "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
-        "ogre": 2,
         "bloodmage_thalnos": 1,
-        "heavy_shield": 1
+        "heavy_shield": 1,
+        "demon_pact": 2,
+        "life_siphon": 2,
+        "soul_drain": 2
       }
     },
     {
@@ -1706,9 +1714,7 @@
       "rewardCardId": "heavy_shield",
       "deck": {
         "heavy_shield": 2,
-        "battle_watcher": 2,
         "courier": 2,
-        "tax_collector": 2,
         "sacred_spark": 2,
         "weakpoint_sentence": 2,
         "life_barrier": 2,
@@ -1720,7 +1726,9 @@
         "senior_inventor": 2,
         "ogre": 2,
         "bloodmage_thalnos": 1,
-        "plague_gnome": 1
+        "plague_gnome": 1,
+        "giant_sentence": 2,
+        "healing_circle": 2
       }
     },
     {
@@ -1838,7 +1846,6 @@
       "rewardCardId": "crowd_recruiter",
       "deck": {
         "crowd_recruiter": 2,
-        "battle_watcher": 2,
         "pain_scholar": 2,
         "raging_wolf": 2,
         "healing_scholar": 2,
@@ -1851,7 +1858,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "giant_sentence": 2
       }
     },
     {
@@ -1859,7 +1867,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 정령술사",
       "heroClass": "shaman",
-      "rarity": "epic",
+      "rarity": "common",
       "featuredCardId": "wr1_weir_keeper",
       "rewardCardId": "wr1_weir_keeper",
       "deck": {
@@ -2022,20 +2030,21 @@
       "rewardCardId": "young_hawk",
       "deck": {
         "young_hawk": 2,
-        "scarlet_knight": 2,
+        "scarlet_knight": 1,
         "wind_farseer": 2,
-        "lorewalker_cho": 2,
         "arcane_arrow": 2,
         "tracking_trail": 2,
         "forest_wolf": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "faerie_drake": 2
+        "ancient_mage": 1,
+        "double_volley": 2,
+        "explosive_shot": 2,
+        "hidden_arrow": 2,
+        "flare": 2
       }
     },
     {
@@ -2075,7 +2084,7 @@
       "deck": {
         "wind_farseer": 2,
         "scarlet_knight": 2,
-        "lorewalker_cho": 2,
+        "lorewalker_cho": 1,
         "faerie_drake": 2,
         "frost_jolt": 2,
         "stone_edge": 2,
@@ -2087,7 +2096,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "twilight_drake": 2
+        "twilight_drake": 2,
+        "ancient_mage": 1
       }
     },
     {
@@ -2128,18 +2138,19 @@
         "wr1_ember_carrier": 2,
         "scarlet_knight": 2,
         "wind_farseer": 2,
-        "lorewalker_cho": 2,
+        "lorewalker_cho": 1,
         "frost_jolt": 2,
         "stone_edge": 2,
         "wind_blessing": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "faerie_drake": 2
+        "ancient_mage": 1,
+        "earth_elemental": 2,
+        "forked_bolt": 2,
+        "far_sight": 2
       }
     },
     {
@@ -2206,18 +2217,19 @@
         "ancient_mage": 2,
         "scarlet_knight": 2,
         "wind_farseer": 2,
-        "lorewalker_cho": 2,
+        "lorewalker_cho": 1,
         "ice_shard": 2,
         "mana_wyrm": 2,
         "flame_sphere": 2,
         "arcane_notes": 2,
         "mana_burst": 2,
         "starlight_barrage": 2,
-        "archer": 2,
-        "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "faerie_drake": 1,
+        "blizzard": 2,
+        "cold_cone": 2,
+        "arcane_golem": 2
       }
     },
     {
@@ -2225,14 +2237,14 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 숲지기",
       "heroClass": "druid",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "violet_teacher",
       "rewardCardId": "violet_teacher",
       "deck": {
         "violet_teacher": 2,
         "scarlet_knight": 2,
         "wind_farseer": 2,
-        "lorewalker_cho": 2,
+        "lorewalker_cho": 1,
         "nature_choice": 2,
         "root_bloom": 2,
         "shape_guardian": 2,
@@ -2243,7 +2255,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "ancient_mage": 1
       }
     },
     {
@@ -2251,11 +2264,11 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 기록사",
       "heroClass": "priest",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "lorewalker_cho",
       "rewardCardId": "lorewalker_cho",
       "deck": {
-        "lorewalker_cho": 2,
+        "lorewalker_cho": 1,
         "scarlet_knight": 2,
         "wind_farseer": 2,
         "faerie_drake": 2,
@@ -2269,7 +2282,8 @@
         "weakpoint_sentence": 2,
         "life_barrier": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "ancient_mage": 1
       }
     },
     {
@@ -2277,14 +2291,13 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 숲지기",
       "heroClass": "druid",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "gruul",
       "rewardCardId": "gruul",
       "deck": {
         "gruul": 2,
-        "scarlet_knight": 2,
+        "scarlet_knight": 1,
         "wind_farseer": 2,
-        "lorewalker_cho": 2,
         "raking_storm": 2,
         "fertile_land": 2,
         "ancient_of_lore": 2,
@@ -2295,7 +2308,9 @@
         "wild_mark": 2,
         "verdant_touch": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "ancient_mage": 1,
+        "return_to_earth": 2
       }
     },
     {
@@ -2310,7 +2325,7 @@
         "millhouse_manastorm": 2,
         "scarlet_knight": 2,
         "wind_farseer": 2,
-        "lorewalker_cho": 2,
+        "lorewalker_cho": 1,
         "fatal_finish": 2,
         "blood_veteran": 2,
         "frenzy_fighter": 2,
@@ -2321,7 +2336,8 @@
         "blade_cyclone": 2,
         "champion_strike": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "ancient_mage": 1
       }
     },
     {
@@ -2356,13 +2372,12 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 숲지기",
       "heroClass": "druid",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "onyxia",
       "rewardCardId": "onyxia",
       "deck": {
         "onyxia": 1,
         "scarlet_knight": 2,
-        "faerie_drake": 2,
         "twilight_drake": 2,
         "wild_growth": 2,
         "ancient_of_war": 2,
@@ -2375,7 +2390,8 @@
         "shape_guardian": 2,
         "thorn_claw": 2,
         "wild_mark": 2,
-        "verdant_touch": 2
+        "verdant_touch": 2,
+        "return_to_earth": 2
       }
     },
     {
@@ -2389,7 +2405,7 @@
       "deck": {
         "crystal_sentinel": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "scarred_rager": 2,
         "light_guard": 2,
         "dawn_mace": 2,
@@ -2401,7 +2417,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "banner_captain": 2
+        "banner_captain": 2,
+        "big_game_hunter": 1
       }
     },
     {
@@ -2409,13 +2426,13 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "scarred_rager",
       "rewardCardId": "scarred_rager",
       "deck": {
         "scarred_rager": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
@@ -2427,7 +2444,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "banner_captain": 2
+        "banner_captain": 2,
+        "big_game_hunter": 1
       }
     },
     {
@@ -2441,7 +2459,7 @@
       "deck": {
         "harsh_sergeant": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
@@ -2453,7 +2471,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "scarred_rager": 2
+        "scarred_rager": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2467,7 +2486,7 @@
       "deck": {
         "wind_harpy": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "frost_jolt": 2,
         "stone_edge": 2,
@@ -2479,7 +2498,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "scarred_rager": 2
+        "scarred_rager": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2493,7 +2513,7 @@
       "deck": {
         "frost_elemental": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "arcane_notes": 2,
         "mana_burst": 2,
@@ -2505,7 +2525,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "scarred_rager": 2
+        "scarred_rager": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2518,7 +2539,7 @@
       "rewardCardId": "tauren_guard",
       "deck": {
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "scarred_rager": 2,
         "shield_wall": 2,
@@ -2531,7 +2552,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "banner_captain": 2
+        "banner_captain": 2,
+        "big_game_hunter": 1
       }
     },
     {
@@ -2539,13 +2561,13 @@
       "regionId": "north",
       "opponent": "북부 변경 수호기사",
       "heroClass": "paladin",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "banner_captain",
       "rewardCardId": "banner_captain",
       "deck": {
         "banner_captain": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "valor_blessing": 2,
         "silver_protector": 2,
@@ -2557,7 +2579,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "big_game_hunter": 1
       }
     },
     {
@@ -2565,13 +2588,13 @@
       "regionId": "north",
       "opponent": "북부 변경 수호기사",
       "heroClass": "paladin",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "sun_walker",
       "rewardCardId": "sun_walker",
       "deck": {
         "sun_walker": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "valor_blessing": 2,
         "silver_protector": 2,
@@ -2583,7 +2606,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2597,7 +2621,7 @@
       "deck": {
         "sun_protector": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "imp_scout": 2,
         "void_sentinel": 2,
@@ -2609,7 +2633,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2623,7 +2648,7 @@
       "deck": {
         "silver_champion": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "valor_blessing": 2,
         "silver_protector": 2,
@@ -2635,7 +2660,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2649,7 +2675,7 @@
       "deck": {
         "big_game_hunter": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "wild_arrow": 2,
         "hunter_bow": 2,
@@ -2661,7 +2687,8 @@
         "tracking_trail": 2,
         "forest_wolf": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2669,12 +2696,12 @@
       "regionId": "north",
       "opponent": "북부 변경 수호기사",
       "heroClass": "paladin",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "blood_knight",
       "rewardCardId": "blood_knight",
       "deck": {
-        "blood_knight": 2,
-        "tauren_guard": 2,
+        "blood_knight": 1,
+        "tauren_guard": 1,
         "crystal_sentinel": 2,
         "scarred_rager": 2,
         "peacekeeper": 2,
@@ -2687,7 +2714,10 @@
         "dawn_mace": 2,
         "restoring_ray": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 1,
+        "banner_captain": 1,
+        "tirion_fordring": 1,
+        "scarlet_knight": 1
       }
     },
     {
@@ -2695,13 +2725,13 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "wr1_gate_winch",
       "rewardCardId": "wr1_gate_winch",
       "deck": {
         "wr1_gate_winch": 2,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "fatal_finish": 2,
         "blood_veteran": 2,
@@ -2713,7 +2743,8 @@
         "blade_cyclone": 2,
         "champion_strike": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2721,13 +2752,13 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "the_black_knight",
       "rewardCardId": "the_black_knight",
       "deck": {
         "the_black_knight": 1,
         "tauren_guard": 2,
-        "blood_knight": 2,
+        "blood_knight": 1,
         "crystal_sentinel": 2,
         "brawl": 2,
         "shield_slam": 2,
@@ -2740,7 +2771,8 @@
         "test_of_steel": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
-        "champion_strike": 2
+        "champion_strike": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -2754,8 +2786,8 @@
       "deck": {
         "malygos": 1,
         "tauren_guard": 2,
-        "blood_knight": 2,
-        "crystal_sentinel": 2,
+        "blood_knight": 1,
+        "crystal_sentinel": 1,
         "ice_lance": 2,
         "archmage_antonidas": 1,
         "flame_tide": 2,
@@ -2767,7 +2799,8 @@
         "flame_sphere": 2,
         "arcane_notes": 2,
         "mana_burst": 2,
-        "starlight_barrage": 2
+        "starlight_barrage": 2,
+        "arcane_golem": 2
       }
     },
     {
@@ -2780,7 +2813,7 @@
       "rewardCardId": "night_cat",
       "deck": {
         "night_cat": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "night_strike": 2,
@@ -2793,7 +2826,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "old_brewer": 2
+        "old_brewer": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -2806,7 +2840,7 @@
       "rewardCardId": "chaos_bomber",
       "deck": {
         "chaos_bomber": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "old_brewer": 2,
         "shield_wall": 2,
@@ -2819,7 +2853,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "wr1_lock_bridge": 2
+        "wr1_lock_bridge": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -2827,12 +2862,12 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 잠복자",
       "heroClass": "rogue",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "old_brewer",
       "rewardCardId": "old_brewer",
       "deck": {
         "old_brewer": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "night_strike": 2,
@@ -2845,7 +2880,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "wr1_lock_bridge": 2
+        "wr1_lock_bridge": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -2858,7 +2894,7 @@
       "rewardCardId": "wr1_lock_bridge",
       "deck": {
         "wr1_lock_bridge": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "light_guard": 2,
@@ -2871,7 +2907,8 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "old_brewer": 2
+        "old_brewer": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -2885,19 +2922,20 @@
       "deck": {
         "wr1_sluice_ram": 2,
         "arcane_golem": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "chaos_bomber": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
         "champion_strike": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "old_brewer": 2
+        "old_brewer": 2,
+        "captains_parrot": 1,
+        "blood_veteran": 2,
+        "brawl": 2
       }
     },
     {
@@ -2911,7 +2949,7 @@
       "deck": {
         "wr1_marsh_back": 2,
         "captains_parrot": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "thorn_claw": 2,
         "wild_mark": 2,
@@ -2919,11 +2957,12 @@
         "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "chaos_bomber": 2
+        "chaos_bomber": 2,
+        "old_brewer": 1,
+        "return_to_earth": 2
       }
     },
     {
@@ -2931,12 +2970,12 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 잠복자",
       "heroClass": "rogue",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "raven_assassin",
       "rewardCardId": "raven_assassin",
       "deck": {
         "raven_assassin": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "precise_stab": 2,
@@ -2945,11 +2984,13 @@
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2
+        "captains_parrot": 1,
+        "silent_execution": 2,
+        "abomination": 2,
+        "alexstrasza": 1,
+        "big_game_hunter": 1
       }
     },
     {
@@ -2957,11 +2998,11 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 잠복자",
       "heroClass": "rogue",
-      "rarity": "rare",
+      "rarity": "legendary",
       "featuredCardId": "quest_adventurer",
       "rewardCardId": "quest_adventurer",
       "deck": {
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "old_brewer": 2,
@@ -2974,8 +3015,10 @@
         "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2
+        "boar_trapper": 1,
+        "snow_brute": 2,
+        "captains_parrot": 1,
+        "bloodmage_thalnos": 1
       }
     },
     {
@@ -2988,7 +3031,7 @@
       "rewardCardId": "secret_keeper",
       "deck": {
         "secret_keeper": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "companion_call": 2,
@@ -3001,7 +3044,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -3015,7 +3059,6 @@
       "deck": {
         "arcane_golem": 2,
         "wr1_sluice_ram": 2,
-        "quest_adventurer": 2,
         "chaos_bomber": 2,
         "precise_stab": 2,
         "bandit_leader": 2,
@@ -3023,11 +3066,14 @@
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2
+        "captains_parrot": 1,
+        "silent_execution": 2,
+        "abomination": 2,
+        "alexstrasza": 1,
+        "big_game_hunter": 1,
+        "knife_fan": 1
       }
     },
     {
@@ -3040,7 +3086,6 @@
       "rewardCardId": "sea_giant",
       "deck": {
         "sea_giant": 2,
-        "quest_adventurer": 2,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "infernal_blast": 2,
@@ -3052,8 +3097,10 @@
         "life_thread": 2,
         "shadow_lance": 2,
         "decay_mark": 2,
-        "archer": 2,
-        "river_lizard": 2
+        "archer": 1,
+        "river_lizard": 2,
+        "captains_parrot": 1,
+        "demon_pact": 2
       }
     },
     {
@@ -3067,7 +3114,6 @@
       "deck": {
         "captains_parrot": 2,
         "wr1_marsh_back": 2,
-        "quest_adventurer": 2,
         "arcane_golem": 2,
         "shadow_duelist": 2,
         "storm_retreat": 2,
@@ -3078,8 +3124,10 @@
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
-        "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "chaos_bomber": 1,
+        "blade_raider": 2,
+        "blood_corsair": 1
       }
     },
     {
@@ -3087,12 +3135,12 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 기록사",
       "heroClass": "priest",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "wr1_flood_scribe",
       "rewardCardId": "wr1_flood_scribe",
       "deck": {
         "wr1_flood_scribe": 2,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "giant_sentence": 2,
@@ -3105,7 +3153,8 @@
         "weakpoint_sentence": 2,
         "life_barrier": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -3113,12 +3162,12 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "harrison_jones",
       "rewardCardId": "harrison_jones",
       "deck": {
         "harrison_jones": 1,
-        "quest_adventurer": 2,
+        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "brawl": 2,
@@ -3132,7 +3181,8 @@
         "test_of_steel": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
-        "champion_strike": 2
+        "champion_strike": 2,
+        "captains_parrot": 1
       }
     },
     {
@@ -3145,21 +3195,22 @@
       "rewardCardId": "ragnaros",
       "deck": {
         "ragnaros": 1,
-        "quest_adventurer": 2,
         "arcane_golem": 2,
-        "chaos_bomber": 2,
         "thunderstorm": 2,
-        "blood_ritual": 2,
         "alakir": 1,
         "spirit_pack": 2,
         "toad_curse": 2,
         "flame_spirit": 2,
-        "lightning_debt": 2,
         "ember_totem": 2,
         "storm_mace": 2,
         "frost_jolt": 2,
         "stone_edge": 2,
-        "wind_blessing": 2
+        "wind_blessing": 2,
+        "captains_parrot": 1,
+        "earth_elemental": 2,
+        "forked_bolt": 2,
+        "abomination": 2,
+        "far_sight": 1
       }
     },
     {
@@ -3297,7 +3348,7 @@
       "regionId": "forbidden",
       "opponent": "금단의 폐허 계약술사",
       "heroClass": "warlock",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "cult_master",
       "rewardCardId": "cult_master",
       "deck": {
@@ -3375,7 +3426,7 @@
       "regionId": "forbidden",
       "opponent": "금단의 폐허 계약술사",
       "heroClass": "warlock",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "imp_master",
       "rewardCardId": "imp_master",
       "deck": {
@@ -3485,7 +3536,6 @@
       "deck": {
         "molten_giant": 2,
         "field_medic": 2,
-        "imp_master": 2,
         "spell_breaker": 2,
         "infernal_blast": 2,
         "shadow_flame": 2,
@@ -3497,7 +3547,8 @@
         "shadow_lance": 2,
         "decay_mark": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "demon_seek": 2
       }
     },
     {
@@ -3559,7 +3610,27 @@
     "decisionId": "D464",
     "taskId": "T200",
     "scope": "지역은 조우·승리 보상 후보를 정한다. 조우 덱에 지역 배정 때문에 반드시 넣는 카드는 그 조우의 보상 카드뿐이다. 나머지는 해당 판본에서 합법인 직업·공용 카드 전체에서 보상 카드의 효과와 전략에 맞게 고른다. 같은 지역 카드도 어울리면 채용할 수 있고 지역별 필수 장수는 두지 않는다.",
-    "existingDeckReview": "대기",
+    "existingDeckReview": "135개 검토, 29개 변경, 106개 유지",
     "acceptance": "135개 신규 조우의 보상 ID 실물 포함, 카드별 연계, 직업·30장·복수 편성 제한, 희귀도별 전용덱과 기존 AI 레벨, 동일 ID 지급·구 경기 재개를 검증한다."
+  },
+  "v0412Implementation": {
+    "T200": {
+      "decisions": [
+        "D464"
+      ],
+      "verification": "135개 덱 전수 검증, 29개 편성 수정, 106개 재사용. 전용 덱의 직업·30장·전설 1장/비전설 2장 한도, 실제 대표 카드 사용과 승리 보상 ID, 공개판의 등급별 AI 레벨 10/15/20/25를 대조했다. 단검 곡예사의 추가 소환, 혈기사의 보호막, 모험가의 저비용 연계, 고비용 대표 카드의 방어와 드로우를 검토했다.",
+      "approvedDesignCommit": "7d502118b2fe7c34304e61bbeae77ed5281f9937",
+      "gameVersion": "v0.412.0",
+      "cardVersion": "v0.41.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "implementationBranch": "codex/t191-t199-t204-card-growth",
+      "sourceCommit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+      "branch": "release/v0.412.0",
+      "deploymentCommit": "4cdff0312d5aa51ff94ace9baf7c2b67f4bab95b",
+      "release": "0c0f2aab9f18d9fb680e2f01dd4e53a6f702f5325a8174e0cd2b8c0695a5031c",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48828003218",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
+    }
   }
 }
