@@ -1,0 +1,31 @@
+{
+  "decisionId": "D441",
+  "taskId": "T187",
+  "status": "CONFIRMED",
+  "before": {
+    "id": "wr1_reed_rope",
+    "name": "갈대밧줄지기",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 3,
+    "tribe": "none",
+    "text": "도발.",
+    "role": "초반 방어",
+    "kind": "minion",
+    "class": "neutral"
+  },
+  "after": {
+    "id": "wr1_reed_rope",
+    "name": "갈대밧줄지기",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 0,
+    "health": 4,
+    "tribe": "none",
+    "text": "도발.",
+    "role": "초반 방어",
+    "kind": "minion",
+    "class": "neutral"
+  }
+}

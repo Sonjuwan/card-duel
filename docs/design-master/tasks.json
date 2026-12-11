@@ -5193,6 +5193,15 @@
       "title": "항구의 방패 선원 수비 효율 하향 수치 결정",
       "doc": "PENDING_DESIGN.md",
       "acceptance": "사용자가 구체적 능력치를 승인하면 카드 DB에 기록한다."
+    },
+    {
+      "id": "T187",
+      "decisionId": "D441",
+      "area": "카드",
+      "status": "REQUESTED",
+      "title": "갈대밧줄지기 0/4 도발 적용",
+      "doc": "cards/d441-reed-rope.json",
+      "acceptance": "신규 경기의 갈대밧줄지기 1코 0/4 도발과 공허방랑자 1코 1/3 도발을 확인한다."
     }
   ]
 }
