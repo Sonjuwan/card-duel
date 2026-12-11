@@ -1,0 +1,52 @@
+{
+  "platform": "win32",
+  "os": "10.0.26100",
+  "node": "v24.23.0",
+  "upgrade": [
+    "1.4.1",
+    "1.4.2"
+  ],
+  "cardVersion": "v0.40.0",
+  "originalContinued": 6,
+  "preservedOriginalPrefix": 4,
+  "oldPlannerStopped": true,
+  "diagnostics": [
+    {
+      "id": "study-0005",
+      "combo": "miracle",
+      "groups": 23,
+      "newGames": 132,
+      "reused": 6,
+      "low": {
+        "pairs": 23,
+        "delta": 0,
+        "interval": [
+          -0.5663674835693607,
+          0.5663674835693607
+        ]
+      },
+      "cpuMicros": 85107000,
+      "journalHash": "c0b4a9307919671697311fe596cd48e4221ea103a725978ddc5f4e5c59460647"
+    },
+    {
+      "id": "study-0006",
+      "combo": "health-burst",
+      "groups": 32,
+      "newGames": 192,
+      "reused": 0,
+      "low": {
+        "pairs": 32,
+        "delta": 0,
+        "interval": [
+          -0.48016139565996035,
+          0.48016139565996035
+        ]
+      },
+      "cpuMicros": 100470000,
+      "journalHash": "02f6ec4ddb2251a43ba385881774947188afe80decd8224ea4d9696124b54770"
+    }
+  ],
+  "disjointSeeds": true,
+  "uniqueKeys": 330,
+  "finishedWithoutExtraInput": true
+}
