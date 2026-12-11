@@ -1,4 +1,4 @@
-import {drawSamples,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
+import {drawSamples,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
@@ -249,6 +249,30 @@ function projectedOpponentStartBoard(position: GameState, actor: PlayerId): Game
   ]};
 }
 
+function projectedOwnEndBoard(position: GameState, actor: PlayerId): GameState | undefined {
+  const owner = position.players[actor], enemy = position.players[1 - actor];
+  if (position.phase !== 'playing' || position.activePlayer !== actor || position.pendingChoice
+      || owner.secrets.length || enemy.secrets.length || !enemy.deck.length
+      || !owner.board.some(unit => !unit.silenced && hasKnownOwnEndBoardEffect(position.catalog[unit.cardId]))) return;
+  // The engine advances to the next seat. Leave visible opponent start effects
+  // to the separate opponent-start policy instead of assigning them to our end.
+  if (enemy.board.some(unit => {
+    const card = position.catalog[unit.cardId];
+    return !unit.silenced && card?.kind === 'minion' && card.startTurn?.length;
+  })) return;
+  const after = legalResult(position, actor, { type: 'endTurn' });
+  if (!after || after.pendingChoice || after.rng !== position.rng) return;
+  if (after.phase === 'finished') return after.turn === position.turn ? after : undefined;
+  const project = (id: PlayerId): GameState['players'][PlayerId] => {
+    const before = position.players[id], result = after.players[id];
+    const board = id === actor ? result.board : result.board.map(unit => ({
+      ...unit, attacksRemaining: before.board.find(previous => previous.instanceId === unit.instanceId)?.attacksRemaining ?? 0,
+    }));
+    return { ...before, board, health: result.health, armor: result.armor };
+  };
+  return { ...position, players: [project(0), project(1)] };
+}
+
 function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotDifficulty,settings:BotOptions):Action[]{
   const w=settings.weights??DEFAULT_BOT_WEIGHTS,config=botSearchConfig(difficulty),end:Action={type:'endTurn'};
   const policy=settings.policyVersion??(difficulty===25?2:1),adaptive=policy>=2,pairedRisk=policy===3;
@@ -258,8 +282,14 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
   const projectBoard=settings.research?.visibleOpponentStartClear && s.turn<=14
     && view.opponent.secretCount===0 && hasVisibleStartClear(s,actor);
-  const positionValue=(position:GameState)=>weightedValue(
-    projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position,actor,w,adaptive);
+  const projectOwnEnd=settings.research?.visibleOwnEndBoard&&s.turn<=14&&view.opponent.secretCount===0
+    && (view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(s.catalog[unit.cardId]))
+      ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId])));
+  const positionValue=(position:GameState)=>{
+    const own=projectOwnEnd&&!expired()?projectedOwnEndBoard(position,actor):undefined;
+    const projected=own??(projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position);
+    return weightedValue(projected,actor,w,adaptive);
+  };
   const base=positionValue(s);
   const valueFor=(r:GameState,path:Action[]):number=>{
     if(adaptive&&r.phase==='finished'&&r.winner===actor&&(view.opponent.secretCount>0||r.rng!==s.rng&&!confirmsLethal(s,actor,path,view.opponent.secretCount,expired)))return base+16;

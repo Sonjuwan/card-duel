@@ -6,6 +6,12 @@ export function hasUnconditionalStartClear(card: Card | undefined): boolean {
     effect.kind === 'destroy' && effect.target === 'allMinions' && !effect.condition));
 }
 
+export function hasKnownOwnEndBoardEffect(card: Card | undefined): boolean {
+  return card?.kind === 'minion' && Boolean(card.endTurn?.length && card.endTurn.every(effect =>
+    !effect.condition && (effect.kind === 'summon' || effect.kind === 'damage' &&
+      (effect.target === 'self' || effect.target === 'otherCharacters') && effect.amountMax === undefined)));
+}
+
 export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
   const hand=view.self.hand, fixed=view.self.featuredOpeningId;
   const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;
