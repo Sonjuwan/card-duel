@@ -4,7 +4,7 @@ import {approvedEncounters,checkResearchDeck,hash,readPool,researchDeck} from '.
 import {arms,runResearchMatch,settings} from './research-match.ts';
 import type {Arm} from './research-match.ts';
 import {canMarkOwnEndRemoval,hasKnownOwnEndBoardEffect,hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
-import {HERO_CLASSES} from '../../packages/engine/src/index.ts';
+import {createGame,HERO_CLASSES} from '../../packages/engine/src/index.ts';
 import type {Deck,DeckStyle,HeroClass,PlayerId} from '../../packages/engine/src/index.ts';
 
 const styles=['aggression','synergy','control','legendary'] as const satisfies readonly DeckStyle[];
@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -40,8 +40,10 @@ const ownEndDamage=ownEndForcedDamage||ownEndNatural;
 if(ownEndForcedDamage&&(mode!=='holdout'||repeats!==108||seedBase!==236801419))throw Error('Use the registered own-end damage holdout.');
 if(ownEndNatural&&(mode!=='holdout'||repeats!==54||seedBase!==256806613))throw Error('Use the registered non-forced own-end trial.');
 const ownEndStudy=ownEndDevelopment||ownEndDamage;
-const timedRemoval=phase==='ptd-dev';
-if(timedRemoval&&(mode!=='development'||repeats!==9||seedBase!==268603721))throw Error('Use the registered own timed removal plan.');
+const timedRemovalNatural=phase==='ptn-dev';
+const timedRemoval=phase==='ptd-dev'||timedRemovalNatural;
+if(timedRemoval&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
+  throw Error('Use the registered own timed removal plan.');
 const deckSeedBase=registered?202103941:seedBase;
 const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent||Boolean(registered);
 const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear;
@@ -107,7 +109,7 @@ const cases:Fixture[]=inherited
 if(timedRemoval){
   const source=pool.cards.find(card=>pool.active.has(card.id)&&card.class==='warlock'&&canMarkOwnEndRemoval(card));
   if(!source)throw Error('The timed removal study needs an approved Warlock spell.');
-  for(const scene of cases){
+  for(const [index,scene] of cases.entries()){
     if(!scene.candidate.cards.includes(source.id)){
       const slot=scene.candidate.cards.map((id,index)=>({index,card:pool.catalog[id]}))
         .filter(({card})=>card.kind==='spell'&&card.rarity!=='legendary')
@@ -116,7 +118,18 @@ if(timedRemoval){
       scene.candidate.cards[slot.index]=source.id;
     }
     checkResearchDeck(pool,scene.candidate);
-    scene.ownFeatured=source.id;
+    if(!timedRemovalNatural){
+      scene.ownFeatured=source.id;
+      continue;
+    }
+    // Select on the deal alone. The subsequent bot chooses the mulligan and all plays normally.
+    const dealSeeds=Array.from({length:256},(_,offset)=>(seedBase+Math.imul(1+index*256+offset,2654435761))>>>0);
+    const eligibleSeed=dealSeeds.find(seed=>[0,1].some(seat=>{
+      const decks:[Deck,Deck]=seat===0?[scene.candidate,scene.opponent]:[scene.opponent,scene.candidate];
+      return createGame(pool.catalog,decks,{seed,firstPlayer:0}).players[seat].hand.some(card=>card.cardId===source.id);
+    }));
+    if(eligibleSeed===undefined)throw Error('No naturally dealt effect card in the registered seed block.');
+    scene.seed=eligibleSeed;
   }
 }
 if(controlledClear){
@@ -196,7 +209,7 @@ try {
   reused=rows.length;
   for(let index=rows.length;index<Math.min(jobs.length,reused+limit)&&!stop&&!(stopFile&&existsSync(stopFile));index++){
     const {scene,seat,arm,deck,cell}=jobs[index];
-    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural),
+    const row={...runResearchMatch(pool,scene.seed,deck,scene.opponent,seat,arm,scene.featured,patchedOpponent,visibleClear,fixedOpponent,scene.ownFeatured,ownEndNatural,timedRemovalNatural),
       key:keys[index],id:scene.id,cell,style:scene.style,opponentStyle:scene.opponentStyle,region:scene.region};
     if(sessions)appendFileSync(sessions,JSON.stringify(row)+'\n',{flush:true});
     rows.push(row);
