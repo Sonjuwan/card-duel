@@ -5260,6 +5260,15 @@
         "status": "IN_PROGRESS",
         "scope": "9지역 전장 중앙 명암 조정"
       }
+    },
+    {
+      "id": "T189",
+      "decisionId": "D444",
+      "status": "REQUESTED",
+      "area": "Windows AI 연구기",
+      "title": "기존 결과 기반 세대별 후보 자동 생성",
+      "doc": "ai/d444-continuous-candidates.json",
+      "acceptance": "완료 세션에서 시작 한 번으로 서로 다른 두 후속 세대를 실제 평가하고 원장 보존·중복 방지·정상 중지를 Windows에서 검증한다."
     }
   ]
 }

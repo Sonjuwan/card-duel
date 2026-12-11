@@ -1,0 +1,14 @@
+{
+  "decisionId": "D444",
+  "taskId": "T189",
+  "status": "CONFIRMED",
+  "goal": "[연구 시작] 한 번으로 기존 개발 결과를 읽고, 승인 범위에서 판단을 바꾼 새 후보를 세대별로 자동 생성·대전·평가한다.",
+  "order": "../orders/2026-12-11-ai-continuous-candidates.md",
+  "baseline": "Windows 연구기 1.2.0, 98c95e6",
+  "inheritance": "부모 원장 보존, 개발·독립 심사 분리",
+  "stops": [
+    "저장 후 중지",
+    "사용자 자원 한도",
+    "근거 있는 새 후보 소진"
+  ]
+}
