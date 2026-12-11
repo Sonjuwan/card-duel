@@ -1,0 +1,7 @@
+{
+  "decisionId": "D436",
+  "taskId": "T181",
+  "status": "CONFIRMED",
+  "goal": "도적 미라클을 별도 검증하고, 다른 콤보덱에도 카드 역할·보관·생존·대체 운영 판단을 적용해 같은 계산 예산에서 저점을 평가한다. 표준 4×4는 D407을 따른다.",
+  "order": "../orders/2026-12-11-ai-combo-runtime.md"
+}
