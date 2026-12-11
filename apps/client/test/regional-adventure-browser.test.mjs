@@ -53,7 +53,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const intro=page.getByRole('dialog',{name:'이번 조우'});
     const mulligan=page.getByRole('heading',{name:'첫 손패를 선택하세요'});
     const resume=async()=>{await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));};
-    const pickMage=async()=>{await click(deck.getByRole('button',{name:/^기본 덱/}));await click(deck.getByRole('button',{name:'마법사'}));};
+    const pickMage=async()=>{await click(deck.getByRole('button',{name:/^기본 덱/}));await click(deck.getByRole('button',{name:'마법사',exact:true}));};
     const launch=()=>deck.getByRole('button',{name:'시작',exact:true});
     const start=async()=>{await click(button('게임 시작'));await deck.waitFor();await pickMage();await click(launch());await intro.waitFor();};
     const shot=async stage=>{
