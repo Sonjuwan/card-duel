@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -29,11 +29,14 @@ const controlledClear=phase==='pk';
 const naturalClear=phase==='pkn';
 const roleDrawOpponent=phase==='pkd';
 const deeperOpponent=phase==='pkw';
-const fixedOpponent=deeperOpponent?'W':roleDrawOpponent?'D':'A';
-const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent;
+const factorOpponent=phase==='pkb'||phase==='pkc';
+if(factorOpponent&&seedBase!==(phase==='pkb'?203107717:207207247))throw Error('Use the registered game seed for this opponent.');
+const fixedOpponent=deeperOpponent?'W':roleDrawOpponent?'D':phase==='pkb'?'B':phase==='pkc'?'C':'A';
+const deckSeedBase=factorOpponent?202103941:seedBase;
+const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent||factorOpponent;
 const nineClasses=phase==='ap'||phase==='d421-all'||phase==='pw'||lowFloorDepth||visibleClear;
 const patchedOpponent=nineClasses&&phase!=='ap';
-const expectedRepeats=deeperOpponent||roleDrawOpponent?27:lowFloorDepth||naturalClear?36:9;
+const expectedRepeats=deeperOpponent||roleDrawOpponent||factorOpponent?27:lowFloorDepth||naturalClear?36:9;
 if(nineClasses&&(mode!=='holdout'||repeats!==expectedRepeats))throw Error(`Use --mode holdout --repeats ${expectedRepeats} for this phase.`);
 const limit=Number(value('--batch')??Number.MAX_SAFE_INTEGER);
 if(![seedBase,repeats,limit].every(n=>Number.isSafeInteger(n)&&n>0))throw Error('Invalid seed or budget.');
@@ -46,7 +49,7 @@ const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 type Fixture={id:string;seed:number;candidate:Deck;opponent:Deck;style:string;opponentStyle:string;region?:string;featured?:string;clearExposure?:true};
 const inheritedPath=value('--deck-pair');
-if((deeperOpponent||roleDrawOpponent)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
+if((deeperOpponent||roleDrawOpponent||factorOpponent)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
 const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
 if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}
@@ -62,8 +65,8 @@ const cases:Fixture[]=inherited
       const id=style+'/'+opponentStyle+'/'+repeat;
       const ownHero=nineClasses?HERO_CLASSES[repeat%HERO_CLASSES.length]:ownHeroes[index];
       const opponentHero=nineClasses?HERO_CLASSES[(repeat+1+opp)%HERO_CLASSES.length]:opposingHeroes[opp];
-      const ownSeed=seedBase+index*991+(nineClasses?repeat*9349:0);
-      const opponentSeed=seedBase+opp*613+73+(nineClasses?repeat*12647:0);
+      const ownSeed=deckSeedBase+index*991+(nineClasses?repeat*9349:0);
+      const opponentSeed=deckSeedBase+opp*613+73+(nineClasses?repeat*12647:0);
       return {id,seed:(seedBase+Math.imul(index*4*repeats+opp*repeats+repeat+1,2654435761))>>>0,style,opponentStyle,
         candidate:planPolicy(ownHero,style,ownSeed),opponent:planPolicy(opponentHero,opponentStyle,opponentSeed)};
     })));
@@ -110,6 +113,7 @@ const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
   return selectedArms.map((_,i)=>selectedArms[(i+seat+scene.seed)%selectedArms.length]).map(arm=>({scene,seat,cell:arm,arm,deck:scene.candidate}));
 }));
 const identity={pool:pool.info,mode,phase,seedBase,repeats,settings,regional:regional?.hash,
+  ...(factorOpponent?{fixedOpponent,deckSeedBase}:{}),
   runner:hash(Buffer.concat(['four-policy-pilot.ts','research-match.ts','research-pool.ts'].map(file=>readFileSync(new URL(file,import.meta.url))))),
   fixtures:hash(JSON.stringify(jobs)),miracle:miracleStatus};
 const planHash=hash(JSON.stringify(identity));
