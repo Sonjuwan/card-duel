@@ -3,7 +3,7 @@ import {candidateCards,newRegionalProgress} from '../../../packages/campaign/reg
 import type {RegionalProgress} from '../../../packages/campaign/regional-adventure.ts';
 import type {Catalog} from '../../../packages/engine/src/index.ts';
 import type {SlotStorage} from './solo-slots.ts';
-import pack from '../../../data/cards/v0.38.0.json' with {type:'json'};
+import pack from '../../../data/cards/v0.39.0.json' with {type:'json'};
 
 declare const __REGIONAL_CATALOG_HASH__:string;
 export const regionalCatalogHash=typeof __REGIONAL_CATALOG_HASH__==='string'?__REGIONAL_CATALOG_HASH__:'';

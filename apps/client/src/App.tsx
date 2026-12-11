@@ -287,9 +287,9 @@ function compatibleDeckEntry(entry:NamedDeck,available:Catalog=catalog,modern=fa
   }
 }
 
-export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=false,validateSelection,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,editBasicForTutorial,selectionKey,...props}:DeckEditorProps&{
+export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=false,validateSelection,developer=false,preview=false,pickerReady=true,pickerBlocked,busy,profile,pending,editBasicForTutorial,selectionKey,onExitPicker,...props}:DeckEditorProps&{
   initialScreen?:DeckScreen;integratedPicker?:boolean;validateSelection?:(deck:Deck)=>void;onPlay?:(deck:Deck)=>void;developer?:boolean;preview?:boolean;pickerReady?:boolean;
-  pickerBlocked?:boolean;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;editBasicForTutorial?:boolean;
+  pickerBlocked?:boolean;busy?:boolean;profile?:AccountProfile;pending?:PendingMatch;editBasicForTutorial?:boolean;onExitPicker?:()=>void;
 }){
   const storage=useMemo(()=>props.storage??soloSlotStorage(1),[props.storage]);
   const [screen,setScreen]=useState(initialScreen);
@@ -320,10 +320,16 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
   const build=(entry:NamedDeck)=>{
     props.setDeck(structuredClone(entry.deck));setEditEntry(entry);setScreen('build');
   };
-  return <section ref={workspace} className={`deck-workspace${preview?' preview-workspace':''}`}>
+  return <section ref={workspace} className={`deck-workspace${preview?' preview-workspace':''}`}
+    onKeyDown={onExitPicker&&screen!=='select'?event=>{
+      if(event.key==='Escape'&&!(event.target as HTMLElement).closest('.lobby-dialog[open]')){
+        event.preventDefault();showList();
+      }
+    }:undefined}>
+    {screen==='select'&&onExitPicker&&<button type="button" autoFocus className="secondary regional-picker-back" onClick={onExitPicker}>뒤로</button>}
     {(screen==='classes'||screen==='basic')&&<div className="deck-class-page deck-class-choice" data-deck-screen={screen}>
       <div className="deck-class-heading">
-        <button type="button" className="secondary" onClick={showList}>← 덱 목록</button>
+        <button type="button" className="secondary" onClick={showList}>{onExitPicker?'뒤로':'← 덱 목록'}</button>
         <h2>{screen==='basic'?'기본 덱 선택':'새 덱의 직업 선택'}</h2>
       </div>
       <HeroChoice heroes={heroes} label={screen==='basic'?'기본 덱 직업':'새 덱 직업'} onChoose={hero=>{
@@ -338,7 +344,7 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
       onEdit={entry=>{returnTarget.current='edit';const valid=compatibleDeckEntry(entry,editableCatalog,!!props.activeCatalog);if(valid)build(valid);}}/></div>}
     {screen==='cards'&&<CardBrowser activeCatalog={props.activeCatalog} ownedCards={props.ownedCards} developer={developer}/>}
     {screen==='build'&&<div data-deck-screen="build">
-      <button className={`secondary ${preview?'preview-deck-back':'workspace-deck-back'}`} type="button" onClick={showList}>← 덱 목록</button>
+      <button className={`secondary ${preview?'preview-deck-back':'workspace-deck-back'}`} type="button" onClick={showList}>{onExitPicker?'뒤로':'← 덱 목록'}</button>
       <DeckEditor {...props} hideExpansions={!developer} workspaceMode initialName={editEntry?.name??props.initialName} initialEntry={editEntry} strategicPresets={developer} onSaved={entry=>{
         props.onSaved?.(entry);setSelection({kind:'saved',name:entry.name,identity:deckIdentity(entry)});setDeckPage(undefined);showList();
       }}/>
@@ -360,6 +366,7 @@ export function App(props:AppProps={}){
   const [welcome,setWelcome]=useState(false);
   const [learning,setLearning]=useState<'first'|'map'>();
   const [arrival,setArrival]=useState<LobbyView>();
+  const tutorialReturn=useRef<LobbyView>('home');
   const selectSlot=(next:SoloSlot)=>{rememberSlot(next);setArrival(undefined);setSlot(next);};
   const restoreSettingsFocus=useRef(false);
   const settingsEntry=useRef<HTMLDivElement>(null);
@@ -379,11 +386,11 @@ export function App(props:AppProps={}){
   useEffect(()=>{if(welcome&&!welcomeDialog.current?.open)welcomeDialog.current?.showModal();},[welcome]);
   const persist=(next:AdventureProgress)=>{setProgress(next);writeAdventure(next);};
   const skip=()=>{persist({...progress,seen:true,skipped:true});setWelcome(false);};
-  if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>{setArrival(chaptersEnabled?'playMenu':'home');setLearning(undefined);}}
+  if(learning)return <TutorialAdventure progress={progress} save={persist} first={learning==='first'} leave={()=>{setArrival(tutorialReturn.current);setLearning(undefined);}}
     chapterPickerEnabled={chaptersEnabled}
     enterPrairie={()=>{if(chaptersEnabled)try{adventureStorage.setItem(adventureChapterKey,'dawn');}catch{/* The selected chapter still opens. */}restoreSettingsFocus.current=false;setArrival('dawn');setLearning(undefined);}}/>;
   return <>
-    <AppSession key={slot} {...props} initialLobbyView={arrival??props.initialLobbyView} initialExistingJourney={arrival==='dawn'?false:undefined} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} onTutorial={chaptersEnabled?()=>setLearning('map'):undefined} tutorialSettings={props.standalone&&!chaptersEnabled?
+    <AppSession key={slot} {...props} initialLobbyView={arrival??props.initialLobbyView} initialExistingJourney={arrival==='dawn'?false:undefined} slot={slot} onSlotChange={selectSlot} settingsEntry={settingsEntry} onTutorial={chaptersEnabled?(fromHome=false)=>{tutorialReturn.current=fromHome?'home':'playMenu';setLearning('map');}:undefined} tutorialSettings={props.standalone&&!chaptersEnabled?
       <button className="secondary" onClick={()=>{restoreSettingsFocus.current=true;setLearning('map');}}>{progress.started&&!progress.finished&&!progress.skipped?'튜토리얼 이어하기':'튜토리얼 다시 하기'}</button>:undefined}/>
     {welcome&&<dialog className="tutorial-welcome" aria-labelledby="adventure-welcome" ref={welcomeDialog} onCancel={skip}>
       <h2 id="adventure-welcome">웨이룬에 오신 것을 환영합니다.</h2><p>첫 모험을 떠나며 전투의 기본을 익혀보세요.</p>
@@ -392,7 +399,7 @@ export function App(props:AppProps={}){
     </dialog>}
   </>;
 }
-function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry,initialExistingJourney,onTutorial}:AppProps&{initialExistingJourney?:boolean;onTutorial?:()=>void;slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
+function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiProfile,initialOfflineMode='player',initialLobbyView='home',slot,onSlotChange,tutorialSettings,settingsEntry,initialExistingJourney,onTutorial}:AppProps&{initialExistingJourney?:boolean;onTutorial?:(fromHome?:boolean)=>void;slot:SoloSlot;onSlotChange:(slot:SoloSlot)=>void;tutorialSettings?:React.ReactNode;settingsEntry:React.RefObject<HTMLDivElement|null>}){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const namespace=currentSoloNamespace();
   const lossOnExit=standalone&&namespace!=='main';
@@ -897,16 +904,16 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
       <AdventureChapterChoices select={chooseChapter}/>
     </dialog>}
     {room?<Battle battleCatalog={onDevice?localBattleCatalog:undefined} fullscreenMenu={setBattleLandscapeMenu} compactUi={lossOnExit} mastery={portraitMastery} key={room.code} room={room} send={send} leave={leave} intentEpoch={intentEpoch} connected={connected||onDevice} busy={busy} onRematch={onDevice&&!updatePending&&!room.ranked&&!saveRetryable?rematch:undefined} onPause={onDevice&&(battleSaveAvailable||saveRetryable)?()=>{if(updatePending&&room.status==='playing'&&releaseRef.current.catalog!==catalogHash&&!window.confirm('새 카드 버전에서는 이 저장 경기를 복원하지 못할 수 있습니다. 그래도 저장하고 업데이트할까요?'))return;localCommand('pause');}:room.ranked&&!onDevice?pauseAccount:undefined} onRetrySave={onDevice&&saveRetryable?()=>localCommand('retrySave'):undefined} saveRetryable={onDevice&&saveRetryable} savePending={onDevice&&busy} autoSaved={onDevice?!!battleSaveAvailable:room.ranked||room.ownedPvp||room.developerTest?true:undefined}/>:<>
-      {lobbyView==='home'?integratedUi?<WayruneMenus view="home" regionalAdventure={regionalAdventure} onTutorial={onTutorial} open={next=>{setEnterDeckEditor(false);openLobbyView(next,true);}} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
+      {lobbyView==='home'?integratedUi?<WayruneMenus view="home" regionalAdventure={regionalAdventure} onTutorial={onTutorial?()=>onTutorial(true):undefined} open={next=>{setEnterDeckEditor(false);openLobbyView(next,true);}} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lossOnExit?<RunehallHome profile={offlineProfile} slot={slot} developer={offlineMode==='developer'}
         fullscreenMenu={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton} onOpen={view=>{
           if(view==='play'){setEnterDeckEditor(false);openLobbyView('decks',true);}
           else openLobbyView(view,true);
         }}/>:<nav ref={setLandscapeMenu} className="lobby-tabs lobby-home" aria-label="게임 메뉴"><button type="button" data-lobby-tab="play" onClick={()=>{setEnterDeckEditor(false);openLobbyView('decks',true);}}><Sigil kind="warrior"/>대전</button>
         {standalone&&<><button type="button" data-lobby-tab="dawn" onClick={()=>openLobbyView('dawn',true)}><Sigil kind="neutral"/>모험</button>
-        <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
+        <button type="button" data-lobby-tab="dawnArena" onClick={()=>openLobbyView('dawnArena',true)}><Sigil kind="warrior"/>투기장</button></>}<button type="button" data-lobby-tab="catalog" onClick={()=>openLobbyView('catalog',true)}><Sigil kind="deck"/>카드 도감</button>{standalone&&<button type="button" data-lobby-tab="quests" onClick={()=>openLobbyView('quests',true)}>퀘스트</button>}{gameUpdateMenu}{wallpaperButton}</nav>:dawnPlaying||lobbyView==='regionalAdventure'?null:<nav className="lobby-page-nav floating-home" aria-label="현재 화면"><button type="button" className="secondary" data-lobby-tab={lobbyView} onClick={()=>{if(integratedUi){backLobby();return;}setLobbyView('home');requestAnimationFrame(()=>screenScrollRef.current?.querySelector<HTMLButtonElement>(`[data-lobby-tab="${lobbyView==='decks'?'play':lobbyView}"]`)?.focus());}} aria-label={integratedUi?"뒤로":"메인으로"}>{integratedUi?"← 뒤로":lossOnExit?'⌂':'메인으로'}</button>{!lossOnExit&&<strong>{lobbyView==='play'?'대전':lobbyView==='decks'?'덱 목록':lobbyView==='slots'?'슬롯 · 성장 · 기록':lobbyView==='quests'?'퀘스트':lobbyView==='dawn'?'모험':lobbyView==='dawnArena'?'투기장':lobbyView==='dawnTest'?'여명의 길목 시험':'카드 도감'}</strong>}</nav>}
       <div className="lobby-account" hidden={lobbyView!=='play'}>{!standalone&&!updateBlocked&&<LobbyDialog label="계정"><AccountPanel deck={deck} onLoad={editDeck} onAuthChange={reconnect} connected={connected&&!busy} maintenance={maintenance} syncEpoch={accountSync} growthEpoch={growthSync} roomEpoch={roomSync} onPlay={begin} onAccount={setAccount}/></LobbyDialog>}</div>
-      {regionalAdventure&&lobbyView==='regionalAdventure'?<RegionalAdventure slot={slot} animationSpeed={animationSpeed} onBattle={setDawnPlaying}
-        picker={(owned,launch,validate,pending)=><DeckWorkspace preview integratedPicker storage={storage} sharedLibrary activeCatalog={currentPool}
+      {regionalAdventure&&lobbyView==='regionalAdventure'?<RegionalAdventure slot={slot} animationSpeed={animationSpeed} onBattle={setDawnPlaying} back={backLobby}
+        picker={(owned,launch,validate,pending,back)=><DeckWorkspace onExitPicker={back} preview integratedPicker storage={storage} sharedLibrary activeCatalog={currentPool}
           selectionKey="card-duel-deck-selection:regional" deck={currentDraft} setDeck={changeCurrentDraft} undo={undoCurrentDraft} undoAvailable={currentUndo.length>0} draftStored={currentDraftStored}
           ownedCards={owned} forceOwned validateSelection={validate} onPlay={launch} busy={pending}/>}
         onLegacy={mode=>openLobbyView(mode,true)} fullscreenMenu={setBattleLandscapeMenu}/>:integratedUi&&(lobbyView==='playMenu'||lobbyView==='more')?<WayruneMenus view={lobbyView} regionalAdventure={regionalAdventure} open={next=>openLobbyView(next,true)} fullscreen={setLandscapeMenu} update={gameUpdateMenu} wallpaper={wallpaperButton}/>:lobbyView==='adventureChapters'?

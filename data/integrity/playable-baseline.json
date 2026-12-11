@@ -9,7 +9,8 @@
     "data/ai-release/4fda1c70ee9d13b2bafdc894021b7d550081b92c524d5b9aa100904d48307afb/champion.json": "5fcfe984aee202c0cd23fa3bd37f8a0294b39240a092d947adada7ec666e5237",
     "data/playtests/t112-pirate-catalog.json": "2d94c644a8f2d52e2a02cc115435e5b622a5fc5a337bcdead53c14e1fb643c98",
     "data/cards/v0.37.0.json": "7c1b0f7af90cde79cfd151375cae42ad624e70ef223b30622b20610dabf7c517",
-    "data/cards/v0.38.0.json": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c"
+    "data/cards/v0.38.0.json": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
+    "data/cards/v0.39.0.json": "57e8ef474492283a2ef47fb4be299cf23f4bfb285c7929fb27afd6e6fa4f454c"
   },
   "expectedActiveCards": 610,
   "activeCardFile": "v0.37.0.json"

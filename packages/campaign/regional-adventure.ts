@@ -2,11 +2,12 @@ import canonical from '../../data/designs/dec10-base/d413-encounters.json' with 
 import roster from '../../data/designs/dec10-base/roster.json' with {type:'json'};
 import regionSlots from '../../data/designs/dec10-base/regions.json' with {type:'json'};
 import {validateDeck} from '../engine/src/index.ts';
-import type {Catalog,Deck,HeroClass,GameState} from '../engine/src/index.ts';
+import type {BotDifficulty,Catalog,Deck,HeroClass,GameState} from '../engine/src/index.ts';
 
 export const collectionRegions=regionSlots;
 export const regionalRarities=['common','rare','epic','legendary'] as const;
 export type RegionalRarity=(typeof regionalRarities)[number];
+export const regionalDifficulty:Readonly<Record<RegionalRarity,BotDifficulty>>={common:10,rare:15,epic:20,legendary:25};
 export type RegionalEncounter={
   id:string;regionId:string;opponent:string;heroClass:HeroClass;rarity:RegionalRarity;
   featuredCardId:string;rewardCardId:string;deck:Readonly<Record<string,number|undefined>>;

@@ -15,7 +15,6 @@ import type { RoomView } from '../../../packages/protocol.ts';
 import { catalog as defaultCatalog,className } from './data.ts';
 import { hasRemainingBattleAction, planAttack, planCard, planDrag, planPower, selectionCard, repositionSelection, toggleActionSelection, keyboardTargetIndex, keyboardActionSource,keyboardReturnIndex,modalTabIndex,targetPickerRows, targetIntent, targetsFor } from './battle-actions.ts';
 import type { DragIntent, DragState, Intent, Selection } from './battle-actions.ts';
-import {regionalCorners} from './regional-art.ts';
 import { CompactHandThumbnail,BattleCard, BattleMinion, DeckPile, HeroPortrait, HeroPower, HiddenHand, ManaDisplay, ReservationMarker, Secrets, Sigil, targetRowText, WeaponSlot } from './battle-pieces.tsx';
 import type { Inspectable } from './battle-pieces.tsx';
 import { ClassicNamesContext, displayCardName } from './card-names.ts';
@@ -54,7 +53,7 @@ import type {DialogueLine} from './battle-dialogue.ts';
 import {TurnCountdown} from './battle-countdown.tsx';
 
 
-type BattleProps={preMulligan?:React.ReactNode;chapterOpponentId?:string;onPresentationBusy?:(value:boolean)=>void;battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;regionalScenery?:{id:string;image:string};arenaBattle?:boolean;prairieStageId?:number;resultReturnLabel?:string;resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;tutorialToolbar?:React.ReactNode;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
+type BattleProps={preMulligan?:React.ReactNode;chapterOpponentId?:string;onPresentationBusy?:(value:boolean)=>void;battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;regionalScenery?:{id:string;board:string;landscape:string};arenaBattle?:boolean;prairieStageId?:number;resultReturnLabel?:string;resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;tutorialToolbar?:React.ReactNode;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
 function handCardFace(card:Card,instance:CardInstance):Card {
   if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
   return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
@@ -852,11 +851,9 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
     style:boardArt ? {
       '--prairie-board-image': `url("${boardArt}")`,
       '--prairie-landscape': `url("${dawnLandscape(prairieStageId).picture?.desktop??''}")`,
-    } as React.CSSProperties : regionalScenery ? {'--regional-landscape': `url("${regionalScenery.image}")`} as React.CSSProperties : undefined,
+    } as React.CSSProperties : regionalScenery ? {'--regional-landscape':`url("${regionalScenery.landscape}")`,'--regional-board':`url("${regionalScenery.board}")`} as React.CSSProperties : undefined,
   };
-  const tableDecor=regionalScenery ? <div className="regional-battle-scenery" aria-hidden="true">
-    {regionalCorners(regionalScenery.id).map((src,index)=>src&&<img key={src} data-corner={index+1} src={src} alt="" draggable={false}/>)}
-  </div> : boardArt ? <div className="prairie-battle-scenery" aria-hidden="true"/> : tutorialControls ? <div className="training-yard-scenery" aria-hidden="true"/> : arenaBattle ? <div className="tournament-scenery" aria-hidden="true"/> : <TableDecor/>;
+  const tableDecor=regionalScenery ? <div className="regional-battle-scenery" aria-hidden="true"/> : boardArt ? <div className="prairie-battle-scenery" aria-hidden="true"/> : tutorialControls ? <div className="training-yard-scenery" aria-hidden="true"/> : arenaBattle ? <div className="tournament-scenery" aria-hidden="true"/> : <TableDecor/>;
   if(s.phase==='mulligan'&&preMulligan)return <section {...prairieSurface} className="battle duel-screen phase-mulligan preview-compact regional-intro-board">
     {title}{homeControl}<div className="mulligan-arena classic-mulligan">{tableDecor}{preMulligan}</div>
   </section>;

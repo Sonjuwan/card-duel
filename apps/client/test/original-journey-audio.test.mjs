@@ -81,7 +81,7 @@ async function listen(browser,url,region,baseline){
     if(!baseline){
       assert.equal(await board.getAttribute('data-regional-board'),region.regionId);
       assert.equal(await board.evaluate(b=>b.style.getPropertyValue('--regional-landscape')),`url("${art}")`);
-      assert.equal(await board.locator('.regional-battle-scenery img').count(),4);
+      assert.match(await board.evaluate(b=>b.style.getPropertyValue('--regional-board')), /^url\("data:image\/webp;base64,/);
       await b('첫 손패 고르기').tap();
     }
     await b(/^확정/).tap();

@@ -3,7 +3,7 @@ import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
 import type {AnimationSpeed} from '../../../packages/protocol.ts';
 import {createCatalog,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
 import {
-  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,settleRegionalBattle,
+  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,settleRegionalBattle,
 } from '../../../packages/campaign/regional-adventure.ts';
 import type {RegionalProgress,RegionalTicket} from '../../../packages/campaign/regional-adventure.ts';
 import {Battle} from './Battle.tsx';
@@ -14,14 +14,20 @@ import type {LocalDuelCheckpoint} from './local-duel.ts';
 import {soloSlotStorage} from './solo-slots.ts';
 import type {SoloSlot} from './solo-slots.ts';
 import previousPack from '../../../data/cards/v0.36.0.json' with {type:'json'};
+import beforeBalance from '../../../data/cards/v0.38.0.json' with {type:'json'};
 import art from '../../../data/designs/dec10-base/presentation.json' with {type:'json'};
-import {BEFORE_JOURNEY_REGIONAL_HASH,previousFlameTotem} from './saved-battle-catalog.ts';
+import {BEFORE_JOURNEY_REGIONAL_HASH,BEFORE_REGIONAL_BALANCE_HASH,previousFlameTotem} from './saved-battle-catalog.ts';
 import {currentCardIds,currentOwnedCards,regionalCatalog,regionalCatalogHash as catalogHash,regionalProfileKey as profileKey} from './current-pool.ts';
-import {regionalLandscape} from './regional-art.ts';
+import {regionalBoard,regionalLandscape} from './regional-art.ts';
 import './regional-adventure.css';
 
 let previousCatalog:Catalog|undefined;
+let beforeBalanceCatalog:Catalog|undefined;
 function regionalBattleCatalog(hash:string):Catalog{
+  if(hash===BEFORE_REGIONAL_BALANCE_HASH){
+    beforeBalanceCatalog??={...regionalCatalog,...createCatalog(beforeBalance)};
+    return beforeBalanceCatalog;
+  }
   if(hash!==BEFORE_JOURNEY_REGIONAL_HASH)return regionalCatalog;
   previousCatalog??={...createCatalog(previousPack),...Object.fromEntries(HERO_TOKENS.map(c=>[c.id,c])),__flame_totem:previousFlameTotem};
   return previousCatalog;
@@ -42,10 +48,10 @@ function randomBelow(upper:number){
 }
 
 type Props={
-  slot:SoloSlot;onBattle:(playing:boolean)=>void;picker:(owned:string[],launch:(deck:Deck)=>void,validate:(deck:Deck)=>void,busy:boolean)=>React.ReactNode;onLegacy:(mode:'dawn'|'dawnArena'|'slots')=>void;
+  slot:SoloSlot;onBattle:(playing:boolean)=>void;picker:(owned:string[],launch:(deck:Deck)=>void,validate:(deck:Deck)=>void,busy:boolean,back:()=>void)=>React.ReactNode;back:()=>void;onLegacy:(mode:'dawn'|'dawnArena'|'slots')=>void;
   fullscreenMenu?:React.ComponentProps<typeof Battle>['fullscreenMenu'];animationSpeed:AnimationSpeed;
 };
-export function RegionalAdventure({slot,onBattle,picker,onLegacy,fullscreenMenu,animationSpeed}:Props){
+export function RegionalAdventure({slot,onBattle,picker,back,onLegacy,fullscreenMenu,animationSpeed}:Props){
   const storage=useMemo(()=>soloSlotStorage(slot),[slot]);
   const [raw,setRaw]=useState(()=>storage.getItem(profileKey));
   const currentRaw=useRef(raw);
@@ -78,7 +84,7 @@ export function RegionalAdventure({slot,onBattle,picker,onLegacy,fullscreenMenu,
     const save=JSON.parse(value) as Save;
     if(save.schema!==1||!Array.isArray(save.progress?.collected)||!Array.isArray(save.progress.classCards)||
       save.checkpoint&&(save.checkpoint.input.code!==(save.progress.active?.id??save.receipt?.id)||
-        ![catalogHash,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
+        ![catalogHash,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
       throw Error('지역 저장을 읽을 수 없습니다.');
     return save;
   };
@@ -157,7 +163,7 @@ export function RegionalAdventure({slot,onBattle,picker,onLegacy,fullscreenMenu,
   function openMatch(fixed:RegionalTicket){
     return new LocalDuel({
       catalog:regionalCatalog,catalogHash,code:fixed.id,seed:fixed.seed,deck:fixed.playerDeck,
-      heroClass:fixed.opponentDeck.heroClass,difficulty:15,practiceOpponentDeck:fixed.opponentDeck,
+      heroClass:fixed.opponentDeck.heroClass,difficulty:regionalDifficulty[fixed.rarity],practiceOpponentDeck:fixed.opponentDeck,
       campaignSeats:[{generationPool:currentCardIds},{featuredOpeningCard:fixed.featuredCardId,generationPool:currentCardIds}],animationSpeed,
     });
   }
@@ -208,21 +214,23 @@ export function RegionalAdventure({slot,onBattle,picker,onLegacy,fullscreenMenu,
     setPresentationBusy(false);commit({schema:1,progress:settled.progress},null);
   });
 
-  const menu=(heading:string,children:React.ReactNode,page:string=screen)=> <section className="regional-adventure" data-page={page} aria-label={heading}
-    style={page==='explore'?{'--regional-landscape':`url("${regionalLandscape(regionId)}")`} as React.CSSProperties:undefined}>
-    <h2>{heading}</h2>{error&&<p role="alert">{error}</p>}{children}
-  </section>;
-  if(!save||!progress)return menu('지역 모험',<p role="alert">저장된 새 모험을 복원할 수 없습니다. 저장 내용은 보존했습니다.</p>);
+  const backButton=(onClick:()=>void)=><button type="button" className="secondary regional-back" onClick={onClick}>뒤로</button>;
+  const showRegions=()=>{setError('');setScreen('regions');};
+  const menu=(heading:string,children:React.ReactNode,onBack:()=>void,page:string=screen)=>
+    <section className="regional-adventure" data-page={page} aria-label={heading}>
+      {backButton(onBack)}<h2>{heading}</h2>{error&&<p role="alert">{error}</p>}{children}
+    </section>;
+  if(!save||!progress)return menu('지역 모험',<p role="alert">저장된 새 모험을 복원할 수 없습니다. 저장 내용은 보존했습니다.</p>,back);
   if(room){
     const settlement=save.receipt;
     const battleCatalog=regionalBattleCatalog(save.checkpoint?.catalogHash??catalogHash);
     const reward=settlement?.commonCard?battleCatalog[settlement.commonCard]:undefined;
     const battleRegion=savedEncounter?.regionId;
-    const image=battleRegion?regionalLandscape(battleRegion):undefined;
+    const scenery=battleRegion?{id:battleRegion,board:regionalBoard(battleRegion),landscape:regionalLandscape(battleRegion)}:undefined;
     const after=settlement?.after??(battleRegion?regionCount(battleRegion,progress.collected):0);
     return <>
       {error&&<p role="alert">{error}</p>}
-      <Battle room={room} battleCatalog={battleCatalog} opponentName={savedEncounter?.opponentName} regionalScenery={battleRegion&&image?{id:battleRegion,image}:undefined}
+      <Battle room={room} battleCatalog={battleCatalog} opponentName={savedEncounter?.opponentName} opponentPortraitId={ticket?.featuredCardId??settlement?.rewardCardId} regionalScenery={scenery}
         compactUi connected busy={busy} send={act} leave={finish}
         preMulligan={save.introPending&&ticket&&<section className="regional-battle-intro" role="dialog" aria-modal="true" aria-label="이번 조우" onClick={acknowledgeIntro}>
           <section aria-label="이번 상대 카드"><BattleCard enabled card={battleCatalog[ticket.featuredCardId]}/>
@@ -243,8 +251,7 @@ export function RegionalAdventure({slot,onBattle,picker,onLegacy,fullscreenMenu,
   const owned=currentOwnedCards(progress);
   if(choosing&&!savedEncounter)return <dialog ref={pickerDialog} className="wayrune-campaign-picker" aria-label="모험 덱 선택"
     onClose={event=>{if(event.target===event.currentTarget&&!event.currentTarget.open)setChoosing(false);}}>
-    <form method="dialog"><button type="submit" className="secondary" autoFocus>지역으로 돌아가기</button></form>
-    {error&&<p role="alert">{error}</p>}{picker(owned,chooseDeck,deck=>candidateOwnedDeck(regionalCatalog,progress,deck),busy)}
+    {error&&<p role="alert">{error}</p>}{picker(owned,chooseDeck,deck=>candidateOwnedDeck(regionalCatalog,progress,deck),busy,()=>pickerDialog.current?.close())}
   </dialog>;
   if(screen==='sets')return menu('모험 · 세트 선택',<>
     <button type="button" className="regional-set-choice" onClick={()=>setScreen('regions')}>
@@ -256,48 +263,48 @@ export function RegionalAdventure({slot,onBattle,picker,onLegacy,fullscreenMenu,
       <button type="button" onClick={()=>onLegacy('dawnArena')}>이전 투기장 경기</button>
       <button type="button" onClick={()=>onLegacy('slots')}>기존 저장 슬롯</button>
     </details>
-  </>);
+  </>,back);
   const earnedHere=regionCount(regionId,progress.collected);
   if(screen==='regions')return menu('기본판 · 9지역',<>
-    <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('sets')}>세트 선택</button>
-      <button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button></div>
+    <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button></div>
     <div className="regional-grid">{collectionRegions.map(item=><button key={item.id} type="button" onClick={()=>{setError('');setRegionId(item.id);setScreen('explore');}}>
       <img src={regionalLandscape(item.id)} alt=""/>
       <span><strong>{item.name}</strong><small>{regionCount(item.id,progress.collected)}/15</small></span>
     </button>)}</div>
-  </>);
+  </>,()=>setScreen('sets'));
   if(screen==='collection')return menu('새 모험 도감',<>
-    <button type="button" onClick={()=>setScreen('regions')}>지역 선택</button>
     <div className="regional-collection" tabIndex={0} aria-label="보유 카드 목록">
       {candidateCards(regionalCatalog).filter(card=>owned.includes(card.id))
         .map(card=><BattleCard key={card.id} card={card}/>)}
     </div>
-  </>);
+  </>,showRegions);
   const rates=regionalDistribution(progress,region.id);
   const remaining=Math.max(0,Math.ceil((progress.nextSearchAt-now)/1000));
-  if(savedEncounter&&regionId!==savedEncounter.regionId)return menu(region.name,<>
-    <button type="button" className="secondary" onClick={()=>setScreen('regions')}>지역 선택</button>
-    <button type="button" onClick={()=>setRegionId(savedEncounter.regionId)}>진행 중인 지역 조우 보기</button>
-  </>,'complete');
-  if(savedEncounter)return menu(region.name,<>
-    <button type="button" className="secondary regional-explore-back" onClick={()=>setScreen('regions')}>지역 선택</button>
-    <button type="button" disabled={busy} onClick={start}>{save.checkpoint?'전투 이어하기':'이전 조우 이어하기'}</button>
-  </>,'encounter');
-  if(rates.complete)return menu(region.name,<>
-    <strong role="status">지역 수집 완료 · 15/15</strong>
-    <button type="button" onClick={()=>setScreen('regions')}>다른 지역 선택</button>
-  </>,'complete');
-  return menu(region.name,<>
-    <button type="button" className="secondary regional-explore-back" onClick={()=>setScreen('regions')}>지역 선택</button>
-    <p>공용 {earnedHere}/15종</p>
-    {scene&&<p className="regional-scene">{scene.scene}</p>}
+  return <section className="regional-adventure regional-explore" data-page="explore" aria-label={region.name}>
+    <div className="regional-view">{backButton(showRegions)}<img src={regionalLandscape(regionId)} alt=""/></div>
+    <section className="regional-info" aria-label="지역 정보">
+      <header><h2>{region.name}</h2><p>공용 {earnedHere}/15종</p></header>
+      {scene&&<p className="regional-scene">{scene.scene}</p>}
+      {error&&<p role="alert">{error}</p>}
       <section aria-label="다음 상대 출현 확률">
         <h3>다음 상대 출현 확률</h3>
-        {rates.guarantee&&<p>{rates.guarantee==='legendary'?'다음 상대 전설 확정':'다음 상대 영웅 이상 확정'}</p>}
-        <div className="regional-rate-bar" aria-hidden="true">{rates.rows.map(row=><span key={row.rarity} data-rarity={row.rarity}
-          data-basis-points={row.chance} style={{width:`${row.chance/100}%`}}/>)}</div>
-        <dl className="regional-rates">{rates.rows.map(row=><div key={row.rarity} data-rarity={row.rarity}><dt>{rarities[row.rarity]}</dt><dd>{(row.chance/100).toLocaleString('ko-KR',{maximumFractionDigits:2})}%</dd></div>)}</dl>
+        {rates.guarantee&&<p className="regional-guarantee">{rates.guarantee==='legendary'?'다음 상대 전설 확정':'다음 상대 영웅 이상 확정'}</p>}
+        <dl className="regional-rates">{rates.rows.map(({rarity,chance})=>{
+          const percent=chance/100;
+          return <div key={rarity} data-rarity={rarity}>
+            <dt>{rarities[rarity]}</dt>
+            <dd className="regional-rate-track" aria-hidden="true"><span data-basis-points={chance} style={{width:`${percent}%`}}/></dd>
+            <dd>{percent.toLocaleString('ko-KR',{maximumFractionDigits:2})}%</dd>
+          </div>;
+        })}</dl>
       </section>
-      <button type="button" className="regional-start" disabled={busy||remaining>0} onClick={()=>setChoosing(true)}>{remaining>0?`지역 재탐색 · ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:'게임 시작'}</button>
-  </>);
+      {savedEncounter?regionId===savedEncounter.regionId
+        ?<button type="button" disabled={busy} onClick={start}>{save.checkpoint?'전투 이어하기':'이전 조우 이어하기'}</button>
+        :<button type="button" onClick={()=>setRegionId(savedEncounter.regionId)}>진행 중인 지역 조우 보기</button>
+      :rates.complete?<strong role="status">지역 수집 완료 · 15/15</strong>
+      :<button type="button" className="regional-start" disabled={busy||remaining>0} onClick={()=>setChoosing(true)}>
+        {remaining>0?`지역 재탐색 · ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:'게임 시작'}
+      </button>}
+    </section>
+  </section>;
 }
