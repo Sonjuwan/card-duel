@@ -1,5 +1,5 @@
 import {drawSamples,hasUnconditionalStartClear,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
-import { applyAction, RuleError } from './engine.ts';
+import { applyAction, getPlayerView, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
 import { snapshotBattleCatalog } from './catalog-snapshot.ts';
 import type { Action, CardInstance, Catalog, GameState, HeroClass, Player, PlayerId, PlayerView, PublicPlayer } from './types.ts';
@@ -284,12 +284,16 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const sampleable=!!pool?.length&&pool.length===ownDeck.length&&pool.every(id=>s.catalog[id])
     &&view.opponent.secretCount===0;
   const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a):0;
+  const observeOpeningPlan=settings.research?.observeOpeningPlan;
+  const witnessedRoots=observeOpeningPlan&&s.turn>=3&&s.turn<=12&&!view.opponent.secretCount&&!view.self.secrets.length
+    ?new Map<Action,GameState>():undefined;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
     // Real-time clients may have unusually many targets on a full board. A
     // partially evaluated legal root is better than blocking the entire game.
     if(used>0&&expired())break;
     const r=legalResult(s,actor,a);used++;if(!r)continue;
+    witnessedRoots?.set(a,r);
     const path=adaptive?[a]:[],bonus=actionBonus(s,a,actor)+useBonus(s,r,a),v=valueFor(r,path)+bonus;
     const node={state:r,first:a,value:v,bonus,rank:v,...(adaptive?{path}:{})};best.set(a,node);
     if(r.phase==='finished'&&r.winner===actor&&(!adaptive||v>90000)){
@@ -416,6 +420,11 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   }
   if(openingCoverage)observeOpeningCoverage?.(openingCoverage);
   const ranked=[...best.values()].sort((a,b)=>b.value-a.value);
+  const preferred=ranked[0],witness=preferred&&witnessedRoots?.get(preferred.first),path=preferred?.path;
+  if(witness&&path&&path.length>1&&preferred.value>base+.06&&witness.rng===s.rng
+      &&witness.phase==='playing'&&witness.activePlayer===actor&&!witness.pendingChoice){
+    observeOpeningPlan?.({first:preferred.first,continuation:path[1],expected:getPlayerView(witness,actor),length:path.length});
+  }
   const responses=Math.min(settings.responseLimit??config.responses,ranked.length);
   if(adaptive&&responses>0&&!expired()){
     const shortlist=ranked.slice(0,responses),cap=(x:number)=>Math.max(-14,x),sampleSalts=difficulty>=20?[43,991]:[43];

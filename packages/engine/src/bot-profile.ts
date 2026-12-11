@@ -1,4 +1,4 @@
-import type { Action } from './types.ts';
+import type { Action, PlayerView } from './types.ts';
 
 /** Tunable, interpretable evaluation coefficients. Evolution optimizes these
  * through complete legal games; no private data or external model is needed. */
@@ -28,6 +28,12 @@ export interface BotOpeningCoverage {
   forwardBudget: number;
   roots: { action: Action; value: number; attempted: number }[];
 }
+export interface BotOpeningPlan {
+  first:Action;
+  continuation:Action;
+  expected:PlayerView;
+  length:number;
+}
 export interface BotOptions{
   weights?:Readonly<BotWeights>;
   /** Training and benchmark override only; public difficulty uses its budget. */
@@ -39,5 +45,5 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
-  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;pairedClearAttacks?:boolean;confirmedFaceReach?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void;observeOpeningCoverage?:(coverage:BotOpeningCoverage)=>void;openingRoundRobin?:boolean};
+  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;pairedClearAttacks?:boolean;confirmedFaceReach?:boolean;knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void;observeOpeningCoverage?:(coverage:BotOpeningCoverage)=>void;openingRoundRobin?:boolean;observeOpeningPlan?:(plan:BotOpeningPlan)=>void};
 }
