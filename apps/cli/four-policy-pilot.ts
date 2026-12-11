@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','ptdfl','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdf-dev','ptdf','ptdfc','ptdfl','ptdflw','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -32,9 +32,10 @@ const deeperOpponent=phase==='pkw';
 const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207247},pkk:{arm:'K',seed:219909097}} as const;
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
-const timedFallbackLowOpening=phase==='ptdfl';
+const timedFallbackLowSearchOpponent=phase==='ptdflw';
+const timedFallbackLowOpening=phase==='ptdfl'||timedFallbackLowSearchOpponent;
 const timedFallbackAgainstDrawPolicy=phase==='ptdfc'||timedFallbackLowOpening;
-const fixedOpponent=timedFallbackAgainstDrawPolicy?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
+const fixedOpponent=timedFallbackLowSearchOpponent?'W':timedFallbackAgainstDrawPolicy?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
 if(ownEndDevelopment&&(mode!=='development'||repeats!==9||seedBase!==228104279))throw Error('Use the registered own-end development plan.');
 const ownEndForcedDamage=phase==='peod',ownEndNatural=phase==='peon';
@@ -50,7 +51,7 @@ const timedRemovalHoldout=phase==='ptd';
 const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout||timedFallbackStudy;
 if(timedFallbackDevelopment&&(mode!=='development'||repeats!==18||seedBase!==301707499))
   throw Error('Use the registered timed removal fallback development plan.');
-if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackLowOpening?339807113:timedFallbackAgainstDrawPolicy?321309817:310905119)))
+if(timedFallbackHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedFallbackLowSearchOpponent?355013873:timedFallbackLowOpening?339807113:timedFallbackAgainstDrawPolicy?321309817:310905119)))
   throw Error('Use the registered timed removal fallback holdout.');
 if(timedRemoval&&!timedRemovalHoldout&&!timedFallbackStudy&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');

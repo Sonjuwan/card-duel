@@ -46,7 +46,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const timedRemovalTurns=trackTimedRemoval||(ownFeatured&&canMarkOwnEndRemoval(pool.catalog[ownFeatured]))?new Set<number>():undefined;
   const opponentClearTurns=opponentPolicy==='K'?new Set<number>():undefined;
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
-  let opponentMulliganChanged=false;
+  let opponentMulliganChanged=false,opponentOpeningSearches=0;
   let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;reason:string}|undefined;
   const observeDraw=(n:number)=>{sampleCalls++;sampleOutcomes+=n;};
   const referencePolicy=compareTimedFallback?'TD':ownFeatured||trackOwnEndDamage||trackTimedRemoval?'K':'A';
@@ -57,6 +57,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const candidatePolicy=arm==='Y'?(lowFloor?'W':'P'):arm;
     const mode=actor===seat?candidatePolicy:opponentPolicy,options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
+    if(actor!==seat&&opponentPolicy==='W'&&options.nodeLimit===72)opponentOpeningSearches++;
     const elapsed=performance.now()-start;
     if(actor!==seat&&view.phase==='mulligan'&&(opponentPolicy==='B'||opponentPolicy==='C')){
       const diagnosticStart=process.threadCpuUsage();
@@ -94,6 +95,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   return {seed,seat,arm,startingHand,floor,lowFloor,score:state.phase!=='finished'?null:state.winner===null?.5:state.winner===seat?1:0,
     end:state.phase==='finished'?state.reason:actionCount===settings.actionCap?'action cap':'turn cap',turn:state.turn,opportunities,
     ...(opponentPolicy==='B'||opponentPolicy==='C'||opponentPolicy==='K'?{opponentPolicy,opponentMulliganChanged}:{}),
+    ...(opponentPolicy==='W'?{opponentPolicy,opponentOpeningSearches}:{}),
     ...(opponentClearTurns?{opponentClearTurns:opponentClearTurns.size}:{}),
     ...(ownEndTurns?{ownEndTurns:ownEndTurns.size}:{}),
     ...(timedRemovalTurns?{timedRemovalTurns:timedRemovalTurns.size}:{}),
