@@ -66,7 +66,7 @@ const cases:Fixture[]=inherited
   : ownEndDevelopment
   ? ['imp_master','hogger','baron_geddon'].flatMap((id,index)=>styles.flatMap((opponentStyle,opp)=>HERO_CLASSES.map((hero,repeat)=>{
       const offset=index*36+opp*9+repeat,style=styles[(index+opp+repeat)%styles.length],source=pool.catalog[id];
-      if(!pool.active.has(id)||source.class!=='neutral'||!hasKnownOwnEndBoardEffect(source))throw Error('The own-end fixture needs an approved effect source.');
+      if(!pool.active.has(id)||source?.kind!=='minion'||source.class!=='neutral'||!hasKnownOwnEndBoardEffect(source))throw Error('The own-end fixture needs an approved effect source.');
       const generated=planPolicy(hero,style,seedBase+offset*9349),cards=generated.cards.slice();
       if(!cards.includes(id)){
         const slot=cards.map((cardId,index)=>({card:pool.catalog[cardId],index}))
