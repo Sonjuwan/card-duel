@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','aggro-opening-b-transfer','prc-dev','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkl','kpl','kreach','aggro-tempo-cross','aggro-opening-b','aggro-opening-b-transfer','prc-dev','pr1-dev','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -30,7 +30,7 @@ const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const faceReach=phase==='kreach';
 const aggroTempoCross=phase==='aggro-tempo-cross';
-const rootCoverage=phase==='prc-dev';
+const rootCoverage=phase==='prc-dev'||phase==='pr1-dev';
 const openingTransfer=phase==='aggro-opening-b-transfer';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer;
 const legendaryClear=phase==='pkl'||pairedClear;
@@ -46,7 +46,7 @@ const card=value('--catalog'),roster=value('--roster');
 if(!!card!==!!roster || card&&opt.includes('--legacy'))throw Error('Supply both approved card catalog and roster.');
 const pool=readPool(card&&roster?{catalog:card,roster}:opt.includes('--legacy')?{legacy:'v0.35.0'}:undefined);
 const sessions=value('--checkpoint'), stopFile=value('--stop-file');
-const selectedArms:readonly Arm[]=rootCoverage?['P','RC']:aggroOpening?['P','BM']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:pairedClear?['K','Pair']:faceReach?['K','Reach']:visibleClear?['P','K']:arms;
+const selectedArms:readonly Arm[]=rootCoverage?['P',phase==='pr1-dev'?'R1':'RC']:aggroOpening?['P','BM']:phase==='a'?['A']:phase==='ab'?['A','B']:phase==='ac'?['A','C']:phase==='ap'?['A','P']:phase==='pw'?['P','W']:lowFloorDepth?['P','Y']:pairedClear?['K','Pair']:faceReach?['K','Reach']:visibleClear?['P','K']:arms;
 const regional=mode==='regions'?approvedEncounters(pool):undefined;
 const planPolicy = (hero:HeroClass, style:DeckStyle, seed:number) => researchDeck(pool,hero,style,seed);
 const studyStyles=aggroTempoCross||aggroOpening?['aggression'] as const:styles;
@@ -64,7 +64,7 @@ function studyDeck(hero:HeroClass,style:DeckStyle,seed:number):Pick<Fixture,'can
   throw Error('Unable to generate an eligible aggression tempo-swap fixture.');
 }
 const inheritedPath=value('--deck-pair');
-if((legendaryClear||faceReach||aggroTempoCross||aggroOpening)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
+if((legendaryClear||faceReach||aggroTempoCross||aggroOpening||rootCoverage)&&inheritedPath)throw Error('Use the frozen matchup matrix for this study.');
 if(mode==='inherited'&&!inheritedPath)throw Error('Supply the validated inherited deck pair.');
 const inherited=inheritedPath?JSON.parse(readFileSync(inheritedPath,'utf8')) as {candidate:Deck;opponent:Deck}:undefined;
 if(inherited){checkResearchDeck(pool,inherited.candidate);checkResearchDeck(pool,inherited.opponent);}

@@ -139,7 +139,7 @@ function weightedValue(s:GameState,actor:PlayerId,w:Readonly<BotWeights>,adaptiv
   return side(own,true)-side(enemy,false)+threat(enemy,own)-threat(own,enemy)+w.face*(30-enemy.health)+w.trade*(own.board.length-enemy.board.length);
 }
 type SearchNode={state:GameState;first:Action;value:number;bonus:number;rank:number;path?:Action[]};
-function* roundRobinContinuations(nodes:SearchNode[], options:(node:SearchNode)=>Iterable<Action>) {
+function* roundRobinContinuations(nodes:SearchNode[], options:(node:SearchNode)=>Iterable<Action>, firstPassOnly:boolean) {
   let rows=nodes.map(node=>({node,actions:undefined as Iterator<Action>|undefined}));
   while(rows.length){
     const remaining:typeof rows=[];
@@ -149,6 +149,12 @@ function* roundRobinContinuations(nodes:SearchNode[], options:(node:SearchNode)=
       if(item.done)continue;
       yield {node:row.node,action:item.value};
       remaining.push(row);
+    }
+    if(firstPassOnly){
+      for(const {node,actions} of remaining){
+        for(let item=actions?.next();item&&!item.done;item=actions?.next())yield {node,action:item.value};
+      }
+      return;
     }
     rows=remaining;
   }
@@ -396,7 +402,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
     if(depth===1&&s.turn>=3&&s.turn<=12&&frontier.length>1&&settings.research?.openingRoundRobin){
       const alternatives=(node:SearchNode)=>getOptions(node.state).filter(action=>
         !(action.type==='playCard'&&!known.has(action.instanceId))&&!tried?.get(node)?.has(JSON.stringify(action)));
-      for(const {node,action} of roundRobinContinuations(frontier,alternatives)){
+      for(const {node,action} of roundRobinContinuations(frontier,alternatives,settings.research.openingRoundRobin==='first-pass')){
         if(used>=rootLimit||expired())break;
         if(advance(node,action))return [node.first,...[...best.keys()].filter(a=>a!==node.first),end];
       }

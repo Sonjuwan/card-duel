@@ -6,14 +6,14 @@ import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'Pair'|'Reach'|'BM'|'RC';
+export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'Pair'|'Reach'|'BM'|'RC'|'R1';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const deeperOpening=arm==='W'&&view.phase==='playing'&&view.turn<=14;
   const common={nodeLimit:deeperOpening?72:settings.nodes,responseLimit:0,policyVersion:settings.profile,
-    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='Pair'||arm==='Reach'||arm==='BM'||arm==='RC'?{endTurnD421:true}:{})} as const;
+    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='Pair'||arm==='Reach'||arm==='BM'||arm==='RC'||arm==='R1'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P'||arm==='W')return common;
-  if(arm==='RC')return {...common,research:{openingRoundRobin:true}};
+  if(arm==='RC'||arm==='R1')return {...common,research:{openingRoundRobin:arm==='RC'?'all':'first-pass'}};
   if(arm==='BM')return view.phase==='mulligan'
     ? {...common,research:{cardUse:true,openingDeck:original.cards}}:common;
   if(arm==='K'||arm==='Pair'||arm==='Reach')return {...common,research:{visibleOpponentStartClear:true,
@@ -57,7 +57,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,arm==='Pair'||arm==='Reach'?'K':'A',decks[actor],undefined,endTurnD421))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='Pair'?'two attacks against a visible start-turn clear':mode==='Reach'?'confirmed same-turn face attacks':mode==='RC'?'opening continuation order':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':mode==='W'?'opening node budget':mode==='K'?'visible opponent start-turn clear':mode==='Pair'?'two attacks against a visible start-turn clear':mode==='Reach'?'confirmed same-turn face attacks':mode==='RC'||mode==='R1'?'opening continuation order':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
       }
     }
     for(const decision of decisions){
