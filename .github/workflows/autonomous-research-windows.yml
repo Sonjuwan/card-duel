@@ -39,6 +39,21 @@ jobs:
         run: node --test apps/server/test/research-planner.test.ts apps/server/test/research-update.test.mjs
       - name: Start once in the packaged dashboard and verify saved recovery
         run: node scripts/verify-autonomous-research.mjs windows-bundle windows-evidence legacy-bundle
+      - name: Publish the verified linked experiment summary
+        shell: pwsh
+        run: |
+          $proof = Get-Content windows-evidence/handoff-proof.json -Raw | ConvertFrom-Json
+          $full = $proof.results
+          $proof.results = @($full | ForEach-Object {
+            [ordered]@{id=$_.id; parentId=$_.parentId; kind=$_.kind; candidate=$_.candidate;
+              startedAt=$_.startedAt; endedAt=$_.endedAt; newGames=$_.newGames; reused=$_.reused;
+              cpuMicros=$_.cpuMicros; journalHash=$_.journalHash; planHash=$_.planHash; verdict=$_.verdict;
+              decision=$_.decision; evidence=@($_.evidence | ForEach-Object {
+                [ordered]@{candidate=$_.candidate; overall=$_.overall; low=$_.low; changed=$_.changed;
+                  observedGames=$_.observedGames; proposedP95=$_.proposedP95; cpuRatio=$_.cpuRatio}
+              })}
+          })
+          Write-Output ('WAYRUNE_HANDOFF_PROOF ' + ($proof | ConvertTo-Json -Depth 10 -Compress))
       - uses: actions/upload-artifact@v4
         if: always()
         with:
