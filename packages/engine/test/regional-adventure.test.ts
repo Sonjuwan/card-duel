@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {CardStore} from '../../../apps/server/card-store.ts';
 import {basicDeck} from '../../basic-decks.ts';
-import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
+import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,regionalClassProgress,regionalClassUnlockOrder,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
 import type {RegionalEncounter,RegionalProgress} from '../../campaign/regional-adventure.ts';
 import {applyAction,canAttackMinion,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
 
-const {catalog}=new CardStore().read('v0.40.0.json');
+const {catalog}=new CardStore().read('v0.41.0.json');
 const deck=basicDeck(catalog,'mage');
 const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
   const values=[roll,pick];
@@ -15,7 +15,7 @@ const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
 const win={phase:'finished',winner:0,reason:'health'} as const;
 const lose={phase:'finished',winner:1,reason:'health'} as const;
 
-test('D413 all 135 canonical decks are legal and their featured and regional cards actually play',()=>{
+test('D464 all 135 canonical decks are legal and the featured reward actually plays',()=>{
   const seen=new Set<string>();
   for(const [index,e] of regionalOpponents.entries()){
     const region=collectionRegions.find(r=>r.id===e.regionId)!;
@@ -25,8 +25,7 @@ test('D413 all 135 canonical decks are legal and their featured and regional car
     assert.equal(reward.rarity,e.rarity,e.id);
     assert.ok(!seen.has(e.rewardCardId),e.id);seen.add(e.rewardCardId);
     const opponent=regionalDeck(e,catalog);
-    const regionalSupport=opponent.cards.find(id=>id!==e.featuredCardId&&Object.values(region.slots).flat().includes(id));
-    assert.ok(regionalSupport,e.id);
+    assert.equal(opponent.cards.length,30,e.id);
     let state=createGame(catalog,[deck,opponent],{seed:index,firstPlayer:1,seats:[{},{featuredOpeningCard:e.featuredCardId}]});
     const opener=state.players[1].hand.find(card=>card.instanceId===state.players[1].featuredOpeningId)!;
     assert.equal(opener.cardId,e.featuredCardId,e.id);
@@ -41,16 +40,6 @@ test('D413 all 135 canonical decks are legal and their featured and regional car
     assert.equal(play.instanceId,opener.instanceId,e.id);
     const after=applyAction(state,1,play);
     assert.ok(!after.players[1].hand.some(card=>card.instanceId===opener.instanceId),e.id);
-
-    let support=createGame(catalog,[deck,opponent],{seed:index,firstPlayer:1,seats:[{},{featuredOpeningCard:regionalSupport}]});
-    support=applyAction(support,0,{type:'mulligan',replace:[]});
-    support=applyAction(support,1,{type:'mulligan',replace:[]});
-    support.players[1].mana=10;
-    support.players[1].health=8;
-    const supportMove=rankBotActions(getPlayerView(support,1),catalog,1,regionalDifficulty[e.rarity])[0];
-    assert.equal(supportMove.type,'playCard',e.id);
-    assert.equal(supportMove.instanceId,support.players[1].featuredOpeningId,e.id);
-    assert.ok(!applyAction(support,1,supportMove).players[1].hand.some(c=>c.instanceId===supportMove.instanceId),e.id);
 
     const rows=regionalDistribution(newRegionalProgress(),e.regionId).rows;
     const roll=rows.slice(0,rows.findIndex(r=>r.rarity===e.rarity)).reduce((sum,r)=>sum+r.chance,0);
@@ -103,32 +92,53 @@ test('D415 exact distribution, spending exhaustion, guarantee retention, and one
   assert.throws(()=>start(progress,regionId));
 });
 
-test('D415 three losses give 130 XP, 24 games with 17 wins give 1550 XP, grants are atomic with the common reward',()=>{
+test('D472 class quests repeat across days and heroes; 3 wins unlock 1 and 5 unlock 5',()=>{
   const region=collectionRegions[0].id;
-  const play=(p:RegionalProgress,won:boolean)=>{const t=start(p,region);return settleRegionalBattle(t,t.active!.id,won?win:lose,catalog);};
-  let three=newRegionalProgress();
-  for(let match=0;match<3;match++)three=play(three,false).progress;
-  assert.deepEqual(three.classes.mage,{games:3,xp:130});
-  assert.equal(three.classCards.length,1);
-  let season=newRegionalProgress();
-  let sameBattle=false;
-  for(let match=0;match<24;match++){
-    const nextRegion=match>=22?collectionRegions[1].id:region;
-    const t=start(season,nextRegion);
-    const r=settleRegionalBattle(t,t.active!.id,match>=7?win:lose,catalog);
-    if(r.commonCard&&r.classCards.length)sameBattle=true;
-    season=r.progress;
+  let progress=newRegionalProgress();
+  function play(outcome:Parameters<typeof settleRegionalBattle>[2],otherClass=false){
+    const player=otherClass?basicDeck(catalog,'rogue'):deck;
+    const opened=beginRegionalSearch(progress,region,player,catalog,{id:'x'+progress.nextSearchAt,now:progress.nextSearchAt+86400000,seed:3,draw:()=>0});
+    const result=settleRegionalBattle(JSON.parse(JSON.stringify(opened)),opened.active!.id,outcome,catalog);
+    const repeat=settleRegionalBattle(result.progress,opened.active!.id,outcome,catalog);
+    assert.equal(repeat.xp,0);
+    assert.equal(repeat.commonCard,undefined);
+    assert.deepEqual(repeat.progress,result.progress);
+    progress=result.progress;
+    return result;
   }
-  assert.deepEqual(season.classes.mage,{games:24,xp:1550});
-  assert.equal(season.classCards.length,15);
-  assert.equal(season.collected.length,17);
-  assert.ok(sameBattle);
-  for(const result of [{phase:'finished',winner:1,reason:'concede'},{phase:'finished',winner:null,reason:'turnLimit'}] as const){
-    const opened=start(three,region);
-    const paid=settleRegionalBattle(opened,opened.active!.id,result,catalog);
-    assert.equal(paid.xp,0);assert.equal(paid.commonCard,undefined);
-    assert.deepEqual(paid.progress.classes,three.classes);
+  for(const outcome of [lose,{phase:'finished',winner:1,reason:'concede'},{phase:'finished',winner:null,reason:'turnLimit'}] as const){
+    assert.equal(play(outcome).xp,0);
+    assert.deepEqual(progress.classes,{});
   }
+  for(let i=0;i<3;i++)assert.equal(play(win).xp,40);
+  assert.equal(progress.classCards.length,1);
+  assert.deepEqual(regionalClassProgress(progress,'mage'),{xp:120,wins:3,questWins:3,carryXp:20});
+  assert.equal(play(win,true).xp,40);
+  assert.equal(play(win).xp,40);
+  const fifth=play(win);
+  assert.equal(fifth.xp,340);
+  assert.equal(fifth.classCards.length,4);
+  assert.equal(progress.classCards.length,5);
+  assert.deepEqual(regionalClassProgress(progress,'mage'),{xp:500,wins:5,questWins:0,carryXp:0});
+  assert.deepEqual(regionalClassProgress(progress,'rogue'),{xp:40,wins:1,questWins:1,carryXp:40});
+  assert.equal(play(win).xp,40);
+  assert.equal(regionalClassProgress(progress,'mage').questWins,1);
+});
+
+test('D472 preserves historical XP and cards, including leftover XP after exhausting the queue',()=>{
+  const ordered=regionalClassUnlockOrder(catalog,'mage',[]).map(card=>card.id);
+  let progress={...newRegionalProgress(),classes:{mage:{games:17,xp:1780}},classCards:ordered.slice(0,-2)} as RegionalProgress;
+  assert.deepEqual(regionalClassProgress(progress,'mage'),{xp:1780,wins:0,questWins:0,carryXp:80});
+  progress.classes.mage={...progress.classes.mage!,wins:4};
+  let opened=start(progress,collectionRegions[0].id);
+  let result=settleRegionalBattle(opened,opened.active!.id,win,catalog);
+  assert.deepEqual(result.progress.classCards,ordered);
+  assert.equal(result.classCards.length,2);
+  assert.deepEqual(result.progress.classes.mage,{games:17,xp:2120,wins:5,carryXp:220});
+  opened=start(result.progress,collectionRegions[0].id);
+  result=settleRegionalBattle(opened,opened.active!.id,win,catalog);
+  assert.deepEqual(result.classCards,[]);
+  assert.deepEqual(result.progress.classes.mage,{games:17,xp:2160,wins:6,carryXp:260});
 });
 
 test('D415 odds shown by the balanced rounding are the exact roll boundaries',()=>{
@@ -210,6 +220,7 @@ const playCard=(s:ReturnType<typeof ready>,cardId:string,first?:string,second?:s
 };
 
 test('D450 and D451 swap nine starter pairs while preserving class totals and unresolved effects',()=>{
+  const {catalog}=new CardStore().read('v0.40.0.json');
   const previous=new CardStore().read('v0.39.0.json').catalog;
   const pairs=[
     ['warlock','demon_pact','imp_scout'],['paladin','humbling_light','peacekeeper'],['druid','moon_spark','nature_choice'],
@@ -220,7 +231,7 @@ test('D450 and D451 swap nine starter pairs while preserving class totals and un
     const demoted=catalog[promotedToOriginal],promoted=catalog[promotedToBasic];
     assert.ok(demoted.kind!=='coin'&&demoted.rarity!=='basic',promotedToOriginal);
     assert.ok(promoted.kind!=='coin'&&promoted.rarity==='basic',promotedToBasic);
-    const counts=(pool:typeof catalog)=>Object.values(pool).filter(c=>c.kind!=='coin'&&c.collectible!==false&&c.class===hero).map(c=>c.rarity).sort();
+    const counts=(pool:typeof catalog)=>Object.values(pool).filter(c=>c.kind!=='coin'&&c.collectible!==false&&c.class===hero).map(c=>c.kind==='coin'?'basic':c.rarity).sort();
     assert.deepEqual(counts(catalog),counts(previous),hero);
     const starter=basicDeck(catalog,hero);
     assert.equal(starter.cards.length,30);
@@ -293,7 +304,7 @@ test('D456 and D461 preserve dual-seat shields, Murlocs, and legendary triggers'
   }
   {
     const s=ready();
-    const after=playCard(playCard(playCard(s,'quest_adventurer'),'wolf'),'recruit');
+    const after=playCard(playCard(playCard(s,'quest_adventurer'),'silver_squire'),'wr1_reed_rope');
     assert.deepEqual([after.players[0].board[0].attack,after.players[0].board[0].health],[4,5]);
   }
 });

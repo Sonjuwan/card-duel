@@ -1,3 +1,4 @@
+import {regionalCardOrigin,regionalClassUnlockOrder,regionalXpPerUnlock} from '../../../packages/campaign/regional-adventure.ts';
 import {useReadableBook} from './collection-type.ts';
 import {useRef} from 'react';
 import type { ReactNode, RefObject, KeyboardEvent } from 'react';
@@ -20,6 +21,24 @@ export function ManaFilter({value,onChange}:{value:string;onChange:(value:string
   return <div className="book-mana-filter" role="group" aria-label="카드 비용">
     {['all',...Array.from({length:10},(_,i)=>String(i)),'10plus'].map(key=><button key={key} type="button" aria-pressed={value===key} aria-label={key==='all'?'전체 마나':key==='10plus'?'10마나 이상':`${key}마나`} onClick={()=>onChange(key)}>{key==='all'?'전체':key==='10plus'?'10+':key}</button>)}
   </div>;
+}
+
+export function CollectionOwnershipControl({ownedOnly,onChange}:{ownedOnly:boolean;onChange:(owned:boolean)=>void}){
+  return <div className="collection-ownership" role="group" aria-label="카드 보유 보기">
+    <button type="button" aria-pressed={ownedOnly} onClick={()=>onChange(true)}>보유 카드</button>
+    <button type="button" aria-pressed={!ownedOnly} onClick={()=>onChange(false)}>전체 카드</button>
+  </div>;
+}
+
+function CardAcquisition({card,catalog,owned}:{card:Card;catalog:Catalog;owned:ReadonlySet<string>}){
+  if(owned.has(card.id)||card.kind==='coin')return null;
+  const region=regionalCardOrigin(card.id);
+  const queue=card.class==='neutral'?[]:regionalClassUnlockOrder(catalog,card.class,[...owned]);
+  const position=queue.findIndex(item=>item.id===card.id);
+  return <p className="collection-acquisition"><strong>미보유</strong>
+    {region?<span>{region.name} · 이 카드를 보상으로 내건 조우에서 승리</span>:
+      card.class!=='neutral'&&position>=0?<span>{className[card.class]} 지역 모험 · 직업 XP {regionalXpPerUnlock}마다 1종 · 남은 해금 순서 {position+1}번째</span>:null}
+  </p>;
 }
 
 type BookNavigation={page:number;pages:number;label:string;onPage:(page:number)=>void};
@@ -67,6 +86,6 @@ export function showCollectionDetail(dialog:HTMLDialogElement|null,sidebar:HTMLE
   if(dialog&&typeof dialog.showModal==='function'){if(!dialog.open)dialog.showModal();}
   else sidebar?.scrollIntoView({block:'nearest'});
 }
-export function CollectionDetailDialog({dialogRef,item,catalog,onAdd,addReason,copies,onClosed,currentPool}:{dialogRef:RefObject<HTMLDialogElement|null>;item:Inspectable|null;catalog:Catalog;currentPool?:boolean;onAdd?:(card:Card)=>void;addReason?:string;copies?:number;onClosed?:()=>void}){
-  return <dialog ref={dialogRef} className="collection-detail-dialog" aria-label="카드 확대 상세" onClose={event=>{if(!event.currentTarget.open)onClosed?.();}} onClick={event=>{if(event.target!==event.currentTarget)return;const b=event.currentTarget.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)event.currentTarget.close();}}><div className="collection-detail-header"><h3>카드 확대 상세</h3><button type="button" className="secondary" onClick={()=>dialogRef.current?.close()}>닫기</button></div>{item&&<><div className="collection-detail-body"><div className="collection-detail-card"><BattleCard card={item.card}/></div><div className="collection-detail-info"><small className="collection-detail-set">{cardSetLabel(item.card,currentPool)}</small><CardInspector item={item} catalog={catalog}/>{onAdd&&<div className="collection-detail-add"><small aria-live="polite">덱에 {copies??0}장 포함{addReason?` · ${addReason}`:""}</small><button type="button" disabled={!!addReason} onClick={()=>onAdd(item.card)}>덱에 추가</button></div>}</div></div></>}</dialog>;
+export function CollectionDetailDialog({dialogRef,item,catalog,onAdd,addReason,copies,onClosed,currentPool,owned}:{dialogRef:RefObject<HTMLDialogElement|null>;item:Inspectable|null;catalog:Catalog;currentPool?:boolean;owned?:ReadonlySet<string>;onAdd?:(card:Card)=>void;addReason?:string;copies?:number;onClosed?:()=>void}){
+  return <dialog ref={dialogRef} className="collection-detail-dialog" aria-label="카드 확대 상세" onClose={event=>{if(!event.currentTarget.open)onClosed?.();}} onClick={event=>{if(event.target!==event.currentTarget)return;const b=event.currentTarget.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)event.currentTarget.close();}}><div className="collection-detail-header"><h3>카드 확대 상세</h3><button type="button" className="secondary" onClick={()=>dialogRef.current?.close()}>닫기</button></div>{item&&<><div className="collection-detail-body"><div className="collection-detail-card"><BattleCard card={item.card}/></div><div className="collection-detail-info"><small className="collection-detail-set">{cardSetLabel(item.card,currentPool)}</small><CardInspector item={item} catalog={catalog}/>{currentPool&&owned&&<CardAcquisition card={item.card} catalog={catalog} owned={owned}/>}{onAdd&&<div className="collection-detail-add"><small aria-live="polite">덱에 {copies??0}장 포함{addReason?` · ${addReason}`:""}</small><button type="button" disabled={!!addReason} onClick={()=>onAdd(item.card)}>덱에 추가</button></div>}</div></div></>}</dialog>;
 }

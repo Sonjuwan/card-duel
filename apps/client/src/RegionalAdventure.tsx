@@ -1,12 +1,13 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
 import type {AnimationSpeed} from '../../../packages/protocol.ts';
-import {createCatalog,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
+import {createCatalog,HERO_CLASSES,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
 import {
-  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,settleRegionalBattle,
+  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
 } from '../../../packages/campaign/regional-adventure.ts';
 import type {RegionalProgress,RegionalTicket} from '../../../packages/campaign/regional-adventure.ts';
 import {Battle} from './Battle.tsx';
+import {className} from './data.ts';
 import {LobbyDialog} from './lobby-dialog.tsx';
 import {BattleCard} from './battle-pieces.tsx';
 import {prairieBattleTrack,preloadChapterScore,useChapterScore} from './chapter-music.ts';
@@ -15,17 +16,23 @@ import type {LocalDuelCheckpoint} from './local-duel.ts';
 import {soloSlotStorage} from './solo-slots.ts';
 import type {SoloSlot} from './solo-slots.ts';
 import previousPack from '../../../data/cards/v0.36.0.json' with {type:'json'};
+import beforeCostRarity from '../../../data/cards/v0.40.0.json' with {type:'json'};
 import beforeBalance from '../../../data/cards/v0.38.0.json' with {type:'json'};
 import art from '../../../data/designs/dec10-base/presentation.json' with {type:'json'};
-import {BEFORE_JOURNEY_REGIONAL_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,previousFlameTotem} from './saved-battle-catalog.ts';
+import {BEFORE_JOURNEY_REGIONAL_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_COST_RARITY_HASH,previousFlameTotem} from './saved-battle-catalog.ts';
 import {beforePlacement,currentCardIds,currentOwnedCards,currentPlacement,hasPrePlacementProgress,regionalProfileLock,regionalCatalog,regionalCatalogHash as catalogHash,regionalProfileKey as profileKey} from './current-pool.ts';
 import {regionalBoard,regionalLandscape} from './regional-art.ts';
 import './regional-adventure.css';
 
 let previousCatalog:Catalog|undefined;
+let beforeCostRarityCatalog:Catalog|undefined;
 let beforePlacementCatalog:Catalog|undefined;
 let beforeBalanceCatalog:Catalog|undefined;
 function regionalBattleCatalog(hash:string):Catalog{
+  if(hash===BEFORE_COST_RARITY_HASH){
+    beforeCostRarityCatalog??={...createCatalog(beforeCostRarity),...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card]))};
+    return beforeCostRarityCatalog;
+  }
   if(hash===BEFORE_REGIONAL_PLACEMENT_HASH){
     beforePlacementCatalog??={...regionalCatalog,...createCatalog(beforePlacement)};
     return beforePlacementCatalog;
@@ -90,7 +97,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     const save=JSON.parse(value) as Save;
     if(save.schema!==1||!Array.isArray(save.progress?.collected)||!Array.isArray(save.progress.classCards)||
       save.checkpoint&&(save.checkpoint.input.code!==(save.progress.active?.id??save.receipt?.id)||
-        ![catalogHash,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
+        ![catalogHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
       throw Error('지역 저장을 읽을 수 없습니다.');
     const progress=currentPlacement(save.progress,true);
     if(!save.progress.placementVersion&&save.receipt){
@@ -236,6 +243,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   if(!save||!progress)return menu('지역 모험',<p role="alert">저장된 새 모험을 복원할 수 없습니다. 저장 내용은 보존했습니다.</p>,back);
   if(room){
     const settlement=save.receipt;
+    const quest=room.state?regionalClassProgress(progress,room.state.self.heroClass):undefined;
     const battleCatalog=regionalBattleCatalog(save.checkpoint?.catalogHash??catalogHash);
     const reward=settlement?.commonCard?battleCatalog[settlement.commonCard]:undefined;
     const battleRegion=savedEncounter?.regionId;
@@ -257,7 +265,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
           {reward&&<section aria-label="조우 보상"><BattleCard card={reward}/>
             <p className="regional-result-count">지역 수집 {settlement.before??Math.max(0,after-1)}/15 → <strong>{after}/15</strong></p>
           </section>}
-          {settlement.xp>0&&<p>직업 XP +{settlement.xp}</p>}
+          {settlement.xp>0&&<p>직업 XP +{settlement.xp}{quest&&<> · 직업 퀘스트 {quest.questWins}/{regionalWinsPerQuest} · 잔여 {quest.carryXp} XP</>}</p>}
           {settlement.classCards.map(id=><p key={id}>직업 카드 획득 · {regionalCatalog[id].name}</p>)}
         </div>}/>
     </>;
@@ -280,7 +288,14 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   </>,back);
   const earnedHere=regionCount(regionId,progress.collected);
   if(screen==='regions')return menu('기본판 · 9지역',<>
-    <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button></div>
+    <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button>
+      <LobbyDialog label="직업 5승 퀘스트" showTitle>
+        <p>정상 승리마다 +{regionalXpPerWin} XP, 같은 직업으로 매 {regionalWinsPerQuest}승마다 +{regionalQuestBonusXp} XP. {regionalXpPerUnlock} XP마다 순서대로 직업 카드 1종 해금.</p>
+        <ul className="regional-class-quests">{HERO_CLASSES.map(hero=>{const quest=regionalClassProgress(progress,hero);
+          return <li key={hero}><strong>{className[hero]}</strong><span>{quest.questWins}/{regionalWinsPerQuest}승 · 잔여 {quest.carryXp} XP</span></li>;
+        })}</ul>
+      </LobbyDialog>
+    </div>
     <div className="regional-grid">{collectionRegions.map(item=><button key={item.id} type="button" onClick={()=>{setError('');setRegionId(item.id);setScreen('explore');}}>
       <img src={regionalLandscape(item.id)} alt=""/>
       <span><strong>{item.name}</strong><small>{regionCount(item.id,progress.collected)}/15</small></span>

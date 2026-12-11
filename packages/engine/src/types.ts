@@ -4,7 +4,7 @@ export type Rarity = 'basic' | 'common' | 'rare' | 'epic' | 'legendary';
 export type Tribe = 'beast' | 'demon' | 'dragon' | 'murloc' | 'pirate' | 'totem' | 'mech' | 'undead' | 'elemental' | 'none';
 export type Keyword = 'taunt' | 'charge' | 'rush' | 'divineShield' | 'windfury' | 'stealth' | 'poisonous' | 'lifesteal';
 export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter' | 'anyHero' | 'anyMinion' | 'enemyMinion' | 'friendlyMinion' | 'damagedMinion' | 'enemyDamagedMinion' | 'undamagedMinion' | 'lowAttackEnemyMinion' | 'highAttackEnemyMinion' | 'lowAttackMinion' | 'highAttackMinion' | 'friendlyBeastMinion' | 'demonMinion' | 'attackAtLeast7Minion' | 'enemyAttackAtMost2Minion' | 'murlocMinion' | 'tauntMinion' | 'enemyTauntMinion' | 'enemyUndamagedMinion' | 'friendlyMechMinion' | 'friendlyTauntOrMechMinion' | 'friendlyLargeMechMinion' | 'friendlyDemonOrUndeadMinion' | 'enemyGiantMinion' | 'enemyWeakPointMinion' | 'enemyHighAttackMinion' | 'enemyMurlocMinion' | 'friendlySmallMinion' | 'friendlyLargeMinion' | 'friendlyDamagedMinion' | 'friendlyAdjacentMinion';
-export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomCharacter' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen';
+export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomCharacter' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen' | 'lowestAttackEnemyMinion' | 'strictLowestHealthHero';
 export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number}
   | {kind:'all'|'any';conditions:EffectCondition[]} | {kind:'not';condition:EffectCondition}
   | {kind:'heroAttacked';minionOnly?:boolean} | {kind:'hasWeapon'|'enemyWeapon'}
@@ -44,7 +44,7 @@ export type Effect =
   | {kind:'drawEventOwner'|'redirectToFriendly';condition?:EffectCondition}
   | {kind:'consumeDivineShields';cap?:number;attack?:number;health?:number;condition?:EffectCondition}
   | {kind:'discountNextSpell';amount:number;condition?:EffectCondition}
-  | {kind:'drawDiscounted';amount:number;lockedMana?:boolean;minimum?:number;condition?:EffectCondition}
+  | {kind:'drawDiscounted';amount:number;lockedMana?:boolean;minimum?:number;minPrintedCost?:number;condition?:EffectCondition}
   | {kind:'summonEnemyDeckMinion';fallbackCardId:string;condition?:EffectCondition}
   | {kind:'heroImmuneThisTurn';condition?:EffectCondition}
   | (TargetedEffect & {kind:'grantDeathrattleSummon';cardId?:string;unique?:boolean;inheritAttack?:boolean;limit?:number;preferCollectible?:boolean})
@@ -147,6 +147,7 @@ export interface MinionCard extends CardBase {
   guardCombatMechs?:number;
   allyDeathrattleCombatBonus?:number;
   allyBeastCombatBonus?:number;
+  firstUnstealthedMinionAttackDamage?:number;
   combatBonus?:{amount:number;minCost?:number;taunt?:boolean;onKillBuff?:{attack:number;health:number}};
   spellDamage?: number;
   enrageAttack?: number;
@@ -169,6 +170,7 @@ export interface MinionCard extends CardBase {
   pirateDelay?:number;
   pirateLoot?:Effect[];
   maxBattlecryTargets?:number;
+  multiBattlecryTargetRule?:'enemyMinion';
   controlAfterUndeadDeath?:boolean;
   ownDiscountMin?:number; ownHealthDiscountDivisor?:number; discountWithWeapon?:number;
   targetRule?: TargetRule;
@@ -202,6 +204,7 @@ export interface Deck {
 }
 export interface CardInstance { zeroCostCopy?:true; instanceId: string; cardId: string; costDiscount?:number; handAttack?:number; handHealth?:number; handKeywords?:Keyword[]; noPartRecursion?:boolean; startDeckOwner?:PlayerId; lineage?:string; noDelayedReturn?:boolean }
 export interface Minion extends CardInstance {
+  usedUnstealthedMinionAttackBonus?:true;
   pirateCoins?:number;
   originalOwner?: PlayerId;
   transformedBaseAttack?:number;

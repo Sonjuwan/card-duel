@@ -3,7 +3,7 @@ import {candidateCards,newRegionalProgress} from '../../../packages/campaign/reg
 import type {RegionalProgress} from '../../../packages/campaign/regional-adventure.ts';
 import type {Catalog} from '../../../packages/engine/src/index.ts';
 import type {SlotStorage,SoloSlot} from './solo-slots.ts';
-import pack from '../../../data/cards/v0.40.0.json' with {type:'json'};
+import pack from '../../../data/cards/v0.41.0.json' with {type:'json'};
 
 import beforePlacement from '../../../data/cards/v0.39.0.json' with {type:'json'};
 export {beforePlacement};

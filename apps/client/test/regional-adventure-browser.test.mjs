@@ -213,7 +213,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await click(result.getByRole('button',{name:'건너뛰기'}));
     await page.getByText('공용 1/15종',{exact:true}).waitFor();
     assert.deepEqual((await save()).progress.collected,[ticket.rewardCardId]);
-    assert.equal((await save()).progress.classes.mage.xp,60);
+    assert.equal((await save()).progress.classes.mage.xp,40);
     await shot('08-return');
     assert.deepEqual((await save()).progress.unreadCards,[ticket.rewardCardId]);
     await click(button('등장 카드'));
@@ -246,7 +246,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       await click(button('모험'));await click(button('지역 조우 이어하기'));await click(button('전투 이어하기'));
       await click(button('턴 종료'));
       await result.getByRole('button',{name:'지역 복귀'}).waitFor();
-      assert.deepEqual((await save()).progress.classes.mage,{games:2,xp:90});
+      assert.deepEqual((await save()).progress.classes.mage,{xp:40,wins:1,carryXp:40});
       assert.deepEqual((await save()).progress.collected,[ticket.rewardCardId]);
       assert.deepEqual((await save()).receipt.classCards,[]);
       await click(result.getByRole('button',{name:'지역 복귀'}));

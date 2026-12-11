@@ -54,7 +54,7 @@ export function validateBattleIntent(view:PlayerView,seat:PlayerId,catalog:Catal
     const card=catalog[instance.cardId];
     if(card.kind==='minion'&&card.maxBattlecryTargets){
       const chosen=action.targets??[];
-      const legal=legalPublicTargets(view,seat,'enemyCharacter',catalog);
+      const legal=legalPublicTargets(view,seat,card.multiBattlecryTargetRule??'enemyCharacter',catalog);
       if(!action.target&&!action.secondTarget&&plan?.selection?.kind==='card'&&chosen.length<=card.maxBattlecryTargets&&
         chosen.every((target,index)=>legal.some(candidate=>sameTarget(target,candidate))&&!chosen.slice(0,index).some(prior=>sameTarget(prior,target))))return;
       return '예약한 전투의 함성 대상을 사용할 수 없습니다.';

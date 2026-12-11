@@ -47,7 +47,7 @@ import {syncNewCards,markCardViewed} from './new-card-flags.ts';
 import {LandscapeExperience} from './LandscapeExperience.tsx';
 import { ClassicNamesContext, displayCardName, cardSearchTerms, matchesCardSearch } from './card-names.ts';
 import { LocalCardArt, LocalHeroArt } from './local-art.tsx';
-import { BookTabs,bookClasses,ManaFilter,CollectionBook, CollectionDetailDialog, showCollectionDetail } from './collection-book.tsx';
+import { BookTabs,bookClasses,ManaFilter,CollectionBook, CollectionOwnershipControl, CollectionDetailDialog, showCollectionDetail } from './collection-book.tsx';
 import { groupedCollection } from './table-visuals.ts';
 import { FIRST_EXPANSION_LABEL, collectionSetCounts, matchesCardSet, sortCardsForDisplay, deckAddReason } from './card-sets.ts';
 import type { CardSetFilter } from './card-sets.ts';
@@ -122,7 +122,8 @@ function DeckEditorView({activeCatalog,deck,setDeck,undo,undoAvailable=false,dra
   const [recommendStyle,setRecommendStyle]=useState<DeckStyle>('practice');
   const [search,setSearch]=useState('');const [kind,setKind]=useState('all');const [filterRarity,setFilterRarity]=useState('all'),[filterCost,setFilterCost]=useState('all'),[deckTab,setDeckTab]=useState<HeroClass|'neutral'>(deck.heroClass);const [shareCode,setShareCode]=useState('');
   const [ownedOnly,setOwnedOnly]=useState(true);const owned=useMemo(()=>ownedCards?new Set(ownedCards):null,[ownedCards]);
-  const restricted=!!owned&&(forceOwned||ownedOnly);
+  const restricted=!!owned&&(!!activeCatalog||forceOwned||ownedOnly);
+  const hideUnowned=!!owned&&(ownedOnly||forceOwned&&!activeCatalog);
   const deckCatalog=useMemo(()=>restricted||hideExpansions?Object.fromEntries(Object.entries(cards).filter(([id,c])=>(!hideExpansions||!isExpansionCardId(id))&&(!restricted||c.kind==='coin'||c.collectible===false||owned!.has(id)))):cards,[cards,restricted,owned,hideExpansions]);
   const [saved,setSaved]=useState<NamedDeck[]>(()=>readDecks(storage)),[deckName,setDeckName]=useState(initialName),[savedIndex,setSavedIndex]=useState(''),[storageMessage,setStorageMessage]=useState(()=>checkedDeckLibrary([],storage).warning??'');
   const shareRef=useRef<HTMLTextAreaElement>(null);
@@ -140,7 +141,7 @@ function DeckEditorView({activeCatalog,deck,setDeck,undo,undoAvailable=false,dra
   // Sort only when the active class or name preference changes, not on every
   // card add/remove, search keystroke, or temporary status message.
   const legal=useMemo(()=>sortCardsForDisplay(deckCards(cards,deck.heroClass).filter(card=>!hideExpansions||!isExpansionCardId(card.id)),classicNames),[cards,deck.heroClass,classicNames,hideExpansions]);
-  const setCards=useMemo(()=>legal.filter(c=>matchesCardSet(c,filterSet,!!activeCatalog)&&(!restricted||owned!.has(c.id))),[legal,filterSet,restricted,owned]);
+  const setCards=useMemo(()=>legal.filter(c=>matchesCardSet(c,filterSet,!!activeCatalog)&&(!hideUnowned||owned!.has(c.id))),[legal,filterSet,hideUnowned,owned]);
   const legalSetCounts=useMemo(()=>collectionSetCounts(legal,!!activeCatalog),[legal]);
   const availableRarities=useMemo(()=>new Set(setCards.map(c=>c.rarity)),[setCards]);
   const query=search.trim().toLocaleLowerCase(),terms=useMemo(()=>cardSearchTerms(query),[query]);
@@ -173,7 +174,7 @@ function DeckEditorView({activeCatalog,deck,setDeck,undo,undoAvailable=false,dra
     const visible=spread.spreads.findIndex(page=>page.items.some(card=>card.id===id));
     if(visible>=0)turnBook(visible,id);
     else {
-      const all=legal.filter(card=>!restricted||owned!.has(card.id));
+      const all=legal.filter(card=>!hideUnowned||owned!.has(card.id));
       const reset=groupedCollection([deck.heroClass,'neutral'].map(key=>({key,items:all.filter(card=>card.class===key)})),0,size);
       const index=reset.spreads.findIndex(page=>page.items.some(card=>card.id===id));
       if(index<0){showNotice('현재 보유 카드 목록에서 찾을 수 없습니다.',deck,true);return;}
@@ -195,6 +196,7 @@ function DeckEditorView({activeCatalog,deck,setDeck,undo,undoAvailable=false,dra
   const deckList=<div className="deck-list"><InlineOfflineNotice/><h3>내 덱 <span className="deck-live-count">{deck.cards.length}/30</span></h3><div className="deck-stats"><strong>평균 마나 {averageCost}</strong><span>하수인 {kindCounts.minion} · 주문 {kindCounts.spell}</span><span>무기 {kindCounts.weapon} · 비밀 {kindCounts.secret}</span></div><div className="mana-curve" role="img" aria-label={deckManaCurveLabel(curve)}>{curve.map((n,i)=><div key={i} data-recent={notice?.cardId&&Math.min(10,cards[notice.cardId].cost)===i||undefined} aria-hidden="true" title={`${i===10?'10+':i}마나 ${n}장`}><small>{n||''}</small><span style={{height:`${Math.max(2,n/curveMax*48)}px`}}/><small>{i===10?'10+':i}</small></div>)}</div><div className="deck-list-scroll" ref={motion.list}>{lockedCopies>0&&<div><p>AI 테스트 전용 확장팩 카드 {lockedCopies}장</p><button type="button" onClick={()=>setDeck({...deck,cards:deck.cards.filter(id=>!isExpansionCardId(id))})}>확장팩 카드 제거</button></div>}{deckRows.map(c=><div className="deck-entry" data-deck-card={c.id} data-recent={notice?.cardId===c.id||undefined} key={c.id}><button type="button" className="deck-inspect-row" aria-label={`${displayCardName(c,classicNames)} 카드 위치 보기 · ${counts.get(c.id)}장`} onClick={()=>locate(c.id)}><span className="local-deck-tile"><LocalCardArt card={c}/></span><span className="cost small">{c.cost}</span><span>{displayCardName(c,classicNames)}</span><b>×{counts.get(c.id)}</b></button><button type="button" className="deck-remove" aria-label={`${displayCardName(c,classicNames)} 한 장 제거`} title="한 장 제거" onClick={event=>remove(c.id,event.currentTarget.closest<HTMLElement>('.deck-entry')??event.currentTarget)}>−</button></div>)}{!deck.cards.length&&<p>카드를 눌러 덱에 추가하세요.</p>}</div><div className="controls saved-decks"><input placeholder="저장할 덱 이름" value={deckName} maxLength={40} onChange={e=>setDeckName(e.target.value)}/><button className="deck-save-primary" disabled={mutating||deck.cards.length!==30} onClick={save}>덱 저장</button>{!workspaceMode&&<><select value={savedIndex} onChange={e=>setSavedIndex(e.target.value)}><option value="">저장된 덱 ({saved.length})</option>{saved.map((d,i)=><option key={deckIdentity(d)} value={i}>{d.name} · {className[d.deck.heroClass]}</option>)}</select><button className="secondary" disabled={!savedIndex} onClick={load}>불러오기</button><button className="secondary" disabled={mutating||!savedIndex} onClick={removeSaved}>삭제</button></>}{storageMessage&&<small role="status">{storageMessage}</small>}</div></div>;
   return <section className="panel deck-panel deck-builder collection-workspace">
     <div className="deck-editor-controls collection-toolbar">
+    {activeCatalog&&owned&&<CollectionOwnershipControl ownedOnly={ownedOnly} onChange={setOwnedOnly}/>}
     <LobbyDialog label="덱 관리" icon={compact?"⋯":undefined}>
     {owned&&<div className="controls">{forceOwned?<strong>유저 모드 · 보유 카드만 사용</strong>:<label><input type="checkbox" checked={ownedOnly} onChange={e=>setOwnedOnly(e.target.checked)}/> 보유 카드만 보기·추천하기</label>}<small>{restricted?'랭크/계정 대전용 덱':'전체 카드 연습 모드'}</small>{deck.cards.some(id=>!owned.has(id))&&<button className="secondary" onClick={()=>setDeck({...deck,cards:deck.cards.filter(id=>owned.has(id))})}>미보유 카드 제거</button>}</div>}
     <div className="controls">{workspaceMode?<strong>직업 · {className[deck.heroClass]}</strong>:<label>직업<select value={deck.heroClass} onChange={e=>setDeck(practiceDeck(cards,e.target.value as HeroClass))}>{selectableHeroes().map(c=><option key={c} value={c}>{className[c]}</option>)}</select></label>}{strategicPresets&&<label>추천 덱 유형<select value={recommendStyle} onChange={e=>setRecommendStyle(e.target.value as DeckStyle)}>{DECK_STYLES.map(s=><option key={s} value={s}>{DECK_STYLE_LABELS[s]}</option>)}</select></label>}<button onClick={loadPreset}>{strategicPresets?'추천 덱':'기본 덱 복제'}</button><button className="secondary" disabled={deck.cards.length===30} onClick={fill} title="현재 카드를 그대로 유지하고 빈칸만 채웁니다">빈칸 자동 채우기</button><button className="secondary" onClick={()=>setDeck({...deck,cards:[]})}>비우기</button><button className="secondary" disabled={!undoAvailable} onClick={undo}>되돌리기</button><small>{draftStored?'편집 중인 덱 자동 저장':'임시 덱 저장 공간을 사용할 수 없습니다.'}</small></div>
@@ -207,19 +209,22 @@ function DeckEditorView({activeCatalog,deck,setDeck,undo,undoAvailable=false,dra
     <div className={`deck-layout collection-body${compact?' compact-deck-body':''}`}><div className="book-pane"><div className="book-with-tabs"><BookTabs classes={[deck.heroClass,'neutral']} active={activeTab} onClass={selectBook}/><CollectionBook size={size} cards={bookPage.current?.items??[]} paging={{...bookPage,label:bookPage.current?`${bookPage.current.index+1} / ${bookPage.current.pages}`:'검색 결과 없음',onPage:turnBook}} renderCard={c=>{
       const copies=counts.get(c.id)??0,limit=maxCardCopies(c);
       const capped=limit>0&&copies>=limit;
-      return <div key={c.id} className="collection-item" data-deck-copy-limit={capped||undefined}>
-        <BattleCard card={c} enabled deckCopyComplete={capped} actionLabel={capped?'편입 완료 · 카드 상세 보기':'덱에 추가'} onClick={(_,source)=>{
+      const unowned=!!activeCatalog&&!!owned&&!owned.has(c.id);
+      return <div key={c.id} className="collection-item" data-deck-copy-limit={capped||undefined} data-card-ownership={unowned?'unowned':undefined}>
+        <BattleCard card={c} enabled deckCopyComplete={capped} actionLabel={unowned?'미보유 · 카드 상세 보기':capped?'편입 완료 · 카드 상세 보기':'덱에 추가'} onClick={(_,source)=>{
           setBookCard(c.id);
-          if(capped)setCappedCard(c);
+          if(capped||unowned)setCappedCard(c);
           else add(c.id,source);
         }}/>
         {compact&&<button type="button" className="collection-read-card" aria-label={`${displayCardName(c,classicNames)} 상세 보기`} onClick={()=>setCappedCard(c)}>상세</button>}
+        {unowned&&<span className="collection-unowned">미보유</span>}
         {located?.id===c.id&&<span key={located.sequence} className="deck-card-located" aria-hidden="true"/>}
         <small className="collection-copy-badge" aria-label={`덱에 ${copies}장`}>{copies}/{owned&&!owned.has(c.id)?0:limit}</small>
       </div>;
     }}/></div></div>
     <aside className="deck-sidebar">{deckList}</aside></div>
-    {cappedCard&&<CollectionDetailDialog currentPool={!!activeCatalog} dialogRef={cappedDetail} item={{card:cappedCard}} catalog={cards} onClosed={()=>setCappedCard(null)}/>}
+    {cappedCard&&<CollectionDetailDialog currentPool={!!activeCatalog} dialogRef={cappedDetail} item={{card:cappedCard}} catalog={cards} owned={owned??undefined} copies={counts.get(cappedCard.id)??0}
+      onAdd={activeCatalog?card=>{if(cappedDetail.current)add(card.id,cappedDetail.current);}:undefined} addReason={addReason(cappedCard)} onClosed={()=>setCappedCard(null)}/>}
   </section>;
 }
 export type DeckScreen='classes'|'select'|'cards'|'build'|'basic';
@@ -228,10 +233,11 @@ const EMPTY_UNREAD_IDS:readonly string[]=[];
 function CardBrowser({activeCatalog,initialClass='all',focusCardId,unreadIds=EMPTY_UNREAD_IDS,onViewed,ownedCards,developer=false,inline=false}:{activeCatalog?:Catalog;inline?:boolean;focusCardId?:string;initialClass?:HeroClass|'all'|'neutral';unreadIds?:readonly string[];onViewed?:(id:string)=>void;ownedCards?:readonly string[];developer?:boolean}){
   const classic=useContext(ClassicNamesContext),[scope,setScope]=useState(initialClass),[set,setSet]=useState<CardSetFilter|'token'>('all'),[query,setQuery]=useState(''),[rarity,setRarity]=useState('all'),[kind,setKind]=useState('all'),[cost,setCost]=useState('all'),[newOnly,setNewOnly]=useState(false),[bookCard,setBookCard]=useState<string>(),[inspected,setInspected]=useState<Inspectable|null>(null);
   const detailDialog=useRef<HTMLDialogElement>(null);
+  const [ownedOnly,setOwnedOnly]=useState(true);
   const openDetail=(card:Card,explicit=false)=>{
     onViewed?.(card.id);
     setBookCard(card.id);
-    if(inline&&!explicit)return;
+    if(inline&&!explicit&&!activeCatalog)return;
     setInspected({card});
     showCollectionDetail(detailDialog.current,null);
   };
@@ -241,7 +247,7 @@ function CardBrowser({activeCatalog,initialClass='all',focusCardId,unreadIds=EMP
   const allSetCounts=useMemo(()=>collectionSetCounts(all,!!activeCatalog),[all]);
   const [tribe,setTribe]=useState('all');
   const tribes=useMemo(()=>[...new Set(all.flatMap(c=>c.kind==='minion'&&c.tribe!=='none'?[c.tribe]:[]))],[all]);
-  const shown=useMemo(()=>{const terms=cardSearchTerms(query);return all.filter(c=>matchesCardSet(c,set,!!activeCatalog)&&(rarity==='all'||(c.kind==='coin'?'basic':c.rarity)===rarity)&&(kind==='all'||c.kind===kind)&&(tribe==='all'||c.kind==='minion'&&c.tribe===tribe)&&(cost==='all'||(cost==='10plus'?c.cost>=10:c.cost===Number(cost)))&&(!newOnly||unread.has(c.id))&&matchesCardSearch(c,terms));},[all,set,rarity,kind,tribe,cost,query,newOnly,unread]);
+  const shown=useMemo(()=>{const terms=cardSearchTerms(query);return all.filter(c=>(!activeCatalog||!ownedOnly||!owned||owned.has(c.id))&&matchesCardSet(c,set,!!activeCatalog)&&(rarity==='all'||(c.kind==='coin'?'basic':c.rarity)===rarity)&&(kind==='all'||c.kind===kind)&&(tribe==='all'||c.kind==='minion'&&c.tribe===tribe)&&(cost==='all'||(cost==='10plus'?c.cost>=10:c.cost===Number(cost)))&&(!newOnly||unread.has(c.id))&&matchesCardSearch(c,terms));},[all,set,rarity,kind,tribe,cost,query,newOnly,unread,activeCatalog,ownedOnly,owned]);
   const compactFilters=useCompactCollection();
   const size=compactFilters?4:8;
   const groups=useMemo(()=>(activeCatalog?[...HERO_CLASSES,'neutral'] as const:bookClasses()).map(key=>({key,items:shown.filter(card=>(card.kind==='coin'?'neutral':card.class)===key)})),[shown,activeCatalog]);
@@ -268,9 +274,9 @@ function CardBrowser({activeCatalog,initialClass='all',focusCardId,unreadIds=EMP
   </>;
   const developerCounts=<div className="developer-catalog-count"><strong>AI 테스트 · 덱 구성 카드 전체 해금</strong><small>검색 결과 {filteredCount}종 · 전체 {all.length}종</small><small>덱 구성 {collectibleCount}종 · 비수집 {all.length-collectibleCount}종</small></div>;
   return <HoverPreviewProvider enabled={!inline} resetKey={`${scope}:${set}:${page}`}><section className="panel deck-panel card-browser integrated-browser collection-workspace" data-deck-screen="cards">
-    <div className="collection-toolbar catalog-toolbar">{compactFilters&&<LobbyDialog label="카드 필터" icon="⌕">{filters}</LobbyDialog>}{developer&&developerCounts}</div>
-    <div className="deck-layout collection-body">{!compactFilters&&<aside className="card-browser-controls catalog-inline-filters"><strong>카드 필터</strong>{filters}</aside>}<div className="book-pane book-with-tabs"><BookTabs classes={activeCatalog?[...HERO_CLASSES,'neutral']:undefined} active={active} onClass={changeClass} mobileCatalog={compactFilters}/><CollectionBook cards={result.current?.key===active?result.current.items:[]} size={size} paging={{...result,page:first<0?0:result.page,pages:first<0?0:result.pages,label:result.current?.key===active?`${active==='neutral'?'공용':className[active as HeroClass]} ${result.current.index+1}/${result.current.pages}장`:'검색 결과 없음',onPage:next=>{setBookCard(spread.spreads[next]?.items[0]?.id);setScope('all');}}} renderCard={c=><div className={`collection-item${unread.has(c.id)?' card-new-unread':''}${focusCardId===c.id?' reward-card-focus':''}`} key={c.id}><BattleCard card={c} enabled={!inline||!compactFilters||unread.has(c.id)} onClick={()=>openDetail(c,!compactFilters)}/>{compactFilters&&<button type="button" className="collection-read-card" aria-label={`${displayCardName(c,classic)} 상세 보기`} onClick={()=>openDetail(c,true)}>상세</button>}{unread.has(c.id)&&<span className="new-card-badge">{activeCatalog?'신규':'NEW'}</span>}{maxCardCopies(c)>0&&<small className="collection-copy-badge" aria-label={ownedCards?`보유 ${owned?.has(c.id)?maxCardCopies(c):0}장`:`구성 가능 수량 ${maxCardCopies(c)}장`}>{ownedCards&&!owned?.has(c.id)?0:maxCardCopies(c)}</small>}</div>}/></div>
-    </div><CollectionDetailDialog dialogRef={detailDialog} item={inspected} catalog={activeCatalog??catalog} currentPool={!!activeCatalog} onClosed={()=>setInspected(null)}/></section></HoverPreviewProvider>;
+    <div className="collection-toolbar catalog-toolbar">{activeCatalog&&owned&&<CollectionOwnershipControl ownedOnly={ownedOnly} onChange={setOwnedOnly}/>}{compactFilters&&<LobbyDialog label="카드 필터" icon="⌕">{filters}</LobbyDialog>}{developer&&developerCounts}</div>
+    <div className="deck-layout collection-body">{!compactFilters&&<aside className="card-browser-controls catalog-inline-filters"><strong>카드 필터</strong>{filters}</aside>}<div className="book-pane book-with-tabs"><BookTabs classes={activeCatalog?[...HERO_CLASSES,'neutral']:undefined} active={active} onClass={changeClass} mobileCatalog={compactFilters}/><CollectionBook cards={result.current?.key===active?result.current.items:[]} size={size} paging={{...result,page:first<0?0:result.page,pages:first<0?0:result.pages,label:result.current?.key===active?`${active==='neutral'?'공용':className[active as HeroClass]} ${result.current.index+1}/${result.current.pages}장`:'검색 결과 없음',onPage:next=>{setBookCard(spread.spreads[next]?.items[0]?.id);setScope('all');}}} renderCard={c=><div className={`collection-item${unread.has(c.id)?' card-new-unread':''}${focusCardId===c.id?' reward-card-focus':''}`} key={c.id} data-card-ownership={owned&&!owned.has(c.id)?'unowned':undefined}><BattleCard card={c} enabled={!!activeCatalog||!inline||!compactFilters||unread.has(c.id)} onClick={()=>openDetail(c,!compactFilters)}/>{compactFilters&&<button type="button" className="collection-read-card" aria-label={`${displayCardName(c,classic)} 상세 보기`} onClick={()=>openDetail(c,true)}>상세</button>}{activeCatalog&&owned&&!owned.has(c.id)&&<span className="collection-unowned">미보유</span>}{unread.has(c.id)&&<span className="new-card-badge">{activeCatalog?'신규':'NEW'}</span>}{maxCardCopies(c)>0&&<small className="collection-copy-badge" aria-label={ownedCards?`보유 ${owned?.has(c.id)?maxCardCopies(c):0}장`:`구성 가능 수량 ${maxCardCopies(c)}장`}>{ownedCards&&!owned?.has(c.id)?0:maxCardCopies(c)}</small>}</div>}/></div>
+    </div><CollectionDetailDialog dialogRef={detailDialog} item={inspected} catalog={activeCatalog??catalog} currentPool={!!activeCatalog} owned={owned??undefined} onClosed={()=>setInspected(null)}/></section></HoverPreviewProvider>;
 }
 
 function compatibleDeckEntry(entry:NamedDeck,available:Catalog=catalog,modern=false){

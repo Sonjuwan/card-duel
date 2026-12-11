@@ -11,7 +11,8 @@
     "data/cards/v0.37.0.json": "7c1b0f7af90cde79cfd151375cae42ad624e70ef223b30622b20610dabf7c517",
     "data/cards/v0.38.0.json": "9ac2b09a75ba42416caaf838a5027340db7f1bb8c68727cd7e36b35a2b39423c",
     "data/cards/v0.39.0.json": "57e8ef474492283a2ef47fb4be299cf23f4bfb285c7929fb27afd6e6fa4f454c",
-    "data/cards/v0.40.0.json": "16b35840caadfaab40568298c6e9b346bdcc10be8bbf2a5a4f2b1584dfbe742b"
+    "data/cards/v0.40.0.json": "16b35840caadfaab40568298c6e9b346bdcc10be8bbf2a5a4f2b1584dfbe742b",
+    "data/cards/v0.41.0.json": "1882cf16bb6e21e2ce07a9e9372f146d80932fd44f531f8a27974d99befc69fb"
   },
   "expectedActiveCards": 610,
   "activeCardFile": "v0.37.0.json"

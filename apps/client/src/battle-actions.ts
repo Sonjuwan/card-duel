@@ -143,7 +143,7 @@ export function targetsFor(view:PlayerView,seat:PlayerId,catalog:Catalog,selecti
   const plan=planCard(view,seat,catalog,selection.id,selection.position,selection.choice);
   const card=selectionCard(view,catalog,selection);
   if(!card||plan?.selection?.kind!=='card')return [];
-  if(selection.selectedTargets)return legalPublicTargets(view,seat,'enemyCharacter',catalog);
+  if(selection.selectedTargets&&card.kind==='minion')return legalPublicTargets(view,seat,card.multiBattlecryTargetRule??'enemyCharacter',catalog);
   const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,selection.choice,{player:view.self,turn:view.turn});
   if(!rule)return [];
   const targets=legalPublicTargets(view,seat,rule,catalog,card.kind==='spell',selection.position);

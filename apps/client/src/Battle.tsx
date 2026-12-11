@@ -515,6 +515,11 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
   const singleTargetSpell=selected?.kind==='card'&&selected.firstTarget&&selectedCard&&spellAllowsSingleTarget(selectedCard,selected.choice)?selected:undefined;
   const multiSelection=selected?.kind==='card'&&selected.selectedTargets?selected:undefined;
   const multiTargets=multiSelection?.selectedTargets??[];
+  const multiLimit=selectedCard?.kind==='minion'?selectedCard.maxBattlecryTargets:undefined;
+  const freezesMinions=selectedCard?.kind==='minion'&&selectedCard.multiBattlecryTargetRule==='enemyMinion';
+  const finishMultiSelection=(keyboard=false)=>{
+    if(multiSelection)perform({type:'playCard',instanceId:multiSelection.id,position:multiSelection.position,targets:multiTargets},keyboard);
+  };
   const chosenForBattlecry=(target:Target)=>multiTargets.some(chosen=>sameTarget(chosen,target))||!!singleTargetSpell?.firstTarget&&sameTarget(singleTargetSpell.firstTarget,target);
   const stagedAim=!!stagedMinion||stagedSpell;
   const cardTargeting=selected?.kind==='card'||selected?.kind==='cardChoice';
@@ -792,7 +797,7 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
     if(singleTargetSpell)perform({type:'playCard',instanceId:singleTargetSpell.id,target:singleTargetSpell.firstTarget,choice:singleTargetSpell.choice},keyboard);
   };
   const cancelSingleTargetSpell=()=>setSelected(null);
-  const targetStatus=multiSelection?'포박할 적 캐릭터를 최대 셋까지 선택하세요.':singleTargetSpell?'다른 적 하수인을 선택하거나 한 대상에게 발사하세요.':firstTarget&&legalTargets.length===0
+  const targetStatus=multiSelection?(freezesMinions?'빙결시킬 서로 다른 적 하수인을 최대 둘까지 선택하세요.':'포박할 적 캐릭터를 최대 셋까지 선택하세요.'):singleTargetSpell?'다른 적 하수인을 선택하거나 한 대상에게 발사하세요.':firstTarget&&legalTargets.length===0
     ? '두 번째 대상을 선택할 수 없습니다. 카드를 다시 선택하세요.'
     : firstTarget?'두 번째 적 하수인을 선택하세요.':'';
   const status=s.phase==='finished'?'대전 종료':!connected?'서버 재연결 대기':!opponentReady?'상대 재접속 대기 중':playing?'전투 연출 재생 중':busy?'행동 처리 중':s.choicePending?(s.self.pendingChoice?'덱 카드 선택 중':`${turnLabel} · 덱 카드 선택 중`):currentDrag&&dropFeedback?(tauntBlocking&&dropFeedback==='invalid'?'도발 하수인을 먼저 공격해야 합니다.':dropFeedbackText(dropFeedback,touchSlot,dropLabel)):dropNotice?dropNotice:choiceCard?'카드 효과를 선택하세요.'+(pendingPosition===undefined?'':` · 배치 ${boardPosition+1}번`):currentDrag?.kind==='card'&&highlight?.kind==='cardChoice'?'전장에 놓은 뒤 카드 효과를 선택하세요.':stagedMinion&&!multiSelection?'소환할 하수인에서 효과 대상으로 화살표를 끌어 놓으세요.':highlight?.kind==='attack'||highlight?.kind==='heroAttack'?`공격 대상 ${legalTargets.length}개 · 강조된 대상 선택`:targetStatus?targetStatus:highlight?`선택할 대상 ${legalTargets.length}개${pendingPosition===undefined?'':` · 배치 ${boardPosition+1}번`} · 강조된 대상 선택`:currentDrag?.kind==='card'?'내 전장 또는 유효한 대상에 카드를 놓으세요.':active?'초록색으로 빛나는 카드와 하수인을 사용할 수 있습니다.':'상대방의 행동을 기다리는 중';
@@ -939,8 +944,8 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
         <button type="button" {...touchBattleControl(()=>finishSingleTargetSpell(),false,true)} onClick={e=>finishSingleTargetSpell(e.detail===0)}>한 대상에게 발사</button>
         <button type="button" className="secondary" {...touchBattleControl(cancelSingleTargetSpell,false,true)} onClick={cancelSingleTargetSpell}>취소</button>
       </div>}
-      {active&&multiSelection&&<div className="multi-battlecry-controls" aria-label="포박 대상 선택">
-        <button type="button" onClick={e=>perform({type:'playCard',instanceId:multiSelection.id,position:multiSelection.position,targets:multiTargets},e.detail===0)}>포박 확정 ({multiTargets.length}/3)</button>
+      {active&&multiSelection&&<div className="multi-battlecry-controls" aria-label={freezesMinions?'빙결 대상 선택':'포박 대상 선택'}>
+        <button type="button" {...touchBattleControl(()=>finishMultiSelection(),false,true)} onClick={e=>finishMultiSelection(e.detail===0)}>{freezesMinions?'빙결 확정':'포박 확정'} ({multiTargets.length}/{multiLimit})</button>
         <button type="button" className="secondary" onClick={()=>setSelected(null)}>취소</button>
       </div>}
       {s.self.deckRemaining&&<section className="own-deck-remaining" aria-label="내 덱 카드별 잔량" inert={ownChoiceOpen||!!inspectedOverlay}>

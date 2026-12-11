@@ -269,12 +269,13 @@
         "light_guard": 2,
         "dawn_mace": 2,
         "restoring_ray": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
         "snow_brute": 2,
-        "wr1_toll_ringer": 1
+        "wr1_toll_ringer": 1,
+        "cairne_bloodhoof": 1,
+        "hogger": 1
       }
     },
     {
@@ -603,7 +604,6 @@
         "stampede_kodo": 2,
         "jungle_cat": 2,
         "wr1_reed_moth": 2,
-        "venom_snake": 2,
         "nature_choice": 2,
         "root_bloom": 2,
         "shape_guardian": 2,
@@ -614,7 +614,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "return_to_earth": 2
       }
     },
     {
@@ -665,8 +666,8 @@
         "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "giant_sentence": 2
       }
     },
     {
@@ -705,20 +706,20 @@
       "rewardCardId": "the_beast",
       "deck": {
         "the_beast": 2,
-        "jungle_cat": 2,
         "wr1_reed_moth": 2,
-        "venom_snake": 2,
         "wild_arrow": 2,
         "hunter_bow": 2,
         "freeze_trap": 2,
         "companion_call": 2,
         "beast_tamer": 2,
         "tripwire": 2,
-        "arcane_arrow": 2,
         "tracking_trail": 2,
         "forest_wolf": 2,
-        "archer": 2,
-        "river_lizard": 2
+        "double_volley": 2,
+        "explosive_shot": 2,
+        "hidden_arrow": 2,
+        "abomination": 2,
+        "flare": 2
       }
     },
     {
@@ -726,11 +727,11 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 숲지기",
       "heroClass": "druid",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "wr1_bell_hart",
       "rewardCardId": "wr1_bell_hart",
       "deck": {
-        "wr1_bell_hart": 2,
+        "wr1_bell_hart": 1,
         "jungle_cat": 2,
         "wr1_reed_moth": 2,
         "venom_snake": 2,
@@ -744,7 +745,8 @@
         "wild_mark": 2,
         "verdant_touch": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "nature_wave": 1
       }
     },
     {
@@ -779,14 +781,13 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 숲지기",
       "heroClass": "druid",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "ysera",
       "rewardCardId": "ysera",
       "deck": {
-        "ysera": 1,
-        "jungle_cat": 2,
+        "ysera": 2,
+        "jungle_cat": 1,
         "wr1_reed_moth": 2,
-        "venom_snake": 2,
         "wild_growth": 2,
         "ancient_of_war": 2,
         "cenarius": 1,
@@ -798,7 +799,8 @@
         "shape_guardian": 2,
         "thorn_claw": 2,
         "wild_mark": 2,
-        "verdant_touch": 2
+        "verdant_touch": 2,
+        "return_to_earth": 2
       }
     },
     {
@@ -948,7 +950,6 @@
         "wr1_chalk_warden": 2,
         "wr1_kiln_guard": 2,
         "baron_geddon": 1,
-        "alarm_bot": 2,
         "shield_wall": 2,
         "blade_cyclone": 2,
         "champion_strike": 2,
@@ -960,7 +961,8 @@
         "senior_inventor": 2,
         "ogre": 2,
         "demolisher": 2,
-        "wr1_glass_wing": 1
+        "wr1_glass_wing": 1,
+        "blood_veteran": 2
       }
     },
     {
@@ -1052,7 +1054,6 @@
       "rewardCardId": "demolisher",
       "deck": {
         "demolisher": 2,
-        "alarm_bot": 2,
         "wr1_glass_wing": 2,
         "tinkmaster_overspark": 1,
         "iron_axe": 2,
@@ -1061,12 +1062,13 @@
         "shield_wall": 2,
         "blade_cyclone": 2,
         "champion_strike": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
         "snow_brute": 2,
-        "senior_inventor": 1
+        "senior_inventor": 1,
+        "blood_veteran": 2,
+        "brawl": 2
       }
     },
     {
@@ -1079,7 +1081,6 @@
       "rewardCardId": "mountain_giant",
       "deck": {
         "mountain_giant": 2,
-        "alarm_bot": 2,
         "demolisher": 2,
         "wr1_glass_wing": 2,
         "infernal_blast": 2,
@@ -1091,8 +1092,9 @@
         "life_thread": 2,
         "shadow_lance": 2,
         "decay_mark": 2,
-        "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "demon_pact": 2,
+        "demon_seek": 2
       }
     },
     {
@@ -1296,15 +1298,15 @@
         "frost_jolt": 2,
         "stone_edge": 2,
         "wind_blessing": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
         "old_murk_eye": 1,
-        "wr1_flint_diver": 1
+        "wr1_flint_diver": 1,
+        "earth_elemental": 2,
+        "forked_bolt": 2
       }
     },
     {
@@ -1685,9 +1687,7 @@
       "rewardCardId": "plague_gnome",
       "deck": {
         "plague_gnome": 2,
-        "battle_watcher": 2,
         "courier": 2,
-        "tax_collector": 2,
         "life_thread": 2,
         "shadow_lance": 2,
         "decay_mark": 2,
@@ -1697,9 +1697,11 @@
         "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
-        "ogre": 2,
         "bloodmage_thalnos": 1,
-        "heavy_shield": 1
+        "heavy_shield": 1,
+        "demon_pact": 2,
+        "life_siphon": 2,
+        "soul_drain": 2
       }
     },
     {
@@ -1712,9 +1714,7 @@
       "rewardCardId": "heavy_shield",
       "deck": {
         "heavy_shield": 2,
-        "battle_watcher": 2,
         "courier": 2,
-        "tax_collector": 2,
         "sacred_spark": 2,
         "weakpoint_sentence": 2,
         "life_barrier": 2,
@@ -1726,7 +1726,9 @@
         "senior_inventor": 2,
         "ogre": 2,
         "bloodmage_thalnos": 1,
-        "plague_gnome": 1
+        "plague_gnome": 1,
+        "giant_sentence": 2,
+        "healing_circle": 2
       }
     },
     {
@@ -1844,7 +1846,6 @@
       "rewardCardId": "crowd_recruiter",
       "deck": {
         "crowd_recruiter": 2,
-        "battle_watcher": 2,
         "pain_scholar": 2,
         "raging_wolf": 2,
         "healing_scholar": 2,
@@ -1857,7 +1858,8 @@
         "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2
+        "snow_brute": 2,
+        "giant_sentence": 2
       }
     },
     {
@@ -2028,21 +2030,21 @@
       "rewardCardId": "young_hawk",
       "deck": {
         "young_hawk": 2,
-        "scarlet_knight": 2,
+        "scarlet_knight": 1,
         "wind_farseer": 2,
-        "lorewalker_cho": 1,
         "arcane_arrow": 2,
         "tracking_trail": 2,
         "forest_wolf": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "faerie_drake": 2,
-        "ancient_mage": 1
+        "ancient_mage": 1,
+        "double_volley": 2,
+        "explosive_shot": 2,
+        "hidden_arrow": 2,
+        "flare": 2
       }
     },
     {
@@ -2140,15 +2142,15 @@
         "frost_jolt": 2,
         "stone_edge": 2,
         "wind_blessing": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "faerie_drake": 2,
-        "ancient_mage": 1
+        "ancient_mage": 1,
+        "earth_elemental": 2,
+        "forked_bolt": 2,
+        "far_sight": 2
       }
     },
     {
@@ -2222,12 +2224,12 @@
         "arcane_notes": 2,
         "mana_burst": 2,
         "starlight_barrage": 2,
-        "archer": 2,
-        "river_lizard": 2,
         "iron_bear": 2,
         "boar_trapper": 2,
-        "snow_brute": 2,
-        "faerie_drake": 1
+        "faerie_drake": 1,
+        "blizzard": 2,
+        "cold_cone": 2,
+        "arcane_golem": 2
       }
     },
     {
@@ -2294,9 +2296,8 @@
       "rewardCardId": "gruul",
       "deck": {
         "gruul": 2,
-        "scarlet_knight": 2,
+        "scarlet_knight": 1,
         "wind_farseer": 2,
-        "lorewalker_cho": 1,
         "raking_storm": 2,
         "fertile_land": 2,
         "ancient_of_lore": 2,
@@ -2308,7 +2309,8 @@
         "verdant_touch": 2,
         "archer": 2,
         "river_lizard": 2,
-        "ancient_mage": 1
+        "ancient_mage": 1,
+        "return_to_earth": 2
       }
     },
     {
@@ -2376,7 +2378,6 @@
       "deck": {
         "onyxia": 1,
         "scarlet_knight": 2,
-        "faerie_drake": 2,
         "twilight_drake": 2,
         "wild_growth": 2,
         "ancient_of_war": 2,
@@ -2389,7 +2390,8 @@
         "shape_guardian": 2,
         "thorn_claw": 2,
         "wild_mark": 2,
-        "verdant_touch": 2
+        "verdant_touch": 2,
+        "return_to_earth": 2
       }
     },
     {
@@ -2699,7 +2701,7 @@
       "rewardCardId": "blood_knight",
       "deck": {
         "blood_knight": 1,
-        "tauren_guard": 2,
+        "tauren_guard": 1,
         "crystal_sentinel": 2,
         "scarred_rager": 2,
         "peacekeeper": 2,
@@ -2712,8 +2714,10 @@
         "dawn_mace": 2,
         "restoring_ray": 2,
         "archer": 2,
-        "river_lizard": 2,
-        "banner_captain": 1
+        "river_lizard": 1,
+        "banner_captain": 1,
+        "tirion_fordring": 1,
+        "scarlet_knight": 1
       }
     },
     {
@@ -2783,7 +2787,7 @@
         "malygos": 1,
         "tauren_guard": 2,
         "blood_knight": 1,
-        "crystal_sentinel": 2,
+        "crystal_sentinel": 1,
         "ice_lance": 2,
         "archmage_antonidas": 1,
         "flame_tide": 2,
@@ -2796,7 +2800,7 @@
         "arcane_notes": 2,
         "mana_burst": 2,
         "starlight_barrage": 2,
-        "banner_captain": 1
+        "arcane_golem": 2
       }
     },
     {
@@ -2923,15 +2927,15 @@
         "shield_wall": 2,
         "blade_cyclone": 2,
         "champion_strike": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
         "old_brewer": 2,
-        "captains_parrot": 1
+        "captains_parrot": 1,
+        "blood_veteran": 2,
+        "brawl": 2
       }
     },
     {
@@ -2953,12 +2957,12 @@
         "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
         "chaos_bomber": 2,
-        "old_brewer": 1
+        "old_brewer": 1,
+        "return_to_earth": 2
       }
     },
     {
@@ -2980,12 +2984,13 @@
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2,
-        "captains_parrot": 1
+        "captains_parrot": 1,
+        "silent_execution": 2,
+        "abomination": 2,
+        "alexstrasza": 1,
+        "big_game_hunter": 1
       }
     },
     {
@@ -3010,9 +3015,10 @@
         "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
+        "boar_trapper": 1,
         "snow_brute": 2,
-        "captains_parrot": 1
+        "captains_parrot": 1,
+        "bloodmage_thalnos": 1
       }
     },
     {
@@ -3053,7 +3059,6 @@
       "deck": {
         "arcane_golem": 2,
         "wr1_sluice_ram": 2,
-        "quest_adventurer": 1,
         "chaos_bomber": 2,
         "precise_stab": 2,
         "bandit_leader": 2,
@@ -3061,12 +3066,14 @@
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
-        "archer": 2,
         "river_lizard": 2,
         "iron_bear": 2,
-        "boar_trapper": 2,
-        "snow_brute": 2,
-        "captains_parrot": 1
+        "captains_parrot": 1,
+        "silent_execution": 2,
+        "abomination": 2,
+        "alexstrasza": 1,
+        "big_game_hunter": 1,
+        "knife_fan": 1
       }
     },
     {
@@ -3079,7 +3086,6 @@
       "rewardCardId": "sea_giant",
       "deck": {
         "sea_giant": 2,
-        "quest_adventurer": 1,
         "arcane_golem": 2,
         "chaos_bomber": 2,
         "infernal_blast": 2,
@@ -3091,9 +3097,10 @@
         "life_thread": 2,
         "shadow_lance": 2,
         "decay_mark": 2,
-        "archer": 2,
+        "archer": 1,
         "river_lizard": 2,
-        "captains_parrot": 1
+        "captains_parrot": 1,
+        "demon_pact": 2
       }
     },
     {
@@ -3107,7 +3114,6 @@
       "deck": {
         "captains_parrot": 2,
         "wr1_marsh_back": 2,
-        "quest_adventurer": 1,
         "arcane_golem": 2,
         "shadow_duelist": 2,
         "storm_retreat": 2,
@@ -3118,9 +3124,10 @@
         "night_strike": 2,
         "needle_cut": 2,
         "weapon_hone": 2,
-        "archer": 2,
         "river_lizard": 2,
-        "chaos_bomber": 1
+        "chaos_bomber": 1,
+        "blade_raider": 2,
+        "blood_corsair": 1
       }
     },
     {
@@ -3188,22 +3195,22 @@
       "rewardCardId": "ragnaros",
       "deck": {
         "ragnaros": 1,
-        "quest_adventurer": 1,
         "arcane_golem": 2,
-        "chaos_bomber": 2,
         "thunderstorm": 2,
-        "blood_ritual": 2,
         "alakir": 1,
         "spirit_pack": 2,
         "toad_curse": 2,
         "flame_spirit": 2,
-        "lightning_debt": 2,
         "ember_totem": 2,
         "storm_mace": 2,
         "frost_jolt": 2,
         "stone_edge": 2,
         "wind_blessing": 2,
-        "captains_parrot": 1
+        "captains_parrot": 1,
+        "earth_elemental": 2,
+        "forked_bolt": 2,
+        "abomination": 2,
+        "far_sight": 1
       }
     },
     {
@@ -3529,7 +3536,6 @@
       "deck": {
         "molten_giant": 2,
         "field_medic": 2,
-        "imp_master": 2,
         "spell_breaker": 2,
         "infernal_blast": 2,
         "shadow_flame": 2,
@@ -3541,7 +3547,8 @@
         "shadow_lance": 2,
         "decay_mark": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "demon_seek": 2
       }
     },
     {

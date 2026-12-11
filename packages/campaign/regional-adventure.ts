@@ -19,7 +19,18 @@ export const regionalOpponentById=new Map(regionalOpponents.map(e=>[e.id,e]));
 export const regionalSearchDelay=5*60*1000;
 const whole=10000;
 
-type ClassProgress={xp:number;games:number};
+type ClassProgress={xp:number;games?:number;wins?:number;carryXp?:number};
+export const regionalWinsPerQuest=5;
+export const regionalXpPerWin=40;
+export const regionalQuestBonusXp=300;
+export const regionalXpPerUnlock=100;
+
+export function regionalClassProgress(progress:RegionalProgress,hero:HeroClass){
+  const current=progress.classes[hero];
+  const xp=current?.xp??0;
+  const wins=current?.wins??0;
+  return {xp,wins,questWins:wins%regionalWinsPerQuest,carryXp:current?.carryXp??xp%regionalXpPerUnlock};
+}
 export type RegionalTicket={
   id:string;encounterId:string;regionId:string;seed:number;searchedAt:number;playerDeck:Deck;opponentDeck:Deck;
   opponentName:string;rarity:RegionalRarity;featuredCardId:string;rewardCardId:string;
@@ -92,12 +103,17 @@ export function candidateCards(catalog:Catalog){
   return roster.cardIds.map(id=>catalog[id]).filter(card=>card!==undefined&&card.kind!=='coin');
 }
 
+export function regionalClassUnlockOrder(catalog:Catalog,hero:HeroClass,owned:readonly string[]){
+  const acquired=new Set(owned);
+  return candidateCards(catalog).filter(card=>card.class===hero&&card.rarity!=='basic'&&!acquired.has(card.id));
+}
+
 export type RegionalSettlement={progress:RegionalProgress;commonCard?:string;classCards:string[];xp:number};
 export function settleRegionalBattle(progress:RegionalProgress,id:string,state:Pick<GameState,'phase'|'winner'|'reason'>,catalog:Catalog):RegionalSettlement{
   const ticket=progress.active;
   if(!ticket||ticket.id!==id||state.phase!=='finished')return {progress,classCards:[],xp:0};
   const {active:_,...next}=progress;
-  const normal=state.winner!==null&&state.reason!=='concede';
+  const normalWin=state.winner===0&&state.reason!=='concede';
   const commonCard=state.winner===0&&!next.collected.includes(ticket.rewardCardId)?ticket.rewardCardId:undefined;
   if(commonCard){
     next.collected=[...next.collected,commonCard];
@@ -105,15 +121,15 @@ export function settleRegionalBattle(progress:RegionalProgress,id:string,state:P
   }
   const classCards:string[]=[];
   let xp=0;
-  if(normal){
+  if(normalWin){
     const hero=ticket.playerDeck.heroClass;
-    const old=next.classes[hero]??{xp:0,games:0};
-    const games=old.games+1;
-    xp=(state.winner===0?60:30)+(games%3===0?40:0);
-    const earned=Math.floor((old.xp+xp)/100)-Math.floor(old.xp/100);
-    // Use the same fixed roster order for all class awards.
-    classCards.push(...candidateCards(catalog).filter(card=>card.class===hero&&card.rarity!=='basic'&&!next.classCards.includes(card.id)).slice(0,earned).map(card=>card.id));
-    next.classes={...next.classes,[hero]:{xp:old.xp+xp,games}};
+    const old=regionalClassProgress(next,hero);
+    const wins=old.wins+1;
+    xp=regionalXpPerWin+(wins%regionalWinsPerQuest===0?regionalQuestBonusXp:0);
+    const availableXp=old.carryXp+xp;
+    const unlocked=regionalClassUnlockOrder(catalog,hero,next.classCards).slice(0,Math.floor(availableXp/regionalXpPerUnlock));
+    classCards.push(...unlocked.map(card=>card.id));
+    next.classes={...next.classes,[hero]:{...next.classes[hero],xp:old.xp+xp,wins,carryXp:availableXp-classCards.length*regionalXpPerUnlock}};
     next.classCards=[...next.classCards,...classCards];
   }
   const acquired=[...(commonCard?[commonCard]:[]),...classCards];

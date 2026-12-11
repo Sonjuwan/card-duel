@@ -1,0 +1,173 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {CardStore} from '../../../apps/server/card-store.ts';
+import {basicDeck} from '../../basic-decks.ts';
+import roster from '../../../data/designs/dec10-base/roster.json' with {type:'json'};
+import {applyAction,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
+import type {Action,HeroClass,Minion} from '../src/index.ts';
+
+const {catalog}=new CardStore().read('v0.41.0.json');
+const definitions=roster.cardIds.map(id=>catalog[id]).filter(card=>card.kind!=='coin');
+const unit=(instanceId:string,attack=3,health=10,cardId='wolf'):Minion=>({instanceId,cardId,attack,health,maxHealth:health,attacksRemaining:1});
+const minion=(instanceId:string)=>({kind:'minion' as const,instanceId});
+const hero=(player:0|1)=>({kind:'hero' as const,player});
+const pass={type:'endTurn'} as const;
+type CardAction=Extract<Action,{type:'playCard'}>;
+
+function ready(className:HeroClass='mage'){
+  let state=createGame(catalog,[basicDeck(catalog,className),basicDeck(catalog,'mage')],{seed:541,firstPlayer:0});
+  for(const owner of [0,1] as const)state=applyAction(state,owner,{type:'mulligan',replace:[]});
+  state.players[0].mana=state.players[0].maxMana=10;
+  state.players[0].hand=[];
+  return state;
+}
+function play(state:ReturnType<typeof ready>,cardId:string,action:Partial<CardAction>={}){
+  state.players[0].hand.push({cardId,instanceId:'fixture-'+state.revision});
+  return applyAction(state,0,{type:'playCard',instanceId:'fixture-'+state.revision,...action});
+}
+
+test('D466 and D467 match all 45 approved cells and count the 17 excluded costs separately',()=>{
+  assert.equal(new Set(roster.cardIds).size,403);
+  const rarities=['basic','common','rare','epic','legendary'];
+  const result=Array.from({length:9},(_,i)=>rarities.map(tier=>definitions.filter(c=>c.cost===i+1&&c.rarity===tier).length));
+  assert.deepEqual(result,[
+    [25,21,13,7,3],[25,20,13,7,3],[25,20,13,7,3],[19,13,13,7,3],[15,12,12,6,3],
+    [8,7,6,6,3],[5,4,4,4,3],[4,3,3,3,3],[3,3,2,2,2],
+  ]);
+  assert.equal(definitions.filter(c=>c.cost===0).length,12);
+  assert.equal(definitions.filter(c=>c.cost>=10).length,5);
+});
+
+test('D463 Roha draws the most expensive minion and does not draw a more expensive spell',()=>{
+  const s=ready();
+  s.players[0].deck=['holy_wrath','silver_squire','river_lizard'].map((cardId,i)=>({cardId,instanceId:'draw'+i}));
+  s.players[1].board=[unit('attacker')];
+  const after=play(s,'wr1_ferry_roha');
+  const r=after.players[0].board[0];
+  assert.deepEqual([r.attack,r.health,after.players[0].mana],[1,1,9]);
+  const enemy=applyAction(after,0,pass);
+  const combat=applyAction(enemy,1,{type:'attack',attackerId:'attacker',target:minion(r.instanceId)});
+  assert.equal(combat.players[0].hand[0].cardId,'river_lizard');
+  assert.equal(combat.players[0].deck[0].cardId,'holy_wrath');
+});
+
+test('D465 high-cost battlecries, end-turn timing, and tokens resolve from the new definitions',()=>{
+  const shield=ready();
+  shield.players[1].board=[unit('enemy',4)];
+  const debuff=play(shield,'heavy_shield',{target:minion('enemy')});
+  assert.equal(debuff.players[1].board[0].attack,2);
+  const during=applyAction(debuff,0,pass);
+  assert.equal(during.players[1].board[0].attack,2);
+  assert.equal(applyAction(during,1,pass).players[1].board[0].attack,4);
+
+  const runner=ready();
+  runner.players[0].board=[unit('ally',1,1)];
+  const buffed=play(runner,'wr1_shoal_runner',{target:minion('ally')});
+  assert.deepEqual([buffed.players[0].board[0].attack,buffed.players[0].board[0].health],[3,3]);
+
+  const shot=ready();
+  shot.players[1].board=[unit('target',3,5)];
+  const planted=play(shot,'demolisher');
+  assert.equal(planted.players[1].board[0].health,5);
+  const fired=applyAction(planted,0,pass);
+  assert.equal(fired.players[1].board[0].health,2);
+  assert.equal(fired.players[1].health,30);
+  assert.equal(applyAction(fired,1,pass).players[1].board[0].health,2);
+
+  const gnome=ready();
+  gnome.players[1].board=[unit('attacker',9)];
+  const summoned=applyAction(play(gnome,'plague_gnome'),0,pass);
+  const undead=applyAction(summoned,1,{type:'attack',attackerId:'attacker',target:minion(summoned.players[0].board[0].instanceId)});
+  assert.deepEqual(undead.players[0].board.map(m=>[m.cardId,m.attack,m.health]),Array(2).fill(['plague_wraith_token',3,2]));
+
+  const kodo=ready();
+  kodo.players[1].board=[unit('legal',3),unit('high',4)];
+  assert.deepEqual(play(kodo,'stampede_kodo').players[1].board.map(m=>m.instanceId),['high']);
+  assert.deepEqual(play(ready(),'clockwork_smith').players[0].board.slice(1).map(m=>[m.attack,m.health]),[[2,1],[2,1]]);
+});
+
+test('D465 Holy Wrath summons first and reads the printed cost of the drawn card',()=>{
+  const state=ready('paladin');
+  state.players[1].board=[unit('target',3,12)];
+  state.players[0].deck=[{cardId:'wolf',instanceId:'discounted',costDiscount:4}];
+  const next=play(state,'holy_wrath');
+  assert.deepEqual(next.players[0].board.map(m=>[m.attack,m.health]),[[6,6]]);
+  assert.equal(next.players[0].hand[0].cardId,'wolf');
+  assert.equal(next.players[1].board[0].health,7);
+  assert.equal(next.players[1].health,30);
+});
+
+test('D467 Frost Guard may freeze up to two distinct enemy minions; the bot selects two',()=>{
+  const state=ready();
+  state.players[1].board=[unit('a'),unit('b'),unit('c')];
+  for(const chosen of [[],[minion('b')],[minion('b'),minion('c')]]){
+    const s=play(structuredClone(state),'frost_guard',{targets:chosen});
+    assert.deepEqual(s.players[1].board.filter(m=>m.frozenThroughTurn!==undefined).map(m=>m.instanceId),chosen.map(c=>c.instanceId));
+  }
+  assert.throws(()=>play(structuredClone(state),'frost_guard',{targets:[minion('b'),minion('b')]}));
+  assert.throws(()=>play(structuredClone(state),'frost_guard',{targets:[hero(1)]}));
+  state.players[0].hand=[{cardId:'frost_guard',instanceId:'guard'}];
+  const option=rankBotActions(getPlayerView(state,0),catalog,0,25).find(a=>a.type==='playCard'&&a.instanceId==='guard');
+  assert.ok(option?.type==='playCard'&&option.targets?.length===2);
+});
+
+test('D467 printed-cost discount, lowest-attack control, healing ties and weapon summons',()=>{
+  for(const [id,amount] of [['silver_squire',0],['wolf',1]] as const){
+    const state=ready('shaman');
+    state.players[0].deck=[{instanceId:'draw',cardId:id}];
+    assert.equal(play(state,'far_sight').players[0].hand[0].costDiscount??0,amount);
+  }
+  const control=ready();
+  control.players[1].board=[unit('a',3),unit('weak-a',1),unit('b',6),unit('weak-b',1)];
+  const stolen=play(control,'crowd_recruiter');
+  assert.equal(stolen.players[1].board.length,3);
+  assert.ok(['weak-a','weak-b'].includes(stolen.players[0].board[1].instanceId));
+  control.players[1].board.pop();
+  assert.equal(play(control,'crowd_recruiter').players[1].board.length,3);
+  for(const [health,expected] of [[[13,15],[16,15]],[[15,13],[15,16]],[[13,13],[13,13]]]){
+    const state=ready();
+    state.players[0].health=health[0];state.players[1].health=health[1];
+    assert.deepEqual(play(state,'alexstrasza').players.map(p=>p.health),expected);
+  }
+  const weapon=ready('paladin');
+  const equipped=play(weapon,'sword_of_justice');
+  const summoned=play(equipped,'silver_squire');
+  assert.equal(summoned.players[0].weapon?.durability,3);
+  const card=catalog.silver_squire;
+  assert.equal(card.kind,'minion');
+  if(card.kind==='minion')assert.deepEqual(summoned.players[0].board.map(m=>[m.attack,m.health]),[[card.attack+2,card.health+2]]);
+});
+
+test('D467 revised combat stats, triggers, tokens and formation effects',()=>{
+  const melee=ready();
+  melee.players[0].board=[{...unit('cat',5,11,'night_cat'),keywords:['stealth'],attacksRemaining:2}];
+  melee.players[1].board=[unit('enemy',1,20)];
+  const first=applyAction(melee,0,{type:'attack',attackerId:'cat',target:minion('enemy')});
+  assert.equal(first.players[1].board[0].health,13);
+  assert.equal(applyAction(first,0,{type:'attack',attackerId:'cat',target:minion('enemy')}).players[1].board[0].health,8);
+  for(const [id,expected] of [['reef_scout',[[1,1]]],['recruit',[[2,2]]],['wisp',[[1,1],[1,1]]]] as const){
+    assert.deepEqual(play(ready(),id).players[0].board.slice(1).map(m=>[m.attack,m.health]),expected);
+  }
+  const placement=ready();
+  placement.players[0].board=[unit('a'),unit('b'),unit('c')];
+  const trained=play(placement,'ancient_mage',{position:1});
+  assert.deepEqual(trained.players[0].board.map(m=>m.bonusSpellDamage??0),[2,0,2,0]);
+  const druid=ready('druid');
+  druid.players[0].board=[unit('a',1,1)];
+  assert.deepEqual(play(structuredClone(druid),'cenarius',{choice:0}).players[0].board.slice(-1).map(m=>[m.attack,m.health]),[[1,1]]);
+  assert.deepEqual(play(druid,'cenarius',{choice:1,target:minion('a')}).players[0].board.slice(0,1).map(m=>[m.attack,m.health]),[[2,2]]);
+});
+
+test('D470 Edwin excludes himself and King Krush can attack the enemy hero on entry',()=>{
+  for(let prior=0;prior<=3;prior++){
+    let s=ready('rogue');
+    for(let n=0;n<prior;n++)s=play(s,'silver_squire');
+    const entered=play(s,'edwin_vancleef');
+    const edwin=entered.players[0].board.at(-1)!;
+    assert.deepEqual([edwin.attack,edwin.health],[1+2*prior,1+2*prior]);
+  }
+  const next=play(ready('hunter'),'king_krush');
+  const krush=next.players[0].board[0];
+  assert.deepEqual([krush.attack,krush.health,next.players[0].mana],[4,4,6]);
+  assert.equal(applyAction(next,0,{type:'attack',attackerId:krush.instanceId,target:hero(1)}).players[1].health,26);
+});

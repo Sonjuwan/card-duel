@@ -19,7 +19,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   if(p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined)for(const target of attackTargets)list.push({type:'heroAttack',target});
   function addCardActions(card:Card,instanceId:string,position:number|undefined,choice?:number){
     if(card.kind==='minion'&&card.maxBattlecryTargets){
-      const legal=availableTargets(s,actor,'enemyCharacter').sort((a,b)=>{
+      const legal=availableTargets(s,actor,card.multiBattlecryTargetRule??'enemyCharacter').sort((a,b)=>{
         const priority=(c:Character)=>c.kind==='minion'?c.minion.attack:s.players[c.player].heroAttack+(s.players[c.player].weapon?.attack??0);
         return priority(b)-priority(a);
       });

@@ -100,6 +100,8 @@ export function createCatalog(data: unknown): Catalog {
     if(c.kind==='minion'){
       requireRule(c.attackAfterUndeadDeath===undefined||integer(c.attackAfterUndeadDeath,1,20),'잘못된 언데드 사망 강화');
       requireRule(c.maxBattlecryTargets===undefined||integer(c.maxBattlecryTargets,1,7)&&c.battlecry?.some(e=>e.kind==='bindSelected'),'잘못된 전투의 함성 대상 수');
+      requireRule(c.multiBattlecryTargetRule===undefined||c.maxBattlecryTargets!==undefined&&c.multiBattlecryTargetRule==='enemyMinion','잘못된 복수 전투의 함성 대상');
+      requireRule(c.firstUnstealthedMinionAttackDamage===undefined||integer(c.firstUnstealthedMinionAttackDamage,1,100),'잘못된 은신 해제 공격 효과');
       if(c.pirateLoot)validateEffects(c.pirateLoot,refs,'battlecry');
     }
     if(c.kind==='minion'||c.kind==='spell')requireRule(c.pirateDelay===undefined||c.class==='pirate'&&integer(c.pirateDelay,0,10),'잘못된 지연');
@@ -681,7 +683,8 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
   const rule=effectiveTargetRule(def,p.cardsPlayedThisTurn>0,choiceIndex as number|undefined,{player:p,turn:s.turn});
   const chosen=chooseTarget(s,id,rule,target,def.kind==='minion'||def.kind==='weapon',def.kind==='spell',typeof position==='number'?boardIndexForSlot(s,id,position):undefined);
   requireRule(targets===undefined||def.kind==='minion'&&def.maxBattlecryTargets!==undefined&&Array.isArray(targets)&&targets.length<=def.maxBattlecryTargets,'잘못된 전투의 함성 대상');
-  const chosenTargets=Array.isArray(targets)?targets.map(target=>chooseTarget(s,id,'enemyCharacter',target)!):undefined;
+  const multiRule=def.kind==='minion'?def.multiBattlecryTargetRule??'enemyCharacter':'enemyCharacter';
+  const chosenTargets=Array.isArray(targets)?targets.map(target=>chooseTarget(s,id,multiRule,target)!):undefined;
   if(chosenTargets)requireRule(new Set(chosenTargets.map(c=>c.kind==='hero'?c.player:c.minion.instanceId)).size===chosenTargets.length,'서로 다른 적을 선택해야 합니다.');
   const needsSecond=spellSelectsTwoTargets(def,choiceIndex as number|undefined)&&rule!==undefined&&availableTargets(s,id,rule,true).length>1;
   let secondChosen:Character|undefined;
@@ -863,6 +866,10 @@ function attack(s:GameState,id:PlayerId,attackerId:unknown,target:unknown):void 
       const bonus=(d.kind==='minion'&&d.player!==id&&card.allyDeathrattleCombatBonus&&hasDeathrattle(s,a)?card.allyDeathrattleCombatBonus:0)
         +(card.allyBeastCombatBonus&&def.kind==='minion'&&def.tribe==='beast'?card.allyBeastCombatBonus:0);
       if(bonus){ally.combatBonusUsedTurn=s.turn;attackValue+=bonus;}
+    }
+    if(d.kind==='minion'&&def.kind==='minion'&&!a.silenced&&!hasKeyword(a,'stealth')&&!a.usedUnstealthedMinionAttackBonus&&def.firstUnstealthedMinionAttackDamage){
+      attackValue+=def.firstUnstealthedMinionAttackDamage;
+      a.usedUnstealthedMinionAttackBonus=true;
     }
     const prey=d.kind==='minion'&&d.minion.preyMark?.owner===id&&d.minion.preyMark.turn===s.turn&&def.kind==='minion'&&(def.tribe==='beast'||def.tribe==='mech');
     const killed=combat(s,source,d,prey?attackValue*2:attackValue,'minion',()=>{contacted=true;});
