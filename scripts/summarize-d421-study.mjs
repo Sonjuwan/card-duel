@@ -43,9 +43,11 @@ const studies={
   prsd:{seed:261107113,repeats:36,arms:['K','RS'],contrasts:[['RS','K']]},
   ptd:{seed:279502163,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptdc:{seed:297104419,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
+  ptdf:{seed:310905119,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdx:{seed:306108377,repeats:27,arms:['K','P','TD','TO'],
     contrasts:[['TD','P'],['K','P'],['TO','P'],['TD','K'],['TD','TO']]},
   ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
+  ptrc:{seed:316204763,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
   kn:{seed:93704051,repeats:54,arms:['K','N'],contrasts:[['N','K']]},
   kt:{seed:95804333,repeats:54,arms:['K','T'],contrasts:[['T','K']]},
   ktr:{seed:103904021,repeats:27,arms:['K','Trade'],contrasts:[['Trade','K']]},
@@ -78,8 +80,10 @@ const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
 const randomStartHoldout=phase==='prsd';
 const timedRemovalAgainstDrawPolicy=phase==='ptdc';
 const timedRemovalCross=phase==='ptdx';
-const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross;
-const temporaryReturnHoldout=phase==='ptr';
+const timedFallbackHoldout=phase==='ptdf';
+const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
+const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
+const temporaryReturnHoldout=phase==='ptr'||temporaryReturnAgainstDrawPolicy;
 const legendaryClear=phase==='pkl'||pairedClear;
 const registeredOpponent={pkb:'B',pkc:'C',pkk:'K',pkv:'C'}[phase];
 const opponentTransfer=phase==='pkw'||phase==='pkd'||Boolean(registeredOpponent);
@@ -156,17 +160,20 @@ if(timedRemovalHoldout){
   assert(fixtures.every(fixture=>fixture.candidate.heroClass==='warlock'&&fixture.candidate.cards.includes('overpower')
     &&!fixture.ownFeatured&&!fixture.featured));
   assert(rows.every(row=>Number.isSafeInteger(row.timedRemovalTurns)));
-  if(timedRemovalAgainstDrawPolicy){
-    assert.equal(runs[0].plan.identity.fixedOpponent,'C');
-    assert.equal(runs[0].plan.identity.deckSeedBase,seedBase);
-    assert(rows.every(row=>row.opponentPolicy==='C'&&!row.opponentMulliganChanged));
-    assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.sampleCalls>0&&row.sampleOutcomes>0)));
-  }else assert(rows.every(row=>row.sampleCalls===0));
+  if(!timedRemovalAgainstDrawPolicy)assert(rows.every(row=>row.sampleCalls===0));
 }
 if(temporaryReturnHoldout){
   assert(fixtures.every(fixture=>fixture.candidate.heroClass==='priest'&&fixture.candidate.cards.includes('shadow_lease')
     &&!fixture.ownFeatured&&!fixture.featured));
-  assert(rows.every(row=>row.sampleCalls===0&&Number.isSafeInteger(row.temporaryReturnTurns)));
+  assert(rows.every(row=>Number.isSafeInteger(row.temporaryReturnTurns)));
+  if(!temporaryReturnAgainstDrawPolicy)assert(rows.every(row=>row.sampleCalls===0));
+}
+const fixedDrawForOwnEffect=timedRemovalAgainstDrawPolicy||temporaryReturnAgainstDrawPolicy;
+if(fixedDrawForOwnEffect){
+  assert.equal(runs[0].plan.identity.fixedOpponent,'C');
+  assert.equal(runs[0].plan.identity.deckSeedBase,seedBase);
+  assert(rows.every(row=>row.opponentPolicy==='C'&&!row.opponentMulliganChanged));
+  assert(arms.every(arm=>rows.some(row=>row.arm===arm&&row.sampleCalls>0&&row.sampleOutcomes>0)));
 }
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
@@ -219,12 +226,12 @@ const groups=fixtures.map(fixture=>{
     }
     if(timedRemovalHoldout){
       const reference=label=>matched.find(row=>row.arm===label);
-      const timerPairs=timedRemovalCross?[['K','TD'],['P','TO']]:[['K','TD']];
-      assert.equal(reference(timedRemovalCross?'P':'K').firstDifference,undefined);
+      const timerPairs=timedRemovalCross?[['K','TD'],['P','TO']]:timedFallbackHoldout?[['TD','TF']]:[['K','TD']];
+      assert.equal(reference(timedRemovalCross?'P':timerPairs[0][0]).firstDifference,undefined);
       for(const [baselineArm,candidateArm] of timerPairs){
         const baseline=reference(baselineArm),candidate=reference(candidateArm);
         if(candidate.firstDifference){
-          assert.equal(candidate.firstDifference.reason,'visible own timed removal');
+          assert.equal(candidate.firstDifference.reason,timedFallbackHoldout?'timed removal fallback':'visible own timed removal');
           assert(candidate.firstDifference.turn>=1&&candidate.firstDifference.turn<=14);
         }else assert.equal(candidate.score,baseline.score);
       }
@@ -392,7 +399,7 @@ const aggroOpeningGate=openingEffect?{minGroups:shamanOpening ? 280 : 735,minGai
   ...(openingTransfer?{minGroupsPerStyle:245,allowedStyleDrop:-.05}:{})}:undefined;
 const openingStyleGate=!openingTransfer||Object.values(comparisons['BM-P'].matchups).every(
   result=>result.groups>=aggroOpeningGate.minGroupsPerStyle&&result.delta>=aggroOpeningGate.allowedStyleDrop);
-const opponentEvidence=registeredOpponent||timedRemovalAgainstDrawPolicy?{
+const opponentEvidence=registeredOpponent||fixedDrawForOwnEffect?{
   fixedOpponent:runs[0].plan.identity.fixedOpponent,
   mulliganDifferences:rows.filter(row=>row.opponentMulliganChanged).length,
   gamesWithDrawSamples:rows.filter(row=>row.sampleCalls>0).length,
@@ -415,7 +422,7 @@ const randomStartComparison=comparisons['RS-K'];
 const randomStartGate=randomStartHoldout?{minGroups:560,minGain:.015,minEqualCpuGroups:500,minEqualCpuGain:.0075,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const timedRemovalComparison=comparisons['TD-K'];
-const timedRemovalGate=timedRemovalHoldout&&!timedRemovalCross?{minGroups:560,minGain:.02,minEqualCpuGroups:500,minEqualCpuGain:.01,
+const timedRemovalGate=timedRemovalHoldout&&!timedRemovalCross&&!timedFallbackHoldout?{minGroups:560,minGain:.02,minEqualCpuGroups:500,minEqualCpuGain:.01,
   maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const temporaryReturnComparison=comparisons['TR-K'];
 const temporaryReturnGate=temporaryReturnHoldout?{minGroups:560,minGain:.015,minEqualCpuGroups:500,minEqualCpuGain:.0075,
@@ -423,7 +430,17 @@ const temporaryReturnGate=temporaryReturnHoldout?{minGroups:560,minGain:.015,min
 const timedCrossGate=timedRemovalCross?{minGroups:420,minGain:.03,minEqualCpuGroups:380,
   minEqualCpuGain:.015,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const timedCrossComparison=comparisons['TD-P'];
-const meetsStudyThreshold=timedCrossGate
+const timedFallbackGate=timedFallbackHoldout?{minGroups:560,minGain:.04,minInterval:.02,minEqualCpuGroups:500,
+  minEqualCpuGain:.02,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const timedFallbackComparison=comparisons['TF-TD'];
+const meetsStudyThreshold=timedFallbackGate
+  ?timedFallbackComparison.standard.groups>=timedFallbackGate.minGroups
+    &&timedFallbackComparison.standard.delta>=timedFallbackGate.minGain
+    &&timedFallbackComparison.standard.interval[0]>timedFallbackGate.minInterval
+    &&timedFallbackComparison.equalCpu.groups>=timedFallbackGate.minEqualCpuGroups
+    &&timedFallbackComparison.equalCpu.delta>=timedFallbackGate.minEqualCpuGain
+    &&timing.TF.cpuSeconds<=timedFallbackGate.maxCpuRatio*timing.TD.cpuSeconds&&timing.TF.p95Ms<=timedFallbackGate.maxP95Ms
+  :timedCrossGate
   ?timedCrossComparison.standard.groups>=timedCrossGate.minGroups
     &&timedCrossComparison.standard.delta>=timedCrossGate.minGain&&timedCrossComparison.standard.interval[0]>0
     &&timedCrossComparison.equalCpu.groups>=timedCrossGate.minEqualCpuGroups
@@ -435,6 +452,7 @@ const meetsStudyThreshold=timedCrossGate
     &&temporaryReturnComparison.equalCpu.groups>=temporaryReturnGate.minEqualCpuGroups
     &&temporaryReturnComparison.equalCpu.delta>=temporaryReturnGate.minEqualCpuGain
     &&timing.TR.cpuSeconds<=temporaryReturnGate.maxCpuRatio*timing.K.cpuSeconds&&timing.TR.p95Ms<=temporaryReturnGate.maxP95Ms
+    &&opponentActivated
   :timedRemovalGate
   ?timedRemovalComparison.standard.groups>=timedRemovalGate.minGroups
     &&timedRemovalComparison.standard.delta>=timedRemovalGate.minGain&&timedRemovalComparison.standard.interval[0]>0
@@ -521,7 +539,7 @@ console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panel
   comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,aggroOpeningGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
   ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),...(ownEndDamage?{ownEndDamageGate}:{}),
   ...(randomStartHoldout?{randomStartGate}:{}),
-  ...(timedRemovalGate?{timedRemovalGate}:{}),...(timedCrossGate?{timedCrossGate}:{}),
+  ...(timedRemovalGate?{timedRemovalGate}:{}),...(timedCrossGate?{timedCrossGate}:{}),...(timedFallbackGate?{timedFallbackGate}:{}),
   ...(temporaryReturnHoldout?{temporaryReturnGate}:{}),
   ...(opponentEvidence?{opponentEvidence}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
