@@ -274,5 +274,10 @@
       "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
       "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
     }
+  },
+  "scopeRevision": {
+    "decisionId": "D477",
+    "status": "이전 전체 403종 분포는 역사 기록. 공용 목표 대조에는 D477 적용.",
+    "currentSource": "../expansion-card-distribution.json"
   }
 }
