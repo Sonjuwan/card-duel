@@ -4607,7 +4607,14 @@
       "status": "REQUESTED",
       "title": "투사체 발사·비행 식별, 카드 이름 정렬, 공격 중 칸 맞춤",
       "doc": "ui/d427-battle-card-readability.json",
-      "acceptance": "양측 하수인·주문의 발사점과 비행 경로, 같은 크기 카드의 이름 위치, 양측 하수인·영웅의 공격 중 프레임과 복귀 크기를 실제 전투에서 확인한다."
+      "acceptance": "양측 하수인·주문의 발사점과 비행 경로, 같은 크기 카드의 이름 위치, 양측 하수인·영웅의 공격 중 프레임과 복귀 크기를 실제 전투에서 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "투사체 발사·비행 식별, 카드 이름 정렬, 공격 중 칸 맞춤"
+      }
     },
     {
       "id": "T171",
@@ -4616,7 +4623,14 @@
       "status": "REQUESTED",
       "title": "오리지널 9지역에 초원길 스테이지 전장 구성 적용",
       "doc": "art/d425-regional-board.json",
-      "acceptance": "9지역의 일반 전투에서 중앙·가장자리의 지면 연결과 하수인 윤곽을 확인하고, 평상시와 배치 드래그 중 화면을 비교한다. 큰 화면과 작은 가로 화면에서 네 조형물 및 조작 영역을 확인한다."
+      "acceptance": "9지역의 일반 전투에서 중앙·가장자리의 지면 연결과 하수인 윤곽을 확인하고, 평상시와 배치 드래그 중 화면을 비교한다. 큰 화면과 작은 가로 화면에서 네 조형물 및 조작 영역을 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "오리지널 9지역에 초원길 스테이지 전장 구성 적용"
+      }
     },
     {
       "id": "T172",
@@ -4625,7 +4639,14 @@
       "status": "REQUESTED",
       "title": "새 모험 도감 목록 잘림 수정",
       "doc": "ui/d429-regional-collection-viewport.json",
-      "acceptance": "640×300·844×390 가로 터치와 1280×800 PC에서 목록 끝까지 이동해 마지막 줄의 카드 하단까지 확인하고, 처음으로 돌아가 지역 선택을 누른다. 기본 카드만 있을 때와 획득 카드가 추가된 목록을 확인한다."
+      "acceptance": "640×300·844×390 가로 터치와 1280×800 PC에서 목록 끝까지 이동해 마지막 줄의 카드 하단까지 확인하고, 처음으로 돌아가 지역 선택을 누른다. 기본 카드만 있을 때와 획득 카드가 추가된 목록을 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "새 모험 도감 목록 잘림 수정"
+      }
     },
     {
       "id": "T173",
@@ -4634,7 +4655,14 @@
       "area": "모험 UI",
       "title": "지역 원화 가시성·덱 선택 위치·메인 튜토리얼",
       "doc": "ui/d430-region-selection.json",
-      "acceptance": "640×300·844×390·1280×800에서 지역 타일의 실제 삽화와 이름·수집 수량, 세트 선택·도감 접근, 게임 시작 후 덱 선택 위치와 조작, 메인에서 튜토리얼 진입을 확인한다. 덱 선택 뒤 D424의 전장 진입 흐름과 튜토리얼 저장 진행을 유지한다."
+      "acceptance": "640×300·844×390·1280×800에서 지역 타일의 실제 삽화와 이름·수집 수량, 세트 선택·도감 접근, 게임 시작 후 덱 선택 위치와 조작, 메인에서 튜토리얼 진입을 확인한다. 덱 선택 뒤 D424의 전장 진입 흐름과 튜토리얼 저장 진행을 유지한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "지역 원화 가시성·덱 선택 위치·메인 튜토리얼"
+      }
     },
     {
       "id": "T174",
@@ -4643,7 +4671,14 @@
       "status": "REQUESTED",
       "title": "기존 덱 선택·직업 연출 복원 및 조우 카드 확대",
       "doc": "ui/d431-region-rival.json",
-      "acceptance": "큰 화면과 가로 소형 화면에서 현재판보다 상대 카드가 크고 이름·삽화·효과·수치가 잘리지 않는지 확인한다. 한 번 눌러 멀리건으로 들어간다. 실제 상대 덱의 직업, 조우 카드 사용, 승리 시 같은 카드 지급 및 재접속 복원을 확인한다."
+      "acceptance": "큰 화면과 가로 소형 화면에서 현재판보다 상대 카드가 크고 이름·삽화·효과·수치가 잘리지 않는지 확인한다. 한 번 눌러 멀리건으로 들어간다. 실제 상대 덱의 직업, 조우 카드 사용, 승리 시 같은 카드 지급 및 재접속 복원을 확인한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "기존 덱 선택·직업 연출 복원 및 조우 카드 확대"
+      }
     },
     {
       "id": "T175",
@@ -4652,7 +4687,14 @@
       "status": "REQUESTED",
       "title": "영웅별 비밀 표식의 직업색과 명암 대비",
       "doc": "battle/d432-secret-class-visibility.json",
-      "acceptance": "640×300·844×390·1280×800에서 밝고 어두운 전장, 양측 비밀 1개·여러 개·마지막 발동을 검증한다. 직업색과 별도로 문양과 ×N을 읽을 수 있고 영능·무기·생명력을 가리지 않아야 한다. 내 비밀 상세와 상대 비밀의 발동 전 익명성을 유지한다."
+      "acceptance": "640×300·844×390·1280×800에서 밝고 어두운 전장, 양측 비밀 1개·여러 개·마지막 발동을 검증한다. 직업색과 별도로 문양과 ×N을 읽을 수 있고 영능·무기·생명력을 가리지 않아야 한다. 내 비밀 상세와 상대 비밀의 발동 전 익명성을 유지한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "영웅별 비밀 표식의 직업색과 명암 대비"
+      }
     },
     {
       "id": "T176",
@@ -4661,7 +4703,14 @@
       "status": "REQUESTED",
       "title": "9지역 대표색·재질 구분",
       "doc": "art/d433-region-colors.json",
-      "acceptance": "지역명이 가려진 작은 선택 타일 및 하수인 7기씩 놓인 전장에서 장소를 구별하고 카드 윤곽과 숫자가 읽히는지 비교한다."
+      "acceptance": "지역명이 가려진 작은 선택 타일 및 하수인 7기씩 놓인 전장에서 장소를 구별하고 카드 윤곽과 숫자가 읽히는지 비교한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "9지역 대표색·재질 구분"
+      }
     },
     {
       "id": "T177",
@@ -4670,7 +4719,14 @@
       "status": "REQUESTED",
       "title": "메인 도감 및 덱 편집의 현행 카드 풀 연결",
       "doc": "ui/t177-main-catalog.json",
-      "acceptance": "메인 도감·상세·검색, 새 덱 직업 선택·덱 편집·저장, 새 모험에서 같은 슬롯의 현행 카드 403종과 획득 상태가 일치하는지 대조한다. 신규 슬롯과 이전 저장에서 각각 확인하고, 진행 중 구판 경기와 연구 원장은 원본을 보존한다."
+      "acceptance": "메인 도감·상세·검색, 새 덱 직업 선택·덱 편집·저장, 새 모험에서 같은 슬롯의 현행 카드 403종과 획득 상태가 일치하는지 대조한다. 신규 슬롯과 이전 저장에서 각각 확인하고, 진행 중 구판 경기와 연구 원장은 원본을 보존한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t170-t177-current-pool",
+        "designCommit": "456a36a0cce4802cdef8c4ab7b49a5103b206f5e",
+        "status": "IN_PROGRESS",
+        "scope": "메인 도감 및 덱 편집의 현행 카드 풀 연결"
+      }
     }
   ]
 }
