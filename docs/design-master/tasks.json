@@ -5797,6 +5797,15 @@
       "status": "REQUESTED",
       "doc": "cards/d467-cost-rarity-patch.json",
       "acceptance": "403종·45칸·가로세로 역전 0, ID·보유·저장 경기 보존, 영향 조우 덱과 4개 집중 시험 카드 검증."
+    },
+    {
+      "id": "T203",
+      "decisionId": "D469",
+      "area": "모험",
+      "status": "REQUESTED",
+      "title": "플레이 간 대기 5분 실경로 확인",
+      "doc": "adventure/d469-play-interval.json",
+      "acceptance": "사용자가 보고한 10분 대기를 공개판 게임 시작·결과 복귀·재접속 경로에서 재현 확인한다. 2분 경기 뒤 약 3분, 5분 이상 경기 뒤 즉시 시작 가능 여부와 UI 표시를 실제 시각으로 대조한다. 확인된 차이만 수정한다."
     }
   ]
 }

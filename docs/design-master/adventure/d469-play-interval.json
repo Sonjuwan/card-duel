@@ -1,0 +1,10 @@
+{
+  "decisionId": "D469",
+  "taskId": "T203",
+  "intervalSeconds": 300,
+  "anchor": "encounterStart",
+  "includesPlayTime": true,
+  "reportedSeconds": 600,
+  "reproduction": "미확인",
+  "verification": "사용자가 보고한 10분 대기를 공개판 게임 시작·결과 복귀·재접속 경로에서 재현 확인한다. 2분 경기 뒤 약 3분, 5분 이상 경기 뒤 즉시 시작 가능 여부와 UI 표시를 실제 시각으로 대조한다. 확인된 차이만 수정한다."
+}
