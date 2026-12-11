@@ -35,6 +35,7 @@ const phaseArms = {
   'prsd-dev': ['K', 'RS'],
   'ptd-dev': ['K', 'TD'],
   'ptn-dev': ['K', 'TD'],
+  ptd: ['K', 'TD'],
   kn: ['K', 'N'],
   kt: ['K', 'T'],
   ktr: ['K', 'Trade'],
