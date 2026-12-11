@@ -1,3 +1,5 @@
+import {comboOpening,comboPressure,comboRoles,comboUse} from '../../packages/engine/src/bot-research-combo.ts';
+import type {ComboPlan} from '../../packages/engine/src/bot-research-combo.ts';
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
 import type {Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
 import type {BotOptions} from '../../packages/engine/src/bot-profile.ts';
@@ -7,15 +9,15 @@ import type {ResearchPool} from './research-pool.ts';
 export const arms=['A','B','C','D'] as const;
 export type Arm=typeof arms[number]|'P';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
-export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
+export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false,combo?:ComboPlan):BotOptions {
   const common={nodeLimit:settings.nodes,responseLimit:0,policyVersion:settings.profile,...(endTurnD421||arm==='P'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P')return common;
   const remaining=view.self.deckRemaining;
   const known=remaining?.every(([id,n])=>original.cards.filter(card=>card===id).length>=n);
-  return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
+  return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,...(arm==='B'||arm==='D'?{combo}:{}),
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
-export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false) {
+export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,combo?:ComboPlan) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
   const decks:[Deck,Deck]=seat===0?[candidate,opponent]:[opponent,candidate];
@@ -26,17 +28,19 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const starts=startingHand.map(id=>pool.catalog[id]);
   const curve=candidate.cards.map(id=>pool.catalog[id]);
   const early=(card:typeof starts[number])=>card.kind==='minion'&&card.cost<=2;
-  const floor=curve.filter(early).length>=6?'early-body':'first-three-turn-card';
-  const lowFloor=floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
+  const opening=combo?comboOpening(starts,combo):undefined;
+  const floor=combo?'combo-opening':curve.filter(early).length>=6?'early-body':'first-three-turn-card';
+  const lowFloor=opening?!opening.early&&!opening.connected:floor==='early-body'?!starts.some(early):!starts.some(card=>card.cost<=3);
   const times:number[]=[];
+  let spentWithoutPurpose=0,answeredDanger=0,passedWithSurvival=0,dangerPassTurn=-1;
   let diagnosticCpu=0,sampleCalls=0,sampleOutcomes=0,opportunities=0,actionCount=0;
-  let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;reason:string}|undefined;
+  let firstDifference:{turn:number;revision:number;from:unknown;to:unknown;fromCard?:string;toCard?:string;reason:string}|undefined;
   const observeDraw=(n:number)=>{sampleCalls++;sampleOutcomes+=n;};
   function turn(actor:PlayerId) {
     const view=getPlayerView(state,actor);
     const start=performance.now();
     const before=sampleCalls;
-    const mode=actor===seat?arm:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
+    const mode=actor===seat?arm:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421,actor===seat?combo:undefined);
     const decisions=rankBotActions(view,pool.catalog,actor,25,options);
     if(actor===seat){
       times.push(performance.now()-start);opportunities++;
@@ -44,12 +48,35 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
         const diagnosticStart=process.threadCpuUsage();
         const base=rankBotActions(view,pool.catalog,actor,25,researchOptions(view,'A',decks[actor],undefined,endTurnD421))[0];
         const cost=process.threadCpuUsage(diagnosticStart);diagnosticCpu+=cost.user+cost.system;
+        const cardName=(action:typeof base)=>{
+          const id=action?.type==='playCard'?action.instanceId:action?.type==='attack'?action.attackerId:undefined;
+          const card=[...view.self.hand,...view.self.board].find(item=>item.instanceId===id);
+          return card?pool.catalog[card.cardId]?.name:undefined;
+        };
         if(JSON.stringify(base)!==JSON.stringify(decisions[0]))firstDifference={turn:state.turn,revision:state.revision,from:base,to:decisions[0],
-          reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
+          fromCard:cardName(base),toCard:cardName(decisions[0]),reason:view.phase==='mulligan'?'opening roles':arm==='P'?'D421 end-turn':sampleCalls>before?'draw sampled; other enabled factors may contribute':'card-use adjustment'};
       }
     }
     for(const decision of decisions){
-      try{return applyAction(state,actor,decision);}
+      try{
+        const next=applyAction(state,actor,decision);
+        if(combo&&actor===seat&&state.phase==='playing'){
+          const observation=comboUse(state,next,actor,decision,combo);
+          spentWithoutPurpose+=Number(observation.spentWithoutPurpose);
+          answeredDanger+=Number(observation.answeredDanger);
+          if(decision.type==='endTurn'&&comboPressure(state.players[actor],state.players[1-actor])>=0){
+            const possible=decisions.some(option=>{
+              if(option.type!=='playCard')return false;
+              const card=state.players[actor].hand.find(item=>item.instanceId===option.instanceId);
+              if(!card||!comboRoles(state.catalog[card.cardId],combo).defense)return false;
+              try{return comboUse(state,applyAction(state,actor,option),actor,option,combo).answeredDanger;}
+              catch(error){if(!(error instanceof Error)||error.name!=='RuleError')throw error;return false;}
+            });
+            if(possible){passedWithSurvival++;dangerPassTurn=state.turn;}
+          }
+        }
+        return next;
+      }
       catch(error){if(!(error instanceof Error)||error.name!=='RuleError')throw error;}
     }
     return applyAction(state,actor,{type:'endTurn'});
@@ -59,5 +86,6 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
   const {user,system}=process.threadCpuUsage(cpuStart);
   return {seed,seat,arm,startingHand,floor,lowFloor,score:state.phase!=='finished'?null:state.winner===null?.5:state.winner===seat?1:0,
     end:state.phase==='finished'?state.reason:actionCount===settings.actionCap?'action cap':'turn cap',turn:state.turn,opportunities,
-    sampleCalls,sampleOutcomes,firstDifference,times,cpuMicros:user+system-diagnosticCpu};
+    sampleCalls,sampleOutcomes,firstDifference,times,...(combo?{combo:{spentWithoutPurpose,answeredDanger,passedWithSurvival,
+      diedAfterHolding:Number(state.winner===(1-seat)&&dangerPassTurn>=0&&state.turn<=dangerPassTurn+1)}}:{}),cpuMicros:user+system-diagnosticCpu};
 }

@@ -1,3 +1,4 @@
+import {comboUse} from './bot-research-combo.ts';
 import {drawSamples,mayDrawWhenPlayed,researchOpeningReplacements,researchUseAdjustment} from './bot-research-use.ts';
 import { applyAction, RuleError } from './engine.ts';
 import { candidates } from './simulate.ts';
@@ -250,7 +251,7 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const pool=settings.research?.knownDrawPool;
   const sampleable=!!pool?.length&&pool.length===ownDeck.length&&pool.every(id=>s.catalog[id])
     &&view.opponent.secretCount===0;
-  const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a):0;
+  const useBonus=(before:GameState,after:GameState,a:Action)=>settings.research?.cardUse?researchUseAdjustment(before,after,actor,a)+(settings.research.combo?comboUse(before,after,actor,a,settings.research.combo).bonus:0):0;
   let used=0,frontier:SearchNode[]=[],best=new Map<Action,SearchNode>(),seen=new Set<string>();
   for(const a of starts){
     // Real-time clients may have unusually many targets on a full board. A
@@ -443,7 +444,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     const early=view.self.hand.some(h=>catalog[h.cardId].kind==='minion'&&catalog[h.cardId].cost<=2);
     const replace=view.self.hand.filter(h=>h.instanceId!==view.self.featuredOpeningId&&catalog[h.cardId].cost>=(difficulty>=6&&early?4:threshold)).map(h=>h.instanceId);
     return [{type:'mulligan',replace:settings.research?.cardUse?researchOpeningReplacements(view,catalog,replace,settings.research.openingDeck,
-      ids=>openingDevelopment(s,actor,ids),actor):replace}];
+      ids=>openingDevelopment(s,actor,ids),actor,settings.research.combo):replace}];
   }
   const featured=view.self.hand.find(card=>card.instanceId===view.self.featuredOpeningId);
   if(featured){

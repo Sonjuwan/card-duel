@@ -1,10 +1,9 @@
 {
-  "version": "1.1.1",
+  "version": "1.2.0",
   "changes": [
-    "Retry atomic checkpoint replacement during transient Windows sharing conflicts",
-    "One-start local research, with result-driven decisions and sealed validation",
-    "Browser dashboard, bounded runtime and saved stop",
-    "Approved v0.38.0 403-card research pool with D421",
-    "Versioned local ledgers, fixed deck/policy comparisons and verified update rollback"
+    "공식 채널 한 번 클릭 업데이트, 검증·저장·설치·재실행과 실패 복구",
+    "기존 1.1.1 설치에서 파일 복사 없이 전환",
+    "경과 시간 무제한 선택, CPU·실험 한도와 안전 저장",
+    "어그로·미드레인지·수비·빅덱 표준 16상성과 콤보 별도 저점 평가"
   ]
 }

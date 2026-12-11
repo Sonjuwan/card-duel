@@ -11,7 +11,7 @@ main{max-width:1140px;padding:32px 22px 60px;margin:auto}header{display:flex;fle
 h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-.04em}h2{font-size:18px}h3{font-size:15px}small,.muted{color:var(--muted)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
 .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}label{display:grid;gap:5px}
-input,button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:8px 11px}input{background:var(--bg);color:var(--text);width:90px}button{color:var(--text);background:#273330;cursor:pointer}
+input,button{font:inherit;border:1px solid var(--line);border-radius:6px;padding:8px 11px}input[type=radio]{width:auto}fieldset{display:flex;gap:12px;border:1px solid var(--line);border-radius:6px}fieldset label{display:flex;align-items:center}input{background:var(--bg);color:var(--text);width:90px}button{color:var(--text);background:#273330;cursor:pointer}
 button[type=submit]{background:var(--accent);color:#251c10;font-weight:700;border-color:transparent}button:disabled{opacity:.48;cursor:default}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid .panel{margin:0 0 14px}
 .panel h2{margin-bottom:9px}.panel p+p{margin-top:6px}progress{accent-color:var(--accent);width:100%;height:13px}
@@ -23,7 +23,11 @@ tr:last-child td{border-bottom:0}a{color:var(--accent)}#error{color:#ffb6a6}deta
 </head>
 <body><main>
 <header><div><h1>웨이룬 AI 연구기</h1><p id="pool" class="muted"></p></div><strong id="status" aria-live="polite">준비</strong></header>
+<section class="panel"><h2>프로그램 업데이트</h2><p id="update-version"></p>
+<p id="update-state" role="status">공식 채널을 확인하는 중입니다.</p><ul id="update-changes"></ul>
+<button type="button" id="update" hidden>업데이트</button><button type="button" id="check-update">다시 확인</button></section>
 <section class="panel"><h2>이번 실행 자원</h2><form class="controls">
+<fieldset><legend>실행 시간</legend><label><input type="radio" name="duration" value="timed" checked>시간 지정</label><label><input type="radio" name="duration" value="unlimited">무제한</label></fieldset>
 <label>시간(분)<input name="minutes" type="number" min="1" max="1440" value="120" required></label>
 <label>CPU(분)<input name="cpuMinutes" type="number" min="1" max="1440" value="60" required></label>
 <label>실험 한도<input name="experiments" type="number" min="1" max="30" value="8" required></label>
@@ -33,6 +37,6 @@ tr:last-child td{border-bottom:0}a{color:var(--accent)}#error{color:#ffb6a6}deta
 <section class="panel"><h2>현재 실험</h2><p id="current">대기</p><progress id="games" value="0" max="1"></progress><p id="progress" class="muted"></p><p id="remaining"></p><p id="save"></p></section>
 <section class="panel"><h2>후속 선택</h2><p id="next">대기</p><p id="reason" class="muted"></p><details><summary>고려한 대안</summary><ul id="alternatives"></ul></details></section>
 </div>
-<section class="panel"><h2>직전 완료 결과</h2><p id="result">완료된 실험이 없습니다.</p><p id="scene" class="muted"></p><table><thead><tr><th>정책</th><th>전체</th><th>저점</th><th>행동 변화</th><th>p95</th></tr></thead><tbody id="evidence"></tbody></table></section>
+<section class="panel"><h2>직전 완료 결과</h2><p id="result">완료된 실험이 없습니다.</p><p id="scene" class="muted"></p><p id="matchups" class="muted"></p><p id="combo" class="muted"></p><table><thead><tr><th>정책</th><th>전체</th><th>저점</th><th>행동 변화</th><th>p95</th></tr></thead><tbody id="evidence"></tbody></table></section>
 <section class="panel"><h2>저장 기록</h2><p id="location" class="muted"></p><table><thead><tr><th>실험</th><th>이전 실험</th><th>신규·재사용</th><th>판정</th></tr></thead><tbody id="history"></tbody></table></section>
 </main></body></html>

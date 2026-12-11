@@ -1,5 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {safeResearchPath} from './research-zip.mjs';
 import {replaceResearchFile} from './research-files.mjs';
 import {closeSync,copyFileSync,existsSync,lstatSync,mkdirSync,openSync,readFileSync,realpathSync,renameSync,rmSync,unlinkSync,writeFileSync} from 'node:fs';
 import {dirname,join,relative,resolve,sep} from 'node:path';
@@ -10,9 +11,6 @@ const version=/^\d+\.\d+\.\d+$/;
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const legacyEntry='apps/cli/ai-training-supervisor.ts';
 const approvedEntry='apps/cli/research-session.ts';
-function relativeFile(path){
-  return path.split('/').every(part=>/^[\w.-]+$/.test(part)&&part!=='.'&&part!=='..'&&!part.endsWith('.'));
-}
 function under(root,path){
   const r=relative(root,path);
   return !!r&&!r.startsWith('..')&&!r.includes(':'+sep);
@@ -31,7 +29,7 @@ export function inspectResearchBundle(bundle,expected){
     throw Error('Invalid research manifest.');
   const names=new Set();
   for(const [path,checksum] of Object.entries(manifest.files)){
-    if(!relativeFile(path)||names.has(path.toLowerCase())||!hex.test(checksum)||
+    if(!safeResearchPath(path)||names.has(path.toLowerCase())||!hex.test(checksum)||
       /^(?:data\/(?:ai|ai-release)(?:\/|$)|ai-training-session(?:\/|$))/i.test(path))
       throw Error('Invalid research package path.');
     names.add(path.toLowerCase());
@@ -77,19 +75,21 @@ function activateResearchBundle({expected,install,session,probe},{root,manifest,
     throw Error('Verify the legacy session rules before adopting it, or use a separate session.');
   const stage=join(install,'.candidate-'+randomUUID()),destination=join(install,manifest.version+'-'+expected.slice(0,12));
   const next=join(install,'.active-'+randomUUID()+'.json');
-  if(existsSync(destination))throw Error('This research package already exists.');
+  const alreadyInstalled=existsSync(destination);
   let installed=false,activated=false;
   try{
-    mkdirSync(stage,{recursive:false});
-    for(const path of Object.keys(manifest.files)){
+    if(!alreadyInstalled){
+      mkdirSync(stage,{recursive:false});
+      for(const path of Object.keys(manifest.files)){
       mkdirSync(dirname(join(stage,path)),{recursive:true});
       copyFileSync(join(root,path),join(stage,path));
     }
     copyFileSync(join(root,'research-release.json'),join(stage,'research-release.json'));
     inspectResearchBundle(stage,expected);
-    probe(join(stage,entry),session);
+    } else inspectResearchBundle(destination,expected);
+    probe(join(alreadyInstalled?destination:stage,entry),session);
     if(existsSync(join(session,'supervisor.lock')))throw Error('Research restarted during the update.');
-    renameSync(stage,destination);installed=true;
+    if(!alreadyInstalled){renameSync(stage,destination);installed=true;}
     writeFileSync(next,JSON.stringify({version:manifest.version,entry:join(destination,entry),catalogHash:manifest.catalogHash,rulesHash:manifest.rulesHash,manifestSha256:expected,previous},null,2)+'\n',{flag:'wx',flush:true});
     replaceResearchFile(next,marker);activated=true;
   }finally{
@@ -97,6 +97,23 @@ function activateResearchBundle({expected,install,session,probe},{root,manifest,
     rmSync(stage,{recursive:true,force:true});
     rmSync(next,{force:true});
   }
+}
+
+export function rollbackResearch(installRoot,sessionRoot){
+  return withIdleSession(sessionRoot,()=>{
+    const marker=join(installRoot,'active-research.json'),saved=JSON.parse(readFileSync(marker));
+    if(!saved.previous){
+      renameSync(marker,join(installRoot,'.retained-'+randomUUID()+'.json'));
+      console.log('The original launcher is selected. Research progress is retained.');
+    }else{
+      const previous=saved.previous;
+      if(previous.manifestSha256)inspectResearchBundle(dirname(dirname(dirname(previous.entry))),previous.manifestSha256);
+      else if(!existsSync(previous.entry))throw Error('Previous program files are unavailable.');
+      const tmp=join(installRoot,'.restore-'+randomUUID()+'.json');
+      writeFileSync(tmp,JSON.stringify(previous,null,2)+'\n',{flag:'wx',flush:true});
+      replaceResearchFile(tmp,marker);
+    }
+  });
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
@@ -112,20 +129,7 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
       console.log('Package verified and selected. The previous program and checkpoint are retained.');
     }else if(command==='rollback'&&bundle&&expected){
       const installRoot=resolve(bundle),sessionRoot=resolve(expected);
-      withIdleSession(sessionRoot,()=>{
-        const marker=join(installRoot,'active-research.json'),saved=JSON.parse(readFileSync(marker));
-        if(!saved.previous){
-          renameSync(marker,join(installRoot,'.retained-'+randomUUID()+'.json'));
-          console.log('The original launcher is selected. Research progress is retained.');
-        }else{
-          const previous=saved.previous;
-          if(previous.manifestSha256)inspectResearchBundle(dirname(dirname(dirname(previous.entry))),previous.manifestSha256);
-          else if(!existsSync(previous.entry))throw Error('Previous program files are unavailable.');
-          const tmp=join(installRoot,'.restore-'+randomUUID()+'.json');
-          writeFileSync(tmp,JSON.stringify(previous,null,2)+'\n',{flag:'wx',flush:true});
-          replaceResearchFile(tmp,marker);
-        }
-      });
+      rollbackResearch(installRoot,sessionRoot);
     }else if(command==='latest'){
       const here=fileURLToPath(new URL('../../research-program.json',import.meta.url));
       const marker=expected&&join(resolve(expected),'active-research.json');

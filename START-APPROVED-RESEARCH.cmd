@@ -5,11 +5,11 @@ cd /d "%~dp0"
 call check-node.cmd
 if errorlevel 1 exit /b 1
 if "%~1"=="" (
-  node apps\cli\research-ui.mjs
+  node apps\cli\research-launch.mjs ui
   goto done
 )
 if "%~1"=="ui" (
-  node apps\cli\research-ui.mjs %2 %3
+  node apps\cli\research-launch.mjs ui %2 %3
   goto done
 )
 node apps\cli\research-launch.mjs %*

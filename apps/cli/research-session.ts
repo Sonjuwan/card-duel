@@ -174,7 +174,7 @@ async function main(){
     else if(command==='start'){
       const {runAutonomous,defaultBudget}=await import('./research-autonomous.ts');
       await runAutonomous(root,{
-        minutes:Number(first??defaultBudget.minutes),cpuMinutes:Number(second??defaultBudget.cpuMinutes),
+        minutes:first==='unlimited'?null:Number(first??defaultBudget.minutes),cpuMinutes:Number(second??defaultBudget.cpuMinutes),
         experiments:Number(inventory??defaultBudget.experiments),
       });
     }else if(command==='stop'){mkdirSync(root,{recursive:true});writeFileSync(join(root,'stop.flag'),'stop\n',{flush:true});}

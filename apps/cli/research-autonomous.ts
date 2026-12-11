@@ -1,11 +1,14 @@
+import {standardDeck,standardStyles,comboDeck,comboKinds} from './research-decks.ts';
+import {defaultBudget,elapsedBudget,validateBudget} from './research-budget.mjs';
+import type {Budget} from './research-budget.mjs';
 import {randomInt} from 'node:crypto';
 import {closeSync,existsSync,mkdirSync,openSync,readFileSync,readdirSync,unlinkSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {setImmediate} from 'node:timers/promises';
 import {cardRoles} from '../../packages/engine/src/deck-strategies.ts';
 import {maxCardCopies} from '../../packages/engine/src/rules.ts';
-import type {Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
-import {checkResearchDeck,hash,readPool,researchDeck} from './research-pool.ts';
+import type {Deck,HeroClass} from '../../packages/engine/src/index.ts';
+import {checkResearchDeck,hash,readPool} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 import {runResearchMatch,settings} from './research-match.ts';
 import type {Arm} from './research-match.ts';
@@ -16,17 +19,16 @@ import {candidates,captions,choose,gate,judge,source} from './research-planner.t
 import type {Decision,Estimate,Finding} from './research-planner.ts';
 
 const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
-const allStyles=['aggression','synergy','control','legendary'] as const;
+const allStyles=standardStyles;
 const homeHeroes=['hunter','druid','priest','warlock'] as const;
 const awayHeroes=['rogue','paladin','warrior','mage'] as const;
-const transposedHeroes=['shaman','hunter','mage','paladin'] as const;
-const scienceVersion=1;
+const transposedHeroes=['shaman','hunter','mage','druid'] as const;
+const scienceVersion=2;
 const density={baseline:1,replay:2,extend:4,deck:2,cross:2,transfer:4,independent:16};
 const forecastMicros=2_000_000; // Conservative allowance, actual use governs stopping.
-const gameVersion='v0.407.0';
-export const defaultBudget={minutes:120,cpuMinutes:60,experiments:8};
-export type Budget=typeof defaultBudget;
-type Fixture={seed:number;style:string;deck:Deck;opponent:Deck;variant?:Deck};
+const gameVersion='v0.409.0';
+export {defaultBudget};
+type Fixture={seed:number;style:string;combo?:'spell-chain'|'health-conversion';deck:Deck;opponent:Deck;variant?:Deck};
 type Plan={version:number;id:string;parentId:string|null;source:string;hash:string;decision:Decision;createdAt:string;
   pool:{id:string;catalogHash:string;rosterHash:string;rulesHash:string;policyHash:string}; fixture:Fixture[];
   cells:{cell:string;arm:Arm;useVariant:boolean}[];mode:'development'|'independent';baseline:'A';opponent:'A';
@@ -34,24 +36,20 @@ type Plan={version:number;id:string;parentId:string|null;source:string;hash:stri
   startBudget:Budget;previousJournal?:string; replay?:{parent:string;game:number};};
 type Summary=Finding & {id:string;parentId:string|null;planHash:string;journalHash:string;endedAt:string;startedAt:string;
   decision:Decision;newGames:number;reused:number;cpuMicros:number;elapsedMs:number;verdict:string;policy:'A';
-  firstChange:Match['firstDifference']|null;contrasts:Record<string,Estimate>;crossInteraction:number|null;replay:unknown;};
+  firstChange:Match['firstDifference']|null;cohorts:Record<string,unknown>;contrasts:Record<string,Estimate>;crossInteraction:number|null;replay:unknown;};
 type Campaign={seedRoot:number;version:number;pool:Plan['pool'];runner:string};
 const threadCpu=(start:NodeJS.CpuUsage)=>{const used=process.threadCpuUsage(start);return used.user+used.system;};
 const poolIdentity=(pool:ResearchPool)=>({id:pool.id,catalogHash:pool.info.catalogHash,rosterHash:pool.info.rosterHash,
   rulesHash:pool.info.rulesHash,policyHash:pool.info.policyHash});
 function runnerIdentity(){
-  const names=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts','research-pool.ts'];
+  const names=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts','research-pool.ts','research-decks.ts','research-budget.mjs'];
   return hash(Buffer.concat(names.map(name=>readFileSync(new URL(name,import.meta.url)))));
 }
 function savedFolder(root:string,id:string){return join(root,'environments',id);}
-function workFolder(root:string,id:string){return join(savedFolder(root,id),'autonomous');}
+function workFolder(root:string,id:string){return join(savedFolder(root,id),'autonomous-v2');}
 function paths(root:string,id:string){
   const folder=savedFolder(root,id);
   return {catalog:join(folder,'catalog.json'),roster:join(folder,'roster.json')};
-}
-function requireBudget(b:Budget){
-  for(const [value,max] of [[b.minutes,1440],[b.cpuMinutes,1440],[b.experiments,30]])
-    if(!Number.isSafeInteger(value)||value<1||value>max)throw Error('자원 한도는 화면에 표시된 범위의 정수여야 합니다.');
 }
 function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:Decision,parents:Plan[],ready:Deck[]){
   const repeat=density[decision.kind];
@@ -68,8 +66,8 @@ function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:
     if(!value){value=cardRoles(pool.catalog[id],pool.catalog);roles.set(id,value);}
     return Object.values(value);
   }
-  function deck(hero:HeroClass,style:DeckStyle,seed:number,exclude?:Deck){
-    const generated=researchDeck(pool,hero,style,seed);
+  function deck(hero:HeroClass,style:typeof standardStyles[number],seed:number,exclude?:Deck){
+    const generated=standardDeck(pool,hero,style,seed);
     if(allowed(generated,exclude))return generated;
     // Some archetypes, including the legendary library, use a fixed list.
     // Change one legal slot while preferring the same curve and card role.
@@ -91,7 +89,7 @@ function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:
     throw Error('승인 카드풀에 비교할 수 있는 다른 합법 덱이 없습니다.');
   }
   const seedAt=(offset:number)=>((campaign.seedRoot+Math.imul(index*16384+offset+1,2654435761))>>>0);
-  const fixtures=allStyles.flatMap((style,i)=>allStyles.flatMap((enemy,j)=>{
+  const fixtures:Fixture[]=allStyles.flatMap((style,i)=>allStyles.flatMap((enemy,j)=>{
     const name=style+'/'+enemy;
     if(decision.scope.length&&!decision.scope.includes(name))return [];
     const earlier=reuse?parents.findLast(p=>p.mode==='development'&&p.fixture.some(f=>f.style===name))?.fixture.find(f=>f.style===name)
@@ -99,11 +97,26 @@ function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:
       :undefined;
     const family=fresh?transposedHeroes:homeHeroes;
     const original=earlier?.deck??deck(family[i],style,seedAt(i*37+1000));
-    const opponent=earlier?.opponent??deck(fresh?homeHeroes[j]:awayHeroes[j],enemy,seedAt(j*41+2000));
+    const opponent=earlier?.opponent??deck(fresh?transposedHeroes[j]:j===3?'druid':awayHeroes[j],enemy,seedAt(j*41+2000));
     const variant=decision.kind==='deck'||decision.kind==='cross'
       ?earlier?.variant??deck(original.heroClass,style,seedAt(i*137+3000),original):undefined;
     return Array.from({length:repeat},(_,n)=>({style:name,seed:seedAt((i*4+j)*1024+n),deck:original,opponent,variant}));
   }));
+  if(decision.kind==='baseline'||decision.kind==='independent'){
+    for(const [k,kind] of comboKinds.entries()){
+      let own=comboDeck(pool,kind,seedAt(10100+k));
+      if(decision.kind==='independent'){
+        for(let i=1;i<=64&&possibleDecks.has(deckCode(own));i++)own=comboDeck(pool,kind,seedAt(11100+k*64+i));
+        if(possibleDecks.has(deckCode(own)))throw Error('개발과 다른 승인 콤보덱을 구성하지 못했습니다.');
+      }
+      for(const [j,style] of allStyles.entries()){
+        const opponent=deck(fresh?transposedHeroes[j]:j===3?'druid':awayHeroes[j],style,seedAt(j*41+2000));
+        const repetitions=decision.kind==='independent'?repeat:2;
+        for(let n=0;n<repetitions;n++)fixtures.push({style:kind+'/'+style,seed:seedAt((k*4+j)*1024+64+n),
+          deck:own,opponent,combo:k===0?'spell-chain':'health-conversion',variant:undefined});
+      }
+    }
+  }
   if(decision.kind==='baseline'&&ready.length>=2)fixtures.push({style:'inherited',seed:seedAt(31),
     deck:ready[0],opponent:ready[1],variant:undefined});
   const oldSeeds=new Set(prior.map(row=>row.seed));
@@ -151,10 +164,22 @@ const sum=(numbers:number[])=>numbers.reduce((a,b)=>a+b,0);
 const progressFile=(work:string)=>join(work,'progress.json');
 
 function summarize(plan:Plan,rows:Match[],reused:number,extra:unknown):Summary{
-  const jobs=jobsFor(plan),batches:Batch[]=plan.fixture.map(({style,seed})=>({seed,style,matches:[]}));
+  const jobs=jobsFor(plan),batches:(Batch&{combo?:Fixture['combo']})[]=plan.fixture.map(({style,seed,combo})=>({seed,style,combo,matches:[]}));
   rows.forEach((row,index)=>batches[jobs[index].group].matches.push(row));
   const sealed=plan.mode==='independent';
-  const comparable=batches.filter(batch=>batch.style!=='inherited');
+  const comparable=batches.filter(batch=>batch.style!=='inherited'&&!batch.combo);
+  const cohorts=Object.fromEntries(comboKinds.flatMap(kind=>{
+    const group=batches.filter(batch=>batch.style.startsWith(kind+'/'));
+    if(!group.length)return [];
+    return [[kind,{fixtures:group.length,verdict:'미판정',
+      evidence:plan.cells.filter(cell=>cell.arm!=='A'&&cell.arm!=='P').map(cell=>analyze(group,cell.arm as 'B'|'C'|'D',cell.cell,'A',sealed)),
+      observations:Object.fromEntries([...Map.groupBy(group.flatMap(batch=>batch.matches),m=>m.arm)].map(([arm,matches])=>[arm,{
+        spentWithoutPurpose:sum(matches.map(m=>m.combo?.spentWithoutPurpose??0)),
+        answeredDanger:sum(matches.map(m=>m.combo?.answeredDanger??0)),
+        passedWithSurvival:sum(matches.map(m=>m.combo?.passedWithSurvival??0)),
+        diedAfterHolding:sum(matches.map(m=>m.combo?.diedAfterHolding??0))}])),
+      firstChange:group.flatMap(batch=>batch.matches).find(row=>row.firstDifference)?.firstDifference??null}]];
+  }));
   const cross=plan.decision.kind==='cross';
   const evaluations=plan.decision.kind==='baseline'?candidates:[plan.decision.candidate];
   const evidence=plan.decision.kind==='deck'?[]:evaluations.map(c=>analyze(comparable,c,cross?'S01':c,cross?'S00':'A',sealed));
@@ -173,12 +198,22 @@ function summarize(plan:Plan,rows:Match[],reused:number,extra:unknown):Summary{
   return {kind:plan.decision.kind,candidate:plan.decision.candidate,id:plan.id,parentId:plan.parentId,planHash:plan.hash,
     journalHash:journalHash(rows),startedAt:plan.createdAt,endedAt:new Date().toISOString(),decision:plan.decision,newGames:rows.length-reused,reused,
     cpuMicros:sum(rows.map(row=>row.cpuSpent)),elapsedMs:sum(rows.map(row=>row.elapsedMs)),verdict,policy:'A',evidence,deckEffect,
-    firstChange:rows.find(row=>row.firstDifference)?.firstDifference??null,contrasts,crossInteraction:interaction===null?null:interaction*2,replay:extra};
+    firstChange:rows.find((row,i)=>!jobs[i].fixture.combo&&row.firstDifference)?.firstDifference??null,cohorts,contrasts,crossInteraction:interaction===null?null:interaction*2,replay:extra};
 }
 const nextDecision=(results:Summary[])=>choose(results.at(-1),results);
+export function canResumeAutonomous(root:string){
+  const pointer=join(root,'active-pool.json');
+  if(!existsSync(pointer))return false;
+  const {id}=read<{id:string}>(pointer), config=join(workFolder(root,id),'campaign.json');
+  if(!existsSync(config))return false;
+  const campaign=read<Campaign>(config);
+  const pool=readPool(paths(root,id));
+  return campaign.version===scienceVersion&&campaign.runner===runnerIdentity()
+    &&JSON.stringify(campaign.pool)===JSON.stringify(poolIdentity(pool));
+}
 export function autonomousStatus(root:string){
   const pointer=join(root,'active-pool.json');
-  if(!existsSync(pointer))return {program:readPool().info.programVersion,approved:readPool().info,state:'준비',history:[]};
+  if(!existsSync(pointer))return {program:readPool().info.programVersion,approved:readPool().info,state:'준비',history:[],standardStyles};
   const {id}=read<{id:string}>(pointer),work=workFolder(root,id);
   const info=read<{info:ResearchPool['info']}>(join(savedFolder(root,id),'environment.json')).info;
   const progress=existsSync(progressFile(work))?read<Record<string,unknown>>(progressFile(work)):undefined;
@@ -186,12 +221,12 @@ export function autonomousStatus(root:string){
   const latest=history.at(-1);
   const locked=existsSync(join(root,'research.lock'));
   const state=(!locked&&progress?.state==='실행 중')?'저장 후 재개 대기':progress?.state??'준비';
-  return {program:readPool().info.programVersion,approved:info,active:id,gameVersion,state,running:locked,progress,
-    latest,history,next:progress?.state==='완료'?null:progress?.next};
+  return {program:readPool().info.programVersion,approved:info,active:id,gameVersion,standardStyles,state,running:locked,progress,
+    latest,history,canResume:canResumeAutonomous(root),previousLedger:existsSync(join(savedFolder(root,id),'autonomous','campaign.json')),next:progress?.state==='완료'?null:progress?.next};
 }
 
 export async function runAutonomous(root:string,budget:Budget=defaultBudget){
-  requireBudget(budget);
+  validateBudget(budget,{resume:true});
   mkdirSync(root,{recursive:true});
   const lock=join(root,'research.lock'),stop=join(root,'stop.flag'),lease=openSync(lock,'wx');
   const requestStop=()=>writeFileSync(stop,'stop\n',{flush:true});
@@ -214,10 +249,9 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
     if(campaign.version!==scienceVersion||campaign.runner!==runnerIdentity()||JSON.stringify(campaign.pool)!==JSON.stringify(poolIdentity(pool)))
       throw Error('실험 코드가 달라졌습니다. 원장을 이어가려면 이전 프로그램으로 돌아가세요.');
     const start=performance.now(),cpu=process.threadCpuUsage();
-    const remaining=()=>({minutes:Math.max(0,budget.minutes-(performance.now()-start)/60_000),
-      cpuMinutes:Math.max(0,budget.cpuMinutes-threadCpu(cpu)/60_000_000)});
-    const stopReason=()=>existsSync(stop)?'사용자 요청':remaining().minutes===0?'경과 시간 한도':remaining().cpuMinutes===0?'CPU 한도':null;
     let completed=0;
+    const remaining=()=>elapsedBudget(budget,performance.now()-start,threadCpu(cpu),completed,existsSync(stop));
+    const stopReason=()=>remaining().reason;
     for(;;){
       const plans=plansIn(work);
       const reports=plans.flatMap(plan=>existsSync(join(work,plan.id,'result.json'))?[read<Summary>(join(work,plan.id,'result.json'))]:[]);
@@ -226,9 +260,9 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
       const previousPlan=plans.at(-1),parent=reports.at(-1);
       let plan=plans[reports.length];
       const next=plan?.decision??nextDecision(reports);
-      const reason=stopReason()??(completed>=budget.experiments?'이번 실행의 실험 한도':null);
+      const reason=stopReason();
       if(reason||!next){
-        atomic(progressFile(work),{state:next?'저장됨':'완료',reason:reason??'승인 범위에 추가 후보가 없습니다.',
+        atomic(progressFile(work),{state:next?'저장됨':'완료',workerProgram:pool.info.programVersion,reason:reason??'승인 범위에 추가 후보가 없습니다.',
           policy:'A',completed,next,remaining:remaining(),current:plan?.id,latest:parent?.id,
           ...(plan?{stored:readdirSync(join(work,plan.id,'games')).filter(n=>/^\d{6}\.json$/.test(n)).length,total:plan.expectedGames}:{})});
         return;
@@ -266,14 +300,14 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
         const originalJobs=jobsFor(origin),original=originalJobs[plan.replay.game];
         const originalMatch=read<Match>(join(work,origin.id,'games',gameName(plan.replay.game)));
         const result=runResearchMatch(pool,original.fixture.seed,original.useVariant?original.fixture.variant!:original.fixture.deck,
-          original.fixture.opponent,original.seat,original.arm,undefined,true);
+          original.fixture.opponent,original.seat,original.arm,undefined,true,original.fixture.combo);
         if(originalMatch.key!==original.key||JSON.stringify(result.firstDifference)!==JSON.stringify(originalMatch.firstDifference)
             ||result.score!==originalMatch.score)throw Error('재생 장면의 실제 행동이나 승점이 저장 근거와 다릅니다.');
         replay={parentId:origin.id,gameKey:original.key,seed:result.seed,seat:result.seat,decision:result.firstDifference??null,score:result.score,
           recordedAt:new Date().toISOString(),countedAsNewGame:false};
         atomic(replayFile,replay);
       }
-      const checkpoint=(state:string,reason?:string)=>atomic(progressFile(work),{state,reason,
+      const checkpoint=(state:string,reason?:string)=>atomic(progressFile(work),{state,reason,workerProgram:pool.info.programVersion,
         current:plan.id,caption:captions[plan.decision.kind],source:plan.decision,parent:plan.parentId,
         latest:parent?.id, next:plan.decision,stored:rows.length,total:jobs.length,reused,remaining:remaining(),
         nextGame:jobs[rows.length]?.key,completeGroups:Math.floor(rows.length/(plan.cells.length*2)),
@@ -285,7 +319,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
         const job=jobs[i],startCpu=process.threadCpuUsage(),startWall=performance.now();
         const deck=job.useVariant?job.fixture.variant!:job.fixture.deck;
         checkResearchDeck(pool,deck);
-        const result=runResearchMatch(pool,job.fixture.seed,deck,job.fixture.opponent,job.seat,job.arm,undefined,true);
+        const result=runResearchMatch(pool,job.fixture.seed,deck,job.fixture.opponent,job.seat,job.arm,undefined,true,job.fixture.combo);
         const row={...result,key:job.key,cell:job.cell,cpuSpent:threadCpu(startCpu),elapsedMs:performance.now()-startWall};
         atomic(join(folder,gameName(i)),row);
         rows.push(row);
@@ -295,7 +329,7 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
       const result=summarize(plan,rows,reused,replay);
       atomic(join(stage,'result.json'),result);
       completed++;
-      atomic(progressFile(work),{state:'저장됨',latest:plan.id,policy:'A',stored:rows.length,total:jobs.length,
+      atomic(progressFile(work),{state:'저장됨',workerProgram:pool.info.programVersion,latest:plan.id,policy:'A',stored:rows.length,total:jobs.length,
         verdict:result.verdict,next:nextDecision([...reports,result]),remaining:remaining()});
     }
   }finally{

@@ -11,7 +11,7 @@ const bundled = {catalog:new URL('data/cards/v0.38.0.json',root),roster:new URL(
 const engine = new URL('packages/engine/src/',root);
 const fingerprint = (files: URL[]) => hash(files.map(file=>hash(readFileSync(file))).join('\n'));
 export const rulesHash = fingerprint(readdirSync(engine).filter(name=>name.endsWith('.ts')&&!/^bot(?:-.*)?\.ts$/.test(name)).sort().map(name=>new URL(name,engine)));
-export const policyHash = fingerprint(['bot.ts','bot-profile.ts','bot-research-use.ts'].map(name=>new URL(name,engine)));
+export const policyHash = fingerprint(['bot.ts','bot-profile.ts','bot-research-use.ts','bot-research-combo.ts'].map(name=>new URL(name,engine)));
 
 export type ResearchPool = ReturnType<typeof readPool>;
 export function readPool(selection?: {catalog:string;roster:string}|{legacy:'v0.35.0'}) {

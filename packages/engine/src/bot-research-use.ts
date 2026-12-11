@@ -1,7 +1,9 @@
+import {comboOpening} from './bot-research-combo.ts';
+import type {ComboPlan} from './bot-research-combo.ts';
 import {cardRoles} from './deck-strategies.ts';
 import type {Action,Card,Catalog,GameState,PlayerId,PlayerView} from './types.ts';
 
-export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer):string[]{
+export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,baseline:readonly string[],deck?:readonly string[],legalCurve?:(ids:readonly string[])=>number,actor=view.activePlayer,combo?:ComboPlan):string[]{
   const hand=view.self.hand, fixed=view.self.featuredOpeningId;
   const early=(card:Card)=>card.kind==='minion'&&card.cost<=3;
   const opportunity=(deck??[]).map(id=>catalog[id]).filter(card=>card&&early(card)).length/Math.max(deck?.length??0,1);
@@ -15,8 +17,8 @@ export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,base
     const cards=hand.filter((_,index)=>keep[index]).map(item=>catalog[item.cardId]);
     const removal=roles.filter((role,index)=>keep[index]&&role.removal>0&&catalog[hand[index].cardId].cost<=3).length;
     const bodies=cards.filter(early);
-    const discount=cards.some(card=>card.id==='preparation')&&cards.some(card=>card.kind==='spell'&&card.cost>=2&&card.cost<=4);
-    const paired=cards.some(card=>card.id==='precise_stab')&&cards.some(card=>card.id==='shadow_duelist')&&bodies.some(card=>card.cost<3);
+    const discount=!combo&&cards.some(card=>card.id==='preparation')&&cards.some(card=>card.kind==='spell'&&card.cost>=2&&card.cost<=4);
+    const paired=!combo&&cards.some(card=>card.id==='precise_stab')&&cards.some(card=>card.id==='shadow_duelist')&&bodies.some(card=>card.cost<3);
     const costs=bodies.map(card=>card.cost).sort((a,b)=>a-b);
     const curve=[1,2,3];
     if(behind&&costs[0]===2)curve[0]=2;
@@ -26,6 +28,7 @@ export function researchOpeningReplacements(view:PlayerView,catalog:Catalog,base
     score+=removal?aggressive?.95:.55:0;
     score-=Math.max(0,removal-1)*.40;
     score+=roles.reduce((n,role,index)=>n+(keep[index]&&catalog[hand[index].cardId].kind==='weapon'&&catalog[hand[index].cardId].cost<=3?Math.min(1.1,role.tempo*.45):0),0);
+    if(combo)score+=comboOpening(cards,combo).score;
     if(score>best){best=score;replace=hand.filter((_,index)=>!keep[index]).map(item=>item.instanceId);}
   }
   return replace;

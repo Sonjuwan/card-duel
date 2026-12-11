@@ -1,0 +1,50 @@
+name: Wayrune combo research Windows release
+on:
+  push:
+    branches: [codex/ai-combo-runtime]
+    paths:
+      - 'apps/cli/research-*'
+      - 'research-channel/**'
+      - 'scripts/verify-combo-windows.mjs'
+      - '.github/workflows/combo-research-windows.yml'
+  workflow_dispatch:
+concurrency:
+  group: wayrune-combo-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser tooling
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx playwright install chromium
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify the genuine 1.1.1 source and package checksums
+        shell: pwsh
+        run: |
+          $previous = 'research-channel/Wayrune-AI-Research-1.1.1.zip'
+          $info = Get-Content research-channel/latest.json -Raw | ConvertFrom-Json
+          $zip = "research-channel/Wayrune-AI-Research-$($info.version).zip"
+          if ((Get-FileHash $previous).Hash.ToLowerInvariant() -ne 'c95fdbeb1dcb6d1aa616ef3de61407090a1072e5dbc66e197852e2a5040c983b') { throw 'Original 1.1.1 archive changed' }
+          if ((Get-FileHash $zip).Hash.ToLowerInvariant() -ne $info.zipSha256) { throw 'New ZIP digest mismatch' }
+          Expand-Archive $previous existing-wayrune
+          Copy-Item research-channel/WAYRUNE-RESEARCH-TRANSITION.cmd existing-wayrune
+      - name: Check the clock boundary and paired public decisions
+        run: node --test apps/server/test/research-combo-runtime.test.ts apps/server/test/research-update.test.mjs
+      - name: Verify the real transition and compatible one-click update
+        run: node scripts/verify-combo-windows.mjs existing-wayrune existing-wayrune/WAYRUNE-RESEARCH-TRANSITION.cmd windows-combo-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wayrune-combo-windows
+          path: windows-combo-evidence
