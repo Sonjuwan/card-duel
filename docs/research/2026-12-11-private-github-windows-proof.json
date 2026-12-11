@@ -1,0 +1,102 @@
+{
+  "platform": "win32",
+  "os": "10.0.26100",
+  "runtime": "v24.23.0",
+  "tuning": [
+    {
+      "id": "study-0002",
+      "generation": 1,
+      "kind": "tune",
+      "parent": "study-0001",
+      "parentJournalHash": "7029d5ce9760fc609fa114a5d4e93f210de288ca631f00dff9c16db4fefd95ae",
+      "hash": "44bf1604f9b31bf4a0fff657a9a85b4e45b597e29374851468fad1c8bd58d87e",
+      "change": {
+        "preserve": 0.55
+      },
+      "scene": {
+        "turn": 11,
+        "revision": 31,
+        "from": {
+          "type": "playCard",
+          "instanceId": "c9",
+          "position": 0
+        },
+        "to": {
+          "type": "playCard",
+          "instanceId": "c8",
+          "target": {
+            "kind": "minion",
+            "instanceId": "c25"
+          },
+          "position": 0
+        },
+        "fromCard": "빛의 정령",
+        "toCard": "성전의 치유룡",
+        "reason": "combo-role tuning"
+      },
+      "games": 192,
+      "reused": 0,
+      "verdict": "미판정 · 기준 A 유지",
+      "journalHash": "aa6042d47d2f42deb54c35c70e9d2110fa26e062bcebaadc8e4254ac91d67963"
+    },
+    {
+      "id": "study-0003",
+      "generation": 2,
+      "kind": "tune",
+      "parent": "study-0001",
+      "parentJournalHash": "7029d5ce9760fc609fa114a5d4e93f210de288ca631f00dff9c16db4fefd95ae",
+      "hash": "404189601645b7f0510d0483179b740d51681198b86092d826219f2bc5382807",
+      "change": {
+        "fallback": 0.55
+      },
+      "scene": {
+        "turn": 3,
+        "revision": 6,
+        "from": {
+          "type": "playCard",
+          "instanceId": "c3",
+          "position": 0
+        },
+        "to": {
+          "type": "playCard",
+          "instanceId": "c27",
+          "position": 0
+        },
+        "fromCard": "마나 중독자",
+        "toCard": "비밀지기",
+        "reason": "combo-role tuning"
+      },
+      "games": 192,
+      "reused": 0,
+      "verdict": "미판정 · 기준 A 유지",
+      "journalHash": "3dadcf72f9d5ef764a2e33ceaba5b76a7fb084b5fec7a8b851057c2dcec5f5c3"
+    }
+  ],
+  "legacy": {
+    "id": "study-0001",
+    "preservedSha256": "563f3cb23c7d26ac165c97d7b968b61367848b038506f32af146f950e288a501",
+    "backfillCommit": "0000000000000000000000000000000000000001",
+    "games": 264
+  },
+  "sync": {
+    "remoteKind": "isolated-github-api-contract",
+    "queueBeforeRestart": 2,
+    "queueAfterUpdate": 2,
+    "verifiedFiles": 3,
+    "duplicateCommits": 0,
+    "resultCommits": [
+      "0000000000000000000000000000000000000001",
+      "0000000000000000000000000000000000000003",
+      "0000000000000000000000000000000000000004"
+    ],
+    "deniedWrite": true,
+    "concurrentCommit": true,
+    "lostResponse": true,
+    "storedToken": "DPAPI CurrentUser"
+  },
+  "sourceCommit": "85fa7bc27fab85fa588686ffedbba9ce27646f99",
+  "run": "https://github.com/Sonjuwan/card-duel/actions/runs/48804355175",
+  "artifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48804355175/artifacts/16534291424",
+  "artifactDigest": "sha256:fe1ffd78a694922ef2aa27ae4ee82f36e6f83d43fd7b595c5e8a44830748fbba",
+  "actualPrivateGitHubVerified": false
+}

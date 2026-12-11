@@ -1,0 +1,181 @@
+{
+  "platform": "linux",
+  "fixture": "reproduced Wayrune 1.2.0 acceptance session copy",
+  "fieldTests": "development-only",
+  "pool": "df591840ac3e4e88b7ba9874233a140270296a71dc0fd7a1ea6c6b2fb63e5fd7",
+  "seedRoot": 1594343719,
+  "runner": "3058a4999d27e809285f0b1e7870acd40376ffd8812f5bcbb737ad212bb94343",
+  "oldResults": [
+    {
+      "id": "study-0001",
+      "resultSha256": "e838c963256c6582e7675a07eae3ede002ad5c9fcbdbfd03d74a9fd165022caf"
+    },
+    {
+      "id": "study-0002",
+      "resultSha256": "0c3131fc814b7e4466de25835f921fa24846030913d986231d9ac0c090497439"
+    }
+  ],
+  "results": [
+    {
+      "id": "study-0003",
+      "generation": 1,
+      "reason": "연결이나 생존에 기여하지 않은 핵심 부품 사용이 반복됐습니다. 관측 42건.",
+      "tuning": {
+        "preserve": 0.55
+      },
+      "candidateHash": "44bf1604f9b31bf4a0fff657a9a85b4e45b597e29374851468fad1c8bd58d87e",
+      "parent": {
+        "id": "study-0001",
+        "journal": "2056bfa3b076435e5c360d7f49c0d05a76cb82eecf87d68886813312c432546c",
+        "tuning": {}
+      },
+      "problem": "preserve",
+      "planHash": "cff2833267ca951e827e4d13f39bf15f62c67a1a037cb42b5a46154edfef220b",
+      "journalHash": "af0b295a8a0fa397a1a87aee0dfccc8cca48aaec781bb3400ef94fb23700a902",
+      "games": 192,
+      "reused": 0,
+      "cpuSeconds": 102.055591,
+      "firstParentDifference": {
+        "turn": 4,
+        "revision": 9,
+        "from": {
+          "type": "playCard",
+          "instanceId": "c33",
+          "position": 0
+        },
+        "to": {
+          "type": "playCard",
+          "instanceId": "c57",
+          "position": 0
+        },
+        "fromCard": "마나 중독자",
+        "toCard": "비밀지기",
+        "reason": "combo-role tuning"
+      },
+      "contrasts": {
+        "T−A": {
+          "pairs": 32,
+          "delta": -0.0625,
+          "interval": [
+            -0.5426613956599604,
+            0.41766139565996035
+          ]
+        },
+        "T−R": {
+          "pairs": 32,
+          "delta": 0.015625,
+          "interval": [
+            -0.46453639565996035,
+            0.49578639565996035
+          ]
+        },
+        "R−A": {
+          "pairs": 32,
+          "delta": -0.078125,
+          "interval": [
+            -0.5582863956599604,
+            0.40203639565996035
+          ]
+        },
+        "ComboT−R": {
+          "pairs": 16,
+          "delta": 0.03125,
+          "interval": [
+            -0.6478007578703098,
+            0.7103007578703098
+          ]
+        },
+        "LowT−R": {
+          "pairs": 3,
+          "delta": 0,
+          "interval": [
+            -1,
+            1
+          ]
+        }
+      },
+      "verdict": "미판정 · 기준 A 유지"
+    },
+    {
+      "id": "study-0004",
+      "generation": 2,
+      "reason": "낮은 시작 패와 초기 공개 판단 차이가 반복됐습니다. 관측 5건.",
+      "tuning": {
+        "fallback": 0.55
+      },
+      "candidateHash": "404189601645b7f0510d0483179b740d51681198b86092d826219f2bc5382807",
+      "parent": {
+        "id": "study-0001",
+        "journal": "2056bfa3b076435e5c360d7f49c0d05a76cb82eecf87d68886813312c432546c",
+        "tuning": {}
+      },
+      "problem": "fallback",
+      "planHash": "396e02a260473d7db151db0e0d79de48fcc5b9e09a7c1b05f66053fd72d5066d",
+      "journalHash": "0692ed357b9dc22cc20d6fb1811383fc40bf8a2ef5c14d9448b4bf46848d3309",
+      "games": 192,
+      "reused": 0,
+      "cpuSeconds": 102.586053,
+      "firstParentDifference": {
+        "turn": 10,
+        "revision": 33,
+        "from": {
+          "type": "playCard",
+          "instanceId": "c48",
+          "position": 1
+        },
+        "to": {
+          "type": "playCard",
+          "instanceId": "c59",
+          "position": 1
+        },
+        "fromCard": "가마터 돌지기",
+        "toCard": "어인족 파도술사",
+        "reason": "combo-role tuning"
+      },
+      "contrasts": {
+        "T−A": {
+          "pairs": 32,
+          "delta": 0,
+          "interval": [
+            -0.48016139565996035,
+            0.48016139565996035
+          ]
+        },
+        "T−R": {
+          "pairs": 32,
+          "delta": -0.015625,
+          "interval": [
+            -0.49578639565996035,
+            0.46453639565996035
+          ]
+        },
+        "R−A": {
+          "pairs": 32,
+          "delta": 0.015625,
+          "interval": [
+            -0.46453639565996035,
+            0.49578639565996035
+          ]
+        },
+        "ComboT−R": {
+          "pairs": 16,
+          "delta": -0.03125,
+          "interval": [
+            -0.7103007578703098,
+            0.6478007578703098
+          ]
+        },
+        "LowT−R": {
+          "pairs": 1,
+          "delta": 0,
+          "interval": [
+            -1,
+            1
+          ]
+        }
+      },
+      "verdict": "미판정 · 기준 A 유지"
+    }
+  ],
+  "promotion": "A retained"
+}
