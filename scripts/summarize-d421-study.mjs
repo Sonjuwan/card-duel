@@ -44,6 +44,7 @@ const studies={
   'aggro-opening-b':{seed:146708423,repeats:756,arms:['BM','P'],contrasts:[['BM','P']]},
   'aggro-opening-b-transfer':{seed:157006631,repeats:252,arms:['BM','P'],contrasts:[['BM','P']]},
   'opening-shaman-b':{seed:167208973,repeats:288,arms:['BM','P'],contrasts:[['BM','P']]},
+  prc:{seed:181007521,repeats:54,arms:['P','RC'],contrasts:[['RC','P']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -60,6 +61,7 @@ const crossedDeck=phase==='aggro-tempo-cross';
 const openingTransfer=phase==='aggro-opening-b-transfer';
 const shamanOpening=phase==='opening-shaman-b';
 const aggroOpening=phase==='aggro-opening-b'||openingTransfer||shamanOpening;
+const rootCoverage=phase==='prc';
 const legendaryClear=phase==='pkl'||pairedClear;
 const opponentTransfer=phase==='pkw'||phase==='pkd';
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
@@ -135,6 +137,15 @@ const groups=fixtures.map(fixture=>{
       assert.equal(matched[1].firstDifference,undefined);
       if(matched[0].firstDifference)assert.equal(matched[0].firstDifference.reason,'opening roles');
       else assert.equal(matched[0].score,matched[1].score);
+    }
+    if(rootCoverage){
+      const [baseline,candidate]=matched;
+      assert.equal(baseline.firstDifference,undefined);
+      assert(matched.every(row=>row.sampleCalls===0));
+      if(candidate.firstDifference){
+        assert.equal(candidate.firstDifference.reason,'opening continuation order');
+        assert(candidate.firstDifference.turn>=3&&candidate.firstDifference.turn<=12);
+      }else assert.equal(candidate.score,baseline.score);
     }
     const exposed=matched[0].visibleClearTurns>0;
     if(naturalExposure){
@@ -284,7 +295,17 @@ const aggroOpeningGate=openingEffect?{minGroups:shamanOpening ? 280 : 735,minGai
   ...(openingTransfer?{minGroupsPerStyle:245,allowedStyleDrop:-.05}:{})}:undefined;
 const openingStyleGate=!openingTransfer||Object.values(comparisons['BM-P'].matchups).every(
   result=>result.groups>=aggroOpeningGate.minGroupsPerStyle&&result.delta>=aggroOpeningGate.allowedStyleDrop);
-const meetsStudyThreshold=aggroOpeningGate
+const rootComparison=comparisons['RC-P']?.standard;
+const rootCoverageGate=rootCoverage?{minGroups:848,minGain:.015,minGroupsPerOpponent:208,allowedOpponentDrop:-.05,
+  maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const rootCoverageOpponents=rootCoverage?Object.fromEntries([...Map.groupBy(standard,group=>group.style.split('/')[1])]
+  .map(([name,groups])=>[name,paired(groups,['RC','P'])])):undefined;
+const meetsStudyThreshold=rootCoverageGate
+  ?rootComparison.groups>=rootCoverageGate.minGroups&&rootComparison.delta>=rootCoverageGate.minGain
+    &&rootComparison.interval[0]>0&&timing.RC.cpuSeconds<=rootCoverageGate.maxCpuRatio*timing.P.cpuSeconds
+    &&timing.RC.p95Ms<=rootCoverageGate.maxP95Ms&&Object.values(rootCoverageOpponents).every(
+      result=>result.groups>=rootCoverageGate.minGroupsPerOpponent&&result.delta>=rootCoverageGate.allowedOpponentDrop)
+  :aggroOpeningGate
   ?openingStyleGate&&openingEffect.groups>=aggroOpeningGate.minGroups&&openingEffect.delta>=aggroOpeningGate.minGain
     &&openingEffect.interval[0]>aggroOpeningGate.minInterval&&timing.BM.cpuSeconds<=aggroOpeningGate.maxCpuRatio*timing.P.cpuSeconds
     &&timing.BM.p95Ms<=aggroOpeningGate.maxP95Ms
@@ -343,5 +364,6 @@ const meetsStudyThreshold=aggroOpeningGate
 const panels=runs.map(({plan,journalSha256})=>({seedBase:plan.identity.seedBase,planHash:plan.planHash,journalSha256}));
 console.log(JSON.stringify({pool,phase,...(confirmation?{seedBases,panels}:panels[0]),
   comparisons,interaction,lowFloorGate,clearGate,naturalClearGate,...(phase==='kn'?{clearFallbackGate:clearIncrementGate}:phase==='kt'?{clearSetupGate:clearIncrementGate}:pairedClear?{pairedClearGate:clearIncrementGate}:{}),expiringAttackGate,visibleReplyGate,protectiveTradeGate,faceReachGate,aggroTempoGate,aggroOpeningGate,timing,standardTiming:metrics(standardRows),equalCpuSeconds:standardCpu.seconds,
+  ...(rootCoverage?{rootCoverageGate,rootCoverageOpponents}:{}),
   ...(hasMiracle?{miracleTiming:metrics(miracleRows),miracleEqualCpuSeconds:miracleCpu.seconds}:{}),
   ...(hasClearExposure?{clearExposureTiming:metrics(exposureRows),clearExposureEqualCpuSeconds:exposureCpu.seconds}:{}),meetsStudyThreshold},null,2));

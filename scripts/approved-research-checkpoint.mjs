@@ -34,6 +34,7 @@ const phaseArms = {
   'aggro-opening-b': ['P', 'BM'],
   'aggro-opening-b-transfer': ['P', 'BM'],
   'opening-shaman-b': ['P', 'BM'],
+  prc: ['P', 'RC'],
   pj: ['P', 'J'],
   px: ['P', 'X'],
   'split-use': ['A', 'M', 'U', 'B'],
