@@ -1,19 +1,20 @@
 import {applyAction,createGame,getPlayerView,rankBotActions} from '../../packages/engine/src/index.ts';
-import type {Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
+import type {Catalog,Deck,GameState,PlayerId,PlayerView} from '../../packages/engine/src/index.ts';
 import type {BotOptions} from '../../packages/engine/src/bot-profile.ts';
+import {cardRoles} from '../../packages/engine/src/deck-strategies.ts';
 import {hasUnconditionalStartClear} from '../../packages/engine/src/bot-research-use.ts';
 import {checkResearchDeck} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 
 export const arms=['A','B','C','D'] as const;
-export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'Pair'|'Reach'|'BM';
+export type Arm=typeof arms[number]|'P'|'W'|'Y'|'K'|'Pair'|'Reach'|'BM'|'BC';
 export const settings={nodes:36,turnCap:54,actionCap:650,profile:2,latencyMs:50} as const;
 export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDraw?:(n:number)=>void,endTurnD421=false):BotOptions {
   const deeperOpening=arm==='W'&&view.phase==='playing'&&view.turn<=14;
   const common={nodeLimit:deeperOpening?72:settings.nodes,responseLimit:0,policyVersion:settings.profile,
-    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='Pair'||arm==='Reach'||arm==='BM'?{endTurnD421:true}:{})} as const;
+    ...(endTurnD421||arm==='P'||arm==='W'||arm==='K'||arm==='Pair'||arm==='Reach'||arm==='BM'||arm==='BC'?{endTurnD421:true}:{})} as const;
   if(arm==='A'||arm==='P'||arm==='W')return common;
-  if(arm==='BM')return view.phase==='mulligan'
+  if(arm==='BM'||arm==='BC')return view.phase==='mulligan'
     ? {...common,research:{cardUse:true,openingDeck:original.cards}}:common;
   if(arm==='K'||arm==='Pair'||arm==='Reach')return {...common,research:{visibleOpponentStartClear:true,
     ...(arm==='Pair'?{pairedClearAttacks:true}:arm==='Reach'?{confirmedFaceReach:true}:{})}};
@@ -22,6 +23,18 @@ export function researchOptions(view:PlayerView,arm:Arm,original:Deck,observeDra
   return {...common,research:{cardUse:arm==='B'||arm==='D',openingDeck:original.cards,
     ...((arm==='C'||arm==='D')&&known&&remaining?{knownDrawPool:remaining.flatMap(([id,count])=>Array<string>(count).fill(id)),observeDraw}:{})}};
 }
+export function rankResearchActions(view:PlayerView,catalog:Catalog,actor:PlayerId,arm:Arm,options:BotOptions) {
+  if(arm!=='BC'||view.phase!=='mulligan')return rankBotActions(view,catalog,actor,25,options);
+  // Give the opening evaluator a stable priority without changing the physical hand.
+  const ordered=view.self.hand.map(item=>({item,card:catalog[item.cardId],tempo:cardRoles(catalog[item.cardId],catalog).tempo}))
+    .sort((a,b)=>a.card.cost-b.card.cost||b.tempo-a.tempo||a.item.cardId.localeCompare(b.item.cardId)
+      ||a.item.instanceId.localeCompare(b.item.instanceId));
+  const normalized={...view,self:{...view.self,hand:ordered.map(({item})=>item)}};
+  const index=new Map(view.self.hand.map((item,position)=>[item.instanceId,position]));
+  return rankBotActions(normalized,catalog,actor,25,options).map(action=>action.type==='mulligan'
+    ? {...action,replace:[...action.replace].sort((a,b)=>index.get(a)!-index.get(b)!)}:action);
+}
+
 export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck, opponent:Deck, seat:PlayerId, arm:Arm, featuredCardId?:string,endTurnD421=false,trackClearExposure=false) {
   checkResearchDeck(pool,candidate);checkResearchDeck(pool,opponent);
   const cpuStart=process.threadCpuUsage();
@@ -46,7 +59,7 @@ export function runResearchMatch(pool:ResearchPool, seed:number, candidate:Deck,
     const before=sampleCalls;
     const candidatePolicy=arm==='Y'?(lowFloor?'W':'P'):arm;
     const mode=actor===seat?candidatePolicy:'A',options=researchOptions(view,mode,decks[actor],observeDraw,endTurnD421);
-    const decisions=rankBotActions(view,pool.catalog,actor,25,options);
+    const decisions=rankResearchActions(view,pool.catalog,actor,mode,options);
     if(actor===seat){
       times.push(performance.now()-start);opportunities++;
       if(trackClearExposure&&view.phase==='playing'&&view.turn<=14&&!view.choicePending&&view.opponent.secretCount===0
