@@ -1,6 +1,6 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {copyFileSync,existsSync,lstatSync,mkdirSync,readFileSync,realpathSync,renameSync,rmSync,writeFileSync} from 'node:fs';
+import {closeSync,copyFileSync,existsSync,lstatSync,mkdirSync,openSync,readFileSync,realpathSync,renameSync,rmSync,unlinkSync,writeFileSync} from 'node:fs';
 import {dirname,join,relative,resolve,sep} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
@@ -43,9 +43,26 @@ export function inspectResearchBundle(bundle,expected){
   return {root,manifest,entry};
 }
 
-export function applyResearchBundle({bundle,expected,install,session,probe}){
-  const {root,manifest,entry}=inspectResearchBundle(bundle,expected);
-  if((existsSync(join(session,'supervisor.lock'))||existsSync(join(session,'research.lock'))))throw Error('Request a saved stop and wait for the supervisor to exit.');
+function withIdleSession(session,action){
+  mkdirSync(session,{recursive:true});
+  const legacy=join(session,'supervisor.lock'),lock=join(session,'research.lock');
+  if(existsSync(legacy))throw Error('Request a saved stop and wait for the supervisor to exit.');
+  let lease;
+  try{lease=openSync(lock,'wx');}
+  catch(error){if(error.code==='EEXIST')throw Error('Request a saved stop and wait for the supervisor to exit.');throw error;}
+  try{
+    writeFileSync(lease,String(process.pid),{flush:true});
+    if(existsSync(legacy))throw Error('Request a saved stop and wait for the supervisor to exit.');
+    return action();
+  }finally{closeSync(lease);unlinkSync(lock);}
+}
+
+export function applyResearchBundle(options){
+  const verified=inspectResearchBundle(options.bundle,options.expected);
+  return withIdleSession(options.session,()=>activateResearchBundle(options,verified));
+}
+
+function activateResearchBundle({expected,install,session,probe},{root,manifest,entry}){
   const saved=join(session,'session.json');
   if(existsSync(saved)){
     const previous=JSON.parse(readFileSync(saved));
@@ -70,9 +87,9 @@ export function applyResearchBundle({bundle,expected,install,session,probe}){
     copyFileSync(join(root,'research-release.json'),join(stage,'research-release.json'));
     inspectResearchBundle(stage,expected);
     probe(join(stage,entry),session);
-    if((existsSync(join(session,'supervisor.lock'))||existsSync(join(session,'research.lock'))))throw Error('Research restarted during the update.');
+    if(existsSync(join(session,'supervisor.lock')))throw Error('Research restarted during the update.');
     renameSync(stage,destination);installed=true;
-    writeFileSync(next,JSON.stringify({version:manifest.version,entry:join(destination,entry),catalogHash:manifest.catalogHash,rulesHash:manifest.rulesHash,manifestSha256:expected,previous},null,2)+'\n',{flag:'wx'});
+    writeFileSync(next,JSON.stringify({version:manifest.version,entry:join(destination,entry),catalogHash:manifest.catalogHash,rulesHash:manifest.rulesHash,manifestSha256:expected,previous},null,2)+'\n',{flag:'wx',flush:true});
     renameSync(next,marker);activated=true;
   }finally{
     if(installed&&!activated)rmSync(destination,{recursive:true,force:true});
@@ -94,24 +111,25 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
       console.log('Package verified and selected. The previous program and checkpoint are retained.');
     }else if(command==='rollback'&&bundle&&expected){
       const installRoot=resolve(bundle),sessionRoot=resolve(expected);
-      if(existsSync(join(sessionRoot,'research.lock'))||existsSync(join(sessionRoot,'supervisor.lock')))throw Error('Stop research before rolling back.');
-      const marker=join(installRoot,'active-research.json'),saved=JSON.parse(readFileSync(marker));
-      if(!saved.previous){
-        renameSync(marker,join(installRoot,'.retained-'+randomUUID()+'.json'));
-        console.log('The original launcher is selected. Research progress is retained.');
-      }else{
-        const previous=saved.previous;
-        if(previous.manifestSha256)inspectResearchBundle(dirname(dirname(dirname(previous.entry))),previous.manifestSha256);
-        else if(!existsSync(previous.entry))throw Error('Previous program files are unavailable.');
-        const tmp=join(installRoot,'.restore-'+randomUUID()+'.json');
-        writeFileSync(tmp,JSON.stringify(previous,null,2)+'\n',{flag:'wx',flush:true});
-        renameSync(tmp,marker);
-      }
+      withIdleSession(sessionRoot,()=>{
+        const marker=join(installRoot,'active-research.json'),saved=JSON.parse(readFileSync(marker));
+        if(!saved.previous){
+          renameSync(marker,join(installRoot,'.retained-'+randomUUID()+'.json'));
+          console.log('The original launcher is selected. Research progress is retained.');
+        }else{
+          const previous=saved.previous;
+          if(previous.manifestSha256)inspectResearchBundle(dirname(dirname(dirname(previous.entry))),previous.manifestSha256);
+          else if(!existsSync(previous.entry))throw Error('Previous program files are unavailable.');
+          const tmp=join(installRoot,'.restore-'+randomUUID()+'.json');
+          writeFileSync(tmp,JSON.stringify(previous,null,2)+'\n',{flag:'wx',flush:true});
+          renameSync(tmp,marker);
+        }
+      });
     }else if(command==='latest'){
       const here=fileURLToPath(new URL('../../research-program.json',import.meta.url));
       const marker=expected&&join(resolve(expected),'active-research.json');
       const current=marker&&existsSync(marker)?JSON.parse(readFileSync(marker)).version:JSON.parse(readFileSync(here)).version;
-      const url=bundle||'https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-approved-pool-dec10/research-channel/latest.json';
+      const url=bundle||'https://raw.githubusercontent.com/Sonjuwan/card-duel/codex/ai-autonomous-handoff/research-channel/latest.json';
       const response=await fetch(url,{signal:AbortSignal.timeout(10000)});
       if(!response.ok)throw Error('Research update channel unavailable: HTTP '+response.status);
       const info=await response.json();

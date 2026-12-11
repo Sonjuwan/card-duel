@@ -1,0 +1,46 @@
+name: Autonomous research Windows handoff
+on:
+  push:
+    branches: [codex/ai-autonomous-handoff]
+    paths:
+      - 'apps/cli/research-*'
+      - 'research-channel/**'
+      - 'scripts/verify-autonomous-research.mjs'
+      - '.github/workflows/autonomous-research-windows.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  handoff:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install browser test tooling
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npx playwright install chromium
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify and extract the distributed packages
+        shell: pwsh
+        run: |
+          $channel = Get-Content research-channel/latest.json -Raw | ConvertFrom-Json
+          $zip = "research-channel/Wayrune-AI-Research-$($channel.version).zip"
+          if ((Get-FileHash $zip).Hash.ToLowerInvariant() -ne $channel.zipSha256) { throw 'ZIP hash mismatch' }
+          Expand-Archive $zip windows-bundle
+          if ((Get-FileHash windows-bundle/research-release.json).Hash.ToLowerInvariant() -ne $channel.manifestSha256) { throw 'Manifest hash mismatch' }
+          Expand-Archive research-channel/Wayrune-AI-Research-1.0.1.zip legacy-bundle
+      - name: Verify evidence routing
+        run: node --test apps/server/test/research-planner.test.ts apps/server/test/research-update.test.mjs
+      - name: Start once in the packaged dashboard and verify saved recovery
+        run: node scripts/verify-autonomous-research.mjs windows-bundle windows-evidence legacy-bundle
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wayrune-windows-autonomous-handoff
+          path: windows-evidence/

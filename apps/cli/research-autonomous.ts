@@ -1,0 +1,281 @@
+import {randomInt} from 'node:crypto';
+import {closeSync,existsSync,mkdirSync,openSync,readFileSync,readdirSync,unlinkSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {setImmediate} from 'node:timers/promises';
+import type {Deck,DeckStyle,HeroClass} from '../../packages/engine/src/index.ts';
+import {checkResearchDeck,hash,readPool,researchDeck} from './research-pool.ts';
+import type {ResearchPool} from './research-pool.ts';
+import {runResearchMatch,settings} from './research-match.ts';
+import type {Arm} from './research-match.ts';
+import {analyze,compare} from './research-evidence.ts';
+import type {Batch,Match} from './research-evidence.ts';
+import {atomic,selectPool} from './research-session.ts';
+import {candidates,captions,choose,gate,judge,source} from './research-planner.ts';
+import type {Decision,Finding} from './research-planner.ts';
+
+const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
+const allStyles=['aggression','synergy','control','legendary'] as const;
+const homeHeroes=['hunter','druid','priest','warlock'] as const;
+const awayHeroes=['rogue','paladin','warrior','mage'] as const;
+const transposedHeroes=['shaman','hunter','mage','paladin'] as const;
+const scienceVersion=1;
+const density={baseline:1,replay:2,extend:4,deck:2,cross:2,transfer:4,independent:16};
+const forecastMicros=2_000_000; // Conservative allowance, actual use governs stopping.
+const gameVersion='v0.407.0';
+export const defaultBudget={minutes:120,cpuMinutes:60,experiments:8};
+export type Budget=typeof defaultBudget;
+type Fixture={seed:number;style:string;deck:Deck;opponent:Deck;variant?:Deck};
+type Plan={version:number;id:string;parentId:string|null;source:string;hash:string;decision:Decision;createdAt:string;
+  pool:{id:string;catalogHash:string;rosterHash:string;rulesHash:string;policyHash:string}; fixture:Fixture[];
+  cells:{cell:string;arm:Arm;useVariant:boolean}[];mode:'development'|'independent';baseline:'A';opponent:'A';
+  settings:typeof settings;gate:typeof gate;stopConditions:readonly string[];expectedGames:number;expectedCpuMicros:number;
+  previousJournal?:string; replay?:{parent:string;game:number};};
+type Summary=Finding & {id:string;parentId:string|null;planHash:string;journalHash:string;endedAt:string;startedAt:string;
+  decision:Decision;newGames:number;reused:number;cpuMicros:number;elapsedMs:number;verdict:string;policy:'A';
+  firstChange:Match['firstDifference']|null;crossInteraction:number|null;replay:unknown;};
+type Campaign={seedRoot:number;version:number;pool:Plan['pool'];runner:string};
+const threadCpu=(start:NodeJS.CpuUsage)=>{const used=process.threadCpuUsage(start);return used.user+used.system;};
+const poolIdentity=(pool:ResearchPool)=>({id:pool.id,catalogHash:pool.info.catalogHash,rosterHash:pool.info.rosterHash,
+  rulesHash:pool.info.rulesHash,policyHash:pool.info.policyHash});
+function runnerIdentity(){
+  const names=['research-match.ts','research-planner.ts','research-evidence.ts','research-autonomous.ts','research-pool.ts'];
+  return hash(Buffer.concat(names.map(name=>readFileSync(new URL(name,import.meta.url)))));
+}
+function savedFolder(root:string,id:string){return join(root,'environments',id);}
+function workFolder(root:string,id:string){return join(savedFolder(root,id),'autonomous');}
+function paths(root:string,id:string){
+  const folder=savedFolder(root,id);
+  return {catalog:join(folder,'catalog.json'),roster:join(folder,'roster.json')};
+}
+function requireBudget(b:Budget){
+  for(const [value,max] of [[b.minutes,1440],[b.cpuMinutes,1440],[b.experiments,30]])
+    if(!Number.isSafeInteger(value)||value<1||value>max)throw Error('자원 한도는 화면에 표시된 범위의 정수여야 합니다.');
+}
+function pickFixtures(pool:ResearchPool,campaign:Campaign,index:number,decision:Decision,parents:Plan[],ready:Deck[]){
+  const repeat=density[decision.kind];
+  const reuse=decision.kind==='extend'||decision.kind==='replay';
+  const fresh=decision.kind==='transfer'||decision.kind==='independent';
+  const prior=parents.flatMap(p=>p.fixture);
+  const deckCode=(deck:Deck)=>hash(JSON.stringify([deck.heroClass,[...deck.cards].sort()]));
+  const possibleDecks=new Set(prior.flatMap(f=>[f.deck,f.opponent,f.variant].flatMap(deck=>deck?[deckCode(deck)]:[])));
+  const deck=(hero:HeroClass,style:DeckStyle,seed:number,exclude?:Deck)=>{
+    for(let attempt=0;attempt<256;attempt++){
+      const result=researchDeck(pool,hero,style,seed+attempt*17239);
+      if(exclude&&deckCode(result)===deckCode(exclude))continue;
+      if(decision.kind!=='independent'||!possibleDecks.has(deckCode(result)))return result;
+    }
+    throw Error('개발에 사용하지 않은 독립 덱을 편성하지 못했습니다.');
+  };
+  const seedAt=(offset:number)=>((campaign.seedRoot+Math.imul(index*16384+offset+1,2654435761))>>>0);
+  const fixtures=allStyles.flatMap((style,i)=>allStyles.flatMap((enemy,j)=>{
+    const name=style+'/'+enemy;
+    if(decision.scope.length&&!decision.scope.includes(name))return [];
+    const earlier=reuse?parents.findLast(p=>p.mode==='development'&&p.fixture.some(f=>f.style===name))?.fixture.find(f=>f.style===name)
+      :decision.kind==='cross'?parents.findLast(p=>p.decision.kind==='deck'&&p.decision.candidate===decision.candidate)?.fixture.find(f=>f.style===name)
+      :undefined;
+    const family=fresh?transposedHeroes:homeHeroes;
+    const original=earlier?.deck??deck(family[i],style,seedAt(i*37+1000));
+    const opponent=earlier?.opponent??deck(fresh?homeHeroes[j]:awayHeroes[j],enemy,seedAt(j*41+2000));
+    const variant=decision.kind==='deck'||decision.kind==='cross'
+      ?earlier?.variant??deck(original.heroClass,style,seedAt(i*137+3000),original):undefined;
+    return Array.from({length:repeat},(_,n)=>({style:name,seed:seedAt((i*4+j)*1024+n),deck:original,opponent,variant}));
+  }));
+  if(decision.kind==='baseline'&&ready.length>=2)fixtures.push({style:'inherited',seed:seedAt(31),
+    deck:ready[0],opponent:ready[1],variant:undefined});
+  const oldSeeds=new Set(prior.map(row=>row.seed));
+  if(new Set(fixtures.map(row=>row.seed)).size!==fixtures.length||fixtures.some(row=>oldSeeds.has(row.seed)))
+    throw Error('기존 실험과 새 대진 시드가 겹칩니다.');
+  return fixtures;
+}
+function plansIn(work:string):Plan[]{
+  if(!existsSync(work))return [];
+  return readdirSync(work).filter(name=>/^study-\d{4}$/.test(name)&&existsSync(join(work,name,'plan.json'))).sort()
+    .map(name=>{
+      const plan=read<Plan>(join(work,name,'plan.json'));
+      const {hash:stored,...frozen}=plan;
+      if(plan.id!==name||hash(JSON.stringify(frozen))!==stored)throw Error('실험 동결 해시가 다릅니다.');
+      return plan;
+    });
+}
+function namedCells(decision:Decision):Plan['cells']{
+  if(decision.kind==='deck')return [{cell:'S00',arm:'A',useVariant:false},{cell:'S10',arm:'A',useVariant:true}];
+  if(decision.kind==='cross')return [
+    {cell:'S00',arm:'A',useVariant:false},{cell:'S10',arm:'A',useVariant:true},
+    {cell:'S01',arm:decision.candidate,useVariant:false},{cell:'S11',arm:decision.candidate,useVariant:true}];
+  return (decision.kind==='baseline'?['A',...candidates]:['A',decision.candidate]).map(arm=>({cell:arm,arm:arm as Arm,useVariant:false}));
+}
+function jobsFor(plan:Plan){
+  return plan.fixture.flatMap((fixture,group)=>([0,1] as const).flatMap(seat=>plan.cells.map((_,i)=>{
+    const cell=plan.cells[(i+seat+(fixture.seed%plan.cells.length))%plan.cells.length];
+    return {fixture,group,seat,...cell,key:hash(JSON.stringify([plan.hash,fixture.seed,seat,cell.cell]))};
+  })));
+}
+type Job=ReturnType<typeof jobsFor>[number];
+const gameName=(i:number)=>String(i).padStart(6,'0')+'.json';
+function gameRows(folder:string,jobs:Job[]){
+  const names=readdirSync(folder).filter(name=>/^\d{6}\.json$/.test(name)).sort();
+  return names.map((name,index)=>{
+    const row=read<Match>(join(folder,name));
+    const job=jobs[index];
+    if(name!==gameName(index)||!job||row.key!==job.key||row.seed!==job.fixture.seed||row.arm!==job.arm||row.seat!==job.seat||row.cell!==job.cell)
+      throw Error('이미 저장한 경기 키 또는 순서가 다릅니다.');
+    return row;
+  });
+}
+const journalHash=(rows:Match[])=>hash(rows.map(row=>JSON.stringify(row)+'\n').join(''));
+const sum=(numbers:number[])=>numbers.reduce((a,b)=>a+b,0);
+const progressFile=(work:string)=>join(work,'progress.json');
+
+function summarize(plan:Plan,rows:Match[],reused:number,extra:unknown):Summary{
+  const jobs=jobsFor(plan),batches:Batch[]=plan.fixture.map(({style,seed})=>({seed,style,matches:[]}));
+  rows.forEach((row,index)=>batches[jobs[index].group].matches.push(row));
+  const sealed=plan.mode==='independent';
+  const comparable=batches.filter(batch=>batch.style!=='inherited');
+  const cross=plan.decision.kind==='cross';
+  const evaluations=plan.decision.kind==='baseline'?candidates:[plan.decision.candidate];
+  const evidence=plan.decision.kind==='deck'?[]:evaluations.map(c=>analyze(comparable,c,cross?'S01':c,cross?'S00':'A',sealed));
+  const deckEffect=plan.decision.kind==='deck'||cross?compare(comparable,'S10','S00'):null;
+  const crossGroups=cross?comparable.map(batch=>({...batch,matches:batch.matches.map(row=>{
+    const other=batch.matches.find(m=>m.seat===row.seat&&m.cell===(row.cell==='S11'?'S10':'S00'));
+    return row.cell==='S11'||row.cell==='S01'?{...row,score:row.score===null||other?.score==null?null:(row.score-other.score+1)/2}:row;
+  })})):null;
+  const interaction=crossGroups?compare(crossGroups,'S11','S01').delta:null;
+  const verdict=sealed?judge(evidence[0]):'미판정 · 기준 A 유지';
+  return {kind:plan.decision.kind,candidate:plan.decision.candidate,id:plan.id,parentId:plan.parentId,planHash:plan.hash,
+    journalHash:journalHash(rows),startedAt:plan.createdAt,endedAt:new Date().toISOString(),decision:plan.decision,newGames:rows.length-reused,reused,
+    cpuMicros:sum(rows.map(row=>row.cpuSpent)),elapsedMs:sum(rows.map(row=>row.elapsedMs)),verdict,policy:'A',evidence,deckEffect,
+    firstChange:rows.find(row=>row.firstDifference)?.firstDifference??null,crossInteraction:interaction===null?null:interaction*2,replay:extra};
+}
+function nextDecision(plan:Plan|undefined,results:Summary[]){
+  const previous=results.at(-1);
+  // A deck-only test retains the last measured policy evidence for routing.
+  const input=previous?.kind==='deck'?{...previous,evidence:results.filter(r=>r.evidence.length&&r.kind!=='independent').at(-1)?.evidence??[]}:previous;
+  return input&&!plan?undefined:choose(input,results);
+}
+export function autonomousStatus(root:string){
+  const pointer=join(root,'active-pool.json');
+  if(!existsSync(pointer))return {program:readPool().info.programVersion,approved:readPool().info,state:'준비',history:[]};
+  const {id}=read<{id:string}>(pointer),work=workFolder(root,id);
+  const info=read<{info:ResearchPool['info']}>(join(savedFolder(root,id),'environment.json')).info;
+  const progress=existsSync(progressFile(work))?read<Record<string,unknown>>(progressFile(work)):undefined;
+  const history=plansIn(work).flatMap(plan=>existsSync(join(work,plan.id,'result.json'))?[read<Summary>(join(work,plan.id,'result.json'))]:[]);
+  const latest=history.at(-1);
+  const locked=existsSync(join(root,'research.lock'));
+  const state=(!locked&&progress?.state==='실행 중')?'저장 후 재개 대기':progress?.state??'준비';
+  return {program:readPool().info.programVersion,approved:info,active:id,gameVersion,state,running:locked,progress,
+    latest,history,next:progress?.state==='완료'?null:progress?.next};
+}
+
+export async function runAutonomous(root:string,budget:Budget=defaultBudget){
+  requireBudget(budget);
+  mkdirSync(root,{recursive:true});
+  const lock=join(root,'research.lock'),stop=join(root,'stop.flag'),lease=openSync(lock,'wx');
+  const requestStop=()=>writeFileSync(stop,'stop\n',{flush:true});
+  process.once('SIGTERM',requestStop);process.once('SIGINT',requestStop);
+  try{
+    writeFileSync(lease,String(process.pid),{flush:true});
+    if(existsSync(stop))unlinkSync(stop);
+    const bundled=readPool(),pointer=join(root,'active-pool.json');
+    const previous=existsSync(pointer)?read<{id:string}>(pointer).id:undefined;
+    const selected=previous?readPool(paths(root,previous)):bundled;
+    const pool=selected.id===previous||!previous?selected:bundled;
+    if(pool.info.activeCards!==403)throw Error('이 실행기는 승인 403종 연구 환경에서 실행됩니다.');
+    const saved=selectPool(root,pool,undefined,undefined,true);
+    const ready=Object.values(saved.decks).filter(item=>item.state==='ready').map(item=>item.deck);
+    const work=workFolder(root,pool.id);
+    mkdirSync(work,{recursive:true});
+    const config=join(work,'campaign.json');
+    if(!existsSync(config))atomic(config,{version:scienceVersion,pool:poolIdentity(pool),seedRoot:randomInt(1,0x100000000),runner:runnerIdentity()} satisfies Campaign);
+    const campaign=read<Campaign>(config);
+    if(campaign.version!==scienceVersion||campaign.runner!==runnerIdentity()||JSON.stringify(campaign.pool)!==JSON.stringify(poolIdentity(pool)))
+      throw Error('실험 코드가 달라졌습니다. 원장을 이어가려면 이전 프로그램으로 돌아가세요.');
+    const start=performance.now(),cpu=process.threadCpuUsage();
+    const remaining=()=>({minutes:Math.max(0,budget.minutes-(performance.now()-start)/60_000),
+      cpuMinutes:Math.max(0,budget.cpuMinutes-threadCpu(cpu)/60_000_000)});
+    const stopReason=()=>existsSync(stop)?'사용자 요청':remaining().minutes===0?'경과 시간 한도':remaining().cpuMinutes===0?'CPU 한도':null;
+    let completed=0;
+    for(;;){
+      const plans=plansIn(work);
+      const reports=plans.flatMap(plan=>existsSync(join(work,plan.id,'result.json'))?[read<Summary>(join(work,plan.id,'result.json'))]:[]);
+      if(reports.some((report,index)=>report.id!==plans[index]?.id||report.planHash!==plans[index].hash))
+        throw Error('완료 결과와 동결 계획의 순서가 다릅니다.');
+      const previousPlan=plans.at(-1),parent=reports.at(-1);
+      let plan=plans[reports.length];
+      const next=plan?.decision??nextDecision(previousPlan,reports);
+      const reason=stopReason()??(completed>=budget.experiments?'이번 실행의 실험 한도':null);
+      if(reason||!next){
+        atomic(progressFile(work),{state:next?'저장됨':'완료',reason:reason??'승인 범위에 추가 후보가 없습니다.',
+          policy:'A',completed,next,remaining:remaining(),current:plan?.id,latest:parent?.id,
+          ...(plan?{stored:readdirSync(join(work,plan.id,'games')).filter(n=>/^\d{6}\.json$/.test(n)).length,total:plan.expectedGames}:{})});
+        return;
+      }
+      if(!plan){
+        const fixture=pickFixtures(pool,campaign,plans.length,next,plans,ready);
+        const cells=namedCells(next),id='study-'+String(plans.length+1).padStart(4,'0');
+        const expectedGames=fixture.length*cells.length*2;
+        let replayIndex=-1;
+        if(next.kind==='replay'&&previousPlan){
+          const earlier=jobsFor(previousPlan);
+          const rows=gameRows(join(work,previousPlan.id,'games'),earlier);
+          const eligible=(job:Job)=>job.arm===next.candidate&&next.scope.includes(job.fixture.style);
+          replayIndex=earlier.findIndex((job,index)=>eligible(job)&&rows[index].firstDifference);
+          if(replayIndex===-1)replayIndex=earlier.findIndex(eligible);
+        }
+        const frozen={version:scienceVersion,id,parentId:parent?.id??null,source,decision:next,createdAt:new Date().toISOString(),
+          pool:campaign.pool,fixture,cells,mode:next.kind==='independent'?'independent':'development',
+          baseline:'A',opponent:'A',settings,gate,expectedGames,expectedCpuMicros:expectedGames*forecastMicros,
+          stopConditions:['사용자 저장 중지','경과 시간 한도','CPU 한도','이번 실행의 실험 한도'],
+          previousJournal:parent?.journalHash,
+          ...(replayIndex>=0&&previousPlan?{replay:{parent:previousPlan.id,game:replayIndex}}:{})} as const;
+        plan={...frozen,hash:hash(JSON.stringify(frozen))};
+        mkdirSync(join(work,id,'games'),{recursive:true});
+        atomic(join(work,id,'plan.json'),plan);
+      }
+      const stage=join(work,plan.id),folder=join(stage,'games'),jobs=jobsFor(plan);
+      const rows=gameRows(folder,jobs),reused=rows.length;
+      let replay:unknown;
+      const replayFile=join(stage,'replay.json');
+      if(existsSync(replayFile))replay=read(replayFile);
+      else if(plan.replay&&!stopReason()){
+        const origin=plans.find(item=>item.id===plan.replay!.parent);
+        if(!origin)throw Error('원래 장면의 계획을 찾을 수 없습니다.');
+        const originalJobs=jobsFor(origin),original=originalJobs[plan.replay.game];
+        const originalMatch=read<Match>(join(work,origin.id,'games',gameName(plan.replay.game)));
+        const result=runResearchMatch(pool,original.fixture.seed,original.useVariant?original.fixture.variant!:original.fixture.deck,
+          original.fixture.opponent,original.seat,original.arm,undefined,true);
+        if(originalMatch.key!==original.key||JSON.stringify(result.firstDifference)!==JSON.stringify(originalMatch.firstDifference)
+            ||result.score!==originalMatch.score)throw Error('재생 장면의 실제 행동이나 승점이 저장 근거와 다릅니다.');
+        replay={parentId:origin.id,gameKey:original.key,seed:result.seed,seat:result.seat,decision:result.firstDifference??null,score:result.score,
+          recordedAt:new Date().toISOString(),countedAsNewGame:false};
+        atomic(replayFile,replay);
+      }
+      const checkpoint=(state:string,reason?:string)=>atomic(progressFile(work),{state,reason,
+        current:plan.id,caption:captions[plan.decision.kind],source:plan.decision,parent:plan.parentId,
+        latest:parent?.id, next:plan.decision,stored:rows.length,total:jobs.length,reused,remaining:remaining(),
+        nextGame:jobs[rows.length]?.key,completeGroups:Math.floor(rows.length/(plan.cells.length*2)),
+        expectedCpuMicros:plan.expectedCpuMicros,stopConditions:plan.stopConditions,updatedAt:new Date().toISOString()});
+      checkpoint('실행 중');
+      for(let i=rows.length;i<jobs.length;i++){
+        const reason=stopReason();
+        if(reason){checkpoint('저장됨',reason);return;}
+        const job=jobs[i],startCpu=process.threadCpuUsage(),startWall=performance.now();
+        const deck=job.useVariant?job.fixture.variant!:job.fixture.deck;
+        checkResearchDeck(pool,deck);
+        const result=runResearchMatch(pool,job.fixture.seed,deck,job.fixture.opponent,job.seat,job.arm,undefined,true);
+        const row={...result,key:job.key,cell:job.cell,cpuSpent:threadCpu(startCpu),elapsedMs:performance.now()-startWall};
+        atomic(join(folder,gameName(i)),row);
+        rows.push(row);
+        checkpoint('실행 중');
+        await setImmediate();
+      }
+      const result=summarize(plan,rows,reused,replay);
+      atomic(join(stage,'result.json'),result);
+      completed++;
+      atomic(progressFile(work),{state:'저장됨',latest:plan.id,policy:'A',stored:rows.length,total:jobs.length,
+        verdict:result.verdict,next:nextDecision(plan,[...reports,result]),remaining:remaining()});
+    }
+  }finally{
+    process.off('SIGTERM',requestStop);process.off('SIGINT',requestStop);
+    closeSync(lease);unlinkSync(lock);
+  }
+}

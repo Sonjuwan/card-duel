@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
+  "version": "1.1.0",
   "changes": [
-    "D414 403-card approved starting pool and separate patch environments",
-    "D409 separate role, sampled draw, fixed-policy deck and crossed comparisons",
-    "Saved stop, resume, failure recovery and manually selected versions",
-    "Baseline-first patch runs and direct remeasurement of legal inherited decks"
+    "One-start local research, with result-driven decisions and sealed validation",
+    "Browser dashboard, bounded runtime and saved stop",
+    "Approved v0.38.0 403-card research pool with D421",
+    "Versioned local ledgers, fixed deck/policy comparisons and verified update rollback"
   ]
 }

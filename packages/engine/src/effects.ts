@@ -307,7 +307,10 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='protectMinionsThisTurn')requireRule(context==='spell','일시 피해 보호는 주문 효과로만 지원합니다.');
     else if(e.kind==='copyEnemyCard')requireRule((e.zone==='hand'||e.zone==='deck')&&integer(e.count,1,10)&&[e.collectibleOnly,e.distinct,e.minionOnly].every(v=>v===undefined||typeof v==='boolean')&&(e.discountLarge===undefined||integer(e.discountLarge,0,10)),'잘못된 카드 복사 설정');
     else if(e.kind==='summon') requireRule(typeof e.cardId==='string'&&Object.hasOwn(catalog,e.cardId)&&catalog[e.cardId].kind==='minion'&&integer(e.count,1,7)&&(e.limit===undefined||integer(e.limit,1,7))&&(e.countMax===undefined||integer(e.countMax,e.count as number,7))&&(e.plus===undefined||integer(e.plus,0,7))&&(e.divisor===undefined||integer(e.divisor,1,10))&&(e.keyword===undefined||KEYWORDS.some(k=>k===e.keyword))&&(e.inheritAttack===undefined||typeof e.inheritAttack==='boolean')&&(e.temporaryTaunt===undefined||typeof e.temporaryTaunt==='boolean')&&(e.attack===undefined||integer(e.attack,0,100))&&(e.health===undefined||integer(e.health,1,100))&&(e.side===undefined||e.side==='friendly'||e.side==='enemy')&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe))&&(e.per===undefined||['enemyMinions','sourceAttack','missingHeroHealth','friendlyShields','deployedTypes','spellsPlayed'].some(k=>k===e.per)),'잘못된 소환 카드 또는 개수');
-    else if(e.kind==='summonUniqueRandom'||e.kind==='summonRandom') requireRule(Array.isArray(e.cardIds)&&e.cardIds.length>0&&e.cardIds.length<=20&&e.cardIds.every(id=>typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].kind==='minion')&&new Set(e.cardIds).size===e.cardIds.length,'잘못된 무작위 소환 카드');
+    else if(e.kind==='summonUniqueRandom'||e.kind==='summonRandom') {
+      requireRule(Array.isArray(e.cardIds)&&e.cardIds.length>0&&e.cardIds.length<=20&&e.cardIds.every(id=>typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].kind==='minion')&&new Set(e.cardIds).size===e.cardIds.length,'잘못된 무작위 소환 카드');
+      if(e.kind==='summonRandom'&&e.count!==undefined)requireRule(integer(e.count,1,Math.min(RULES.maxBoard,e.cardIds.length)),'잘못된 무작위 소환 수');
+    }
     else if(e.kind==='equip') requireRule(integer(e.attack,0,100)&&integer(e.durability,1,100)&&(e.cardId===undefined||typeof e.cardId==='string'&&catalog[e.cardId]?.kind==='weapon'),'잘못된 무기 수치');
     else if(e.kind==='nextSecretFree'||e.kind==='destroyEnemySecrets')requireRule(context==='spell'||context==='battlecry','잘못된 비밀 조작 효과');
     else if(['redirectAttackRandom','copyEventMinion','reviveEventMinion','reflectDamage'].some(k=>k===e.kind))requireRule(context==='secret','비밀 전용 효과입니다.');
@@ -1089,7 +1092,20 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         break;
       }
       case 'summonUniqueRandom':{const options=uniqueSummonChoices(s,ctx.owner,e.cardIds);if(options.length){const m=summonNear(options[Math.floor(random(s)*options.length)]);if(m&&e.buff){m.attack+=e.buff.attack;m.health+=e.buff.health;m.maxHealth+=e.buff.health;}}break;}
-      case 'summonRandom':{const choices=randomPool(e.cardIds);if(choices.length)summonNear(choices[Math.floor(random(s)*choices.length)]);break;}
+      case 'summonRandom':{
+        const pool=randomPool(e.cardIds);
+        if(e.count===undefined){
+          if(pool.length)summonNear(pool[Math.floor(random(s)*pool.length)]);
+          break;
+        }
+        const choices=[...pool];
+        const count=Math.min(e.count,choices.length,RULES.maxBoard-boardSize(s,ctx.owner));
+        for(let i=0;i<count;i++){
+          const [cardId]=choices.splice(Math.floor(random(s)*choices.length),1);
+          summonNear(cardId);
+        }
+        break;
+      }
       case 'equip':{const w=e.cardId?s.catalog[e.cardId]:undefined;p.weapon={attack:w?.kind==='weapon'?w.attack:e.attack,durability:w?.kind==='weapon'?w.durability:e.durability,...(e.cardId?{cardId:e.cardId}:{})};ops.weaponEquipped(ctx.owner);break;}
       case 'duelFromDeck':{
         const deploy=(owner:PlayerId):Character|undefined=>{

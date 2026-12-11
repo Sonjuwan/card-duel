@@ -9,7 +9,7 @@ import {checkResearchDeck,hash,policyHash,readPool,rulesHash} from './research-p
 import type {ResearchPool} from './research-pool.ts';
 
 const read=<T>(path:string):T=>JSON.parse(readFileSync(path,'utf8'));
-function atomic(path:string,data:unknown){
+export function atomic(path:string,data:unknown){
   const stage=path+'.'+randomUUID()+'.tmp';
   writeFileSync(stage,JSON.stringify(data,null,2)+'\n',{flag:'wx',flush:true});
   renameSync(stage,path);
@@ -23,8 +23,8 @@ const load=(root:string,id:string)=>read<Env>(join(dir(root,id),'environment.jso
 const pathFor=(folder:string)=>({catalog:join(folder,'catalog.json'),roster:join(folder,'roster.json')});
 const current=(root:string)=>existsSync(join(root,'active-pool.json'))?read<{id:string}>(join(root,'active-pool.json')).id:undefined;
 
-export function selectPool(root:string,pool:ResearchPool,inventory?:Inventory,source?:string){
-  if(existsSync(join(root,'research.lock')))throw Error('Stop research before changing the active card environment.');
+export function selectPool(root:string,pool:ResearchPool,inventory?:Inventory,source?:string,underLease=false){
+  if(!underLease&&existsSync(join(root,'research.lock')))throw Error('Stop research before changing the active card environment.');
   const previous=current(root),folder=dir(root,pool.id),paths=pathFor(folder);
   const previousEnv=previous?load(root,previous):undefined;
   const priorFiles=previousEnv?pathFor(dir(root,previousEnv.id)):undefined;
@@ -166,11 +166,16 @@ export function sessionStatus(root:string){
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [command,session='wayrune-research-session',first,second,inventory]=process.argv.slice(2),root=resolve(session);
   try{
-    if(command==='status')console.log(JSON.stringify(sessionStatus(root),null,2));
+    if(command==='status'){
+      const {autonomousStatus}=await import('./research-autonomous.ts');
+      console.log(JSON.stringify(autonomousStatus(root),null,2));
+    }
     else if(command==='start'){
-      const batch=Number(first??4),limit=Number(second??Infinity);
-      if(!Number.isSafeInteger(batch)||batch<=0||!(limit===Infinity||Number.isSafeInteger(limit)&&limit>0))throw Error('Invalid batch limit.');
-      await runSession(root,batch,limit);
+      const {runAutonomous,defaultBudget}=await import('./research-autonomous.ts');
+      await runAutonomous(root,{
+        minutes:Number(first??defaultBudget.minutes),cpuMinutes:Number(second??defaultBudget.cpuMinutes),
+        experiments:Number(inventory??defaultBudget.experiments),
+      });
     }else if(command==='stop'){mkdirSync(root,{recursive:true});writeFileSync(join(root,'stop.flag'),'stop\n',{flush:true});}
     else if(command==='recover')console.log(recoverLock(join(root,'research.lock')));
     else if(command==='select'){
