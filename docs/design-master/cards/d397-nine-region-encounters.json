@@ -24,7 +24,7 @@
           "angry_chicken",
           "young_priestess",
           "elite_tauren_chieftain",
-          "knife_juggler"
+          "hogger"
         ],
         "epic": [
           "wr1_toll_ringer",
@@ -32,7 +32,7 @@
           "hungry_crab"
         ],
         "legendary": [
-          "hogger",
+          "knife_juggler",
           "leeroy_jenkins"
         ]
       }
@@ -226,11 +226,11 @@
         ],
         "epic": [
           "big_game_hunter",
-          "blood_knight",
+          "the_black_knight",
           "banner_captain"
         ],
         "legendary": [
-          "the_black_knight",
+          "blood_knight",
           "malygos"
         ]
       }
@@ -260,10 +260,10 @@
         "epic": [
           "sea_giant",
           "captains_parrot",
-          "quest_adventurer"
+          "harrison_jones"
         ],
         "legendary": [
-          "harrison_jones",
+          "quest_adventurer",
           "ragnaros"
         ]
       }
@@ -3713,5 +3713,5 @@
       }
     }
   ],
-  "rarityRevision": "D458"
+  "rarityRevision": "D461"
 }
