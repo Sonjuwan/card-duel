@@ -152,3 +152,38 @@ test('opponent sampling cache preserves fixed-node ranking and never shares muta
   }
   assert.deepEqual(view,original);
 });
+
+test('timed removal research checks lasting value in the end-turn fallback',()=>{
+  const approved=createCatalog(JSON.parse(readFileSync(new URL('../../../data/cards/v0.38.0.json',import.meta.url),'utf8')));
+  let state=createGame(approved,[starterDeck(approved,'mage'),starterDeck(approved,'warlock')],{seed:113,firstPlayer:1});
+  state=applyAction(state,0,{type:'mulligan',replace:[]});
+  state=applyAction(state,1,{type:'mulligan',replace:[]});
+  const owner=state.players[1];
+  owner.mana=1;
+  owner.heroPowerUsed=true;
+  owner.hand=[{instanceId:'expiring',cardId:'overpower'}];
+  owner.board=[{...minion('spent',2,2),attacksRemaining:0}];
+  const options={nodeLimit:36,responseLimit:0,policyVersion:2,endTurnD421:true,
+    research:{visibleOpponentStartClear:true,visibleOwnEndBoard:'timed'}} as const;
+  const candidate={...options,research:{...options.research,timedRemovalFallback:true}};
+  const view=getPlayerView(state,1);
+  assert.equal(rankBotActions(view,approved,1,25,{...options,endTurnD421:false})[0].type,'endTurn');
+  assert.equal(rankBotActions(view,approved,1,25,options)[0].type,'playCard');
+  assert.deepEqual(rankBotActions(view,approved,1,25,candidate)[0],{type:'endTurn'});
+
+  const alias='equivalent_end_removal';
+  const renamed={...approved,[alias]:{...approved.overpower,id:alias,name:'동일한 턴 종료 제거 효과'}};
+  owner.hand[0].cardId=alias;
+  state.players[0].hand.reverse();
+  state.players[0].deck.reverse();
+  state.rng^=8744137;
+  assert.deepEqual(rankBotActions(getPlayerView(state,1),renamed,1,25,candidate),
+    rankBotActions(view,approved,1,25,candidate));
+
+  owner.hand[0].cardId='overpower';
+  owner.board=[{...minion('spent',1,1),cardId:'plague_gnome',attacksRemaining:0}];
+  state.players[0].health=2;
+  const lethal=rankBotActions(getPlayerView(state,1),approved,1,25,candidate)[0];
+  assert.equal(lethal.type,'playCard');
+  assert.equal(applyAction(applyAction(state,1,lethal),1,{type:'endTurn'}).winner,1);
+});
