@@ -102,5 +102,56 @@
     "id": "forked_bolt",
     "status": "CONFIRMED",
     "specification": "1코. 서로 다른 무작위 적 하수인 둘에게 각각 피해 2를 줍니다. 과부하 (1)."
+  },
+  "v0411Implementation": {
+    "T194": {
+      "decisions": [
+        "D450",
+        "D451"
+      ],
+      "verification": "아홉 쌍의 기본·오리지널 배치, 각 직업의 등급별 장수, 30장 기본 덱, 사제의 마음의 눈 사양 유지와 기존 슬롯의 기본 카드 보유 승계를 확인했다. 확정된 두 주문만 효과를 변경했다.",
+      "gameVersion": "v0.411.0",
+      "cardVersion": "v0.40.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+      "implementationBranch": "codex/t192-t197-regional-collection",
+      "branch": "release/v0.411.0",
+      "deploymentCommit": "89c049c40796fd3cab59924cc3e4b599749f9405",
+      "release": "4f3eeb88a85878dfade9f4e50ddd20a3d08bdaf15e20bb852e17d1ad2f8681d4",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+      "approvedDesignCommit": "e66ce4d6e12c432fd7b1cd07a5b8fe2ed9b6d15e",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0411-regional-collection/README.md",
+      "pendingBuffApprovals": [
+        "희생의 서약",
+        "겸손",
+        "달빛섬광",
+        "선인의 치유",
+        "마음의 눈",
+        "정신 분열",
+        "사악한 일격",
+        "환영 복제"
+      ]
+    },
+    "T195": {
+      "decisions": [
+        "D452",
+        "D454",
+        "D455"
+      ],
+      "verification": "회전베기의 1~7기 대상 수와 피해, 갈래 번개의 서로 다른 두 대상 피해와 다음 턴 마나 잠금, 일제 사격의 1·2개 대상/중복 거절 및 AI 후보를 엔진에서 확인했다. 공개판 640×300·844×390에서 드래그와 터치, 1280×800에서 키보드로 일제 사격을 테스트했다.",
+      "gameVersion": "v0.411.0",
+      "cardVersion": "v0.40.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+      "implementationBranch": "codex/t192-t197-regional-collection",
+      "branch": "release/v0.411.0",
+      "deploymentCommit": "89c049c40796fd3cab59924cc3e4b599749f9405",
+      "release": "4f3eeb88a85878dfade9f4e50ddd20a3d08bdaf15e20bb852e17d1ad2f8681d4",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+      "approvedDesignCommit": "e66ce4d6e12c432fd7b1cd07a5b8fe2ed9b6d15e",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0411-regional-collection/README.md"
+    }
   }
 }

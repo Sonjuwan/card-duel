@@ -28,5 +28,27 @@
     "decisionId": "D447",
     "rule": "카드 획득 결과 화면에 ‘덱도감으로 이동하기’와 ‘건너뛰기’를 표시한다. 첫 버튼은 기존 덱도감을 열고 두 번째는 보상 화면을 닫아 기존 복귀 흐름을 따른다. 어느 쪽을 눌러도 획득한 카드는 보존한다.",
     "unseenCard": "D022의 미확인 카드 표시를 D447 보상 흐름에 연결한다. 덱도감에서 새로 획득해 아직 확인하지 않은 카드마다 빨간 테두리와 ‘신규’ 문구를 함께 표시한다. 덱도감 진입이나 보상 화면 건너뛰기로 해제하지 않고, 해당 카드를 처음 눌렀을 때 그 카드의 두 표시만 해제한다."
+  },
+  "v0411Implementation": {
+    "T192": {
+      "decisions": [
+        "D022",
+        "D447",
+        "D448"
+      ],
+      "verification": "공개판 3개 화면에서 실제 모험 경로로 카드 두 장을 획득했다. 첫 카드는 건너뛰고 둘째로 덱도감에 이동했다. 두 장의 수집이 유지됐으며 둘째 카드를 확인한 뒤 재접속해 첫 카드의 빨간 테두리와 ‘신규’가 남는 것을 확인했다.",
+      "gameVersion": "v0.411.0",
+      "cardVersion": "v0.40.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+      "implementationBranch": "codex/t192-t197-regional-collection",
+      "branch": "release/v0.411.0",
+      "deploymentCommit": "89c049c40796fd3cab59924cc3e4b599749f9405",
+      "release": "4f3eeb88a85878dfade9f4e50ddd20a3d08bdaf15e20bb852e17d1ad2f8681d4",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+      "approvedDesignCommit": "e66ce4d6e12c432fd7b1cd07a5b8fe2ed9b6d15e",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0411-regional-collection/README.md"
+    }
   }
 }

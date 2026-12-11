@@ -28,5 +28,25 @@
       "전투 중 공개된 지역 배정 카드에 출신 지역 표식을 표시하고 카드 상세에서 지역명을 확인할 수 있게 한다. 양측에 같은 기준을 쓰며 비공개 손패 정보는 드러내지 않는다.",
       "양측 전장 하수인의 죽음의 메아리 표식을 하수인 틀 중하단 중앙, 공격력과 생명력 사이에 둔다. 지역 표식 및 수치와 겹치지 않게 한다."
     ]
+  },
+  "v0411Implementation": {
+    "T193": {
+      "decisions": [
+        "D449"
+      ],
+      "verification": "공개판 3개 화면에서 초원길 15장 목록의 보유 구분과 최종 등급을 확인했다. 양측에 지역 카드가 올라온 장면에서 표식과 수치를 확인했으며 640×300에서는 죽음의 메아리 표식을 두 수치 중앙의 바로 위에 배치했다.",
+      "gameVersion": "v0.411.0",
+      "cardVersion": "v0.40.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+      "implementationBranch": "codex/t192-t197-regional-collection",
+      "branch": "release/v0.411.0",
+      "deploymentCommit": "89c049c40796fd3cab59924cc3e4b599749f9405",
+      "release": "4f3eeb88a85878dfade9f4e50ddd20a3d08bdaf15e20bb852e17d1ad2f8681d4",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+      "approvedDesignCommit": "e66ce4d6e12c432fd7b1cd07a5b8fe2ed9b6d15e",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0411-regional-collection/README.md"
+    }
   }
 }

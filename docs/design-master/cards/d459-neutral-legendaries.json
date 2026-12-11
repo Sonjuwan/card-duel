@@ -56,5 +56,25 @@
     "health": 10,
     "spellDamage": 5
   },
-  "scope": "봉인 화물의 잔화왕은 7코 7/8, 공격할 수 없음, 내 턴 끝 무작위 적 피해 6. 두 세대의 길지기 아람은 5코 4/6, 죽음의 메아리로 3/4 후계자 소환. 둑길의 놀 두목은 5코 4/5, 내 턴 끝에 1/2 도발 놀 소환. 극광룡 이스렌은 주문 연계의 폭발력을 살려 현행 9코 5/10 주문 공격력 +5 유지."
+  "scope": "봉인 화물의 잔화왕은 7코 7/8, 공격할 수 없음, 내 턴 끝 무작위 적 피해 6. 두 세대의 길지기 아람은 5코 4/6, 죽음의 메아리로 3/4 후계자 소환. 둑길의 놀 두목은 5코 4/5, 내 턴 끝에 1/2 도발 놀 소환. 극광룡 이스렌은 주문 연계의 폭발력을 살려 현행 9코 5/10 주문 공격력 +5 유지.",
+  "v0411Implementation": {
+    "T197": {
+      "decisions": [
+        "D459"
+      ],
+      "verification": "잔화왕의 공격 불가와 턴 종료 피해 6, 아람의 3/4 후계자, 놀 두목의 1/2 도발 소환을 엔진에서 확인했다. 극광룡의 9코 5/10과 주문 공격력 +5를 유지했다.",
+      "gameVersion": "v0.411.0",
+      "cardVersion": "v0.40.0",
+      "legacyOnlineCardVersion": "v0.37.0",
+      "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+      "implementationBranch": "codex/t192-t197-regional-collection",
+      "branch": "release/v0.411.0",
+      "deploymentCommit": "89c049c40796fd3cab59924cc3e4b599749f9405",
+      "release": "4f3eeb88a85878dfade9f4e50ddd20a3d08bdaf15e20bb852e17d1ad2f8681d4",
+      "pagesRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+      "approvedDesignCommit": "e66ce4d6e12c432fd7b1cd07a5b8fe2ed9b6d15e",
+      "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+      "evidence": "verification/2026-12-11/v0411-regional-collection/README.md"
+    }
+  }
 }
