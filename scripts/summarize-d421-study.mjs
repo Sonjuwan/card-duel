@@ -42,6 +42,7 @@ const studies={
   'aggro-tempo-cross':{seed:125308127,repeats:432,arms:['S00','S01','S10','S11'],
     contrasts:[['S10','S00'],['S11','S01'],['S01','S00'],['S11','S10']]},
   'aggro-opening-b':{seed:146708423,repeats:756,arms:['BM','P'],contrasts:[['BM','P']]},
+  'aggro-opening-b-transfer':{seed:157006631,repeats:252,arms:['BM','P'],contrasts:[['BM','P']]},
   pj:{seed:80640139,repeats:27,arms:['J','P'],contrasts:[['J','P']]},
   px:{seed:91603169,repeats:27,arms:['P','X'],contrasts:[['X','P']]},
 };
@@ -55,7 +56,8 @@ const hasClearExposure=phase==='pk';
 const naturalClear=phase==='pkn';
 const pairedClear=phase==='kpl';
 const crossedDeck=phase==='aggro-tempo-cross';
-const aggroOpening=phase==='aggro-opening-b';
+const openingTransfer=phase==='aggro-opening-b-transfer';
+const aggroOpening=phase==='aggro-opening-b'||openingTransfer;
 const legendaryClear=phase==='pkl'||pairedClear;
 const opponentTransfer=phase==='pkw'||phase==='pkd';
 const incrementalClear=phase==='kn'||phase==='kt'||pairedClear;
@@ -71,7 +73,7 @@ if(naturalClear){
   assert.deepEqual([...seedBases].sort((a,b)=>a-b),[59403251,61488209,63610967,66411743]);
 }else assert.equal(seedBase,study.seed);
 const conditions=({seedBase,fixtures,...identity})=>identity;
-const standardMatchups=crossedDeck||aggroOpening?1:legendaryClear?4:16;
+const standardMatchups=openingTransfer?3:crossedDeck||aggroOpening?1:legendaryClear?4:16;
 const groupCount=hasMiracle?128:standardMatchups*repeats+16*exposureRepeats;
 for(const {plan} of runs){
   assert.deepEqual(conditions(plan.identity),conditions(runs[0].plan.identity));
@@ -101,9 +103,11 @@ if(crossedDeck){
     [...Map.groupBy(fixtures,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(48));
 }
 if(aggroOpening){
-  assert(fixtures.every(fixture=>fixture.style==='aggression'&&fixture.opponentStyle==='legendary'&&!fixture.variant&&!fixture.featured));
-  for(const side of ['candidate','opponent'])assert.deepEqual(
-    [...Map.groupBy(fixtures,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(84));
+  assert(fixtures.every(fixture=>fixture.style==='aggression'&&!fixture.variant&&!fixture.featured));
+  const byStyle=Map.groupBy(fixtures,fixture=>fixture.opponentStyle);
+  assert.deepEqual([...byStyle.keys()].sort(),openingTransfer?['aggression','control','synergy']:['legendary']);
+  for(const matchup of byStyle.values())for(const side of ['candidate','opponent'])assert.deepEqual(
+    [...Map.groupBy(matchup,fixture=>fixture[side].heroClass).values()].map(hero=>hero.length),Array(9).fill(repeats/9));
 }
 const groups=fixtures.map(fixture=>{
   const games=bySeed.get(fixture.seed);
@@ -273,9 +277,12 @@ const faceReachGate=faceReach?{exactP:exactSignP(faceReach),minGroups:840,minGai
 const deckEffect=comparisons['S10-S00']?.standard;
 const aggroTempoGate=deckEffect?{minGroups:420,minGain:.03,minInterval:0,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
 const openingEffect=comparisons['BM-P']?.standard;
-const aggroOpeningGate=openingEffect?{minGroups:735,minGain:.02,minInterval:0,maxCpuRatio:1.10,maxP95Ms:50}:undefined;
+const aggroOpeningGate=openingEffect?{minGroups:735,minGain:.02,minInterval:0,maxCpuRatio:1.10,maxP95Ms:50,
+  ...(openingTransfer?{minGroupsPerStyle:245,allowedStyleDrop:-.05}:{})}:undefined;
+const openingStyleGate=!openingTransfer||Object.values(comparisons['BM-P'].matchups).every(
+  result=>result.groups>=aggroOpeningGate.minGroupsPerStyle&&result.delta>=aggroOpeningGate.allowedStyleDrop);
 const meetsStudyThreshold=aggroOpeningGate
-  ?openingEffect.groups>=aggroOpeningGate.minGroups&&openingEffect.delta>=aggroOpeningGate.minGain
+  ?openingStyleGate&&openingEffect.groups>=aggroOpeningGate.minGroups&&openingEffect.delta>=aggroOpeningGate.minGain
     &&openingEffect.interval[0]>aggroOpeningGate.minInterval&&timing.BM.cpuSeconds<=aggroOpeningGate.maxCpuRatio*timing.P.cpuSeconds
     &&timing.BM.p95Ms<=aggroOpeningGate.maxP95Ms
   :aggroTempoGate

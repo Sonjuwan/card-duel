@@ -10,7 +10,7 @@ assert(checkout && journal, 'Supply the frozen checkout and completed B-opening 
 assert(!existsSync(journal + '.hour-slot.lock'));
 const verifier = fileURLToPath(new URL('approved-research-checkpoint.mjs', import.meta.url));
 const proof = JSON.parse(execFileSync(process.execPath, [verifier, journal], { encoding: 'utf8' }));
-assert.equal(proof.phase, 'aggro-opening-b');
+assert(['aggro-opening-b', 'aggro-opening-b-transfer'].includes(proof.phase));
 assert.equal(proof.stored, proof.total);
 assert.equal(proof.next, null);
 const plan = JSON.parse(readFileSync(journal + '.plan.json', 'utf8'));
@@ -37,14 +37,16 @@ const cases = [...pairs.values()].flatMap(pair => {
   if (!bm.firstDifference || p.score === null || bm.score === null) return [];
   return [{ seed: bm.seed, seat: bm.seat, p, bm, direction: Math.sign(bm.score - p.score) }];
 });
-const examples = [1, -1, 0].flatMap(direction => cases.filter(row => row.direction === direction).slice(0, 3));
+const examples = [...Map.groupBy(cases, row => fixtures.get(row.seed).opponentStyle).values()].flatMap(matchup =>
+  [1, -1, 0].flatMap(direction => matchup.filter(row => row.direction === direction)
+    .slice(0, proof.phase === 'aggro-opening-b' ? 3 : 1)));
 for (const row of examples) {
   const fixture = fixtures.get(row.seed);
   const p = play(fixture, row.seat, row.p);
   const bm = play(fixture, row.seat, row.bm);
   assert.deepEqual(p.opening, bm.opening);
   assert.notDeepEqual(p.replaced, bm.replaced);
-  console.log(JSON.stringify({ seed: row.seed, seat: row.seat, hero: fixture.candidate.heroClass, direction: row.direction, p, bm }));
+  console.log(JSON.stringify({ seed: row.seed, seat: row.seat, hero: fixture.candidate.heroClass, opponentStyle: fixture.opponentStyle, direction: row.direction, p, bm }));
 }
 
 function play(fixture, seat, expected) {
