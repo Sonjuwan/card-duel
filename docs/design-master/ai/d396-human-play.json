@@ -42,5 +42,11 @@
     "장면별 허용 행동 집합",
     "표본·시간·승격 임계값",
     "업데이트 패키지 형식"
-  ]
+  ],
+  "inAppUpdate": {
+    "decisionId": "D437",
+    "taskId": "T182",
+    "requirement": "Windows 연구기에서 [업데이트]를 한 번 누르면 프로그램이 다운로드·검증·설치·재실행하고 기존 연구 세션을 보존한다.",
+    "order": "../orders/2026-12-11-ai-combo-runtime.md"
+  }
 }
