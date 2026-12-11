@@ -4802,6 +4802,36 @@
           "승인된 실제 비공개 GitHub 저장소에서 연결, 커밋, 되읽기 및 권한 회수 시험",
           "사용자 Windows 실기와 study-0006 원본"
         ]
+      },
+      "officialCardPoolSync": {
+        "state": "WINDOWS_HOSTED_AND_LIVE_CHANNEL_VERIFIED",
+        "taskId": "T198",
+        "decisionId": "D462",
+        "orderCommit": "c2b23c23",
+        "candidateCommit": "0b762be76f57e8bc92d8f40f2a20816df10d7f58",
+        "candidateBranch": "codex/ai-official-card-sync",
+        "deploymentCommit": "e7b4ae11dccbd4288572ed5fdb175e856d07eb5b",
+        "deploymentBranch": "codex/ai-combo-runtime",
+        "researchVersion": "1.4.1",
+        "gameVersion": "v0.411.0",
+        "cardVersion": "v0.40.0",
+        "activeCount": 403,
+        "officialSource": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "catalogSha256": "16b35840caadfaab40568298c6e9b346bdcc10be8bbf2a5a4f2b1584dfbe742b",
+        "rulesHash": "d6a7d985544a096bea8ad240af56371736d924d033a180bf882371c336a2320d",
+        "windowsRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48815607796",
+        "windowsArtifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48815607796/artifacts/16539052690",
+        "newBaselineGames": 264,
+        "baselineReused": 0,
+        "previousGamesPreserved": 5,
+        "liveChannel": true,
+        "zipSha256": "2cc301ba96eb3dd46e254b8dd0c10f2dc5bc93d582441d43dc054e1f6314922f",
+        "manifestSha256": "685e43e95ee9291f076c6c605718b25c26a778fcfaa7fd411a0ccda972ee7541",
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-12-최신-정식-카드풀-동기화",
+        "pending": [
+          "사용자 Windows 실기",
+          "향후 정식 패치의 새 목록 게시 및 독립 연구 후보 판정"
+        ]
       }
     },
     {

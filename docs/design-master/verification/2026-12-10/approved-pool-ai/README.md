@@ -150,3 +150,12 @@ Windows 연구기 배포본의 SHA-256은 `1217ddb6e7f4da5f03bbb2e843f9247bb8ec3
 호스팅 Windows에서 DPAPI, 1.2.0 소급 저장, 1.3.1 시험 업데이트, 재연결·권한 거절·응답 유실·동시 쓰기를 검증했다. 격리 API의 결과 3건을 되읽어 일치했고 중복 커밋은 0건이었다. 실제 비공개 GitHub 저장소에 대한 쓰기·권한 회수 및 사용자 기기에서의 확인은 남아 있다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48804355175) · [시험 증거](https://github.com/Sonjuwan/card-duel/actions/runs/48804355175/artifacts/16534291424)
 
 ZIP SHA-256 `f7dfd9ec41251e97fa20909aacb7ceddc04fb2941417ed7017e30b4520426dcc`. [공식 업데이트 채널](https://github.com/Sonjuwan/card-duel/blob/codex/ai-combo-runtime/research-channel/latest.json)
+
+
+## 12-12 최신 정식 카드풀 동기화
+
+D462/T198. 소스 `0b762be76f57e8bc92d8f40f2a20816df10d7f58`, 배포 `e7b4ae11dccbd4288572ed5fdb175e856d07eb5b`. 연구기 1.4.1로 정식 v0.411.0 카드 v0.40.0 403종을 동기화했다. 실제 공개 채널에서 v0.39.0을 보존한 채 v0.40.0으로 적용했다. [구현 및 검증](https://github.com/Sonjuwan/card-duel/blob/bbfe8d1f674df56c8e0ea0a938bd6077d0d79fcb/docs/research/2026-12-12-official-card-pool-sync.md)
+
+호스팅 Windows는 구 대진 5경기를 보존하고 새 16상성 기준선 264경기·재사용 0건을 검증했다. 게시 대기와 손상 파일은 전환 없이 처리했고 같은 카드풀 확인은 연구 중단 없이 완료했다. [Windows 실행](https://github.com/Sonjuwan/card-duel/actions/runs/48815607796) · [검증 산출물](https://github.com/Sonjuwan/card-duel/actions/runs/48815607796/artifacts/16539052690)
+
+ZIP SHA-256 `2cc301ba96eb3dd46e254b8dd0c10f2dc5bc93d582441d43dc054e1f6314922f`. 사용자 Windows 실기는 미확인이다. [공식 업데이트 채널](https://github.com/Sonjuwan/card-duel/blob/codex/ai-combo-runtime/research-channel/latest.json)

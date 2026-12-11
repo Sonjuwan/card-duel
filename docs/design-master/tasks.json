@@ -5532,7 +5532,12 @@
         "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-11/v0411-regional-collection/README.md",
         "statusRecord": "I271",
-        "verification": "공개판 3개 화면에서 실제 모험 경로로 카드 두 장을 획득했다. 첫 카드는 건너뛰고 둘째로 덱도감에 이동했다. 두 장의 수집이 유지됐으며 둘째 카드를 확인한 뒤 재접속해 첫 카드의 빨간 테두리와 ‘신규’가 남는 것을 확인했다."
+        "verification": "공개판 3개 화면에서 실제 모험 경로로 카드 두 장을 획득했다. 첫 카드는 건너뛰고 둘째로 덱도감에 이동했다. 두 장의 수집이 유지됐으며 둘째 카드를 확인한 뒤 재접속해 첫 카드의 빨간 테두리와 ‘신규’가 남는 것을 확인했다.",
+        "commit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+          "verification/2026-12-11/v0411-regional-collection/README.md"
+        ]
       }
     },
     {
@@ -5564,7 +5569,12 @@
         "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-11/v0411-regional-collection/README.md",
         "statusRecord": "I271",
-        "verification": "공개판 3개 화면에서 초원길 15장 목록의 보유 구분과 최종 등급을 확인했다. 양측에 지역 카드가 올라온 장면에서 표식과 수치를 확인했으며 640×300에서는 죽음의 메아리 표식을 두 수치 중앙의 바로 위에 배치했다."
+        "verification": "공개판 3개 화면에서 초원길 15장 목록의 보유 구분과 최종 등급을 확인했다. 양측에 지역 카드가 올라온 장면에서 표식과 수치를 확인했으며 640×300에서는 죽음의 메아리 표식을 두 수치 중앙의 바로 위에 배치했다.",
+        "commit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+          "verification/2026-12-11/v0411-regional-collection/README.md"
+        ]
       }
     },
     {
@@ -5606,6 +5616,11 @@
           "정신 분열",
           "사악한 일격",
           "환영 복제"
+        ],
+        "commit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+          "verification/2026-12-11/v0411-regional-collection/README.md"
         ]
       }
     },
@@ -5638,7 +5653,12 @@
         "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-11/v0411-regional-collection/README.md",
         "statusRecord": "I271",
-        "verification": "회전베기의 1~7기 대상 수와 피해, 갈래 번개의 서로 다른 두 대상 피해와 다음 턴 마나 잠금, 일제 사격의 1·2개 대상/중복 거절 및 AI 후보를 엔진에서 확인했다. 공개판 640×300·844×390에서 드래그와 터치, 1280×800에서 키보드로 일제 사격을 테스트했다."
+        "verification": "회전베기의 1~7기 대상 수와 피해, 갈래 번개의 서로 다른 두 대상 피해와 다음 턴 마나 잠금, 일제 사격의 1·2개 대상/중복 거절 및 AI 후보를 엔진에서 확인했다. 공개판 640×300·844×390에서 드래그와 터치, 1280×800에서 키보드로 일제 사격을 테스트했다.",
+        "commit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+          "verification/2026-12-11/v0411-regional-collection/README.md"
+        ]
       }
     },
     {
@@ -5670,7 +5690,12 @@
         "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-11/v0411-regional-collection/README.md",
         "statusRecord": "I271",
-        "verification": "9지역별 6/4/3/2, 고유 135종, 3코 이하 전설 7장과 135개 합법 30장 조우 덱을 전수 검증했다. 전설 중복 44개를 조정했고 대표 카드 실제 플레이와 승리 보상 ID를 전수 확인했다. 공개판에서 등급별 AI 생성·저장·복원·실제 행동의 레벨 10/15/20/25를 대조했다. 단검 곡예사·혈기사·모험가·시린빛 예언자 판정은 엔진으로 재현했다."
+        "verification": "9지역별 6/4/3/2, 고유 135종, 3코 이하 전설 7장과 135개 합법 30장 조우 덱을 전수 검증했다. 전설 중복 44개를 조정했고 대표 카드 실제 플레이와 승리 보상 ID를 전수 확인했다. 공개판에서 등급별 AI 생성·저장·복원·실제 행동의 레벨 10/15/20/25를 대조했다. 단검 곡예사·혈기사·모험가·시린빛 예언자 판정은 엔진으로 재현했다.",
+        "commit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+          "verification/2026-12-11/v0411-regional-collection/README.md"
+        ]
       }
     },
     {
@@ -5702,14 +5727,19 @@
         "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
         "evidence": "verification/2026-12-11/v0411-regional-collection/README.md",
         "statusRecord": "I271",
-        "verification": "잔화왕의 공격 불가와 턴 종료 피해 6, 아람의 3/4 후계자, 놀 두목의 1/2 도발 소환을 엔진에서 확인했다. 극광룡의 9코 5/10과 주문 공격력 +5를 유지했다."
+        "verification": "잔화왕의 공격 불가와 턴 종료 피해 6, 아람의 3/4 후계자, 놀 두목의 1/2 도발 소환을 엔진에서 확인했다. 극광룡의 9코 5/10과 주문 공격력 +5를 유지했다.",
+        "commit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48814518178",
+          "verification/2026-12-11/v0411-regional-collection/README.md"
+        ]
       }
     },
     {
       "id": "T198",
       "decisionId": "D462",
       "area": "Windows AI 연구기",
-      "status": "IMPLEMENTING",
+      "status": "VERIFIED",
       "title": "연구기에서 최신 정식 카드풀 동기화",
       "doc": "ai/d462-official-card-pool-sync.md",
       "acceptance": "정식 버전·카드 버전·파일 해시·전투 규칙 호환성을 검증한다. 동일 카드풀이면 진행을 유지한다. 새 카드풀이면 저장한 이전 대진을 보존하고 새 기준선을 측정한다. 다운로드 실패, 변조, 오프라인과 사용자 중지 상태를 검증한다.",
@@ -5717,8 +5747,19 @@
         "workshop": "코덱스 개발장 1",
         "branch": "codex/ai-official-card-sync",
         "designCommit": "79a64cd693ce40f5683c05db3842dc292ecc4f78",
-        "status": "IMPLEMENTING",
+        "status": "VERIFIED",
         "scope": "연구기에서 최신 정식 카드풀 동기화"
+      },
+      "verification": "연구기 1.4.1에서 정식 v0.411.0·카드 v0.40.0의 승인 403종을 동기화했다. 호스팅 Windows에서 규칙이 바뀐 이전 대진을 저장하고 새 환경의 표준 16상성 기준선을 완료했다. 공식 공개 채널의 실제 카드 전환과 해시를 대조했다.",
+      "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-12-최신-정식-카드풀-동기화",
+      "implementation": {
+        "branch": "codex/ai-official-card-sync",
+        "commit": "0b762be76f57e8bc92d8f40f2a20816df10d7f58",
+        "version": "1.4.1",
+        "tests": [
+          "https://github.com/Sonjuwan/card-duel/actions/runs/48815607796",
+          "https://github.com/Sonjuwan/card-duel/blob/bbfe8d1f674df56c8e0ea0a938bd6077d0d79fcb/docs/research/2026-12-12-official-card-pool-sync.md"
+        ]
       }
     }
   ]
