@@ -21,7 +21,7 @@ const value=(key:string)=>opt.includes(key)?opt[opt.indexOf(key)+1]:undefined;
 const mode=value('--mode')??(opt.includes('--holdout')?'holdout':'development');
 if(!['development','holdout','deck','cross','regions','inherited'].includes(mode))throw Error('Unknown research mode.');
 const phase=value('--phase')??'all';
-if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','all'].includes(phase))throw Error('Unknown phase.');
+if(!['a','ab','ac','ap','d421-all','pw','py','pk','pkn','pkw','pkd','pkb','pkc','pkk','peo-dev','peod','peon','ptd-dev','ptn-dev','ptd','ptdc','all'].includes(phase))throw Error('Unknown phase.');
 const seedBase=Number(value('--seed')??(mode==='holdout'?931221:120010));
 const repeats=Number(value('--repeats')??(mode==='holdout'?4:1));
 const lowFloorDepth=phase==='py';
@@ -32,7 +32,8 @@ const deeperOpponent=phase==='pkw';
 const registeredOpponents={pkb:{arm:'B',seed:203107717},pkc:{arm:'C',seed:207207247},pkk:{arm:'K',seed:219909097}} as const;
 const registered=registeredOpponents[phase as keyof typeof registeredOpponents];
 if(registered&&seedBase!==registered.seed)throw Error('Use the registered game seed for this opponent.');
-const fixedOpponent=deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
+const timedRemovalAgainstDrawPolicy=phase==='ptdc';
+const fixedOpponent=timedRemovalAgainstDrawPolicy?'C':deeperOpponent?'W':roleDrawOpponent?'D':registered?.arm??'A';
 const ownEndDevelopment=phase==='peo-dev';
 if(ownEndDevelopment&&(mode!=='development'||repeats!==9||seedBase!==228104279))throw Error('Use the registered own-end development plan.');
 const ownEndForcedDamage=phase==='peod',ownEndNatural=phase==='peon';
@@ -41,11 +42,11 @@ if(ownEndForcedDamage&&(mode!=='holdout'||repeats!==108||seedBase!==236801419))t
 if(ownEndNatural&&(mode!=='holdout'||repeats!==54||seedBase!==256806613))throw Error('Use the registered non-forced own-end trial.');
 const ownEndStudy=ownEndDevelopment||ownEndDamage;
 const timedRemovalNatural=phase==='ptn-dev';
-const timedRemovalHoldout=phase==='ptd';
+const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy;
 const timedRemoval=phase==='ptd-dev'||timedRemovalNatural||timedRemovalHoldout;
 if(timedRemoval&&!timedRemovalHoldout&&(mode!=='development'||repeats!==9||seedBase!==(timedRemovalNatural?271703819:268603721)))
   throw Error('Use the registered own timed removal plan.');
-if(timedRemovalHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==279502163))
+if(timedRemovalHoldout&&(mode!=='holdout'||repeats!==36||seedBase!==(timedRemovalAgainstDrawPolicy?297104419:279502163)))
   throw Error('Use the registered ordinary-deal timed removal holdout.');
 const deckSeedBase=registered?202103941:seedBase;
 const visibleClear=controlledClear||naturalClear||deeperOpponent||roleDrawOpponent||Boolean(registered);
@@ -179,7 +180,7 @@ const jobs=cases.flatMap(scene=>([0,1] as const).flatMap(seat=>{
   return selectedArms.map((_,i)=>selectedArms[(i+seat+scene.seed)%selectedArms.length]).map(arm=>({scene,seat,cell:arm,arm,deck:scene.candidate}));
 }));
 const identity={pool:pool.info,mode,phase,seedBase,repeats,settings,regional:regional?.hash,
-  ...(registered?{fixedOpponent,deckSeedBase}:{}),
+  ...(registered||timedRemovalAgainstDrawPolicy?{fixedOpponent,deckSeedBase}:{}),
   runner:hash(Buffer.concat(['four-policy-pilot.ts','research-match.ts','research-pool.ts'].map(file=>readFileSync(new URL(file,import.meta.url))))),
   fixtures:hash(JSON.stringify(jobs)),miracle:miracleStatus};
 const planHash=hash(JSON.stringify(identity));
