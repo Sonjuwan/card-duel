@@ -305,16 +305,21 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   const expired=()=>performance.now()>=deadline,known=new Set(view.self.hand.map(h=>h.instanceId));
   const projectBoard=settings.research?.visibleOpponentStartClear && s.turn<=14
     && view.opponent.secretCount===0 && hasVisibleStartClear(s,actor);
-  const ownEndKind=settings.research?.visibleOwnEndBoard;
+  const ownEndSetting=settings.research?.visibleOwnEndBoard;
+  const hasTimedRemoval=()=>view.self.board.some(unit=>unit.destroyAtEndOf?.includes(actor))
+    ||view.self.hand.some(item=>canMarkOwnEndRemoval(s.catalog[item.cardId]));
+  const hasTemporaryReturn=()=>view.self.board.some(unit=>unit.returnController===1-actor)
+    ||view.self.hand.some(item=>canBorrowAnOpponentMinion(s.catalog[item.cardId]));
+  let ownEndKind:Exclude<typeof ownEndSetting,'spell-boundary'>;
+  if(ownEndSetting==='spell-boundary'){
+    const timed=hasTimedRemoval(),returned=hasTemporaryReturn();
+    if(timed!==returned)ownEndKind=timed?'timed':'return';
+  }else ownEndKind=ownEndSetting;
   const projectOwnEnd=ownEndKind&&s.turn<=14&&view.opponent.secretCount===0
-    && (ownEndKind==='timed'
-      ?view.self.board.some(unit=>unit.destroyAtEndOf?.includes(actor))
-        ||view.self.hand.some(item=>canMarkOwnEndRemoval(s.catalog[item.cardId]))
-      :ownEndKind==='return'
-      ?view.self.board.some(unit=>unit.returnController===1-actor)
-        ||view.self.hand.some(item=>canBorrowAnOpponentMinion(s.catalog[item.cardId]))
+    && (ownEndSetting==='spell-boundary'||(ownEndKind==='timed'?hasTimedRemoval()
+      :ownEndKind==='return'?hasTemporaryReturn()
       :view.self.board.some(unit=>!unit.silenced&&hasKnownOwnEndBoardEffect(s.catalog[unit.cardId],ownEndKind))
-        ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId],ownEndKind)));
+        ||view.self.hand.some(item=>hasKnownOwnEndBoardEffect(s.catalog[item.cardId],ownEndKind))));
   const positionValue=(position:GameState)=>{
     const own=projectOwnEnd&&ownEndKind&&!expired()?projectedOwnEndBoard(position,actor,ownEndKind):undefined;
     const projected=own??(projectBoard&&!expired()?projectedOpponentStartBoard(position,actor):position);
@@ -444,15 +449,31 @@ function strongSearch(view:PlayerView,s:GameState,actor:PlayerId,difficulty:BotD
   return [...ranked.filter(x=>x.value>base+.06).map(x=>x.first),end,...ranked.filter(x=>x.value<=base+.06).map(x=>x.first)];
 }
 /** A budget-expired search must still resolve visible combat before passing. */
-function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number):Evaluated|undefined{
+function endTurnFallback(s:GameState,actor:PlayerId,secretCount:number,settings:BotOptions):Evaluated|undefined{
   const enemy=s.players[1-actor],available=candidates(s,actor);
   const attacks=evaluate(s,actor,true,available.filter(a=>a.type==='attack'||a.type==='heroAttack'));
+  let fallbackBaseline:number|undefined;
+  function keepsValue({action,result}:Evaluated):boolean {
+    if(!settings.research?.timedRemovalFallback||s.turn>14||secretCount||action.type!=='playCard'
+        ||action.target?.kind!=='minion'||result.phase!=='playing')return true;
+    const played=s.players[actor].hand.find(item=>item.instanceId===action.instanceId);
+    if(!played||!canMarkOwnEndRemoval(s.catalog[played.cardId]))return true;
+    const targetId=action.target.instanceId;
+    const target=result.players[actor].board.find(unit=>unit.instanceId===targetId);
+    if(!target?.destroyAtEndOf?.includes(actor)
+        ||(target.attacksRemaining>0&&target.frozenThroughTurn===undefined))return true;
+    const projected=projectedOwnEndBoard(result,actor,'timed');
+    if(!projected)return true;
+    const weights=settings.weights??DEFAULT_BOT_WEIGHTS;
+    fallbackBaseline??=weightedValue(projectedOwnEndBoard(s,actor,'timed')??s,actor,weights,true);
+    return weightedValue(projected,actor,weights,true)>fallbackBaseline+.06;
+  }
   return attacks.find(x=>!secretCount&&x.result.phase==='finished'&&x.result.winner===actor&&x.result.rng===s.rng)
     ?? attacks.find(x=>(x.action.type==='attack'||x.action.type==='heroAttack')&&x.action.target.kind==='minion'&&x.score>.06&&x.result.phase==='playing')
     ?? attacks.find(x=>x.action.type==='attack'&&x.action.target.kind==='hero'&&!exposesStealth(s,actor,x.action,secretCount)
       &&x.result.phase==='playing'&&x.result.players[1-actor].health+x.result.players[1-actor].armor<enemy.health+enemy.armor)
     ?? evaluate(s,actor,true,available.filter(a=>a.type==='playCard'||a.type==='heroPower'))
-      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor));
+      .find(x=>x.score>.15&&(x.result.phase==='playing'||x.result.winner===actor)&&keepsValue(x));
 }
 function exposesStealth(s:GameState,actor:PlayerId,a:Action,secretCount=0):boolean{
   if(a.type!=='attack'||a.target.kind!=='hero')return false;
@@ -542,7 +563,7 @@ export function rankBotActions(view:PlayerView,catalog:Catalog,actor:PlayerId,di
     if(!settings.endTurnD421)return actions;
     const allowed=actions.filter(action=>!exposesStealth(s,actor,action,view.opponent.secretCount));
     if(allowed[0]?.type!=='endTurn')return allowed;
-    const fallback=endTurnFallback(s,actor,view.opponent.secretCount);
+    const fallback=endTurnFallback(s,actor,view.opponent.secretCount,settings);
     if(!fallback)return allowed;
     const key=JSON.stringify(fallback.action);
     return [fallback.action,...allowed.filter(action=>JSON.stringify(action)!==key)];

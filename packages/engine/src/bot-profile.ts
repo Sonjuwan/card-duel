@@ -32,5 +32,5 @@ export interface BotOptions{
   policyVersion?:1|2|3;
   /** Optional timing observations from the public-view search. */
   decision?:BotDecision;
-  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;visibleOwnEndBoard?:'all'|'damage'|'timed'|'return';knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
+  research?:{cardUse?:boolean;visibleOpponentStartClear?:boolean;timedRemovalFallback?:boolean;visibleOwnEndBoard?:'all'|'damage'|'timed'|'return'|'spell-boundary';knownDrawPool?:readonly string[];openingDeck?:readonly string[];observeDraw?:(samples:number)=>void};
 }
