@@ -13,7 +13,7 @@ const names=[
   ...['research-pool.ts','four-policy-pilot.ts','research-match.ts','research-session.ts','research-files.mjs','research-launch.mjs','research-update.mjs','research-autonomous.ts','research-evidence.ts','research-planner.ts','research-ui.mjs','research-ui.html','research-ui-browser.js','research-online.mjs','research-zip.mjs','research-budget.mjs','research-decks.ts','research-bootstrap.mjs','research-github.mjs','research-tuning.ts','research-card-sync.ts']
     .map(file=>'apps/cli/'+file),
   ...readdirSync('packages/engine/src').filter(file=>file.endsWith('.ts')).map(file=>'packages/engine/src/'+file),
-  ...['cards/v0.35.0.json','cards/v0.36.0.json','cards/v0.38.0.json','cards/v0.39.0.json','designs/dec10-base/roster.json','designs/dec10-base/roster-v0.38.0.json','designs/dec10-base/roster-v0.39.0.json','designs/dec10-base/regional-encounters.json',
+  ...['cards/v0.35.0.json','cards/v0.36.0.json','cards/v0.38.0.json','cards/v0.39.0.json','cards/v0.40.0.json','designs/dec10-base/roster.json','designs/dec10-base/roster-v0.38.0.json','designs/dec10-base/roster-v0.39.0.json','designs/dec10-base/roster-v0.40.0.json','designs/dec10-base/d413-encounters.json','designs/dec10-base/regional-encounters.json',
     'designs/dec10-base/research-inventory.json','playtests/t112-pirate-catalog.json','playtests/d112-pirate-playtest.json']
     .map(file=>'data/'+file),
 ].sort();

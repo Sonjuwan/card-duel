@@ -32,7 +32,7 @@ test('403 cards generate legal decks and D413 fixes 135 featured hands and IDs',
   for(const hero of HERO_CLASSES)for(const style of ['aggression','synergy','control','legendary'] as const)
     assert.equal(researchDeck(pool,hero,style,135).cards.length,30);
   const regional=approvedEncounters(pool);
-  assert.equal(regional.hash,'126178b0a1c84a1cf7fa4e68f01f749adde956d95e7f0695e73294a802850664');
+  assert.equal(regional.hash,'53e449a5536aa9b495e5a16d62a011caaed8ffb9024af4ce2cc5d5c630a0fef7');
   for(const sample of regional.entries){
     const state=createGame(pool.catalog,[deck('hunter'),sample.deck],{seed:599,seats:[{}, {featuredOpeningCard:sample.featuredCardId}]});
     const view=getPlayerView(state,1);
@@ -101,6 +101,18 @@ test('fixed situations exercise direct damage, exact lethal, AoE, ramp and actua
     const view=getPlayerView(draw,0);
     assert.deepEqual(rankBotActions(view,pool.catalog,0,25,researchOptions(view,'A',source)),rank());
   }
+});
+
+test('official v0.40.0 Double Volley accepts one or two distinct targets',()=>{
+  const s=position('hunter',['double_volley'],3);
+  const left=board(s,1,'river_lizard'),right=board(s,1,'wolf');
+  const first={kind:'minion',instanceId:left.instanceId} as const;
+  const second={kind:'minion',instanceId:right.instanceId} as const;
+  const one=applyAction(s,0,spell(0,first));
+  assert.deepEqual(one.players[1].board.map(c=>c.instanceId),[right.instanceId]);
+  const two=applyAction(s,0,{type:'playCard',instanceId:'known0',target:first,secondTarget:second});
+  assert.equal(two.players[1].board.length,0);
+  assert.throws(()=>applyAction(s,0,{type:'playCard',instanceId:'known0',target:first,secondTarget:first}));
 });
 
 test('patch continuity keeps old journal bytes, restores parent, and resumes a saved batch once',async()=>{

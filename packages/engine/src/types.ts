@@ -31,7 +31,7 @@ export type Effect =
   | {kind:'sacrificeToDeployFromHand';target:'chosen';tribe:Tribe;maxPrintedCostMultiplier:number;condition?:EffectCondition}
   | {kind:'bindSelected';condition?:EffectCondition}
   | {kind:'damageDistinct';count:number;amount:number;allowFewer?:boolean;condition?:EffectCondition}
-  | {kind:'damageSplit';amount:number;second:'chosen'|'random';condition?:never}
+  | {kind:'damageSplit';amount:number;second:'chosen'|'optionalChosen'|'random';condition?:never}
   | {kind:'damageSplash';target:'chosen';amount:number;splash:number;scope:'enemyCharacters'|'enemyMinions'|'chosenAndAdjacent'|'chosenAndRight'|'enemyNeighbors';condition?:EffectCondition}
   | (TargetedEffect & {kind:'multiplyHealth';factor:number})
   | (TargetedEffect & {kind:'damageFromHeroAttack';bonus?:number})

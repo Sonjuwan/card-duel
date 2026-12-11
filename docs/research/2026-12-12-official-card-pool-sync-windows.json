@@ -1,0 +1,36 @@
+{
+  "platform": "win32",
+  "os": "10.0.26100",
+  "node": "v24.23.0",
+  "upgrade": [
+    "1.3.0",
+    "1.4.0"
+  ],
+  "identicalPool": {
+    "keptRunning": true,
+    "resumed": 6
+  },
+  "corruptedDownload": {
+    "rejected": true,
+    "keptRunning": true
+  },
+  "isolatedPatch": {
+    "from": "v0.39.0",
+    "to": "v0.40.0",
+    "verifiedHash": "d820bde471be35118f02eb70503bdc471bb6f35376371196a1aaf7cca1f9a886",
+    "oldGamesSaved": 11,
+    "previousPlanHash": "5a80b32455d5f6ba1638bf186ec8ab9bad793b5050c4c99f387a78ee1383105d",
+    "newPlanHash": "fc90824f2bcb53aaa59dcef06d9628f7904f9ab131b1908ae1570dc5f07c04b1",
+    "newGames": 264,
+    "reused": 0,
+    "baseline": "baseline",
+    "journalHash": "110585536345f45e8383c80907db88ef7bceaadcb850d3826f8482c4668ba024",
+    "standardMatchups": 16,
+    "legacyGamesPreserved": true
+  },
+  "productionPatchFixture": false,
+  "sourceCommit": "75fbc001f7d7fb5ec981c524b7e5e14aea9706bc",
+  "run": "https://github.com/Sonjuwan/card-duel/actions/runs/48814234437",
+  "artifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48814234437/artifacts/16537699574",
+  "artifactDigest": "sha256:6c5c118bbdc814591aa5eb3a0f4ec6b01ecefcccb558dda9d0bd208663fca23d"
+}

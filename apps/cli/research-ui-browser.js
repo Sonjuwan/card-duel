@@ -21,13 +21,13 @@ async function update(){
     showOfficialCards(status);
     write('pool',`프로그램 ${status.program} · 승인 카드 ${status.approved.version} · ${status.approved.activeCards}종`);
     write('status',active?'실행 중':status.state);
-    byId('start').disabled=active||status.updating||status.cardSyncing;byId('stop').disabled=!active;
+    byId('start').disabled=active||status.updating||status.cardSyncing||status.requiresCardSync;byId('stop').disabled=!active;
     write('error',status.workerError);
     write('current',p.current?`${p.current} · ${p.caption??''}${p.source?.generation?' · 세대 '+p.source.generation+' · 부모 '+(p.parent??'기준 B'):''}`:'대기');
     byId('games').max=p.total||1;byId('games').value=p.stored||0;
     write('progress',p.total?`${p.stored} / ${p.total}경기 · 재사용 ${p.reused??0}`:'');
     write('remaining',p.remaining?`남은 시간 ${p.remaining.minutes===null?'무제한':p.remaining.minutes.toFixed(1)+'분'} · CPU ${p.remaining.cpuMinutes.toFixed(1)}분`:'');
-    write('save',status.notice||p.reason||(p.nextGame?'다음 경기 키 '+p.nextGame.slice(0,12):status.previousLedger?'이전 버전의 실험은 원래 원장에 보관되어 있습니다.':''));
+    write('save',status.notice||(status.requiresCardSync?'전투 규칙이 바뀌었습니다. 최신 정식 카드풀을 동기화하세요.':null)||p.reason||(p.nextGame?'다음 경기 키 '+p.nextGame.slice(0,12):status.previousLedger?'이전 버전의 실험은 원래 원장에 보관되어 있습니다.':''));
     write('matchups',status.standardStyles?.length?'표준 16상성 · '+status.standardStyles.map(key=>({aggression:'어그로',midrange:'미드레인지',control:'수비',big:'빅덱'})[key]).join(' / '):'');
     write('location',status.session);
     showGitHub(status.sync);

@@ -8,7 +8,7 @@ import {setImmediate} from 'node:timers/promises';
 import {cardRoles} from '../../packages/engine/src/deck-strategies.ts';
 import {maxCardCopies} from '../../packages/engine/src/rules.ts';
 import type {Deck,HeroClass} from '../../packages/engine/src/index.ts';
-import {checkResearchDeck,hash,readPool} from './research-pool.ts';
+import {checkResearchDeck,hash,readPool,rulesHash} from './research-pool.ts';
 import type {ResearchPool} from './research-pool.ts';
 import {runResearchMatch,settings} from './research-match.ts';
 import type {Arm} from './research-match.ts';
@@ -29,7 +29,7 @@ const scienceVersion=3;
 const compatibleV130='a4098278d5d95b2cfd724b07f8a7e573f15a875c6933a9f90d17e80f5d41d996';
 const density={baseline:1,replay:2,extend:4,deck:2,cross:2,transfer:4,independent:16,tune:1,confirm:16};
 const forecastMicros=2_000_000; // Conservative allowance, actual use governs stopping.
-const gameVersion='v0.410.0';
+const gameVersion='v0.411.0';
 export {defaultBudget};
 type Fixture={seed:number;style:string;combo?:'spell-chain'|'health-conversion';deck:Deck;opponent:Deck;variant?:Deck};
 type Plan={version:number;id:string;parentId:string|null;source:string;hash:string;decision:Decision;createdAt:string;
@@ -282,6 +282,7 @@ export function autonomousStatus(root:string){
   const locked=existsSync(join(root,'research.lock'));
   const state=(!locked&&progress?.state==='실행 중')?'저장 후 재개 대기':progress?.state??'준비';
   return {program:readPool().info.programVersion,approved:info,active:id,gameVersion,standardStyles,state,running:locked,progress,
+    requiresCardSync:info.rulesHash!==rulesHash,
     latest,history,canResume:canResumeAutonomous(root),previousLedger:existsSync(join(savedFolder(root,id),'autonomous','campaign.json'))||!!previousCampaign(root),next:progress?.state==='완료'?null:progress?.next};
 }
 
@@ -297,7 +298,9 @@ export async function runAutonomous(root:string,budget:Budget=defaultBudget){
     const bundled=readPool(),pointer=join(root,'active-pool.json');
     const previous=existsSync(pointer)?read<{id:string}>(pointer).id:undefined;
     const selected=previous?readPool(paths(root,previous)):bundled;
-    const pool=previous&&selected.id===previous&&selected.info.version!=='v0.38.0'?selected:bundled;
+    if(previous&&selected.id!==previous)
+      throw Error('기존 대진과 전투 규칙이 다릅니다. [최신 정식 카드 동기화]로 전환하거나 원래 연구기 버전에서 대진을 이어가세요.');
+    const pool=selected;
     if(pool.info.activeCards!==403)throw Error('이 실행기는 승인 403종 연구 환경에서 실행됩니다.');
     const saved=selectPool(root,pool,undefined,undefined,true);
     const ready=Object.values(saved.decks).filter(item=>item.state==='ready').map(item=>item.deck);

@@ -7,7 +7,7 @@ const program = JSON.parse(readFileSync(new URL('../../research-program.json', i
 export const programVersion = program.version;
 export const hash = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
 const root = new URL('../../', import.meta.url);
-const bundled = {catalog:new URL('data/cards/v0.39.0.json',root),roster:new URL('data/designs/dec10-base/roster-v0.39.0.json',root)};
+const bundled = {catalog:new URL('data/cards/v0.40.0.json',root),roster:new URL('data/designs/dec10-base/roster-v0.40.0.json',root)};
 const engine = new URL('packages/engine/src/',root);
 const fingerprint = (files: URL[]) => hash(files.map(file=>hash(readFileSync(file))).join('\n'));
 export const rulesHash = fingerprint(readdirSync(engine).filter(name=>name.endsWith('.ts')&&!/^bot(?:-.*)?\.ts$/.test(name)).sort().map(name=>new URL(name,engine)));
@@ -58,7 +58,8 @@ export function checkResearchDeck(pool: ResearchPool, deck: Deck) {
 type Encounter = {id:string; regionId:string; rarity:string; heroClass:HeroClass; opponent:string;
   featuredCardId:string; rewardCardId:string; deck:Record<string,number>};
 export function approvedEncounters(pool:ResearchPool) {
-  const raw = readFileSync(new URL('data/designs/dec10-base/regional-encounters.json',root));
+  const file = pool.info.version==='v0.40.0'?'d413-encounters.json':'regional-encounters.json';
+  const raw = readFileSync(new URL('data/designs/dec10-base/'+file,root));
   const data = JSON.parse(raw.toString()) as {encounters:Encounter[]};
   const regions = Map.groupBy(data.encounters,row=>row.regionId);
   if (data.encounters.length!==135 || new Set(data.encounters.map(row=>row.id)).size!==135

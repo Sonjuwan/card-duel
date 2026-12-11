@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "gameVersion": "0.410.0",
-  "release": "689a7ef93067d0e2f30cf6b818010ed113265e8b4910f43377a6432209788837",
-  "sourceCommit": "18dc79a75831d2fed0828aa46908ffdf7c73edc3",
-  "cardVersion": "v0.39.0",
-  "catalogSha256": "57e8ef474492283a2ef47fb4be299cf23f4bfb285c7929fb27afd6e6fa4f454c",
-  "rosterSha256": "e7ad9ad8fffd68606e33bbe210da51759c3cbcab2056fa97b9bcc68af36438e5",
-  "rulesHash": "7132af5959543b43958ad21295625c3b0ff1632355b8105b10324c1254c8082c",
+  "gameVersion": "0.411.0",
+  "release": "4f3eeb88a85878dfade9f4e50ddd20a3d08bdaf15e20bb852e17d1ad2f8681d4",
+  "sourceCommit": "6c88fcb365a0725d1bf0ecb40de1d1b9f1aac0e2",
+  "cardVersion": "v0.40.0",
+  "catalogSha256": "16b35840caadfaab40568298c6e9b346bdcc10be8bbf2a5a4f2b1584dfbe742b",
+  "rosterSha256": "e8ff6808e18e7aea6bb17c7a0225629ea815f01d3decbc5341e6e9027051453d",
+  "rulesHash": "d6a7d985544a096bea8ad240af56371736d924d033a180bf882371c336a2320d",
   "activeCards": 403
 }

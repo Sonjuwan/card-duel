@@ -14,10 +14,10 @@ function fixture(){
   assert(card);
   card.health+=1;
   const catalog=Buffer.from(JSON.stringify(cards));
-  const roster=Buffer.from(JSON.stringify({...bundle.roster,version:'v0.40.0'}));
+  const roster=Buffer.from(JSON.stringify({...bundle.roster,version:'v0.41.0'}));
   const state={
     game:{version:'0.411.0',release:'b'.repeat(64)},
-    info:{schema:1,gameVersion:'0.411.0',release:'b'.repeat(64),sourceCommit:certifiedCommit,cardVersion:'v0.40.0',
+    info:{schema:1,gameVersion:'0.411.0',release:'b'.repeat(64),sourceCommit:certifiedCommit,cardVersion:'v0.41.0',
       catalogSha256:hash(catalog),rosterSha256:hash(roster),rulesHash,activeCards:403},
     catalog,roster,offline:false,downloads:0,
   };
@@ -76,7 +76,7 @@ test('official card sync verifies the two sources and keeps all old checkpoint b
     const active=JSON.parse(readFileSync(pointer,'utf8')).id;
     assert.notEqual(active,previous.id);
     const saved=JSON.parse(readFileSync(join(root,'environments',active,'environment.json'),'utf8'));
-    assert.equal(saved.info.version,'v0.40.0');
+    assert.equal(saved.info.version,'v0.41.0');
     assert.equal(saved.parent,previous.id);
     assert.deepEqual(saved.changes,[{id:'citadel_champion',kind:'changed'}]);
     assert.equal(saved.inventory.policies.parent,'A');

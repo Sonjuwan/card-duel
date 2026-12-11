@@ -113,6 +113,7 @@ export function startResearchUI({root=process.cwd(),session='wayrune-research-se
       }
       if(req.url==='/start'){
         if(cardSyncing||updating||upgrade.url||run||existsSync(lock)||existsSync(installLock))return json(409,{error:'이 원장을 사용 중입니다.'});
+        if(autonomousStatus(progress).requiresCardSync)return json(409,{error:'전투 규칙이 바뀌었습니다. [최신 정식 카드 동기화]를 먼저 누르세요.'});
         let body='';
         for await(const chunk of req){body+=chunk;if(body.length>2048)return json(413,{error:'요청이 너무 큽니다.'});}
         let budget;

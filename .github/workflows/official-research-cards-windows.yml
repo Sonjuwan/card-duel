@@ -7,7 +7,7 @@ on:
       - 'apps/server/test/research-*'
       - 'research-program.json'
       - 'research-channel/**'
-      - 'scripts/verify-official-card-sync.mjs'
+      - 'scripts/verify-official-card-release.mjs'
       - '.github/workflows/official-research-cards-windows.yml'
   workflow_dispatch:
 permissions:
@@ -32,16 +32,16 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Verify card sync and research regressions
         run: node --test apps/server/test/research-card-sync.test.ts apps/server/test/research-private-sync.test.mjs apps/server/test/research-continuous.test.ts apps/server/test/research-combo-runtime.test.ts apps/server/test/approved-research.test.ts apps/server/test/research-update.test.mjs
-      - name: Verify and unpack 1.3.0
+      - name: Verify and unpack 1.4.0
         shell: pwsh
         run: |
-          $previous = 'research-channel/Wayrune-AI-Research-1.3.0.zip'
-          if ((Get-FileHash $previous).Hash.ToLowerInvariant() -ne 'f7dfd9ec41251e97fa20909aacb7ceddc04fb2941417ed7017e30b4520426dcc') { throw 'Original 1.3.0 archive changed' }
-          $candidate = Get-Content research-channel/validation-1.4.0.json -Raw | ConvertFrom-Json
-          if ((Get-FileHash research-channel/Wayrune-AI-Research-1.4.0.zip).Hash.ToLowerInvariant() -ne $candidate.zipSha256) { throw 'Candidate ZIP checksum does not match' }
+          $previous = 'research-channel/Wayrune-AI-Research-1.4.0.zip'
+          if ((Get-FileHash $previous).Hash.ToLowerInvariant() -ne '09babcc3f7404746df9e82cd19f6b08662b4097f267a12a6cfda2f276f6c0d38') { throw 'Original 1.4.0 archive changed' }
+          $candidate = Get-Content research-channel/validation-1.4.1.json -Raw | ConvertFrom-Json
+          if ((Get-FileHash research-channel/Wayrune-AI-Research-1.4.1.zip).Hash.ToLowerInvariant() -ne $candidate.zipSha256) { throw 'Candidate ZIP checksum does not match' }
           Expand-Archive $previous original-wayrune
       - name: Upgrade a real saved campaign and test card sync in the UI
-        run: node scripts/verify-official-card-sync.mjs original-wayrune research-channel card-sync-proof
+        run: node scripts/verify-official-card-release.mjs original-wayrune research-channel card-sync-proof
       - uses: actions/upload-artifact@v4
         if: always()
         with:
