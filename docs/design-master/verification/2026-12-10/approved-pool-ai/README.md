@@ -102,3 +102,5 @@ RC의 초반 첫 행동별 탐색 배정 독립 대진을 11:02:55.177 KST에 2,
 상대 시작 패에 피해 원천을 둔 RS 대 K 대진은 13:42:10.037 KST에 누적 2,304경기를 완료했다. 이번 신규 2,304경기와 재사용 0경기를 검산했다. 전체 +0.35%p(95% 근사 −1.21%p~+1.91%p)로 사전 기준 미충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/5d18ba2/docs/research/2026-12-11-d421-random-start-damage-holdout.md#독립-검증-완료)
 
 시작 패를 고정하지 않은 EOD 대 K 대진은 13:49:27.378 KST에 누적 3,456경기를 완료했다. 이번 신규 2,946경기와 재사용 510경기를 검산했다. 전체 +0.93%p(95% 근사 +0.19%p~+1.67%p)로 사전 기준 미충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/ba7e71f/docs/research/2026-12-11-d421-own-end-damage-unforced.md#독립-검증-완료)
+
+시작 패를 선별하지 않은 TD 대 K 대진은 13:55:34.501 KST에 누적 2,304경기를 완료했다. 이번 신규 2,304경기와 재사용 0경기를 검산했다. 전체 +2.47%p(95% 근사 +0.61%p~+4.34%p)로 사전 기준 충족이다. [원장 검증과 재생](https://github.com/Sonjuwan/card-duel/blob/2a81115/docs/research/2026-12-11-d421-own-timed-removal-holdout.md#독립-검증-완료)
