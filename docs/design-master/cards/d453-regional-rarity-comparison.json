@@ -20,5 +20,97 @@
     "decisionId": "D456",
     "cardId": "cold_seer",
     "rule": "시린빛 예언자(cold_seer)가 양쪽 전장의 다른 모든 멀록에게 생명력 +2를 주는 효과는 멀록의 종족 특색으로 보존한다. 아군 한정 변경안은 철회하며 희귀도 이동은 미확정이다."
+  },
+  "approvedRevision": {
+    "decisionId": "D457",
+    "taskId": "T196",
+    "status": "CONFIRMED",
+    "rule": "지역 공용 카드 12쌍·24장의 희귀도 맞교환 확정. 비용·공격력·생명력·효과·소속 지역은 현행을 유지한다. 철회된 굶주린 식인 구울·누더기골렘 쌍은 제외한다. 9지역별 6/4/3/2 배정 확인. 게임 적용·검증 대기.",
+    "pairs": [
+      {
+        "region": "grassroad",
+        "promoted": "light_warden",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "elite_tauren_chieftain"
+      },
+      {
+        "region": "woodpath",
+        "promoted": "injured_sword",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "the_beast"
+      },
+      {
+        "region": "mountain_trade",
+        "promoted": "alarm_bot",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "wr1_glass_wing"
+      },
+      {
+        "region": "mountain_trade",
+        "promoted": "weapon_smith",
+        "from": "common",
+        "to": "rare",
+        "demoted": "demolisher"
+      },
+      {
+        "region": "coast",
+        "promoted": "cold_seer",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "captain_greenskin"
+      },
+      {
+        "region": "abandoned",
+        "promoted": "pain_scholar",
+        "from": "common",
+        "to": "epic",
+        "demoted": "wr1_weir_keeper"
+      },
+      {
+        "region": "dragon_trail",
+        "promoted": "violet_teacher",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "gruul"
+      },
+      {
+        "region": "north",
+        "promoted": "banner_captain",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "wr1_gate_winch"
+      },
+      {
+        "region": "north",
+        "promoted": "scarred_rager",
+        "from": "common",
+        "to": "rare",
+        "demoted": "sun_walker"
+      },
+      {
+        "region": "lost_trade",
+        "promoted": "old_brewer",
+        "from": "common",
+        "to": "rare",
+        "demoted": "raven_assassin"
+      },
+      {
+        "region": "lost_trade",
+        "promoted": "quest_adventurer",
+        "from": "rare",
+        "to": "epic",
+        "demoted": "wr1_flood_scribe"
+      },
+      {
+        "region": "forbidden",
+        "promoted": "cult_master",
+        "from": "common",
+        "to": "rare",
+        "demoted": "imp_master"
+      }
+    ]
   }
 }

@@ -23,12 +23,12 @@
         "rare": [
           "angry_chicken",
           "young_priestess",
-          "light_warden",
+          "elite_tauren_chieftain",
           "knife_juggler"
         ],
         "epic": [
           "wr1_toll_ringer",
-          "elite_tauren_chieftain",
+          "light_warden",
           "hungry_crab"
         ],
         "legendary": [
@@ -57,11 +57,11 @@
           "venom_snake",
           "stampede_kodo",
           "tiny_summoner",
-          "injured_sword"
+          "the_beast"
         ],
         "epic": [
           "king_mukla",
-          "the_beast",
+          "injured_sword",
           "wr1_bell_hart"
         ],
         "legendary": [
@@ -79,7 +79,7 @@
       "identity": "채굴·제련·실제 운송과 호위",
       "slots": {
         "common": [
-          "weapon_smith",
+          "demolisher",
           "venture_merc",
           "iron_dwarf",
           "wr1_kiln_guard",
@@ -89,13 +89,13 @@
         "rare": [
           "auctioneer",
           "master_smith",
-          "alarm_bot",
-          "demolisher"
+          "wr1_glass_wing",
+          "weapon_smith"
         ],
         "epic": [
           "mountain_giant",
           "gelbin_mekkatorque",
-          "wr1_glass_wing"
+          "alarm_bot"
         ],
         "legendary": [
           "tinkmaster_overspark",
@@ -121,14 +121,14 @@
         ],
         "rare": [
           "cold_oracle",
-          "cold_seer",
+          "captain_greenskin",
           "tide_caller",
           "blood_corsair"
         ],
         "epic": [
           "murloc_warleader",
           "southsea_captain",
-          "captain_greenskin"
+          "cold_seer"
         ],
         "legendary": [
           "old_murk_eye",
@@ -147,7 +147,7 @@
         "common": [
           "courier",
           "battle_watcher",
-          "pain_scholar",
+          "wr1_weir_keeper",
           "plague_gnome",
           "heavy_shield",
           "raging_wolf"
@@ -159,7 +159,7 @@
           "crowd_recruiter"
         ],
         "epic": [
-          "wr1_weir_keeper",
+          "pain_scholar",
           "wr1_lamp_keeper",
           "nat_pagle"
         ],
@@ -189,11 +189,11 @@
           "twilight_drake",
           "azure_drake",
           "ancient_mage",
-          "violet_teacher"
+          "gruul"
         ],
         "epic": [
           "lorewalker_cho",
-          "gruul",
+          "violet_teacher",
           "millhouse_manastorm"
         ],
         "legendary": [
@@ -212,22 +212,22 @@
       "slots": {
         "common": [
           "crystal_sentinel",
-          "scarred_rager",
+          "sun_walker",
           "harsh_sergeant",
           "wind_harpy",
           "frost_elemental",
           "tauren_guard"
         ],
         "rare": [
-          "banner_captain",
-          "sun_walker",
+          "wr1_gate_winch",
+          "scarred_rager",
           "sun_protector",
           "silver_champion"
         ],
         "epic": [
           "big_game_hunter",
           "blood_knight",
-          "wr1_gate_winch"
+          "banner_captain"
         ],
         "legendary": [
           "the_black_knight",
@@ -246,21 +246,21 @@
         "common": [
           "night_cat",
           "chaos_bomber",
-          "old_brewer",
+          "raven_assassin",
           "wr1_lock_bridge",
           "wr1_sluice_ram",
           "wr1_marsh_back"
         ],
         "rare": [
-          "raven_assassin",
-          "quest_adventurer",
+          "old_brewer",
+          "wr1_flood_scribe",
           "secret_keeper",
           "arcane_golem"
         ],
         "epic": [
           "sea_giant",
           "captains_parrot",
-          "wr1_flood_scribe"
+          "quest_adventurer"
         ],
         "legendary": [
           "harrison_jones",
@@ -282,12 +282,12 @@
           "spell_breaker",
           "stone_warden",
           "moon_priestess",
-          "cult_master"
+          "imp_master"
         ],
         "rare": [
           "ancient_watcher",
           "mana_addict",
-          "imp_master",
+          "cult_master",
           "wild_pyromancer"
         ],
         "epic": [
@@ -3712,5 +3712,6 @@
         "imp_master": 1
       }
     }
-  ]
+  ],
+  "rarityRevision": "D457"
 }
