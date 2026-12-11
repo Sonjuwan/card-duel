@@ -871,7 +871,7 @@ T156·T158 · 코덱스 개발장 1 · `codex/t156-regional-adventure` · `68e2a
 T159 · D416 · DOCUMENTED · 빅덱과 콤보덱은 초반 전장을 양보해 어그로 압박에 취약하고, 시간을 주는 컨트롤을 압박하는 후반 전략의 위치를 공유한다. 빅덱은 마나·전개를 앞당겨 중반부터 위협을 연속 투입하고, 콤보덱은 드로우로 필요한 패를 모아 후반 연계를 완성한다. [지침](cards/d406-design-priorities.md)
 
 T139·T140·T151·T153·T157 · I263 · IN_PROGRESS. 승인 403종 연구 패키지 1.0.1, Windows 호스팅 확인, 덱·정책 효과 분리 및 독립 544경기를 기록했다. 저점·상성 표본과 승격은 계속 추적한다. [검증과 재개](verification/2026-12-10/approved-pool-ai/README.md)
-T139·T140·T151·T153·T157 · I263 무인 인계 · 호스팅 Windows 1.1.0에서 한 번 시작, 결과 기반 후속 대진, 저장 중지·재시작·업데이트와 이전 환경 보존을 검증했다. 담당은 코덱스 개발장 1, codex/ai-autonomous-handoff, 명령 기준 79decbc다. 사용자 기기와 후보 승격은 별도다. [무인 인계](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계)
+T139·T140·T151·T153·T157 · I263 무인 인계 · 호스팅 Windows 1.1.1에서 한 번 시작, 결과 기반 후속 대진, 저장 중지·재시작·업데이트와 이전 환경 보존을 검증했다. 담당은 코덱스 개발장 1, codex/ai-autonomous-handoff, 명령 기준 79decbc다. 사용자 기기와 후보 승격은 별도다. [무인 인계](verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계)
 
 
 T139·T151·T153·T157 · I263 후속 · IN_PROGRESS. 승인 403종 고정 대진 네 패널 2,176경기를 완료했다. 표준 저점 82묶음과 16상성 각 16묶음을 확보했고, 승점 및 지연 승격 기준을 충족한 후보가 없어 A를 유지한다. 세 후속 대진을 별도 시드에서 이어간다. [결과와 운영](verification/2026-12-10/approved-pool-ai/README.md#12-11-추가-독립-검증)

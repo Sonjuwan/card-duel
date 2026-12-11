@@ -3602,9 +3602,10 @@
       "autonomousHandoff": {
         "status": "WINDOWS_HOSTED_VERIFIED",
         "candidateBranch": "codex/ai-autonomous-handoff",
-        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateCommit": "98f070dae42e9371c07d253e094a1d80114af887",
         "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
-        "userWindowsHardware": "UNVERIFIED"
+        "userWindowsHardware": "UNVERIFIED",
+        "version": "1.1.1"
       }
     },
     {
@@ -3637,9 +3638,10 @@
       "autonomousHandoff": {
         "status": "WINDOWS_HOSTED_VERIFIED",
         "candidateBranch": "codex/ai-autonomous-handoff",
-        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateCommit": "98f070dae42e9371c07d253e094a1d80114af887",
         "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
-        "userWindowsHardware": "UNVERIFIED"
+        "userWindowsHardware": "UNVERIFIED",
+        "version": "1.1.1"
       }
     },
     {
@@ -3955,9 +3957,10 @@
       "autonomousHandoff": {
         "status": "WINDOWS_HOSTED_VERIFIED",
         "candidateBranch": "codex/ai-autonomous-handoff",
-        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateCommit": "98f070dae42e9371c07d253e094a1d80114af887",
         "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
-        "userWindowsHardware": "UNVERIFIED"
+        "userWindowsHardware": "UNVERIFIED",
+        "version": "1.1.1"
       }
     },
     {
@@ -4000,9 +4003,10 @@
       "autonomousHandoff": {
         "status": "WINDOWS_HOSTED_VERIFIED",
         "candidateBranch": "codex/ai-autonomous-handoff",
-        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateCommit": "98f070dae42e9371c07d253e094a1d80114af887",
         "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
-        "userWindowsHardware": "UNVERIFIED"
+        "userWindowsHardware": "UNVERIFIED",
+        "version": "1.1.1"
       }
     },
     {
@@ -4112,9 +4116,10 @@
       "autonomousHandoff": {
         "status": "WINDOWS_HOSTED_VERIFIED",
         "candidateBranch": "codex/ai-autonomous-handoff",
-        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateCommit": "98f070dae42e9371c07d253e094a1d80114af887",
         "verification": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
-        "userWindowsHardware": "UNVERIFIED"
+        "userWindowsHardware": "UNVERIFIED",
+        "version": "1.1.1"
       }
     },
     {

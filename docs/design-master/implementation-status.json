@@ -4704,14 +4704,14 @@
       "autonomousHandoff": {
         "state": "WINDOWS_HOSTED_VERIFIED",
         "orderCommit": "79decbce7fd41563c2c2e2de110406fc1655cec0",
-        "candidateCommit": "7941d63f37eee21ac3340bbb0a5c2f4f1e0b641b",
+        "candidateCommit": "98f070dae42e9371c07d253e094a1d80114af887",
         "candidateBranch": "codex/ai-autonomous-handoff",
-        "researchVersion": "1.1.0",
+        "researchVersion": "1.1.1",
         "approvedCardVersion": "v0.38.0",
         "activeCount": 403,
-        "windowsHostedRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48742272721",
+        "windowsHostedRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48743246214",
         "completedLinkedStudies": 2,
-        "newHandoffGames": 200,
+        "newHandoffGames": 264,
         "reusedHandoffGames": 0,
         "recoveryReusedGames": 3,
         "recoveryNewGames": 133,
@@ -4721,7 +4721,14 @@
           "사용자 Windows 실물 기기·장기 지연",
           "독립 기준 및 승인 장면별 허용 수 심사"
         ],
-        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계"
+        "evidence": "verification/2026-12-10/approved-pool-ai/README.md#12-11-windows-무인-인계",
+        "windowsArtifact": "https://github.com/Sonjuwan/card-duel/actions/runs/48743246214/artifacts/16500496509",
+        "previousWindowsHostedRun": "https://github.com/Sonjuwan/card-duel/actions/runs/48742272721",
+        "previousResearchVersion": "1.1.0",
+        "linuxActualUpdateReused": 4,
+        "linuxActualUpdateNewGames": 132,
+        "manifestSha256": "bb094a5ae1b4912225fe733b4a078fcc7a70e843b0ce473656246dc5e2618f39",
+        "zipSha256": "c95fdbeb1dcb6d1aa616ef3de61407090a1072e5dbc66e197852e2a5040c983b"
       }
     },
     {
