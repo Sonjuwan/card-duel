@@ -95,3 +95,27 @@ test('Windows DPAPI CurrentUser round trips without plaintext', {skip:process.pl
   assert.doesNotMatch(protectedBytes,/github_pat_/);
   assert.equal(await windowsVault.decrypt(protectedBytes),token);
 });
+
+test('old pilot results retain known source version and remain outside the current 16 matchups',()=>{
+  const root=mkdtempSync(join(tmpdir(),'wayrune-old-pilot-'));
+  try{
+    const env=sha('previous approved pool'),path=join(root,'environments',env,'runs',sha('pilot'));
+    mkdirSync(path,{recursive:true});
+    const identity={pool:{programVersion:'1.0.1',version:'v0.36.0'},mode:'development',phase:'a',settings:{nodes:36}};
+    const planHash=sha(JSON.stringify(identity)),id='aggression/big/0',seed=117;
+    const cases=[{id,style:'aggression',opponentStyle:'big',seed}];
+    put(join(path,'baseline.jsonl.plan.json'),{identity,cases,planHash,jobs:2});
+    const rows=[0,1].map(seat=>({id,seed,seat,style:'aggression',cell:'A',score:seat,
+      key:sha(JSON.stringify([planHash,id,seed,seat,'A']))}));
+    writeFileSync(join(path,'baseline.jsonl'),rows.map(row=>JSON.stringify(row)+'\n').join(''));
+    const summary={target:2,newGames:1,reused:0,planHash,checkpoint:'C:\\Users\\private'};
+    put(join(path,'baseline.json'),summary);
+    assert.equal(completedResearch(root).length,0);
+    put(join(path,'baseline.json'),{...summary,reused:1});
+    const {payload}=bundleResearch(completedResearch(root)[0]);
+    assert.equal(payload.environment.program,'1.0.1');
+    assert.equal(payload.standard,null);
+    assert.equal(payload.counts.historical.A.wins,1);
+    assert.doesNotMatch(JSON.stringify(payload),/Users|checkpoint/);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});

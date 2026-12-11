@@ -31,7 +31,7 @@ jobs:
           npx playwright install chromium
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Check actual Windows DPAPI, isolated sync and research regressions
-        run: node --test apps/server/test/research-private-sync.test.mjs apps/server/test/research-combo-runtime.test.ts apps/server/test/approved-research.test.ts apps/server/test/research-update.test.mjs
+        run: node --test apps/server/test/research-private-sync.test.mjs apps/server/test/research-continuous.test.ts apps/server/test/research-combo-runtime.test.ts apps/server/test/approved-research.test.ts apps/server/test/research-update.test.mjs
       - name: Prepare authentic Windows 1.2.0 and the two test endpoints
         shell: pwsh
         run: |

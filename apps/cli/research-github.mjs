@@ -93,17 +93,76 @@ const action=a=>a?{type:word(a.type),instanceId:word(a.instanceId),attackerId:wo
 const scene=s=>s?{turn:number(s.turn),revision:number(s.revision),from:action(s.from),to:action(s.to),
   fromCard:plain(s.fromCard),toCard:plain(s.toCard),reason:plain(s.reason)}:null;
 
+function countMatch(counts,cohort,cell,row){
+  if(!word(cell)||cell==='constructor'||cell==='prototype')throw Error('정책 셀 ID가 올바르지 않습니다.');
+  const arms=counts[cohort]??={};
+  const bucket=arms[cell]??={wins:0,draws:0,losses:0,incomplete:0,low:0,lowWins:0,lowDraws:0,lowLosses:0,lowIncomplete:0};
+  const outcome=row.score===1?'wins':row.score===0?'losses':row.score===.5?'draws':'incomplete';
+  bucket[outcome]++;
+  if(row.lowFloor){bucket.low++;bucket['low'+outcome[0].toUpperCase()+outcome.slice(1)]++;}
+}
 export function completedResearch(root){
   const home=join(root,'environments');
   return folders(home).filter(env=>hashPattern.test(env)).flatMap(env=>{
-    const path=join(home,env);
-    return folders(path).filter(name=>/^autonomous(?:-v\d+)?$/.test(name)).flatMap(campaign=>
+    const path=join(home,env),environment=join(path,'environment.json');
+    const studies=folders(path).filter(name=>/^autonomous(?:-v\d+)?$/.test(name)).flatMap(campaign=>
       folders(join(path,campaign)).filter(name=>studyPattern.test(name)&&existsSync(join(path,campaign,name,'result.json')))
-        .map(id=>({env,campaign,id,path:join(path,campaign,id),environment:join(path,'environment.json')})));
+        .map(id=>({env,campaign,id,path:join(path,campaign,id),environment})));
+    const runs=folders(join(path,'runs')).filter(name=>hashPattern.test(name)).flatMap(run=>{
+      const pathForRun=join(path,'runs',run);
+      return readdirSync(pathForRun,{withFileTypes:true}).filter(entry=>entry.isFile()&&/^[a-z][a-z-\d]+\.jsonl\.plan\.json$/.test(entry.name))
+        .flatMap(entry=>{
+          const id=entry.name.split('.')[0];
+          const report=join(pathForRun,id+'.json');
+          if(!existsSync(report))return [];
+          const archived={env,campaign:'pilot-'+run,id,path:pathForRun,environment,legacy:true};
+          try{
+            const result=read(report);
+            return result.target>0&&result.target===result.newGames+result.reused?[archived]:[];
+          }catch{return [archived];}
+        });
+    });
+    return [...studies,...runs];
   });
+}
+function pilotResearch(study){
+  const {path,id,env,campaign}=study;
+  const result=read(join(path,id+'.json')),header=read(join(path,id+'.jsonl.plan.json'));
+  if(result.planHash!==header.planHash||digest(JSON.stringify(header.identity))!==header.planHash
+      ||header.jobs!==result.target||result.target!==result.newGames+result.reused)
+    throw Error('구형 연구 기록의 계획 해시 또는 경기 수가 다릅니다.');
+  const bytes=readFileSync(join(path,id+'.jsonl'));
+  if(bytes.at(-1)!==10)throw Error('구형 연구 기록의 마지막 줄이 완료되지 않았습니다.');
+  const rows=bytes.toString('utf8').trimEnd().split('\n').map(line=>JSON.parse(line));
+  const caseSeeds=new Map(header.cases.map(c=>[c.id,c.seed]));
+  const keys=new Set(),counts={};
+  for(const row of rows){
+    if(caseSeeds.get(row.id)!==row.seed||!([0,1].includes(row.seat))
+        ||row.key!==digest(JSON.stringify([result.planHash,row.id,row.seed,row.seat,row.cell]))||keys.has(row.key))
+      throw Error('구형 연구 기록의 경기 키가 일치하지 않습니다.');
+    keys.add(row.key);
+    countMatch(counts,row.style==='miracle'?'spell-chain':'historical',row.cell,row);
+  }
+  if(rows.length!==result.target)throw Error('구형 연구 원장이 완료되지 않았습니다.');
+  const info=header.identity.pool,fixtures=header.cases.map(f=>({seed:number(f.seed),
+    style:word(f.style),opponentStyle:word(f.opponentStyle),deck:deck(f.candidate),opponent:deck(f.opponent)}));
+  const payload={schema:1,experimentId:digest(JSON.stringify([env,campaign,result.planHash])),study:id,campaign,
+    mode:word(header.identity.mode),environment:{id:env,poolVersion:word(info.version),program:word(info.programVersion),rulesVersion:null,
+      catalogHash:word(info.catalogHash),rosterHash:word(info.rosterHash),rulesHash:word(info.rulesHash),policyHash:word(info.policyHash),runnerHash:word(header.identity.runner)},
+    lineage:null,judgment:{kind:word(header.identity.mode),candidate:word(header.identity.phase),reason:null},
+    startedAt:null,endedAt:null,planHash:result.planHash,journalHash:digest(bytes),newGames:result.newGames,reused:result.reused,
+    cpuMicros:rows.reduce((sum,row)=>sum+(number(row.cpuMicros)??0),0),elapsedMs:null,verdict:plain(result.promotion),policy:null,
+    counts,settings:entries(header.identity.settings,number),standard:null,
+    combos:counts['spell-chain']?{'spell-chain':{representative:scene(rows.find(row=>row.style==='miracle'&&row.firstDifference)?.firstDifference)}}:{},
+    historical:{representative:scene(rows.find(row=>row.style!=='miracle'&&row.firstDifference)?.firstDifference),
+      costs:entries(result.arms,arm=>({games:number(arm.games),cpuMicros:number(arm.cpuMicros),p95:number(arm.p95)})),
+      comparisons:(result.comparisons??[]).map(c=>({name:word(c.comparison),overall:estimate(c),low:estimate(c.low),equalCpu:estimate(c.cpu)}))},
+    fixtures};
+  return {payload,sha256:digest(JSON.stringify(payload))};
 }
 
 export function bundleResearch(study){
+  if(study.legacy)return pilotResearch(study);
   const {env,campaign,id,path,environment}=study;
   const plan=read(join(path,'plan.json')),result=read(join(path,'result.json')),info=read(environment).info;
   const campaignFile=join(dirname(path),'campaign.json');
@@ -126,12 +185,7 @@ export function bundleResearch(study){
     if(row.key!==k.key||row.arm!==k.arm||row.cell!==k.cell||row.seat!==k.seat||row.seed!==k.seed)
       throw Error(id+'의 경기 키가 일치하지 않습니다.');
     journal.update(JSON.stringify(row)+'\n');
-    const arms=counts[k.cohort]??={};
-    if(!word(k.cell))throw Error(id+'의 정책 셀 ID가 올바르지 않습니다.');
-    const bucket=arms[k.cell]??={wins:0,draws:0,losses:0,incomplete:0,low:0,lowWins:0,lowDraws:0,lowLosses:0,lowIncomplete:0};
-    const outcome=row.score===1?'wins':row.score===0?'losses':row.score===.5?'draws':'incomplete';
-    bucket[outcome]++;
-    if(row.lowFloor){bucket.low++;bucket['low'+outcome[0].toUpperCase()+outcome.slice(1)]++;}
+    countMatch(counts,k.cohort,k.cell,row);
   }
   if(journal.digest('hex')!==result.journalHash)throw Error(id+'의 원장 해시가 일치하지 않습니다.');
   const change=plan.decision.tuning;
@@ -218,8 +272,8 @@ export function researchSync(root,{api=githubClient(),vault=windowsVault}={}){
     let exportError='';
     for(const study of completedResearch(root)){
       try{
-        const plan=read(join(study.path,'plan.json'));
-        const id=digest(JSON.stringify([study.env,study.campaign,plan.hash]));
+        const planHash=study.legacy?read(join(study.path,study.id+'.jsonl.plan.json')).planHash:read(join(study.path,'plan.json')).hash;
+        const id=digest(JSON.stringify([study.env,study.campaign,planHash]));
         const target=join(exports,id+'.json');
         if(!existsSync(target))store(target,bundleResearch(study),false);
       }catch{exportError=study.id+'의 로컬 완료 원장을 검증하지 못했습니다.';}
