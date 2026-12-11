@@ -44,6 +44,7 @@ const studies={
   ptd:{seed:279502163,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptdc:{seed:297104419,repeats:36,arms:['K','TD'],contrasts:[['TD','K']]},
   ptdf:{seed:310905119,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
+  ptdfc:{seed:321309817,repeats:36,arms:['TD','TF'],contrasts:[['TF','TD']]},
   ptdx:{seed:306108377,repeats:27,arms:['K','P','TD','TO'],
     contrasts:[['TD','P'],['K','P'],['TO','P'],['TD','K'],['TD','TO']]},
   ptr:{seed:292505491,repeats:36,arms:['K','TR'],contrasts:[['TR','K']]},
@@ -80,7 +81,8 @@ const ownEndNatural=phase==='peon', ownEndDamage=phase==='peod'||ownEndNatural;
 const randomStartHoldout=phase==='prsd';
 const timedRemovalAgainstDrawPolicy=phase==='ptdc';
 const timedRemovalCross=phase==='ptdx';
-const timedFallbackHoldout=phase==='ptdf';
+const timedFallbackAgainstDrawPolicy=phase==='ptdfc';
+const timedFallbackHoldout=phase==='ptdf'||timedFallbackAgainstDrawPolicy;
 const timedRemovalHoldout=phase==='ptd'||timedRemovalAgainstDrawPolicy||timedRemovalCross||timedFallbackHoldout;
 const temporaryReturnAgainstDrawPolicy=phase==='ptrc';
 const temporaryReturnHoldout=phase==='ptr'||temporaryReturnAgainstDrawPolicy;
@@ -160,7 +162,7 @@ if(timedRemovalHoldout){
   assert(fixtures.every(fixture=>fixture.candidate.heroClass==='warlock'&&fixture.candidate.cards.includes('overpower')
     &&!fixture.ownFeatured&&!fixture.featured));
   assert(rows.every(row=>Number.isSafeInteger(row.timedRemovalTurns)));
-  if(!timedRemovalAgainstDrawPolicy)assert(rows.every(row=>row.sampleCalls===0));
+  if(!timedRemovalAgainstDrawPolicy&&!timedFallbackAgainstDrawPolicy)assert(rows.every(row=>row.sampleCalls===0));
 }
 if(temporaryReturnHoldout){
   assert(fixtures.every(fixture=>fixture.candidate.heroClass==='priest'&&fixture.candidate.cards.includes('shadow_lease')
@@ -168,7 +170,7 @@ if(temporaryReturnHoldout){
   assert(rows.every(row=>Number.isSafeInteger(row.temporaryReturnTurns)));
   if(!temporaryReturnAgainstDrawPolicy)assert(rows.every(row=>row.sampleCalls===0));
 }
-const fixedDrawForOwnEffect=timedRemovalAgainstDrawPolicy||temporaryReturnAgainstDrawPolicy;
+const fixedDrawForOwnEffect=timedRemovalAgainstDrawPolicy||temporaryReturnAgainstDrawPolicy||timedFallbackAgainstDrawPolicy;
 if(fixedDrawForOwnEffect){
   assert.equal(runs[0].plan.identity.fixedOpponent,'C');
   assert.equal(runs[0].plan.identity.deckSeedBase,seedBase);
@@ -440,6 +442,7 @@ const meetsStudyThreshold=timedFallbackGate
     &&timedFallbackComparison.equalCpu.groups>=timedFallbackGate.minEqualCpuGroups
     &&timedFallbackComparison.equalCpu.delta>=timedFallbackGate.minEqualCpuGain
     &&timing.TF.cpuSeconds<=timedFallbackGate.maxCpuRatio*timing.TD.cpuSeconds&&timing.TF.p95Ms<=timedFallbackGate.maxP95Ms
+    &&opponentActivated
   :timedCrossGate
   ?timedCrossComparison.standard.groups>=timedCrossGate.minGroups
     &&timedCrossComparison.standard.delta>=timedCrossGate.minGain&&timedCrossComparison.standard.interval[0]>0
