@@ -5598,6 +5598,22 @@
         "status": "IN_PROGRESS",
         "scope": "전설 3장 비용·효과 조정"
       }
+    },
+    {
+      "id": "T198",
+      "decisionId": "D462",
+      "area": "Windows AI 연구기",
+      "status": "IMPLEMENTING",
+      "title": "연구기에서 최신 정식 카드풀 동기화",
+      "doc": "ai/d462-official-card-pool-sync.md",
+      "acceptance": "정식 버전·카드 버전·파일 해시·전투 규칙 호환성을 검증한다. 동일 카드풀이면 진행을 유지한다. 새 카드풀이면 저장한 이전 대진을 보존하고 새 기준선을 측정한다. 다운로드 실패, 변조, 오프라인과 사용자 중지 상태를 검증한다.",
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/ai-official-card-sync",
+        "designCommit": "79a64cd693ce40f5683c05db3842dc292ecc4f78",
+        "status": "IMPLEMENTING",
+        "scope": "연구기에서 최신 정식 카드풀 동기화"
+      }
     }
   ]
 }
