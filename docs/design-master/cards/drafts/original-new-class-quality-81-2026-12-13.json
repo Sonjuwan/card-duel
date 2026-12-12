@@ -1,0 +1,1383 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "Recovered 20 changes from previous review; 7 targeted holds: 방패 훈련, 전쟁 준비, 단검 투척, 독 묻은 단검, 왕실 방패병, 영혼의 거래, 마력 응축. Alternatives: 왕실 방패병 2/2 battlecry shield another recruit; 고목의 수호자 5/7 choose taunt or +2 attack. No simulation.",
+  "cards": [
+    {
+      "id": "draft_warrior_방패 훈련",
+      "class": "warrior",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "방패 훈련",
+      "stats": "주문",
+      "effect": "방어도를 5 얻습니다.",
+      "role": "방어도 기반",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "방어도를 5 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "class": "warrior",
+      "rarity": "기본",
+      "cost": 3,
+      "name": "변경의 검병",
+      "stats": "하수인 3/3",
+      "effect": "전투의 함성: 내 영웅에게 이번 턴 공격력 +2를 부여합니다.",
+      "role": "무기 교환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "전투의 함성: 내 영웅에게 이번 턴 공격력 +2를 부여합니다."
+      }
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "class": "warrior",
+      "rarity": "기본",
+      "cost": 5,
+      "name": "부족의 전사",
+      "stats": "하수인 5/5",
+      "effect": "격노: 공격력 +2.",
+      "role": "피해 연계",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "하수인 5/6",
+        "effect": "격노: 공격력 +2."
+      }
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "class": "warrior",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "전투 준비",
+      "stats": "주문",
+      "effect": "이번 턴 내 영웅이 공격했다면 카드를 2장 뽑습니다.",
+      "role": "조건부 자원",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 내 영웅이 공격했다면 카드를 2장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "class": "warrior",
+      "rarity": "일반",
+      "cost": 4,
+      "name": "부족의 선봉장",
+      "stats": "하수인 4/4",
+      "effect": "전투의 함성: 피해를 입은 아군 하수인 하나에게 천상의 보호막을 부여합니다.",
+      "role": "격노 유지",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나에게 천상의 보호막을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "class": "warrior",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "방패 장인",
+      "stats": "하수인 3/3",
+      "effect": "내 영웅이 공격한 후 방어도를 2 얻습니다.",
+      "role": "무기와 방어도 연결",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 영웅이 공격한 후 방어도를 2 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "class": "warrior",
+      "rarity": "희귀",
+      "cost": 6,
+      "name": "전장의 거인",
+      "stats": "하수인 6/6",
+      "effect": "속공. 피해를 입고 살아남으면 방어도를 3 얻습니다.",
+      "role": "교환 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "하수인 6/6",
+        "effect": "속공. 피해를 입고 살아남으면 방어도를 3 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "class": "warrior",
+      "rarity": "영웅",
+      "cost": 5,
+      "name": "전쟁 준비",
+      "stats": "주문",
+      "effect": "내 방어도만큼 내 손의 가장 비싼 하수인의 비용을 감소시킵니다. 최대 4.",
+      "role": "방어도 활용 빅덱",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "내 방어도만큼 내 손의 가장 비싼 하수인의 비용을 감소시킵니다. 최대 4."
+      }
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "class": "warrior",
+      "rarity": "전설",
+      "cost": 9,
+      "name": "부족왕 카르단",
+      "stats": "하수인 7/9",
+      "effect": "전투의 함성: 다른 모든 하수인에게 피해를 3 줍니다.",
+      "role": "격노 및 전장 역전",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 9,
+        "stats": "하수인 7/9",
+        "effect": "전투의 함성: 다른 모든 하수인에게 피해를 3 줍니다."
+      }
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "class": "shaman",
+      "rarity": "기본",
+      "cost": 2,
+      "name": "정령의 부름",
+      "stats": "주문",
+      "effect": "무작위 기본 토템 하나를 소환합니다. 카드를 한 장 뽑습니다.",
+      "role": "토템 전개",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "무작위 기본 토템 하나를 소환합니다. 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "class": "shaman",
+      "rarity": "기본",
+      "cost": 3,
+      "name": "돌바람 정령",
+      "stats": "하수인 3/4 정령",
+      "effect": "전투의 함성: 내 토템 하나에 공격력 +2를 부여합니다.",
+      "role": "토템 공격 전환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/4 정령",
+        "effect": "전투의 함성: 내 토템 하나에 공격력 +2를 부여합니다."
+      }
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "class": "shaman",
+      "rarity": "기본",
+      "cost": 5,
+      "name": "폭풍의 전령",
+      "stats": "하수인 4/5",
+      "effect": "질풍.",
+      "role": "강화 대상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "하수인 4/6",
+        "effect": "질풍."
+      }
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "class": "shaman",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "폭풍의 축전",
+      "stats": "주문",
+      "effect": "과부하된 마나 수정 하나당 무작위 적 하수인에게 피해를 1 줍니다.",
+      "role": "과부하 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "과부하된 마나 수정 하나당 무작위 적 하수인에게 피해를 1 줍니다."
+      }
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "class": "shaman",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "대지의 수호 토템",
+      "stats": "하수인 0/4 토템",
+      "effect": "도발. 양옆의 하수인은 공격력 +1을 얻습니다.",
+      "role": "지속 지원",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "하수인 0/3 토템",
+        "effect": "도발. 내 턴 종료 시 양옆 아군 생명력 +1."
+      }
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "class": "shaman",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "폭풍의 망치",
+      "stats": "무기 3/3",
+      "effect": "과부하: (1).",
+      "role": "무기 템포",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "무기 3/3",
+        "effect": "과부하: (1)."
+      }
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "class": "shaman",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "폭풍 소환",
+      "stats": "주문",
+      "effect": "4/4 정령 둘을 소환합니다. 과부하: (2).",
+      "role": "전개와 대가",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "4/4 정령 둘을 소환합니다. 과부하: (2)."
+      }
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "class": "shaman",
+      "rarity": "영웅",
+      "cost": 4,
+      "name": "정령의 통찰",
+      "stats": "주문",
+      "effect": "카드를 2장 뽑습니다. 과부하 카드가 뽑히면 그 카드의 비용을 (1) 감소시킵니다.",
+      "role": "과부하 덱 순환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "카드를 2장 뽑습니다. 과부하 카드가 뽑히면 그 카드의 비용을 (1) 감소시킵니다."
+      }
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "class": "shaman",
+      "rarity": "전설",
+      "cost": 8,
+      "name": "대지의 군주 테라온",
+      "stats": "하수인 6/8 정령",
+      "effect": "도발. 내 턴이 시작될 때 잠긴 마나 수정 하나당 +1/+1을 얻습니다.",
+      "role": "과부하 후반 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 8,
+        "stats": "하수인 6/8 정령",
+        "effect": "도발. 내 턴이 시작될 때 잠긴 마나 수정 하나당 +1/+1을 얻습니다."
+      }
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "class": "rogue",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "단검 투척",
+      "stats": "주문",
+      "effect": "적 하수인에게 피해를 3 줍니다.",
+      "role": "저비용 연계 시작",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해를 3 줍니다."
+      }
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "class": "rogue",
+      "rarity": "기본",
+      "cost": 3,
+      "name": "골목의 검객",
+      "stats": "하수인 4/2",
+      "effect": "은신.",
+      "role": "공격 예약",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 4/2",
+        "effect": "은신."
+      }
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "class": "rogue",
+      "rarity": "기본",
+      "cost": 4,
+      "name": "숙련된 암살자",
+      "stats": "하수인 4/3",
+      "effect": "전투의 함성: 피해를 입은 적 하수인에게 피해를 2 줍니다.",
+      "role": "교환 마무리",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 4/3",
+        "effect": "전투의 함성: 피해를 입은 적 하수인에게 피해를 2 줍니다."
+      }
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "class": "rogue",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "신속한 습격",
+      "stats": "주문",
+      "effect": "적 하수인에게 피해를 2 줍니다. 연계: 카드를 한 장 뽑습니다.",
+      "role": "연계 순환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해를 2 줍니다. 연계: 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "class": "rogue",
+      "rarity": "일반",
+      "cost": 4,
+      "name": "그림자 추적자",
+      "stats": "하수인 4/4",
+      "effect": "연계: 내 손에 있는 무작위 주문의 비용을 (1) 감소시킵니다.",
+      "role": "연계 준비",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "연계: 내 손에 있는 무작위 주문의 비용을 (1) 감소시킵니다."
+      }
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "class": "rogue",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "독 묻은 단검",
+      "stats": "무기 2/2",
+      "effect": "이 무기로 피해를 입힌 하수인을 처치합니다.",
+      "role": "생명력 감수 제압",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "무기 2/2",
+        "effect": "이 무기로 피해를 입힌 하수인을 처치합니다."
+      }
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "class": "rogue",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "밤길의 약탈자",
+      "stats": "하수인 4/5",
+      "effect": "연계: 이번 턴에 사용한 카드 중 무작위 하나를 복사하여 내 손에 가져옵니다.",
+      "role": "재사용",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "하수인 4/5",
+        "effect": "연계: 이번 턴에 사용한 카드 중 무작위 하나를 복사하여 내 손에 가져옵니다."
+      }
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "class": "rogue",
+      "rarity": "영웅",
+      "cost": 5,
+      "name": "그림자 습격",
+      "stats": "주문",
+      "effect": "아군 하수인 하나를 손으로 돌려보내고 그 복사본을 소환합니다.",
+      "role": "전투의 함성 재사용",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 손으로 돌려보내고 그 복사본을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "class": "rogue",
+      "rarity": "전설",
+      "cost": 6,
+      "name": "그림자 군주 라비엔",
+      "stats": "하수인 5/6",
+      "effect": "내 턴에 처음 발동하는 연계 효과가 두 번 발동합니다.",
+      "role": "연계 핵심 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 처음 발동하는 연계 효과가 두 번 발동합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "class": "paladin",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "기사단 소집",
+      "stats": "주문",
+      "effect": "1/1 신병을 소환합니다.",
+      "role": "저비용 전개",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "1/1 신병을 소환합니다. 이미 신병이 있다면 하나 더 소환합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "class": "paladin",
+      "rarity": "기본",
+      "cost": 2,
+      "name": "왕실 방패병",
+      "stats": "하수인 2/2",
+      "effect": "천상의 보호막.",
+      "role": "강화 대상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "하수인 2/2",
+        "effect": "천상의 보호막."
+      }
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "class": "paladin",
+      "rarity": "기본",
+      "cost": 4,
+      "name": "성소의 기사",
+      "stats": "하수인 4/4",
+      "effect": "전투의 함성: 아군 하수인 하나의 생명력을 3 회복합니다.",
+      "role": "전장 유지",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 3/4",
+        "effect": "전투의 함성: 이번 턴 다른 아군 하수인 하나에게 면역을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "class": "paladin",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "기사의 서약",
+      "stats": "주문",
+      "effect": "아군 하수인 하나에게 +1/+2를 부여합니다. 신병이면 천상의 보호막도 부여합니다.",
+      "role": "신병 강화",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "아군 하수인 하나에게 +1/+2를 부여합니다. 신병이면 천상의 보호막도 부여합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "class": "paladin",
+      "rarity": "일반",
+      "cost": 1,
+      "name": "왕실의 응답",
+      "stats": "비밀",
+      "effect": "내 하수인이 공격받으면 그 하수인에게 생명력 +3을 부여합니다.",
+      "role": "교환 보호",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "비밀",
+        "effect": "내 하수인이 공격받으면 그 하수인에게 생명력 +3을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "class": "paladin",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "신병 교관",
+      "stats": "하수인 3/3",
+      "effect": "내가 신병을 소환할 때마다 그 신병에게 공격력 +1을 부여합니다.",
+      "role": "신병 엔진",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내가 신병을 소환할 때마다 그 신병에게 공격력 +1을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "class": "paladin",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "성전의 깃발",
+      "stats": "무기 3/3",
+      "effect": "내 영웅이 공격한 후 1/1 신병을 소환합니다.",
+      "role": "무기와 전개",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "무기 3/3",
+        "effect": "내 영웅이 공격한 후 1/1 신병을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "class": "paladin",
+      "rarity": "영웅",
+      "cost": 6,
+      "name": "기사단의 진군",
+      "stats": "주문",
+      "effect": "내 전장의 신병들을 4/4 기사로 변신시킵니다.",
+      "role": "전장 투자 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 전장의 신병들을 4/4 기사로 변신시킵니다."
+      }
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "class": "paladin",
+      "rarity": "전설",
+      "cost": 7,
+      "name": "왕실 원수 아르덴",
+      "stats": "하수인 5/7",
+      "effect": "내 턴에 처음으로 아군 하수인에게 강화 주문을 사용하면 그 주문을 다른 무작위 아군 하수인에게도 사용합니다.",
+      "role": "강화 덱 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 7,
+        "stats": "하수인 5/7",
+        "effect": "내 턴에 처음으로 아군 하수인에게 강화 주문을 사용하면 그 주문을 다른 무작위 아군 하수인에게도 사용합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "class": "hunter",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "사냥의 신호",
+      "stats": "주문",
+      "effect": "이번 턴에 아군 야수 하나에게 공격력 +3을 부여합니다.",
+      "role": "공격 강화",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +3을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "class": "hunter",
+      "rarity": "기본",
+      "cost": 2,
+      "name": "숲길 사냥개",
+      "stats": "하수인 2/3 야수",
+      "effect": "속공.",
+      "role": "교환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "하수인 2/2 야수",
+        "effect": "속공."
+      }
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "class": "hunter",
+      "rarity": "기본",
+      "cost": 4,
+      "name": "매의 조련사",
+      "stats": "하수인 3/4",
+      "effect": "전투의 함성: 아군 야수 하나에게 이번 턴 공격력 +2를 부여합니다.",
+      "role": "야수 교환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 3/3",
+        "effect": "전투의 함성: 이번 턴 아군 야수 하나에게 질풍을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "class": "hunter",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "사냥감 추적",
+      "stats": "주문",
+      "effect": "내 덱에서 무작위 야수 하나를 뽑습니다.",
+      "role": "종족 탐색",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 덱에서 무작위 야수 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "class": "hunter",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "매복의 덫",
+      "stats": "비밀",
+      "effect": "적 하수인이 내 영웅을 공격하면 3/2 야수를 소환하여 그 공격을 대신 받게 합니다.",
+      "role": "매복",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "비밀",
+        "effect": "적 하수인이 내 영웅을 공격한 후 3/2 야수를 소환합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "class": "hunter",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "노련한 추적자",
+      "stats": "하수인 3/3",
+      "effect": "내 턴에 아군 야수가 처음으로 적 하수인을 처치하면 카드를 한 장 뽑습니다.",
+      "role": "사냥 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 아군 야수가 처음으로 적 하수인을 처치하면 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "class": "hunter",
+      "rarity": "희귀",
+      "cost": 4,
+      "name": "사냥꾼의 장창",
+      "stats": "무기 3/2",
+      "effect": "내 영웅이 하수인을 공격한 후 그 하수인이 살아있으면 내 무작위 야수에게 공격력 +2를 부여합니다.",
+      "role": "협동 사냥",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "무기 3/2",
+        "effect": "내 영웅이 하수인을 공격한 후 그 하수인이 살아있으면 내 무작위 야수에게 공격력 +2를 부여합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "class": "hunter",
+      "rarity": "영웅",
+      "cost": 5,
+      "name": "몰이 사냥",
+      "stats": "주문",
+      "effect": "아군 야수들이 지정한 적 하수인을 차례로 공격합니다.",
+      "role": "전장 활용",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 야수들이 지정한 적 하수인을 차례로 공격합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "class": "hunter",
+      "rarity": "전설",
+      "cost": 7,
+      "name": "백발의 대사냥꾼",
+      "stats": "하수인 5/6",
+      "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비용이 높은 무작위 야수 하나를 뽑습니다.",
+      "role": "야수 성장 곡선",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 7,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비용이 높은 무작위 야수 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "class": "druid",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "숲의 숨결",
+      "stats": "주문",
+      "effect": "선택: 내 영웅에게 이번 턴 공격력 +2 또는 방어도 3을 부여합니다.",
+      "role": "선택",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "선택: 내 영웅에게 이번 턴 공격력 +2 또는 방어도 3을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "class": "druid",
+      "rarity": "기본",
+      "cost": 3,
+      "name": "숲길 수호자",
+      "stats": "하수인 3/4",
+      "effect": "선택: 도발 또는 공격력 +1.",
+      "role": "유연한 전개",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/4",
+        "effect": "선택: 도발 또는 공격력 +1."
+      }
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "class": "druid",
+      "rarity": "기본",
+      "cost": 6,
+      "name": "고목의 수호자",
+      "stats": "하수인 6/7",
+      "effect": "도발.",
+      "role": "가속 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "하수인 5/7",
+        "effect": "도발."
+      }
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "class": "druid",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "뿌리 내리기",
+      "stats": "주문",
+      "effect": "빈 마나 수정 하나를 얻습니다. 다음 내 턴에 마나 수정 하나를 잃습니다.",
+      "role": "일시적 가속",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 다음 하수인 비용 2 감소. 기본 비용 7 이상이면 카드 1장 뽑기."
+      }
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "class": "druid",
+      "rarity": "일반",
+      "cost": 4,
+      "name": "숲의 번성",
+      "stats": "주문",
+      "effect": "선택: 2/2 나무정령 둘을 소환하거나 아군 하수인 하나에게 +3/+3을 부여합니다.",
+      "role": "수평/수직 선택",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "선택: 2/2 나무정령 둘을 소환하거나 아군 하수인 하나에게 +3/+3을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "class": "druid",
+      "rarity": "희귀",
+      "cost": 4,
+      "name": "계절의 수호령",
+      "stats": "하수인 3/5 정령",
+      "effect": "내가 마나 수정을 얻을 때마다 +1/+1을 얻습니다. 턴 시작의 자연 증가 제외.",
+      "role": "가속 연계",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 3/5 정령",
+        "effect": "내가 마나 수정을 얻을 때마다 +1/+1을 얻습니다. 턴 시작의 자연 증가 제외."
+      }
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "class": "druid",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "고대 숲의 부름",
+      "stats": "주문",
+      "effect": "내 덱에서 비용이 7 이상인 하수인 하나를 뽑습니다. 그 카드의 비용을 (1) 감소시킵니다.",
+      "role": "빅덱 안정화",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "내 덱에서 비용이 7 이상인 하수인 하나를 뽑습니다. 그 카드의 비용을 (1) 감소시킵니다."
+      }
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "class": "druid",
+      "rarity": "영웅",
+      "cost": 7,
+      "name": "숲의 순환",
+      "stats": "주문",
+      "effect": "선택: 내 손의 하수인 하나의 비용을 (5) 감소시키거나 모든 아군 하수인에게 +2/+2를 부여합니다.",
+      "role": "빅/전개 선택",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 7,
+        "stats": "주문",
+        "effect": "선택: 내 손의 하수인 하나의 비용을 (5) 감소시키거나 모든 아군 하수인에게 +2/+2를 부여합니다."
+      }
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "class": "druid",
+      "rarity": "전설",
+      "cost": 9,
+      "name": "태고의 숲지기 엘로안",
+      "stats": "하수인 7/9",
+      "effect": "전투의 함성: 내 최대 마나 수정이 10개라면 5/5 도발 나무정령 둘을 소환합니다.",
+      "role": "가속 후반 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 9,
+        "stats": "하수인 7/9",
+        "effect": "전투의 함성: 내 최대 마나 수정이 10개라면 5/5 도발 나무정령 둘을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "class": "warlock",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "피의 계약",
+      "stats": "주문",
+      "effect": "내 영웅에게 피해를 2 줍니다. 아군 하수인 하나에게 +2/+1을 부여합니다.",
+      "role": "자해 강화",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 영웅에게 피해를 2 줍니다. 아군 하수인 하나에게 +2/+1을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "class": "warlock",
+      "rarity": "기본",
+      "cost": 2,
+      "name": "심연의 하수인",
+      "stats": "하수인 3/3 악마",
+      "effect": "전투의 함성: 내 영웅에게 피해를 2 줍니다.",
+      "role": "효율과 대가",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "하수인 3/3 악마",
+        "effect": "전투의 함성: 내 영웅에게 피해를 2 줍니다."
+      }
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "class": "warlock",
+      "rarity": "기본",
+      "cost": 4,
+      "name": "제물의 인도자",
+      "stats": "하수인 4/4",
+      "effect": "전투의 함성: 다른 아군 하수인 하나를 처치할 수 있습니다. 그러면 공격력 +2를 얻습니다.",
+      "role": "제물 활용",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나를 처치할 수 있습니다. 그러면 +2/+2를 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "class": "warlock",
+      "rarity": "일반",
+      "cost": 1,
+      "name": "영혼의 거래",
+      "stats": "주문",
+      "effect": "아군 하수인 하나를 처치합니다. 카드를 2장 뽑습니다.",
+      "role": "전장 자원 교환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 처치합니다. 카드를 2장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "class": "warlock",
+      "rarity": "일반",
+      "cost": 3,
+      "name": "고통의 수집가",
+      "stats": "하수인 3/4 악마",
+      "effect": "내 턴에 내 영웅이 피해를 받을 때마다 공격력 +1을 얻습니다.",
+      "role": "자해 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/4 악마",
+        "effect": "내 턴에 내 영웅이 피해를 받을 때마다 공격력 +1을 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "class": "warlock",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "균열의 사제",
+      "stats": "하수인 2/4",
+      "effect": "내 턴에 처음으로 아군 하수인을 처치하는 내 카드의 효과가 발동하면 2/2 악마를 소환합니다.",
+      "role": "제물 유지",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 2/4",
+        "effect": "내 턴에 처음으로 아군 하수인을 처치하는 내 카드의 효과가 발동하면 2/2 악마를 소환합니다."
+      }
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "class": "warlock",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "심연의 문",
+      "stats": "주문",
+      "effect": "아군 하수인 둘을 처치합니다. 내 손에서 무작위 악마 하나를 소환합니다.",
+      "role": "빅 악마",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 둘을 처치합니다. 내 손에서 무작위 악마 하나를 소환합니다."
+      }
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "class": "warlock",
+      "rarity": "영웅",
+      "cost": 6,
+      "name": "금단의 서약",
+      "stats": "주문",
+      "effect": "내 손의 무작위 악마 하나를 소환합니다. 그 악마의 비용만큼 내 영웅에게 피해를 줍니다.",
+      "role": "생명력과 마나 교환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 손의 무작위 악마 하나를 소환합니다. 그 악마의 비용만큼 내 영웅에게 피해를 줍니다."
+      }
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "class": "warlock",
+      "rarity": "전설",
+      "cost": 8,
+      "name": "계약의 군주 벨카르",
+      "stats": "하수인 7/8 악마",
+      "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 비용만큼 내 영웅의 생명력을 회복합니다.",
+      "role": "조건부 회복",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 8,
+        "stats": "하수인 7/8 악마",
+        "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 비용만큼 내 영웅의 생명력을 회복합니다."
+      }
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "class": "mage",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "비전의 파편",
+      "stats": "주문",
+      "effect": "적 하수인에게 피해를 2 줍니다.",
+      "role": "저비용 주문",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해 1. 빙결되어 있다면 카드 1장 뽑기."
+      }
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "class": "mage",
+      "rarity": "기본",
+      "cost": 2,
+      "name": "서리 수습생",
+      "stats": "하수인 2/3",
+      "effect": "전투의 함성: 빙결된 적 하수인 하나에게 피해를 1 줍니다.",
+      "role": "빙결 교환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 빙결된 적 하수인 하나에게 피해 2."
+      }
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "class": "mage",
+      "rarity": "기본",
+      "cost": 4,
+      "name": "비전 수호병",
+      "stats": "하수인 3/5",
+      "effect": "주문 공격력 +1.",
+      "role": "주문 지원",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 3/5",
+        "effect": "주문 공격력 +1."
+      }
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "class": "mage",
+      "rarity": "일반",
+      "cost": 2,
+      "name": "마력의 잔향",
+      "stats": "주문",
+      "effect": "이번 턴에 주문을 사용했다면 3/2 정령을 소환합니다.",
+      "role": "주문 전개",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴에 주문을 사용했다면 3/2 정령을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "class": "mage",
+      "rarity": "일반",
+      "cost": 3,
+      "name": "서리의 장막",
+      "stats": "비밀",
+      "effect": "상대가 하수인을 소환한 후 그 하수인을 빙결시키고 피해를 2 줍니다.",
+      "role": "비밀 견제",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "비밀",
+        "effect": "상대가 하수인을 소환한 후 그 하수인을 빙결시키고 피해를 2 줍니다."
+      }
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "class": "mage",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "룬의 기록관",
+      "stats": "하수인 3/3",
+      "effect": "내 턴에 처음으로 비용이 3 이상인 주문을 사용하면 카드를 한 장 뽑습니다.",
+      "role": "중형 주문 순환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 처음으로 비용이 3 이상인 주문을 사용하면 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "class": "mage",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "마력 응축",
+      "stats": "주문",
+      "effect": "이번 턴에 다음 주문의 비용이 (3) 감소합니다. 3/3 정령을 소환합니다.",
+      "role": "빅스펠 준비",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "이번 턴에 다음 주문의 비용이 (3) 감소합니다. 3/3 정령을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "class": "mage",
+      "rarity": "영웅",
+      "cost": 6,
+      "name": "빙결의 균열",
+      "stats": "주문",
+      "effect": "모든 적 하수인에게 피해를 3 줍니다. 빙결된 적 하수인에게는 대신 피해를 6 줍니다.",
+      "role": "빙결 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 적 하수인에게 피해를 3 줍니다. 빙결된 적 하수인에게는 대신 피해를 6 줍니다."
+      }
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "class": "mage",
+      "rarity": "전설",
+      "cost": 8,
+      "name": "별의 설계자 이레온",
+      "stats": "하수인 6/7",
+      "effect": "내 턴에 처음으로 비용이 5 이상인 주문을 사용하면 그 주문의 기본 비용과 같은 공격력과 생명력을 가진 정령을 소환합니다.",
+      "role": "대형 주문 전장 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 8,
+        "stats": "하수인 6/7",
+        "effect": "내 턴에 처음으로 비용이 5 이상인 주문을 사용하면 그 주문의 기본 비용과 같은 공격력과 생명력을 가진 정령을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "class": "priest",
+      "rarity": "기본",
+      "cost": 1,
+      "name": "빛의 손길",
+      "stats": "주문",
+      "effect": "하수인 하나의 생명력을 3 회복합니다.",
+      "role": "저비용 치유",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "하수인 하나의 생명력을 4 회복합니다."
+      }
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "class": "priest",
+      "rarity": "기본",
+      "cost": 2,
+      "name": "성소의 수행자",
+      "stats": "하수인 2/3",
+      "effect": "전투의 함성: 피해를 입은 아군 하수인 하나의 생명력을 2 회복합니다.",
+      "role": "교환 유지",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나의 생명력을 2 회복합니다."
+      }
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "class": "priest",
+      "rarity": "기본",
+      "cost": 4,
+      "name": "빛의 파수꾼",
+      "stats": "하수인 3/5",
+      "effect": "도발.",
+      "role": "생명력 활용",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 4,
+        "stats": "하수인 3/5",
+        "effect": "도발. 내 턴에 이 하수인이 회복될 때마다 이번 턴 공격력 +2."
+      }
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "class": "priest",
+      "rarity": "일반",
+      "cost": 1,
+      "name": "신앙의 결속",
+      "stats": "주문",
+      "effect": "아군 하수인 하나의 생명력을 2 증가시킵니다. 그 하수인이 피해를 입었다면 카드를 한 장 뽑습니다.",
+      "role": "생명력 투자",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "아군 하수인 생명력 +2. 이미 피해를 입었다면 생명력 2 회복."
+      }
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "class": "priest",
+      "rarity": "일반",
+      "cost": 3,
+      "name": "그림자의 속삭임",
+      "stats": "주문",
+      "effect": "적 하수인 하나에게 피해를 2 줍니다. 내 손에 그 하수인의 복사본을 가져옵니다.",
+      "role": "암흑·복제",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 피해를 2 줍니다. 내 손에 그 하수인의 복사본을 가져옵니다."
+      }
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "class": "priest",
+      "rarity": "희귀",
+      "cost": 3,
+      "name": "빛의 증인",
+      "stats": "하수인 2/4",
+      "effect": "내 턴에 다른 아군 하수인의 생명력을 회복할 때마다 그 하수인에게 공격력 +1을 부여합니다.",
+      "role": "치유 공격 전환",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "하수인 2/4",
+        "effect": "내 턴에 다른 아군 하수인의 생명력을 회복할 때마다 그 하수인에게 공격력 +1을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "class": "priest",
+      "rarity": "희귀",
+      "cost": 5,
+      "name": "영혼의 교환",
+      "stats": "주문",
+      "effect": "아군 하수인 하나와 적 하수인 하나의 현재 생명력을 서로 바꿉니다.",
+      "role": "생명력 제어",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "아군 하수인 하나와 적 하수인 하나의 현재 생명력을 서로 바꿉니다."
+      }
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "class": "priest",
+      "rarity": "영웅",
+      "cost": 6,
+      "name": "성역의 기적",
+      "stats": "주문",
+      "effect": "모든 아군 하수인의 생명력을 모두 회복합니다. 실제 회복량만큼 무작위 적 하수인에게 피해를 1씩 줍니다.",
+      "role": "전장 유지 보상",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 아군 하수인의 생명력을 모두 회복합니다. 실제 회복량만큼 무작위 적 하수인에게 피해를 1씩 줍니다."
+      }
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "class": "priest",
+      "rarity": "전설",
+      "cost": 7,
+      "name": "새벽의 대사제 세리온",
+      "stats": "하수인 4/8",
+      "effect": "내 턴에 처음으로 아군 하수인의 생명력을 모두 회복시키면 그 하수인의 공격력을 생명력과 같게 만듭니다.",
+      "role": "치유 기반 승리",
+      "status": "DRAFT",
+      "overlayPending": true,
+      "candidate": {
+        "cost": 7,
+        "stats": "하수인 4/8",
+        "effect": "내 턴에 처음으로 아군 하수인의 생명력을 모두 회복시키면 그 하수인의 공격력을 생명력과 같게 만듭니다."
+      }
+    }
+  ]
+}
