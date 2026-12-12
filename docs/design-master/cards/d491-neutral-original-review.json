@@ -65,6 +65,20 @@
     "sourceRoles": "verification/t221-neutral-original-review/classic-roles.csv",
     "ownOrigins": "verification/t221-neutral-original-review/wayrune-origins.csv",
     "overview": "verification/t221-neutral-original-review/original-start.md",
-    "status": "원본 출발표 작성 완료. 역할은 원본을 바탕으로 한 설계 해석. 다음 단계는 웨이룬 개별 변경 선별이다."
+    "status": "원본 출발표 작성 완료. 역할은 원본을 바탕으로 한 설계 해석이다."
+  },
+  "changeReview": {
+    "taskId": "T221",
+    "status": "DESIGN_REVIEW_ONLY",
+    "overview": "verification/t221-neutral-original-review/role-selection.md",
+    "perCard": "verification/t221-neutral-original-review/role-selection.csv",
+    "counts": {
+      "scope": 189,
+      "sameCoreAndStats": 91,
+      "preferSource": 44,
+      "recommendWayruneChange": 17,
+      "needsComparison": 37
+    },
+    "next": "덱별로 충족되지 않는 역할과 비교가 필요한 후보를 확인한 뒤 신규 공용 및 최종 분포를 검토한다."
   }
 }

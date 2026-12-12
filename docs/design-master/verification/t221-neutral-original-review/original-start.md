@@ -46,3 +46,5 @@
 갈대밧줄지기는 D393에서 1코 1/3 도발로 출발했고 D441에서 사용자가 1코 0/4 도발을 별도로 승인했다. 최초 수치를 기록해도 승인된 변경 이력은 살아 있다. D489에서 처음 만들어진 기본 11종은 그 결정에 적힌 최초 명세 자체가 자체 원본이다. 후속 단계는 이런 개별 승인이 원래 역할에 무엇을 더했는지 검토하고, 덱별로 빠진 역할·신규 공용·분포 순서로 진행한다.
 
 [클래식 대응 근거](../../cards/d211-neutral-source-audit.json) · [고정된 클래식 원자료](https://github.com/HearthSim/hsdata/blob/22e9205de8998008bb479cf92e62b2c6d393b333/CardDefs.xml) · [D393 최초 명세](../../cards/d393-original-roster.json) · [D489 신규 기본](../../cards/d489-neutral-card-patch.json)
+
+[원본 189종에 대한 웨이룬 변경 선별과 덱 사례](role-selection.md)에서 다음 단계의 카드별 의견을 확인할 수 있다.

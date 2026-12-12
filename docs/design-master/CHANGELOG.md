@@ -461,3 +461,5 @@ D492/T220 · 기본판 공용 리스크 5단계와 참고 분포, 고리스크 �
 D493/T221 · 조건부 효과와 반복 사용 평가 기준을 확정했다. 공용 156종의 클래식 수치를 대조하고 10종을 먼저 검토했다. 조작공·양조사 연계는 복원안을 대입한 엔진에서 확인했다. [공용 원본 1차 검토](verification/t221-neutral-original-review/README.md)
 
 T221 · D491 실행 순서를 바로잡았다. 클래식 원본 156종과 자체 최초 명세 33종의 카드별 역할을 원본 기준으로 정리했다. 이전 비교와 새 출발표를 분리했다. [공용 189종 원본 출발표](verification/t221-neutral-original-review/original-start.md)
+
+T221 · 공용 189종의 원래 역할에 비춰 웨이룬 변경을 선별하고 전쟁군주·위습 5마나 연계를 세 가지 전장에서 재현했다. [공용 카드 2단계 검토](verification/t221-neutral-original-review/role-selection.md)

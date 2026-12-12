@@ -196,3 +196,5 @@ D479/T208 · [174종 유지 시안과 지역 슬롯 유지 대안](cards/d479-ne
 D489/T208 · 1·2차 통합 사양과 보류했던 희귀도 맞교환 두 쌍은 승인을 마쳤다. D479 기준의 잔여 역전 4곳(희귀도 방향)·7곳(코스트 방향)에 대한 후속 조정과 D478의 미승인 개별 이름·삽화는 추후 검토한다. [공용 카드 통합 변경 명세](cards/d489-neutral-card-patch.json)
 
 D493/T221 · 조작공 등 7종의 복원 제안과 도발 2종의 보류 판단은 당시 D489 대비 검토 이력으로 보관한다. 카드별 변경은 미확정이다. 수몰창고 발파공의 기존 승인은 D485·D489에 있다. 원본에서 재설계할 때는 [공용 189종 원본 출발표](verification/t221-neutral-original-review/original-start.md)부터 검토한다. [이전 비교 이력](verification/t221-neutral-original-review/README.md)
+
+T221 · 원본 전투 사양 우선 44종, 웨이룬 변경 계승 제안 17종, 비교 필요 37종. 남은 91종은 핵심 역할과 비용·공체가 일치한다. [공용 카드 2단계 검토](verification/t221-neutral-original-review/role-selection.md)에 ID별 의견을 기록했다. 개별 변경과 신규 카드 확정은 별도다.
