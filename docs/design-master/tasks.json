@@ -6100,6 +6100,15 @@
       "title": "직업 카드 콘셉트 보존 및 비중 확대 적용 범위 정정",
       "doc": "cards/d406-design-priorities.json",
       "acceptance": "공용 우선의 검토 기준과 직업 카드 네 장의 미승인 변경안 철회를 기록하고 카드별 기존 승인을 구분한다."
+    },
+    {
+      "id": "T216",
+      "decisionId": "D487",
+      "area": "메뉴 BGM",
+      "status": "REQUESTED",
+      "title": "메인·도감·덱 편집 연속 재생",
+      "doc": "audio/d269-region-music.json",
+      "acceptance": "메인→도감→덱 목록→편집→뒤로 왕복 중 같은 음원이 한 개만 재생되며 재생 위치와 음량이 이어진다."
     }
   ]
 }
