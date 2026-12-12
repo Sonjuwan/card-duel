@@ -1,0 +1,5944 @@
+{
+  "status": "DRAFT",
+  "notes": "18 curated fixtures plus seven heuristic exploratory lists, not strategic validation. Unused is not evidence of weakness. No simulations.",
+  "stats": {
+    "decks": 25,
+    "covered": 247,
+    "unused": 324,
+    "priorCovered": 220
+  },
+  "extra": [
+    {
+      "class": "warrior",
+      "type": "격노 미드레인지",
+      "total": 30,
+      "entries": [
+        {
+          "id": "shield_wall",
+          "name": "방패 올리기",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_warrior_방패 장인",
+          "name": "방패 장인",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_warrior_변경의 검병",
+          "name": "변경의 검병",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_warrior_부족의 선봉장",
+          "name": "부족의 선봉장",
+          "cost": 4,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "frenzy_fighter",
+          "name": "거품 무는 광전사",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "mortal_blow",
+          "name": "필사의 일격",
+          "cost": 4,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "battle_cry",
+          "name": "돌진",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "vanguard_elite",
+          "name": "망령 선봉대",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_44",
+          "name": "역전의 검투사",
+          "cost": 4,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "charge_officer",
+          "name": "전쟁노래 사령관",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "war_smith",
+          "name": "함선 대장장이",
+          "cost": 4,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "iron_axe",
+          "name": "이글거리는 전쟁 도끼",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "blood_veteran",
+          "name": "방어구 제작자",
+          "cost": 2,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "test_of_steel",
+          "name": "격돌",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "brawl",
+          "name": "난투",
+          "cost": 5,
+          "rarity": "epic",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    },
+    {
+      "class": "shaman",
+      "type": "과부하 컨트롤",
+      "total": 30,
+      "entries": [
+        {
+          "id": "draft_shaman_폭풍 소환",
+          "name": "폭풍 소환",
+          "cost": 5,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_정령의 통찰",
+          "name": "정령의 통찰",
+          "cost": 4,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "doomhammer",
+          "name": "둠해머",
+          "cost": 5,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_폭풍의 전령",
+          "name": "폭풍의 전령",
+          "cost": 5,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "wind_oracle",
+          "name": "산호의 전령",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "blood_ritual",
+          "name": "피의 욕망",
+          "cost": 5,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "earth_elemental",
+          "name": "대지의 정령",
+          "cost": 5,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "toad_curse",
+          "name": "사술",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "spirit_pack",
+          "name": "야수 정령",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "storm_elemental",
+          "name": "속박 풀린 정령",
+          "cost": 3,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "thunderstorm",
+          "name": "번개 폭풍",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "mana_tide",
+          "name": "마나 해일 토템",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "flame_spirit",
+          "name": "불의 정령",
+          "cost": 6,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_폭풍의 망치",
+          "name": "폭풍의 망치",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_돌바람 정령",
+          "name": "돌바람 정령",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    },
+    {
+      "class": "paladin",
+      "type": "강화 컨트롤",
+      "total": 30,
+      "entries": [
+        {
+          "id": "sovereign_blessing",
+          "name": "왕의 축복",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "hallowed_ground",
+          "name": "신성화",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "healing_hammer",
+          "name": "용사의 진은검",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_성전의 깃발",
+          "name": "성전의 깃발",
+          "cost": 5,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "judgment_hammer",
+          "name": "천벌의 망치",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "blessed_champion",
+          "name": "왕실 창기병",
+          "cost": 5,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "holy_wrath",
+          "name": "신의 격노",
+          "cost": 5,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_성소의 기사",
+          "name": "성소의 기사",
+          "cost": 4,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "peacekeeper",
+          "name": "알도르 평화감시단",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_신병 교관",
+          "name": "신병 교관",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_기사단의 진군",
+          "name": "기사단의 진군",
+          "cost": 6,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "divine_favor",
+          "name": "신의 은총",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "avenging_wrath",
+          "name": "응징의 격노",
+          "cost": 6,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "sword_of_justice",
+          "name": "정의의 칼날",
+          "cost": 3,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_기사의 서약",
+          "name": "기사의 서약",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    },
+    {
+      "class": "hunter",
+      "type": "대형 야수",
+      "total": 30,
+      "entries": [
+        {
+          "id": "tundra_beast",
+          "name": "툰드라 코뿔소",
+          "cost": 5,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_몰이 사냥",
+          "name": "몰이 사냥",
+          "cost": 5,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "explosive_shot",
+          "name": "폭발 사격",
+          "cost": 5,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "highmane",
+          "name": "사바나 사자",
+          "cost": 6,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "beast_tamer",
+          "name": "사냥개조련사",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_사냥꾼의 장창",
+          "name": "사냥꾼의 장창",
+          "cost": 4,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_매의 조련사",
+          "name": "매의 조련사",
+          "cost": 4,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_54",
+          "name": "철갑 코뿔소",
+          "cost": 6,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "double_volley",
+          "name": "일제 사격",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "wild_arrow",
+          "name": "살상 명령",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "companion_call",
+          "name": "야생의 벗",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "hound_release",
+          "name": "개들을 풀어라",
+          "cost": 3,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "hunter_bow",
+          "name": "독수리뿔 장궁",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_노련한 추적자",
+          "name": "노련한 추적자",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_34",
+          "name": "고원 코뿔소",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    },
+    {
+      "class": "warlock",
+      "type": "거인 컨트롤",
+      "total": 30,
+      "entries": [
+        {
+          "id": "infernal_blast",
+          "name": "지옥의 불길",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "shadow_flame",
+          "name": "암흑불길",
+          "cost": 4,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "pit_lord",
+          "name": "지옥의 군주",
+          "cost": 4,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_심연의 문",
+          "name": "심연의 문",
+          "cost": 5,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_제물의 인도자",
+          "name": "제물의 인도자",
+          "cost": 4,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "doom_guard",
+          "name": "파멸수호병",
+          "cost": 5,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "demon_gate",
+          "name": "묘역의 문지기",
+          "cost": 4,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "bane_of_doom",
+          "name": "균열의 군주",
+          "cost": 5,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "demon_seek",
+          "name": "악마 감지",
+          "cost": 3,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "abyssal_colossus",
+          "name": "공포의 지옥불악마",
+          "cost": 6,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_균열의 사제",
+          "name": "균열의 사제",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_금단의 서약",
+          "name": "금단의 서약",
+          "cost": 6,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "void_devourer",
+          "name": "공허의 괴물",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_고통의 수집가",
+          "name": "고통의 수집가",
+          "cost": 3,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "life_siphon",
+          "name": "생명력 흡수",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    },
+    {
+      "class": "mage",
+      "type": "주문 어그로",
+      "total": 30,
+      "entries": [
+        {
+          "id": "ice_shard",
+          "name": "얼음 화살",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "spell_tutor",
+          "name": "마술사의 수습생",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_서리 수습생",
+          "name": "서리 수습생",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "mana_burst",
+          "name": "신비한 폭발",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_마력의 잔향",
+          "name": "마력의 잔향",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "winter_field",
+          "name": "얼음 회오리",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "arcane_notes",
+          "name": "신비한 지능",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_룬의 기록관",
+          "name": "룬의 기록관",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "arcane_barrier",
+          "name": "마법 차단",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_비전의 파편",
+          "name": "비전의 파편",
+          "cost": 1,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "ice_lance",
+          "name": "얼음창",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "ice_block",
+          "name": "얼음 방패",
+          "cost": 3,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_서리의 장막",
+          "name": "서리의 장막",
+          "cost": 3,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "starlight_barrage",
+          "name": "신비한 화살",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "mirage_patrol",
+          "name": "별의 폭주",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    },
+    {
+      "class": "priest",
+      "type": "치유 전장",
+      "total": 30,
+      "entries": [
+        {
+          "id": "giant_sentence",
+          "name": "어둠의 권능: 죽음",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "light_entity",
+          "name": "빛의 정령",
+          "cost": 4,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_빛의 증인",
+          "name": "빛의 증인",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_빛의 파수꾼",
+          "name": "빛의 파수꾼",
+          "cost": 4,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_42",
+          "name": "잊힌 제단의 수호자",
+          "cost": 4,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "thought_echo",
+          "name": "생각 훔치기",
+          "cost": 3,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "shadow_lease",
+          "name": "망령 결투사",
+          "cost": 4,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "shadow_healer",
+          "name": "아키나이 영혼사제",
+          "cost": 4,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "mass_dispel",
+          "name": "부활",
+          "cost": 4,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "shadowform",
+          "name": "어둠의 형상",
+          "cost": 3,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "mindgames",
+          "name": "영혼의 형상",
+          "cost": 4,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_그림자의 속삭임",
+          "name": "그림자의 속삭임",
+          "cost": 3,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "spirit_doubling",
+          "name": "천상의 정신",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "weakpoint_sentence",
+          "name": "어둠의 권능: 고통",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "radiant_wave",
+          "name": "신성한 폭발",
+          "cost": 5,
+          "rarity": "basic",
+          "count": 2
+        }
+      ],
+      "method": "cost-distance heuristic; not strategically validated"
+    }
+  ],
+  "usage": [
+    {
+      "id": "shield_wall",
+      "name": "방패 올리기",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "iron_axe",
+      "name": "이글거리는 전쟁 도끼",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "wild_arrow",
+      "name": "살상 명령",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "wild_growth",
+      "name": "정신 자극",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "soul_flame",
+      "name": "영혼의 불꽃",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "flame_sphere",
+      "name": "화염구",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "ice_shard",
+      "name": "얼음 화살",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "sheep_hex",
+      "name": "변이",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "storm_retreat",
+      "name": "혼절시키기",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "root_bloom",
+      "name": "급속 성장",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "light_guard",
+      "name": "보호의 손길",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "battle_cry",
+      "name": "돌진",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "wild_tracker",
+      "name": "굶주린 대머리수리",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "winter_field",
+      "name": "얼음 회오리",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "healing_scholar",
+      "name": "북녘골 성직자",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "mind_claim",
+      "name": "정신 지배",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 10,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "humbling_light",
+      "name": "겸손",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wind_blessing",
+      "name": "질풍",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "fatal_finish",
+      "name": "마무리 일격",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "precise_stab",
+      "name": "기습",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "weakpoint_sentence",
+      "name": "어둠의 권능: 고통",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "giant_sentence",
+      "name": "어둠의 권능: 죽음",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "weapon_hone",
+      "name": "맹독",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "healing_hammer",
+      "name": "용사의 진은검",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "great_waraxe",
+      "name": "아케이나이트 도끼",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "starlight_barrage",
+      "name": "신비한 화살",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "mirage_patrol",
+      "name": "별의 폭주",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "mana_burst",
+      "name": "신비한 폭발",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "arcane_notes",
+      "name": "신비한 지능",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "flame_tide",
+      "name": "불기둥",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 7,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "glacial_construct",
+      "name": "빙하의 수호령",
+      "class": "mage",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blade_cyclone",
+      "name": "소용돌이",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "twin_cleave",
+      "name": "회전베기",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "champion_strike",
+      "name": "영웅의 일격",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "charge_officer",
+      "name": "전쟁노래 사령관",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "vanguard_elite",
+      "name": "망령 선봉대",
+      "class": "warrior",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "valor_blessing",
+      "name": "힘의 축복",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "dawn_mace",
+      "name": "기사단의 마상창",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "restoring_ray",
+      "name": "일기토",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "judgment_hammer",
+      "name": "천벌의 망치",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "sovereign_blessing",
+      "name": "왕의 축복",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "hallowed_ground",
+      "name": "신성화",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "crown_sentinel",
+      "name": "왕관의 수호룡",
+      "class": "paladin",
+      "rarity": "basic",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "moon_spark",
+      "name": "달빛섬광",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "thorn_claw",
+      "name": "할퀴기",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wild_mark",
+      "name": "야생의 징표",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "verdant_touch",
+      "name": "치유의 손길",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "forest_roar",
+      "name": "야생의 포효",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "raking_storm",
+      "name": "휘둘러치기",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "star_fall",
+      "name": "별빛섬광",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ironwood_guardian",
+      "name": "무쇠껍질 수호정령",
+      "class": "druid",
+      "rarity": "basic",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "sacred_spark",
+      "name": "성스러운 일격",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "mental_glimpse",
+      "name": "영혼의 투영",
+      "class": "priest",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "life_barrier",
+      "name": "신의 권능: 보호막",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "spirit_doubling",
+      "name": "천상의 정신",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "mind_burst",
+      "name": "정신 분열",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "radiant_wave",
+      "name": "신성한 폭발",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "night_strike",
+      "name": "사악한 일격",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "needle_cut",
+      "name": "독칼",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "knife_fan",
+      "name": "칼날 부채",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "silent_execution",
+      "name": "암살",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "shadow_rapier",
+      "name": "암살자의 검",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "smoke_escape",
+      "name": "소멸",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "rapid_mission",
+      "name": "전력 질주",
+      "class": "rogue",
+      "rarity": "basic",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ancestral_renewal",
+      "name": "선인의 치유력",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "totem_resilience",
+      "name": "선조 강림 의식",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "frost_jolt",
+      "name": "냉기 충격",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "stone_edge",
+      "name": "대지의 무기",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "ember_totem",
+      "name": "불꽃의 토템",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "toad_curse",
+      "name": "사술",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "wind_oracle",
+      "name": "산호의 전령",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "blood_ritual",
+      "name": "피의 욕망",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "flame_spirit",
+      "name": "불의 정령",
+      "class": "shaman",
+      "rarity": "basic",
+      "cost": 6,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "demon_pact",
+      "name": "희생의 서약",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "decay_mark",
+      "name": "심연의 제물",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "life_thread",
+      "name": "필멸의 고리",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "void_sentinel",
+      "name": "공허방랑자",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "tempting_fiend",
+      "name": "지옥파수견",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "life_siphon",
+      "name": "생명력 흡수",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "shadow_lance",
+      "name": "어둠의 화살",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "infernal_blast",
+      "name": "지옥의 불길",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "abyssal_colossus",
+      "name": "공포의 지옥불악마",
+      "class": "warlock",
+      "rarity": "basic",
+      "cost": 6,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "prey_mark",
+      "name": "사냥꾼의 징표",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "arcane_arrow",
+      "name": "신비한 사격",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "forest_wolf",
+      "name": "회갈색 늑대",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "companion_call",
+      "name": "야생의 벗",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "double_volley",
+      "name": "일제 사격",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "beast_tamer",
+      "name": "사냥개조련사",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "tundra_beast",
+      "name": "툰드라 코뿔소",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "tracking_trail",
+      "name": "길잡이 매",
+      "class": "hunter",
+      "rarity": "basic",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tripwire",
+      "name": "저격",
+      "class": "hunter",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "forest_blessing",
+      "name": "야생의 힘",
+      "class": "druid",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "imp_scout",
+      "name": "화염 임프",
+      "class": "warlock",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "arcane_barrier",
+      "name": "마법 차단",
+      "class": "mage",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "silencing_rune",
+      "name": "침묵",
+      "class": "priest",
+      "rarity": "basic",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "twin_strike",
+      "name": "절개",
+      "class": "rogue",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "lightning_debt",
+      "name": "번개 화살",
+      "class": "shaman",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "blood_veteran",
+      "name": "방어구 제작자",
+      "class": "warrior",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "thunderstorm",
+      "name": "번개 폭풍",
+      "class": "shaman",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "shadow_duelist",
+      "name": "SI:7 요원",
+      "class": "rogue",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "fire_trap",
+      "name": "폭발의 덫",
+      "class": "hunter",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "nature_wave",
+      "name": "별똥별",
+      "class": "druid",
+      "rarity": "rare",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "nature_choice",
+      "name": "천벌",
+      "class": "druid",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "ancient_warden",
+      "name": "숲의 수호령",
+      "class": "druid",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "grove_choice",
+      "name": "자연의 징표",
+      "class": "druid",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "thought_echo",
+      "name": "생각 훔치기",
+      "class": "priest",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "final_stand",
+      "name": "지휘의 외침",
+      "class": "warrior",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "spell_tutor",
+      "name": "마술사의 수습생",
+      "class": "mage",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "hunter_bow",
+      "name": "독수리뿔 장궁",
+      "class": "hunter",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "storm_mace",
+      "name": "폭풍으로 벼려낸 도끼",
+      "class": "shaman",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ambush_dagger",
+      "name": "전멸의 비수",
+      "class": "rogue",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "test_of_steel",
+      "name": "격돌",
+      "class": "warrior",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "shadow_lease",
+      "name": "망령 결투사",
+      "class": "priest",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "hidden_arrow",
+      "name": "치명적인 사격",
+      "class": "hunter",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "inner_wrath",
+      "name": "내면의 분노",
+      "class": "warrior",
+      "rarity": "common",
+      "cost": 0,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "battle_frenzy",
+      "name": "광란",
+      "class": "warrior",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "battle_rage",
+      "name": "전투 격노",
+      "class": "warrior",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "harsh_overseer",
+      "name": "갑판 감독관",
+      "class": "warrior",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "war_smith",
+      "name": "함선 대장장이",
+      "class": "warrior",
+      "rarity": "common",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "frenzy_fighter",
+      "name": "거품 무는 광전사",
+      "class": "warrior",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "mortal_blow",
+      "name": "필사의 일격",
+      "class": "warrior",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "weapon_upgrade",
+      "name": "강화!",
+      "class": "warrior",
+      "rarity": "rare",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "return_to_earth",
+      "name": "자연화",
+      "class": "druid",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "forest_soul",
+      "name": "숲의 영혼",
+      "class": "druid",
+      "rarity": "common",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "shape_guardian",
+      "name": "발톱의 드루이드",
+      "class": "druid",
+      "rarity": "common",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "wild_surge",
+      "name": "야생성",
+      "class": "druid",
+      "rarity": "rare",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "fanged_bite",
+      "name": "물기",
+      "class": "druid",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "fertile_land",
+      "name": "육성",
+      "class": "druid",
+      "rarity": "rare",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "class": "rogue",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "cold_blade",
+      "name": "냉혈",
+      "class": "rogue",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "smoke_veil",
+      "name": "은폐",
+      "class": "rogue",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "treachery",
+      "name": "배신",
+      "class": "rogue",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "bandit_leader",
+      "name": "도적단 두목",
+      "class": "rogue",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "blade_burst",
+      "name": "폭풍의 칼날",
+      "class": "rogue",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "skull_strike",
+      "name": "머리 후려치기",
+      "class": "rogue",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "masked_agent",
+      "name": "가면 요원",
+      "class": "rogue",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "dust_wraith",
+      "name": "먼지 악령",
+      "class": "shaman",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "earth_shock",
+      "name": "대지 충격",
+      "class": "shaman",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "forked_bolt",
+      "name": "갈래 번개",
+      "class": "shaman",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "storm_elemental",
+      "name": "속박 풀린 정령",
+      "class": "shaman",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "lava_burst",
+      "name": "용암 폭발",
+      "class": "shaman",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "spirit_pack",
+      "name": "야수 정령",
+      "class": "shaman",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "mana_tide",
+      "name": "마나 해일 토템",
+      "class": "shaman",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "ancestor_spirit",
+      "name": "고대의 영혼",
+      "class": "shaman",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blood_imp",
+      "name": "피의 임프",
+      "class": "warlock",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "overpower",
+      "name": "압도적인 힘",
+      "class": "warlock",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "demon_seek",
+      "name": "악마 감지",
+      "class": "warlock",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "demon_gate",
+      "name": "묘역의 문지기",
+      "class": "warlock",
+      "rarity": "common",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "infernal_fire",
+      "name": "악마의 불꽃",
+      "class": "warlock",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "fel_guard",
+      "name": "지옥수호병",
+      "class": "warlock",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "void_devourer",
+      "name": "공허의 괴물",
+      "class": "warlock",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "shadow_flame",
+      "name": "암흑불길",
+      "class": "warlock",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "doom_guard",
+      "name": "파멸수호병",
+      "class": "warlock",
+      "rarity": "rare",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "soul_drain",
+      "name": "영혼 착취",
+      "class": "warlock",
+      "rarity": "rare",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "healing_circle",
+      "name": "치유의 마법진",
+      "class": "priest",
+      "rarity": "common",
+      "cost": 0,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "light_entity",
+      "name": "빛의 정령",
+      "class": "priest",
+      "rarity": "common",
+      "cost": 4,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "temple_guardian",
+      "name": "성전의 진혼룡",
+      "class": "priest",
+      "rarity": "common",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "inner_light",
+      "name": "내면의 열정",
+      "class": "priest",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "light_well",
+      "name": "묘역의 치유등",
+      "class": "priest",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "shadow_healer",
+      "name": "아키나이 영혼사제",
+      "class": "priest",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "mass_dispel",
+      "name": "부활",
+      "class": "priest",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "holy_flame",
+      "name": "암흑의 광기",
+      "class": "priest",
+      "rarity": "rare",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ice_lance",
+      "name": "얼음창",
+      "class": "mage",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "mana_wyrm",
+      "name": "마력 불씨",
+      "class": "mage",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cold_cone",
+      "name": "룬 세공사",
+      "class": "mage",
+      "rarity": "common",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "ice_barrier",
+      "name": "마력 축적",
+      "class": "mage",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "mirror_entity",
+      "name": "거울상",
+      "class": "mage",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "vaporize",
+      "name": "증발시키기",
+      "class": "mage",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ether_mage",
+      "name": "고대 비전 골렘",
+      "class": "mage",
+      "rarity": "rare",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blizzard",
+      "name": "쌍둥이 불꽃",
+      "class": "mage",
+      "rarity": "rare",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "scavenger",
+      "name": "청소부 하이에나",
+      "class": "hunter",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "freeze_trap",
+      "name": "빙결의 덫",
+      "class": "hunter",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "hound_release",
+      "name": "개들을 풀어라",
+      "class": "hunter",
+      "rarity": "common",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "misdirection",
+      "name": "핏자국 단궁",
+      "class": "hunter",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "highmane",
+      "name": "사바나 사자",
+      "class": "hunter",
+      "rarity": "rare",
+      "cost": 6,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "explosive_shot",
+      "name": "폭발 사격",
+      "class": "hunter",
+      "rarity": "rare",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "flare",
+      "name": "섬광",
+      "class": "hunter",
+      "rarity": "rare",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "eye_for_eye",
+      "name": "봉화 신호",
+      "class": "paladin",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "noble_sacrifice",
+      "name": "고귀한 희생",
+      "class": "paladin",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "redemption",
+      "name": "구원",
+      "class": "paladin",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "repentance",
+      "name": "참회",
+      "class": "paladin",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wisdom_blessing",
+      "name": "지혜의 축복",
+      "class": "paladin",
+      "rarity": "common",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "silver_protector",
+      "name": "은빛 새끼용",
+      "class": "paladin",
+      "rarity": "common",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "equality",
+      "name": "평등",
+      "class": "paladin",
+      "rarity": "rare",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "divine_favor",
+      "name": "신의 은총",
+      "class": "paladin",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "peacekeeper",
+      "name": "알도르 평화감시단",
+      "class": "paladin",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "blessed_champion",
+      "name": "왕실 창기병",
+      "class": "paladin",
+      "rarity": "rare",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "holy_wrath",
+      "name": "신의 격노",
+      "class": "paladin",
+      "rarity": "rare",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "kirin_mage",
+      "name": "키린 토 마법사",
+      "class": "mage",
+      "rarity": "rare",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "brawl",
+      "name": "난투",
+      "class": "warrior",
+      "rarity": "epic",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "shield_slam",
+      "name": "방패 밀쳐내기",
+      "class": "warrior",
+      "rarity": "epic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "gorehowl",
+      "name": "피의 울음소리",
+      "class": "warrior",
+      "rarity": "epic",
+      "cost": 7,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "far_sight",
+      "name": "천리안",
+      "class": "shaman",
+      "rarity": "epic",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "doomhammer",
+      "name": "둠해머",
+      "class": "shaman",
+      "rarity": "epic",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "earth_elemental",
+      "name": "대지의 정령",
+      "class": "shaman",
+      "rarity": "epic",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "preparation",
+      "name": "마음가짐",
+      "class": "rogue",
+      "rarity": "epic",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "patient_assassin",
+      "name": "망령 암살자",
+      "class": "rogue",
+      "rarity": "epic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "kidnapper",
+      "name": "납치범",
+      "class": "rogue",
+      "rarity": "epic",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "lay_on_hands",
+      "name": "신의 축복",
+      "class": "paladin",
+      "rarity": "epic",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "avenging_wrath",
+      "name": "응징의 격노",
+      "class": "paladin",
+      "rarity": "epic",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "sword_of_justice",
+      "name": "정의의 칼날",
+      "class": "paladin",
+      "rarity": "epic",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "bestial_wrath",
+      "name": "야수의 격노",
+      "class": "hunter",
+      "rarity": "epic",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "snake_trap",
+      "name": "뱀 덫",
+      "class": "hunter",
+      "rarity": "epic",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "gladiators_longbow",
+      "name": "검투사의 장궁",
+      "class": "hunter",
+      "rarity": "epic",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "force_of_nature",
+      "name": "자연의 군대",
+      "class": "druid",
+      "rarity": "epic",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "ancient_of_lore",
+      "name": "지식의 고대정령",
+      "class": "druid",
+      "rarity": "epic",
+      "cost": 7,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "ancient_of_war",
+      "name": "산림의 용",
+      "class": "druid",
+      "rarity": "epic",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "twisting_nether",
+      "name": "뒤틀린 황천",
+      "class": "warlock",
+      "rarity": "epic",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "bane_of_doom",
+      "name": "균열의 군주",
+      "class": "warlock",
+      "rarity": "epic",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "pit_lord",
+      "name": "지옥의 군주",
+      "class": "warlock",
+      "rarity": "epic",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "pyroblast",
+      "name": "대마법사의 기억",
+      "class": "mage",
+      "rarity": "epic",
+      "cost": 10,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "ice_block",
+      "name": "얼음 방패",
+      "class": "mage",
+      "rarity": "epic",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "spellbender",
+      "name": "주문왜곡사",
+      "class": "mage",
+      "rarity": "epic",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "shadowform",
+      "name": "어둠의 형상",
+      "class": "priest",
+      "rarity": "epic",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "name": "망자의 집행자",
+      "class": "priest",
+      "rarity": "epic",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "mindgames",
+      "name": "영혼의 형상",
+      "class": "priest",
+      "rarity": "epic",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "grommash_hellscream",
+      "name": "그롬마쉬 헬스크림",
+      "class": "warrior",
+      "rarity": "legendary",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "alakir",
+      "name": "바람의 군주 알아키르",
+      "class": "shaman",
+      "rarity": "legendary",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "edwin_vancleef",
+      "name": "밤길의 선장 베리스",
+      "class": "rogue",
+      "rarity": "legendary",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tirion_fordring",
+      "name": "티리온 폴드링",
+      "class": "paladin",
+      "rarity": "legendary",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "king_krush",
+      "name": "왕 크루쉬",
+      "class": "hunter",
+      "rarity": "legendary",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cenarius",
+      "name": "세나리우스",
+      "class": "druid",
+      "rarity": "legendary",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "lord_jaraxxus",
+      "name": "군주 자락서스",
+      "class": "warlock",
+      "rarity": "legendary",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "archmage_antonidas",
+      "name": "별빛의 용 아르키온",
+      "class": "mage",
+      "rarity": "legendary",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "prophet_velen",
+      "name": "예언자 벨렌",
+      "class": "priest",
+      "rarity": "legendary",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "class": "warrior",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "class": "warrior",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 5
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "class": "warrior",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "class": "warrior",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "class": "warrior",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "class": "warrior",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "class": "warrior",
+      "rarity": "희귀",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "class": "warrior",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "class": "warrior",
+      "rarity": "전설",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "class": "shaman",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "class": "shaman",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "class": "shaman",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "class": "shaman",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "class": "shaman",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "class": "shaman",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 5
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "class": "shaman",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "class": "shaman",
+      "rarity": "영웅",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "class": "shaman",
+      "rarity": "전설",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "class": "rogue",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "class": "rogue",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "class": "rogue",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "class": "rogue",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "class": "rogue",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "class": "rogue",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "class": "rogue",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "class": "rogue",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "class": "rogue",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "class": "paladin",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "class": "paladin",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "class": "paladin",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "class": "paladin",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "class": "paladin",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "class": "paladin",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "class": "paladin",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "class": "paladin",
+      "rarity": "영웅",
+      "cost": 6,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "class": "paladin",
+      "rarity": "전설",
+      "cost": 7,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "class": "hunter",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "class": "hunter",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "class": "hunter",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "class": "hunter",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "class": "hunter",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "class": "hunter",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "class": "hunter",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "class": "hunter",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "class": "hunter",
+      "rarity": "전설",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "class": "druid",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "class": "druid",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "class": "druid",
+      "rarity": "기본",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "class": "druid",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "class": "druid",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "class": "druid",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "class": "druid",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "class": "druid",
+      "rarity": "영웅",
+      "cost": 7,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "class": "druid",
+      "rarity": "전설",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "class": "warlock",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "class": "warlock",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "class": "warlock",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "class": "warlock",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "class": "warlock",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "class": "warlock",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "class": "warlock",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "class": "warlock",
+      "rarity": "영웅",
+      "cost": 6,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "class": "warlock",
+      "rarity": "전설",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "class": "mage",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "class": "mage",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "class": "mage",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "class": "mage",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "class": "mage",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "class": "mage",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "class": "mage",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "class": "mage",
+      "rarity": "영웅",
+      "cost": 6,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "class": "mage",
+      "rarity": "전설",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "class": "priest",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "class": "priest",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "class": "priest",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "class": "priest",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "class": "priest",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "class": "priest",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "class": "priest",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "class": "priest",
+      "rarity": "영웅",
+      "cost": 6,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "class": "priest",
+      "rarity": "전설",
+      "cost": 7,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "wisp",
+      "name": "위습",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 0,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "angry_chicken",
+      "name": "화난 닭",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "archer",
+      "name": "묘지 궁수",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blood_corsair",
+      "name": "붉은해적단 바다사냥꾼",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "deckhand",
+      "name": "남쪽바다 갑판원",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "harsh_sergeant",
+      "name": "가혹한 하사관",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "heavy_shield",
+      "name": "해골 방패병",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "herb_doctor",
+      "name": "샘의 정령",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "hungry_crab",
+      "name": "굶주린 게",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "light_warden",
+      "name": "빛의 감시자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "night_cat",
+      "name": "늑대인간 침투요원",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "plague_gnome",
+      "name": "역병 망자",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "recruit",
+      "name": "비늘 견습룡",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "reef_oracle",
+      "name": "성난비늘 수련사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "reef_scout",
+      "name": "멀록 약탈꾼",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "secret_keeper",
+      "name": "비밀지기",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "silver_squire",
+      "name": "첫 순찰의 종자",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tide_caller",
+      "name": "어인족 파도술사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wild_boar",
+      "name": "돌엄니멧돼지",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "young_hawk",
+      "name": "어린 용매",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "young_priestess",
+      "name": "젊은 여사제",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ancient_watcher",
+      "name": "고대의 감시자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blood_raider",
+      "name": "붉은해적단 약탈자",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "name": "우물 아래의 혈문지기",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "captains_parrot",
+      "name": "선장의 앵무새",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "chaos_bomber",
+      "name": "수몰창고 발파공",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "courier",
+      "name": "망자의 수집가",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "doomsayer",
+      "name": "파멸의 예언자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "earth_mage",
+      "name": "대지의 불꽃",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "faerie_drake",
+      "name": "요정용",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "frost_guard",
+      "name": "서리 망령",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "junior_inventor",
+      "name": "풋내기 기술자",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "knife_juggler",
+      "name": "단검 곡예사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "lorewalker_cho",
+      "name": "메아리 필사관 초연",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "mad_alchemist",
+      "name": "광기의 연금술사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "mana_addict",
+      "name": "마나 중독자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "master_smith",
+      "name": "검 제작의 대가",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "millhouse_manastorm",
+      "name": "맥문을 연 리오",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "nat_pagle",
+      "name": "옛 보의 마지막 낚시꾼",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "pack_wolf",
+      "name": "광포한 늑대 우두머리",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "reef_charger",
+      "name": "푸른아가미 전사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "reef_guard",
+      "name": "멀록 바다사냥꾼",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "river_lizard",
+      "name": "강의 도마뱀",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "rust_collector",
+      "name": "고철 회수기",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "scarred_rager",
+      "name": "상처눈 광전사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "silent_owl",
+      "name": "무쇠부리 올빼미",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "sun_protector",
+      "name": "새벽 교대 파수병",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tax_collector",
+      "name": "마나 망령",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tiny_summoner",
+      "name": "자그마한 소환사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wild_pyromancer",
+      "name": "광기의 화염술사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wolf",
+      "name": "회색 늑대",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "young_brewer",
+      "name": "젊은 양조사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "alarm_bot",
+      "name": "노움 자동경보기",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "arcane_golem",
+      "name": "갑문 축전 골렘",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "battle_watcher",
+      "name": "굶주린 식인 구울",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "big_game_hunter",
+      "name": "변경의 거수 사냥꾼",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blood_knight",
+      "name": "혈기사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "boar_trapper",
+      "name": "가시덩굴 사냥꾼",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cold_oracle",
+      "name": "시린빛 점쟁이",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cold_seer",
+      "name": "시린빛 예언자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "crowd_recruiter",
+      "name": "폐촌의 신호 조작공",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "dawn_cleric",
+      "name": "무너진 태양 성직자",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "demolisher",
+      "name": "고갯길 낙석포",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "field_medic",
+      "name": "균열가의 치료사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "harvest_golem",
+      "name": "허수아비골렘",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "imp_master",
+      "name": "임프 소환사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "injured_sword",
+      "name": "가시길의 선발 검객",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "iron_bear",
+      "name": "무쇠가죽 불곰",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "jungle_cat",
+      "name": "밀림 표범",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "king_mukla",
+      "name": "과실숲의 외눈왕",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "lava_rager",
+      "name": "용암 정령",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "mountain_rifleman",
+      "name": "산악 비룡",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "murloc_warleader",
+      "name": "어인족 전투대장",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "pain_scholar",
+      "name": "상흔 기록사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "quest_adventurer",
+      "name": "퀘스트 중인 모험가",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "raging_wolf",
+      "name": "흉포한 늑대인간",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "scarlet_knight",
+      "name": "진홍 비룡",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "silver_gorilla",
+      "name": "룬등 돌격고릴라",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "southsea_captain",
+      "name": "남쪽바다 선장",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "swift_horse",
+      "name": "해안의 습격자",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tauren_guard",
+      "name": "뿔투구 성문병",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "name": "형틀장인 베르코",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "tower_mage",
+      "name": "그물추 투척병",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "venom_snake",
+      "name": "황제 코브라",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "war_banner",
+      "name": "공격대장",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wind_farseer",
+      "name": "협곡의 맞바람잡이",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ancient_mage",
+      "name": "고대의 마법사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "banner_captain",
+      "name": "망루의 삼열대장",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "blade_raider",
+      "name": "공포의 해적",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cave_mage",
+      "name": "오우거 마법사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "citadel_guard",
+      "name": "센진 방패대가",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "citadel_knight",
+      "name": "망령 기사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "clockwork_smith",
+      "name": "기계용 정비사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "crystal_sentinel",
+      "name": "서리유리 수호병",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cult_master",
+      "name": "이교도 지도자",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "iron_dwarf",
+      "name": "검은무쇠 드워프",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "leeroy_jenkins",
+      "name": "알둥지를 깨운 돌격수",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "oasis_turtle",
+      "name": "오아시스 무쇠턱거북",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "old_brewer",
+      "name": "고대의 양조사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "old_murk_eye",
+      "name": "갯골의 늙은 거먹눈",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "senior_inventor",
+      "name": "노움 발명가",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "snow_brute",
+      "name": "설산 정령",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "spell_breaker",
+      "name": "주문파괴자",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "stone_warden",
+      "name": "바위의 감시령",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "twilight_drake",
+      "name": "황혼의 비룡",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "violet_teacher",
+      "name": "발자국 학교의 교사",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "abomination",
+      "name": "누더기골렘",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "arena_berserker",
+      "name": "구루바시 광전사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "auctioneer",
+      "name": "광석 계량소의 경매인",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "azure_drake",
+      "name": "하늘빛 비룡",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "captain_greenskin",
+      "name": "녹청항의 칼장이 선장",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "name": "밀밭 장날의 북지기",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "faceless_manipulator",
+      "name": "봉인실의 모방자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "fen_creeper",
+      "name": "늪지 비룡",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "frost_commander",
+      "name": "서리늑대 전쟁군주",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "harrison_jones",
+      "name": "인양감정사 로엔",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "jungle_tiger",
+      "name": "가시덤불 호랑이",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "moon_healer",
+      "name": "어둠비늘 치유사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "peak_commando",
+      "name": "고산의 화염룡",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "port_guard",
+      "name": "항구의 방패 선원",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "shadow_blade",
+      "name": "묘역의 칼잡이",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "silver_knight",
+      "name": "들길의 순회 기사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "stampede_kodo",
+      "name": "숲길을 여는 코도",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "venture_merc",
+      "name": "고갯길 통행세 징수인",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "weapon_smith",
+      "name": "원한 맺힌 대장장이",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "arena_master",
+      "name": "묘역의 투사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "name": "두 세대의 길지기 아람",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "frost_elemental",
+      "name": "냉기 정령",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "name": "갱도 발명가 모란",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "high_mage",
+      "name": "대마법사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "hogger",
+      "name": "둑길의 놀 두목",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "illidan_stormrage",
+      "name": "불씨지기 자르엔",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "moon_priestess",
+      "name": "월정의 여사제",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ogre",
+      "name": "동굴 거인",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "rocket_raider",
+      "name": "못 말리는 로켓병",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "silver_champion",
+      "name": "서리능선 기병대장",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "sun_walker",
+      "name": "태양길잡이",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "name": "빈집의 주인 세이라",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "the_beast",
+      "name": "덫사냥꾼을 삼킨 짐승",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "the_black_knight",
+      "name": "흑기사",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wind_harpy",
+      "name": "성난바람 하피",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "baron_geddon",
+      "name": "노심의 주인 붉은맥",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "citadel_champion",
+      "name": "스톰윈드 용사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "core_hound",
+      "name": "심장부 사냥개",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "raven_assassin",
+      "name": "침수회랑의 잠복자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "war_construct",
+      "name": "전쟁 골렘",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "gruul",
+      "name": "탈피석 거인 우람",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ragnaros",
+      "name": "봉인 화물의 잔화왕",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "alexstrasza",
+      "name": "숨결의 계량자 아라",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "malygos",
+      "name": "극광룡 이스렌",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "onyxia",
+      "name": "골짜기 어미 네라",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "ysera",
+      "name": "꿈숲의 숨결 세이란",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "deathwing",
+      "name": "마지막 봉인의 파열룡",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 10,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "sea_giant",
+      "name": "바다 거인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 10,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "mountain_giant",
+      "name": "산악 거인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 12,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "molten_giant",
+      "name": "용암 거인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 20,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_apprentice_scrivener",
+      "name": "견습 필경사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_hillside_goat",
+      "name": "비탈길 산양",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "name": "등잔 심지꾼",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_logbridge_sentry",
+      "name": "외나무다리 초병",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_march_standard_bearer",
+      "name": "행군 기수",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_pasture_herder",
+      "name": "방목지 목동",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_reed_rope",
+      "name": "갈대밧줄지기",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ash_finch",
+      "name": "재둑 방울새",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ferry_roha",
+      "name": "마지막 나룻배의 로하",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_shoal_runner",
+      "name": "여울길 연락병",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "name": "여울 종잡이",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ford_smith",
+      "name": "나룻쇠 수리공",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_glass_wing",
+      "name": "유리날개 보초",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_reed_moth",
+      "name": "갈대등 나방",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_flood_scribe",
+      "name": "침수 화물 기록관",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_kiln_guard",
+      "name": "가마터 돌지기",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_lock_bridge",
+      "name": "갑문 경비조장",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_woodtrail_banner_bearer",
+      "name": "숲길 깃발수",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_bell_hart",
+      "name": "은종뿔 길잡이",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "name": "여울뿔 사슴",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_flint_diver",
+      "name": "부싯돌 잠수부",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_charcoal_kiln_warden",
+      "name": "숯가마 파수병",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ridge_ox",
+      "name": "돌고개 짐소",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "name": "옛 보의 파수령",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ledge_matriarch",
+      "name": "바위턱 어미산양",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "name": "수문 충각기",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_chainbridge_gatekeeper",
+      "name": "사슬교 문지기",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_chalk_warden",
+      "name": "백악절벽 문지기",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ember_carrier",
+      "name": "잔불 등짐거인",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_gate_winch",
+      "name": "눈보루 성문 견인기",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_avalanche_waker",
+      "name": "눈사태를 깨운 거인",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_ferryway_rescue_ship",
+      "name": "나루길 구원선",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "wr1_marsh_back",
+      "name": "늪등 큰거북",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_1",
+      "name": "변방의 처형인",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 7,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "draft_neutral_2",
+      "name": "분열석 거인",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 7,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_3",
+      "name": "고산의 거대용",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_4",
+      "name": "성역의 수호자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 8,
+      "deckCount": 3,
+      "slots": 5
+    },
+    {
+      "id": "draft_neutral_5",
+      "name": "성채 파괴자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_6",
+      "name": "봉인에서 풀려난 자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_7",
+      "name": "성문 정찰병",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_8",
+      "name": "고독한 검객",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 3,
+      "slots": 6
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_11",
+      "name": "비늘 수호자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_13",
+      "name": "마력의 수련생",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_17",
+      "name": "마나 기생충",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_18",
+      "name": "거울 정령",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_25",
+      "name": "첫 번째 파수령",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 1,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_29",
+      "name": "성난비늘 투사",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 2,
+      "deckCount": 2,
+      "slots": 3
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 2,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_31",
+      "name": "봉인술사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_32",
+      "name": "마력의 흡수자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 2,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 4,
+      "slots": 8
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 3,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_neutral_37",
+      "name": "고대의 인형술사",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 3,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_42",
+      "name": "잊힌 제단의 수호자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 4,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 4,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_neutral_49",
+      "name": "망각의 주술사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 5,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 5,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 6,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 6,
+      "deckCount": 2,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 7,
+      "deckCount": 1,
+      "slots": 1
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 7,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_58",
+      "name": "심연의 거울",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_60",
+      "name": "백야의 기사 라헨",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_61",
+      "name": "폭풍의 지휘관 카르온",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 7,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 8,
+      "deckCount": 3,
+      "slots": 4
+    },
+    {
+      "id": "draft_neutral_65",
+      "name": "폐허의 수집가",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_66",
+      "name": "고대의 폭풍룡",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_67",
+      "name": "심연의 포식자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 8,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_69",
+      "name": "시간의 감시자 에온",
+      "class": "neutral",
+      "rarity": "전설",
+      "cost": 8,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "class": "neutral",
+      "rarity": "기본",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_73",
+      "name": "고대 왕국의 수호병",
+      "class": "neutral",
+      "rarity": "일반",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 9,
+      "deckCount": 0,
+      "slots": 0
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "class": "neutral",
+      "rarity": "희귀",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 2
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "cost": 9,
+      "deckCount": 1,
+      "slots": 2
+    }
+  ]
+}
