@@ -1,0 +1,1037 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "Manual triage of 62 selected proposals. Five missing stat fields reconstructed from proposal reasons except dust wraith uses 3/1 historical baseline, pending source verification. String proposals remain unparsed; no executable patch or simulation.",
+  "counts": {
+    "RECOMMEND_CHANGE": 37,
+    "HOLD_FOR_SOURCE_OR_MECHANICS": 12,
+    "KEEP_BASELINE": 13
+  },
+  "cards": [
+    {
+      "id": "draft_neutral_7",
+      "name": "성문 정찰병",
+      "baseline": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "전투의 함성: 내 덱 맨 위 카드를 보고, 원하면 맨 아래로 보냅니다."
+      },
+      "proposal": "1코 1/2 전함 상대 덱 위 확인",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "baseline": {
+        "cost": 1,
+        "stats": "3/1",
+        "effect": "전투의 함성: 상대가 카드 1장 뽑기"
+      },
+      "proposal": "1코 3/1. 전투의 함성: 상대가 카드 1장 뽑기. 그 카드의 비용 1 감소.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "baseline": {
+        "cost": 1,
+        "stats": "2/1",
+        "effect": "내 영웅이 공격할 때마다 은신 획득"
+      },
+      "proposal": "1코 2/1. 내 영웅이 공격할 때마다 은신을 얻고 공격력 +1.",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "baseline": {
+        "cost": 1,
+        "stats": "0/2",
+        "effect": "죽음의 메아리: 무작위 아군 하수인에게 천상의 보호막 부여"
+      },
+      "proposal": "1코 0/2. 죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "baseline": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내 턴 종료 시 남은 마나만큼 내 영웅 생명력 회복"
+      },
+      "proposal": "1코 1/2. 내 턴 종료 시 남은 마나만큼 이 하수인의 생명력 증가.",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "baseline": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내 턴에 다른 아군 하수인이 처음 죽으면 1/1 해골 소환"
+      },
+      "proposal": "1코 1/2. 내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "baseline": {
+        "cost": 2,
+        "stats": "2/1",
+        "effect": "전함: 적 하수인 피해 2"
+      },
+      "proposal": "2코 2/1 적 하수인 피해1",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "baseline": {
+        "cost": 2,
+        "stats": "2/3",
+        "effect": "전함: 내 영웅 생명력 2 회복"
+      },
+      "proposal": "2코 2/2 영웅 회복2",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "baseline": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 1코 1/1 망령을 손에 추가"
+      },
+      "proposal": "2코 2/2. 죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "baseline": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전함: 방어도 3 획득"
+      },
+      "proposal": "3코 3/2 방어도3",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "baseline": {
+        "cost": 4,
+        "stats": "3/5",
+        "effect": "전함: 아군 하수인 하나의 생명력 3 회복"
+      },
+      "proposal": "4코 3/4 하수인 회복4",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "baseline": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전함: 내 영웅 생명력 5 회복"
+      },
+      "proposal": "4코 3/4 영웅 회복4",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "baseline": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3"
+      },
+      "proposal": "4코 4/4. 자신보다 공격력이 높은 하수인을 공격할 때 그 공격 중 피해를 받지 않음.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "baseline": {
+        "cost": 5,
+        "stats": "4/6",
+        "effect": "내 영웅이 공격할 때마다 공격력 +2"
+      },
+      "proposal": "5코 4/6. 내 영웅이 공격할 때마다 내 무기 공격력만큼 공격력 증가.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "baseline": {
+        "cost": 7,
+        "stats": "7/7",
+        "effect": "하수인을 공격할 때 공격 중 공격력 +2"
+      },
+      "proposal": "7코 7/7 유지",
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "baseline": {
+        "cost": 7,
+        "stats": "5/7",
+        "effect": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여"
+      },
+      "proposal": "7코 6/7 피해 입은 아군 보호막",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "baseline": {
+        "cost": 8,
+        "stats": "8/8",
+        "effect": "도발"
+      },
+      "proposal": "8코 7/9 도발",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_66",
+      "name": "고대의 폭풍룡",
+      "baseline": {
+        "cost": 8,
+        "stats": "6/6",
+        "effect": "전투의 함성: 모든 적 하수인에게 피해 2"
+      },
+      "proposal": "8코 6/7 적 전체 피해2",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "baseline": {
+        "cost": 9,
+        "stats": "8/8",
+        "effect": "속공. 공격한 하수인을 빙결"
+      },
+      "proposal": "9코 8/9 속공. 공격한 하수인 빙결",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "battle_cry",
+      "name": "돌진",
+      "baseline": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 줍니다."
+      },
+      "proposal": {
+        "cost": 2,
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 부여합니다.",
+        "reason": "마무리/격노; 기존 3코보다 활용성"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 부여합니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "winter_field",
+      "name": "얼음 회오리",
+      "baseline": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 모두를 빙결시킵니다."
+      },
+      "proposal": {
+        "cost": 3,
+        "effect": "모든 적 하수인을 빙결시킵니다.",
+        "reason": "원본 유지; 빙결 고점"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "mind_claim",
+      "name": "정신 지배",
+      "baseline": {
+        "cost": 10,
+        "stats": "/",
+        "effect": "적 하수인 하나를 내 전장으로 가져옵니다."
+      },
+      "proposal": {
+        "cost": 10,
+        "effect": "적 하수인 하나를 내 전장으로 가져옵니다.",
+        "reason": "원본 유지; 후반 역전"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "mana_burst",
+      "name": "신비한 폭발",
+      "baseline": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "적 전장 전체에 피해 1."
+      },
+      "proposal": {
+        "cost": 2,
+        "effect": "모든 적 하수인에게 피해 1을 줍니다.",
+        "reason": "원본 유지; 주문 공격력 연계"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "vanguard_elite",
+      "name": "망령 선봉대",
+      "baseline": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "돌진"
+      },
+      "proposal": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "돌진. 내 영웅이 공격한 턴에는 공격력 +1.",
+        "reason": "영웅 공격 연계"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "돌진. 내 영웅이 공격한 턴에는 공격력 +1."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "judgment_hammer",
+      "name": "천벌의 망치",
+      "baseline": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다."
+      },
+      "proposal": {
+        "cost": 3,
+        "effect": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다.",
+        "reason": "기존 승인 상향 후보 유지"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "crown_sentinel",
+      "name": "왕관의 수호룡",
+      "baseline": {
+        "cost": 7,
+        "stats": "5/6",
+        "effect": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
+      },
+      "proposal": {
+        "cost": 7,
+        "stats": "6/6",
+        "effect": "전투의 함성: 내 영웅의 생명력을 6 회복합니다.",
+        "reason": "기존 회복 역할 유지; 효과 변경 불필요"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 7,
+        "stats": "6/6",
+        "effect": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "verdant_touch",
+      "name": "치유의 손길",
+      "baseline": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "캐릭터 하나의 생명력을 8 회복합니다."
+      },
+      "proposal": {
+        "cost": 3,
+        "effect": "캐릭터 하나의 생명력을 8 회복합니다.",
+        "reason": "원본 유지; 직업 약점 보존"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "star_fall",
+      "name": "별빛섬광",
+      "baseline": {
+        "cost": 6,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 5. 카드 한 장을 뽑습니다."
+      },
+      "proposal": {
+        "cost": 5,
+        "effect": "캐릭터 하나에게 피해 5를 주고 카드 한 장을 뽑습니다.",
+        "reason": "기존 상향 후보 유지"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 5를 주고 카드 한 장을 뽑습니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "totem_resilience",
+      "name": "선조 강림 의식",
+      "baseline": {
+        "cost": 0,
+        "stats": "/",
+        "effect": "내 토템 전부의 생명력을 2 높입니다."
+      },
+      "proposal": {
+        "cost": 0,
+        "stats": "주문",
+        "effect": "내 토템 모두에게 생명력 +2를 부여합니다.",
+        "reason": "기존 후보 유지; 신규 토템 지원과 구분"
+      },
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "frost_jolt",
+      "name": "냉기 충격",
+      "baseline": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "적 캐릭터 하나에게 피해 1 및 빙결."
+      },
+      "proposal": {
+        "cost": 1,
+        "effect": "적 캐릭터 하나에게 피해 1을 주고 빙결시킵니다.",
+        "reason": "원본 유지; 신규 피해 주문과 비교"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "tempting_fiend",
+      "name": "지옥파수견",
+      "baseline": {
+        "cost": 2,
+        "stats": "4/3",
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다."
+      },
+      "proposal": {
+        "cost": 2,
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다.",
+        "reason": "4/3 후보; 손패 희생 보상"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 2,
+        "stats": "4/3",
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "double_volley",
+      "name": "일제 사격",
+      "baseline": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다."
+      },
+      "proposal": {
+        "cost": 3,
+        "effect": "무작위 적 하수인 둘에게 각각 피해 3을 줍니다.",
+        "reason": "두 대상 필요 유지; 단일 대상 약점 유지"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "무작위 적 하수인 둘에게 각각 피해 3을 줍니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "final_stand",
+      "name": "지휘의 외침",
+      "baseline": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+      },
+      "proposal": {
+        "cost": 2,
+        "effect": "이번 턴 아군 하수인의 생명력이 피해로 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다.",
+        "reason": "원본 복원; 전장 교환"
+      },
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "war_smith",
+      "name": "함선 대장장이",
+      "baseline": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "전투의 함성: 2/2 무기를 장착합니다."
+      },
+      "proposal": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "전투의 함성: 2/2 무기를 장착합니다. 이미 무기가 있다면 대신 내구도 +2.",
+        "reason": "무기 유지 선택"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "전투의 함성: 2/2 무기를 장착합니다. 이미 무기가 있다면 대신 내구도 +2."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "wild_surge",
+      "name": "야생성",
+      "baseline": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "하수인 하나에게 내 영웅 공격력만큼 피해."
+      },
+      "proposal": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 내 영웅의 공격력만큼 피해를 줍니다. 내 영웅이 이번 턴 공격했다면 카드 한 장을 뽑습니다.",
+        "reason": "영웅 공격 연계"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 내 영웅의 공격력만큼 피해를 줍니다. 내 영웅이 이번 턴 공격했다면 카드 한 장을 뽑습니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "treachery",
+      "name": "배신",
+      "baseline": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "적 하수인 하나가 양옆 하수인에게 공격력만큼 피해를 줍니다."
+      },
+      "proposal": {
+        "cost": 2,
+        "effect": "적 하수인 하나가 양옆의 하수인에게 자신의 공격력만큼 피해를 줍니다.",
+        "reason": "원본 유지; 배치 대응"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "skull_strike",
+      "name": "머리 후려치기",
+      "baseline": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+      },
+      "proposal": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "적 영웅에게 피해 2. 연계: 다음 내 턴 시작에 이 카드를 손으로 가져옵니다.",
+        "reason": "반복 공격 원본 복원 후보"
+      },
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "masked_agent",
+      "name": "가면 요원",
+      "baseline": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "전함: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1."
+      },
+      "proposal": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나에게 다음 내 턴 시작까지 은신을 부여합니다.",
+        "reason": "은폐와 달리 몸체 제공"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나에게 다음 내 턴 시작까지 은신을 부여합니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "dust_wraith",
+      "name": "먼지 악령",
+      "baseline": {
+        "cost": 1,
+        "stats": "3/1",
+        "effect": "질풍. 과부하 (2)."
+      },
+      "proposal": {
+        "cost": 1,
+        "effect": "질풍. 과부하: (1).",
+        "reason": "2/1 유지; 초기 과부하 부담 완화"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 1,
+        "stats": "3/1",
+        "effect": "질풍. 과부하: (1)."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "demon_seek",
+      "name": "악마 감지",
+      "baseline": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "덱에서 악마 2장을 뽑습니다. 부족하면 1/1 임프를 보충합니다."
+      },
+      "proposal": {
+        "cost": 2,
+        "effect": "내 덱에서 악마 두 장을 뽑습니다.",
+        "reason": "악마 덱 지원; 덱에 없으면 실패"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "내 덱에서 악마 두 장을 뽑습니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "void_devourer",
+      "name": "공허의 괴물",
+      "baseline": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다."
+      },
+      "proposal": {
+        "cost": 3,
+        "stats": "3/4",
+        "effect": "전투의 함성: 양옆 아군 하수인을 처치하고 그 공격력과 생명력을 얻습니다.",
+        "reason": "이전 수치 후보 유지"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 3,
+        "stats": "3/4",
+        "effect": "전투의 함성: 양옆 아군 하수인을 처치하고 그 공격력과 생명력을 얻습니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "light_entity",
+      "name": "빛의 정령",
+      "baseline": {
+        "cost": 4,
+        "stats": "0/5",
+        "effect": "공격력이 자신의 현재 생명력과 같습니다."
+      },
+      "proposal": {
+        "cost": 4,
+        "effect": "공격력이 자신의 현재 생명력과 같습니다.",
+        "reason": "생명력 6 후보; 치유 보상"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 4,
+        "stats": "0/6",
+        "effect": "공격력이 자신의 현재 생명력과 같습니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "light_well",
+      "name": "묘역의 치유등",
+      "baseline": {
+        "cost": 2,
+        "stats": "0/5",
+        "effect": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복."
+      },
+      "proposal": {
+        "cost": 2,
+        "stats": "0/5",
+        "effect": "내 턴 시작에 피해를 입은 무작위 아군 캐릭터의 생명력을 3 회복합니다.",
+        "reason": "치유 엔진 원본 유지"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "cold_cone",
+      "name": "룬 세공사",
+      "baseline": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "하수인 하나와 양옆 하수인을 빙결시키고 피해 1."
+      },
+      "proposal": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "하수인 하나와 양옆 하수인에게 피해 1을 주고 빙결시킵니다.",
+        "reason": "빙결의 균열 준비; 원본 유지"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "ether_mage",
+      "name": "고대 비전 골렘",
+      "baseline": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "내 턴 종료 시 비밀이 있다면 +2/+2."
+      },
+      "proposal": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "내 턴 종료 시 비밀이 있다면 +2/+2를 얻습니다.",
+        "reason": "비밀 보상 원본 복원; 빅스펠 보상과 분리"
+      },
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "misdirection",
+      "name": "핏자국 단궁",
+      "baseline": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "비밀: 내 영웅 공격 시 공격 대상을 다른 무작위 캐릭터로 바꿈."
+      },
+      "proposal": {
+        "cost": 2,
+        "stats": "비밀",
+        "effect": "적 하수인이 내 영웅을 공격하면 다른 무작위 캐릭터를 공격하게 합니다.",
+        "reason": "기존 무작위 방해 유지; 매복과 구분"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "explosive_shot",
+      "name": "폭발 사격",
+      "baseline": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2."
+      },
+      "proposal": {
+        "cost": 5,
+        "effect": "적 하수인 하나에게 피해 5, 양옆 하수인에게 피해 2를 줍니다.",
+        "reason": "원본 유지; 일제 사격과 역할 분리"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "blessed_champion",
+      "name": "왕실 창기병",
+      "baseline": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "하수인 하나의 공격력 두 배."
+      },
+      "proposal": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 하나의 공격력을 두 배로 늘립니다. 신병이면 천상의 보호막도 부여합니다.",
+        "reason": "신병의 수직 강화"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 하나의 공격력을 두 배로 늘립니다. 신병이면 천상의 보호막도 부여합니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "kidnapper",
+      "name": "납치범",
+      "baseline": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "전함: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소."
+      },
+      "proposal": {
+        "cost": 5,
+        "effect": "연계: 하수인 하나를 손으로 돌려보냅니다.",
+        "reason": "5/4 후보; 혼절보다 전개 가치"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 5,
+        "stats": "5/4",
+        "effect": "연계: 하수인 하나를 손으로 돌려보냅니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "bestial_wrath",
+      "name": "야수의 격노",
+      "baseline": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다."
+      },
+      "proposal": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "이번 턴 아군 야수 하나에게 공격력 +2와 면역을 부여합니다.",
+        "reason": "몰이 사냥과 조합; 원본 유지"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "bane_of_doom",
+      "name": "균열의 군주",
+      "baseline": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다."
+      },
+      "proposal": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "하수인 하나에게 피해 2를 줍니다. 그 하수인이 죽으면 무작위 악마를 소환합니다.",
+        "reason": "제물 또는 적 제거 선택; 원본 대상 범위 확인 필요"
+      },
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    },
+    {
+      "id": "pit_lord",
+      "name": "지옥의 군주",
+      "baseline": {
+        "cost": 4,
+        "stats": "5/6",
+        "effect": "전투의 함성: 내 영웅에게 피해를 5 줍니다."
+      },
+      "proposal": {
+        "cost": 4,
+        "effect": "전투의 함성: 내 영웅에게 피해 5를 줍니다.",
+        "reason": "5/7 후보; 자해 보상"
+      },
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": {
+        "cost": 4,
+        "stats": "5/7",
+        "effect": "전투의 함성: 내 영웅에게 피해 5를 줍니다."
+      },
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "name": "망자의 집행자",
+      "baseline": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다."
+      },
+      "proposal": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다.",
+        "reason": "생명력 중심 덱의 선택적 탈취; 원본 유지"
+      },
+      "disposition": "KEEP_BASELINE",
+      "candidate": null,
+      "reason": "No substantive change intended; source verification still required"
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "baseline": {
+        "cost": 9,
+        "stats": "하수인 7/9",
+        "effect": "전투의 함성: 다른 모든 하수인에게 피해를 3 줍니다."
+      },
+      "proposal": "9코 7/9. 전투의 함성: 다른 모든 하수인에게 피해 3. 피해를 받고 살아남은 아군 하수인마다 방어도 2 획득.",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "baseline": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "카드를 2장 뽑습니다. 과부하 카드가 뽑히면 그 카드의 비용을 (1) 감소시킵니다."
+      },
+      "proposal": "4코 주문. 카드 2장 뽑기. 뽑은 과부하 카드의 비용 2 감소.",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "baseline": {
+        "cost": 8,
+        "stats": "하수인 6/8 정령",
+        "effect": "도발. 내 턴이 시작될 때 잠긴 마나 수정 하나당 +1/+1을 얻습니다."
+      },
+      "proposal": "8코 6/8 정령. 도발. 내 턴 시작 시 잠긴 마나 수정 하나당 +2/+2.",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 4/2",
+        "effect": "은신."
+      },
+      "proposal": "3코 3/2 은신. 연계: +2/+1",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 2/2",
+        "effect": "천상의 보호막."
+      },
+      "proposal": "2코 2/2 전함: 다른 아군 신병 하나에게 천상의 보호막",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "baseline": {
+        "cost": 7,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비용이 높은 무작위 야수 하나를 뽑습니다."
+      },
+      "proposal": "6코 5/6. 내 턴 아군 야수가 적 하수인 처치 시 그 야수보다 비싼 무작위 야수 1장 뽑기.",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/4",
+        "effect": "선택: 도발 또는 공격력 +1."
+      },
+      "proposal": "3코 3/3 선택 도발 또는 공격력+1",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "baseline": {
+        "cost": 6,
+        "stats": "하수인 5/7",
+        "effect": "도발."
+      },
+      "proposal": "6코 5/7 선택: 도발 또는 공격력 +2",
+      "disposition": "RECOMMEND_CHANGE",
+      "candidate": null,
+      "reason": "Retain as unapproved design candidate"
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "baseline": {
+        "cost": 8,
+        "stats": "하수인 7/8 악마",
+        "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 비용만큼 내 영웅의 생명력을 회복합니다."
+      },
+      "proposal": "8코 7/8 악마. 내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 기본 비용만큼 내 손의 무작위 악마 비용 감소.",
+      "disposition": "HOLD_FOR_SOURCE_OR_MECHANICS",
+      "candidate": null,
+      "reason": "Source mapping or mechanic/power tradeoff requires explicit review"
+    }
+  ]
+}
