@@ -1,0 +1,215 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "Static design review only; no simulations. 6 approved additions excluded. First row alternative is preferred, not a second card. Rarity and tribe validation pending.",
+  "changes": [
+    {
+      "id": "draft_neutral_7",
+      "beforeStats": "1/2",
+      "beforeEffect": "전투의 함성: 덱 맨 위 카드를 확인",
+      "afterStats": "1/2",
+      "afterEffect": "전투의 함성: 내 덱 맨 위 카드를 보고, 원하면 맨 아래로 보냅니다.",
+      "reason": "견습 필경사와 중복이므로 아래 대체안 우선",
+      "alternative": "대체: 전투의 함성: 상대 덱 맨 위 카드를 확인합니다."
+    },
+    {
+      "id": "draft_neutral_9",
+      "beforeStats": "1/1",
+      "beforeEffect": "죽메: 영웅 회복 4",
+      "afterStats": "1/2",
+      "afterEffect": "죽메: 내 영웅 생명력 3 회복",
+      "reason": "교환 가능성을 높이고 회복량 조정"
+    },
+    {
+      "id": "draft_neutral_13",
+      "beforeStats": "1/2",
+      "beforeEffect": "주문 사용 시 생명력 +1",
+      "afterStats": "1/2",
+      "afterEffect": "내가 주문을 사용할 때마다 생명력 +1",
+      "reason": "주체 명확화; 공격력 성장 카드와 차별"
+    },
+    {
+      "id": "draft_neutral_16",
+      "beforeStats": "0/3",
+      "beforeEffect": "피해 받을 때마다 공격력 +2",
+      "afterStats": "0/3",
+      "afterEffect": "피해를 받고 살아남을 때마다 공격력 +2",
+      "reason": "격노 전략의 위험 보상 유지"
+    },
+    {
+      "id": "draft_neutral_17",
+      "beforeStats": "1/2",
+      "beforeEffect": "상대 주문 사용 시 생명력 +1",
+      "afterStats": "1/2",
+      "afterEffect": "상대가 주문을 사용할 때마다 공격력 +1",
+      "reason": "마력 수련생과 차별, 상대 행동 의존"
+    },
+    {
+      "id": "draft_neutral_18",
+      "beforeStats": "0/2",
+      "beforeEffect": "전함: 이번 턴 아군 공격력 두 배",
+      "afterStats": "0/1",
+      "afterEffect": "전함: 이번 턴 다른 아군 하수인 하나의 공격력 두 배",
+      "reason": "공용 1코 폭발력의 본체 비용 부여; 콤보 유지"
+    },
+    {
+      "id": "draft_neutral_21",
+      "beforeStats": "1/2",
+      "beforeEffect": "손의 7코 이상 용족 비용 -1",
+      "afterStats": "1/2",
+      "afterEffect": "내 손의 비용 7 이상 용족 비용 1 감소",
+      "reason": "지속 효과 명시; 중첩 허용 후보"
+    },
+    {
+      "id": "draft_neutral_26",
+      "beforeStats": "2/1",
+      "beforeEffect": "전함: 적 하수인 피해 1",
+      "afterStats": "2/1",
+      "afterEffect": "전함: 적 하수인 피해 2",
+      "reason": "엘프 궁수와 차별, 체력 1 대가"
+    },
+    {
+      "id": "draft_neutral_28",
+      "beforeStats": "2/2",
+      "beforeEffect": "전함: 영웅 회복 2",
+      "afterStats": "2/3",
+      "afterEffect": "전함: 내 영웅 생명력 2 회복",
+      "reason": "2코 교환 능력 확보; 기본 등급이면 재검토"
+    },
+    {
+      "id": "draft_neutral_31",
+      "beforeStats": "2/3",
+      "beforeEffect": "전함: 아군 침묵 후 완전 회복",
+      "afterStats": "2/2",
+      "afterEffect": "전함: 다른 아군 하수인 하나를 침묵시키고 완전히 회복",
+      "reason": "고대 감시자 연계 유지, 본체 대가"
+    },
+    {
+      "id": "draft_neutral_35",
+      "beforeStats": "3/3",
+      "beforeEffect": "전함: 방어도 2",
+      "afterStats": "3/3",
+      "afterEffect": "전함: 방어도 3 획득",
+      "reason": "중반 방어 역할"
+    },
+    {
+      "id": "draft_neutral_38",
+      "beforeStats": "3/4",
+      "beforeEffect": "전함: 아군 하수인 회복 3",
+      "afterStats": "3/5",
+      "afterEffect": "전함: 아군 하수인 하나의 생명력 3 회복",
+      "reason": "영웅 회복 불가 대가"
+    },
+    {
+      "id": "draft_neutral_40",
+      "beforeStats": "3/4",
+      "beforeEffect": "전함: 영웅 회복 3",
+      "afterStats": "3/4",
+      "afterEffect": "전함: 내 영웅 생명력 5 회복",
+      "reason": "대지 고리회 선견자와 대상 차별"
+    },
+    {
+      "id": "draft_neutral_46",
+      "beforeStats": "3/4",
+      "beforeEffect": "적 하수인 처치 시 천상의 보호막",
+      "afterStats": "4/4",
+      "afterEffect": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득",
+      "reason": "전설 반복 보상과 초기 교환력"
+    },
+    {
+      "id": "draft_neutral_47",
+      "beforeStats": "3/5",
+      "beforeEffect": "상대 턴 두 번째 주문 사용 시 드로우 1",
+      "afterStats": "3/5",
+      "afterEffect": "상대가 한 턴에 두 번째 주문을 사용하면 카드 2장 뽑기",
+      "reason": "상대 의존 보상 강화"
+    },
+    {
+      "id": "draft_neutral_48",
+      "beforeStats": "4/4",
+      "beforeEffect": "은신. 주문 공격력 +1",
+      "afterStats": "4/5",
+      "afterEffect": "은신. 주문 공격력 +1",
+      "reason": "하늘빛 비룡의 즉시 드로우 대신 생존"
+    },
+    {
+      "id": "draft_neutral_51",
+      "beforeStats": "4/5",
+      "beforeEffect": "내 영웅 공격 시 공격력 +2",
+      "afterStats": "4/6",
+      "afterEffect": "내 영웅이 공격할 때마다 공격력 +2",
+      "reason": "무기 연계 성장 보상"
+    },
+    {
+      "id": "draft_neutral_53",
+      "beforeStats": "4/6",
+      "beforeEffect": "턴 종료 시 영웅 회복 3",
+      "afterStats": "4/7",
+      "afterEffect": "내 턴 종료 시 내 영웅 생명력 3 회복",
+      "reason": "즉시 회복 카드와 지속 회복 차별"
+    },
+    {
+      "id": "draft_neutral_54",
+      "beforeStats": "5/5",
+      "beforeEffect": "속공. 공격 시 받는 피해 1 감소",
+      "afterStats": "5/6",
+      "afterEffect": "속공. 공격 중 받는 피해 1 감소",
+      "reason": "6코 교환 역할"
+    },
+    {
+      "id": "draft_neutral_55",
+      "beforeStats": "7/6",
+      "beforeEffect": "하수인 공격 시 공격력 +2",
+      "afterStats": "7/7",
+      "afterEffect": "하수인을 공격할 때 공격 중 공격력 +2",
+      "reason": "7코 일반 하수인 경쟁력"
+    },
+    {
+      "id": "draft_neutral_58",
+      "beforeStats": "4/7",
+      "beforeEffect": "상대 하수인 내면 공격력 교환",
+      "afterStats": "5/7",
+      "afterEffect": "상대가 하수인을 낼 때마다 그 하수인과 공격력 교환",
+      "reason": "작동 대상 명확화, 낮은 공격력 상대 위험 유지"
+    },
+    {
+      "id": "draft_neutral_62",
+      "beforeStats": "7/7",
+      "beforeEffect": "질풍",
+      "afterStats": "8/8",
+      "afterEffect": "질풍",
+      "reason": "8코 즉시 효과 없는 위협"
+    },
+    {
+      "id": "draft_neutral_63",
+      "beforeStats": "6/7",
+      "beforeEffect": "전함: 적 하수인 피해 3",
+      "afterStats": "6/7",
+      "afterEffect": "전함: 적 하수인 하나에게 피해 5",
+      "reason": "잔불 등짐거인과 피해·본체·자해 비교 필요"
+    },
+    {
+      "id": "draft_neutral_68",
+      "beforeStats": "4/7",
+      "beforeEffect": "전함: 적 감금. 죽메: 반환",
+      "afterStats": "5/7",
+      "afterEffect": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환",
+      "reason": "8코 단일 제거의 대가 유지"
+    },
+    {
+      "id": "draft_neutral_73",
+      "beforeStats": "8/9",
+      "beforeEffect": "전함: 영웅 회복 5",
+      "afterStats": "8/9",
+      "afterEffect": "전함: 내 영웅 생명력 7 회복",
+      "reason": "성역 수호자보다 회복 적고 본체 강함"
+    },
+    {
+      "id": "draft_neutral_76",
+      "beforeStats": "8/8",
+      "beforeEffect": "속공. 공격 처치 시 완전 회복",
+      "afterStats": "8/8",
+      "afterEffect": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복",
+      "reason": "사망 후 부활 방지 명확화"
+    }
+  ]
+}
