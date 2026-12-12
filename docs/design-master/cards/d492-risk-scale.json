@@ -1,0 +1,100 @@
+{
+  "decisionId": "D492",
+  "taskId": "T220",
+  "status": "CONFIRMED",
+  "basis": [
+    "D483",
+    "D484",
+    "D486",
+    "D489",
+    "D490",
+    "D491"
+  ],
+  "title": "카드 리스크 5단계와 기본판 공용 목표 분포",
+  "scoreContext": "평소 채용 덱에서 주로 쓰는 턴에 그 카드의 선택으로 추가로 감수하는 손해를 판정한다. 일반적인 제압 가능성은 공통 전제다.",
+  "scale": [
+    {
+      "score": 0,
+      "name": "무리스크",
+      "meaning": "평소 용도로 낼 때 기본 역할을 하며 별도로 감수할 손해가 없다.",
+      "example": "설산 정령"
+    },
+    {
+      "score": 1,
+      "name": "저리스크",
+      "meaning": "조건을 놓치면 작은 보너스를 잃어도 본체 역할은 남는다.",
+      "example": "숲길 깃발수"
+    },
+    {
+      "score": 2,
+      "name": "중리스크",
+      "meaning": "좋은 몸값이나 효과를 얻는 대가로 상대에게 자원을 주거나 내 자원을 쓰며, 이후 교환으로 만회할 여지가 있다.",
+      "example": "과실숲의 외눈왕"
+    },
+    {
+      "score": 3,
+      "name": "고리스크",
+      "meaning": "선택이 빗나가면 카드 한 장이나 한 턴의 전장 주도권을 크게 잃을 수 있다.",
+      "example": "여울뿔 사슴"
+    },
+    {
+      "score": 4,
+      "name": "초고리스크",
+      "meaning": "손패 전체나 상대의 결정적인 한 턴을 걸어 실패 후 복구 수단까지 잃을 수 있다.",
+      "example": "마지막 봉인의 파열룡"
+    }
+  ],
+  "independentJudgments": {
+    "randomness": "무작위 결과가 내 쪽 손실을 만들 수 있는지 확인한다. 단검 곡예사의 피해 대상 변동과, 용암 거인을 싸게 내려고 회복을 미루는 선택을 구분한다.",
+    "reward": "성공 보상이 위험에 걸맞은지는 별도로 평가한다.",
+    "presentation": "점수는 설계표에 기록하고 플레이어에게 보여 주는 카드 본문에는 효과만 담는다."
+  },
+  "referenceTarget": {
+    "scope": "D489 기본판 공용 수집 카드 189종. 기본 포함, 카드 ID마다 한 번 집계.",
+    "scopeCount": 189,
+    "distribution": [
+      {
+        "score": 0,
+        "targetSharePercent": 25,
+        "referenceCount": 47
+      },
+      {
+        "score": 1,
+        "targetSharePercent": 25,
+        "referenceCount": 48
+      },
+      {
+        "score": 2,
+        "targetSharePercent": 25,
+        "referenceCount": 47
+      },
+      {
+        "score": 3,
+        "targetSharePercent": 20,
+        "referenceCount": 38
+      },
+      {
+        "score": 4,
+        "targetSharePercent": 5,
+        "referenceCount": 9
+      }
+    ],
+    "usage": "원본 역할을 먼저 검토한 뒤 분포를 비교하는 설계 목표다. 카드 수나 점수를 맞추려고 페널티를 붙이지 않는다."
+  },
+  "metrics": {
+    "highRiskShare": {
+      "minimumScore": 3,
+      "formula": "100 × (3점 카드 수 + 4점 카드 수) / 집계 카드 수",
+      "referenceCount": 47,
+      "referencePercent": 24.9
+    },
+    "riskIndex": {
+      "formula": "100 × 카드별 점수 합계 / (4 × 집계 카드 수)",
+      "referenceScoreTotal": 292,
+      "referenceScoreMax": 756,
+      "referenceIndexOutOf100": 38.6,
+      "interpretation": "설계 점수 평균을 100점으로 환산한 값. 손실 발생 확률이나 승률은 별도로 측정한다."
+    }
+  },
+  "actualAssessment": "현재 카드풀 전체의 개별 점수, 고리스크 비율 및 지수는 재검수 후 산출한다."
+}

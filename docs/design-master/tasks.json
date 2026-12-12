@@ -6136,6 +6136,15 @@
       "title": "공용 카드의 원본 기준과 재검토 순서",
       "doc": "cards/d491-neutral-original-review.json",
       "acceptance": "공식 원본 대응표, 공용 156종과 고유 33종의 출발점, 다섯 단계 검토 순서 및 카드별 별도 승인 범위를 기획서와 설계 DB에 기록한다."
+    },
+    {
+      "id": "T220",
+      "decisionId": "D492",
+      "area": "공용 카드 기획",
+      "status": "DOCUMENTED",
+      "title": "카드 리스크 5단계와 기본판 공용 목표 분포",
+      "doc": "cards/d492-risk-scale.json",
+      "acceptance": "다섯 단계와 판정 예시, 기본판 공용의 설계 목표, 두 지표의 계산식을 기록한다. 실제 분포는 카드별 재검수에서 산출한다."
     }
   ]
 }
