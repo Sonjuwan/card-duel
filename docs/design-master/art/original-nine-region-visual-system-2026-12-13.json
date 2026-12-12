@@ -1,0 +1,2357 @@
+{
+  "status": "DRAFT_REGION_VISUAL_SYSTEM",
+  "notes": [
+    "D398 and D419 scenes preserved verbatim; bright curious first journey, not uniformly dark fantasy.",
+    "D136 distant subjects may appear through trade goods, traces or lore; do not force every creature to inhabit reward region.",
+    "198 allocation provisional; old 135 placement retained by prior allocation draft. No existing image pixels inspected.",
+    "Palette and props proposals, not mandatory uniform backgrounds."
+  ],
+  "regions": [
+    {
+      "regionId": "grassroad",
+      "name": "초원길",
+      "scene": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+      "motifs": "황금 이삭·수레바퀴 자국",
+      "cardIds": [
+        "harvest_golem",
+        "silver_squire",
+        "young_brewer",
+        "wr1_ash_finch",
+        "wr1_reed_rope",
+        "silver_knight",
+        "angry_chicken",
+        "young_priestess",
+        "light_warden",
+        "knife_juggler",
+        "wr1_toll_ringer",
+        "elite_tauren_chieftain",
+        "hungry_crab",
+        "hogger",
+        "leeroy_jenkins"
+      ],
+      "artExample": {
+        "id": "harvest_golem",
+        "displayName": "허수아비골렘",
+        "brief": "밀밭을 지키던 허수아비의 낡은 몸통 안에서 작은 골렘이 움직인다."
+      },
+      "musicCandidate": {
+        "sourceStage": 2,
+        "title": "Sunset Plains",
+        "artist": "Yoiyami",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "느긋한 걸음 위에 짧은 선율이 응답한다.",
+      "visualProposal": {
+        "props": "밀밭·둑길·목조 수레",
+        "palette": "따뜻한 낮빛과 황금색",
+        "narrative": "여행과 생업"
+      },
+      "cards": [
+        {
+          "id": "angry_chicken",
+          "name": "화난 닭",
+          "category": "REUSE_CANDIDATE",
+          "subject": "화난 닭",
+          "action": "격노: 공격력 +5",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "hungry_crab",
+          "name": "굶주린 게",
+          "category": "REUSE_CANDIDATE",
+          "subject": "굶주린 게",
+          "action": "전함: 멀록 하나 처치하고 +2/+2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "light_warden",
+          "name": "빛의 감시자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "빛의 감시자",
+          "action": "캐릭터가 치유될 때마다 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "silver_squire",
+          "name": "첫 순찰의 종자",
+          "category": "CONCEPT_REVIEW",
+          "subject": "첫 순찰의 종자",
+          "action": "천상의 보호막",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "young_priestess",
+          "name": "젊은 여사제",
+          "category": "REUSE_CANDIDATE",
+          "subject": "젊은 여사제",
+          "action": "턴 종료 시 다른 무작위 아군 생명력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "knife_juggler",
+          "name": "단검 곡예사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "단검 곡예사",
+          "action": "다른 아군 소환 후 무작위 적 피해 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "young_brewer",
+          "name": "젊은 양조사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "젊은 양조사",
+          "action": "전함: 아군 하수인 손으로 반환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "harvest_golem",
+          "name": "허수아비골렘",
+          "category": "REUSE_CANDIDATE",
+          "subject": "허수아비골렘",
+          "action": "죽메: 2/1 손상 골렘 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "leeroy_jenkins",
+          "name": "알둥지를 깨운 돌격수",
+          "category": "CONCEPT_REVIEW",
+          "subject": "알둥지를 깨운 돌격수",
+          "action": "돌진. 전함: 상대에게 1/1 새끼용 둘 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "elite_tauren_chieftain",
+          "name": "밀밭 장날의 북지기",
+          "category": "CONCEPT_REVIEW",
+          "subject": "밀밭 장날의 북지기",
+          "action": "전함: 양쪽 손에 무작위 파워 코드 카드 추가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "silver_knight",
+          "name": "들길의 순회 기사",
+          "category": "CONCEPT_REVIEW",
+          "subject": "들길의 순회 기사",
+          "action": "전함: 2/2 종자 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "hogger",
+          "name": "둑길의 놀 두목",
+          "category": "CONCEPT_REVIEW",
+          "subject": "둑길의 놀 두목",
+          "action": "턴 종료 시 2/2 도발 놀 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_reed_rope",
+          "name": "갈대밧줄지기",
+          "category": "ASSET_LOOKUP",
+          "subject": "갈대밧줄지기",
+          "action": "도발. 죽음의 메아리: 내 영웅 생명력 2 회복.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_ash_finch",
+          "name": "재둑 방울새",
+          "category": "ASSET_LOOKUP",
+          "subject": "재둑 방울새",
+          "action": "죽음의 메아리: 내 영웅의 생명력을 2 회복합니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_toll_ringer",
+          "name": "여울 종잡이",
+          "category": "ASSET_LOOKUP",
+          "subject": "여울 종잡이",
+          "action": "죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_1",
+          "name": "변방의 처형인",
+          "category": "NEW_ART",
+          "subject": "변방의 처형인",
+          "action": "속공",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_4",
+          "name": "성역의 수호자",
+          "category": "NEW_ART",
+          "subject": "성역의 수호자",
+          "action": "전투의 함성: 내 영웅 생명력 8 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_17",
+          "name": "마나 기생충",
+          "category": "NEW_ART",
+          "subject": "마나 기생충",
+          "action": "상대가 주문을 사용할 때마다 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_41",
+          "name": "암초의 잠복자",
+          "category": "NEW_ART",
+          "subject": "암초의 잠복자",
+          "action": "은신. 다른 아군 멀록이 공격할 때마다 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_44",
+          "name": "역전의 검투사",
+          "category": "NEW_ART",
+          "subject": "역전의 검투사",
+          "action": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_46",
+          "name": "방랑기사 에르반",
+          "category": "NEW_ART",
+          "subject": "방랑기사 에르반",
+          "action": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_59",
+          "name": "망자의 군주",
+          "category": "NEW_ART",
+          "subject": "망자의 군주",
+          "action": "죽음의 메아리: 2/2 해골 셋 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "woodpath",
+      "name": "숲속 오솔길",
+      "scene": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+      "motifs": "잎 사이 빛·겹쳐진 발자국",
+      "cardIds": [
+        "pack_wolf",
+        "silent_owl",
+        "jungle_cat",
+        "jungle_tiger",
+        "wr1_reed_moth",
+        "wr1_ferry_elk",
+        "venom_snake",
+        "stampede_kodo",
+        "tiny_summoner",
+        "injured_sword",
+        "king_mukla",
+        "the_beast",
+        "wr1_bell_hart",
+        "cairne_bloodhoof",
+        "ysera"
+      ],
+      "artExample": {
+        "id": "wr1_bell_hart",
+        "displayName": "은종뿔 길잡이",
+        "brief": "뿔의 은종을 흔들며 숲속 무리를 이끄는 사슴."
+      },
+      "musicCandidate": {
+        "sourceStage": 3,
+        "title": "Crossing the Moor",
+        "artist": "Vacuous BGM",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "가벼운 목관의 짧은 물음과 쉼.",
+      "visualProposal": {
+        "props": "잎 사이 햇빛·샘·발자국",
+        "palette": "녹색과 부드러운 갈색",
+        "narrative": "탐색과 야생 생태"
+      },
+      "cards": [
+        {
+          "id": "pack_wolf",
+          "name": "광포한 늑대 우두머리",
+          "category": "REUSE_CANDIDATE",
+          "subject": "광포한 늑대 우두머리",
+          "action": "인접 아군 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "silent_owl",
+          "name": "무쇠부리 올빼미",
+          "category": "REUSE_CANDIDATE",
+          "subject": "무쇠부리 올빼미",
+          "action": "전함: 침묵",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "tiny_summoner",
+          "name": "자그마한 소환사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "자그마한 소환사",
+          "action": "매 턴 처음 내는 하수인 비용 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "injured_sword",
+          "name": "가시길의 선발 검객",
+          "category": "CONCEPT_REVIEW",
+          "subject": "가시길의 선발 검객",
+          "action": "전함: 자신 피해 4",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "jungle_cat",
+          "name": "밀림 표범",
+          "category": "REUSE_CANDIDATE",
+          "subject": "밀림 표범",
+          "action": "은신",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "king_mukla",
+          "name": "과실숲의 외눈왕",
+          "category": "CONCEPT_REVIEW",
+          "subject": "과실숲의 외눈왕",
+          "action": "전함: 상대 손에 바나나 2장 추가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "venom_snake",
+          "name": "황제 코브라",
+          "category": "REUSE_CANDIDATE",
+          "subject": "황제 코브라",
+          "action": "독성",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "jungle_tiger",
+          "name": "가시덤불 호랑이",
+          "category": "REUSE_CANDIDATE",
+          "subject": "가시덤불 호랑이",
+          "action": "은신",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "stampede_kodo",
+          "name": "숲길을 여는 코도",
+          "category": "CONCEPT_REVIEW",
+          "subject": "숲길을 여는 코도",
+          "action": "전함: 공격력 2 이하 무작위 적 하수인 처치",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "cairne_bloodhoof",
+          "name": "두 세대의 길지기 아람",
+          "category": "CONCEPT_REVIEW",
+          "subject": "두 세대의 길지기 아람",
+          "action": "죽메: 4/5 바인 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "the_beast",
+          "name": "덫사냥꾼을 삼킨 짐승",
+          "category": "CONCEPT_REVIEW",
+          "subject": "덫사냥꾼을 삼킨 짐승",
+          "action": "죽메: 상대에게 3/3 핀클 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "ysera",
+          "name": "꿈숲의 숨결 세이란",
+          "category": "CONCEPT_REVIEW",
+          "subject": "꿈숲의 숨결 세이란",
+          "action": "턴 종료 시 꿈 카드 1장 획득",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_reed_moth",
+          "name": "갈대등 나방",
+          "category": "ASSET_LOOKUP",
+          "subject": "갈대등 나방",
+          "action": "죽음의 메아리: 내 손으로 카드 한 장을 뽑습니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_bell_hart",
+          "name": "은종뿔 길잡이",
+          "category": "ASSET_LOOKUP",
+          "subject": "은종뿔 길잡이",
+          "action": "전투의 함성: 내 손의 가장 저렴한 하수인 하나의 비용을 2 줄입니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_ferry_elk",
+          "name": "여울뿔 사슴",
+          "category": "ASSET_LOOKUP",
+          "subject": "여울뿔 사슴",
+          "action": "속공.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_5",
+          "name": "성채 파괴자",
+          "category": "NEW_ART",
+          "subject": "성채 파괴자",
+          "action": "전투의 함성: 적 도발 하수인 모두 처치",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_7",
+          "name": "성문 정찰병",
+          "category": "NEW_ART",
+          "subject": "성문 정찰병",
+          "action": "전투의 함성: 상대 덱 맨 위 카드를 봅니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_31",
+          "name": "봉인술사",
+          "category": "NEW_ART",
+          "subject": "봉인술사",
+          "action": "전함: 다른 아군 하수인 하나를 침묵시키고 완전히 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_47",
+          "name": "황혼의 예언자",
+          "category": "NEW_ART",
+          "subject": "황혼의 예언자",
+          "action": "상대가 한 턴에 두 번째 주문을 사용하면 카드 2장 뽑기",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_49",
+          "name": "망각의 주술사",
+          "category": "NEW_ART",
+          "subject": "망각의 주술사",
+          "action": "전투의 함성: 다른 모든 하수인 침묵",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_54",
+          "name": "철갑 코뿔소",
+          "category": "NEW_ART",
+          "subject": "철갑 코뿔소",
+          "action": "속공. 공격 중 받는 피해 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_67",
+          "name": "심연의 포식자",
+          "category": "NEW_ART",
+          "subject": "심연의 포식자",
+          "action": "이 하수인을 내려면 다른 아군 하수인 하나를 처치해야 함",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "mountain_trade",
+      "name": "산악 교역로",
+      "scene": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+      "motifs": "팽팽한 견인줄·달아오른 철",
+      "cardIds": [
+        "weapon_smith",
+        "venture_merc",
+        "iron_dwarf",
+        "wr1_kiln_guard",
+        "wr1_ridge_ox",
+        "wr1_chalk_warden",
+        "auctioneer",
+        "master_smith",
+        "alarm_bot",
+        "demolisher",
+        "mountain_giant",
+        "gelbin_mekkatorque",
+        "wr1_glass_wing",
+        "tinkmaster_overspark",
+        "baron_geddon"
+      ],
+      "artExample": {
+        "id": "demolisher",
+        "displayName": "고갯길 낙석포",
+        "brief": "호송대 앞에서 낙석을 깨는 포차. 바퀴와 포신을 살린다."
+      },
+      "musicCandidate": {
+        "sourceStage": 8,
+        "title": "Industrious Ferret",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "수레바퀴처럼 구르는 작은 타악 박자.",
+      "visualProposal": {
+        "props": "광석·제련소·견인줄",
+        "palette": "구리색과 밝은 암석색",
+        "narrative": "교역과 제작"
+      },
+      "cards": [
+        {
+          "id": "master_smith",
+          "name": "검 제작의 대가",
+          "category": "REUSE_CANDIDATE",
+          "subject": "검 제작의 대가",
+          "action": "턴 종료 시 다른 무작위 아군 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "alarm_bot",
+          "name": "노움 자동경보기",
+          "category": "REUSE_CANDIDATE",
+          "subject": "노움 자동경보기",
+          "action": "내 턴 시작 시 손의 무작위 하수인과 교환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "demolisher",
+          "name": "고갯길 낙석포",
+          "category": "CONCEPT_REVIEW",
+          "subject": "고갯길 낙석포",
+          "action": "내 턴 시작 시 무작위 적 피해 2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "tinkmaster_overspark",
+          "name": "형틀장인 베르코",
+          "category": "CONCEPT_REVIEW",
+          "subject": "형틀장인 베르코",
+          "action": "전함: 다른 무작위 하수인을 1/1 또는 5/5로 변신",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "iron_dwarf",
+          "name": "검은무쇠 드워프",
+          "category": "REUSE_CANDIDATE",
+          "subject": "검은무쇠 드워프",
+          "action": "전함: 이번 턴 하수인 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "auctioneer",
+          "name": "광석 계량소의 경매인",
+          "category": "CONCEPT_REVIEW",
+          "subject": "광석 계량소의 경매인",
+          "action": "주문 사용 때마다 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "venture_merc",
+          "name": "고갯길 통행세 징수인",
+          "category": "CONCEPT_REVIEW",
+          "subject": "고갯길 통행세 징수인",
+          "action": "내 하수인 비용 +3",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "weapon_smith",
+          "name": "원한 맺힌 대장장이",
+          "category": "REUSE_CANDIDATE",
+          "subject": "원한 맺힌 대장장이",
+          "action": "격노: 내 무기 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "gelbin_mekkatorque",
+          "name": "갱도 발명가 모란",
+          "category": "CONCEPT_REVIEW",
+          "subject": "갱도 발명가 모란",
+          "action": "전함: 무작위 발명품 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "baron_geddon",
+          "name": "노심의 주인 붉은맥",
+          "category": "CONCEPT_REVIEW",
+          "subject": "노심의 주인 붉은맥",
+          "action": "턴 종료 시 다른 모든 캐릭터 피해 2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "mountain_giant",
+          "name": "산악 거인",
+          "category": "REUSE_CANDIDATE",
+          "subject": "산악 거인",
+          "action": "손의 다른 카드마다 비용 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_glass_wing",
+          "name": "유리날개 보초",
+          "category": "ASSET_LOOKUP",
+          "subject": "유리날개 보초",
+          "action": "천상의 보호막, 속공.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_kiln_guard",
+          "name": "가마터 돌지기",
+          "category": "ASSET_LOOKUP",
+          "subject": "가마터 돌지기",
+          "action": "도발. 전투의 함성: 내 영웅의 생명력을 2 회복합니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_ridge_ox",
+          "name": "돌고개 짐소",
+          "category": "ASSET_LOOKUP",
+          "subject": "돌고개 짐소",
+          "action": "도발.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_chalk_warden",
+          "name": "백악절벽 문지기",
+          "category": "ASSET_LOOKUP",
+          "subject": "백악절벽 문지기",
+          "action": "도발.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_2",
+          "name": "분열석 거인",
+          "category": "NEW_ART",
+          "subject": "분열석 거인",
+          "action": "죽음의 메아리: 3/3 정령 둘 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_8",
+          "name": "고독한 검객",
+          "category": "NEW_ART",
+          "subject": "고독한 검객",
+          "action": "다른 아군 하수인이 없으면 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_10",
+          "name": "불안정한 불씨",
+          "category": "NEW_ART",
+          "subject": "불안정한 불씨",
+          "action": "죽음의 메아리: 내 영웅에게 피해 2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_18",
+          "name": "거울 정령",
+          "category": "NEW_ART",
+          "subject": "거울 정령",
+          "action": "전함: 이번 턴 다른 아군 하수인 하나의 공격력 두 배",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_20",
+          "name": "봉인의 파편",
+          "category": "NEW_ART",
+          "subject": "봉인의 파편",
+          "action": "죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_21",
+          "name": "잿불의 어린 용",
+          "category": "NEW_ART",
+          "subject": "잿불의 어린 용",
+          "action": "내 손의 비용 7 이상 용족 비용 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_25",
+          "name": "첫 번째 파수령",
+          "category": "NEW_ART",
+          "subject": "첫 번째 파수령",
+          "action": "각 턴 처음 소환되는 다른 하수인의 생명력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "coast",
+      "name": "해안 마을",
+      "scene": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+      "motifs": "물때 표시·젖은 밧줄",
+      "cardIds": [
+        "blade_raider",
+        "deckhand",
+        "blood_raider",
+        "wr1_shoal_runner",
+        "wr1_ford_smith",
+        "wr1_flint_diver",
+        "cold_oracle",
+        "cold_seer",
+        "tide_caller",
+        "blood_corsair",
+        "murloc_warleader",
+        "southsea_captain",
+        "captain_greenskin",
+        "old_murk_eye",
+        "wr1_ferry_roha"
+      ],
+      "artExample": {
+        "id": "wr1_ferry_roha",
+        "displayName": "마지막 나룻배의 로하",
+        "brief": "한 손으로 배를 붙잡고 다른 손으로 마지막 승객을 부르는 도선사."
+      },
+      "musicCandidate": {
+        "sourceStage": 4,
+        "title": "Village Consort",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "물결처럼 완만히 흔들리는 밝은 현 선율.",
+      "visualProposal": {
+        "props": "부두·조개밭·젖은 밧줄",
+        "palette": "청록과 모래색",
+        "narrative": "항해와 어업"
+      },
+      "cards": [
+        {
+          "id": "blood_corsair",
+          "name": "붉은해적단 바다사냥꾼",
+          "category": "REUSE_CANDIDATE",
+          "subject": "붉은해적단 바다사냥꾼",
+          "action": "전함: 상대 무기 내구도 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "deckhand",
+          "name": "남쪽바다 갑판원",
+          "category": "REUSE_CANDIDATE",
+          "subject": "남쪽바다 갑판원",
+          "action": "내 무기가 있으면 돌진",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "tide_caller",
+          "name": "어인족 파도술사",
+          "category": "CONCEPT_REVIEW",
+          "subject": "어인족 파도술사",
+          "action": "멀록 소환 때마다 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "blood_raider",
+          "name": "붉은해적단 약탈자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "붉은해적단 약탈자",
+          "action": "전함: 내 무기 공격력만큼 공격력 증가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "cold_oracle",
+          "name": "시린빛 점쟁이",
+          "category": "REUSE_CANDIDATE",
+          "subject": "시린빛 점쟁이",
+          "action": "전함: 양쪽 드로우 2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "cold_seer",
+          "name": "시린빛 예언자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "시린빛 예언자",
+          "action": "전함: 다른 모든 멀록 생명력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "murloc_warleader",
+          "name": "어인족 전투대장",
+          "category": "CONCEPT_REVIEW",
+          "subject": "어인족 전투대장",
+          "action": "다른 모든 멀록 +2/+1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "southsea_captain",
+          "name": "남쪽바다 선장",
+          "category": "REUSE_CANDIDATE",
+          "subject": "남쪽바다 선장",
+          "action": "다른 아군 해적 +1/+1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "blade_raider",
+          "name": "공포의 해적",
+          "category": "REUSE_CANDIDATE",
+          "subject": "공포의 해적",
+          "action": "도발. 내 무기 공격력만큼 비용 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "old_murk_eye",
+          "name": "갯골의 늙은 거먹눈",
+          "category": "CONCEPT_REVIEW",
+          "subject": "갯골의 늙은 거먹눈",
+          "action": "돌진. 다른 전장 멀록마다 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "captain_greenskin",
+          "name": "녹청항의 칼장이 선장",
+          "category": "CONCEPT_REVIEW",
+          "subject": "녹청항의 칼장이 선장",
+          "action": "전함: 내 무기 +1/+1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_ferry_roha",
+          "name": "마지막 나룻배의 로하",
+          "category": "ASSET_LOOKUP",
+          "subject": "마지막 나룻배의 로하",
+          "action": "죽음의 메아리: 내 덱에서 비용이 가장 높은 하수인 하나를 뽑습니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_shoal_runner",
+          "name": "여울길 연락병",
+          "category": "ASSET_LOOKUP",
+          "subject": "여울길 연락병",
+          "action": "전투의 함성: 다른 아군 하수인 하나의 생명력을 2 높입니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_ford_smith",
+          "name": "나룻쇠 수리공",
+          "category": "ASSET_LOOKUP",
+          "subject": "나룻쇠 수리공",
+          "action": "전투의 함성: 내 영웅이 방어도를 2 얻습니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_flint_diver",
+          "name": "부싯돌 잠수부",
+          "category": "ASSET_LOOKUP",
+          "subject": "부싯돌 잠수부",
+          "action": "전투의 함성: 적 하수인 하나에게 피해를 2 줍니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_9",
+          "name": "숲길 약초꾼",
+          "category": "NEW_ART",
+          "subject": "숲길 약초꾼",
+          "action": "죽메: 내 영웅 생명력 3 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_13",
+          "name": "마력의 수련생",
+          "category": "NEW_ART",
+          "subject": "마력의 수련생",
+          "action": "내가 주문을 사용할 때마다 생명력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_19",
+          "name": "밀수품 상인",
+          "category": "NEW_ART",
+          "subject": "밀수품 상인",
+          "action": "내 영웅이 공격할 때마다 은신을 얻고 공격력 +1.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_30",
+          "name": "침몰선 약탈자",
+          "category": "NEW_ART",
+          "subject": "침몰선 약탈자",
+          "action": "죽음의 메아리: 내 무기 내구도 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_51",
+          "name": "함선의 무기장인",
+          "category": "NEW_ART",
+          "subject": "함선의 무기장인",
+          "action": "내 영웅이 공격할 때마다 공격력 +2. 무기로 공격했다면 대신 그 무기의 공격력만큼 증가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_52",
+          "name": "밀항선장 로벤",
+          "category": "NEW_ART",
+          "subject": "밀항선장 로벤",
+          "action": "내 영웅이 공격할 때마다 동전 1장 획득",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_68",
+          "name": "영혼의 감옥",
+          "category": "NEW_ART",
+          "subject": "영혼의 감옥",
+          "action": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "abandoned",
+      "name": "버려진 마을",
+      "scene": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+      "motifs": "주인 없는 등잔·바랜 문패",
+      "cardIds": [
+        "courier",
+        "battle_watcher",
+        "pain_scholar",
+        "plague_gnome",
+        "heavy_shield",
+        "raging_wolf",
+        "abomination",
+        "mad_alchemist",
+        "tax_collector",
+        "crowd_recruiter",
+        "wr1_weir_keeper",
+        "wr1_lamp_keeper",
+        "nat_pagle",
+        "bloodmage_thalnos",
+        "sylvanas_windrunner"
+      ],
+      "artExample": {
+        "id": "nat_pagle",
+        "displayName": "옛 보의 마지막 낚시꾼",
+        "brief": "폐촌의 옛 보에 홀로 앉아 찌가 움직이기를 기다린다."
+      },
+      "musicCandidate": {
+        "sourceStage": 14,
+        "title": "Heavy Heart",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "조용하고 따뜻한 뜯는 현, 프레이즈 사이 긴 여백.",
+      "visualProposal": {
+        "props": "빈 마당·우물·바랜 문패",
+        "palette": "바랜 황토와 낮빛",
+        "narrative": "남겨진 생활의 흔적"
+      },
+      "cards": [
+        {
+          "id": "heavy_shield",
+          "name": "해골 방패병",
+          "category": "REUSE_CANDIDATE",
+          "subject": "해골 방패병",
+          "action": "도발",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "plague_gnome",
+          "name": "역병 망자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "역병 망자",
+          "action": "죽메: 적 영웅 피해 2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "bloodmage_thalnos",
+          "name": "우물 아래의 혈문지기",
+          "category": "CONCEPT_REVIEW",
+          "subject": "우물 아래의 혈문지기",
+          "action": "주문 공격력 +1. 죽메: 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "courier",
+          "name": "망자의 수집가",
+          "category": "REUSE_CANDIDATE",
+          "subject": "망자의 수집가",
+          "action": "죽메: 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "mad_alchemist",
+          "name": "광기의 연금술사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "광기의 연금술사",
+          "action": "전함: 하수인 공격력과 생명력 교환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "nat_pagle",
+          "name": "옛 보의 마지막 낚시꾼",
+          "category": "CONCEPT_REVIEW",
+          "subject": "옛 보의 마지막 낚시꾼",
+          "action": "내 턴 종료 시 50% 확률 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "tax_collector",
+          "name": "마나 망령",
+          "category": "REUSE_CANDIDATE",
+          "subject": "마나 망령",
+          "action": "모든 하수인 비용 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "battle_watcher",
+          "name": "굶주린 식인 구울",
+          "category": "REUSE_CANDIDATE",
+          "subject": "굶주린 식인 구울",
+          "action": "하수인 사망 때마다 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "crowd_recruiter",
+          "name": "폐촌의 신호 조작공",
+          "category": "CONCEPT_REVIEW",
+          "subject": "폐촌의 신호 조작공",
+          "action": "전함: 상대 하수인 4기 이상이면 무작위 하나 조종",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "pain_scholar",
+          "name": "상흔 기록사",
+          "category": "CONCEPT_REVIEW",
+          "subject": "상흔 기록사",
+          "action": "피해 받을 때마다 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "raging_wolf",
+          "name": "흉포한 늑대인간",
+          "category": "REUSE_CANDIDATE",
+          "subject": "흉포한 늑대인간",
+          "action": "격노: 질풍 및 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "abomination",
+          "name": "누더기골렘",
+          "category": "REUSE_CANDIDATE",
+          "subject": "누더기골렘",
+          "action": "도발. 죽메: 모든 캐릭터 피해 2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "sylvanas_windrunner",
+          "name": "빈집의 주인 세이라",
+          "category": "CONCEPT_REVIEW",
+          "subject": "빈집의 주인 세이라",
+          "action": "죽메: 무작위 적 하수인 조종",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_lamp_keeper",
+          "name": "등잔 심지꾼",
+          "category": "ASSET_LOOKUP",
+          "subject": "등잔 심지꾼",
+          "action": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_weir_keeper",
+          "name": "옛 보의 파수령",
+          "category": "ASSET_LOOKUP",
+          "subject": "옛 보의 파수령",
+          "action": "도발. 죽음의 메아리: 모든 적 하수인에게 피해를 1 줍니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_14",
+          "name": "묘역의 파수꾼",
+          "category": "NEW_ART",
+          "subject": "묘역의 파수꾼",
+          "action": "죽음의 메아리: 무작위 적 하수인에게 피해 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_23",
+          "name": "기억의 수집가",
+          "category": "NEW_ART",
+          "subject": "기억의 수집가",
+          "action": "죽음의 메아리: 상대가 마지막으로 사용한 주문을 복사해 내 손에 추가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_29",
+          "name": "성난비늘 투사",
+          "category": "NEW_ART",
+          "subject": "성난비늘 투사",
+          "action": "다른 아군 멀록이 죽을 때마다 생명력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_32",
+          "name": "마력의 흡수자",
+          "category": "NEW_ART",
+          "subject": "마력의 흡수자",
+          "action": "주문 공격력 +2. 내 주문 비용 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_33",
+          "name": "쌍둥이 망령",
+          "category": "NEW_ART",
+          "subject": "쌍둥이 망령",
+          "action": "죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_43",
+          "name": "무덤의 약탈자",
+          "category": "NEW_ART",
+          "subject": "무덤의 약탈자",
+          "action": "죽음의 메아리: 카드 2장 뽑기",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_65",
+          "name": "폐허의 수집가",
+          "category": "NEW_ART",
+          "subject": "폐허의 수집가",
+          "action": "전투의 함성: 카드 3장 뽑기",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "dragon_trail",
+      "name": "용의 발자취",
+      "scene": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+      "motifs": "흩어진 비늘·절벽 둥지",
+      "cardIds": [
+        "fen_creeper",
+        "young_hawk",
+        "scarlet_knight",
+        "wind_farseer",
+        "faerie_drake",
+        "wr1_ember_carrier",
+        "twilight_drake",
+        "azure_drake",
+        "ancient_mage",
+        "violet_teacher",
+        "lorewalker_cho",
+        "gruul",
+        "millhouse_manastorm",
+        "alexstrasza",
+        "onyxia"
+      ],
+      "artExample": {
+        "id": "azure_drake",
+        "displayName": "하늘빛 비룡",
+        "brief": "관측자의 시선 위로 푸른 날개가 지나간다."
+      },
+      "musicCandidate": {
+        "sourceStage": 10,
+        "title": "Teller of the Tales",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "발견할 때 살짝 솟는 가벼운 선율.",
+      "visualProposal": {
+        "props": "알껍질·비늘·절벽 둥지",
+        "palette": "햇빛과 암석색",
+        "narrative": "용의 흔적 발견"
+      },
+      "cards": [
+        {
+          "id": "young_hawk",
+          "name": "어린 용매",
+          "category": "REUSE_CANDIDATE",
+          "subject": "어린 용매",
+          "action": "질풍",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "faerie_drake",
+          "name": "요정용",
+          "category": "REUSE_CANDIDATE",
+          "subject": "요정용",
+          "action": "주문 및 영웅 능력 지정 불가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "lorewalker_cho",
+          "name": "메아리 필사관 초연",
+          "category": "CONCEPT_REVIEW",
+          "subject": "메아리 필사관 초연",
+          "action": "플레이어가 주문 사용 시 상대 손에 복사",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "millhouse_manastorm",
+          "name": "맥문을 연 리오",
+          "category": "CONCEPT_REVIEW",
+          "subject": "맥문을 연 리오",
+          "action": "전함: 다음 상대 턴 주문 비용 0",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "scarlet_knight",
+          "name": "진홍 비룡",
+          "category": "REUSE_CANDIDATE",
+          "subject": "진홍 비룡",
+          "action": "천상의 보호막",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wind_farseer",
+          "name": "협곡의 맞바람잡이",
+          "category": "CONCEPT_REVIEW",
+          "subject": "협곡의 맞바람잡이",
+          "action": "질풍",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "ancient_mage",
+          "name": "고대의 마법사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "고대의 마법사",
+          "action": "전함: 인접 하수인 주문 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "twilight_drake",
+          "name": "황혼의 비룡",
+          "category": "REUSE_CANDIDATE",
+          "subject": "황혼의 비룡",
+          "action": "전함: 손의 다른 카드마다 생명력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "violet_teacher",
+          "name": "발자국 학교의 교사",
+          "category": "CONCEPT_REVIEW",
+          "subject": "발자국 학교의 교사",
+          "action": "주문 사용 때마다 1/1 수습생 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "azure_drake",
+          "name": "하늘빛 비룡",
+          "category": "REUSE_CANDIDATE",
+          "subject": "하늘빛 비룡",
+          "action": "주문 공격력 +1. 전함: 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "fen_creeper",
+          "name": "늪지 비룡",
+          "category": "REUSE_CANDIDATE",
+          "subject": "늪지 비룡",
+          "action": "도발",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "gruul",
+          "name": "탈피석 거인 우람",
+          "category": "CONCEPT_REVIEW",
+          "subject": "탈피석 거인 우람",
+          "action": "각 턴 종료 시 +1/+1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "alexstrasza",
+          "name": "숨결의 계량자 아라",
+          "category": "CONCEPT_REVIEW",
+          "subject": "숨결의 계량자 아라",
+          "action": "전함: 영웅 생명력을 15로 설정",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "onyxia",
+          "name": "골짜기 어미 네라",
+          "category": "CONCEPT_REVIEW",
+          "subject": "골짜기 어미 네라",
+          "action": "전함: 전장이 가득 찰 때까지 1/1 새끼용 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_ember_carrier",
+          "name": "잔불 등짐거인",
+          "category": "ASSET_LOOKUP",
+          "subject": "잔불 등짐거인",
+          "action": "전투의 함성: 적 하수인 하나에게 피해를 3 줍니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_3",
+          "name": "고산의 거대용",
+          "category": "NEW_ART",
+          "subject": "고산의 거대용",
+          "action": "효과 없음",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_11",
+          "name": "비늘 수호자",
+          "category": "NEW_ART",
+          "subject": "비늘 수호자",
+          "action": "다른 아군 용족을 소환할 때마다 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_16",
+          "name": "잠든 석상",
+          "category": "NEW_ART",
+          "subject": "잠든 석상",
+          "action": "피해를 받고 살아남을 때마다 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_42",
+          "name": "잊힌 제단의 수호자",
+          "category": "NEW_ART",
+          "subject": "잊힌 제단의 수호자",
+          "action": "내가 주문을 사용할 때마다 방어도 2 획득",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_57",
+          "name": "저주받은 석상",
+          "category": "NEW_ART",
+          "subject": "저주받은 석상",
+          "action": "내 턴 시작 시 무작위 손패 1장 버림",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_66",
+          "name": "고대의 폭풍룡",
+          "category": "NEW_ART",
+          "subject": "고대의 폭풍룡",
+          "action": "전투의 함성: 모든 적 하수인에게 피해 2.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_76",
+          "name": "세계를 삼키는 거인",
+          "category": "NEW_ART",
+          "subject": "세계를 삼키는 거인",
+          "action": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "north",
+      "name": "북부 변경",
+      "scene": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+      "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천",
+      "cardIds": [
+        "crystal_sentinel",
+        "scarred_rager",
+        "harsh_sergeant",
+        "wind_harpy",
+        "frost_elemental",
+        "tauren_guard",
+        "banner_captain",
+        "sun_walker",
+        "sun_protector",
+        "silver_champion",
+        "big_game_hunter",
+        "blood_knight",
+        "wr1_gate_winch",
+        "the_black_knight",
+        "malygos"
+      ],
+      "artExample": {
+        "id": "frost_elemental",
+        "displayName": "냉기 정령",
+        "brief": "그늘에 남은 첫서리가 작은 바람을 따라 모여 냉기 정령의 팔 윤곽이 드러난다."
+      },
+      "musicCandidate": {
+        "sourceStage": 11,
+        "title": "Crowd Hammer",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "따뜻한 현의 맥박 위로 가는 목관이 들어와 공기가 서늘해지는 느낌.",
+      "visualProposal": {
+        "props": "자작나무·풀끝 서리·초소",
+        "palette": "풀빛과 옅은 청회색",
+        "narrative": "기후 경계와 수비"
+      },
+      "cards": [
+        {
+          "id": "harsh_sergeant",
+          "name": "가혹한 하사관",
+          "category": "REUSE_CANDIDATE",
+          "subject": "가혹한 하사관",
+          "action": "전함: 이번 턴 하수인 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "scarred_rager",
+          "name": "상처눈 광전사",
+          "category": "CONCEPT_REVIEW",
+          "subject": "상처눈 광전사",
+          "action": "격노: 공격력 +3",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "sun_protector",
+          "name": "새벽 교대 파수병",
+          "category": "CONCEPT_REVIEW",
+          "subject": "새벽 교대 파수병",
+          "action": "전함: 인접 하수인 도발 부여",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "big_game_hunter",
+          "name": "변경의 거수 사냥꾼",
+          "category": "CONCEPT_REVIEW",
+          "subject": "변경의 거수 사냥꾼",
+          "action": "전함: 공격력 7 이상 하수인 처치",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "blood_knight",
+          "name": "혈기사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "혈기사",
+          "action": "전함: 모든 천상의 보호막 제거하고 각각 +3/+3",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "tauren_guard",
+          "name": "뿔투구 성문병",
+          "category": "CONCEPT_REVIEW",
+          "subject": "뿔투구 성문병",
+          "action": "도발. 격노: 공격력 +3",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "banner_captain",
+          "name": "망루의 삼열대장",
+          "category": "CONCEPT_REVIEW",
+          "subject": "망루의 삼열대장",
+          "action": "전함: 인접 하수인 +1/+1 및 도발",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "crystal_sentinel",
+          "name": "서리유리 수호병",
+          "category": "CONCEPT_REVIEW",
+          "subject": "서리유리 수호병",
+          "action": "천상의 보호막",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "frost_elemental",
+          "name": "냉기 정령",
+          "category": "REUSE_CANDIDATE",
+          "subject": "냉기 정령",
+          "action": "전함: 캐릭터 빙결",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "silver_champion",
+          "name": "서리능선 기병대장",
+          "category": "CONCEPT_REVIEW",
+          "subject": "서리능선 기병대장",
+          "action": "돌진. 천상의 보호막",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "sun_walker",
+          "name": "태양길잡이",
+          "category": "REUSE_CANDIDATE",
+          "subject": "태양길잡이",
+          "action": "도발. 천상의 보호막",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "the_black_knight",
+          "name": "흑기사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "흑기사",
+          "action": "전함: 적 도발 하수인 처치",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wind_harpy",
+          "name": "성난바람 하피",
+          "category": "REUSE_CANDIDATE",
+          "subject": "성난바람 하피",
+          "action": "질풍",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "malygos",
+          "name": "극광룡 이스렌",
+          "category": "CONCEPT_REVIEW",
+          "subject": "극광룡 이스렌",
+          "action": "주문 공격력 +5",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_gate_winch",
+          "name": "눈보루 성문 견인기",
+          "category": "ASSET_LOOKUP",
+          "subject": "눈보루 성문 견인기",
+          "action": "속공. 죽음의 메아리: 내 영웅이 방어도를 5 얻습니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_22",
+          "name": "순례자 아르넨",
+          "category": "NEW_ART",
+          "subject": "순례자 아르넨",
+          "action": "내 턴 종료 시 남은 마나만큼 생명력 증가.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_36",
+          "name": "전장의 기록자",
+          "category": "NEW_ART",
+          "subject": "전장의 기록자",
+          "action": "내 턴에 처음 공격하고 살아남은 다른 아군 하수인이 있으면 카드 1장 뽑기",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_48",
+          "name": "황혼의 추적자",
+          "category": "NEW_ART",
+          "subject": "황혼의 추적자",
+          "action": "은신. 주문 공격력 +1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_53",
+          "name": "고대의 치유목",
+          "category": "NEW_ART",
+          "subject": "고대의 치유목",
+          "action": "내 턴 종료 시 내 영웅 생명력 3 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_55",
+          "name": "산맥의 포식자",
+          "category": "NEW_ART",
+          "subject": "산맥의 포식자",
+          "action": "하수인을 공격할 때 공격 중 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_58",
+          "name": "심연의 거울",
+          "category": "NEW_ART",
+          "subject": "심연의 거울",
+          "action": "상대가 하수인을 낼 때마다 그 하수인과 공격력 교환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_60",
+          "name": "백야의 기사 라헨",
+          "category": "NEW_ART",
+          "subject": "백야의 기사 라헨",
+          "action": "상대 턴에 내 영웅이 받을 피해를 대신 받음",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "lost_trade",
+      "name": "잊힌 교역로",
+      "scene": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+      "motifs": "끊어진 견인줄·녹슨 도르래",
+      "cardIds": [
+        "night_cat",
+        "chaos_bomber",
+        "old_brewer",
+        "wr1_lock_bridge",
+        "wr1_sluice_ram",
+        "wr1_marsh_back",
+        "raven_assassin",
+        "quest_adventurer",
+        "secret_keeper",
+        "arcane_golem",
+        "sea_giant",
+        "captains_parrot",
+        "wr1_flood_scribe",
+        "harrison_jones",
+        "ragnaros"
+      ],
+      "artExample": {
+        "id": "wr1_flood_scribe",
+        "displayName": "침수 화물 기록관",
+        "brief": "인양한 상자의 표식과 물에 번진 화물 명부를 대조하는 기록관."
+      },
+      "musicCandidate": {
+        "sourceStage": 12,
+        "title": "Lost Time",
+        "artist": "Kevin MacLeod",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "물방울 같은 간격을 둔 음과 가벼운 노 젓는 박자.",
+      "visualProposal": {
+        "props": "얕은 물·부표·녹슨 도르래",
+        "palette": "물빛과 녹슨 철색",
+        "narrative": "잊힌 화물과 인양"
+      },
+      "cards": [
+        {
+          "id": "night_cat",
+          "name": "늑대인간 침투요원",
+          "category": "REUSE_CANDIDATE",
+          "subject": "늑대인간 침투요원",
+          "action": "은신",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "secret_keeper",
+          "name": "비밀지기",
+          "category": "REUSE_CANDIDATE",
+          "subject": "비밀지기",
+          "action": "비밀이 사용될 때마다 +1/+1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "captains_parrot",
+          "name": "선장의 앵무새",
+          "category": "REUSE_CANDIDATE",
+          "subject": "선장의 앵무새",
+          "action": "전함: 덱에서 해적 1장 뽑기",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "chaos_bomber",
+          "name": "수몰창고 발파공",
+          "category": "CONCEPT_REVIEW",
+          "subject": "수몰창고 발파공",
+          "action": "전함: 자신 제외 무작위 캐릭터에게 피해 1씩 3회",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "arcane_golem",
+          "name": "갑문 축전 골렘",
+          "category": "CONCEPT_REVIEW",
+          "subject": "갑문 축전 골렘",
+          "action": "돌진. 전함: 상대 마나 수정 1개 획득",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "quest_adventurer",
+          "name": "퀘스트 중인 모험가",
+          "category": "REUSE_CANDIDATE",
+          "subject": "퀘스트 중인 모험가",
+          "action": "카드 사용 때마다 +1/+1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "old_brewer",
+          "name": "고대의 양조사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "고대의 양조사",
+          "action": "전함: 아군 하수인 손으로 반환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "harrison_jones",
+          "name": "인양감정사 로엔",
+          "category": "CONCEPT_REVIEW",
+          "subject": "인양감정사 로엔",
+          "action": "전함: 상대 무기 파괴하고 내구도만큼 드로우",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "raven_assassin",
+          "name": "침수회랑의 잠복자",
+          "category": "CONCEPT_REVIEW",
+          "subject": "침수회랑의 잠복자",
+          "action": "은신",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "ragnaros",
+          "name": "봉인 화물의 잔화왕",
+          "category": "CONCEPT_REVIEW",
+          "subject": "봉인 화물의 잔화왕",
+          "action": "공격 불가. 내 턴 종료 시 무작위 적 피해 8",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "sea_giant",
+          "name": "바다 거인",
+          "category": "REUSE_CANDIDATE",
+          "subject": "바다 거인",
+          "action": "다른 전장 하수인마다 비용 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_flood_scribe",
+          "name": "침수 화물 기록관",
+          "category": "ASSET_LOOKUP",
+          "subject": "침수 화물 기록관",
+          "action": "전투의 함성: 양쪽 플레이어가 카드를 한 장씩 뽑습니다. 죽음의 메아리: 내가 카드를 한 장 뽑습니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_lock_bridge",
+          "name": "갑문 경비조장",
+          "category": "ASSET_LOOKUP",
+          "subject": "갑문 경비조장",
+          "action": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_sluice_ram",
+          "name": "수문 충각기",
+          "category": "ASSET_LOOKUP",
+          "subject": "수문 충각기",
+          "action": "속공.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wr1_marsh_back",
+          "name": "늪등 큰거북",
+          "category": "ASSET_LOOKUP",
+          "subject": "늪등 큰거북",
+          "action": "도발.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_12",
+          "name": "버려진 인형",
+          "category": "NEW_ART",
+          "subject": "버려진 인형",
+          "action": "죽음의 메아리: 1코 2/1 기계를 손에 추가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_37",
+          "name": "고대의 인형술사",
+          "category": "NEW_ART",
+          "subject": "고대의 인형술사",
+          "action": "전투의 함성: 다른 아군 하수인 둘의 공격력과 생명력을 서로 교환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_45",
+          "name": "수정 분쇄자",
+          "category": "NEW_ART",
+          "subject": "수정 분쇄자",
+          "action": "전투의 함성: 내 손의 무작위 기계 비용 2 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_50",
+          "name": "거울의 수호병",
+          "category": "NEW_ART",
+          "subject": "거울의 수호병",
+          "action": "전투의 함성: 다른 아군 기계 하나의 키워드를 복사",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_61",
+          "name": "폭풍의 지휘관 카르온",
+          "category": "NEW_ART",
+          "subject": "폭풍의 지휘관 카르온",
+          "action": "내 턴에 처음 공격하는 다른 아군 하수인은 그 공격 중 피해를 받지 않음",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_72",
+          "name": "심해의 거대괴수",
+          "category": "NEW_ART",
+          "subject": "심해의 거대괴수",
+          "action": "속공. 공격한 하수인을 빙결시킵니다.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_74",
+          "name": "왕국의 마지막 군단",
+          "category": "NEW_ART",
+          "subject": "왕국의 마지막 군단",
+          "action": "죽음의 메아리: 4/4 병사 둘 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    },
+    {
+      "regionId": "forbidden",
+      "name": "금단의 폐허",
+      "scene": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+      "motifs": "깨진 봉인석·틈에서 새는 빛",
+      "cardIds": [
+        "field_medic",
+        "wisp",
+        "spell_breaker",
+        "stone_warden",
+        "moon_priestess",
+        "cult_master",
+        "ancient_watcher",
+        "mana_addict",
+        "imp_master",
+        "wild_pyromancer",
+        "doomsayer",
+        "faceless_manipulator",
+        "molten_giant",
+        "illidan_stormrage",
+        "deathwing"
+      ],
+      "artExample": {
+        "id": "faceless_manipulator",
+        "displayName": "봉인실의 모방자",
+        "brief": "제단 앞에서 맞은편 인물의 윤곽을 따라 몸을 바꾼다."
+      },
+      "musicCandidate": {
+        "sourceStage": 13,
+        "title": "Ruins Beneath the Heather",
+        "artist": "Vacuous BGM",
+        "creditSource": "audio/d269-region-music.json",
+        "status": "새 지역 전투 배치 후보·청음 대기"
+      },
+      "musicDirectionD419": "밝은 잔향과 끝을 살짝 열어 둔 짧은 동기.",
+      "visualProposal": {
+        "props": "이끼·경고석·깨진 봉인",
+        "palette": "밝은 돌과 제한된 마법광",
+        "narrative": "호기심과 봉인의 흔적"
+      },
+      "cards": [
+        {
+          "id": "wisp",
+          "name": "위습",
+          "category": "REUSE_CANDIDATE",
+          "subject": "위습",
+          "action": "효과 없음",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "ancient_watcher",
+          "name": "고대의 감시자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "고대의 감시자",
+          "action": "공격 불가",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "doomsayer",
+          "name": "파멸의 예언자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "파멸의 예언자",
+          "action": "내 턴 시작 시 모든 하수인 처치",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "mana_addict",
+          "name": "마나 중독자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "마나 중독자",
+          "action": "주문 사용 때마다 이번 턴 공격력 +2",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "wild_pyromancer",
+          "name": "광기의 화염술사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "광기의 화염술사",
+          "action": "주문 사용 후 모든 하수인 피해 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "field_medic",
+          "name": "균열가의 치료사",
+          "category": "CONCEPT_REVIEW",
+          "subject": "균열가의 치료사",
+          "action": "전함: 생명력 3 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "imp_master",
+          "name": "임프 소환사",
+          "category": "REUSE_CANDIDATE",
+          "subject": "임프 소환사",
+          "action": "턴 종료 시 자신 피해 1 및 1/1 임프 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "cult_master",
+          "name": "이교도 지도자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "이교도 지도자",
+          "action": "다른 아군 사망 때마다 드로우 1",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "spell_breaker",
+          "name": "주문파괴자",
+          "category": "REUSE_CANDIDATE",
+          "subject": "주문파괴자",
+          "action": "전함: 침묵",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "stone_warden",
+          "name": "바위의 감시령",
+          "category": "REUSE_CANDIDATE",
+          "subject": "바위의 감시령",
+          "action": "도발",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "faceless_manipulator",
+          "name": "봉인실의 모방자",
+          "category": "CONCEPT_REVIEW",
+          "subject": "봉인실의 모방자",
+          "action": "전함: 선택한 하수인으로 변신",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "illidan_stormrage",
+          "name": "불씨지기 자르엔",
+          "category": "CONCEPT_REVIEW",
+          "subject": "불씨지기 자르엔",
+          "action": "카드 사용 때마다 2/1 아지노스의 불꽃 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "moon_priestess",
+          "name": "월정의 여사제",
+          "category": "CONCEPT_REVIEW",
+          "subject": "월정의 여사제",
+          "action": "전함: 내 영웅 생명력 4 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "deathwing",
+          "name": "마지막 봉인의 파열룡",
+          "category": "CONCEPT_REVIEW",
+          "subject": "마지막 봉인의 파열룡",
+          "action": "전함: 다른 모든 하수인 처치 및 내 손패 전부 버림",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "molten_giant",
+          "name": "용암 거인",
+          "category": "REUSE_CANDIDATE",
+          "subject": "용암 거인",
+          "action": "내 영웅이 받은 피해 1당 비용 1 감소",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_6",
+          "name": "봉인에서 풀려난 자",
+          "category": "NEW_ART",
+          "subject": "봉인에서 풀려난 자",
+          "action": "전투의 함성: 내 다른 하수인 모두 처치",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_15",
+          "name": "금단의 계약자",
+          "category": "NEW_ART",
+          "subject": "금단의 계약자",
+          "action": "전투의 함성: 상대가 카드 1장 뽑기",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_24",
+          "name": "묘지기 모르",
+          "category": "NEW_ART",
+          "subject": "묘지기 모르",
+          "action": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_56",
+          "name": "왕국의 구원자",
+          "category": "NEW_ART",
+          "subject": "왕국의 구원자",
+          "action": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여.",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_69",
+          "name": "시간의 감시자 에온",
+          "category": "NEW_ART",
+          "subject": "시간의 감시자 에온",
+          "action": "전투의 함성: 다른 모든 하수인을 각자의 손으로 반환",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_73",
+          "name": "고대 왕국의 수호병",
+          "category": "NEW_ART",
+          "subject": "고대 왕국의 수호병",
+          "action": "전함: 내 영웅 생명력 7 회복",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        },
+        {
+          "id": "draft_neutral_75",
+          "name": "별빛의 수호룡",
+          "category": "NEW_ART",
+          "subject": "별빛의 수호룡",
+          "action": "전투의 함성: 다른 모든 아군 하수인에게 천상의 보호막 부여",
+          "backgroundRule": "지역 단서 하나 이상을 자연스럽게 배치하되 피사체와 효과 우선. 먼 지역 존재는 흔적·교역품·전승으로 연결 가능."
+        }
+      ]
+    }
+  ],
+  "unassigned": [
+    "archer",
+    "herb_doctor",
+    "recruit",
+    "reef_oracle",
+    "reef_scout",
+    "wild_boar",
+    "earth_mage",
+    "frost_guard",
+    "junior_inventor",
+    "reef_charger",
+    "reef_guard",
+    "river_lizard",
+    "rust_collector",
+    "wolf",
+    "boar_trapper",
+    "dawn_cleric",
+    "iron_bear",
+    "lava_rager",
+    "mountain_rifleman",
+    "silver_gorilla",
+    "swift_horse",
+    "tower_mage",
+    "war_banner",
+    "cave_mage",
+    "citadel_guard",
+    "citadel_knight",
+    "clockwork_smith",
+    "oasis_turtle",
+    "senior_inventor",
+    "snow_brute",
+    "arena_berserker",
+    "frost_commander",
+    "moon_healer",
+    "peak_commando",
+    "port_guard",
+    "shadow_blade",
+    "arena_master",
+    "high_mage",
+    "ogre",
+    "rocket_raider",
+    "citadel_champion",
+    "core_hound",
+    "war_construct",
+    "wr1_apprentice_scrivener",
+    "wr1_hillside_goat",
+    "wr1_logbridge_sentry",
+    "wr1_march_standard_bearer",
+    "wr1_pasture_herder",
+    "wr1_woodtrail_banner_bearer",
+    "wr1_charcoal_kiln_warden",
+    "wr1_ledge_matriarch",
+    "wr1_chainbridge_gatekeeper",
+    "wr1_avalanche_waker",
+    "wr1_ferryway_rescue_ship",
+    "draft_neutral_26",
+    "draft_neutral_27",
+    "draft_neutral_28",
+    "draft_neutral_34",
+    "draft_neutral_35",
+    "draft_neutral_38",
+    "draft_neutral_39",
+    "draft_neutral_40",
+    "draft_neutral_62",
+    "draft_neutral_63",
+    "draft_neutral_64",
+    "draft_neutral_70",
+    "draft_neutral_71",
+    "shield_wall",
+    "iron_axe",
+    "wild_arrow",
+    "wild_growth",
+    "soul_flame",
+    "flame_sphere",
+    "ice_shard",
+    "sheep_hex",
+    "storm_retreat",
+    "root_bloom",
+    "light_guard",
+    "battle_cry",
+    "wild_tracker",
+    "winter_field",
+    "healing_scholar",
+    "mind_claim",
+    "humbling_light",
+    "wind_blessing",
+    "fatal_finish",
+    "precise_stab",
+    "weakpoint_sentence",
+    "giant_sentence",
+    "weapon_hone",
+    "healing_hammer",
+    "great_waraxe",
+    "starlight_barrage",
+    "mirage_patrol",
+    "mana_burst",
+    "arcane_notes",
+    "flame_tide",
+    "glacial_construct",
+    "blade_cyclone",
+    "twin_cleave",
+    "champion_strike",
+    "charge_officer",
+    "vanguard_elite",
+    "valor_blessing",
+    "dawn_mace",
+    "restoring_ray",
+    "judgment_hammer",
+    "sovereign_blessing",
+    "hallowed_ground",
+    "crown_sentinel",
+    "moon_spark",
+    "thorn_claw",
+    "wild_mark",
+    "verdant_touch",
+    "forest_roar",
+    "raking_storm",
+    "star_fall",
+    "ironwood_guardian",
+    "sacred_spark",
+    "mental_glimpse",
+    "life_barrier",
+    "spirit_doubling",
+    "mind_burst",
+    "radiant_wave",
+    "night_strike",
+    "needle_cut",
+    "knife_fan",
+    "silent_execution",
+    "shadow_rapier",
+    "smoke_escape",
+    "rapid_mission",
+    "ancestral_renewal",
+    "totem_resilience",
+    "frost_jolt",
+    "stone_edge",
+    "ember_totem",
+    "toad_curse",
+    "wind_oracle",
+    "blood_ritual",
+    "flame_spirit",
+    "demon_pact",
+    "decay_mark",
+    "life_thread",
+    "void_sentinel",
+    "tempting_fiend",
+    "life_siphon",
+    "shadow_lance",
+    "infernal_blast",
+    "abyssal_colossus",
+    "prey_mark",
+    "arcane_arrow",
+    "forest_wolf",
+    "companion_call",
+    "double_volley",
+    "beast_tamer",
+    "tundra_beast",
+    "tracking_trail",
+    "tripwire",
+    "forest_blessing",
+    "imp_scout",
+    "arcane_barrier",
+    "silencing_rune",
+    "twin_strike",
+    "lightning_debt",
+    "blood_veteran",
+    "thunderstorm",
+    "shadow_duelist",
+    "fire_trap",
+    "nature_wave",
+    "nature_choice",
+    "ancient_warden",
+    "grove_choice",
+    "thought_echo",
+    "final_stand",
+    "spell_tutor",
+    "hunter_bow",
+    "storm_mace",
+    "ambush_dagger",
+    "test_of_steel",
+    "shadow_lease",
+    "hidden_arrow",
+    "inner_wrath",
+    "battle_frenzy",
+    "battle_rage",
+    "harsh_overseer",
+    "war_smith",
+    "frenzy_fighter",
+    "mortal_blow",
+    "weapon_upgrade",
+    "return_to_earth",
+    "forest_soul",
+    "shape_guardian",
+    "wild_surge",
+    "fanged_bite",
+    "fertile_land",
+    "shadow_step",
+    "cold_blade",
+    "smoke_veil",
+    "treachery",
+    "bandit_leader",
+    "blade_burst",
+    "skull_strike",
+    "masked_agent",
+    "dust_wraith",
+    "earth_shock",
+    "forked_bolt",
+    "storm_elemental",
+    "lava_burst",
+    "spirit_pack",
+    "mana_tide",
+    "ancestor_spirit",
+    "blood_imp",
+    "overpower",
+    "demon_seek",
+    "demon_gate",
+    "infernal_fire",
+    "fel_guard",
+    "void_devourer",
+    "shadow_flame",
+    "doom_guard",
+    "soul_drain",
+    "healing_circle",
+    "light_entity",
+    "temple_guardian",
+    "inner_light",
+    "light_well",
+    "shadow_healer",
+    "mass_dispel",
+    "holy_flame",
+    "ice_lance",
+    "mana_wyrm",
+    "cold_cone",
+    "ice_barrier",
+    "mirror_entity",
+    "vaporize",
+    "ether_mage",
+    "blizzard",
+    "scavenger",
+    "freeze_trap",
+    "hound_release",
+    "misdirection",
+    "highmane",
+    "explosive_shot",
+    "flare",
+    "eye_for_eye",
+    "noble_sacrifice",
+    "redemption",
+    "repentance",
+    "wisdom_blessing",
+    "silver_protector",
+    "equality",
+    "divine_favor",
+    "peacekeeper",
+    "blessed_champion",
+    "holy_wrath",
+    "kirin_mage",
+    "brawl",
+    "shield_slam",
+    "gorehowl",
+    "far_sight",
+    "doomhammer",
+    "earth_elemental",
+    "preparation",
+    "patient_assassin",
+    "kidnapper",
+    "lay_on_hands",
+    "avenging_wrath",
+    "sword_of_justice",
+    "bestial_wrath",
+    "snake_trap",
+    "gladiators_longbow",
+    "force_of_nature",
+    "ancient_of_lore",
+    "ancient_of_war",
+    "twisting_nether",
+    "bane_of_doom",
+    "pit_lord",
+    "pyroblast",
+    "ice_block",
+    "spellbender",
+    "shadowform",
+    "cabal_shadow_priest",
+    "mindgames",
+    "grommash_hellscream",
+    "alakir",
+    "edwin_vancleef",
+    "tirion_fordring",
+    "king_krush",
+    "cenarius",
+    "lord_jaraxxus",
+    "archmage_antonidas",
+    "prophet_velen",
+    "draft_warrior_방패 훈련",
+    "draft_warrior_변경의 검병",
+    "draft_warrior_부족의 전사",
+    "draft_warrior_전투 준비",
+    "draft_warrior_부족의 선봉장",
+    "draft_warrior_방패 장인",
+    "draft_warrior_전장의 거인",
+    "draft_warrior_전쟁 준비",
+    "draft_warrior_부족왕 카르단",
+    "draft_shaman_정령의 부름",
+    "draft_shaman_돌바람 정령",
+    "draft_shaman_폭풍의 전령",
+    "draft_shaman_폭풍의 축전",
+    "draft_shaman_대지의 수호 토템",
+    "draft_shaman_폭풍의 망치",
+    "draft_shaman_폭풍 소환",
+    "draft_shaman_정령의 통찰",
+    "draft_shaman_대지의 군주 테라온",
+    "draft_rogue_단검 투척",
+    "draft_rogue_골목의 검객",
+    "draft_rogue_숙련된 암살자",
+    "draft_rogue_신속한 습격",
+    "draft_rogue_그림자 추적자",
+    "draft_rogue_독 묻은 단검",
+    "draft_rogue_밤길의 약탈자",
+    "draft_rogue_그림자 습격",
+    "draft_rogue_그림자 군주 라비엔",
+    "draft_paladin_기사단 소집",
+    "draft_paladin_왕실 방패병",
+    "draft_paladin_성소의 기사",
+    "draft_paladin_기사의 서약",
+    "draft_paladin_왕실의 응답",
+    "draft_paladin_신병 교관",
+    "draft_paladin_성전의 깃발",
+    "draft_paladin_기사단의 진군",
+    "draft_paladin_왕실 원수 아르덴",
+    "draft_hunter_사냥의 신호",
+    "draft_hunter_숲길 사냥개",
+    "draft_hunter_매의 조련사",
+    "draft_hunter_사냥감 추적",
+    "draft_hunter_매복의 덫",
+    "draft_hunter_노련한 추적자",
+    "draft_hunter_사냥꾼의 장창",
+    "draft_hunter_몰이 사냥",
+    "draft_hunter_백발의 대사냥꾼",
+    "draft_druid_숲의 숨결",
+    "draft_druid_숲길 수호자",
+    "draft_druid_고목의 수호자",
+    "draft_druid_뿌리 내리기",
+    "draft_druid_숲의 번성",
+    "draft_druid_계절의 수호령",
+    "draft_druid_고대 숲의 부름",
+    "draft_druid_숲의 순환",
+    "draft_druid_태고의 숲지기 엘로안",
+    "draft_warlock_피의 계약",
+    "draft_warlock_심연의 하수인",
+    "draft_warlock_제물의 인도자",
+    "draft_warlock_영혼의 거래",
+    "draft_warlock_고통의 수집가",
+    "draft_warlock_균열의 사제",
+    "draft_warlock_심연의 문",
+    "draft_warlock_금단의 서약",
+    "draft_warlock_계약의 군주 벨카르",
+    "draft_mage_비전의 파편",
+    "draft_mage_서리 수습생",
+    "draft_mage_비전 수호병",
+    "draft_mage_마력의 잔향",
+    "draft_mage_서리의 장막",
+    "draft_mage_룬의 기록관",
+    "draft_mage_마력 응축",
+    "draft_mage_빙결의 균열",
+    "draft_mage_별의 설계자 이레온",
+    "draft_priest_빛의 손길",
+    "draft_priest_성소의 수행자",
+    "draft_priest_빛의 파수꾼",
+    "draft_priest_신앙의 결속",
+    "draft_priest_그림자의 속삭임",
+    "draft_priest_빛의 증인",
+    "draft_priest_영혼의 교환",
+    "draft_priest_성역의 기적",
+    "draft_priest_새벽의 대사제 세리온"
+  ]
+}
