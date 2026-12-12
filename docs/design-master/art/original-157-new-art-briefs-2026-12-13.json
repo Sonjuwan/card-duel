@@ -1,0 +1,4088 @@
+{
+  "status": "DRAFT_ART_BRIEFS",
+  "notes": "Individual scenes drafted; composition and palette are rotating starting suggestions, not final art direction. Existing style and region identity take precedence. No images generated; unapproved cards remain provisional.",
+  "rows": [
+    {
+      "id": "draft_neutral_1",
+      "name": "변방의 처형인",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "변방의 처형인",
+        "action": "속공",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "눈보라 속 도끼를 낮게 휘두르는 집행인",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_2",
+      "name": "분열석 거인",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "elemental",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "분열석 거인",
+        "action": "죽음의 메아리: 3/3 정령 둘 소환",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "갈라진 암석 몸에서 두 작은 정령이 기어 나오는 순간",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_3",
+      "name": "고산의 거대용",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "dragon",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고산의 거대용",
+        "action": "효과 없음",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "절벽 위 날개를 접은 거대한 용과 작은 등산객",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_4",
+      "name": "성역의 수호자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성역의 수호자",
+        "action": "전투의 함성: 내 영웅 생명력 8 회복",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "부상자를 감싸는 성역의 수호자",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_5",
+      "name": "성채 파괴자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성채 파괴자",
+        "action": "전투의 함성: 적 도발 하수인 모두 처치",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "성문 방패벽을 무너뜨리는 공성 망치",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_6",
+      "name": "봉인에서 풀려난 자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "demon",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "봉인에서 풀려난 자",
+        "action": "전투의 함성: 내 다른 하수인 모두 처치",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "부서진 봉인 사슬 사이로 솟는 악마",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_7",
+      "name": "성문 정찰병",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성문 정찰병",
+        "action": "전투의 함성: 상대 덱 맨 위 카드를 봅니다.",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "성문 위 망원경으로 먼 행렬을 살피는 정찰병",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_8",
+      "name": "고독한 검객",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고독한 검객",
+        "action": "다른 아군 하수인이 없으면 공격력 +1",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "빈 돌다리 한가운데 홀로 검을 뽑는 검객",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숲길 약초꾼",
+        "action": "죽메: 내 영웅 생명력 3 회복",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "숲 바닥에서 약초를 캐는 여행자",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "elemental",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "불안정한 불씨",
+        "action": "죽음의 메아리: 내 영웅에게 피해 2",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "화로에서 튀어 나오는 불꽃 생명체",
+      "composition": "환경 포함 원경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_11",
+      "name": "비늘 수호자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "dragon",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "비늘 수호자",
+        "action": "다른 아군 용족을 소환할 때마다 공격력 +1",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "어린 용을 지키며 날개를 펼치는 비늘 수호자",
+      "composition": "손과 소품 중심 근경",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "mech",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "버려진 인형",
+        "action": "죽음의 메아리: 1코 2/1 기계를 손에 추가",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "폐작업대에서 태엽 인형이 작은 부품을 놓치는 장면",
+      "composition": "대각선 역동 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_13",
+      "name": "마력의 수련생",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "마력의 수련생",
+        "action": "내가 주문을 사용할 때마다 생명력 +1",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "책상 위 마력 구체를 조심스럽게 다루는 수련생",
+      "composition": "정면 중심 구도",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "undead",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "묘역의 파수꾼",
+        "action": "죽음의 메아리: 무작위 적 하수인에게 피해 1",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "묘비 사이 녹슨 창을 든 해골",
+      "composition": "높은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "demon",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "금단의 계약자",
+        "action": "전투의 함성: 상대가 카드 1장 뽑기",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "계약서에 서명하는 뿔 달린 악마",
+      "composition": "낮은 시점",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "잠든 석상",
+        "action": "피해를 받고 살아남을 때마다 공격력 +2",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "균열에서 눈을 뜨는 석상",
+      "composition": "측면 행동 구도",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_17",
+      "name": "마나 기생충",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "마나 기생충",
+        "action": "상대가 주문을 사용할 때마다 공격력 +1",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "마법 지팡이에서 빛을 빨아들이는 기생 생물",
+      "composition": "환경 포함 원경",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_18",
+      "name": "거울 정령",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "elemental",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "거울 정령",
+        "action": "전함: 이번 턴 다른 아군 하수인 하나의 공격력 두 배",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "수면 같은 몸에 전사의 모습이 비치는 정령",
+      "composition": "손과 소품 중심 근경",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "pirate",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "밀수품 상인",
+        "action": "내 영웅이 공격할 때마다 은신을 얻고 공격력 +1.",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "부두 상자 뒤로 몸을 숨기는 밀수상",
+      "composition": "대각선 역동 구도",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "elemental",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "봉인의 파편",
+        "action": "죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "깨진 봉인석에서 작은 보호막이 피어나는 순간",
+      "composition": "정면 중심 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "dragon",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "잿불의 어린 용",
+        "action": "내 손의 비용 7 이상 용족 비용 1 감소",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "잿빛 둥지에서 큰 용을 올려다보는 어린 용",
+      "composition": "높은 시점",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "순례자 아르넨",
+        "action": "내 턴 종료 시 남은 마나만큼 생명력 증가.",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "길가 돌에 앉아 지팡이를 세운 순례자",
+      "composition": "낮은 시점",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "undead",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "기억의 수집가",
+        "action": "죽음의 메아리: 상대가 마지막으로 사용한 주문을 복사해 내 손에 추가",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "유리병에 희미한 주문의 잔상을 모으는 망자",
+      "composition": "측면 행동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "undead",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "묘지기 모르",
+        "action": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "묘지 흙에서 작은 유령을 불러내는 모르",
+      "composition": "환경 포함 원경",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_25",
+      "name": "첫 번째 파수령",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "elemental",
+      "region": "mountain_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "첫 번째 파수령",
+        "action": "각 턴 처음 소환되는 다른 하수인의 생명력 +1",
+        "setting": "맑은 비탈을 광석 수레와 함께 올라 제련소의 구리빛 지붕을 발견하는 길",
+        "motifs": "팽팽한 견인줄·달아오른 철"
+      },
+      "assetVerified": false,
+      "scene": "고대 문턱을 지키며 새 방문객을 맞는 파수령",
+      "composition": "손과 소품 중심 근경",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "murloc",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "갯골 창병",
+        "action": "전투의 함성: 적 하수인 하나에게 피해 1.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "얕은 물에서 작살을 내미는 멀록",
+      "composition": "대각선 역동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "mech",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "청동 수호기",
+        "action": "천상의 보호막",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "청동 관절과 투명 방패를 갖춘 소형 기계",
+      "composition": "정면 중심 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "여행 상인",
+        "action": "전투의 함성: 내 영웅 생명력 2 회복.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "수레에서 약병을 건네는 상인",
+      "composition": "높은 시점",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_29",
+      "name": "성난비늘 투사",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "murloc",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성난비늘 투사",
+        "action": "다른 아군 멀록이 죽을 때마다 생명력 +1",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "쓰러진 동료의 조개 방패를 들어 올리는 멀록",
+      "composition": "낮은 시점",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "pirate",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "침몰선 약탈자",
+        "action": "죽음의 메아리: 내 무기 내구도 +1",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "침몰선에서 무기 부품을 건지는 선원",
+      "composition": "측면 행동 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_31",
+      "name": "봉인술사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "봉인술사",
+        "action": "전함: 다른 아군 하수인 하나를 침묵시키고 완전히 회복",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "저주받은 갑옷에서 검은 연기를 걷어내는 술사",
+      "composition": "환경 포함 원경",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_32",
+      "name": "마력의 흡수자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "마력의 흡수자",
+        "action": "주문 공격력 +2. 내 주문 비용 +1",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "빛나는 수정에 마력을 끌어모으는 마법사",
+      "composition": "손과 소품 중심 근경",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "undead",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "쌍둥이 망령",
+        "action": "죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "한 몸에서 두 반투명 형체가 갈라지는 망령",
+      "composition": "대각선 역동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "beast",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고원 코뿔소",
+        "action": "효과 없음",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "고원 풀밭을 가로지르는 코뿔소",
+      "composition": "정면 중심 구도",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성벽의 궁수",
+        "action": "전투의 함성: 방어도 3 획득.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성벽 흉벽 너머 활을 겨누는 궁수",
+      "composition": "높은 시점",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "전장의 기록자",
+        "action": "내 턴에 처음 공격하고 살아남은 다른 아군 하수인이 있으면 카드 1장 뽑기",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "전투 뒤 살아 돌아온 병사를 기록하는 서기",
+      "composition": "낮은 시점",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_37",
+      "name": "고대의 인형술사",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고대의 인형술사",
+        "action": "전투의 함성: 다른 아군 하수인 둘의 공격력과 생명력을 서로 교환",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "두 목각 인형의 실을 교차시키는 인형술사",
+      "composition": "측면 행동 구도",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성소의 파수꾼",
+        "action": "전투의 함성: 아군 하수인 하나의 생명력 4 회복.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성소 계단에서 부상자를 치료하는 파수꾼",
+      "composition": "환경 포함 원경",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "beast",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고원의 거대늑대",
+        "action": "효과 없음",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "바위 능선에서 무리를 살피는 거대늑대",
+      "composition": "손과 소품 중심 근경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "murloc",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "갯골 치료사",
+        "action": "전투의 함성: 내 영웅 생명력 4 회복.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "해초 붕대를 감는 멀록 치료사",
+      "composition": "대각선 역동 구도",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "murloc",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "암초의 잠복자",
+        "action": "은신. 다른 아군 멀록이 공격할 때마다 공격력 +1",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "암초 틈에서 동료의 공격을 기다리는 멀록",
+      "composition": "정면 중심 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_42",
+      "name": "잊힌 제단의 수호자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "잊힌 제단의 수호자",
+        "action": "내가 주문을 사용할 때마다 방어도 2 획득",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "제단 문양에서 방패 모양 빛이 솟는 수호자",
+      "composition": "높은 시점",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "undead",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "무덤의 약탈자",
+        "action": "죽음의 메아리: 카드 2장 뽑기",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "무덤 속 두루마리를 꺼내는 언데드",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "역전의 검투사",
+        "action": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "큰 상대의 무기 아래로 파고드는 검투사",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "mech",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "수정 분쇄자",
+        "action": "전투의 함성: 내 손의 무작위 기계 비용 2 감소",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "수정 광석을 압착하는 기계",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "방랑기사 에르반",
+        "action": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "쓰러진 적 앞에서 빛의 방패를 얻는 기사",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "황혼의 예언자",
+        "action": "상대가 한 턴에 두 번째 주문을 사용하면 카드 2장 뽑기",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "황혼 하늘의 두 징조를 읽는 예언자",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "황혼의 추적자",
+        "action": "은신. 주문 공격력 +1",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "그늘 속 룬 화살을 준비하는 추적자",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_49",
+      "name": "망각의 주술사",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "망각의 주술사",
+        "action": "전투의 함성: 다른 모든 하수인 침묵",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "주술 지팡이로 전장의 마법을 지우는 술사",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "mech",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "거울의 수호병",
+        "action": "전투의 함성: 다른 아군 기계 하나의 키워드를 복사",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "동료 기계의 관절 구조를 반사하는 수호기",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "pirate",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "함선의 무기장인",
+        "action": "내 영웅이 공격할 때마다 공격력 +2. 무기로 공격했다면 대신 그 무기의 공격력만큼 증가",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "갑판에서 칼날을 두드리는 무기장인",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "pirate",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "밀항선장 로벤",
+        "action": "내 영웅이 공격할 때마다 동전 1장 획득",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "밀항 화물 사이에서 동전을 세는 선장",
+      "composition": "환경 포함 원경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "elemental",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고대의 치유목",
+        "action": "내 턴 종료 시 내 영웅 생명력 3 회복",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "상처 입은 여행자를 뿌리로 감싸는 거목",
+      "composition": "손과 소품 중심 근경",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "beast",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "철갑 코뿔소",
+        "action": "속공. 공격 중 받는 피해 1 감소",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "철갑을 두른 코뿔소의 돌진",
+      "composition": "대각선 역동 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "beast",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "산맥의 포식자",
+        "action": "하수인을 공격할 때 공격 중 공격력 +2",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "산비탈에서 먹잇감에 뛰어드는 포식자",
+      "composition": "정면 중심 구도",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "왕국의 구원자",
+        "action": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여.",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "부상병들에게 빛의 방패를 펼치는 구원자",
+      "composition": "높은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "저주받은 석상",
+        "action": "내 턴 시작 시 무작위 손패 1장 버림",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "공물을 삼키는 저주 석상",
+      "composition": "낮은 시점",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_58",
+      "name": "심연의 거울",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "totem",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "심연의 거울",
+        "action": "상대가 하수인을 낼 때마다 그 하수인과 공격력 교환",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "검은 거울이 상대 형상을 뒤틀어 비추는 토템",
+      "composition": "측면 행동 구도",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "undead",
+      "region": "grassroad",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "망자의 군주",
+        "action": "죽음의 메아리: 2/2 해골 셋 소환",
+        "setting": "햇살 아래 밀 이삭 사이로 첫 나룻배의 돛이 보이는 둑길",
+        "motifs": "황금 이삭·수레바퀴 자국"
+      },
+      "assetVerified": false,
+      "scene": "해골 병사들이 왕좌 주변에서 일어나는 장면",
+      "composition": "환경 포함 원경",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_60",
+      "name": "백야의 기사 라헨",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "north",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "백야의 기사 라헨",
+        "action": "상대 턴에 내 영웅이 받을 피해를 대신 받음",
+        "setting": "풀빛 남은 길에서 자작나무 사이의 서늘한 바람을 느끼고, 그늘진 풀끝에 첫서리가 보이는 북쪽 초소",
+        "motifs": "풀빛에서 옅은 서리로 바뀌는 길 가장자리·바람에 흔들리는 초소 천"
+      },
+      "assetVerified": false,
+      "scene": "날아오는 화살을 몸으로 막는 백야 기사",
+      "composition": "손과 소품 중심 근경",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_61",
+      "name": "폭풍의 지휘관 카르온",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "폭풍의 지휘관 카르온",
+        "action": "내 턴에 처음 공격하는 다른 아군 하수인은 그 공격 중 피해를 받지 않음",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "선봉병에게 바람의 길을 열어주는 지휘관",
+      "composition": "대각선 역동 구도",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "beast",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "대륙의 거대괴수",
+        "action": "질풍",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 앞발로 바위를 부수는 거대괴수",
+      "composition": "정면 중심 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "mech",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "왕실 공성골렘",
+        "action": "전함: 적 하수인 하나에게 피해 5",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성벽 위로 포신을 들어 올리는 공성골렘",
+      "composition": "높은 시점",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성벽의 거인",
+        "action": "도발.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성문 앞에 몸을 세운 돌 거인",
+      "composition": "낮은 시점",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_65",
+      "name": "폐허의 수집가",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "abandoned",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "폐허의 수집가",
+        "action": "전투의 함성: 카드 3장 뽑기",
+        "setting": "낮빛이 드는 빈 마당과 옛 우물, 물가의 낚시찌에 아직 사람이 다녀간 흔적이 있는 마을",
+        "motifs": "주인 없는 등잔·바랜 문패"
+      },
+      "assetVerified": false,
+      "scene": "폐허에서 유물 세 개를 발견한 수집가",
+      "composition": "측면 행동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_66",
+      "name": "고대의 폭풍룡",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "dragon",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고대의 폭풍룡",
+        "action": "전투의 함성: 모든 적 하수인에게 피해 2.",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "폭풍 구름을 가르며 번개를 뿜는 용",
+      "composition": "환경 포함 원경",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_67",
+      "name": "심연의 포식자",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "demon",
+      "region": "woodpath",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "심연의 포식자",
+        "action": "이 하수인을 내려면 다른 아군 하수인 하나를 처치해야 함",
+        "setting": "잎 사이 햇빛을 따라가면 작은 발자국이 샘가로 이어지는 숲길",
+        "motifs": "잎 사이 빛·겹쳐진 발자국"
+      },
+      "assetVerified": false,
+      "scene": "제물의 그림자를 삼키는 심연 악마",
+      "composition": "손과 소품 중심 근경",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "coast",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "영혼의 감옥",
+        "action": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환",
+        "setting": "물이 빠진 부두에서 배를 기다리는 사이 조개밭이 드러나는 마을",
+        "motifs": "물때 표시·젖은 밧줄"
+      },
+      "assetVerified": false,
+      "scene": "빛나는 감옥 안에 갇힌 적의 실루엣",
+      "composition": "대각선 역동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_69",
+      "name": "시간의 감시자 에온",
+      "class": "neutral",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "시간의 감시자 에온",
+        "action": "전투의 함성: 다른 모든 하수인을 각자의 손으로 반환",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "시간의 모래가 전장을 거꾸로 흐르는 장면",
+      "composition": "정면 중심 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "마지막 성채의 수호자",
+        "action": "도발. 천상의 보호막",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "마지막 성문을 빛의 방패로 막는 수호자",
+      "composition": "높은 시점",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "class": "neutral",
+      "rarity": "기본",
+      "tribe": "dragon",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "대지의 고대룡",
+        "action": "효과 없음",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "산맥처럼 웅크린 대지의 용",
+      "composition": "낮은 시점",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "beast",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "심해의 거대괴수",
+        "action": "속공. 공격한 하수인을 빙결시킵니다.",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "얼음 물보라 속에서 솟는 심해 괴수",
+      "composition": "측면 행동 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_neutral_73",
+      "name": "고대 왕국의 수호병",
+      "class": "neutral",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고대 왕국의 수호병",
+        "action": "전함: 내 영웅 생명력 7 회복",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "고대 왕국의 치유 문양을 펼치는 수호병",
+      "composition": "환경 포함 원경",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": "lost_trade",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "왕국의 마지막 군단",
+        "action": "죽음의 메아리: 4/4 병사 둘 소환",
+        "setting": "햇빛 드는 얕은 물 아래 수레 자국을 따라 부표와 옛 화물 표식을 찾는 하역장",
+        "motifs": "끊어진 견인줄·녹슨 도르래"
+      },
+      "assetVerified": false,
+      "scene": "폐허의 깃발 아래 두 병사가 일어나는 장면",
+      "composition": "손과 소품 중심 근경",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "class": "neutral",
+      "rarity": "희귀",
+      "tribe": "dragon",
+      "region": "forbidden",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "별빛의 수호룡",
+        "action": "전투의 함성: 다른 모든 아군 하수인에게 천상의 보호막 부여",
+        "setting": "경고석 바깥 햇빛 드는 앞뜰에서 이끼 아래 봉인 문양을 발견하는 유적 입구",
+        "motifs": "깨진 봉인석·틈에서 새는 빛"
+      },
+      "assetVerified": false,
+      "scene": "별빛 날개로 동료를 감싸는 용",
+      "composition": "대각선 역동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "class": "neutral",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": "dragon_trail",
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "세계를 삼키는 거인",
+        "action": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복",
+        "setting": "작은 용 발자국을 따라 햇볕에 데워진 바위턱의 알껍질을 찾아가는 골짜기",
+        "motifs": "흩어진 비늘·절벽 둥지"
+      },
+      "assetVerified": false,
+      "scene": "거대한 손으로 바위를 움켜쥐며 상처가 아물어가는 거인",
+      "composition": "정면 중심 구도",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "class": "warrior",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "방패 훈련",
+        "action": "방어도를 5 얻습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "방패로 훈련용 타격을 막는 병사",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "class": "warrior",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "변경의 검병",
+        "action": "전투의 함성: 내 영웅에게 이번 턴 공격력 +2를 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "검을 건네며 출정을 독려하는 검병",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "class": "warrior",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "부족의 전사",
+        "action": "격노: 공격력 +2.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "상처 난 팔로 도끼를 치켜드는 전사",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "class": "warrior",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "전투 준비",
+        "action": "이번 턴 내 영웅이 공격했다면 카드를 2장 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "전투 직후 지도와 보급품을 펼치는 장면",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "class": "warrior",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "부족의 선봉장",
+        "action": "전투의 함성: 피해를 입은 아군 하수인 하나에게 천상의 보호막을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "부상병 앞에 방패를 세우는 선봉장",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "class": "warrior",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "방패 장인",
+        "action": "내 영웅이 공격한 후 방어도를 2 얻습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "모루 위 방패 테두리를 두드리는 장인",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "class": "warrior",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "전장의 거인",
+        "action": "속공. 피해를 입고 살아남으면 방어도를 3 얻습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "화살을 맞고도 돌진하는 거인",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "class": "warrior",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "전쟁 준비",
+        "action": "내 방어도만큼 내 손의 가장 비싼 하수인의 비용을 감소시킵니다. 최대 4.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "군수 창고에서 거대 무장을 준비하는 장면",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "class": "warrior",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "부족왕 카르단",
+        "action": "전투의 함성: 다른 모든 하수인에게 피해 3. 피해를 받고 살아남은 아군 하수인마다 방어도 2 획득.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "전장 한복판에 무기를 내리치는 부족왕",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "class": "shaman",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "정령의 부름",
+        "action": "무작위 기본 토템 하나를 소환합니다. 카드를 한 장 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "돌 원형 제단에서 토템이 솟는 장면",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "class": "shaman",
+      "rarity": "기본",
+      "tribe": "elemental",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "돌바람 정령",
+        "action": "전투의 함성: 내 토템 하나에 공격력 +2를 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "바람과 자갈로 이루어진 정령",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "class": "shaman",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "폭풍의 전령",
+        "action": "질풍.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 갈래 번개를 두 손에 쥔 전령",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "class": "shaman",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "폭풍의 축전",
+        "action": "과부하된 마나 수정 하나당 무작위 적 하수인에게 피해를 1 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "번개가 여러 수정으로 분기하는 장면",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "class": "shaman",
+      "rarity": "일반",
+      "tribe": "totem",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "대지의 수호 토템",
+        "action": "도발. 내 턴 종료 시 양옆 아군 생명력 +1.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "양옆에 보호의 흙결을 펼치는 토템",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "class": "shaman",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "폭풍의 망치",
+        "action": "과부하: (1).",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "폭풍을 품은 망치의 근접 묘사",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "class": "shaman",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "폭풍 소환",
+        "action": "4/4 정령 둘을 소환합니다. 과부하: (2).",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 정령이 구름에서 내려오는 장면",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "class": "shaman",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "정령의 통찰",
+        "action": "카드 2장 뽑기. 뽑은 과부하 카드의 비용 2 감소.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "토템의 문양을 읽는 손과 두루마리",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "class": "shaman",
+      "rarity": "전설",
+      "tribe": "elemental",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "대지의 군주 테라온",
+        "action": "도발. 내 턴 시작 시 잠긴 마나 수정 하나당 +2/+2.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "잠긴 수정이 암석 군주의 몸에 결합하는 장면",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "class": "rogue",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "단검 투척",
+        "action": "적 하수인에게 피해를 3 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "공중을 가르는 단검",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "class": "rogue",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "골목의 검객",
+        "action": "은신. 연계: +2/+1.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "골목 모퉁이에서 두 번째 검을 꺼내는 검객",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "class": "rogue",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숙련된 암살자",
+        "action": "전투의 함성: 피해를 입은 적 하수인에게 피해를 2 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "갑옷의 틈을 노리는 암살자",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "class": "rogue",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "신속한 습격",
+        "action": "적 하수인에게 피해를 2 줍니다. 연계: 카드를 한 장 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "창문을 넘어 기습하고 문서를 챙기는 장면",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "class": "rogue",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "그림자 추적자",
+        "action": "연계: 내 손에 있는 무작위 주문의 비용을 (1) 감소시킵니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "벽에 붙은 그림자 속 주문서를 훔치는 추적자",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "class": "rogue",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "독 묻은 단검",
+        "action": "이 무기로 피해를 입힌 하수인을 처치합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "녹색 독이 맺힌 단검",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "class": "rogue",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "밤길의 약탈자",
+        "action": "연계: 이번 턴에 사용한 카드 중 무작위 하나를 복사하여 내 손에 가져옵니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "훔친 물건을 외투에 숨기는 약탈자",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "class": "rogue",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "그림자 습격",
+        "action": "아군 하수인 하나를 손으로 돌려보내고 그 복사본을 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "연막 속 두 실루엣이 교차하는 장면",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "class": "rogue",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "그림자 군주 라비엔",
+        "action": "내 턴에 처음 발동하는 연계 효과가 두 번 발동합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 그림자를 거느린 라비엔",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "class": "paladin",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "기사단 소집",
+        "action": "1/1 신병을 소환합니다. 이미 신병이 있다면 하나 더 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "왕실 나팔에 모이는 신병",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "class": "paladin",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "왕실 방패병",
+        "action": "전투의 함성: 다른 아군 신병 하나에게 천상의 보호막 부여.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "동료 신병 앞에 방패를 세우는 병사",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "class": "paladin",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성소의 기사",
+        "action": "전투의 함성: 이번 턴 다른 아군 하수인 하나에게 면역을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성소 입구에서 동료를 지키는 기사",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "class": "paladin",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "기사의 서약",
+        "action": "아군 하수인 하나에게 +1/+2를 부여합니다. 신병이면 천상의 보호막도 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "검 위에 손을 얹는 신병의 서약",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "class": "paladin",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "왕실의 응답",
+        "action": "내 하수인이 공격받으면 그 하수인에게 생명력 +3을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "공격받는 병사에게 내려오는 빛",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "class": "paladin",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "신병 교관",
+        "action": "내가 신병을 소환할 때마다 그 신병에게 공격력 +1을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "훈련장에서 신병의 검 자세를 교정하는 교관",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "class": "paladin",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성전의 깃발",
+        "action": "내 영웅이 공격한 후 1/1 신병을 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "깃발 창을 들고 전진하는 기사",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "class": "paladin",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "기사단의 진군",
+        "action": "내 전장의 신병들을 4/4 기사로 변신시킵니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "신병들이 정식 기사 갑옷을 받는 행렬",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "class": "paladin",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "왕실 원수 아르덴",
+        "action": "내 턴에 처음으로 아군 하수인에게 강화 주문을 사용하면 그 주문을 다른 무작위 아군 하수인에게도 사용합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 병사에게 축복을 내리는 원수",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "class": "hunter",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "사냥의 신호",
+        "action": "이번 턴에 아군 야수 하나에게 공격력 +3을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "뿔피리 신호에 귀를 세우는 야수",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "class": "hunter",
+      "rarity": "기본",
+      "tribe": "beast",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숲길 사냥개",
+        "action": "속공.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "낙엽을 박차고 달리는 사냥개",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "class": "hunter",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "매의 조련사",
+        "action": "전투의 함성: 이번 턴 아군 야수 하나에게 질풍을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "팔에서 매를 날려 보내는 조련사",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "class": "hunter",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "사냥감 추적",
+        "action": "내 덱에서 무작위 야수 하나를 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "진흙의 발자국을 살피는 손",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "class": "hunter",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "매복의 덫",
+        "action": "적 하수인이 내 영웅을 공격한 후 3/2 야수를 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "덤불에서 튀어나오는 야수",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "class": "hunter",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "노련한 추적자",
+        "action": "내 턴에 아군 야수가 처음으로 적 하수인을 처치하면 카드를 한 장 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "사냥 흔적을 기록하는 추적자",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "class": "hunter",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "사냥꾼의 장창",
+        "action": "내 영웅이 하수인을 공격한 후 그 하수인이 살아있으면 내 무작위 야수에게 공격력 +2를 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "가죽 끈과 뼈 장식이 달린 장창",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "class": "hunter",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "몰이 사냥",
+        "action": "아군 야수들이 지정한 적 하수인을 차례로 공격합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "여러 야수가 먹잇감을 포위하는 장면",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "class": "hunter",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "백발의 대사냥꾼",
+        "action": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비싼 무작위 야수 하나를 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "거대한 발자국을 따라가는 백발 사냥꾼",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "class": "druid",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숲의 숨결",
+        "action": "선택: 내 영웅에게 이번 턴 공격력 +2 또는 방어도 3을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "나뭇잎이 발톱과 보호 껍질로 갈라지는 장면",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "class": "druid",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숲길 수호자",
+        "action": "선택: 도발 또는 공격력 +1.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "숲길을 막아선 수호자",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "class": "druid",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고목의 수호자",
+        "action": "선택: 도발 또는 공격력 +2.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "뿌리를 방패처럼 펼치는 고목",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "class": "druid",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "뿌리 내리기",
+        "action": "이번 턴 다음 하수인 비용 2 감소. 기본 비용 7 이상이면 카드 1장 뽑기.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "땅속으로 뻗는 빛나는 뿌리",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "class": "druid",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숲의 번성",
+        "action": "선택: 2/2 나무정령 둘을 소환하거나 아군 하수인 하나에게 +3/+3을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 묘목과 거대한 가지가 자라는 장면",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "class": "druid",
+      "rarity": "희귀",
+      "tribe": "elemental",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "계절의 수호령",
+        "action": "내가 마나 수정을 얻을 때마다 +1/+1을 얻습니다. 턴 시작의 자연 증가 제외.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "계절의 색을 품은 수호령",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "class": "druid",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고대 숲의 부름",
+        "action": "내 덱에서 비용이 7 이상인 하수인 하나를 뽑습니다. 그 카드의 비용을 (1) 감소시킵니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "거목 사이에서 거대한 존재를 부르는 의식",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "class": "druid",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "숲의 순환",
+        "action": "선택: 내 손의 하수인 하나의 비용을 (5) 감소시키거나 모든 아군 하수인에게 +2/+2를 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "낙엽과 새싹이 원을 이루는 장면",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "class": "druid",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "태고의 숲지기 엘로안",
+        "action": "전투의 함성: 내 최대 마나 수정이 10개라면 5/5 도발 나무정령 둘을 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 거목 정령 사이에 선 엘로안",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "class": "warlock",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "피의 계약",
+        "action": "내 영웅에게 피해를 2 줍니다. 아군 하수인 하나에게 +2/+1을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "손바닥의 피로 계약 문양을 그리는 장면",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "class": "warlock",
+      "rarity": "기본",
+      "tribe": "demon",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "심연의 하수인",
+        "action": "전투의 함성: 내 영웅에게 피해를 2 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "균열에서 나온 작은 악마",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "class": "warlock",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "제물의 인도자",
+        "action": "전투의 함성: 다른 아군 하수인 하나를 처치할 수 있습니다. 그러면 +2/+2를 얻습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "제단 앞 제물을 이끄는 인도자",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "class": "warlock",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "영혼의 거래",
+        "action": "아군 하수인 하나를 처치합니다. 카드를 2장 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "영혼과 두루마리를 교환하는 의식",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "class": "warlock",
+      "rarity": "일반",
+      "tribe": "demon",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "고통의 수집가",
+        "action": "내 턴에 내 영웅이 피해를 받을 때마다 공격력 +1을 얻습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "고통의 연기를 흡수하는 악마",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "class": "warlock",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "균열의 사제",
+        "action": "내 턴에 처음으로 아군 하수인을 처치하는 내 카드의 효과가 발동하면 2/2 악마를 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "균열에서 작은 악마를 부르는 사제",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "class": "warlock",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "심연의 문",
+        "action": "아군 하수인 둘을 처치합니다. 내 손에서 무작위 악마 하나를 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 제물의 빛으로 열리는 심연의 문",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "class": "warlock",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "금단의 서약",
+        "action": "내 손의 무작위 악마 하나를 소환합니다. 그 악마의 비용만큼 내 영웅에게 피해를 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "거대한 악마의 그림자와 계약자의 손",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "class": "warlock",
+      "rarity": "전설",
+      "tribe": "demon",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "계약의 군주 벨카르",
+        "action": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 기본 비용만큼 내 손의 무작위 악마 비용 감소.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "제물의 마력을 계약서로 흡수하는 벨카르",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "class": "mage",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "비전의 파편",
+        "action": "적 하수인에게 피해 1. 빙결되어 있다면 카드 1장 뽑기.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "얼음에 박히는 비전 수정 파편",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "class": "mage",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "서리 수습생",
+        "action": "전투의 함성: 빙결된 적 하수인 하나에게 피해 2.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "얼어붙은 표적에 지팡이를 겨누는 수습생",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "class": "mage",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "비전 수호병",
+        "action": "주문 공격력 +1.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "룬 갑옷을 입은 비전 수호병",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "class": "mage",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "마력의 잔향",
+        "action": "이번 턴에 주문을 사용했다면 3/2 정령을 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "주문 잔향에서 생겨나는 정령",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "class": "mage",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "서리의 장막",
+        "action": "상대가 하수인을 소환한 후 그 하수인을 빙결시키고 피해를 2 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "문턱을 뒤덮는 서리 장막",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "class": "mage",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "룬의 기록관",
+        "action": "내 턴에 처음으로 비용이 3 이상인 주문을 사용하면 카드를 한 장 뽑습니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "공중 룬을 기록하는 학자",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "class": "mage",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "마력 응축",
+        "action": "이번 턴에 다음 주문의 비용이 (3) 감소합니다. 3/3 정령을 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "마력이 작은 정령으로 응축되는 장면",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "class": "mage",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "빙결의 균열",
+        "action": "모든 적 하수인에게 피해를 3 줍니다. 빙결된 적 하수인에게는 대신 피해를 6 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "빙판을 가르는 거대한 균열",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "class": "mage",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "별의 설계자 이레온",
+        "action": "내 턴에 처음으로 비용이 5 이상인 주문을 사용하면 그 주문의 기본 비용과 같은 공격력과 생명력을 가진 정령을 소환합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "별자리 설계도에서 정령을 빚는 이레온",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "class": "priest",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "빛의 손길",
+        "action": "하수인 하나의 생명력을 4 회복합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "상처 위에 빛나는 손",
+      "composition": "낮은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "class": "priest",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성소의 수행자",
+        "action": "전투의 함성: 피해를 입은 아군 하수인 하나의 생명력을 2 회복합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성소에서 부상자를 돌보는 수행자",
+      "composition": "측면 행동 구도",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "class": "priest",
+      "rarity": "기본",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "빛의 파수꾼",
+        "action": "도발. 내 턴에 이 하수인이 회복될 때마다 이번 턴 공격력 +2.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "치유의 빛을 받아 창을 드는 파수꾼",
+      "composition": "환경 포함 원경",
+      "palette": "녹색과 금빛"
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "class": "priest",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "신앙의 결속",
+        "action": "아군 하수인 생명력 +2. 이미 피해를 입었다면 생명력 2 회복.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 동료의 손을 잇는 빛",
+      "composition": "손과 소품 중심 근경",
+      "palette": "구리와 적갈색"
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "class": "priest",
+      "rarity": "일반",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "그림자의 속삭임",
+        "action": "적 하수인 하나에게 피해를 2 줍니다. 내 손에 그 하수인의 복사본을 가져옵니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "적의 그림자를 작은 환영으로 떠내는 장면",
+      "composition": "대각선 역동 구도",
+      "palette": "보라와 회색"
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "class": "priest",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "빛의 증인",
+        "action": "내 턴에 다른 아군 하수인의 생명력을 회복할 때마다 그 하수인에게 공격력 +1을 부여합니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "치유 장면을 지켜보며 축복하는 증인",
+      "composition": "정면 중심 구도",
+      "palette": "상아색과 짙은 청색"
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "class": "priest",
+      "rarity": "희귀",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "영혼의 교환",
+        "action": "아군 하수인 하나와 적 하수인 하나의 현재 생명력을 서로 바꿉니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "두 인물 사이 교차하는 영혼의 빛",
+      "composition": "높은 시점",
+      "palette": "따뜻한 흙빛"
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "class": "priest",
+      "rarity": "영웅",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "성역의 기적",
+        "action": "모든 아군 하수인의 생명력을 모두 회복합니다. 실제 회복량만큼 무작위 적 하수인에게 피해를 1씩 줍니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "성역 전체에 퍼지는 치유와 빛의 파동",
+      "composition": "낮은 시점",
+      "palette": "차가운 청회색"
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "class": "priest",
+      "rarity": "전설",
+      "tribe": "none",
+      "region": null,
+      "category": "NEW_ART",
+      "priorName": null,
+      "priorTribe": null,
+      "flags": {
+        "tribeDiff": false,
+        "nameDiff": false,
+        "effectDiff": false
+      },
+      "brief": {
+        "subject": "새벽의 대사제 세리온",
+        "action": "내 턴에 처음으로 아군 하수인의 생명력을 모두 회복시키면 그 하수인의 공격력을 생명력과 같게 만듭니다.",
+        "setting": null,
+        "motifs": null
+      },
+      "assetVerified": false,
+      "scene": "새벽빛 속 완전히 회복된 기사를 축복하는 세리온",
+      "composition": "측면 행동 구도",
+      "palette": "녹색과 금빛"
+    }
+  ]
+}
