@@ -1,0 +1,470 @@
+{
+  "status": "DRAFT",
+  "notes": "16 targeted comparisons against 81 new class cards. Not all are remakes; original retention is default. Rogue source pending. No simulations or approval.",
+  "cards": [
+    {
+      "id": "war_smith",
+      "name": "함선 대장장이",
+      "class": "warrior",
+      "source": {
+        "id": "VAN_EX1_398",
+        "name": "Arathi Weaponsmith",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 2/2 무기를 장착합니다."
+      },
+      "recorded": {
+        "name": "함선 대장장이",
+        "cost": 4,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "전함: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득.",
+        "detailDescription": "전투의 함성: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득."
+      },
+      "candidate": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "전투의 함성: 2/2 무기를 장착합니다. 이미 무기가 있다면 대신 내구도 +2.",
+        "reason": "무기 유지 선택"
+      }
+    },
+    {
+      "id": "vanguard_elite",
+      "name": "망령 선봉대",
+      "class": "warrior",
+      "source": {
+        "id": "VAN_NEW1_011",
+        "name": "Kor'kron Elite",
+        "stats": {
+          "cost": 4,
+          "attack": 4,
+          "health": 3
+        },
+        "effect": "돌진"
+      },
+      "recorded": {
+        "name": "망령 선봉대",
+        "cost": 4,
+        "attack": 4,
+        "health": 4,
+        "durability": null,
+        "tribe": "undead",
+        "description": "속공.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "돌진. 내 영웅이 공격한 턴에는 공격력 +1.",
+        "reason": "영웅 공격 연계"
+      }
+    },
+    {
+      "id": "totem_resilience",
+      "name": "선조 강림 의식",
+      "class": "shaman",
+      "source": {
+        "id": "VAN_EX1_244",
+        "name": "Totemic Might",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "내 토템 전부의 생명력을 2 높입니다."
+      },
+      "recorded": {
+        "name": "토템의 힘",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 아군 토템에게 생명력 +2.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 0,
+        "stats": "주문",
+        "effect": "내 토템 모두에게 생명력 +2를 부여합니다.",
+        "reason": "기존 후보 유지; 신규 토템 지원과 구분"
+      }
+    },
+    {
+      "id": "masked_agent",
+      "name": "가면 요원",
+      "class": "rogue",
+      "source": null,
+      "recorded": {
+        "name": "가면 요원",
+        "cost": 4,
+        "attack": 4,
+        "health": 3,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "전함: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1.",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1."
+      },
+      "candidate": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나에게 다음 내 턴 시작까지 은신을 부여합니다.",
+        "reason": "은폐와 달리 몸체 제공"
+      }
+    },
+    {
+      "id": "skull_strike",
+      "name": "머리 후려치기",
+      "class": "rogue",
+      "source": null,
+      "recorded": {
+        "name": "머리 후려치기",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외.",
+        "detailDescription": "적 하수인 하나에게 피해 3. 연계 또는 잔혼이면 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+      },
+      "candidate": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "적 영웅에게 피해 2. 연계: 다음 내 턴 시작에 이 카드를 손으로 가져옵니다.",
+        "reason": "반복 공격 원본 복원 후보"
+      }
+    },
+    {
+      "id": "blessed_champion",
+      "name": "왕실 창기병",
+      "class": "paladin",
+      "source": {
+        "id": "VAN_EX1_355",
+        "name": "Blessed Champion",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "하수인 하나의 공격력 두 배."
+      },
+      "recorded": {
+        "name": "축복받은 용사",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 하나의 공격력을 두 배로 늘립니다. 신병이면 천상의 보호막도 부여합니다.",
+        "reason": "신병의 수직 강화"
+      }
+    },
+    {
+      "id": "crown_sentinel",
+      "name": "왕관의 수호룡",
+      "class": "paladin",
+      "source": {
+        "id": "VAN_CS2_088",
+        "name": "Guardian of Kings",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "health": 6
+        },
+        "effect": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
+      },
+      "recorded": {
+        "name": "왕관의 수호룡",
+        "cost": 7,
+        "attack": 5,
+        "health": 7,
+        "durability": null,
+        "tribe": "dragon",
+        "description": "도발. 전함: 내 영웅 생명력 6 회복.",
+        "detailDescription": "도발. 전투의 함성: 내 영웅 생명력 6 회복."
+      },
+      "candidate": {
+        "cost": 7,
+        "stats": "6/6",
+        "effect": "전투의 함성: 내 영웅의 생명력을 6 회복합니다.",
+        "reason": "기존 회복 역할 유지; 효과 변경 불필요"
+      }
+    },
+    {
+      "id": "bestial_wrath",
+      "name": "야수의 격노",
+      "class": "hunter",
+      "source": {
+        "id": "VAN_EX1_549",
+        "name": "Bestial Wrath",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다."
+      },
+      "recorded": {
+        "name": "야수의 격노",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "이번 턴 아군 야수 하나에게 공격력 +2와 면역을 부여합니다.",
+        "reason": "몰이 사냥과 조합; 원본 유지"
+      }
+    },
+    {
+      "id": "misdirection",
+      "name": "핏자국 단궁",
+      "class": "hunter",
+      "source": {
+        "id": "VAN_EX1_533",
+        "name": "Misdirection",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "비밀: 내 영웅 공격 시 공격 대상을 다른 무작위 캐릭터로 바꿈."
+      },
+      "recorded": {
+        "name": "눈속임",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 2,
+        "stats": "비밀",
+        "effect": "적 하수인이 내 영웅을 공격하면 다른 무작위 캐릭터를 공격하게 합니다.",
+        "reason": "기존 무작위 방해 유지; 매복과 구분"
+      }
+    },
+    {
+      "id": "wild_surge",
+      "name": "야생성",
+      "class": "druid",
+      "source": {
+        "id": "VAN_EX1_578",
+        "name": "Savagery",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나에게 내 영웅 공격력만큼 피해."
+      },
+      "recorded": {
+        "name": "야생성",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 내 영웅 공격력만큼 피해.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 내 영웅의 공격력만큼 피해를 줍니다. 내 영웅이 이번 턴 공격했다면 카드 한 장을 뽑습니다.",
+        "reason": "영웅 공격 연계"
+      }
+    },
+    {
+      "id": "void_devourer",
+      "name": "공허의 괴물",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_304",
+        "name": "Void Terror",
+        "stats": {
+          "cost": 3,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다."
+      },
+      "recorded": {
+        "name": "공허의 괴물",
+        "cost": 3,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득.",
+        "detailDescription": "전투의 함성: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득."
+      },
+      "candidate": {
+        "cost": 3,
+        "stats": "3/4",
+        "effect": "전투의 함성: 양옆 아군 하수인을 처치하고 그 공격력과 생명력을 얻습니다.",
+        "reason": "이전 수치 후보 유지"
+      }
+    },
+    {
+      "id": "bane_of_doom",
+      "name": "균열의 군주",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_320",
+        "name": "Bane of Doom",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다."
+      },
+      "recorded": {
+        "name": "파멸의 저주",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "하수인 하나에게 피해 2를 줍니다. 그 하수인이 죽으면 무작위 악마를 소환합니다.",
+        "reason": "제물 또는 적 제거 선택; 원본 대상 범위 확인 필요"
+      }
+    },
+    {
+      "id": "ether_mage",
+      "name": "고대 비전 골렘",
+      "class": "mage",
+      "source": {
+        "id": "VAN_EX1_274",
+        "name": "Ethereal Arcanist",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "내 턴 종료 시 비밀이 있다면 +2/+2."
+      },
+      "recorded": {
+        "name": "결계 정령",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명 시 대신 방어도 1 획득.",
+        "detailDescription": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명이면 대신 방어도 1 획득."
+      },
+      "candidate": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "내 턴 종료 시 비밀이 있다면 +2/+2를 얻습니다.",
+        "reason": "비밀 보상 원본 복원; 빅스펠 보상과 분리"
+      }
+    },
+    {
+      "id": "cold_cone",
+      "name": "룬 세공사",
+      "class": "mage",
+      "source": {
+        "id": "VAN_EX1_275",
+        "name": "Cone of Cold",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "하수인 하나와 양옆 하수인을 빙결시키고 피해 1."
+      },
+      "recorded": {
+        "name": "냉기 돌풍",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나와 양옆 적 하수인을 빙결시키고 피해 2.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "하수인 하나와 양옆 하수인에게 피해 1을 주고 빙결시킵니다.",
+        "reason": "빙결의 균열 준비; 원본 유지"
+      }
+    },
+    {
+      "id": "light_well",
+      "name": "묘역의 치유등",
+      "class": "priest",
+      "source": {
+        "id": "VAN_EX1_341",
+        "name": "Lightwell",
+        "stats": {
+          "cost": 2,
+          "attack": 0,
+          "health": 5
+        },
+        "effect": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복."
+      },
+      "recorded": {
+        "name": "묘역의 치유등",
+        "cost": 2,
+        "attack": 0,
+        "health": 5,
+        "durability": null,
+        "tribe": "undead",
+        "description": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모 시 대신 4 회복. 동률 무작위.",
+        "detailDescription": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모: 대신 4 회복. 동률 무작위."
+      },
+      "candidate": {
+        "cost": 2,
+        "stats": "0/5",
+        "effect": "내 턴 시작에 피해를 입은 무작위 아군 캐릭터의 생명력을 3 회복합니다.",
+        "reason": "치유 엔진 원본 유지"
+      }
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "name": "망자의 집행자",
+      "class": "priest",
+      "source": {
+        "id": "VAN_EX1_091",
+        "name": "Cabal Shadow Priest",
+        "stats": {
+          "cost": 6,
+          "attack": 4,
+          "health": 5
+        },
+        "effect": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다."
+      },
+      "recorded": {
+        "name": "망자의 집행자",
+        "cost": 6,
+        "attack": 4,
+        "health": 5,
+        "durability": null,
+        "tribe": "undead",
+        "description": "전함: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능.",
+        "detailDescription": "전투의 함성: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능."
+      },
+      "candidate": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다.",
+        "reason": "생명력 중심 덱의 선택적 탈취; 원본 유지"
+      }
+    }
+  ]
+}
