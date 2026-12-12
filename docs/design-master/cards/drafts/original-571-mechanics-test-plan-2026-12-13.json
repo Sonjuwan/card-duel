@@ -1,0 +1,3148 @@
+{
+  "status": "STATIC_TEST_PLAN_NOT_EXECUTED",
+  "notes": "Regex routing over Korean candidate text; overlapping categories, false positives and omissions possible. No engine source inspected or tests executed. Seven targeted cases are proposed semantics, not approved changes.",
+  "counts": {
+    "복사·재귀": 15,
+    "비용 변경": 20,
+    "발동 순서": 87,
+    "손패 상태": 1,
+    "대상·선택": 75,
+    "전투 상태": 81
+  },
+  "flagged": 233,
+  "changed": 24,
+  "cases": [
+    {
+      "id": "draft_neutral_24",
+      "tests": [
+        "first other friendly death consumes trigger before copy summon",
+        "simultaneous deaths use deterministic order",
+        "full board does not retry trigger"
+      ]
+    },
+    {
+      "id": "draft_neutral_33",
+      "tests": [
+        "copy costs 2 and has base 1/1",
+        "copy retains deathrattle",
+        "full hand burns copy"
+      ]
+    },
+    {
+      "id": "draft_neutral_51",
+      "tests": [
+        "weapon attack captured before durability loss",
+        "unarmed attack grants +2",
+        "no double award"
+      ]
+    },
+    {
+      "id": "draft_neutral_20",
+      "tests": [
+        "only hand minions eligible",
+        "shield persists on play",
+        "empty eligible hand no effect"
+      ]
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "tests": [
+        "first qualifying own card sacrifice only",
+        "base cost not discounted cost",
+        "cost floor zero",
+        "no demon in hand no effect"
+      ]
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "tests": [
+        "read locked mana after turn start lock application",
+        "count locked crystals not queued overload"
+      ]
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "tests": [
+        "combo checks prior card not itself",
+        "buff once on play"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "deckhand",
+      "name": "남쪽바다 갑판원",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "2/1",
+        "effect": "내 무기가 있으면 돌진"
+      }
+    },
+    {
+      "id": "night_cat",
+      "name": "늑대인간 침투요원",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "2/1",
+        "effect": "은신"
+      }
+    },
+    {
+      "id": "plague_gnome",
+      "name": "역병 망자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "2/1",
+        "effect": "죽메: 적 영웅 피해 2"
+      }
+    },
+    {
+      "id": "silver_squire",
+      "name": "첫 순찰의 종자",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/1",
+        "effect": "천상의 보호막"
+      }
+    },
+    {
+      "id": "wild_boar",
+      "name": "돌엄니멧돼지",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/1",
+        "effect": "돌진"
+      }
+    },
+    {
+      "id": "young_priestess",
+      "name": "젊은 여사제",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "2/1",
+        "effect": "턴 종료 시 다른 무작위 아군 생명력 +1"
+      }
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "name": "우물 아래의 혈문지기",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "1/1",
+        "effect": "주문 공격력 +1. 죽메: 드로우 1"
+      }
+    },
+    {
+      "id": "chaos_bomber",
+      "name": "수몰창고 발파공",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "3/2",
+        "effect": "전함: 자신 제외 무작위 캐릭터에게 피해 1씩 3회"
+      }
+    },
+    {
+      "id": "courier",
+      "name": "망자의 수집가",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/1",
+        "effect": "죽메: 드로우 1"
+      }
+    },
+    {
+      "id": "doomsayer",
+      "name": "파멸의 예언자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "0/7",
+        "effect": "내 턴 시작 시 모든 하수인 처치"
+      }
+    },
+    {
+      "id": "faerie_drake",
+      "name": "요정용",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "3/2",
+        "effect": "주문 및 영웅 능력 지정 불가"
+      }
+    },
+    {
+      "id": "knife_juggler",
+      "name": "단검 곡예사",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "다른 아군 소환 후 무작위 적 피해 1"
+      }
+    },
+    {
+      "id": "lorewalker_cho",
+      "name": "메아리 필사관 초연",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "1/4",
+        "effect": "플레이어가 주문 사용 시 상대 손에 복사"
+      }
+    },
+    {
+      "id": "master_smith",
+      "name": "검 제작의 대가",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "1/3",
+        "effect": "턴 종료 시 다른 무작위 아군 공격력 +1"
+      }
+    },
+    {
+      "id": "millhouse_manastorm",
+      "name": "맥문을 연 리오",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "5/5",
+        "effect": "전함: 다음 상대 턴 주문 비용 0"
+      }
+    },
+    {
+      "id": "nat_pagle",
+      "name": "옛 보의 마지막 낚시꾼",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "0/3",
+        "effect": "내 턴 종료 시 50% 확률 드로우 1"
+      }
+    },
+    {
+      "id": "reef_charger",
+      "name": "푸른아가미 전사",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/1",
+        "effect": "돌진"
+      }
+    },
+    {
+      "id": "tiny_summoner",
+      "name": "자그마한 소환사",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "매 턴 처음 내는 하수인 비용 1 감소"
+      }
+    },
+    {
+      "id": "alarm_bot",
+      "name": "노움 자동경보기",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "0/4",
+        "effect": "내 턴 시작 시 손의 무작위 하수인과 교환"
+      }
+    },
+    {
+      "id": "arcane_golem",
+      "name": "갑문 축전 골렘",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "4/2",
+        "effect": "돌진. 전함: 상대 마나 수정 1개 획득"
+      }
+    },
+    {
+      "id": "blood_knight",
+      "name": "혈기사",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전함: 모든 천상의 보호막 제거하고 각각 +3/+3"
+      }
+    },
+    {
+      "id": "crowd_recruiter",
+      "name": "폐촌의 신호 조작공",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전함: 상대 하수인 4기 이상이면 무작위 하나 조종"
+      }
+    },
+    {
+      "id": "demolisher",
+      "name": "고갯길 낙석포",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "1/4",
+        "effect": "내 턴 시작 시 무작위 적 피해 2"
+      }
+    },
+    {
+      "id": "harvest_golem",
+      "name": "허수아비골렘",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "2/3",
+        "effect": "죽메: 2/1 손상 골렘 소환"
+      }
+    },
+    {
+      "id": "imp_master",
+      "name": "임프 소환사",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "1/5",
+        "effect": "턴 종료 시 자신 피해 1 및 1/1 임프 소환"
+      }
+    },
+    {
+      "id": "jungle_cat",
+      "name": "밀림 표범",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "4/2",
+        "effect": "은신"
+      }
+    },
+    {
+      "id": "scarlet_knight",
+      "name": "진홍 비룡",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/1",
+        "effect": "천상의 보호막"
+      }
+    },
+    {
+      "id": "swift_horse",
+      "name": "해안의 습격자",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/1",
+        "effect": "돌진"
+      }
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "name": "형틀장인 베르코",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전함: 다른 무작위 하수인을 1/1 또는 5/5로 변신"
+      }
+    },
+    {
+      "id": "blade_raider",
+      "name": "공포의 해적",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "도발. 내 무기 공격력만큼 비용 감소"
+      }
+    },
+    {
+      "id": "citadel_knight",
+      "name": "망령 기사",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "2/5",
+        "effect": "돌진"
+      }
+    },
+    {
+      "id": "crystal_sentinel",
+      "name": "서리유리 수호병",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "천상의 보호막"
+      }
+    },
+    {
+      "id": "leeroy_jenkins",
+      "name": "알둥지를 깨운 돌격수",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "5/2",
+        "effect": "돌진. 전함: 상대에게 1/1 새끼용 둘 소환"
+      }
+    },
+    {
+      "id": "old_murk_eye",
+      "name": "갯골의 늙은 거먹눈",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "2/4",
+        "effect": "돌진. 다른 전장 멀록마다 공격력 +1"
+      }
+    },
+    {
+      "id": "abomination",
+      "name": "누더기골렘",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/4",
+        "effect": "도발. 죽메: 모든 캐릭터 피해 2"
+      }
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "name": "밀밭 장날의 북지기",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "5/5",
+        "effect": "전함: 양쪽 손에 무작위 파워 코드 카드 추가"
+      }
+    },
+    {
+      "id": "jungle_tiger",
+      "name": "가시덤불 호랑이",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "5/5",
+        "effect": "은신"
+      }
+    },
+    {
+      "id": "stampede_kodo",
+      "name": "숲길을 여는 코도",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "3/5",
+        "effect": "전함: 공격력 2 이하 무작위 적 하수인 처치"
+      }
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "name": "두 세대의 길지기 아람",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "죽메: 4/5 바인 소환"
+      }
+    },
+    {
+      "id": "frost_elemental",
+      "name": "냉기 정령",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "5/5",
+        "effect": "전함: 캐릭터 빙결"
+      }
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "name": "갱도 발명가 모란",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "6/6",
+        "effect": "전함: 무작위 발명품 소환"
+      }
+    },
+    {
+      "id": "hogger",
+      "name": "둑길의 놀 두목",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "4/4",
+        "effect": "턴 종료 시 2/2 도발 놀 소환"
+      }
+    },
+    {
+      "id": "rocket_raider",
+      "name": "못 말리는 로켓병",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "5/2",
+        "effect": "돌진"
+      }
+    },
+    {
+      "id": "silver_champion",
+      "name": "서리능선 기병대장",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "4/2",
+        "effect": "돌진. 천상의 보호막"
+      }
+    },
+    {
+      "id": "sun_walker",
+      "name": "태양길잡이",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "도발. 천상의 보호막"
+      }
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "name": "빈집의 주인 세이라",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "5/5",
+        "effect": "죽메: 무작위 적 하수인 조종"
+      }
+    },
+    {
+      "id": "the_beast",
+      "name": "덫사냥꾼을 삼킨 짐승",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "10/8",
+        "effect": "죽메: 상대에게 3/3 핀클 소환"
+      }
+    },
+    {
+      "id": "baron_geddon",
+      "name": "노심의 주인 붉은맥",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "7/5",
+        "effect": "턴 종료 시 다른 모든 캐릭터 피해 2"
+      }
+    },
+    {
+      "id": "raven_assassin",
+      "name": "침수회랑의 잠복자",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "7/5",
+        "effect": "은신"
+      }
+    },
+    {
+      "id": "gruul",
+      "name": "탈피석 거인 우람",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "8/8",
+        "effect": "각 턴 종료 시 +1/+1"
+      }
+    },
+    {
+      "id": "ragnaros",
+      "name": "봉인 화물의 잔화왕",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "8/8",
+        "effect": "공격 불가. 내 턴 종료 시 무작위 적 피해 8"
+      }
+    },
+    {
+      "id": "ysera",
+      "name": "꿈숲의 숨결 세이란",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "4/12",
+        "effect": "턴 종료 시 꿈 카드 1장 획득"
+      }
+    },
+    {
+      "id": "sea_giant",
+      "name": "바다 거인",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 10,
+        "stats": "8/8",
+        "effect": "다른 전장 하수인마다 비용 1 감소"
+      }
+    },
+    {
+      "id": "mountain_giant",
+      "name": "산악 거인",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 12,
+        "stats": "8/8",
+        "effect": "손의 다른 카드마다 비용 1 감소"
+      }
+    },
+    {
+      "id": "molten_giant",
+      "name": "용암 거인",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 20,
+        "stats": "8/8",
+        "effect": "내 영웅이 받은 피해 1당 비용 1 감소"
+      }
+    },
+    {
+      "id": "wr1_hillside_goat",
+      "name": "비탈길 산양",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "속공."
+      }
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "name": "등잔 심지꾼",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다."
+      }
+    },
+    {
+      "id": "wr1_logbridge_sentry",
+      "name": "외나무다리 초병",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "천상의 보호막"
+      }
+    },
+    {
+      "id": "wr1_reed_rope",
+      "name": "갈대밧줄지기",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "도발. 죽음의 메아리: 내 영웅 생명력 2 회복."
+      }
+    },
+    {
+      "id": "wr1_ash_finch",
+      "name": "재둑 방울새",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 내 영웅의 생명력을 2 회복합니다."
+      }
+    },
+    {
+      "id": "wr1_ferry_roha",
+      "name": "마지막 나룻배의 로하",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 내 덱에서 비용이 가장 높은 하수인 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "name": "여울 종잡이",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/3",
+        "effect": "죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "wr1_glass_wing",
+      "name": "유리날개 보초",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "2/3",
+        "effect": "천상의 보호막, 속공."
+      }
+    },
+    {
+      "id": "wr1_reed_moth",
+      "name": "갈대등 나방",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "2/4",
+        "effect": "죽음의 메아리: 내 손으로 카드 한 장을 뽑습니다."
+      }
+    },
+    {
+      "id": "wr1_flood_scribe",
+      "name": "침수 화물 기록관",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전투의 함성: 양쪽 플레이어가 카드를 한 장씩 뽑습니다. 죽음의 메아리: 내가 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "wr1_bell_hart",
+      "name": "은종뿔 길잡이",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "전투의 함성: 내 손의 가장 저렴한 하수인 하나의 비용을 2 줄입니다."
+      }
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "name": "여울뿔 사슴",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "5/5",
+        "effect": "속공."
+      }
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "name": "옛 보의 파수령",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "4/7",
+        "effect": "도발. 죽음의 메아리: 모든 적 하수인에게 피해를 1 줍니다."
+      }
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "name": "수문 충각기",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "7/6",
+        "effect": "속공."
+      }
+    },
+    {
+      "id": "wr1_gate_winch",
+      "name": "눈보루 성문 견인기",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "6/8",
+        "effect": "속공. 죽음의 메아리: 내 영웅이 방어도를 5 얻습니다."
+      }
+    },
+    {
+      "id": "wr1_ferryway_rescue_ship",
+      "name": "나루길 구원선",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "7/8",
+        "effect": "전투의 함성: 내 손에서 비용이 2 이하인 하수인을 최대 둘 무작위로 소환합니다."
+      }
+    },
+    {
+      "id": "draft_neutral_1",
+      "name": "변방의 처형인",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "9/3",
+        "effect": "속공"
+      }
+    },
+    {
+      "id": "draft_neutral_2",
+      "name": "분열석 거인",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "4/5",
+        "effect": "죽음의 메아리: 3/3 정령 둘 소환"
+      }
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "죽메: 내 영웅 생명력 3 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 내 영웅에게 피해 2"
+      }
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "0/2",
+        "effect": "죽음의 메아리: 1코 2/1 기계를 손에 추가"
+      }
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "죽음의 메아리: 무작위 적 하수인에게 피해 1"
+      }
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "피해를 받고 살아남을 때마다 공격력 +2"
+      }
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "changed": true,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "2/1",
+        "effect": "내 영웅이 공격할 때마다 은신을 얻고 공격력 +1."
+      }
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "changed": true,
+      "tags": [
+        "발동 순서",
+        "손패 상태",
+        "대상·선택",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "0/2",
+        "effect": "죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여"
+      }
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내 손의 비용 7 이상 용족 비용 1 감소"
+      }
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "changed": true,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내 턴 종료 시 남은 마나만큼 생명력 증가."
+      }
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "changed": false,
+      "tags": [
+        "복사·재귀",
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/1",
+        "effect": "죽음의 메아리: 상대가 마지막으로 사용한 주문을 복사해 내 손에 추가"
+      }
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "changed": true,
+      "tags": [
+        "복사·재귀",
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환"
+      }
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "천상의 보호막"
+      }
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 내 무기 내구도 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "changed": true,
+      "tags": [
+        "복사·재귀",
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가"
+      }
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "2/3",
+        "effect": "내 턴에 처음 공격하고 살아남은 다른 아군 하수인이 있으면 카드 1장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "은신. 다른 아군 멀록이 공격할 때마다 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "3/2",
+        "effect": "죽음의 메아리: 카드 2장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3"
+      }
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "changed": false,
+      "tags": [
+        "비용 변경",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "전투의 함성: 내 손의 무작위 기계 비용 2 감소"
+      }
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득"
+      }
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "3/5",
+        "effect": "상대가 한 턴에 두 번째 주문을 사용하면 카드 2장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "은신. 주문 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "전투의 함성: 다른 아군 기계 하나의 키워드를 복사"
+      }
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "changed": true,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/6",
+        "effect": "내 영웅이 공격할 때마다 공격력 +2. 무기로 공격했다면 대신 그 무기의 공격력만큼 증가"
+      }
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "내 영웅이 공격할 때마다 동전 1장 획득"
+      }
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "4/7",
+        "effect": "내 턴 종료 시 내 영웅 생명력 3 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "5/6",
+        "effect": "속공. 공격 중 받는 피해 1 감소"
+      }
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "7/7",
+        "effect": "하수인을 공격할 때 공격 중 공격력 +2"
+      }
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "changed": true,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "6/7",
+        "effect": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여."
+      }
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "10/10",
+        "effect": "내 턴 시작 시 무작위 손패 1장 버림"
+      }
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "5/4",
+        "effect": "죽음의 메아리: 2/2 해골 셋 소환"
+      }
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "5/7",
+        "effect": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환"
+      }
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "5/10",
+        "effect": "도발. 천상의 보호막"
+      }
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "changed": true,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "8/9",
+        "effect": "속공. 공격한 하수인을 빙결시킵니다."
+      }
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "6/6",
+        "effect": "죽음의 메아리: 4/4 병사 둘 소환"
+      }
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "7/8",
+        "effect": "전투의 함성: 다른 모든 아군 하수인에게 천상의 보호막 부여"
+      }
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "8/8",
+        "effect": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복"
+      }
+    },
+    {
+      "id": "soul_flame",
+      "name": "영혼의 불꽃",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 0,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 4. 무작위 손패 한 장을 버립니다."
+      }
+    },
+    {
+      "id": "ice_shard",
+      "name": "얼음 화살",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 3을 주고 빙결시킵니다."
+      }
+    },
+    {
+      "id": "light_guard",
+      "name": "보호의 손길",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "하수인 하나에게 천상의 보호막을 부여합니다."
+      }
+    },
+    {
+      "id": "battle_cry",
+      "name": "돌진",
+      "changed": true,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 부여합니다."
+      }
+    },
+    {
+      "id": "winter_field",
+      "name": "얼음 회오리",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 모두를 빙결시킵니다."
+      }
+    },
+    {
+      "id": "starlight_barrage",
+      "name": "신비한 화살",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "무작위 적에게 피해 1을 세 번 줍니다. 주문 공격력은 발사 횟수에 더해집니다."
+      }
+    },
+    {
+      "id": "glacial_construct",
+      "name": "빙하의 수호령",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "3/6",
+        "effect": "이 하수인이 실제 피해를 준 캐릭터를 빙결시킵니다."
+      }
+    },
+    {
+      "id": "twin_cleave",
+      "name": "회전베기",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 적이 둘 이상 필요합니다."
+      }
+    },
+    {
+      "id": "charge_officer",
+      "name": "전쟁노래 사령관",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "2/3",
+        "effect": "다른 아군 하수인이 소환될 때 공격력이 3 이하이면 돌진을 부여합니다."
+      }
+    },
+    {
+      "id": "vanguard_elite",
+      "name": "망령 선봉대",
+      "changed": true,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "돌진. 내 영웅이 공격한 턴에는 공격력 +1."
+      }
+    },
+    {
+      "id": "mental_glimpse",
+      "name": "영혼의 투영",
+      "changed": false,
+      "tags": [
+        "복사·재귀",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "상대 손패의 무작위 카드 한 장을 복사해 내 손에 넣습니다."
+      }
+    },
+    {
+      "id": "frost_jolt",
+      "name": "냉기 충격",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "적 캐릭터 하나에게 피해 1 및 빙결."
+      }
+    },
+    {
+      "id": "ember_totem",
+      "name": "불꽃의 토템",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "0/3",
+        "effect": "양옆 아군 하수인의 공격력 +2."
+      }
+    },
+    {
+      "id": "decay_mark",
+      "name": "심연의 제물",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "적 하수인 하나를 지정합니다. 내 다음 턴 시작 시 그 하수인이 죽습니다."
+      }
+    },
+    {
+      "id": "life_thread",
+      "name": "필멸의 고리",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "하수인 하나에게 피해 1. 죽으면 카드 한 장을 뽑습니다."
+      }
+    },
+    {
+      "id": "tempting_fiend",
+      "name": "지옥파수견",
+      "changed": true,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "4/3",
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다."
+      }
+    },
+    {
+      "id": "companion_call",
+      "name": "야생의 벗",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "세 종류의 야수 동료 중 하나를 무작위로 소환합니다."
+      }
+    },
+    {
+      "id": "double_volley",
+      "name": "일제 사격",
+      "changed": true,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "무작위 적 하수인 둘에게 각각 피해 3을 줍니다."
+      }
+    },
+    {
+      "id": "tundra_beast",
+      "name": "툰드라 코뿔소",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "2/5",
+        "effect": "내 야수 모두에게 돌진을 부여하는 지속 효과."
+      }
+    },
+    {
+      "id": "forest_blessing",
+      "name": "야생의 힘",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "선택: 아군 하수인 모두 +1/+1 / 3/2 야수 소환."
+      }
+    },
+    {
+      "id": "thunderstorm",
+      "name": "번개 폭풍",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 각각에게 무작위 피해 2~3. 과부하 (2)."
+      }
+    },
+    {
+      "id": "nature_wave",
+      "name": "별똥별",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "선택: 하수인 하나에게 피해 5 / 모든 적 하수인에게 피해 2."
+      }
+    },
+    {
+      "id": "nature_choice",
+      "name": "천벌",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "선택: 하수인에게 피해 3 / 피해 1 및 카드 한 장 뽑기."
+      }
+    },
+    {
+      "id": "ancient_warden",
+      "name": "숲의 수호령",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "2/4",
+        "effect": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵."
+      }
+    },
+    {
+      "id": "grove_choice",
+      "name": "자연의 징표",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발."
+      }
+    },
+    {
+      "id": "thought_echo",
+      "name": "생각 훔치기",
+      "changed": false,
+      "tags": [
+        "복사·재귀",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "상대 덱의 무작위 카드 2장 복사."
+      }
+    },
+    {
+      "id": "test_of_steel",
+      "name": "격돌",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "하수인 하나에게 피해 2. 살아남으면 카드 한 장을 뽑습니다."
+      }
+    },
+    {
+      "id": "hidden_arrow",
+      "name": "치명적인 사격",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "무작위 적 하수인 하나 제거."
+      }
+    },
+    {
+      "id": "forest_soul",
+      "name": "숲의 영혼",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "아군 하수인 전부에게 죽음의 메아리: 2/2 나무 정령 소환."
+      }
+    },
+    {
+      "id": "shape_guardian",
+      "name": "발톱의 드루이드",
+      "changed": false,
+      "tags": [
+        "대상·선택",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "4/4",
+        "effect": "선택: 4/4 돌진 형태 / 4/6 도발 형태."
+      }
+    },
+    {
+      "id": "fertile_land",
+      "name": "육성",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "선택: 채워진 마나 수정 2개 / 카드 3장 뽑기."
+      }
+    },
+    {
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "아군 하수인 하나를 손으로 반환. 비용 2 감소, 최소 1마나. 같은 원본 개체에 이 효과의 할인 중첩 불가."
+      }
+    },
+    {
+      "id": "smoke_veil",
+      "name": "은폐",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 연계: 대신 서로 다른 아군 하수인 최대 2기(무작위)."
+      }
+    },
+    {
+      "id": "treachery",
+      "name": "배신",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "적 하수인 하나가 양옆 하수인에게 공격력만큼 피해를 줍니다."
+      }
+    },
+    {
+      "id": "skull_strike",
+      "name": "머리 후려치기",
+      "changed": false,
+      "tags": [
+        "복사·재귀",
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+      }
+    },
+    {
+      "id": "masked_agent",
+      "name": "가면 요원",
+      "changed": true,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나에게 다음 내 턴 시작까지 은신을 부여합니다."
+      }
+    },
+    {
+      "id": "forked_bolt",
+      "name": "갈래 번개",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2)."
+      }
+    },
+    {
+      "id": "mana_tide",
+      "name": "마나 해일 토템",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "0/3",
+        "effect": "내 턴 종료마다 카드 한 장 뽑기."
+      }
+    },
+    {
+      "id": "ancestor_spirit",
+      "name": "고대의 영혼",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "하수인 하나에게 죽음의 메아리: 같은 하수인 다시 소환."
+      }
+    },
+    {
+      "id": "blood_imp",
+      "name": "피의 임프",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "0/1",
+        "effect": "은신. 내 턴 종료마다 다른 무작위 아군 하수인 생명력 +1."
+      }
+    },
+    {
+      "id": "overpower",
+      "name": "압도적인 힘",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "아군 하수인 하나에게 +4/+4. 내 턴 종료에 제거됩니다."
+      }
+    },
+    {
+      "id": "void_devourer",
+      "name": "공허의 괴물",
+      "changed": true,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/4",
+        "effect": "전투의 함성: 양옆 아군 하수인을 처치하고 그 공격력과 생명력을 얻습니다."
+      }
+    },
+    {
+      "id": "doom_guard",
+      "name": "파멸수호병",
+      "changed": false,
+      "tags": [
+        "대상·선택",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "5/7",
+        "effect": "돌진. 전투의 함성: 무작위 손패 두 장 버림."
+      }
+    },
+    {
+      "id": "light_well",
+      "name": "묘역의 치유등",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "0/5",
+        "effect": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복."
+      }
+    },
+    {
+      "id": "ice_lance",
+      "name": "얼음창",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "캐릭터 하나를 빙결. 이미 빙결이면 대신 피해 4."
+      }
+    },
+    {
+      "id": "cold_cone",
+      "name": "룬 세공사",
+      "changed": false,
+      "tags": [
+        "대상·선택",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "하수인 하나와 양옆 하수인을 빙결시키고 피해 1."
+      }
+    },
+    {
+      "id": "mirror_entity",
+      "name": "거울상",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "비밀: 적이 하수인을 내면 복사본 소환."
+      }
+    },
+    {
+      "id": "ether_mage",
+      "name": "고대 비전 골렘",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "내 턴 종료 시 비밀이 있다면 +2/+2."
+      }
+    },
+    {
+      "id": "blizzard",
+      "name": "쌍둥이 불꽃",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "/",
+        "effect": "적 하수인 전부에게 피해 2와 빙결."
+      }
+    },
+    {
+      "id": "freeze_trap",
+      "name": "빙결의 덫",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "비밀: 적 하수인이 공격하면 손패로 돌려보내고 비용 +2."
+      }
+    },
+    {
+      "id": "hound_release",
+      "name": "개들을 풀어라",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 수만큼 1/1 돌진 사냥개 소환."
+      }
+    },
+    {
+      "id": "misdirection",
+      "name": "핏자국 단궁",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "비밀: 내 영웅 공격 시 공격 대상을 다른 무작위 캐릭터로 바꿈."
+      }
+    },
+    {
+      "id": "highmane",
+      "name": "사바나 사자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "6/5",
+        "effect": "죽음의 메아리: 2/2 하이에나 둘 소환."
+      }
+    },
+    {
+      "id": "explosive_shot",
+      "name": "폭발 사격",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2."
+      }
+    },
+    {
+      "id": "flare",
+      "name": "섬광",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "모든 하수인 은신 해제, 적 비밀 제거, 카드 한 장 뽑기."
+      }
+    },
+    {
+      "id": "wisdom_blessing",
+      "name": "지혜의 축복",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "하수인 하나가 공격할 때마다 내 카드 한 장 뽑기."
+      }
+    },
+    {
+      "id": "silver_protector",
+      "name": "은빛 새끼용",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전투의 함성: 아군 하수인 하나에게 천상의 보호막."
+      }
+    },
+    {
+      "id": "blessed_champion",
+      "name": "왕실 창기병",
+      "changed": true,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 하나의 공격력을 두 배로 늘립니다. 신병이면 천상의 보호막도 부여합니다."
+      }
+    },
+    {
+      "id": "kirin_mage",
+      "name": "키린 토 마법사",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "4/3",
+        "effect": "전투의 함성: 이번 턴 다음 비밀 비용 0."
+      }
+    },
+    {
+      "id": "brawl",
+      "name": "난투",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "무작위 하수인 하나를 제외한 모든 하수인을 처치합니다."
+      }
+    },
+    {
+      "id": "gorehowl",
+      "name": "피의 울음소리",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "7/",
+        "effect": "하수인을 공격할 때 내구도 대신 공격력이 1 감소합니다."
+      }
+    },
+    {
+      "id": "far_sight",
+      "name": "천리안",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "카드를 1장 뽑습니다. 그 카드의 비용이 (3) 감소합니다."
+      }
+    },
+    {
+      "id": "patient_assassin",
+      "name": "망령 암살자",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "1/2",
+        "effect": "은신. 독성."
+      }
+    },
+    {
+      "id": "avenging_wrath",
+      "name": "응징의 격노",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "/",
+        "effect": "모든 적에게 무작위로 피해를 8 줍니다."
+      }
+    },
+    {
+      "id": "bestial_wrath",
+      "name": "야수의 격노",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다."
+      }
+    },
+    {
+      "id": "gladiators_longbow",
+      "name": "검투사의 장궁",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "5/",
+        "effect": "내 영웅이 공격하는 동안 면역 상태가 됩니다."
+      }
+    },
+    {
+      "id": "force_of_nature",
+      "name": "자연의 군대",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "/",
+        "effect": "돌진을 가진 2/2 나무정령을 3마리 소환합니다. 이번 턴이 끝날 때 처치됩니다."
+      }
+    },
+    {
+      "id": "ancient_of_lore",
+      "name": "지식의 고대정령",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "5/5",
+        "effect": "선택: 카드를 2장 뽑거나 생명력을 5 회복합니다."
+      }
+    },
+    {
+      "id": "ancient_of_war",
+      "name": "산림의 용",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "5/5",
+        "effect": "선택: 공격력 +5 또는 생명력 +5와 도발을 얻습니다."
+      }
+    },
+    {
+      "id": "bane_of_doom",
+      "name": "균열의 군주",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다."
+      }
+    },
+    {
+      "id": "ice_block",
+      "name": "얼음 방패",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "비밀: 내 영웅이 치명적인 피해를 받으려 하면 그 피해를 막고 이번 턴에 면역 상태가 됩니다."
+      }
+    },
+    {
+      "id": "spellbender",
+      "name": "주문왜곡사",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "비밀: 적이 하수인에게 주문을 시전하면 1/3 하수인을 소환해 대신 주문의 대상으로 지정합니다."
+      }
+    },
+    {
+      "id": "mindgames",
+      "name": "영혼의 형상",
+      "changed": false,
+      "tags": [
+        "복사·재귀",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "상대의 덱에 있는 무작위 하수인을 복사하여 내 전장에 소환합니다."
+      }
+    },
+    {
+      "id": "grommash_hellscream",
+      "name": "그롬마쉬 헬스크림",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "4/9",
+        "effect": "돌진. 격노: 공격력 +6."
+      }
+    },
+    {
+      "id": "alakir",
+      "name": "바람의 군주 알아키르",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "3/5",
+        "effect": "질풍, 돌진, 천상의 보호막, 도발"
+      }
+    },
+    {
+      "id": "tirion_fordring",
+      "name": "티리온 폴드링",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "6/6",
+        "effect": "천상의 보호막, 도발. 죽음의 메아리: 5/3 무기 장착."
+      }
+    },
+    {
+      "id": "king_krush",
+      "name": "왕 크루쉬",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "8/8",
+        "effect": "돌진"
+      }
+    },
+    {
+      "id": "cenarius",
+      "name": "세나리우스",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "5/8",
+        "effect": "선택: 다른 아군 하수인 +2/+2 또는 도발 2/2 나무정령 둘 소환."
+      }
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나에게 천상의 보호막을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 영웅이 공격한 후 방어도를 2 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "하수인 6/6",
+        "effect": "속공. 피해를 입고 살아남으면 방어도를 3 얻습니다."
+      }
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "내 방어도만큼 내 손의 가장 비싼 하수인의 비용을 감소시킵니다. 최대 4."
+      }
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "changed": true,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 9,
+        "stats": "7/9",
+        "effect": "전투의 함성: 다른 모든 하수인에게 피해 3. 피해를 받고 살아남은 아군 하수인마다 방어도 2 획득."
+      }
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "무작위 기본 토템 하나를 소환합니다. 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "과부하된 마나 수정 하나당 무작위 적 하수인에게 피해를 1 줍니다."
+      }
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "하수인 0/3 토템",
+        "effect": "도발. 내 턴 종료 시 양옆 아군 생명력 +1."
+      }
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "changed": true,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "카드 2장 뽑기. 뽑은 과부하 카드의 비용 2 감소."
+      }
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "changed": true,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "6/8 정령",
+        "effect": "도발. 내 턴 시작 시 잠긴 마나 수정 하나당 +2/+2."
+      }
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "changed": true,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/2",
+        "effect": "은신. 연계: +2/+1."
+      }
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "changed": false,
+      "tags": [
+        "비용 변경",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "연계: 내 손에 있는 무작위 주문의 비용을 (1) 감소시킵니다."
+      }
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "changed": false,
+      "tags": [
+        "복사·재귀",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "하수인 4/5",
+        "effect": "연계: 이번 턴에 사용한 카드 중 무작위 하나를 복사하여 내 손에 가져옵니다."
+      }
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 손으로 돌려보내고 그 복사본을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 처음 발동하는 연계 효과가 두 번 발동합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "changed": true,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전투의 함성: 다른 아군 신병 하나에게 천상의 보호막 부여."
+      }
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "하수인 3/4",
+        "effect": "전투의 함성: 이번 턴 다른 아군 하수인 하나에게 면역을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "아군 하수인 하나에게 +1/+2를 부여합니다. 신병이면 천상의 보호막도 부여합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "무기 3/3",
+        "effect": "내 영웅이 공격한 후 1/1 신병을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "하수인 5/7",
+        "effect": "내 턴에 처음으로 아군 하수인에게 강화 주문을 사용하면 그 주문을 다른 무작위 아군 하수인에게도 사용합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "하수인 2/2 야수",
+        "effect": "속공."
+      }
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 덱에서 무작위 야수 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "비밀",
+        "effect": "적 하수인이 내 영웅을 공격한 후 3/2 야수를 소환합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 아군 야수가 처음으로 적 하수인을 처치하면 카드를 한 장 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "changed": false,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "무기 3/2",
+        "effect": "내 영웅이 하수인을 공격한 후 그 하수인이 살아있으면 내 무작위 야수에게 공격력 +2를 부여합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 야수들이 지정한 적 하수인을 차례로 공격합니다."
+      }
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "changed": true,
+      "tags": [
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "5/6",
+        "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비싼 무작위 야수 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "선택: 내 영웅에게 이번 턴 공격력 +2 또는 방어도 3을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "changed": true,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "선택: 도발 또는 공격력 +1."
+      }
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "changed": true,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "5/7",
+        "effect": "선택: 도발 또는 공격력 +2."
+      }
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 다음 하수인 비용 2 감소. 기본 비용 7 이상이면 카드 1장 뽑기."
+      }
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "선택: 2/2 나무정령 둘을 소환하거나 아군 하수인 하나에게 +3/+3을 부여합니다."
+      }
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "changed": false,
+      "tags": [
+        "발동 순서"
+      ],
+      "spec": {
+        "cost": 4,
+        "stats": "하수인 3/5 정령",
+        "effect": "내가 마나 수정을 얻을 때마다 +1/+1을 얻습니다. 턴 시작의 자연 증가 제외."
+      }
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "내 덱에서 비용이 7 이상인 하수인 하나를 뽑습니다. 그 카드의 비용을 (1) 감소시킵니다."
+      }
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "changed": false,
+      "tags": [
+        "비용 변경",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 7,
+        "stats": "주문",
+        "effect": "선택: 내 손의 하수인 하나의 비용을 (5) 감소시키거나 모든 아군 하수인에게 +2/+2를 부여합니다."
+      }
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 둘을 처치합니다. 내 손에서 무작위 악마 하나를 소환합니다."
+      }
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 손의 무작위 악마 하나를 소환합니다. 그 악마의 비용만큼 내 영웅에게 피해를 줍니다."
+      }
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "changed": true,
+      "tags": [
+        "비용 변경",
+        "발동 순서",
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 8,
+        "stats": "하수인 7/8 악마",
+        "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 기본 비용만큼 내 손의 무작위 악마 비용 감소."
+      }
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해 1. 빙결되어 있다면 카드 1장 뽑기."
+      }
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 빙결된 적 하수인 하나에게 피해 2."
+      }
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "비밀",
+        "effect": "상대가 하수인을 소환한 후 그 하수인을 빙결시키고 피해를 2 줍니다."
+      }
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "changed": false,
+      "tags": [
+        "비용 변경"
+      ],
+      "spec": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "이번 턴에 다음 주문의 비용이 (3) 감소합니다. 3/3 정령을 소환합니다."
+      }
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "changed": false,
+      "tags": [
+        "전투 상태"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 적 하수인에게 피해를 3 줍니다. 빙결된 적 하수인에게는 대신 피해를 6 줍니다."
+      }
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "changed": false,
+      "tags": [
+        "복사·재귀"
+      ],
+      "spec": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 피해를 2 줍니다. 내 손에 그 하수인의 복사본을 가져옵니다."
+      }
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "changed": false,
+      "tags": [
+        "대상·선택"
+      ],
+      "spec": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 아군 하수인의 생명력을 모두 회복합니다. 실제 회복량만큼 무작위 적 하수인에게 피해를 1씩 줍니다."
+      }
+    }
+  ]
+}
