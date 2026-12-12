@@ -1102,3 +1102,5 @@ T218 · D490 · DOCUMENTED · 기본판과 후속 확장팩의 카드 패치 지
 T219 · D491 · DOCUMENTED · 공식 원본 대응표, 공용 156종과 고유 33종의 출발점, 다섯 단계 검토 순서 및 카드별 별도 승인 범위를 기획서와 설계 DB에 기록한다. [공용 카드 재검토 기준](cards/d491-neutral-original-review.json)
 
 T220 · D492 · DOCUMENTED · 다섯 단계와 판정 예시, 기본판 공용의 설계 목표, 두 지표의 계산식을 기록한다. 실제 분포는 카드별 재검수에서 산출한다. [리스크 판정 기준](cards/d492-risk-scale.json)
+
+T221 · D493 · IN_PROGRESS · 공용 원본 재검수. 원본 대응 156종의 수치 대조 및 첫 10종의 역할 검토 완료. 남은 원본 대응 146종과 웨이룬 고유 33종을 검토하고 덱별 역할·비용 분포를 종합한다. [공용 원본 1차 검토](verification/t221-neutral-original-review/README.md)

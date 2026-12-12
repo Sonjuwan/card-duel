@@ -6145,6 +6145,16 @@
       "title": "카드 리스크 5단계와 기본판 공용 목표 분포",
       "doc": "cards/d492-risk-scale.json",
       "acceptance": "다섯 단계와 판정 예시, 기본판 공용의 설계 목표, 두 지표의 계산식을 기록한다. 실제 분포는 카드별 재검수에서 산출한다."
+    },
+    {
+      "id": "T221",
+      "decisionId": "D493",
+      "area": "공용 카드 기획",
+      "status": "IN_PROGRESS",
+      "title": "조건부·반복 사용 기준 적용 및 공용 원본 재검수",
+      "doc": "cards/d493-conditional-combo-review.json",
+      "acceptance": "원본 대응 156종과 고유 33종의 원래 역할을 확인하고 웨이룬 변경 선별, 덱별 공백과 공용 분포를 검토한다. 개별 미승인 제안과 실제 구현은 구분한다.",
+      "notes": "156종 수치 대조, 10종 역할 검토와 조작공 회수 연계의 조건별 엔진 재현 완료. 카드별 결과와 원본 데이터는 verification/t221-neutral-original-review/README.md에 수록했다."
     }
   ]
 }

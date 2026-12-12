@@ -1,0 +1,157 @@
+card_id,source_id,wayrune_name,source_rarity,source_cost,source_attack,source_health,d489_rarity,d489_cost,d489_attack,d489_health,cost_delta
+wisp,VAN_CS2_231,위습,일반,0,1,1,일반,5,3,3,5
+recruit,VAN_CS1_042,비늘 견습룡,기본,1,1,2,기본,8,5,9,7
+deckhand,VAN_CS2_146,남쪽바다 갑판원,일반,1,2,1,일반,1,2,1,0
+reef_scout,VAN_CS2_168,멀록 약탈꾼,기본,1,2,1,기본,5,5,5,4
+young_hawk,VAN_CS2_169,어린 용매,일반,1,1,1,일반,9,6,9,8
+wild_boar,VAN_CS2_171,돌엄니멧돼지,기본,1,1,1,기본,1,1,1,0
+harsh_sergeant,VAN_CS2_188,가혹한 하사관,일반,1,2,1,일반,5,4,5,4
+archer,VAN_CS2_189,묘지 궁수,기본,1,1,1,기본,5,4,4,4
+light_warden,VAN_EX1_001,빛의 감시자,희귀,1,1,2,영웅,1,1,2,0
+young_priestess,VAN_EX1_004,젊은 여사제,희귀,1,2,1,일반,1,2,1,0
+silver_squire,VAN_EX1_008,첫 순찰의 종자,일반,1,1,1,일반,1,1,1,0
+angry_chicken,VAN_EX1_009,화난 닭,희귀,1,1,1,희귀,1,1,2,0
+night_cat,VAN_EX1_010,늑대인간 침투요원,일반,1,2,1,일반,5,5,4,4
+herb_doctor,VAN_EX1_011,샘의 정령,기본,1,2,1,기본,2,2,3,1
+plague_gnome,VAN_EX1_029,역병 망자,일반,1,2,1,일반,9,8,8,8
+secret_keeper,VAN_EX1_080,비밀지기,희귀,1,1,2,일반,1,1,2,0
+heavy_shield,VAN_EX1_405,해골 방패병,일반,1,0,4,일반,7,4,8,6
+reef_oracle,VAN_EX1_508,성난비늘 수련사,기본,1,1,1,기본,1,1,2,0
+tide_caller,VAN_EX1_509,어인족 파도술사,희귀,1,1,2,희귀,1,1,2,0
+hungry_crab,VAN_NEW1_017,굶주린 게,영웅,1,1,2,영웅,1,1,2,0
+blood_corsair,VAN_NEW1_025,붉은해적단 바다사냥꾼,희귀,1,1,2,희귀,1,1,2,0
+river_lizard,VAN_CS2_120,강의 도마뱀,기본,2,2,3,기본,9,9,10,7
+frost_guard,VAN_CS2_121,서리 망령,기본,2,2,2,기본,8,6,7,6
+earth_mage,VAN_CS2_142,대지의 불꽃,기본,2,2,2,기본,2,2,2,0
+wolf,VAN_CS2_172,회색 늑대,기본,2,3,2,기본,5,6,5,3
+reef_charger,VAN_CS2_173,푸른아가미 전사,기본,2,2,1,기본,2,2,1,0
+silent_owl,VAN_CS2_203,무쇠부리 올빼미,일반,2,2,1,일반,2,2,1,0
+bloodmage_thalnos,VAN_EX1_012,우물 아래의 혈문지기,전설,2,1,1,전설,2,1,2,0
+junior_inventor,VAN_EX1_015,풋내기 기술자,기본,2,1,1,기본,2,1,1,0
+ancient_watcher,VAN_EX1_045,고대의 감시자,희귀,2,4,5,희귀,2,4,5,0
+young_brewer,VAN_EX1_049,젊은 양조사,일반,2,3,2,일반,2,3,2,0
+mana_addict,VAN_EX1_055,마나 중독자,희귀,2,1,3,희귀,2,1,3,0
+sun_protector,VAN_EX1_058,새벽 교대 파수병,희귀,2,2,3,일반,1,1,2,-1
+mad_alchemist,VAN_EX1_059,광기의 연금술사,희귀,2,2,2,일반,2,2,2,0
+rust_collector,VAN_EX1_066,고철 회수기,기본,2,3,2,기본,9,8,8,7
+tiny_summoner,VAN_EX1_076,자그마한 소환사,희귀,2,2,2,희귀,2,2,2,0
+chaos_bomber,VAN_EX1_082,수몰창고 발파공,일반,2,3,2,일반,2,3,2,0
+courier,VAN_EX1_096,망자의 수집가,일반,2,2,1,일반,2,2,1,0
+lorewalker_cho,VAN_EX1_100,메아리 필사관 초연,전설,2,0,4,전설,3,1,4,1
+pack_wolf,VAN_EX1_162,광포한 늑대 우두머리,일반,2,2,2,일반,2,2,2,0
+scarred_rager,VAN_EX1_393,상처눈 광전사,일반,2,2,3,희귀,1,1,3,-1
+reef_guard,VAN_EX1_506,멀록 바다사냥꾼,기본,2,2,1,기본,2,2,1,0
+nat_pagle,VAN_EX1_557,옛 보의 마지막 낚시꾼,전설,2,0,4,영웅,2,1,4,0
+tax_collector,VAN_EX1_616,마나 망령,희귀,2,2,2,희귀,2,2,2,0
+captains_parrot,VAN_NEW1_016,선장의 앵무새,영웅,2,1,1,영웅,2,1,2,0
+blood_raider,VAN_NEW1_018,붉은해적단 약탈자,일반,2,2,3,일반,2,2,3,0
+knife_juggler,VAN_NEW1_019,단검 곡예사,희귀,2,3,2,전설,2,3,2,0
+wild_pyromancer,VAN_NEW1_020,광기의 화염술사,희귀,2,3,2,희귀,2,3,2,0
+doomsayer,VAN_NEW1_021,파멸의 예언자,영웅,2,0,7,영웅,2,0,6,0
+faerie_drake,VAN_NEW1_023,요정용,일반,2,3,2,일반,2,3,2,0
+millhouse_manastorm,VAN_NEW1_029,맥문을 연 리오,전설,2,4,4,영웅,2,4,4,0
+master_smith,VAN_NEW1_037,검 제작의 대가,희귀,2,1,3,희귀,2,1,3,0
+field_medic,VAN_CS2_117,균열가의 치료사,일반,3,3,3,일반,3,3,3,0
+lava_rager,VAN_CS2_118,용암 정령,기본,3,5,1,기본,2,2,3,-1
+war_banner,VAN_CS2_122,공격대장,기본,3,2,2,기본,3,2,3,0
+swift_horse,VAN_CS2_124,해안의 습격자,기본,3,3,1,기본,3,3,1,0
+iron_bear,VAN_CS2_125,무쇠가죽 불곰,기본,3,3,3,기본,3,3,3,0
+silver_gorilla,VAN_CS2_127,룬등 돌격고릴라,기본,3,1,4,기본,3,1,3,0
+mountain_rifleman,VAN_CS2_141,산악 비룡,기본,3,2,2,기본,3,2,3,0
+injured_sword,VAN_CS2_181,가시길의 선발 검객,희귀,3,4,7,영웅,7,8,10,4
+boar_trapper,VAN_CS2_196,가시덩굴 사냥꾼,기본,3,2,3,기본,3,2,3,0
+big_game_hunter,VAN_EX1_005,변경의 거수 사냥꾼,영웅,3,4,2,영웅,8,6,6,5
+alarm_bot,VAN_EX1_006,노움 자동경보기,희귀,3,0,3,희귀,3,0,5,0
+pain_scholar,VAN_EX1_007,상흔 기록사,일반,3,1,3,영웅,4,2,5,1
+king_mukla,VAN_EX1_014,과실숲의 외눈왕,전설,3,5,5,영웅,4,6,5,1
+jungle_cat,VAN_EX1_017,밀림 표범,일반,3,4,2,일반,3,4,2,0
+dawn_cleric,VAN_EX1_019,무너진 태양 성직자,기본,3,3,2,기본,3,3,2,0
+scarlet_knight,VAN_EX1_020,진홍 비룡,일반,3,3,1,일반,3,3,1,0
+wind_farseer,VAN_EX1_021,협곡의 맞바람잡이,일반,3,2,3,일반,3,2,4,0
+quest_adventurer,VAN_EX1_044,퀘스트 중인 모험가,희귀,3,2,2,전설,3,2,3,0
+cold_oracle,VAN_EX1_050,시린빛 점쟁이,희귀,3,2,2,희귀,3,2,2,0
+tinkmaster_overspark,VAN_EX1_083,형틀장인 베르코,전설,3,3,3,전설,4,4,4,1
+crowd_recruiter,VAN_EX1_085,폐촌의 신호 조작공,희귀,3,3,3,희귀,7,5,6,4
+arcane_golem,VAN_EX1_089,갑문 축전 골렘,희귀,3,4,2,희귀,3,5,2,0
+demolisher,VAN_EX1_102,고갯길 낙석포,희귀,3,1,4,일반,8,6,8,5
+cold_seer,VAN_EX1_103,시린빛 예언자,희귀,3,2,3,영웅,3,2,3,0
+venom_snake,VAN_EX1_170,황제 코브라,희귀,3,2,3,희귀,1,1,1,-2
+tauren_guard,VAN_EX1_390,뿔투구 성문병,일반,3,2,3,희귀,3,2,3,0
+raging_wolf,VAN_EX1_412,흉포한 늑대인간,일반,3,3,3,일반,3,3,3,0
+murloc_warleader,VAN_EX1_507,어인족 전투대장,영웅,3,3,3,영웅,3,3,3,0
+harvest_golem,VAN_EX1_556,허수아비골렘,일반,3,2,3,희귀,3,2,3,0
+tower_mage,VAN_EX1_582,그물추 투척병,기본,3,1,4,기본,2,2,2,-1
+blood_knight,VAN_EX1_590,혈기사,영웅,3,3,3,전설,3,3,3,0
+imp_master,VAN_EX1_597,임프 소환사,희귀,3,1,5,일반,3,1,5,0
+southsea_captain,VAN_NEW1_027,남쪽바다 선장,영웅,3,3,3,영웅,3,3,3,0
+battle_watcher,VAN_tt_004,굶주린 식인 구울,일반,3,2,3,희귀,3,2,3,0
+oasis_turtle,VAN_CS2_119,오아시스 무쇠턱거북,기본,4,2,7,기본,4,2,7,0
+citadel_knight,VAN_CS2_131,망령 기사,기본,4,2,5,기본,4,2,5,0
+senior_inventor,VAN_CS2_147,노움 발명가,기본,4,2,4,기본,4,2,4,0
+citadel_guard,VAN_CS2_179,센진 방패대가,기본,4,3,5,기본,4,3,5,0
+snow_brute,VAN_CS2_182,설산 정령,기본,4,4,5,기본,4,4,5,0
+cave_mage,VAN_CS2_197,오우거 마법사,기본,4,4,4,기본,4,3,5,0
+crystal_sentinel,VAN_EX1_023,서리유리 수호병,일반,4,3,3,일반,4,3,3,0
+clockwork_smith,VAN_EX1_025,기계용 정비사,기본,4,2,4,기본,8,5,6,4
+twilight_drake,VAN_EX1_043,황혼의 비룡,희귀,4,4,1,희귀,4,4,1,0
+iron_dwarf,VAN_EX1_046,검은무쇠 드워프,일반,4,4,4,일반,4,4,4,0
+spell_breaker,VAN_EX1_048,주문파괴자,일반,4,4,3,일반,4,4,3,0
+old_brewer,VAN_EX1_057,고대의 양조사,일반,4,5,4,희귀,4,4,5,0
+old_murk_eye,VAN_EX1_062,갯골의 늙은 거먹눈,전설,4,2,4,전설,4,2,4,0
+banner_captain,VAN_EX1_093,망루의 삼열대장,희귀,4,2,3,영웅,4,2,3,0
+leeroy_jenkins,VAN_EX1_116,알둥지를 깨운 돌격수,전설,4,6,2,영웅,5,5,4,1
+stone_warden,VAN_EX1_396,바위의 감시령,일반,4,1,7,일반,4,2,7,0
+ancient_mage,VAN_EX1_584,고대의 마법사,희귀,4,2,5,희귀,8,6,7,4
+cult_master,VAN_EX1_595,이교도 지도자,일반,4,4,2,희귀,4,3,4,0
+blade_raider,VAN_NEW1_022,공포의 해적,일반,4,3,3,일반,4,3,4,0
+violet_teacher,VAN_NEW1_026,발자국 학교의 교사,희귀,4,3,5,영웅,4,3,5,0
+fen_creeper,VAN_CS1_069,늪지 비룡,일반,5,3,6,일반,3,1,6,-2
+peak_commando,VAN_CS2_150,고산의 화염룡,기본,5,4,2,기본,5,4,4,0
+silver_knight,VAN_CS2_151,들길의 순회 기사,일반,5,4,4,일반,9,6,7,4
+port_guard,VAN_CS2_187,항구의 방패 선원,기본,5,5,4,기본,5,4,5,0
+weapon_smith,VAN_CS2_221,원한 맺힌 대장장이,일반,5,4,6,영웅,3,2,4,-2
+frost_commander,VAN_CS2_226,서리늑대 전쟁군주,기본,5,4,4,기본,5,4,4,0
+venture_merc,VAN_CS2_227,고갯길 통행세 징수인,일반,5,7,6,일반,5,7,6,0
+moon_healer,VAN_DS1_055,어둠비늘 치유사,기본,5,4,5,기본,5,4,5,0
+jungle_tiger,VAN_EX1_028,가시덤불 호랑이,일반,5,5,5,일반,5,5,5,0
+auctioneer,VAN_EX1_095,광석 계량소의 경매인,희귀,5,4,4,희귀,6,4,4,1
+abomination,VAN_EX1_097,누더기골렘,희귀,5,4,4,희귀,5,4,4,0
+azure_drake,VAN_EX1_284,하늘빛 비룡,희귀,5,4,4,희귀,5,4,4,0
+arena_berserker,VAN_EX1_399,구루바시 광전사,기본,5,2,7,기본,6,3,8,1
+harrison_jones,VAN_EX1_558,인양감정사 로엔,전설,5,5,4,영웅,5,4,5,0
+faceless_manipulator,VAN_EX1_564,봉인실의 모방자,영웅,5,3,3,영웅,5,3,4,0
+shadow_blade,VAN_EX1_593,묘역의 칼잡이,기본,5,4,4,기본,5,4,4,0
+captain_greenskin,VAN_NEW1_024,녹청항의 칼장이 선장,전설,5,5,4,희귀,5,4,5,0
+stampede_kodo,VAN_NEW1_041,숲길을 여는 코도,희귀,5,3,5,희귀,7,6,7,2
+elite_tauren_chieftain,VAN_PRO_001,밀밭 장날의 북지기,전설,5,5,5,희귀,5,4,5,0
+high_mage,VAN_CS2_155,대마법사,기본,6,4,7,기본,6,4,8,0
+arena_master,VAN_CS2_162,묘역의 투사,기본,6,6,5,기본,6,5,6,0
+ogre,VAN_CS2_200,동굴 거인,기본,6,6,7,기본,6,6,7,0
+rocket_raider,VAN_CS2_213,못 말리는 로켓병,기본,6,5,2,기본,6,5,2,0
+the_black_knight,VAN_EX1_002,흑기사,전설,6,4,5,영웅,6,4,5,0
+sylvanas_windrunner,VAN_EX1_016,빈집의 주인 세이라,전설,6,5,5,영웅,6,4,6,0
+sun_walker,VAN_EX1_032,태양길잡이,희귀,6,4,5,일반,6,4,5,0
+wind_harpy,VAN_EX1_033,성난바람 하피,일반,6,4,5,일반,6,4,6,0
+silver_champion,VAN_EX1_067,서리능선 기병대장,희귀,6,4,2,희귀,6,4,2,0
+cairne_bloodhoof,VAN_EX1_110,두 세대의 길지기 아람,전설,6,4,5,전설,5,4,6,-1
+gelbin_mekkatorque,VAN_EX1_112,갱도 발명가 모란,전설,6,6,6,영웅,6,5,6,0
+frost_elemental,VAN_EX1_283,냉기 정령,일반,6,5,5,일반,6,5,5,0
+the_beast,VAN_EX1_577,덫사냥꾼을 삼킨 짐승,전설,6,9,7,희귀,7,9,9,1
+moon_priestess,VAN_EX1_583,월정의 여사제,일반,6,5,4,일반,6,5,6,0
+illidan_stormrage,VAN_EX1_614,불씨지기 자르엔,전설,6,7,5,전설,6,6,6,0
+hogger,VAN_NEW1_040,둑길의 놀 두목,전설,6,4,4,희귀,5,4,5,-1
+raven_assassin,VAN_CS2_161,침수회랑의 잠복자,희귀,7,7,5,일반,7,7,6,0
+war_construct,VAN_CS2_186,전쟁 골렘,기본,7,7,7,기본,7,6,6,0
+core_hound,VAN_CS2_201,심장부 사냥개,기본,7,9,5,기본,7,7,6,0
+citadel_champion,VAN_CS2_222,스톰윈드 용사,기본,7,6,6,기본,7,5,6,0
+baron_geddon,VAN_EX1_249,노심의 주인 붉은맥,전설,7,7,5,전설,6,5,6,-1
+ragnaros,VAN_EX1_298,봉인 화물의 잔화왕,전설,8,8,8,전설,7,7,8,-1
+gruul,VAN_NEW1_038,탈피석 거인 우람,전설,8,7,7,희귀,8,7,8,0
+alexstrasza,VAN_EX1_561,숨결의 계량자 아라,전설,9,8,8,전설,1,1,3,-8
+onyxia,VAN_EX1_562,골짜기 어미 네라,전설,9,8,8,영웅,9,7,8,0
+malygos,VAN_EX1_563,극광룡 이스렌,전설,9,4,12,전설,9,5,10,0
+ysera,VAN_EX1_572,꿈숲의 숨결 세이란,전설,9,4,12,영웅,9,5,10,0
+sea_giant,VAN_EX1_586,바다 거인,영웅,10,8,8,영웅,10,8,8,0
+deathwing,VAN_NEW1_030,마지막 봉인의 파열룡,전설,10,12,12,전설,10,10,10,0
+mountain_giant,VAN_EX1_105,산악 거인,영웅,12,8,8,영웅,10,8,8,-2
+molten_giant,VAN_EX1_620,용암 거인,영웅,20,8,8,영웅,18,8,8,-2
