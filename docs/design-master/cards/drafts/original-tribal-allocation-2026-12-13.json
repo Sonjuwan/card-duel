@@ -1,0 +1,1339 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "Existing tribe counts from recorded Wayrune data, not verified original or final. Unknown includes spells and weapons. New neutral assignments are proposals, including 6 previously approved cards whose tribe approval is not established. Class assignments only explicit stat labels. No token counts or simulation.",
+  "existing": {
+    "elemental": {
+      "neutral": 12,
+      "class": 12
+    },
+    "beast": {
+      "neutral": 27,
+      "class": 6
+    },
+    "undead": {
+      "neutral": 13,
+      "class": 5
+    },
+    "pirate": {
+      "neutral": 8,
+      "class": 5
+    },
+    "dragon": {
+      "neutral": 13,
+      "class": 5
+    },
+    "murloc": {
+      "neutral": 11,
+      "class": 1
+    },
+    "mech": {
+      "neutral": 9,
+      "class": 0
+    },
+    "demon": {
+      "neutral": 1,
+      "class": 10
+    },
+    "totem": {
+      "neutral": 0,
+      "class": 2
+    }
+  },
+  "unknown": 172,
+  "counts": {
+    "elemental": {
+      "neutral": 6,
+      "class": 3
+    },
+    "dragon": {
+      "neutral": 6,
+      "class": 0
+    },
+    "demon": {
+      "neutral": 3,
+      "class": 3
+    },
+    "mech": {
+      "neutral": 5,
+      "class": 0
+    },
+    "undead": {
+      "neutral": 6,
+      "class": 0
+    },
+    "pirate": {
+      "neutral": 4,
+      "class": 0
+    },
+    "murloc": {
+      "neutral": 4,
+      "class": 0
+    },
+    "beast": {
+      "neutral": 6,
+      "class": 1
+    },
+    "totem": {
+      "neutral": 1,
+      "class": 1
+    }
+  },
+  "cards": [
+    {
+      "id": "draft_neutral_1",
+      "name": "변방의 처형인",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "9/3"
+    },
+    {
+      "id": "draft_neutral_2",
+      "name": "분열석 거인",
+      "class": "neutral",
+      "tribe": "elemental",
+      "cost": 7,
+      "stats": "4/5"
+    },
+    {
+      "id": "draft_neutral_3",
+      "name": "고산의 거대용",
+      "class": "neutral",
+      "tribe": "dragon",
+      "cost": 8,
+      "stats": "8/9"
+    },
+    {
+      "id": "draft_neutral_4",
+      "name": "성역의 수호자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 8,
+      "stats": "5/8"
+    },
+    {
+      "id": "draft_neutral_5",
+      "name": "성채 파괴자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "7/7"
+    },
+    {
+      "id": "draft_neutral_6",
+      "name": "봉인에서 풀려난 자",
+      "class": "neutral",
+      "tribe": "demon",
+      "cost": 9,
+      "stats": "12/12"
+    },
+    {
+      "id": "draft_neutral_7",
+      "name": "성문 정찰병",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_8",
+      "name": "고독한 검객",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "class": "neutral",
+      "tribe": "elemental",
+      "cost": 1,
+      "stats": "2/2"
+    },
+    {
+      "id": "draft_neutral_11",
+      "name": "비늘 수호자",
+      "class": "neutral",
+      "tribe": "dragon",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "class": "neutral",
+      "tribe": "mech",
+      "cost": 1,
+      "stats": "0/2"
+    },
+    {
+      "id": "draft_neutral_13",
+      "name": "마력의 수련생",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "class": "neutral",
+      "tribe": "undead",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "class": "neutral",
+      "tribe": "demon",
+      "cost": 1,
+      "stats": "3/1"
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "0/3"
+    },
+    {
+      "id": "draft_neutral_17",
+      "name": "마나 기생충",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_18",
+      "name": "거울 정령",
+      "class": "neutral",
+      "tribe": "elemental",
+      "cost": 1,
+      "stats": "0/1"
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "class": "neutral",
+      "tribe": "pirate",
+      "cost": 1,
+      "stats": "2/1"
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "class": "neutral",
+      "tribe": "elemental",
+      "cost": 1,
+      "stats": "0/2"
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "class": "neutral",
+      "tribe": "dragon",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "class": "neutral",
+      "tribe": "undead",
+      "cost": 1,
+      "stats": "1/1"
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "class": "neutral",
+      "tribe": "undead",
+      "cost": 1,
+      "stats": "1/2"
+    },
+    {
+      "id": "draft_neutral_25",
+      "name": "첫 번째 파수령",
+      "class": "neutral",
+      "tribe": "elemental",
+      "cost": 1,
+      "stats": "0/3"
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "class": "neutral",
+      "tribe": "murloc",
+      "cost": 2,
+      "stats": "2/1"
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "class": "neutral",
+      "tribe": "mech",
+      "cost": 2,
+      "stats": "2/2"
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "2/3"
+    },
+    {
+      "id": "draft_neutral_29",
+      "name": "성난비늘 투사",
+      "class": "neutral",
+      "tribe": "murloc",
+      "cost": 2,
+      "stats": "3/2"
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "class": "neutral",
+      "tribe": "pirate",
+      "cost": 2,
+      "stats": "2/2"
+    },
+    {
+      "id": "draft_neutral_31",
+      "name": "봉인술사",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "2/2"
+    },
+    {
+      "id": "draft_neutral_32",
+      "name": "마력의 흡수자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "2/3"
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "class": "neutral",
+      "tribe": "undead",
+      "cost": 2,
+      "stats": "2/2"
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "class": "neutral",
+      "tribe": "beast",
+      "cost": 3,
+      "stats": "4/3"
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "3/3"
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "2/3"
+    },
+    {
+      "id": "draft_neutral_37",
+      "name": "고대의 인형술사",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "3/3"
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "3/5"
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "class": "neutral",
+      "tribe": "beast",
+      "cost": 4,
+      "stats": "5/4"
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "class": "neutral",
+      "tribe": "murloc",
+      "cost": 4,
+      "stats": "3/4"
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "class": "neutral",
+      "tribe": "murloc",
+      "cost": 4,
+      "stats": "4/4"
+    },
+    {
+      "id": "draft_neutral_42",
+      "name": "잊힌 제단의 수호자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "3/4"
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "class": "neutral",
+      "tribe": "undead",
+      "cost": 4,
+      "stats": "3/2"
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "4/4"
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "class": "neutral",
+      "tribe": "mech",
+      "cost": 4,
+      "stats": "4/4"
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "4/4"
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "3/5"
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "4/5"
+    },
+    {
+      "id": "draft_neutral_49",
+      "name": "망각의 주술사",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "3/4"
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "class": "neutral",
+      "tribe": "mech",
+      "cost": 5,
+      "stats": "4/5"
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "class": "neutral",
+      "tribe": "pirate",
+      "cost": 5,
+      "stats": "4/6"
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "class": "neutral",
+      "tribe": "pirate",
+      "cost": 5,
+      "stats": "4/5"
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "class": "neutral",
+      "tribe": "elemental",
+      "cost": 6,
+      "stats": "4/7"
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "class": "neutral",
+      "tribe": "beast",
+      "cost": 6,
+      "stats": "5/6"
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "class": "neutral",
+      "tribe": "beast",
+      "cost": 7,
+      "stats": "7/7"
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "5/7"
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "10/10"
+    },
+    {
+      "id": "draft_neutral_58",
+      "name": "심연의 거울",
+      "class": "neutral",
+      "tribe": "totem",
+      "cost": 7,
+      "stats": "5/7"
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "class": "neutral",
+      "tribe": "undead",
+      "cost": 7,
+      "stats": "5/4"
+    },
+    {
+      "id": "draft_neutral_60",
+      "name": "백야의 기사 라헨",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "6/7"
+    },
+    {
+      "id": "draft_neutral_61",
+      "name": "폭풍의 지휘관 카르온",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "6/6"
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "class": "neutral",
+      "tribe": "beast",
+      "cost": 8,
+      "stats": "8/8"
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "class": "neutral",
+      "tribe": "mech",
+      "cost": 8,
+      "stats": "6/7"
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 8,
+      "stats": "8/8"
+    },
+    {
+      "id": "draft_neutral_65",
+      "name": "폐허의 수집가",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 8,
+      "stats": "5/6"
+    },
+    {
+      "id": "draft_neutral_66",
+      "name": "고대의 폭풍룡",
+      "class": "neutral",
+      "tribe": "dragon",
+      "cost": 8,
+      "stats": "6/6"
+    },
+    {
+      "id": "draft_neutral_67",
+      "name": "심연의 포식자",
+      "class": "neutral",
+      "tribe": "demon",
+      "cost": 8,
+      "stats": "10/10"
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 8,
+      "stats": "5/7"
+    },
+    {
+      "id": "draft_neutral_69",
+      "name": "시간의 감시자 에온",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 8,
+      "stats": "5/5"
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "5/10"
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "class": "neutral",
+      "tribe": "dragon",
+      "cost": 9,
+      "stats": "9/10"
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "class": "neutral",
+      "tribe": "beast",
+      "cost": 9,
+      "stats": "8/8"
+    },
+    {
+      "id": "draft_neutral_73",
+      "name": "고대 왕국의 수호병",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "8/9"
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "6/6"
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "class": "neutral",
+      "tribe": "dragon",
+      "cost": 9,
+      "stats": "7/8"
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "class": "neutral",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "8/8"
+    },
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 3/3"
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "하수인 5/6"
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 4/4"
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 3/3"
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "하수인 6/6"
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "class": "warrior",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "하수인 7/9"
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "class": "shaman",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "class": "shaman",
+      "tribe": "elemental",
+      "cost": 3,
+      "stats": "하수인 3/4 정령"
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "class": "shaman",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "하수인 4/6"
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "class": "shaman",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "class": "shaman",
+      "tribe": "totem",
+      "cost": 2,
+      "stats": "하수인 0/3 토템"
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "class": "shaman",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "무기 3/3"
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "class": "shaman",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "class": "shaman",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "class": "shaman",
+      "tribe": "elemental",
+      "cost": 8,
+      "stats": "하수인 6/8 정령"
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 4/2"
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 4/3"
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 4/4"
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "무기 2/2"
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "하수인 4/5"
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "class": "rogue",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "하수인 5/6"
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "하수인 2/2"
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 3/4"
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "비밀"
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 3/3"
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "무기 3/3"
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "class": "paladin",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "하수인 5/7"
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "class": "hunter",
+      "tribe": "beast",
+      "cost": 2,
+      "stats": "하수인 2/2 야수"
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 3/3"
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "비밀"
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 3/3"
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "무기 3/2"
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "class": "hunter",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "하수인 5/6"
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 3/4"
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "하수인 5/7"
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "class": "druid",
+      "tribe": "elemental",
+      "cost": 4,
+      "stats": "하수인 3/5 정령"
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "class": "druid",
+      "tribe": "none",
+      "cost": 9,
+      "stats": "하수인 7/9"
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "class": "warlock",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "class": "warlock",
+      "tribe": "demon",
+      "cost": 2,
+      "stats": "하수인 3/3 악마"
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "class": "warlock",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 4/4"
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "class": "warlock",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "class": "warlock",
+      "tribe": "demon",
+      "cost": 3,
+      "stats": "하수인 3/4 악마"
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "class": "warlock",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 2/4"
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "class": "warlock",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "class": "warlock",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "class": "warlock",
+      "tribe": "demon",
+      "cost": 8,
+      "stats": "하수인 7/8 악마"
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "하수인 2/3"
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 3/5"
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "비밀"
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 3/3"
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 5,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "class": "mage",
+      "tribe": "none",
+      "cost": 8,
+      "stats": "하수인 6/7"
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 2,
+      "stats": "하수인 2/3"
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 4,
+      "stats": "하수인 3/5"
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 1,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "하수인 2/4"
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 3,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 6,
+      "stats": "주문"
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "class": "priest",
+      "tribe": "none",
+      "cost": 7,
+      "stats": "하수인 4/8"
+    }
+  ]
+}
