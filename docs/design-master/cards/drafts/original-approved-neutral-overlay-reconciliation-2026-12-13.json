@@ -1,0 +1,109 @@
+{
+  "status": "APPROVED_SOURCE_RECONCILIATION",
+  "sources": [
+    "original-restart-round1-2026-12-13.md",
+    "original-restart-round2-2026-12-13.md",
+    "original-restart-neutral-final-2026-12-13.md"
+  ],
+  "notes": "Latest explicit approval documents say other earlier approvals remain. Seven omitted stats restored in overlay only; no game changes. Source effect verification separate. Peak commando 4/3 vs round1 4/4 requires later decision trace; not changed here.",
+  "rows": [
+    {
+      "id": "reef_oracle",
+      "name": "성난비늘 수련사",
+      "before": {
+        "cost": 1,
+        "stats": "1/1",
+        "effect": "다른 모든 멀록 공격력 +1"
+      },
+      "approved": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "다른 모든 멀록 공격력 +1"
+      }
+    },
+    {
+      "id": "frost_guard",
+      "name": "서리 망령",
+      "before": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "도발"
+      },
+      "approved": {
+        "cost": 2,
+        "stats": "2/3",
+        "effect": "도발"
+      }
+    },
+    {
+      "id": "frost_commander",
+      "name": "서리늑대 전쟁군주",
+      "before": {
+        "cost": 5,
+        "stats": "4/4",
+        "effect": "전함: 다른 아군 하수인마다 +1/+1"
+      },
+      "approved": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "전함: 다른 아군 하수인마다 +1/+1"
+      }
+    },
+    {
+      "id": "crystal_sentinel",
+      "name": "서리유리 수호병",
+      "before": {
+        "cost": 4,
+        "stats": "3/3",
+        "effect": "천상의 보호막"
+      },
+      "approved": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "천상의 보호막"
+      }
+    },
+    {
+      "id": "venture_merc",
+      "name": "고갯길 통행세 징수인",
+      "before": {
+        "cost": 5,
+        "stats": "7/6",
+        "effect": "내 하수인 비용 +3"
+      },
+      "approved": {
+        "cost": 5,
+        "stats": "8/7",
+        "effect": "내 하수인 비용 +3"
+      }
+    },
+    {
+      "id": "high_mage",
+      "name": "대마법사",
+      "before": {
+        "cost": 6,
+        "stats": "4/7",
+        "effect": "주문 공격력 +1"
+      },
+      "approved": {
+        "cost": 6,
+        "stats": "4/8",
+        "effect": "주문 공격력 +1"
+      }
+    },
+    {
+      "id": "the_beast",
+      "name": "덫사냥꾼을 삼킨 짐승",
+      "before": {
+        "cost": 6,
+        "stats": "9/7",
+        "effect": "죽메: 상대에게 3/3 핀클 소환"
+      },
+      "approved": {
+        "cost": 6,
+        "stats": "10/8",
+        "effect": "죽메: 상대에게 3/3 핀클 소환"
+      }
+    }
+  ]
+}
