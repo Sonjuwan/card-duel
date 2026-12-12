@@ -135,6 +135,90 @@
       "D480",
       "D486"
     ],
-    "pending": "구간별 목표 장수·비율과 개별 카드 이동은 미확정이다."
+    "pending": "D489에서 공용 기본판 개별 변경과 결과 장수를 확정했다. 출시 검증 및 남은 역전 구간은 별도로 검토한다."
+  },
+  "approvedNeutralReference": {
+    "decisionId": "D489",
+    "status": "APPROVED_DESIGN",
+    "reference": "cards/d489-neutral-card-patch.json",
+    "normalizedCostRange": [
+      1,
+      9
+    ],
+    "referenceDenominator": 185,
+    "rarityOrder": [
+      "basic",
+      "common",
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "cellNumerators": [
+      [
+        7,
+        7,
+        5,
+        2,
+        3
+      ],
+      [
+        7,
+        9,
+        6,
+        4,
+        3
+      ],
+      [
+        7,
+        9,
+        6,
+        4,
+        3
+      ],
+      [
+        7,
+        7,
+        4,
+        4,
+        2
+      ],
+      [
+        8,
+        7,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        6,
+        3,
+        3,
+        2
+      ],
+      [
+        4,
+        3,
+        3,
+        1,
+        1
+      ],
+      [
+        4,
+        3,
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        3,
+        1,
+        2,
+        1
+      ]
+    ],
+    "totalNeutral": 189,
+    "scope": "기본 포함 공용 수집 카드. 최초 2·3코 55종과 7·8코 26종이던 통합 시안을 각각 58종과 23종으로 조정했다. 확장팩은 세트 규모·역할에 맞춰 비교하며 0코와 10코 이상은 별도 집계한다."
   }
 }

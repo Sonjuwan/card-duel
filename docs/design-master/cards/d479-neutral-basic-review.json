@@ -104,6 +104,11 @@
   "followup": {
     "decisionId": "D480",
     "status": "이전 30장 구성안 철회. 수량표는 미확정 예시로 보존. 현행 카드·지역 보상 배치는 유지.",
-    "reference": "cards/d480-neutral-identity-review.json"
+    "reference": "cards/d480-neutral-identity-review.json",
+    "latestApprovedRoster": {
+      "decisionId": "D489",
+      "doc": "cards/d489-neutral-card-patch.json",
+      "scope": "D479 당시 가정과 구분되는 승인 기본판 공용 189종 패치."
+    }
   }
 }

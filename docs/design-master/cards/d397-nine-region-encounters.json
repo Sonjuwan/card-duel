@@ -3757,5 +3757,10 @@
       "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
       "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
     }
+  },
+  "approvedSlotOverlay": {
+    "decisionId": "D489",
+    "reference": "cards/d489-neutral-card-patch.json",
+    "rule": "지역 카드의 최신 희귀도 배치는 D489 approvedRegionalSlots를 사용한다. 이 파일의 slots는 공개 v0.412.0 기준으로 보존한다."
   }
 }

@@ -3632,5 +3632,10 @@
       "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
       "evidence": "verification/2026-12-11/v0412-card-growth/README.md"
     }
+  },
+  "approvedRewardOverlay": {
+    "decisionId": "D489",
+    "reference": "cards/d489-neutral-card-patch.json",
+    "rule": "조우·보상 ID와 역할을 유지하며 최신 희귀도·편입 제한은 D489의 지역 슬롯과 교체 대상 목록을 따른다."
   }
 }

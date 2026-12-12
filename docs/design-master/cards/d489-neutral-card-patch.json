@@ -1,0 +1,1331 @@
+{
+  "decisionId": "D489",
+  "taskId": "T217",
+  "status": "CONFIRMED",
+  "implementation": "REQUESTED",
+  "approvedOn": "2026-12-12",
+  "baseline": {
+    "branch": "release/v0.412.0",
+    "commit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+    "catalog": "data/cards/v0.41.0.json",
+    "activeIds": "verification/t177-pool-audit/403-cards.csv",
+    "designParent": "dd53c644e91ea950f1a9c92346e2e42231412851"
+  },
+  "scope": "최신 공용 1·2차 통합안과 D488 뒤의 마지막 세 카드 수정. 두 전설 교환도 포함한다. D480의 폐기안과 D486의 철회 직업 카드는 제외한다.",
+  "precedence": "기존 ID는 변경 목록의 최종 비용·희귀도·공체·본문을 사용한다. 종족과 그 밖의 현행 특성은 보존한다. 이전 시안에서 빠진 효과는 함께 적용하지 않는다. 신규 공용 기본 11종은 기본 카드 초기 지급 규칙을 따른다.",
+  "changes": [
+    {
+      "id": "scarlet_knight",
+      "before": {
+        "name": "진홍 비룡",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "dragon",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 3,
+        "health": 2,
+        "description": "천상의 보호막."
+      },
+      "after": {
+        "name": "진홍 비룡",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "dragon",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 3,
+        "health": 1,
+        "description": "천상의 보호막."
+      }
+    },
+    {
+      "id": "crystal_sentinel",
+      "before": {
+        "name": "서리유리 수호병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "description": "천상의 보호막."
+      },
+      "after": {
+        "name": "서리유리 수호병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 4,
+        "attack": 3,
+        "health": 3,
+        "description": "천상의 보호막."
+      }
+    },
+    {
+      "id": "silver_champion",
+      "before": {
+        "name": "서리능선 기병대장",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 6,
+        "attack": 4,
+        "health": 4,
+        "description": "돌진, 천상의 보호막."
+      },
+      "after": {
+        "name": "서리능선 기병대장",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 6,
+        "attack": 4,
+        "health": 2,
+        "description": "돌진, 천상의 보호막."
+      }
+    },
+    {
+      "id": "chaos_bomber",
+      "before": {
+        "name": "수몰창고 발파공",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 4,
+        "health": 4,
+        "description": "전투의 함성: 무작위 적 하수인들에게 피해 1을 네 번 나누어 줍니다."
+      },
+      "after": {
+        "name": "수몰창고 발파공",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 2,
+        "attack": 3,
+        "health": 2,
+        "description": "전투의 함성: 무작위 캐릭터 하나에게 피해를 1 줍니다. 네 번 반복합니다."
+      }
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "before": {
+        "name": "여울뿔 사슴",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "beast",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 5,
+        "health": 5,
+        "description": "속공."
+      },
+      "after": {
+        "name": "여울뿔 사슴",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "beast",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 7,
+        "health": 5,
+        "description": "속공. 전투의 함성: 상대 손에서 무작위 하수인 하나를 상대 전장에 소환합니다."
+      }
+    },
+    {
+      "id": "wr1_ember_carrier",
+      "before": {
+        "name": "잔불 등짐거인",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 8,
+        "attack": 8,
+        "health": 7,
+        "description": "전투의 함성: 적 하수인 하나에게 피해를 3 줍니다."
+      },
+      "after": {
+        "name": "잔불 등짐거인",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 8,
+        "attack": 8,
+        "health": 7,
+        "description": "전투의 함성: 적 하수인 하나에게 피해를 6 주고, 내 영웅에게 피해를 4 줍니다."
+      }
+    },
+    {
+      "id": "king_mukla",
+      "before": {
+        "name": "과실숲의 외눈왕",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "beast",
+        "rarity": "epic",
+        "cost": 4,
+        "attack": 5,
+        "health": 5,
+        "description": "전투의 함성: 상대 손에 바나나 두 개 추가."
+      },
+      "after": {
+        "name": "과실숲의 외눈왕",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "beast",
+        "rarity": "epic",
+        "cost": 4,
+        "attack": 6,
+        "health": 5,
+        "description": "전투의 함성: 상대 손에 바나나 두 개 추가."
+      }
+    },
+    {
+      "id": "arcane_golem",
+      "before": {
+        "name": "갑문 축전 골렘",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "rare",
+        "cost": 9,
+        "attack": 8,
+        "health": 9,
+        "description": "속공. 전투의 함성: 상대에게 빈 마나 수정 하나를 줍니다."
+      },
+      "after": {
+        "name": "갑문 축전 골렘",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "rare",
+        "cost": 3,
+        "attack": 5,
+        "health": 2,
+        "description": "돌진. 전투의 함성: 상대에게 빈 마나 수정 하나를 줍니다."
+      }
+    },
+    {
+      "id": "lava_rager",
+      "before": {
+        "name": "용암 정령",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "elemental",
+        "rarity": "basic",
+        "cost": 3,
+        "attack": 5,
+        "health": 2,
+        "description": ""
+      },
+      "after": {
+        "name": "용암 정령",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "elemental",
+        "rarity": "basic",
+        "cost": 2,
+        "attack": 2,
+        "health": 3,
+        "description": "피해를 입지 않은 적 하수인을 공격하는 동안 공격력 +1."
+      }
+    },
+    {
+      "id": "tower_mage",
+      "before": {
+        "name": "그물추 투척병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "basic",
+        "cost": 3,
+        "attack": 2,
+        "health": 4,
+        "description": "전투의 함성: 적 하수인 하나의 공격력을 2 낮춥니다."
+      },
+      "after": {
+        "name": "그물추 투척병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "basic",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "description": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 포박합니다."
+      }
+    },
+    {
+      "id": "arena_berserker",
+      "before": {
+        "name": "구루바시 광전사",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "basic",
+        "cost": 5,
+        "attack": 2,
+        "health": 7,
+        "description": "피해를 입고 살아남으면 공격력 +3."
+      },
+      "after": {
+        "name": "구루바시 광전사",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "basic",
+        "cost": 6,
+        "attack": 3,
+        "health": 8,
+        "description": "피해를 입고 살아남으면 공격력 +3."
+      }
+    },
+    {
+      "id": "wr1_flint_diver",
+      "before": {
+        "name": "부싯돌 잠수부",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "murloc",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 4,
+        "health": 5,
+        "description": "전투의 함성: 적 하수인 하나에게 피해를 2 줍니다."
+      },
+      "after": {
+        "name": "부싯돌 잠수부",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "murloc",
+        "rarity": "common",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 이미 피해를 입은 적 하수인 하나에게 피해를 1 줍니다."
+      }
+    },
+    {
+      "id": "fen_creeper",
+      "before": {
+        "name": "늪지 비룡",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "dragon",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 3,
+        "health": 7,
+        "description": "도발"
+      },
+      "after": {
+        "name": "늪지 비룡",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "dragon",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 1,
+        "health": 6,
+        "description": "도발"
+      }
+    },
+    {
+      "id": "silver_knight",
+      "before": {
+        "name": "들길의 순회 기사",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 4,
+        "health": 4,
+        "description": "전함: 2/2 종자 소환."
+      },
+      "after": {
+        "name": "들길의 순회 기사",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 9,
+        "attack": 6,
+        "health": 7,
+        "description": "전투의 함성: 도발 능력이 있는 2/2 종자 둘을 소환합니다."
+      }
+    },
+    {
+      "id": "weapon_smith",
+      "before": {
+        "name": "원한 맺힌 대장장이",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 5,
+        "attack": 4,
+        "health": 6,
+        "description": "격노: 내 무기 공격력 +2."
+      },
+      "after": {
+        "name": "원한 맺힌 대장장이",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "epic",
+        "cost": 3,
+        "attack": 2,
+        "health": 4,
+        "description": "피해를 입은 동안 내 무기의 공격력이 2 증가합니다."
+      }
+    },
+    {
+      "id": "big_game_hunter",
+      "before": {
+        "name": "변경의 거수 사냥꾼",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "epic",
+        "cost": 4,
+        "attack": 3,
+        "health": 3,
+        "description": "전투의 함성: 공격력이 7 이상인 하수인 하나를 처치합니다."
+      },
+      "after": {
+        "name": "변경의 거수 사냥꾼",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "epic",
+        "cost": 8,
+        "attack": 6,
+        "health": 6,
+        "description": "전투의 함성: 공격력이 7 이상인 하수인 하나를 처치합니다."
+      }
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "before": {
+        "name": "수문 충각기",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "common",
+        "cost": 7,
+        "attack": 7,
+        "health": 6,
+        "description": "속공."
+      },
+      "after": {
+        "name": "수문 충각기",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "common",
+        "cost": 2,
+        "attack": 3,
+        "health": 1,
+        "description": "속공."
+      }
+    },
+    {
+      "id": "secret_keeper",
+      "before": {
+        "name": "비밀지기",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "누구든 비밀을 설치하면 +1/+1."
+      },
+      "after": {
+        "name": "비밀지기",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "누구든 비밀을 설치하면 +1/+1."
+      }
+    },
+    {
+      "id": "wr1_marsh_back",
+      "before": {
+        "name": "늪등 큰거북",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "beast",
+        "rarity": "common",
+        "cost": 9,
+        "attack": 8,
+        "health": 10,
+        "description": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
+      },
+      "after": {
+        "name": "늪등 큰거북",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "beast",
+        "rarity": "rare",
+        "cost": 9,
+        "attack": 8,
+        "health": 10,
+        "description": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
+      }
+    },
+    {
+      "id": "young_priestess",
+      "before": {
+        "name": "젊은 여사제",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 1,
+        "attack": 2,
+        "health": 1,
+        "description": "내 턴 종료 시 다른 무작위 아군 생명력 +1."
+      },
+      "after": {
+        "name": "젊은 여사제",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 1,
+        "attack": 2,
+        "health": 1,
+        "description": "내 턴 종료 시 다른 무작위 아군 생명력 +1."
+      }
+    },
+    {
+      "id": "harvest_golem",
+      "before": {
+        "name": "허수아비골렘",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "description": "죽메: 2/1 손상 골렘 소환."
+      },
+      "after": {
+        "name": "허수아비골렘",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "rare",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "description": "죽메: 2/1 손상 골렘 소환."
+      }
+    },
+    {
+      "id": "sun_protector",
+      "before": {
+        "name": "새벽 교대 파수병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다."
+      },
+      "after": {
+        "name": "새벽 교대 파수병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다."
+      }
+    },
+    {
+      "id": "tauren_guard",
+      "before": {
+        "name": "뿔투구 성문병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "description": "도발. 격노: 공격력 +3."
+      },
+      "after": {
+        "name": "뿔투구 성문병",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "description": "도발. 격노: 공격력 +3."
+      }
+    },
+    {
+      "id": "mad_alchemist",
+      "before": {
+        "name": "광기의 연금술사",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "rare",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "description": "전함: 하수인 하나 공격력과 현재 생명력 맞교환."
+      },
+      "after": {
+        "name": "광기의 연금술사",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "common",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "description": "전함: 하수인 하나 공격력과 현재 생명력 맞교환."
+      }
+    },
+    {
+      "id": "battle_watcher",
+      "before": {
+        "name": "굶주린 식인 구울",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "undead",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "description": "하수인 사망마다 공격력 +1."
+      },
+      "after": {
+        "name": "굶주린 식인 구울",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "undead",
+        "rarity": "rare",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "description": "하수인 사망마다 공격력 +1."
+      }
+    },
+    {
+      "id": "alarm_bot",
+      "before": {
+        "name": "노움 자동경보기",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "epic",
+        "cost": 3,
+        "attack": 0,
+        "health": 5,
+        "description": "내 턴 시작 시 손패 무작위 하수인과 자리 교환."
+      },
+      "after": {
+        "name": "노움 자동경보기",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "mech",
+        "rarity": "rare",
+        "cost": 3,
+        "attack": 0,
+        "health": 5,
+        "description": "내 턴 시작 시 손패 무작위 하수인과 자리 교환."
+      }
+    },
+    {
+      "id": "leeroy_jenkins",
+      "before": {
+        "name": "알둥지를 깨운 돌격수",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "legendary",
+        "cost": 5,
+        "attack": 5,
+        "health": 4,
+        "description": "돌진. 전투의 함성: 상대편에 1/1 새끼용 둘 소환."
+      },
+      "after": {
+        "name": "알둥지를 깨운 돌격수",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "epic",
+        "cost": 5,
+        "attack": 5,
+        "health": 4,
+        "description": "돌진. 전투의 함성: 상대편에 1/1 새끼용 둘 소환."
+      }
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "before": {
+        "name": "여울 종잡이",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "epic",
+        "cost": 2,
+        "attack": 2,
+        "health": 3,
+        "description": "죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다."
+      },
+      "after": {
+        "name": "여울 종잡이",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "legendary",
+        "cost": 2,
+        "attack": 2,
+        "health": 3,
+        "description": "죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다."
+      }
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "before": {
+        "name": "빈집의 주인 세이라",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "undead",
+        "rarity": "legendary",
+        "cost": 6,
+        "attack": 4,
+        "health": 6,
+        "description": "죽음의 메아리: 무작위 적 하수인 하나 지배."
+      },
+      "after": {
+        "name": "빈집의 주인 세이라",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "undead",
+        "rarity": "epic",
+        "cost": 6,
+        "attack": 4,
+        "health": 6,
+        "description": "죽음의 메아리: 무작위 적 하수인 하나 지배."
+      }
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "before": {
+        "name": "등잔 심지꾼",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "epic",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다."
+      },
+      "after": {
+        "name": "등잔 심지꾼",
+        "class": "neutral",
+        "kind": "minion",
+        "tribe": "none",
+        "rarity": "legendary",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다."
+      }
+    }
+  ],
+  "newBasics": [
+    {
+      "id": "wr1_logbridge_sentry",
+      "name": "외나무다리 초병",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "description": "도발."
+    },
+    {
+      "id": "wr1_hillside_goat",
+      "name": "비탈길 산양",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "tribe": "beast",
+      "description": "속공."
+    },
+    {
+      "id": "wr1_apprentice_scrivener",
+      "name": "견습 필경사",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 1,
+      "attack": 1,
+      "health": 1,
+      "description": "전투의 함성: 내 덱 맨 위 카드를 보고, 원하면 맨 아래로 보냅니다."
+    },
+    {
+      "id": "wr1_pasture_herder",
+      "name": "방목지 목동",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "description": "전투의 함성: 다른 아군 야수 하나에게 생명력을 +1 부여합니다."
+    },
+    {
+      "id": "wr1_march_standard_bearer",
+      "name": "행군 기수",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 1,
+      "attack": 1,
+      "health": 2,
+      "description": "전투의 함성: 원하면 다른 아군 하수인 하나를 전장 맨 오른쪽으로 옮깁니다."
+    },
+    {
+      "id": "wr1_woodtrail_banner_bearer",
+      "name": "숲길 깃발수",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 4,
+      "attack": 3,
+      "health": 4,
+      "description": "전투의 함성: 이번 턴에 아군 하수인이 공격했다면 +1/+1을 얻습니다."
+    },
+    {
+      "id": "wr1_charcoal_kiln_warden",
+      "name": "숯가마 파수병",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 6,
+      "attack": 4,
+      "health": 7,
+      "description": "도발."
+    },
+    {
+      "id": "wr1_ledge_matriarch",
+      "name": "바위턱 어미산양",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 7,
+      "attack": 6,
+      "health": 7,
+      "tribe": "beast",
+      "description": "전투의 함성: 원하면 피해를 입은 다른 아군 하수인 하나를 내 손으로 돌려보냅니다."
+    },
+    {
+      "id": "wr1_chainbridge_gatekeeper",
+      "name": "사슬교 문지기",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 8,
+      "attack": 7,
+      "health": 8,
+      "description": "전투의 함성: 공격력이 5 이상인 적 하수인 하나를 포박합니다."
+    },
+    {
+      "id": "wr1_ferryway_rescue_ship",
+      "name": "나루길 구원선",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 9,
+      "attack": 7,
+      "health": 8,
+      "description": "전투의 함성: 내 손에서 비용이 2 이하인 하수인을 최대 둘 무작위로 소환합니다."
+    },
+    {
+      "id": "wr1_avalanche_waker",
+      "name": "눈사태를 깨운 거인",
+      "class": "neutral",
+      "rarity": "basic",
+      "kind": "minion",
+      "cost": 9,
+      "attack": 8,
+      "health": 9,
+      "description": "전투의 함성: 다른 모든 하수인에게 피해를 2 줍니다."
+    }
+  ],
+  "rules": {
+    "chaos_bomber": {
+      "hits": 4,
+      "damagePerHit": 1,
+      "randomTargets": "각 타격마다 양쪽 영웅과 살아 있는 양쪽 하수인 중 무작위 하나. 살아 있는 발파공 자신 포함.",
+      "ifBomberDies": "발파공이 죽어도 이미 시작한 전투의 함성은 남은 타격을 진행한다. 경기 종료는 공통 규칙을 따른다."
+    },
+    "binding": "그물추 투척병과 사슬교 문지기의 포박은 D481의 독립 상태다. 빙결 연계는 실제 빙결에만 적용한다.",
+    "silver_knight": "이 카드로 소환한 두 종자에게 도발을 적용한다. 다른 카드가 사용하는 기존 토큰의 정의는 보존한다.",
+    "summonFromHand": "여울뿔 사슴과 나루길 구원선은 손에서 소환한다. 하수인을 내는 동작이나 소환된 하수인의 전투의 함성을 발동시키지 않으며 빈 칸·유효한 손패 수를 따른다.",
+    "weapon_smith": "최종 효과는 피해를 입은 동안의 무기 공격력 증가. 내구도 증가 효과가 없다.",
+    "fen_creeper": "최종 효과는 도발. 용족 보유 시 방어도 증가 효과가 없다."
+  },
+  "keptCurrent": [
+    "frost_commander",
+    "venture_merc",
+    "millhouse_manastorm",
+    "elite_tauren_chieftain",
+    "illidan_stormrage",
+    "silver_squire",
+    "sun_walker",
+    "wr1_glass_wing"
+  ],
+  "distribution": {
+    "range": [
+      1,
+      9
+    ],
+    "rarityOrder": [
+      "basic",
+      "common",
+      "rare",
+      "epic",
+      "legendary"
+    ],
+    "rows": [
+      [
+        7,
+        7,
+        5,
+        2,
+        3
+      ],
+      [
+        7,
+        9,
+        6,
+        4,
+        3
+      ],
+      [
+        7,
+        9,
+        6,
+        4,
+        3
+      ],
+      [
+        7,
+        7,
+        4,
+        4,
+        2
+      ],
+      [
+        8,
+        7,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        6,
+        3,
+        3,
+        2
+      ],
+      [
+        4,
+        3,
+        3,
+        1,
+        1
+      ],
+      [
+        4,
+        3,
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        3,
+        1,
+        2,
+        1
+      ]
+    ],
+    "costTotals": [
+      24,
+      29,
+      29,
+      24,
+      25,
+      20,
+      12,
+      11,
+      11
+    ],
+    "rarityTotalsInRange": [
+      54,
+      54,
+      36,
+      24,
+      17
+    ],
+    "zeroCost": 0,
+    "cost10PlusByRarity": [
+      0,
+      0,
+      0,
+      3,
+      1
+    ],
+    "neutral": 189,
+    "classes": 225,
+    "totalCollectible": 414,
+    "regionalRewardIds": 135,
+    "classChanges": 0,
+    "remainingInversions": {
+      "acrossRarity": 4,
+      "downCost": 7
+    }
+  },
+  "regionalRaritySwaps": [
+    {
+      "regionId": "lost_trade",
+      "demoted": "secret_keeper",
+      "promoted": "wr1_marsh_back"
+    },
+    {
+      "regionId": "grassroad",
+      "demoted": "young_priestess",
+      "promoted": "harvest_golem"
+    },
+    {
+      "regionId": "north",
+      "demoted": "sun_protector",
+      "promoted": "tauren_guard"
+    },
+    {
+      "regionId": "abandoned",
+      "demoted": "mad_alchemist",
+      "promoted": "battle_watcher"
+    },
+    {
+      "regionId": "mountain_trade",
+      "demoted": "alarm_bot",
+      "promoted": "weapon_smith"
+    },
+    {
+      "regionId": "grassroad",
+      "demoted": "leeroy_jenkins",
+      "promoted": "wr1_toll_ringer"
+    },
+    {
+      "regionId": "abandoned",
+      "demoted": "sylvanas_windrunner",
+      "promoted": "wr1_lamp_keeper"
+    }
+  ],
+  "approvedRegionalSlots": {
+    "grassroad": {
+      "common": [
+        "silver_squire",
+        "young_brewer",
+        "wr1_ash_finch",
+        "wr1_reed_rope",
+        "silver_knight",
+        "young_priestess"
+      ],
+      "rare": [
+        "harvest_golem",
+        "angry_chicken",
+        "elite_tauren_chieftain",
+        "hogger"
+      ],
+      "epic": [
+        "light_warden",
+        "hungry_crab",
+        "leeroy_jenkins"
+      ],
+      "legendary": [
+        "wr1_toll_ringer",
+        "knife_juggler"
+      ]
+    },
+    "woodpath": {
+      "common": [
+        "pack_wolf",
+        "silent_owl",
+        "jungle_cat",
+        "jungle_tiger",
+        "wr1_reed_moth",
+        "wr1_ferry_elk"
+      ],
+      "rare": [
+        "venom_snake",
+        "stampede_kodo",
+        "tiny_summoner",
+        "the_beast"
+      ],
+      "epic": [
+        "king_mukla",
+        "injured_sword",
+        "ysera"
+      ],
+      "legendary": [
+        "cairne_bloodhoof",
+        "wr1_bell_hart"
+      ]
+    },
+    "mountain_trade": {
+      "common": [
+        "demolisher",
+        "venture_merc",
+        "iron_dwarf",
+        "wr1_kiln_guard",
+        "wr1_ridge_ox",
+        "wr1_chalk_warden"
+      ],
+      "rare": [
+        "auctioneer",
+        "master_smith",
+        "wr1_glass_wing",
+        "alarm_bot"
+      ],
+      "epic": [
+        "weapon_smith",
+        "mountain_giant",
+        "gelbin_mekkatorque"
+      ],
+      "legendary": [
+        "tinkmaster_overspark",
+        "baron_geddon"
+      ]
+    },
+    "coast": {
+      "common": [
+        "blade_raider",
+        "deckhand",
+        "blood_raider",
+        "wr1_shoal_runner",
+        "wr1_ford_smith",
+        "wr1_flint_diver"
+      ],
+      "rare": [
+        "cold_oracle",
+        "captain_greenskin",
+        "tide_caller",
+        "blood_corsair"
+      ],
+      "epic": [
+        "murloc_warleader",
+        "southsea_captain",
+        "cold_seer"
+      ],
+      "legendary": [
+        "old_murk_eye",
+        "wr1_ferry_roha"
+      ]
+    },
+    "abandoned": {
+      "common": [
+        "courier",
+        "wr1_weir_keeper",
+        "plague_gnome",
+        "heavy_shield",
+        "raging_wolf",
+        "mad_alchemist"
+      ],
+      "rare": [
+        "battle_watcher",
+        "abomination",
+        "tax_collector",
+        "crowd_recruiter"
+      ],
+      "epic": [
+        "pain_scholar",
+        "nat_pagle",
+        "sylvanas_windrunner"
+      ],
+      "legendary": [
+        "wr1_lamp_keeper",
+        "bloodmage_thalnos"
+      ]
+    },
+    "dragon_trail": {
+      "common": [
+        "fen_creeper",
+        "young_hawk",
+        "scarlet_knight",
+        "wind_farseer",
+        "faerie_drake",
+        "wr1_ember_carrier"
+      ],
+      "rare": [
+        "twilight_drake",
+        "azure_drake",
+        "ancient_mage",
+        "gruul"
+      ],
+      "epic": [
+        "onyxia",
+        "violet_teacher",
+        "millhouse_manastorm"
+      ],
+      "legendary": [
+        "alexstrasza",
+        "lorewalker_cho"
+      ]
+    },
+    "north": {
+      "common": [
+        "crystal_sentinel",
+        "sun_walker",
+        "harsh_sergeant",
+        "wind_harpy",
+        "frost_elemental",
+        "sun_protector"
+      ],
+      "rare": [
+        "tauren_guard",
+        "wr1_gate_winch",
+        "scarred_rager",
+        "silver_champion"
+      ],
+      "epic": [
+        "big_game_hunter",
+        "the_black_knight",
+        "banner_captain"
+      ],
+      "legendary": [
+        "blood_knight",
+        "malygos"
+      ]
+    },
+    "lost_trade": {
+      "common": [
+        "night_cat",
+        "chaos_bomber",
+        "raven_assassin",
+        "wr1_lock_bridge",
+        "wr1_sluice_ram",
+        "secret_keeper"
+      ],
+      "rare": [
+        "wr1_marsh_back",
+        "old_brewer",
+        "wr1_flood_scribe",
+        "arcane_golem"
+      ],
+      "epic": [
+        "sea_giant",
+        "captains_parrot",
+        "harrison_jones"
+      ],
+      "legendary": [
+        "quest_adventurer",
+        "ragnaros"
+      ]
+    },
+    "forbidden": {
+      "common": [
+        "field_medic",
+        "wisp",
+        "spell_breaker",
+        "stone_warden",
+        "moon_priestess",
+        "imp_master"
+      ],
+      "rare": [
+        "ancient_watcher",
+        "mana_addict",
+        "cult_master",
+        "wild_pyromancer"
+      ],
+      "epic": [
+        "doomsayer",
+        "faceless_manipulator",
+        "molten_giant"
+      ],
+      "legendary": [
+        "illidan_stormrage",
+        "deathwing"
+      ]
+    }
+  },
+  "encounterMigration": {
+    "baseline": "adventure/d413-regional-adventure.json",
+    "rarity": "같은 조우·보상 ID를 유지하며 D489 최종 희귀도를 조우·보상 표기와 지급 규칙에 반영한다.",
+    "newLegendaryCopyCap": [
+      {
+        "encounterId": "grassroad__harvest_golem",
+        "excessCardId": "wr1_toll_ringer",
+        "oldCount": 2,
+        "newMaximum": 1
+      },
+      {
+        "encounterId": "grassroad__young_brewer",
+        "excessCardId": "wr1_toll_ringer",
+        "oldCount": 2,
+        "newMaximum": 1
+      },
+      {
+        "encounterId": "grassroad__wr1_toll_ringer",
+        "excessCardId": "wr1_toll_ringer",
+        "oldCount": 2,
+        "newMaximum": 1
+      },
+      {
+        "encounterId": "abandoned__wr1_lamp_keeper",
+        "excessCardId": "wr1_lamp_keeper",
+        "oldCount": 2,
+        "newMaximum": 1
+      }
+    ],
+    "replacementPolicy": "교체 카드 ID는 후속 지역 덱 조정에서 확정한다. D464의 조우 보상 실물·30장·편입 제한·역할을 유지한다.",
+    "roleCheck": "여울 종잡이 자체 조우는 1코 하수인 서치 대상을 함께 검토한다."
+  },
+  "pending": [
+    "게임·카드 DB 반영, 대전과 덱도감·기본 지급·지역 조우 검증",
+    "D478 비용 변경 카드의 명칭·삽화 후속 검토 및 실제 원화",
+    "신규 기본 해금 및 기존 보유·저장 경기·AI 연구 데이터 호환",
+    "D479 미해결 분포 역전 11곳 별도 검토"
+  ]
+}

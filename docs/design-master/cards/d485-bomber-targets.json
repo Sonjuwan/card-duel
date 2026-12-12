@@ -23,12 +23,15 @@
     "count": 4,
     "amount": 1
   },
-  "proposalOnly": {
+  "targetRuleImplementation": "미구현",
+  "approvedUnderD489": {
     "cost": 2,
     "attack": 3,
     "health": 2,
     "hits": 4,
-    "damagePerHit": 1
-  },
-  "targetRuleImplementation": "미구현"
+    "damagePerHit": 1,
+    "decisionId": "D489",
+    "continueAfterSelfDeath": true,
+    "reference": "cards/d489-neutral-card-patch.json"
+  }
 }

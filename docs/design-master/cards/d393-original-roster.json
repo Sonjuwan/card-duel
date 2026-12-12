@@ -5915,5 +5915,10 @@
     "overlay": "d394-original-restorations.json",
     "rule": "해당 ID는 D394 정의와 overrides로 대체한다."
   },
-  "balanceOverlay": "d395-high-cost-and-class-balance.json"
+  "balanceOverlay": "d395-high-cost-and-class-balance.json",
+  "approvedNeutralOverlay": {
+    "decisionId": "D489",
+    "reference": "cards/d489-neutral-card-patch.json",
+    "rule": "D489의 기존 30종 변경과 신규 기본 11종을 누적 적용한다. 신규 기본 지급·기존 ID 보존을 따른다."
+  }
 }
