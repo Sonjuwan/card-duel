@@ -48,3 +48,5 @@
 [클래식 대응 근거](../../cards/d211-neutral-source-audit.json) · [고정된 클래식 원자료](https://github.com/HearthSim/hsdata/blob/22e9205de8998008bb479cf92e62b2c6d393b333/CardDefs.xml) · [D393 최초 명세](../../cards/d393-original-roster.json) · [D489 신규 기본](../../cards/d489-neutral-card-patch.json)
 
 [원본 189종에 대한 웨이룬 변경 선별과 덱 사례](role-selection.md)에서 다음 단계의 카드별 의견을 확인할 수 있다.
+
+[D494 원본 기본 적용 작업안](original-default.md)에서 원본이 그대로 적용된 179종, 예외 제안 10종과 전체 ID별 작업값을 확인할 수 있다.

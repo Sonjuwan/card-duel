@@ -1,0 +1,225 @@
+{
+  "decisionId": "D494",
+  "taskId": "T221",
+  "status": "CONFIRMED_METHOD",
+  "title": "공용 재설계 작업안의 원본 기본 적용과 예외 제시",
+  "basis": [
+    "D211",
+    "D489",
+    "D490",
+    "D491",
+    "D492",
+    "D493"
+  ],
+  "scope": {
+    "classicMapped": 156,
+    "nativeOrigins": 33,
+    "total": 189
+  },
+  "rule": "클래식 대응 카드 전부의 작업안은 원본 비용·공체·핵심 효과에서 시작한다. 원본값을 적용하는 데 카드별 선택이나 승인을 요구하지 않는다. 자체 카드는 최초 자체 명세를 사용한다. 비교에서 남은 의문이 있어도 별도 예외를 쓰기 전까지 원본값이 작동한다.",
+  "rarity": "원본 희귀도는 설계 분포 비교의 기본값이다. 실제 지급·전설 편입 한도·지역 보상은 기존 승인 기준을 보존하고 별도의 설계·검증 대상으로 둔다.",
+  "identity": "카드 ID, 웨이룬 이름·미술, 보유·저장·AI 연구 및 확장팩의 자산을 보존한다. 종족·토큰의 기능적 차이는 연계 검증에 명시한다.",
+  "record": "각 예외는 대상 ID, 출처, 원본 대비 수치·효과와 덱에서 얻는 선택을 밝힌다. 기존 승인 사양, 재설계 작업안, 구현 상태를 구분한다.",
+  "batch": {
+    "status": "PROPOSED_DRAFT",
+    "fullSheet": "verification/t221-neutral-original-review/original-default-189.csv",
+    "distribution": "verification/t221-neutral-original-review/original-default-distribution.csv",
+    "review": "verification/t221-neutral-original-review/original-default.md",
+    "classicAtSource": 152,
+    "nativeAtSource": 27,
+    "carriedSpecifications": 9,
+    "newDesigns": 1,
+    "exceptions": [
+      {
+        "id": "chaos_bomber",
+        "name": "수몰창고 발파공",
+        "origin": "정신 나간 폭격수",
+        "source": "VAN_EX1_082",
+        "sourceStats": [
+          2,
+          3,
+          2
+        ],
+        "draftStats": [
+          2,
+          3,
+          2
+        ],
+        "exceptionSource": "D485·D489",
+        "draftEffect": "발파공도 대상에 포함해 무작위 피해 1을 네 번 준다.",
+        "reason": "자신까지 잃을 대가와 여러 번 맞힐 보상이 같은 효과에서 생긴다."
+      },
+      {
+        "id": "tower_mage",
+        "name": "그물추 투척병",
+        "origin": "달라란 마법사",
+        "source": "VAN_EX1_582",
+        "sourceStats": [
+          3,
+          1,
+          4
+        ],
+        "draftStats": [
+          2,
+          2,
+          2
+        ],
+        "exceptionSource": "D481·D489",
+        "draftEffect": "공격력이 2 이하인 적 하수인 하나를 포박한다.",
+        "reason": "아직 공격하지 않은 소형 하수인을 일찍 묶을 자리를 둔다. 포박은 빙결 보너스를 발동시키지 않는다."
+      },
+      {
+        "id": "port_guard",
+        "name": "항구의 방패 선원",
+        "origin": "무법항 경호원",
+        "source": "VAN_CS2_187",
+        "sourceStats": [
+          5,
+          5,
+          4
+        ],
+        "draftStats": [
+          5,
+          4,
+          5
+        ],
+        "exceptionSource": "D440·D442",
+        "draftEffect": "도발.",
+        "reason": "센진 방패대가의 4코 3/5와 비교해 1마나에 공격력 1을 더 얻는다. 사용자가 지정한 수비 효율을 계승한다."
+      },
+      {
+        "id": "citadel_champion",
+        "name": "스톰윈드 용사",
+        "origin": "스톰윈드 용사",
+        "source": "VAN_CS2_222",
+        "sourceStats": [
+          7,
+          6,
+          6
+        ],
+        "draftStats": [
+          7,
+          5,
+          6
+        ],
+        "exceptionSource": "D440",
+        "draftEffect": "다른 아군 하수인에게 +1/+1.",
+        "reason": "7코 광역 강화 타이밍을 지키고 본체 공격력만 사용자 지정 수치로 둔다."
+      },
+      {
+        "id": "wr1_reed_rope",
+        "name": "갈대밧줄지기",
+        "origin": "갈대밧줄지기",
+        "source": "D393",
+        "sourceStats": [
+          1,
+          1,
+          3
+        ],
+        "draftStats": [
+          1,
+          0,
+          4
+        ],
+        "exceptionSource": "D441",
+        "draftEffect": "도발.",
+        "reason": "이 카드만 0/4로 지정한 승인을 이어간다. 방패병과의 중복은 고유 카드의 사용처에서 검토한다."
+      },
+      {
+        "id": "wr1_ferry_roha",
+        "name": "마지막 나룻배의 로하",
+        "origin": "마지막 나룻배의 로하",
+        "source": "D393",
+        "sourceStats": [
+          2,
+          2,
+          2
+        ],
+        "draftStats": [
+          1,
+          1,
+          1
+        ],
+        "exceptionSource": "D463",
+        "draftEffect": "죽으면 덱에서 가장 비싼 하수인 하나를 뽑는다.",
+        "reason": "본체 힘을 낮추는 대신 빅덱이 승리 수단을 손에 마련하는 첫 턴을 앞당긴다."
+      },
+      {
+        "id": "wr1_reed_moth",
+        "name": "갈대등 나방",
+        "origin": "갈대등 나방",
+        "source": "D393",
+        "sourceStats": [
+          3,
+          2,
+          4
+        ],
+        "draftStats": [
+          3,
+          2,
+          3
+        ],
+        "exceptionSource": "D400",
+        "draftEffect": "죽으면 한 장 뽑는다.",
+        "reason": "원래의 사후 드로우를 남기고 피해 3으로 잡을 수 있게 한다."
+      },
+      {
+        "id": "wr1_woodtrail_banner_bearer",
+        "name": "숲길 깃발수",
+        "origin": "숲길 깃발수",
+        "source": "D489",
+        "sourceStats": [
+          4,
+          3,
+          4
+        ],
+        "draftStats": [
+          4,
+          3,
+          4
+        ],
+        "exceptionSource": "신규 미승인",
+        "draftEffect": "이번 턴에 아군 하수인이 공격했다면 +2/+1을 얻는다.",
+        "reason": "기존 3/4가 성공해도 설인의 4/5와 같았다. 같은 조건·기본 공체에서 보너스의 공격력만 1 높여 성공 시 5/5가 된다."
+      },
+      {
+        "id": "wr1_ferry_elk",
+        "name": "여울뿔 사슴",
+        "origin": "여울뿔 사슴",
+        "source": "D393",
+        "sourceStats": [
+          5,
+          5,
+          5
+        ],
+        "draftStats": [
+          5,
+          7,
+          5
+        ],
+        "exceptionSource": "D489",
+        "draftEffect": "속공. 상대 손에서 무작위 하수인 하나를 상대 전장에 소환한다.",
+        "reason": "5턴에 더 큰 적과 교환할 수 있고, 상대의 비싼 하수인을 공짜로 내줄 수 있다."
+      },
+      {
+        "id": "wr1_ember_carrier",
+        "name": "잔불 등짐거인",
+        "origin": "잔불 등짐거인",
+        "source": "D393",
+        "sourceStats": [
+          8,
+          8,
+          7
+        ],
+        "draftStats": [
+          8,
+          8,
+          7
+        ],
+        "exceptionSource": "D489",
+        "draftEffect": "적 하수인 하나에게 피해 6, 내 영웅에게 피해 4.",
+        "reason": "같은 8코 제거에서 더 큰 적을 잡는 대신 내 생명력을 지불한다."
+      }
+    ]
+  }
+}

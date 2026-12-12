@@ -645,3 +645,5 @@ D479 기준으로 같은 코스트에서 희귀도가 올라갈 때 장수가 �
 D491/T221 · 원본이 있는 카드는 클래식 이름·공체·비용과 원래 쓰는 전장부터, 웨이룬 고유 카드는 최초 자체 명세부터 검토한다. 원본 156종과 자체 최초 명세 33종에 대해 카드별로 용도를 기록했다. [공용 189종 원본 출발표](verification/t221-neutral-original-review/original-start.md)
 
 T221 · 공용 189종을 원본 역할과 승인 설계에서 대조했다. 카드별 설계 의견과 덱에서 같이 볼 사례는 [공용 카드 2단계 검토](verification/t221-neutral-original-review/role-selection.md)에 기록했다. 이 단계의 의견은 개별 카드 승인 사양을 변경하지 않는다.
+
+D494/T221 · 종전 원본 우선·추가 비교 등 네 분류는 이전 사양과의 대조 이력이다. 재설계판에서는 카드별 원본값을 먼저 적용하고, 예외만 출처와 덱에서 얻는 보상을 제시한다. 이번 묶음은 원본 기본값 179종과 예외 10종이다. [원본 기본 적용과 예외 기준](cards/d494-original-default.json) · [공용 189종 작업안](verification/t221-neutral-original-review/original-default.md)

@@ -1103,4 +1103,4 @@ T219 · D491 · DOCUMENTED · 공식 원본 대응표, 공용 156종과 고유 3
 
 T220 · D492 · DOCUMENTED · 다섯 단계와 판정 예시, 기본판 공용의 설계 목표, 두 지표의 계산식을 기록한다. 실제 분포는 카드별 재검수에서 산출한다. [리스크 판정 기준](cards/d492-risk-scale.json)
 
-T221 · D493 · IN_PROGRESS · 공용 원본 재검수. 클래식 원본 대응 156종의 비용·역할·선택과 고유 공용 33종의 최초 명세·역할을 검토했다. 189종의 웨이룬 변경 선별도 초안으로 기록했다. 다음은 덱별 공백과 미결 후보의 비교 검증이다. [공용 카드 2단계 검토](verification/t221-neutral-original-review/role-selection.md). [공용 189종 원본 출발표](verification/t221-neutral-original-review/original-start.md)
+T221 · D493 · IN_PROGRESS · 공용 원본 재검수. 클래식 원본 대응 156종의 비용·역할·선택과 고유 공용 33종의 최초 명세·역할을 검토했다. D494에 따라 189종 작업안에 원본값을 먼저 적용했다. 예외 10종과 다섯 덱의 선택지를 묶어 작성했다. 다음은 조건부 깃발수·저코 도발 중복·지역 보상·덱 검증이다. [공용 189종 작업안](verification/t221-neutral-original-review/original-default.md) [공용 카드 2단계 검토](verification/t221-neutral-original-review/role-selection.md). [공용 189종 원본 출발표](verification/t221-neutral-original-review/original-start.md)

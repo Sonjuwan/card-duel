@@ -6154,7 +6154,7 @@
       "title": "조건부·반복 사용 기준 적용 및 공용 원본 재검수",
       "doc": "cards/d493-conditional-combo-review.json",
       "acceptance": "원본 대응 156종과 고유 33종의 원래 역할을 확인하고 웨이룬 변경 선별, 덱별 공백과 공용 분포를 검토한다. 개별 미승인 제안과 실제 구현은 구분한다.",
-      "notes": "원본 189종의 역할과 웨이룬 변경을 카드별로 대조했다. 검토 의견과 위습·전쟁군주 격리 엔진 결과는 verification/t221-neutral-original-review/role-selection.md 참조. 다음 단계는 덱별 공백과 비교 후보 검증이다."
+      "notes": "D494로 공용 재설계의 기본값을 명확히 했다. 189종의 원본 기본 적용판, 예외 10종과 다섯 덱 검토는 verification/t221-neutral-original-review/original-default.md 참조. 다음은 저코 도발 중복, 깃발수 및 덱·보상 검증이다."
     }
   ]
 }
