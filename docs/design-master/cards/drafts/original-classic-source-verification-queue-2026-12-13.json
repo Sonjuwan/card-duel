@@ -1,0 +1,788 @@
+{
+  "status": "BLOCKED_EXTERNAL_DATA_RETRIEVAL",
+  "source": "https://api.hearthstonejson.com/v1/",
+  "notes": "Use pinned build with VAN_ classic cards, not modern legacy cards. External JSON download failed DNS; no independent verification claimed. Compare cost, attack, health, durability, effect and mapping; preserve approved overlays.",
+  "neutral": [
+    {
+      "id": "wisp",
+      "sourceId": "VAN_CS2_231",
+      "status": "PENDING"
+    },
+    {
+      "id": "angry_chicken",
+      "sourceId": "VAN_EX1_009",
+      "status": "PENDING"
+    },
+    {
+      "id": "archer",
+      "sourceId": "VAN_CS2_189",
+      "status": "PENDING"
+    },
+    {
+      "id": "blood_corsair",
+      "sourceId": "VAN_NEW1_025",
+      "status": "PENDING"
+    },
+    {
+      "id": "deckhand",
+      "sourceId": "VAN_CS2_146",
+      "status": "PENDING"
+    },
+    {
+      "id": "harsh_sergeant",
+      "sourceId": "VAN_CS2_188",
+      "status": "PENDING"
+    },
+    {
+      "id": "heavy_shield",
+      "sourceId": "VAN_EX1_405",
+      "status": "PENDING"
+    },
+    {
+      "id": "herb_doctor",
+      "sourceId": "VAN_EX1_011",
+      "status": "PENDING"
+    },
+    {
+      "id": "hungry_crab",
+      "sourceId": "VAN_NEW1_017",
+      "status": "PENDING"
+    },
+    {
+      "id": "light_warden",
+      "sourceId": "VAN_EX1_001",
+      "status": "PENDING"
+    },
+    {
+      "id": "night_cat",
+      "sourceId": "VAN_EX1_010",
+      "status": "PENDING"
+    },
+    {
+      "id": "plague_gnome",
+      "sourceId": "VAN_EX1_029",
+      "status": "PENDING"
+    },
+    {
+      "id": "recruit",
+      "sourceId": "VAN_CS1_042",
+      "status": "PENDING"
+    },
+    {
+      "id": "reef_oracle",
+      "sourceId": "VAN_EX1_508",
+      "status": "PENDING"
+    },
+    {
+      "id": "reef_scout",
+      "sourceId": "VAN_CS2_168",
+      "status": "PENDING"
+    },
+    {
+      "id": "secret_keeper",
+      "sourceId": "VAN_EX1_080",
+      "status": "PENDING"
+    },
+    {
+      "id": "silver_squire",
+      "sourceId": "VAN_EX1_008",
+      "status": "PENDING"
+    },
+    {
+      "id": "tide_caller",
+      "sourceId": "VAN_EX1_509",
+      "status": "PENDING"
+    },
+    {
+      "id": "wild_boar",
+      "sourceId": "VAN_CS2_171",
+      "status": "PENDING"
+    },
+    {
+      "id": "young_hawk",
+      "sourceId": "VAN_CS2_169",
+      "status": "PENDING"
+    },
+    {
+      "id": "young_priestess",
+      "sourceId": "VAN_EX1_004",
+      "status": "PENDING"
+    },
+    {
+      "id": "ancient_watcher",
+      "sourceId": "VAN_EX1_045",
+      "status": "PENDING"
+    },
+    {
+      "id": "blood_raider",
+      "sourceId": "VAN_NEW1_018",
+      "status": "PENDING"
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "sourceId": "VAN_EX1_012",
+      "status": "PENDING"
+    },
+    {
+      "id": "captains_parrot",
+      "sourceId": "VAN_NEW1_016",
+      "status": "PENDING"
+    },
+    {
+      "id": "chaos_bomber",
+      "sourceId": "VAN_EX1_082",
+      "status": "PENDING"
+    },
+    {
+      "id": "courier",
+      "sourceId": "VAN_EX1_096",
+      "status": "PENDING"
+    },
+    {
+      "id": "doomsayer",
+      "sourceId": "VAN_NEW1_021",
+      "status": "PENDING"
+    },
+    {
+      "id": "earth_mage",
+      "sourceId": "VAN_CS2_142",
+      "status": "PENDING"
+    },
+    {
+      "id": "faerie_drake",
+      "sourceId": "VAN_NEW1_023",
+      "status": "PENDING"
+    },
+    {
+      "id": "frost_guard",
+      "sourceId": "VAN_CS2_121",
+      "status": "PENDING"
+    },
+    {
+      "id": "junior_inventor",
+      "sourceId": "VAN_EX1_015",
+      "status": "PENDING"
+    },
+    {
+      "id": "knife_juggler",
+      "sourceId": "VAN_NEW1_019",
+      "status": "PENDING"
+    },
+    {
+      "id": "lorewalker_cho",
+      "sourceId": "VAN_EX1_100",
+      "status": "PENDING"
+    },
+    {
+      "id": "mad_alchemist",
+      "sourceId": "VAN_EX1_059",
+      "status": "PENDING"
+    },
+    {
+      "id": "mana_addict",
+      "sourceId": "VAN_EX1_055",
+      "status": "PENDING"
+    },
+    {
+      "id": "master_smith",
+      "sourceId": "VAN_NEW1_037",
+      "status": "PENDING"
+    },
+    {
+      "id": "millhouse_manastorm",
+      "sourceId": "VAN_NEW1_029",
+      "status": "PENDING"
+    },
+    {
+      "id": "nat_pagle",
+      "sourceId": "VAN_EX1_557",
+      "status": "PENDING"
+    },
+    {
+      "id": "pack_wolf",
+      "sourceId": "VAN_EX1_162",
+      "status": "PENDING"
+    },
+    {
+      "id": "reef_charger",
+      "sourceId": "VAN_CS2_173",
+      "status": "PENDING"
+    },
+    {
+      "id": "reef_guard",
+      "sourceId": "VAN_EX1_506",
+      "status": "PENDING"
+    },
+    {
+      "id": "river_lizard",
+      "sourceId": "VAN_CS2_120",
+      "status": "PENDING"
+    },
+    {
+      "id": "rust_collector",
+      "sourceId": "VAN_EX1_066",
+      "status": "PENDING"
+    },
+    {
+      "id": "scarred_rager",
+      "sourceId": "VAN_EX1_393",
+      "status": "PENDING"
+    },
+    {
+      "id": "silent_owl",
+      "sourceId": "VAN_CS2_203",
+      "status": "PENDING"
+    },
+    {
+      "id": "sun_protector",
+      "sourceId": "VAN_EX1_058",
+      "status": "PENDING"
+    },
+    {
+      "id": "tax_collector",
+      "sourceId": "VAN_EX1_616",
+      "status": "PENDING"
+    },
+    {
+      "id": "tiny_summoner",
+      "sourceId": "VAN_EX1_076",
+      "status": "PENDING"
+    },
+    {
+      "id": "wild_pyromancer",
+      "sourceId": "VAN_NEW1_020",
+      "status": "PENDING"
+    },
+    {
+      "id": "wolf",
+      "sourceId": "VAN_CS2_172",
+      "status": "PENDING"
+    },
+    {
+      "id": "young_brewer",
+      "sourceId": "VAN_EX1_049",
+      "status": "PENDING"
+    },
+    {
+      "id": "alarm_bot",
+      "sourceId": "VAN_EX1_006",
+      "status": "PENDING"
+    },
+    {
+      "id": "arcane_golem",
+      "sourceId": "VAN_EX1_089",
+      "status": "PENDING"
+    },
+    {
+      "id": "battle_watcher",
+      "sourceId": "VAN_tt_004",
+      "status": "PENDING"
+    },
+    {
+      "id": "big_game_hunter",
+      "sourceId": "VAN_EX1_005",
+      "status": "PENDING"
+    },
+    {
+      "id": "blood_knight",
+      "sourceId": "VAN_EX1_590",
+      "status": "PENDING"
+    },
+    {
+      "id": "boar_trapper",
+      "sourceId": "VAN_CS2_196",
+      "status": "PENDING"
+    },
+    {
+      "id": "cold_oracle",
+      "sourceId": "VAN_EX1_050",
+      "status": "PENDING"
+    },
+    {
+      "id": "cold_seer",
+      "sourceId": "VAN_EX1_103",
+      "status": "PENDING"
+    },
+    {
+      "id": "crowd_recruiter",
+      "sourceId": "VAN_EX1_085",
+      "status": "PENDING"
+    },
+    {
+      "id": "dawn_cleric",
+      "sourceId": "VAN_EX1_019",
+      "status": "PENDING"
+    },
+    {
+      "id": "demolisher",
+      "sourceId": "VAN_EX1_102",
+      "status": "PENDING"
+    },
+    {
+      "id": "field_medic",
+      "sourceId": "VAN_CS2_117",
+      "status": "PENDING"
+    },
+    {
+      "id": "harvest_golem",
+      "sourceId": "VAN_EX1_556",
+      "status": "PENDING"
+    },
+    {
+      "id": "imp_master",
+      "sourceId": "VAN_EX1_597",
+      "status": "PENDING"
+    },
+    {
+      "id": "injured_sword",
+      "sourceId": "VAN_CS2_181",
+      "status": "PENDING"
+    },
+    {
+      "id": "iron_bear",
+      "sourceId": "VAN_CS2_125",
+      "status": "PENDING"
+    },
+    {
+      "id": "jungle_cat",
+      "sourceId": "VAN_EX1_017",
+      "status": "PENDING"
+    },
+    {
+      "id": "king_mukla",
+      "sourceId": "VAN_EX1_014",
+      "status": "PENDING"
+    },
+    {
+      "id": "lava_rager",
+      "sourceId": "VAN_CS2_118",
+      "status": "PENDING"
+    },
+    {
+      "id": "mountain_rifleman",
+      "sourceId": "VAN_CS2_141",
+      "status": "PENDING"
+    },
+    {
+      "id": "murloc_warleader",
+      "sourceId": "VAN_EX1_507",
+      "status": "PENDING"
+    },
+    {
+      "id": "pain_scholar",
+      "sourceId": "VAN_EX1_007",
+      "status": "PENDING"
+    },
+    {
+      "id": "quest_adventurer",
+      "sourceId": "VAN_EX1_044",
+      "status": "PENDING"
+    },
+    {
+      "id": "raging_wolf",
+      "sourceId": "VAN_EX1_412",
+      "status": "PENDING"
+    },
+    {
+      "id": "scarlet_knight",
+      "sourceId": "VAN_EX1_020",
+      "status": "PENDING"
+    },
+    {
+      "id": "silver_gorilla",
+      "sourceId": "VAN_CS2_127",
+      "status": "PENDING"
+    },
+    {
+      "id": "southsea_captain",
+      "sourceId": "VAN_NEW1_027",
+      "status": "PENDING"
+    },
+    {
+      "id": "swift_horse",
+      "sourceId": "VAN_CS2_124",
+      "status": "PENDING"
+    },
+    {
+      "id": "tauren_guard",
+      "sourceId": "VAN_EX1_390",
+      "status": "PENDING"
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "sourceId": "VAN_EX1_083",
+      "status": "PENDING"
+    },
+    {
+      "id": "tower_mage",
+      "sourceId": "VAN_EX1_582",
+      "status": "PENDING"
+    },
+    {
+      "id": "venom_snake",
+      "sourceId": "VAN_EX1_170",
+      "status": "PENDING"
+    },
+    {
+      "id": "war_banner",
+      "sourceId": "VAN_CS2_122",
+      "status": "PENDING"
+    },
+    {
+      "id": "wind_farseer",
+      "sourceId": "VAN_EX1_021",
+      "status": "PENDING"
+    },
+    {
+      "id": "ancient_mage",
+      "sourceId": "VAN_EX1_584",
+      "status": "PENDING"
+    },
+    {
+      "id": "banner_captain",
+      "sourceId": "VAN_EX1_093",
+      "status": "PENDING"
+    },
+    {
+      "id": "blade_raider",
+      "sourceId": "VAN_NEW1_022",
+      "status": "PENDING"
+    },
+    {
+      "id": "cave_mage",
+      "sourceId": "VAN_CS2_197",
+      "status": "PENDING"
+    },
+    {
+      "id": "citadel_guard",
+      "sourceId": "VAN_CS2_179",
+      "status": "PENDING"
+    },
+    {
+      "id": "citadel_knight",
+      "sourceId": "VAN_CS2_131",
+      "status": "PENDING"
+    },
+    {
+      "id": "clockwork_smith",
+      "sourceId": "VAN_EX1_025",
+      "status": "PENDING"
+    },
+    {
+      "id": "crystal_sentinel",
+      "sourceId": "VAN_EX1_023",
+      "status": "PENDING"
+    },
+    {
+      "id": "cult_master",
+      "sourceId": "VAN_EX1_595",
+      "status": "PENDING"
+    },
+    {
+      "id": "iron_dwarf",
+      "sourceId": "VAN_EX1_046",
+      "status": "PENDING"
+    },
+    {
+      "id": "leeroy_jenkins",
+      "sourceId": "VAN_EX1_116",
+      "status": "PENDING"
+    },
+    {
+      "id": "oasis_turtle",
+      "sourceId": "VAN_CS2_119",
+      "status": "PENDING"
+    },
+    {
+      "id": "old_brewer",
+      "sourceId": "VAN_EX1_057",
+      "status": "PENDING"
+    },
+    {
+      "id": "old_murk_eye",
+      "sourceId": "VAN_EX1_062",
+      "status": "PENDING"
+    },
+    {
+      "id": "senior_inventor",
+      "sourceId": "VAN_CS2_147",
+      "status": "PENDING"
+    },
+    {
+      "id": "snow_brute",
+      "sourceId": "VAN_CS2_182",
+      "status": "PENDING"
+    },
+    {
+      "id": "spell_breaker",
+      "sourceId": "VAN_EX1_048",
+      "status": "PENDING"
+    },
+    {
+      "id": "stone_warden",
+      "sourceId": "VAN_EX1_396",
+      "status": "PENDING"
+    },
+    {
+      "id": "twilight_drake",
+      "sourceId": "VAN_EX1_043",
+      "status": "PENDING"
+    },
+    {
+      "id": "violet_teacher",
+      "sourceId": "VAN_NEW1_026",
+      "status": "PENDING"
+    },
+    {
+      "id": "abomination",
+      "sourceId": "VAN_EX1_097",
+      "status": "PENDING"
+    },
+    {
+      "id": "arena_berserker",
+      "sourceId": "VAN_EX1_399",
+      "status": "PENDING"
+    },
+    {
+      "id": "auctioneer",
+      "sourceId": "VAN_EX1_095",
+      "status": "PENDING"
+    },
+    {
+      "id": "azure_drake",
+      "sourceId": "VAN_EX1_284",
+      "status": "PENDING"
+    },
+    {
+      "id": "captain_greenskin",
+      "sourceId": "VAN_NEW1_024",
+      "status": "PENDING"
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "sourceId": "VAN_PRO_001",
+      "status": "PENDING"
+    },
+    {
+      "id": "faceless_manipulator",
+      "sourceId": "VAN_EX1_564",
+      "status": "PENDING"
+    },
+    {
+      "id": "fen_creeper",
+      "sourceId": "VAN_CS1_069",
+      "status": "PENDING"
+    },
+    {
+      "id": "frost_commander",
+      "sourceId": "VAN_CS2_226",
+      "status": "PENDING"
+    },
+    {
+      "id": "harrison_jones",
+      "sourceId": "VAN_EX1_558",
+      "status": "PENDING"
+    },
+    {
+      "id": "jungle_tiger",
+      "sourceId": "VAN_EX1_028",
+      "status": "PENDING"
+    },
+    {
+      "id": "moon_healer",
+      "sourceId": "VAN_DS1_055",
+      "status": "PENDING"
+    },
+    {
+      "id": "peak_commando",
+      "sourceId": "VAN_CS2_150",
+      "status": "PENDING"
+    },
+    {
+      "id": "port_guard",
+      "sourceId": "VAN_CS2_187",
+      "status": "PENDING"
+    },
+    {
+      "id": "shadow_blade",
+      "sourceId": "VAN_EX1_593",
+      "status": "PENDING"
+    },
+    {
+      "id": "silver_knight",
+      "sourceId": "VAN_CS2_151",
+      "status": "PENDING"
+    },
+    {
+      "id": "stampede_kodo",
+      "sourceId": "VAN_NEW1_041",
+      "status": "PENDING"
+    },
+    {
+      "id": "venture_merc",
+      "sourceId": "VAN_CS2_227",
+      "status": "PENDING"
+    },
+    {
+      "id": "weapon_smith",
+      "sourceId": "VAN_CS2_221",
+      "status": "PENDING"
+    },
+    {
+      "id": "arena_master",
+      "sourceId": "VAN_CS2_162",
+      "status": "PENDING"
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "sourceId": "VAN_EX1_110",
+      "status": "PENDING"
+    },
+    {
+      "id": "frost_elemental",
+      "sourceId": "VAN_EX1_283",
+      "status": "PENDING"
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "sourceId": "VAN_EX1_112",
+      "status": "PENDING"
+    },
+    {
+      "id": "high_mage",
+      "sourceId": "VAN_CS2_155",
+      "status": "PENDING"
+    },
+    {
+      "id": "hogger",
+      "sourceId": "VAN_NEW1_040",
+      "status": "PENDING"
+    },
+    {
+      "id": "illidan_stormrage",
+      "sourceId": "VAN_EX1_614",
+      "status": "PENDING"
+    },
+    {
+      "id": "moon_priestess",
+      "sourceId": "VAN_EX1_583",
+      "status": "PENDING"
+    },
+    {
+      "id": "ogre",
+      "sourceId": "VAN_CS2_200",
+      "status": "PENDING"
+    },
+    {
+      "id": "rocket_raider",
+      "sourceId": "VAN_CS2_213",
+      "status": "PENDING"
+    },
+    {
+      "id": "silver_champion",
+      "sourceId": "VAN_EX1_067",
+      "status": "PENDING"
+    },
+    {
+      "id": "sun_walker",
+      "sourceId": "VAN_EX1_032",
+      "status": "PENDING"
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "sourceId": "VAN_EX1_016",
+      "status": "PENDING"
+    },
+    {
+      "id": "the_beast",
+      "sourceId": "VAN_EX1_577",
+      "status": "PENDING"
+    },
+    {
+      "id": "the_black_knight",
+      "sourceId": "VAN_EX1_002",
+      "status": "PENDING"
+    },
+    {
+      "id": "wind_harpy",
+      "sourceId": "VAN_EX1_033",
+      "status": "PENDING"
+    },
+    {
+      "id": "baron_geddon",
+      "sourceId": "VAN_EX1_249",
+      "status": "PENDING"
+    },
+    {
+      "id": "citadel_champion",
+      "sourceId": "VAN_CS2_222",
+      "status": "PENDING"
+    },
+    {
+      "id": "core_hound",
+      "sourceId": "VAN_CS2_201",
+      "status": "PENDING"
+    },
+    {
+      "id": "raven_assassin",
+      "sourceId": "VAN_CS2_161",
+      "status": "PENDING"
+    },
+    {
+      "id": "war_construct",
+      "sourceId": "VAN_CS2_186",
+      "status": "PENDING"
+    },
+    {
+      "id": "gruul",
+      "sourceId": "VAN_NEW1_038",
+      "status": "PENDING"
+    },
+    {
+      "id": "ragnaros",
+      "sourceId": "VAN_EX1_298",
+      "status": "PENDING"
+    },
+    {
+      "id": "alexstrasza",
+      "sourceId": "VAN_EX1_561",
+      "status": "PENDING"
+    },
+    {
+      "id": "malygos",
+      "sourceId": "VAN_EX1_563",
+      "status": "PENDING"
+    },
+    {
+      "id": "onyxia",
+      "sourceId": "VAN_EX1_562",
+      "status": "PENDING"
+    },
+    {
+      "id": "ysera",
+      "sourceId": "VAN_EX1_572",
+      "status": "PENDING"
+    },
+    {
+      "id": "deathwing",
+      "sourceId": "VAN_NEW1_030",
+      "status": "PENDING"
+    },
+    {
+      "id": "sea_giant",
+      "sourceId": "VAN_EX1_586",
+      "status": "PENDING"
+    },
+    {
+      "id": "mountain_giant",
+      "sourceId": "VAN_EX1_105",
+      "status": "PENDING"
+    },
+    {
+      "id": "molten_giant",
+      "sourceId": "VAN_EX1_620",
+      "status": "PENDING"
+    }
+  ],
+  "rogueCount": 25
+}
