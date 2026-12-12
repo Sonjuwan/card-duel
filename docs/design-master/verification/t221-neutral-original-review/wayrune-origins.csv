@@ -1,0 +1,34 @@
+자체 최초 명세 이름,최초 비용,최초 희귀도,공격력,생명력,최초 명세 효과,원래 쓰이는 상황,첫 명세 결정,명세 파일,명세 배열,웨이룬 ID
+등잔 심지꾼,1,영웅,1,2,전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다.,적은 마나로 다른 아군의 즉시 교환을 지원한다.,D393,cards/d393-original-roster.json,newCards,wr1_lamp_keeper
+갈대밧줄지기,1,일반,1,3,도발.,첫 턴부터 상대의 작은 공격을 받아낸다.,D393,cards/d393-original-roster.json,newCards,wr1_reed_rope
+재둑 방울새,2,일반,2,2,죽음의 메아리: 내 영웅의 생명력을 2 회복합니다.,초반에 교환한 뒤 영웅 체력을 조금 복구한다.,D393,cards/d393-original-roster.json,newCards,wr1_ash_finch
+마지막 나룻배의 로하,2,전설,2,2,죽음의 메아리: 내 덱에서 비용이 가장 높은 하수인 하나를 뽑습니다.,저비용 하수인을 먼저 내서 죽은 뒤 덱 속의 큰 승리 수단을 손에 확보한다.,D393,cards/d393-original-roster.json,newCards,wr1_ferry_roha
+여울길 연락병,2,일반,2,1,전투의 함성: 다른 아군 하수인 하나의 생명력을 2 높입니다.,싼 멀록을 전개하면서 먼저 낸 아군이 한 번 더 교환할 체력을 보탠다.,D393,cards/d393-original-roster.json,newCards,wr1_shoal_runner
+여울 종잡이,2,영웅,2,3,죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다.,초반 교환 뒤 1코 하수인을 찾아 다음 플레이로 잇는다.,D393,cards/d393-original-roster.json,newCards,wr1_toll_ringer
+나룻쇠 수리공,3,일반,3,3,전투의 함성: 내 영웅이 방어도를 2 얻습니다.,중간 크기의 몸집을 내며 방어도를 조금 쌓는다.,D393,cards/d393-original-roster.json,newCards,wr1_ford_smith
+유리날개 보초,3,영웅,2,3,"천상의 보호막, 속공.",보호막을 쓰며 즉시 교환해 본체를 남길 기회를 얻는다.,D393,cards/d393-original-roster.json,newCards,wr1_glass_wing
+갈대등 나방,3,일반,2,4,죽음의 메아리: 내 손으로 카드 한 장을 뽑습니다.,중반 교환에 쓰고 죽은 뒤 손패를 보충한다.,D393,cards/d393-original-roster.json,newCards,wr1_reed_moth
+홍수기록 서기,4,영웅,3,4,전투의 함성: 양쪽 플레이어가 카드를 한 장씩 뽑습니다. 죽음의 메아리: 내가 카드를 한 장 뽑습니다.,상대에게도 카드를 주는 대신 첫 드로우와 사후 보충을 확보한다.,D393,cards/d393-original-roster.json,newCards,wr1_flood_scribe
+가마터 돌지기,4,일반,2,6,도발. 전투의 함성: 내 영웅의 생명력을 2 회복합니다.,중반에 도발을 세우면서 영웅 체력을 회복한다.,D393,cards/d393-original-roster.json,newCards,wr1_kiln_guard
+갑문 경비조장,4,일반,4,4,전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다.,아군 하나를 골라 공격을 받아낼 방어선으로 만든다.,D393,cards/d393-original-roster.json,newCards,wr1_lock_bridge
+은종뿔 길잡이,5,영웅,4,5,전투의 함성: 내 손의 가장 저렴한 하수인 하나의 비용을 2 줄입니다.,다음 하수인의 비용을 낮춰 후속 전개를 앞당긴다.,D393,cards/d393-original-roster.json,newCards,wr1_bell_hart
+여울뿔 사슴,5,일반,5,5,속공.,5코 턴에 즉시 적 하수인과 교환한다.,D393,cards/d393-original-roster.json,newCards,wr1_ferry_elk
+부싯돌 잠수부,5,일반,4,5,전투의 함성: 적 하수인 하나에게 피해를 2 줍니다.,중반에 몸집을 놓으며 직접 피해로 상대 하수인 정리를 돕는다.,D393,cards/d393-original-roster.json,newCards,wr1_flint_diver
+돌고개 짐소,6,일반,5,8,도발.,큰 체력과 도발로 후반의 여러 공격을 막는다.,D393,cards/d393-original-roster.json,newCards,wr1_ridge_ox
+옛 보의 파수령,6,영웅,4,7,도발. 죽음의 메아리: 모든 적 하수인에게 피해를 1 줍니다.,도발로 공격을 받고 죽으면 여럿에게 피해를 줘 넓은 전장을 막는다.,D393,cards/d393-original-roster.json,newCards,wr1_weir_keeper
+수문 충각기,7,일반,7,6,속공.,7코에 대형 적 하수인 하나와 즉시 교환한다.,D393,cards/d393-original-roster.json,newCards,wr1_sluice_ram
+백악절벽 문지기,8,일반,6,10,도발.,후반의 강한 공격을 높은 체력으로 받아낸다.,D393,cards/d393-original-roster.json,newCards,wr1_chalk_warden
+잔불 등짐거인,8,일반,8,7,전투의 함성: 적 하수인 하나에게 피해를 3 줍니다.,후반에 위협을 전개하고 지정 피해로 적 하수인 정리를 돕는다.,D393,cards/d393-original-roster.json,newCards,wr1_ember_carrier
+범람문 견인기,8,영웅,6,8,속공. 죽음의 메아리: 내 영웅이 방어도를 5 얻습니다.,후반에 바로 교환하고 죽은 뒤 영웅 방어도를 남긴다.,D393,cards/d393-original-roster.json,newCards,wr1_gate_winch
+늪등 큰거북,9,일반,8,12,도발.,후반에 큰 도발을 세워 버티고 살아남으면 승리 압박을 가한다.,D393,cards/d393-original-roster.json,newCards,wr1_marsh_back
+견습 필경사,1,기본,1,1,"전투의 함성: 내 덱 맨 위 카드를 보고, 원하면 맨 아래로 보냅니다.",약한 본체를 먼저 내는 대가로 이후 한 번의 드로우 순서를 다듬는다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_apprentice_scrivener
+비탈길 산양,1,기본,1,2,속공.,값싼 하수인으로 상대의 초반 하수인을 먼저 교환한다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_hillside_goat
+외나무다리 초병,1,기본,1,2,도발.,첫 턴에 방패를 세워 상대의 작은 하수인 공격을 대신 받는다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_logbridge_sentry
+행군 기수,1,기본,1,2,전투의 함성: 원하면 다른 아군 하수인 하나를 전장 맨 오른쪽으로 옮깁니다.,전장에 먼저 낸 하수인의 자리를 바꿔 인접 효과를 배치한다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_march_standard_bearer
+방목지 목동,1,기본,1,2,전투의 함성: 다른 아군 야수 하나에게 생명력을 +1 부여합니다.,이미 펼친 야수의 체력을 높여 다음 교환 뒤에도 남게 한다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_pasture_herder
+숲길 깃발수,4,기본,3,4,전투의 함성: 이번 턴에 아군 하수인이 공격했다면 +1/+1을 얻습니다.,중반에 공격할 아군이 남아 있을 때 후속 하수인의 몸집을 키운다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_woodtrail_banner_bearer
+숯가마 파수병,6,기본,4,7,도발.,후반 초입에 큰 체력의 도발을 세워 다른 하수인과 영웅을 보호한다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_charcoal_kiln_warden
+바위턱 어미산양,7,기본,6,7,전투의 함성: 원하면 피해를 입은 다른 아군 하수인 하나를 내 손으로 돌려보냅니다.,후반 몸집을 전개하면서 이미 피해를 입은 아군의 재사용 기회를 만든다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_ledge_matriarch
+사슬교 문지기,8,기본,7,8,전투의 함성: 공격력이 5 이상인 적 하수인 하나를 포박합니다.,상대 대형 하수인의 공격을 잠시 묶어 다음 턴 대응할 시간을 번다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_chainbridge_gatekeeper
+눈사태를 깨운 거인,9,기본,8,9,전투의 함성: 다른 모든 하수인에게 피해를 2 줍니다.,양측 전장의 작은 하수인들을 정리하고 큰 몸집을 남긴다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_avalanche_waker
+나루길 구원선,9,기본,7,8,전투의 함성: 내 손에서 비용이 2 이하인 하수인을 최대 둘 무작위로 소환합니다.,손에 남은 저비용 하수인을 함께 펼쳐 후반 전장에 개체 수를 보탠다.,D489,cards/d489-neutral-card-patch.json,newBasics,wr1_ferryway_rescue_ship

@@ -59,5 +59,12 @@
     "같은 역할·상위호환·다른 ID에서 되풀이되는 변경을 점검한다. 초반 역할을 옮겨야만 빈칸을 채울 수 있으면 먼저 독립적인 후반 카드가 필요한지 본다.",
     "기본 포함 공용만으로 1~9코에서 두 방향의 장수와 저·고비용 격차를 점검한다. 0코와 10코 이상은 별도 집계한다. 신규 추가 시 공용 총량, 기본 지급 또는 지역별 보상 슬롯과 기존 ID 영향을 표시한다."
   ],
-  "approval": "이번 결정은 검토 기준과 순서를 승인한다. 개별 복원·변경·신규 카드는 별도 제안으로 다룬다. 새 카드별 승인을 기록할 때까지 D489와 기존 개별 승인이 유효하다."
+  "approval": "이번 결정은 검토 기준과 순서를 승인한다. 개별 복원·변경·신규 카드는 별도 제안으로 다룬다. 새 카드별 승인을 기록할 때까지 D489와 기존 개별 승인이 유효하다.",
+  "baselineReview": {
+    "taskId": "T221",
+    "sourceRoles": "verification/t221-neutral-original-review/classic-roles.csv",
+    "ownOrigins": "verification/t221-neutral-original-review/wayrune-origins.csv",
+    "overview": "verification/t221-neutral-original-review/original-start.md",
+    "status": "원본 출발표 작성 완료. 역할은 원본을 바탕으로 한 설계 해석. 다음 단계는 웨이룬 개별 변경 선별이다."
+  }
 }
