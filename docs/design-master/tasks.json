@@ -6127,6 +6127,15 @@
       "title": "카드 패치에서 간결한 원문과 큰 위험·보상 보존",
       "doc": "cards/d406-design-priorities.json",
       "acceptance": "기본판과 후속 확장팩의 카드 패치 지침과 설계 DB에 원문·수치 우선 기준을 기록하고, 약점을 보완하는 부가 효과가 원래 위험과 보상을 흐리는지 검토하도록 확장팩 양식에 연결한다."
+    },
+    {
+      "id": "T219",
+      "decisionId": "D491",
+      "area": "공용 카드 기획",
+      "status": "DOCUMENTED",
+      "title": "공용 카드의 원본 기준과 재검토 순서",
+      "doc": "cards/d491-neutral-original-review.json",
+      "acceptance": "공식 원본 대응표, 공용 156종과 고유 33종의 출발점, 다섯 단계 검토 순서 및 카드별 별도 승인 범위를 기획서와 설계 DB에 기록한다."
     }
   ]
 }
