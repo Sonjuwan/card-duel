@@ -1,0 +1,426 @@
+{
+  "status": "MANUAL_HYPOTHESES_NOT_SOURCE_VERIFIED",
+  "notes": "2014 classic recollection, not independent source retrieval. Do not overwrite approved Wayrune changes. Mapping and exact text require external snapshot verification.",
+  "approvedNativeExceptions": [
+    {
+      "id": "wr1_logbridge_sentry",
+      "baseline": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "천상의 보호막"
+      },
+      "decision": "KEEP_APPROVED"
+    },
+    {
+      "id": "wr1_reed_rope",
+      "baseline": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "도발. 죽음의 메아리: 내 영웅 생명력 2 회복."
+      },
+      "decision": "KEEP_APPROVED"
+    }
+  ],
+  "rows": [
+    {
+      "id": "storm_retreat",
+      "name": "혼절시키기",
+      "recorded": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "적 하수인을 현재 조종자의 손으로 돌려보냅니다."
+      },
+      "classicHypothesis": [
+        2,
+        "주문",
+        "적 하수인을 상대 손으로 반환."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "precise_stab",
+      "name": "기습",
+      "recorded": {
+        "cost": 0,
+        "stats": "/",
+        "effect": "부상당하지 않은 적 하수인 하나에게 피해 2."
+      },
+      "classicHypothesis": [
+        0,
+        "주문",
+        "피해를 입지 않은 하수인에게 피해 2."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "weapon_hone",
+      "name": "맹독",
+      "recorded": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "내 무기 공격력 +1, 내구도 +1."
+      },
+      "classicHypothesis": [
+        1,
+        "주문",
+        "내 무기 공격력 +2."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "night_strike",
+      "name": "사악한 일격",
+      "recorded": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "적 영웅에게 피해 3."
+      },
+      "classicHypothesis": [
+        1,
+        "주문",
+        "적 영웅에게 피해 3."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "needle_cut",
+      "name": "독칼",
+      "recorded": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 1. 카드 1장 뽑기."
+      },
+      "classicHypothesis": [
+        2,
+        "주문",
+        "피해 1. 카드 1장 뽑기."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "knife_fan",
+      "name": "칼날 부채",
+      "recorded": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 모두에게 피해 1. 카드 1장 뽑기."
+      },
+      "classicHypothesis": [
+        3,
+        "주문",
+        "모든 적 하수인에게 피해 1. 카드 1장 뽑기."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "silent_execution",
+      "name": "암살",
+      "recorded": {
+        "cost": 4,
+        "stats": "/",
+        "effect": "적 하수인 하나 처치."
+      },
+      "classicHypothesis": [
+        5,
+        "주문",
+        "적 하수인 하나 처치."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "shadow_rapier",
+      "name": "암살자의 검",
+      "recorded": {
+        "cost": 5,
+        "stats": "3/",
+        "effect": ""
+      },
+      "classicHypothesis": [
+        5,
+        "3/4 무기",
+        "효과 없음"
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "smoke_escape",
+      "name": "소멸",
+      "recorded": {
+        "cost": 6,
+        "stats": "/",
+        "effect": "모든 하수인을 현재 조종자의 손으로 반환."
+      },
+      "classicHypothesis": [
+        6,
+        "주문",
+        "모든 하수인을 각자의 손으로 반환."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "rapid_mission",
+      "name": "전력 질주",
+      "recorded": {
+        "cost": 6,
+        "stats": "/",
+        "effect": "카드 4장 뽑기."
+      },
+      "classicHypothesis": [
+        7,
+        "주문",
+        "카드 4장 뽑기."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "twin_strike",
+      "name": "절개",
+      "recorded": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "캐릭터 하나에게 피해 2. 연계: 피해 4."
+      },
+      "classicHypothesis": [
+        2,
+        "주문",
+        "피해 2. 연계: 대신 피해 4."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "shadow_duelist",
+      "name": "SI:7 요원",
+      "recorded": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "연계: 캐릭터 하나에게 피해 2."
+      },
+      "classicHypothesis": [
+        3,
+        "3/3",
+        "연계: 피해 2."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "ambush_dagger",
+      "name": "전멸의 비수",
+      "recorded": {
+        "cost": 3,
+        "stats": "2/",
+        "effect": "전함: 적 하수인에게 피해 1. 연계: 대신 피해 3."
+      },
+      "classicHypothesis": [
+        3,
+        "2/2 무기",
+        "전투의 함성: 피해 1. 연계: 대신 피해 2."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": true
+    },
+    {
+      "id": "shadow_step",
+      "name": "그림자 밟기",
+      "recorded": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "아군 하수인 하나를 손으로 반환. 비용 2 감소, 최소 1마나. 같은 원본 개체에 이 효과의 할인 중첩 불가."
+      },
+      "classicHypothesis": [
+        0,
+        "주문",
+        "아군 하수인을 손으로 반환. 비용 2 감소."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "cold_blade",
+      "name": "냉혈",
+      "recorded": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "이번 턴 아군 하수인 하나 공격력 +2. 연계: 대신 +4."
+      },
+      "classicHypothesis": [
+        1,
+        "주문",
+        "하수인에게 공격력 +2. 연계: 대신 +4."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "smoke_veil",
+      "name": "은폐",
+      "recorded": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 연계: 대신 서로 다른 아군 하수인 최대 2기(무작위)."
+      },
+      "classicHypothesis": [
+        1,
+        "주문",
+        "모든 아군 하수인에게 다음 내 턴까지 은신 부여."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "treachery",
+      "name": "배신",
+      "recorded": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "적 하수인 하나가 양옆 하수인에게 공격력만큼 피해를 줍니다."
+      },
+      "classicHypothesis": [
+        2,
+        "주문",
+        "적 하수인이 양옆 하수인에게 공격력만큼 피해."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "bandit_leader",
+      "name": "도적단 두목",
+      "recorded": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "연계: 2/1 도적단 선원 소환."
+      },
+      "classicHypothesis": [
+        2,
+        "2/2",
+        "연계: 2/1 하수인 소환."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "blade_burst",
+      "name": "폭풍의 칼날",
+      "recorded": {
+        "cost": 2,
+        "stats": "/",
+        "effect": "내 무기를 파괴하고 그 공격력만큼 모든 적 하수인에게 피해."
+      },
+      "classicHypothesis": [
+        2,
+        "주문",
+        "내 무기를 파괴하고 그 공격력만큼 모든 적에게 피해."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "skull_strike",
+      "name": "머리 후려치기",
+      "recorded": {
+        "cost": 3,
+        "stats": "/",
+        "effect": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+      },
+      "classicHypothesis": [
+        3,
+        "주문",
+        "적 영웅에게 피해 2. 카드 1장 뽑기."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": true
+    },
+    {
+      "id": "masked_agent",
+      "name": "가면 요원",
+      "recorded": {
+        "cost": 4,
+        "stats": "4/3",
+        "effect": "전함: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1."
+      },
+      "classicHypothesis": [
+        4,
+        "4/4",
+        "전투의 함성: 아군 하수인 하나에게 다음 내 턴까지 은신 부여."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": true
+    },
+    {
+      "id": "preparation",
+      "name": "마음가짐",
+      "recorded": {
+        "cost": 1,
+        "stats": "/",
+        "effect": "이번 턴 다음 주문에 예약 할인 2(최소 0마나). 동일 효과 중첩 불가."
+      },
+      "classicHypothesis": [
+        0,
+        "주문",
+        "이번 턴 다음 주문 비용 3 감소."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "patient_assassin",
+      "name": "망령 암살자",
+      "recorded": {
+        "cost": 2,
+        "stats": "1/2",
+        "effect": "은신. 독성."
+      },
+      "classicHypothesis": [
+        2,
+        "1/1",
+        "은신. 피해를 준 하수인 처치."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "kidnapper",
+      "name": "납치범",
+      "recorded": {
+        "cost": 6,
+        "stats": "4/5",
+        "effect": "전함: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소."
+      },
+      "classicHypothesis": [
+        6,
+        "5/3",
+        "연계: 하수인 하나를 손으로 반환."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": false
+    },
+    {
+      "id": "edwin_vancleef",
+      "name": "밤길의 선장 베리스",
+      "recorded": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "전함: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회)."
+      },
+      "classicHypothesis": [
+        3,
+        "2/2",
+        "연계: 이번 턴 앞서 사용한 카드마다 +2/+2."
+      ],
+      "status": "MANUAL_UNVERIFIED",
+      "mappingCaution": true
+    }
+  ]
+}
