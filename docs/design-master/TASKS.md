@@ -1104,3 +1104,11 @@ T219 · D491 · DOCUMENTED · 공식 원본 대응표, 공용 156종과 고유 3
 T220 · D492 · DOCUMENTED · 다섯 단계와 판정 예시, 기본판 공용의 설계 목표, 두 지표의 계산식을 기록한다. 실제 분포는 카드별 재검수에서 산출한다. [리스크 판정 기준](cards/d492-risk-scale.json)
 
 T221 · D493 · IN_PROGRESS · 공용 원본 재검수. 클래식 원본 대응 156종의 비용·역할·선택과 고유 공용 33종의 최초 명세·역할을 검토했다. D494에 따라 189종 작업안에 원본값을 먼저 적용했다. 예외 10종과 다섯 덱의 선택지를 묶어 작성했다. 다음은 조건부 깃발수·저코 도발 중복·지역 보상·덱 검증이다. [공용 189종 작업안](verification/t221-neutral-original-review/original-default.md) [공용 카드 2단계 검토](verification/t221-neutral-original-review/role-selection.md). [공용 189종 원본 출발표](verification/t221-neutral-original-review/original-start.md)
+
+T222 · D495 · DOCUMENTED · 571장 일러스트 설계 확정. 157장 프롬프트 V2 및 시각 체계와 기존 원화 가이드 연결. [명세](art/original-art-design-approval-2026-12-13.md)
+
+T223 · D495 · REQUESTED · 기존 414장 원화 실물·연결 검증. 최신 배포 기준 커밋 확인, 실제 카드별 이미지 경로·파일·중복·시각 적합성 검증, 미발견 33장 재조사. [명세](art/original-414-existing-art-file-audit-2026-12-13.json)
+
+T224 · D495 · REQUESTED · 신규 및 수정 원화 제작. T223 및 카드별 최종 사양 확인 후 기존 원화 참조와 승인 프롬프트로 제작, 카드별 검수 및 ID 연결. [명세](art/original-157-art-generation-prompts-v2-2026-12-13.json)
+
+T225 · D495 · REQUESTED · 원화 게임 적용 및 검증. 실제 적용 브랜치에서 카드 ID·이미지 매핑, PC·모바일 가독성, 누락·중복·저장 호환 확인. 테스트와 배포 증거 기록. [명세](art/original-art-design-approval-2026-12-13.md)
