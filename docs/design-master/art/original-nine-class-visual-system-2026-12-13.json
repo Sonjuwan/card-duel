@@ -1,0 +1,868 @@
+{
+  "status": "DRAFT_VISUAL_SYSTEM",
+  "notes": [
+    "D084 exact marks preserved; D283 independent tribes and D284 knight plus sacred blessing take precedence.",
+    "D141 rogue organization restoration requires confirmation; no new affiliation assigned.",
+    "Old region IDs are historical, not new nine-region placements.",
+    "81 new cards linked to class visual references; no art generated."
+  ],
+  "organizations": [
+    {
+      "class": "warrior",
+      "name": "변경 수비대",
+      "role": "요새 수비·신병 훈련",
+      "mark": "소속 교관 어깨 갑옷의 성벽 방패 문양",
+      "region": "adv_base_s05",
+      "proposedVisual": {
+        "clothing": "가죽·철·모피, 부족별 장비 차이",
+        "action": "도끼·검·방패, 실제 충돌과 흙먼지",
+        "setting": "변경 요새·야영지"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "shaman",
+      "name": "원소 수호회",
+      "role": "원소의 균형과 의식",
+      "mark": "소속 술사 허리끈의 둥근 돌 인장",
+      "region": "adv_base_s11",
+      "proposedVisual": {
+        "clothing": "직물·돌·나무 장식",
+        "action": "원소가 자연물에서 발현, 망치와 토템",
+        "setting": "야외 돌 제단"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "rogue",
+      "name": "왕도 잠행단",
+      "role": "시장과 지붕길의 정찰·잠입",
+      "mark": "소속 요원 옷깃의 검은 깃 장식",
+      "region": "adv_base_s07",
+      "proposedVisual": {
+        "clothing": "실용적 짧은 망토·가죽",
+        "action": "단검·연막·잠입, 그림자는 보조",
+        "setting": "시장 골목·지붕길"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": "D141에서 과거 기록으로 전환된 조직이므로 도적 복귀에 따른 재채택 확인 필요."
+    },
+    {
+      "class": "paladin",
+      "name": "왕실 기사단",
+      "role": "왕궁 호위와 보호",
+      "mark": "소속 기사 또는 전용 장비의 왕관 문양",
+      "region": "adv_base_s09",
+      "proposedVisual": {
+        "clothing": "정돈된 판금·왕실 직물",
+        "action": "검·방패·깃발, 신성한 보호",
+        "setting": "왕궁·훈련장"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "hunter",
+      "name": "은빛 순찰대",
+      "role": "숲길 순찰",
+      "mark": "소속 순찰자 활 손잡이의 은빛 가죽 띠",
+      "region": "adv_base_s02",
+      "proposedVisual": {
+        "clothing": "가죽·여행복·야외 장비",
+        "action": "활·장창·덫·야수 행동",
+        "setting": "숲길·고원"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "druid",
+      "name": "고목 수호단",
+      "role": "고목과 생명력 돌봄",
+      "mark": "소속 숲지기 망토의 도토리 브로치",
+      "region": "adv_base_s04",
+      "proposedVisual": {
+        "clothing": "식물 섬유·나무 장식",
+        "action": "뿌리·잎·생장·계절 변화",
+        "setting": "고목 숲·샘"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "warlock",
+      "name": "봉인 연구회",
+      "role": "계약·봉인 연구",
+      "mark": "소속 연구복의 끊어진 고리 인장",
+      "region": "adv_base_s10",
+      "proposedVisual": {
+        "clothing": "연구복·계약 도구",
+        "action": "봉인·균열·제물, 악마와 인간 구분",
+        "setting": "연구실·봉인 유적"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "mage",
+      "name": "왕립 마법학교",
+      "role": "주문 교육·결계 실험",
+      "mark": "소속 결계술사 옷깃의 마름모 수정 배지",
+      "region": "adv_base_s08",
+      "proposedVisual": {
+        "clothing": "학술 로브·정밀 도구",
+        "action": "기하학 룬·서리·비전 구조",
+        "setting": "학교·관측실"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    },
+    {
+      "class": "priest",
+      "name": "황금 성당",
+      "role": "치유·추모·성소 돌봄",
+      "mark": "소속 성직자 목걸이의 작은 금빛 원판",
+      "region": "adv_base_s09",
+      "proposedVisual": {
+        "clothing": "성직복·치유 도구",
+        "action": "따뜻한 빛·그림자·영혼, 무장보다 의식",
+        "setting": "성당·치유소"
+      },
+      "markPolicy": "소속 확정 시에만 기존 표식 하나. 일반 주문 및 무기는 용도 우선.",
+      "caution": null
+    }
+  ],
+  "rows": [
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "class": "warrior",
+      "scene": "방패로 훈련용 타격을 막는 병사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "class": "warrior",
+      "scene": "검을 건네며 출정을 독려하는 검병",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "class": "warrior",
+      "scene": "상처 난 팔로 도끼를 치켜드는 전사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "class": "warrior",
+      "scene": "전투 직후 지도와 보급품을 펼치는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "class": "warrior",
+      "scene": "부상병 앞에 방패를 세우는 선봉장",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "class": "warrior",
+      "scene": "모루 위 방패 테두리를 두드리는 장인",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "class": "warrior",
+      "scene": "화살을 맞고도 돌진하는 거인",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "class": "warrior",
+      "scene": "군수 창고에서 거대 무장을 준비하는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "class": "warrior",
+      "scene": "전장 한복판에 무기를 내리치는 부족왕",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warrior"
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "class": "shaman",
+      "scene": "돌 원형 제단에서 토템이 솟는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "class": "shaman",
+      "scene": "바람과 자갈로 이루어진 정령",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "class": "shaman",
+      "scene": "두 갈래 번개를 두 손에 쥔 전령",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "class": "shaman",
+      "scene": "번개가 여러 수정으로 분기하는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "class": "shaman",
+      "scene": "양옆에 보호의 흙결을 펼치는 토템",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "class": "shaman",
+      "scene": "폭풍을 품은 망치의 근접 묘사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "class": "shaman",
+      "scene": "두 정령이 구름에서 내려오는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "class": "shaman",
+      "scene": "토템의 문양을 읽는 손과 두루마리",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "class": "shaman",
+      "scene": "잠긴 수정이 암석 군주의 몸에 결합하는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "shaman"
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "class": "rogue",
+      "scene": "공중을 가르는 단검",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "class": "rogue",
+      "scene": "골목 모퉁이에서 두 번째 검을 꺼내는 검객",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "class": "rogue",
+      "scene": "갑옷의 틈을 노리는 암살자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "class": "rogue",
+      "scene": "창문을 넘어 기습하고 문서를 챙기는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "class": "rogue",
+      "scene": "벽에 붙은 그림자 속 주문서를 훔치는 추적자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "class": "rogue",
+      "scene": "녹색 독이 맺힌 단검",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "class": "rogue",
+      "scene": "훔친 물건을 외투에 숨기는 약탈자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "class": "rogue",
+      "scene": "연막 속 두 실루엣이 교차하는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "class": "rogue",
+      "scene": "두 그림자를 거느린 라비엔",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "rogue"
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "class": "paladin",
+      "scene": "왕실 나팔에 모이는 신병",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "class": "paladin",
+      "scene": "동료 신병 앞에 방패를 세우는 병사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "class": "paladin",
+      "scene": "성소 입구에서 동료를 지키는 기사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "class": "paladin",
+      "scene": "검 위에 손을 얹는 신병의 서약",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "class": "paladin",
+      "scene": "공격받는 병사에게 내려오는 빛",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "class": "paladin",
+      "scene": "훈련장에서 신병의 검 자세를 교정하는 교관",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "class": "paladin",
+      "scene": "깃발 창을 들고 전진하는 기사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "class": "paladin",
+      "scene": "신병들이 정식 기사 갑옷을 받는 행렬",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "class": "paladin",
+      "scene": "두 병사에게 축복을 내리는 원수",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "paladin"
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "class": "hunter",
+      "scene": "뿔피리 신호에 귀를 세우는 야수",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "class": "hunter",
+      "scene": "낙엽을 박차고 달리는 사냥개",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "class": "hunter",
+      "scene": "팔에서 매를 날려 보내는 조련사",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "class": "hunter",
+      "scene": "진흙의 발자국을 살피는 손",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "class": "hunter",
+      "scene": "덤불에서 튀어나오는 야수",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "class": "hunter",
+      "scene": "사냥 흔적을 기록하는 추적자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "class": "hunter",
+      "scene": "가죽 끈과 뼈 장식이 달린 장창",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "class": "hunter",
+      "scene": "여러 야수가 먹잇감을 포위하는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "class": "hunter",
+      "scene": "거대한 발자국을 따라가는 백발 사냥꾼",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "hunter"
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "class": "druid",
+      "scene": "나뭇잎이 발톱과 보호 껍질로 갈라지는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "class": "druid",
+      "scene": "숲길을 막아선 수호자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "class": "druid",
+      "scene": "뿌리를 방패처럼 펼치는 고목",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "class": "druid",
+      "scene": "땅속으로 뻗는 빛나는 뿌리",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "class": "druid",
+      "scene": "두 묘목과 거대한 가지가 자라는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "class": "druid",
+      "scene": "계절의 색을 품은 수호령",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "class": "druid",
+      "scene": "거목 사이에서 거대한 존재를 부르는 의식",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "class": "druid",
+      "scene": "낙엽과 새싹이 원을 이루는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "class": "druid",
+      "scene": "두 거목 정령 사이에 선 엘로안",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "druid"
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "class": "warlock",
+      "scene": "손바닥의 피로 계약 문양을 그리는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "class": "warlock",
+      "scene": "균열에서 나온 작은 악마",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "class": "warlock",
+      "scene": "제단 앞 제물을 이끄는 인도자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "class": "warlock",
+      "scene": "영혼과 두루마리를 교환하는 의식",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "class": "warlock",
+      "scene": "고통의 연기를 흡수하는 악마",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "class": "warlock",
+      "scene": "균열에서 작은 악마를 부르는 사제",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "class": "warlock",
+      "scene": "두 제물의 빛으로 열리는 심연의 문",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "class": "warlock",
+      "scene": "거대한 악마의 그림자와 계약자의 손",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "class": "warlock",
+      "scene": "제물의 마력을 계약서로 흡수하는 벨카르",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "warlock"
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "class": "mage",
+      "scene": "얼음에 박히는 비전 수정 파편",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "class": "mage",
+      "scene": "얼어붙은 표적에 지팡이를 겨누는 수습생",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "class": "mage",
+      "scene": "룬 갑옷을 입은 비전 수호병",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "class": "mage",
+      "scene": "주문 잔향에서 생겨나는 정령",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "class": "mage",
+      "scene": "문턱을 뒤덮는 서리 장막",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "class": "mage",
+      "scene": "공중 룬을 기록하는 학자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "class": "mage",
+      "scene": "마력이 작은 정령으로 응축되는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "class": "mage",
+      "scene": "빙판을 가르는 거대한 균열",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "class": "mage",
+      "scene": "별자리 설계도에서 정령을 빚는 이레온",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "mage"
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "class": "priest",
+      "scene": "상처 위에 빛나는 손",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "class": "priest",
+      "scene": "성소에서 부상자를 돌보는 수행자",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "class": "priest",
+      "scene": "치유의 빛을 받아 창을 드는 파수꾼",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "class": "priest",
+      "scene": "두 동료의 손을 잇는 빛",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "class": "priest",
+      "scene": "적의 그림자를 작은 환영으로 떠내는 장면",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "class": "priest",
+      "scene": "치유 장면을 지켜보며 축복하는 증인",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "class": "priest",
+      "scene": "두 인물 사이 교차하는 영혼의 빛",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "class": "priest",
+      "scene": "성역 전체에 퍼지는 치유와 빛의 파동",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "class": "priest",
+      "scene": "새벽빛 속 완전히 회복된 기사를 축복하는 세리온",
+      "organizationStatus": "UNASSIGNED",
+      "mark": null,
+      "visualReference": "priest"
+    }
+  ]
+}
