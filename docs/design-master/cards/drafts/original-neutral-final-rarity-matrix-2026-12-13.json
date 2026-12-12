@@ -1,0 +1,1956 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "Four demotions preserve existing effects; epic duplicates and balance require review. Matrix excludes 0 and 10+ from monotonic rules. Snapshot costs may omit approved overlays. Region placement not yet applied.",
+  "rarities": [
+    "기본",
+    "일반",
+    "희귀",
+    "영웅",
+    "전설"
+  ],
+  "matrix": [
+    [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      11,
+      11,
+      11,
+      8,
+      5
+    ],
+    [
+      11,
+      11,
+      10,
+      6,
+      5
+    ],
+    [
+      11,
+      11,
+      10,
+      5,
+      4
+    ],
+    [
+      11,
+      10,
+      5,
+      5,
+      4
+    ],
+    [
+      6,
+      6,
+      5,
+      5,
+      4
+    ],
+    [
+      5,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      4,
+      3,
+      3,
+      3,
+      3
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      1
+    ]
+  ],
+  "totals": [
+    67,
+    63,
+    54,
+    45,
+    36
+  ],
+  "rowOK": true,
+  "colOK": true,
+  "cards": [
+    {
+      "id": "wisp",
+      "name": "위습",
+      "cost": 0,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "angry_chicken",
+      "name": "화난 닭",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "archer",
+      "name": "묘지 궁수",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "blood_corsair",
+      "name": "붉은해적단 바다사냥꾼",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "deckhand",
+      "name": "남쪽바다 갑판원",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "harsh_sergeant",
+      "name": "가혹한 하사관",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "heavy_shield",
+      "name": "해골 방패병",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "herb_doctor",
+      "name": "샘의 정령",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "hungry_crab",
+      "name": "굶주린 게",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "light_warden",
+      "name": "빛의 감시자",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "night_cat",
+      "name": "늑대인간 침투요원",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "plague_gnome",
+      "name": "역병 망자",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "recruit",
+      "name": "비늘 견습룡",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "reef_oracle",
+      "name": "성난비늘 수련사",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "reef_scout",
+      "name": "멀록 약탈꾼",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "secret_keeper",
+      "name": "비밀지기",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "silver_squire",
+      "name": "첫 순찰의 종자",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "tide_caller",
+      "name": "어인족 파도술사",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "wild_boar",
+      "name": "돌엄니멧돼지",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "young_hawk",
+      "name": "어린 용매",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "young_priestess",
+      "name": "젊은 여사제",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "ancient_watcher",
+      "name": "고대의 감시자",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "blood_raider",
+      "name": "붉은해적단 약탈자",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "name": "우물 아래의 혈문지기",
+      "cost": 2,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "captains_parrot",
+      "name": "선장의 앵무새",
+      "cost": 2,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "chaos_bomber",
+      "name": "수몰창고 발파공",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "courier",
+      "name": "망자의 수집가",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "doomsayer",
+      "name": "파멸의 예언자",
+      "cost": 2,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "earth_mage",
+      "name": "대지의 불꽃",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "faerie_drake",
+      "name": "요정용",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "frost_guard",
+      "name": "서리 망령",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "junior_inventor",
+      "name": "풋내기 기술자",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "knife_juggler",
+      "name": "단검 곡예사",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "lorewalker_cho",
+      "name": "메아리 필사관 초연",
+      "cost": 2,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "mad_alchemist",
+      "name": "광기의 연금술사",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "mana_addict",
+      "name": "마나 중독자",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "master_smith",
+      "name": "검 제작의 대가",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "millhouse_manastorm",
+      "name": "맥문을 연 리오",
+      "cost": 2,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "nat_pagle",
+      "name": "옛 보의 마지막 낚시꾼",
+      "cost": 2,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "pack_wolf",
+      "name": "광포한 늑대 우두머리",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "reef_charger",
+      "name": "푸른아가미 전사",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "reef_guard",
+      "name": "멀록 바다사냥꾼",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "river_lizard",
+      "name": "강의 도마뱀",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "rust_collector",
+      "name": "고철 회수기",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "scarred_rager",
+      "name": "상처눈 광전사",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "silent_owl",
+      "name": "무쇠부리 올빼미",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "sun_protector",
+      "name": "새벽 교대 파수병",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "tax_collector",
+      "name": "마나 망령",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "tiny_summoner",
+      "name": "자그마한 소환사",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "wild_pyromancer",
+      "name": "광기의 화염술사",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "wolf",
+      "name": "회색 늑대",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "young_brewer",
+      "name": "젊은 양조사",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "alarm_bot",
+      "name": "노움 자동경보기",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "arcane_golem",
+      "name": "갑문 축전 골렘",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "battle_watcher",
+      "name": "굶주린 식인 구울",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "big_game_hunter",
+      "name": "변경의 거수 사냥꾼",
+      "cost": 3,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "blood_knight",
+      "name": "혈기사",
+      "cost": 3,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "boar_trapper",
+      "name": "가시덩굴 사냥꾼",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "cold_oracle",
+      "name": "시린빛 점쟁이",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "cold_seer",
+      "name": "시린빛 예언자",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "crowd_recruiter",
+      "name": "폐촌의 신호 조작공",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "dawn_cleric",
+      "name": "무너진 태양 성직자",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "demolisher",
+      "name": "고갯길 낙석포",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "field_medic",
+      "name": "균열가의 치료사",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "harvest_golem",
+      "name": "허수아비골렘",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "imp_master",
+      "name": "임프 소환사",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "injured_sword",
+      "name": "가시길의 선발 검객",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "iron_bear",
+      "name": "무쇠가죽 불곰",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "jungle_cat",
+      "name": "밀림 표범",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "king_mukla",
+      "name": "과실숲의 외눈왕",
+      "cost": 3,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "lava_rager",
+      "name": "용암 정령",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "mountain_rifleman",
+      "name": "산악 비룡",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "murloc_warleader",
+      "name": "어인족 전투대장",
+      "cost": 3,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "pain_scholar",
+      "name": "상흔 기록사",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "quest_adventurer",
+      "name": "퀘스트 중인 모험가",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "raging_wolf",
+      "name": "흉포한 늑대인간",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "scarlet_knight",
+      "name": "진홍 비룡",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "silver_gorilla",
+      "name": "룬등 돌격고릴라",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "southsea_captain",
+      "name": "남쪽바다 선장",
+      "cost": 3,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "swift_horse",
+      "name": "해안의 습격자",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "tauren_guard",
+      "name": "뿔투구 성문병",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "name": "형틀장인 베르코",
+      "cost": 3,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "tower_mage",
+      "name": "그물추 투척병",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "venom_snake",
+      "name": "황제 코브라",
+      "cost": 3,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "war_banner",
+      "name": "공격대장",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wind_farseer",
+      "name": "협곡의 맞바람잡이",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "ancient_mage",
+      "name": "고대의 마법사",
+      "cost": 4,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "banner_captain",
+      "name": "망루의 삼열대장",
+      "cost": 4,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "blade_raider",
+      "name": "공포의 해적",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "cave_mage",
+      "name": "오우거 마법사",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "citadel_guard",
+      "name": "센진 방패대가",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "citadel_knight",
+      "name": "망령 기사",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "clockwork_smith",
+      "name": "기계용 정비사",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "crystal_sentinel",
+      "name": "서리유리 수호병",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "cult_master",
+      "name": "이교도 지도자",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "iron_dwarf",
+      "name": "검은무쇠 드워프",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "leeroy_jenkins",
+      "name": "알둥지를 깨운 돌격수",
+      "cost": 4,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "oasis_turtle",
+      "name": "오아시스 무쇠턱거북",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "old_brewer",
+      "name": "고대의 양조사",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "old_murk_eye",
+      "name": "갯골의 늙은 거먹눈",
+      "cost": 4,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "senior_inventor",
+      "name": "노움 발명가",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "snow_brute",
+      "name": "설산 정령",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "spell_breaker",
+      "name": "주문파괴자",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "stone_warden",
+      "name": "바위의 감시령",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "twilight_drake",
+      "name": "황혼의 비룡",
+      "cost": 4,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "violet_teacher",
+      "name": "발자국 학교의 교사",
+      "cost": 4,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "abomination",
+      "name": "누더기골렘",
+      "cost": 5,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "arena_berserker",
+      "name": "구루바시 광전사",
+      "cost": 5,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "auctioneer",
+      "name": "광석 계량소의 경매인",
+      "cost": 5,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "azure_drake",
+      "name": "하늘빛 비룡",
+      "cost": 5,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "captain_greenskin",
+      "name": "녹청항의 칼장이 선장",
+      "cost": 5,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "name": "밀밭 장날의 북지기",
+      "cost": 5,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "faceless_manipulator",
+      "name": "봉인실의 모방자",
+      "cost": 5,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "fen_creeper",
+      "name": "늪지 비룡",
+      "cost": 5,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "frost_commander",
+      "name": "서리늑대 전쟁군주",
+      "cost": 5,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "harrison_jones",
+      "name": "인양감정사 로엔",
+      "cost": 5,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "jungle_tiger",
+      "name": "가시덤불 호랑이",
+      "cost": 5,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "moon_healer",
+      "name": "어둠비늘 치유사",
+      "cost": 5,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "peak_commando",
+      "name": "고산의 화염룡",
+      "cost": 5,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "port_guard",
+      "name": "항구의 방패 선원",
+      "cost": 5,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "shadow_blade",
+      "name": "묘역의 칼잡이",
+      "cost": 5,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "silver_knight",
+      "name": "들길의 순회 기사",
+      "cost": 5,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "stampede_kodo",
+      "name": "숲길을 여는 코도",
+      "cost": 5,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "venture_merc",
+      "name": "고갯길 통행세 징수인",
+      "cost": 5,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "weapon_smith",
+      "name": "원한 맺힌 대장장이",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "arena_master",
+      "name": "묘역의 투사",
+      "cost": 6,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "name": "두 세대의 길지기 아람",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "frost_elemental",
+      "name": "냉기 정령",
+      "cost": 6,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "name": "갱도 발명가 모란",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "high_mage",
+      "name": "대마법사",
+      "cost": 6,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "hogger",
+      "name": "둑길의 놀 두목",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "illidan_stormrage",
+      "name": "불씨지기 자르엔",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "moon_priestess",
+      "name": "월정의 여사제",
+      "cost": 6,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "ogre",
+      "name": "동굴 거인",
+      "cost": 6,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "rocket_raider",
+      "name": "못 말리는 로켓병",
+      "cost": 6,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "silver_champion",
+      "name": "서리능선 기병대장",
+      "cost": 6,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "sun_walker",
+      "name": "태양길잡이",
+      "cost": 6,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "name": "빈집의 주인 세이라",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "the_beast",
+      "name": "덫사냥꾼을 삼킨 짐승",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "the_black_knight",
+      "name": "흑기사",
+      "cost": 6,
+      "rarity": "전설",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wind_harpy",
+      "name": "성난바람 하피",
+      "cost": 6,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "baron_geddon",
+      "name": "노심의 주인 붉은맥",
+      "cost": 7,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "citadel_champion",
+      "name": "스톰윈드 용사",
+      "cost": 7,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "core_hound",
+      "name": "심장부 사냥개",
+      "cost": 7,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "raven_assassin",
+      "name": "침수회랑의 잠복자",
+      "cost": 7,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "war_construct",
+      "name": "전쟁 골렘",
+      "cost": 7,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "gruul",
+      "name": "탈피석 거인 우람",
+      "cost": 8,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "ragnaros",
+      "name": "봉인 화물의 잔화왕",
+      "cost": 8,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "alexstrasza",
+      "name": "숨결의 계량자 아라",
+      "cost": 9,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "malygos",
+      "name": "극광룡 이스렌",
+      "cost": 9,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "onyxia",
+      "name": "골짜기 어미 네라",
+      "cost": 9,
+      "rarity": "전설",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "ysera",
+      "name": "꿈숲의 숨결 세이란",
+      "cost": 9,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "deathwing",
+      "name": "마지막 봉인의 파열룡",
+      "cost": 10,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "sea_giant",
+      "name": "바다 거인",
+      "cost": 10,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "mountain_giant",
+      "name": "산악 거인",
+      "cost": 12,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "molten_giant",
+      "name": "용암 거인",
+      "cost": 20,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_apprentice_scrivener",
+      "name": "견습 필경사",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_hillside_goat",
+      "name": "비탈길 산양",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "name": "등잔 심지꾼",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_logbridge_sentry",
+      "name": "외나무다리 초병",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_march_standard_bearer",
+      "name": "행군 기수",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_pasture_herder",
+      "name": "방목지 목동",
+      "cost": 1,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_reed_rope",
+      "name": "갈대밧줄지기",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_ash_finch",
+      "name": "재둑 방울새",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_ferry_roha",
+      "name": "마지막 나룻배의 로하",
+      "cost": 2,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "wr1_shoal_runner",
+      "name": "여울길 연락병",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "name": "여울 종잡이",
+      "cost": 2,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_ford_smith",
+      "name": "나룻쇠 수리공",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_glass_wing",
+      "name": "유리날개 보초",
+      "cost": 3,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_reed_moth",
+      "name": "갈대등 나방",
+      "cost": 3,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_flood_scribe",
+      "name": "침수 화물 기록관",
+      "cost": 4,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_kiln_guard",
+      "name": "가마터 돌지기",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_lock_bridge",
+      "name": "갑문 경비조장",
+      "cost": 4,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_woodtrail_banner_bearer",
+      "name": "숲길 깃발수",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_bell_hart",
+      "name": "은종뿔 길잡이",
+      "cost": 5,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "name": "여울뿔 사슴",
+      "cost": 5,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_flint_diver",
+      "name": "부싯돌 잠수부",
+      "cost": 5,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_charcoal_kiln_warden",
+      "name": "숯가마 파수병",
+      "cost": 6,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_ridge_ox",
+      "name": "돌고개 짐소",
+      "cost": 6,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "name": "옛 보의 파수령",
+      "cost": 6,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_ledge_matriarch",
+      "name": "바위턱 어미산양",
+      "cost": 7,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "name": "수문 충각기",
+      "cost": 7,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_chainbridge_gatekeeper",
+      "name": "사슬교 문지기",
+      "cost": 8,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_chalk_warden",
+      "name": "백악절벽 문지기",
+      "cost": 8,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_ember_carrier",
+      "name": "잔불 등짐거인",
+      "cost": 8,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "wr1_gate_winch",
+      "name": "눈보루 성문 견인기",
+      "cost": 8,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "wr1_avalanche_waker",
+      "name": "눈사태를 깨운 거인",
+      "cost": 9,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_ferryway_rescue_ship",
+      "name": "나루길 구원선",
+      "cost": 9,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "wr1_marsh_back",
+      "name": "늪등 큰거북",
+      "cost": 9,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_1",
+      "name": "변방의 처형인",
+      "cost": 7,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_2",
+      "name": "분열석 거인",
+      "cost": 7,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_3",
+      "name": "고산의 거대용",
+      "cost": 8,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_4",
+      "name": "성역의 수호자",
+      "cost": 8,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_5",
+      "name": "성채 파괴자",
+      "cost": 9,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_6",
+      "name": "봉인에서 풀려난 자",
+      "cost": 9,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_7",
+      "name": "성문 정찰병",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_8",
+      "name": "고독한 검객",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "cost": 1,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_11",
+      "name": "비늘 수호자",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_13",
+      "name": "마력의 수련생",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "cost": 1,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_17",
+      "name": "마나 기생충",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_18",
+      "name": "거울 정령",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "cost": 1,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "cost": 1,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "cost": 1,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "cost": 1,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "cost": 1,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_25",
+      "name": "첫 번째 파수령",
+      "cost": 1,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "cost": 2,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_29",
+      "name": "성난비늘 투사",
+      "cost": 2,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "cost": 2,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_31",
+      "name": "봉인술사",
+      "cost": 2,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_32",
+      "name": "마력의 흡수자",
+      "cost": 2,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "cost": 2,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "cost": 3,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "cost": 3,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_37",
+      "name": "고대의 인형술사",
+      "cost": 3,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "cost": 4,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "cost": 4,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_42",
+      "name": "잊힌 제단의 수호자",
+      "cost": 4,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "cost": 4,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "cost": 4,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "cost": 4,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "cost": 4,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "cost": 4,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "cost": 5,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_49",
+      "name": "망각의 주술사",
+      "cost": 5,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "cost": 5,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "cost": 5,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "cost": 5,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "cost": 6,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "cost": 6,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "cost": 7,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "cost": 7,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "cost": 7,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_58",
+      "name": "심연의 거울",
+      "cost": 7,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "cost": 7,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_60",
+      "name": "백야의 기사 라헨",
+      "cost": 7,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_61",
+      "name": "폭풍의 지휘관 카르온",
+      "cost": 7,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "cost": 8,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "cost": 8,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "cost": 8,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_65",
+      "name": "폐허의 수집가",
+      "cost": 8,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_66",
+      "name": "고대의 폭풍룡",
+      "cost": 8,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_67",
+      "name": "심연의 포식자",
+      "cost": 8,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "cost": 8,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    },
+    {
+      "id": "draft_neutral_69",
+      "name": "시간의 감시자 에온",
+      "cost": 8,
+      "rarity": "전설",
+      "proposedRarity": "전설"
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "cost": 9,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "cost": 9,
+      "rarity": "기본",
+      "proposedRarity": "기본"
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "cost": 9,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_73",
+      "name": "고대 왕국의 수호병",
+      "cost": 9,
+      "rarity": "일반",
+      "proposedRarity": "일반"
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "cost": 9,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "cost": 9,
+      "rarity": "희귀",
+      "proposedRarity": "희귀"
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "cost": 9,
+      "rarity": "영웅",
+      "proposedRarity": "영웅"
+    }
+  ]
+}
