@@ -1,0 +1,414 @@
+{
+  "status": "DRAFT",
+  "notes": "16 prior proposals, 11 retained candidates and 5 held. No changes approved. No simulation.",
+  "cards": [
+    {
+      "id": "twin_cleave",
+      "name": "회전베기",
+      "class": "warrior",
+      "source": {
+        "id": "VAN_CS2_114",
+        "name": "Cleave",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 적이 둘 이상 필요합니다."
+      },
+      "recorded": {
+        "name": "회전베기",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 2. 다른 무작위 적 하수인 하나에게 피해 2.",
+        "detailDescription": null
+      },
+      "proposal": "피해3",
+      "status": "보류",
+      "reason": "2코 총6 피해는 일제 사격과 비교해 과효율; 원본 유지"
+    },
+    {
+      "id": "mortal_blow",
+      "name": "필사의 일격",
+      "class": "warrior",
+      "source": {
+        "id": "VAN_EX1_408",
+        "name": "Mortal Strike",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "캐릭터 하나에게 피해 4. 내 영웅 생명력이 12 이하이면 피해 6."
+      },
+      "recorded": {
+        "name": "필사의 일격",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정).",
+        "detailDescription": null
+      },
+      "proposal": "3코",
+      "status": "보류",
+      "reason": "살상 명령보다 조건 달성 전에도 피해4; 4코 유지"
+    },
+    {
+      "id": "forked_bolt",
+      "name": "갈래 번개",
+      "class": "shaman",
+      "source": {
+        "id": "VAN_EX1_251",
+        "name": "Forked Lightning",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "갈래 번개",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
+        "detailDescription": null
+      },
+      "proposal": "과부하1",
+      "status": "유지 후보",
+      "reason": "두 대상 필요 및 무작위 제약"
+    },
+    {
+      "id": "wind_oracle",
+      "name": "산호의 전령",
+      "class": "shaman",
+      "source": {
+        "id": "VAN_EX1_587",
+        "name": "Windspeaker",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 아군 하수인 하나에게 질풍을 부여합니다."
+      },
+      "recorded": {
+        "name": "산호의 전령",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "durability": null,
+        "tribe": "murloc",
+        "description": "전함: 다른 아군 하수인 하나에게 이번 턴 질풍 부여.",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 질풍 부여."
+      },
+      "proposal": "3/4",
+      "status": "유지 후보",
+      "reason": "질풍 주문과 전개 역할 차별"
+    },
+    {
+      "id": "rapid_mission",
+      "name": "전력 질주",
+      "class": "rogue",
+      "source": null,
+      "recorded": {
+        "name": "전력 질주",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "카드 4장 뽑기.",
+        "detailDescription": null
+      },
+      "proposal": "6코",
+      "status": "유지 후보",
+      "reason": "느린 드로우; 원본 별도 확인"
+    },
+    {
+      "id": "patient_assassin",
+      "name": "망령 암살자",
+      "class": "rogue",
+      "source": null,
+      "recorded": {
+        "name": "망령 암살자",
+        "cost": 2,
+        "attack": 1,
+        "health": 2,
+        "durability": null,
+        "tribe": "undead",
+        "description": "은신. 독성.",
+        "detailDescription": null
+      },
+      "proposal": "1/2",
+      "status": "유지 후보",
+      "reason": "은신 독성의 전장 생존"
+    },
+    {
+      "id": "holy_wrath",
+      "name": "신의 격노",
+      "class": "paladin",
+      "source": {
+        "id": "VAN_EX1_365",
+        "name": "Holy Wrath",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "카드 한 장을 뽑고 그 기본 비용만큼 대상에게 피해."
+      },
+      "recorded": {
+        "name": "신의 격노",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8).",
+        "detailDescription": null
+      },
+      "proposal": "4코",
+      "status": "유지 후보",
+      "reason": "덱 구성 보상"
+    },
+    {
+      "id": "lay_on_hands",
+      "name": "신의 축복",
+      "class": "paladin",
+      "source": {
+        "id": "VAN_EX1_354",
+        "name": "Lay on Hands",
+        "stats": {
+          "cost": 8
+        },
+        "effect": "생명력을 8 회복하고 카드를 3장 뽑습니다."
+      },
+      "recorded": {
+        "name": "신의 축복",
+        "cost": 8,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "생명력을 8 회복하고 카드를 3장 뽑습니다.",
+        "detailDescription": null
+      },
+      "proposal": "7코",
+      "status": "보류",
+      "reason": "회복과 드로우 동시 강화; 8코 유지"
+    },
+    {
+      "id": "gladiators_longbow",
+      "name": "검투사의 장궁",
+      "class": "hunter",
+      "source": {
+        "id": "VAN_DS1_188",
+        "name": "Gladiator's Longbow",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "durability": 2
+        },
+        "effect": "내 영웅이 공격하는 동안 면역 상태가 됩니다."
+      },
+      "recorded": {
+        "name": "검투사의 장궁",
+        "cost": 7,
+        "attack": 5,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "proposal": "6코",
+      "status": "유지 후보",
+      "reason": "무기 기반 교환"
+    },
+    {
+      "id": "grove_choice",
+      "name": "자연의 징표",
+      "class": "druid",
+      "source": {
+        "id": "VAN_EX1_155",
+        "name": "Mark of Nature",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발."
+      },
+      "recorded": {
+        "name": "자연의 징표",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발.",
+        "detailDescription": null
+      },
+      "proposal": "2코",
+      "status": "유지 후보",
+      "reason": "야생의 징표와 비교: 한쪽 능력치 집중"
+    },
+    {
+      "id": "fanged_bite",
+      "name": "물기",
+      "class": "druid",
+      "source": {
+        "id": "VAN_EX1_570",
+        "name": "Bite",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득."
+      },
+      "recorded": {
+        "name": "물기",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득.",
+        "detailDescription": null
+      },
+      "proposal": "3코",
+      "status": "유지 후보",
+      "reason": "영웅 공격과 방어도"
+    },
+    {
+      "id": "forest_soul",
+      "name": "숲의 영혼",
+      "class": "druid",
+      "source": {
+        "id": "VAN_EX1_158",
+        "name": "Soul of the Forest",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "아군 하수인 전부에게 죽음의 메아리: 2/2 나무 정령 소환."
+      },
+      "recorded": {
+        "name": "숲의 영혼",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽메: 2/2 나무 정령 소환 부여.",
+        "detailDescription": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽음의 메아리: 2/2 나무 정령 소환 부여."
+      },
+      "proposal": "3코",
+      "status": "유지 후보",
+      "reason": "전장 유지 조건"
+    },
+    {
+      "id": "void_devourer",
+      "name": "공허의 괴물",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_304",
+        "name": "Void Terror",
+        "stats": {
+          "cost": 3,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다."
+      },
+      "recorded": {
+        "name": "공허의 괴물",
+        "cost": 3,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득.",
+        "detailDescription": "전투의 함성: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득."
+      },
+      "proposal": "3/4",
+      "status": "유지 후보",
+      "reason": "제물 필요; 원본 3/3"
+    },
+    {
+      "id": "soul_drain",
+      "name": "영혼 착취",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_309",
+        "name": "Siphon Soul",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "하수인 하나 제거. 내 영웅 생명력 3 회복."
+      },
+      "recorded": {
+        "name": "영혼 착취",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나 제거. 내 영웅 생명력 3 회복.",
+        "detailDescription": null
+      },
+      "proposal": "5코",
+      "status": "보류",
+      "reason": "무조건 제압 및 회복으로 약점 완화 과다"
+    },
+    {
+      "id": "vaporize",
+      "name": "증발시키기",
+      "class": "mage",
+      "source": {
+        "id": "VAN_EX1_594",
+        "name": "Vaporize",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 내 영웅 공격 하수인 제거."
+      },
+      "recorded": {
+        "name": "증발시키기",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 내 영웅 공격 하수인 제거.",
+        "detailDescription": null
+      },
+      "proposal": "드로우1 추가",
+      "status": "보류",
+      "reason": "비밀 제압과 자원 동시 확보; 원본 유지"
+    },
+    {
+      "id": "shadowform",
+      "name": "어둠의 형상",
+      "class": "priest",
+      "source": {
+        "id": "VAN_EX1_625",
+        "name": "Shadowform",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "영웅 능력이 피해 2를 주는 능력으로 바뀝니다. 이미 바뀌었다면 피해 3을 줍니다."
+      },
+      "recorded": {
+        "name": "어둠의 형상",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복.",
+        "detailDescription": null
+      },
+      "proposal": "2코",
+      "status": "유지 후보",
+      "reason": "영능 전환 비용 완화"
+    }
+  ]
+}
