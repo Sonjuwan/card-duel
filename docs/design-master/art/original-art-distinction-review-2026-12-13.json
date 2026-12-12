@@ -1,0 +1,1264 @@
+{
+  "status": "DRAFT_CONCEPT_REVIEW",
+  "notes": "Six targeted new-card concept families reviewed; existing art pixels not inspected. Rarity directions are proposals, not quality tiers. Existing D398 takes precedence.",
+  "rarityRules": {
+    "기본": "일상적 행동과 단일 피사체, 명료한 실루엣",
+    "일반": "직업·종족 역할을 보여주는 대표 행동",
+    "희귀": "특수 장비나 능력 발현 순간",
+    "영웅": "독특한 사건과 환경의 상호작용",
+    "전설": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지"
+  },
+  "comparisons": [
+    {
+      "theme": "거대 용",
+      "cards": [
+        {
+          "id": "draft_neutral_3",
+          "name": "고산의 거대용",
+          "direction": "절벽의 실루엣과 크기 대비"
+        },
+        {
+          "id": "draft_neutral_66",
+          "name": "고대의 폭풍룡",
+          "direction": "폭풍 속 비행"
+        },
+        {
+          "id": "draft_neutral_71",
+          "name": "대지의 고대룡",
+          "direction": "산맥과 일체화된 몸"
+        },
+        {
+          "id": "draft_neutral_75",
+          "name": "별빛의 수호룡",
+          "direction": "밤하늘 아래 보호하는 날개"
+        }
+      ]
+    },
+    {
+      "theme": "성채 수호자",
+      "cards": [
+        {
+          "id": "draft_neutral_4",
+          "name": "성역의 수호자",
+          "direction": "성역의 부상자 치료"
+        },
+        {
+          "id": "draft_neutral_56",
+          "name": "왕국의 구원자",
+          "direction": "부상병 집단 보호"
+        },
+        {
+          "id": "draft_neutral_64",
+          "name": "성벽의 거인",
+          "direction": "성문을 막는 돌 거인"
+        },
+        {
+          "id": "draft_neutral_70",
+          "name": "마지막 성채의 수호자",
+          "direction": "최후의 방어선"
+        },
+        {
+          "id": "draft_neutral_73",
+          "name": "고대 왕국의 수호병",
+          "direction": "고대 왕국의 치유 의식"
+        }
+      ]
+    },
+    {
+      "theme": "코뿔소",
+      "cards": [
+        {
+          "id": "draft_neutral_34",
+          "name": "고원 코뿔소",
+          "direction": "평온한 고원 생태"
+        },
+        {
+          "id": "draft_neutral_54",
+          "name": "철갑 코뿔소",
+          "direction": "철갑을 두른 전투 돌진"
+        }
+      ]
+    },
+    {
+      "theme": "망령",
+      "cards": [
+        {
+          "id": "draft_neutral_23",
+          "name": "기억의 수집가",
+          "direction": "기억을 담는 유리병"
+        },
+        {
+          "id": "draft_neutral_24",
+          "name": "묘지기 모르",
+          "direction": "묘지에서 부활 의식"
+        },
+        {
+          "id": "draft_neutral_33",
+          "name": "쌍둥이 망령",
+          "direction": "분리되는 두 형체"
+        },
+        {
+          "id": "draft_neutral_43",
+          "name": "무덤의 약탈자",
+          "direction": "무덤의 유물 탐색"
+        },
+        {
+          "id": "draft_neutral_59",
+          "name": "망자의 군주",
+          "direction": "왕좌에서 해골 군단 지휘"
+        }
+      ]
+    },
+    {
+      "theme": "기계 수호기",
+      "cards": [
+        {
+          "id": "draft_neutral_27",
+          "name": "청동 수호기",
+          "direction": "소형 청동 방패기"
+        },
+        {
+          "id": "draft_neutral_45",
+          "name": "수정 분쇄자",
+          "direction": "광석 압착 장치"
+        },
+        {
+          "id": "draft_neutral_50",
+          "name": "거울의 수호병",
+          "direction": "반사형 모듈 기계"
+        },
+        {
+          "id": "draft_neutral_63",
+          "name": "왕실 공성골렘",
+          "direction": "대형 공성 포차"
+        }
+      ]
+    },
+    {
+      "theme": "거대 괴수",
+      "cards": [
+        {
+          "id": "draft_neutral_55",
+          "name": "산맥의 포식자",
+          "direction": "산악 매복 포식자"
+        },
+        {
+          "id": "draft_neutral_62",
+          "name": "대륙의 거대괴수",
+          "direction": "육상 거대괴수의 연속 타격"
+        },
+        {
+          "id": "draft_neutral_72",
+          "name": "심해의 거대괴수",
+          "direction": "빙해 수중 괴수"
+        },
+        {
+          "id": "draft_neutral_76",
+          "name": "세계를 삼키는 거인",
+          "direction": "대륙 규모의 재생 거인"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "draft_neutral_1",
+      "name": "변방의 처형인",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "눈보라 속 도끼를 낮게 휘두르는 집행인"
+    },
+    {
+      "id": "draft_neutral_2",
+      "name": "분열석 거인",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "갈라진 암석 몸에서 두 작은 정령이 기어 나오는 순간"
+    },
+    {
+      "id": "draft_neutral_3",
+      "name": "고산의 거대용",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "절벽 위 날개를 접은 거대한 용과 작은 등산객"
+    },
+    {
+      "id": "draft_neutral_4",
+      "name": "성역의 수호자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "부상자를 감싸는 성역의 수호자"
+    },
+    {
+      "id": "draft_neutral_5",
+      "name": "성채 파괴자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "성문 방패벽을 무너뜨리는 공성 망치"
+    },
+    {
+      "id": "draft_neutral_6",
+      "name": "봉인에서 풀려난 자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "부서진 봉인 사슬 사이로 솟는 악마"
+    },
+    {
+      "id": "draft_neutral_7",
+      "name": "성문 정찰병",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "성문 위 망원경으로 먼 행렬을 살피는 정찰병"
+    },
+    {
+      "id": "draft_neutral_8",
+      "name": "고독한 검객",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "빈 돌다리 한가운데 홀로 검을 뽑는 검객"
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "숲 바닥에서 약초를 캐는 여행자"
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "화로에서 튀어 나오는 불꽃 생명체"
+    },
+    {
+      "id": "draft_neutral_11",
+      "name": "비늘 수호자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "어린 용을 지키며 날개를 펼치는 비늘 수호자"
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "폐작업대에서 태엽 인형이 작은 부품을 놓치는 장면"
+    },
+    {
+      "id": "draft_neutral_13",
+      "name": "마력의 수련생",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "책상 위 마력 구체를 조심스럽게 다루는 수련생"
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "묘비 사이 녹슨 창을 든 해골"
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "계약서에 서명하는 뿔 달린 악마"
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "균열에서 눈을 뜨는 석상"
+    },
+    {
+      "id": "draft_neutral_17",
+      "name": "마나 기생충",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "마법 지팡이에서 빛을 빨아들이는 기생 생물"
+    },
+    {
+      "id": "draft_neutral_18",
+      "name": "거울 정령",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "수면 같은 몸에 전사의 모습이 비치는 정령"
+    },
+    {
+      "id": "draft_neutral_19",
+      "name": "밀수품 상인",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "부두 상자 뒤로 몸을 숨기는 밀수상"
+    },
+    {
+      "id": "draft_neutral_20",
+      "name": "봉인의 파편",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "깨진 봉인석에서 작은 보호막이 피어나는 순간"
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "잿빛 둥지에서 큰 용을 올려다보는 어린 용"
+    },
+    {
+      "id": "draft_neutral_22",
+      "name": "순례자 아르넨",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "길가 돌에 앉아 지팡이를 세운 순례자"
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "유리병에 희미한 주문의 잔상을 모으는 망자"
+    },
+    {
+      "id": "draft_neutral_24",
+      "name": "묘지기 모르",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "묘지 흙에서 작은 유령을 불러내는 모르"
+    },
+    {
+      "id": "draft_neutral_25",
+      "name": "첫 번째 파수령",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "고대 문턱을 지키며 새 방문객을 맞는 파수령"
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "얕은 물에서 작살을 내미는 멀록"
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "청동 관절과 투명 방패를 갖춘 소형 기계"
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "수레에서 약병을 건네는 상인"
+    },
+    {
+      "id": "draft_neutral_29",
+      "name": "성난비늘 투사",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "쓰러진 동료의 조개 방패를 들어 올리는 멀록"
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "침몰선에서 무기 부품을 건지는 선원"
+    },
+    {
+      "id": "draft_neutral_31",
+      "name": "봉인술사",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "저주받은 갑옷에서 검은 연기를 걷어내는 술사"
+    },
+    {
+      "id": "draft_neutral_32",
+      "name": "마력의 흡수자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "빛나는 수정에 마력을 끌어모으는 마법사"
+    },
+    {
+      "id": "draft_neutral_33",
+      "name": "쌍둥이 망령",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "한 몸에서 두 반투명 형체가 갈라지는 망령"
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "고원 풀밭을 가로지르는 코뿔소"
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "성벽 흉벽 너머 활을 겨누는 궁수"
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "전투 뒤 살아 돌아온 병사를 기록하는 서기"
+    },
+    {
+      "id": "draft_neutral_37",
+      "name": "고대의 인형술사",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "두 목각 인형의 실을 교차시키는 인형술사"
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "성소 계단에서 부상자를 치료하는 파수꾼"
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "바위 능선에서 무리를 살피는 거대늑대"
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "해초 붕대를 감는 멀록 치료사"
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "암초 틈에서 동료의 공격을 기다리는 멀록"
+    },
+    {
+      "id": "draft_neutral_42",
+      "name": "잊힌 제단의 수호자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "제단 문양에서 방패 모양 빛이 솟는 수호자"
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "무덤 속 두루마리를 꺼내는 언데드"
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "큰 상대의 무기 아래로 파고드는 검투사"
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "수정 광석을 압착하는 기계"
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "쓰러진 적 앞에서 빛의 방패를 얻는 기사"
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "황혼 하늘의 두 징조를 읽는 예언자"
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "그늘 속 룬 화살을 준비하는 추적자"
+    },
+    {
+      "id": "draft_neutral_49",
+      "name": "망각의 주술사",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "주술 지팡이로 전장의 마법을 지우는 술사"
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "동료 기계의 관절 구조를 반사하는 수호기"
+    },
+    {
+      "id": "draft_neutral_51",
+      "name": "함선의 무기장인",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "갑판에서 칼날을 두드리는 무기장인"
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "밀항 화물 사이에서 동전을 세는 선장"
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "상처 입은 여행자를 뿌리로 감싸는 거목"
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "철갑을 두른 코뿔소의 돌진"
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "산비탈에서 먹잇감에 뛰어드는 포식자"
+    },
+    {
+      "id": "draft_neutral_56",
+      "name": "왕국의 구원자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "부상병들에게 빛의 방패를 펼치는 구원자"
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "공물을 삼키는 저주 석상"
+    },
+    {
+      "id": "draft_neutral_58",
+      "name": "심연의 거울",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "검은 거울이 상대 형상을 뒤틀어 비추는 토템"
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "해골 병사들이 왕좌 주변에서 일어나는 장면"
+    },
+    {
+      "id": "draft_neutral_60",
+      "name": "백야의 기사 라헨",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "날아오는 화살을 몸으로 막는 백야 기사"
+    },
+    {
+      "id": "draft_neutral_61",
+      "name": "폭풍의 지휘관 카르온",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "선봉병에게 바람의 길을 열어주는 지휘관"
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "두 앞발로 바위를 부수는 거대괴수"
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "성벽 위로 포신을 들어 올리는 공성골렘"
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "성문 앞에 몸을 세운 돌 거인"
+    },
+    {
+      "id": "draft_neutral_65",
+      "name": "폐허의 수집가",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "폐허에서 유물 세 개를 발견한 수집가"
+    },
+    {
+      "id": "draft_neutral_66",
+      "name": "고대의 폭풍룡",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "폭풍 구름을 가르며 번개를 뿜는 용"
+    },
+    {
+      "id": "draft_neutral_67",
+      "name": "심연의 포식자",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "제물의 그림자를 삼키는 심연 악마"
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "빛나는 감옥 안에 갇힌 적의 실루엣"
+    },
+    {
+      "id": "draft_neutral_69",
+      "name": "시간의 감시자 에온",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "시간의 모래가 전장을 거꾸로 흐르는 장면"
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "마지막 성문을 빛의 방패로 막는 수호자"
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "산맥처럼 웅크린 대지의 용"
+    },
+    {
+      "id": "draft_neutral_72",
+      "name": "심해의 거대괴수",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "얼음 물보라 속에서 솟는 심해 괴수"
+    },
+    {
+      "id": "draft_neutral_73",
+      "name": "고대 왕국의 수호병",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "고대 왕국의 치유 문양을 펼치는 수호병"
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "폐허의 깃발 아래 두 병사가 일어나는 장면"
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "별빛 날개로 동료를 감싸는 용"
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "거대한 손으로 바위를 움켜쥐며 상처가 아물어가는 거인"
+    },
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "방패로 훈련용 타격을 막는 병사"
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "검을 건네며 출정을 독려하는 검병"
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "상처 난 팔로 도끼를 치켜드는 전사"
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "전투 직후 지도와 보급품을 펼치는 장면"
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "부상병 앞에 방패를 세우는 선봉장"
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "모루 위 방패 테두리를 두드리는 장인"
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "화살을 맞고도 돌진하는 거인"
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "군수 창고에서 거대 무장을 준비하는 장면"
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "전장 한복판에 무기를 내리치는 부족왕"
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "돌 원형 제단에서 토템이 솟는 장면"
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "바람과 자갈로 이루어진 정령"
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "두 갈래 번개를 두 손에 쥔 전령"
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "번개가 여러 수정으로 분기하는 장면"
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "양옆에 보호의 흙결을 펼치는 토템"
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "폭풍을 품은 망치의 근접 묘사"
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "두 정령이 구름에서 내려오는 장면"
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "토템의 문양을 읽는 손과 두루마리"
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "잠긴 수정이 암석 군주의 몸에 결합하는 장면"
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "공중을 가르는 단검"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "골목 모퉁이에서 두 번째 검을 꺼내는 검객"
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "갑옷의 틈을 노리는 암살자"
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "창문을 넘어 기습하고 문서를 챙기는 장면"
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "벽에 붙은 그림자 속 주문서를 훔치는 추적자"
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "녹색 독이 맺힌 단검"
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "훔친 물건을 외투에 숨기는 약탈자"
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "연막 속 두 실루엣이 교차하는 장면"
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "두 그림자를 거느린 라비엔"
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "왕실 나팔에 모이는 신병"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "동료 신병 앞에 방패를 세우는 병사"
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "성소 입구에서 동료를 지키는 기사"
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "검 위에 손을 얹는 신병의 서약"
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "공격받는 병사에게 내려오는 빛"
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "훈련장에서 신병의 검 자세를 교정하는 교관"
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "깃발 창을 들고 전진하는 기사"
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "신병들이 정식 기사 갑옷을 받는 행렬"
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "두 병사에게 축복을 내리는 원수"
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "뿔피리 신호에 귀를 세우는 야수"
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "낙엽을 박차고 달리는 사냥개"
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "팔에서 매를 날려 보내는 조련사"
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "진흙의 발자국을 살피는 손"
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "덤불에서 튀어나오는 야수"
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "사냥 흔적을 기록하는 추적자"
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "가죽 끈과 뼈 장식이 달린 장창"
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "여러 야수가 먹잇감을 포위하는 장면"
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "거대한 발자국을 따라가는 백발 사냥꾼"
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "나뭇잎이 발톱과 보호 껍질로 갈라지는 장면"
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "숲길을 막아선 수호자"
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "뿌리를 방패처럼 펼치는 고목"
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "땅속으로 뻗는 빛나는 뿌리"
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "두 묘목과 거대한 가지가 자라는 장면"
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "계절의 색을 품은 수호령"
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "거목 사이에서 거대한 존재를 부르는 의식"
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "낙엽과 새싹이 원을 이루는 장면"
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "두 거목 정령 사이에 선 엘로안"
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "손바닥의 피로 계약 문양을 그리는 장면"
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "균열에서 나온 작은 악마"
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "제단 앞 제물을 이끄는 인도자"
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "영혼과 두루마리를 교환하는 의식"
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "고통의 연기를 흡수하는 악마"
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "균열에서 작은 악마를 부르는 사제"
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "두 제물의 빛으로 열리는 심연의 문"
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "거대한 악마의 그림자와 계약자의 손"
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "제물의 마력을 계약서로 흡수하는 벨카르"
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "얼음에 박히는 비전 수정 파편"
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "얼어붙은 표적에 지팡이를 겨누는 수습생"
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "룬 갑옷을 입은 비전 수호병"
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "주문 잔향에서 생겨나는 정령"
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "문턱을 뒤덮는 서리 장막"
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "공중 룬을 기록하는 학자"
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "마력이 작은 정령으로 응축되는 장면"
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "빙판을 가르는 거대한 균열"
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "별자리 설계도에서 정령을 빚는 이레온"
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "상처 위에 빛나는 손"
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "성소에서 부상자를 돌보는 수행자"
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "rarity": "기본",
+      "direction": "일상적 행동과 단일 피사체, 명료한 실루엣",
+      "scene": "치유의 빛을 받아 창을 드는 파수꾼"
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "두 동료의 손을 잇는 빛"
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "rarity": "일반",
+      "direction": "직업·종족 역할을 보여주는 대표 행동",
+      "scene": "적의 그림자를 작은 환영으로 떠내는 장면"
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "치유 장면을 지켜보며 축복하는 증인"
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "rarity": "희귀",
+      "direction": "특수 장비나 능력 발현 순간",
+      "scene": "두 인물 사이 교차하는 영혼의 빛"
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "rarity": "영웅",
+      "direction": "독특한 사건과 환경의 상호작용",
+      "scene": "성역 전체에 퍼지는 치유와 빛의 파동"
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "rarity": "전설",
+      "direction": "고유 인물 또는 존재의 정체성, 상징 소품, 기억할 만한 사건; 과도한 발광 금지",
+      "scene": "새벽빛 속 완전히 회복된 기사를 축복하는 세리온"
+    }
+  ]
+}
