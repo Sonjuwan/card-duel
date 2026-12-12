@@ -1,0 +1,580 @@
+{
+  "status": "DRAFT_SOURCE_RECOVERY",
+  "notes": "All native original definitions recovered from D393 and D489. Original source is distinct from approved later restart overlays. No game changes.",
+  "cards": [
+    {
+      "id": "wr1_apprentice_scrivener",
+      "name": "견습 필경사",
+      "source": {
+        "id": "wr1_apprentice_scrivener",
+        "name": "견습 필경사",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 1,
+        "attack": 1,
+        "health": 1,
+        "description": "전투의 함성: 내 덱 맨 위 카드를 보고, 원하면 맨 아래로 보냅니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_hillside_goat",
+      "name": "비탈길 산양",
+      "source": {
+        "id": "wr1_hillside_goat",
+        "name": "비탈길 산양",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "tribe": "beast",
+        "description": "속공."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "name": "등잔 심지꾼",
+      "source": {
+        "id": "wr1_lamp_keeper",
+        "name": "등잔 심지꾼",
+        "rarity": "epic",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "tribe": "none",
+        "text": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다.",
+        "role": "저비용 교환 보조",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_logbridge_sentry",
+      "name": "외나무다리 초병",
+      "source": {
+        "id": "wr1_logbridge_sentry",
+        "name": "외나무다리 초병",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "도발."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_march_standard_bearer",
+      "name": "행군 기수",
+      "source": {
+        "id": "wr1_march_standard_bearer",
+        "name": "행군 기수",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 원하면 다른 아군 하수인 하나를 전장 맨 오른쪽으로 옮깁니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_pasture_herder",
+      "name": "방목지 목동",
+      "source": {
+        "id": "wr1_pasture_herder",
+        "name": "방목지 목동",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 1,
+        "attack": 1,
+        "health": 2,
+        "description": "전투의 함성: 다른 아군 야수 하나에게 생명력을 +1 부여합니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_reed_rope",
+      "name": "갈대밧줄지기",
+      "source": {
+        "id": "wr1_reed_rope",
+        "name": "갈대밧줄지기",
+        "rarity": "common",
+        "cost": 1,
+        "attack": 1,
+        "health": 3,
+        "tribe": "none",
+        "text": "도발.",
+        "role": "초반 방어",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_ash_finch",
+      "name": "재둑 방울새",
+      "source": {
+        "id": "wr1_ash_finch",
+        "name": "재둑 방울새",
+        "rarity": "common",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "tribe": "beast",
+        "text": "죽음의 메아리: 내 영웅의 생명력을 2 회복합니다.",
+        "role": "초반 교환·회복",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_ferry_roha",
+      "name": "마지막 나룻배의 로하",
+      "source": {
+        "id": "wr1_ferry_roha",
+        "name": "마지막 나룻배의 로하",
+        "rarity": "legendary",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "tribe": "none",
+        "text": "죽음의 메아리: 내 덱에서 비용이 가장 높은 하수인 하나를 뽑습니다.",
+        "role": "저비용 전설로 후반 승리 수단 확보. 15초 턴 제한 자리 대체.",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_shoal_runner",
+      "name": "여울길 연락병",
+      "source": {
+        "id": "wr1_shoal_runner",
+        "name": "여울길 연락병",
+        "rarity": "common",
+        "cost": 2,
+        "attack": 2,
+        "health": 1,
+        "tribe": "murloc",
+        "text": "전투의 함성: 다른 아군 하수인 하나의 생명력을 2 높입니다.",
+        "role": "어인족 전개",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "name": "여울 종잡이",
+      "source": {
+        "id": "wr1_toll_ringer",
+        "name": "여울 종잡이",
+        "rarity": "epic",
+        "cost": 2,
+        "attack": 2,
+        "health": 3,
+        "tribe": "none",
+        "text": "죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다.",
+        "role": "초반 수집 덱 연결",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_ford_smith",
+      "name": "나룻쇠 수리공",
+      "source": {
+        "id": "wr1_ford_smith",
+        "name": "나룻쇠 수리공",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 3,
+        "health": 3,
+        "tribe": "none",
+        "text": "전투의 함성: 내 영웅이 방어도를 2 얻습니다.",
+        "role": "회복을 쓰지 않는 덱의 방어",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_glass_wing",
+      "name": "유리날개 보초",
+      "source": {
+        "id": "wr1_glass_wing",
+        "name": "유리날개 보초",
+        "rarity": "epic",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "tribe": "mech",
+        "text": "천상의 보호막, 속공.",
+        "role": "피해를 아끼는 교환",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_reed_moth",
+      "name": "갈대등 나방",
+      "source": {
+        "id": "wr1_reed_moth",
+        "name": "갈대등 나방",
+        "rarity": "common",
+        "cost": 3,
+        "attack": 2,
+        "health": 4,
+        "tribe": "beast",
+        "text": "죽음의 메아리: 내 손으로 카드 한 장을 뽑습니다.",
+        "role": "교환 후 손패 보충",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_flood_scribe",
+      "name": "침수 화물 기록관",
+      "source": {
+        "id": "wr1_flood_scribe",
+        "name": "홍수기록 서기",
+        "rarity": "epic",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "tribe": "none",
+        "text": "전투의 함성: 양쪽 플레이어가 카드를 한 장씩 뽑습니다. 죽음의 메아리: 내가 카드를 한 장 뽑습니다.",
+        "role": "즉시 드로우와 후속 자원",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_kiln_guard",
+      "name": "가마터 돌지기",
+      "source": {
+        "id": "wr1_kiln_guard",
+        "name": "가마터 돌지기",
+        "rarity": "common",
+        "cost": 4,
+        "attack": 2,
+        "health": 6,
+        "tribe": "elemental",
+        "text": "도발. 전투의 함성: 내 영웅의 생명력을 2 회복합니다.",
+        "role": "중반 버티기",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_lock_bridge",
+      "name": "갑문 경비조장",
+      "source": {
+        "id": "wr1_lock_bridge",
+        "name": "갑문 경비조장",
+        "rarity": "common",
+        "cost": 4,
+        "attack": 4,
+        "health": 4,
+        "tribe": "none",
+        "text": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다.",
+        "role": "방어선 배치",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_woodtrail_banner_bearer",
+      "name": "숲길 깃발수",
+      "source": {
+        "id": "wr1_woodtrail_banner_bearer",
+        "name": "숲길 깃발수",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "description": "전투의 함성: 이번 턴에 아군 하수인이 공격했다면 +1/+1을 얻습니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_bell_hart",
+      "name": "은종뿔 길잡이",
+      "source": {
+        "id": "wr1_bell_hart",
+        "name": "은종뿔 길잡이",
+        "rarity": "epic",
+        "cost": 5,
+        "attack": 4,
+        "health": 5,
+        "tribe": "beast",
+        "text": "전투의 함성: 내 손의 가장 저렴한 하수인 하나의 비용을 2 줄입니다.",
+        "role": "후속 전개",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "name": "여울뿔 사슴",
+      "source": {
+        "id": "wr1_ferry_elk",
+        "name": "여울뿔 사슴",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 5,
+        "health": 5,
+        "tribe": "beast",
+        "text": "속공.",
+        "role": "즉시 교환",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_flint_diver",
+      "name": "부싯돌 잠수부",
+      "source": {
+        "id": "wr1_flint_diver",
+        "name": "부싯돌 잠수부",
+        "rarity": "common",
+        "cost": 5,
+        "attack": 4,
+        "health": 5,
+        "tribe": "murloc",
+        "text": "전투의 함성: 적 하수인 하나에게 피해를 2 줍니다.",
+        "role": "중형 어인족 제거 지원",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_charcoal_kiln_warden",
+      "name": "숯가마 파수병",
+      "source": {
+        "id": "wr1_charcoal_kiln_warden",
+        "name": "숯가마 파수병",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 6,
+        "attack": 4,
+        "health": 7,
+        "description": "도발."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_ridge_ox",
+      "name": "돌고개 짐소",
+      "source": {
+        "id": "wr1_ridge_ox",
+        "name": "돌고개 짐소",
+        "rarity": "common",
+        "cost": 6,
+        "attack": 5,
+        "health": 8,
+        "tribe": "beast",
+        "text": "도발.",
+        "role": "후반 방어",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "name": "옛 보의 파수령",
+      "source": {
+        "id": "wr1_weir_keeper",
+        "name": "옛 보의 파수령",
+        "rarity": "epic",
+        "cost": 6,
+        "attack": 4,
+        "health": 7,
+        "tribe": "elemental",
+        "text": "도발. 죽음의 메아리: 모든 적 하수인에게 피해를 1 줍니다.",
+        "role": "넓은 전장 수비",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_ledge_matriarch",
+      "name": "바위턱 어미산양",
+      "source": {
+        "id": "wr1_ledge_matriarch",
+        "name": "바위턱 어미산양",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 7,
+        "attack": 6,
+        "health": 7,
+        "tribe": "beast",
+        "description": "전투의 함성: 원하면 피해를 입은 다른 아군 하수인 하나를 내 손으로 돌려보냅니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "name": "수문 충각기",
+      "source": {
+        "id": "wr1_sluice_ram",
+        "name": "수문 충각기",
+        "rarity": "common",
+        "cost": 7,
+        "attack": 7,
+        "health": 6,
+        "tribe": "mech",
+        "text": "속공.",
+        "role": "대형 위협 한 기 처리",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_chainbridge_gatekeeper",
+      "name": "사슬교 문지기",
+      "source": {
+        "id": "wr1_chainbridge_gatekeeper",
+        "name": "사슬교 문지기",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 8,
+        "attack": 7,
+        "health": 8,
+        "description": "전투의 함성: 공격력이 5 이상인 적 하수인 하나를 포박합니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_chalk_warden",
+      "name": "백악절벽 문지기",
+      "source": {
+        "id": "wr1_chalk_warden",
+        "name": "백악절벽 문지기",
+        "rarity": "common",
+        "cost": 8,
+        "attack": 6,
+        "health": 10,
+        "tribe": "elemental",
+        "text": "도발.",
+        "role": "수집 초반의 후반 방패",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_ember_carrier",
+      "name": "잔불 등짐거인",
+      "source": {
+        "id": "wr1_ember_carrier",
+        "name": "잔불 등짐거인",
+        "rarity": "common",
+        "cost": 8,
+        "attack": 8,
+        "health": 7,
+        "tribe": "none",
+        "text": "전투의 함성: 적 하수인 하나에게 피해를 3 줍니다.",
+        "role": "전장 회복",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_gate_winch",
+      "name": "눈보루 성문 견인기",
+      "source": {
+        "id": "wr1_gate_winch",
+        "name": "범람문 견인기",
+        "rarity": "epic",
+        "cost": 8,
+        "attack": 6,
+        "health": 8,
+        "tribe": "mech",
+        "text": "속공. 죽음의 메아리: 내 영웅이 방어도를 5 얻습니다.",
+        "role": "교환·생존",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    },
+    {
+      "id": "wr1_avalanche_waker",
+      "name": "눈사태를 깨운 거인",
+      "source": {
+        "id": "wr1_avalanche_waker",
+        "name": "눈사태를 깨운 거인",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 9,
+        "attack": 8,
+        "health": 9,
+        "description": "전투의 함성: 다른 모든 하수인에게 피해를 2 줍니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_ferryway_rescue_ship",
+      "name": "나루길 구원선",
+      "source": {
+        "id": "wr1_ferryway_rescue_ship",
+        "name": "나루길 구원선",
+        "class": "neutral",
+        "rarity": "basic",
+        "kind": "minion",
+        "cost": 9,
+        "attack": 7,
+        "health": 8,
+        "description": "전투의 함성: 내 손에서 비용이 2 이하인 하수인을 최대 둘 무작위로 소환합니다."
+      },
+      "sourceDecision": "D489"
+    },
+    {
+      "id": "wr1_marsh_back",
+      "name": "늪등 큰거북",
+      "source": {
+        "id": "wr1_marsh_back",
+        "name": "늪등 큰거북",
+        "rarity": "common",
+        "cost": 9,
+        "attack": 8,
+        "health": 12,
+        "tribe": "beast",
+        "text": "도발.",
+        "role": "고비용 일반 승리 수단",
+        "kind": "minion",
+        "class": "neutral"
+      },
+      "sourceDecision": "D393"
+    }
+  ]
+}
