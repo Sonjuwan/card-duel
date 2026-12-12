@@ -1,0 +1,156 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "One exact draft dominance found by normalized effect scan: druid guardian vs ridge ox. Other comparisons are manual and not proof of strict dominance; rarity, tribes, source verification and approved overlays pending. No simulation.",
+  "rows": [
+    {
+      "id": "draft_druid_고목의 수호자",
+      "before": "6코 5/7 도발",
+      "proposal": "6코 5/7 선택: 도발 또는 공격력 +2",
+      "reason": "돌고개 짐소 6코 5/8 도발에 밀리는 문제; 선택 정체성"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "before": "3코 4/2 은신",
+      "proposal": "3코 3/2 은신. 연계: +2/+1",
+      "reason": "밀림 표범과 동일 사양 해소"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "before": "2코 2/2 천상의 보호막",
+      "proposal": "2코 2/2 전함: 다른 아군 신병 하나에게 천상의 보호막",
+      "reason": "청동 수호기와 차별"
+    },
+    {
+      "id": "draft_neutral_64",
+      "before": "8코 8/8 도발",
+      "proposal": "8코 7/9 도발",
+      "reason": "무쇠껍질 수호정령과 공격/체력 차별"
+    },
+    {
+      "id": "wr1_charcoal_kiln_warden",
+      "before": "6코 4/7 도발",
+      "proposal": "6코 4/8 도발",
+      "reason": "돌고개 짐소 5/8과 여전히 희귀도 기반 열세; 기본 카드 역할 유지, 완전 차별 대안은 보류"
+    },
+    {
+      "id": "draft_neutral_55",
+      "before": "7코 7/7 공격 중 공격력 +2",
+      "proposal": "7코 7/7 유지",
+      "reason": "전쟁 골렘보다 강하나 종족 및 희귀도 확인; 기본 골렘은 기준 카드"
+    },
+    {
+      "id": "draft_neutral_63",
+      "before": "8코 6/7 전함 적 하수인 피해 5",
+      "proposal": "유지",
+      "reason": "잔불 등짐거인 8/7 피해3과 본체/즉시 피해 차별; 승인 오버레이 확인 필요"
+    },
+    {
+      "id": "draft_neutral_73",
+      "before": "9코 8/9 영웅 회복7",
+      "proposal": "유지",
+      "reason": "8코 성역 수호자 5/8 회복8과 비용 및 회복/본체 차별"
+    },
+    {
+      "id": "draft_neutral_72",
+      "before": "9코 8/8 속공. 공격한 하수인 빙결",
+      "proposal": "9코 8/9 속공. 공격한 하수인 빙결",
+      "reason": "9코 전장 개입 보상; 살아남은 적에만 빙결 의미"
+    },
+    {
+      "id": "draft_neutral_70",
+      "before": "9코 5/10 도발 천상의 보호막",
+      "proposal": "유지",
+      "reason": "늪등 큰거북 8/12 도발과 단발 피해 방어 차별"
+    },
+    {
+      "id": "draft_neutral_59",
+      "before": "7코 5/4 죽메 2/2 셋",
+      "proposal": "유지",
+      "reason": "분열석 거인 4/5 죽메 3/3 둘과 폭/높이 차별"
+    },
+    {
+      "id": "draft_neutral_66",
+      "before": "8코 6/6 적 전체 피해2",
+      "proposal": "8코 6/7 적 전체 피해2",
+      "reason": "9코 눈사태 거인 8/9 양측 피해2와 차별; 일방 광역의 가격 유지"
+    },
+    {
+      "id": "draft_neutral_56",
+      "before": "7코 5/7 피해 입은 아군 보호막",
+      "proposal": "7코 6/7 피해 입은 아군 보호막",
+      "reason": "전장 의존 보상; 9코 별빛 수호룡은 무조건 광역"
+    },
+    {
+      "id": "draft_neutral_7",
+      "before": "1코 1/2 내 덱 위 확인/이동",
+      "proposal": "1코 1/2 전함 상대 덱 위 확인",
+      "reason": "견습 필경사 중복 제거; 정보 가치와 AI 검증 필요"
+    },
+    {
+      "id": "draft_neutral_27",
+      "before": "2코 2/2 천상의 보호막",
+      "proposal": "유지",
+      "reason": "성기사 쪽 차별 우선"
+    },
+    {
+      "id": "draft_neutral_34",
+      "before": "3코 4/3 효과 없음",
+      "proposal": "유지",
+      "reason": "3코 공격형 기준; 3/3 기준보다 강하므로 기본 희귀도 확인"
+    },
+    {
+      "id": "draft_neutral_39",
+      "before": "4코 5/4 효과 없음",
+      "proposal": "유지",
+      "reason": "설인 4/5와 교환 방향 차별"
+    },
+    {
+      "id": "draft_neutral_48",
+      "before": "5코 4/5 은신 주문 공격력+1",
+      "proposal": "유지",
+      "reason": "호랑이 5/5 은신과 주문 지원 차별"
+    },
+    {
+      "id": "draft_neutral_65",
+      "before": "8코 5/6 드로우3",
+      "proposal": "유지",
+      "reason": "하늘빛 비룡 5코 4/4 드로우1과 자원 규모 차별"
+    },
+    {
+      "id": "draft_neutral_71",
+      "before": "9코 9/10 효과 없음",
+      "proposal": "유지",
+      "reason": "8코 고산 거대용 8/9와 비용 곡선; 실제 빅덱 채용 검증"
+    },
+    {
+      "id": "draft_neutral_74",
+      "before": "9코 6/6 죽메 4/4 둘",
+      "proposal": "유지",
+      "reason": "7코 분열석 거인 대비 후반 지속 압박"
+    },
+    {
+      "id": "draft_neutral_76",
+      "before": "9코 8/8 속공 처치 후 완전회복",
+      "proposal": "유지",
+      "reason": "심해 거대괴수와 생존/제어 차별; 체력 차등 후보"
+    },
+    {
+      "id": "draft_neutral_54",
+      "before": "6코 5/6 속공 공격 중 피해 감소1",
+      "proposal": "유지",
+      "reason": "5코 여울뿔 사슴 및 7코 수문 충각기 사이 생존형 교환"
+    },
+    {
+      "id": "draft_neutral_62",
+      "before": "8코 8/8 질풍",
+      "proposal": "유지",
+      "reason": "6코 성난바람 하피와 비용/위협 차별"
+    },
+    {
+      "id": "draft_neutral_52",
+      "before": "5코 4/5 영웅 공격 후 동전",
+      "proposal": "유지",
+      "reason": "함선 무기장인 공격력 성장과 자원 생성 차별"
+    }
+  ]
+}
