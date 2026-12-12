@@ -1,0 +1,1079 @@
+{
+  "status": "DRAFT_STATIC_FIXTURES",
+  "notes": "Nine 30-card alternatives; no gameplay simulation, costs based on ledger baseline, pending overlays not applied. Intended weaknesses preserved. Not optimized.",
+  "decks": [
+    {
+      "class": "warrior",
+      "type": "격노 어그로",
+      "total": 30,
+      "curve": {
+        "0": 2,
+        "1": 4,
+        "2": 10,
+        "3": 6,
+        "4": 8
+      },
+      "entries": [
+        {
+          "id": "iron_axe",
+          "name": "이글거리는 전쟁 도끼",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "inner_wrath",
+          "name": "내면의 분노",
+          "cost": 0,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "harsh_overseer",
+          "name": "갑판 감독관",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "frenzy_fighter",
+          "name": "거품 무는 광전사",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "battle_frenzy",
+          "name": "광란",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "battle_rage",
+          "name": "전투 격노",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "champion_strike",
+          "name": "영웅의 일격",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "weapon_upgrade",
+          "name": "강화!",
+          "cost": 1,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "mortal_blow",
+          "name": "필사의 일격",
+          "cost": 4,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "battle_cry",
+          "name": "돌진",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "vanguard_elite",
+          "name": "망령 선봉대",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_warrior_변경의 검병",
+          "name": "변경의 검병",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_warrior_부족의 선봉장",
+          "name": "부족의 선봉장",
+          "cost": 4,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_8",
+          "name": "고독한 검객",
+          "cost": 1,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_44",
+          "name": "역전의 검투사",
+          "cost": 4,
+          "rarity": "영웅",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "shaman",
+      "type": "질풍 어그로",
+      "total": 30,
+      "curve": {
+        "1": 10,
+        "2": 8,
+        "3": 8,
+        "5": 4
+      },
+      "entries": [
+        {
+          "id": "dust_wraith",
+          "name": "먼지 악령",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "stone_edge",
+          "name": "대지의 무기",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "lightning_debt",
+          "name": "번개 화살",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "wind_blessing",
+          "name": "질풍",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "forked_bolt",
+          "name": "갈래 번개",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "lava_burst",
+          "name": "용암 폭발",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "doomhammer",
+          "name": "둠해머",
+          "cost": 5,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "ember_totem",
+          "name": "불꽃의 토템",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "spirit_pack",
+          "name": "야수 정령",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_폭풍의 망치",
+          "name": "폭풍의 망치",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_돌바람 정령",
+          "name": "돌바람 정령",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_폭풍의 전령",
+          "name": "폭풍의 전령",
+          "cost": 5,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_shaman_폭풍의 축전",
+          "name": "폭풍의 축전",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_8",
+          "name": "고독한 검객",
+          "cost": 1,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_29",
+          "name": "성난비늘 투사",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "rogue",
+      "type": "무기 어그로",
+      "total": 30,
+      "curve": {
+        "0": 2,
+        "1": 8,
+        "2": 10,
+        "3": 8,
+        "5": 2
+      },
+      "entries": [
+        {
+          "id": "precise_stab",
+          "name": "기습",
+          "cost": 0,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "weapon_hone",
+          "name": "맹독",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "night_strike",
+          "name": "사악한 일격",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "twin_strike",
+          "name": "절개",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "cold_blade",
+          "name": "냉혈",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "bandit_leader",
+          "name": "도적단 두목",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "shadow_duelist",
+          "name": "SI:7 요원",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "blade_burst",
+          "name": "폭풍의 칼날",
+          "cost": 2,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "ambush_dagger",
+          "name": "전멸의 비수",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_rogue_단검 투척",
+          "name": "단검 투척",
+          "cost": 1,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_rogue_신속한 습격",
+          "name": "신속한 습격",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_rogue_골목의 검객",
+          "name": "골목의 검객",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_rogue_독 묻은 단검",
+          "name": "독 묻은 단검",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_30",
+          "name": "침몰선 약탈자",
+          "cost": 2,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_51",
+          "name": "함선의 무기장인",
+          "cost": 5,
+          "rarity": "영웅",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "paladin",
+      "type": "신병 어그로",
+      "total": 30,
+      "curve": {
+        "1": 18,
+        "2": 8,
+        "3": 4
+      },
+      "entries": [
+        {
+          "id": "valor_blessing",
+          "name": "힘의 축복",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "light_guard",
+          "name": "보호의 손길",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "dawn_mace",
+          "name": "기사단의 마상창",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "noble_sacrifice",
+          "name": "고귀한 희생",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "redemption",
+          "name": "구원",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "wisdom_blessing",
+          "name": "지혜의 축복",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "silver_protector",
+          "name": "은빛 새끼용",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "divine_favor",
+          "name": "신의 은총",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_기사단 소집",
+          "name": "기사단 소집",
+          "cost": 1,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_왕실 방패병",
+          "name": "왕실 방패병",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_기사의 서약",
+          "name": "기사의 서약",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_왕실의 응답",
+          "name": "왕실의 응답",
+          "cost": 1,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_paladin_신병 교관",
+          "name": "신병 교관",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_8",
+          "name": "고독한 검객",
+          "cost": 1,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_27",
+          "name": "청동 수호기",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "hunter",
+      "type": "야수 미드레인지",
+      "total": 30,
+      "curve": {
+        "2": 6,
+        "3": 10,
+        "4": 6,
+        "5": 4,
+        "6": 4
+      },
+      "entries": [
+        {
+          "id": "wild_arrow",
+          "name": "살상 명령",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "beast_tamer",
+          "name": "사냥개조련사",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "companion_call",
+          "name": "야생의 벗",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "tundra_beast",
+          "name": "툰드라 코뿔소",
+          "cost": 5,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "highmane",
+          "name": "사바나 사자",
+          "cost": 6,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "hidden_arrow",
+          "name": "치명적인 사격",
+          "cost": 3,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "freeze_trap",
+          "name": "빙결의 덫",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_숲길 사냥개",
+          "name": "숲길 사냥개",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_사냥감 추적",
+          "name": "사냥감 추적",
+          "cost": 2,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_노련한 추적자",
+          "name": "노련한 추적자",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_사냥꾼의 장창",
+          "name": "사냥꾼의 장창",
+          "cost": 4,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_몰이 사냥",
+          "name": "몰이 사냥",
+          "cost": 5,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "draft_hunter_매의 조련사",
+          "name": "매의 조련사",
+          "cost": 4,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_34",
+          "name": "고원 코뿔소",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_54",
+          "name": "철갑 코뿔소",
+          "cost": 6,
+          "rarity": "희귀",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "druid",
+      "type": "전개 미드레인지",
+      "total": 30,
+      "curve": {
+        "0": 2,
+        "2": 8,
+        "3": 6,
+        "4": 6,
+        "5": 2,
+        "6": 2,
+        "7": 4
+      },
+      "entries": [
+        {
+          "id": "wild_growth",
+          "name": "정신 자극",
+          "cost": 0,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "root_bloom",
+          "name": "급속 성장",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "forest_blessing",
+          "name": "야생의 힘",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "forest_roar",
+          "name": "야생의 포효",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "nature_choice",
+          "name": "천벌",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "raking_storm",
+          "name": "휘둘러치기",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "forest_soul",
+          "name": "숲의 영혼",
+          "cost": 4,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "force_of_nature",
+          "name": "자연의 군대",
+          "cost": 6,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "shape_guardian",
+          "name": "발톱의 드루이드",
+          "cost": 5,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "wild_mark",
+          "name": "야생의 징표",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_druid_숲길 수호자",
+          "name": "숲길 수호자",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_druid_숲의 번성",
+          "name": "숲의 번성",
+          "cost": 4,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_druid_숲의 순환",
+          "name": "숲의 순환",
+          "cost": 7,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_34",
+          "name": "고원 코뿔소",
+          "cost": 3,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_2",
+          "name": "분열석 거인",
+          "cost": 7,
+          "rarity": "희귀",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "warlock",
+      "type": "자해·제물 어그로",
+      "total": 30,
+      "curve": {
+        "0": 2,
+        "1": 16,
+        "2": 4,
+        "3": 6,
+        "5": 2
+      },
+      "entries": [
+        {
+          "id": "imp_scout",
+          "name": "화염 임프",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "void_sentinel",
+          "name": "공허방랑자",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "soul_flame",
+          "name": "영혼의 불꽃",
+          "cost": 0,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "overpower",
+          "name": "압도적인 힘",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "blood_imp",
+          "name": "피의 임프",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "infernal_fire",
+          "name": "악마의 불꽃",
+          "cost": 2,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "void_devourer",
+          "name": "공허의 괴물",
+          "cost": 3,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "doom_guard",
+          "name": "파멸수호병",
+          "cost": 5,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "life_thread",
+          "name": "필멸의 고리",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_피의 계약",
+          "name": "피의 계약",
+          "cost": 1,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_심연의 하수인",
+          "name": "심연의 하수인",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_영혼의 거래",
+          "name": "영혼의 거래",
+          "cost": 1,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_고통의 수집가",
+          "name": "고통의 수집가",
+          "cost": 3,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_warlock_균열의 사제",
+          "name": "균열의 사제",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_10",
+          "name": "불안정한 불씨",
+          "cost": 1,
+          "rarity": "희귀",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "mage",
+      "type": "빙결 컨트롤",
+      "total": 30,
+      "curve": {
+        "1": 2,
+        "2": 4,
+        "3": 8,
+        "4": 6,
+        "6": 4,
+        "7": 2,
+        "8": 4
+      },
+      "entries": [
+        {
+          "id": "ice_lance",
+          "name": "얼음창",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "ice_shard",
+          "name": "얼음 화살",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "winter_field",
+          "name": "얼음 회오리",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "arcane_notes",
+          "name": "신비한 지능",
+          "cost": 3,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "flame_sphere",
+          "name": "화염구",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "sheep_hex",
+          "name": "변이",
+          "cost": 4,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "flame_tide",
+          "name": "불기둥",
+          "cost": 7,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "cold_cone",
+          "name": "룬 세공사",
+          "cost": 4,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "blizzard",
+          "name": "쌍둥이 불꽃",
+          "cost": 6,
+          "rarity": "rare",
+          "count": 2
+        },
+        {
+          "id": "ice_block",
+          "name": "얼음 방패",
+          "cost": 3,
+          "rarity": "epic",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_서리 수습생",
+          "name": "서리 수습생",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_서리의 장막",
+          "name": "서리의 장막",
+          "cost": 3,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_mage_빙결의 균열",
+          "name": "빙결의 균열",
+          "cost": 6,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_65",
+          "name": "폐허의 수집가",
+          "cost": 8,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_4",
+          "name": "성역의 수호자",
+          "cost": 8,
+          "rarity": "희귀",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "class": "priest",
+      "type": "생명력 미드레인지",
+      "total": 30,
+      "curve": {
+        "0": 2,
+        "1": 14,
+        "2": 4,
+        "3": 2,
+        "4": 6,
+        "6": 2
+      },
+      "entries": [
+        {
+          "id": "healing_scholar",
+          "name": "북녘골 성직자",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "life_barrier",
+          "name": "신의 권능: 보호막",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "spirit_doubling",
+          "name": "천상의 정신",
+          "cost": 2,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "inner_light",
+          "name": "내면의 열정",
+          "cost": 1,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "healing_circle",
+          "name": "치유의 마법진",
+          "cost": 0,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "sacred_spark",
+          "name": "성스러운 일격",
+          "cost": 1,
+          "rarity": "basic",
+          "count": 2
+        },
+        {
+          "id": "light_entity",
+          "name": "빛의 정령",
+          "cost": 4,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "temple_guardian",
+          "name": "성전의 진혼룡",
+          "cost": 6,
+          "rarity": "common",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_빛의 손길",
+          "name": "빛의 손길",
+          "cost": 1,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_성소의 수행자",
+          "name": "성소의 수행자",
+          "cost": 2,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_빛의 파수꾼",
+          "name": "빛의 파수꾼",
+          "cost": 4,
+          "rarity": "기본",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_신앙의 결속",
+          "name": "신앙의 결속",
+          "cost": 1,
+          "rarity": "일반",
+          "count": 2
+        },
+        {
+          "id": "draft_priest_빛의 증인",
+          "name": "빛의 증인",
+          "cost": 3,
+          "rarity": "희귀",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_16",
+          "name": "잠든 석상",
+          "cost": 1,
+          "rarity": "영웅",
+          "count": 2
+        },
+        {
+          "id": "draft_neutral_42",
+          "name": "잊힌 제단의 수호자",
+          "cost": 4,
+          "rarity": "영웅",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}
