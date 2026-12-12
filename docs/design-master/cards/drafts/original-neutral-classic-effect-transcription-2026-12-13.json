@@ -1,0 +1,1878 @@
+{
+  "status": "DRAFT_UNVERIFIED",
+  "notes": "IDs and stats from D494 CSV; effects manually reconstructed from classic knowledge, not verified against source snapshot. Do not implement until checked. Approved restart overlays separate.",
+  "cards": [
+    {
+      "id": "wisp",
+      "originalName": "위습",
+      "sourceId": "VAN_CS2_231",
+      "stats": [
+        0,
+        1,
+        1
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "angry_chicken",
+      "originalName": "화난 닭",
+      "sourceId": "VAN_EX1_009",
+      "stats": [
+        1,
+        1,
+        1
+      ],
+      "effect": "격노: 공격력 +5",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "archer",
+      "originalName": "엘프 궁수",
+      "sourceId": "VAN_CS2_189",
+      "stats": [
+        1,
+        1,
+        1
+      ],
+      "effect": "전함: 피해 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "blood_corsair",
+      "originalName": "붉은해적단 바다사냥꾼",
+      "sourceId": "VAN_NEW1_025",
+      "stats": [
+        1,
+        1,
+        2
+      ],
+      "effect": "전함: 상대 무기 내구도 1 감소",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "deckhand",
+      "originalName": "남쪽바다 갑판원",
+      "sourceId": "VAN_CS2_146",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "내 무기가 있으면 돌진",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "harsh_sergeant",
+      "originalName": "가혹한 하사관",
+      "sourceId": "VAN_CS2_188",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "전함: 이번 턴 하수인 공격력 +2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "heavy_shield",
+      "originalName": "방패병",
+      "sourceId": "VAN_EX1_405",
+      "stats": [
+        1,
+        0,
+        4
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "herb_doctor",
+      "originalName": "부두교 의술사",
+      "sourceId": "VAN_EX1_011",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "전함: 생명력 2 회복",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "hungry_crab",
+      "originalName": "굶주린 게",
+      "sourceId": "VAN_NEW1_017",
+      "stats": [
+        1,
+        1,
+        2
+      ],
+      "effect": "전함: 멀록 하나 처치하고 +2/+2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "light_warden",
+      "originalName": "빛의 감시자",
+      "sourceId": "VAN_EX1_001",
+      "stats": [
+        1,
+        1,
+        2
+      ],
+      "effect": "캐릭터가 치유될 때마다 공격력 +2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "night_cat",
+      "originalName": "늑대인간 침투요원",
+      "sourceId": "VAN_EX1_010",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "은신",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "plague_gnome",
+      "originalName": "오염된 노움",
+      "sourceId": "VAN_EX1_029",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "죽메: 적 영웅 피해 2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "recruit",
+      "originalName": "황금골 보병",
+      "sourceId": "VAN_CS1_042",
+      "stats": [
+        1,
+        1,
+        2
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "reef_oracle",
+      "originalName": "성난비늘 수련사",
+      "sourceId": "VAN_EX1_508",
+      "stats": [
+        1,
+        1,
+        1
+      ],
+      "effect": "다른 모든 멀록 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "reef_scout",
+      "originalName": "멀록 약탈꾼",
+      "sourceId": "VAN_CS2_168",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "secret_keeper",
+      "originalName": "비밀지기",
+      "sourceId": "VAN_EX1_080",
+      "stats": [
+        1,
+        1,
+        2
+      ],
+      "effect": "비밀이 사용될 때마다 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "silver_squire",
+      "originalName": "은빛십자군 종자",
+      "sourceId": "VAN_EX1_008",
+      "stats": [
+        1,
+        1,
+        1
+      ],
+      "effect": "천상의 보호막",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "tide_caller",
+      "originalName": "멀록 파도술사",
+      "sourceId": "VAN_EX1_509",
+      "stats": [
+        1,
+        1,
+        2
+      ],
+      "effect": "멀록 소환 때마다 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "wild_boar",
+      "originalName": "돌엄니멧돼지",
+      "sourceId": "VAN_CS2_171",
+      "stats": [
+        1,
+        1,
+        1
+      ],
+      "effect": "돌진",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "young_hawk",
+      "originalName": "어린 용매",
+      "sourceId": "VAN_CS2_169",
+      "stats": [
+        1,
+        1,
+        1
+      ],
+      "effect": "질풍",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "young_priestess",
+      "originalName": "젊은 여사제",
+      "sourceId": "VAN_EX1_004",
+      "stats": [
+        1,
+        2,
+        1
+      ],
+      "effect": "턴 종료 시 다른 무작위 아군 생명력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "ancient_watcher",
+      "originalName": "고대의 감시자",
+      "sourceId": "VAN_EX1_045",
+      "stats": [
+        2,
+        4,
+        5
+      ],
+      "effect": "공격 불가",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "blood_raider",
+      "originalName": "붉은해적단 약탈자",
+      "sourceId": "VAN_NEW1_018",
+      "stats": [
+        2,
+        2,
+        3
+      ],
+      "effect": "전함: 내 무기 공격력만큼 공격력 증가",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "originalName": "혈법사 탈노스",
+      "sourceId": "VAN_EX1_012",
+      "stats": [
+        2,
+        1,
+        1
+      ],
+      "effect": "주문 공격력 +1. 죽메: 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "captains_parrot",
+      "originalName": "선장의 앵무새",
+      "sourceId": "VAN_NEW1_016",
+      "stats": [
+        2,
+        1,
+        1
+      ],
+      "effect": "전함: 덱에서 해적 1장 뽑기",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "chaos_bomber",
+      "originalName": "정신 나간 폭격수",
+      "sourceId": "VAN_EX1_082",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "전함: 자신 제외 무작위 캐릭터에게 피해 1씩 3회",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "courier",
+      "originalName": "전리품 수집가",
+      "sourceId": "VAN_EX1_096",
+      "stats": [
+        2,
+        2,
+        1
+      ],
+      "effect": "죽메: 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "doomsayer",
+      "originalName": "파멸의 예언자",
+      "sourceId": "VAN_NEW1_021",
+      "stats": [
+        2,
+        0,
+        7
+      ],
+      "effect": "내 턴 시작 시 모든 하수인 처치",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "earth_mage",
+      "originalName": "코볼트 흙점쟁이",
+      "sourceId": "VAN_CS2_142",
+      "stats": [
+        2,
+        2,
+        2
+      ],
+      "effect": "주문 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "faerie_drake",
+      "originalName": "요정용",
+      "sourceId": "VAN_NEW1_023",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "주문 및 영웅 능력 지정 불가",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "frost_guard",
+      "originalName": "서리늑대 그런트",
+      "sourceId": "VAN_CS2_121",
+      "stats": [
+        2,
+        2,
+        2
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "junior_inventor",
+      "originalName": "풋내기 기술자",
+      "sourceId": "VAN_EX1_015",
+      "stats": [
+        2,
+        1,
+        1
+      ],
+      "effect": "전함: 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "knife_juggler",
+      "originalName": "단검 곡예사",
+      "sourceId": "VAN_NEW1_019",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "다른 아군 소환 후 무작위 적 피해 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "lorewalker_cho",
+      "originalName": "전승지기 초",
+      "sourceId": "VAN_EX1_100",
+      "stats": [
+        2,
+        0,
+        4
+      ],
+      "effect": "플레이어가 주문 사용 시 상대 손에 복사",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "mad_alchemist",
+      "originalName": "광기의 연금술사",
+      "sourceId": "VAN_EX1_059",
+      "stats": [
+        2,
+        2,
+        2
+      ],
+      "effect": "전함: 하수인 공격력과 생명력 교환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "mana_addict",
+      "originalName": "마나 중독자",
+      "sourceId": "VAN_EX1_055",
+      "stats": [
+        2,
+        1,
+        3
+      ],
+      "effect": "주문 사용 때마다 이번 턴 공격력 +2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "master_smith",
+      "originalName": "검 제작의 대가",
+      "sourceId": "VAN_NEW1_037",
+      "stats": [
+        2,
+        1,
+        3
+      ],
+      "effect": "턴 종료 시 다른 무작위 아군 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "millhouse_manastorm",
+      "originalName": "밀하우스 마나스톰",
+      "sourceId": "VAN_NEW1_029",
+      "stats": [
+        2,
+        4,
+        4
+      ],
+      "effect": "전함: 다음 상대 턴 주문 비용 0",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "nat_pagle",
+      "originalName": "내트 페이글",
+      "sourceId": "VAN_EX1_557",
+      "stats": [
+        2,
+        0,
+        4
+      ],
+      "effect": "내 턴 종료 시 50% 확률 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "pack_wolf",
+      "originalName": "광포한 늑대 우두머리",
+      "sourceId": "VAN_EX1_162",
+      "stats": [
+        2,
+        2,
+        2
+      ],
+      "effect": "인접 아군 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "reef_charger",
+      "originalName": "푸른아가미 전사",
+      "sourceId": "VAN_CS2_173",
+      "stats": [
+        2,
+        2,
+        1
+      ],
+      "effect": "돌진",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "reef_guard",
+      "originalName": "멀록 바다사냥꾼",
+      "sourceId": "VAN_EX1_506",
+      "stats": [
+        2,
+        2,
+        1
+      ],
+      "effect": "전함: 1/1 멀록 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "river_lizard",
+      "originalName": "민물악어",
+      "sourceId": "VAN_CS2_120",
+      "stats": [
+        2,
+        2,
+        3
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "rust_collector",
+      "originalName": "산성 늪수액괴물",
+      "sourceId": "VAN_EX1_066",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "전함: 상대 무기 파괴",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "scarred_rager",
+      "originalName": "아마니 광전사",
+      "sourceId": "VAN_EX1_393",
+      "stats": [
+        2,
+        2,
+        3
+      ],
+      "effect": "격노: 공격력 +3",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "silent_owl",
+      "originalName": "무쇠부리 올빼미",
+      "sourceId": "VAN_CS2_203",
+      "stats": [
+        2,
+        2,
+        1
+      ],
+      "effect": "전함: 침묵",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "sun_protector",
+      "originalName": "성난태양 파수병",
+      "sourceId": "VAN_EX1_058",
+      "stats": [
+        2,
+        2,
+        3
+      ],
+      "effect": "전함: 인접 하수인 도발 부여",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "tax_collector",
+      "originalName": "마나 망령",
+      "sourceId": "VAN_EX1_616",
+      "stats": [
+        2,
+        2,
+        2
+      ],
+      "effect": "모든 하수인 비용 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "tiny_summoner",
+      "originalName": "자그마한 소환사",
+      "sourceId": "VAN_EX1_076",
+      "stats": [
+        2,
+        2,
+        2
+      ],
+      "effect": "매 턴 처음 내는 하수인 비용 1 감소",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "wild_pyromancer",
+      "originalName": "광기의 화염술사",
+      "sourceId": "VAN_NEW1_020",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "주문 사용 후 모든 하수인 피해 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "wolf",
+      "originalName": "붉은늪지랩터",
+      "sourceId": "VAN_CS2_172",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "young_brewer",
+      "originalName": "젊은 양조사",
+      "sourceId": "VAN_EX1_049",
+      "stats": [
+        2,
+        3,
+        2
+      ],
+      "effect": "전함: 아군 하수인 손으로 반환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "alarm_bot",
+      "originalName": "노움 자동경보기",
+      "sourceId": "VAN_EX1_006",
+      "stats": [
+        3,
+        0,
+        3
+      ],
+      "effect": "내 턴 시작 시 손의 무작위 하수인과 교환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "arcane_golem",
+      "originalName": "비전 골렘",
+      "sourceId": "VAN_EX1_089",
+      "stats": [
+        3,
+        4,
+        2
+      ],
+      "effect": "돌진. 전함: 상대 마나 수정 1개 획득",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "battle_watcher",
+      "originalName": "굶주린 식인 구울",
+      "sourceId": "VAN_tt_004",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "하수인 사망 때마다 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "big_game_hunter",
+      "originalName": "나 이런 사냥꾼이야",
+      "sourceId": "VAN_EX1_005",
+      "stats": [
+        3,
+        4,
+        2
+      ],
+      "effect": "전함: 공격력 7 이상 하수인 처치",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "blood_knight",
+      "originalName": "혈기사",
+      "sourceId": "VAN_EX1_590",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "전함: 모든 천상의 보호막 제거하고 각각 +3/+3",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "boar_trapper",
+      "originalName": "가시덩굴 사냥꾼",
+      "sourceId": "VAN_CS2_196",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "전함: 1/1 멧돼지 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "cold_oracle",
+      "originalName": "시린빛 점쟁이",
+      "sourceId": "VAN_EX1_050",
+      "stats": [
+        3,
+        2,
+        2
+      ],
+      "effect": "전함: 양쪽 드로우 2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "cold_seer",
+      "originalName": "시린빛 예언자",
+      "sourceId": "VAN_EX1_103",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "전함: 다른 모든 멀록 생명력 +2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "crowd_recruiter",
+      "originalName": "정신 지배 기술자",
+      "sourceId": "VAN_EX1_085",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "전함: 상대 하수인 4기 이상이면 무작위 하나 조종",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "dawn_cleric",
+      "originalName": "무너진 태양 성직자",
+      "sourceId": "VAN_EX1_019",
+      "stats": [
+        3,
+        3,
+        2
+      ],
+      "effect": "전함: 아군 하수인 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "demolisher",
+      "originalName": "파괴전차",
+      "sourceId": "VAN_EX1_102",
+      "stats": [
+        3,
+        1,
+        4
+      ],
+      "effect": "내 턴 시작 시 무작위 적 피해 2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "field_medic",
+      "originalName": "대지 고리회 선견자",
+      "sourceId": "VAN_CS2_117",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "전함: 생명력 3 회복",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "harvest_golem",
+      "originalName": "허수아비골렘",
+      "sourceId": "VAN_EX1_556",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "죽메: 2/1 손상 골렘 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "imp_master",
+      "originalName": "임프 소환사",
+      "sourceId": "VAN_EX1_597",
+      "stats": [
+        3,
+        1,
+        5
+      ],
+      "effect": "턴 종료 시 자신 피해 1 및 1/1 임프 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "injured_sword",
+      "originalName": "부상당한 검귀",
+      "sourceId": "VAN_CS2_181",
+      "stats": [
+        3,
+        4,
+        7
+      ],
+      "effect": "전함: 자신 피해 4",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "iron_bear",
+      "originalName": "무쇠가죽 불곰",
+      "sourceId": "VAN_CS2_125",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "jungle_cat",
+      "originalName": "밀림 표범",
+      "sourceId": "VAN_EX1_017",
+      "stats": [
+        3,
+        4,
+        2
+      ],
+      "effect": "은신",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "king_mukla",
+      "originalName": "밀림의 왕 무클라",
+      "sourceId": "VAN_EX1_014",
+      "stats": [
+        3,
+        5,
+        5
+      ],
+      "effect": "전함: 상대 손에 바나나 2장 추가",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "lava_rager",
+      "originalName": "용암 광전사",
+      "sourceId": "VAN_CS2_118",
+      "stats": [
+        3,
+        5,
+        1
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "mountain_rifleman",
+      "originalName": "아이언포지 소총병",
+      "sourceId": "VAN_CS2_141",
+      "stats": [
+        3,
+        2,
+        2
+      ],
+      "effect": "전함: 피해 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "murloc_warleader",
+      "originalName": "멀록 전투대장",
+      "sourceId": "VAN_EX1_507",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "다른 모든 멀록 +2/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "pain_scholar",
+      "originalName": "고통의 수행사제",
+      "sourceId": "VAN_EX1_007",
+      "stats": [
+        3,
+        1,
+        3
+      ],
+      "effect": "피해 받을 때마다 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "quest_adventurer",
+      "originalName": "퀘스트 중인 모험가",
+      "sourceId": "VAN_EX1_044",
+      "stats": [
+        3,
+        2,
+        2
+      ],
+      "effect": "카드 사용 때마다 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "raging_wolf",
+      "originalName": "흉포한 늑대인간",
+      "sourceId": "VAN_EX1_412",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "격노: 질풍 및 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "scarlet_knight",
+      "originalName": "붉은십자군 성전사",
+      "sourceId": "VAN_EX1_020",
+      "stats": [
+        3,
+        3,
+        1
+      ],
+      "effect": "천상의 보호막",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "silver_gorilla",
+      "originalName": "은빛털고릴라 우두머리",
+      "sourceId": "VAN_CS2_127",
+      "stats": [
+        3,
+        1,
+        4
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "southsea_captain",
+      "originalName": "남쪽바다 선장",
+      "sourceId": "VAN_NEW1_027",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "다른 아군 해적 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "swift_horse",
+      "originalName": "늑대기수",
+      "sourceId": "VAN_CS2_124",
+      "stats": [
+        3,
+        3,
+        1
+      ],
+      "effect": "돌진",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "tauren_guard",
+      "originalName": "타우렌 전사",
+      "sourceId": "VAN_EX1_390",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "도발. 격노: 공격력 +3",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "originalName": "수석땜장이 오버스파크",
+      "sourceId": "VAN_EX1_083",
+      "stats": [
+        3,
+        3,
+        3
+      ],
+      "effect": "전함: 다른 무작위 하수인을 1/1 또는 5/5로 변신",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "tower_mage",
+      "originalName": "달라란 마법사",
+      "sourceId": "VAN_EX1_582",
+      "stats": [
+        3,
+        1,
+        4
+      ],
+      "effect": "주문 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "venom_snake",
+      "originalName": "황제 코브라",
+      "sourceId": "VAN_EX1_170",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "독성",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "war_banner",
+      "originalName": "공격대장",
+      "sourceId": "VAN_CS2_122",
+      "stats": [
+        3,
+        2,
+        2
+      ],
+      "effect": "다른 아군 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "wind_farseer",
+      "originalName": "스랄마 선견자",
+      "sourceId": "VAN_EX1_021",
+      "stats": [
+        3,
+        2,
+        3
+      ],
+      "effect": "질풍",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "ancient_mage",
+      "originalName": "고대의 마법사",
+      "sourceId": "VAN_EX1_584",
+      "stats": [
+        4,
+        2,
+        5
+      ],
+      "effect": "전함: 인접 하수인 주문 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "banner_captain",
+      "originalName": "아르거스의 수호자",
+      "sourceId": "VAN_EX1_093",
+      "stats": [
+        4,
+        2,
+        3
+      ],
+      "effect": "전함: 인접 하수인 +1/+1 및 도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "blade_raider",
+      "originalName": "공포의 해적",
+      "sourceId": "VAN_NEW1_022",
+      "stats": [
+        4,
+        3,
+        3
+      ],
+      "effect": "도발. 내 무기 공격력만큼 비용 감소",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "cave_mage",
+      "originalName": "오우거 마법사",
+      "sourceId": "VAN_CS2_197",
+      "stats": [
+        4,
+        4,
+        4
+      ],
+      "effect": "주문 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "citadel_guard",
+      "originalName": "센진 방패대가",
+      "sourceId": "VAN_CS2_179",
+      "stats": [
+        4,
+        3,
+        5
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "citadel_knight",
+      "originalName": "스톰윈드 기사",
+      "sourceId": "VAN_CS2_131",
+      "stats": [
+        4,
+        2,
+        5
+      ],
+      "effect": "돌진",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "clockwork_smith",
+      "originalName": "기계용 정비사",
+      "sourceId": "VAN_EX1_025",
+      "stats": [
+        4,
+        2,
+        4
+      ],
+      "effect": "전함: 2/1 기계용 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "crystal_sentinel",
+      "originalName": "실버문 수호병",
+      "sourceId": "VAN_EX1_023",
+      "stats": [
+        4,
+        3,
+        3
+      ],
+      "effect": "천상의 보호막",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "cult_master",
+      "originalName": "이교도 지도자",
+      "sourceId": "VAN_EX1_595",
+      "stats": [
+        4,
+        4,
+        2
+      ],
+      "effect": "다른 아군 사망 때마다 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "iron_dwarf",
+      "originalName": "검은무쇠 드워프",
+      "sourceId": "VAN_EX1_046",
+      "stats": [
+        4,
+        4,
+        4
+      ],
+      "effect": "전함: 이번 턴 하수인 공격력 +2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "leeroy_jenkins",
+      "originalName": "리로이 젠킨스",
+      "sourceId": "VAN_EX1_116",
+      "stats": [
+        4,
+        6,
+        2
+      ],
+      "effect": "돌진. 전함: 상대에게 1/1 새끼용 둘 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "oasis_turtle",
+      "originalName": "오아시스 무쇠턱거북",
+      "sourceId": "VAN_CS2_119",
+      "stats": [
+        4,
+        2,
+        7
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "old_brewer",
+      "originalName": "고대의 양조사",
+      "sourceId": "VAN_EX1_057",
+      "stats": [
+        4,
+        5,
+        4
+      ],
+      "effect": "전함: 아군 하수인 손으로 반환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "old_murk_eye",
+      "originalName": "늙은 거먹눈 멀록",
+      "sourceId": "VAN_EX1_062",
+      "stats": [
+        4,
+        2,
+        4
+      ],
+      "effect": "돌진. 다른 전장 멀록마다 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "senior_inventor",
+      "originalName": "노움 발명가",
+      "sourceId": "VAN_CS2_147",
+      "stats": [
+        4,
+        2,
+        4
+      ],
+      "effect": "전함: 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "snow_brute",
+      "originalName": "서리바람 설인",
+      "sourceId": "VAN_CS2_182",
+      "stats": [
+        4,
+        4,
+        5
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "spell_breaker",
+      "originalName": "주문파괴자",
+      "sourceId": "VAN_EX1_048",
+      "stats": [
+        4,
+        4,
+        3
+      ],
+      "effect": "전함: 침묵",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "stone_warden",
+      "originalName": "모구샨 감시자",
+      "sourceId": "VAN_EX1_396",
+      "stats": [
+        4,
+        1,
+        7
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "twilight_drake",
+      "originalName": "황혼의 비룡",
+      "sourceId": "VAN_EX1_043",
+      "stats": [
+        4,
+        4,
+        1
+      ],
+      "effect": "전함: 손의 다른 카드마다 생명력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "violet_teacher",
+      "originalName": "보랏빛 여교사",
+      "sourceId": "VAN_NEW1_026",
+      "stats": [
+        4,
+        3,
+        5
+      ],
+      "effect": "주문 사용 때마다 1/1 수습생 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "abomination",
+      "originalName": "누더기골렘",
+      "sourceId": "VAN_EX1_097",
+      "stats": [
+        5,
+        4,
+        4
+      ],
+      "effect": "도발. 죽메: 모든 캐릭터 피해 2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "arena_berserker",
+      "originalName": "구루바시 광전사",
+      "sourceId": "VAN_EX1_399",
+      "stats": [
+        5,
+        2,
+        7
+      ],
+      "effect": "피해 받을 때마다 공격력 +3",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "auctioneer",
+      "originalName": "가젯잔 경매인",
+      "sourceId": "VAN_EX1_095",
+      "stats": [
+        5,
+        4,
+        4
+      ],
+      "effect": "주문 사용 때마다 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "azure_drake",
+      "originalName": "하늘빛 비룡",
+      "sourceId": "VAN_EX1_284",
+      "stats": [
+        5,
+        4,
+        4
+      ],
+      "effect": "주문 공격력 +1. 전함: 드로우 1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "captain_greenskin",
+      "originalName": "선장 그린스킨",
+      "sourceId": "VAN_NEW1_024",
+      "stats": [
+        5,
+        5,
+        4
+      ],
+      "effect": "전함: 내 무기 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "originalName": "정예 타우렌 족장",
+      "sourceId": "VAN_PRO_001",
+      "stats": [
+        5,
+        5,
+        5
+      ],
+      "effect": "전함: 양쪽 손에 무작위 파워 코드 카드 추가",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "faceless_manipulator",
+      "originalName": "얼굴 없는 배후자",
+      "sourceId": "VAN_EX1_564",
+      "stats": [
+        5,
+        3,
+        3
+      ],
+      "effect": "전함: 선택한 하수인으로 변신",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "fen_creeper",
+      "originalName": "수렁이끼괴물",
+      "sourceId": "VAN_CS1_069",
+      "stats": [
+        5,
+        3,
+        6
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "frost_commander",
+      "originalName": "서리늑대 전쟁군주",
+      "sourceId": "VAN_CS2_226",
+      "stats": [
+        5,
+        4,
+        4
+      ],
+      "effect": "전함: 다른 아군 하수인마다 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "harrison_jones",
+      "originalName": "해리슨 존스",
+      "sourceId": "VAN_EX1_558",
+      "stats": [
+        5,
+        5,
+        4
+      ],
+      "effect": "전함: 상대 무기 파괴하고 내구도만큼 드로우",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "jungle_tiger",
+      "originalName": "가시덤불 호랑이",
+      "sourceId": "VAN_EX1_028",
+      "stats": [
+        5,
+        5,
+        5
+      ],
+      "effect": "은신",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "moon_healer",
+      "originalName": "어둠비늘 치유사",
+      "sourceId": "VAN_DS1_055",
+      "stats": [
+        5,
+        4,
+        5
+      ],
+      "effect": "전함: 모든 아군 캐릭터 생명력 2 회복",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "peak_commando",
+      "originalName": "스톰파이크 특공대",
+      "sourceId": "VAN_CS2_150",
+      "stats": [
+        5,
+        4,
+        2
+      ],
+      "effect": "전함: 피해 2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "port_guard",
+      "originalName": "무법항 경호원",
+      "sourceId": "VAN_CS2_187",
+      "stats": [
+        5,
+        5,
+        4
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "shadow_blade",
+      "originalName": "암흑칼날",
+      "sourceId": "VAN_EX1_593",
+      "stats": [
+        5,
+        4,
+        4
+      ],
+      "effect": "전함: 적 영웅 피해 3",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "silver_knight",
+      "originalName": "은빛 성기사단 기사",
+      "sourceId": "VAN_CS2_151",
+      "stats": [
+        5,
+        4,
+        4
+      ],
+      "effect": "전함: 2/2 종자 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "stampede_kodo",
+      "originalName": "날뛰는 코도",
+      "sourceId": "VAN_NEW1_041",
+      "stats": [
+        5,
+        3,
+        5
+      ],
+      "effect": "전함: 공격력 2 이하 무작위 적 하수인 처치",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "venture_merc",
+      "originalName": "투자개발회사 용병",
+      "sourceId": "VAN_CS2_227",
+      "stats": [
+        5,
+        7,
+        6
+      ],
+      "effect": "내 하수인 비용 +3",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "weapon_smith",
+      "originalName": "원한 맺힌 대장장이",
+      "sourceId": "VAN_CS2_221",
+      "stats": [
+        5,
+        4,
+        6
+      ],
+      "effect": "격노: 내 무기 공격력 +2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "arena_master",
+      "originalName": "투기장의 제왕",
+      "sourceId": "VAN_CS2_162",
+      "stats": [
+        6,
+        6,
+        5
+      ],
+      "effect": "도발",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "originalName": "케른 블러드후프",
+      "sourceId": "VAN_EX1_110",
+      "stats": [
+        6,
+        4,
+        5
+      ],
+      "effect": "죽메: 4/5 바인 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "frost_elemental",
+      "originalName": "냉기 정령",
+      "sourceId": "VAN_EX1_283",
+      "stats": [
+        6,
+        5,
+        5
+      ],
+      "effect": "전함: 캐릭터 빙결",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "originalName": "겔빈 멕카토크",
+      "sourceId": "VAN_EX1_112",
+      "stats": [
+        6,
+        6,
+        6
+      ],
+      "effect": "전함: 무작위 발명품 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "high_mage",
+      "originalName": "대마법사",
+      "sourceId": "VAN_CS2_155",
+      "stats": [
+        6,
+        4,
+        7
+      ],
+      "effect": "주문 공격력 +1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "hogger",
+      "originalName": "들창코",
+      "sourceId": "VAN_NEW1_040",
+      "stats": [
+        6,
+        4,
+        4
+      ],
+      "effect": "턴 종료 시 2/2 도발 놀 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "illidan_stormrage",
+      "originalName": "일리단 스톰레이지",
+      "sourceId": "VAN_EX1_614",
+      "stats": [
+        6,
+        7,
+        5
+      ],
+      "effect": "카드 사용 때마다 2/1 아지노스의 불꽃 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "moon_priestess",
+      "originalName": "엘룬의 여사제",
+      "sourceId": "VAN_EX1_583",
+      "stats": [
+        6,
+        5,
+        4
+      ],
+      "effect": "전함: 내 영웅 생명력 4 회복",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "ogre",
+      "originalName": "돌주먹 오우거",
+      "sourceId": "VAN_CS2_200",
+      "stats": [
+        6,
+        6,
+        7
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "rocket_raider",
+      "originalName": "못 말리는 로켓병",
+      "sourceId": "VAN_CS2_213",
+      "stats": [
+        6,
+        5,
+        2
+      ],
+      "effect": "돌진",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "silver_champion",
+      "originalName": "은빛십자군 부대장",
+      "sourceId": "VAN_EX1_067",
+      "stats": [
+        6,
+        4,
+        2
+      ],
+      "effect": "돌진. 천상의 보호막",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "sun_walker",
+      "originalName": "태양길잡이",
+      "sourceId": "VAN_EX1_032",
+      "stats": [
+        6,
+        4,
+        5
+      ],
+      "effect": "도발. 천상의 보호막",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "originalName": "실바나스 윈드러너",
+      "sourceId": "VAN_EX1_016",
+      "stats": [
+        6,
+        5,
+        5
+      ],
+      "effect": "죽메: 무작위 적 하수인 조종",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "the_beast",
+      "originalName": "괴수",
+      "sourceId": "VAN_EX1_577",
+      "stats": [
+        6,
+        9,
+        7
+      ],
+      "effect": "죽메: 상대에게 3/3 핀클 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "the_black_knight",
+      "originalName": "흑기사",
+      "sourceId": "VAN_EX1_002",
+      "stats": [
+        6,
+        4,
+        5
+      ],
+      "effect": "전함: 적 도발 하수인 처치",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "wind_harpy",
+      "originalName": "성난바람 하피",
+      "sourceId": "VAN_EX1_033",
+      "stats": [
+        6,
+        4,
+        5
+      ],
+      "effect": "질풍",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "baron_geddon",
+      "originalName": "남작 게돈",
+      "sourceId": "VAN_EX1_249",
+      "stats": [
+        7,
+        7,
+        5
+      ],
+      "effect": "턴 종료 시 다른 모든 캐릭터 피해 2",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "citadel_champion",
+      "originalName": "스톰윈드 용사",
+      "sourceId": "VAN_CS2_222",
+      "stats": [
+        7,
+        6,
+        6
+      ],
+      "effect": "다른 아군 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "core_hound",
+      "originalName": "심장부 사냥개",
+      "sourceId": "VAN_CS2_201",
+      "stats": [
+        7,
+        9,
+        5
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "raven_assassin",
+      "originalName": "라벤홀트 암살자",
+      "sourceId": "VAN_CS2_161",
+      "stats": [
+        7,
+        7,
+        5
+      ],
+      "effect": "은신",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "war_construct",
+      "originalName": "전쟁 골렘",
+      "sourceId": "VAN_CS2_186",
+      "stats": [
+        7,
+        7,
+        7
+      ],
+      "effect": "효과 없음",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "gruul",
+      "originalName": "그룰",
+      "sourceId": "VAN_NEW1_038",
+      "stats": [
+        8,
+        7,
+        7
+      ],
+      "effect": "각 턴 종료 시 +1/+1",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "ragnaros",
+      "originalName": "불의 군주 라그나로스",
+      "sourceId": "VAN_EX1_298",
+      "stats": [
+        8,
+        8,
+        8
+      ],
+      "effect": "공격 불가. 내 턴 종료 시 무작위 적 피해 8",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "alexstrasza",
+      "originalName": "알렉스트라자",
+      "sourceId": "VAN_EX1_561",
+      "stats": [
+        9,
+        8,
+        8
+      ],
+      "effect": "전함: 영웅 생명력을 15로 설정",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "malygos",
+      "originalName": "말리고스",
+      "sourceId": "VAN_EX1_563",
+      "stats": [
+        9,
+        4,
+        12
+      ],
+      "effect": "주문 공격력 +5",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "onyxia",
+      "originalName": "오닉시아",
+      "sourceId": "VAN_EX1_562",
+      "stats": [
+        9,
+        8,
+        8
+      ],
+      "effect": "전함: 전장이 가득 찰 때까지 1/1 새끼용 소환",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "ysera",
+      "originalName": "이세라",
+      "sourceId": "VAN_EX1_572",
+      "stats": [
+        9,
+        4,
+        12
+      ],
+      "effect": "턴 종료 시 꿈 카드 1장 획득",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "deathwing",
+      "originalName": "데스윙",
+      "sourceId": "VAN_NEW1_030",
+      "stats": [
+        10,
+        12,
+        12
+      ],
+      "effect": "전함: 다른 모든 하수인 처치 및 내 손패 전부 버림",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "sea_giant",
+      "originalName": "바다 거인",
+      "sourceId": "VAN_EX1_586",
+      "stats": [
+        10,
+        8,
+        8
+      ],
+      "effect": "다른 전장 하수인마다 비용 1 감소",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "mountain_giant",
+      "originalName": "산악 거인",
+      "sourceId": "VAN_EX1_105",
+      "stats": [
+        12,
+        8,
+        8
+      ],
+      "effect": "손의 다른 카드마다 비용 1 감소",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    },
+    {
+      "id": "molten_giant",
+      "originalName": "용암 거인",
+      "sourceId": "VAN_EX1_620",
+      "stats": [
+        20,
+        8,
+        8
+      ],
+      "effect": "내 영웅이 받은 피해 1당 비용 1 감소",
+      "status": "MANUAL_TRANSCRIPTION_UNVERIFIED"
+    }
+  ]
+}
