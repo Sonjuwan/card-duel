@@ -1,0 +1,533 @@
+{
+  "status": "DRAFT",
+  "scope": "19 selected cards, not full 225 review",
+  "notes": "Original source comparison where available; rogue historical source pending. Candidate stats in reason are proposals. No usage or win rate data. No simulation.",
+  "cards": [
+    {
+      "id": "battle_cry",
+      "name": "돌진",
+      "class": "warrior",
+      "source": {
+        "id": "VAN_CS2_103",
+        "name": "Charge",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 줍니다."
+      },
+      "recorded": {
+        "name": "돌진",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 공격력 +2 및 돌진 부여.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 2,
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 부여합니다.",
+        "reason": "마무리/격노; 기존 3코보다 활용성"
+      }
+    },
+    {
+      "id": "final_stand",
+      "name": "지휘의 외침",
+      "class": "warrior",
+      "source": {
+        "id": "VAN_NEW1_036",
+        "name": "Commanding Shout",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "지휘의 외침",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 1장 뽑기.",
+        "detailDescription": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+      },
+      "candidate": {
+        "cost": 2,
+        "effect": "이번 턴 아군 하수인의 생명력이 피해로 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다.",
+        "reason": "원본 복원; 전장 교환"
+      }
+    },
+    {
+      "id": "totem_resilience",
+      "name": "선조 강림 의식",
+      "class": "shaman",
+      "source": {
+        "id": "VAN_EX1_244",
+        "name": "Totemic Might",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "내 토템 전부의 생명력을 2 높입니다."
+      },
+      "recorded": {
+        "name": "토템의 힘",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 아군 토템에게 생명력 +2.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 0,
+        "effect": "내 토템 모두에게 생명력 +2를 부여합니다.",
+        "reason": "원본 복원; 토템 전장 보존"
+      }
+    },
+    {
+      "id": "dust_wraith",
+      "name": "먼지 악령",
+      "class": "shaman",
+      "source": {
+        "id": "VAN_EX1_243",
+        "name": "Dust Devil",
+        "stats": {
+          "cost": 1,
+          "attack": 3,
+          "health": 1
+        },
+        "effect": "질풍. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "먼지 악령",
+        "cost": 1,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "질풍. 과부하 (1).",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 1,
+        "effect": "질풍. 과부하: (1).",
+        "reason": "2/1 유지; 초기 과부하 부담 완화"
+      }
+    },
+    {
+      "id": "frost_jolt",
+      "name": "냉기 충격",
+      "class": "shaman",
+      "source": {
+        "id": "VAN_CS2_037",
+        "name": "Frost Shock",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "적 캐릭터 하나에게 피해 1 및 빙결."
+      },
+      "recorded": {
+        "name": "냉기 충격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 캐릭터 하나에게 피해 1 및 빙결.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 1,
+        "effect": "적 캐릭터 하나에게 피해 1을 주고 빙결시킵니다.",
+        "reason": "원본 유지; 신규 피해 주문과 비교"
+      }
+    },
+    {
+      "id": "kidnapper",
+      "name": "납치범",
+      "class": "rogue",
+      "source": null,
+      "recorded": {
+        "name": "납치범",
+        "cost": 6,
+        "attack": 4,
+        "health": 5,
+        "durability": null,
+        "tribe": "none",
+        "description": "전함: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소.",
+        "detailDescription": "전투의 함성: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소."
+      },
+      "candidate": {
+        "cost": 5,
+        "effect": "연계: 하수인 하나를 손으로 돌려보냅니다.",
+        "reason": "5/4 후보; 혼절보다 전개 가치"
+      }
+    },
+    {
+      "id": "treachery",
+      "name": "배신",
+      "class": "rogue",
+      "source": null,
+      "recorded": {
+        "name": "배신",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나가 양옆 하수인에게 공격력만큼 피해를 줍니다.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 2,
+        "effect": "적 하수인 하나가 양옆의 하수인에게 자신의 공격력만큼 피해를 줍니다.",
+        "reason": "원본 유지; 배치 대응"
+      }
+    },
+    {
+      "id": "judgment_hammer",
+      "name": "천벌의 망치",
+      "class": "paladin",
+      "source": {
+        "id": "VAN_CS2_094",
+        "name": "Hammer of Wrath",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "천벌의 망치",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 4. 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 3,
+        "effect": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다.",
+        "reason": "기존 승인 상향 후보 유지"
+      }
+    },
+    {
+      "id": "double_volley",
+      "name": "일제 사격",
+      "class": "hunter",
+      "source": {
+        "id": "VAN_DS1_183",
+        "name": "Multi-Shot",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다."
+      },
+      "recorded": {
+        "name": "일제 사격",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "서로 다른 적 하수인 최대 2기를 선택하여 각각 피해 3.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 3,
+        "effect": "무작위 적 하수인 둘에게 각각 피해 3을 줍니다.",
+        "reason": "두 대상 필요 유지; 단일 대상 약점 유지"
+      }
+    },
+    {
+      "id": "explosive_shot",
+      "name": "폭발 사격",
+      "class": "hunter",
+      "source": {
+        "id": "VAN_EX1_537",
+        "name": "Explosive Shot",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2."
+      },
+      "recorded": {
+        "name": "폭발 사격",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 5,
+        "effect": "적 하수인 하나에게 피해 5, 양옆 하수인에게 피해 2를 줍니다.",
+        "reason": "원본 유지; 일제 사격과 역할 분리"
+      }
+    },
+    {
+      "id": "star_fall",
+      "name": "별빛섬광",
+      "class": "druid",
+      "source": {
+        "id": "VAN_EX1_173",
+        "name": "Starfire",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "캐릭터 하나에게 피해 5. 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "별빛섬광",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 5. 대형 하수인 1장 탐색.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 5,
+        "effect": "캐릭터 하나에게 피해 5를 주고 카드 한 장을 뽑습니다.",
+        "reason": "기존 상향 후보 유지"
+      }
+    },
+    {
+      "id": "verdant_touch",
+      "name": "치유의 손길",
+      "class": "druid",
+      "source": {
+        "id": "VAN_CS2_007",
+        "name": "Healing Touch",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "캐릭터 하나의 생명력을 8 회복합니다."
+      },
+      "recorded": {
+        "name": "치유의 손길",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나의 생명력 8 회복.",
+        "detailDescription": "캐릭터 하나의 생명력을 8 회복합니다."
+      },
+      "candidate": {
+        "cost": 3,
+        "effect": "캐릭터 하나의 생명력을 8 회복합니다.",
+        "reason": "원본 유지; 직업 약점 보존"
+      }
+    },
+    {
+      "id": "demon_seek",
+      "name": "악마 감지",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_317",
+        "name": "Sense Demons",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "덱에서 악마 2장을 뽑습니다. 부족하면 1/1 임프를 보충합니다."
+      },
+      "recorded": {
+        "name": "악마 감지",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 2,
+        "effect": "내 덱에서 악마 두 장을 뽑습니다.",
+        "reason": "악마 덱 지원; 덱에 없으면 실패"
+      }
+    },
+    {
+      "id": "tempting_fiend",
+      "name": "지옥파수견",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_306",
+        "name": "Felstalker",
+        "stats": {
+          "cost": 2,
+          "attack": 4,
+          "health": 3
+        },
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다."
+      },
+      "recorded": {
+        "name": "지옥파수견",
+        "cost": 2,
+        "attack": 4,
+        "health": 3,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 내 영웅에게 피해 3.",
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 3."
+      },
+      "candidate": {
+        "cost": 2,
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다.",
+        "reason": "4/3 후보; 손패 희생 보상"
+      }
+    },
+    {
+      "id": "pit_lord",
+      "name": "지옥의 군주",
+      "class": "warlock",
+      "source": {
+        "id": "VAN_EX1_313",
+        "name": "Pit Lord",
+        "stats": {
+          "cost": 4,
+          "attack": 5,
+          "health": 6
+        },
+        "effect": "전투의 함성: 내 영웅에게 피해를 5 줍니다."
+      },
+      "recorded": {
+        "name": "지옥의 군주",
+        "cost": 4,
+        "attack": 5,
+        "health": 6,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 내 영웅에게 피해 4. 죽메: 내 영웅 생명력 2 회복.",
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 4. 죽음의 메아리: 내 영웅 생명력 2 회복."
+      },
+      "candidate": {
+        "cost": 4,
+        "effect": "전투의 함성: 내 영웅에게 피해 5를 줍니다.",
+        "reason": "5/7 후보; 자해 보상"
+      }
+    },
+    {
+      "id": "mana_burst",
+      "name": "신비한 폭발",
+      "class": "mage",
+      "source": {
+        "id": "VAN_CS2_025",
+        "name": "Arcane Explosion",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "적 전장 전체에 피해 1."
+      },
+      "recorded": {
+        "name": "신비한 폭발",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적 하수인에게 피해 1.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 2,
+        "effect": "모든 적 하수인에게 피해 1을 줍니다.",
+        "reason": "원본 유지; 주문 공격력 연계"
+      }
+    },
+    {
+      "id": "winter_field",
+      "name": "얼음 회오리",
+      "class": "mage",
+      "source": {
+        "id": "VAN_CS2_026",
+        "name": "Frost Nova",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "적 하수인 모두를 빙결시킵니다."
+      },
+      "recorded": {
+        "name": "얼음 회오리",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적 하수인 빙결.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 3,
+        "effect": "모든 적 하수인을 빙결시킵니다.",
+        "reason": "원본 유지; 빙결 고점"
+      }
+    },
+    {
+      "id": "light_entity",
+      "name": "빛의 정령",
+      "class": "priest",
+      "source": {
+        "id": "VAN_EX1_335",
+        "name": "Lightspawn",
+        "stats": {
+          "cost": 4,
+          "attack": 0,
+          "health": 5
+        },
+        "effect": "공격력이 자신의 현재 생명력과 같습니다."
+      },
+      "recorded": {
+        "name": "빛의 정령",
+        "cost": 4,
+        "attack": 2,
+        "health": 5,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회).",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 4,
+        "effect": "공격력이 자신의 현재 생명력과 같습니다.",
+        "reason": "생명력 6 후보; 치유 보상"
+      }
+    },
+    {
+      "id": "mind_claim",
+      "name": "정신 지배",
+      "class": "priest",
+      "source": {
+        "id": "VAN_CS1_113",
+        "name": "Mind Control",
+        "stats": {
+          "cost": 10
+        },
+        "effect": "적 하수인 하나를 내 전장으로 가져옵니다."
+      },
+      "recorded": {
+        "name": "정신 지배",
+        "cost": 10,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나를 내 전장으로 가져옵니다.",
+        "detailDescription": null
+      },
+      "candidate": {
+        "cost": 10,
+        "effect": "적 하수인 하나를 내 전장으로 가져옵니다.",
+        "reason": "원본 유지; 후반 역전"
+      }
+    }
+  ]
+}
