@@ -1,0 +1,5837 @@
+{
+  "status": "DRAFT",
+  "sourceFiles": [
+    "cards/basic.json",
+    "cards/original.json",
+    "cards/d393-original-roster.json",
+    "verification/2026-12-03/d263-class-comparison.json"
+  ],
+  "notes": "Historical comparison is not independent original text verification. Rogue source missing from D263; recorded current is not original. No changes approved.",
+  "cards": [
+    {
+      "id": "shield_wall",
+      "class": "warrior",
+      "name": "방패 올리기",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_606",
+        "name": "Shield Block",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "방어도 5를 얻고 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "방패 올리기",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "방어도 5 획득. 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "iron_axe",
+      "class": "warrior",
+      "name": "이글거리는 전쟁 도끼",
+      "rarity": "basic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_CS2_106",
+        "name": "Fiery War Axe",
+        "stats": {
+          "cost": 2,
+          "attack": 3,
+          "durability": 2
+        },
+        "effect": ""
+      },
+      "recorded": {
+        "name": "이글거리는 전쟁 도끼",
+        "cost": 2,
+        "attack": 3,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "",
+        "detailDescription": "효과 없음."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wild_arrow",
+      "class": "hunter",
+      "name": "살상 명령",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_539",
+        "name": "Kill Command",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "캐릭터 하나에게 피해 3. 아군 야수가 있으면 피해 5."
+      },
+      "recorded": {
+        "name": "살상 명령",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 3. 아군 야수가 있으면 대신 피해 5.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wild_growth",
+      "class": "druid",
+      "name": "정신 자극",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_169",
+        "name": "Innervate",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "이번 턴에 마나 2를 얻습니다."
+      },
+      "recorded": {
+        "name": "정신 자극",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 사용 가능 마나 2 획득. 최대 10.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "soul_flame",
+      "class": "warlock",
+      "name": "영혼의 불꽃",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_308",
+        "name": "Soulfire",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "캐릭터 하나에게 피해 4. 무작위 손패 한 장을 버립니다."
+      },
+      "recorded": {
+        "name": "영혼의 불꽃",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 4. 내 영웅에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {
+        "cost": 1
+      }
+    },
+    {
+      "id": "flame_sphere",
+      "class": "mage",
+      "name": "화염구",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_029",
+        "name": "Fireball",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "선택한 캐릭터에게 피해 6."
+      },
+      "recorded": {
+        "name": "화염구",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 6.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ice_shard",
+      "class": "mage",
+      "name": "얼음 화살",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_024",
+        "name": "Frostbolt",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "캐릭터 하나에게 피해 3을 주고 빙결시킵니다."
+      },
+      "recorded": {
+        "name": "얼음 화살",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 3 및 빙결.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "sheep_hex",
+      "class": "mage",
+      "name": "변이",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_022",
+        "name": "Polymorph",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "선택한 하수인을 1/1 양으로 변신시킵니다."
+      },
+      "recorded": {
+        "name": "변이",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택한 하수인을 1/1 양으로 변신시킵니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "storm_retreat",
+      "class": "rogue",
+      "name": "혼절시키기",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "혼절시키기",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인을 현재 조종자의 손으로 돌려보냅니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "root_bloom",
+      "class": "druid",
+      "name": "급속 성장",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_013",
+        "name": "Wild Growth",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "빈 마나 수정 1개를 얻습니다. 최대 마나가 10이면 대신 0마나 드로우 카드를 얻습니다."
+      },
+      "recorded": {
+        "name": "급속 성장",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "빈 마나 수정 1개 획득. 최대 마나가 10이면 대신 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "light_guard",
+      "class": "paladin",
+      "name": "보호의 손길",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_371",
+        "name": "Hand of Protection",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나에게 천상의 보호막을 부여합니다."
+      },
+      "recorded": {
+        "name": "보호의 손길",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 천상의 보호막 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "battle_cry",
+      "class": "warrior",
+      "name": "돌진",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_103",
+        "name": "Charge",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "아군 하수인 하나에게 공격력 +2 및 돌진을 줍니다."
+      },
+      "recorded": {
+        "name": "돌진",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 공격력 +2 및 돌진 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wild_tracker",
+      "class": "hunter",
+      "name": "굶주린 대머리수리",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_237",
+        "name": "Starving Buzzard",
+        "stats": {
+          "cost": 2,
+          "attack": 2,
+          "health": 1
+        },
+        "effect": "다른 아군 야수가 소환될 때마다 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "굶주린 대머리수리",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "beast",
+        "description": "내 턴에 다른 아군 야수를 처음 직접 내면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {
+        "cost": 3
+      }
+    },
+    {
+      "id": "winter_field",
+      "class": "mage",
+      "name": "얼음 회오리",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_026",
+        "name": "Frost Nova",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "적 하수인 모두를 빙결시킵니다."
+      },
+      "recorded": {
+        "name": "얼음 회오리",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적 하수인 빙결.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "healing_scholar",
+      "class": "priest",
+      "name": "북녘골 성직자",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_235",
+        "name": "Northshire Cleric",
+        "stats": {
+          "cost": 1,
+          "attack": 1,
+          "health": 3
+        },
+        "effect": "하수인이 실제 생명력을 회복할 때마다 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "북녘골 성직자",
+        "cost": 1,
+        "attack": 1,
+        "health": 3,
+        "durability": null,
+        "tribe": "none",
+        "description": "내 턴에 처음 다른 아군 하수인의 생명력이 실제로 회복되면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mind_claim",
+      "class": "priest",
+      "name": "정신 지배",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS1_113",
+        "name": "Mind Control",
+        "stats": {
+          "cost": 10
+        },
+        "effect": "적 하수인 하나를 내 전장으로 가져옵니다."
+      },
+      "recorded": {
+        "name": "정신 지배",
+        "cost": 10,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나를 내 전장으로 가져옵니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {
+        "cost": 9
+      }
+    },
+    {
+      "id": "humbling_light",
+      "class": "paladin",
+      "name": "겸손",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_360",
+        "name": "Humility",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나의 공격력을 1로 바꿉니다."
+      },
+      "recorded": {
+        "name": "겸손",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나의 공격력을 1로 바꿉니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wind_blessing",
+      "class": "shaman",
+      "name": "질풍",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_039",
+        "name": "Windfury",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "하수인 하나에게 질풍을 부여합니다."
+      },
+      "recorded": {
+        "name": "질풍",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 아군 하수인 하나에게 질풍 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "fatal_finish",
+      "class": "warrior",
+      "name": "마무리 일격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_108",
+        "name": "Execute",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "부상당한 적 하수인을 제거합니다."
+      },
+      "recorded": {
+        "name": "마무리 일격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "부상당한 적 하수인 하나 처치.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "precise_stab",
+      "class": "rogue",
+      "name": "기습",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "기습",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "부상당하지 않은 적 하수인 하나에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "weakpoint_sentence",
+      "class": "priest",
+      "name": "어둠의 권능: 고통",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_234",
+        "name": "Shadow Word: Pain",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "공격력이 3 이하인 하수인을 제거합니다."
+      },
+      "recorded": {
+        "name": "어둠의 권능: 고통",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "공격력 3 이하 적 하수인 하나 처치.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "giant_sentence",
+      "class": "priest",
+      "name": "어둠의 권능: 죽음",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_622",
+        "name": "Shadow Word: Death",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "공격력이 5 이상인 하수인을 제거합니다."
+      },
+      "recorded": {
+        "name": "어둠의 권능: 죽음",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "공격력 5 이상 적 하수인 하나 처치.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "weapon_hone",
+      "class": "rogue",
+      "name": "맹독",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "맹독",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "내 무기 공격력 +1, 내구도 +1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "healing_hammer",
+      "class": "paladin",
+      "name": "용사의 진은검",
+      "rarity": "basic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_CS2_097",
+        "name": "Truesilver Champion",
+        "stats": {
+          "cost": 4,
+          "attack": 4,
+          "durability": 2
+        },
+        "effect": "영웅이 공격하기 직전 생명력 2를 회복합니다."
+      },
+      "recorded": {
+        "name": "용사의 진은검",
+        "cost": 4,
+        "attack": 3,
+        "health": null,
+        "durability": 3,
+        "tribe": null,
+        "description": "내 영웅이 하수인을 공격한 후 생명력 2 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "great_waraxe",
+      "class": "warrior",
+      "name": "아케이나이트 도끼",
+      "rarity": "basic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_CS2_112",
+        "name": "Arcanite Reaper",
+        "stats": {
+          "cost": 5,
+          "attack": 5,
+          "durability": 2
+        },
+        "effect": ""
+      },
+      "recorded": {
+        "name": "아케이나이트 도끼",
+        "cost": 5,
+        "attack": 5,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "starlight_barrage",
+      "class": "mage",
+      "name": "신비한 화살",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_277",
+        "name": "Arcane Missiles",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "무작위 적에게 피해 1을 세 번 줍니다. 주문 공격력은 발사 횟수에 더해집니다."
+      },
+      "recorded": {
+        "name": "신비한 화살",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "무작위 적 하수인에게 피해 1씩 3회. 주문 공격력은 전체 피해량에 한 번만 적용(추가분은 첫 발에 더함).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mirage_patrol",
+      "class": "mage",
+      "name": "별의 폭주",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_027",
+        "name": "Mirror Image",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "0/2 도발 환영 2기를 소환합니다."
+      },
+      "recorded": {
+        "name": "환영 복제",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "0/2 도발 환영 2기 소환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mana_burst",
+      "class": "mage",
+      "name": "신비한 폭발",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_025",
+        "name": "Arcane Explosion",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "적 전장 전체에 피해 1."
+      },
+      "recorded": {
+        "name": "신비한 폭발",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적 하수인에게 피해 1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "arcane_notes",
+      "class": "mage",
+      "name": "신비한 지능",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_023",
+        "name": "Arcane Intellect",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "카드를 2장 뽑습니다."
+      },
+      "recorded": {
+        "name": "신비한 지능",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "카드 2장 뽑기.",
+        "detailDescription": "카드를 2장 뽑습니다."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "flame_tide",
+      "class": "mage",
+      "name": "불기둥",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_032",
+        "name": "Flamestrike",
+        "stats": {
+          "cost": 7
+        },
+        "effect": "적 전장 전체에 피해 4."
+      },
+      "recorded": {
+        "name": "불기둥",
+        "cost": 7,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적 하수인에게 피해 4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "glacial_construct",
+      "class": "mage",
+      "name": "빙하의 수호령",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_033",
+        "name": "Water Elemental",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 6
+        },
+        "effect": "이 하수인이 실제 피해를 준 캐릭터를 빙결시킵니다."
+      },
+      "recorded": {
+        "name": "빙하의 수호령",
+        "cost": 4,
+        "attack": 3,
+        "health": 6,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "이 하수인이 실제 피해를 준 캐릭터를 빙결.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "blade_cyclone",
+      "class": "warrior",
+      "name": "소용돌이",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_400",
+        "name": "Whirlwind",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "양쪽 전장의 하수인 모두에게 피해 1."
+      },
+      "recorded": {
+        "name": "소용돌이",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "양쪽 전장의 하수인 모두에게 피해 1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "twin_cleave",
+      "class": "warrior",
+      "name": "회전베기",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_114",
+        "name": "Cleave",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "서로 다른 무작위 적 하수인 둘에게 각각 피해 2. 적이 둘 이상 필요합니다."
+      },
+      "recorded": {
+        "name": "회전베기",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 2. 다른 무작위 적 하수인 하나에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "champion_strike",
+      "class": "warrior",
+      "name": "영웅의 일격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_105",
+        "name": "Heroic Strike",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "이번 턴 내 영웅 공격력 +4."
+      },
+      "recorded": {
+        "name": "영웅의 일격",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 내 영웅 공격력 +4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "charge_officer",
+      "class": "warrior",
+      "name": "전쟁노래 사령관",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_084",
+        "name": "Warsong Commander",
+        "stats": {
+          "cost": 3,
+          "attack": 2,
+          "health": 3
+        },
+        "effect": "다른 아군 하수인이 소환될 때 공격력이 3 이하이면 돌진을 부여합니다."
+      },
+      "recorded": {
+        "name": "전쟁노래 사령관",
+        "cost": 3,
+        "attack": 2,
+        "health": 3,
+        "durability": null,
+        "tribe": "none",
+        "description": "내가 손에서 직접 내는 다른 공격력 3 이하 하수인에게 속공 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "vanguard_elite",
+      "class": "warrior",
+      "name": "망령 선봉대",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_NEW1_011",
+        "name": "Kor'kron Elite",
+        "stats": {
+          "cost": 4,
+          "attack": 4,
+          "health": 3
+        },
+        "effect": "돌진"
+      },
+      "recorded": {
+        "name": "망령 선봉대",
+        "cost": 4,
+        "attack": 4,
+        "health": 4,
+        "durability": null,
+        "tribe": "undead",
+        "description": "속공.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "valor_blessing",
+      "class": "paladin",
+      "name": "힘의 축복",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_087",
+        "name": "Blessing of Might",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나의 공격력을 3 높입니다."
+      },
+      "recorded": {
+        "name": "힘의 축복",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 공격력 +3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "dawn_mace",
+      "class": "paladin",
+      "name": "기사단의 마상창",
+      "rarity": "basic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_CS2_091",
+        "name": "Light's Justice",
+        "stats": {
+          "cost": 1,
+          "attack": 1,
+          "durability": 4
+        },
+        "effect": ""
+      },
+      "recorded": {
+        "name": "빛의 정의",
+        "cost": 1,
+        "attack": 1,
+        "health": null,
+        "durability": 4,
+        "tribe": null,
+        "description": "",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "restoring_ray",
+      "class": "paladin",
+      "name": "일기토",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_089",
+        "name": "Holy Light",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "캐릭터 하나의 생명력을 6 회복합니다."
+      },
+      "recorded": {
+        "name": "성스러운 빛",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 캐릭터 하나의 생명력 6 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "judgment_hammer",
+      "class": "paladin",
+      "name": "천벌의 망치",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_094",
+        "name": "Hammer of Wrath",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "캐릭터 하나에게 피해 3을 주고 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "천벌의 망치",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 4. 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {
+        "cost": 3
+      }
+    },
+    {
+      "id": "sovereign_blessing",
+      "class": "paladin",
+      "name": "왕의 축복",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_092",
+        "name": "Blessing of Kings",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "하수인 하나의 공격력과 생명력을 각각 4 높입니다."
+      },
+      "recorded": {
+        "name": "왕의 축복",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 +4/+4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "hallowed_ground",
+      "class": "paladin",
+      "name": "신성화",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_093",
+        "name": "Consecration",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "적 영웅과 적 하수인 전부에게 피해 2."
+      },
+      "recorded": {
+        "name": "신성화",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 영웅과 적 하수인 전부에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "crown_sentinel",
+      "class": "paladin",
+      "name": "왕관의 수호룡",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_088",
+        "name": "Guardian of Kings",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "health": 6
+        },
+        "effect": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
+      },
+      "recorded": {
+        "name": "왕관의 수호룡",
+        "cost": 7,
+        "attack": 5,
+        "health": 7,
+        "durability": null,
+        "tribe": "dragon",
+        "description": "도발. 전함: 내 영웅 생명력 6 회복.",
+        "detailDescription": "도발. 전투의 함성: 내 영웅 생명력 6 회복."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "moon_spark",
+      "class": "druid",
+      "name": "달빛섬광",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_008",
+        "name": "Moonfire",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "캐릭터 하나에게 피해 1."
+      },
+      "recorded": {
+        "name": "달빛섬광",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "thorn_claw",
+      "class": "druid",
+      "name": "할퀴기",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_005",
+        "name": "Claw",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "이번 턴 내 영웅 공격력 +2, 방어도 2 획득."
+      },
+      "recorded": {
+        "name": "할퀴기",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 내 영웅 공격력 +2, 방어도 2 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wild_mark",
+      "class": "druid",
+      "name": "야생의 징표",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_009",
+        "name": "Mark of the Wild",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "하수인 하나에게 +2/+2와 도발을 부여합니다."
+      },
+      "recorded": {
+        "name": "야생의 징표",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 +2/+2와 도발을 부여합니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "verdant_touch",
+      "class": "druid",
+      "name": "치유의 손길",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_007",
+        "name": "Healing Touch",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "캐릭터 하나의 생명력을 8 회복합니다."
+      },
+      "recorded": {
+        "name": "치유의 손길",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나의 생명력 8 회복.",
+        "detailDescription": "캐릭터 하나의 생명력을 8 회복합니다."
+      },
+      "priorPatch": {
+        "cost": 2
+      }
+    },
+    {
+      "id": "forest_roar",
+      "class": "druid",
+      "name": "야생의 포효",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_011",
+        "name": "Savage Roar",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "이번 턴 모든 아군 캐릭터의 공격력 +2."
+      },
+      "recorded": {
+        "name": "야생의 포효",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 모든 아군 캐릭터 공격력 +2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "raking_storm",
+      "class": "druid",
+      "name": "휘둘러치기",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_012",
+        "name": "Swipe",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "선택한 적에게 피해 4, 나머지 적 캐릭터에게 피해 1."
+      },
+      "recorded": {
+        "name": "휘둘러치기",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 4. 나머지 적 하수인에게 피해 1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "star_fall",
+      "class": "druid",
+      "name": "별빛섬광",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_173",
+        "name": "Starfire",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "캐릭터 하나에게 피해 5. 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "별빛섬광",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 5. 대형 하수인 1장 탐색.",
+        "detailDescription": null
+      },
+      "priorPatch": {
+        "cost": 5
+      }
+    },
+    {
+      "id": "ironwood_guardian",
+      "class": "druid",
+      "name": "무쇠껍질 수호정령",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_232",
+        "name": "Ironbark Protector",
+        "stats": {
+          "cost": 8,
+          "attack": 8,
+          "health": 8
+        },
+        "effect": "도발"
+      },
+      "recorded": {
+        "name": "무쇠껍질 수호정령",
+        "cost": 8,
+        "attack": 9,
+        "health": 9,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "전함: 내 영웅 생명력 5 회복.",
+        "detailDescription": "전투의 함성: 내 영웅 생명력 5 회복."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "sacred_spark",
+      "class": "priest",
+      "name": "성스러운 일격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS1_130",
+        "name": "Holy Smite",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "캐릭터 하나에게 피해 2."
+      },
+      "recorded": {
+        "name": "성스러운 일격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mental_glimpse",
+      "class": "priest",
+      "name": "영혼의 투영",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_003",
+        "name": "Mind Vision",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "상대 손패의 무작위 카드 한 장을 복사해 내 손에 넣습니다."
+      },
+      "recorded": {
+        "name": "마음의 눈",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "상대 손의 무작위 수집 가능 카드 1장의 기본 복사본 획득. 원본 정보는 공개하지 않음.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "life_barrier",
+      "class": "priest",
+      "name": "신의 권능: 보호막",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_004",
+        "name": "Power Word: Shield",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나의 생명력을 2 높이고 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "신의 권능: 보호막",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 생명력 +2. 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "spirit_doubling",
+      "class": "priest",
+      "name": "천상의 정신",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_236",
+        "name": "Divine Spirit",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "하수인 하나의 현재 생명력을 두 배로 늘립니다."
+      },
+      "recorded": {
+        "name": "천상의 정신",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 생명력 +4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mind_burst",
+      "class": "priest",
+      "name": "정신 분열",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_DS1_233",
+        "name": "Mind Blast",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "상대 영웅에게 피해 5."
+      },
+      "recorded": {
+        "name": "정신 분열",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 영웅에게 피해 5.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "radiant_wave",
+      "class": "priest",
+      "name": "신성한 폭발",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS1_112",
+        "name": "Holy Nova",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "적 캐릭터 모두에게 피해 2, 아군 캐릭터 모두의 생명력 2 회복."
+      },
+      "recorded": {
+        "name": "신성한 폭발",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 캐릭터 모두에게 피해 2, 아군 캐릭터 모두의 생명력 2 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "night_strike",
+      "class": "rogue",
+      "name": "사악한 일격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "사악한 일격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 영웅에게 피해 3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "needle_cut",
+      "class": "rogue",
+      "name": "독칼",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "독칼",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 1. 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "knife_fan",
+      "class": "rogue",
+      "name": "칼날 부채",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "칼날 부채",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 모두에게 피해 1. 카드 1장 뽑기.",
+        "detailDescription": "적 하수인 모두에게 피해 1. 카드 한 장을 뽑습니다."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "silent_execution",
+      "class": "rogue",
+      "name": "암살",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "암살",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나 처치.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_rapier",
+      "class": "rogue",
+      "name": "암살자의 검",
+      "rarity": "basic",
+      "kind": "weapon",
+      "source": null,
+      "recorded": {
+        "name": "암살자의 검",
+        "cost": 5,
+        "attack": 3,
+        "health": null,
+        "durability": 4,
+        "tribe": null,
+        "description": "",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "smoke_escape",
+      "class": "rogue",
+      "name": "소멸",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "소멸",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 하수인을 현재 조종자의 손으로 반환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "rapid_mission",
+      "class": "rogue",
+      "name": "전력 질주",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "전력 질주",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "카드 4장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ancestral_renewal",
+      "class": "shaman",
+      "name": "선인의 치유력",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_041",
+        "name": "Ancestral Healing",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "하수인 하나의 생명력을 완전히 회복시키고 도발을 부여합니다."
+      },
+      "recorded": {
+        "name": "선인의 치유력",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나를 완전 회복시키고 도발 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "totem_resilience",
+      "class": "shaman",
+      "name": "선조 강림 의식",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_244",
+        "name": "Totemic Might",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "내 토템 전부의 생명력을 2 높입니다."
+      },
+      "recorded": {
+        "name": "토템의 힘",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 아군 토템에게 생명력 +2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "frost_jolt",
+      "class": "shaman",
+      "name": "냉기 충격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_037",
+        "name": "Frost Shock",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "적 캐릭터 하나에게 피해 1 및 빙결."
+      },
+      "recorded": {
+        "name": "냉기 충격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 캐릭터 하나에게 피해 1 및 빙결.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "stone_edge",
+      "class": "shaman",
+      "name": "대지의 무기",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_045",
+        "name": "Rockbiter Weapon",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "이번 턴 아군 캐릭터 하나의 공격력 +3."
+      },
+      "recorded": {
+        "name": "대지의 무기",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 아군 캐릭터 하나의 공격력 +3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ember_totem",
+      "class": "shaman",
+      "name": "불꽃의 토템",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_565",
+        "name": "Flametongue Totem",
+        "stats": {
+          "cost": 2,
+          "attack": 0,
+          "health": 3
+        },
+        "effect": "양옆 아군 하수인의 공격력 +2."
+      },
+      "recorded": {
+        "name": "불꽃의 토템",
+        "cost": 2,
+        "attack": 0,
+        "health": 3,
+        "durability": null,
+        "tribe": "totem",
+        "description": "양옆 아군 하수인의 공격력 +2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "toad_curse",
+      "class": "shaman",
+      "name": "사술",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_246",
+        "name": "Hex",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "하수인 하나를 0/1 도발 두꺼비로 바꿉니다."
+      },
+      "recorded": {
+        "name": "사술",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나를 0/1 도발 두꺼비로 바꿉니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wind_oracle",
+      "class": "shaman",
+      "name": "산호의 전령",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_587",
+        "name": "Windspeaker",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 아군 하수인 하나에게 질풍을 부여합니다."
+      },
+      "recorded": {
+        "name": "산호의 전령",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "durability": null,
+        "tribe": "murloc",
+        "description": "전함: 다른 아군 하수인 하나에게 이번 턴 질풍 부여.",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 질풍 부여."
+      },
+      "priorPatch": {
+        "health": 4
+      }
+    },
+    {
+      "id": "blood_ritual",
+      "class": "shaman",
+      "name": "피의 욕망",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_046",
+        "name": "Bloodlust",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "이번 턴 내 하수인 모두의 공격력 +3."
+      },
+      "recorded": {
+        "name": "피의 욕망",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 모든 아군 하수인 공격력 +3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "flame_spirit",
+      "class": "shaman",
+      "name": "불의 정령",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_042",
+        "name": "Fire Elemental",
+        "stats": {
+          "cost": 6,
+          "attack": 6,
+          "health": 5
+        },
+        "effect": "전투의 함성: 캐릭터 하나에게 피해 3."
+      },
+      "recorded": {
+        "name": "불의 정령",
+        "cost": 6,
+        "attack": 5,
+        "health": 6,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "전함: 적 하수인 하나에게 피해 3.",
+        "detailDescription": "전투의 함성: 적 하수인 하나에게 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "demon_pact",
+      "class": "warlock",
+      "name": "희생의 서약",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_NEW1_003",
+        "name": "Sacrificial Pact",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "악마 하나를 제거하고 내 영웅 생명력을 5 회복합니다."
+      },
+      "recorded": {
+        "name": "희생의 서약",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 악마 또는 언데드 하나 처치. 성공 시 내 영웅 생명력 4 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "decay_mark",
+      "class": "warlock",
+      "name": "심연의 제물",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_063",
+        "name": "Corruption",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "적 하수인 하나를 지정합니다. 내 다음 턴 시작 시 그 하수인이 죽습니다."
+      },
+      "recorded": {
+        "name": "부패",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나를 지정합니다. 내 다음 턴 시작 시 그 하수인이 죽습니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "life_thread",
+      "class": "warlock",
+      "name": "필멸의 고리",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_302",
+        "name": "Mortal Coil",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나에게 피해 1. 죽으면 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "필멸의 고리",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 피해 1. 이 피해로 사망하면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "void_sentinel",
+      "class": "warlock",
+      "name": "공허방랑자",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_065",
+        "name": "Voidwalker",
+        "stats": {
+          "cost": 1,
+          "attack": 1,
+          "health": 3
+        },
+        "effect": "도발"
+      },
+      "recorded": {
+        "name": "공허방랑자",
+        "cost": 1,
+        "attack": 1,
+        "health": 3,
+        "durability": null,
+        "tribe": "demon",
+        "description": "도발",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "tempting_fiend",
+      "class": "warlock",
+      "name": "지옥파수견",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_306",
+        "name": "Felstalker",
+        "stats": {
+          "cost": 2,
+          "attack": 4,
+          "health": 3
+        },
+        "effect": "전투의 함성: 무작위 손패 한 장을 버립니다."
+      },
+      "recorded": {
+        "name": "지옥파수견",
+        "cost": 2,
+        "attack": 4,
+        "health": 3,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 내 영웅에게 피해 3.",
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "life_siphon",
+      "class": "warlock",
+      "name": "생명력 흡수",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_061",
+        "name": "Drain Life",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "캐릭터 하나에게 피해 2. 내 영웅 생명력을 2 회복합니다."
+      },
+      "recorded": {
+        "name": "생명력 흡수",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 3. 내 영웅 생명력 3 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_lance",
+      "class": "warlock",
+      "name": "어둠의 화살",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_057",
+        "name": "Shadow Bolt",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "하수인 하나에게 피해 4."
+      },
+      "recorded": {
+        "name": "어둠의 화살",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 피해 5.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "infernal_blast",
+      "class": "warlock",
+      "name": "지옥의 불길",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_062",
+        "name": "Hellfire",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "양쪽 영웅과 모든 하수인에게 피해 3."
+      },
+      "recorded": {
+        "name": "지옥의 불길",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "양쪽 영웅과 모든 하수인에게 피해 3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "abyssal_colossus",
+      "class": "warlock",
+      "name": "공포의 지옥불악마",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_064",
+        "name": "Dread Infernal",
+        "stats": {
+          "cost": 6,
+          "attack": 6,
+          "health": 6
+        },
+        "effect": "전투의 함성: 자신을 제외한 모든 캐릭터에게 피해 1."
+      },
+      "recorded": {
+        "name": "공포의 지옥불악마",
+        "cost": 6,
+        "attack": 6,
+        "health": 6,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 자신을 제외한 모든 캐릭터에게 피해 1.",
+        "detailDescription": "전투의 함성: 자신을 제외한 모든 캐릭터에게 피해 1."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "prey_mark",
+      "class": "hunter",
+      "name": "사냥꾼의 징표",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_084",
+        "name": "Hunter's Mark",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "하수인 하나의 생명력을 1로 바꿉니다."
+      },
+      "recorded": {
+        "name": "사냥꾼의 징표",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나의 현재 및 최대 생명력을 1로 설정.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "arcane_arrow",
+      "class": "hunter",
+      "name": "신비한 사격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_DS1_185",
+        "name": "Arcane Shot",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "캐릭터 하나에게 피해 2."
+      },
+      "recorded": {
+        "name": "신비한 사격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "forest_wolf",
+      "class": "hunter",
+      "name": "회갈색 늑대",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_DS1_175",
+        "name": "Timber Wolf",
+        "stats": {
+          "cost": 1,
+          "attack": 1,
+          "health": 1
+        },
+        "effect": "다른 아군 야수의 공격력 +1."
+      },
+      "recorded": {
+        "name": "회갈색 늑대",
+        "cost": 1,
+        "attack": 1,
+        "health": 1,
+        "durability": null,
+        "tribe": "beast",
+        "description": "다른 아군 야수의 공격력 +1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "companion_call",
+      "class": "hunter",
+      "name": "야생의 벗",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_NEW1_031",
+        "name": "Animal Companion",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "세 종류의 야수 동료 중 하나를 무작위로 소환합니다."
+      },
+      "recorded": {
+        "name": "야생의 벗",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "세 종류의 야수 동료 중 하나를 무작위로 소환합니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "double_volley",
+      "class": "hunter",
+      "name": "일제 사격",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_DS1_183",
+        "name": "Multi-Shot",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "서로 다른 무작위 적 하수인 둘에게 각각 피해 3. 적이 둘 이상 필요합니다."
+      },
+      "recorded": {
+        "name": "일제 사격",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "서로 다른 적 하수인 최대 2기를 선택하여 각각 피해 3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "beast_tamer",
+      "class": "hunter",
+      "name": "사냥개조련사",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_DS1_070",
+        "name": "Houndmaster",
+        "stats": {
+          "cost": 4,
+          "attack": 4,
+          "health": 3
+        },
+        "effect": "전투의 함성: 아군 야수 하나에게 +2/+2와 도발을 부여합니다."
+      },
+      "recorded": {
+        "name": "사냥개조련사",
+        "cost": 4,
+        "attack": 4,
+        "health": 3,
+        "durability": null,
+        "tribe": "none",
+        "description": "전함: 아군 야수 하나에게 +2/+2와 도발을 부여합니다.",
+        "detailDescription": "전투의 함성: 아군 야수 하나에게 +2/+2와 도발을 부여합니다."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "tundra_beast",
+      "class": "hunter",
+      "name": "툰드라 코뿔소",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_DS1_178",
+        "name": "Tundra Rhino",
+        "stats": {
+          "cost": 5,
+          "attack": 2,
+          "health": 5
+        },
+        "effect": "내 야수 모두에게 돌진을 부여하는 지속 효과."
+      },
+      "recorded": {
+        "name": "툰드라 코뿔소",
+        "cost": 5,
+        "attack": 3,
+        "health": 5,
+        "durability": null,
+        "tribe": "beast",
+        "description": "다른 아군 야수에게 속공 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "tracking_trail",
+      "class": "hunter",
+      "name": "길잡이 매",
+      "rarity": "basic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_DS1_184",
+        "name": "Tracking",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "덱 맨 위의 카드 최대 세 장 중 하나를 손패에 넣고 나머지는 버립니다."
+      },
+      "recorded": {
+        "name": "추적",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "덱 맨 위 최대 3장 중 1장을 선택해 손에 넣고, 나머지는 원래 순서대로 덱 맨 아래에 둡니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "tripwire",
+      "class": "hunter",
+      "name": "저격",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_609",
+        "name": "Snipe",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "비밀: 적이 하수인을 내면 피해 4."
+      },
+      "recorded": {
+        "name": "저격",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적이 하수인을 직접 내고 전함 해결 후 그 하수인이 살아 있으면 피해 3.",
+        "detailDescription": "비밀: 적이 하수인을 직접 내고 전투의 함성 해결 후 그 하수인이 살아 있으면 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "forest_blessing",
+      "class": "druid",
+      "name": "야생의 힘",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_160",
+        "name": "Power of the Wild",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "선택: 아군 하수인 모두 +1/+1 / 3/2 야수 소환."
+      },
+      "recorded": {
+        "name": "야생의 힘",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택: 다른 모든 아군 하수인 생명력 +1 및 이번 턴 공격력 +1 / 3/2 야성 표범 소환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "imp_scout",
+      "class": "warlock",
+      "name": "화염 임프",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_319",
+        "name": "Flame Imp",
+        "stats": {
+          "cost": 1,
+          "attack": 3,
+          "health": 2
+        },
+        "effect": "전투의 함성: 내 영웅에게 피해 3."
+      },
+      "recorded": {
+        "name": "화염 임프",
+        "cost": 1,
+        "attack": 3,
+        "health": 2,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 내 영웅에게 피해 3.",
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "arcane_barrier",
+      "class": "mage",
+      "name": "마법 차단",
+      "rarity": "rare",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_287",
+        "name": "Counterspell",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 적 주문 취소."
+      },
+      "recorded": {
+        "name": "마법 차단",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적 주문 취소.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "silencing_rune",
+      "class": "priest",
+      "name": "침묵",
+      "rarity": "basic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_332",
+        "name": "Silence",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "하수인 하나 침묵."
+      },
+      "recorded": {
+        "name": "침묵",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나 침묵.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "twin_strike",
+      "class": "rogue",
+      "name": "절개",
+      "rarity": "common",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "절개",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 2. 연계: 피해 4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "lightning_debt",
+      "class": "shaman",
+      "name": "번개 화살",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_238",
+        "name": "Lightning Bolt",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "캐릭터 하나에게 피해 3. 과부하 (1)."
+      },
+      "recorded": {
+        "name": "번개 화살",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 3. 과부하 (1).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "blood_veteran",
+      "class": "warrior",
+      "name": "방어구 제작자",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_402",
+        "name": "Armorsmith",
+        "stats": {
+          "cost": 2,
+          "attack": 1,
+          "health": 4
+        },
+        "effect": "아군 하수인이 피해를 받을 때마다 방어도 1 획득."
+      },
+      "recorded": {
+        "name": "방어구 제작자",
+        "cost": 2,
+        "attack": 1,
+        "health": 4,
+        "durability": null,
+        "tribe": "none",
+        "description": "내 턴에 다른 아군 하수인이 전투로 피해를 받고 살아남을 때마다 방어도 2 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "thunderstorm",
+      "class": "shaman",
+      "name": "번개 폭풍",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_259",
+        "name": "Lightning Storm",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "적 하수인 각각에게 무작위 피해 2~3. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "번개 폭풍",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적 하수인에게 피해 2. 현재 잠긴 마나 수정이 2개 이상이면 대신 피해 3. 과부하 (2).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_duelist",
+      "class": "rogue",
+      "name": "SI:7 요원",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": null,
+      "recorded": {
+        "name": "SI:7 요원",
+        "cost": 3,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "none",
+        "description": "연계: 캐릭터 하나에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "fire_trap",
+      "class": "hunter",
+      "name": "폭발의 덫",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_610",
+        "name": "Explosive Trap",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "비밀: 내 영웅 공격 시 적 전체에 피해 2."
+      },
+      "recorded": {
+        "name": "폭발의 덫",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 내 영웅 공격 시 적 전체에 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "nature_wave",
+      "class": "druid",
+      "name": "별똥별",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_NEW1_007",
+        "name": "Starfall",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "선택: 하수인 하나에게 피해 5 / 모든 적 하수인에게 피해 2."
+      },
+      "recorded": {
+        "name": "별똥별",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택: 하수인 하나에게 피해 5 / 모든 적 하수인에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "nature_choice",
+      "class": "druid",
+      "name": "천벌",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_154",
+        "name": "Wrath",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "선택: 하수인에게 피해 3 / 피해 1 및 카드 한 장 뽑기."
+      },
+      "recorded": {
+        "name": "천벌",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택: 하수인에게 피해 3 / 피해 1 및 카드 1장 뽑기.",
+        "detailDescription": "선택: 하수인에게 피해 3 / 피해 1 및 카드 한 장 뽑기."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ancient_warden",
+      "class": "druid",
+      "name": "숲의 수호령",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_166",
+        "name": "Keeper of the Grove",
+        "stats": {
+          "cost": 4,
+          "attack": 2,
+          "health": 4
+        },
+        "effect": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵."
+      },
+      "recorded": {
+        "name": "숲의 수호령",
+        "cost": 4,
+        "attack": 2,
+        "health": 3,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명 시 선택한 효과 해결 후 정령 1장 탐색.",
+        "detailDescription": "선택: 캐릭터 하나에게 피해 2 / 하수인 하나 침묵. 공명: 선택한 효과 해결 후 정령 1장 탐색."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "grove_choice",
+      "class": "druid",
+      "name": "자연의 징표",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_155",
+        "name": "Mark of Nature",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "선택: 하수인 공격력 +4 / 생명력 +4 및 도발."
+      },
+      "recorded": {
+        "name": "자연의 징표",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택: 아군 하수인 하나에 공격력 +3 및 생명력 +1 / 생명력 +4 및 도발.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "thought_echo",
+      "class": "priest",
+      "name": "생각 훔치기",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_339",
+        "name": "Thoughtsteal",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "상대 덱의 무작위 카드 2장 복사."
+      },
+      "recorded": {
+        "name": "생각 훔치기",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "상대 덱의 무작위 서로 다른 수집 가능 카드 최대 2종의 기본 복사본 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "final_stand",
+      "class": "warrior",
+      "name": "지휘의 외침",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_NEW1_036",
+        "name": "Commanding Shout",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "지휘의 외침",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 1장 뽑기.",
+        "detailDescription": "이번 턴 아군 하수인은 피해로 생명력 1 미만이 되지 않습니다. 카드 한 장을 뽑습니다."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "spell_tutor",
+      "class": "mage",
+      "name": "마술사의 수습생",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_608",
+        "name": "Sorcerer's Apprentice",
+        "stats": {
+          "cost": 2,
+          "attack": 3,
+          "health": 2
+        },
+        "effect": "내 주문 비용 -1."
+      },
+      "recorded": {
+        "name": "마술사의 수습생",
+        "cost": 2,
+        "attack": 2,
+        "health": 3,
+        "durability": null,
+        "tribe": "none",
+        "description": "내 턴 처음 내는 기본 비용 2 이상 주문 비용 1 감소. 최소 1마나. 동일 효과 중첩 불가.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "hunter_bow",
+      "class": "hunter",
+      "name": "독수리뿔 장궁",
+      "rarity": "rare",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_EX1_536",
+        "name": "Eaglehorn Bow",
+        "stats": {
+          "cost": 3,
+          "attack": 3,
+          "durability": 2
+        },
+        "effect": "어느 쪽이든 비밀이 발동하면 내구도 +1."
+      },
+      "recorded": {
+        "name": "독수리뿔 장궁",
+        "cost": 3,
+        "attack": 3,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "내 비밀이 발동할 때마다 내구도 +1(턴당 1회).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "storm_mace",
+      "class": "shaman",
+      "name": "폭풍으로 벼려낸 도끼",
+      "rarity": "common",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_EX1_247",
+        "name": "Stormforged Axe",
+        "stats": {
+          "cost": 2,
+          "attack": 2,
+          "durability": 3
+        },
+        "effect": "과부하 (1)."
+      },
+      "recorded": {
+        "name": "폭풍으로 벼려낸 도끼",
+        "cost": 2,
+        "attack": 2,
+        "health": null,
+        "durability": 3,
+        "tribe": null,
+        "description": "과부하 (1).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ambush_dagger",
+      "class": "rogue",
+      "name": "전멸의 비수",
+      "rarity": "rare",
+      "kind": "weapon",
+      "source": null,
+      "recorded": {
+        "name": "전멸의 비수",
+        "cost": 3,
+        "attack": 2,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "전함: 적 하수인에게 피해 1. 연계: 대신 피해 3.",
+        "detailDescription": "전투의 함성: 적 하수인에게 피해 1. 연계: 대신 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "test_of_steel",
+      "class": "warrior",
+      "name": "격돌",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_391",
+        "name": "Slam",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "하수인 하나에게 피해 2. 살아남으면 카드 한 장을 뽑습니다."
+      },
+      "recorded": {
+        "name": "격돌",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 피해 1. 아군이며 살아남았다면 카드 1장 뽑고 방어도 2 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_lease",
+      "class": "priest",
+      "name": "망령 결투사",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_334",
+        "name": "Shadow Madness",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "공격력 3 이하 적 하수인을 이번 턴 동안 조종."
+      },
+      "recorded": {
+        "name": "암흑의 광기",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "공격력 3 이하 적 하수인을 이번 턴 동안 조종.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "hidden_arrow",
+      "class": "hunter",
+      "name": "치명적인 사격",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_617",
+        "name": "Deadly Shot",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "무작위 적 하수인 하나 제거."
+      },
+      "recorded": {
+        "name": "치명적인 사격",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "공격력 3 이하 무작위 적 하수인 하나 처치. 아군 야수가 있다면 대신 공격력 5 이하를 대상으로 함.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "inner_wrath",
+      "class": "warrior",
+      "name": "내면의 분노",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_607",
+        "name": "Inner Rage",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "하수인 하나에게 피해 1을 주고 공격력을 2 높입니다."
+      },
+      "recorded": {
+        "name": "내면의 분노",
+        "cost": 0,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에 피해 1 및 공격력 +2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "battle_frenzy",
+      "class": "warrior",
+      "name": "광란",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_104",
+        "name": "Rampage",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "부상당한 하수인 하나에게 +3/+3."
+      },
+      "recorded": {
+        "name": "광란",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "부상당한 아군 하수인 하나에게 +2/+3. 이번 턴 해당 하수인이 적 하수인을 처치하면 방어도 2 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "battle_rage",
+      "class": "warrior",
+      "name": "전투 격노",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_392",
+        "name": "Battle Rage",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "부상당한 아군 캐릭터 수만큼 카드를 뽑습니다."
+      },
+      "recorded": {
+        "name": "전투 격노",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "부상당한 아군 캐릭터 2명당 카드 1장 뽑기(올림). 최대 3장.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "harsh_overseer",
+      "class": "warrior",
+      "name": "갑판 감독관",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_603",
+        "name": "Cruel Taskmaster",
+        "stats": {
+          "cost": 2,
+          "attack": 2,
+          "health": 2
+        },
+        "effect": "전투의 함성: 하수인 하나에게 피해 1, 공격력 +2."
+      },
+      "recorded": {
+        "name": "갑판 감독관",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "전함: 하수인 하나에게 피해 1, 공격력 +2.",
+        "detailDescription": "전투의 함성: 하수인 하나에게 피해 1, 공격력 +2."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "war_smith",
+      "class": "warrior",
+      "name": "함선 대장장이",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_398",
+        "name": "Arathi Weaponsmith",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 2/2 무기를 장착합니다."
+      },
+      "recorded": {
+        "name": "함선 대장장이",
+        "cost": 4,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "전함: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득.",
+        "detailDescription": "전투의 함성: 무기가 없으면 2/2 무기 장착. 있으면 내구도 +1 및 방어도 2 획득."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "frenzy_fighter",
+      "class": "warrior",
+      "name": "거품 무는 광전사",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_604",
+        "name": "Frothing Berserker",
+        "stats": {
+          "cost": 3,
+          "attack": 2,
+          "health": 4
+        },
+        "effect": "하수인이 피해를 받을 때마다 공격력 +1."
+      },
+      "recorded": {
+        "name": "거품 무는 광전사",
+        "cost": 3,
+        "attack": 2,
+        "health": 4,
+        "durability": null,
+        "tribe": "none",
+        "description": "하수인이 피해를 받을 때마다 공격력 +1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mortal_blow",
+      "class": "warrior",
+      "name": "필사의 일격",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_408",
+        "name": "Mortal Strike",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "캐릭터 하나에게 피해 4. 내 영웅 생명력이 12 이하이면 피해 6."
+      },
+      "recorded": {
+        "name": "필사의 일격",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 4. 내 영웅이 이번 턴 하수인을 공격했다면 피해 2 추가(대상 하수인 한정).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "weapon_upgrade",
+      "class": "warrior",
+      "name": "강화!",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_409",
+        "name": "Upgrade!",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "무기에 +1/+1. 무기가 없으면 1/3 무기를 장착."
+      },
+      "recorded": {
+        "name": "강화!",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "무기에 +1/+1. 무기가 없으면 1/3 무기를 장착.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "return_to_earth",
+      "class": "druid",
+      "name": "자연화",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_161",
+        "name": "Naturalize",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나를 제거하고 상대에게 카드 두 장을 뽑게 합니다."
+      },
+      "recorded": {
+        "name": "자연화",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나를 처치하고 상대가 카드 2장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "forest_soul",
+      "class": "druid",
+      "name": "숲의 영혼",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_158",
+        "name": "Soul of the Forest",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "아군 하수인 전부에게 죽음의 메아리: 2/2 나무 정령 소환."
+      },
+      "recorded": {
+        "name": "숲의 영혼",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽메: 2/2 나무 정령 소환 부여.",
+        "detailDescription": "아군 하수인 최대 3기(무작위, 수집 가능 우선)에 죽음의 메아리: 2/2 나무 정령 소환 부여."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shape_guardian",
+      "class": "druid",
+      "name": "발톱의 드루이드",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_165",
+        "name": "Druid of the Claw",
+        "stats": {
+          "cost": 5,
+          "attack": 4,
+          "health": 4
+        },
+        "effect": "선택: 4/4 돌진 형태 / 4/6 도발 형태."
+      },
+      "recorded": {
+        "name": "발톱의 드루이드",
+        "cost": 5,
+        "attack": 4,
+        "health": 4,
+        "durability": null,
+        "tribe": "none",
+        "description": "선택: 발톱 야수 형태(4/4, 속공) / 수호 야수 형태(4/6, 도발). 두 형태 모두 야수.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wild_surge",
+      "class": "druid",
+      "name": "야생성",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_578",
+        "name": "Savagery",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나에게 내 영웅 공격력만큼 피해."
+      },
+      "recorded": {
+        "name": "야생성",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 내 영웅 공격력만큼 피해.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "fanged_bite",
+      "class": "druid",
+      "name": "물기",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_570",
+        "name": "Bite",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득."
+      },
+      "recorded": {
+        "name": "물기",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 내 영웅 공격력 +4, 방어도 4 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "fertile_land",
+      "class": "druid",
+      "name": "육성",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_164",
+        "name": "Nourish",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "선택: 채워진 마나 수정 2개 / 카드 3장 뽑기."
+      },
+      "recorded": {
+        "name": "육성",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "선택: 빈 마나 수정 2개 획득 / 카드 2장 뽑고 방어도 3 획득.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_step",
+      "class": "rogue",
+      "name": "그림자 밟기",
+      "rarity": "common",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "그림자 밟기",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나를 손으로 반환. 비용 2 감소, 최소 1마나. 같은 원본 개체에 이 효과의 할인 중첩 불가.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "cold_blade",
+      "class": "rogue",
+      "name": "냉혈",
+      "rarity": "common",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "냉혈",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 아군 하수인 하나 공격력 +2. 연계: 대신 +4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "smoke_veil",
+      "class": "rogue",
+      "name": "은폐",
+      "rarity": "common",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "은폐",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 연계: 대신 서로 다른 아군 하수인 최대 2기(무작위).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "treachery",
+      "class": "rogue",
+      "name": "배신",
+      "rarity": "common",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "배신",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나가 양옆 하수인에게 공격력만큼 피해를 줍니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "bandit_leader",
+      "class": "rogue",
+      "name": "도적단 두목",
+      "rarity": "common",
+      "kind": "minion",
+      "source": null,
+      "recorded": {
+        "name": "도적단 두목",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "연계: 2/1 도적단 선원 소환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "blade_burst",
+      "class": "rogue",
+      "name": "폭풍의 칼날",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "폭풍의 칼날",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "내 무기를 파괴하고 그 공격력만큼 모든 적 하수인에게 피해.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "skull_strike",
+      "class": "rogue",
+      "name": "머리 후려치기",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "머리 후려치기",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 3. 연계 또는 잔혼 시 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외.",
+        "detailDescription": "적 하수인 하나에게 피해 3. 연계 또는 잔혼이면 다음 내 턴 시작 시 이 카드의 기본 복사본 획득. 이 효과로 생성된 카드와 그 복사본은 회수 효과 제외."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "masked_agent",
+      "class": "rogue",
+      "name": "가면 요원",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": null,
+      "recorded": {
+        "name": "가면 요원",
+        "cost": 4,
+        "attack": 4,
+        "health": 3,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "전함: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1.",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에 다음 내 턴 시작까지 은신 부여. 무기를 장착했다면 그 하수인의 공격력 +1."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "dust_wraith",
+      "class": "shaman",
+      "name": "먼지 악령",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_243",
+        "name": "Dust Devil",
+        "stats": {
+          "cost": 1,
+          "attack": 3,
+          "health": 1
+        },
+        "effect": "질풍. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "먼지 악령",
+        "cost": 1,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "질풍. 과부하 (1).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "earth_shock",
+      "class": "shaman",
+      "name": "대지 충격",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_245",
+        "name": "Earth Shock",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나를 침묵시킨 뒤 피해 1."
+      },
+      "recorded": {
+        "name": "대지 충격",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나를 침묵시킨 뒤 피해 1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "forked_bolt",
+      "class": "shaman",
+      "name": "갈래 번개",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_251",
+        "name": "Forked Lightning",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "서로 다른 무작위 적 하수인 둘에게 피해 2. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "갈래 번개",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "무작위 서로 다른 적 하수인 최대 2기에 피해 2. 과부하 (2).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "storm_elemental",
+      "class": "shaman",
+      "name": "속박 풀린 정령",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_258",
+        "name": "Unbound Elemental",
+        "stats": {
+          "cost": 3,
+          "attack": 2,
+          "health": 4
+        },
+        "effect": "과부하 카드 사용 때마다 +1/+1."
+      },
+      "recorded": {
+        "name": "속박 풀린 정령",
+        "cost": 3,
+        "attack": 2,
+        "health": 4,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "내 턴에 처음 과부하 카드 사용 시 +1/+1. 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 공격력 +1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "lava_burst",
+      "class": "shaman",
+      "name": "용암 폭발",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_241",
+        "name": "Lava Burst",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "캐릭터 하나에게 피해 5. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "용암 폭발",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 5. 과부하 (2).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "spirit_pack",
+      "class": "shaman",
+      "name": "야수 정령",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_248",
+        "name": "Feral Spirit",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "2/3 도발 늑대 둘 소환. 과부하 (2)."
+      },
+      "recorded": {
+        "name": "야수 정령",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "2/3 도발 늑대 둘 소환. 과부하 (2).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mana_tide",
+      "class": "shaman",
+      "name": "마나 해일 토템",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_575",
+        "name": "Mana Tide Totem",
+        "stats": {
+          "cost": 3,
+          "attack": 0,
+          "health": 3
+        },
+        "effect": "내 턴 종료마다 카드 한 장 뽑기."
+      },
+      "recorded": {
+        "name": "마나 해일 토템",
+        "cost": 3,
+        "attack": 0,
+        "health": 4,
+        "durability": null,
+        "tribe": "totem",
+        "description": "내 턴 종료 시 다른 아군 토템이 있으면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ancestor_spirit",
+      "class": "shaman",
+      "name": "고대의 영혼",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_038",
+        "name": "Ancestral Spirit",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "하수인 하나에게 죽음의 메아리: 같은 하수인 다시 소환."
+      },
+      "recorded": {
+        "name": "고대의 영혼",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에 죽메: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가.",
+        "detailDescription": "아군 하수인 하나에 죽음의 메아리: 그 하수인의 기본 복사본을 1회 소환. 같은 효과 중첩 불가."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "blood_imp",
+      "class": "warlock",
+      "name": "피의 임프",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_CS2_059",
+        "name": "Blood Imp",
+        "stats": {
+          "cost": 1,
+          "attack": 0,
+          "health": 1
+        },
+        "effect": "은신. 내 턴 종료마다 다른 무작위 아군 하수인 생명력 +1."
+      },
+      "recorded": {
+        "name": "피의 임프",
+        "cost": 1,
+        "attack": 0,
+        "health": 1,
+        "durability": null,
+        "tribe": "demon",
+        "description": "은신. 내 턴 종료마다 다른 무작위 아군 하수인 생명력 +1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "overpower",
+      "class": "warlock",
+      "name": "압도적인 힘",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_316",
+        "name": "Power Overwhelming",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "아군 하수인 하나에게 +4/+4. 내 턴 종료에 제거됩니다."
+      },
+      "recorded": {
+        "name": "압도적인 힘",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에 이번 턴 +3/+3. 턴 종료 시 그 하수인 처치.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "demon_seek",
+      "class": "warlock",
+      "name": "악마 감지",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_317",
+        "name": "Sense Demons",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "덱에서 악마 2장을 뽑습니다. 부족하면 1/1 임프를 보충합니다."
+      },
+      "recorded": {
+        "name": "악마 감지",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "악마 2장 탐색. 탐색한 카드가 1장 이하이면 내 영웅 생명력 2 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "demon_gate",
+      "class": "warlock",
+      "name": "묘역의 문지기",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_315",
+        "name": "Summoning Portal",
+        "stats": {
+          "cost": 4,
+          "attack": 0,
+          "health": 4
+        },
+        "effect": "내 하수인 비용 -2. 이 효과로 1 미만이 되지 않습니다."
+      },
+      "recorded": {
+        "name": "묘역의 문지기",
+        "cost": 4,
+        "attack": 1,
+        "health": 4,
+        "durability": null,
+        "tribe": "undead",
+        "description": "내 턴에 처음 직접 내는 대형 악마의 비용 2 감소. 최소 2마나. 동일 효과 중첩 불가.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "infernal_fire",
+      "class": "warlock",
+      "name": "악마의 불꽃",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_596",
+        "name": "Demonfire",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "하수인 하나에게 피해 2. 아군 악마이면 대신 +2/+2."
+      },
+      "recorded": {
+        "name": "악마의 불꽃",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 피해 2. 아군 악마이면 대신 +2/+2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "fel_guard",
+      "class": "warlock",
+      "name": "지옥수호병",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_301",
+        "name": "Felguard",
+        "stats": {
+          "cost": 3,
+          "attack": 3,
+          "health": 5
+        },
+        "effect": "도발. 전투의 함성: 내 마나 수정 1개 잃음."
+      },
+      "recorded": {
+        "name": "지옥수호병",
+        "cost": 3,
+        "attack": 3,
+        "health": 5,
+        "durability": null,
+        "tribe": "demon",
+        "description": "도발. 전함: 내 영웅에게 피해 3.",
+        "detailDescription": "도발. 전투의 함성: 내 영웅에게 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "void_devourer",
+      "class": "warlock",
+      "name": "공허의 괴물",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_304",
+        "name": "Void Terror",
+        "stats": {
+          "cost": 3,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 양옆 아군 하수인을 제거하고 현재 공격력과 생명력을 얻습니다."
+      },
+      "recorded": {
+        "name": "공허의 괴물",
+        "cost": 3,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득.",
+        "detailDescription": "전투의 함성: 인접 아군 하수인 중 한 기를 선택해 처치할 수 있음. 처치했다면 그 하수인의 사망 직전 공격력과 생명력만큼 +공격력/+생명력 획득."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_flame",
+      "class": "warlock",
+      "name": "암흑불길",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_303",
+        "name": "Shadowflame",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "아군 하수인 하나를 제거하고 그 공격력만큼 적 하수인 전부에게 피해."
+      },
+      "recorded": {
+        "name": "암흑불길",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나를 처치하고 사망 직전 공격력만큼 모든 적 하수인에게 피해(최대 8).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "doom_guard",
+      "class": "warlock",
+      "name": "파멸수호병",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_310",
+        "name": "Doomguard",
+        "stats": {
+          "cost": 5,
+          "attack": 5,
+          "health": 7
+        },
+        "effect": "돌진. 전투의 함성: 무작위 손패 두 장 버림."
+      },
+      "recorded": {
+        "name": "파멸수호병",
+        "cost": 5,
+        "attack": 5,
+        "health": 6,
+        "durability": null,
+        "tribe": "demon",
+        "description": "돌진. 전함: 무작위 손패 2장 버림.",
+        "detailDescription": "돌진. 전투의 함성: 무작위 손패 2장 버림."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "soul_drain",
+      "class": "warlock",
+      "name": "영혼 착취",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_309",
+        "name": "Siphon Soul",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "하수인 하나 제거. 내 영웅 생명력 3 회복."
+      },
+      "recorded": {
+        "name": "영혼 착취",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나 제거. 내 영웅 생명력 3 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "healing_circle",
+      "class": "priest",
+      "name": "치유의 마법진",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_621",
+        "name": "Circle of Healing",
+        "stats": {
+          "cost": 0
+        },
+        "effect": "모든 하수인 생명력 4 회복."
+      },
+      "recorded": {
+        "name": "치유의 마법진",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 하수인 생명력 4 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "light_entity",
+      "class": "priest",
+      "name": "빛의 정령",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_335",
+        "name": "Lightspawn",
+        "stats": {
+          "cost": 4,
+          "attack": 0,
+          "health": 5
+        },
+        "effect": "공격력이 자신의 현재 생명력과 같습니다."
+      },
+      "recorded": {
+        "name": "빛의 정령",
+        "cost": 4,
+        "attack": 2,
+        "health": 5,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "내 턴에 이 하수인의 생명력이 실제로 2 이상 회복되면 공격력 +2(턴당 1회).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "temple_guardian",
+      "class": "priest",
+      "name": "성전의 진혼룡",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_623",
+        "name": "Temple Enforcer",
+        "stats": {
+          "cost": 6,
+          "attack": 6,
+          "health": 6
+        },
+        "effect": "전투의 함성: 아군 하수인 하나 생명력 +3."
+      },
+      "recorded": {
+        "name": "성전의 치유룡",
+        "cost": 6,
+        "attack": 5,
+        "health": 7,
+        "durability": null,
+        "tribe": "dragon",
+        "description": "전함: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운 시 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3).",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나 생명력 3 회복. 용의 기운: 대신 4 회복. 실제 회복량만큼 그 하수인 공격력 증가(최대 3)."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "inner_light",
+      "class": "priest",
+      "name": "내면의 열정",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS1_129",
+        "name": "Inner Fire",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나의 공격력을 현재 생명력과 같게 설정."
+      },
+      "recorded": {
+        "name": "내면의 열정",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나 공격력 +1. 현재 생명력이 5 이상이면 공격력 +2 추가.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "light_well",
+      "class": "priest",
+      "name": "묘역의 치유등",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_341",
+        "name": "Lightwell",
+        "stats": {
+          "cost": 2,
+          "attack": 0,
+          "health": 5
+        },
+        "effect": "내 턴 시작마다 피해 입은 무작위 아군 캐릭터 3 회복."
+      },
+      "recorded": {
+        "name": "묘역의 치유등",
+        "cost": 2,
+        "attack": 0,
+        "health": 5,
+        "durability": null,
+        "tribe": "undead",
+        "description": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모 시 대신 4 회복. 동률 무작위.",
+        "detailDescription": "내 턴 시작 시 가장 생명력이 낮은 부상당한 아군 캐릭터 생명력 3 회복. 추모: 대신 4 회복. 동률 무작위."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadow_healer",
+      "class": "priest",
+      "name": "아키나이 영혼사제",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_591",
+        "name": "Auchenai Soulpriest",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 5
+        },
+        "effect": "내 치유 효과가 대신 피해를 줍니다."
+      },
+      "recorded": {
+        "name": "아키나이 영혼사제",
+        "cost": 4,
+        "attack": 3,
+        "health": 5,
+        "durability": null,
+        "tribe": "none",
+        "description": "내 턴에 적 캐릭터를 대상으로 하는 내 회복 효과는 대신 같은 양의 피해를 줌. 아군 회복은 정상 처리.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mass_dispel",
+      "class": "priest",
+      "name": "부활",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_626",
+        "name": "Mass Dispel",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "적 하수인 모두 침묵. 카드 한 장 뽑기."
+      },
+      "recorded": {
+        "name": "대규모 무효화",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 모두 침묵. 카드 1장 뽑기.",
+        "detailDescription": "적 하수인 모두 침묵. 카드 한 장 뽑기."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "holy_flame",
+      "class": "priest",
+      "name": "암흑의 광기",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_624",
+        "name": "Holy Fire",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "캐릭터 하나에게 피해 5. 내 영웅 생명력 5 회복."
+      },
+      "recorded": {
+        "name": "신성한 불꽃",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 5. 내 영웅 생명력 5 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ice_lance",
+      "class": "mage",
+      "name": "얼음창",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_031",
+        "name": "Ice Lance",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "캐릭터 하나를 빙결. 이미 빙결이면 대신 피해 4."
+      },
+      "recorded": {
+        "name": "얼음창",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나를 빙결. 이미 빙결 상태라면 대신 피해 4.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mana_wyrm",
+      "class": "mage",
+      "name": "마력 불씨",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_NEW1_012",
+        "name": "Mana Wyrm",
+        "stats": {
+          "cost": 1,
+          "attack": 1,
+          "health": 3
+        },
+        "effect": "내 주문 사용마다 공격력 +1."
+      },
+      "recorded": {
+        "name": "마력 불씨",
+        "cost": 1,
+        "attack": 1,
+        "health": 3,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "내 턴에 처음 주문을 사용하면 공격력 +1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "cold_cone",
+      "class": "mage",
+      "name": "룬 세공사",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_275",
+        "name": "Cone of Cold",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "하수인 하나와 양옆 하수인을 빙결시키고 피해 1."
+      },
+      "recorded": {
+        "name": "냉기 돌풍",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나와 양옆 적 하수인을 빙결시키고 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ice_barrier",
+      "class": "mage",
+      "name": "마력 축적",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_289",
+        "name": "Ice Barrier",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 내 영웅 공격 시 방어도 8."
+      },
+      "recorded": {
+        "name": "얼음 보호막",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 내 영웅 공격 시 방어도 8.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mirror_entity",
+      "class": "mage",
+      "name": "거울상",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_294",
+        "name": "Mirror Entity",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 적이 하수인을 내면 복사본 소환."
+      },
+      "recorded": {
+        "name": "거울상",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 상대가 하수인을 직접 내면 전함 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득.",
+        "detailDescription": "비밀: 상대가 하수인을 직접 내면 전투의 함성 해결 후 그 하수인의 기본 복사본을 소환. 기본 비용 6 이상이면 대신 방어도 5 획득."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "vaporize",
+      "class": "mage",
+      "name": "증발시키기",
+      "rarity": "rare",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_594",
+        "name": "Vaporize",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 내 영웅 공격 하수인 제거."
+      },
+      "recorded": {
+        "name": "증발시키기",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 내 영웅 공격 하수인 제거.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ether_mage",
+      "class": "mage",
+      "name": "고대 비전 골렘",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_274",
+        "name": "Ethereal Arcanist",
+        "stats": {
+          "cost": 4,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "내 턴 종료 시 비밀이 있다면 +2/+2."
+      },
+      "recorded": {
+        "name": "결계 정령",
+        "cost": 4,
+        "attack": 3,
+        "health": 4,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명 시 대신 방어도 1 획득.",
+        "detailDescription": "내 턴 종료 시 내 비밀이 있으면 +1/+1 및 방어도 1 획득. 비밀이 없고 공명이면 대신 방어도 1 획득."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "blizzard",
+      "class": "mage",
+      "name": "쌍둥이 불꽃",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_028",
+        "name": "Blizzard",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "적 하수인 전부에게 피해 2와 빙결."
+      },
+      "recorded": {
+        "name": "눈보라",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 전부에게 피해 2와 빙결.",
+        "detailDescription": null
+      },
+      "priorPatch": {
+        "cost": 7
+      }
+    },
+    {
+      "id": "scavenger",
+      "class": "hunter",
+      "name": "청소부 하이에나",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_531",
+        "name": "Scavenging Hyena",
+        "stats": {
+          "cost": 2,
+          "attack": 2,
+          "health": 2
+        },
+        "effect": "다른 아군 야수 사망마다 +2/+1."
+      },
+      "recorded": {
+        "name": "청소부 하이에나",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "beast",
+        "description": "다른 아군 야수가 전투로 사망할 때마다 +1/+1.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "freeze_trap",
+      "class": "hunter",
+      "name": "빙결의 덫",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_611",
+        "name": "Freezing Trap",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "비밀: 적 하수인이 공격하면 손패로 돌려보내고 비용 +2."
+      },
+      "recorded": {
+        "name": "빙결의 덫",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적 하수인이 공격하면 손패로 돌려보내고 비용 +2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "hound_release",
+      "class": "hunter",
+      "name": "개들을 풀어라",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_538",
+        "name": "Unleash the Hounds",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "적 하수인 수만큼 1/1 돌진 사냥개 소환."
+      },
+      "recorded": {
+        "name": "개들을 풀어라",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 수만큼 1/1 속공 사냥개 소환. 최대 5기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "misdirection",
+      "class": "hunter",
+      "name": "핏자국 단궁",
+      "rarity": "rare",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_EX1_533",
+        "name": "Misdirection",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "비밀: 내 영웅 공격 시 공격 대상을 다른 무작위 캐릭터로 바꿈."
+      },
+      "recorded": {
+        "name": "눈속임",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적 하수인이 내 영웅을 공격하기 직전, 공격 대상을 무작위 다른 아군 하수인으로 변경. 대상이 없으면 발동하지 않음.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "highmane",
+      "class": "hunter",
+      "name": "사바나 사자",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_534",
+        "name": "Savannah Highmane",
+        "stats": {
+          "cost": 6,
+          "attack": 6,
+          "health": 5
+        },
+        "effect": "죽음의 메아리: 2/2 하이에나 둘 소환."
+      },
+      "recorded": {
+        "name": "사바나 사자",
+        "cost": 6,
+        "attack": 5,
+        "health": 6,
+        "durability": null,
+        "tribe": "beast",
+        "description": "죽메: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여.",
+        "detailDescription": "죽음의 메아리: 2/2 하이에나 2기 소환. 내 턴에 전투로 사망했다면 그 하이에나에게 도발 부여."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "explosive_shot",
+      "class": "hunter",
+      "name": "폭발 사격",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_537",
+        "name": "Explosive Shot",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2."
+      },
+      "recorded": {
+        "name": "폭발 사격",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "하수인 하나에게 피해 5, 양옆 하수인에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "flare",
+      "class": "hunter",
+      "name": "섬광",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_544",
+        "name": "Flare",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "모든 하수인 은신 해제, 적 비밀 제거, 카드 한 장 뽑기."
+      },
+      "recorded": {
+        "name": "섬광",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 은신 해제 및 적 비밀 제거. 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "eye_for_eye",
+      "class": "paladin",
+      "name": "봉화 신호",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_132",
+        "name": "Eye for an Eye",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "비밀: 내 영웅이 피해를 입으면 적 영웅에게 같은 피해."
+      },
+      "recorded": {
+        "name": "눈에는 눈",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 상대 턴 내 영웅이 공격 피해를 받으면 공격자에게 피해 2, 내 영웅 생명력 2 회복(영웅 생존 시).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "noble_sacrifice",
+      "class": "paladin",
+      "name": "고귀한 희생",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_130",
+        "name": "Noble Sacrifice",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "비밀: 적 공격 시 2/1 수호병을 소환하여 대신 공격받게 함."
+      },
+      "recorded": {
+        "name": "고귀한 희생",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적 공격 시 2/1 수호병을 소환하여 대신 공격받게 함.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "redemption",
+      "class": "paladin",
+      "name": "구원",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_136",
+        "name": "Redemption",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "비밀: 아군 하수인이 사망하면 생명력 1로 다시 소환."
+      },
+      "recorded": {
+        "name": "구원",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 아군 하수인이 사망하면 생명력 1로 다시 소환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "repentance",
+      "class": "paladin",
+      "name": "참회",
+      "rarity": "common",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_379",
+        "name": "Repentance",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "비밀: 적이 하수인을 내면 생명력을 1로 설정."
+      },
+      "recorded": {
+        "name": "참회",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전함 해결 후 살아 있는 그 하수인에게 피해 3.",
+        "detailDescription": "비밀: 상대가 기본 비용 4 이상 하수인을 직접 내면 전투의 함성 해결 후 살아 있는 그 하수인에게 피해 3."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "wisdom_blessing",
+      "class": "paladin",
+      "name": "지혜의 축복",
+      "rarity": "common",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_363",
+        "name": "Blessing of Wisdom",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "하수인 하나가 공격할 때마다 내 카드 한 장 뽑기."
+      },
+      "recorded": {
+        "name": "지혜의 축복",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에게 내 턴 첫 공격 완료 후 카드 1장 뽑는 능력 부여(턴당 1회).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "silver_protector",
+      "class": "paladin",
+      "name": "은빛 새끼용",
+      "rarity": "common",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_362",
+        "name": "Argent Protector",
+        "stats": {
+          "cost": 2,
+          "attack": 2,
+          "health": 2
+        },
+        "effect": "전투의 함성: 아군 하수인 하나에게 천상의 보호막."
+      },
+      "recorded": {
+        "name": "은빛 새끼용",
+        "cost": 2,
+        "attack": 2,
+        "health": 2,
+        "durability": null,
+        "tribe": "dragon",
+        "description": "전함: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여.",
+        "detailDescription": "전투의 함성: 다른 아군 하수인 하나에 천상의 보호막 부여. 이미 보호막이 있으면 생명력 +2 대신 부여."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "equality",
+      "class": "paladin",
+      "name": "평등",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_619",
+        "name": "Equality",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "모든 하수인의 생명력을 1로 변경."
+      },
+      "recorded": {
+        "name": "평등",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 하수인의 현재 및 최대 생명력을 2로 설정. 기존 1인 하수인은 변경하지 않음.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "divine_favor",
+      "class": "paladin",
+      "name": "신의 은총",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_349",
+        "name": "Divine Favor",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "적 손패 수와 같아질 때까지 카드 뽑기."
+      },
+      "recorded": {
+        "name": "신의 은총",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 수만큼 카드 뽑기. 최대 3장.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "peacekeeper",
+      "class": "paladin",
+      "name": "알도르 평화감시단",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_382",
+        "name": "Aldor Peacekeeper",
+        "stats": {
+          "cost": 3,
+          "attack": 3,
+          "health": 3
+        },
+        "effect": "전투의 함성: 적 하수인 하나의 공격력을 1로 설정."
+      },
+      "recorded": {
+        "name": "알도르 평화감시단",
+        "cost": 3,
+        "attack": 3,
+        "health": 3,
+        "durability": null,
+        "tribe": "none",
+        "description": "전함: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경.",
+        "detailDescription": "전투의 함성: 적 하수인 하나의 공격력을 2 감소(최소 0). 공격력이 5 이상이었다면 대신 1로 변경."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "blessed_champion",
+      "class": "paladin",
+      "name": "왕실 창기병",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_355",
+        "name": "Blessed Champion",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "하수인 하나의 공격력 두 배."
+      },
+      "recorded": {
+        "name": "축복받은 용사",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "아군 하수인 하나에 +3/+3 및 천상의 보호막 부여.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "holy_wrath",
+      "class": "paladin",
+      "name": "신의 격노",
+      "rarity": "rare",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_365",
+        "name": "Holy Wrath",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "카드 한 장을 뽑고 그 기본 비용만큼 대상에게 피해."
+      },
+      "recorded": {
+        "name": "신의 격노",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "카드 1장 뽑기. 적 하수인 하나에게 뽑은 카드 기본 비용만큼 피해(최대 8).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "kirin_mage",
+      "class": "mage",
+      "name": "키린 토 마법사",
+      "rarity": "rare",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_612",
+        "name": "Kirin Tor Mage",
+        "stats": {
+          "cost": 3,
+          "attack": 4,
+          "health": 3
+        },
+        "effect": "전투의 함성: 이번 턴 다음 비밀 비용 0."
+      },
+      "recorded": {
+        "name": "키린 토 마법사",
+        "cost": 3,
+        "attack": 3,
+        "health": 4,
+        "durability": null,
+        "tribe": "none",
+        "description": "전함: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나).",
+        "detailDescription": "전투의 함성: 이번 턴 다음 비밀에 예약 할인 2(최소 1마나)."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "brawl",
+      "class": "warrior",
+      "name": "난투",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_407",
+        "name": "Brawl",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "무작위 하수인 하나를 제외한 모든 하수인을 처치합니다."
+      },
+      "recorded": {
+        "name": "난투",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "각 전장에서 공격력이 가장 높은 하수인 1기씩을 남기고 나머지를 처치. 동률은 무작위.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shield_slam",
+      "class": "warrior",
+      "name": "방패 밀쳐내기",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_410",
+        "name": "Shield Slam",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "내 방어도만큼 하수인 하나에게 피해를 줍니다."
+      },
+      "recorded": {
+        "name": "방패 밀쳐내기",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 내 방어도만큼 피해. 최대 8.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "gorehowl",
+      "class": "warrior",
+      "name": "피의 울음소리",
+      "rarity": "epic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_EX1_411",
+        "name": "Gorehowl",
+        "stats": {
+          "cost": 7,
+          "attack": 7,
+          "durability": 1
+        },
+        "effect": "하수인을 공격할 때 내구도 대신 공격력이 1 감소합니다."
+      },
+      "recorded": {
+        "name": "피의 울음소리",
+        "cost": 7,
+        "attack": 6,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "적 하수인을 공격해 처치하면 내구도 대신 공격력이 1 감소(공격력 최소 1, 1이면 내구도 소비).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "far_sight",
+      "class": "shaman",
+      "name": "천리안",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_CS2_053",
+        "name": "Far Sight",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "카드를 1장 뽑습니다. 그 카드의 비용이 (3) 감소합니다."
+      },
+      "recorded": {
+        "name": "천리안",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "카드 1장 뽑기. 현재 잠긴 마나 수정 수만큼 그 카드 비용 감소. 최소 1마나, 최대 감소 3.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "doomhammer",
+      "class": "shaman",
+      "name": "둠해머",
+      "rarity": "epic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_EX1_567",
+        "name": "Doomhammer",
+        "stats": {
+          "cost": 5,
+          "attack": 2,
+          "durability": 8
+        },
+        "effect": "질풍, 과부하: (2)"
+      },
+      "recorded": {
+        "name": "둠해머",
+        "cost": 5,
+        "attack": 2,
+        "health": null,
+        "durability": 5,
+        "tribe": null,
+        "description": "질풍. 과부하 (2). 내 영웅이 하수인을 공격하여 처치할 때마다 무기 내구도 +1(턴당 1회).",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "earth_elemental",
+      "class": "shaman",
+      "name": "대지의 정령",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_250",
+        "name": "Earth Elemental",
+        "stats": {
+          "cost": 5,
+          "attack": 7,
+          "health": 8
+        },
+        "effect": "도발, 과부하: (3)"
+      },
+      "recorded": {
+        "name": "대지의 정령",
+        "cost": 6,
+        "attack": 7,
+        "health": 8,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "도발. 과부하 (2). 내 턴 시작 시 잠긴 마나 수정이 2개 이상이면 생명력 2 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "preparation",
+      "class": "rogue",
+      "name": "마음가짐",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": null,
+      "recorded": {
+        "name": "마음가짐",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴 다음 주문에 예약 할인 2(최소 0마나). 동일 효과 중첩 불가.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "patient_assassin",
+      "class": "rogue",
+      "name": "망령 암살자",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": null,
+      "recorded": {
+        "name": "망령 암살자",
+        "cost": 2,
+        "attack": 1,
+        "health": 2,
+        "durability": null,
+        "tribe": "undead",
+        "description": "은신. 독성.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "kidnapper",
+      "class": "rogue",
+      "name": "납치범",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": null,
+      "recorded": {
+        "name": "납치범",
+        "cost": 6,
+        "attack": 4,
+        "health": 5,
+        "durability": null,
+        "tribe": "none",
+        "description": "전함: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소.",
+        "detailDescription": "전투의 함성: 적 하수인 하나를 손으로 반환. 연계: 내 손의 무작위 대형 하수인 비용 1 감소."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "lay_on_hands",
+      "class": "paladin",
+      "name": "신의 축복",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_354",
+        "name": "Lay on Hands",
+        "stats": {
+          "cost": 8
+        },
+        "effect": "생명력을 8 회복하고 카드를 3장 뽑습니다."
+      },
+      "recorded": {
+        "name": "신의 축복",
+        "cost": 8,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "생명력을 8 회복하고 카드를 3장 뽑습니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "avenging_wrath",
+      "class": "paladin",
+      "name": "응징의 격노",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_384",
+        "name": "Avenging Wrath",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "모든 적에게 무작위로 피해를 8 줍니다."
+      },
+      "recorded": {
+        "name": "응징의 격노",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 적에게 무작위로 피해를 8 줍니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "sword_of_justice",
+      "class": "paladin",
+      "name": "정의의 칼날",
+      "rarity": "epic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_EX1_366",
+        "name": "Sword of Justice",
+        "stats": {
+          "cost": 3,
+          "attack": 1,
+          "durability": 5
+        },
+        "effect": "내가 하수인을 소환할 때마다 그 하수인에게 +1/+1을 부여하고 내구도가 1 감소합니다."
+      },
+      "recorded": {
+        "name": "정의의 칼날",
+        "cost": 3,
+        "attack": 1,
+        "health": null,
+        "durability": 4,
+        "tribe": null,
+        "description": "내 턴에 직접 낸 첫 하수인에게 +1/+2를 부여하고 내구도 1 소비.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "bestial_wrath",
+      "class": "hunter",
+      "name": "야수의 격노",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_549",
+        "name": "Bestial Wrath",
+        "stats": {
+          "cost": 1
+        },
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다."
+      },
+      "recorded": {
+        "name": "야수의 격노",
+        "cost": 1,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 턴에 아군 야수 하나에게 공격력 +2와 면역을 부여합니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "snake_trap",
+      "class": "hunter",
+      "name": "뱀 덫",
+      "rarity": "epic",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_554",
+        "name": "Snake Trap",
+        "stats": {
+          "cost": 2
+        },
+        "effect": "비밀: 내 하수인이 공격받으면 1/1 뱀을 3마리 소환합니다."
+      },
+      "recorded": {
+        "name": "뱀 덫",
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 내 하수인이 공격받으면 1/1 뱀을 3마리 소환합니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "gladiators_longbow",
+      "class": "hunter",
+      "name": "검투사의 장궁",
+      "rarity": "epic",
+      "kind": "weapon",
+      "source": {
+        "id": "VAN_DS1_188",
+        "name": "Gladiator's Longbow",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "durability": 2
+        },
+        "effect": "내 영웅이 공격하는 동안 면역 상태가 됩니다."
+      },
+      "recorded": {
+        "name": "검투사의 장궁",
+        "cost": 7,
+        "attack": 5,
+        "health": null,
+        "durability": 2,
+        "tribe": null,
+        "description": "내 영웅이 하수인을 공격하는 동안 면역. 적 하수인을 처치하면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "force_of_nature",
+      "class": "druid",
+      "name": "자연의 군대",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_571",
+        "name": "Force of Nature",
+        "stats": {
+          "cost": 6
+        },
+        "effect": "돌진을 가진 2/2 나무정령을 3마리 소환합니다. 이번 턴이 끝날 때 처치됩니다."
+      },
+      "recorded": {
+        "name": "자연의 군대",
+        "cost": 6,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "도발과 속공를 가진 2/2 나무정령 3기 소환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ancient_of_lore",
+      "class": "druid",
+      "name": "지식의 고대정령",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_NEW1_008",
+        "name": "Ancient of Lore",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "health": 5
+        },
+        "effect": "선택: 카드를 2장 뽑거나 생명력을 5 회복합니다."
+      },
+      "recorded": {
+        "name": "지식의 고대정령",
+        "cost": 7,
+        "attack": 5,
+        "health": 6,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "선택: 대형 하수인 2장 탐색 / 내 영웅 생명력 7 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ancient_of_war",
+      "class": "druid",
+      "name": "산림의 용",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_178",
+        "name": "Ancient of War",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "health": 5
+        },
+        "effect": "선택: 공격력 +5 또는 생명력 +5와 도발을 얻습니다."
+      },
+      "recorded": {
+        "name": "산림의 용",
+        "cost": 7,
+        "attack": 5,
+        "health": 5,
+        "durability": null,
+        "tribe": "dragon",
+        "description": "선택: 공격력 +3 및 천상의 보호막 / 생명력 +5 및 도발.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "twisting_nether",
+      "class": "warlock",
+      "name": "뒤틀린 황천",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_312",
+        "name": "Twisting Nether",
+        "stats": {
+          "cost": 8
+        },
+        "effect": "모든 하수인을 처치합니다."
+      },
+      "recorded": {
+        "name": "뒤틀린 황천",
+        "cost": 8,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "모든 하수인을 처치합니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "bane_of_doom",
+      "class": "warlock",
+      "name": "균열의 군주",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_320",
+        "name": "Bane of Doom",
+        "stats": {
+          "cost": 5
+        },
+        "effect": "캐릭터 하나에게 피해를 2 줍니다. 그 캐릭터가 죽으면 무작위 악마를 소환합니다."
+      },
+      "recorded": {
+        "name": "파멸의 저주",
+        "cost": 5,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "적 하수인 하나에게 피해 3. 이 피해로 사망하면 덱에서 기본 비용 4 이하 악마 1기를 무작위 소환.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "pit_lord",
+      "class": "warlock",
+      "name": "지옥의 군주",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_313",
+        "name": "Pit Lord",
+        "stats": {
+          "cost": 4,
+          "attack": 5,
+          "health": 6
+        },
+        "effect": "전투의 함성: 내 영웅에게 피해를 5 줍니다."
+      },
+      "recorded": {
+        "name": "지옥의 군주",
+        "cost": 4,
+        "attack": 5,
+        "health": 6,
+        "durability": null,
+        "tribe": "demon",
+        "description": "전함: 내 영웅에게 피해 4. 죽메: 내 영웅 생명력 2 회복.",
+        "detailDescription": "전투의 함성: 내 영웅에게 피해 4. 죽음의 메아리: 내 영웅 생명력 2 회복."
+      },
+      "priorPatch": {
+        "health": 7
+      }
+    },
+    {
+      "id": "pyroblast",
+      "class": "mage",
+      "name": "대마법사의 기억",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_279",
+        "name": "Pyroblast",
+        "stats": {
+          "cost": 10
+        },
+        "effect": "피해를 10 줍니다."
+      },
+      "recorded": {
+        "name": "불덩이 작렬",
+        "cost": 9,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "캐릭터 하나에게 피해 8. 대상이 하수인이면 양옆 적 하수인에게 피해 2.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "ice_block",
+      "class": "mage",
+      "name": "얼음 방패",
+      "rarity": "epic",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_EX1_295",
+        "name": "Ice Block",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 내 영웅이 치명적인 피해를 받으려 하면 그 피해를 막고 이번 턴에 면역 상태가 됩니다."
+      },
+      "recorded": {
+        "name": "얼음 방패",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 내 영웅이 치명적인 피해를 받기 직전 그 피해를 막고 이번 턴 영웅에게 면역 부여. 경기당 한 번만 효과 발동.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "spellbender",
+      "class": "mage",
+      "name": "주문왜곡사",
+      "rarity": "epic",
+      "kind": "secret",
+      "source": {
+        "id": "VAN_tt_010",
+        "name": "Spellbender",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "비밀: 적이 하수인에게 주문을 시전하면 1/3 하수인을 소환해 대신 주문의 대상으로 지정합니다."
+      },
+      "recorded": {
+        "name": "주문왜곡사",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "비밀: 적이 하수인에게 주문을 시전하면 1/3 하수인을 소환해 대신 주문의 대상으로 지정합니다.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "shadowform",
+      "class": "priest",
+      "name": "어둠의 형상",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_625",
+        "name": "Shadowform",
+        "stats": {
+          "cost": 3
+        },
+        "effect": "영웅 능력이 피해 2를 주는 능력으로 바뀝니다. 이미 바뀌었다면 피해 3을 줍니다."
+      },
+      "recorded": {
+        "name": "어둠의 형상",
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "이번 게임 내 영웅 능력은 적 하수인에게 피해 2를 주는 능력으로 변경. 이미 변경됐으면 대신 내 영웅 생명력 4 회복.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "class": "priest",
+      "name": "망자의 집행자",
+      "rarity": "epic",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_091",
+        "name": "Cabal Shadow Priest",
+        "stats": {
+          "cost": 6,
+          "attack": 4,
+          "health": 5
+        },
+        "effect": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 조종합니다."
+      },
+      "recorded": {
+        "name": "망자의 집행자",
+        "cost": 6,
+        "attack": 4,
+        "health": 5,
+        "durability": null,
+        "tribe": "undead",
+        "description": "전함: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능.",
+        "detailDescription": "전투의 함성: 공격력 2 이하인 적 하수인 하나를 조종. 잔혼 또는 추모라면 공격력 3 이하도 가능."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "mindgames",
+      "class": "priest",
+      "name": "영혼의 형상",
+      "rarity": "epic",
+      "kind": "spell",
+      "source": {
+        "id": "VAN_EX1_345",
+        "name": "Mindgames",
+        "stats": {
+          "cost": 4
+        },
+        "effect": "상대의 덱에 있는 무작위 하수인을 복사하여 내 전장에 소환합니다."
+      },
+      "recorded": {
+        "name": "심리 조작",
+        "cost": 4,
+        "attack": null,
+        "health": null,
+        "durability": null,
+        "tribe": null,
+        "description": "상대 덱에서 무작위 수집 가능 하수인의 기본 복사본을 손에 추가. 기본 비용 6 이상이면 그 비용 2 감소.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "grommash_hellscream",
+      "class": "warrior",
+      "name": "그롬마쉬 헬스크림",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_414",
+        "name": "Grommash Hellscream",
+        "stats": {
+          "cost": 8,
+          "attack": 4,
+          "health": 9
+        },
+        "effect": "돌진. 격노: 공격력 +6."
+      },
+      "recorded": {
+        "name": "그롬마쉬 헬스크림",
+        "cost": 8,
+        "attack": 5,
+        "health": 9,
+        "durability": null,
+        "tribe": "none",
+        "description": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전함: 방어도 5 획득.",
+        "detailDescription": "도발. 내 턴에 처음 아군 하수인이 전투로 사망하면 다음 내 턴 시작까지 공격력 +3. 전투의 함성: 방어도 5 획득."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "alakir",
+      "class": "shaman",
+      "name": "바람의 군주 알아키르",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_NEW1_010",
+        "name": "Al'Akir the Windlord",
+        "stats": {
+          "cost": 8,
+          "attack": 3,
+          "health": 5
+        },
+        "effect": "질풍, 돌진, 천상의 보호막, 도발"
+      },
+      "recorded": {
+        "name": "바람의 군주 알아키르",
+        "cost": 8,
+        "attack": 5,
+        "health": 7,
+        "durability": null,
+        "tribe": "elemental",
+        "description": "도발. 전함: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여.",
+        "detailDescription": "도발. 전투의 함성: 잠긴 마나 수정 1개당 무작위 적 하수인에게 피해 2(최대 10). 다른 아군 토템 모두에게 천상의 보호막 부여."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "edwin_vancleef",
+      "class": "rogue",
+      "name": "밤길의 선장 베리스",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": null,
+      "recorded": {
+        "name": "밤길의 선장 베리스",
+        "cost": 5,
+        "attack": 4,
+        "health": 5,
+        "durability": null,
+        "tribe": "pirate",
+        "description": "전함: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회).",
+        "detailDescription": "전투의 함성: 이번 턴 앞서 사용한 다른 카드가 2장 이상이면 무기 공격력 +1 및 내구도 +1. 무기가 없으면 2/2 단검 장착. 내 영웅이 적 하수인을 처치할 때마다 카드 1장 뽑기(턴당 1회)."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "tirion_fordring",
+      "class": "paladin",
+      "name": "티리온 폴드링",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_383",
+        "name": "Tirion Fordring",
+        "stats": {
+          "cost": 8,
+          "attack": 6,
+          "health": 6
+        },
+        "effect": "천상의 보호막, 도발. 죽음의 메아리: 5/3 무기 장착."
+      },
+      "recorded": {
+        "name": "티리온 폴드링",
+        "cost": 8,
+        "attack": 5,
+        "health": 8,
+        "durability": null,
+        "tribe": "none",
+        "description": "도발. 천상의 보호막. 내 턴 종료 시 다른 보호막 없는 아군 하수인 중 생명력이 가장 낮은 하수인 하나에게 천상의 보호막 부여. 동률 무작위.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "king_krush",
+      "class": "hunter",
+      "name": "왕 크루쉬",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_543",
+        "name": "King Krush",
+        "stats": {
+          "cost": 9,
+          "attack": 8,
+          "health": 8
+        },
+        "effect": "돌진"
+      },
+      "recorded": {
+        "name": "왕 크루쉬",
+        "cost": 9,
+        "attack": 8,
+        "health": 8,
+        "durability": null,
+        "tribe": "beast",
+        "description": "돌진.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "cenarius",
+      "class": "druid",
+      "name": "세나리우스",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_573",
+        "name": "Cenarius",
+        "stats": {
+          "cost": 9,
+          "attack": 5,
+          "health": 8
+        },
+        "effect": "선택: 다른 아군 하수인 +2/+2 또는 도발 2/2 나무정령 둘 소환."
+      },
+      "recorded": {
+        "name": "세나리우스",
+        "cost": 9,
+        "attack": 5,
+        "health": 8,
+        "durability": null,
+        "tribe": "none",
+        "description": "선택: 손의 대형 하수인 최대 3장에 +2/+2 / 다른 모든 아군 하수인에게 +1/+2 및 도발.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "lord_jaraxxus",
+      "class": "warlock",
+      "name": "군주 자락서스",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_323",
+        "name": "Lord Jaraxxus",
+        "stats": {
+          "cost": 9,
+          "attack": 3,
+          "health": 15
+        },
+        "effect": "전투의 함성: 내 영웅을 생명력 15의 군주로 교체하고 3/8 무기 장착."
+      },
+      "recorded": {
+        "name": "군주 자락서스",
+        "cost": 9,
+        "attack": 6,
+        "health": 9,
+        "durability": null,
+        "tribe": "demon",
+        "description": "도발. 전함: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환.",
+        "detailDescription": "도발. 전투의 함성: 내 영웅에게 방어도 3 획득. 이번 게임에서 내 카드·영웅 능력으로 실제 잃은 내 영웅 생명력이 8 이상이면 손의 무작위 다른 대형 악마 1기를 소환."
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "archmage_antonidas",
+      "class": "mage",
+      "name": "별빛의 용 아르키온",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_559",
+        "name": "Archmage Antonidas",
+        "stats": {
+          "cost": 7,
+          "attack": 5,
+          "health": 7
+        },
+        "effect": "내가 주문을 사용할 때마다 화염구를 손에 추가."
+      },
+      "recorded": {
+        "name": "별빛의 용 아르키온",
+        "cost": 7,
+        "attack": 5,
+        "health": 7,
+        "durability": null,
+        "tribe": "dragon",
+        "description": "내 턴에 기본 비용 3 이상 주문을 처음 사용한 후, 무작위 적 하수인에게 피해 3. 적 하수인이 없으면 카드 1장 뽑기.",
+        "detailDescription": null
+      },
+      "priorPatch": {}
+    },
+    {
+      "id": "prophet_velen",
+      "class": "priest",
+      "name": "예언자 벨렌",
+      "rarity": "legendary",
+      "kind": "minion",
+      "source": {
+        "id": "VAN_EX1_350",
+        "name": "Prophet Velen",
+        "stats": {
+          "cost": 7,
+          "attack": 7,
+          "health": 7
+        },
+        "effect": "내 주문과 영웅 능력의 피해 및 치유량이 두 배."
+      },
+      "recorded": {
+        "name": "예언자 벨렌",
+        "cost": 7,
+        "attack": 5,
+        "health": 8,
+        "durability": null,
+        "tribe": "none",
+        "description": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전함: 내 영웅 생명력 5 회복.",
+        "detailDescription": "도발. 내 턴에 처음 실제로 생명력 3 이상 회복된 아군 하수인에게 +2/+2. 전투의 함성: 내 영웅 생명력 5 회복."
+      },
+      "priorPatch": {}
+    }
+  ]
+}
