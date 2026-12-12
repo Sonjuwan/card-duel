@@ -1,0 +1,1133 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "notes": "Preserve original region where capacity allows; new cards use proposed tribe preference then available capacity. Not a complete theme audit; no encounter decks generated. Rarity demotions pending.",
+  "retained": 135,
+  "assigned": 198,
+  "regions": [
+    {
+      "id": "grassroad",
+      "name": "초원길",
+      "identity": "밀밭 지킴이·나루 주민·길 위의 모험가",
+      "slots": {
+        "common": [
+          {
+            "id": "harvest_golem",
+            "name": "허수아비골렘",
+            "cost": 3
+          },
+          {
+            "id": "silver_squire",
+            "name": "첫 순찰의 종자",
+            "cost": 1
+          },
+          {
+            "id": "young_brewer",
+            "name": "젊은 양조사",
+            "cost": 2
+          },
+          {
+            "id": "wr1_ash_finch",
+            "name": "재둑 방울새",
+            "cost": 2
+          },
+          {
+            "id": "wr1_reed_rope",
+            "name": "갈대밧줄지기",
+            "cost": 1
+          },
+          {
+            "id": "silver_knight",
+            "name": "들길의 순회 기사",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_1",
+            "name": "변방의 처형인",
+            "cost": 7
+          }
+        ],
+        "rare": [
+          {
+            "id": "angry_chicken",
+            "name": "화난 닭",
+            "cost": 1
+          },
+          {
+            "id": "young_priestess",
+            "name": "젊은 여사제",
+            "cost": 1
+          },
+          {
+            "id": "light_warden",
+            "name": "빛의 감시자",
+            "cost": 1
+          },
+          {
+            "id": "knife_juggler",
+            "name": "단검 곡예사",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_4",
+            "name": "성역의 수호자",
+            "cost": 8
+          },
+          {
+            "id": "draft_neutral_41",
+            "name": "암초의 잠복자",
+            "cost": 4
+          }
+        ],
+        "epic": [
+          {
+            "id": "wr1_toll_ringer",
+            "name": "여울 종잡이",
+            "cost": 2
+          },
+          {
+            "id": "hungry_crab",
+            "name": "굶주린 게",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_17",
+            "name": "마나 기생충",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_44",
+            "name": "역전의 검투사",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_59",
+            "name": "망자의 군주",
+            "cost": 7
+          }
+        ],
+        "legendary": [
+          {
+            "id": "elite_tauren_chieftain",
+            "name": "밀밭 장날의 북지기",
+            "cost": 5
+          },
+          {
+            "id": "hogger",
+            "name": "둑길의 놀 두목",
+            "cost": 6
+          },
+          {
+            "id": "leeroy_jenkins",
+            "name": "알둥지를 깨운 돌격수",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_46",
+            "name": "방랑기사 에르반",
+            "cost": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "woodpath",
+      "name": "숲속 오솔길",
+      "identity": "숲의 작은 야수·사냥꾼·꿈의 수호자",
+      "slots": {
+        "common": [
+          {
+            "id": "pack_wolf",
+            "name": "광포한 늑대 우두머리",
+            "cost": 2
+          },
+          {
+            "id": "silent_owl",
+            "name": "무쇠부리 올빼미",
+            "cost": 2
+          },
+          {
+            "id": "jungle_cat",
+            "name": "밀림 표범",
+            "cost": 3
+          },
+          {
+            "id": "jungle_tiger",
+            "name": "가시덤불 호랑이",
+            "cost": 5
+          },
+          {
+            "id": "wr1_reed_moth",
+            "name": "갈대등 나방",
+            "cost": 3
+          },
+          {
+            "id": "wr1_ferry_elk",
+            "name": "여울뿔 사슴",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_7",
+            "name": "성문 정찰병",
+            "cost": 1
+          }
+        ],
+        "rare": [
+          {
+            "id": "venom_snake",
+            "name": "황제 코브라",
+            "cost": 3
+          },
+          {
+            "id": "stampede_kodo",
+            "name": "숲길을 여는 코도",
+            "cost": 5
+          },
+          {
+            "id": "tiny_summoner",
+            "name": "자그마한 소환사",
+            "cost": 2
+          },
+          {
+            "id": "injured_sword",
+            "name": "가시길의 선발 검객",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_5",
+            "name": "성채 파괴자",
+            "cost": 9
+          },
+          {
+            "id": "draft_neutral_54",
+            "name": "철갑 코뿔소",
+            "cost": 6
+          }
+        ],
+        "epic": [
+          {
+            "id": "the_beast",
+            "name": "덫사냥꾼을 삼킨 짐승",
+            "cost": 6
+          },
+          {
+            "id": "wr1_bell_hart",
+            "name": "은종뿔 길잡이",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_31",
+            "name": "봉인술사",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_49",
+            "name": "망각의 주술사",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_67",
+            "name": "심연의 포식자",
+            "cost": 8
+          }
+        ],
+        "legendary": [
+          {
+            "id": "king_mukla",
+            "name": "과실숲의 외눈왕",
+            "cost": 3
+          },
+          {
+            "id": "ysera",
+            "name": "꿈숲의 숨결 세이란",
+            "cost": 9
+          },
+          {
+            "id": "cairne_bloodhoof",
+            "name": "두 세대의 길지기 아람",
+            "cost": 6
+          },
+          {
+            "id": "draft_neutral_47",
+            "name": "황혼의 예언자",
+            "cost": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "mountain_trade",
+      "name": "산악 교역로",
+      "identity": "채굴·제련·실제 운송과 호위",
+      "slots": {
+        "common": [
+          {
+            "id": "venture_merc",
+            "name": "고갯길 통행세 징수인",
+            "cost": 5
+          },
+          {
+            "id": "iron_dwarf",
+            "name": "검은무쇠 드워프",
+            "cost": 4
+          },
+          {
+            "id": "wr1_kiln_guard",
+            "name": "가마터 돌지기",
+            "cost": 4
+          },
+          {
+            "id": "wr1_ridge_ox",
+            "name": "돌고개 짐소",
+            "cost": 6
+          },
+          {
+            "id": "wr1_chalk_warden",
+            "name": "백악절벽 문지기",
+            "cost": 8
+          },
+          {
+            "id": "weapon_smith",
+            "name": "원한 맺힌 대장장이",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_8",
+            "name": "고독한 검객",
+            "cost": 1
+          }
+        ],
+        "rare": [
+          {
+            "id": "demolisher",
+            "name": "고갯길 낙석포",
+            "cost": 3
+          },
+          {
+            "id": "auctioneer",
+            "name": "광석 계량소의 경매인",
+            "cost": 5
+          },
+          {
+            "id": "master_smith",
+            "name": "검 제작의 대가",
+            "cost": 2
+          },
+          {
+            "id": "alarm_bot",
+            "name": "노움 자동경보기",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_2",
+            "name": "분열석 거인",
+            "cost": 7
+          },
+          {
+            "id": "draft_neutral_10",
+            "name": "불안정한 불씨",
+            "cost": 1
+          }
+        ],
+        "epic": [
+          {
+            "id": "wr1_glass_wing",
+            "name": "유리날개 보초",
+            "cost": 3
+          },
+          {
+            "id": "mountain_giant",
+            "name": "산악 거인",
+            "cost": 12
+          },
+          {
+            "id": "gelbin_mekkatorque",
+            "name": "갱도 발명가 모란",
+            "cost": 6
+          },
+          {
+            "id": "draft_neutral_18",
+            "name": "거울 정령",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_20",
+            "name": "봉인의 파편",
+            "cost": 1
+          }
+        ],
+        "legendary": [
+          {
+            "id": "tinkmaster_overspark",
+            "name": "형틀장인 베르코",
+            "cost": 3
+          },
+          {
+            "id": "baron_geddon",
+            "name": "노심의 주인 붉은맥",
+            "cost": 7
+          },
+          {
+            "id": "draft_neutral_21",
+            "name": "잿불의 어린 용",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_25",
+            "name": "첫 번째 파수령",
+            "cost": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "coast",
+      "name": "해안 마을",
+      "identity": "어장·부두·선상 전투",
+      "slots": {
+        "common": [
+          {
+            "id": "blade_raider",
+            "name": "공포의 해적",
+            "cost": 4
+          },
+          {
+            "id": "deckhand",
+            "name": "남쪽바다 갑판원",
+            "cost": 1
+          },
+          {
+            "id": "blood_raider",
+            "name": "붉은해적단 약탈자",
+            "cost": 2
+          },
+          {
+            "id": "wr1_shoal_runner",
+            "name": "여울길 연락병",
+            "cost": 2
+          },
+          {
+            "id": "wr1_ford_smith",
+            "name": "나룻쇠 수리공",
+            "cost": 3
+          },
+          {
+            "id": "wr1_flint_diver",
+            "name": "부싯돌 잠수부",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_9",
+            "name": "숲길 약초꾼",
+            "cost": 1
+          }
+        ],
+        "rare": [
+          {
+            "id": "cold_oracle",
+            "name": "시린빛 점쟁이",
+            "cost": 3
+          },
+          {
+            "id": "tide_caller",
+            "name": "어인족 파도술사",
+            "cost": 1
+          },
+          {
+            "id": "blood_corsair",
+            "name": "붉은해적단 바다사냥꾼",
+            "cost": 1
+          },
+          {
+            "id": "cold_seer",
+            "name": "시린빛 예언자",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_13",
+            "name": "마력의 수련생",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_30",
+            "name": "침몰선 약탈자",
+            "cost": 2
+          }
+        ],
+        "epic": [
+          {
+            "id": "murloc_warleader",
+            "name": "어인족 전투대장",
+            "cost": 3
+          },
+          {
+            "id": "southsea_captain",
+            "name": "남쪽바다 선장",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_19",
+            "name": "밀수품 상인",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_51",
+            "name": "함선의 무기장인",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_68",
+            "name": "영혼의 감옥",
+            "cost": 8
+          }
+        ],
+        "legendary": [
+          {
+            "id": "captain_greenskin",
+            "name": "녹청항의 칼장이 선장",
+            "cost": 5
+          },
+          {
+            "id": "old_murk_eye",
+            "name": "갯골의 늙은 거먹눈",
+            "cost": 4
+          },
+          {
+            "id": "wr1_ferry_roha",
+            "name": "마지막 나룻배의 로하",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_52",
+            "name": "밀항선장 로벤",
+            "cost": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "abandoned",
+      "name": "버려진 마을",
+      "identity": "역병·장례·떠나지 못한 영혼",
+      "slots": {
+        "common": [
+          {
+            "id": "courier",
+            "name": "망자의 수집가",
+            "cost": 2
+          },
+          {
+            "id": "battle_watcher",
+            "name": "굶주린 식인 구울",
+            "cost": 3
+          },
+          {
+            "id": "plague_gnome",
+            "name": "역병 망자",
+            "cost": 1
+          },
+          {
+            "id": "heavy_shield",
+            "name": "해골 방패병",
+            "cost": 1
+          },
+          {
+            "id": "raging_wolf",
+            "name": "흉포한 늑대인간",
+            "cost": 3
+          },
+          {
+            "id": "pain_scholar",
+            "name": "상흔 기록사",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_29",
+            "name": "성난비늘 투사",
+            "cost": 2
+          }
+        ],
+        "rare": [
+          {
+            "id": "abomination",
+            "name": "누더기골렘",
+            "cost": 5
+          },
+          {
+            "id": "mad_alchemist",
+            "name": "광기의 연금술사",
+            "cost": 2
+          },
+          {
+            "id": "tax_collector",
+            "name": "마나 망령",
+            "cost": 2
+          },
+          {
+            "id": "crowd_recruiter",
+            "name": "폐촌의 신호 조작공",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_14",
+            "name": "묘역의 파수꾼",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_65",
+            "name": "폐허의 수집가",
+            "cost": 8
+          }
+        ],
+        "epic": [
+          {
+            "id": "wr1_weir_keeper",
+            "name": "옛 보의 파수령",
+            "cost": 6
+          },
+          {
+            "id": "wr1_lamp_keeper",
+            "name": "등잔 심지꾼",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_32",
+            "name": "마력의 흡수자",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_33",
+            "name": "쌍둥이 망령",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_43",
+            "name": "무덤의 약탈자",
+            "cost": 4
+          }
+        ],
+        "legendary": [
+          {
+            "id": "nat_pagle",
+            "name": "옛 보의 마지막 낚시꾼",
+            "cost": 2
+          },
+          {
+            "id": "bloodmage_thalnos",
+            "name": "우물 아래의 혈문지기",
+            "cost": 2
+          },
+          {
+            "id": "sylvanas_windrunner",
+            "name": "빈집의 주인 세이라",
+            "cost": 6
+          },
+          {
+            "id": "draft_neutral_23",
+            "name": "기억의 수집가",
+            "cost": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "dragon_trail",
+      "name": "용의 발자취",
+      "identity": "비늘 흔적·관측자·고룡과 둥지",
+      "slots": {
+        "common": [
+          {
+            "id": "fen_creeper",
+            "name": "늪지 비룡",
+            "cost": 5
+          },
+          {
+            "id": "young_hawk",
+            "name": "어린 용매",
+            "cost": 1
+          },
+          {
+            "id": "scarlet_knight",
+            "name": "진홍 비룡",
+            "cost": 3
+          },
+          {
+            "id": "wind_farseer",
+            "name": "협곡의 맞바람잡이",
+            "cost": 3
+          },
+          {
+            "id": "faerie_drake",
+            "name": "요정용",
+            "cost": 2
+          },
+          {
+            "id": "wr1_ember_carrier",
+            "name": "잔불 등짐거인",
+            "cost": 8
+          },
+          {
+            "id": "draft_neutral_3",
+            "name": "고산의 거대용",
+            "cost": 8
+          }
+        ],
+        "rare": [
+          {
+            "id": "twilight_drake",
+            "name": "황혼의 비룡",
+            "cost": 4
+          },
+          {
+            "id": "azure_drake",
+            "name": "하늘빛 비룡",
+            "cost": 5
+          },
+          {
+            "id": "ancient_mage",
+            "name": "고대의 마법사",
+            "cost": 4
+          },
+          {
+            "id": "violet_teacher",
+            "name": "발자국 학교의 교사",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_11",
+            "name": "비늘 수호자",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_66",
+            "name": "고대의 폭풍룡",
+            "cost": 8
+          }
+        ],
+        "epic": [
+          {
+            "id": "onyxia",
+            "name": "골짜기 어미 네라",
+            "cost": 9
+          },
+          {
+            "id": "draft_neutral_16",
+            "name": "잠든 석상",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_42",
+            "name": "잊힌 제단의 수호자",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_57",
+            "name": "저주받은 석상",
+            "cost": 7
+          },
+          {
+            "id": "draft_neutral_76",
+            "name": "세계를 삼키는 거인",
+            "cost": 9
+          }
+        ],
+        "legendary": [
+          {
+            "id": "gruul",
+            "name": "탈피석 거인 우람",
+            "cost": 8
+          },
+          {
+            "id": "millhouse_manastorm",
+            "name": "맥문을 연 리오",
+            "cost": 2
+          },
+          {
+            "id": "alexstrasza",
+            "name": "숨결의 계량자 아라",
+            "cost": 9
+          },
+          {
+            "id": "lorewalker_cho",
+            "name": "메아리 필사관 초연",
+            "cost": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "north",
+      "name": "북부 변경",
+      "identity": "겨울 요새·설산 정령·변경 수비",
+      "slots": {
+        "common": [
+          {
+            "id": "crystal_sentinel",
+            "name": "서리유리 수호병",
+            "cost": 4
+          },
+          {
+            "id": "harsh_sergeant",
+            "name": "가혹한 하사관",
+            "cost": 1
+          },
+          {
+            "id": "wind_harpy",
+            "name": "성난바람 하피",
+            "cost": 6
+          },
+          {
+            "id": "frost_elemental",
+            "name": "냉기 정령",
+            "cost": 6
+          },
+          {
+            "id": "tauren_guard",
+            "name": "뿔투구 성문병",
+            "cost": 3
+          },
+          {
+            "id": "scarred_rager",
+            "name": "상처눈 광전사",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_55",
+            "name": "산맥의 포식자",
+            "cost": 7
+          }
+        ],
+        "rare": [
+          {
+            "id": "sun_walker",
+            "name": "태양길잡이",
+            "cost": 6
+          },
+          {
+            "id": "sun_protector",
+            "name": "새벽 교대 파수병",
+            "cost": 2
+          },
+          {
+            "id": "silver_champion",
+            "name": "서리능선 기병대장",
+            "cost": 6
+          },
+          {
+            "id": "banner_captain",
+            "name": "망루의 삼열대장",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_48",
+            "name": "황혼의 추적자",
+            "cost": 5
+          },
+          {
+            "id": "draft_neutral_53",
+            "name": "고대의 치유목",
+            "cost": 6
+          }
+        ],
+        "epic": [
+          {
+            "id": "wr1_gate_winch",
+            "name": "눈보루 성문 견인기",
+            "cost": 8
+          },
+          {
+            "id": "big_game_hunter",
+            "name": "변경의 거수 사냥꾼",
+            "cost": 3
+          },
+          {
+            "id": "the_black_knight",
+            "name": "흑기사",
+            "cost": 6
+          },
+          {
+            "id": "blood_knight",
+            "name": "혈기사",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_58",
+            "name": "심연의 거울",
+            "cost": 7
+          }
+        ],
+        "legendary": [
+          {
+            "id": "malygos",
+            "name": "극광룡 이스렌",
+            "cost": 9
+          },
+          {
+            "id": "draft_neutral_22",
+            "name": "순례자 아르넨",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_36",
+            "name": "전장의 기록자",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_60",
+            "name": "백야의 기사 라헨",
+            "cost": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "lost_trade",
+      "name": "잊힌 교역로",
+      "identity": "수몰된 옛 항로·인양·봉인 화물",
+      "slots": {
+        "common": [
+          {
+            "id": "night_cat",
+            "name": "늑대인간 침투요원",
+            "cost": 1
+          },
+          {
+            "id": "chaos_bomber",
+            "name": "수몰창고 발파공",
+            "cost": 2
+          },
+          {
+            "id": "wr1_lock_bridge",
+            "name": "갑문 경비조장",
+            "cost": 4
+          },
+          {
+            "id": "wr1_sluice_ram",
+            "name": "수문 충각기",
+            "cost": 7
+          },
+          {
+            "id": "wr1_marsh_back",
+            "name": "늪등 큰거북",
+            "cost": 9
+          },
+          {
+            "id": "old_brewer",
+            "name": "고대의 양조사",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_72",
+            "name": "심해의 거대괴수",
+            "cost": 9
+          }
+        ],
+        "rare": [
+          {
+            "id": "raven_assassin",
+            "name": "침수회랑의 잠복자",
+            "cost": 7
+          },
+          {
+            "id": "secret_keeper",
+            "name": "비밀지기",
+            "cost": 1
+          },
+          {
+            "id": "arcane_golem",
+            "name": "갑문 축전 골렘",
+            "cost": 3
+          },
+          {
+            "id": "quest_adventurer",
+            "name": "퀘스트 중인 모험가",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_12",
+            "name": "버려진 인형",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_74",
+            "name": "왕국의 마지막 군단",
+            "cost": 9
+          }
+        ],
+        "epic": [
+          {
+            "id": "wr1_flood_scribe",
+            "name": "침수 화물 기록관",
+            "cost": 4
+          },
+          {
+            "id": "sea_giant",
+            "name": "바다 거인",
+            "cost": 10
+          },
+          {
+            "id": "captains_parrot",
+            "name": "선장의 앵무새",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_45",
+            "name": "수정 분쇄자",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_50",
+            "name": "거울의 수호병",
+            "cost": 5
+          }
+        ],
+        "legendary": [
+          {
+            "id": "harrison_jones",
+            "name": "인양감정사 로엔",
+            "cost": 5
+          },
+          {
+            "id": "ragnaros",
+            "name": "봉인 화물의 잔화왕",
+            "cost": 8
+          },
+          {
+            "id": "draft_neutral_37",
+            "name": "고대의 인형술사",
+            "cost": 3
+          },
+          {
+            "id": "draft_neutral_61",
+            "name": "폭풍의 지휘관 카르온",
+            "cost": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "forbidden",
+      "name": "금단의 폐허",
+      "identity": "접근 금지 제단·변이·세계의 균열",
+      "slots": {
+        "common": [
+          {
+            "id": "field_medic",
+            "name": "균열가의 치료사",
+            "cost": 3
+          },
+          {
+            "id": "wisp",
+            "name": "위습",
+            "cost": 0
+          },
+          {
+            "id": "spell_breaker",
+            "name": "주문파괴자",
+            "cost": 4
+          },
+          {
+            "id": "stone_warden",
+            "name": "바위의 감시령",
+            "cost": 4
+          },
+          {
+            "id": "moon_priestess",
+            "name": "월정의 여사제",
+            "cost": 6
+          },
+          {
+            "id": "cult_master",
+            "name": "이교도 지도자",
+            "cost": 4
+          },
+          {
+            "id": "draft_neutral_73",
+            "name": "고대 왕국의 수호병",
+            "cost": 9
+          }
+        ],
+        "rare": [
+          {
+            "id": "imp_master",
+            "name": "임프 소환사",
+            "cost": 3
+          },
+          {
+            "id": "ancient_watcher",
+            "name": "고대의 감시자",
+            "cost": 2
+          },
+          {
+            "id": "mana_addict",
+            "name": "마나 중독자",
+            "cost": 2
+          },
+          {
+            "id": "wild_pyromancer",
+            "name": "광기의 화염술사",
+            "cost": 2
+          },
+          {
+            "id": "draft_neutral_56",
+            "name": "왕국의 구원자",
+            "cost": 7
+          },
+          {
+            "id": "draft_neutral_75",
+            "name": "별빛의 수호룡",
+            "cost": 9
+          }
+        ],
+        "epic": [
+          {
+            "id": "doomsayer",
+            "name": "파멸의 예언자",
+            "cost": 2
+          },
+          {
+            "id": "faceless_manipulator",
+            "name": "봉인실의 모방자",
+            "cost": 5
+          },
+          {
+            "id": "molten_giant",
+            "name": "용암 거인",
+            "cost": 20
+          },
+          {
+            "id": "draft_neutral_6",
+            "name": "봉인에서 풀려난 자",
+            "cost": 9
+          },
+          {
+            "id": "draft_neutral_15",
+            "name": "금단의 계약자",
+            "cost": 1
+          }
+        ],
+        "legendary": [
+          {
+            "id": "illidan_stormrage",
+            "name": "불씨지기 자르엔",
+            "cost": 6
+          },
+          {
+            "id": "deathwing",
+            "name": "마지막 봉인의 파열룡",
+            "cost": 10
+          },
+          {
+            "id": "draft_neutral_24",
+            "name": "묘지기 모르",
+            "cost": 1
+          },
+          {
+            "id": "draft_neutral_69",
+            "name": "시간의 감시자 에온",
+            "cost": 8
+          }
+        ]
+      }
+    }
+  ]
+}
