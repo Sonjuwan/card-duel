@@ -111,5 +111,30 @@
   "observedViolations": {
     "acrossRarity": 15,
     "downCost": 14
+  },
+  "costBandAdjustment": {
+    "decisionId": "D488",
+    "taskId": "T208",
+    "status": "CONFIRMED",
+    "comparisonBaseline": "직전 공용 분포안",
+    "direction": {
+      "increaseCosts": [
+        2,
+        3
+      ],
+      "decreaseCosts": [
+        7,
+        8
+      ]
+    },
+    "policy": "기본을 포함한 공용 수집 카드 분포는 직전 조정안보다 2~3코를 늘리고 7~8코를 줄인다. D479의 저·고비용 격차 완화와 양방향 비증가 기준을 함께 적용한다.",
+    "expansions": "후속 확장팩에서는 해당 세트의 공용 분포안을 기준으로 두 구간의 비중을 비교한다. 세트 규모와 기존 덱에서 각 카드가 맡는 역할을 고려해 조정한다.",
+    "constraints": [
+      "D477",
+      "D479",
+      "D480",
+      "D486"
+    ],
+    "pending": "구간별 목표 장수·비율과 개별 카드 이동은 미확정이다."
   }
 }
