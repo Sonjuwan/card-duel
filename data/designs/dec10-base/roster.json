@@ -410,7 +410,23 @@
     "wr1_pasture_herder",
     "wr1_charcoal_kiln_warden",
     "wr1_avalanche_waker",
-    "wr1_chainbridge_gatekeeper"
+    "wr1_chainbridge_gatekeeper",
+    "draft_neutral_1",
+    "draft_neutral_2",
+    "draft_neutral_3",
+    "draft_neutral_4",
+    "draft_neutral_5",
+    "draft_neutral_6",
+    "draft_neutral_7",
+    "draft_neutral_19",
+    "draft_neutral_20",
+    "draft_neutral_22",
+    "draft_neutral_24",
+    "draft_neutral_33",
+    "draft_neutral_51",
+    "draft_neutral_56",
+    "draft_neutral_66",
+    "draft_neutral_72"
   ],
   "retiredCardIds": [
     "nozdormu"
