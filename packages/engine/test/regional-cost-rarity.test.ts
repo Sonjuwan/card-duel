@@ -468,3 +468,45 @@ test('T230 attack protection is used once, and the bodyguard receives opposing t
   assert.equal(state.players[0].health,heroHealth);
   assert.equal(state.players[0].board.find(m=>m.instanceId===guard.instanceId)?.health,guard.health-3);
 });
+
+test('T230 combat modifiers compare current attack, then expire after contact',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[unit('strong',6,12),unit('equal',4,12)];
+  state=play(state,'draft_neutral_44');
+  const gladiator=state.players[0].board[0];
+  gladiator.health=12;
+  gladiator.maxHealth=12;
+  gladiator.attacksRemaining=1;
+  const higher=applyAction(state,0,{type:'attack',attackerId:gladiator.instanceId,target:minion('strong')});
+  const equal=applyAction(state,0,{type:'attack',attackerId:gladiator.instanceId,target:minion('equal')});
+  assert.equal(higher.players[1].board[0].health,5);
+  assert.equal(equal.players[1].board[1].health,8);
+  assert.equal(higher.players[0].board[0].attack,4);
+
+  state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[unit('weak',1,20)];
+  state=play(state,'draft_neutral_54');
+  const rhino=state.players[0].board[0];
+  state=applyAction(state,0,{type:'attack',attackerId:rhino.instanceId,target:minion('weak')});
+  assert.equal(state.players[0].board[0].health,rhino.health);
+});
+
+test('T230 regional deathrattle copies the opponent’s latest spell even when previously used',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state=play(state,'draft_neutral_23');
+  const collector=state.players[0].board[0];
+  state=applyAction(state,0,pass);
+  state.players[1].mana=10;
+  for(const [index,cardId] of ['arcane_notes','mirage_patrol','arcane_notes'].entries()){
+    const instanceId='opposing-history-'+index;
+    state.players[1].hand.push({instanceId,cardId});
+    state=applyAction(state,1,{type:'playCard',instanceId});
+  }
+  state.players[1].board=[unit('attacker',20,20)];
+  state=applyAction(state,1,{type:'attack',attackerId:'attacker',target:minion(collector.instanceId)});
+  assert.ok(state.players[0].hand.some(c=>c.cardId==='arcane_notes'));
+  assert.ok(!state.players[0].hand.some(c=>c.cardId==='mirage_patrol'));
+});
