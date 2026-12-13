@@ -6341,10 +6341,11 @@
     {
       "id": "T230",
       "decisionId": "D504",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "area": "지역 카드",
       "title": "지역 수집 198장 배치·표시명·원화 검토표",
       "doc": "art/d398-region-presentation.json",
+      "verification": "verification/t230-regional-collection/README.md",
       "acceptance": "카드별 ID·기존명·희귀도·배정 지역·지역 표시명·원화 방향을 연결하고 각 지역 7/6/5/4장, 전체 고유 ID 198개를 검증한다."
     }
   ]
