@@ -16,7 +16,7 @@ const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
 const win={phase:'finished',winner:0,reason:'health'} as const;
 const lose={phase:'finished',winner:1,reason:'health'} as const;
 
-test('D464 all 135 canonical decks are legal and the featured reward actually plays',()=>{
+test('D464 all 151 playtest decks are legal and the featured reward actually plays',()=>{
   const catalog=liveCatalog;
   const seen=new Set<string>();
   for(const [index,e] of regionalOpponents.entries()){
@@ -54,19 +54,19 @@ test('D464 all 135 canonical decks are legal and the featured reward actually pl
     assert.deepEqual(paid.progress.unreadCards,[e.rewardCardId],e.id);
     assert.equal(settleRegionalBattle(paid.progress,open.active!.id,win,catalog).commonCard,undefined);
   }
-  assert.equal(seen.size,135);
+  assert.equal(seen.size,151);
   for(const region of collectionRegions){
-    assert.equal(Object.values(region.slots).flat().length,15);
+    assert.equal(Object.values(region.slots).flat().length,regionalOpponents.filter(e=>e.regionId===region.id).length);
   }
 });
 
-test('D415 exact distribution, spending exhaustion, guarantee retention, and one card on each of 15 wins',()=>{
+test('D415 exact distribution, spending exhaustion, guarantee retention, and one card on each win until region completion',()=>{
   const region=collectionRegions[0],regionId=region.id;
   let progress=newRegionalProgress();
   const rows=(p:RegionalProgress)=>regionalDistribution(p,regionId).rows;
   assert.deepEqual(rows(progress).map(row=>row.chance),[5500,2800,1300,400]);
   let epic,legend;
-  for(let i=1;i<=15;i++){
+  for(let i=1;i<=Object.values(region.slots).flat().length;i++){
     const dist=regionalDistribution(progress,regionId);
     assert.equal(dist.rows.reduce((sum,row)=>sum+row.chance,0),10000);
     dist.rows.filter(row=>row.pool.length===0).forEach(row=>assert.equal(row.chance,0));

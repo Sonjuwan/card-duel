@@ -195,9 +195,9 @@ test('D485 four missiles can kill their source and continue resolving',()=>{
 
 test('candidate neutral patch preserves all historical collectible IDs and adds six approved starting cards',()=>{
   const next=new CardStore().read('v0.43.0.json').catalog;
-  assert.equal(new Set(roster.cardIds).size,409);
+  assert.equal(new Set(roster.cardIds).size,425);
   assert.ok(historicalIds.every(id=>roster.cardIds.includes(id)));
-  const additions=roster.cardIds.filter(id=>!historicalIds.includes(id));
+  const additions=roster.cardIds.filter(id=>!historicalIds.includes(id)&&!id.startsWith('draft_neutral_'));
   for(const id of additions){
     const card=next[id];
     assert.ok(card?.kind==='minion'&&card.rarity==='basic'&&card.class==='neutral'&&card.collectible!==false);

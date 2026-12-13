@@ -60,6 +60,7 @@ function regionalBattleCatalog(hash:string):Catalog{
   return previousCatalog;
 }
 const restoreRegional=(checkpoint:LocalDuelCheckpoint)=>LocalDuel.restore(checkpoint,regionalBattleCatalog(checkpoint.catalogHash),checkpoint.catalogHash);
+const originalCollectionSize=candidateCards(regionalCatalog).filter(card=>card.rarity!=='basic').length;
 const rarities={common:'일반',rare:'희귀',epic:'영웅',legendary:'전설'};
 
 type Receipt=Pick<RegionalTicket,'id'|'regionId'|'opponentName'|'opponentDeck'|'rarity'|'rewardCardId'>&{commonCard?:string;classCards:string[];xp:number;before?:number;after?:number};
@@ -294,7 +295,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   </dialog>;
   if(screen==='sets')return menu('모험 · 세트 선택',<>
     <button type="button" className="regional-set-choice" onClick={()=>setScreen('regions')}>
-      <span>기본판</span><small>오리지널 수집 {owned.filter(id=>regionalCatalog[id].kind!=='coin'&&regionalCatalog[id].rarity!=='basic').length}/270</small>
+      <span>기본판</span><small>오리지널 수집 {owned.filter(id=>regionalCatalog[id].kind!=='coin'&&regionalCatalog[id].rarity!=='basic').length}/{originalCollectionSize}</small>
     </button>
     {savedEncounter&&<button type="button" onClick={()=>{setRegionId(savedEncounter.regionId);setScreen('explore');}}>지역 조우 이어하기</button>}
     <details><summary>이전 저장 이어하기</summary>

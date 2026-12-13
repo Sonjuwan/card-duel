@@ -8,22 +8,24 @@
     "identity": "밀밭 지킴이·나루 주민·길 위의 모험가",
     "slots": {
       "common": [
+        "harvest_golem",
         "silver_squire",
         "young_brewer",
         "wr1_ash_finch",
         "wr1_reed_rope",
         "silver_knight",
-        "harvest_golem"
+        "draft_neutral_1"
       ],
       "rare": [
-        "young_priestess",
         "angry_chicken",
+        "young_priestess",
         "light_warden",
-        "knife_juggler"
+        "knife_juggler",
+        "draft_neutral_4"
       ],
       "epic": [
-        "hungry_crab",
-        "wr1_toll_ringer"
+        "wr1_toll_ringer",
+        "hungry_crab"
       ],
       "legendary": [
         "elite_tauren_chieftain",
@@ -46,13 +48,15 @@
         "jungle_cat",
         "jungle_tiger",
         "wr1_reed_moth",
-        "wr1_ferry_elk"
+        "wr1_ferry_elk",
+        "draft_neutral_7"
       ],
       "rare": [
         "venom_snake",
         "stampede_kodo",
         "tiny_summoner",
-        "injured_sword"
+        "injured_sword",
+        "draft_neutral_5"
       ],
       "epic": [
         "the_beast",
@@ -85,12 +89,14 @@
         "demolisher",
         "auctioneer",
         "master_smith",
-        "alarm_bot"
+        "alarm_bot",
+        "draft_neutral_2"
       ],
       "epic": [
         "wr1_glass_wing",
         "mountain_giant",
-        "gelbin_mekkatorque"
+        "gelbin_mekkatorque",
+        "draft_neutral_20"
       ],
       "legendary": [
         "tinkmaster_overspark",
@@ -122,7 +128,9 @@
       ],
       "epic": [
         "murloc_warleader",
-        "southsea_captain"
+        "southsea_captain",
+        "draft_neutral_19",
+        "draft_neutral_51"
       ],
       "legendary": [
         "captain_greenskin",
@@ -141,26 +149,27 @@
     "slots": {
       "common": [
         "courier",
+        "battle_watcher",
         "plague_gnome",
         "heavy_shield",
         "raging_wolf",
-        "battle_watcher",
         "pain_scholar"
       ],
       "rare": [
-        "mad_alchemist",
         "abomination",
+        "mad_alchemist",
         "tax_collector",
         "crowd_recruiter"
       ],
       "epic": [
         "wr1_weir_keeper",
-        "wr1_lamp_keeper"
+        "wr1_lamp_keeper",
+        "draft_neutral_33"
       ],
       "legendary": [
         "nat_pagle",
-        "sylvanas_windrunner",
-        "bloodmage_thalnos"
+        "bloodmage_thalnos",
+        "sylvanas_windrunner"
       ]
     }
   },
@@ -178,13 +187,15 @@
         "scarlet_knight",
         "wind_farseer",
         "faerie_drake",
-        "wr1_ember_carrier"
+        "wr1_ember_carrier",
+        "draft_neutral_3"
       ],
       "rare": [
         "twilight_drake",
         "azure_drake",
         "ancient_mage",
-        "violet_teacher"
+        "violet_teacher",
+        "draft_neutral_66"
       ],
       "epic": [
         "onyxia"
@@ -226,7 +237,8 @@
         "blood_knight"
       ],
       "legendary": [
-        "malygos"
+        "malygos",
+        "draft_neutral_22"
       ]
     }
   },
@@ -244,7 +256,8 @@
         "wr1_lock_bridge",
         "wr1_sluice_ram",
         "wr1_marsh_back",
-        "old_brewer"
+        "old_brewer",
+        "draft_neutral_72"
       ],
       "rare": [
         "raven_assassin",
@@ -283,16 +296,19 @@
         "imp_master",
         "ancient_watcher",
         "mana_addict",
-        "wild_pyromancer"
+        "wild_pyromancer",
+        "draft_neutral_56"
       ],
       "epic": [
         "doomsayer",
         "faceless_manipulator",
-        "molten_giant"
+        "molten_giant",
+        "draft_neutral_6"
       ],
       "legendary": [
         "illidan_stormrage",
-        "deathwing"
+        "deathwing",
+        "draft_neutral_24"
       ]
     }
   }
