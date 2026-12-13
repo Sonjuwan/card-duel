@@ -24,6 +24,8 @@
 
 ## 재개 지점
 
+[마지막 비AI 통합 코덱스 명령](orders/2026-12-13-confirmed-non-ai-implementation.md) · 명령 기준 기획 `design/master`, AI 연구 업무 제외.
+
 ### 2026-12-13 · 최신 UI 추가 결정 D502
 
 작은 UI와 큰 UI에서 뒷패/덱 추적 카드에 0, 0↻, 1, 2, 3… 표식으로 시작 손패·교체·실제 드로우 턴을 최소 표시한다. 출처를 아는 Mukla 생성 바나나 등은 컴팩트 표식과 클릭/터치 상세를 제공한다. 미공개 정보는 노출하지 않는다. D502/T229는 확정, 구현 대기다. [결정](DECISIONS.md) · [UI 설계](UI_DESIGN.md) · [설계 DB](ui/d502-draw-swap-known-card-markers.json)
