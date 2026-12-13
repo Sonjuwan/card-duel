@@ -22,7 +22,7 @@
   grid-template-columns:minmax(0,1.4fr) minmax(16rem,1fr);align-items:stretch;justify-items:stretch;gap:0;
 }
 .regional-view{position:relative;min-width:0;min-height:100%;isolation:isolate;background:#2e2922}
-.regional-view>img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center}
+.regional-view>img{display:block;width:100%;height:auto;max-height:calc(100dvh - 5rem);object-fit:contain;object-position:center top}
 .regional-view>.regional-back{position:absolute;z-index:1;inset:clamp(.4rem,2dvh,1rem) auto auto clamp(.4rem,2dvh,1rem)}
 .regional-info{
   box-sizing:border-box;display:grid;align-content:center;gap:clamp(5px,1.7dvh,15px);
@@ -180,3 +180,4 @@
 .collection-acquisition{display:flex;gap:.6em;align-items:baseline;flex-wrap:wrap;margin:.4rem 0;color:#ffe0a5}
 .regional-class-quests{list-style:none;margin:.35rem 0;padding:0}
 .regional-class-quests li{display:flex;justify-content:space-between;gap:.6rem;padding:.3rem 0}
+.card-back-draw-marker{position:absolute;inset:auto 0 0;font-size:clamp(7px,1.8dvh,12px);line-height:1.15;color:#fff5d7;background:#1b2332e8;text-align:center;pointer-events:none}

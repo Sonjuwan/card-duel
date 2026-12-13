@@ -301,7 +301,6 @@ export function DeckWorkspace({initialScreen='select',onPlay,integratedPicker=fa
   const [screen,setScreen]=useState(initialScreen);
   const heroes=props.activeCatalog?HERO_CLASSES:selectableHeroes();
   const editableCatalog=useMemo(()=>props.activeCatalog&&props.ownedCards?Object.fromEntries(props.ownedCards.map(id=>[id,props.activeCatalog![id]])):props.activeCatalog,[props.activeCatalog,props.ownedCards]);
-  useChapterScore(integratedPicker&&preview&&screen==='build'?'catalog':undefined,1);
   const [selection,setSelectionState]=useState<DeckSelection|null>(()=>{
     if(!selectionKey)return null;
     try{
@@ -890,8 +889,7 @@ function AppSession({standalone=false,workerFactory:baseWorkerFactory,initialAiP
     setMotionStored(saveBackgroundMotion(enabled));
   };
   const world=integratedUi&&!room&&!dawnPlaying?dawnLandscape():onHome?homeTheme(activeProfile,localGrowth):undefined;
-  useChapterScore(integratedUi&&!room&&!dawnPlaying?
-    lobbyView==='catalog'||lobbyView==='decks'?'catalog':'main':undefined);
+  useChapterScore(integratedUi&&!room&&!dawnPlaying?'main':undefined);
   const wallpaperButton=<button type="button" className="rh-open-wallpaper" onClick={event=>wallpaper.enter(event.currentTarget)}>배경화면 보기</button>;
 
   const playerHero=room?.state?.self.heroClass;

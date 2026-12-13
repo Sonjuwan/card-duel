@@ -287,8 +287,8 @@ const ManaReadout=memo(function ManaReadout({mana,maxMana,lockedMana,pendingOver
     {(pendingOverload>0||lockedMana>0)&&<span className="mana-warning">{lockedMana>0?`🔒 ${lockedMana}`:''}{lockedMana>0&&pendingOverload>0?' · ':''}{pendingOverload>0?`다음 과부하 ${pendingOverload}`:''}</span>}
   </div>;
 });
-export const HiddenHand=memo(function HiddenHand({count}:{count:number}){
-  return <div className="hidden-hand" aria-label={`상대 손패 ${count}장`}><div className="card-back-row" aria-hidden="true">{Array.from({length:Math.max(0,Math.min(10,count))},(_,i)=><span key={i} className={`opponent-card-slot ${fanSlot(i,Math.min(10,count))}`}><span className="card-back"><LocalCardBack/></span></span>)}</div><span className="hand-count">손패 {count}/10</span><span className="compact-hand-count" aria-hidden="true">{count}/10</span></div>;
+export const HiddenHand=memo(function HiddenHand({count,traces}:{count:number;traces?:readonly {drawTurn?:number;mulliganReplacement?:true}[]}){
+  return <div className="hidden-hand" aria-label={`상대 손패 ${count}장`}><div className="card-back-row" aria-hidden="true">{Array.from({length:Math.max(0,Math.min(10,count))},(_,i)=><span key={i} className={`opponent-card-slot ${fanSlot(i,Math.min(10,count))}`}><span className="card-back"><LocalCardBack/>{traces?.[i]?.drawTurn!==undefined&&<small className="card-back-draw-marker">{traces[i].drawTurn}{traces[i].drawTurn===0&&traces[i].mulliganReplacement?'↻':''}</small>}</span></span>)}</div><span className="hand-count">손패 {count}/10</span><span className="compact-hand-count" aria-hidden="true">{count}/10</span></div>;
 });
 export function DeckPile({player,label}:{player:PublicPlayer;label:string}){
   return <DeckReadout deckCount={player.deckCount} fatigue={player.fatigue} label={label}/>;

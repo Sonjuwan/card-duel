@@ -202,7 +202,8 @@ export interface Deck {
   heroClass: HeroClass;
   cards: string[];
 }
-export interface CardInstance { zeroCostCopy?:true; instanceId: string; cardId: string; costDiscount?:number; handAttack?:number; handHealth?:number; handKeywords?:Keyword[]; noPartRecursion?:boolean; startDeckOwner?:PlayerId; lineage?:string; noDelayedReturn?:boolean }
+export type HandDrawTrace={drawTurn?:number;mulliganReturned?:true;mulliganReplacement?:true};
+export interface CardInstance extends HandDrawTrace { zeroCostCopy?:true; instanceId: string; cardId: string; costDiscount?:number; handAttack?:number; handHealth?:number; handKeywords?:Keyword[]; noPartRecursion?:boolean; startDeckOwner?:PlayerId; lineage?:string; noDelayedReturn?:boolean }
 export interface Minion extends CardInstance {
   usedUnstealthedMinionAttackBonus?:true;
   pirateCoins?:number;
@@ -463,6 +464,7 @@ export interface PublicPlayer {
   fatigue: number;
   deckCount: number;
   handCount: number;
+  handDrawTraces?:HandDrawTrace[];
   board: Minion[];
   mulliganDone: boolean;
 }

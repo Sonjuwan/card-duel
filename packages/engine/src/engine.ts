@@ -152,7 +152,7 @@ function draw(s: GameState, id: PlayerId, deferLethal=false,resolver?:Resolver,s
   }
   // Full hand burns the drawn card; no fatigue while deck still has cards.
   const burned=p.hand.length>=RULES.maxHand;
-  if(!burned)p.hand.push(card);
+  if(!burned){card.drawTurn=s.turn;p.hand.push(card);}
   emitVisual(s,{kind:'draw',side:id,burned,...(burned?{burnedCardId:card.cardId}:{})});
   if(!burned){
     if(s.phase==='playing'&&source===id&&observingCombat(s))emitCombat(s,{kind:'draw',owner:id});
@@ -274,7 +274,7 @@ export function createGame(catalog: Catalog, decks: [Deck, Deck], options: { see
         const index=p.deck.findIndex(card=>card.cardId===config.featuredOpeningCard);
         requireRule(p.hand.length>0&&index>=0,'조우 목표 카드가 시작 덱에 없습니다.');
         const slot=Math.floor(random(s)*p.hand.length),featured=p.deck[index];
-        p.deck[index]=p.hand[slot];p.hand[slot]=featured;p.featuredOpeningId=featured.instanceId;
+        p.deck[index]=p.hand[slot];featured.drawTurn=0;p.hand[slot]=featured;p.featuredOpeningId=featured.instanceId;
       }
     }
 
@@ -290,7 +290,12 @@ function mulligan(s: GameState, id: PlayerId, replacement: unknown): void {
   requireRule(!p.featuredOpeningId||!ids.has(p.featuredOpeningId),'조우 목표 카드는 첫 손패에 남습니다.');
   const returned = p.hand.filter(c => ids.has(c.instanceId));
   p.hand = p.hand.filter(c => !ids.has(c.instanceId));
-  for (const _ of returned) draw(s, id);
+  for (const card of returned) {
+    card.mulliganReturned=true;
+    const next=p.deck[0];
+    draw(s,id);
+    if(next&&p.hand.includes(next))next.mulliganReplacement=true;
+  }
   p.deck.push(...returned);
   if(!p.keepOpeningOrder||returned.length)shuffle(s, p.deck);
   delete p.keepOpeningOrder;
@@ -1068,7 +1073,7 @@ function publicPlayer(p: Player): PublicPlayer {
     ...(p.weaponDurabilityUsed?{weaponDurabilityUsed:p.weaponDurabilityUsed}:{}),
     ...(p.collectibleDeaths?{collectibleDeaths:{...p.collectibleDeaths}}:{}),
     ...(p.undeadDiedOwnTurn!==undefined?{undeadDiedOwnTurn:p.undeadDiedOwnTurn}:{}),
-    ...(p.undeadDiedOpponentTurn!==undefined?{undeadDiedOpponentTurn:p.undeadDiedOpponentTurn}:{}),weapon:structuredClone(p.weapon),secretCount:p.secrets.length,fatigue: p.fatigue, board: p.board.map(({startDeckOwner:_privateOrigin,lineage:_privateLineage,...m})=>structuredClone(m)), deckCount: p.deck.length, handCount: p.hand.length, mulliganDone: p.mulliganDone };
+    ...(p.undeadDiedOpponentTurn!==undefined?{undeadDiedOpponentTurn:p.undeadDiedOpponentTurn}:{}),weapon:structuredClone(p.weapon),secretCount:p.secrets.length,fatigue: p.fatigue, board: p.board.map(({startDeckOwner:_privateOrigin,lineage:_privateLineage,...m})=>structuredClone(m)), deckCount: p.deck.length, handCount: p.hand.length, handDrawTraces:p.hand.map(({drawTurn,mulliganReplacement})=>({drawTurn,mulliganReplacement})), mulliganDone: p.mulliganDone };
 }
 function privateBattleProgress(p:Player):Partial<PublicPlayer>{
   const {deployments,cheapOriginalSpells,originalRemovalSpells,selfDamageHealth,minionHealing,healedDeaths,mechDeaths,smallMechDeaths,lifetimeCardUses}=p;

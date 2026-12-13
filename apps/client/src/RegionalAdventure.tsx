@@ -318,7 +318,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
             const card=regionalCatalog[id];
             const rarity=card.kind==='coin'?'common':card.rarity;
             return <li key={id} data-encounter-card={id} data-rarity={rarity} data-cost={card.cost} data-owned={owned.includes(id)}>
-              <BattleCard card={card}/><small>{rarities[rarity as keyof typeof rarities]} · {owned.includes(id)?'보유':'미보유'}</small>
+              <BattleCard card={card}/><small><span>{rarities[rarity as keyof typeof rarities]}</span> · <span>{owned.includes(id)?'보유':'미보유'}</span></small>
             </li>;
           })}</ul>
         </div></LobbyDialog>

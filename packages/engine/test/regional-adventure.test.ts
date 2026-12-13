@@ -327,3 +327,23 @@ test('D459 end-turn and deathrattle emit the approved damage and token stats',()
   assert.deepEqual([descendant.cardId,descendant.attack,descendant.health],['baine_bloodhoof',3,4]);
   assert.equal(catalog.malygos.kind==='minion'&&catalog.malygos.spellDamage,5);
 });
+
+test('D502 keeps a returning mulligan card’s real draw turn and exposes anonymous opponent traces',()=>{
+  let state=createGame(catalog,[deck,deck],{seed:17,firstPlayer:0});
+  const original=state.players[0].hand[0];
+  assert.equal(original.drawTurn,0);
+  state=applyAction(state,0,{type:'mulligan',replace:[original.instanceId]});
+  assert.equal(state.players[0].hand.at(-1)?.mulliganReplacement,true);
+  const returned=state.players[0].deck.find(card=>card.instanceId===original.instanceId)!;
+  assert.equal(returned.mulliganReturned,true);
+  state.players[0].deck=state.players[0].deck.filter(card=>card!==returned);
+  state.players[0].deck.unshift(returned);
+  state=applyAction(state,1,{type:'mulligan',replace:[]});
+  const redrawn=state.players[0].hand.at(-1)!;
+  assert.equal(redrawn.instanceId,original.instanceId);
+  assert.equal(redrawn.drawTurn,1);
+  assert.equal(redrawn.mulliganReturned,true);
+  const opponent=getPlayerView(state,1).opponent;
+  assert.equal(Object.hasOwn(opponent,'hand'),false);
+  assert.deepEqual(opponent.handDrawTraces?.at(-1),{drawTurn:1,mulliganReplacement:undefined});
+});
