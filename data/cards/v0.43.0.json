@@ -14185,7 +14185,7 @@
     "description": "각 턴 처음 소환되는 다른 하수인의 생명력 +1",
     "triggers": [
       {
-        "event": "anyMinionSummoned",
+        "event": "firstOtherMinionSummoned",
         "effects": [
           {
             "kind": "buff",
