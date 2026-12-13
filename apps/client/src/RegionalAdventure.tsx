@@ -314,11 +314,13 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     <section className="regional-info" aria-label="지역 정보">
       <header><div><h2>{region.name}</h2><p>공용 {earnedHere}/15종</p></div>
         <LobbyDialog label="등장 카드" showTitle><div className="regional-encounter-list">
-          {Object.entries(region.slots).map(([rarity,ids])=><section key={rarity} data-rarity={rarity}>
-            <h4>{rarities[rarity as keyof typeof rarities]}</h4><ul>{ids.map(id=><li key={id} data-encounter-card={id} data-owned={owned.includes(id)}>
-              <BattleCard card={regionalCatalog[id]}/><small>{owned.includes(id)?'보유':'미보유'}</small>
-            </li>)}</ul>
-          </section>)}
+          <ul>{Object.values(region.slots).flat().sort((a,b)=>regionalCatalog[a].cost-regionalCatalog[b].cost).map(id=>{
+            const card=regionalCatalog[id];
+            const rarity=card.kind==='coin'?'common':card.rarity;
+            return <li key={id} data-encounter-card={id} data-rarity={rarity} data-cost={card.cost} data-owned={owned.includes(id)}>
+              <BattleCard card={card}/><small>{rarities[rarity as keyof typeof rarities]} · {owned.includes(id)?'보유':'미보유'}</small>
+            </li>;
+          })}</ul>
         </div></LobbyDialog>
       </header>
       {scene&&<p className="regional-scene">{scene.scene}</p>}

@@ -14,7 +14,8 @@ type Player={element:HTMLAudioElement;track?:ChapterTrack;gain?:ReturnType<typeo
 const requests=new Map<symbol,ScoreRequest>();
 const positions=new Map<ChapterTrack,number>();
 const players:Player[]=[];
-const crossfadeSeconds=.45;
+const fadeSeconds=3;
+const incomingDelaySeconds=2;
 let requested:ChapterTrack|undefined,current:Player|undefined;
 let interacted=false;
 
@@ -31,15 +32,16 @@ function promote(player:Player){
   if(outgoing===player)return;
   current=player;
   player.element.dataset.chapterMusic=player.track;
-  player.gain?.(1,outgoing?crossfadeSeconds:0);
+  player.gain?.(1,outgoing?fadeSeconds:0,outgoing?incomingDelaySeconds:0);
   if(outgoing){
     delete outgoing.element.dataset.chapterMusic;
-    outgoing.gain?.(0,crossfadeSeconds);
+    const outgoingTrack=outgoing.track;
+    outgoing.gain?.(0,fadeSeconds);
     window.setTimeout(()=>{
-      if(current!==outgoing&&requested!==outgoing.track){
+      if(current!==outgoing&&requested!==outgoing.track&&outgoing.track===outgoingTrack){
         remember(outgoing);outgoing.element.pause();
       }
-    },crossfadeSeconds*1000+20);
+    },fadeSeconds*1000+20);
   }
 }
 

@@ -89,12 +89,13 @@ export function connectChapterMusic(element:HTMLAudioElement){
     const audioContext=context,level=context.createGain();
     level.gain.value=0;
     context.createMediaElementSource(element).connect(level).connect(musicBus);
-    return (target:number,seconds:number)=>{
+    return (target:number,seconds:number,delay=0)=>{
       if(audioContext.state==='closed')return;
       const at=audioContext.currentTime,volume=level.gain;
       if(volume.cancelAndHoldAtTime)volume.cancelAndHoldAtTime(at);
       else{const held=volume.value;volume.cancelScheduledValues(at);volume.setValueAtTime(held,at);}
-      if(seconds>0)volume.linearRampToValueAtTime(target,at+seconds);
+      if(delay>0)volume.setValueAtTime(volume.value,at+delay);
+      if(seconds>0)volume.linearRampToValueAtTime(target,at+delay+seconds);
       else volume.setValueAtTime(target,at);
     };
   }catch{return;}

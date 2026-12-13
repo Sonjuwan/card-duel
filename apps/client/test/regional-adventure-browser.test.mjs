@@ -126,10 +126,12 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await encounterList.waitFor();
     assert.equal(await encounterList.locator('li[data-owned=false]').count(),15);
     for(const [rarity,count] of [['common',6],['rare',4],['epic',3],['legendary',2]]){
-      assert.equal(await encounterList.locator(`section[data-rarity=${rarity}] li`).count(),count);
+      assert.equal(await encounterList.locator(`li[data-rarity=${rarity}]`).count(),count);
     }
-    assert.equal(await encounterList.locator('section[data-rarity=legendary] [data-encounter-card=knife_juggler]').count(),1);
-    assert.equal(await encounterList.locator('section[data-rarity=rare] [data-encounter-card=hogger]').count(),1);
+    assert.equal(await encounterList.locator('li[data-rarity=legendary][data-encounter-card=knife_juggler]').count(),1);
+    assert.equal(await encounterList.locator('li[data-rarity=rare][data-encounter-card=hogger]').count(),1);
+    const costs=await encounterList.locator('li').evaluateAll(items=>items.map(item=>Number(item.dataset.cost)));
+    assert.deepEqual(costs,[...costs].sort((a,b)=>a-b));
     await shot('04-encounter-list');
     await click(page.getByRole('dialog',{name:'등장 카드'}).getByRole('button',{name:'닫기'}));
     const beforePicker=await save();
