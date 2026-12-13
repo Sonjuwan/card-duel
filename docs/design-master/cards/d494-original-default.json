@@ -221,5 +221,19 @@
         "reason": "같은 8코 제거에서 더 큰 적을 잡는 대신 내 생명력을 지불한다."
       }
     ]
+  },
+  "exceptionApproval": {
+    "decisionId": "D497",
+    "status": "CONFIRMED",
+    "approvedOn": "2026-12-13",
+    "count": 10,
+    "subsequentChanges": [
+      {
+        "cardId": "wr1_reed_rope",
+        "decisionId": "D498",
+        "approvedSpec": "1코 0/3 도발. 죽음의 메아리: 내 영웅 생명력 2 회복.",
+        "supersedesDraft": "1코 0/4 도발."
+      }
+    ]
   }
 }
