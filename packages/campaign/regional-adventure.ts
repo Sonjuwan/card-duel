@@ -1,3 +1,4 @@
+import classRewards from '../../data/designs/dec10-base/class-reward-order.json' with {type:'json'};
 import canonical from '../../data/designs/dec10-base/d413-encounters.json' with {type:'json'};
 import roster from '../../data/designs/dec10-base/roster.json' with {type:'json'};
 import regionSlots from '../../data/designs/dec10-base/regions.json' with {type:'json'};
@@ -40,12 +41,20 @@ export type RegionalProgress={
   regionWins:Partial<Record<string,number>>;
   classes:Partial<Record<HeroClass,ClassProgress>>;
   classCards:string[];
+  activeQuestHero?:HeroClass;
+  activeQuestWins?:number;
   unreadCards?:string[];
   placementVersion?:1;
   nextSearchAt:number;
   active?:RegionalTicket;
 };
 export const newRegionalProgress=():RegionalProgress=>({collected:[],regionWins:{},classes:{},classCards:[],nextSearchAt:0});
+
+const questHeroes=Object.keys(classRewards) as HeroClass[];
+export function regionalActiveQuest(progress:RegionalProgress){
+  const hero=progress.activeQuestHero??questHeroes.find(hero=>regionalClassProgress(progress,hero).questWins>0)??questHeroes[0];
+  return {hero,wins:progress.activeQuestWins??regionalClassProgress(progress,hero).questWins};
+}
 
 export function regionalDeck(encounter:RegionalEncounter,catalog:Catalog):Deck{
   const deck={heroClass:encounter.heroClass,cards:Object.entries(encounter.deck).flatMap(([id,n])=>Array<string>(n??0).fill(id))};
@@ -105,7 +114,8 @@ export function candidateCards(catalog:Catalog){
 
 export function regionalClassUnlockOrder(catalog:Catalog,hero:HeroClass,owned:readonly string[]){
   const acquired=new Set(owned);
-  return candidateCards(catalog).filter(card=>card.class===hero&&card.rarity!=='basic'&&!acquired.has(card.id));
+  const ids=hero==='pirate'?[]:classRewards[hero];
+  return ids.map(id=>catalog[id]).filter(card=>card&&card.kind!=='coin'&&card.class===hero&&card.rarity!=='basic'&&!acquired.has(card.id));
 }
 
 export type RegionalSettlement={progress:RegionalProgress;commonCard?:string;classCards:string[];xp:number};
@@ -125,7 +135,12 @@ export function settleRegionalBattle(progress:RegionalProgress,id:string,state:P
     const hero=ticket.playerDeck.heroClass;
     const old=regionalClassProgress(next,hero);
     const wins=old.wins+1;
-    xp=regionalXpPerWin+(wins%regionalWinsPerQuest===0?regionalQuestBonusXp:0);
+    const quest=regionalActiveQuest(next);
+    const questWins=quest.wins+Number(hero===quest.hero);
+    const completed=questWins===regionalWinsPerQuest;
+    next.activeQuestHero=completed?questHeroes[(questHeroes.indexOf(quest.hero)+1)%questHeroes.length]:quest.hero;
+    next.activeQuestWins=completed?0:questWins;
+    xp=regionalXpPerWin+(completed?regionalQuestBonusXp:0);
     const availableXp=old.carryXp+xp;
     const unlocked=regionalClassUnlockOrder(catalog,hero,next.classCards).slice(0,Math.floor(availableXp/regionalXpPerUnlock));
     classCards.push(...unlocked.map(card=>card.id));

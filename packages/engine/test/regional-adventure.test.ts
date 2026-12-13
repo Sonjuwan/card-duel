@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {CardStore} from '../../../apps/server/card-store.ts';
 import {basicDeck} from '../../basic-decks.ts';
-import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,regionalClassProgress,regionalClassUnlockOrder,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
+import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
 import type {RegionalEncounter,RegionalProgress} from '../../campaign/regional-adventure.ts';
 import {applyAction,canAttackMinion,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
 
@@ -94,7 +94,7 @@ test('D415 exact distribution, spending exhaustion, guarantee retention, and one
 
 test('D472 class quests repeat across days and heroes; 3 wins unlock 1 and 5 unlock 5',()=>{
   const region=collectionRegions[0].id;
-  let progress=newRegionalProgress();
+  let progress:RegionalProgress={...newRegionalProgress(),activeQuestHero:'mage',activeQuestWins:0};
   function play(outcome:Parameters<typeof settleRegionalBattle>[2],otherClass=false){
     const player=otherClass?basicDeck(catalog,'rogue'):deck;
     const opened=beginRegionalSearch(progress,region,player,catalog,{id:'x'+progress.nextSearchAt,now:progress.nextSearchAt+86400000,seed:3,draw:()=>0});
@@ -122,7 +122,7 @@ test('D472 class quests repeat across days and heroes; 3 wins unlock 1 and 5 unl
   assert.deepEqual(regionalClassProgress(progress,'mage'),{xp:500,wins:5,questWins:0,carryXp:0});
   assert.deepEqual(regionalClassProgress(progress,'rogue'),{xp:40,wins:1,questWins:1,carryXp:40});
   assert.equal(play(win).xp,40);
-  assert.equal(regionalClassProgress(progress,'mage').questWins,1);
+  assert.deepEqual(regionalActiveQuest(progress),{hero:'warrior',wins:0});
 });
 
 test('D472 preserves historical XP and cards, including leftover XP after exhausting the queue',()=>{

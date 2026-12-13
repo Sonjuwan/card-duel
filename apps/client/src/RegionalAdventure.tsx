@@ -1,9 +1,9 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
 import type {AnimationSpeed} from '../../../packages/protocol.ts';
-import {createCatalog,HERO_CLASSES,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
+import {createCatalog,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
 import {
-  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
+  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
 } from '../../../packages/campaign/regional-adventure.ts';
 import type {RegionalProgress,RegionalTicket} from '../../../packages/campaign/regional-adventure.ts';
 import {Battle} from './Battle.tsx';
@@ -243,7 +243,8 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   if(!save||!progress)return menu('지역 모험',<p role="alert">저장된 새 모험을 복원할 수 없습니다. 저장 내용은 보존했습니다.</p>,back);
   if(room){
     const settlement=save.receipt;
-    const quest=room.state?regionalClassProgress(progress,room.state.self.heroClass):undefined;
+    const quest=regionalActiveQuest(progress);
+    const carryXp=room.state?regionalClassProgress(progress,room.state.self.heroClass).carryXp:0;
     const battleCatalog=regionalBattleCatalog(save.checkpoint?.catalogHash??catalogHash);
     const reward=settlement?.commonCard?battleCatalog[settlement.commonCard]:undefined;
     const battleRegion=savedEncounter?.regionId;
@@ -265,7 +266,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
           {reward&&<section aria-label="조우 보상"><BattleCard card={reward}/>
             <p className="regional-result-count">지역 수집 {settlement.before??Math.max(0,after-1)}/15 → <strong>{after}/15</strong></p>
           </section>}
-          {settlement.xp>0&&<p>직업 XP +{settlement.xp}{quest&&<> · 직업 퀘스트 {quest.questWins}/{regionalWinsPerQuest} · 잔여 {quest.carryXp} XP</>}</p>}
+          {settlement.xp>0&&<p>직업 XP +{settlement.xp}{quest&&<> · 직업 퀘스트 {className[quest.hero]} {quest.wins}/{regionalWinsPerQuest} · 잔여 {carryXp} XP</>}</p>}
           {settlement.classCards.map(id=><p key={id}>직업 카드 획득 · {regionalCatalog[id].name}</p>)}
         </div>}/>
     </>;
@@ -291,9 +292,8 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button>
       <LobbyDialog label="직업 5승 퀘스트" showTitle>
         <p>정상 승리마다 +{regionalXpPerWin} XP, 같은 직업으로 매 {regionalWinsPerQuest}승마다 +{regionalQuestBonusXp} XP. {regionalXpPerUnlock} XP마다 순서대로 직업 카드 1종 해금.</p>
-        <ul className="regional-class-quests">{HERO_CLASSES.map(hero=>{const quest=regionalClassProgress(progress,hero);
-          return <li key={hero}><strong>{className[hero]}</strong><span>{quest.questWins}/{regionalWinsPerQuest}승 · 잔여 {quest.carryXp} XP</span></li>;
-        })}</ul>
+        <p>{className[regionalActiveQuest(progress).hero]} · {regionalActiveQuest(progress).wins}/{regionalWinsPerQuest}승</p>
+        <ol aria-label="남은 직업 카드 보상">{regionalClassUnlockOrder(regionalCatalog,regionalActiveQuest(progress).hero,progress.classCards).map(card=><li key={card.id}>{card.name}</li>)}</ol>
       </LobbyDialog>
     </div>
     <div className="regional-grid">{collectionRegions.map(item=><button key={item.id} type="button" onClick={()=>{setError('');setRegionId(item.id);setScreen('explore');}}>
