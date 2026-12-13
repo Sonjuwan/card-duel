@@ -390,9 +390,24 @@ export function uniqueSummonChoices(s:GameState,owner:PlayerId,cardIds:string[])
 export function randomCard<T>(s:GameState,cards:readonly T[]):T|undefined {
   return cards.length?cards[Math.floor(random(s)*cards.length)]:undefined;
 }
+function attackLockThrough(s:GameState,c:Character):number {
+  const canAttack=c.kind==='hero'?s.players[c.player].heroAttacksRemaining>0:c.minion.attacksRemaining>0;
+  return s.turn+(s.activePlayer===c.player?(canAttack?0:2):1);
+}
+
+function bind(s:GameState,c:Character):void {
+  const through=attackLockThrough(s,c);
+  if(c.kind==='hero'){
+    const player=s.players[c.player];
+    player.heroBoundThroughTurn=Math.max(player.heroBoundThroughTurn??0,through);
+  }else{
+    c.minion.boundThroughTurn=Math.max(c.minion.boundThroughTurn??0,through);
+  }
+}
+
 export function freeze(s:GameState,c:Character,source?:PlayerId):void {
-  const p=s.players[c.player],canAttack=c.kind==='hero'?p.heroAttacksRemaining>0:c.minion.attacksRemaining>0;
-  const through=s.turn+(s.activePlayer===c.player?(canAttack?0:2):1);
+  const p=s.players[c.player];
+  const through=attackLockThrough(s,c);
   const before=c.kind==='hero'?p.heroFrozenThroughTurn:c.minion.frozenThroughTurn;
   if(source!==undefined&&source!==c.player&&(before===undefined||through>before)&&observingCombat(s))emitCombat(s,{kind:'freeze',owner:source});
   if(c.kind==='hero')p.heroFrozenThroughTurn=Math.max(p.heroFrozenThroughTurn??0,through);
@@ -780,7 +795,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         if(c?.kind==='minion'){if(!hasKeyword(c.minion,'divineShield'))c.minion.keywords=[...(c.minion.keywords??[]),'divineShield'];ops.heal(c,e.amount,ctx.owner);}
         break;
       }
-      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
+      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))bind(s,c);break;
       case 'bindSelected':for(const c of ctx.chosenTargets??[])freeze(s,c,ctx.owner);break;
       case 'grantPirateCoin':for(const m of p.board)if(m.health>0)m.pirateCoins=(m.pirateCoins??0)+1;break;
       case 'freeze':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
@@ -788,7 +803,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         const m=c.minion,def=s.catalog[m.cardId];if(def.kind!=='minion')continue;
         if(tracking&&(!m.silenced||m.keywords?.length||m.attack!==def.attack+(m.auraAttack??0)||m.maxHealth!==def.health+(m.auraHealth??0)||m.frozenThroughTurn!==undefined))
           emitCombat(s,{kind:'silence',owner:ctx.owner});
-        m.silenced=true;m.keywords=[];delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.temporaryCharge;delete m.temporaryRush;delete m.attackLossUntilStart;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;m.temporaryAttack=0;m.attack=(m.transformedBaseAttack??def.attack)+(m.auraAttack??0);const oldMax=m.maxHealth;m.maxHealth=(m.transformedBaseHealth??def.health)+(m.auraHealth??0);m.health=Math.min(m.health+Math.max(0,m.maxHealth-oldMax),m.maxHealth);m.attacksRemaining=m.summonedTurn===s.turn||((m.attacksMadeThisTurn??0)>0)?0:Math.min(m.attacksRemaining,1);
+        m.silenced=true;m.keywords=[];delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.boundThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.temporaryCharge;delete m.temporaryRush;delete m.attackLossUntilStart;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;m.temporaryAttack=0;m.attack=(m.transformedBaseAttack??def.attack)+(m.auraAttack??0);const oldMax=m.maxHealth;m.maxHealth=(m.transformedBaseHealth??def.health)+(m.auraHealth??0);m.health=Math.min(m.health+Math.max(0,m.maxHealth-oldMax),m.maxHealth);m.attacksRemaining=m.summonedTurn===s.turn||((m.attacksMadeThisTurn??0)>0)?0:Math.min(m.attacksRemaining,1);
         const former=m.returnController;delete m.returnController;
         if(former!==undefined&&former!==c.player){if(boardSize(s,former)>=RULES.maxBoard)destroy(m);else{removeBoardMinions(s,c.player,x=>x!==m);m.attacksRemaining=0;insertBoardMinion(s,former,boardSize(s,former),m);}}
       }break;
@@ -825,7 +840,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         if(def?.kind!=='minion')continue;
         if(tracking)clearMortal(s,m);m.cardId=def.id;delete m.usedUnstealthedMinionAttackBonus;
         m.transformedBaseAttack=e.kind==='transform'?e.baseAttack:undefined;m.transformedBaseHealth=e.kind==='transform'?e.baseHealth:undefined;
-        m.attack=m.transformedBaseAttack??def.attack;m.health=m.maxHealth=m.transformedBaseHealth??def.health;m.keywords=[...(def.keywords??[])];m.auraAttack=0;m.auraHealth=0;m.temporaryAttack=0;delete m.silenced;delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.temporaryCharge;delete m.temporaryRush;delete m.attackLossUntilStart;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;delete m.auraCharge;delete m.auraRush;
+        m.attack=m.transformedBaseAttack??def.attack;m.health=m.maxHealth=m.transformedBaseHealth??def.health;m.keywords=[...(def.keywords??[])];m.auraAttack=0;m.auraHealth=0;m.temporaryAttack=0;delete m.silenced;delete m.immuneThisTurn;delete m.frozenThroughTurn;delete m.boundThroughTurn;delete m.destroyAtStartOf;delete m.destroyAtEndOf;delete m.stealthUntilStartOf;delete m.deathrattleSummons;delete m.deathrattleAttackSummons;delete m.attackDebuffs;delete m.appliedAttackDebuff;delete m.temporaryWindfury;delete m.temporaryCharge;delete m.temporaryRush;delete m.attackLossUntilStart;delete m.startTurnAttackBonus;delete m.temporaryHealth;delete m.armorOnKill;delete m.drawOnAttackOwners;delete m.drawAfterFirstAttackOwners;delete m.tauntUntilStartOf;delete m.bonusSpellDamage;delete m.buffer;delete m.auraWindfury;delete m.auraCharge;delete m.auraRush;
         m.summonedTurn=s.turn;m.attacksMadeThisTurn=0;m.attacksRemaining=c.player===s.activePlayer&&(m.keywords.includes('charge')||m.keywords.includes('rush'))?(m.keywords.includes('windfury')?2:1):0;m.enteredOrder=s.nextEntryOrder??1;s.nextEntryOrder=m.enteredOrder+1;
         // Transformation replaces the temporary control enchantment; the new
         // minion stays on its current controller's side.
@@ -1198,7 +1213,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       }
       case 'grantPirateCoin':for(const m of p.board)m.pirateCoins=(m.pirateCoins??0)+1;break;
       case 'bindSelected':for(const c of ctx.chosenTargets??[])freeze(s,c,ctx.owner);break;
-      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
+      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))bind(s,c);break;
       case 'noEffect':break;
       case 'cancelEvent':ctx.canceled=true;break;
     }

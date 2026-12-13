@@ -4,6 +4,7 @@ import {keywords,keywordHelp} from './data.ts';
 const explanations={
   battlecry:['전투의 함성','이 카드를 손에서 내면 발동합니다.'],
   deathrattle:['죽음의 메아리','이 카드가 파괴될 때 발동합니다.'],
+  bind:['포박','빙결과 같은 기간 동안 공격할 수 없습니다. 포박은 빙결로 취급하지 않습니다.'],
   freeze:['빙결','대상의 다음 공격 기회를 한 번 막습니다.'],
   silence:['침묵','하수인의 능력과 부여된 효과를 제거합니다.'],
   spellPower:['주문 공격력','피해를 주는 주문의 피해가 증가합니다.'],
@@ -19,7 +20,7 @@ const explanations={
 type Term=Keyword|keyof typeof explanations;
 const terms=new Set<string>(Object.keys(keywords));
 const effectTerms:Readonly<Record<string,Term>>={
-  freeze:'freeze',freezeExistingDamage:'freeze',silence:'silence',grantSpellDamage:'spellPower',
+  bind:'bind',bindSelected:'freeze',freeze:'freeze',freezeExistingDamage:'freeze',silence:'silence',grantSpellDamage:'spellPower',
   overload:'overload',combo:'combo',transform:'transform',randomTransform:'transform',
   temporaryCharge:'charge',temporaryRush:'rush',temporaryStealth:'stealth',removeStealth:'stealth',
   limitedWindfury:'windfury',immuneThisTurn:'immune',heroImmuneThisTurn:'immune',
@@ -62,6 +63,7 @@ export function cardKeywordTerms(card:Card,minion?:Minion):Term[]{
     if(minion.auraRush)found.add('rush');
     if(minion.auraWindfury||minion.temporaryWindfury?.grant)found.add('windfury');
     if(minion.stealthUntilStartOf!==undefined)found.add('stealth');
+    if(minion.boundThroughTurn!==undefined)found.add('bind');
     if(minion.frozenThroughTurn!==undefined)found.add('freeze');
     if(minion.bonusSpellDamage)found.add('spellPower');
     if(minion.immuneThisTurn)found.add('immune');

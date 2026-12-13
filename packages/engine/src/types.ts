@@ -221,6 +221,7 @@ export interface Minion extends CardInstance {
   keywords?: Keyword[];
   silenced?: boolean;
   frozenThroughTurn?: number;
+  boundThroughTurn?: number;
   auraAttack?:number;
   auraHealth?:number;
   temporaryAttack?:number;
@@ -304,6 +305,7 @@ export interface Player {
   secretsActivated?:string[];
   lifetimeCardUses?:Record<string,number>;
   heroFrozenThroughTurn?: number;
+  heroBoundThroughTurn?: number;
   pendingOverload: number;
   lockedMana: number;
   cardsPlayedThisTurn: number;
@@ -427,6 +429,7 @@ export interface PublicPlayer {
   protectMinionsThisTurn?:boolean;
   nextSecretFree?:boolean;
   heroFrozenThroughTurn?: number;
+  heroBoundThroughTurn?: number;
   pendingOverload: number;
   lockedMana: number;
   cardsPlayedThisTurn: number;

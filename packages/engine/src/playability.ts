@@ -28,10 +28,10 @@ export function heroPowerReason(p:Pick<PublicPlayer,'heroClass'|'heroPowerDisabl
 }
 
 export function canAttackMinion(m:Minion,catalog:Catalog):boolean {
-  const d=catalog[m.cardId];return m.health>0&&m.attack>0&&m.attacksRemaining>0&&m.attackBlockedThrough===undefined&&m.frozenThroughTurn===undefined&&(m.silenced||d?.kind!=='minion'||!d.noAttack);
+  const d=catalog[m.cardId];return m.health>0&&m.attack>0&&m.attacksRemaining>0&&m.attackBlockedThrough===undefined&&m.frozenThroughTurn===undefined&&m.boundThroughTurn===undefined&&(m.silenced||d?.kind!=='minion'||!d.noAttack);
 }
 export function canAttackHero(p:PublicPlayer):boolean {
-  return p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined;
+  return p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined&&p.heroBoundThroughTurn===undefined;
 }
 
 /** Only the player's public view is used. No opponent hand or deck is needed. */

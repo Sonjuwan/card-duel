@@ -15,8 +15,8 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   if(s.pendingChoice)return s.pendingChoice.owner===actor?s.pendingChoice.cards.map(c=>({type:'chooseDeckCard',instanceId:c.instanceId})):[];
   const list:Action[]=[];
   const attackTargets:Target[]=[{kind:'hero',player:enemy},...s.players[enemy].board.filter(m=>!hasKeyword(m,'stealth')).map(m=>({kind:'minion' as const,instanceId:m.instanceId}))];
-  for(const a of p.board)if(a.attacksRemaining>0&&a.attack>0&&a.attackBlockedThrough===undefined&&a.frozenThroughTurn===undefined&&(a.silenced||!(s.catalog[a.cardId].kind==='minion'&&(s.catalog[a.cardId] as import('./types.ts').MinionCard).noAttack)))for(const target of attackTargets)if(target.kind==='minion'||canAttackHeroOnEntry(a,s.turn))list.push({type:'attack',attackerId:a.instanceId,target});
-  if(p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined)for(const target of attackTargets)list.push({type:'heroAttack',target});
+  for(const a of p.board)if(a.attacksRemaining>0&&a.attack>0&&a.attackBlockedThrough===undefined&&a.frozenThroughTurn===undefined&&a.boundThroughTurn===undefined&&(a.silenced||!(s.catalog[a.cardId].kind==='minion'&&(s.catalog[a.cardId] as import('./types.ts').MinionCard).noAttack)))for(const target of attackTargets)if(target.kind==='minion'||canAttackHeroOnEntry(a,s.turn))list.push({type:'attack',attackerId:a.instanceId,target});
+  if(p.heroAttacksRemaining>0&&p.heroAttack+(p.weapon?.attack??0)>0&&p.heroFrozenThroughTurn===undefined&&p.heroBoundThroughTurn===undefined)for(const target of attackTargets)list.push({type:'heroAttack',target});
   function addCardActions(card:Card,instanceId:string,position:number|undefined,choice?:number){
     if(card.kind==='minion'&&card.maxBattlecryTargets){
       const legal=availableTargets(s,actor,card.multiBattlecryTargetRule??'enemyCharacter').sort((a,b)=>{

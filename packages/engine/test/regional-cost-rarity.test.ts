@@ -193,9 +193,9 @@ test('D485 four missiles can kill their source and continue resolving',()=>{
   assert.ok(found);
 });
 
-test('candidate neutral patch preserves all historical collectible IDs and adds five approved starting cards',()=>{
+test('candidate neutral patch preserves all historical collectible IDs and adds six approved starting cards',()=>{
   const next=new CardStore().read('v0.43.0.json').catalog;
-  assert.equal(new Set(roster.cardIds).size,408);
+  assert.equal(new Set(roster.cardIds).size,409);
   assert.ok(historicalIds.every(id=>roster.cardIds.includes(id)));
   const additions=roster.cardIds.filter(id=>!historicalIds.includes(id));
   for(const id of additions){
@@ -205,4 +205,24 @@ test('candidate neutral patch preserves all historical collectible IDs and adds 
   assert.deepEqual([next.wr1_reed_rope.cost,next.wr1_logbridge_sentry.cost],[1,1]);
   assert.equal(next.wr1_reed_rope.kind==='minion'&&next.wr1_reed_rope.health,3);
   assert.equal(next.wr1_logbridge_sentry.kind==='minion'&&next.wr1_logbridge_sentry.health,3);
+});
+
+test('D481 bound minions cannot attack, but Ice Lance still freezes them on its first hit',()=>{
+  const state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[unit('enemy',2)];
+  const bound=play(state,'tower_mage',{target:minion('enemy')});
+  assert.equal(bound.players[1].board[0].boundThroughTurn,bound.turn+1);
+  assert.equal(bound.players[1].board[0].frozenThroughTurn,undefined);
+  bound.players[0].mana=8;
+  const rebound=play(bound,'tower_mage',{target:minion('enemy')});
+  assert.equal(rebound.players[1].board[0].boundThroughTurn,bound.turn+1);
+  const resumed=JSON.parse(JSON.stringify(bound)) as typeof bound;
+  const opponentTurn=applyAction(resumed,0,pass);
+  assert.throws(()=>applyAction(opponentTurn,1,{type:'attack',attackerId:'enemy',target:hero(0)}),/포박/);
+  assert.equal(applyAction(opponentTurn,1,pass).players[1].board[0].boundThroughTurn,undefined);
+  const frozen=play(rebound,'ice_lance',{target:minion('enemy')});
+  assert.equal(frozen.players[1].board[0].health,10);
+  assert.equal(frozen.players[1].board[0].frozenThroughTurn,frozen.turn+1);
+  assert.equal(play(frozen,'ice_lance',{target:minion('enemy')}).players[1].board[0].health,6);
 });

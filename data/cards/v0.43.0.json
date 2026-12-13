@@ -2809,17 +2809,16 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 3,
+    "cost": 2,
     "attack": 2,
-    "health": 4,
+    "health": 2,
     "tribe": "none",
-    "description": "전투의 함성: 적 하수인 하나의 공격력을 2 낮춥니다.",
-    "targetRule": "enemyMinion",
+    "description": "전투의 함성: 공격력이 2 이하인 적 하수인 하나를 포박합니다.",
+    "targetRule": "enemyAttackAtMost2Minion",
     "battlecry": [
       {
-        "kind": "reducePermanentAttack",
-        "target": "chosen",
-        "amount": 2
+        "kind": "bind",
+        "target": "chosen"
       }
     ]
   },
@@ -13155,5 +13154,24 @@
         "amount": 2
       }
     ]
+  },
+  {
+    "id": "wr1_chainbridge_gatekeeper",
+    "name": "사슬교 문지기",
+    "class": "neutral",
+    "rarity": "basic",
+    "kind": "minion",
+    "cost": 8,
+    "attack": 7,
+    "health": 8,
+    "description": "전투의 함성: 공격력이 5 이상인 적 하수인 하나를 포박합니다.",
+    "targetRule": "highAttackEnemyMinion",
+    "battlecry": [
+      {
+        "kind": "bind",
+        "target": "chosen"
+      }
+    ],
+    "tribe": "none"
   }
 ]

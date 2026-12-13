@@ -409,7 +409,8 @@
     "wr1_hillside_goat",
     "wr1_pasture_herder",
     "wr1_charcoal_kiln_warden",
-    "wr1_avalanche_waker"
+    "wr1_avalanche_waker",
+    "wr1_chainbridge_gatekeeper"
   ],
   "retiredCardIds": [
     "nozdormu"

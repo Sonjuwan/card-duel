@@ -853,6 +853,7 @@ function attack(s:GameState,id:PlayerId,attackerId:unknown,target:unknown):void 
   requireRule(a&&a.attacksRemaining>0&&a.attack>0&&(a.silenced||!(s.catalog[a.cardId].kind==='minion'&&(s.catalog[a.cardId] as import('./types.ts').MinionCard).noAttack)), '공격할 수 없는 하수인입니다.');
   requireRule(a.attackBlockedThrough===undefined||a.attackBlockedThrough<s.turn,'일시적으로 공격할 수 없는 하수인입니다.');
   requireRule(a.frozenThroughTurn===undefined,'빙결된 하수인은 공격할 수 없습니다.');
+  requireRule(a.boundThroughTurn===undefined,'포박된 하수인은 공격할 수 없습니다.');
   let d=attackTarget(s,id,target);
   requireRule(d.kind!=='hero'||canAttackHeroOnEntry(a,s.turn),'속공 또는 임시 질풍 제한으로 지금은 적 하수인만 공격할 수 있습니다.');
   const source:Character={kind:'minion',player:id,minion:a};
@@ -900,6 +901,7 @@ function heroAttack(s:GameState,id:PlayerId,target:unknown):void {
   const p=s.players[id];
   requireRule(p.heroAttacksRemaining>0&&(p.heroAttacksMadeThisTurn??0)<heroAttackLimit(s,id)&&p.heroAttack+(p.weapon?.attack??0)>0,'영웅이 공격할 수 없습니다.');
   requireRule(p.heroFrozenThroughTurn===undefined,'빙결된 영웅은 공격할 수 없습니다.');
+  requireRule(p.heroBoundThroughTurn===undefined,'포박된 영웅은 공격할 수 없습니다.');
   let d=attackTarget(s,id,target);const source=hero(id);p.heroAttacksRemaining--;p.heroAttacksMadeThisTurn=(p.heroAttacksMadeThisTurn??0)+1;
   const attackWeapon=p.weapon?.cardId?s.catalog[p.weapon.cardId]:undefined;
   const hadImmunity=p.heroImmuneThisTurn;let immune=false,contacted=false;
@@ -1044,7 +1046,8 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
         }
         if(p.weapon?.temporaryAttack){p.weapon.attack-=p.weapon.temporaryAttack;delete p.weapon.temporaryAttack;}
         if(p.heroFrozenThroughTurn!==undefined&&p.heroFrozenThroughTurn<=s.turn)delete p.heroFrozenThroughTurn;
-        for(const m of p.board){if(m.frozenThroughTurn!==undefined&&m.frozenThroughTurn<=s.turn)delete m.frozenThroughTurn;if(m.attackBlockedThrough!==undefined&&m.attackBlockedThrough<=s.turn)delete m.attackBlockedThrough;}
+        if(p.heroBoundThroughTurn!==undefined&&p.heroBoundThroughTurn<=s.turn)delete p.heroBoundThroughTurn;
+        for(const m of p.board){if(m.frozenThroughTurn!==undefined&&m.frozenThroughTurn<=s.turn)delete m.frozenThroughTurn;if(m.boundThroughTurn!==undefined&&m.boundThroughTurn<=s.turn)delete m.boundThroughTurn;if(m.attackBlockedThrough!==undefined&&m.attackBlockedThrough<=s.turn)delete m.attackBlockedThrough;}
         if(s.phase==='playing')returnTemporaryControl(s,actor);
         if(s.phase==='playing')startTurn(s, other(actor));break;
       }
@@ -1055,7 +1058,7 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
   return s;
 }
 function publicPlayer(p: Player): PublicPlayer {
-  return { ...(p.heroPowerDisabled?{heroPowerDisabled:true as const}:{}), heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,...(p.customPower?{customPower:structuredClone(p.customPower)}:{}),...(p.generationPool?{generationPool:[...p.generationPool]}:{}),shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,halfNextSpell:p.halfNextSpell,highestSpellBaseCost:p.highestSpellBaseCost,friendlyDeathsByTribe:p.friendlyDeathsByTribe?{...p.friendlyDeathsByTribe}:undefined,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
+  return { ...(p.heroPowerDisabled?{heroPowerDisabled:true as const}:{}), heroClass: p.heroClass, health: p.health, mana: p.mana, maxMana: p.maxMana, armor:p.armor,heroAttack:p.heroAttack,heroAttacksRemaining:p.heroAttacksRemaining,heroAttacksMadeThisTurn:p.heroAttacksMadeThisTurn,heroPowerUsed:p.heroPowerUsed,heroImmuneThisTurn:p.heroImmuneThisTurn,shadowformLevel:p.shadowformLevel,...(p.customPower?{customPower:structuredClone(p.customPower)}:{}),...(p.generationPool?{generationPool:[...p.generationPool]}:{}),shadowformT1100:p.shadowformT1100,heroForm:p.heroForm,maxHealth:p.maxHealth,freeSpellsThisTurn:p.freeSpellsThisTurn,freeSpellsNextTurn:p.freeSpellsNextTurn,nextSpellDiscount:p.nextSpellDiscount,halfNextSpell:p.halfNextSpell,highestSpellBaseCost:p.highestSpellBaseCost,friendlyDeathsByTribe:p.friendlyDeathsByTribe?{...p.friendlyDeathsByTribe}:undefined,protectMinionsThisTurn:p.protectMinionsThisTurn,nextSecretFree:p.nextSecretFree,heroFrozenThroughTurn:p.heroFrozenThroughTurn,heroBoundThroughTurn:p.heroBoundThroughTurn,pendingOverload:p.pendingOverload,lockedMana:p.lockedMana,cardsPlayedThisTurn:p.cardsPlayedThisTurn,minionsPlayedThisTurn:p.minionsPlayedThisTurn,
     ...(p.lastElementalPlayTurn!==undefined?{lastElementalPlayTurn:p.lastElementalPlayTurn}:{}),
     ...(p.elementalStreak!==undefined?{elementalStreak:p.elementalStreak}:{}),
     ...(p.printedSpellsThisTurn?{printedSpellsThisTurn:[...p.printedSpellsThisTurn]}:{}),

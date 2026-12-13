@@ -112,6 +112,7 @@ export function minionTags(m:Minion):string[]{return [
   ...(m.stealthUntilStartOf!==undefined?['임시 은신']:[]),
   ...(m.drawOnAttackOwners?.length?['공격 시 드로우']:[]),
   ...(m.deathrattleSummons?.length?['소환 죽음의 메아리']:[]),
+  ...(m.boundThroughTurn!==undefined?['포박']:[]),
   ...(m.frozenThroughTurn!==undefined?['빙결']:[]),
   ...(m.attackBlockedThrough!==undefined?['일시적 공격 불가']:[]),
   ...(m.immuneThisTurn?['면역']:[]),
@@ -175,7 +176,7 @@ export function BattleMinion({card,minion,catalog,ownTurn,turn,enabled=false,rea
   const tags=minionTags(minion);
   if(traits.death&&!minion.deathrattleSummons?.length)tags.push('죽음의 메아리');
   if(traits.enrage)tags.push('격노 활성');
-  const status=minion.frozenThroughTurn!==undefined?'빙결':card.kind==='minion'&&card.noAttack&&!minion.silenced?'공격 불가':ownTurn&&canAttackMinion(minion,catalog)?`공격 가능 ${minion.attacksRemaining}회`:'대기';
+  const status=minion.frozenThroughTurn!==undefined?'빙결':minion.boundThroughTurn!==undefined?'포박':card.kind==='minion'&&card.noAttack&&!minion.silenced?'공격 불가':ownTurn&&canAttackMinion(minion,catalog)?`공격 가능 ${minion.attacksRemaining}회`:'대기';
   const attackTone=card.kind==='minion'?statTone(minion.attack,card.attack):'normal';
   const healthTone=minion.health<minion.maxHealth?'reduced':card.kind==='minion'?statTone(minion.maxHealth,card.health):'normal';
   const info={card,minion};const hover=useCardHover(info,BATTLE_HOLD_DELAY,!targeted);
@@ -194,6 +195,7 @@ export function BattleMinion({card,minion,catalog,ownTurn,turn,enabled=false,rea
     <span className="minion-status-icons" aria-hidden="true">
       {shield&&<MinionMark id="shield" glyph="ward"/>}
       {frozen&&<MinionMark id="frost" glyph="frost"/>}
+      {minion.boundThroughTurn!==undefined&&<i data-minion-status="bind">포박</i>}
       {stealth&&<MinionMark id="stealth" glyph="veil"/>}
       {wind&&<MinionMark id="wind" glyph="wind" count={ownTurn?remainingAttacks:undefined}/>}
       {charge&&<MinionMark id="charge" glyph="charge"/>}
@@ -219,7 +221,7 @@ export function HeroPortrait({player,label,portrait,instructor=false,suppressImm
     {attack>0&&<span className="stat stat-attack hero-attack">{attack}</span>}
     {player.armor>0&&<span className="hero-armor"><Sigil kind="shield"/>{player.armor}</span>}
     <span className={`stat stat-health hero-health${player.health<(player.maxHealth??30)?' damaged':''}`}>{player.health}</span>
-    {player.heroFrozenThroughTurn!==undefined&&<span className="hero-freeze">빙결</span>}{player.heroImmuneThisTurn&&!suppressImmune&&<span className="hero-freeze hero-immune">면역</span>}{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
+    {player.heroFrozenThroughTurn!==undefined&&<span className="hero-freeze">빙결</span>}{player.heroBoundThroughTurn!==undefined&&<span className="hero-freeze">포박</span>}{player.heroImmuneThisTurn&&!suppressImmune&&<span className="hero-freeze hero-immune">면역</span>}{delta!==0&&<span className={`motion-delta ${delta<0?'damage':'heal'}`} aria-hidden="true">{delta>0?'+':''}{delta}</span>}
   </button>;
 }
 export function HeroPower({player,onClick,enabled=false,ready=false,selected=false,reason,sourceId,onDragStart,onDragEnd}:Interactive&{player:PublicPlayer;reason?:string}){
