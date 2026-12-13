@@ -316,6 +316,7 @@ function destroyTimed(s:GameState,m:Minion,owner:PlayerId){
   if(observingCombat(s)&&m.health>0)markMortal(s,m,{owner,source:'spell'});
   m.health=0;
 }
+const attackProtection=new WeakMap<Minion,{immune:boolean;reduction:number}>();
 function damage(s:GameState,target:Character,amount:number,resolver?:Resolver,cause?:CombatCause,combat=false):number {
   if(amount<=0)return 0;
   if(target.kind==='hero'){
@@ -337,7 +338,12 @@ function damage(s:GameState,target:Character,amount:number,resolver?:Resolver,ca
   } else {
     const m=target.minion;
     if(m.health<=0)return 0;
-    if(m.immuneThisTurn){emitVisualBoundary(s,{kind:'prevented',side:target.player,target:visualTarget(target),reason:'immune'});return 0;}
+    const protection=attackProtection.get(m);
+    if(m.immuneThisTurn||protection?.immune){emitVisualBoundary(s,{kind:'prevented',side:target.player,target:visualTarget(target),reason:'immune'});return 0;}
+    if(protection?.reduction){
+      amount=Math.max(0,amount-protection.reduction);
+      if(amount===0){emitVisualBoundary(s,{kind:'prevented',side:target.player,target:visualTarget(target),reason:'buffer'});return 0;}
+    }
     if(hasKeyword(m,'divineShield')){m.keywords=m.keywords!.filter(k=>k!=='divineShield');log(s,target.player,`${s.catalog[m.cardId].name} 천상의 보호막 소모`);emitVisual(s,{kind:'shield',target:visualTarget(target),side:target.player});return 0;}
     const card=s.catalog[m.cardId];
     if(combat&&card.kind==='minion'&&card.tribe==='mech'){
@@ -779,7 +785,7 @@ function playCard(s: GameState, id: PlayerId, instanceId: unknown, target:unknow
         destroyTimed(s,chosen.minion,id);
         resolution(s).settle();
         if(s.phase!=='playing')break;
-        if(slot!==undefined)slot=Math.min(boardSize(s,id),slot> sacrificed?slot-1:slot);
+        if(slot!==undefined)slot=Math.min(boardSize(s,id),slot>sacrificed?slot-1:slot);
         requireRule(boardSize(s,id)<RULES.maxBoard,'희생 후 하수인을 배치할 자리가 없습니다.');
       }
       const m=summon(s,id,def.id,card,undefined,slot)!;
@@ -851,7 +857,7 @@ function awardPirateLoot(s:GameState,source:Character,ops:Resolver):void {
   }
   if(effects.length)resolveEffects(s,effects,{owner,source,combatSource:'card'},{...ops,settle:()=>{}});
 }
-function combat(s:GameState,attacker:Character,defender:Character,attackValue:number,source:CombatSource,onContact:()=>void,protectAttacker=false):boolean {
+function combat(s:GameState,attacker:Character,defender:Character,attackValue:number,source:CombatSource,onContact:()=>void):boolean {
   onContact();
   emitVisual(s,{kind:'combat',target:visualTarget(defender),side:defender.player});
   const heroTotal=defender.kind==='hero'?s.players[defender.player].health+s.players[defender.player].armor:undefined;
@@ -864,7 +870,7 @@ function combat(s:GameState,attacker:Character,defender:Character,attackValue:nu
     emitCombat(s,{kind:'attack',...cause,target:defender.kind,tribe:card?.kind==='minion'?card.tribe:undefined});
   }
   const ops=resolution(s),dealt=ops.damage(defender,attackValue,cause,true);let returned=0;
-  if(retaliation>0){if(defender.kind==='minion'){defender.minion.keywords=defender.minion.keywords?.filter(k=>k!=='stealth');delete defender.minion.stealthUntilStartOf;}const def=attacker.kind==='minion'&&!attacker.minion.silenced?s.catalog[attacker.minion.cardId]:undefined;returned=ops.damage(attacker,protectAttacker?0:Math.max(0,retaliation-(def?.kind==='minion'?def.attackingDamageReduction??0:0)),undefined,true);}
+  if(retaliation>0){if(defender.kind==='minion'){defender.minion.keywords=defender.minion.keywords?.filter(k=>k!=='stealth');delete defender.minion.stealthUntilStartOf;}returned=ops.damage(attacker,retaliation,undefined,true);}
   emitVisualBoundary(s,{kind:'combatResolved'});
   const weaponId=s.players[attacker.player].weapon?.cardId;
   const attackerLifesteal=attacker.kind==='minion'
@@ -889,7 +895,7 @@ function combat(s:GameState,attacker:Character,defender:Character,attackValue:nu
   if(defender.kind==='hero'&&attacker.kind==='minion'&&s.phase==='playing'){
     for(const shield of s.players[defender.player].board)if(shield.cardId===pirateTrialId('deck_shield')&&!shield.silenced&&s.catalog[pirateTrialId('grappling_hooks')]?.kind!=='secret'){shield.health++;shield.maxHealth++;}
   }
-  if(defender.kind==='hero'&&heroTotal!>s.players[defender.player].health+s.players[defender.player].armor&&s.phase==='playing'&&defender.player!==s.activePlayer)triggerSecrets(s,defender.player,'friendlyHeroCombatDamage',defender,attacker);
+  if(defender.kind==='hero'&&heroTotal!==undefined&&heroTotal>s.players[defender.player].health+s.players[defender.player].armor&&s.phase==='playing'&&defender.player!==s.activePlayer)triggerSecrets(s,defender.player,'friendlyHeroCombatDamage',defender,attacker);
   if(defender.kind==='hero'&&attacker.kind==='minion'&&s.phase==='playing'&&defender.player!==s.activePlayer)triggerSecrets(s,defender.player,'enemyMinionAttackedHero',defender,attacker);
   return killed;
 }
@@ -904,6 +910,16 @@ function attack(s:GameState,id:PlayerId,attackerId:unknown,target:unknown):void 
   const source:Character={kind:'minion',player:id,minion:a};
   a.attacksRemaining--;a.attacksMadeThisTurn=(a.attacksMadeThisTurn??0)+1;a.keywords=a.keywords?.filter(k=>k!=='stealth');
   delete a.stealthUntilStartOf;
+  let immune=false;
+  for(const ally of s.players[id].board){
+    const guard=s.catalog[ally.cardId];
+    if(ally===a||ally.health<=0||ally.silenced||ally.protectedAttackTurn===s.turn||guard.kind!=='minion'||!guard.protectFirstOtherAttacker)continue;
+    ally.protectedAttackTurn=s.turn;
+    immune=true;
+  }
+  const attacker=s.catalog[a.cardId];
+  const reduction=attacker.kind==='minion'&&!a.silenced?attacker.attackingDamageReduction??0:0;
+  if(immune||reduction)attackProtection.set(a,{immune,reduction});
   let contacted=false;
   try{
   const attackEvent={target:d};if(triggerSecrets(s,other(id),'enemyAttackAny',d,source,attackEvent))return;d=attackEvent.target;
@@ -923,14 +939,7 @@ function attack(s:GameState,id:PlayerId,attackerId:unknown,target:unknown):void 
       a.usedUnstealthedMinionAttackBonus=true;
     }
     const prey=d.kind==='minion'&&d.minion.preyMark?.owner===id&&d.minion.preyMark.turn===s.turn&&def.kind==='minion'&&(def.tribe==='beast'||def.tribe==='mech');
-    let protectedAttack=false;
-    for(const ally of s.players[id].board){
-      const guard=s.catalog[ally.cardId];
-      if(ally===a||ally.health<=0||ally.silenced||ally.protectedAttackTurn===s.turn||guard.kind!=='minion'||!guard.protectFirstOtherAttacker)continue;
-      ally.protectedAttackTurn=s.turn;
-      protectedAttack=true;
-    }
-    const killed=combat(s,source,d,prey?attackValue*2:attackValue,'minion',()=>{contacted=true;},protectedAttack);
+    const killed=combat(s,source,d,prey?attackValue*2:attackValue,'minion',()=>{contacted=true;});
     if(prey&&killed&&s.phase==='playing'){const ops=resolution(s);ops.draw(id);ops.settle();if(s.phase==='playing'){ops.draw(id);ops.settle();}}
     if(killed&&a.armorOnKill?.turn===s.turn&&s.phase==='playing'){const ops=resolution(s);ops.armor(id,a.armorOnKill.amount);ops.settle();}
     if(a.attacksMadeThisTurn===1&&s.phase==='playing')for(const owner of a.drawAfterFirstAttackOwners??[])if(owner===id&&s.phase==='playing')draw(s,owner);
@@ -939,7 +948,7 @@ function attack(s:GameState,id:PlayerId,attackerId:unknown,target:unknown):void 
     }
     if(s.phase==='playing'){const ops=resolution(s);if(killed)ops.event({kind:'minionKilled',owner:id,target:source,attackTarget:d});ops.event({kind:'minionAttacked',owner:id,target:source,attackTarget:d});ops.settle();}
   }}
-  }finally{if(!contacted)emitVisualBoundary(s,{kind:'attackCanceled'});}
+  }finally{attackProtection.delete(a);if(!contacted)emitVisualBoundary(s,{kind:'attackCanceled'});}
 }
 function heroAttackLimit(s:GameState,id:PlayerId):number {const w=s.players[id].weapon,def=w?.cardId?s.catalog[w.cardId]:undefined;return def?.kind==='weapon'&&def.windfury?2:1;}
 function weaponEffects(s:GameState,owner:PlayerId,cardId:string,effects:Effect[],resolver?:Resolver){
