@@ -9,7 +9,7 @@ import {unknownEffectFields,unknownConditionFields} from './card-schema.ts';
 
 export const TARGET_RULES = ['anyCharacter','enemyCharacter','friendlyCharacter','anyHero','anyMinion','enemyMinion','friendlyMinion','damagedMinion','enemyDamagedMinion','undamagedMinion','lowAttackEnemyMinion','highAttackEnemyMinion','lowAttackMinion','highAttackMinion','friendlyBeastMinion','demonMinion','attackAtLeast7Minion','enemyAttackAtMost2Minion','murlocMinion','tauntMinion','enemyTauntMinion','enemyUndamagedMinion','friendlyMechMinion','friendlyTauntOrMechMinion','friendlyLargeMechMinion','friendlyDemonOrUndeadMinion','enemyGiantMinion','enemyWeakPointMinion','enemyHighAttackMinion','enemyMurlocMinion','friendlySmallMinion','friendlyLargeMinion','friendlyDamagedMinion','friendlyAdjacentMinion'] as const;
 export const KEYWORDS = ['taunt','charge','rush','divineShield','windfury','stealth','poisonous','lifesteal'] as const;
-const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHero','friendlyMinions','enemyMinions','damagedEnemyMinions','allMinions','otherMinions','allCharacters','friendlyCharacters','enemyCharacters','otherCharacters','randomEnemy','randomCharacter','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomEnemyMinion','eventTarget','eventAttacker','adjacent','chosenAndAdjacent','randomLowAttackEnemyMinion','otherFriendlyMinions','randomMinion','randomOtherMinion','randomDamagedCharacter','damagedOtherFriendlyMinions','lowestDamagedFriendlyCharacter','lowestOtherFriendlyMinion','lowestFriendlyMinion','damagedOtherMinions','highestEnemyMinion','adjacentToChosen','lowestAttackEnemyMinion','strictLowestHealthHero'];
+const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHero','friendlyMinions','damagedFriendlyMinions','enemyMinions','damagedEnemyMinions','allMinions','otherMinions','allCharacters','friendlyCharacters','enemyCharacters','otherCharacters','randomEnemy','randomCharacter','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomEnemyMinion','eventTarget','eventAttacker','adjacent','chosenAndAdjacent','randomLowAttackEnemyMinion','otherFriendlyMinions','randomMinion','randomOtherMinion','randomDamagedCharacter','damagedOtherFriendlyMinions','lowestDamagedFriendlyCharacter','lowestOtherFriendlyMinion','lowestFriendlyMinion','damagedOtherMinions','highestEnemyMinion','adjacentToChosen','lowestAttackEnemyMinion','strictLowestHealthHero'];
 /** A transient death-wave snapshot: each original board slot remembers its replacements. */
 export interface DeathSlot { minion:Minion; replacements:Minion[] }
 export interface DeathPlacement { slots:DeathSlot[]; index:number }
@@ -207,7 +207,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       if(e.kind==='damage')requireRule((e.damagedBonus===undefined||integer(e.damagedBonus,1,20))&&(e.shieldCountBonus===undefined||typeof e.shieldCountBonus==='boolean')&&(e.summonOnKill===undefined||typeof e.summonOnKill==='string'&&catalog[e.summonOnKill]?.kind==='minion'),'잘못된 추가 피해 또는 소환 설정');
       if(e.kind==='damage')requireRule([e.frozenBonus,e.resonanceBonusCap,e.fallbackHeroAmount].every(v=>v===undefined||integer(v,1,20)),'잘못된 조건부 피해');
       if(e.kind==='damage')requireRule(e.per===undefined||['friendlyDeaths','lockedMana','partMastery'].some(k=>k===e.per),'잘못된 피해 배율');
-      if(e.kind==='heal')requireRule(e.per===undefined||['partMastery','otherFriendlyShields'].some(k=>k===e.per),'잘못된 회복 배율');
+      if(e.kind==='heal')requireRule(e.per===undefined||['partMastery','otherFriendlyShields','remainingMana'].some(k=>k===e.per),'잘못된 회복 배율');
       if(e.kind==='damage'&&e.amountMax!==undefined)requireRule(integer(e.amountMax,e.amount as number,100),'무작위 피해 범위가 잘못됐습니다.');
       if(e.kind==='damage'&&e.bonusIfTribe!==undefined){const bonus=e.bonusIfTribe;requireRule(record(bonus)&&TRIBES.some(t=>t===bonus.tribe)&&integer(bonus.amount,1,100),'잘못된 종족 추가 피해');}
       if(e.kind==='damage'&&e.bonusIfHeroHealthAtMost!==undefined){const bonus=e.bonusIfHeroHealthAtMost;requireRule(record(bonus)&&integer(bonus.health,1,30)&&integer(bonus.amount,1,100),'잘못된 생명력 조건 추가 피해');}
@@ -351,7 +351,7 @@ function select(s:GameState,ctx:EffectContext,selector:Selector,tribe?:Tribe,fil
     }
     case 'friendlyHero':list=[hero(ally)];break;
     case 'enemyHero':list=[hero(enemy)];break;
-    case 'friendlyMinions':case 'lowestFriendlyMinion':case 'randomFriendlyMinion':list=minions(s,ally);break;
+    case 'damagedFriendlyMinions':case 'friendlyMinions':case 'lowestFriendlyMinion':case 'randomFriendlyMinion':list=minions(s,ally);break;
     case 'damagedOtherFriendlyMinions':case 'otherFriendlyMinions':case 'lowestOtherFriendlyMinion':case 'randomOtherFriendlyMinion':list=minions(s,ally).filter(c=>ctx.source?.kind!=='minion'||c.kind!=='minion'||ctx.source.minion!==c.minion);break;
     case 'lowestDamagedFriendlyCharacter':case 'randomDamagedFriendlyCharacter':case 'randomDamagedCharacter':list=(selector==='randomDamagedCharacter'?[hero(ally),hero(enemy),...minions(s,ally),...minions(s,enemy)]:[hero(ally),...minions(s,ally)]).filter(c=>c.kind==='hero'?s.players[c.player].health<(s.players[c.player].maxHealth??RULES.heroHealth):c.minion.health<c.minion.maxHealth);break;
     case 'randomLowAttackEnemyMinion':list=minions(s,enemy).filter(c=>c.kind==='minion'&&c.minion.attack<=2);break;
@@ -377,7 +377,7 @@ function select(s:GameState,ctx:EffectContext,selector:Selector,tribe?:Tribe,fil
   if(filter?.maxCost!==undefined)list=list.filter(c=>c.kind==='minion'&&s.catalog[c.minion.cardId].cost<=filter.maxCost!);
   if(filter?.maxAttack!==undefined)list=list.filter(c=>c.kind==='minion'&&c.minion.attack<=filter.maxAttack!);
   if(filter?.minHealth!==undefined)list=list.filter(c=>c.kind==='minion'&&c.minion.health>=filter.minHealth!);
-  if(selector==='damagedOtherFriendlyMinions'||selector==='damagedOtherMinions')list=list.filter(c=>c.kind==='minion'&&c.minion.health<c.minion.maxHealth);
+  if(selector==='damagedFriendlyMinions'||selector==='damagedOtherFriendlyMinions'||selector==='damagedOtherMinions')list=list.filter(c=>c.kind==='minion'&&c.minion.health<c.minion.maxHealth);
   if((selector.startsWith('lowest')||selector==='highestEnemyMinion')&&list.length){
     const value=(c:Character)=>c.kind==='hero'?s.players[c.player].health:selector==='lowestAttackEnemyMinion'?c.minion.attack:c.minion.health;
     const extreme=(selector==='highestEnemyMinion'?Math.max:Math.min)(...list.map(value));list=list.filter(c=>value(c)===extreme);
@@ -693,8 +693,9 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         lastHeal=0;lastHealedCharacters=0;
         for(const c of select(s,ctx,e.target,e.tribe,e)){
           const status=c.kind==='hero'?s.players[c.player]:c.minion,missing=(status.maxHealth??RULES.heroHealth)-status.health;
-          const units=e.kind==='heal'?(e.per==='partMastery'?partMastery():e.per==='otherFriendlyShields'?otherShields():1):1;
+          const units=e.kind==='heal'?(e.per==='partMastery'?partMastery():e.per==='otherFriendlyShields'?otherShields():e.per==='remainingMana'?p.mana:1):1;
           const n=e.kind==='heal'?e.amount*units+(e.bonusIf&&matchesCondition(e.bonusIf.condition)?e.bonusIf.amount:0):missing;
+          if(n===0)continue;
           if(invert||enemyInvert&&c.player!==ctx.owner)dealDamage(c,n+(ctx.spellDamage??0));
           else{
             const before=status.health;ops.heal(c,n*(ctx.spellPowerMultiplier??1),ctx.owner);const healed=status.health-before;

@@ -268,3 +268,39 @@ test('Five approved regional candidates use their latest printed stats and resol
   assert.deepEqual(state.players[0].board.map(m=>m.cardId),['draft_neutral_6']);
   assert.equal(state.players[1].board[0].instanceId,'enemy');
 });
+
+test('T230 approved defensive cards resolve against the right player, hand, and board',()=>{
+  const next=new CardStore().read('v0.43.0.json').catalog;
+  let state=ready();
+  state.catalog=next;
+  state.players[0].health=18;
+  state=play(state,'draft_neutral_22');
+  assert.equal(state.players[0].mana,9);
+  state=applyAction(state,0,pass);
+  assert.equal(state.players[0].health,27);
+
+  state=ready();
+  state.catalog=next;
+  state.players[0].board=[{...unit('hurt'),health:5},unit('healthy')];
+  state.players[1].board=[{...unit('enemy'),health:5}];
+  state=play(state,'draft_neutral_56');
+  assert.ok(state.players[0].board[0].keywords?.includes('divineShield'));
+  assert.ok(!state.players[0].board[1].keywords?.includes('divineShield'));
+  assert.ok(!state.players[1].board[0].keywords?.includes('divineShield'));
+
+  state.players[0].mana=8;
+  state=play(state,'draft_neutral_66');
+  assert.equal(state.players[1].board[0].health,3);
+  assert.equal(state.players[0].board[0].health,5);
+
+  state=ready();
+  state.catalog=next;
+  state.players[0].hand=[{cardId:'wolf',instanceId:'hand-wolf'}];
+  state.players[1].board=[unit('attacker')];
+  state=play(state,'draft_neutral_20');
+  const shard=state.players[0].board[0];
+  state=applyAction(state,0,pass);
+  state.players[1].board[0].attacksRemaining=1;
+  state=applyAction(state,1,{type:'attack',attackerId:'attacker',target:minion(shard.instanceId)});
+  assert.ok(state.players[0].hand[0].handKeywords?.includes('divineShield'));
+});

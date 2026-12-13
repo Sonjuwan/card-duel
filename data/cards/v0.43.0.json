@@ -13288,5 +13288,82 @@
         "target": "otherFriendlyMinions"
       }
     ]
+  },
+  {
+    "id": "draft_neutral_20",
+    "name": "봉인의 파편",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 1,
+    "attack": 0,
+    "health": 2,
+    "tribe": "elemental",
+    "description": "죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여",
+    "deathrattle": [
+      {
+        "kind": "modifyHandMinions",
+        "keyword": "divineShield",
+        "randomOne": true
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_66",
+    "name": "고대의 폭풍룡",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 8,
+    "attack": 6,
+    "health": 7,
+    "tribe": "dragon",
+    "description": "전투의 함성: 모든 적 하수인에게 피해 2.",
+    "battlecry": [
+      {
+        "kind": "damage",
+        "target": "enemyMinions",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_22",
+    "name": "순례자 아르넨",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 1,
+    "attack": 1,
+    "health": 3,
+    "tribe": "none",
+    "description": "내 턴이 끝날 때 남은 마나만큼 내 영웅의 생명력을 회복합니다.",
+    "endTurn": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 1,
+        "per": "remainingMana"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_56",
+    "name": "왕국의 구원자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 7,
+    "attack": 6,
+    "health": 7,
+    "tribe": "none",
+    "description": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여.",
+    "battlecry": [
+      {
+        "kind": "giveKeyword",
+        "target": "damagedFriendlyMinions",
+        "keyword": "divineShield"
+      }
+    ]
   }
 ]
