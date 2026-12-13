@@ -1,0 +1,45 @@
+{
+  "designBasis": "e56cb14",
+  "release": "v0.412.0",
+  "cards": "v0.41.0",
+  "source": "a234a6a",
+  "publicCollectibles": {
+    "neutral": 178,
+    "class": 225,
+    "total": 403
+  },
+  "designTarget": {
+    "existingNeutral": 195,
+    "existingClass": 225,
+    "newNeutral": 70,
+    "newClass": 81,
+    "total": 571
+  },
+  "d489NewIdsAbsentFromOfficialCatalog": [
+    "wr1_apprentice_scrivener",
+    "wr1_avalanche_waker",
+    "wr1_chainbridge_gatekeeper",
+    "wr1_charcoal_kiln_warden",
+    "wr1_ferryway_rescue_ship",
+    "wr1_hillside_goat",
+    "wr1_ledge_matriarch",
+    "wr1_logbridge_sentry",
+    "wr1_march_standard_bearer",
+    "wr1_pasture_herder",
+    "wr1_woodtrail_banner_bearer"
+  ],
+  "original189IdsAbsentFromOfficialRoster": [
+    "wr1_apprentice_scrivener",
+    "wr1_avalanche_waker",
+    "wr1_chainbridge_gatekeeper",
+    "wr1_charcoal_kiln_warden",
+    "wr1_ferryway_rescue_ship",
+    "wr1_hillside_goat",
+    "wr1_ledge_matriarch",
+    "wr1_logbridge_sentry",
+    "wr1_march_standard_bearer",
+    "wr1_pasture_herder",
+    "wr1_woodtrail_banner_bearer"
+  ],
+  "officialNeutralIdsAbsentFromOriginal189": []
+}
