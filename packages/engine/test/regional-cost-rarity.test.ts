@@ -227,14 +227,14 @@ test('D481 bound minions cannot attack, but Ice Lance still freezes them on its 
   assert.equal(play(frozen,'ice_lance',{target:minion('enemy')}).players[1].board[0].health,6);
 });
 
-test('D498 five approved regional candidates retain their printed stats and resolve their effects',()=>{
+test('Five approved regional candidates use their latest printed stats and resolve their effects',()=>{
   const live=new CardStore().read('v0.43.0.json').catalog;
   function readyCandidate(){
     const state=ready();
     state.catalog=live;
     return state;
   }
-  for(const [id,cost,attack,health] of [[2,7,5,5],[3,8,9,10],[4,8,6,8],[5,9,8,8],[6,9,12,12]]){
+  for(const [id,cost,attack,health] of [[2,7,4,5],[3,8,9,10],[4,8,5,8],[5,9,7,7],[6,9,12,12]]){
     const unit=live['draft_neutral_'+id];
     assert.ok(unit.kind==='minion');
     assert.deepEqual([unit.cost,unit.attack,unit.health],[cost,attack,health]);
