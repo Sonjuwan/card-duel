@@ -197,6 +197,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       requireRule((e.minCost===undefined||integer(e.minCost,0,30))&&(e.maxAttack===undefined||integer(e.maxAttack,0,100))&&(e.minHealth===undefined||integer(e.minHealth,1,100)),'잘못된 하수인 필터');
       if(e.kind==='damageFromArmor')requireRule((e.cap===undefined||integer(e.cap,1,100))&&(e.consume===undefined||typeof e.consume==='boolean'),'잘못된 방어도 피해 설정');
       if(e.kind==='grantSpellDamage')requireRule(integer(e.amount,1,10),'잘못된 부여 주문 공격력');
+      if(e.kind==='bind')requireRule(e.independent===undefined||e.independent===true,'잘못된 포박 형식');
       if(e.kind==='damage'||e.kind==='heal') requireRule(integer(e.amount,1,100),'피해/치유 수치가 잘못됐습니다.');
       if(e.kind==='spendArmorForHealth')requireRule(integer(e.cap,1,100)&&integer(e.multiplier,1,10),'잘못된 방어도 소비');
       if(e.kind==='heal'&&e.onActual!==undefined){const on=e.onActual;requireRule(record(on)&&(on.attack===undefined||integer(on.attack,1,20))&&(on.attackFromHealCap===undefined||integer(on.attackFromHealCap,1,100))&&(on.keyword===undefined||KEYWORDS.some(k=>k===on.keyword))&&(on.minCost===undefined||integer(on.minCost,0,30)),'잘못된 치유 후 효과');}
@@ -800,7 +801,12 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         if(c?.kind==='minion'){if(!hasKeyword(c.minion,'divineShield'))c.minion.keywords=[...(c.minion.keywords??[]),'divineShield'];ops.heal(c,e.amount,ctx.owner);}
         break;
       }
-      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))bind(s,c);break;
+      case 'bind':
+        for(const c of select(s,ctx,e.target,e.tribe,e)){
+          if(e.independent)bind(s,c);
+          else freeze(s,c,ctx.owner);
+        }
+        break;
       case 'bindSelected':for(const c of ctx.chosenTargets??[])freeze(s,c,ctx.owner);break;
       case 'grantPirateCoin':for(const m of p.board)if(m.health>0)m.pirateCoins=(m.pirateCoins??0)+1;break;
       case 'freeze':for(const c of select(s,ctx,e.target,e.tribe,e))freeze(s,c,ctx.owner);break;
@@ -1229,7 +1235,6 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       }
       case 'grantPirateCoin':for(const m of p.board)m.pirateCoins=(m.pirateCoins??0)+1;break;
       case 'bindSelected':for(const c of ctx.chosenTargets??[])freeze(s,c,ctx.owner);break;
-      case 'bind':for(const c of select(s,ctx,e.target,e.tribe,e))bind(s,c);break;
       case 'noEffect':break;
       case 'cancelEvent':ctx.canceled=true;break;
     }

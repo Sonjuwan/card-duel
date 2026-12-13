@@ -2818,7 +2818,8 @@
     "battlecry": [
       {
         "kind": "bind",
-        "target": "chosen"
+        "target": "chosen",
+        "independent": true
       }
     ]
   },
@@ -13169,7 +13170,8 @@
     "battlecry": [
       {
         "kind": "bind",
-        "target": "chosen"
+        "target": "chosen",
+        "independent": true
       }
     ],
     "tribe": "none"

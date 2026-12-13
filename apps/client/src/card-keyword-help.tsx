@@ -31,7 +31,7 @@ function visit(value:unknown,seen:Set<Term>){
   if(!value||typeof value!=='object')return;
   const node=value as Record<string,unknown>;
   const kind=typeof node.kind==='string'&&Object.hasOwn(effectTerms,node.kind)?effectTerms[node.kind]:undefined;
-  if(kind)seen.add(kind);
+  if(kind)seen.add(node.kind==='bind'&&!node.independent?'freeze':kind);
   for(const [key,child] of Object.entries(node)){
     if(['keyword','keywordFilter','excludeKeyword'].includes(key)&&typeof child==='string'&&terms.has(child))
       seen.add(child as Keyword);
@@ -47,7 +47,7 @@ export function cardKeywordTerms(card:Card,minion?:Minion):Term[]{
     if(card.kind==='minion'){
       if(card.deathrattle?.length)found.add('deathrattle');
       if(card.spellDamage)found.add('spellPower');
-      if(card.freezeOnCombatDamage)found.add('freeze');
+      if(card.freezeOnCombatDamage||card.freezeAttackedMinion)found.add('freeze');
       if(card.chargeAuraTribe||card.chargeWithWeapon)found.add('charge');
       if(card.rushAuraTribe)found.add('rush');
       if(card.enrageWindfury)found.add('windfury');

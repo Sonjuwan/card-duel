@@ -102,7 +102,8 @@ export type Effect =
   | {kind:'missiles';target:'randomEnemy'|'randomEnemyMinion'|'randomOtherCharacter'|'randomCharacter';count:number;amount:number;per?:'lockedMana'|'totalOverload'|'weaponDurabilityUsed';cap?:number;spellPowerFirstHit?:boolean;condition?:EffectCondition}
   | (TargetedEffect & {kind:'buffFromEventAmount';attack:number;health:number})
   | (TargetedEffect & { kind: 'buff'; attack: number; health: number; per?:'otherFriendlyMinions'|'hand'|'enemyHand'|'friendlyWeaponAttack'|'previousCards'|'friendlyMechs'|'otherFriendlyShields'|'partMastery'|'partsPlayedThisTurn'|'damagedOtherFriendlyMinions'|'deadMechPairs';attackPer?:boolean })
-  | (TargetedEffect & { kind: 'destroy' | 'freeze' | 'bind' | 'silence' })
+  | (TargetedEffect & {kind:'bind';independent?:true})
+  | (TargetedEffect & { kind: 'destroy' | 'freeze' | 'silence' })
   | (TargetedEffect & {kind:'bounce';discount?:number;perMech?:boolean;minimum?:number;preserveOnOverflow?:boolean})
   | (TargetedEffect & { kind:'transform'; cardId:string; baseAttack?:number;baseHealth?:number })
   | (TargetedEffect & {kind:'consumeChosen'})
