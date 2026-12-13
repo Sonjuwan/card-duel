@@ -6001,7 +6001,7 @@
     {
       "id": "T205",
       "decisionId": "D473",
-      "status": "REQUESTED",
+      "status": "IN_PROGRESS",
       "area": "모험 UI·음악",
       "title": "등장 카드 비용순 표시와 BGM 긴 크로스페이드",
       "doc": "ui/d438-region-panel-navigation.json",
@@ -6009,7 +6009,14 @@
       "relatedDecisions": [
         "D473",
         "D475"
-      ]
+      ],
+      "assignment": {
+        "workshop": "코덱스 개발장 1",
+        "branch": "codex/t205-approved-followup",
+        "designCommit": "63c3f4aa4be66300603e69287c1dcc6c86c85a03",
+        "status": "IN_PROGRESS",
+        "scope": "T205 비용순 목록과 BGM 전환 후보 검증"
+      }
     },
     {
       "id": "T206",
