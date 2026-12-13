@@ -5255,6 +5255,52 @@
         "실제 Android Chrome·iPhone Safari의 기기 터치와 설치 후 재실행",
         "D462 연구기 호환 엔진 빌드의 검증 및 카드풀 채널 반영"
       ]
+    },
+    {
+      "id": "I273",
+      "taskIds": [
+        "T205",
+        "T206",
+        "T207",
+        "T214",
+        "T216",
+        "T229"
+      ],
+      "decisionId": "D485",
+      "decisionIds": [
+        "D473",
+        "D474",
+        "D475",
+        "D476",
+        "D485",
+        "D487",
+        "D502"
+      ],
+      "state": "VERIFIED",
+      "area": "비AI 게임 변경 부분 배포",
+      "observed": "2026-12-13",
+      "scope": "T205 지역 카드 비용순·음악 전환, T206 지역 패널, T207 직업 퀘스트 순환, T214 발파공, T216 메뉴 음악 공유, T229 익명 드로우 이력 일부를 v0.413.0에 배포했다.",
+      "sourceCommit": "b58872c",
+      "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+      "evidence": "verification/2026-12-13/v0413-non-ai/README.md",
+      "deployment": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac"
+      },
+      "pending": [
+        "T205·T216 실제 청음 및 화면 왕복 시 재생 위치·음량 확인",
+        "T229 알려진 생성 카드 출처와 클릭·터치 상세",
+        "T210 포박과 빙결 분리",
+        "T208·T217·T221·T227·T228 승인 카드별 적용과 571장 ID 대조 완료",
+        "T209·T223–T226 원화 실물·ID 매핑·시각 검수·제작·적용",
+        "실제 Android Chrome·iPhone Safari"
+      ]
     }
   ]
 }

@@ -1279,3 +1279,5 @@ T205·T206·T207·T216·T229 · 비AI 후보 `5a98e53` (`codex/t205-approved-fol
 T208·T217·T221 · [정식 403종과 D489 신규 ID 차이](verification/t221-neutral-original-review/public-0412-id-audit.json). 목표 571종과 현행 403종은 별도 집계.
 
 후보 `5a98e53` PWA 빌드 및 844×390 실경로 회귀 통과. 후보는 v0.412.0 기준이며, 공개 빌드는 Pages `4cdff03`.
+
+I273 · T205 지역 카드 비용순·음악 전환, T206 지역 패널, T207 직업 퀘스트 순환, T214 발파공, T216 메뉴 음악 공유, T229 익명 드로우 이력 일부를 v0.413.0에 배포했다. 소스 `b58872c`, Pages `b928a18`. [공개 검증](verification/2026-12-13/v0413-non-ai/README.md)

@@ -1,0 +1,76 @@
+{
+  "source": "a234a6a",
+  "mode": "fixed trades, no deck simulation",
+  "samples": [
+    {
+      "label": "수문 충각기",
+      "enemyAttack": 3,
+      "enemyHealth": 3,
+      "rushRemaining": 3,
+      "enemyRemaining": 0
+    },
+    {
+      "label": "수문 충각기",
+      "enemyAttack": 4,
+      "enemyHealth": 8,
+      "rushRemaining": 2,
+      "enemyRemaining": 1
+    },
+    {
+      "label": "수문 충각기",
+      "enemyAttack": 2,
+      "enemyHealth": 8,
+      "rushRemaining": 4,
+      "enemyRemaining": 1
+    },
+    {
+      "label": "수문 충각기",
+      "enemyAttack": 6,
+      "enemyHealth": 7,
+      "rushRemaining": 0,
+      "enemyRemaining": 0
+    },
+    {
+      "label": "수문 충각기",
+      "enemyAttack": 1,
+      "enemyHealth": 10,
+      "rushRemaining": 5,
+      "enemyRemaining": 3
+    },
+    {
+      "label": "변방의 처형인 비교 모형",
+      "enemyAttack": 3,
+      "enemyHealth": 3,
+      "rushRemaining": 0,
+      "enemyRemaining": 0
+    },
+    {
+      "label": "변방의 처형인 비교 모형",
+      "enemyAttack": 4,
+      "enemyHealth": 8,
+      "rushRemaining": 0,
+      "enemyRemaining": 0
+    },
+    {
+      "label": "변방의 처형인 비교 모형",
+      "enemyAttack": 2,
+      "enemyHealth": 8,
+      "rushRemaining": 1,
+      "enemyRemaining": 0
+    },
+    {
+      "label": "변방의 처형인 비교 모형",
+      "enemyAttack": 6,
+      "enemyHealth": 7,
+      "rushRemaining": 0,
+      "enemyRemaining": 0
+    },
+    {
+      "label": "변방의 처형인 비교 모형",
+      "enemyAttack": 1,
+      "enemyHealth": 10,
+      "rushRemaining": 2,
+      "enemyRemaining": 1
+    }
+  ]
+}

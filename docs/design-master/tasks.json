@@ -6016,6 +6016,18 @@
         "designCommit": "e56cb14884af5ef444257066d8f5ec3331efc3f3",
         "status": "IN_PROGRESS",
         "scope": "등장 카드 비용순 표시와 BGM 긴 크로스페이드"
+      },
+      "implementation": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
+        "statusRecord": "I273",
+        "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
       }
     },
     {
@@ -6032,6 +6044,18 @@
         "designCommit": "e56cb14884af5ef444257066d8f5ec3331efc3f3",
         "status": "IN_PROGRESS",
         "scope": "지역 탐색 원화 비율에 따른 세로 확장"
+      },
+      "implementation": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
+        "statusRecord": "I273",
+        "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
       }
     },
     {
@@ -6048,6 +6072,18 @@
         "designCommit": "e56cb14884af5ef444257066d8f5ec3331efc3f3",
         "status": "IN_PROGRESS",
         "scope": "단일 직업 순환 퀘스트 및 직업별 보상 순서 목록"
+      },
+      "implementation": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
+        "statusRecord": "I273",
+        "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
       }
     },
     {
@@ -6108,10 +6144,22 @@
       "id": "T214",
       "decisionId": "D485",
       "area": "공용 카드 설계",
-      "status": "REQUESTED",
+      "status": "VERIFIED",
       "title": "수몰창고 발파공 자기 피격 대상 판정",
       "doc": "cards/d485-bomber-targets.json",
-      "acceptance": "수몰창고 발파공의 무작위 타격 대상에 발파공 자신을 포함한다. 양쪽 영웅과 양쪽 전장의 하수인이 타격 후보이며 발파공도 자기 피해로 죽을 수 있다. D489에서 승인한 2코 3/2와 네 번의 피해 1을 적용한다. 도중에 발파공이 죽어도 경기가 계속되면 남은 타격을 처리하는지 검증한다."
+      "acceptance": "수몰창고 발파공의 무작위 타격 대상에 발파공 자신을 포함한다. 양쪽 영웅과 양쪽 전장의 하수인이 타격 후보이며 발파공도 자기 피해로 죽을 수 있다. D489에서 승인한 2코 3/2와 네 번의 피해 1을 적용한다. 도중에 발파공이 죽어도 경기가 계속되면 남은 타격을 처리하는지 검증한다.",
+      "implementation": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
+        "statusRecord": "I273",
+        "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
+      }
     },
     {
       "id": "T215",
@@ -6136,6 +6184,18 @@
         "designCommit": "e56cb14884af5ef444257066d8f5ec3331efc3f3",
         "status": "IN_PROGRESS",
         "scope": "메인·도감·덱 편집 연속 재생"
+      },
+      "implementation": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
+        "statusRecord": "I273",
+        "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
       }
     },
     {
@@ -6264,6 +6324,18 @@
         "designCommit": "e56cb14884af5ef444257066d8f5ec3331efc3f3",
         "status": "IN_PROGRESS",
         "scope": "뒷패 드로우·교체 및 알려진 생성 카드 표식"
+      },
+      "implementation": {
+        "sourceCommit": "b58872c",
+        "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+        "gameVersion": "v0.413.0",
+        "cardVersion": "v0.42.0",
+        "branch": "release/v0.413.0",
+        "implementationBranch": "codex/t205-approved-followup",
+        "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+        "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
+        "statusRecord": "I273",
+        "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
       }
     }
   ]

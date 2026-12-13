@@ -1,0 +1,27 @@
+{
+  "deployment": {
+    "sourceCommit": "b58872c",
+    "deploymentCommit": "b928a185fdebb933d7718017899d332cf1417edf",
+    "gameVersion": "v0.413.0",
+    "cardVersion": "v0.42.0",
+    "branch": "release/v0.413.0",
+    "implementationBranch": "codex/t205-approved-followup",
+    "url": "https://sonjuwan.github.io/card-duel/ui-preview/",
+    "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac"
+  },
+  "tests": {
+    "regression": 1220,
+    "pwa": 23,
+    "engine": 21,
+    "browser": 3,
+    "public-browser": 1
+  },
+  "pending": [
+    "T205·T216 실제 청음 및 화면 왕복 시 재생 위치·음량 확인",
+    "T229 알려진 생성 카드 출처와 클릭·터치 상세",
+    "T210 포박과 빙결 분리",
+    "T208·T217·T221·T227·T228 승인 카드별 적용과 571장 ID 대조 완료",
+    "T209·T223–T226 원화 실물·ID 매핑·시각 검수·제작·적용",
+    "실제 Android Chrome·iPhone Safari"
+  ]
+}

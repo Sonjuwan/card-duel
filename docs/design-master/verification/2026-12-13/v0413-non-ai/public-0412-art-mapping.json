@@ -1,0 +1,3636 @@
+{
+  "catalog": "v0.41.0",
+  "scope": "source mapping and actual file decoding; visual suitability pending",
+  "rows": [
+    {
+      "id": "recruit",
+      "asset": "foot-soldier",
+      "path": "apps/client/src/assets/illustrations/foot-soldier.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a08fca0d62d5c7a7cb7afc5b343dee2b70ddd53f6637a92a587dc03b6fd4d4db",
+      "decode": "passed"
+    },
+    {
+      "id": "wolf",
+      "asset": "raptor",
+      "path": "apps/client/src/assets/illustrations/raptor.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "be4b111fd316c7613343b35464d1c6bf62fbf673d40330aadf8ee12d2e5e2307",
+      "decode": "passed"
+    },
+    {
+      "id": "ogre",
+      "asset": "brute",
+      "path": "apps/client/src/assets/illustrations/brute.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6e10a22caee714eb0ceef462820bd00c15f27c8e2ea412a6225b6f10afd7fa18",
+      "decode": "passed"
+    },
+    {
+      "id": "swift_horse",
+      "asset": "warhorse",
+      "path": "apps/client/src/assets/illustrations/warhorse.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c0d27b8cad234d91bd098f174fbd59eb60844031fe531339d3cdae396667c461",
+      "decode": "passed"
+    },
+    {
+      "id": "archer",
+      "asset": "archer",
+      "path": "apps/client/src/assets/illustrations/archer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2a87b8a797c82612b9a4b3143930e5191003cec13d2fe5ba07243799b5923132",
+      "decode": "passed"
+    },
+    {
+      "id": "shield_wall",
+      "asset": "shield",
+      "path": "apps/client/src/assets/illustrations/shield.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8ad6d851c6407823ab2112c7411b627bb6d8847c27a6d2689f41aa3074e66a7b",
+      "decode": "passed"
+    },
+    {
+      "id": "iron_axe",
+      "asset": "axe",
+      "path": "apps/client/src/assets/illustrations/axe.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "56d6c35ea54631466d688687078459a70afe29f0a3bf361ccbc8da5c9f34ff9c",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_arrow",
+      "asset": "distinct-wild-arrow",
+      "path": "apps/client/src/assets/illustrations/distinct-wild-arrow.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "01f6f09d0213603837817d188f6c6da108309af18dd231bcfd64178ae0937708",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_growth",
+      "asset": "distinct-wild-growth",
+      "path": "apps/client/src/assets/illustrations/distinct-wild-growth.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "dd93435db29c4cf78e2a7c0a2d667b2090dc8c181cb669b910864f7cdafd127e",
+      "decode": "passed"
+    },
+    {
+      "id": "soul_flame",
+      "asset": "distinct-soul-flame",
+      "path": "apps/client/src/assets/illustrations/distinct-soul-flame.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f775ce855fc18ed4dab8dcaefe14619b77f976270347d26c0d05cd848e6c19ff",
+      "decode": "passed"
+    },
+    {
+      "id": "flame_sphere",
+      "asset": "fire",
+      "path": "apps/client/src/assets/illustrations/fire.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "9bd450f7c5c39563339ddc4cb7a2735d9eeadd28a10745b3fc42140529972a04",
+      "decode": "passed"
+    },
+    {
+      "id": "ice_shard",
+      "asset": "ice-spear",
+      "path": "apps/client/src/assets/illustrations/ice-spear.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "65fac2b3b790f9de65bd3293494186a9a4161937deb6df089baed598b1e9f7f5",
+      "decode": "passed"
+    },
+    {
+      "id": "sheep_hex",
+      "asset": "sheep",
+      "path": "apps/client/src/assets/illustrations/sheep.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fa9c25b5ab8b2b025d4d8f230168fe6e269b4fea2cabb54cf0f90a4fb0544a02",
+      "decode": "passed"
+    },
+    {
+      "id": "storm_retreat",
+      "asset": "distinct-storm-retreat",
+      "path": "apps/client/src/assets/illustrations/distinct-storm-retreat.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c7fd91faa311a9f0e3cf5ab7aefb653e9cbf555a8f9c102563013ba9dc9079d6",
+      "decode": "passed"
+    },
+    {
+      "id": "root_bloom",
+      "asset": "distinct-root-bloom",
+      "path": "apps/client/src/assets/illustrations/distinct-root-bloom.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0b6c4135faf4c9b244f63ca1eadada1c861587c287a190984c5cf527f8d2a79a",
+      "decode": "passed"
+    },
+    {
+      "id": "light_guard",
+      "asset": "classic-light-guard",
+      "path": "apps/client/src/assets/illustrations/classic-light-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "eb00b88fea47babfb337cae36d685444759890b4049d57e86b3b681a24fd7ec0",
+      "decode": "passed"
+    },
+    {
+      "id": "battle_cry",
+      "asset": "distinct-battle-cry",
+      "path": "apps/client/src/assets/illustrations/distinct-battle-cry.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7d865e6832084c89934a634b4f2b83f9901925c65236e2fb6b22c04331999ddd",
+      "decode": "passed"
+    },
+    {
+      "id": "war_banner",
+      "asset": "banner-commander",
+      "path": "apps/client/src/assets/illustrations/banner-commander.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6e57b8baca387892a9ee1345e1349875731941814cc85782a41700e7da47e826",
+      "decode": "passed"
+    },
+    {
+      "id": "reef_scout",
+      "asset": "fishfolk",
+      "path": "apps/client/src/assets/illustrations/fishfolk.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "aa5c9185288b452a6db935c9fabe7b1823dc9c1dc43901b4b8abb031211a9a0a",
+      "decode": "passed"
+    },
+    {
+      "id": "reef_guard",
+      "asset": "distinct-reef-guard",
+      "path": "apps/client/src/assets/illustrations/distinct-reef-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "15e310dfbc66b273e6fccb472e0f310f4358ca14cc044982d8ba1150828af0ce",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_tracker",
+      "asset": "bird",
+      "path": "apps/client/src/assets/illustrations/bird.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "30973663062befd2d42269c9bd9e7a5d4d83cbdecd89ed17ec5014943cfe72b5",
+      "decode": "passed"
+    },
+    {
+      "id": "winter_field",
+      "asset": "distinct-winter-field",
+      "path": "apps/client/src/assets/illustrations/distinct-winter-field.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "84c5dc423d8ebae729f5fa19f57db24d687a0418740771251096988b6446263c",
+      "decode": "passed"
+    },
+    {
+      "id": "rust_collector",
+      "asset": "slime",
+      "path": "apps/client/src/assets/illustrations/slime.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "be5841f79941c8340a7260dc2c24e97f3c1255cf88b33f08783a40d8a4ea8195",
+      "decode": "passed"
+    },
+    {
+      "id": "healing_scholar",
+      "asset": "classic-healing-scholar",
+      "path": "apps/client/src/assets/illustrations/classic-healing-scholar.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1f7ddc50362079b9dcc43a83c3059d8579599bbccf0a959da8d221ff26ec8d5c",
+      "decode": "passed"
+    },
+    {
+      "id": "mind_claim",
+      "asset": "distinct-mind-claim",
+      "path": "apps/client/src/assets/illustrations/distinct-mind-claim.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cf1de16b3221fcbbee51120e45e5b0fbff75692e80b435a039ddbf621846d11d",
+      "decode": "passed"
+    },
+    {
+      "id": "humbling_light",
+      "asset": "classic-humbling-light",
+      "path": "apps/client/src/assets/illustrations/classic-humbling-light.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c6282a20fae27b410900529ac1a16705286f3aec0c6928b29d7d1786db4aa4b6",
+      "decode": "passed"
+    },
+    {
+      "id": "wind_blessing",
+      "asset": "classic-wind-blessing",
+      "path": "apps/client/src/assets/illustrations/classic-wind-blessing.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "20d6dc0dd084917418c5156080ca7e8f4e1ddfc46b064159014c3f81e5f642aa",
+      "decode": "passed"
+    },
+    {
+      "id": "fatal_finish",
+      "asset": "distinct-fatal-finish",
+      "path": "apps/client/src/assets/illustrations/distinct-fatal-finish.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e926bfb7b521d83873ab03416c2c6c8d2c5b4d616d36078b199aec2d768534b0",
+      "decode": "passed"
+    },
+    {
+      "id": "precise_stab",
+      "asset": "distinct-precise-stab",
+      "path": "apps/client/src/assets/illustrations/distinct-precise-stab.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5289ba01eec36be8758589b85ac9aa8590d0b48f17e7c608c7c112f67add4e67",
+      "decode": "passed"
+    },
+    {
+      "id": "weakpoint_sentence",
+      "asset": "distinct-weakpoint-sentence",
+      "path": "apps/client/src/assets/illustrations/distinct-weakpoint-sentence.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1b1e1596f4adb7fb3e0025d018e6e8f483988a914bd16d61d52f505c7e61c861",
+      "decode": "passed"
+    },
+    {
+      "id": "giant_sentence",
+      "asset": "distinct-giant-sentence",
+      "path": "apps/client/src/assets/illustrations/distinct-giant-sentence.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8fc1ca38076edefac3492454ae75fbe212722a83e52b71642c17ab7ec420beb0",
+      "decode": "passed"
+    },
+    {
+      "id": "weapon_hone",
+      "asset": "distinct-weapon-hone",
+      "path": "apps/client/src/assets/illustrations/distinct-weapon-hone.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a760ec11c378b543a55f213a45974f19aaac1eae8f78d3ac20eeb25ffc9ca052",
+      "decode": "passed"
+    },
+    {
+      "id": "healing_hammer",
+      "asset": "distinct-healing-hammer",
+      "path": "apps/client/src/assets/illustrations/distinct-healing-hammer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5d24805d4186dbd58d0a4cebda76fdfdcd954e6f24eb14d502a8df73761b1497",
+      "decode": "passed"
+    },
+    {
+      "id": "great_waraxe",
+      "asset": "distinct-great-waraxe",
+      "path": "apps/client/src/assets/illustrations/distinct-great-waraxe.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "51c0a2f5c82b026aba3042ba93ebc3503575925f002c6dd752dc7dea814ac731",
+      "decode": "passed"
+    },
+    {
+      "id": "starlight_barrage",
+      "asset": "classic-starlight-barrage",
+      "path": "apps/client/src/assets/illustrations/classic-starlight-barrage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5099df9cb821a41876d8c71e3c45cf5d88daa27ab244cd855dc9df8d110ab8c2",
+      "decode": "passed"
+    },
+    {
+      "id": "mirage_patrol",
+      "asset": "distinct-mirage-patrol",
+      "path": "apps/client/src/assets/illustrations/distinct-mirage-patrol.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5795f53f19433028cb7a1f1e760a6fb452ed486ed7b1794ee9de8bc64e3c5bb2",
+      "decode": "passed"
+    },
+    {
+      "id": "mana_burst",
+      "asset": "arcane-missiles",
+      "path": "apps/client/src/assets/illustrations/arcane-missiles.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "93f5b4febc3b65c198f27c8f9cdde0c979055bd27cf38be4ae1bfd747458f919",
+      "decode": "passed"
+    },
+    {
+      "id": "arcane_notes",
+      "asset": "book",
+      "path": "apps/client/src/assets/illustrations/book.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "9ea61f73edc03581924f30739389ca70808694ed02b26321945f5abd1051947a",
+      "decode": "passed"
+    },
+    {
+      "id": "flame_tide",
+      "asset": "fire-wall",
+      "path": "apps/client/src/assets/illustrations/fire-wall.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "bc79717bb3f8add0015b92636e910ae000209b41a4d33d7fc2724f955e12f949",
+      "decode": "passed"
+    },
+    {
+      "id": "glacial_construct",
+      "asset": "distinct-glacial-construct",
+      "path": "apps/client/src/assets/illustrations/distinct-glacial-construct.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7f347c7fb4e78b89837789ba2e6a29d823af6ac87809e98dfa817a0f7e8ea24b",
+      "decode": "passed"
+    },
+    {
+      "id": "blade_cyclone",
+      "asset": "distinct-blade-cyclone",
+      "path": "apps/client/src/assets/illustrations/distinct-blade-cyclone.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "9d032d8bdf3afe7465d0c20e936af4eb1a785530f1c08ebd08208701a734a2ff",
+      "decode": "passed"
+    },
+    {
+      "id": "twin_cleave",
+      "asset": "distinct-twin-cleave",
+      "path": "apps/client/src/assets/illustrations/distinct-twin-cleave.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "88d859356e63a245f053b49fea23a4da3cb05c5314dc6b02ac22c03b462ab223",
+      "decode": "passed"
+    },
+    {
+      "id": "champion_strike",
+      "asset": "distinct-champion-strike",
+      "path": "apps/client/src/assets/illustrations/distinct-champion-strike.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3c22b61f9386582342e1bbf0e94dc7542c9e7ba17048004b2627c0b5b0d58630",
+      "decode": "passed"
+    },
+    {
+      "id": "charge_officer",
+      "asset": "distinct-charge-officer",
+      "path": "apps/client/src/assets/illustrations/distinct-charge-officer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b30de22b963083e17ce9b5e07300f28586341e02e89fb3ec8850b556a6e0d460",
+      "decode": "passed"
+    },
+    {
+      "id": "vanguard_elite",
+      "asset": "knight-swordswoman",
+      "path": "apps/client/src/assets/illustrations/knight-swordswoman.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a3865dd6a1424a5cdc939a0069a0a001e6a78ee6bcfd869d8ae5961c72afbc88",
+      "decode": "passed"
+    },
+    {
+      "id": "valor_blessing",
+      "asset": "classic-valor-blessing",
+      "path": "apps/client/src/assets/illustrations/classic-valor-blessing.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "49a2e04a31c8d2c8275136a35b6b9859490ade0888147540bb0368e2448314be",
+      "decode": "passed"
+    },
+    {
+      "id": "dawn_mace",
+      "asset": "distinct-dawn-mace",
+      "path": "apps/client/src/assets/illustrations/distinct-dawn-mace.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "536a5250cc59d3116b3355c7be2b200a9ab515a2a1991a766a5c91e5be53c970",
+      "decode": "passed"
+    },
+    {
+      "id": "restoring_ray",
+      "asset": "classic-restoring-ray",
+      "path": "apps/client/src/assets/illustrations/classic-restoring-ray.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "34db4d174e0c2c841c39ec5b05ebef58e89e2d8c82c64edcfa90be51fa9e9e9d",
+      "decode": "passed"
+    },
+    {
+      "id": "judgment_hammer",
+      "asset": "hammer",
+      "path": "apps/client/src/assets/illustrations/hammer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d2610da8293d857e2f2f2103247fdbf298a30bed0ca0c3f41fb67502f3b094dc",
+      "decode": "passed"
+    },
+    {
+      "id": "sovereign_blessing",
+      "asset": "classic-sovereign-blessing",
+      "path": "apps/client/src/assets/illustrations/classic-sovereign-blessing.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f82338ba6c49456122e9eb9ae274f2913369e81cda06a9619a41c39723e738cb",
+      "decode": "passed"
+    },
+    {
+      "id": "hallowed_ground",
+      "asset": "classic-hallowed-ground",
+      "path": "apps/client/src/assets/illustrations/classic-hallowed-ground.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8db4396b0a9bddc6ad9621c8802a0f06731c97ee6fab0c3a4091e644a8801c2b",
+      "decode": "passed"
+    },
+    {
+      "id": "crown_sentinel",
+      "asset": "knight",
+      "path": "apps/client/src/assets/illustrations/knight.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2549ac32f2c2bafc88f4b7db8b7df7e975a35dea56a8f442e07d94ee9f4e2414",
+      "decode": "passed"
+    },
+    {
+      "id": "moon_spark",
+      "asset": "classic-moon-spark",
+      "path": "apps/client/src/assets/illustrations/classic-moon-spark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5be63ebcff1f8b8a29b3e30ae4aaed0c3ce3edb59af502185912b160c7b0bd6e",
+      "decode": "passed"
+    },
+    {
+      "id": "thorn_claw",
+      "asset": "distinct-thorn-claw",
+      "path": "apps/client/src/assets/illustrations/distinct-thorn-claw.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c5ed697aa640cb002f0b862f7d2304fa554ca2d55a732be33b0eae3a16f6347f",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_mark",
+      "asset": "distinct-wild-mark",
+      "path": "apps/client/src/assets/illustrations/distinct-wild-mark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ae4da60378317a18c9018ccf4468f6adfb8aac4eb94330a54b923f3b9ad4fe65",
+      "decode": "passed"
+    },
+    {
+      "id": "verdant_touch",
+      "asset": "distinct-verdant-touch",
+      "path": "apps/client/src/assets/illustrations/distinct-verdant-touch.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b868e3c453e41b48f44004a368a22b526501898b21d0ee5b372219bba0994ba6",
+      "decode": "passed"
+    },
+    {
+      "id": "forest_roar",
+      "asset": "classic-forest-roar",
+      "path": "apps/client/src/assets/illustrations/classic-forest-roar.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4cc14e5adc6ae7a5b76662390953df3ebf1c6a4c78db32120de43bbc66a6c0ef",
+      "decode": "passed"
+    },
+    {
+      "id": "raking_storm",
+      "asset": "storm",
+      "path": "apps/client/src/assets/illustrations/storm.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1da1b24113fdbba7b104fcd49680be4eb60e1f2ba7ee9686353c5ddf270ff5a4",
+      "decode": "passed"
+    },
+    {
+      "id": "star_fall",
+      "asset": "classic-star-fall",
+      "path": "apps/client/src/assets/illustrations/classic-star-fall.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cbb10e910f0e45e404a73c206d4cb76ad2e1efb2a6f6c4b7e056641357a5840b",
+      "decode": "passed"
+    },
+    {
+      "id": "ironwood_guardian",
+      "asset": "plant",
+      "path": "apps/client/src/assets/illustrations/plant.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cba0bb808933d00f9cdd1a3b51f10443d81d3506fd5a419e841de1059042a975",
+      "decode": "passed"
+    },
+    {
+      "id": "sacred_spark",
+      "asset": "classic-sacred-spark",
+      "path": "apps/client/src/assets/illustrations/classic-sacred-spark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "27e172899dd021a5ef4003eac9cf3f4dbc144517281928ebf9cb708fccfdb0c9",
+      "decode": "passed"
+    },
+    {
+      "id": "mental_glimpse",
+      "asset": "distinct-mental-glimpse",
+      "path": "apps/client/src/assets/illustrations/distinct-mental-glimpse.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cc5d6ba68cbbaaf45c70c86a13a9a7cb67a5a1eb24ab6c2fb4fedf82b44027bc",
+      "decode": "passed"
+    },
+    {
+      "id": "life_barrier",
+      "asset": "distinct-life-barrier",
+      "path": "apps/client/src/assets/illustrations/distinct-life-barrier.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d7e7353be43bc04b08a5c2420d9a015ec66e616db36d567a46efbc1ea7d0fb5d",
+      "decode": "passed"
+    },
+    {
+      "id": "spirit_doubling",
+      "asset": "distinct-spirit-doubling",
+      "path": "apps/client/src/assets/illustrations/distinct-spirit-doubling.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b37d0fabf4fd65066f72ba6a7e209f1707b0ba9e8025695c842ee1c003de6aa3",
+      "decode": "passed"
+    },
+    {
+      "id": "mind_burst",
+      "asset": "distinct-mind-burst",
+      "path": "apps/client/src/assets/illustrations/distinct-mind-burst.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "458dead0d312045d3b3d84e37560db63016f83a1198b4654f9c8b52217db2029",
+      "decode": "passed"
+    },
+    {
+      "id": "radiant_wave",
+      "asset": "classic-radiant-wave",
+      "path": "apps/client/src/assets/illustrations/classic-radiant-wave.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "15e618ebef42fdbd0201e85f611ff65c3a523f90679e10ff2a2082dfec117a6e",
+      "decode": "passed"
+    },
+    {
+      "id": "night_strike",
+      "asset": "distinct-night-strike",
+      "path": "apps/client/src/assets/illustrations/distinct-night-strike.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e3edbd300cabb7ece08e266733968b0df7fe7aab19ce0aeb72339f5ea23da203",
+      "decode": "passed"
+    },
+    {
+      "id": "needle_cut",
+      "asset": "distinct-needle-cut",
+      "path": "apps/client/src/assets/illustrations/distinct-needle-cut.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a0f1dde09e3b5fcc9a476be521b309e84b539d7c558b86db0d13f084508a5561",
+      "decode": "passed"
+    },
+    {
+      "id": "knife_fan",
+      "asset": "distinct-knife-fan",
+      "path": "apps/client/src/assets/illustrations/distinct-knife-fan.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "10a304c7c1a0a5a7842cf7f9b9074ef2098d4a9a570d50f5bc2bddb510db8fce",
+      "decode": "passed"
+    },
+    {
+      "id": "silent_execution",
+      "asset": "distinct-silent-execution",
+      "path": "apps/client/src/assets/illustrations/distinct-silent-execution.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b87292b2c8b52cb3bdfbc466763b3476b32f94a4ea96dbc34349b2fa464352bf",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_rapier",
+      "asset": "dagger",
+      "path": "apps/client/src/assets/illustrations/dagger.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "511e63ac20090006a699948e09ef506a430cce0eb6305a65f569599c8849dd91",
+      "decode": "passed"
+    },
+    {
+      "id": "smoke_escape",
+      "asset": "distinct-smoke-escape",
+      "path": "apps/client/src/assets/illustrations/distinct-smoke-escape.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "109c5065d0f2b44bc5b64c1a9443eb9e77cd0828141241ab371ff94749cd7656",
+      "decode": "passed"
+    },
+    {
+      "id": "rapid_mission",
+      "asset": "distinct-rapid-mission",
+      "path": "apps/client/src/assets/illustrations/distinct-rapid-mission.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "03499393e261783495f883b7e00a0b9b3a87f296494f105bc8f0b3957a7bacc5",
+      "decode": "passed"
+    },
+    {
+      "id": "ancestral_renewal",
+      "asset": "distinct-ancestral-renewal",
+      "path": "apps/client/src/assets/illustrations/distinct-ancestral-renewal.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4685008a4ada035b4544a54b6749efbfcd672205d6eb720d018a03959e688b0f",
+      "decode": "passed"
+    },
+    {
+      "id": "totem_resilience",
+      "asset": "distinct-totem-resilience",
+      "path": "apps/client/src/assets/illustrations/distinct-totem-resilience.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0ed183a12308e9a48f1465124eb703534f16bfe21728eb2e572a41965f23d2a5",
+      "decode": "passed"
+    },
+    {
+      "id": "frost_jolt",
+      "asset": "distinct-frost-jolt",
+      "path": "apps/client/src/assets/illustrations/distinct-frost-jolt.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "eddbeeaed1e1e42f89aa5787df60e73e10fd7fe818289c172ec473da1e9b2b1e",
+      "decode": "passed"
+    },
+    {
+      "id": "stone_edge",
+      "asset": "distinct-stone-edge",
+      "path": "apps/client/src/assets/illustrations/distinct-stone-edge.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0c1db5c55150f69aecc1d8f6ff3abf05da82f92c073b1d1ca831bd0054089554",
+      "decode": "passed"
+    },
+    {
+      "id": "ember_totem",
+      "asset": "totem",
+      "path": "apps/client/src/assets/illustrations/totem.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2b5e92080093f75851f1e650a4f681675e6992a4862bcfbc70f5bf6ab6e4e6be",
+      "decode": "passed"
+    },
+    {
+      "id": "toad_curse",
+      "asset": "frog",
+      "path": "apps/client/src/assets/illustrations/frog.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "18fd04b2e70b01cc994ea3af17a9e3f285f3e4809c61c87f9012d1c1b0b6be36",
+      "decode": "passed"
+    },
+    {
+      "id": "wind_oracle",
+      "asset": "classic-wind-oracle",
+      "path": "apps/client/src/assets/illustrations/classic-wind-oracle.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4bf309d518f3ce94aa1da7c084ca3864a67b717b6e29e815d643592a13d9852c",
+      "decode": "passed"
+    },
+    {
+      "id": "blood_ritual",
+      "asset": "blood",
+      "path": "apps/client/src/assets/illustrations/blood.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "eb8189a436a45d16efe6d8f12a96d79004851ccb1ab751137653bc6ee7c254b7",
+      "decode": "passed"
+    },
+    {
+      "id": "flame_spirit",
+      "asset": "elemental-fire",
+      "path": "apps/client/src/assets/illustrations/elemental-fire.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6d434a2a37f67306da1f2d6218c22f5ae70621e8df5bb04b553e37c9029ddaa3",
+      "decode": "passed"
+    },
+    {
+      "id": "demon_pact",
+      "asset": "distinct-demon-pact",
+      "path": "apps/client/src/assets/illustrations/distinct-demon-pact.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c444fe077a47902fde0f487da9bc60a4f1687c5c19a9a867e2e9a3dbb50610f1",
+      "decode": "passed"
+    },
+    {
+      "id": "decay_mark",
+      "asset": "distinct-decay-mark",
+      "path": "apps/client/src/assets/illustrations/distinct-decay-mark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "efe326178377ff472df3f69c7f283fac42bcb5bb35d1eaf3f9bdd8b847559a91",
+      "decode": "passed"
+    },
+    {
+      "id": "life_thread",
+      "asset": "distinct-life-thread",
+      "path": "apps/client/src/assets/illustrations/distinct-life-thread.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2bb808b879585e51dad7cd2b5fb514ec70ea408c798c1433e74ed52279bc2093",
+      "decode": "passed"
+    },
+    {
+      "id": "void_sentinel",
+      "asset": "distinct-void-sentinel",
+      "path": "apps/client/src/assets/illustrations/distinct-void-sentinel.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0ffee18299c406c920ee1eea5706ea00725fca08d594e750c1c3d282a73f878f",
+      "decode": "passed"
+    },
+    {
+      "id": "tempting_fiend",
+      "asset": "demon",
+      "path": "apps/client/src/assets/illustrations/demon.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b6f0f54c17b3fe52821b7a0d9b04cd12864f6abc81ee7687700e7d5bfdb7c8ac",
+      "decode": "passed"
+    },
+    {
+      "id": "life_siphon",
+      "asset": "classic-life-siphon",
+      "path": "apps/client/src/assets/illustrations/classic-life-siphon.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "da939a8c97edffd2d225196c6e982f1e0697fc095163d5ba069ed1261360b2e2",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_lance",
+      "asset": "shadow-curse",
+      "path": "apps/client/src/assets/illustrations/shadow-curse.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "722b1a145d78e2467358d32c4d186fb4055ce6b3c9c30f924849b6badb7b18a6",
+      "decode": "passed"
+    },
+    {
+      "id": "infernal_blast",
+      "asset": "distinct-infernal-blast",
+      "path": "apps/client/src/assets/illustrations/distinct-infernal-blast.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cd4466c5c426086b4248678f81dabf2f8c6b5b16483b96639e7909b3f41a39b4",
+      "decode": "passed"
+    },
+    {
+      "id": "abyssal_colossus",
+      "asset": "distinct-abyssal-colossus",
+      "path": "apps/client/src/assets/illustrations/distinct-abyssal-colossus.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "dd618ae64d283a2ca7968a66fa1ca18921db7d339b8211200514bec9f97b32af",
+      "decode": "passed"
+    },
+    {
+      "id": "prey_mark",
+      "asset": "distinct-prey-mark",
+      "path": "apps/client/src/assets/illustrations/distinct-prey-mark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "612cfa2d963695ce575c8ee63199599ccf778fe59eed6d12bd8cb230467caaee",
+      "decode": "passed"
+    },
+    {
+      "id": "arcane_arrow",
+      "asset": "arrow",
+      "path": "apps/client/src/assets/illustrations/arrow.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c31ec3c84ffffef5a5f2ea1df21e2b24782951864cf3519a4c9d30e5736db8b7",
+      "decode": "passed"
+    },
+    {
+      "id": "forest_wolf",
+      "asset": "wolf",
+      "path": "apps/client/src/assets/illustrations/wolf.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cca7f0d7333df3da1cf8fba7d9a851fc99cd11db1329248fa18b943de42db766",
+      "decode": "passed"
+    },
+    {
+      "id": "companion_call",
+      "asset": "beast",
+      "path": "apps/client/src/assets/illustrations/beast.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e4b4e8ce561758a96b2fe92e4b310c410f81a4a5a0181040f349fa37f7121e70",
+      "decode": "passed"
+    },
+    {
+      "id": "double_volley",
+      "asset": "distinct-double-volley",
+      "path": "apps/client/src/assets/illustrations/distinct-double-volley.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4cde5eb2268a9b6c2c6d63af2336ad86250b8959e9d9d83a2df1fba5d21ab613",
+      "decode": "passed"
+    },
+    {
+      "id": "beast_tamer",
+      "asset": "distinct-beast-tamer",
+      "path": "apps/client/src/assets/illustrations/distinct-beast-tamer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b162809efa4c8aac215ee54ab4f7512731807b557f75eccc2659fef2004336f3",
+      "decode": "passed"
+    },
+    {
+      "id": "tundra_beast",
+      "asset": "rhino",
+      "path": "apps/client/src/assets/illustrations/rhino.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d770b2e57c060ac24d5c89efe4c44cca02c615442da547be30b773c08c245af7",
+      "decode": "passed"
+    },
+    {
+      "id": "tracking_trail",
+      "asset": "distinct-tracking-trail",
+      "path": "apps/client/src/assets/illustrations/distinct-tracking-trail.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7dd63082c5b8120b98fba8a574eabc5a5720422b76590a49098ecdcafa80027b",
+      "decode": "passed"
+    },
+    {
+      "id": "reef_oracle",
+      "asset": "distinct-reef-oracle",
+      "path": "apps/client/src/assets/illustrations/distinct-reef-oracle.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7a81c2121ea9ca94a77eed399846296da9cd45dad3a1b2483e85e103576dd998",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_boar",
+      "asset": "release-wild-boar",
+      "path": "apps/client/src/assets/illustrations/release-wild-boar.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "763575a85a206711221fc76d041c950fc605d0530002b37f8085b4923148e848",
+      "decode": "passed"
+    },
+    {
+      "id": "herb_doctor",
+      "asset": "classic-herb-doctor",
+      "path": "apps/client/src/assets/illustrations/classic-herb-doctor.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7bf7952376736ca95d85287347b622a3d1a3f3a71c289a6384aa2d947c7b514e",
+      "decode": "passed"
+    },
+    {
+      "id": "reef_charger",
+      "asset": "fishfolk-warrior",
+      "path": "apps/client/src/assets/illustrations/fishfolk-warrior.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "85b9fd579e2f54b0c101c56ee2ec3c1d4bbbcd0409c8d9eabbd9621bec94833e",
+      "decode": "passed"
+    },
+    {
+      "id": "frost_guard",
+      "asset": "distinct-frost-guard",
+      "path": "apps/client/src/assets/illustrations/distinct-frost-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7208abc15acf25fedb207952ad2f1d9ab5c18755db4f654bf4e60044aaf62dbb",
+      "decode": "passed"
+    },
+    {
+      "id": "earth_mage",
+      "asset": "classic-earth-mage",
+      "path": "apps/client/src/assets/illustrations/classic-earth-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e53014486f4d68f2f12249d6aee71ce5290a5d9d6927ae1aacbe65a188fe8deb",
+      "decode": "passed"
+    },
+    {
+      "id": "junior_inventor",
+      "asset": "dwarf-tinkerer",
+      "path": "apps/client/src/assets/illustrations/dwarf-tinkerer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "200bea1bcc68e063855949f9eeca8d1dd5386dd63439a5cf55a467bc856d55c5",
+      "decode": "passed"
+    },
+    {
+      "id": "river_lizard",
+      "asset": "crocodile",
+      "path": "apps/client/src/assets/illustrations/crocodile.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2c86e1e33bdd3f6d194ac6ac97758b2eb52d8487bf341bcb0a66bf3d8f160534",
+      "decode": "passed"
+    },
+    {
+      "id": "tower_mage",
+      "asset": "classic-tower-mage",
+      "path": "apps/client/src/assets/illustrations/classic-tower-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "eea4ccadb98e92833565e143d1f19cb333753f2ae353dda612331a24638dc8dc",
+      "decode": "passed"
+    },
+    {
+      "id": "mountain_rifleman",
+      "asset": "archer-falcon",
+      "path": "apps/client/src/assets/illustrations/archer-falcon.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a9fcab409544477d51ac5a83931e57d523cedf371739709df50d88bdf7282227",
+      "decode": "passed"
+    },
+    {
+      "id": "iron_bear",
+      "asset": "release-iron-bear",
+      "path": "apps/client/src/assets/illustrations/release-iron-bear.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "820834b2b24f041f1505e25b3f4eecc90d39f3ac0b0f92af6a0fbd71952bff1d",
+      "decode": "passed"
+    },
+    {
+      "id": "lava_rager",
+      "asset": "brute-lava",
+      "path": "apps/client/src/assets/illustrations/brute-lava.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "612deae7e6b5d0e7eebdc17e5a5189573f7ccab34bac3c69eb4cf0b3d09aa9f5",
+      "decode": "passed"
+    },
+    {
+      "id": "boar_trapper",
+      "asset": "distinct-boar-trapper",
+      "path": "apps/client/src/assets/illustrations/distinct-boar-trapper.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a9e4ae24ddf8e4d58b8ae4f20a1eaa84d4011fba27d7ac58a38fe06202c2423f",
+      "decode": "passed"
+    },
+    {
+      "id": "dawn_cleric",
+      "asset": "classic-dawn-cleric",
+      "path": "apps/client/src/assets/illustrations/classic-dawn-cleric.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "06226161af5e40b7eb3faf94f1441608a77b21cdcb31afa9508bfe7f915e2c21",
+      "decode": "passed"
+    },
+    {
+      "id": "silver_gorilla",
+      "asset": "ape",
+      "path": "apps/client/src/assets/illustrations/ape.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "07b9512316445b4e2f877582835c354d967d0edee2c665f97f78590ba1665c35",
+      "decode": "passed"
+    },
+    {
+      "id": "snow_brute",
+      "asset": "brute-frost",
+      "path": "apps/client/src/assets/illustrations/brute-frost.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d2518295b7d7f6008d80b376f8b5bfa904467f497781697e30234c75fd1f5a3b",
+      "decode": "passed"
+    },
+    {
+      "id": "clockwork_smith",
+      "asset": "distinct-clockwork-smith",
+      "path": "apps/client/src/assets/illustrations/distinct-clockwork-smith.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "39341c4073c43ca7e8d7eb5a364e68eb0b26cd7811e65b2f239ef8eff0f35811",
+      "decode": "passed"
+    },
+    {
+      "id": "senior_inventor",
+      "asset": "distinct-senior-inventor",
+      "path": "apps/client/src/assets/illustrations/distinct-senior-inventor.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b4b0ef5ec2eaeb5ee81eefeb16b7eea2aa0e41478edb0ce28864926bdfa6e042",
+      "decode": "passed"
+    },
+    {
+      "id": "oasis_turtle",
+      "asset": "turtle",
+      "path": "apps/client/src/assets/illustrations/turtle.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "027f2214f5c14d09b9540ca12e3875e4575e6b120b6993c6f87fb7a843a3baf5",
+      "decode": "passed"
+    },
+    {
+      "id": "cave_mage",
+      "asset": "distinct-cave-mage",
+      "path": "apps/client/src/assets/illustrations/distinct-cave-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a29683955cbd5d6ad55fe02c6ce347844a01c2f3fac662aee095125b542f1cf9",
+      "decode": "passed"
+    },
+    {
+      "id": "citadel_guard",
+      "asset": "distinct-citadel-guard",
+      "path": "apps/client/src/assets/illustrations/distinct-citadel-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c23be8cc6bcd5f4dbac07bf84e60ac28ae442d60cf2dffd73d1cac60fb8c21d8",
+      "decode": "passed"
+    },
+    {
+      "id": "citadel_knight",
+      "asset": "knight-rider",
+      "path": "apps/client/src/assets/illustrations/knight-rider.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "52346e0052d4cd79f3917d6dd7677f68fcdfd9f0323225bece15ffe61a794547",
+      "decode": "passed"
+    },
+    {
+      "id": "port_guard",
+      "asset": "distinct-port-guard",
+      "path": "apps/client/src/assets/illustrations/distinct-port-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b7fcae8f24bbf5bf86e24c491fb5cef2067d0a2a0f17b1ba862b941e21de3747",
+      "decode": "passed"
+    },
+    {
+      "id": "moon_healer",
+      "asset": "classic-moon-healer",
+      "path": "apps/client/src/assets/illustrations/classic-moon-healer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "03d546ce47fdd6199951ebadc89a618efb5df350c72dd5e652deaaf636bda950",
+      "decode": "passed"
+    },
+    {
+      "id": "frost_commander",
+      "asset": "frost-commander",
+      "path": "apps/client/src/assets/illustrations/frost-commander.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "bedba368525245ce3a0f9fdac91fe716c5f9879649946f58c9679f662102b6be",
+      "decode": "passed"
+    },
+    {
+      "id": "arena_berserker",
+      "asset": "distinct-arena-berserker",
+      "path": "apps/client/src/assets/illustrations/distinct-arena-berserker.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "78d6847b1e889a12aa56eed2e01e0bde96768717ad38cdfa0db9ca5484526c5a",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_blade",
+      "asset": "distinct-shadow-blade",
+      "path": "apps/client/src/assets/illustrations/distinct-shadow-blade.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cf7a3fdf75afbe0ad13706c8c766192668bc4de51ed469e675a062dc98e10424",
+      "decode": "passed"
+    },
+    {
+      "id": "peak_commando",
+      "asset": "distinct-peak-commando",
+      "path": "apps/client/src/assets/illustrations/distinct-peak-commando.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a31c61dea8b5681f3c8dc6b59d1ebe7d5cdb90f474d8641093a8b871adf2ce61",
+      "decode": "passed"
+    },
+    {
+      "id": "high_mage",
+      "asset": "classic-high-mage",
+      "path": "apps/client/src/assets/illustrations/classic-high-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "639d6b548e907a44907ccc1c304c5f825af436ab6758f359151e4e72adeb6e56",
+      "decode": "passed"
+    },
+    {
+      "id": "arena_master",
+      "asset": "gladiator",
+      "path": "apps/client/src/assets/illustrations/gladiator.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a965380a00c4bb933b44d80b19153eeaaa3b8e9c435480d9fa4ddec85138f78b",
+      "decode": "passed"
+    },
+    {
+      "id": "rocket_raider",
+      "asset": "rocket-pilot",
+      "path": "apps/client/src/assets/illustrations/rocket-pilot.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8ed06f49015d06a43ed78b41d005a8f3c7f9aeac19de8b20318267311091cec2",
+      "decode": "passed"
+    },
+    {
+      "id": "core_hound",
+      "asset": "distinct-core-hound",
+      "path": "apps/client/src/assets/illustrations/distinct-core-hound.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "98c2b919890178619fff8cdca9d063918533ddcd14bb8a03820594b9ff8ccfc3",
+      "decode": "passed"
+    },
+    {
+      "id": "citadel_champion",
+      "asset": "distinct-citadel-champion",
+      "path": "apps/client/src/assets/illustrations/distinct-citadel-champion.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "35a8e8708b646db0b5fc5233cfce8d88816d10446df7a7e6e7730811cdbec275",
+      "decode": "passed"
+    },
+    {
+      "id": "war_construct",
+      "asset": "golem",
+      "path": "apps/client/src/assets/illustrations/golem.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "067f0d8d00341989c3f627a879e12fdcbec04d5b60cd688190b6a2c6898f11d0",
+      "decode": "passed"
+    },
+    {
+      "id": "crystal_sentinel",
+      "asset": "knight-guard",
+      "path": "apps/client/src/assets/illustrations/knight-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b88c94c57dbc97e695163dd462e6ab5184dabe6c34ddc9b9cbfe8049f1bf5f7c",
+      "decode": "passed"
+    },
+    {
+      "id": "night_cat",
+      "asset": "classic-night-cat",
+      "path": "apps/client/src/assets/illustrations/classic-night-cat.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "132bb38e804b19794e6ee5d2f5388c425a1bba8d2f1406291e1ab417f383c19d",
+      "decode": "passed"
+    },
+    {
+      "id": "venom_snake",
+      "asset": "snake",
+      "path": "apps/client/src/assets/illustrations/snake.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fe78de55cc524e85f900b15e6629d029a1435d97190ee21d7fac196ae62a7595",
+      "decode": "passed"
+    },
+    {
+      "id": "field_medic",
+      "asset": "classic-field-medic",
+      "path": "apps/client/src/assets/illustrations/classic-field-medic.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f8691a665d38e5dd2a1c40fe196b4525a6ece7937eac95bfa5f808e52cabfcfa",
+      "decode": "passed"
+    },
+    {
+      "id": "courier",
+      "asset": "distinct-courier",
+      "path": "apps/client/src/assets/illustrations/distinct-courier.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "db6bddb558585af22fe942d2409209c8043fd1efa08c8d0d517b8af75ef1da1d",
+      "decode": "passed"
+    },
+    {
+      "id": "tripwire",
+      "asset": "trap",
+      "path": "apps/client/src/assets/illustrations/trap.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "755c1b16f621be4c3d851e6dbc66c4098b99cd71c989727b5b2fa116b5e7b31d",
+      "decode": "passed"
+    },
+    {
+      "id": "forest_blessing",
+      "asset": "nature",
+      "path": "apps/client/src/assets/illustrations/nature.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5330c97c0fc731f27a4ca81c73f36b799c450508a4a608b0e4378704e2ca5fdd",
+      "decode": "passed"
+    },
+    {
+      "id": "imp_scout",
+      "asset": "demon-green",
+      "path": "apps/client/src/assets/illustrations/demon-green.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "162cdc47bf505a555d53ca49f95a537ce949b865c7c618461a9ec19ec5c426c5",
+      "decode": "passed"
+    },
+    {
+      "id": "arcane_barrier",
+      "asset": "shield-barrier",
+      "path": "apps/client/src/assets/illustrations/shield-barrier.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "215529cfad80ac1b4e39ccb0115fc7d46eb8db90571ed195ce37044ec87ad2a2",
+      "decode": "passed"
+    },
+    {
+      "id": "silencing_rune",
+      "asset": "distinct-silencing-rune",
+      "path": "apps/client/src/assets/illustrations/distinct-silencing-rune.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7c470322f11ce39750a062791063550643c74801d3394eae626c7859cb121600",
+      "decode": "passed"
+    },
+    {
+      "id": "twin_strike",
+      "asset": "distinct-twin-strike",
+      "path": "apps/client/src/assets/illustrations/distinct-twin-strike.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c2b80cf33d06ffbeb75423b2f5d85c5d51b673ac1773d3dab5e9c1a9b681e4cc",
+      "decode": "passed"
+    },
+    {
+      "id": "lightning_debt",
+      "asset": "lightning",
+      "path": "apps/client/src/assets/illustrations/lightning.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a6c730d61158dab0ee7b5e83cd8c6ef23f84583930cce333864c21e9498da1dc",
+      "decode": "passed"
+    },
+    {
+      "id": "banner_captain",
+      "asset": "distinct-banner-captain",
+      "path": "apps/client/src/assets/illustrations/distinct-banner-captain.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b688ea8a6609d0e0b1abb3c5f30335ee6f80c209a48ade7fefb86ae379599513",
+      "decode": "passed"
+    },
+    {
+      "id": "pack_wolf",
+      "asset": "distinct-pack-wolf",
+      "path": "apps/client/src/assets/illustrations/distinct-pack-wolf.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "beae915ef98431b2fb5b08011f483811f55a2c9b30834f9fca7c6487acbafd07",
+      "decode": "passed"
+    },
+    {
+      "id": "battle_watcher",
+      "asset": "undead",
+      "path": "apps/client/src/assets/illustrations/undead.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "98141696474183446d80cc7d5a42bca6a8c1179aa1172007f46e221ddfb05398",
+      "decode": "passed"
+    },
+    {
+      "id": "blood_veteran",
+      "asset": "distinct-blood-veteran",
+      "path": "apps/client/src/assets/illustrations/distinct-blood-veteran.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "79f33d88d8b338b69b8fa552f719668bf763870d8c7467fdca832999ffb8a857",
+      "decode": "passed"
+    },
+    {
+      "id": "thunderstorm",
+      "asset": "distinct-thunderstorm",
+      "path": "apps/client/src/assets/illustrations/distinct-thunderstorm.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2250ac33178fb66004208d0b316cee34aee6e5d9459edd2c96a06337ee5196d2",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_duelist",
+      "asset": "rogue",
+      "path": "apps/client/src/assets/illustrations/rogue.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "01d0fd14ded655f10f673c313a8c7e667ffdd2459f51dcd478b6623f40b1b7aa",
+      "decode": "passed"
+    },
+    {
+      "id": "fire_trap",
+      "asset": "distinct-fire-trap",
+      "path": "apps/client/src/assets/illustrations/distinct-fire-trap.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a94e391971fe730903cd014c361c36ef7e530bb6ab527409a96753c40c6cf8da",
+      "decode": "passed"
+    },
+    {
+      "id": "nature_wave",
+      "asset": "classic-nature-wave",
+      "path": "apps/client/src/assets/illustrations/classic-nature-wave.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ed67a8226d854b2f464e08d52d87465b889bf8ea2055325a86cd78176018fd40",
+      "decode": "passed"
+    },
+    {
+      "id": "nature_choice",
+      "asset": "nature-gem",
+      "path": "apps/client/src/assets/illustrations/nature-gem.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "98916fa8426ccc9d033a097206c4e96d63c842d32b8fff78511d5607817edfb1",
+      "decode": "passed"
+    },
+    {
+      "id": "ancient_warden",
+      "asset": "distinct-ancient-warden",
+      "path": "apps/client/src/assets/illustrations/distinct-ancient-warden.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "448552d71f015e169bb558434c71ed5f0c165186efff8400d055c70e998ff7ed",
+      "decode": "passed"
+    },
+    {
+      "id": "grove_choice",
+      "asset": "distinct-grove-choice",
+      "path": "apps/client/src/assets/illustrations/distinct-grove-choice.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5050bc29472e57277dcbe9ee86f300c448644574b2efaeb46affb28f2e74f584",
+      "decode": "passed"
+    },
+    {
+      "id": "thought_echo",
+      "asset": "distinct-thought-echo",
+      "path": "apps/client/src/assets/illustrations/distinct-thought-echo.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "46bb3bdc8179156312ec6c0ce6c4c23446300f9ead6c2bc4e77c8ac0cf5b7256",
+      "decode": "passed"
+    },
+    {
+      "id": "final_stand",
+      "asset": "distinct-final-stand",
+      "path": "apps/client/src/assets/illustrations/distinct-final-stand.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f23bf4eca751c5b946d196fa6f3257cee2caa07e34a046068fa80ec84ac7fa78",
+      "decode": "passed"
+    },
+    {
+      "id": "scarred_rager",
+      "asset": "brute-troll",
+      "path": "apps/client/src/assets/illustrations/brute-troll.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "aadad8a8eaad9fc7bd68a7a8920a611ab0e084def48dd5db1700fa7d26ee65a6",
+      "decode": "passed"
+    },
+    {
+      "id": "spell_tutor",
+      "asset": "classic-spell-tutor",
+      "path": "apps/client/src/assets/illustrations/classic-spell-tutor.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e7919626e736ccbfa56170686bcd16fb1bc9ef429b466f021ae13a3c4efa01fd",
+      "decode": "passed"
+    },
+    {
+      "id": "tax_collector",
+      "asset": "spirit",
+      "path": "apps/client/src/assets/illustrations/spirit.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d18c977e8c10360ced632668b507791ec1efe72f9f022d43156d759e6987ea12",
+      "decode": "passed"
+    },
+    {
+      "id": "blade_raider",
+      "asset": "distinct-blade-raider",
+      "path": "apps/client/src/assets/illustrations/distinct-blade-raider.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5acbf9d8c188fc02305f9f893386ecf6e5bcfa8a86fb4d4c117e70d5cd368131",
+      "decode": "passed"
+    },
+    {
+      "id": "hunter_bow",
+      "asset": "bow",
+      "path": "apps/client/src/assets/illustrations/bow.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5527109f3b5c4c0f57805fdeebdc9db91f08123056eb613ee177087339e59443",
+      "decode": "passed"
+    },
+    {
+      "id": "storm_mace",
+      "asset": "distinct-storm-mace",
+      "path": "apps/client/src/assets/illustrations/distinct-storm-mace.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "bbf674e9dc40f5334957640163588595514d295995ae8976327a49ec84a83c59",
+      "decode": "passed"
+    },
+    {
+      "id": "ambush_dagger",
+      "asset": "distinct-ambush-dagger",
+      "path": "apps/client/src/assets/illustrations/distinct-ambush-dagger.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "9e3ba95e2e1455f94d988372dd5688ca279ec99e0b7c000e7e5704369136e809",
+      "decode": "passed"
+    },
+    {
+      "id": "chaos_bomber",
+      "asset": "goblin-bomber",
+      "path": "apps/client/src/assets/illustrations/goblin-bomber.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d4fe979225c48180cc19e0674ca9aa65ae6b5c2ef786fc30cbfc2d23539096d4",
+      "decode": "passed"
+    },
+    {
+      "id": "test_of_steel",
+      "asset": "distinct-test-of-steel",
+      "path": "apps/client/src/assets/illustrations/distinct-test-of-steel.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a739f90d876dec751c66f57abe4307f8ed2e5190460c3957a76b5e0c4ee40dfb",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_lease",
+      "asset": "shadow",
+      "path": "apps/client/src/assets/illustrations/shadow.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e04627a062d2c7538a0ba00ec313e9af8a709903924df61f7e97d7d3f2cd091f",
+      "decode": "passed"
+    },
+    {
+      "id": "crowd_recruiter",
+      "asset": "classic-crowd-recruiter",
+      "path": "apps/client/src/assets/illustrations/classic-crowd-recruiter.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f5f0515a82d6956e99d610612d076e41e48667ed755c7270f12fa4c5317f6ec5",
+      "decode": "passed"
+    },
+    {
+      "id": "hidden_arrow",
+      "asset": "distinct-hidden-arrow",
+      "path": "apps/client/src/assets/illustrations/distinct-hidden-arrow.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f924d29f677b51c261fafb270e52cce60669b0a1d8e6f244dcd6407493728b9d",
+      "decode": "passed"
+    },
+    {
+      "id": "inner_wrath",
+      "asset": "distinct-inner-wrath",
+      "path": "apps/client/src/assets/illustrations/distinct-inner-wrath.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fb828dbad19e95793d9537c4f493e5ba4ccb6e646456039b922312c33786fb4e",
+      "decode": "passed"
+    },
+    {
+      "id": "battle_frenzy",
+      "asset": "distinct-battle-frenzy",
+      "path": "apps/client/src/assets/illustrations/distinct-battle-frenzy.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a88dfca866eace35bd522de2af2d3c74c2284883df676d06f080b55e7b4c1eb2",
+      "decode": "passed"
+    },
+    {
+      "id": "battle_rage",
+      "asset": "distinct-battle-rage",
+      "path": "apps/client/src/assets/illustrations/distinct-battle-rage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "88adf24e1cace9735dec5596099dec84490a121e88092aa15d251af29bea8d76",
+      "decode": "passed"
+    },
+    {
+      "id": "harsh_overseer",
+      "asset": "distinct-harsh-overseer",
+      "path": "apps/client/src/assets/illustrations/distinct-harsh-overseer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "42cd263901d368549536f8dbfa1fc8cbb7880499cce5b0643a7c355f301ee59f",
+      "decode": "passed"
+    },
+    {
+      "id": "war_smith",
+      "asset": "distinct-war-smith",
+      "path": "apps/client/src/assets/illustrations/distinct-war-smith.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ec8512eec2bfaa1c8085f5b865ab90e3d4a2f3842339e85b274367f7e3cc678f",
+      "decode": "passed"
+    },
+    {
+      "id": "frenzy_fighter",
+      "asset": "distinct-frenzy-fighter",
+      "path": "apps/client/src/assets/illustrations/distinct-frenzy-fighter.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "932df386f7f362a761196a0e34edae724e9e619cda5a3242b661f079c9a2bc6b",
+      "decode": "passed"
+    },
+    {
+      "id": "mortal_blow",
+      "asset": "sword-dark",
+      "path": "apps/client/src/assets/illustrations/sword-dark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8799126d134990c96fc9ad4bfc0fe380543d596768a75ca49c69882ebb5c5491",
+      "decode": "passed"
+    },
+    {
+      "id": "weapon_upgrade",
+      "asset": "sword",
+      "path": "apps/client/src/assets/illustrations/sword.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b2c27ad65863b86291f66cac506ae72ddafe2f10cef2e76670e59680758a270e",
+      "decode": "passed"
+    },
+    {
+      "id": "return_to_earth",
+      "asset": "distinct-return-to-earth",
+      "path": "apps/client/src/assets/illustrations/distinct-return-to-earth.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f51b3383cb44176d827a9ada569d19c6c480726b3ba9415fef582f196366644a",
+      "decode": "passed"
+    },
+    {
+      "id": "forest_soul",
+      "asset": "distinct-forest-soul",
+      "path": "apps/client/src/assets/illustrations/distinct-forest-soul.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fa16fe6732846d487ccc6f0674a65adb9514be6e67047f6cbf203b1c9dbf27f6",
+      "decode": "passed"
+    },
+    {
+      "id": "shape_guardian",
+      "asset": "distinct-shape-guardian",
+      "path": "apps/client/src/assets/illustrations/distinct-shape-guardian.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e1d934a2995082ea6392e13e7f42e0f5f60081737b7f04c384406d3cface12ea",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_surge",
+      "asset": "distinct-wild-surge",
+      "path": "apps/client/src/assets/illustrations/distinct-wild-surge.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "17a9bb9bdd198f4223a9da857988795cf961f78844426ca1bdc976ed628f8397",
+      "decode": "passed"
+    },
+    {
+      "id": "fanged_bite",
+      "asset": "distinct-fanged-bite",
+      "path": "apps/client/src/assets/illustrations/distinct-fanged-bite.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b4b87c8f80448ff28eda59e84561998881ac07db02199949673512fc168158fa",
+      "decode": "passed"
+    },
+    {
+      "id": "fertile_land",
+      "asset": "distinct-fertile-land",
+      "path": "apps/client/src/assets/illustrations/distinct-fertile-land.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "54da88c11d24b89fcd598ed994417b3b19e25edf8971c6124e014beb29fa06a0",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_step",
+      "asset": "distinct-shadow-step",
+      "path": "apps/client/src/assets/illustrations/distinct-shadow-step.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "735856a696cc67d0547316833c93b9cbc4c7ce45acbce7aa3afc98c5b4a61080",
+      "decode": "passed"
+    },
+    {
+      "id": "cold_blade",
+      "asset": "distinct-cold-blade",
+      "path": "apps/client/src/assets/illustrations/distinct-cold-blade.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d30c00838ccb12d4d4f7a03721deb455bd43bd0273ba0e2a327fc04f94bc5f67",
+      "decode": "passed"
+    },
+    {
+      "id": "smoke_veil",
+      "asset": "distinct-smoke-veil",
+      "path": "apps/client/src/assets/illustrations/distinct-smoke-veil.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e457237d422860accc1ba7eeb06c90b904f0f6b5f622204c223e977c7a637242",
+      "decode": "passed"
+    },
+    {
+      "id": "treachery",
+      "asset": "distinct-treachery",
+      "path": "apps/client/src/assets/illustrations/distinct-treachery.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f538a9455e63dd7e7f591f907a39f16082ba64ca9a4e89c0f9dd74ecdc505534",
+      "decode": "passed"
+    },
+    {
+      "id": "bandit_leader",
+      "asset": "distinct-bandit-leader",
+      "path": "apps/client/src/assets/illustrations/distinct-bandit-leader.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8ca08734df5c71066c5c0ec03bf7c91a8e766ff2a93737916a683559ef3a0b93",
+      "decode": "passed"
+    },
+    {
+      "id": "blade_burst",
+      "asset": "distinct-blade-burst",
+      "path": "apps/client/src/assets/illustrations/distinct-blade-burst.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3a19879f5f90bd2ef62228e6761842efea2e0a9278ec496ae1886115277dbb5e",
+      "decode": "passed"
+    },
+    {
+      "id": "skull_strike",
+      "asset": "distinct-skull-strike",
+      "path": "apps/client/src/assets/illustrations/distinct-skull-strike.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6fb1fe65990c2fc0414c46eca70af4b138132a0f0fd557dfabe7b89ae7330b09",
+      "decode": "passed"
+    },
+    {
+      "id": "masked_agent",
+      "asset": "distinct-masked-agent",
+      "path": "apps/client/src/assets/illustrations/distinct-masked-agent.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a9a41320a03113bc1286b5469ec5eda1ee30b719a5ac7467da5b4075acc21b89",
+      "decode": "passed"
+    },
+    {
+      "id": "dust_wraith",
+      "asset": "elemental-sand",
+      "path": "apps/client/src/assets/illustrations/elemental-sand.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "63700395cfb03548bc5888c0aa16a0b2ad9a0b401364177e3312c2fd6754d5d4",
+      "decode": "passed"
+    },
+    {
+      "id": "earth_shock",
+      "asset": "distinct-earth-shock",
+      "path": "apps/client/src/assets/illustrations/distinct-earth-shock.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d17765585382dfdc54433274bcfbfc49588b170c69b49064e656b4225f4deacf",
+      "decode": "passed"
+    },
+    {
+      "id": "forked_bolt",
+      "asset": "distinct-forked-bolt",
+      "path": "apps/client/src/assets/illustrations/distinct-forked-bolt.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0e1fd06d2375dde2dd456d4ed15dd4b71d93b24e3864d1bcf49ffb28a27a0147",
+      "decode": "passed"
+    },
+    {
+      "id": "storm_elemental",
+      "asset": "elemental-water",
+      "path": "apps/client/src/assets/illustrations/elemental-water.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "693aa1fc6467719b82483ddcd642724c6ddc1e85f9de547b5edc2e4fe8a650a5",
+      "decode": "passed"
+    },
+    {
+      "id": "lava_burst",
+      "asset": "distinct-lava-burst",
+      "path": "apps/client/src/assets/illustrations/distinct-lava-burst.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f78418dc72146547c99305e1fac610edec6035fbb55d524ac9a72139fd83e63d",
+      "decode": "passed"
+    },
+    {
+      "id": "spirit_pack",
+      "asset": "distinct-spirit-pack",
+      "path": "apps/client/src/assets/illustrations/distinct-spirit-pack.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e94e20829d1619d8966373a0af0ddc09a21eed80352b60887f9978c9af1c13fb",
+      "decode": "passed"
+    },
+    {
+      "id": "mana_tide",
+      "asset": "distinct-mana-tide",
+      "path": "apps/client/src/assets/illustrations/distinct-mana-tide.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ea44f3588c342a46c1b8613c0ce3fe41e45ea36e6c4b6211ae76bacde2c0496e",
+      "decode": "passed"
+    },
+    {
+      "id": "ancestor_spirit",
+      "asset": "arcane",
+      "path": "apps/client/src/assets/illustrations/arcane.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f3b1d5b5e3a372c858923a3e561439157748c2d7a2c615e13d7d76397c806df2",
+      "decode": "passed"
+    },
+    {
+      "id": "blood_imp",
+      "asset": "demon-imp",
+      "path": "apps/client/src/assets/illustrations/demon-imp.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f9c4020ad3182463f2bc1286c83993f4b8fab86901b3d90e0d27b7056b1425bc",
+      "decode": "passed"
+    },
+    {
+      "id": "overpower",
+      "asset": "distinct-overpower",
+      "path": "apps/client/src/assets/illustrations/distinct-overpower.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5801674acf61d1f191f2ffa2ba03872dc302b56247cc5201ad8852e797e0c3a4",
+      "decode": "passed"
+    },
+    {
+      "id": "demon_seek",
+      "asset": "distinct-demon-seek",
+      "path": "apps/client/src/assets/illustrations/distinct-demon-seek.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fc5e8b8bc296c630ef32a3de41bb91dc522beb5890f1aedb6ed1ac397631bb91",
+      "decode": "passed"
+    },
+    {
+      "id": "demon_gate",
+      "asset": "portal",
+      "path": "apps/client/src/assets/illustrations/portal.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e5ddf14f2a0747f82689cd7f1c495e5ca869587a7db0ed00bacad1b5b1f4e35e",
+      "decode": "passed"
+    },
+    {
+      "id": "infernal_fire",
+      "asset": "distinct-infernal-fire",
+      "path": "apps/client/src/assets/illustrations/distinct-infernal-fire.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0d765b8f9c7d5b7388fdd859dab9b314ec8f9bd20befba6210d06e58b7b57505",
+      "decode": "passed"
+    },
+    {
+      "id": "fel_guard",
+      "asset": "demon-guard",
+      "path": "apps/client/src/assets/illustrations/demon-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e9397ed84c53f6dfb23a7e85029818d13fa89c7279f0096663df01469fa09410",
+      "decode": "passed"
+    },
+    {
+      "id": "void_devourer",
+      "asset": "demon-void",
+      "path": "apps/client/src/assets/illustrations/demon-void.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a4f6b1cffbd30934198afd8e8f5aba4f4f3ca81703337920a2a9532da8044e9d",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_flame",
+      "asset": "distinct-shadow-flame",
+      "path": "apps/client/src/assets/illustrations/distinct-shadow-flame.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4143faa854e379edb70dfc7ad797f71e95736d8c3583b3c36acadb5c5a289e70",
+      "decode": "passed"
+    },
+    {
+      "id": "doom_guard",
+      "asset": "distinct-doom-guard",
+      "path": "apps/client/src/assets/illustrations/distinct-doom-guard.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "13275d968080b82e88f0afc6f3effcfa981ca7554c1ba17c323aa3015e657eb8",
+      "decode": "passed"
+    },
+    {
+      "id": "soul_drain",
+      "asset": "distinct-soul-drain",
+      "path": "apps/client/src/assets/illustrations/distinct-soul-drain.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "792e23b7e9bdf1aff880d3fa62f8fe8fdaced2dfaf45f2c00437dd73444bf718",
+      "decode": "passed"
+    },
+    {
+      "id": "healing_circle",
+      "asset": "classic-healing-circle",
+      "path": "apps/client/src/assets/illustrations/classic-healing-circle.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "798ad0a02d782488d25e2a0799749ba39e25b767004a4b124bf0c3534b77bf9b",
+      "decode": "passed"
+    },
+    {
+      "id": "light_entity",
+      "asset": "distinct-light-entity",
+      "path": "apps/client/src/assets/illustrations/distinct-light-entity.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0547901f8513e1151763ef3c2382a986dd8cd511239776c2f52fd3004b7d7fad",
+      "decode": "passed"
+    },
+    {
+      "id": "temple_guardian",
+      "asset": "classic-temple-guardian",
+      "path": "apps/client/src/assets/illustrations/classic-temple-guardian.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "221a022b868a848e8f8bd3d2851664584ddc4ab591c51c1ca352cd646dfdca80",
+      "decode": "passed"
+    },
+    {
+      "id": "inner_light",
+      "asset": "classic-inner-light",
+      "path": "apps/client/src/assets/illustrations/classic-inner-light.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a6eeb6ff586c341641832981b9cce6c9a8ee5abac0185df9a06ffd4470fdbe42",
+      "decode": "passed"
+    },
+    {
+      "id": "light_well",
+      "asset": "classic-light-well",
+      "path": "apps/client/src/assets/illustrations/classic-light-well.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "463c0e1e5c9f16265ad7d2de363b0f9c8f5dff27430eee9ac6e43c195e43f632",
+      "decode": "passed"
+    },
+    {
+      "id": "shadow_healer",
+      "asset": "distinct-shadow-healer",
+      "path": "apps/client/src/assets/illustrations/distinct-shadow-healer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "998301b2bfb4f45b88b038607268ad2e9230af5d6f02f7461ce5d673471100d3",
+      "decode": "passed"
+    },
+    {
+      "id": "mass_dispel",
+      "asset": "distinct-mass-dispel",
+      "path": "apps/client/src/assets/illustrations/distinct-mass-dispel.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "06b8b2e34ff3691111572139ec9f50330458d175206b560e19b1bf23879fceba",
+      "decode": "passed"
+    },
+    {
+      "id": "holy_flame",
+      "asset": "classic-holy-flame",
+      "path": "apps/client/src/assets/illustrations/classic-holy-flame.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5bd3894b70af190f0e3e697dc6a2e48f5066e4ed405d658b0a5cecf4838ff058",
+      "decode": "passed"
+    },
+    {
+      "id": "ice_lance",
+      "asset": "distinct-ice-lance",
+      "path": "apps/client/src/assets/illustrations/distinct-ice-lance.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "14a4f1e9c77ed5205d7adb1ca7cd077d89c45ed2cd5e85d3af48aca5457f2aac",
+      "decode": "passed"
+    },
+    {
+      "id": "mana_wyrm",
+      "asset": "distinct-mana-wyrm",
+      "path": "apps/client/src/assets/illustrations/distinct-mana-wyrm.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d1f5d8c20383f9a9e0d594ec7f0674e29027a02fabbebf786504cfd6e8c41f3d",
+      "decode": "passed"
+    },
+    {
+      "id": "cold_cone",
+      "asset": "distinct-cold-cone",
+      "path": "apps/client/src/assets/illustrations/distinct-cold-cone.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "59175c346f7970a9c548bdf57625d54c348ea636024ddb287a010f3e47cbf89d",
+      "decode": "passed"
+    },
+    {
+      "id": "ice_barrier",
+      "asset": "distinct-ice-barrier",
+      "path": "apps/client/src/assets/illustrations/distinct-ice-barrier.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5a853a2c04586709c81753b2799af55e2aba1ab552354819a50a49b6fb81970c",
+      "decode": "passed"
+    },
+    {
+      "id": "mirror_entity",
+      "asset": "distinct-mirror-entity",
+      "path": "apps/client/src/assets/illustrations/distinct-mirror-entity.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "776f57aac0152efeab8db8704f0f6592681f6cd6a9b91d43a80c332d7bfa6c79",
+      "decode": "passed"
+    },
+    {
+      "id": "vaporize",
+      "asset": "distinct-vaporize",
+      "path": "apps/client/src/assets/illustrations/distinct-vaporize.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ded18a557bf7b657f07b9e70e63af050d4bef493a6ba82f407536b263152b0e1",
+      "decode": "passed"
+    },
+    {
+      "id": "ether_mage",
+      "asset": "classic-ether-mage",
+      "path": "apps/client/src/assets/illustrations/classic-ether-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3368df3f22da1fdc82967092e95cc446c19f9c1cf4ef880c1f69ff984e01dc4f",
+      "decode": "passed"
+    },
+    {
+      "id": "blizzard",
+      "asset": "ice",
+      "path": "apps/client/src/assets/illustrations/ice.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c84fe6318c40fd13fbad6badb33948e9a4fed220b9d5cc4f84fe7caad2a30517",
+      "decode": "passed"
+    },
+    {
+      "id": "scavenger",
+      "asset": "hyena",
+      "path": "apps/client/src/assets/illustrations/hyena.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "40af212f6460cd64bf8aacd7b1f0785df557e56c5a0166c7f9658b59d9865acd",
+      "decode": "passed"
+    },
+    {
+      "id": "freeze_trap",
+      "asset": "distinct-freeze-trap",
+      "path": "apps/client/src/assets/illustrations/distinct-freeze-trap.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0966a7327615679adb2890d52652731445a72b55efb11d03d3d2f821ee7cbf22",
+      "decode": "passed"
+    },
+    {
+      "id": "hound_release",
+      "asset": "distinct-hound-release",
+      "path": "apps/client/src/assets/illustrations/distinct-hound-release.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6a5c9bce26d92ed0f4be02561f0ba06411f9f98dd9ea52db043ff122eb4d4d37",
+      "decode": "passed"
+    },
+    {
+      "id": "misdirection",
+      "asset": "distinct-misdirection",
+      "path": "apps/client/src/assets/illustrations/distinct-misdirection.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "13117d6e365dc16f8b79c3fc7817b232ace4b19d27550d39a1a57d2e2d1d602f",
+      "decode": "passed"
+    },
+    {
+      "id": "highmane",
+      "asset": "cat",
+      "path": "apps/client/src/assets/illustrations/cat.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cf3d1d55173a753b440b27286c5579e6712b7f801142c9aec853a12721489cd1",
+      "decode": "passed"
+    },
+    {
+      "id": "explosive_shot",
+      "asset": "distinct-explosive-shot",
+      "path": "apps/client/src/assets/illustrations/distinct-explosive-shot.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0dcaa633f3034e4595b4797e38078841c61e8cd2c6ebcc7ff9ffedbf58cc270d",
+      "decode": "passed"
+    },
+    {
+      "id": "flare",
+      "asset": "distinct-flare",
+      "path": "apps/client/src/assets/illustrations/distinct-flare.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a3979c7b560199eca5342748cebd69f3a9de0ab73e741fdb1f58a32594dd4b20",
+      "decode": "passed"
+    },
+    {
+      "id": "eye_for_eye",
+      "asset": "eye",
+      "path": "apps/client/src/assets/illustrations/eye.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "86b6ac2df26a84300474e492ff587f25c69ff4af76acee68286b8c3d0cee6720",
+      "decode": "passed"
+    },
+    {
+      "id": "noble_sacrifice",
+      "asset": "distinct-noble-sacrifice",
+      "path": "apps/client/src/assets/illustrations/distinct-noble-sacrifice.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5daa270a26c4b63d62192083045c7d18624bd0f4fb0585d7988193bd34218903",
+      "decode": "passed"
+    },
+    {
+      "id": "redemption",
+      "asset": "classic-redemption",
+      "path": "apps/client/src/assets/illustrations/classic-redemption.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "be723950c284d04165c9347dc6bd0207c5298711593c390da30504812d4ca0f3",
+      "decode": "passed"
+    },
+    {
+      "id": "repentance",
+      "asset": "classic-repentance",
+      "path": "apps/client/src/assets/illustrations/classic-repentance.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "34b94fbb0bf9e9e5b910d4755fe164d10f5f6a4839acdccb3a2346ca7c3e675e",
+      "decode": "passed"
+    },
+    {
+      "id": "wisdom_blessing",
+      "asset": "classic-wisdom-blessing",
+      "path": "apps/client/src/assets/illustrations/classic-wisdom-blessing.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8bb85fe30b2b8b05450cd78d3e7e6b5d355fd8619cb4f1744648ed92aee7b3d1",
+      "decode": "passed"
+    },
+    {
+      "id": "silver_protector",
+      "asset": "distinct-silver-protector",
+      "path": "apps/client/src/assets/illustrations/distinct-silver-protector.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b3db0aa8b01298090f173476e07efd35a7ceb5675daa68ec3bc67cf422baf9ad",
+      "decode": "passed"
+    },
+    {
+      "id": "equality",
+      "asset": "classic-equality",
+      "path": "apps/client/src/assets/illustrations/classic-equality.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4b57152a0613cec3eba6836b8d4eecfced3ed35551e9c5eb857a70921511717d",
+      "decode": "passed"
+    },
+    {
+      "id": "divine_favor",
+      "asset": "classic-divine-favor",
+      "path": "apps/client/src/assets/illustrations/classic-divine-favor.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "50313900a18f7e7915ffcfa82063c91e99cbdbe0009819a0e076d057023edf0b",
+      "decode": "passed"
+    },
+    {
+      "id": "peacekeeper",
+      "asset": "peacekeeper",
+      "path": "apps/client/src/assets/illustrations/peacekeeper.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "289a10d0602a5682b1e34549ff438a87adba4cf43238b0e8ff1895d1cd50a3dd",
+      "decode": "passed"
+    },
+    {
+      "id": "blessed_champion",
+      "asset": "distinct-blessed-champion",
+      "path": "apps/client/src/assets/illustrations/distinct-blessed-champion.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "41d17ff8a6b7936033237b9915c0340cd96c2db668d7b0c3ed45a31ea87e6ff8",
+      "decode": "passed"
+    },
+    {
+      "id": "holy_wrath",
+      "asset": "classic-holy-wrath",
+      "path": "apps/client/src/assets/illustrations/classic-holy-wrath.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "95d331bffb651d77b84e85946c49db6bd5852a731c2f5e5121849c7cc26a40a3",
+      "decode": "passed"
+    },
+    {
+      "id": "fen_creeper",
+      "asset": "distinct-fen-creeper",
+      "path": "apps/client/src/assets/illustrations/distinct-fen-creeper.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3db5facc1f9da822200c3b897ff7fba881f713d9a46fdf79ed884fecbdec983c",
+      "decode": "passed"
+    },
+    {
+      "id": "deckhand",
+      "asset": "pirate-sailor",
+      "path": "apps/client/src/assets/illustrations/pirate-sailor.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "bf1b3dbcebd0f0d907560aba33c2f27cc8bcf34b89e5242ffbd25bd22f93e225",
+      "decode": "passed"
+    },
+    {
+      "id": "silver_knight",
+      "asset": "distinct-silver-knight",
+      "path": "apps/client/src/assets/illustrations/distinct-silver-knight.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b4fcc8c92a6e4841aa48a1b36c4464b8456061ab3da92cc94d31ae2b5f321c28",
+      "decode": "passed"
+    },
+    {
+      "id": "young_hawk",
+      "asset": "distinct-young-hawk",
+      "path": "apps/client/src/assets/illustrations/distinct-young-hawk.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4c81b489fc606700265ee992868981a70d4045d2e4ec164da73dbe27a83387c7",
+      "decode": "passed"
+    },
+    {
+      "id": "harsh_sergeant",
+      "asset": "distinct-harsh-sergeant",
+      "path": "apps/client/src/assets/illustrations/distinct-harsh-sergeant.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5893d422b67a975b6c634f9438c2f3e6835efa4c7e7699a0a6252996fb20bee1",
+      "decode": "passed"
+    },
+    {
+      "id": "silent_owl",
+      "asset": "bird-owl",
+      "path": "apps/client/src/assets/illustrations/bird-owl.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "488a64a5f1eb7a0fdf4a684a2ed43b1d476602e1b57a2fd9ffc7023c38b8f075",
+      "decode": "passed"
+    },
+    {
+      "id": "weapon_smith",
+      "asset": "blacksmith",
+      "path": "apps/client/src/assets/illustrations/blacksmith.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7a363de9888b02ff43d00bf8f05ee1f9a08eb473b6554685f9553ff3d019a19f",
+      "decode": "passed"
+    },
+    {
+      "id": "venture_merc",
+      "asset": "knight-mercenary",
+      "path": "apps/client/src/assets/illustrations/knight-mercenary.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "28c2ee6893ac48fe6d0140a185828f0b455d7d7bea4a06aab2f50d6327dbda95",
+      "decode": "passed"
+    },
+    {
+      "id": "wisp",
+      "asset": "spirit-wisp",
+      "path": "apps/client/src/assets/illustrations/spirit-wisp.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2b22f2cb5e51e460fdaafe5066370af8e3e94eec2fbc3bb1ca4c85a6643f7575",
+      "decode": "passed"
+    },
+    {
+      "id": "pain_scholar",
+      "asset": "classic-pain-scholar",
+      "path": "apps/client/src/assets/illustrations/classic-pain-scholar.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c25ed0fdbbfdd6c62895476081d3880f7123c5f58376bac48c96cf1112bb206c",
+      "decode": "passed"
+    },
+    {
+      "id": "silver_squire",
+      "asset": "squire",
+      "path": "apps/client/src/assets/illustrations/squire.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5fd8eaac46c85acfeb8a06b06ef7876877b531a8ad51725635e22017a2754476",
+      "decode": "passed"
+    },
+    {
+      "id": "jungle_cat",
+      "asset": "release-jungle-cat",
+      "path": "apps/client/src/assets/illustrations/release-jungle-cat.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "01e9edae341875ed67340c190c87f67c4b354079585e5a8005b8324e219204b1",
+      "decode": "passed"
+    },
+    {
+      "id": "scarlet_knight",
+      "asset": "red-templar",
+      "path": "apps/client/src/assets/illustrations/red-templar.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2dd2c5fb4d65de281708adeed20f2a40147e48191c5858fb8ea47090607a7507",
+      "decode": "passed"
+    },
+    {
+      "id": "wind_farseer",
+      "asset": "classic-wind-farseer",
+      "path": "apps/client/src/assets/illustrations/classic-wind-farseer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "145648cabc96c563e3a425eb1034482974ce9fe09ba0439c2eb36e78fc11dca2",
+      "decode": "passed"
+    },
+    {
+      "id": "jungle_tiger",
+      "asset": "distinct-jungle-tiger",
+      "path": "apps/client/src/assets/illustrations/distinct-jungle-tiger.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "275478ca20992cbc33f799a1718c175ebfab0defa96db48068f10000e2538fc6",
+      "decode": "passed"
+    },
+    {
+      "id": "plague_gnome",
+      "asset": "classic-plague-gnome",
+      "path": "apps/client/src/assets/illustrations/classic-plague-gnome.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4dfa9aa41896d92aa174d34ac442345d218c2776260860c3452cac2634076b1d",
+      "decode": "passed"
+    },
+    {
+      "id": "wind_harpy",
+      "asset": "distinct-wind-harpy",
+      "path": "apps/client/src/assets/illustrations/distinct-wind-harpy.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "7308444dca8678890011cac6402f55508f03ca1903ba3b897c4ed6a39fe1fd64",
+      "decode": "passed"
+    },
+    {
+      "id": "iron_dwarf",
+      "asset": "distinct-iron-dwarf",
+      "path": "apps/client/src/assets/illustrations/distinct-iron-dwarf.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4e351ed49d7ce7317a8b610fc2246650cf1a13ea969e6d402f076f45b713005d",
+      "decode": "passed"
+    },
+    {
+      "id": "spell_breaker",
+      "asset": "classic-spell-breaker",
+      "path": "apps/client/src/assets/illustrations/classic-spell-breaker.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e44517d117b2c6def5c3a47be23c800370d3cadda00305d44e7c7fae591ebd30",
+      "decode": "passed"
+    },
+    {
+      "id": "young_brewer",
+      "asset": "distinct-young-brewer",
+      "path": "apps/client/src/assets/illustrations/distinct-young-brewer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "10299d74c602351e81ac263e99b1d8ca420d5e8db059b648fe3aad1c9a785236",
+      "decode": "passed"
+    },
+    {
+      "id": "old_brewer",
+      "asset": "dwarf",
+      "path": "apps/client/src/assets/illustrations/dwarf.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b59a7eb405f10253cabd7b8f427508b791ce454254c01e8bb0ede2c5555c9aeb",
+      "decode": "passed"
+    },
+    {
+      "id": "frost_elemental",
+      "asset": "elemental-ice",
+      "path": "apps/client/src/assets/illustrations/elemental-ice.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1f10e96f1eba470b7d7ad68384b6c08479984d448ea925b499cd7f27f6ef19fc",
+      "decode": "passed"
+    },
+    {
+      "id": "tauren_guard",
+      "asset": "brute-tauren",
+      "path": "apps/client/src/assets/illustrations/brute-tauren.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "da17050b6e3dcb7e3dc24f9709fcd7abef6cef597136c820e2c3733b9566a5b9",
+      "decode": "passed"
+    },
+    {
+      "id": "stone_warden",
+      "asset": "distinct-stone-warden",
+      "path": "apps/client/src/assets/illustrations/distinct-stone-warden.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1e69cbb5c3b09d9acb55fcf1227661d89590446d8fae0d98c5c7125d544b09e9",
+      "decode": "passed"
+    },
+    {
+      "id": "heavy_shield",
+      "asset": "shieldbearer",
+      "path": "apps/client/src/assets/illustrations/shieldbearer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2a174e0c8ca4a78a497714c03e483a137e907d95a96d1c8e9ba54ca1acb6cded",
+      "decode": "passed"
+    },
+    {
+      "id": "raging_wolf",
+      "asset": "classic-raging-wolf",
+      "path": "apps/client/src/assets/illustrations/classic-raging-wolf.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "76c74ce24fcada8f53a9e4b8b9af6b6a9558a7fbb4b04fe3f7580dbc615b88d7",
+      "decode": "passed"
+    },
+    {
+      "id": "harvest_golem",
+      "asset": "harvest-golem",
+      "path": "apps/client/src/assets/illustrations/harvest-golem.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "93d02e2b98499493c33c5bfbc40a9fb9915a50b14eab89506fb0cd9e5a7f8df1",
+      "decode": "passed"
+    },
+    {
+      "id": "moon_priestess",
+      "asset": "priest-healer",
+      "path": "apps/client/src/assets/illustrations/priest-healer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "9ede020bbe0383820debeb93f14c21d5c96a2bf54c97591c15ed8cb9922f5084",
+      "decode": "passed"
+    },
+    {
+      "id": "cult_master",
+      "asset": "classic-cult-master",
+      "path": "apps/client/src/assets/illustrations/classic-cult-master.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "408083602a78d5a967f43aaa48ab31d74dd361812722ed337f5c73a5a13b4372",
+      "decode": "passed"
+    },
+    {
+      "id": "blood_raider",
+      "asset": "pirate-white",
+      "path": "apps/client/src/assets/illustrations/pirate-white.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3e298155363ae89a54226a4343e007df0af580d3ab1da054deeca180cbb1cb62",
+      "decode": "passed"
+    },
+    {
+      "id": "faerie_drake",
+      "asset": "dragon-green",
+      "path": "apps/client/src/assets/illustrations/dragon-green.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1ad1fd833a3004b33a4573bab15c254a5d57d04b08eff57b9e7750cf5431440c",
+      "decode": "passed"
+    },
+    {
+      "id": "raven_assassin",
+      "asset": "rogue-assassin",
+      "path": "apps/client/src/assets/illustrations/rogue-assassin.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b7ad803c056c6d190d7ac6239bc7f3f69f555364e9cce3cdd6033ee03e8447fc",
+      "decode": "passed"
+    },
+    {
+      "id": "injured_sword",
+      "asset": "injured-fighter",
+      "path": "apps/client/src/assets/illustrations/injured-fighter.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3d0e379c9acb8c560338c1192a3d45390063b1b3b4bb01fe8a32e66135e8487b",
+      "decode": "passed"
+    },
+    {
+      "id": "light_warden",
+      "asset": "distinct-light-warden",
+      "path": "apps/client/src/assets/illustrations/distinct-light-warden.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2e5873deda89c010e19ed0a62940235be2551f675355a95e822e9fefc0461a63",
+      "decode": "passed"
+    },
+    {
+      "id": "young_priestess",
+      "asset": "classic-young-priestess",
+      "path": "apps/client/src/assets/illustrations/classic-young-priestess.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3dad5ad57d1a3ddc1c92d83eddf0d5c87b45f6c3c92a8d311533260a46c71342",
+      "decode": "passed"
+    },
+    {
+      "id": "alarm_bot",
+      "asset": "alarm-robot",
+      "path": "apps/client/src/assets/illustrations/alarm-robot.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e62e1b8f0ffc2e278f19c3fa283c4c81db2f00b004788526961d2bb5cca5eb0e",
+      "decode": "passed"
+    },
+    {
+      "id": "angry_chicken",
+      "asset": "distinct-angry-chicken",
+      "path": "apps/client/src/assets/illustrations/distinct-angry-chicken.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6887b7b83daa20ae9dfc8d139dc52a17b203ea0a4cc15f925671e3d82b707e50",
+      "decode": "passed"
+    },
+    {
+      "id": "sun_walker",
+      "asset": "distinct-sun-walker",
+      "path": "apps/client/src/assets/illustrations/distinct-sun-walker.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3c01de106e9015238f45f48d989d6ba6433d3725651b25e46b8e16a615c2a2da",
+      "decode": "passed"
+    },
+    {
+      "id": "twilight_drake",
+      "asset": "dragon-red",
+      "path": "apps/client/src/assets/illustrations/dragon-red.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "31450d395e2b221c65077f23964cb38856171d815fe40672687af2d1ff2a4c12",
+      "decode": "passed"
+    },
+    {
+      "id": "quest_adventurer",
+      "asset": "adventurer",
+      "path": "apps/client/src/assets/illustrations/adventurer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "dcd580c414bce43d867aafd7baef2460f1e0dba06b23cd9aaad493c1fd1bef29",
+      "decode": "passed"
+    },
+    {
+      "id": "ancient_watcher",
+      "asset": "distinct-ancient-watcher",
+      "path": "apps/client/src/assets/illustrations/distinct-ancient-watcher.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "13b6a73ce62ebb5fdacb46ceb6768ade822b97b9eb16f0b0fc2842351c4dceb4",
+      "decode": "passed"
+    },
+    {
+      "id": "cold_oracle",
+      "asset": "distinct-cold-oracle",
+      "path": "apps/client/src/assets/illustrations/distinct-cold-oracle.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "de3deb3b0be8fec4da8ca215d1002fe13434bc9d11d63ea32ae2925b401c1d13",
+      "decode": "passed"
+    },
+    {
+      "id": "mana_addict",
+      "asset": "classic-mana-addict",
+      "path": "apps/client/src/assets/illustrations/classic-mana-addict.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2a5564b36b0aed231e07a53cb4c0f59bcab8e738541f0341ba37191e50426a34",
+      "decode": "passed"
+    },
+    {
+      "id": "sun_protector",
+      "asset": "classic-sun-protector",
+      "path": "apps/client/src/assets/illustrations/classic-sun-protector.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a5827ac93aec519a2d7d16d9bfde58c100fe8a4cf10947397e7e8c3b54e998ce",
+      "decode": "passed"
+    },
+    {
+      "id": "mad_alchemist",
+      "asset": "dwarf-alchemist",
+      "path": "apps/client/src/assets/illustrations/dwarf-alchemist.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "92fbf8c32b13a6f269b724e4d8a2dd68132bc85afe89919aaa18b59fac96bd84",
+      "decode": "passed"
+    },
+    {
+      "id": "silver_champion",
+      "asset": "crusader",
+      "path": "apps/client/src/assets/original-journey-cards/silver_champion.webp",
+      "width": 480,
+      "height": 640,
+      "sha256": "7b7c95e4c2635784db8d67a0340359afcd02de9779ca984ebe60124a5f684a74",
+      "decode": "passed"
+    },
+    {
+      "id": "tiny_summoner",
+      "asset": "classic-tiny-summoner",
+      "path": "apps/client/src/assets/illustrations/classic-tiny-summoner.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "22efe8b03ffeeaa36bc262783fa4d973ff231949146f399a0830acfe6606a10c",
+      "decode": "passed"
+    },
+    {
+      "id": "secret_keeper",
+      "asset": "distinct-secret-keeper",
+      "path": "apps/client/src/assets/illustrations/distinct-secret-keeper.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1d42b2ebd307deb08f94aa336bf1c1c57f8983b565336aeb10c7fced4367257d",
+      "decode": "passed"
+    },
+    {
+      "id": "arcane_golem",
+      "asset": "crystal-golem",
+      "path": "apps/client/src/assets/original-journey-cards/arcane_golem.webp",
+      "width": 480,
+      "height": 640,
+      "sha256": "8919964000a0e0ec9e2617a73793782f7bbfd757d83c12669e87881735496268",
+      "decode": "passed"
+    },
+    {
+      "id": "auctioneer",
+      "asset": "auctioneer",
+      "path": "apps/client/src/assets/illustrations/auctioneer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ac050ee1253daaf2d9b4b5c0ebedbd950facf5accd9394135738c2ca948a4602",
+      "decode": "passed"
+    },
+    {
+      "id": "abomination",
+      "asset": "undead-abomination",
+      "path": "apps/client/src/assets/illustrations/undead-abomination.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "28b4c2bd53d03f05d8aa96bee0407c025be5b7958323373916935cb4bdf357a2",
+      "decode": "passed"
+    },
+    {
+      "id": "demolisher",
+      "asset": "demolisher",
+      "path": "apps/client/src/assets/illustrations/demolisher.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a13f65da90d0db346a56e7aac73a6f064d77186118ebfcf0f319db0fa3253ed0",
+      "decode": "passed"
+    },
+    {
+      "id": "cold_seer",
+      "asset": "distinct-cold-seer",
+      "path": "apps/client/src/assets/illustrations/distinct-cold-seer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "49874b50848b67458a4064c64dcd407ee9675eede3659b5449704e8e32011362",
+      "decode": "passed"
+    },
+    {
+      "id": "azure_drake",
+      "asset": "dragon",
+      "path": "apps/client/src/assets/illustrations/dragon.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5ff9268ee24db6f35fc8bdca4375e1c3a8a78a9424efe4bcd7b061950d97d1ad",
+      "decode": "passed"
+    },
+    {
+      "id": "tide_caller",
+      "asset": "distinct-tide-caller",
+      "path": "apps/client/src/assets/illustrations/distinct-tide-caller.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ce1819a8522ffdcc2bbcd8ee3aa7eac58d58d6e1ebf7cce891ef45021fb2c0c4",
+      "decode": "passed"
+    },
+    {
+      "id": "ancient_mage",
+      "asset": "distinct-ancient-mage",
+      "path": "apps/client/src/assets/illustrations/distinct-ancient-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3ad22ee55d8154ac658c05f2ab9b1669fdb4f9f9b2834c8209f365af6c52fef0",
+      "decode": "passed"
+    },
+    {
+      "id": "imp_master",
+      "asset": "release-imp-master",
+      "path": "apps/client/src/assets/illustrations/release-imp-master.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6c1d452f8a1b3a87735f1e04d52caa24be28898b5d24931208ab8db6eb081018",
+      "decode": "passed"
+    },
+    {
+      "id": "knife_juggler",
+      "asset": "distinct-knife-juggler",
+      "path": "apps/client/src/assets/illustrations/distinct-knife-juggler.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "f44b14da300dc3cbbca4c8782027a7ca7b1f1cbf0a0865e04cb8a7cc4fe5d209",
+      "decode": "passed"
+    },
+    {
+      "id": "wild_pyromancer",
+      "asset": "mage-fire",
+      "path": "apps/client/src/assets/illustrations/mage-fire.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b96331295cb65f17e49a4380ccebc5846c7620b50b8a26f01290bc7712f5a121",
+      "decode": "passed"
+    },
+    {
+      "id": "blood_corsair",
+      "asset": "pirate",
+      "path": "apps/client/src/assets/illustrations/pirate.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "dd442075e42498eed5aeda1511764dbfe6d4d5aa21e87d65ee0a4467514cfdea",
+      "decode": "passed"
+    },
+    {
+      "id": "violet_teacher",
+      "asset": "mage-mystic",
+      "path": "apps/client/src/assets/illustrations/mage-mystic.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ff4aa47a4bb5814e1c4e254218d321868d363a0af380da74f4a9e79d337719fb",
+      "decode": "passed"
+    },
+    {
+      "id": "master_smith",
+      "asset": "distinct-master-smith",
+      "path": "apps/client/src/assets/illustrations/distinct-master-smith.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c6e61457b64bc36e85caff6c6c6aba7b96508218e7e8fc07ef179364792ee835",
+      "decode": "passed"
+    },
+    {
+      "id": "stampede_kodo",
+      "asset": "distinct-stampede-kodo",
+      "path": "apps/client/src/assets/illustrations/distinct-stampede-kodo.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d66bc01d5a3bf9fec819cf3fb8b16502a0dd8b1530bb3d18e2688db24e1246a6",
+      "decode": "passed"
+    },
+    {
+      "id": "kirin_mage",
+      "asset": "classic-kirin-mage",
+      "path": "apps/client/src/assets/illustrations/classic-kirin-mage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fb692eb5ac76aacd3843f5974a214dce47566865fc948d0b8d04204e7ba77ab0",
+      "decode": "passed"
+    },
+    {
+      "id": "brawl",
+      "asset": "epic-brawl",
+      "path": "apps/client/src/assets/illustrations/epic-brawl.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6817e25397a9a4982826a549da4fae2e107694a8194e8c32c42ad3c986facd91",
+      "decode": "passed"
+    },
+    {
+      "id": "shield_slam",
+      "asset": "epic-shield-slam",
+      "path": "apps/client/src/assets/illustrations/epic-shield-slam.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3dc50f05226bb47edd03fe361ca767b140894ecf96531e0662b5a03426442bd2",
+      "decode": "passed"
+    },
+    {
+      "id": "gorehowl",
+      "asset": "epic-gorehowl",
+      "path": "apps/client/src/assets/illustrations/epic-gorehowl.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c47111350fbe4cf1723f672f5b847fbaab2e928c894f6b134886515ec7d1cd43",
+      "decode": "passed"
+    },
+    {
+      "id": "far_sight",
+      "asset": "epic-far-sight",
+      "path": "apps/client/src/assets/illustrations/epic-far-sight.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2470032a91db1436221cf6a47fac86a6d6416ece6fd0ed15ed9c8d5985fe5b22",
+      "decode": "passed"
+    },
+    {
+      "id": "doomhammer",
+      "asset": "epic-doomhammer",
+      "path": "apps/client/src/assets/illustrations/epic-doomhammer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c4a763738081d5c541887590e6e17d881583e954ca68e2668e49c2030d271e9f",
+      "decode": "passed"
+    },
+    {
+      "id": "earth_elemental",
+      "asset": "epic-earth-elemental",
+      "path": "apps/client/src/assets/illustrations/epic-earth-elemental.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3675381ea6d585c0896134675e720e0617739266f581485674006fd056a8f857",
+      "decode": "passed"
+    },
+    {
+      "id": "preparation",
+      "asset": "epic-preparation",
+      "path": "apps/client/src/assets/illustrations/epic-preparation.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "43d95279dee1a27e538b59d78143854d102e8ce84dab73c8665a35368dc0ab61",
+      "decode": "passed"
+    },
+    {
+      "id": "patient_assassin",
+      "asset": "epic-assassin",
+      "path": "apps/client/src/assets/illustrations/epic-assassin.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1edfc687828e8382357072e5bfa2ff69825d6a5f90ac96d01052b9bd0fe37a69",
+      "decode": "passed"
+    },
+    {
+      "id": "kidnapper",
+      "asset": "epic-kidnapper",
+      "path": "apps/client/src/assets/illustrations/epic-kidnapper.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "88792649bf8f1125515bb6d3ef49d9f44b2011c51986a907ed46a8982bd84cc4",
+      "decode": "passed"
+    },
+    {
+      "id": "lay_on_hands",
+      "asset": "epic-lay-on-hands",
+      "path": "apps/client/src/assets/illustrations/epic-lay-on-hands.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4b189543345d3a5c1b8f29ddcbf2f0ed53d592341382125ba5c6b4bce2f49fae",
+      "decode": "passed"
+    },
+    {
+      "id": "avenging_wrath",
+      "asset": "epic-avenging-wrath",
+      "path": "apps/client/src/assets/illustrations/epic-avenging-wrath.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "eb60b1e9bde485940785a149f3608411ab7f5524193981c3da5db5a7dab2d155",
+      "decode": "passed"
+    },
+    {
+      "id": "sword_of_justice",
+      "asset": "epic-sword-justice",
+      "path": "apps/client/src/assets/illustrations/epic-sword-justice.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0b74a3fb138b2fc875894ef7dbed4fb173bbba1a37474891f05eda84f28cdcaf",
+      "decode": "passed"
+    },
+    {
+      "id": "bestial_wrath",
+      "asset": "epic-bestial-wrath",
+      "path": "apps/client/src/assets/illustrations/epic-bestial-wrath.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "817c6db017f4f16a171910fdb6ee7183f4784191c36a33f9aab4da4f0331e4c9",
+      "decode": "passed"
+    },
+    {
+      "id": "snake_trap",
+      "asset": "epic-snake-trap",
+      "path": "apps/client/src/assets/illustrations/epic-snake-trap.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0ac26d43ac88b3f8b563b2da790494613943f7fc64f61f61e69c5bf097481b2b",
+      "decode": "passed"
+    },
+    {
+      "id": "gladiators_longbow",
+      "asset": "epic-longbow",
+      "path": "apps/client/src/assets/illustrations/epic-longbow.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1d7cb00c7a3e11dcd4f3ba96ece3dd1d799e943ca9480183cf5ce21c8cf3898a",
+      "decode": "passed"
+    },
+    {
+      "id": "force_of_nature",
+      "asset": "epic-force-nature",
+      "path": "apps/client/src/assets/illustrations/epic-force-nature.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "186925ab5ca0781d67dfcd5937a941eca9111864b1b43ccd8b0e9d8c3a50a9c8",
+      "decode": "passed"
+    },
+    {
+      "id": "ancient_of_lore",
+      "asset": "epic-lore",
+      "path": "apps/client/src/assets/illustrations/epic-lore.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ffba48ef27ad869139eca219237d2d688f0744c8a257c8377dec547acfa5aa1a",
+      "decode": "passed"
+    },
+    {
+      "id": "ancient_of_war",
+      "asset": "epic-war",
+      "path": "apps/client/src/assets/illustrations/epic-war.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e2ee0973cb33e6ca7f2f28035cb808a694d093045ee52d3d226cbb79db5ee7be",
+      "decode": "passed"
+    },
+    {
+      "id": "twisting_nether",
+      "asset": "epic-nether",
+      "path": "apps/client/src/assets/illustrations/epic-nether.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a289989ad887b0531f244371d3e6ce306e5612bc90d32c7daa4eec4524768598",
+      "decode": "passed"
+    },
+    {
+      "id": "bane_of_doom",
+      "asset": "epic-bane",
+      "path": "apps/client/src/assets/illustrations/epic-bane.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cef5a069135534737a41d63b072ab0974f8a40fa0c7122f35a68c6ff503d91d6",
+      "decode": "passed"
+    },
+    {
+      "id": "pit_lord",
+      "asset": "epic-pit-lord",
+      "path": "apps/client/src/assets/illustrations/epic-pit-lord.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "31118f0820e4a6ffac260c60010e9841d1367b1f5b6c22ea07f4f916c9f9f38c",
+      "decode": "passed"
+    },
+    {
+      "id": "pyroblast",
+      "asset": "epic-pyroblast",
+      "path": "apps/client/src/assets/illustrations/epic-pyroblast.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ae16c4fb69ca41e15c4028031f8a591220d4bdc04b4b5bcf2eb928900e63d6e6",
+      "decode": "passed"
+    },
+    {
+      "id": "ice_block",
+      "asset": "epic-ice-block",
+      "path": "apps/client/src/assets/illustrations/epic-ice-block.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ffaa548c2674aac061c00397b958ac1787d4eb914b38cbd9468bac2520065e2e",
+      "decode": "passed"
+    },
+    {
+      "id": "spellbender",
+      "asset": "epic-spellbender",
+      "path": "apps/client/src/assets/illustrations/epic-spellbender.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "20c2bc8b946e8be84128a11704b1044a5b2713cdbc3203cc1c5dee3fe8ece767",
+      "decode": "passed"
+    },
+    {
+      "id": "shadowform",
+      "asset": "epic-shadowform",
+      "path": "apps/client/src/assets/illustrations/epic-shadowform.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "26b10fdfcf6015fa78d4f5584af7d1c2a002084a22c337eca147f744507fca65",
+      "decode": "passed"
+    },
+    {
+      "id": "cabal_shadow_priest",
+      "asset": "epic-cabal",
+      "path": "apps/client/src/assets/illustrations/epic-cabal.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c604e329b36ca6a1c87332117ca35dee59cbceb27b6371b46672798b27121a69",
+      "decode": "passed"
+    },
+    {
+      "id": "mindgames",
+      "asset": "epic-mindgames",
+      "path": "apps/client/src/assets/illustrations/epic-mindgames.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "32307a507f789177f98c161bf6602cbc69e4fee4337f62076914b278c78d5e9c",
+      "decode": "passed"
+    },
+    {
+      "id": "doomsayer",
+      "asset": "epic-doomsayer",
+      "path": "apps/client/src/assets/illustrations/epic-doomsayer.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ef66d29ef6460ef15ca1bca47626cc6402bbb701abe84e9d89c53f09042b3c8a",
+      "decode": "passed"
+    },
+    {
+      "id": "big_game_hunter",
+      "asset": "epic-big-game",
+      "path": "apps/client/src/assets/illustrations/epic-big-game.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2b17a4408262e52d767e6df636ad3c88acd932314614620e8abd4f8aa30f6b4d",
+      "decode": "passed"
+    },
+    {
+      "id": "blood_knight",
+      "asset": "epic-blood-knight",
+      "path": "apps/client/src/assets/illustrations/epic-blood-knight.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "954c8c98cc5c1abe1bf0e624f63b59e4bb3f23909f43c30357e28240ab0b8f62",
+      "decode": "passed"
+    },
+    {
+      "id": "faceless_manipulator",
+      "asset": "epic-faceless",
+      "path": "apps/client/src/assets/illustrations/epic-faceless.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "44695dcba667182ac5689282cf445824c0f6ddc8f866c12316bfbd2156c8be3c",
+      "decode": "passed"
+    },
+    {
+      "id": "murloc_warleader",
+      "asset": "epic-murloc",
+      "path": "apps/client/src/assets/illustrations/epic-murloc.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5038fca453e4988f54133946b2e48586d557603294a5cf7259bf1e1c51a2bfbd",
+      "decode": "passed"
+    },
+    {
+      "id": "southsea_captain",
+      "asset": "epic-pirate",
+      "path": "apps/client/src/assets/illustrations/epic-pirate.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c8a2f5edc0410c98bcdb046db96a55ed700039fad7949d77ccb7fd957e463741",
+      "decode": "passed"
+    },
+    {
+      "id": "hungry_crab",
+      "asset": "epic-crab",
+      "path": "apps/client/src/assets/illustrations/epic-crab.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "75336fa501c761cb066279466316f9e0feec9ccb98760cd59b73323a38f5614f",
+      "decode": "passed"
+    },
+    {
+      "id": "sea_giant",
+      "asset": "epic-sea-giant",
+      "path": "apps/client/src/assets/illustrations/epic-sea-giant.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "c7d5ef546bad1198b9efa496435f0e6ab3fc5a0b0198b10c9aa28d2c8ae55fa1",
+      "decode": "passed"
+    },
+    {
+      "id": "mountain_giant",
+      "asset": "epic-mountain-giant",
+      "path": "apps/client/src/assets/illustrations/epic-mountain-giant.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3801411d4aa1ddc300b88b42839d9724369030c66cb915579f0760af35bee159",
+      "decode": "passed"
+    },
+    {
+      "id": "molten_giant",
+      "asset": "epic-molten-giant",
+      "path": "apps/client/src/assets/illustrations/epic-molten-giant.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5cc14c711ebbf35e0e22db7739d1b31a94e5b0fb4018964fe09d5ca51d836afa",
+      "decode": "passed"
+    },
+    {
+      "id": "captains_parrot",
+      "asset": "epic-parrot",
+      "path": "apps/client/src/assets/illustrations/epic-parrot.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "4b904d55032783e1db1caeaf484dc5812234381c77657ae91b8832a7335382f5",
+      "decode": "passed"
+    },
+    {
+      "id": "grommash_hellscream",
+      "asset": "legend-grommash-hellscream",
+      "path": "apps/client/src/assets/illustrations/legend-grommash-hellscream.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d7eda4e42c74ac6c8b3a57c7f161a133b8118e68238cb586609017e921360e00",
+      "decode": "passed"
+    },
+    {
+      "id": "alakir",
+      "asset": "legend-alakir",
+      "path": "apps/client/src/assets/illustrations/legend-alakir.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8327af05d2f60ad58c12be77359ffdb1ee182708fb2834921bd821c4d117125f",
+      "decode": "passed"
+    },
+    {
+      "id": "edwin_vancleef",
+      "asset": "legend-edwin-vancleef",
+      "path": "apps/client/src/assets/illustrations/legend-edwin-vancleef.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "08f63816d1ceb3da5932fb48e7715ad38cc5e2d582c7a3232dfbc099fa8dc4c9",
+      "decode": "passed"
+    },
+    {
+      "id": "tirion_fordring",
+      "asset": "legend-tirion-fordring",
+      "path": "apps/client/src/assets/illustrations/legend-tirion-fordring.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fbacd48721fa1b0518b02e0c92e91329bc339c2ce0f8872703ba9d39909003d7",
+      "decode": "passed"
+    },
+    {
+      "id": "king_krush",
+      "asset": "legend-king-krush",
+      "path": "apps/client/src/assets/illustrations/legend-king-krush.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "76d3f66fb495e34f1c5b9a037470842215c4dbb1fa87b171690284a5401a0bde",
+      "decode": "passed"
+    },
+    {
+      "id": "cenarius",
+      "asset": "legend-cenarius",
+      "path": "apps/client/src/assets/illustrations/legend-cenarius.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "49847616baaf212247392556ed9bc59704dc5bac6c3dde2bf87e4b566053f7d0",
+      "decode": "passed"
+    },
+    {
+      "id": "lord_jaraxxus",
+      "asset": "legend-lord-jaraxxus",
+      "path": "apps/client/src/assets/illustrations/legend-lord-jaraxxus.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "1684b2e7cb91bf97cafd4d8d7a41f73d52fef4d6df9ae99916a8f3a2f79cc5dc",
+      "decode": "passed"
+    },
+    {
+      "id": "archmage_antonidas",
+      "asset": "legend-archmage-antonidas",
+      "path": "apps/client/src/assets/illustrations/legend-archmage-antonidas.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a7848e1bba14542588edd708925230377d14d4ce3b3f62e93d68127ca09a9efa",
+      "decode": "passed"
+    },
+    {
+      "id": "prophet_velen",
+      "asset": "legend-prophet-velen",
+      "path": "apps/client/src/assets/illustrations/legend-prophet-velen.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "ab4030004baef4207bf4d1332c0546ee1208b926d0047f8110872b93f6e24185",
+      "decode": "passed"
+    },
+    {
+      "id": "bloodmage_thalnos",
+      "asset": "legend-bloodmage-thalnos",
+      "path": "apps/client/src/assets/illustrations/legend-bloodmage-thalnos.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cdd06eb99f3f9199bfe5c0bddcef8acecd7e9ddcbe3684e14bd0e198568f1f4d",
+      "decode": "passed"
+    },
+    {
+      "id": "lorewalker_cho",
+      "asset": "legend-lorewalker-cho",
+      "path": "apps/client/src/assets/illustrations/legend-lorewalker-cho.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "23a0662d823a780cd93153f801fd4c3836404023d40a1429af43d3f1f8ac374d",
+      "decode": "passed"
+    },
+    {
+      "id": "millhouse_manastorm",
+      "asset": "legend-millhouse-manastorm",
+      "path": "apps/client/src/assets/illustrations/legend-millhouse-manastorm.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "435e114ad0bc208b42e1484822c8b1f6a0288f9609fe95d387091317b172d30b",
+      "decode": "passed"
+    },
+    {
+      "id": "nat_pagle",
+      "asset": "legend-nat-pagle",
+      "path": "apps/client/src/assets/illustrations/legend-nat-pagle.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "3f29086036e8454dba014bd670c1f679bb08a41b4cd67f7800bacede372f3f40",
+      "decode": "passed"
+    },
+    {
+      "id": "king_mukla",
+      "asset": "legend-king-mukla",
+      "path": "apps/client/src/assets/illustrations/legend-king-mukla.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8e7cb04d831fca042b950e1255604f5c07a79ad148b847d30834d146ba775d61",
+      "decode": "passed"
+    },
+    {
+      "id": "tinkmaster_overspark",
+      "asset": "legend-tinkmaster-overspark",
+      "path": "apps/client/src/assets/illustrations/legend-tinkmaster-overspark.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b8e204add0aaed0fb5d0dc1351523bdc35f32ba83ace0f8017af2ad711134064",
+      "decode": "passed"
+    },
+    {
+      "id": "old_murk_eye",
+      "asset": "legend-old-murk-eye",
+      "path": "apps/client/src/assets/illustrations/legend-old-murk-eye.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "b8c941e97ccc0d0e64009bedad499df29ae164069ed3b07b4a688a57e39d4d3f",
+      "decode": "passed"
+    },
+    {
+      "id": "captain_greenskin",
+      "asset": "legend-captain-greenskin",
+      "path": "apps/client/src/assets/illustrations/legend-captain-greenskin.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "35b2b6b6687f6e390f63c01a2cc540ddfb05260952d83e02d074b74fca1fb9ee",
+      "decode": "passed"
+    },
+    {
+      "id": "harrison_jones",
+      "asset": "legend-harrison-jones",
+      "path": "apps/client/src/assets/illustrations/legend-harrison-jones.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d57ce9c9ce7fd33df766db78f42e036d8ec9625a47894cbe4988be77a92c8caf",
+      "decode": "passed"
+    },
+    {
+      "id": "leeroy_jenkins",
+      "asset": "legend-leeroy-jenkins",
+      "path": "apps/client/src/assets/illustrations/legend-leeroy-jenkins.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "768027f9ee20f1793680b1155659681764b1e8951856ce2ef01b591d1efc643d",
+      "decode": "passed"
+    },
+    {
+      "id": "cairne_bloodhoof",
+      "asset": "legend-cairne-bloodhoof",
+      "path": "apps/client/src/assets/illustrations/legend-cairne-bloodhoof.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "cd21f1defd54231033989d7f6a98d3d3e40157d958796bffc3f668b44cddb5c0",
+      "decode": "passed"
+    },
+    {
+      "id": "the_black_knight",
+      "asset": "legend-the-black-knight",
+      "path": "apps/client/src/assets/illustrations/legend-the-black-knight.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "0a1b842f5d00b5b210c8b1824650e557cb8b533b3ef47225af3f224f66f7f1f2",
+      "decode": "passed"
+    },
+    {
+      "id": "sylvanas_windrunner",
+      "asset": "legend-sylvanas-windrunner",
+      "path": "apps/client/src/assets/illustrations/legend-sylvanas-windrunner.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "fcb9558871733c28b3b7e5851dedb7e3f092b17b8682848a7bea4cb511b8e7a4",
+      "decode": "passed"
+    },
+    {
+      "id": "hogger",
+      "asset": "legend-hogger",
+      "path": "apps/client/src/assets/illustrations/legend-hogger.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "e45c1d54e554e43a69ca976a863374d23b369157ac01860524a9165cc59c7546",
+      "decode": "passed"
+    },
+    {
+      "id": "illidan_stormrage",
+      "asset": "legend-illidan-stormrage",
+      "path": "apps/client/src/assets/illustrations/legend-illidan-stormrage.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "a26cb3cb13f8d032ef01454d75e9e4a858fa6a188de6d95d07b6461a3ad030df",
+      "decode": "passed"
+    },
+    {
+      "id": "baron_geddon",
+      "asset": "legend-baron-geddon",
+      "path": "apps/client/src/assets/illustrations/legend-baron-geddon.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "45f762b2c861ca71af677f000781f3af48f2bfa3745ffa84c7702c39691a2e5e",
+      "decode": "passed"
+    },
+    {
+      "id": "gruul",
+      "asset": "legend-gruul",
+      "path": "apps/client/src/assets/illustrations/legend-gruul.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "2a1700fb44c39e0b0344322f7d6989b9fb850691486b49772d706a76d206573d",
+      "decode": "passed"
+    },
+    {
+      "id": "ragnaros",
+      "asset": "legend-ragnaros",
+      "path": "apps/client/src/assets/illustrations/legend-ragnaros.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "14719b018766ed158658314cac7123d0d14223db91e320887b30ed4717b65309",
+      "decode": "passed"
+    },
+    {
+      "id": "alexstrasza",
+      "asset": "legend-alexstrasza",
+      "path": "apps/client/src/assets/illustrations/legend-alexstrasza.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d4ef6e6d6cbdf291c03d80241b854854ba6c1587516542c2611a2ee80b857105",
+      "decode": "passed"
+    },
+    {
+      "id": "malygos",
+      "asset": "legend-malygos",
+      "path": "apps/client/src/assets/illustrations/legend-malygos.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d602637baafff26a9ae7021b41689abd9c4fd5988661f4c027acfabe4902bd55",
+      "decode": "passed"
+    },
+    {
+      "id": "onyxia",
+      "asset": "legend-onyxia",
+      "path": "apps/client/src/assets/illustrations/legend-onyxia.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "d86fe7cc840b6e2e2295471945062791b88c5527b7f53aa0e89d2c8b188efc9a",
+      "decode": "passed"
+    },
+    {
+      "id": "ysera",
+      "asset": "legend-ysera",
+      "path": "apps/client/src/assets/illustrations/legend-ysera.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8a29c4f00048c7ff1b8fdc83f1d71319f7329322b370ea5d6110ee35947a030d",
+      "decode": "passed"
+    },
+    {
+      "id": "deathwing",
+      "asset": "legend-deathwing",
+      "path": "apps/client/src/assets/illustrations/legend-deathwing.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "5dfbb76dcfbbb0eb746e2bc25d9ff8781a785673e5673ce922c9a1a11adcfa12",
+      "decode": "passed"
+    },
+    {
+      "id": "gelbin_mekkatorque",
+      "asset": "legend-gelbin-mekkatorque",
+      "path": "apps/client/src/assets/illustrations/legend-gelbin-mekkatorque.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "9ae18b6922f589fdd49ca5f385653025b6d400d3e764ed0ca94a8b55d57859d4",
+      "decode": "passed"
+    },
+    {
+      "id": "elite_tauren_chieftain",
+      "asset": "legend-elite-tauren-chieftain",
+      "path": "apps/client/src/assets/illustrations/legend-elite-tauren-chieftain.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "6a3afe919d6de64d6c1f103b05cd2bf5778ad9220357d27df8ebabcf2bf7bcb3",
+      "decode": "passed"
+    },
+    {
+      "id": "the_beast",
+      "asset": "legend-the-beast",
+      "path": "apps/client/src/assets/illustrations/legend-the-beast.webp",
+      "width": 300,
+      "height": 300,
+      "sha256": "8ef89dfdc7e5880aa8032441f776e183d4653bcf55fba88b1bc363ab2337a920",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_reed_rope",
+      "asset": "knight-mercenary",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_reed_rope.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "8323dca847f7d2e7fb2e0a5322793f6c698019c60ca469696c399211e7345d8c",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_ash_finch",
+      "asset": "beast-leviathan",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_ash_finch.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "09910c4c843174fbdb257b567d94be205f75f9b35f59763dbef951e1421effa1",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_shoal_runner",
+      "asset": "fishfolk",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_shoal_runner.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "55ca6c9944173ce2efdaf3b98b6b923fbe644a6d7d30af79a6b1ca47410e1b8e",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_ford_smith",
+      "asset": "dwarf-alchemist",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_ford_smith.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "74eecd30ad115ff1e5635f815cd5c508ac41c488e229193b8b6363673d21514a",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_reed_moth",
+      "asset": "beast-leviathan",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_reed_moth.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "1732368973d7c501587aaf86570b2ea7124691d3db423d5bb60753ae51609e8b",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_kiln_guard",
+      "asset": "knight",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_kiln_guard.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "faf33746a276cd17ff1f9079c4ca46f378746bfd82d1cafefafdc80f32db8a04",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_lock_bridge",
+      "asset": "knight-guard",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_lock_bridge.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "e9ae4030599ccde6278fa22d03331a8fea4a812190185d192de01ba6dacb8970",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_ferry_elk",
+      "asset": "beast-leviathan",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_ferry_elk.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "08051d043766e2a9085703584f6b0c07777c1d16aefe7ab775ee62568470264b",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_flint_diver",
+      "asset": "fishfolk",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_flint_diver.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "2e66571aaef559cd52ee9fa43d0639f8f4d5c5be64539e796da732baedc4d4f3",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_ridge_ox",
+      "asset": "beast-leviathan",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_ridge_ox.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "9973ef8c83f858c26d97c3d3c792bcf6b6a6e6cbf92ff0c0de295a36dc47aaa9",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_sluice_ram",
+      "asset": "knight-rider",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_sluice_ram.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "753bca149eb8b3eb190e0c1398e12a00e5bd188641abae143669d6ac77adc14e",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_chalk_warden",
+      "asset": "foot-soldier",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_chalk_warden.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "d5e012ae746821eb1f9d51dcb0255e0b38f25a2a823c26950db47b61240018e0",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_ember_carrier",
+      "asset": "knight-rider",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_ember_carrier.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "90283192e79b8c0ee073c9042bf3aba5076a7fd91e781b7496ae88608fc9069f",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_marsh_back",
+      "asset": "beast-leviathan",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_marsh_back.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "0cc9a725a5bbea023d081e60afa35bafbbbc296f924a8e6938ea38b579eb9b50",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_lamp_keeper",
+      "asset": "adventurer",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_lamp_keeper.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "113a683ccedc3017fc34dea943c32fd365aeeed4d5196e06f3fa879f13ae7fc9",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_toll_ringer",
+      "asset": "knight-guard",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_toll_ringer.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "b9b9405b882bd348c9de3f23901f591430b1ab03cef766e14eefd99bff4f59a3",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_glass_wing",
+      "asset": "knight",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_glass_wing.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "a20cd8b324e4dc6480b6c1b1ddb6d249bb6c940f54ba132e66754e3508a9331c",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_flood_scribe",
+      "asset": "knight-mercenary",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_flood_scribe.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "81cfbac616e93001c8d4492f952260a60834251d73f8445c94d1e6c25b13aa1b",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_bell_hart",
+      "asset": "beast-leviathan",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_bell_hart.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "1829de31e0b8a904f2dd0a9d1569e05f39f09e22052d84ca7b8fde6b6f659ce8",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_weir_keeper",
+      "asset": "knight-swordswoman",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_weir_keeper.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "668110a9e1aba1fd580585fafc307fde33739bd2f4945aaf405c8faf4eedab17",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_gate_winch",
+      "asset": "shieldbearer",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_gate_winch.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "ee16b6ee7a511659a3cbf1da598d257eafa0ba4d9e9eb2eede24c9f69dd20d51",
+      "decode": "passed"
+    },
+    {
+      "id": "wr1_ferry_roha",
+      "asset": "knight-mercenary",
+      "path": "apps/client/src/assets/original-journey-cards/wr1_ferry_roha.webp",
+      "width": 504,
+      "height": 376,
+      "sha256": "67fb56c320e102e38568a1492087ef598582e2e33865d778f2ada860228a2cac",
+      "decode": "passed"
+    }
+  ],
+  "unresolved": 0,
+  "sharedDigests": 0,
+  "distinctImages": 403
+}
