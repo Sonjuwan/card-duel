@@ -23,7 +23,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
         const priority=(c:Character)=>c.kind==='minion'?c.minion.attack:s.players[c.player].heroAttack+(s.players[c.player].weapon?.attack??0);
         return priority(b)-priority(a);
       });
-      list.push({type:'playCard',instanceId,position:position===undefined?undefined:boardSlotForIndex(s,actor,position),targets:legal.slice(0,card.maxBattlecryTargets).map(toTarget)});
+      list.push({type:'playCard',instanceId,position:position===undefined?undefined:boardSlotForIndex(s,actor,position),targets:card.multiBattlecryTargetRule==='friendlyMinion'&&legal.length<2?[]:legal.slice(0,card.maxBattlecryTargets).map(toTarget)});
       return;
     }
     const rule=effectiveTargetRule(card,p.cardsPlayedThisTurn>0,choice,{player:p,turn:s.turn});
@@ -40,7 +40,7 @@ export function candidates(s:GameState,actor:PlayerId):Action[]{
   for(const h of p.hand){
     const card=s.catalog[h.cardId];
     if(currentCost(card,s.catalog,actor,[s.players[0].board,s.players[1].board],p.weapon,h.costDiscount,p.nextSecretFree,p.minionsPlayedThisTurn,{...p,handCount:p.hand.length,turn:s.turn,zeroCostCopy:h.zeroCostCopy})>p.mana)continue;
-    if(card.kind==='minion'&&boardSize(s,actor)>=7)continue;
+    if(card.kind==='minion'&&(card.requiresFriendlySacrifice?!p.board.some(m=>m.health>0):boardSize(s,actor)>=7))continue;
     const choices=card.kind==='spell'||card.kind==='minion'?card.choices:undefined;
     const position=card.kind==='minion'?Math.floor(p.board.length/2):undefined;
     if(choices)for(const [choice] of choices.entries())addCardActions(card,h.instanceId,position,choice);

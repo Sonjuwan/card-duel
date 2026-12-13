@@ -13950,5 +13950,545 @@
         "target": "otherMinions"
       }
     ]
+  },
+  {
+    "id": "draft_neutral_59_token",
+    "name": "해골",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "tribe": "undead",
+    "description": "",
+    "collectible": false
+  },
+  {
+    "id": "draft_neutral_12_token",
+    "name": "버려진 인형 조각",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "tribe": "mech",
+    "description": "",
+    "collectible": false
+  },
+  {
+    "id": "draft_neutral_74_token",
+    "name": "왕국의 병사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "tribe": "none",
+    "description": "",
+    "collectible": false
+  },
+  {
+    "id": "draft_neutral_41",
+    "name": "암초의 잠복자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "tribe": "murloc",
+    "description": "은신. 다른 아군 멀록이 공격할 때마다 공격력 +1",
+    "keywords": [
+      "stealth"
+    ],
+    "triggers": [
+      {
+        "event": "friendlyMinionAttacked",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 1,
+            "health": 0
+          }
+        ],
+        "tribe": "murloc"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_44",
+    "name": "역전의 검투사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "tribe": "none",
+    "description": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3",
+    "combatBonus": {
+      "amount": 3,
+      "higherAttack": true
+    }
+  },
+  {
+    "id": "draft_neutral_59",
+    "name": "망자의 군주",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 7,
+    "attack": 5,
+    "health": 4,
+    "tribe": "undead",
+    "description": "죽음의 메아리: 2/2 해골 셋 소환",
+    "deathrattle": [
+      {
+        "kind": "summon",
+        "cardId": "draft_neutral_59_token",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_46",
+    "name": "방랑기사 에르반",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 4,
+    "attack": 4,
+    "health": 4,
+    "tribe": "none",
+    "description": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득",
+    "triggers": [
+      {
+        "event": "selfMinionKill",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "divineShield"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_54",
+    "name": "철갑 코뿔소",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 6,
+    "attack": 5,
+    "health": 6,
+    "tribe": "beast",
+    "description": "속공. 공격 중 받는 피해 1 감소",
+    "keywords": [
+      "rush"
+    ],
+    "attackingDamageReduction": 1
+  },
+  {
+    "id": "draft_neutral_31",
+    "name": "봉인술사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "tribe": "none",
+    "description": "전함: 다른 아군 하수인 하나를 침묵시키고 완전히 회복",
+    "battlecry": [
+      {
+        "kind": "silence",
+        "target": "chosen"
+      },
+      {
+        "kind": "healFull",
+        "target": "chosen"
+      }
+    ],
+    "targetRule": "friendlyMinion"
+  },
+  {
+    "id": "draft_neutral_8",
+    "name": "고독한 검객",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "tribe": "none",
+    "description": "다른 아군 하수인이 없으면 공격력 +1",
+    "soloAttackBonus": 1
+  },
+  {
+    "id": "draft_neutral_18",
+    "name": "거울 정령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 1,
+    "attack": 0,
+    "health": 1,
+    "tribe": "elemental",
+    "description": "전함: 이번 턴 다른 아군 하수인 하나의 공격력 두 배",
+    "battlecry": [
+      {
+        "kind": "temporaryAttack",
+        "target": "chosen",
+        "amount": 1,
+        "per": "targetAttack"
+      }
+    ],
+    "targetRule": "friendlyMinion"
+  },
+  {
+    "id": "draft_neutral_21",
+    "name": "잿불의 어린 용",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "tribe": "dragon",
+    "description": "내 손의 비용 7 이상 용족 비용 1 감소",
+    "costAuras": [
+      {
+        "kind": "minion",
+        "side": "friendly",
+        "amount": -1,
+        "tribe": "dragon",
+        "minCost": 7
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_25",
+    "name": "첫 번째 파수령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 1,
+    "attack": 0,
+    "health": 3,
+    "tribe": "elemental",
+    "description": "각 턴 처음 소환되는 다른 하수인의 생명력 +1",
+    "triggers": [
+      {
+        "event": "anyMinionSummoned",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "eventTarget",
+            "attack": 0,
+            "health": 1
+          }
+        ],
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_29",
+    "name": "성난비늘 투사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
+    "tribe": "murloc",
+    "description": "다른 아군 멀록이 죽을 때마다 생명력 +1",
+    "triggers": [
+      {
+        "event": "friendlyMinionDied",
+        "effects": [
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 0,
+            "health": 1
+          }
+        ],
+        "tribe": "murloc",
+        "excludeSelf": true
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_32",
+    "name": "마력의 흡수자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
+    "tribe": "none",
+    "description": "주문 공격력 +2. 내 주문 비용 +1",
+    "spellDamage": 2,
+    "costAuras": [
+      {
+        "kind": "spell",
+        "side": "friendly",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_23",
+    "name": "기억의 수집가",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 1,
+    "attack": 1,
+    "health": 1,
+    "tribe": "undead",
+    "description": "죽음의 메아리: 상대가 마지막으로 사용한 주문을 복사해 내 손에 추가",
+    "deathrattle": [
+      {
+        "kind": "copyLastEnemySpell"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_76",
+    "name": "세계를 삼키는 거인",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 9,
+    "attack": 8,
+    "health": 8,
+    "tribe": "none",
+    "description": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복",
+    "keywords": [
+      "rush"
+    ],
+    "triggers": [
+      {
+        "event": "selfMinionKill",
+        "effects": [
+          {
+            "kind": "healFull",
+            "target": "self"
+          }
+        ],
+        "survived": true
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_55",
+    "name": "산맥의 포식자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 7,
+    "attack": 7,
+    "health": 7,
+    "tribe": "beast",
+    "description": "하수인을 공격할 때 공격 중 공격력 +2",
+    "combatBonus": {
+      "amount": 2
+    }
+  },
+  {
+    "id": "draft_neutral_58",
+    "name": "심연의 거울",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 7,
+    "attack": 5,
+    "health": 7,
+    "tribe": "totem",
+    "description": "상대가 하수인을 낼 때마다 그 하수인과 공격력 교환",
+    "triggers": [
+      {
+        "event": "enemyMinionPlayed",
+        "effects": [
+          {
+            "kind": "swapEventMinionAttack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_36",
+    "name": "전장의 기록자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
+    "tribe": "none",
+    "description": "내 턴에 처음 공격하고 살아남은 다른 아군 하수인이 있으면 카드 1장 뽑기",
+    "triggers": [
+      {
+        "event": "friendlySurvivingMinionAttacked",
+        "effects": [
+          {
+            "kind": "draw",
+            "amount": 1
+          }
+        ],
+        "activeOnly": true,
+        "oncePerTurn": true
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_12",
+    "name": "버려진 인형",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 1,
+    "attack": 0,
+    "health": 2,
+    "tribe": "mech",
+    "description": "죽음의 메아리: 1코 2/1 기계를 손에 추가",
+    "deathrattle": [
+      {
+        "kind": "addCard",
+        "cardId": "draft_neutral_12_token",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_74",
+    "name": "왕국의 마지막 군단",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 9,
+    "attack": 6,
+    "health": 6,
+    "tribe": "none",
+    "description": "죽음의 메아리: 4/4 병사 둘 소환",
+    "deathrattle": [
+      {
+        "kind": "summon",
+        "cardId": "draft_neutral_74_token",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_50",
+    "name": "거울의 수호병",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 5,
+    "attack": 4,
+    "health": 5,
+    "tribe": "mech",
+    "description": "전투의 함성: 다른 아군 기계 하나의 키워드를 복사",
+    "battlecry": [
+      {
+        "kind": "copyMinionKeywords",
+        "target": "chosen"
+      }
+    ],
+    "targetRule": "friendlyMechMinion"
+  },
+  {
+    "id": "draft_neutral_67",
+    "name": "심연의 포식자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 8,
+    "attack": 10,
+    "health": 10,
+    "tribe": "demon",
+    "description": "이 하수인을 내려면 다른 아군 하수인 하나를 처치해야 함",
+    "targetRule": "friendlyMinion",
+    "requiresFriendlySacrifice": true
+  },
+  {
+    "id": "draft_neutral_68",
+    "name": "영혼의 감옥",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 8,
+    "attack": 5,
+    "health": 7,
+    "tribe": "none",
+    "description": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환",
+    "targetRule": "enemyMinion",
+    "battlecry": [
+      {
+        "kind": "imprisonChosenMinion",
+        "target": "chosen"
+      }
+    ],
+    "deathrattle": [
+      {
+        "kind": "releaseImprisonedMinion"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_60",
+    "name": "백야의 기사 라헨",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 7,
+    "attack": 6,
+    "health": 7,
+    "tribe": "none",
+    "description": "상대 턴에 내 영웅이 받을 피해를 대신 받음",
+    "guardFriendlyHeroOnOpponentTurn": true
+  },
+  {
+    "id": "draft_neutral_37",
+    "name": "고대의 인형술사",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "tribe": "none",
+    "description": "전투의 함성: 다른 아군 하수인 둘의 공격력과 생명력을 서로 교환",
+    "battlecry": [
+      {
+        "kind": "swapSelectedMinionStats"
+      }
+    ],
+    "maxBattlecryTargets": 2,
+    "multiBattlecryTargetRule": "friendlyMinion"
+  },
+  {
+    "id": "draft_neutral_61",
+    "name": "폭풍의 지휘관 카르온",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 7,
+    "attack": 6,
+    "health": 6,
+    "tribe": "none",
+    "description": "내 턴에 처음 공격하는 다른 아군 하수인은 그 공격 중 피해를 받지 않음",
+    "protectFirstOtherAttacker": true
   }
 ]

@@ -411,3 +411,60 @@ test('T230 Mor only reacts to the first allied death even when played mid-turn',
   state=applyAction(state,0,{type:'attack',attackerId:'second',target:minion('blocker')});
   assert.deepEqual(state.players[0].board.map(m=>m.cardId),['draft_neutral_24']);
 });
+
+test('T230 sacrifice is mandatory before entry and frees a full-board slot',()=>{
+  const state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[0].board=Array.from({length:7},(_,i)=>unit('ally-'+i));
+  assert.throws(()=>play(structuredClone(state),'draft_neutral_67'),/희생|대상/);
+  const after=play(state,'draft_neutral_67',{target:minion('ally-2'),position:7});
+  assert.equal(after.players[0].board.length,7);
+  assert.ok(!after.players[0].board.some(m=>m.instanceId==='ally-2'));
+  assert.equal(after.players[0].board.at(-1)?.cardId,'draft_neutral_67');
+});
+
+test('T230 prison removes a minion without a death and returns the same card when destroyed',()=>{
+  const state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[unit('prisoner',2,4),unit('breaker',30,10)];
+  let after=play(state,'draft_neutral_68',{target:minion('prisoner')});
+  assert.equal(after.players[1].minionDeaths,undefined);
+  assert.deepEqual(after.players[1].board.map(m=>m.instanceId),['breaker']);
+  const prisonId=after.players[0].board[0].instanceId;
+  after=applyAction(after,0,pass);
+  after.players[1].board[0].attacksRemaining=1;
+  after=applyAction(after,1,{type:'attack',attackerId:'breaker',target:minion(prisonId)});
+  assert.deepEqual(after.players[1].board.map(m=>m.instanceId),['breaker','prisoner']);
+  assert.equal(after.players[0].board.length,0);
+});
+
+test('T230 stat swap takes two distinct allies and keeps both card identities',()=>{
+  const state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[0].board=[{...unit('left',1,4),health:3},unit('right',6,8)];
+  assert.throws(()=>play(structuredClone(state),'draft_neutral_37',{targets:[minion('left')]}),/둘/);
+  assert.throws(()=>play(structuredClone(state),'draft_neutral_37',{targets:[minion('left'),minion('left')]}),/서로 다른/);
+  const after=play(state,'draft_neutral_37',{targets:[minion('left'),minion('right')]});
+  assert.deepEqual(after.players[0].board.slice(0,2).map(m=>[m.instanceId,m.attack,m.health,m.maxHealth]),[['left',6,8,8],['right',1,3,4]]);
+});
+
+test('T230 attack protection is used once, and the bodyguard receives opposing turn hero damage',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[0].board=[unit('first',1,4),unit('second',1,4)];
+  state.players[1].board=[unit('opponent',3,10)];
+  state=play(state,'draft_neutral_61');
+  state=applyAction(state,0,{type:'attack',attackerId:'first',target:minion('opponent')});
+  assert.equal(state.players[0].board[0].health,4);
+  state=applyAction(state,0,{type:'attack',attackerId:'second',target:minion('opponent')});
+  assert.equal(state.players[0].board[1].health,1);
+  state.players[0].mana=10;
+  state=play(state,'draft_neutral_60');
+  const guard=state.players[0].board.at(-1)!;
+  state=applyAction(state,0,pass);
+  state.players[1].board[0].attacksRemaining=1;
+  const heroHealth=state.players[0].health;
+  state=applyAction(state,1,{type:'attack',attackerId:'opponent',target:hero(0)});
+  assert.equal(state.players[0].health,heroHealth);
+  assert.equal(state.players[0].board.find(m=>m.instanceId===guard.instanceId)?.health,guard.health-3);
+});

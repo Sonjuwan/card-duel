@@ -67,7 +67,8 @@ export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog
 export function publicCardReason(view:PlayerView,seat:PlayerId,instance:CardInstance,catalog:Catalog):string|undefined {
   const card=catalog[instance.cardId];if(!card)return '카드 정의가 없습니다.';
   if(publicCardCost(view,seat,card,catalog,instance.costDiscount,instance.zeroCostCopy)>view.self.mana)return '마나가 부족합니다.';
-  if(card.kind==='minion'&&publicBoardSize(view.self)>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
+  if(card.kind==='minion'&&card.requiresFriendlySacrifice&&!view.self.board.some(m=>m.health>0))return '내 하수인 하나를 희생해야 합니다.';
+  if(card.kind==='minion'&&!card.requiresFriendlySacrifice&&publicBoardSize(view.self)>=RULES.maxBoard)return '전장은 최대 7개 하수인입니다.';
   if(card.kind==='secret'){
     if(view.self.secrets.length>=RULES.maxSecrets)return '비밀은 최대 5개입니다.';
     if(view.self.secrets.some(c=>c.cardId===card.id))return '같은 비밀은 동시에 사용할 수 없습니다.';
