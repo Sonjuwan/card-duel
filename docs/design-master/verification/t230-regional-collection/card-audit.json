@@ -1,6 +1,6 @@
 {
   "design": "8cd37d7",
-  "catalog": "a5ac157",
+  "catalog": "8253f90",
   "rows": [
     {
       "id": "harvest_golem",
@@ -95,8 +95,8 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_1.webp",
-      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -165,8 +165,8 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_4.webp",
-      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -401,11 +401,11 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_7.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -473,8 +473,8 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_5.webp",
-      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -781,8 +781,8 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_2.webp",
-      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -864,9 +864,9 @@
       "regionName": "산악 교역로",
       "proposedRarity": "epic",
       "catalogRarity": "epic",
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_20.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -1143,11 +1143,11 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_19.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -1157,11 +1157,11 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_51.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -1465,11 +1465,11 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_33.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -1635,8 +1635,8 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_3.webp",
-      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -1718,9 +1718,9 @@
       "regionName": "용의 발자취",
       "proposedRarity": "rare",
       "catalogRarity": "rare",
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_66.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -2124,9 +2124,9 @@
       "regionName": "북부 변경",
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_22.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -2249,11 +2249,11 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_72.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -2628,9 +2628,9 @@
       "regionName": "금단의 폐허",
       "proposedRarity": "rare",
       "catalogRarity": "rare",
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_56.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -2699,8 +2699,8 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_6.webp",
-      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
-      "placementStatus": "REVIEW_REQUIRED",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
       "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
@@ -2753,11 +2753,11 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
-      "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_24.webp",
+      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "placementStatus": "PLAYTEST",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -2774,5 +2774,6 @@
       "catalogStatus": "MISSING",
       "rarityStatus": "CONFIRMED"
     }
-  ]
+  ],
+  "playtest": "0fe9d1a"
 }

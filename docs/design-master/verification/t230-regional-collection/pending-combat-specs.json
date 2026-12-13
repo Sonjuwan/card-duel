@@ -86,7 +86,9 @@
         "cost": 1,
         "stats": "1/2",
         "effect": "전투의 함성: 상대 덱 맨 위 카드를 봅니다."
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_54",
@@ -212,7 +214,9 @@
         "cost": 1,
         "stats": "0/2",
         "effect": "죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여"
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_21",
@@ -299,7 +303,9 @@
         "cost": 1,
         "stats": "2/1",
         "effect": "내 영웅이 공격할 때마다 은신을 얻고 공격력 +1."
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_51",
@@ -321,7 +327,9 @@
         "cost": 5,
         "stats": "4/6",
         "effect": "내 영웅이 공격할 때마다 공격력 +2. 무기로 공격했다면 대신 그 무기의 공격력만큼 증가"
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_68",
@@ -421,7 +429,9 @@
         "cost": 2,
         "stats": "2/2",
         "effect": "죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가"
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_43",
@@ -482,7 +492,9 @@
         "cost": 8,
         "stats": "6/7",
         "effect": "전투의 함성: 모든 적 하수인에게 피해 2."
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_16",
@@ -608,7 +620,9 @@
         "cost": 1,
         "stats": "1/3",
         "effect": "내 턴이 끝날 때 남은 마나만큼 내 영웅의 생명력을 회복합니다."
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_36",
@@ -656,7 +670,9 @@
         "cost": 9,
         "stats": "8/9",
         "effect": "속공. 공격한 하수인을 빙결시킵니다."
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_12",
@@ -769,7 +785,9 @@
         "cost": 7,
         "stats": "6/7",
         "effect": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여."
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_75",
@@ -817,7 +835,9 @@
         "cost": 1,
         "stats": "1/2",
         "effect": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환"
-      }
+      },
+      "implementation": "PLAYTEST_VERIFIED",
+      "implementationCommit": "0fe9d1a"
     },
     {
       "id": "draft_neutral_69",
