@@ -22,6 +22,7 @@ export interface EffectOps {
   draw(owner:PlayerId,source?:PlayerId):void;
   drawCard(owner:PlayerId):string|undefined;
   summon(owner:PlayerId, cardId:string,card?:import('./types.ts').CardInstance,position?:number,source?:PlayerId,observe?:boolean):Minion|undefined;
+  copyMinionAsOne(owner:PlayerId,subject:Minion,zone:'hand'|'board'):void;
   deathPlacement(minion:Minion):DeathPlacement|undefined;
   addCard(owner:PlayerId,cardId:string,noPartRecursion?:boolean,discount?:number,noDelayedReturn?:boolean):void;
   armor(owner:PlayerId,amount:number):void;
@@ -323,6 +324,9 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       requireRule((context==='battlecry'||context==='weaponBattlecry')&&Array.isArray(e.onWin)&&e.onWin.length>0&&e.onWin.every(nested=>record(nested)&&nested.kind!=='joust'),'잘못된 창시합');
       validateEffects(e.onWin,catalog,context,rule);
     }
+    else if(e.kind==='peekEnemyDeck')requireRule(context==='battlecry','덱 확인은 전투의 함성 전용입니다.');
+    else if(e.kind==='copySelfToHandAsOne')requireRule(context==='trigger','자신 복사는 죽음의 메아리 전용입니다.');
+    else if(e.kind==='copyDeadMinionAsOne')requireRule(context==='event','사망 하수인 복사는 사건 효과입니다.');
     else if(e.kind==='scoutDeck')requireRule((context==='battlecry'||context==='weapon')&&integer(e.discount,1,10)&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe)),'잘못된 추적');
     else if(e.kind==='copyMinion')requireRule(context==='spell'&&(e.zone==='deck'||e.zone==='hand')&&integer(e.stats,1,20),'잘못된 하수인 복사');
     else if(e.kind==='sacrificeToDeployFromHand')requireRule(context==='spell'&&rule==='friendlyMinion'&&e.target==='chosen'&&TRIBES.some(t=>t===e.tribe)&&integer(e.maxPrintedCostMultiplier,1,5),'잘못된 제물 소환');
@@ -1158,6 +1162,17 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         if(own!==undefined&&opponent!==undefined&&own>opponent)resolveEffects(s,e.onWin,ctx,ops);
         break;
       }
+      case 'peekEnemyDeck':{
+        const top=s.players[other(ctx.owner)].deck[0];
+        if(top)s.pendingChoice={owner:ctx.owner,cards:[{instanceId:`peek-${s.revision}`,cardId:top.cardId}],peekOnly:true};
+        break;
+      }
+      case 'copySelfToHandAsOne':
+        if(ctx.source?.kind==='minion')ops.copyMinionAsOne(ctx.owner,ctx.source.minion,'hand');
+        break;
+      case 'copyDeadMinionAsOne':
+        if(ctx.eventTarget?.kind==='minion')ops.copyMinionAsOne(ctx.owner,ctx.eventTarget.minion,'board');
+        break;
       case 'scoutDeck':{
         const eligible=p.deck.filter(item=>{
           const card=s.catalog[item.cardId];

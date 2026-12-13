@@ -55,8 +55,8 @@ import {TurnCountdown} from './battle-countdown.tsx';
 
 type BattleProps={preMulligan?:React.ReactNode;chapterOpponentId?:string;onPresentationBusy?:(value:boolean)=>void;battleCatalog?:Catalog;opponentName?:string;opponentPortraitId?:string;dawnRegion?:string;regionalScenery?:{id:string;board:string;landscape:string};arenaBattle?:boolean;prairieStageId?:number;resultReturnLabel?:string;resultPrimaryAction?:{label:string;onClick:()=>void};resultDetails?:React.ReactNode;tutorialHistory?:readonly ImpactHistoryEntry[];tutorialControls?:boolean;tutorialToolbar?:React.ReactNode;room:RoomView;send:(action:Action)=>void;leave:()=>void;connected:boolean;busy:boolean;intentEpoch?:number;onRematch?:()=>void;onPause?:()=>void;onRetrySave?:()=>void;autoSaved?:boolean;saveRetryable?:boolean;savePending?:boolean;compactUi?:boolean;mastery?:number;fullscreenMenu?:(node:HTMLDivElement|null)=>void};
 function handCardFace(card:Card,instance:CardInstance):Card {
-  if(card.kind!=='minion'||!(instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
-  return {...card,attack:card.attack+(instance.handAttack??0),health:card.health+(instance.handHealth??0),
+  if(card.kind!=='minion'||!(instance.copyBaseStats||instance.handAttack||instance.handHealth||instance.handKeywords?.length))return card;
+  return {...card,attack:(instance.copyBaseStats??card.attack)+(instance.handAttack??0),health:(instance.copyBaseStats??card.health)+(instance.handHealth??0),
     keywords:[...new Set([...(card.keywords??[]),...(instance.handKeywords??[])])]};
 }
 
@@ -341,7 +341,7 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
   const active=!!s&&s.phase==='playing'&&!s.choicePending&&s.activePlayer===seat&&connected&&opponentReady&&!inputBlocked&&!saveRetryable;
   const choiceKind=s?.self.choiceKind;
   const deckChoice=!!s?.self.pendingChoice?.length&&!s.self.handChoice&&choiceKind!=='recover';
-  const choiceHelp=choiceKind==='scout'?'선택한 카드의 비용을 줄이고 후보 중 덱 위에 가장 가까웠던 자리로 옮깁니다.'
+  const choiceHelp=choiceKind==='peek'?'상대 덱 맨 위 카드입니다. 카드를 눌러 확인을 마칩니다.':choiceKind==='scout'?'선택한 카드의 비용을 줄이고 후보 중 덱 위에 가장 가까웠던 자리로 옮깁니다.'
     :choiceKind==='copy'?'손패는 그대로 두고 선택한 하수인의 3/3 복사본을 소환합니다.'
     :choiceKind==='recover'?'서로 다른 주문을 한 장씩 골라 0코스트 복사본을 가져옵니다.':undefined;
   const choiceCollapsed=deckChoice&&s?.revision===collapsedChoice;
@@ -964,7 +964,7 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
       {s.choicePending&&!playing&&(choiceCollapsed
         ?<button type="button" ref={expandChoiceRef} className="secondary deck-choice-expand" aria-expanded={false} onClick={()=>{closeBoardInspector();setCollapsedChoice(undefined);}}>카드 선택 펼치기</button>
         :<div className={`battle-overlay choice-overlay${deckChoice?' deck-choice-overlay':''}`}>
-          <div className={`choice-window${deckChoice?' deck-choice-window':''}`} role={ownChoiceOpen?'dialog':'status'} aria-modal={ownChoiceOpen||undefined} tabIndex={ownChoiceOpen?-1:undefined} ref={ownChoiceOpen?choiceRef:undefined} onKeyDownCapture={ownChoiceOpen?choiceKeys:undefined} aria-label={choiceKind==='recover'?'주문 복사본 선택':s.self.handChoice?'손패 카드 선택':'덱 카드 선택'}>
+          <div className={`choice-window${deckChoice?' deck-choice-window':''}`} role={ownChoiceOpen?'dialog':'status'} aria-modal={ownChoiceOpen||undefined} tabIndex={ownChoiceOpen?-1:undefined} ref={ownChoiceOpen?choiceRef:undefined} onKeyDownCapture={ownChoiceOpen?choiceKeys:undefined} aria-label={choiceKind==='peek'?'상대 덱 맨 위 카드 확인':choiceKind==='recover'?'주문 복사본 선택':s.self.handChoice?'손패 카드 선택':'덱 카드 선택'}>
             {(!deckChoice||!opponentReady)&&<h3>{!opponentReady?pauseMessage:s.self.pendingChoice?(choiceKind==='copy'?'복사할 하수인을 선택하세요':choiceKind==='recover'?'되찾을 주문을 선택하세요':'비용을 낮출 대형 하수인을 선택하세요'):'상대가 카드를 선택하는 중입니다'}</h3>}
             {s.self.pendingChoice&&<>
               <p>{choiceHelp??(s.self.handChoice?'선택한 손패 카드의 비용이 줄어듭니다.':s.self.bottomChoiceOthers?'한 장을 손패에 넣고 나머지는 덱 맨 아래에 둡니다.':'한 장을 손패에 넣고 나머지는 버립니다.')}</p>

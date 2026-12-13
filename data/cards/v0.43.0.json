@@ -13365,5 +13365,134 @@
         "keyword": "divineShield"
       }
     ]
+  },
+  {
+    "id": "draft_neutral_7",
+    "name": "성문 정찰병",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "tribe": "none",
+    "description": "전투의 함성: 상대 덱 맨 위 카드를 봅니다.",
+    "battlecry": [
+      {
+        "kind": "peekEnemyDeck"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_19",
+    "name": "밀수품 상인",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 1,
+    "attack": 2,
+    "health": 1,
+    "tribe": "pirate",
+    "description": "내 영웅이 공격할 때마다 은신을 얻고 공격력 +1.",
+    "triggers": [
+      {
+        "event": "friendlyHeroAttacked",
+        "effects": [
+          {
+            "kind": "giveKeyword",
+            "target": "self",
+            "keyword": "stealth"
+          },
+          {
+            "kind": "buff",
+            "target": "self",
+            "attack": 1,
+            "health": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_51",
+    "name": "함선의 무기장인",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 5,
+    "attack": 4,
+    "health": 6,
+    "tribe": "pirate",
+    "description": "내 영웅이 공격할 때마다 공격력 +2. 무기로 공격했다면 대신 그 무기의 공격력만큼 증가",
+    "triggers": [
+      {
+        "event": "friendlyHeroAttacked",
+        "effects": [
+          {
+            "kind": "buffFromEventAmount",
+            "target": "self",
+            "attack": 1,
+            "health": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_33",
+    "name": "쌍둥이 망령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
+    "tribe": "undead",
+    "description": "죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가",
+    "deathrattle": [
+      {
+        "kind": "copySelfToHandAsOne"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_72",
+    "name": "심해의 거대괴수",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 9,
+    "attack": 8,
+    "health": 9,
+    "tribe": "beast",
+    "description": "속공. 공격한 하수인을 빙결시킵니다.",
+    "keywords": [
+      "rush"
+    ],
+    "freezeAttackedMinion": true
+  },
+  {
+    "id": "draft_neutral_24",
+    "name": "묘지기 모르",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "legendary",
+    "cost": 1,
+    "attack": 1,
+    "health": 2,
+    "tribe": "undead",
+    "description": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환",
+    "triggers": [
+      {
+        "event": "friendlyFirstMinionDied",
+        "excludeSelf": true,
+        "activeOnly": true,
+        "effects": [
+          {
+            "kind": "copyDeadMinionAsOne"
+          }
+        ]
+      }
+    ]
   }
 ]

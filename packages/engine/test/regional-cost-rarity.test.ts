@@ -304,3 +304,110 @@ test('T230 approved defensive cards resolve against the right player, hand, and 
   state=applyAction(state,1,{type:'attack',attackerId:'attacker',target:minion(shard.instanceId)});
   assert.ok(state.players[0].hand[0].handKeywords?.includes('divineShield'));
 });
+
+test('T230 scout privately acknowledges the opposing top card without moving it',()=>{
+  const state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  const originalDeck=structuredClone(state.players[1].deck);
+  const revealed=play(state,'draft_neutral_7');
+  const view=getPlayerView(revealed,0);
+  assert.equal(view.self.choiceKind,'peek');
+  assert.equal(view.self.pendingChoice?.[0].cardId,originalDeck[0].cardId);
+  assert.notEqual(view.self.pendingChoice?.[0].instanceId,originalDeck[0].instanceId);
+  assert.equal(getPlayerView(revealed,1).self.pendingChoice,undefined);
+  const resumed=applyAction(revealed,0,{type:'chooseDeckCard',instanceId:view.self.pendingChoice![0].instanceId});
+  assert.deepEqual(resumed.players[1].deck,originalDeck);
+  assert.equal(resumed.players[0].hand.length,0);
+  assert.equal(resumed.pendingChoice,undefined);
+
+  state.players[1].deck=[];
+  assert.equal(play(state,'draft_neutral_7').pendingChoice,undefined);
+});
+
+test('T230 hero attack triggers use the weapon attack at contact, including its last charge',()=>{
+  for(const weapon of [null,{attack:4,durability:1}]){
+    let state=ready();
+    state.catalog=new CardStore().read('v0.43.0.json').catalog;
+    state=play(state,'draft_neutral_19');
+    state=play(state,'draft_neutral_51');
+    state.players[0].weapon=weapon;
+    state.players[0].heroAttack=1;
+    state.players[0].heroAttacksRemaining=1;
+    state=applyAction(state,0,{type:'heroAttack',target:hero(1)});
+    const [smuggler,smith]=state.players[0].board;
+    assert.equal(smuggler.attack,3);
+    assert.ok(smuggler.keywords?.includes('stealth'));
+    assert.equal(smith.attack,4+(weapon?.attack??2));
+    assert.equal(state.players[0].weapon,null);
+  }
+});
+
+test('T230 twin wraith copies in hand retain their deathrattle through successive deaths',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[unit('attacker',3,10)];
+  state=play(state,'draft_neutral_33');
+  const attackWraith=()=>{
+    state=applyAction(state,0,pass);
+    state.players[1].board[0].attacksRemaining=1;
+    state=applyAction(state,1,{type:'attack',attackerId:'attacker',target:minion(state.players[0].board[0].instanceId)});
+  };
+  attackWraith();
+  const first=state.players[0].hand.find(c=>c.cardId==='draft_neutral_33')!;
+  assert.equal(first.copyBaseStats,1);
+  state=applyAction(state,1,pass);
+  state.players[0].mana=2;
+  state=applyAction(state,0,{type:'playCard',instanceId:first.instanceId});
+  assert.deepEqual([state.players[0].board[0].attack,state.players[0].board[0].health],[1,1]);
+  attackWraith();
+  const second=state.players[0].hand.find(c=>c.cardId==='draft_neutral_33')!;
+  assert.equal(second.copyBaseStats,1);
+  assert.notEqual(second.instanceId,first.instanceId);
+});
+
+test('T230 Mor summons one 1/1 copy with original deathrattle and ignores later deaths in that turn',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[unit('blocker',5,10)];
+  state=play(state,'draft_neutral_24');
+  state=play(state,'draft_neutral_33');
+  state.players[0].board.push(unit('second',1,1));
+  const wraith=state.players[0].board[1];
+  wraith.attacksRemaining=1;
+  state=applyAction(state,0,{type:'attack',attackerId:wraith.instanceId,target:minion('blocker')});
+  const copies=state.players[0].board.filter(c=>c.cardId==='draft_neutral_33');
+  assert.equal(copies.length,1);
+  assert.deepEqual([copies[0].attack,copies[0].health],[1,1]);
+  state=applyAction(state,0,{type:'attack',attackerId:'second',target:minion('blocker')});
+  assert.equal(state.players[0].board.filter(c=>c.cardId==='wolf').length,0);
+  const copy=state.players[0].board.find(c=>c.cardId==='draft_neutral_33')!;
+  copy.attacksRemaining=1;
+  state=applyAction(state,0,{type:'attack',attackerId:copy.instanceId,target:minion('blocker')});
+  assert.equal(state.players[0].hand.filter(c=>c.cardId==='draft_neutral_33'&&c.copyBaseStats===1).length,2);
+});
+
+test('T230 leviathan freezes the attacked minion through Divine Shield and never freezes heroes',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[1].board=[{...unit('shield',0,10),keywords:['divineShield']}];
+  state=play(state,'draft_neutral_72');
+  const attackerId=state.players[0].board[0].instanceId;
+  state=applyAction(state,0,{type:'attack',attackerId,target:minion('shield')});
+  assert.equal(state.players[1].board[0].health,10);
+  assert.equal(state.players[1].board[0].frozenThroughTurn,state.turn+1);
+  state=applyAction(state,0,pass);
+  state=applyAction(state,1,pass);
+  state=applyAction(state,0,{type:'attack',attackerId,target:hero(1)});
+  assert.equal(state.players[1].heroFrozenThroughTurn,undefined);
+});
+
+test('T230 Mor only reacts to the first allied death even when played mid-turn',()=>{
+  let state=ready();
+  state.catalog=new CardStore().read('v0.43.0.json').catalog;
+  state.players[0].board=[unit('first',1,1),unit('second',1,1)];
+  state.players[1].board=[unit('blocker',5,10)];
+  state=applyAction(state,0,{type:'attack',attackerId:'first',target:minion('blocker')});
+  state=play(state,'draft_neutral_24');
+  state=applyAction(state,0,{type:'attack',attackerId:'second',target:minion('blocker')});
+  assert.deepEqual(state.players[0].board.map(m=>m.cardId),['draft_neutral_24']);
+});
