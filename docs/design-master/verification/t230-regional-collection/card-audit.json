@@ -1,6 +1,6 @@
 {
   "design": "8cd37d7",
-  "catalog": "2f31b69",
+  "catalog": "a5ac157",
   "rows": [
     {
       "id": "harvest_golem",
@@ -863,11 +863,11 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "epic",
-      "catalogRarity": null,
+      "catalogRarity": "epic",
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -1717,11 +1717,11 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "rare",
-      "catalogRarity": null,
+      "catalogRarity": "rare",
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -2123,11 +2123,11 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
+      "catalogRarity": "legendary",
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
@@ -2627,11 +2627,11 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "rare",
-      "catalogRarity": null,
+      "catalogRarity": "rare",
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
+      "catalogStatus": "STAGED",
       "rarityStatus": "CONFIRMED"
     },
     {
