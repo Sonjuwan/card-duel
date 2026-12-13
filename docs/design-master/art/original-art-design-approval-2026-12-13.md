@@ -16,7 +16,8 @@
 - [original-nine-class-visual-system](original-nine-class-visual-system-2026-12-13.json)
 - [original-nine-tribe-visual-system](original-nine-tribe-visual-system-2026-12-13.json)
 - [original-nine-region-visual-system](original-nine-region-visual-system-2026-12-13.json)
-- [original-157-art-generation-prompts-v2](original-157-art-generation-prompts-v2-2026-12-13.json)
+- [original-157-art-generation-prompts-v2](original-157-art-generation-prompts-v2-2026-12-13.json) (보존)
+- [D496 중앙 구도 반영 V3](original-157-art-generation-prompts-v3-2026-12-13.json)
 - [original-414-existing-art-file-audit](original-414-existing-art-file-audit-2026-12-13.json)
 
 ## 검증 및 실행 상태
