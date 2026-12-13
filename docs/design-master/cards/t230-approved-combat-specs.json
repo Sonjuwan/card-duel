@@ -113,6 +113,523 @@
         "effect": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환"
       },
       "copyPreservesOriginalEffects": true
+    },
+    {
+      "id": "draft_neutral_41",
+      "name": "암초의 잠복자",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "은신. 다른 아군 멀록이 공격할 때마다 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_17",
+      "name": "마나 기생충",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "상대가 주문을 사용할 때마다 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_44",
+      "name": "역전의 검투사",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3"
+      }
+    },
+    {
+      "id": "draft_neutral_59",
+      "name": "망자의 군주",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 7,
+        "stats": "5/4",
+        "effect": "죽음의 메아리: 2/2 해골 셋 소환"
+      }
+    },
+    {
+      "id": "draft_neutral_46",
+      "name": "방랑기사 에르반",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득"
+      }
+    },
+    {
+      "id": "draft_neutral_54",
+      "name": "철갑 코뿔소",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 6,
+        "stats": "5/6",
+        "effect": "속공. 공격 중 받는 피해 1 감소"
+      }
+    },
+    {
+      "id": "draft_neutral_31",
+      "name": "봉인술사",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전함: 다른 아군 하수인 하나를 침묵시키고 완전히 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_49",
+      "name": "망각의 주술사",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 5,
+        "stats": "3/4",
+        "effect": "전투의 함성: 다른 모든 하수인 침묵"
+      }
+    },
+    {
+      "id": "draft_neutral_67",
+      "name": "심연의 포식자",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 8,
+        "stats": "10/10",
+        "effect": "이 하수인을 내려면 다른 아군 하수인 하나를 처치해야 함"
+      }
+    },
+    {
+      "id": "draft_neutral_47",
+      "name": "황혼의 예언자",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "3/5",
+        "effect": "상대가 한 턴에 두 번째 주문을 사용하면 카드 2장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_8",
+      "name": "고독한 검객",
+      "confirmedRarity": "common",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "다른 아군 하수인이 없으면 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_10",
+      "name": "불안정한 불씨",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 내 영웅에게 피해 2"
+      }
+    },
+    {
+      "id": "draft_neutral_18",
+      "name": "거울 정령",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "0/1",
+        "effect": "전함: 이번 턴 다른 아군 하수인 하나의 공격력 두 배"
+      }
+    },
+    {
+      "id": "draft_neutral_21",
+      "name": "잿불의 어린 용",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내 손의 비용 7 이상 용족 비용 1 감소"
+      }
+    },
+    {
+      "id": "draft_neutral_25",
+      "name": "첫 번째 파수령",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "각 턴 처음 소환되는 다른 하수인의 생명력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_9",
+      "name": "숲길 약초꾼",
+      "confirmedRarity": "common",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "죽메: 내 영웅 생명력 3 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_13",
+      "name": "마력의 수련생",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "내가 주문을 사용할 때마다 생명력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_30",
+      "name": "침몰선 약탈자",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "죽음의 메아리: 내 무기 내구도 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_68",
+      "name": "영혼의 감옥",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 8,
+        "stats": "5/7",
+        "effect": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환"
+      }
+    },
+    {
+      "id": "draft_neutral_52",
+      "name": "밀항선장 로벤",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "내 영웅이 공격할 때마다 동전 1장 획득"
+      }
+    },
+    {
+      "id": "draft_neutral_29",
+      "name": "성난비늘 투사",
+      "confirmedRarity": "common",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 2,
+        "stats": "3/2",
+        "effect": "다른 아군 멀록이 죽을 때마다 생명력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_14",
+      "name": "묘역의 파수꾼",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "죽음의 메아리: 무작위 적 하수인에게 피해 1"
+      }
+    },
+    {
+      "id": "draft_neutral_65",
+      "name": "폐허의 수집가",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 8,
+        "stats": "5/6",
+        "effect": "전투의 함성: 카드 3장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_32",
+      "name": "마력의 흡수자",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 2,
+        "stats": "2/3",
+        "effect": "주문 공격력 +2. 내 주문 비용 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_43",
+      "name": "무덤의 약탈자",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "3/2",
+        "effect": "죽음의 메아리: 카드 2장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_23",
+      "name": "기억의 수집가",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/1",
+        "effect": "죽음의 메아리: 상대가 마지막으로 사용한 주문을 복사해 내 손에 추가"
+      }
+    },
+    {
+      "id": "draft_neutral_11",
+      "name": "비늘 수호자",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "1/2",
+        "effect": "다른 아군 용족을 소환할 때마다 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_16",
+      "name": "잠든 석상",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "0/3",
+        "effect": "피해를 받고 살아남을 때마다 공격력 +2"
+      }
+    },
+    {
+      "id": "draft_neutral_42",
+      "name": "잊힌 제단의 수호자",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "내가 주문을 사용할 때마다 방어도 2 획득"
+      }
+    },
+    {
+      "id": "draft_neutral_57",
+      "name": "저주받은 석상",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 7,
+        "stats": "10/10",
+        "effect": "내 턴 시작 시 무작위 손패 1장 버림"
+      }
+    },
+    {
+      "id": "draft_neutral_76",
+      "name": "세계를 삼키는 거인",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 9,
+        "stats": "8/8",
+        "effect": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_55",
+      "name": "산맥의 포식자",
+      "confirmedRarity": "common",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 7,
+        "stats": "7/7",
+        "effect": "하수인을 공격할 때 공격 중 공격력 +2"
+      }
+    },
+    {
+      "id": "draft_neutral_48",
+      "name": "황혼의 추적자",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "은신. 주문 공격력 +1"
+      }
+    },
+    {
+      "id": "draft_neutral_53",
+      "name": "고대의 치유목",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 6,
+        "stats": "4/7",
+        "effect": "내 턴 종료 시 내 영웅 생명력 3 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_58",
+      "name": "심연의 거울",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 7,
+        "stats": "5/7",
+        "effect": "상대가 하수인을 낼 때마다 그 하수인과 공격력 교환"
+      }
+    },
+    {
+      "id": "draft_neutral_36",
+      "name": "전장의 기록자",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 3,
+        "stats": "2/3",
+        "effect": "내 턴에 처음 공격하고 살아남은 다른 아군 하수인이 있으면 카드 1장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_60",
+      "name": "백야의 기사 라헨",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 7,
+        "stats": "6/7",
+        "effect": "상대 턴에 내 영웅이 받을 피해를 대신 받음"
+      }
+    },
+    {
+      "id": "draft_neutral_12",
+      "name": "버려진 인형",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "0/2",
+        "effect": "죽음의 메아리: 1코 2/1 기계를 손에 추가"
+      }
+    },
+    {
+      "id": "draft_neutral_74",
+      "name": "왕국의 마지막 군단",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 9,
+        "stats": "6/6",
+        "effect": "죽음의 메아리: 4/4 병사 둘 소환"
+      }
+    },
+    {
+      "id": "draft_neutral_45",
+      "name": "수정 분쇄자",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 4,
+        "stats": "4/4",
+        "effect": "전투의 함성: 내 손의 무작위 기계 비용 2 감소"
+      }
+    },
+    {
+      "id": "draft_neutral_50",
+      "name": "거울의 수호병",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 5,
+        "stats": "4/5",
+        "effect": "전투의 함성: 다른 아군 기계 하나의 키워드를 복사"
+      }
+    },
+    {
+      "id": "draft_neutral_37",
+      "name": "고대의 인형술사",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전투의 함성: 다른 아군 하수인 둘의 공격력과 생명력을 서로 교환"
+      }
+    },
+    {
+      "id": "draft_neutral_61",
+      "name": "폭풍의 지휘관 카르온",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 7,
+        "stats": "6/6",
+        "effect": "내 턴에 처음 공격하는 다른 아군 하수인은 그 공격 중 피해를 받지 않음"
+      }
+    },
+    {
+      "id": "draft_neutral_73",
+      "name": "고대 왕국의 수호병",
+      "confirmedRarity": "common",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 9,
+        "stats": "8/9",
+        "effect": "전함: 내 영웅 생명력 7 회복"
+      }
+    },
+    {
+      "id": "draft_neutral_75",
+      "name": "별빛의 수호룡",
+      "confirmedRarity": "rare",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 9,
+        "stats": "7/8",
+        "effect": "전투의 함성: 다른 모든 아군 하수인에게 천상의 보호막 부여"
+      }
+    },
+    {
+      "id": "draft_neutral_15",
+      "name": "금단의 계약자",
+      "confirmedRarity": "epic",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 1,
+        "stats": "3/1",
+        "effect": "전투의 함성: 상대가 카드 1장 뽑기"
+      }
+    },
+    {
+      "id": "draft_neutral_69",
+      "name": "시간의 감시자 에온",
+      "confirmedRarity": "legendary",
+      "cardClass": "neutral",
+      "combat": {
+        "cost": 8,
+        "stats": "5/5",
+        "effect": "전투의 함성: 다른 모든 하수인을 각자의 손으로 반환"
+      }
     }
   ]
 }
