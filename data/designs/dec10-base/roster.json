@@ -1,5 +1,5 @@
 {
-  "version": "v0.36.0",
+  "version": "v0.43.0",
   "designCommit": "13e82ff",
   "cardIds": [
     "recruit",
@@ -404,7 +404,12 @@
     "wr1_bell_hart",
     "wr1_weir_keeper",
     "wr1_gate_winch",
-    "wr1_ferry_roha"
+    "wr1_ferry_roha",
+    "wr1_logbridge_sentry",
+    "wr1_hillside_goat",
+    "wr1_pasture_herder",
+    "wr1_charcoal_kiln_warden",
+    "wr1_avalanche_waker"
   ],
   "retiredCardIds": [
     "nozdormu"

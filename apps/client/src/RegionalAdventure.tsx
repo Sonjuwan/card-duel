@@ -1,3 +1,4 @@
+import beforeNeutralPatch from '../../../data/cards/v0.42.0.json' with {type:'json'};
 import beforeBomber from '../../../data/cards/v0.41.0.json' with {type:'json'};
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
@@ -27,11 +28,17 @@ import './regional-adventure.css';
 
 let previousCatalog:Catalog|undefined;
 const beforeBomberHash='a12d9836963b5044cc0d744dc606852f5ff4c2e0a9cd7439690dcda4a21d8167';
+const beforeNeutralPatchHash='10ee7a4c943289c8d8a750e98c2255b17085398de2ca98d4f26d49792b327c55';
+let beforeNeutralPatchCatalog:Catalog|undefined;
 let beforeBomberCatalog:Catalog|undefined;
 let beforeCostRarityCatalog:Catalog|undefined;
 let beforePlacementCatalog:Catalog|undefined;
 let beforeBalanceCatalog:Catalog|undefined;
 function regionalBattleCatalog(hash:string):Catalog{
+  if(hash===beforeNeutralPatchHash){
+    beforeNeutralPatchCatalog??={...createCatalog(beforeNeutralPatch),...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card]))};
+    return beforeNeutralPatchCatalog;
+  }
   if(hash===beforeBomberHash){
     beforeBomberCatalog??={...createCatalog(beforeBomber),...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card]))};
     return beforeBomberCatalog;
@@ -104,7 +111,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     const save=JSON.parse(value) as Save;
     if(save.schema!==1||!Array.isArray(save.progress?.collected)||!Array.isArray(save.progress.classCards)||
       save.checkpoint&&(save.checkpoint.input.code!==(save.progress.active?.id??save.receipt?.id)||
-        ![catalogHash,beforeBomberHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
+        ![catalogHash,beforeNeutralPatchHash,beforeBomberHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
       throw Error('지역 저장을 읽을 수 없습니다.');
     const progress=currentPlacement(save.progress,true);
     if(!save.progress.placementVersion&&save.receipt){

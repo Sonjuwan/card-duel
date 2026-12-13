@@ -8,27 +8,27 @@
     "identity": "밀밭 지킴이·나루 주민·길 위의 모험가",
     "slots": {
       "common": [
-        "harvest_golem",
         "silver_squire",
         "young_brewer",
         "wr1_ash_finch",
         "wr1_reed_rope",
-        "silver_knight"
+        "silver_knight",
+        "young_priestess"
       ],
       "rare": [
+        "harvest_golem",
         "angry_chicken",
-        "young_priestess",
         "elite_tauren_chieftain",
         "hogger"
       ],
       "epic": [
-        "wr1_toll_ringer",
         "light_warden",
-        "hungry_crab"
+        "hungry_crab",
+        "leeroy_jenkins"
       ],
       "legendary": [
-        "knife_juggler",
-        "leeroy_jenkins"
+        "wr1_toll_ringer",
+        "knife_juggler"
       ]
     }
   },
@@ -85,12 +85,12 @@
         "auctioneer",
         "master_smith",
         "wr1_glass_wing",
-        "weapon_smith"
+        "alarm_bot"
       ],
       "epic": [
+        "weapon_smith",
         "mountain_giant",
-        "gelbin_mekkatorque",
-        "alarm_bot"
+        "gelbin_mekkatorque"
       ],
       "legendary": [
         "tinkmaster_overspark",
@@ -141,26 +141,26 @@
     "slots": {
       "common": [
         "courier",
-        "battle_watcher",
         "wr1_weir_keeper",
         "plague_gnome",
         "heavy_shield",
-        "raging_wolf"
+        "raging_wolf",
+        "mad_alchemist"
       ],
       "rare": [
+        "battle_watcher",
         "abomination",
-        "mad_alchemist",
         "tax_collector",
         "crowd_recruiter"
       ],
       "epic": [
         "pain_scholar",
-        "wr1_lamp_keeper",
-        "nat_pagle"
+        "nat_pagle",
+        "sylvanas_windrunner"
       ],
       "legendary": [
-        "bloodmage_thalnos",
-        "sylvanas_windrunner"
+        "wr1_lamp_keeper",
+        "bloodmage_thalnos"
       ]
     }
   },
@@ -211,12 +211,12 @@
         "harsh_sergeant",
         "wind_harpy",
         "frost_elemental",
-        "tauren_guard"
+        "sun_protector"
       ],
       "rare": [
+        "tauren_guard",
         "wr1_gate_winch",
         "scarred_rager",
-        "sun_protector",
         "silver_champion"
       ],
       "epic": [
@@ -244,12 +244,12 @@
         "raven_assassin",
         "wr1_lock_bridge",
         "wr1_sluice_ram",
-        "wr1_marsh_back"
+        "secret_keeper"
       ],
       "rare": [
+        "wr1_marsh_back",
         "old_brewer",
         "wr1_flood_scribe",
-        "secret_keeper",
         "arcane_golem"
       ],
       "epic": [

@@ -7,7 +7,8 @@ import {applyAction,createGame,getPlayerView,rankBotActions} from '../src/index.
 import type {Action,HeroClass,Minion} from '../src/index.ts';
 
 const {catalog}=new CardStore().read('v0.41.0.json');
-const definitions=roster.cardIds.map(id=>catalog[id]).filter(card=>card.kind!=='coin');
+const historicalIds=roster.cardIds.filter(id=>Object.hasOwn(catalog,id));
+const definitions=historicalIds.map(id=>catalog[id]).filter(card=>card.kind!=='coin');
 const unit=(instanceId:string,attack=3,health=10,cardId='wolf'):Minion=>({instanceId,cardId,attack,health,maxHealth:health,attacksRemaining:1});
 const minion=(instanceId:string)=>({kind:'minion' as const,instanceId});
 const hero=(player:0|1)=>({kind:'hero' as const,player});
@@ -27,7 +28,7 @@ function play(state:ReturnType<typeof ready>,cardId:string,action:Partial<CardAc
 }
 
 test('D466 and D467 match all 45 approved cells and count the 17 excluded costs separately',()=>{
-  assert.equal(new Set(roster.cardIds).size,403);
+  assert.equal(new Set(historicalIds).size,403);
   const rarities=['basic','common','rare','epic','legendary'];
   const result=Array.from({length:9},(_,i)=>rarities.map(tier=>definitions.filter(c=>c.cost===i+1&&c.rarity===tier).length));
   assert.deepEqual(result,[
@@ -190,4 +191,18 @@ test('D485 four missiles can kill their source and continue resolving',()=>{
     }
   }
   assert.ok(found);
+});
+
+test('candidate neutral patch preserves all historical collectible IDs and adds five approved starting cards',()=>{
+  const next=new CardStore().read('v0.43.0.json').catalog;
+  assert.equal(new Set(roster.cardIds).size,408);
+  assert.ok(historicalIds.every(id=>roster.cardIds.includes(id)));
+  const additions=roster.cardIds.filter(id=>!historicalIds.includes(id));
+  for(const id of additions){
+    const card=next[id];
+    assert.ok(card?.kind==='minion'&&card.rarity==='basic'&&card.class==='neutral'&&card.collectible!==false);
+  }
+  assert.deepEqual([next.wr1_reed_rope.cost,next.wr1_logbridge_sentry.cost],[1,1]);
+  assert.equal(next.wr1_reed_rope.kind==='minion'&&next.wr1_reed_rope.health,3);
+  assert.equal(next.wr1_logbridge_sentry.kind==='minion'&&next.wr1_logbridge_sentry.health,3);
 });

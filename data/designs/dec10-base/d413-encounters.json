@@ -16,7 +16,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "harvest_golem",
       "rewardCardId": "harvest_golem",
       "deck": {
@@ -34,8 +34,9 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "wr1_toll_ringer": 2,
-        "angry_chicken": 1
+        "wr1_toll_ringer": 1,
+        "angry_chicken": 1,
+        "ancient_watcher": 1
       }
     },
     {
@@ -88,8 +89,9 @@
         "snow_brute": 2,
         "senior_inventor": 2,
         "ogre": 2,
-        "wr1_toll_ringer": 2,
-        "angry_chicken": 1
+        "wr1_toll_ringer": 1,
+        "angry_chicken": 1,
+        "ancient_watcher": 1
       }
     },
     {
@@ -203,7 +205,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 기록사",
       "heroClass": "priest",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "young_priestess",
       "rewardCardId": "young_priestess",
       "deck": {
@@ -283,11 +285,11 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "wr1_toll_ringer",
       "rewardCardId": "wr1_toll_ringer",
       "deck": {
-        "wr1_toll_ringer": 2,
+        "wr1_toll_ringer": 1,
         "harvest_golem": 2,
         "young_brewer": 2,
         "wr1_ash_finch": 2,
@@ -301,7 +303,8 @@
         "dawn_mace": 2,
         "restoring_ray": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "ancient_watcher": 1
       }
     },
     {
@@ -388,7 +391,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 호위대장",
       "heroClass": "warrior",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "leeroy_jenkins",
       "rewardCardId": "leeroy_jenkins",
       "deck": {
@@ -808,7 +811,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "weapon_smith",
       "rewardCardId": "weapon_smith",
       "deck": {
@@ -1022,7 +1025,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 숲지기",
       "heroClass": "druid",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "alarm_bot",
       "rewardCardId": "alarm_bot",
       "deck": {
@@ -1629,7 +1632,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 계약술사",
       "heroClass": "warlock",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "battle_watcher",
       "rewardCardId": "battle_watcher",
       "deck": {
@@ -1788,7 +1791,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 기록사",
       "heroClass": "priest",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "mad_alchemist",
       "rewardCardId": "mad_alchemist",
       "deck": {
@@ -1893,11 +1896,11 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 수호기사",
       "heroClass": "paladin",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "wr1_lamp_keeper",
       "rewardCardId": "wr1_lamp_keeper",
       "deck": {
-        "wr1_lamp_keeper": 2,
+        "wr1_lamp_keeper": 1,
         "battle_watcher": 2,
         "pain_scholar": 2,
         "raging_wolf": 2,
@@ -1911,7 +1914,8 @@
         "dawn_mace": 2,
         "restoring_ray": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "angry_chicken": 1
       }
     },
     {
@@ -1972,7 +1976,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 기록사",
       "heroClass": "priest",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "sylvanas_windrunner",
       "rewardCardId": "sylvanas_windrunner",
       "deck": {
@@ -2534,7 +2538,7 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "tauren_guard",
       "rewardCardId": "tauren_guard",
       "deck": {
@@ -2615,7 +2619,7 @@
       "regionId": "north",
       "opponent": "북부 변경 계약술사",
       "heroClass": "warlock",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "sun_protector",
       "rewardCardId": "sun_protector",
       "deck": {
@@ -2943,7 +2947,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 숲지기",
       "heroClass": "druid",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "wr1_marsh_back",
       "rewardCardId": "wr1_marsh_back",
       "deck": {
@@ -3026,7 +3030,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 추적자",
       "heroClass": "hunter",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "secret_keeper",
       "rewardCardId": "secret_keeper",
       "deck": {
