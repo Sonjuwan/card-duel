@@ -1,0 +1,57 @@
+{
+  "source": {
+    "branch": "release/v0.412.0",
+    "commit": "a234a6ab6cf408a3edeaf3803b780555dcca0a4e",
+    "catalog": "data/cards/v0.41.0.json"
+  },
+  "artAudit": {
+    "file": "original-414-existing-art-release-audit-2026-12-13.json",
+    "counts": {
+      "EXACT_FILENAME_FOUND": 403,
+      "NO_EXACT_FILENAME": 11
+    },
+    "scope": "exact filename check only; no active mapping or pixel validation"
+  },
+  "d489": {
+    "decisionId": "D489",
+    "approvedNewBasics": 11,
+    "ids": [
+      "wr1_logbridge_sentry",
+      "wr1_hillside_goat",
+      "wr1_apprentice_scrivener",
+      "wr1_pasture_herder",
+      "wr1_march_standard_bearer",
+      "wr1_woodtrail_banner_bearer",
+      "wr1_charcoal_kiln_warden",
+      "wr1_ledge_matriarch",
+      "wr1_chainbridge_gatekeeper",
+      "wr1_ferryway_rescue_ship",
+      "wr1_avalanche_waker"
+    ]
+  },
+  "reconciliation": {
+    "inCatalog": 0,
+    "notInCatalog": 11,
+    "notInCatalogIds": [
+      "wr1_logbridge_sentry",
+      "wr1_hillside_goat",
+      "wr1_apprentice_scrivener",
+      "wr1_pasture_herder",
+      "wr1_march_standard_bearer",
+      "wr1_woodtrail_banner_bearer",
+      "wr1_charcoal_kiln_warden",
+      "wr1_ledge_matriarch",
+      "wr1_chainbridge_gatekeeper",
+      "wr1_ferryway_rescue_ship",
+      "wr1_avalanche_waker"
+    ],
+    "unmatchedArtRows": 11,
+    "allUnmatchedAreD489NewBasics": true
+  },
+  "result": "The 11 filename misses are D489 new-basic card IDs absent from the v0.412.0 catalog. They are not confirmed missing art for cards already in the live catalog. Re-run filename, active-map, and pixel checks after D489 catalog integration.",
+  "limitations": [
+    "403 exact filename matches do not prove active card-to-art mapping.",
+    "No pixel/visual verification was performed.",
+    "The 11 D489 cards have not yet been added to the release catalog."
+  ]
+}
