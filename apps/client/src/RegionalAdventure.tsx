@@ -66,7 +66,8 @@ type Receipt=Pick<RegionalTicket,'id'|'regionId'|'opponentName'|'opponentDeck'|'
 type Save={schema:1;progress:RegionalProgress;checkpoint?:LocalDuelCheckpoint;receipt?:Receipt;introPending?:true};
 type Room=ReturnType<LocalDuel['view']>;
 const random32=()=>crypto.getRandomValues(new Uint32Array(1))[0];
-const regionCount=(regionId:string,owned:readonly string[])=>Object.values(collectionRegions.find(item=>item.id===regionId)!.slots).flat().filter(id=>owned.includes(id)).length;
+const regionalCardIds=(regionId:string)=>Object.values(collectionRegions.find(item=>item.id===regionId)!.slots).flat();
+const regionCount=(regionId:string,owned:readonly string[])=>regionalCardIds(regionId).filter(id=>owned.includes(id)).length;
 function randomBelow(upper:number){
   const limit=0x100000000-0x100000000%upper;
   let value=random32();
@@ -263,6 +264,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     const reward=settlement?.commonCard?battleCatalog[settlement.commonCard]:undefined;
     const battleRegion=savedEncounter?.regionId;
     const scenery=battleRegion?{id:battleRegion,board:regionalBoard(battleRegion),landscape:regionalLandscape(battleRegion)}:undefined;
+    const rewardRegionTotal=regionalCardIds(battleRegion??regionId).length;
     const after=settlement?.after??(battleRegion?regionCount(battleRegion,progress.collected):0);
     return <>
       {error&&<p role="alert">{error}</p>}
@@ -278,7 +280,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
         resultPrimaryAction={reward||settlement?.classCards.length?{label:'덱도감으로 이동하기',onClick:()=>finish(true)}:undefined}
         resultDetails={settlement&&<div className="regional-awards">
           {reward&&<section aria-label="조우 보상"><BattleCard card={reward}/>
-            <p className="regional-result-count">지역 수집 {settlement.before??Math.max(0,after-1)}/15 → <strong>{after}/15</strong></p>
+            <p className="regional-result-count">지역 수집 {settlement.before??Math.max(0,after-1)}/{rewardRegionTotal} → <strong>{after}/{rewardRegionTotal}</strong></p>
           </section>}
           {settlement.xp>0&&<p>직업 XP +{settlement.xp}{quest&&<> · 직업 퀘스트 {className[quest.hero]} {quest.wins}/{regionalWinsPerQuest} · 잔여 {carryXp} XP</>}</p>}
           {settlement.classCards.map(id=><p key={id}>직업 카드 획득 · {regionalCatalog[id].name}</p>)}
@@ -301,6 +303,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
       <button type="button" onClick={()=>onLegacy('slots')}>기존 저장 슬롯</button>
     </details>
   </>,back);
+  const totalHere=regionalCardIds(regionId).length;
   const earnedHere=regionCount(regionId,progress.collected);
   if(screen==='regions')return menu('기본판 · 9지역',<>
     <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button>
@@ -312,7 +315,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     </div>
     <div className="regional-grid">{collectionRegions.map(item=><button key={item.id} type="button" onClick={()=>{setError('');setRegionId(item.id);setScreen('explore');}}>
       <img src={regionalLandscape(item.id)} alt=""/>
-      <span><strong>{item.name}</strong><small>{regionCount(item.id,progress.collected)}/15</small></span>
+      <span><strong>{item.name}</strong><small>{regionCount(item.id,progress.collected)}/{regionalCardIds(item.id).length}</small></span>
     </button>)}</div>
   </>,()=>setScreen('sets'));
   if(screen==='collection')return menu('새 모험 도감',<>
@@ -326,9 +329,9 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   return <section className="regional-adventure regional-explore" data-page="explore" aria-label={region.name}>
     <div className="regional-view">{backButton(showRegions)}<img src={regionalLandscape(regionId)} alt=""/></div>
     <section className="regional-info" aria-label="지역 정보">
-      <header><div><h2>{region.name}</h2><p>공용 {earnedHere}/15종</p></div>
+      <header><div><h2>{region.name}</h2><p>공용 {earnedHere}/{totalHere}종</p></div>
         <LobbyDialog label="등장 카드" showTitle><div className="regional-encounter-list">
-          <ul>{Object.values(region.slots).flat().sort((a,b)=>regionalCatalog[a].cost-regionalCatalog[b].cost).map(id=>{
+          <ul>{regionalCardIds(region.id).sort((a,b)=>regionalCatalog[a].cost-regionalCatalog[b].cost).map(id=>{
             const card=regionalCatalog[id];
             const rarity=card.kind==='coin'?'common':card.rarity;
             return <li key={id} data-encounter-card={id} data-rarity={rarity} data-cost={card.cost} data-owned={owned.includes(id)}>
@@ -354,7 +357,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
       {savedEncounter?regionId===savedEncounter.regionId
         ?<button type="button" disabled={busy} onClick={start}>{save.checkpoint?'전투 이어하기':'이전 조우 이어하기'}</button>
         :<button type="button" onClick={()=>setRegionId(savedEncounter.regionId)}>진행 중인 지역 조우 보기</button>
-      :rates.complete?<strong role="status">지역 수집 완료 · 15/15</strong>
+      :rates.complete?<strong role="status">지역 수집 완료 · {totalHere}/{totalHere}</strong>
       :<button type="button" className="regional-start" disabled={busy||remaining>0} onClick={()=>setChoosing(true)}>
         {remaining>0?`지역 재탐색 · ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:'게임 시작'}
       </button>}
