@@ -1,0 +1,39 @@
+{
+  "decisionId": "D502",
+  "taskId": "T229",
+  "status": "CONFIRMED",
+  "surfaces": [
+    "large battle UI",
+    "small battle UI"
+  ],
+  "markers": {
+    "openingHand": "0",
+    "openingHandReplacedByMulligan": "0↻",
+    "actualDrawTurn": "1, 2, 3, ..."
+  },
+  "knownGeneratedCards": {
+    "example": "Mukla banana",
+    "compactMarker": "Reuse an existing generated/source marker if available; do not invent the card origin.",
+    "detailsOn": "click or touch",
+    "rule": "Show source only when player-visible state confirms it."
+  },
+  "privacy": {
+    "unknownCards": "Do not guess or reveal card identity.",
+    "opponentHiddenHand": "Never expose.",
+    "unknownDeckOrder": "Never expose."
+  },
+  "preserve": [
+    "D232 large UI hand and hover enlargement",
+    "D274 hand fold/unfold, drag, draw and reorder behavior",
+    "D299 inspection details",
+    "D315 mulligan and touch behavior",
+    "D328 PC hover card enlargement"
+  ],
+  "acceptance": [
+    "Same semantics in small and large UI.",
+    "0 marks an opening-hand draw; 0↻ marks a starting card replaced during mulligan; positive number marks the actual turn drawn.",
+    "Known generated card source uses a compact marker and is detailed on click/touch.",
+    "Unknown information is not displayed.",
+    "Existing mulligan, hand, deck, draw, and card inspection behavior remains intact."
+  ]
+}
