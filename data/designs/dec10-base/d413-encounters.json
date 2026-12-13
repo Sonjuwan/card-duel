@@ -16,7 +16,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "harvest_golem",
       "rewardCardId": "harvest_golem",
       "deck": {
@@ -205,7 +205,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 기록사",
       "heroClass": "priest",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "young_priestess",
       "rewardCardId": "young_priestess",
       "deck": {
@@ -231,7 +231,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 기록사",
       "heroClass": "priest",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "light_warden",
       "rewardCardId": "light_warden",
       "deck": {
@@ -257,7 +257,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "legendary",
+      "rarity": "rare",
       "featuredCardId": "knife_juggler",
       "rewardCardId": "knife_juggler",
       "deck": {
@@ -285,7 +285,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "wr1_toll_ringer",
       "rewardCardId": "wr1_toll_ringer",
       "deck": {
@@ -312,11 +312,11 @@
       "regionId": "grassroad",
       "opponent": "초원길 정령술사",
       "heroClass": "shaman",
-      "rarity": "rare",
+      "rarity": "legendary",
       "featuredCardId": "elite_tauren_chieftain",
       "rewardCardId": "elite_tauren_chieftain",
       "deck": {
-        "elite_tauren_chieftain": 2,
+        "elite_tauren_chieftain": 1,
         "harvest_golem": 2,
         "young_brewer": 2,
         "wr1_ash_finch": 2,
@@ -330,7 +330,8 @@
         "stone_edge": 2,
         "wind_blessing": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "abomination": 1
       }
     },
     {
@@ -364,7 +365,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 수호기사",
       "heroClass": "paladin",
-      "rarity": "rare",
+      "rarity": "legendary",
       "featuredCardId": "hogger",
       "rewardCardId": "hogger",
       "deck": {
@@ -391,7 +392,7 @@
       "regionId": "grassroad",
       "opponent": "초원길 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "leeroy_jenkins",
       "rewardCardId": "leeroy_jenkins",
       "deck": {
@@ -652,7 +653,7 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 기록사",
       "heroClass": "priest",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "injured_sword",
       "rewardCardId": "injured_sword",
       "deck": {
@@ -678,11 +679,11 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 추적자",
       "heroClass": "hunter",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "king_mukla",
       "rewardCardId": "king_mukla",
       "deck": {
-        "king_mukla": 2,
+        "king_mukla": 1,
         "jungle_cat": 2,
         "wr1_reed_moth": 2,
         "venom_snake": 2,
@@ -696,7 +697,8 @@
         "tracking_trail": 2,
         "forest_wolf": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "banner_captain": 1
       }
     },
     {
@@ -704,7 +706,7 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 추적자",
       "heroClass": "hunter",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "the_beast",
       "rewardCardId": "the_beast",
       "deck": {
@@ -730,7 +732,7 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 숲지기",
       "heroClass": "druid",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "wr1_bell_hart",
       "rewardCardId": "wr1_bell_hart",
       "deck": {
@@ -784,12 +786,12 @@
       "regionId": "woodpath",
       "opponent": "숲속 오솔길 숲지기",
       "heroClass": "druid",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "ysera",
       "rewardCardId": "ysera",
       "deck": {
-        "ysera": 2,
-        "jungle_cat": 1,
+        "ysera": 1,
+        "jungle_cat": 2,
         "wr1_reed_moth": 2,
         "wild_growth": 2,
         "ancient_of_war": 2,
@@ -811,7 +813,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "common",
       "featuredCardId": "weapon_smith",
       "rewardCardId": "weapon_smith",
       "deck": {
@@ -1052,7 +1054,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "demolisher",
       "rewardCardId": "demolisher",
       "deck": {
@@ -1131,7 +1133,7 @@
       "regionId": "mountain_trade",
       "opponent": "산악 교역로 수호기사",
       "heroClass": "paladin",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "wr1_glass_wing",
       "rewardCardId": "wr1_glass_wing",
       "deck": {
@@ -1395,7 +1397,7 @@
       "regionId": "coast",
       "opponent": "해안 마을 정령술사",
       "heroClass": "shaman",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "cold_seer",
       "rewardCardId": "cold_seer",
       "deck": {
@@ -1525,11 +1527,11 @@
       "regionId": "coast",
       "opponent": "해안 마을 호위대장",
       "heroClass": "warrior",
-      "rarity": "rare",
+      "rarity": "legendary",
       "featuredCardId": "captain_greenskin",
       "rewardCardId": "captain_greenskin",
       "deck": {
-        "captain_greenskin": 2,
+        "captain_greenskin": 1,
         "southsea_captain": 2,
         "blade_raider": 2,
         "blood_raider": 2,
@@ -1543,7 +1545,8 @@
         "blade_cyclone": 2,
         "champion_strike": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "abomination": 1
       }
     },
     {
@@ -1632,7 +1635,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 계약술사",
       "heroClass": "warlock",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "battle_watcher",
       "rewardCardId": "battle_watcher",
       "deck": {
@@ -1659,7 +1662,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "common",
       "featuredCardId": "pain_scholar",
       "rewardCardId": "pain_scholar",
       "deck": {
@@ -1791,7 +1794,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 기록사",
       "heroClass": "priest",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "mad_alchemist",
       "rewardCardId": "mad_alchemist",
       "deck": {
@@ -1870,7 +1873,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 정령술사",
       "heroClass": "shaman",
-      "rarity": "common",
+      "rarity": "epic",
       "featuredCardId": "wr1_weir_keeper",
       "rewardCardId": "wr1_weir_keeper",
       "deck": {
@@ -1896,7 +1899,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 수호기사",
       "heroClass": "paladin",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "wr1_lamp_keeper",
       "rewardCardId": "wr1_lamp_keeper",
       "deck": {
@@ -1923,11 +1926,11 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 기록사",
       "heroClass": "priest",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "nat_pagle",
       "rewardCardId": "nat_pagle",
       "deck": {
-        "nat_pagle": 2,
+        "nat_pagle": 1,
         "battle_watcher": 2,
         "pain_scholar": 2,
         "raging_wolf": 2,
@@ -1941,7 +1944,8 @@
         "weakpoint_sentence": 2,
         "life_barrier": 2,
         "archer": 2,
-        "river_lizard": 2
+        "river_lizard": 2,
+        "ancient_watcher": 1
       }
     },
     {
@@ -1976,7 +1980,7 @@
       "regionId": "abandoned",
       "opponent": "버려진 마을 기록사",
       "heroClass": "priest",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "sylvanas_windrunner",
       "rewardCardId": "sylvanas_windrunner",
       "deck": {
@@ -2241,7 +2245,7 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 숲지기",
       "heroClass": "druid",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "violet_teacher",
       "rewardCardId": "violet_teacher",
       "deck": {
@@ -2295,11 +2299,11 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 숲지기",
       "heroClass": "druid",
-      "rarity": "rare",
+      "rarity": "legendary",
       "featuredCardId": "gruul",
       "rewardCardId": "gruul",
       "deck": {
-        "gruul": 2,
+        "gruul": 1,
         "scarlet_knight": 1,
         "wind_farseer": 2,
         "raking_storm": 2,
@@ -2313,7 +2317,7 @@
         "verdant_touch": 2,
         "archer": 2,
         "river_lizard": 2,
-        "ancient_mage": 1,
+        "ancient_mage": 2,
         "return_to_earth": 2
       }
     },
@@ -2322,11 +2326,11 @@
       "regionId": "dragon_trail",
       "opponent": "용의 발자취 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "millhouse_manastorm",
       "rewardCardId": "millhouse_manastorm",
       "deck": {
-        "millhouse_manastorm": 2,
+        "millhouse_manastorm": 1,
         "scarlet_knight": 2,
         "wind_farseer": 2,
         "lorewalker_cho": 1,
@@ -2341,7 +2345,7 @@
         "champion_strike": 2,
         "archer": 2,
         "river_lizard": 2,
-        "ancient_mage": 1
+        "ancient_mage": 2
       }
     },
     {
@@ -2430,7 +2434,7 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "scarred_rager",
       "rewardCardId": "scarred_rager",
       "deck": {
@@ -2538,7 +2542,7 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "tauren_guard",
       "rewardCardId": "tauren_guard",
       "deck": {
@@ -2565,7 +2569,7 @@
       "regionId": "north",
       "opponent": "북부 변경 수호기사",
       "heroClass": "paladin",
-      "rarity": "epic",
+      "rarity": "rare",
       "featuredCardId": "banner_captain",
       "rewardCardId": "banner_captain",
       "deck": {
@@ -2592,7 +2596,7 @@
       "regionId": "north",
       "opponent": "북부 변경 수호기사",
       "heroClass": "paladin",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "sun_walker",
       "rewardCardId": "sun_walker",
       "deck": {
@@ -2619,7 +2623,7 @@
       "regionId": "north",
       "opponent": "북부 변경 계약술사",
       "heroClass": "warlock",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "sun_protector",
       "rewardCardId": "sun_protector",
       "deck": {
@@ -2700,7 +2704,7 @@
       "regionId": "north",
       "opponent": "북부 변경 수호기사",
       "heroClass": "paladin",
-      "rarity": "legendary",
+      "rarity": "epic",
       "featuredCardId": "blood_knight",
       "rewardCardId": "blood_knight",
       "deck": {
@@ -2729,7 +2733,7 @@
       "regionId": "north",
       "opponent": "북부 변경 호위대장",
       "heroClass": "warrior",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "wr1_gate_winch",
       "rewardCardId": "wr1_gate_winch",
       "deck": {
@@ -2866,7 +2870,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 잠복자",
       "heroClass": "rogue",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "old_brewer",
       "rewardCardId": "old_brewer",
       "deck": {
@@ -2947,7 +2951,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 숲지기",
       "heroClass": "druid",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "wr1_marsh_back",
       "rewardCardId": "wr1_marsh_back",
       "deck": {
@@ -2974,7 +2978,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 잠복자",
       "heroClass": "rogue",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "raven_assassin",
       "rewardCardId": "raven_assassin",
       "deck": {
@@ -3002,7 +3006,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 잠복자",
       "heroClass": "rogue",
-      "rarity": "legendary",
+      "rarity": "rare",
       "featuredCardId": "quest_adventurer",
       "rewardCardId": "quest_adventurer",
       "deck": {
@@ -3030,7 +3034,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 추적자",
       "heroClass": "hunter",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "secret_keeper",
       "rewardCardId": "secret_keeper",
       "deck": {
@@ -3139,7 +3143,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 기록사",
       "heroClass": "priest",
-      "rarity": "rare",
+      "rarity": "epic",
       "featuredCardId": "wr1_flood_scribe",
       "rewardCardId": "wr1_flood_scribe",
       "deck": {
@@ -3166,7 +3170,7 @@
       "regionId": "lost_trade",
       "opponent": "잊힌 교역로 호위대장",
       "heroClass": "warrior",
-      "rarity": "epic",
+      "rarity": "legendary",
       "featuredCardId": "harrison_jones",
       "rewardCardId": "harrison_jones",
       "deck": {
@@ -3352,7 +3356,7 @@
       "regionId": "forbidden",
       "opponent": "금단의 폐허 계약술사",
       "heroClass": "warlock",
-      "rarity": "rare",
+      "rarity": "common",
       "featuredCardId": "cult_master",
       "rewardCardId": "cult_master",
       "deck": {
@@ -3430,7 +3434,7 @@
       "regionId": "forbidden",
       "opponent": "금단의 폐허 계약술사",
       "heroClass": "warlock",
-      "rarity": "common",
+      "rarity": "rare",
       "featuredCardId": "imp_master",
       "rewardCardId": "imp_master",
       "deck": {

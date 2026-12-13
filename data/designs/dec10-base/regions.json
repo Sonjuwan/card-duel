@@ -13,22 +13,22 @@
         "wr1_ash_finch",
         "wr1_reed_rope",
         "silver_knight",
-        "young_priestess"
+        "harvest_golem"
       ],
       "rare": [
-        "harvest_golem",
+        "young_priestess",
         "angry_chicken",
-        "elite_tauren_chieftain",
-        "hogger"
+        "light_warden",
+        "knife_juggler"
       ],
       "epic": [
-        "light_warden",
         "hungry_crab",
-        "leeroy_jenkins"
+        "wr1_toll_ringer"
       ],
       "legendary": [
-        "wr1_toll_ringer",
-        "knife_juggler"
+        "elite_tauren_chieftain",
+        "hogger",
+        "leeroy_jenkins"
       ]
     }
   },
@@ -52,16 +52,16 @@
         "venom_snake",
         "stampede_kodo",
         "tiny_summoner",
-        "the_beast"
+        "injured_sword"
       ],
       "epic": [
-        "king_mukla",
-        "injured_sword",
-        "ysera"
+        "the_beast",
+        "wr1_bell_hart"
       ],
       "legendary": [
-        "cairne_bloodhoof",
-        "wr1_bell_hart"
+        "king_mukla",
+        "ysera",
+        "cairne_bloodhoof"
       ]
     }
   },
@@ -74,21 +74,21 @@
     "identity": "채굴·제련·실제 운송과 호위",
     "slots": {
       "common": [
-        "demolisher",
         "venture_merc",
         "iron_dwarf",
         "wr1_kiln_guard",
         "wr1_ridge_ox",
-        "wr1_chalk_warden"
+        "wr1_chalk_warden",
+        "weapon_smith"
       ],
       "rare": [
+        "demolisher",
         "auctioneer",
         "master_smith",
-        "wr1_glass_wing",
         "alarm_bot"
       ],
       "epic": [
-        "weapon_smith",
+        "wr1_glass_wing",
         "mountain_giant",
         "gelbin_mekkatorque"
       ],
@@ -116,16 +116,16 @@
       ],
       "rare": [
         "cold_oracle",
-        "captain_greenskin",
         "tide_caller",
-        "blood_corsair"
+        "blood_corsair",
+        "cold_seer"
       ],
       "epic": [
         "murloc_warleader",
-        "southsea_captain",
-        "cold_seer"
+        "southsea_captain"
       ],
       "legendary": [
+        "captain_greenskin",
         "old_murk_eye",
         "wr1_ferry_roha"
       ]
@@ -141,25 +141,25 @@
     "slots": {
       "common": [
         "courier",
-        "wr1_weir_keeper",
         "plague_gnome",
         "heavy_shield",
         "raging_wolf",
-        "mad_alchemist"
+        "battle_watcher",
+        "pain_scholar"
       ],
       "rare": [
-        "battle_watcher",
+        "mad_alchemist",
         "abomination",
         "tax_collector",
         "crowd_recruiter"
       ],
       "epic": [
-        "pain_scholar",
-        "nat_pagle",
-        "sylvanas_windrunner"
+        "wr1_weir_keeper",
+        "wr1_lamp_keeper"
       ],
       "legendary": [
-        "wr1_lamp_keeper",
+        "nat_pagle",
+        "sylvanas_windrunner",
         "bloodmage_thalnos"
       ]
     }
@@ -184,14 +184,14 @@
         "twilight_drake",
         "azure_drake",
         "ancient_mage",
-        "gruul"
+        "violet_teacher"
       ],
       "epic": [
-        "onyxia",
-        "violet_teacher",
-        "millhouse_manastorm"
+        "onyxia"
       ],
       "legendary": [
+        "gruul",
+        "millhouse_manastorm",
         "alexstrasza",
         "lorewalker_cho"
       ]
@@ -207,25 +207,25 @@
     "slots": {
       "common": [
         "crystal_sentinel",
-        "sun_walker",
         "harsh_sergeant",
         "wind_harpy",
         "frost_elemental",
-        "sun_protector"
+        "tauren_guard",
+        "scarred_rager"
       ],
       "rare": [
-        "tauren_guard",
-        "wr1_gate_winch",
-        "scarred_rager",
-        "silver_champion"
-      ],
-      "epic": [
-        "big_game_hunter",
-        "the_black_knight",
+        "sun_walker",
+        "sun_protector",
+        "silver_champion",
         "banner_captain"
       ],
+      "epic": [
+        "wr1_gate_winch",
+        "big_game_hunter",
+        "the_black_knight",
+        "blood_knight"
+      ],
       "legendary": [
-        "blood_knight",
         "malygos"
       ]
     }
@@ -241,24 +241,24 @@
       "common": [
         "night_cat",
         "chaos_bomber",
-        "raven_assassin",
         "wr1_lock_bridge",
         "wr1_sluice_ram",
-        "secret_keeper"
+        "wr1_marsh_back",
+        "old_brewer"
       ],
       "rare": [
-        "wr1_marsh_back",
-        "old_brewer",
-        "wr1_flood_scribe",
-        "arcane_golem"
+        "raven_assassin",
+        "secret_keeper",
+        "arcane_golem",
+        "quest_adventurer"
       ],
       "epic": [
+        "wr1_flood_scribe",
         "sea_giant",
-        "captains_parrot",
-        "harrison_jones"
+        "captains_parrot"
       ],
       "legendary": [
-        "quest_adventurer",
+        "harrison_jones",
         "ragnaros"
       ]
     }
@@ -277,12 +277,12 @@
         "spell_breaker",
         "stone_warden",
         "moon_priestess",
-        "imp_master"
+        "cult_master"
       ],
       "rare": [
+        "imp_master",
         "ancient_watcher",
         "mana_addict",
-        "cult_master",
         "wild_pyromancer"
       ],
       "epic": [

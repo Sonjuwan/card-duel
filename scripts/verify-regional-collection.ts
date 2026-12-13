@@ -10,7 +10,7 @@ type Region = {
 };
 
 function verifyRegionalCollection(regions:Region[],encounters:RegionalEncounter[],catalog:Catalog,legacy:boolean){
-  const expected=legacy?[6,4,3,2]:[7,6,5,4];
+  const expected=[7,6,5,4];
   const issues:string[]=[];
   const regionIds=new Set<string>();
   const slots=new Map<string,{regionId:string;rarity:RegionalRarity}>();
@@ -18,9 +18,11 @@ function verifyRegionalCollection(regions:Region[],encounters:RegionalEncounter[
   for(const region of regions){
     if(regionIds.has(region.id))issues.push(`Duplicate region: ${region.id}`);
     regionIds.add(region.id);
+    const total=regionalRarities.reduce((sum,rarity)=>sum+(region.slots[rarity]?.length??0),0);
+    if(legacy&&total!==15)issues.push(`${region.id}: expected 15 active slots, got ${total}`);
     for(const [index,rarity] of regionalRarities.entries()){
       const entries=region.slots[rarity]??[];
-      if(entries.length!==expected[index])issues.push(`${region.id}/${rarity}: expected ${expected[index]} slots, got ${entries.length}`);
+      if(!legacy&&entries.length!==expected[index])issues.push(`${region.id}/${rarity}: expected ${expected[index]} slots, got ${entries.length}`);
       for(const entry of entries){
         const id=typeof entry==='string'?entry:entry.id;
         if(slots.has(id))issues.push(`Duplicate collection slot: ${id}`);

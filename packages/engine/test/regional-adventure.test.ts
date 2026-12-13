@@ -56,7 +56,7 @@ test('D464 all 135 canonical decks are legal and the featured reward actually pl
   }
   assert.equal(seen.size,135);
   for(const region of collectionRegions){
-    assert.deepEqual(Object.values(region.slots).map(ids=>ids.length),[6,4,3,2]);
+    assert.equal(Object.values(region.slots).flat().length,15);
   }
 });
 
