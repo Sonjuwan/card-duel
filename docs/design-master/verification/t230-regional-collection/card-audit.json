@@ -1,6 +1,6 @@
 {
   "design": "8cd37d7",
-  "catalog": "1169c5c",
+  "catalog": "2f31b69",
   "rows": [
     {
       "id": "harvest_golem",
@@ -9,11 +9,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/harvest_golem.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "silver_squire",
@@ -26,7 +27,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/silver_squire.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "young_brewer",
@@ -39,7 +41,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/young_brewer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_ash_finch",
@@ -52,7 +55,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ash_finch.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_reed_rope",
@@ -65,7 +69,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_reed_rope.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "silver_knight",
@@ -78,7 +83,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/silver_knight.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_1",
@@ -91,7 +97,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_1.webp",
       "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "STAGED"
+      "catalogStatus": "STAGED",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "angry_chicken",
@@ -104,7 +111,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/angry_chicken.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "young_priestess",
@@ -113,11 +121,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/young_priestess.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "light_warden",
@@ -126,11 +135,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "rare",
-      "catalogRarity": "epic",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/light_warden.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "knife_juggler",
@@ -139,11 +149,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "rare",
-      "catalogRarity": "legendary",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/knife_juggler.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_4",
@@ -156,7 +167,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_4.webp",
       "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "STAGED"
+      "catalogStatus": "STAGED",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_41",
@@ -169,7 +181,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_toll_ringer",
@@ -178,11 +191,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "epic",
-      "catalogRarity": "legendary",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_toll_ringer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "hungry_crab",
@@ -195,7 +209,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/hungry_crab.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_17",
@@ -208,7 +223,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_44",
@@ -221,7 +237,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_59",
@@ -234,7 +251,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "elite_tauren_chieftain",
@@ -243,11 +261,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "legendary",
-      "catalogRarity": "rare",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/elite_tauren_chieftain.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "hogger",
@@ -256,11 +275,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "legendary",
-      "catalogRarity": "rare",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/hogger.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "leeroy_jenkins",
@@ -269,11 +289,12 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/leeroy_jenkins.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_46",
@@ -286,7 +307,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "pack_wolf",
@@ -299,7 +321,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/pack_wolf.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "silent_owl",
@@ -312,7 +335,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/silent_owl.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "jungle_cat",
@@ -325,7 +349,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/jungle_cat.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "jungle_tiger",
@@ -338,7 +363,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/jungle_tiger.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_reed_moth",
@@ -351,7 +377,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_reed_moth.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_ferry_elk",
@@ -364,7 +391,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ferry_elk.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_7",
@@ -377,7 +405,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "venom_snake",
@@ -390,7 +419,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/venom_snake.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "stampede_kodo",
@@ -403,7 +433,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/stampede_kodo.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "tiny_summoner",
@@ -416,7 +447,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/tiny_summoner.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "injured_sword",
@@ -425,11 +457,12 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "rare",
-      "catalogRarity": "epic",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/injured_sword.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_5",
@@ -442,7 +475,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_5.webp",
       "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "STAGED"
+      "catalogStatus": "STAGED",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_54",
@@ -455,7 +489,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "the_beast",
@@ -464,11 +499,12 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "epic",
-      "catalogRarity": "rare",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/the_beast.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_bell_hart",
@@ -477,11 +513,12 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "epic",
-      "catalogRarity": "legendary",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_bell_hart.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_31",
@@ -494,7 +531,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_49",
@@ -507,7 +545,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_67",
@@ -520,7 +559,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "king_mukla",
@@ -529,11 +569,12 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/king_mukla.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "ysera",
@@ -542,11 +583,12 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/ysera.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "cairne_bloodhoof",
@@ -559,7 +601,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/cairne_bloodhoof.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_47",
@@ -572,7 +615,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "venture_merc",
@@ -585,7 +629,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/venture_merc.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "iron_dwarf",
@@ -598,7 +643,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/iron_dwarf.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_kiln_guard",
@@ -611,7 +657,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_kiln_guard.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_ridge_ox",
@@ -624,7 +671,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ridge_ox.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_chalk_warden",
@@ -637,7 +685,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_chalk_warden.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "weapon_smith",
@@ -646,11 +695,12 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "common",
-      "catalogRarity": "epic",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/weapon_smith.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_8",
@@ -663,7 +713,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "demolisher",
@@ -672,11 +723,12 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/demolisher.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "auctioneer",
@@ -689,7 +741,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/auctioneer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "master_smith",
@@ -702,7 +755,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/master_smith.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "alarm_bot",
@@ -715,7 +769,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/alarm_bot.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_2",
@@ -728,7 +783,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_2.webp",
       "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "STAGED"
+      "catalogStatus": "STAGED",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_10",
@@ -741,7 +797,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_glass_wing",
@@ -750,11 +807,12 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "epic",
-      "catalogRarity": "rare",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_glass_wing.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "mountain_giant",
@@ -767,7 +825,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/mountain_giant.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "gelbin_mekkatorque",
@@ -780,7 +839,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/gelbin_mekkatorque.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_18",
@@ -793,7 +853,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_20",
@@ -806,7 +867,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "tinkmaster_overspark",
@@ -819,7 +881,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/tinkmaster_overspark.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "baron_geddon",
@@ -832,7 +895,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/baron_geddon.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_21",
@@ -845,7 +909,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_25",
@@ -858,7 +923,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "blade_raider",
@@ -871,7 +937,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/blade_raider.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "deckhand",
@@ -884,7 +951,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/deckhand.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "blood_raider",
@@ -897,7 +965,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/blood_raider.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_shoal_runner",
@@ -910,7 +979,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_shoal_runner.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_ford_smith",
@@ -923,7 +993,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ford_smith.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_flint_diver",
@@ -936,7 +1007,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_flint_diver.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_9",
@@ -949,7 +1021,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "cold_oracle",
@@ -962,7 +1035,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/cold_oracle.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "tide_caller",
@@ -975,7 +1049,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/tide_caller.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "blood_corsair",
@@ -988,7 +1063,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/blood_corsair.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "cold_seer",
@@ -997,11 +1073,12 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "rare",
-      "catalogRarity": "epic",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/cold_seer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_13",
@@ -1014,7 +1091,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_30",
@@ -1027,7 +1105,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "murloc_warleader",
@@ -1040,7 +1119,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/murloc_warleader.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "southsea_captain",
@@ -1053,7 +1133,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/southsea_captain.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_19",
@@ -1066,7 +1147,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_51",
@@ -1079,7 +1161,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_68",
@@ -1092,7 +1175,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "captain_greenskin",
@@ -1101,11 +1185,12 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "legendary",
-      "catalogRarity": "rare",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/captain_greenskin.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "old_murk_eye",
@@ -1118,7 +1203,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/old_murk_eye.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_ferry_roha",
@@ -1131,7 +1217,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ferry_roha.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_52",
@@ -1144,7 +1231,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "courier",
@@ -1157,7 +1245,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/courier.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "battle_watcher",
@@ -1166,11 +1255,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/battle_watcher.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "plague_gnome",
@@ -1183,7 +1273,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/plague_gnome.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "heavy_shield",
@@ -1196,7 +1287,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/heavy_shield.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "raging_wolf",
@@ -1209,7 +1301,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/raging_wolf.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "pain_scholar",
@@ -1218,11 +1311,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "common",
-      "catalogRarity": "epic",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/pain_scholar.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_29",
@@ -1235,7 +1329,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "abomination",
@@ -1248,7 +1343,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/abomination.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "mad_alchemist",
@@ -1257,11 +1353,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/mad_alchemist.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "tax_collector",
@@ -1274,7 +1371,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/tax_collector.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "crowd_recruiter",
@@ -1287,7 +1385,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/crowd_recruiter.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_14",
@@ -1300,7 +1399,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_65",
@@ -1313,7 +1413,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_weir_keeper",
@@ -1322,11 +1423,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "epic",
-      "catalogRarity": "common",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_weir_keeper.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_lamp_keeper",
@@ -1335,11 +1437,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "epic",
-      "catalogRarity": "legendary",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_lamp_keeper.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_32",
@@ -1352,7 +1455,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_33",
@@ -1365,7 +1469,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_43",
@@ -1378,7 +1483,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "nat_pagle",
@@ -1387,11 +1493,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/nat_pagle.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "bloodmage_thalnos",
@@ -1404,7 +1511,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/bloodmage_thalnos.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "sylvanas_windrunner",
@@ -1413,11 +1521,12 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/sylvanas_windrunner.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_23",
@@ -1430,7 +1539,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "fen_creeper",
@@ -1443,7 +1553,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/fen_creeper.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "young_hawk",
@@ -1456,7 +1567,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/young_hawk.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "scarlet_knight",
@@ -1469,7 +1581,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/scarlet_knight.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wind_farseer",
@@ -1482,7 +1595,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/wind_farseer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "faerie_drake",
@@ -1495,7 +1609,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/faerie_drake.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_ember_carrier",
@@ -1508,7 +1623,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ember_carrier.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_3",
@@ -1521,7 +1637,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_3.webp",
       "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "STAGED"
+      "catalogStatus": "STAGED",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "twilight_drake",
@@ -1534,7 +1651,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/twilight_drake.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "azure_drake",
@@ -1547,7 +1665,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/azure_drake.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "ancient_mage",
@@ -1560,7 +1679,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/ancient_mage.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "violet_teacher",
@@ -1569,11 +1689,12 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "rare",
-      "catalogRarity": "epic",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/violet_teacher.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_11",
@@ -1586,7 +1707,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_66",
@@ -1599,7 +1721,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "onyxia",
@@ -1612,7 +1735,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/onyxia.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_16",
@@ -1625,7 +1749,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_42",
@@ -1638,7 +1763,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_57",
@@ -1651,7 +1777,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_76",
@@ -1664,7 +1791,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "gruul",
@@ -1673,11 +1801,12 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "legendary",
-      "catalogRarity": "rare",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/gruul.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "millhouse_manastorm",
@@ -1686,11 +1815,12 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/millhouse_manastorm.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "alexstrasza",
@@ -1703,7 +1833,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/alexstrasza.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "lorewalker_cho",
@@ -1716,7 +1847,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/lorewalker_cho.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "crystal_sentinel",
@@ -1729,7 +1861,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/crystal_sentinel.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "harsh_sergeant",
@@ -1742,7 +1875,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/harsh_sergeant.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wind_harpy",
@@ -1755,7 +1889,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/wind_harpy.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "frost_elemental",
@@ -1768,7 +1903,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/frost_elemental.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "tauren_guard",
@@ -1777,11 +1913,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/tauren_guard.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "scarred_rager",
@@ -1790,11 +1927,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/scarred_rager.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_55",
@@ -1807,7 +1945,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "sun_walker",
@@ -1816,11 +1955,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/sun_walker.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "sun_protector",
@@ -1829,11 +1969,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/sun_protector.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "silver_champion",
@@ -1846,7 +1987,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/silver_champion.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "banner_captain",
@@ -1855,11 +1997,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "rare",
-      "catalogRarity": "epic",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/banner_captain.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_48",
@@ -1872,7 +2015,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_53",
@@ -1885,7 +2029,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_gate_winch",
@@ -1894,11 +2039,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "epic",
-      "catalogRarity": "rare",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_gate_winch.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "big_game_hunter",
@@ -1911,7 +2057,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/big_game_hunter.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "the_black_knight",
@@ -1924,7 +2071,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/the_black_knight.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "blood_knight",
@@ -1933,11 +2081,12 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "epic",
-      "catalogRarity": "legendary",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/blood_knight.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_58",
@@ -1950,7 +2099,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "malygos",
@@ -1963,7 +2113,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/malygos.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_22",
@@ -1976,7 +2127,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_36",
@@ -1989,7 +2141,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_60",
@@ -2002,7 +2155,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "night_cat",
@@ -2015,7 +2169,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/night_cat.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "chaos_bomber",
@@ -2028,7 +2183,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/chaos_bomber.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_lock_bridge",
@@ -2041,7 +2197,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_lock_bridge.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_sluice_ram",
@@ -2054,7 +2211,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_sluice_ram.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_marsh_back",
@@ -2063,11 +2221,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_marsh_back.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "old_brewer",
@@ -2076,11 +2235,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/old_brewer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_72",
@@ -2093,7 +2253,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "raven_assassin",
@@ -2102,11 +2263,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/raven_assassin.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "secret_keeper",
@@ -2115,11 +2277,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/secret_keeper.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "arcane_golem",
@@ -2132,7 +2295,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/arcane_golem.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "quest_adventurer",
@@ -2141,11 +2305,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": "legendary",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/quest_adventurer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_12",
@@ -2158,7 +2323,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_74",
@@ -2171,7 +2337,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wr1_flood_scribe",
@@ -2180,11 +2347,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "epic",
-      "catalogRarity": "rare",
+      "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_flood_scribe.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "sea_giant",
@@ -2197,7 +2365,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/sea_giant.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "captains_parrot",
@@ -2210,7 +2379,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/captains_parrot.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_45",
@@ -2223,7 +2393,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_50",
@@ -2236,7 +2407,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "harrison_jones",
@@ -2245,11 +2417,12 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "legendary",
-      "catalogRarity": "epic",
+      "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/harrison_jones.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "ragnaros",
@@ -2262,7 +2435,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/ragnaros.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_37",
@@ -2275,7 +2449,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_61",
@@ -2288,7 +2463,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "field_medic",
@@ -2301,7 +2477,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/field_medic.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wisp",
@@ -2314,7 +2491,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/wisp.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "spell_breaker",
@@ -2327,7 +2505,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/spell_breaker.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "stone_warden",
@@ -2340,7 +2519,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/stone_warden.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "moon_priestess",
@@ -2353,7 +2533,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/moon_priestess.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "cult_master",
@@ -2362,11 +2543,12 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "common",
-      "catalogRarity": "rare",
+      "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/cult_master.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_73",
@@ -2379,7 +2561,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "imp_master",
@@ -2388,11 +2571,12 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "rare",
-      "catalogRarity": "common",
+      "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/imp_master.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "ancient_watcher",
@@ -2405,7 +2589,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/ancient_watcher.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "mana_addict",
@@ -2418,7 +2603,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/mana_addict.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "wild_pyromancer",
@@ -2431,7 +2617,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/wild_pyromancer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_56",
@@ -2444,7 +2631,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_75",
@@ -2457,7 +2645,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "doomsayer",
@@ -2470,7 +2659,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/doomsayer.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "faceless_manipulator",
@@ -2483,7 +2673,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/faceless_manipulator.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "molten_giant",
@@ -2496,7 +2687,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/molten_giant.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_6",
@@ -2509,7 +2701,8 @@
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_6.webp",
       "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "STAGED"
+      "catalogStatus": "STAGED",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_15",
@@ -2522,7 +2715,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "illidan_stormrage",
@@ -2535,7 +2729,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/illidan_stormrage.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "deathwing",
@@ -2548,7 +2743,8 @@
       "artPath": "apps/client/src/assets/t1100-card-art/deathwing.webp",
       "artStatus": "기존 파일 재사용 검토",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT"
+      "catalogStatus": "PRESENT",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_24",
@@ -2561,7 +2757,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     },
     {
       "id": "draft_neutral_69",
@@ -2574,7 +2771,8 @@
       "artPath": null,
       "artStatus": "지역 원화 미확인",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "MISSING",
+      "rarityStatus": "CONFIRMED"
     }
   ]
 }
