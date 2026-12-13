@@ -21,16 +21,21 @@
         "young_priestess",
         "light_warden",
         "knife_juggler",
-        "draft_neutral_4"
+        "draft_neutral_4",
+        "draft_neutral_41"
       ],
       "epic": [
         "wr1_toll_ringer",
-        "hungry_crab"
+        "hungry_crab",
+        "draft_neutral_17",
+        "draft_neutral_44",
+        "draft_neutral_59"
       ],
       "legendary": [
         "elite_tauren_chieftain",
         "hogger",
-        "leeroy_jenkins"
+        "leeroy_jenkins",
+        "draft_neutral_46"
       ]
     }
   },
@@ -56,16 +61,21 @@
         "stampede_kodo",
         "tiny_summoner",
         "injured_sword",
-        "draft_neutral_5"
+        "draft_neutral_5",
+        "draft_neutral_54"
       ],
       "epic": [
         "the_beast",
-        "wr1_bell_hart"
+        "wr1_bell_hart",
+        "draft_neutral_31",
+        "draft_neutral_49",
+        "draft_neutral_67"
       ],
       "legendary": [
         "king_mukla",
         "ysera",
-        "cairne_bloodhoof"
+        "cairne_bloodhoof",
+        "draft_neutral_47"
       ]
     }
   },
@@ -83,24 +93,29 @@
         "wr1_kiln_guard",
         "wr1_ridge_ox",
         "wr1_chalk_warden",
-        "weapon_smith"
+        "weapon_smith",
+        "draft_neutral_8"
       ],
       "rare": [
         "demolisher",
         "auctioneer",
         "master_smith",
         "alarm_bot",
-        "draft_neutral_2"
+        "draft_neutral_2",
+        "draft_neutral_10"
       ],
       "epic": [
         "wr1_glass_wing",
         "mountain_giant",
         "gelbin_mekkatorque",
+        "draft_neutral_18",
         "draft_neutral_20"
       ],
       "legendary": [
         "tinkmaster_overspark",
-        "baron_geddon"
+        "baron_geddon",
+        "draft_neutral_21",
+        "draft_neutral_25"
       ]
     }
   },
@@ -118,24 +133,29 @@
         "blood_raider",
         "wr1_shoal_runner",
         "wr1_ford_smith",
-        "wr1_flint_diver"
+        "wr1_flint_diver",
+        "draft_neutral_9"
       ],
       "rare": [
         "cold_oracle",
         "tide_caller",
         "blood_corsair",
-        "cold_seer"
+        "cold_seer",
+        "draft_neutral_13",
+        "draft_neutral_30"
       ],
       "epic": [
         "murloc_warleader",
         "southsea_captain",
         "draft_neutral_19",
-        "draft_neutral_51"
+        "draft_neutral_51",
+        "draft_neutral_68"
       ],
       "legendary": [
         "captain_greenskin",
         "old_murk_eye",
-        "wr1_ferry_roha"
+        "wr1_ferry_roha",
+        "draft_neutral_52"
       ]
     }
   },
@@ -153,23 +173,29 @@
         "plague_gnome",
         "heavy_shield",
         "raging_wolf",
-        "pain_scholar"
+        "pain_scholar",
+        "draft_neutral_29"
       ],
       "rare": [
         "abomination",
         "mad_alchemist",
         "tax_collector",
-        "crowd_recruiter"
+        "crowd_recruiter",
+        "draft_neutral_14",
+        "draft_neutral_65"
       ],
       "epic": [
         "wr1_weir_keeper",
         "wr1_lamp_keeper",
-        "draft_neutral_33"
+        "draft_neutral_32",
+        "draft_neutral_33",
+        "draft_neutral_43"
       ],
       "legendary": [
         "nat_pagle",
         "bloodmage_thalnos",
-        "sylvanas_windrunner"
+        "sylvanas_windrunner",
+        "draft_neutral_23"
       ]
     }
   },
@@ -195,10 +221,15 @@
         "azure_drake",
         "ancient_mage",
         "violet_teacher",
+        "draft_neutral_11",
         "draft_neutral_66"
       ],
       "epic": [
-        "onyxia"
+        "onyxia",
+        "draft_neutral_16",
+        "draft_neutral_42",
+        "draft_neutral_57",
+        "draft_neutral_76"
       ],
       "legendary": [
         "gruul",
@@ -222,23 +253,29 @@
         "wind_harpy",
         "frost_elemental",
         "tauren_guard",
-        "scarred_rager"
+        "scarred_rager",
+        "draft_neutral_55"
       ],
       "rare": [
         "sun_walker",
         "sun_protector",
         "silver_champion",
-        "banner_captain"
+        "banner_captain",
+        "draft_neutral_48",
+        "draft_neutral_53"
       ],
       "epic": [
         "wr1_gate_winch",
         "big_game_hunter",
         "the_black_knight",
-        "blood_knight"
+        "blood_knight",
+        "draft_neutral_58"
       ],
       "legendary": [
         "malygos",
-        "draft_neutral_22"
+        "draft_neutral_22",
+        "draft_neutral_36",
+        "draft_neutral_60"
       ]
     }
   },
@@ -263,16 +300,22 @@
         "raven_assassin",
         "secret_keeper",
         "arcane_golem",
-        "quest_adventurer"
+        "quest_adventurer",
+        "draft_neutral_12",
+        "draft_neutral_74"
       ],
       "epic": [
         "wr1_flood_scribe",
         "sea_giant",
-        "captains_parrot"
+        "captains_parrot",
+        "draft_neutral_45",
+        "draft_neutral_50"
       ],
       "legendary": [
         "harrison_jones",
-        "ragnaros"
+        "ragnaros",
+        "draft_neutral_37",
+        "draft_neutral_61"
       ]
     }
   },
@@ -290,25 +333,29 @@
         "spell_breaker",
         "stone_warden",
         "moon_priestess",
-        "cult_master"
+        "cult_master",
+        "draft_neutral_73"
       ],
       "rare": [
         "imp_master",
         "ancient_watcher",
         "mana_addict",
         "wild_pyromancer",
-        "draft_neutral_56"
+        "draft_neutral_56",
+        "draft_neutral_75"
       ],
       "epic": [
         "doomsayer",
         "faceless_manipulator",
         "molten_giant",
-        "draft_neutral_6"
+        "draft_neutral_6",
+        "draft_neutral_15"
       ],
       "legendary": [
         "illidan_stormrage",
         "deathwing",
-        "draft_neutral_24"
+        "draft_neutral_24",
+        "draft_neutral_69"
       ]
     }
   }

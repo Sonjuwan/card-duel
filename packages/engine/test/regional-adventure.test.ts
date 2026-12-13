@@ -16,7 +16,7 @@ const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
 const win={phase:'finished',winner:0,reason:'health'} as const;
 const lose={phase:'finished',winner:1,reason:'health'} as const;
 
-test('D464 all 151 playtest decks are legal and the featured reward actually plays',()=>{
+test('D464 all 198 playtest decks are legal and the featured reward actually plays',()=>{
   const catalog=liveCatalog;
   const seen=new Set<string>();
   for(const [index,e] of regionalOpponents.entries()){
@@ -36,6 +36,7 @@ test('D464 all 151 playtest decks are legal and the featured reward actually pla
     state=applyAction(state,0,{type:'mulligan',replace:[]});
     state=applyAction(state,1,rankBotActions(getPlayerView(state,1),catalog,1,regionalDifficulty[e.rarity])[0]);
     state.players[1].mana=10;
+    if(reward.kind==='minion'&&reward.requiresFriendlySacrifice)state.players[1].board=[{instanceId:'required-sacrifice',cardId:'wolf',attack:3,health:2,maxHealth:2,attacksRemaining:0}];
     if(e.featuredCardId==='molten_giant')state.players[1].health=8;
     const play=rankBotActions(getPlayerView(state,1),catalog,1,regionalDifficulty[e.rarity])[0];
     assert.equal(play.type,'playCard',e.id);
@@ -54,7 +55,7 @@ test('D464 all 151 playtest decks are legal and the featured reward actually pla
     assert.deepEqual(paid.progress.unreadCards,[e.rewardCardId],e.id);
     assert.equal(settleRegionalBattle(paid.progress,open.active!.id,win,catalog).commonCard,undefined);
   }
-  assert.equal(seen.size,151);
+  assert.equal(seen.size,198);
   for(const region of collectionRegions){
     assert.equal(Object.values(region.slots).flat().length,regionalOpponents.filter(e=>e.regionId===region.id).length);
   }

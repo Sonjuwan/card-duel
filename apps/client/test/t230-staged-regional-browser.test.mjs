@@ -33,9 +33,9 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
     const [grassroad]=regions;
     const collected=Object.values(grassroad.slots).flat().filter(id=>id!==rewardId);
-    assert.equal(collected.length,16);
+    assert.equal(collected.length,21);
     await page.evaluate(({key,collected})=>{
-      localStorage.setItem(key,JSON.stringify({schema:1,progress:{collected,regionWins:{grassroad:16},classCards:[],classes:{},nextSearchAt:0}}));
+      localStorage.setItem(key,JSON.stringify({schema:1,progress:{collected,regionWins:{grassroad:21},classCards:[],classes:{},nextSearchAt:0}}));
     },{key:profileKey,collected});
     await click(button('모험'));
     await click(button(/^기본판 오리지널 수집/));
@@ -66,7 +66,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await click(button('등장 카드'));
     const list=page.getByRole('dialog',{name:'등장 카드'});
     const rows=list.locator('[data-encounter-card]');
-    assert.equal(await rows.count(),17);
+    assert.equal(await rows.count(),22);
     const costs=await rows.evaluateAll(entries=>entries.map(entry=>Number(entry.dataset.cost)));
     assert.deepEqual(costs,[...costs].sort((a,b)=>a-b));
     const featured=list.locator(`[data-encounter-card="${rewardId}"]`);
