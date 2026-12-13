@@ -171,3 +171,23 @@ test('D470 Edwin excludes himself and King Krush can attack the enemy hero on en
   assert.deepEqual([krush.attack,krush.health,next.players[0].mana],[4,4,6]);
   assert.equal(applyAction(next,0,{type:'attack',attackerId:krush.instanceId,target:hero(1)}).players[1].health,26);
 });
+
+test('D485 four missiles can kill their source and continue resolving',()=>{
+  const nextCatalog=new CardStore().read('v0.42.0.json').catalog;
+  let found=false;
+  for(let seed=1;seed<=250&&!found;seed++){
+    let state=createGame(nextCatalog,[basicDeck(nextCatalog,'mage'),basicDeck(nextCatalog,'mage')],{seed,firstPlayer:0});
+    for(const side of [0,1] as const)state=applyAction(state,side,{type:'mulligan',replace:[]});
+    state.players[0].mana=2;
+    state.players[0].hand=[{instanceId:'bomber',cardId:'chaos_bomber'}];
+    // A one-health modifier makes the first self-hit lethal. With an empty
+    // board, all other hits must hit heroes, including the later missiles.
+    state.players[0].hand[0].handHealth=-1;
+    const after=applyAction(state,0,{type:'playCard',instanceId:'bomber'});
+    if(!after.players[0].board.length&&after.players[0].health<30&&after.players[1].health<30){
+      assert.equal(after.players[0].health+after.players[1].health,57);
+      found=true;
+    }
+  }
+  assert.ok(found);
+});

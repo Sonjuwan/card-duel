@@ -98,7 +98,7 @@ export type Effect =
   | {kind:'nextSecretFree'|'destroyEnemySecrets';condition?:EffectCondition}
   | {kind:'redirectAttackRandom'|'copyEventMinion'|'reviveEventMinion'|'reflectDamage';condition?:EffectCondition}
   | {kind:'redirectAttackSummon';cardId:string;condition?:EffectCondition}
-  | {kind:'missiles';target:'randomEnemy'|'randomEnemyMinion'|'randomOtherCharacter';count:number;amount:number;per?:'lockedMana'|'totalOverload'|'weaponDurabilityUsed';cap?:number;spellPowerFirstHit?:boolean;condition?:EffectCondition}
+  | {kind:'missiles';target:'randomEnemy'|'randomEnemyMinion'|'randomOtherCharacter'|'randomCharacter';count:number;amount:number;per?:'lockedMana'|'totalOverload'|'weaponDurabilityUsed';cap?:number;spellPowerFirstHit?:boolean;condition?:EffectCondition}
   | (TargetedEffect & {kind:'buffFromEventAmount';attack:number;health:number})
   | (TargetedEffect & { kind: 'buff'; attack: number; health: number; per?:'otherFriendlyMinions'|'hand'|'enemyHand'|'friendlyWeaponAttack'|'previousCards'|'friendlyMechs'|'otherFriendlyShields'|'partMastery'|'partsPlayedThisTurn'|'damagedOtherFriendlyMinions'|'deadMechPairs';attackPer?:boolean })
   | (TargetedEffect & { kind: 'destroy' | 'freeze' | 'bind' | 'silence' })

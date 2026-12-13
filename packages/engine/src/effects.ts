@@ -245,7 +245,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='replaceHero')requireRule(context==='battlecry'&&e.form==='jaraxxus'&&integer(e.health,1,30)&&typeof e.weaponCardId==='string'&&catalog[e.weaponCardId]?.kind==='weapon','잘못된 영웅 교체');
     else if(e.kind==='enemyFreeSpellsNextTurn'||e.kind==='destroyEnemyWeaponDraw')requireRule(context==='battlecry','하수인 전투의 함성 전용 효과');
     else if(e.kind==='copySpellToOther')requireRule(context==='event','주문 복사는 이벤트 전용');
-    else if(e.kind==='missiles')requireRule(['randomEnemy','randomEnemyMinion','randomOtherCharacter'].some(t=>t===e.target)&&integer(e.count,1,20)&&integer(e.amount,1,20)&&(e.cap===undefined||integer(e.cap,1,100))&&(e.spellPowerFirstHit===undefined||typeof e.spellPowerFirstHit==='boolean')&&(e.per===undefined||['lockedMana','totalOverload','weaponDurabilityUsed'].some(k=>k===e.per)),'잘못된 연속 무작위 피해');
+    else if(e.kind==='missiles')requireRule(['randomEnemy','randomEnemyMinion','randomOtherCharacter','randomCharacter'].some(t=>t===e.target)&&integer(e.count,1,20)&&integer(e.amount,1,20)&&(e.cap===undefined||integer(e.cap,1,100))&&(e.spellPowerFirstHit===undefined||typeof e.spellPowerFirstHit==='boolean')&&(e.per===undefined||['lockedMana','totalOverload','weaponDurabilityUsed'].some(k=>k===e.per)),'잘못된 연속 무작위 피해');
     else if(e.kind==='damageDistinct')requireRule(integer(e.count,1,7)&&integer(e.amount,1,100)&&(e.allowFewer===undefined||typeof e.allowFewer==='boolean'),'잘못된 다중 무작위 피해');
     else if(e.kind==='damageSplit')requireRule(context==='spell'&&rule==='enemyMinion'&&raw.length===1&&e.condition===undefined&&integer(e.amount,1,100)&&(e.second==='chosen'||e.second==='optionalChosen'||e.second==='random'),'잘못된 분할 피해 주문');
     else if(e.kind==='damageSplash')requireRule(e.target==='chosen'&&((rule==='enemyCharacter'&&e.scope==='enemyCharacters')||(rule==='enemyMinion'&&e.scope==='enemyMinions')||(rule==='anyCharacter'&&e.scope==='enemyNeighbors')||(rule?.endsWith('Minion')&&(e.scope==='chosenAndAdjacent'||e.scope==='chosenAndRight')))&&integer(e.amount,1,100)&&integer(e.splash,1,100),'잘못된 범위 피해');
@@ -668,7 +668,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         const spellPower=ctx.spellDamage??0,shots=Math.min(e.cap??Infinity,e.count*units)+(e.spellPowerFirstHit?0:spellPower);
         for(let i=0;i<shots*(ctx.spellPowerMultiplier??1);i++){
           if((s as GameState).phase==='finished')break;
-          const enemy=other(ctx.owner);const pool=e.target==='randomEnemy'?[hero(enemy),...minions(s,enemy)]:e.target==='randomEnemyMinion'?minions(s,enemy):[hero(0),hero(1),...minions(s,0),...minions(s,1)].filter(c=>ctx.source?.kind!=='minion'||c.kind!=='minion'||c.minion!==ctx.source.minion);
+          const enemy=other(ctx.owner);const pool=e.target==='randomEnemy'?[hero(enemy),...minions(s,enemy)]:e.target==='randomEnemyMinion'?minions(s,enemy):[hero(0),hero(1),...minions(s,0),...minions(s,1)].filter(c=>e.target!=='randomOtherCharacter'||ctx.source?.kind!=='minion'||c.kind!=='minion'||c.minion!==ctx.source.minion);
           if(!pool.length)break;dealDamage(pool[Math.floor(random(s)*pool.length)],e.amount+(e.spellPowerFirstHit&&i===0?spellPower:0),ctx.source,1);ops.settle();
         }break;
       }
