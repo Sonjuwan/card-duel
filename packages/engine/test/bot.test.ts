@@ -36,7 +36,13 @@ test('AI chooses a favorable trade and does not attack through taunt',()=>{
   const next=applyAction(s,1,action);assert.equal(next.players[0].board.length,0);assert.equal(next.players[1].board[0].health,5);
 });
 test('AI ignores hidden enemy hand, deck order and server RNG; ends an empty turn',()=>{
-  const s=ready(),other=structuredClone(s);other.players[0].hand.reverse();other.players[0].deck.reverse();other.rng=999;
+  const s=ready(),other=structuredClone(s);
+  // Change hidden identities while retaining each slot's public draw history.
+  const hidden=other.players[0].hand;
+  const identities=hidden.map(({instanceId,cardId})=>({instanceId,cardId})).reverse();
+  hidden.forEach((card,index)=>Object.assign(card,identities[index]));
+  other.players[0].deck.reverse();
+  other.rng=999;
   assert.deepEqual(getPlayerView(s,1),getPlayerView(other,1));
   for(const difficulty of BOT_DIFFICULTIES)assert.deepEqual(rankBotActions(getPlayerView(s,1),s.catalog,1,difficulty),rankBotActions(getPlayerView(other,1),other.catalog,1,difficulty));
   assert.deepEqual(rankBotActions(getPlayerView(s,1),s.catalog,1),[{type:'endTurn'}]);
