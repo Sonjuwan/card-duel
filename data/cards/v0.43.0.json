@@ -13188,5 +13188,105 @@
     "keywords": [
       "rush"
     ]
+  },
+  {
+    "id": "draft_neutral_2",
+    "name": "분열석 거인",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 7,
+    "attack": 5,
+    "health": 5,
+    "tribe": "elemental",
+    "description": "죽음의 메아리: 3/3 정령 둘을 소환합니다.",
+    "deathrattle": [
+      {
+        "kind": "summon",
+        "cardId": "draft_neutral_2_shard_token",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_2_shard_token",
+    "name": "분열석 정령",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "basic",
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
+    "tribe": "elemental",
+    "description": "",
+    "collectible": false
+  },
+  {
+    "id": "draft_neutral_3",
+    "name": "고산의 거대용",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 8,
+    "attack": 9,
+    "health": 10,
+    "tribe": "dragon",
+    "description": ""
+  },
+  {
+    "id": "draft_neutral_4",
+    "name": "성역의 수호자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 8,
+    "attack": 6,
+    "health": 8,
+    "tribe": "none",
+    "description": "전투의 함성: 내 영웅의 생명력을 8 회복합니다.",
+    "battlecry": [
+      {
+        "kind": "heal",
+        "target": "friendlyHero",
+        "amount": 8
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_5",
+    "name": "성채 파괴자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "rare",
+    "cost": 9,
+    "attack": 8,
+    "health": 8,
+    "tribe": "none",
+    "description": "전투의 함성: 모든 적 도발 하수인을 처치합니다.",
+    "battlecry": [
+      {
+        "kind": "destroy",
+        "target": "enemyMinions",
+        "keywordFilter": "taunt"
+      }
+    ]
+  },
+  {
+    "id": "draft_neutral_6",
+    "name": "봉인에서 풀려난 자",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "epic",
+    "cost": 9,
+    "attack": 12,
+    "health": 12,
+    "tribe": "demon",
+    "description": "전투의 함성: 내 다른 하수인을 모두 처치합니다.",
+    "battlecry": [
+      {
+        "kind": "destroy",
+        "target": "otherFriendlyMinions"
+      }
+    ]
   }
 ]

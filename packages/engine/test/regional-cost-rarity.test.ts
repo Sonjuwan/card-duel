@@ -226,3 +226,45 @@ test('D481 bound minions cannot attack, but Ice Lance still freezes them on its 
   assert.equal(frozen.players[1].board[0].frozenThroughTurn,frozen.turn+1);
   assert.equal(play(frozen,'ice_lance',{target:minion('enemy')}).players[1].board[0].health,6);
 });
+
+test('D498 five approved regional candidates retain their printed stats and resolve their effects',()=>{
+  const live=new CardStore().read('v0.43.0.json').catalog;
+  function readyCandidate(){
+    const state=ready();
+    state.catalog=live;
+    return state;
+  }
+  for(const [id,cost,attack,health] of [[2,7,5,5],[3,8,9,10],[4,8,6,8],[5,9,8,8],[6,9,12,12]]){
+    const unit=live['draft_neutral_'+id];
+    assert.ok(unit.kind==='minion');
+    assert.deepEqual([unit.cost,unit.attack,unit.health],[cost,attack,health]);
+  }
+
+  let state=readyCandidate();
+  state.players[1].board=[unit('breaker',7)];
+  state=play(state,'draft_neutral_2');
+  const giant=state.players[0].board[0];
+  state=applyAction(state,0,pass);
+  state.players[1].board[0].attacksRemaining=1;
+  state=applyAction(state,1,{type:'attack',attackerId:'breaker',target:minion(giant.instanceId)});
+  assert.deepEqual(state.players[0].board.map(m=>[m.cardId,m.attack,m.health]),Array.from({length:2},()=>['draft_neutral_2_shard_token',3,3]));
+
+  state=readyCandidate();
+  state.players[0].health=17;
+  assert.equal(play(state,'draft_neutral_4').players[0].health,25);
+
+  const taunt={...unit('taunt'),keywords:['taunt' as const]};
+  state=readyCandidate();
+  state.players[0].board=[{...taunt,instanceId:'friendly-taunt'}];
+  state.players[1].board=[taunt,unit('plain'),{...taunt,instanceId:'second-taunt'}];
+  state=play(state,'draft_neutral_5');
+  assert.deepEqual(state.players[1].board.map(m=>m.instanceId),['plain']);
+  assert.ok(state.players[0].board.some(m=>m.instanceId==='friendly-taunt'));
+
+  state=readyCandidate();
+  state.players[0].board=[unit('ally'),unit('second-ally')];
+  state.players[1].board=[unit('enemy')];
+  state=play(state,'draft_neutral_6',{position:1});
+  assert.deepEqual(state.players[0].board.map(m=>m.cardId),['draft_neutral_6']);
+  assert.equal(state.players[1].board[0].instanceId,'enemy');
+});
