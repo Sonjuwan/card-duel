@@ -1,6 +1,6 @@
 {
   "design": "8cd37d7",
-  "catalog": "f525a76",
+  "catalog": "1169c5c",
   "rows": [
     {
       "id": "harvest_golem",
@@ -152,11 +152,11 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_4.webp",
+      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "STAGED"
     },
     {
       "id": "draft_neutral_41",
@@ -438,11 +438,11 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_5.webp",
+      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "STAGED"
     },
     {
       "id": "draft_neutral_54",
@@ -724,11 +724,11 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_2.webp",
+      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "STAGED"
     },
     {
       "id": "draft_neutral_10",
@@ -1517,11 +1517,11 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_3.webp",
+      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "STAGED"
     },
     {
       "id": "twilight_drake",
@@ -2505,11 +2505,11 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_6.webp",
+      "artStatus": "신규 제작 · 브라우저 카드 프레임 검증 · 배치 검토 대기",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING"
+      "catalogStatus": "STAGED"
     },
     {
       "id": "draft_neutral_15",
