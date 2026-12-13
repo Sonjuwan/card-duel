@@ -13173,5 +13173,20 @@
       }
     ],
     "tribe": "none"
+  },
+  {
+    "id": "draft_neutral_1",
+    "name": "변방의 처형인",
+    "kind": "minion",
+    "class": "neutral",
+    "rarity": "common",
+    "cost": 7,
+    "attack": 9,
+    "health": 3,
+    "tribe": "none",
+    "description": "속공.",
+    "keywords": [
+      "rush"
+    ]
   }
 ]

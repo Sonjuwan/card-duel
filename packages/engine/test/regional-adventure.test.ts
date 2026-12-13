@@ -348,3 +348,37 @@ test('D502 keeps a returning mulligan card’s real draw turn and exposes anonym
   assert.equal(Object.hasOwn(opponent,'hand'),false);
   assert.deepEqual(opponent.handDrawTraces?.at(-1),{drawTurn:1,mulliganReplacement:undefined});
 });
+
+test('D499 executioner plays from a legal encounter deck, rushes a minion and keeps its reward ID',()=>{
+  const id='draft_neutral_1';
+  const card=liveCatalog[id];
+  assert.ok(card.kind==='minion');
+  assert.deepEqual([card.cost,card.attack,card.health,card.keywords],[7,9,3,['rush']]);
+
+  const existing=regionalOpponents.find(encounter=>encounter.regionId==='grassroad'&&encounter.rarity==='common')!;
+  const counts={...existing.deck};
+  const replacedId=existing.featuredCardId;
+  counts[replacedId]=counts[replacedId]!-1;
+  if(counts[replacedId]===0)delete counts[replacedId];
+  const opponent=regionalDeck({...existing,featuredCardId:id,rewardCardId:id,deck:{...counts,[id]:1}},liveCatalog);
+
+  let state=createGame(liveCatalog,[deck,opponent],{seed:504,firstPlayer:1,seats:[{},{featuredOpeningCard:id}]});
+  state=applyAction(state,0,{type:'mulligan',replace:[]});
+  state=applyAction(state,1,{type:'mulligan',replace:[]});
+  const opener=state.players[1].hand.find(handCard=>handCard.cardId===id)!;
+  state.players[1].mana=7;
+  state.players[0].board=[{instanceId:'target',cardId:'wolf',attack:2,health:8,maxHealth:8,attacksRemaining:0}];
+  state=applyAction(state,1,{type:'playCard',instanceId:opener.instanceId});
+  const attacker=state.players[1].board[0];
+  assert.throws(()=>applyAction(state,1,{type:'attack',attackerId:attacker.instanceId,target:{kind:'hero',player:0}}));
+  state=applyAction(state,1,{type:'attack',attackerId:attacker.instanceId,target:{kind:'minion',instanceId:'target'}});
+  assert.equal(state.players[0].board.length,0);
+  assert.equal(state.players[1].board[0].health,1);
+
+  const progress=newRegionalProgress();
+  progress.active={id:'d499',encounterId:'staged-d499',regionId:'grassroad',seed:504,searchedAt:0,playerDeck:deck,opponentDeck:opponent,opponentName:card.name,rarity:'common',featuredCardId:id,rewardCardId:id};
+  const result=settleRegionalBattle(progress,'d499',win,liveCatalog);
+  assert.equal(result.commonCard,id);
+  assert.ok(result.progress.unreadCards?.includes(id));
+  assert.equal(settleRegionalBattle(result.progress,'d499',win,liveCatalog).commonCard,undefined);
+});
