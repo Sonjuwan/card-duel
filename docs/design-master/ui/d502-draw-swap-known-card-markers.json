@@ -7,13 +7,14 @@
     "small battle UI"
   ],
   "markers": {
-    "openingHand": "0",
-    "openingHandReplacedByMulligan": "0↻",
-    "actualDrawTurn": "1, 2, 3, ..."
+    "kept": "0",
+    "receivedAsReplacement": "0↻",
+    "acquired": "획득 턴 고정",
+    "publicIdentity": "숫자 뒤 ◉"
   },
   "knownGeneratedCards": {
     "example": "Mukla banana",
-    "compactMarker": "Reuse an existing generated/source marker if available; do not invent the card origin.",
+    "compactMarker": "◉",
     "detailsOn": "click or touch",
     "rule": "Show source only when player-visible state confirms it."
   },
@@ -35,5 +36,14 @@
     "Known generated card source uses a compact marker and is detailed on click/touch.",
     "Unknown information is not displayed.",
     "Existing mulligan, hand, deck, draw, and card inspection behavior remains intact."
+  ],
+  "clarifiedBy": "D503",
+  "handPresentation": [
+    "작은 가로 UI는 좌상단 상대 뒷면·우하단 내 앞면 부채꼴을 상시 표시한다. 큰 UI는 기존 상하 중앙 배치를 사용한다. 내 손패는 비용과 일러스트를 노출하고 탭으로 확인, 드래그로 사용한다.",
+    "양쪽 멀리건 확정 뒤 교체 위치에서 덱으로 반환하고 남은 순서를 보존한다. 새 카드는 보는 사람 기준 오른쪽 끝에 놓는다. 손에 있는 동안 정체와 무관한 공개 식별자로 추적한다.",
+    "사용 위치에서 뒷면이 빠져나간 뒤 빈자리를 메우고 공개·대상·효과 순으로 표시한다. 비밀은 뒷면으로 이동한다. 빠른 연출이나 사용 직후 드로우에서도 사건 순서를 보존한다.",
+    "공개 회수·확정 생성은 공개 출처에서 손으로 이동한다. 무클라 바나나 두 장은 각각 3◉처럼 표시한다. 비공개 카드는 턴만 열람한다. 덱에 섞이면 추적을 끊는다.",
+    "두 UI의 표식 의미는 같다. 모바일에서 밀집한 손패는 첫 탭으로 펼치고 두 번째 탭으로 상세를 연다. 개별 선택이 가능하면 바로 상세를 연다. 빈 전장을 누르면 접는다. 공개 카드는 앞면과 출처, 나머지는 공개 획득 정보만 보여준다.",
+    "검수: 가운데 멀리건 교체와 재사용 위치, 손패 10장의 0↻·12◉ 식별과 터치, 내 우측 카드 드래그와 영웅 능력의 터치 충돌을 점검한다."
   ]
 }
