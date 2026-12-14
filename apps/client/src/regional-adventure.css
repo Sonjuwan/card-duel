@@ -183,6 +183,12 @@
 .card-back-draw-marker{position:absolute;inset:auto 0 0;font-size:clamp(7px,1.8dvh,12px);line-height:1.15;color:#fff5d7;background:#1b2332e8;text-align:center;pointer-events:none}
 
 /* Keep the region list title clear of the close control. */
+.regional-info .lobby-dialog[open]:has(.regional-encounter-list) {
+  display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden;
+}
+.regional-info .lobby-dialog .regional-encounter-list {
+  display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+}
 .regional-info .lobby-dialog:has(.regional-encounter-list) form {
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
 }

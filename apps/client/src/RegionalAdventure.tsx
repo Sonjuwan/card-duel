@@ -8,6 +8,7 @@ import {
   beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
 } from '../../../packages/campaign/regional-adventure.ts';
 import type {RegionalProgress,RegionalTicket} from '../../../packages/campaign/regional-adventure.ts';
+import {regionalReviewNames} from './card-names.ts';
 import {Battle} from './Battle.tsx';
 import {className} from './data.ts';
 import {LobbyDialog} from './lobby-dialog.tsx';
@@ -269,7 +270,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     const after=settlement?.after??(battleRegion?regionCount(battleRegion,progress.collected):0);
     return <>
       {error&&<p role="alert">{error}</p>}
-      <Battle room={room} battleCatalog={battleCatalog} opponentName={savedEncounter?.opponentName} opponentPortraitId={ticket?.featuredCardId??settlement?.rewardCardId} regionalScenery={scenery}
+      <Battle room={room} battleCatalog={battleCatalog} opponentName={savedEncounter&&(regionalReviewNames[savedEncounter.rewardCardId]??savedEncounter.opponentName)} opponentPortraitId={ticket?.featuredCardId??settlement?.rewardCardId} regionalScenery={scenery}
         compactUi connected busy={busy} send={act} leave={()=>finish()}
         preMulligan={save.introPending&&ticket&&<section className="regional-battle-intro" role="dialog" aria-modal="true" aria-label="이번 조우" onClick={acknowledgeIntro}>
           <section aria-label="이번 상대 카드"><BattleCard enabled card={battleCatalog[ticket.featuredCardId]}/>

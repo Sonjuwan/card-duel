@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
+import review from '../../../data/designs/dec10-base/t230-presentation-review.json' with {type:'json'};
 import regions from '../../../data/designs/dec10-base/regions.json' with {type:'json'};
 
 const profileKey='card-duel-ui-preview-slot-1:card-duel-regional-adventure-candidate-v1';
@@ -67,7 +68,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
           const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
           const hash=await crypto.subtle.digest('SHA-256',bytes);
           const {width,height}=el.getBoundingClientRect();
-          return {id:row.dataset.encounterCard,cost:Number(row.dataset.cost),width,height,
+          return {id:row.dataset.encounterCard,label:row.textContent,cost:Number(row.dataset.cost),width,height,
             size:[image.naturalWidth,image.naturalHeight],
             hash:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')};
         })));
@@ -77,9 +78,20 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
           assert.ok(card.width>0&&card.height>0,card.id);
           assert.equal(card.hash,await expectedDigest(card.id),card.id);
           if(card.id.startsWith('draft_neutral_'))assert.deepEqual(card.size,[600,800],card.id);
+          const title=review.names[card.id];
+          if(title)assert.ok(card.label.includes(title),card.id);
           uniqueArt.add(card.hash);
         }
         await shot(region.id+'-list');
+        const last=regionList.locator('[data-encounter-card]').last();
+        await last.scrollIntoViewIfNeeded();
+        const unobscured=await last.evaluate(row=>{
+          const card=row.querySelector('.battle-card').getBoundingClientRect();
+          const header=row.closest('dialog').querySelector('form').getBoundingClientRect();
+          const scroll=row.closest('.regional-encounter-list').getBoundingClientRect();
+          return card.top>=header.bottom-1&&card.bottom<=scroll.bottom+1;
+        });
+        assert.ok(unobscured,region.name);
         if(process.env.WAYRUNE_EVIDENCE&&process.env.WAYRUNE_CAPTURE_FRAMES){
           const dir=process.env.WAYRUNE_EVIDENCE+'/frames/'+width;
           await mkdir(dir,{recursive:true});
