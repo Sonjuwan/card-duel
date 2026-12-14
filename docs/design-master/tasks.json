@@ -6285,7 +6285,11 @@
         "start": "070ce9b",
         "design": "b25e167",
         "state": "IN_PROGRESS",
-        "scope": "공용 189장 원본과 승인 예외를 대조하고 근거가 확인된 전투 사양을 후보에 적용. T230 희귀도와 기존 저장 보존, 전체 적용 전 배포 보류."
+        "scope": "공용 189장 원본과 승인 예외를 대조하고 근거가 확인된 전투 사양을 후보에 적용. T230 희귀도와 기존 저장 보존, 전체 적용 전 배포 보류.",
+        "statusRecord": "I276",
+        "sourceCommit": "0ab30823ff33067dfd10a9059946867cb9ca5e27",
+        "evidence": "verification/t221-neutral-original-review/playtest-477/README.md",
+        "deployed": false
       }
     },
     {
@@ -6429,7 +6433,11 @@
         "start": "070ce9b",
         "design": "b25e167",
         "state": "IN_PROGRESS",
-        "scope": "공용 189장 원본과 승인 예외를 대조하고 근거가 확인된 전투 사양을 후보에 적용. T230 희귀도와 기존 저장 보존, 전체 적용 전 배포 보류."
+        "scope": "공용 189장 원본과 승인 예외를 대조하고 근거가 확인된 전투 사양을 후보에 적용. T230 희귀도와 기존 저장 보존, 전체 적용 전 배포 보류.",
+        "statusRecord": "I276",
+        "sourceCommit": "0ab30823ff33067dfd10a9059946867cb9ca5e27",
+        "evidence": "verification/t221-neutral-original-review/playtest-477/README.md",
+        "deployed": false
       }
     },
     {
@@ -6495,6 +6503,13 @@
         "sourceCommit": "070ce9bc0037a1ad85673fdca279ab4170e0b163",
         "evidence": "verification/t217-basic-followup/README.md",
         "state": "IN_PROGRESS",
+        "deployed": false
+      },
+      "originalFollowup": {
+        "statusRecord": "I276",
+        "state": "IN_PROGRESS",
+        "sourceCommit": "0ab30823ff33067dfd10a9059946867cb9ca5e27",
+        "evidence": "verification/t221-neutral-original-review/playtest-477/README.md",
         "deployed": false
       }
     }

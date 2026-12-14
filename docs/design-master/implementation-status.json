@@ -5393,6 +5393,41 @@
         "지역별 배치 및 명칭·원화 검토",
         "실기·정식 배포·공개 확인"
       ]
+    },
+    {
+      "id": "I276",
+      "area": "공용 원본과 지역 전투 호환",
+      "taskIds": [
+        "T221",
+        "T227",
+        "T230"
+      ],
+      "decisionIds": [
+        "D494",
+        "D497",
+        "D498",
+        "D499",
+        "D500",
+        "D504"
+      ],
+      "state": "IN_PROGRESS",
+      "observed": "2026-12-14",
+      "branch": "codex/t230-regional-198-playtest",
+      "sourceCommit": "0ab30823ff33067dfd10a9059946867cb9ca5e27",
+      "designCommit": "b25e167",
+      "scope": "공용 189장 원본·승인 예외 대조 및 고정 전투 사용. 활성 공용 71장과 전용 토큰 2장 조정. 잿불의 어린 용 덱의 할인 대상 복구. 이전 후보 2종의 저장 판본 복원.",
+      "evidence": "verification/t221-neutral-original-review/playtest-477/README.md",
+      "gameVersion": "v0.414.0",
+      "cardVersion": "v0.43.0",
+      "release": "a6c27619fc00bf88133562416d540f19f34f0095e51cdfe273d38388de7d0eb9",
+      "tests": "typecheck, npm test 1262/1262, PWA 21/21, Chromium 6/6, 198 encounters, offline v0.413.0 update",
+      "deployment": "HOLD · 전체 카드풀 적용 전 배포 보류",
+      "pending": [
+        "신규 공용 기본 13장 및 직업 81장 개별 사양",
+        "tower_mage D497 포박과 D498·571장 초안 대조",
+        "지역 배치·명칭·원화 검토",
+        "실기기 및 정식 공개 검증"
+      ]
     }
   ]
 }

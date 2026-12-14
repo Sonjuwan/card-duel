@@ -1,0 +1,75 @@
+✔ T221 both earlier playtests reconstruct the exact catalog hashed at save time (121.63726ms)
+✔ T221 stats for all 189; all 156 mapped effect definitions except D497 overrides (4.726971ms)
+✔ T221 each original minion can be played with a legal target including both discounted giants (1990.043383ms)
+✔ Restored low-cost minions no longer trigger displaced bonus effects (145.164304ms)
+✔ Restored summon counts and end-turn or start-turn effects have distinct timing (56.037908ms)
+✔ Original deathrattles, taunts and native targeting are applied in combat (149.043012ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2822.477269
+✔ T230 staged encounter, artwork, reward and offline save at 1280×800 (25876.931893ms)
+✔ T230 staged encounter, artwork, reward and offline save at 844×390 (28405.507751ms)
+✔ T230 staged encounter, artwork, reward and offline save at 640×300 (23776.448183ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78448.025829
+✔ T217 basic hand, artwork and offline deck decision at 1280×800 (22372.051561ms)
+✔ T217 basic hand, artwork and offline deck decision at 844×390 (20687.649607ms)
+✔ T217 basic hand, artwork and offline deck decision at 640×300 (40976.787564ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84715.527215
+✔ install package embeds actual game and includes content-checked manifest resources (814.48893ms)
+✔ candidate downloads only missing, modified or damaged active-release assets (718.422867ms)
+✔ service worker completes precache, preserves old release until activation, then serves exact offline game (1124.872631ms)
+✔ an optional song is verified on demand and supports offline media seeking (530.96792ms)
+✔ interrupted or mixed patch never deletes old active version or activates partial assets (669.963423ms)
+✔ an exact cached release can reinstall offline and a partial repair never deletes its valid assets (1591.077067ms)
+✔ the installing worker reuses verified bytes but a restarted worker rechecks them (909.986086ms)
+✔ a corrupted cached game or stylesheet is never served, but the exact release can repair it (2266.035826ms)
+✔ activation deletes only known previous active cache, preserving an overlapping future patch and legacy caches (5325.578219ms)
+✔ two complete releases coexist while a patch waits and an offline reload serves only the active release (2853.896962ms)
+✔ storage durability is requested only on user action and reports the browser decision (4.63194ms)
+✔ missing game module, stylesheet, or registration leaves a visible recovery message even after startup (7.039269ms)
+✔ insecure or service-worker-free browsers explain that play is possible but installation is unavailable (1.730776ms)
+✔ an older storage query cannot hide a newer successful persist or overwrite a failed request (2.640841ms)
+✔ real previous release can upgrade and roll back using complete isolated offline caches (4274.28537ms)
+✔ manual and focus patch checks preserve the current version and report waiting or failure without forcing activation (3.999949ms)
+✔ first-time installation reports long cache work, failure, and a later successful retry without duplicate listeners (1.892251ms)
+✔ cache progress comes only from the current installing worker and never replaces completion (1.444682ms)
+✔ slow ready callback never hides an already waiting verified patch (1.385412ms)
+✔ local-only launcher serves fixed app assets and denies unrelated paths and methods (642.364174ms)
+✔ launcher verifies a complete release and serves immutable files until a deliberate restart (1524.280776ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23403.758991
+v0.413.0 Prairie and regional checkpoints created
+{"version":"0.413.0 → 0.414.0","offline":true,"checkpointIdentical":true,"deckIdentical":true,"regionalCheckpointIdentical":true}
+ℹ tests 1262
+ℹ suites 0
+ℹ pass 1262
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95733.571188

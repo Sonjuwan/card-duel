@@ -1149,3 +1149,9 @@ D489 공용 기본 11종 중 나머지 5종 추가, D497 숲길 깃발수와 여
 개발장 1 · 기획 1657665 · codex/t230-regional-198-playtest@070ce9b · v0.414.0 후보, 카드 v0.43.0. 타입·회귀 1,256건, PWA 21건, 브라우저 6건 및 기존 슬롯 오프라인 복원 통과. 전체 카드풀 적용 전 배포 보류. [검증 기록과 화면](verification/t217-basic-followup/README.md) · [남은 94장](verification/t217-basic-followup/pending-94.md)
 
 T221·T227 · 개발장 1 · IN_PROGRESS · 기획 b25e167 · codex/t230-regional-198-playtest@070ce9b · 공용 189장 원본과 후속 승인 대조, 전투 사양 후보 반영. 배포 보류.
+
+## I276 · T221·T227 공용 원본 검증과 T230 회귀
+
+공용 189장 원본·승인 예외 대조 및 고정 전투 사용. 활성 공용 71장과 전용 토큰 2장 조정. 잿불의 어린 용 덱의 할인 대상 복구. 이전 후보 2종의 저장 판본 복원.
+
+개발장 1 · 기획 b25e167 · codex/t230-regional-198-playtest@0ab3082 · v0.414.0 후보, 카드 v0.43.0. 전체 477/571장, 지역 198/198장. 회귀 1,262건, PWA 21건, Chromium 6건 통과. 남은 94장 개별 사양 및 그물추 투척병 검토 전 배포 보류. [비교표·검증 화면·재개 지점](verification/t221-neutral-original-review/playtest-477/README.md)
