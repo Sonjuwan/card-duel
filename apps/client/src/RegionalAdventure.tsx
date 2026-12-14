@@ -8,7 +8,7 @@ import {
   beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
 } from '../../../packages/campaign/regional-adventure.ts';
 import type {RegionalProgress,RegionalTicket} from '../../../packages/campaign/regional-adventure.ts';
-import {regionalReviewNames} from './card-names.ts';
+import {displayCardName,regionalReviewNames} from './card-names.ts';
 import {Battle} from './Battle.tsx';
 import {className} from './data.ts';
 import {LobbyDialog} from './lobby-dialog.tsx';
@@ -288,6 +288,10 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
         resultPrimaryAction={reward||settlement?.classCards.length?{label:'덱도감으로 이동하기',onClick:()=>finish(true)}:undefined}
         resultDetails={settlement&&<div className="regional-awards">
           {reward&&<section aria-label="조우 보상"><BattleCard card={reward}/>
+            <div className="regional-award-copy">
+              <strong>{displayCardName(reward,true)}</strong>
+              {reward.kind!=='coin'&&reward.description&&<span>{reward.description}</span>}
+            </div>
             <p className="regional-result-count">지역 수집 {settlement.before??Math.max(0,after-1)}/{rewardRegionTotal} → <strong>{after}/{rewardRegionTotal}</strong></p>
           </section>}
           {settlement.xp>0&&<p>직업 XP +{settlement.xp}{quest&&<> · 직업 퀘스트 {className[quest.hero]} {quest.wins}/{regionalWinsPerQuest} · 잔여 {carryXp} XP</>}</p>}

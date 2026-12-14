@@ -169,6 +169,11 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.equal(await reward.locator('[data-preview-card]').getAttribute('data-preview-card'),rewardId);
     assert.equal(await art(reward),sourceArt);
     assert.deepEqual((await save()).progress.collected,[...collected,rewardId]);
+    if(width<1000){
+      const fullName=reward.locator('.regional-award-copy strong');
+      assert.ok(await fullName.isVisible());
+      assert.equal(await fullName.innerText(),review.names[rewardId]);
+    }
     await shot('reward');
     for(const name of ['건너뛰기','덱도감으로 이동하기']){
       const visible=await result.getByRole('button',{name,exact:true}).evaluate(el=>{

@@ -205,3 +205,18 @@
   .game-main .battle-overlay .result-window:has(.regional-awards>section)>:not(button){grid-column:1/-1}
   .game-main .battle-overlay .result-window:has(.regional-awards>section)>button{margin:0;min-height:36px}
 }
+
+.regional-award-copy{display:none}
+@media (orientation:landscape) and (max-height:520px){
+  .regional-awards>section{
+    grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;
+    max-width:min(74vw,470px);text-align:left;justify-items:start;
+  }
+  .regional-awards>section>.battle-card{grid-row:1/3}
+  .regional-award-copy{display:grid;gap:4px;line-height:1.3;font-size:13px;align-self:end}
+  .regional-award-copy strong{color:#ffe2a1;font-size:16px}
+  .regional-awards .regional-result-count{align-self:start}
+  .regional-awards .battle-card .card-copy{visibility:hidden}
+  .regional-awards .battle-card .card-name{display:none}
+  .regional-awards .battle-card .card-art{height:78cqh}
+}
