@@ -383,3 +383,21 @@ test('D499 executioner plays from a legal encounter deck, rushes a minion and ke
   assert.ok(result.progress.unreadCards?.includes(id));
   assert.equal(settleRegionalBattle(result.progress,'d499',win,liveCatalog).commonCard,undefined);
 });
+
+test('T230 featured minions have enablers in the actual encounter decks',()=>{
+  const support=(id:number)=>{
+    const key='draft_neutral_'+id;
+    const e=regionalOpponents.find(row=>row.featuredCardId===key)!;
+    return regionalDeck(e,liveCatalog).cards.filter(c=>c!==key).map(c=>liveCatalog[c]);
+  };
+  for(const id of [29,41]){
+    const murlocs=support(id).filter(c=>c.kind==='minion'&&c.tribe==='murloc');
+    assert.ok(murlocs.length>=8&&murlocs.some(c=>c.kind==='minion'&&c.keywords?.includes('charge')));
+  }
+  assert.ok(support(21).filter(c=>c.kind==='minion'&&c.tribe==='dragon'&&c.cost>=7).length>=4);
+  assert.ok(support(30).filter(c=>c.kind==='weapon').length>=4);
+  for(const id of [45,50]){
+    const mechs=support(id).filter(c=>c.kind==='minion'&&c.tribe==='mech');
+    assert.ok(mechs.length>=6&&mechs.some(c=>c.kind==='minion'&&c.keywords?.includes('divineShield')));
+  }
+});

@@ -1,15 +1,25 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 import regions from '../../../data/designs/dec10-base/regions.json' with {type:'json'};
 
 const profileKey='card-duel-ui-preview-slot-1:card-duel-regional-adventure-candidate-v1';
-const rewardId='draft_neutral_1';
+const rewardId='draft_neutral_41';
+
+async function expectedDigest(id){
+  const path=folder=>new URL(`../src/assets/${folder}/${id}.webp`,import.meta.url);
+  const journey=path('original-journey-cards');
+  const wayrune=path('wayrune-card-art');
+  const file=existsSync(journey)?journey:existsSync(wayrune)?wayrune:path('t1100-card-art');
+  return createHash('sha256').update(await readFile(file)).digest('hex');
+}
 
 for(const [width,height] of [[1280,800],[844,390],[640,300]]){
-  test(`T230 staged encounter, artwork, reward and offline save at ${width}×${height}`,{timeout:90000},async t=>{
+  test(`T230 staged encounter, artwork, reward and offline save at ${width}×${height}`,{timeout:180000},async t=>{
     const server=createSoloAppServer(process.env.CARD_DUEL_SOLO_APP_DIST_DIR);
     server.prependListener('request',req=>{req.url=req.url.replace(/^\/ui-preview(?=\/)/,'');});
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -39,7 +49,8 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     },{key:profileKey,collected});
     await click(button('모험'));
     await click(button(/^기본판 오리지널 수집/));
-    if(width===1280){
+    {
+      const uniqueArt=new Set();
       for(const region of regions){
         await click(page.locator('.regional-grid button').filter({hasText:region.name}));
         await click(button('등장 카드'));
@@ -47,20 +58,32 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
         const ids=Object.values(region.slots).flat();
         const displayed=await regionList.locator('[data-encounter-card]').evaluateAll(rows=>rows.map(row=>row.dataset.encounterCard));
         assert.deepEqual(displayed.sort(),ids.sort());
-        for(const id of ids.filter(id=>id.startsWith('draft_neutral_'))){
-          const preview=regionList.locator(`[data-encounter-card="${id}"]`);
-          const decoded=await preview.locator('.painted-art').evaluate(async element=>{
-            const url=getComputedStyle(element).backgroundImage.slice(5,-2);
-            const image=new Image();
-            image.src=url;
-            await image.decode();
-            return [image.naturalWidth,image.naturalHeight];
-          });
-          assert.deepEqual(decoded,[600,800],id);
+        const cards=await regionList.locator('[data-encounter-card]').evaluateAll(rows=>Promise.all(rows.map(async row=>{
+          const el=row.querySelector('.painted-art');
+          const url=getComputedStyle(el).backgroundImage.slice(5,-2);
+          const image=new Image();
+          image.src=url;
+          await image.decode();
+          const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
+          const hash=await crypto.subtle.digest('SHA-256',bytes);
+          const {width,height}=el.getBoundingClientRect();
+          return {id:row.dataset.encounterCard,cost:Number(row.dataset.cost),width,height,
+            size:[image.naturalWidth,image.naturalHeight],
+            hash:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')};
+        })));
+        const costs=cards.map(c=>c.cost);
+        assert.deepEqual(costs,[...costs].sort((a,b)=>a-b),region.name);
+        for(const card of cards){
+          assert.ok(card.width>0&&card.height>0,card.id);
+          assert.equal(card.hash,await expectedDigest(card.id),card.id);
+          if(card.id.startsWith('draft_neutral_'))assert.deepEqual(card.size,[600,800],card.id);
+          uniqueArt.add(card.hash);
         }
+        await shot(region.id+'-list');
         await click(regionList.getByRole('button',{name:'닫기'}));
         await click(page.locator('.regional-view').getByRole('button',{name:'뒤로'}));
       }
+      assert.equal(uniqueArt.size,198);
     }
     await click(button(/^초원길/));
     await click(button('등장 카드'));
@@ -94,6 +117,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.equal(await portrait.getAttribute('data-portrait-card'),rewardId);
     assert.equal(await art(portrait),sourceArt);
 
+    await shot('battle');
     await context.setOffline(true);
     await go();
     await page.evaluate(key=>{
