@@ -1,3 +1,4 @@
+import {preD494Catalog,preD494Hashes} from './pre-d494-catalog.ts';
 import beforeNeutralPatch from '../../../data/cards/v0.42.0.json' with {type:'json'};
 import beforeBomber from '../../../data/cards/v0.41.0.json' with {type:'json'};
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
@@ -37,6 +38,8 @@ let beforeCostRarityCatalog:Catalog|undefined;
 let beforePlacementCatalog:Catalog|undefined;
 let beforeBalanceCatalog:Catalog|undefined;
 function regionalBattleCatalog(hash:string):Catalog{
+  const playtest=preD494Catalog(hash);
+  if(playtest)return playtest;
   if(hash===beforeNeutralPatchHash){
     beforeNeutralPatchCatalog??={...createCatalog(beforeNeutralPatch),...Object.fromEntries(HERO_TOKENS.map(card=>[card.id,card]))};
     return beforeNeutralPatchCatalog;
@@ -120,7 +123,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     const save=JSON.parse(value) as Save;
     if(save.schema!==1||!Array.isArray(save.progress?.collected)||!Array.isArray(save.progress.classCards)||
       save.checkpoint&&(save.checkpoint.input.code!==(save.progress.active?.id??save.receipt?.id)||
-        ![catalogHash,beforeNeutralPatchHash,beforeBomberHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
+        ![catalogHash,...preD494Hashes,beforeNeutralPatchHash,beforeBomberHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
       throw Error('지역 저장을 읽을 수 없습니다.');
     const progress=currentPlacement(save.progress,true);
     if(!save.progress.placementVersion&&save.receipt){

@@ -617,8 +617,10 @@ test('T230 dragons, keywords and hand discounts affect only the approved tribe',
   const before=s.players[0].board[0].attack;
   s=deploy(s,21);
   assert.equal(s.players[0].board[0].attack,before+1);
-  s=play(s,'recruit');
+  s=play(s,'draft_neutral_3');
   assert.equal(s.players[0].mana,2);
+  s=play(s,'recruit');
+  assert.equal(s.players[0].mana,1,'a cost-1 dragon does not receive the high-cost discount');
   s=regionalFixture();
   s.players[0].hand=[{instanceId:'mech',cardId:'harvest_golem'},{instanceId:'other',cardId:'wolf'}];
   s=deploy(s,45);

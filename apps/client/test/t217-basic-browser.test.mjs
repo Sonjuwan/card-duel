@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {mkdir,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
+import snapshots from '../../../data/designs/dec10-base/pre-d494-playtests.json' with {type:'json'};
 import {chromium} from 'playwright';
 import {createSoloAppServer} from '../../cli/serve-solo-app.mjs';
 const profileKey='card-duel-ui-preview-slot-1:card-duel-regional-adventure-candidate-v1';
@@ -91,6 +92,37 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await bottom.waitFor({state:'hidden'});
     await page.waitForFunction(key=>!JSON.parse(localStorage.getItem(key)).checkpoint.state.pendingChoice,profileKey);
     assert.deepEqual((await save()).checkpoint.state.players[0].deck,[...deck.slice(1),deck[0]]);
+    // Replay the same position with the exact two previous staging hashes.
+    const current=await save();
+    for(const [label,hash] of [['before-472',snapshots.earlier.hash],['before-477',snapshots.hash],['after',current.checkpoint.catalogHash]]){
+      await go();
+      await page.evaluate(({key,current,hash,omit})=>{
+        const cp=current.checkpoint;
+        cp.catalogHash=cp.input.catalogHash=cp.summary.catalogHash=hash;
+        // The 472-card save predates the five extra basic IDs.
+        for(const side of [...cp.input.campaignSeats,...cp.state.players]){
+          if(side.generationPool)side.generationPool=side.generationPool.filter(id=>!omit.includes(id));
+        }
+        const p=cp.state.players[0];
+        p.hand=['wisp','frost_guard','wr1_ferry_elk','ragnaros','wr1_weir_keeper'].map((cardId,i)=>({cardId,instanceId:'t221-'+i}));
+        p.board=[];p.mana=p.maxMana=10;
+        localStorage.setItem(key,JSON.stringify(current));
+      },{key:profileKey,current,hash,omit:hash===snapshots.earlier.hash?snapshots.earlier.omit:[]});
+      await resume();
+      if(width<1000)await click(button(/내 손패 5장 펼치기/));
+      const after=label==='after';
+      const costs=await hand.locator('[data-preview-cost]').evaluateAll(items=>items.map(item=>Number(item.dataset.previewCost)));
+      assert.deepEqual(costs,after?[0,2,5,8,6]:[5,8,5,7,6]);
+      await shot('t221-'+label);
+      await hand.locator('[data-preview-card="wisp"][aria-disabled=false]').press('Enter');
+      await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).checkpoint.state.players[0].hand.length===4,profileKey);
+      const result=await save(),p=result.checkpoint.state.players[0];
+      assert.deepEqual(result.progress,current.progress);
+      assert.equal(result.checkpoint.catalogHash,hash);
+      assert.equal(p.mana,after?10:5);
+      assert.equal(p.board.length,after?1:3);
+      assert.equal(p.board.find(m=>m.cardId==='wisp').health,after?1:3);
+    }
     assert.deepEqual(errors,[]);
   });
 }

@@ -5,20 +5,13 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 8,
-    "description": "도발. 전투의 함성: 2/2 새끼용 하나를 소환합니다.",
-    "attack": 5,
-    "health": 9,
+    "cost": 1,
+    "description": "도발.",
+    "attack": 1,
+    "health": 2,
     "tribe": "dragon",
     "keywords": [
       "taunt"
-    ],
-    "battlecry": [
-      {
-        "kind": "summon",
-        "cardId": "apprentice_whelp_token",
-        "count": 1
-      }
     ]
   },
   {
@@ -27,10 +20,10 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 5,
+    "cost": 2,
     "description": "",
-    "attack": 6,
-    "health": 5,
+    "attack": 3,
+    "health": 2,
     "tribe": "beast",
     "detailDescription": "효과 없음."
   },
@@ -83,15 +76,14 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 5,
-    "description": "은신. 은신이 풀린 뒤 처음 공격한 하수인에게 추가 피해 2.",
-    "attack": 5,
-    "health": 4,
+    "cost": 1,
+    "description": "은신",
+    "attack": 2,
+    "health": 1,
     "tribe": "none",
     "keywords": [
       "stealth"
-    ],
-    "firstUnstealthedMinionAttackDamage": 2
+    ]
   },
   {
     "id": "venom_snake",
@@ -99,10 +91,10 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 1,
+    "cost": 3,
     "description": "독성.",
-    "attack": 1,
-    "health": 1,
+    "attack": 2,
+    "health": 3,
     "tribe": "beast",
     "keywords": [
       "poisonous"
@@ -154,20 +146,20 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 5,
-    "description": "전투의 함성: 하수인 하나에게 피해 3.",
-    "attack": 4,
-    "health": 4,
+    "cost": 1,
+    "description": "전함: 캐릭터 하나에게 피해 1.",
+    "attack": 1,
+    "health": 1,
     "tribe": "undead",
-    "targetRule": "anyMinion",
+    "targetRule": "anyCharacter",
     "battlecry": [
       {
         "kind": "damage",
         "target": "chosen",
-        "amount": 3
+        "amount": 1
       }
     ],
-    "detailDescription": "전투의 함성: 하수인 하나에게 피해 3."
+    "detailDescription": "전투의 함성: 캐릭터 하나에게 피해 1."
   },
   {
     "id": "shield_wall",
@@ -571,7 +563,7 @@
     "rarity": "basic",
     "cost": 3,
     "attack": 2,
-    "health": 3,
+    "health": 2,
     "tribe": "none",
     "description": "다른 아군 하수인의 공격력 +1.",
     "auras": [
@@ -607,18 +599,11 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 5,
-    "description": "전투의 함성: 1/1 멀록 하나를 소환합니다.",
-    "attack": 5,
-    "health": 5,
-    "tribe": "murloc",
-    "battlecry": [
-      {
-        "kind": "summon",
-        "cardId": "reef_token",
-        "count": 1
-      }
-    ]
+    "cost": 1,
+    "description": "",
+    "attack": 2,
+    "health": 1,
+    "tribe": "murloc"
   },
   {
     "id": "reef_guard",
@@ -940,16 +925,12 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 9,
-    "attack": 8,
-    "health": 8,
+    "cost": 2,
+    "attack": 3,
+    "health": 2,
     "tribe": "mech",
-    "description": "전투의 함성: 방어도 5를 얻고 상대 무기를 파괴합니다.",
+    "description": "전투의 함성: 상대 무기를 파괴합니다.",
     "battlecry": [
-      {
-        "kind": "armor",
-        "amount": 5
-      },
       {
         "kind": "destroyWeapon",
         "side": "enemy"
@@ -1070,12 +1051,12 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 1,
-    "attack": 1,
+    "cost": 2,
+    "attack": 2,
     "health": 3,
     "tribe": "none",
-    "description": "피해를 받은 상태면 공격력 +2.",
-    "enrageAttack": 2
+    "description": "격노: 공격력 +3.",
+    "enrageAttack": 3
   },
   {
     "id": "fatal_finish",
@@ -1204,7 +1185,7 @@
     "rarity": "common",
     "cost": 4,
     "attack": 3,
-    "health": 4,
+    "health": 3,
     "tribe": "pirate",
     "description": "도발. 내 무기 공격력만큼 비용 감소.",
     "keywords": [
@@ -1381,15 +1362,15 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 7,
-    "attack": 5,
-    "health": 6,
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
     "tribe": "none",
-    "description": "전투의 함성: 적 하수인이 4기 이상이면 그중 공격력이 가장 낮은 하나를 가져옵니다. 동률이면 무작위입니다.",
+    "description": "전투의 함성: 적 하수인이 4개 이상이면 무작위 하나 가져오기.",
     "battlecry": [
       {
         "kind": "control",
-        "target": "lowestAttackEnemyMinion",
+        "target": "randomEnemyMinion",
         "condition": {
           "kind": "enemyMinionCount",
           "minCount": 4
@@ -2707,9 +2688,9 @@
     "name": "샘의 정령",
     "kind": "minion",
     "rarity": "basic",
-    "cost": 2,
+    "cost": 1,
     "attack": 2,
-    "health": 3,
+    "health": 1,
     "tribe": "elemental",
     "class": "neutral",
     "description": "전투의 함성: 캐릭터 하나의 생명력 2 회복.",
@@ -2743,18 +2724,14 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 8,
-    "description": "전투의 함성: 서로 다른 적 하수인 최대 둘을 선택해 빙결시킵니다.",
-    "attack": 6,
-    "health": 7,
+    "cost": 2,
+    "description": "도발.",
+    "attack": 2,
+    "health": 3,
     "tribe": "undead",
-    "battlecry": [
-      {
-        "kind": "bindSelected"
-      }
-    ],
-    "maxBattlecryTargets": 2,
-    "multiBattlecryTargetRule": "enemyMinion"
+    "keywords": [
+      "taunt"
+    ]
   },
   {
     "id": "earth_mage",
@@ -2794,14 +2771,11 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 9,
-    "description": "속공.",
-    "attack": 9,
-    "health": 10,
-    "tribe": "beast",
-    "keywords": [
-      "rush"
-    ]
+    "cost": 2,
+    "description": "",
+    "attack": 2,
+    "health": 3,
+    "tribe": "beast"
   },
   {
     "id": "tower_mage",
@@ -2831,7 +2805,7 @@
     "rarity": "basic",
     "cost": 3,
     "attack": 2,
-    "health": 3,
+    "health": 2,
     "tribe": "dragon",
     "description": "전투의 함성: 캐릭터 하나에게 피해 1.",
     "targetRule": "anyCharacter",
@@ -2865,7 +2839,7 @@
     "rarity": "basic",
     "cost": 3,
     "attack": 5,
-    "health": 2,
+    "health": 1,
     "tribe": "elemental",
     "description": "",
     "class": "neutral"
@@ -2919,15 +2893,13 @@
     "class": "neutral",
     "rarity": "basic",
     "cost": 3,
-    "description": "돌진, 도발, 주문 공격력 +1.",
+    "description": "도발.",
     "attack": 1,
-    "health": 3,
+    "health": 4,
     "tribe": "beast",
     "keywords": [
-      "charge",
       "taunt"
-    ],
-    "spellDamage": 1
+    ]
   },
   {
     "id": "snow_brute",
@@ -2947,19 +2919,19 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 8,
-    "description": "전투의 함성: 2/1 태엽 장치를 둘 소환합니다.",
-    "attack": 5,
-    "health": 6,
+    "cost": 4,
+    "description": "전함: 2/1 태엽 장치 소환.",
+    "attack": 2,
+    "health": 4,
     "tribe": "none",
     "battlecry": [
       {
         "kind": "summon",
         "cardId": "clockwork_token",
-        "count": 2
+        "count": 1
       }
     ],
-    "detailDescription": "전투의 함성: 2/1 태엽 장치를 둘 소환합니다."
+    "detailDescription": "전투의 함성: 2/1 태엽 장치 소환."
   },
   {
     "id": "senior_inventor",
@@ -3000,8 +2972,8 @@
     "rarity": "basic",
     "cost": 4,
     "description": "주문 공격력 +1.",
-    "attack": 3,
-    "health": 5,
+    "attack": 4,
+    "health": 4,
     "tribe": "none",
     "spellDamage": 1
   },
@@ -3098,9 +3070,9 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "basic",
-    "cost": 6,
-    "attack": 3,
-    "health": 8,
+    "cost": 5,
+    "attack": 2,
+    "health": 7,
     "tribe": "none",
     "description": "피해를 입고 살아남으면 공격력 +3.",
     "triggers": [
@@ -3178,16 +3150,12 @@
     "class": "neutral",
     "rarity": "basic",
     "cost": 6,
-    "description": "전투의 함성: 다음 내 턴까지 모든 적 하수인의 공격력 -1.",
-    "attack": 5,
-    "health": 6,
+    "description": "도발.",
+    "attack": 6,
+    "health": 5,
     "tribe": "undead",
-    "battlecry": [
-      {
-        "kind": "reduceAttackUntilSourceTurn",
-        "target": "enemyMinions",
-        "amount": 1
-      }
+    "keywords": [
+      "taunt"
     ]
   },
   {
@@ -3212,19 +3180,11 @@
     "class": "neutral",
     "rarity": "basic",
     "cost": 7,
-    "description": "전투의 함성: 다른 아군 하수인 하나에게 공격력을 +2 부여합니다.",
+    "description": "",
     "attack": 9,
     "health": 6,
     "tribe": "beast",
-    "targetRule": "friendlyMinion",
-    "battlecry": [
-      {
-        "kind": "buff",
-        "target": "chosen",
-        "attack": 2,
-        "health": 0
-      }
-    ]
+    "detailDescription": "효과 없음."
   },
   {
     "id": "citadel_champion",
@@ -3252,17 +3212,10 @@
     "class": "neutral",
     "rarity": "basic",
     "cost": 7,
-    "attack": 6,
-    "health": 6,
+    "attack": 7,
+    "health": 7,
     "tribe": "mech",
-    "description": "죽음의 메아리: 2/1 태엽 장치를 하나 소환합니다.",
-    "deathrattle": [
-      {
-        "kind": "summon",
-        "cardId": "clockwork_token",
-        "count": 1
-      }
-    ]
+    "description": ""
   },
   {
     "id": "reef_token",
@@ -4958,22 +4911,19 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 9,
-    "attack": 6,
-    "health": 7,
+    "cost": 5,
+    "attack": 4,
+    "health": 4,
     "tribe": "none",
-    "description": "전투의 함성: 도발 능력이 있는 2/2 종자 둘을 소환합니다.",
+    "description": "전함: 2/2 종자 소환.",
     "battlecry": [
       {
         "kind": "summon",
         "cardId": "squire_token",
-        "attack": 2,
-        "health": 2,
-        "count": 2,
-        "keyword": "taunt"
+        "count": 1
       }
     ],
-    "detailDescription": "전투의 함성: 도발 능력이 있는 2/2 종자 둘을 소환합니다."
+    "detailDescription": "전투의 함성: 2/2 종자 소환."
   },
   {
     "id": "young_hawk",
@@ -4996,20 +4946,20 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 5,
-    "description": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 공격력 +4.",
-    "attack": 4,
-    "health": 5,
+    "cost": 1,
+    "description": "전함: 하수인 하나 이번 턴 공격력 +2.",
+    "attack": 2,
+    "health": 1,
     "tribe": "none",
-    "targetRule": "friendlyMinion",
+    "targetRule": "anyMinion",
     "battlecry": [
       {
         "kind": "temporaryAttack",
         "target": "chosen",
-        "amount": 4
+        "amount": 2
       }
     ],
-    "detailDescription": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 공격력 +4."
+    "detailDescription": "전투의 함성: 하수인 하나 이번 턴 공격력 +2."
   },
   {
     "id": "silent_owl",
@@ -5069,18 +5019,11 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 5,
-    "attack": 3,
-    "health": 3,
+    "cost": 0,
+    "attack": 1,
+    "health": 1,
     "tribe": "elemental",
-    "description": "전투의 함성: 1/1 위습 둘을 소환합니다.",
-    "battlecry": [
-      {
-        "kind": "summon",
-        "cardId": "wisp_spawn_token",
-        "count": 2
-      }
-    ]
+    "description": ""
   },
   {
     "id": "pain_scholar",
@@ -5088,9 +5031,9 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 4,
-    "attack": 2,
-    "health": 5,
+    "cost": 3,
+    "attack": 1,
+    "health": 3,
     "tribe": "none",
     "description": "피해를 받을 때마다 카드 한 장을 뽑습니다.",
     "triggers": [
@@ -5159,7 +5102,7 @@
     "cost": 3,
     "description": "질풍.",
     "attack": 2,
-    "health": 4,
+    "health": 3,
     "tribe": "none",
     "keywords": [
       "windfury"
@@ -5186,19 +5129,19 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 9,
-    "description": "죽음의 메아리: 3/2 역병 망령 둘을 소환합니다.",
-    "attack": 8,
-    "health": 8,
+    "cost": 1,
+    "description": "죽메: 적 영웅 피해 2.",
+    "attack": 2,
+    "health": 1,
     "tribe": "undead",
     "deathrattle": [
       {
-        "kind": "summon",
-        "cardId": "plague_wraith_token",
-        "count": 2
+        "kind": "damage",
+        "target": "enemyHero",
+        "amount": 2
       }
     ],
-    "detailDescription": "죽음의 메아리: 3/2 역병 망령 둘을 소환합니다."
+    "detailDescription": "죽음의 메아리: 적 영웅 피해 2."
   },
   {
     "id": "wind_harpy",
@@ -5282,8 +5225,8 @@
     "class": "neutral",
     "rarity": "common",
     "cost": 4,
-    "attack": 4,
-    "health": 5,
+    "attack": 5,
+    "health": 4,
     "tribe": "none",
     "description": "전투의 함성: 아군 하수인 하나 손으로 반환.",
     "targetRule": "friendlyMinion",
@@ -5336,7 +5279,7 @@
     "class": "neutral",
     "rarity": "common",
     "cost": 4,
-    "attack": 2,
+    "attack": 1,
     "health": 7,
     "tribe": "elemental",
     "description": "도발",
@@ -5350,21 +5293,13 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "common",
-    "cost": 7,
-    "description": "도발. 전투의 함성: 적 하수인 하나의 공격력을 상대의 다음 턴 종료까지 2 낮춥니다.",
-    "attack": 4,
-    "health": 8,
+    "cost": 1,
+    "description": "도발",
+    "attack": 0,
+    "health": 4,
     "tribe": "undead",
     "keywords": [
       "taunt"
-    ],
-    "targetRule": "enemyMinion",
-    "battlecry": [
-      {
-        "kind": "reduceAttack",
-        "target": "chosen",
-        "amount": 2
-      }
     ]
   },
   {
@@ -5428,8 +5363,8 @@
     "class": "neutral",
     "rarity": "common",
     "cost": 4,
-    "attack": 3,
-    "health": 4,
+    "attack": 4,
+    "health": 2,
     "tribe": "none",
     "description": "다른 아군 하수인 사망마다 카드 한 장 뽑기.",
     "triggers": [
@@ -5487,7 +5422,7 @@
     "rarity": "rare",
     "cost": 7,
     "attack": 7,
-    "health": 6,
+    "health": 5,
     "tribe": "none",
     "description": "은신",
     "keywords": [
@@ -5500,10 +5435,10 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 7,
+    "cost": 3,
     "description": "전투의 함성: 자신에게 피해 4.",
-    "attack": 8,
-    "health": 10,
+    "attack": 4,
+    "health": 7,
     "tribe": "none",
     "battlecry": [
       {
@@ -5635,7 +5570,7 @@
     "rarity": "rare",
     "cost": 3,
     "attack": 2,
-    "health": 3,
+    "health": 2,
     "tribe": "none",
     "description": "내가 다른 카드를 사용하면 +1/+1.",
     "triggers": [
@@ -5715,20 +5650,19 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 1,
-    "attack": 1,
-    "health": 2,
+    "cost": 2,
+    "attack": 2,
+    "health": 3,
     "tribe": "none",
-    "description": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다.",
+    "description": "전함: 양옆 아군 도발 부여.",
     "battlecry": [
       {
         "kind": "giveKeyword",
-        "target": "chosen",
+        "target": "adjacent",
         "keyword": "taunt"
       }
     ],
-    "detailDescription": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다.",
-    "targetRule": "friendlyMinion"
+    "detailDescription": "전투의 함성: 양옆 아군 도발 부여."
   },
   {
     "id": "mad_alchemist",
@@ -5818,7 +5752,7 @@
     "class": "neutral",
     "rarity": "rare",
     "cost": 3,
-    "attack": 5,
+    "attack": 4,
     "health": 2,
     "tribe": "mech",
     "description": "돌진. 전투의 함성: 상대에게 빈 마나 수정 하나를 줍니다.",
@@ -5839,7 +5773,7 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 6,
+    "cost": 5,
     "attack": 4,
     "health": 4,
     "tribe": "none",
@@ -5885,16 +5819,16 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 8,
-    "attack": 6,
-    "health": 8,
+    "cost": 3,
+    "attack": 1,
+    "health": 4,
     "tribe": "mech",
-    "description": "내 턴이 끝날 때마다 무작위 적 하수인 하나에게 피해를 3 줍니다.",
-    "endTurn": [
+    "description": "내 턴 시작 시 무작위 적에게 피해 2.",
+    "startTurn": [
       {
         "kind": "damage",
-        "target": "randomEnemyMinion",
-        "amount": 3
+        "target": "randomEnemy",
+        "amount": 2
       }
     ]
   },
@@ -5971,19 +5905,19 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 8,
-    "description": "전투의 함성: 양옆 아군 하수인에게 각각 주문 공격력 +2를 부여합니다.",
-    "attack": 6,
-    "health": 7,
+    "cost": 4,
+    "description": "전함: 양옆 하수인 주문 공격력 +1.",
+    "attack": 2,
+    "health": 5,
     "tribe": "none",
     "battlecry": [
       {
         "kind": "grantSpellDamage",
         "target": "adjacent",
-        "amount": 2
+        "amount": 1
       }
     ],
-    "detailDescription": "전투의 함성: 양옆 아군 하수인에게 각각 주문 공격력 +2를 부여합니다."
+    "detailDescription": "전투의 함성: 양옆 하수인 주문 공격력 +1."
   },
   {
     "id": "imp_master",
@@ -6126,19 +6060,18 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "rare",
-    "cost": 7,
-    "attack": 6,
-    "health": 7,
+    "cost": 5,
+    "attack": 3,
+    "health": 5,
     "tribe": "beast",
-    "description": "전투의 함성: 공격력이 3 이하인 무작위 적 하수인 하나를 처치합니다.",
+    "description": "전함: 공격력 2 이하 무작위 적 하수인 제거.",
     "battlecry": [
       {
         "kind": "destroy",
-        "target": "randomEnemyMinion",
-        "maxAttack": 3
+        "target": "randomLowAttackEnemyMinion"
       }
     ],
-    "detailDescription": "전투의 함성: 공격력이 3 이하인 무작위 적 하수인 하나를 처치합니다."
+    "detailDescription": "전투의 함성: 공격력 2 이하 무작위 적 하수인 제거."
   },
   {
     "id": "squire_token",
@@ -6737,7 +6670,7 @@
     "rarity": "epic",
     "cost": 2,
     "attack": 0,
-    "health": 6,
+    "health": 7,
     "tribe": "none",
     "description": "내 턴이 시작될 때 모든 하수인을 처치합니다.",
     "startTurn": [
@@ -6753,9 +6686,9 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "epic",
-    "cost": 8,
-    "attack": 6,
-    "health": 6,
+    "cost": 3,
+    "attack": 4,
+    "health": 2,
     "tribe": "none",
     "description": "전투의 함성: 공격력이 7 이상인 하수인 하나를 처치합니다.",
     "targetRule": "attackAtLeast7Minion",
@@ -6791,7 +6724,7 @@
     "rarity": "epic",
     "cost": 5,
     "attack": 3,
-    "health": 4,
+    "health": 3,
     "tribe": "none",
     "description": "전투의 함성: 하수인 하나를 선택해 그 하수인으로 변신합니다.",
     "targetRule": "anyMinion",
@@ -6889,7 +6822,7 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "epic",
-    "cost": 10,
+    "cost": 12,
     "attack": 8,
     "health": 8,
     "tribe": "none",
@@ -6902,7 +6835,7 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "epic",
-    "cost": 18,
+    "cost": 20,
     "attack": 8,
     "health": 8,
     "tribe": "none",
@@ -7191,7 +7124,7 @@
     "rarity": "legendary",
     "cost": 2,
     "attack": 1,
-    "health": 2,
+    "health": 1,
     "tribe": "undead",
     "description": "주문 공격력 +1. 죽음의 메아리: 카드 한 장 뽑기.",
     "spellDamage": 1,
@@ -7269,8 +7202,8 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "legendary",
-    "cost": 4,
-    "attack": 6,
+    "cost": 3,
+    "attack": 5,
     "health": 5,
     "tribe": "beast",
     "description": "전투의 함성: 상대 손에 바나나 두 개 추가.",
@@ -7289,9 +7222,9 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "legendary",
-    "cost": 4,
-    "attack": 4,
-    "health": 4,
+    "cost": 3,
+    "attack": 3,
+    "health": 3,
     "tribe": "none",
     "description": "전투의 함성: 다른 무작위 하수인을 5/5 데빌사우루스 또는 1/1 다람쥐로 변신.",
     "battlecry": [
@@ -7331,8 +7264,8 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 5,
-    "attack": 4,
-    "health": 5,
+    "attack": 5,
+    "health": 4,
     "tribe": "pirate",
     "description": "전투의 함성: 내 무기 공격력과 내구도 +1.",
     "battlecry": [
@@ -7350,8 +7283,8 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 5,
-    "attack": 4,
-    "health": 5,
+    "attack": 5,
+    "health": 4,
     "tribe": "none",
     "description": "전투의 함성: 상대 무기를 파괴하고 내구도만큼 카드 뽑기.",
     "battlecry": [
@@ -7389,11 +7322,11 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "legendary",
-    "cost": 5,
+    "cost": 6,
     "attack": 4,
-    "health": 6,
+    "health": 5,
     "tribe": "none",
-    "description": "죽음의 메아리: 3/4 후계자 소환.",
+    "description": "죽음의 메아리: 4/5 후계자 소환.",
     "deathrattle": [
       {
         "kind": "summon",
@@ -7428,8 +7361,8 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 6,
-    "attack": 4,
-    "health": 6,
+    "attack": 5,
+    "health": 5,
     "tribe": "undead",
     "description": "죽음의 메아리: 무작위 적 하수인 하나 지배.",
     "deathrattle": [
@@ -7445,11 +7378,11 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "legendary",
-    "cost": 5,
+    "cost": 6,
     "attack": 4,
-    "health": 5,
+    "health": 4,
     "tribe": "none",
-    "description": "내 턴이 끝날 때 1/2 도발 놀 소환.",
+    "description": "내 턴이 끝날 때 2/2 도발 놀 소환.",
     "endTurn": [
       {
         "kind": "summon",
@@ -7465,7 +7398,7 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 6,
-    "attack": 6,
+    "attack": 7,
     "health": 6,
     "tribe": "demon",
     "description": "내가 카드를 사용할 때마다 2/1 아지노스의 불꽃 소환.",
@@ -7527,17 +7460,17 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "legendary",
-    "cost": 7,
-    "attack": 7,
+    "cost": 8,
+    "attack": 8,
     "health": 8,
     "tribe": "elemental",
-    "description": "공격할 수 없음. 내 턴 끝에 무작위 적에게 피해 6.",
+    "description": "공격할 수 없음. 내 턴 끝에 무작위 적에게 피해 8.",
     "noAttack": true,
     "endTurn": [
       {
         "kind": "damage",
         "target": "randomEnemy",
-        "amount": 6
+        "amount": 8
       }
     ]
   },
@@ -7547,16 +7480,17 @@
     "kind": "minion",
     "class": "neutral",
     "rarity": "legendary",
-    "cost": 1,
-    "attack": 1,
-    "health": 3,
+    "cost": 9,
+    "attack": 8,
+    "health": 8,
     "tribe": "dragon",
-    "description": "전투의 함성: 생명력이 더 낮은 영웅의 생명력을 3 회복합니다. 동률이면 발동하지 않습니다.",
+    "description": "전투의 함성: 선택한 영웅의 생명력을 15로 설정.",
+    "targetRule": "anyHero",
     "battlecry": [
       {
-        "kind": "heal",
-        "target": "strictLowestHealthHero",
-        "amount": 3
+        "kind": "setHeroHealth",
+        "target": "chosen",
+        "amount": 15
       }
     ]
   },
@@ -7567,8 +7501,8 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 9,
-    "attack": 5,
-    "health": 10,
+    "attack": 4,
+    "health": 12,
     "tribe": "dragon",
     "description": "주문 공격력 +5.",
     "spellDamage": 5
@@ -7593,7 +7527,7 @@
     "class": "neutral",
     "rarity": "epic",
     "cost": 9,
-    "attack": 7,
+    "attack": 8,
     "health": 8,
     "tribe": "dragon",
     "description": "전투의 함성: 내 전장을 1/1 새끼용으로 가득 채움.",
@@ -7612,8 +7546,8 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 9,
-    "attack": 5,
-    "health": 10,
+    "attack": 4,
+    "health": 12,
     "tribe": "dragon",
     "description": "내 턴이 끝날 때 무작위 꿈 카드 한 장 추가.",
     "endTurn": [
@@ -7637,8 +7571,8 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 10,
-    "attack": 10,
-    "health": 10,
+    "attack": 12,
+    "health": 12,
     "tribe": "dragon",
     "description": "전투의 함성: 다른 모든 하수인을 파괴하고 내 손패를 모두 버림.",
     "battlecry": [
@@ -7659,7 +7593,7 @@
     "class": "neutral",
     "rarity": "epic",
     "cost": 6,
-    "attack": 5,
+    "attack": 6,
     "health": 6,
     "tribe": "none",
     "description": "전투의 함성: 무작위 발명품 하나 소환.",
@@ -7682,7 +7616,7 @@
     "class": "neutral",
     "rarity": "legendary",
     "cost": 5,
-    "attack": 4,
+    "attack": 5,
     "health": 5,
     "tribe": "none",
     "description": "전투의 함성: 양쪽 손에 무작위 공연 카드 하나 추가.",
@@ -7839,8 +7773,8 @@
     "cost": 4,
     "description": "",
     "collectible": false,
-    "attack": 3,
-    "health": 4,
+    "attack": 4,
+    "health": 5,
     "tribe": "none"
   },
   {
@@ -7852,7 +7786,7 @@
     "cost": 2,
     "description": "도발",
     "collectible": false,
-    "attack": 1,
+    "attack": 2,
     "health": 2,
     "tribe": "none",
     "keywords": [
@@ -12602,18 +12536,18 @@
     "id": "wr1_ash_finch",
     "name": "재둑 방울새",
     "rarity": "common",
-    "cost": 5,
-    "attack": 4,
-    "health": 5,
+    "cost": 2,
+    "attack": 2,
+    "health": 2,
     "tribe": "beast",
     "kind": "minion",
     "class": "neutral",
-    "description": "죽음의 메아리: 내 영웅의 생명력을 5 회복합니다.",
+    "description": "죽음의 메아리: 내 영웅의 생명력을 2 회복합니다.",
     "deathrattle": [
       {
         "kind": "heal",
         "target": "friendlyHero",
-        "amount": 5
+        "amount": 2
       }
     ]
   },
@@ -12621,19 +12555,19 @@
     "id": "wr1_shoal_runner",
     "name": "여울길 연락병",
     "rarity": "common",
-    "cost": 7,
-    "attack": 6,
-    "health": 7,
+    "cost": 2,
+    "attack": 2,
+    "health": 1,
     "tribe": "murloc",
     "kind": "minion",
     "class": "neutral",
-    "description": "전투의 함성: 다른 아군 하수인 하나에게 +2/+2를 부여합니다.",
+    "description": "전투의 함성: 다른 아군 하수인 하나의 생명력을 2 높입니다.",
     "targetRule": "friendlyMinion",
     "battlecry": [
       {
         "kind": "buff",
         "target": "chosen",
-        "attack": 2,
+        "attack": 0,
         "health": 2
       }
     ]
@@ -12740,19 +12674,19 @@
     "id": "wr1_flint_diver",
     "name": "부싯돌 잠수부",
     "rarity": "common",
-    "cost": 1,
-    "attack": 1,
-    "health": 2,
+    "cost": 5,
+    "attack": 4,
+    "health": 5,
     "tribe": "murloc",
     "kind": "minion",
     "class": "neutral",
-    "description": "전투의 함성: 이미 피해를 입은 적 하수인 하나에게 피해를 1 줍니다.",
-    "targetRule": "enemyDamagedMinion",
+    "description": "전투의 함성: 적 하수인 하나에게 피해를 2 줍니다.",
+    "targetRule": "enemyMinion",
     "battlecry": [
       {
         "kind": "damage",
         "target": "chosen",
-        "amount": 1
+        "amount": 2
       }
     ]
   },
@@ -12761,17 +12695,14 @@
     "name": "돌고개 짐소",
     "rarity": "common",
     "cost": 6,
-    "attack": 6,
-    "health": 6,
+    "attack": 5,
+    "health": 8,
     "tribe": "beast",
     "kind": "minion",
     "class": "neutral",
-    "description": "죽음의 메아리: 카드를 한 장 뽑습니다.",
-    "deathrattle": [
-      {
-        "kind": "draw",
-        "amount": 1
-      }
+    "description": "도발.",
+    "keywords": [
+      "taunt"
     ]
   },
   {
@@ -12835,17 +12766,13 @@
     "rarity": "common",
     "cost": 9,
     "attack": 8,
-    "health": 10,
+    "health": 12,
     "tribe": "beast",
     "kind": "minion",
     "class": "neutral",
-    "description": "전투의 함성: 내 영웅의 생명력을 6 회복합니다.",
-    "battlecry": [
-      {
-        "kind": "heal",
-        "target": "friendlyHero",
-        "amount": 6
-      }
+    "description": "도발.",
+    "keywords": [
+      "taunt"
     ]
   },
   {
@@ -12897,9 +12824,9 @@
     "id": "wr1_glass_wing",
     "name": "유리날개 보초",
     "rarity": "epic",
-    "cost": 6,
-    "attack": 4,
-    "health": 4,
+    "cost": 3,
+    "attack": 2,
+    "health": 3,
     "tribe": "mech",
     "kind": "minion",
     "class": "neutral",
@@ -12960,16 +12887,19 @@
     "rarity": "epic",
     "cost": 6,
     "attack": 4,
-    "health": 6,
+    "health": 7,
     "tribe": "elemental",
     "kind": "minion",
     "class": "neutral",
-    "description": "죽음의 메아리: 모든 적 하수인에게 피해를 2 줍니다.",
+    "description": "도발. 죽음의 메아리: 모든 적 하수인에게 피해를 1 줍니다.",
+    "keywords": [
+      "taunt"
+    ],
     "deathrattle": [
       {
         "kind": "damage",
         "target": "enemyMinions",
-        "amount": 2
+        "amount": 1
       }
     ]
   },
