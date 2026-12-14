@@ -70,7 +70,12 @@ test('artwork fills the shared full-card frame with proportional cover fitting',
   assert.match(frame,/container-type:size/);
   assert.match(frame,/--card-art-square:min\(62cqh,max\(1px,calc\(100cqh - 55px\)\)\)/);
   assert.match(frame,/\.battle-card \.card-art\{[^}]*height:57cqh;width:100%/);
-  assert.match(art,/\.battle-card \.card-art \.painted-art\{background-size:cover;background-position:center 43%\}/);
+  assert.match(art,/\.battle-card \.card-art \.painted-art\{background-size:cover;background-position:center var\(--card-art-focus,43%\)\}/);
+  const adjusted=[...art.matchAll(/\[data-card-art-id="([^"]+)"\]/g)].map(m=>m[1]);
+  assert.equal(new Set(adjusted).size,42);
+  assert.equal(adjusted.length,42);
+  assert.match(art,/--card-art-focus:10%/);
+  assert.match(art,/--card-art-focus:22%/);
   assert.match(frame,/\.collection\.classic-collection \.battle-card\{[^}]*aspect-ratio:5\/8/);
   assert.match(frame,/\.hand-card-slot\{[^}]*aspect-ratio:5\/8/);
   assert.match(hover,/\.hover-large-card\{[^}]*aspect-ratio:var\(--full-card-ratio\)/);
