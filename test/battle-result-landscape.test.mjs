@@ -6,7 +6,8 @@ const battle=readFileSync(new URL('../apps/client/src/Battle.tsx',import.meta.ur
 test('completed battle results are a keyboard-modal and not merely a visual overlay',()=>{
   assert.match(battle,/result-window[^\n]+role="dialog" aria-modal="true" aria-label="대전 결과" tabIndex=\{-1\} ref=\{resultRef\}/);
   assert.match(battle,/const presentingResult=s\?\.phase==='finished'&&!playing&&!shattering/);
-  assert.match(battle,/querySelector<HTMLElement>\('button:not\(:disabled\)'\)/);
+  // Reward thumbnails are button elements too, but cannot be activated.
+  assert.ok(battle.includes(`dialog.querySelector<HTMLElement>('button:not(:disabled):not([aria-disabled="true"])')`));
   assert.match(battle,/onKeyDownCapture=\{resultKeys\}/);
 });
 test('results do not let Tab or Shift+Tab escape to obscured game controls',()=>{
