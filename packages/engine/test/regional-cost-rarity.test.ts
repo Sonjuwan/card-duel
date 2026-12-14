@@ -510,3 +510,25 @@ test('T230 regional deathrattle copies the opponent’s latest spell even when p
   assert.ok(state.players[0].hand.some(c=>c.cardId==='arcane_notes'));
   assert.ok(!state.players[0].hand.some(c=>c.cardId==='mirage_patrol'));
 });
+
+test('T230 first-summon health buff does not reset when its source enters mid-turn',()=>{
+  const live=new CardStore().read('v0.43.0.json').catalog;
+  let state=ready();
+  state.catalog=live;
+  state=play(state,'draft_neutral_25');
+  state.players[0].mana=10;
+  state=play(state,'wolf');
+  state=play(state,'wolf');
+  const wolf=live.wolf;
+  assert.ok(wolf.kind==='minion');
+  assert.deepEqual(state.players[0].board.slice(1).map(m=>m.health),[wolf.health+1,wolf.health]);
+
+  state=ready();
+  state.catalog=live;
+  state=play(state,'wolf');
+  state.players[0].mana=10;
+  state=play(state,'draft_neutral_25');
+  state.players[0].mana=10;
+  state=play(state,'wolf');
+  assert.equal(state.players[0].board.at(-1)?.health,wolf.health);
+});
