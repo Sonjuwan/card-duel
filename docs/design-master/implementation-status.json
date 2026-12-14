@@ -5350,6 +5350,49 @@
         "Android Chrome 및 iPhone Safari 실기",
         "정식 배포·공개 검증"
       ]
+    },
+    {
+      "id": "I275",
+      "state": "IN_PROGRESS",
+      "area": "공용 기본 카드와 571장 후보 대조",
+      "taskIds": [
+        "T217",
+        "T221",
+        "T223",
+        "T224",
+        "T225",
+        "T226",
+        "T227",
+        "T230"
+      ],
+      "decisionIds": [
+        "D489",
+        "D494",
+        "D495",
+        "D496",
+        "D497",
+        "D498",
+        "D500",
+        "D504"
+      ],
+      "observed": "2026-12-14",
+      "scope": "D489 공용 기본 11종 중 나머지 5종 추가, D497 숲길 깃발수와 여울뿔 사슴 적용, 기본 11종 원화 시안 연결 및 640 가로 덱 선택창 잘림 수정. 후보 477/571장, 지역 198/198장.",
+      "branch": "codex/t230-regional-198-playtest",
+      "sourceCommit": "070ce9bc0037a1ad85673fdca279ab4170e0b163",
+      "designCommit": "1657665",
+      "start": "c4d6e98",
+      "gameVersion": "v0.414.0",
+      "cardVersion": "v0.43.0",
+      "release": "dc89f0d2f334929aca1ee6c36ff908234f6059294ae39ce4075f99ca3f30d899",
+      "evidence": "verification/t217-basic-followup/README.md",
+      "tests": "typecheck, npm test 1256/1256, regional 57/57 included, PWA 21/21, Chromium 6/6, local v0.413.0 update and offline restore, 477 distinct decoded images",
+      "deployment": "공개 배포 보류. 정식 v0.413.0 · 카드 v0.42.0 유지.",
+      "pending": [
+        "공용 기본 13장 및 직업 81장 개별 사양",
+        "D494 원본·후속 승인별 차이와 효과 대조",
+        "지역별 배치 및 명칭·원화 검토",
+        "실기·정식 배포·공개 확인"
+      ]
     }
   ]
 }

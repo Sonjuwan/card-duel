@@ -1,0 +1,4772 @@
+[
+  {
+    "id": "recruit",
+    "name": "비늘 견습룡",
+    "path": "apps/client/src/assets/illustrations/foot-soldier.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a08fca0d62d5c7a7cb7afc5b343dee2b70ddd53f6637a92a587dc03b6fd4d4db",
+    "pixelSHA256": "070973a2991274a84b9323de983f2fe38d5b07c04e1620f557017e30b459d805",
+    "bundled": true
+  },
+  {
+    "id": "wolf",
+    "name": "회색 늑대",
+    "path": "apps/client/src/assets/illustrations/raptor.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "be4b111fd316c7613343b35464d1c6bf62fbf673d40330aadf8ee12d2e5e2307",
+    "pixelSHA256": "86cea142947d1d9f646abfe9e255f5a2a7d905e941c71b7d1564dcc594d73b51",
+    "bundled": true
+  },
+  {
+    "id": "ogre",
+    "name": "동굴 거인",
+    "path": "apps/client/src/assets/illustrations/brute.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6e10a22caee714eb0ceef462820bd00c15f27c8e2ea412a6225b6f10afd7fa18",
+    "pixelSHA256": "fe5a6c37a0ae6d1f79d10dd555db54432877330add03ef9c6e169d7ac7695a19",
+    "bundled": true
+  },
+  {
+    "id": "swift_horse",
+    "name": "해안의 습격자",
+    "path": "apps/client/src/assets/illustrations/warhorse.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c0d27b8cad234d91bd098f174fbd59eb60844031fe531339d3cdae396667c461",
+    "pixelSHA256": "64b1faa9d31249bb23e4e8c21385cab7f7ae02d2dd4d967606d994c9d0076631",
+    "bundled": true
+  },
+  {
+    "id": "archer",
+    "name": "묘지 궁수",
+    "path": "apps/client/src/assets/illustrations/archer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2a87b8a797c82612b9a4b3143930e5191003cec13d2fe5ba07243799b5923132",
+    "pixelSHA256": "7779eb017833a00c8ea12d87ff8fdac9d38f1a553e2ba51831823e43aea07504",
+    "bundled": true
+  },
+  {
+    "id": "shield_wall",
+    "name": "방패 올리기",
+    "path": "apps/client/src/assets/illustrations/shield.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8ad6d851c6407823ab2112c7411b627bb6d8847c27a6d2689f41aa3074e66a7b",
+    "pixelSHA256": "4c5dceeed49fbde99fb85edc99cd6fb3ab322892ee8c06d72c3958c0668dce2e",
+    "bundled": true
+  },
+  {
+    "id": "iron_axe",
+    "name": "이글거리는 전쟁 도끼",
+    "path": "apps/client/src/assets/illustrations/axe.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "56d6c35ea54631466d688687078459a70afe29f0a3bf361ccbc8da5c9f34ff9c",
+    "pixelSHA256": "606e6ae150bc52fc12bfc2b21827b0f597d7035715dc5ae34b06010dd91912f3",
+    "bundled": true
+  },
+  {
+    "id": "wild_arrow",
+    "name": "살상 명령",
+    "path": "apps/client/src/assets/illustrations/distinct-wild-arrow.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "01f6f09d0213603837817d188f6c6da108309af18dd231bcfd64178ae0937708",
+    "pixelSHA256": "eb1945d3129736241da7bb305ed4bceff715aa243874bf8efc69b03e78d1f993",
+    "bundled": true
+  },
+  {
+    "id": "wild_growth",
+    "name": "정신 자극",
+    "path": "apps/client/src/assets/illustrations/distinct-wild-growth.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "dd93435db29c4cf78e2a7c0a2d667b2090dc8c181cb669b910864f7cdafd127e",
+    "pixelSHA256": "16bf6b53124ca57cdea4f4ae7a0c15ff8c5a8a1d688c26eb15d86d868794dd34",
+    "bundled": true
+  },
+  {
+    "id": "soul_flame",
+    "name": "영혼의 불꽃",
+    "path": "apps/client/src/assets/illustrations/distinct-soul-flame.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f775ce855fc18ed4dab8dcaefe14619b77f976270347d26c0d05cd848e6c19ff",
+    "pixelSHA256": "366a2194b79274a3b314bd81401fae1c5ada83d24ddf0e1f17481aa96350c312",
+    "bundled": true
+  },
+  {
+    "id": "flame_sphere",
+    "name": "화염구",
+    "path": "apps/client/src/assets/illustrations/fire.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "9bd450f7c5c39563339ddc4cb7a2735d9eeadd28a10745b3fc42140529972a04",
+    "pixelSHA256": "ec950cef4ba2ac7e6793024098683cf3dbdec7af844b2731489406ade546f490",
+    "bundled": true
+  },
+  {
+    "id": "ice_shard",
+    "name": "얼음 화살",
+    "path": "apps/client/src/assets/illustrations/ice-spear.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "65fac2b3b790f9de65bd3293494186a9a4161937deb6df089baed598b1e9f7f5",
+    "pixelSHA256": "555bddf32ef0adfea5011b1ff97f48af6dcd685bb378e2556352b97199d84e73",
+    "bundled": true
+  },
+  {
+    "id": "sheep_hex",
+    "name": "변이",
+    "path": "apps/client/src/assets/illustrations/sheep.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fa9c25b5ab8b2b025d4d8f230168fe6e269b4fea2cabb54cf0f90a4fb0544a02",
+    "pixelSHA256": "c9976aeb5989f0ccc6f6f79ada5d25ffe86901fd3c55083414cc24f38d7119f9",
+    "bundled": true
+  },
+  {
+    "id": "storm_retreat",
+    "name": "혼절시키기",
+    "path": "apps/client/src/assets/illustrations/distinct-storm-retreat.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c7fd91faa311a9f0e3cf5ab7aefb653e9cbf555a8f9c102563013ba9dc9079d6",
+    "pixelSHA256": "23c1e515207732da1cb6fc58efb5d25910928e80c960904f9710593efb26fa6b",
+    "bundled": true
+  },
+  {
+    "id": "root_bloom",
+    "name": "급속 성장",
+    "path": "apps/client/src/assets/illustrations/distinct-root-bloom.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0b6c4135faf4c9b244f63ca1eadada1c861587c287a190984c5cf527f8d2a79a",
+    "pixelSHA256": "25aa2ea76fba7755c3b47da4a46081e3977fbf208160fd7bb26d13b636942ef3",
+    "bundled": true
+  },
+  {
+    "id": "light_guard",
+    "name": "보호의 손길",
+    "path": "apps/client/src/assets/illustrations/classic-light-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "eb00b88fea47babfb337cae36d685444759890b4049d57e86b3b681a24fd7ec0",
+    "pixelSHA256": "ea481146cd9a3aa5f70d2d5c83f09712cba4a84c95fcd8a742a30bf55e5724a4",
+    "bundled": true
+  },
+  {
+    "id": "battle_cry",
+    "name": "돌진",
+    "path": "apps/client/src/assets/illustrations/distinct-battle-cry.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7d865e6832084c89934a634b4f2b83f9901925c65236e2fb6b22c04331999ddd",
+    "pixelSHA256": "6c40de9418c7fedbaefa61a22ebf38904f93eb4cf4240921c9f974b8e5028a4c",
+    "bundled": true
+  },
+  {
+    "id": "war_banner",
+    "name": "공격대장",
+    "path": "apps/client/src/assets/illustrations/banner-commander.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6e57b8baca387892a9ee1345e1349875731941814cc85782a41700e7da47e826",
+    "pixelSHA256": "a2e306321c4f9fd603de1d8174ce6427ccc25aa85bdc5e99cadfe11d8fcd18a7",
+    "bundled": true
+  },
+  {
+    "id": "reef_scout",
+    "name": "멀록 약탈꾼",
+    "path": "apps/client/src/assets/illustrations/fishfolk.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "aa5c9185288b452a6db935c9fabe7b1823dc9c1dc43901b4b8abb031211a9a0a",
+    "pixelSHA256": "97b738a0ca68c226cdcccc52588e35e77d0d80736c8e3892eadbdd06f0ea3f97",
+    "bundled": true
+  },
+  {
+    "id": "reef_guard",
+    "name": "멀록 바다사냥꾼",
+    "path": "apps/client/src/assets/illustrations/distinct-reef-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "15e310dfbc66b273e6fccb472e0f310f4358ca14cc044982d8ba1150828af0ce",
+    "pixelSHA256": "971a843062d9178ed8f17ec4d4db905bf7a48daa78ea990622c6219d788fdf0a",
+    "bundled": true
+  },
+  {
+    "id": "wild_tracker",
+    "name": "굶주린 대머리수리",
+    "path": "apps/client/src/assets/illustrations/bird.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "30973663062befd2d42269c9bd9e7a5d4d83cbdecd89ed17ec5014943cfe72b5",
+    "pixelSHA256": "92d0ce70a1976c30a27b426e8c315adddf50804e1a5252d98e48255606977259",
+    "bundled": true
+  },
+  {
+    "id": "winter_field",
+    "name": "얼음 회오리",
+    "path": "apps/client/src/assets/illustrations/distinct-winter-field.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "84c5dc423d8ebae729f5fa19f57db24d687a0418740771251096988b6446263c",
+    "pixelSHA256": "aafba77085f14dde379c909f3378fc9c029d3570f842682b12511d381f0a52cd",
+    "bundled": true
+  },
+  {
+    "id": "rust_collector",
+    "name": "고철 회수기",
+    "path": "apps/client/src/assets/illustrations/slime.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "be5841f79941c8340a7260dc2c24e97f3c1255cf88b33f08783a40d8a4ea8195",
+    "pixelSHA256": "edd0e46f22af64dd5d904b91c77f570c9a55d32e50298bfb00f38ba0b03e59b2",
+    "bundled": true
+  },
+  {
+    "id": "healing_scholar",
+    "name": "북녘골 성직자",
+    "path": "apps/client/src/assets/illustrations/classic-healing-scholar.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1f7ddc50362079b9dcc43a83c3059d8579599bbccf0a959da8d221ff26ec8d5c",
+    "pixelSHA256": "700ca0e8fdc8d49499ce1bf4ef2b557552c74774fd0cdd57f1203fb69112fa89",
+    "bundled": true
+  },
+  {
+    "id": "mind_claim",
+    "name": "정신 지배",
+    "path": "apps/client/src/assets/illustrations/distinct-mind-claim.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cf1de16b3221fcbbee51120e45e5b0fbff75692e80b435a039ddbf621846d11d",
+    "pixelSHA256": "4f4918b987687b3e82b02d00afc7b321b7c94eabbbe16564ffcc8e0956130b2f",
+    "bundled": true
+  },
+  {
+    "id": "humbling_light",
+    "name": "겸손",
+    "path": "apps/client/src/assets/illustrations/classic-humbling-light.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c6282a20fae27b410900529ac1a16705286f3aec0c6928b29d7d1786db4aa4b6",
+    "pixelSHA256": "47a4b6126d67e8b506c16fc24f8be375837b09328604da778b903e641f2e2dca",
+    "bundled": true
+  },
+  {
+    "id": "wind_blessing",
+    "name": "질풍",
+    "path": "apps/client/src/assets/illustrations/classic-wind-blessing.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "20d6dc0dd084917418c5156080ca7e8f4e1ddfc46b064159014c3f81e5f642aa",
+    "pixelSHA256": "05dbde47979adfa8f552c26d9bff68031c14c798ee6855f0504e1930299b1e33",
+    "bundled": true
+  },
+  {
+    "id": "fatal_finish",
+    "name": "마무리 일격",
+    "path": "apps/client/src/assets/illustrations/distinct-fatal-finish.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e926bfb7b521d83873ab03416c2c6c8d2c5b4d616d36078b199aec2d768534b0",
+    "pixelSHA256": "412a63d210cb4e24ac72a47b441c3accd47ea9ff321e6628179edd099caa1dd6",
+    "bundled": true
+  },
+  {
+    "id": "precise_stab",
+    "name": "기습",
+    "path": "apps/client/src/assets/illustrations/distinct-precise-stab.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5289ba01eec36be8758589b85ac9aa8590d0b48f17e7c608c7c112f67add4e67",
+    "pixelSHA256": "870aae3255b0cdff12d1869b04b6b8a7d8fab1b8e4104f09bf19f385e287e4a9",
+    "bundled": true
+  },
+  {
+    "id": "weakpoint_sentence",
+    "name": "어둠의 권능: 고통",
+    "path": "apps/client/src/assets/illustrations/distinct-weakpoint-sentence.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1b1e1596f4adb7fb3e0025d018e6e8f483988a914bd16d61d52f505c7e61c861",
+    "pixelSHA256": "5463c82139655c1e91fa49d927012f6f305a4e60b7c9844cb1a4ea1ddee60a15",
+    "bundled": true
+  },
+  {
+    "id": "giant_sentence",
+    "name": "어둠의 권능: 죽음",
+    "path": "apps/client/src/assets/illustrations/distinct-giant-sentence.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8fc1ca38076edefac3492454ae75fbe212722a83e52b71642c17ab7ec420beb0",
+    "pixelSHA256": "5ea1941ffdff449a75dd6dceea8831f5002bec1765e47237822905f15a33e9ee",
+    "bundled": true
+  },
+  {
+    "id": "weapon_hone",
+    "name": "맹독",
+    "path": "apps/client/src/assets/illustrations/distinct-weapon-hone.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a760ec11c378b543a55f213a45974f19aaac1eae8f78d3ac20eeb25ffc9ca052",
+    "pixelSHA256": "892bc9362d96e2c0be0ac63013f27bea58de91ced78d95b2a1cb02d2a9f3ca90",
+    "bundled": true
+  },
+  {
+    "id": "healing_hammer",
+    "name": "용사의 진은검",
+    "path": "apps/client/src/assets/illustrations/distinct-healing-hammer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5d24805d4186dbd58d0a4cebda76fdfdcd954e6f24eb14d502a8df73761b1497",
+    "pixelSHA256": "7b4fe41c97c4b6e8a4fb001e6be184a5604d13dad0a91dd598bd9131680684f3",
+    "bundled": true
+  },
+  {
+    "id": "great_waraxe",
+    "name": "아케이나이트 도끼",
+    "path": "apps/client/src/assets/illustrations/distinct-great-waraxe.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "51c0a2f5c82b026aba3042ba93ebc3503575925f002c6dd752dc7dea814ac731",
+    "pixelSHA256": "64cdc549da64394724879e5ffd18cde4d3ca81dc8dc251aa9a29ad19201aabc2",
+    "bundled": true
+  },
+  {
+    "id": "starlight_barrage",
+    "name": "신비한 화살",
+    "path": "apps/client/src/assets/illustrations/classic-starlight-barrage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5099df9cb821a41876d8c71e3c45cf5d88daa27ab244cd855dc9df8d110ab8c2",
+    "pixelSHA256": "6eb8795acf8a795389d38f46c4809ccd27560a0f4ed71b735fa06dac8c9c22d5",
+    "bundled": true
+  },
+  {
+    "id": "mirage_patrol",
+    "name": "환영 복제",
+    "path": "apps/client/src/assets/illustrations/distinct-mirage-patrol.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5795f53f19433028cb7a1f1e760a6fb452ed486ed7b1794ee9de8bc64e3c5bb2",
+    "pixelSHA256": "7926bbcb194c752c2eb0a64bfc84f8f3c81378647dee3d8f2e307455c9ea9316",
+    "bundled": true
+  },
+  {
+    "id": "mana_burst",
+    "name": "신비한 폭발",
+    "path": "apps/client/src/assets/illustrations/arcane-missiles.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "93f5b4febc3b65c198f27c8f9cdde0c979055bd27cf38be4ae1bfd747458f919",
+    "pixelSHA256": "3d58572a84fc9e34a815400107bd7cbafd562c5aac0047c3e3442a706c849c9b",
+    "bundled": true
+  },
+  {
+    "id": "arcane_notes",
+    "name": "신비한 지능",
+    "path": "apps/client/src/assets/illustrations/book.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "9ea61f73edc03581924f30739389ca70808694ed02b26321945f5abd1051947a",
+    "pixelSHA256": "6840f401dd1a50f9bb61282e339366b59d04c7e6dda77f1522c54c15e37fd260",
+    "bundled": true
+  },
+  {
+    "id": "flame_tide",
+    "name": "불기둥",
+    "path": "apps/client/src/assets/illustrations/fire-wall.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "bc79717bb3f8add0015b92636e910ae000209b41a4d33d7fc2724f955e12f949",
+    "pixelSHA256": "1abab8aa62417136cb6a64cbcb026a53d98c6672ba8daa685d5113f698482c95",
+    "bundled": true
+  },
+  {
+    "id": "glacial_construct",
+    "name": "빙하의 수호령",
+    "path": "apps/client/src/assets/illustrations/distinct-glacial-construct.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7f347c7fb4e78b89837789ba2e6a29d823af6ac87809e98dfa817a0f7e8ea24b",
+    "pixelSHA256": "def1fb2d460eff510ff05ce06e28b0f71be443adce899d443b29f691655f454b",
+    "bundled": true
+  },
+  {
+    "id": "blade_cyclone",
+    "name": "소용돌이",
+    "path": "apps/client/src/assets/illustrations/distinct-blade-cyclone.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "9d032d8bdf3afe7465d0c20e936af4eb1a785530f1c08ebd08208701a734a2ff",
+    "pixelSHA256": "c3b2a7abc01386a13ab498762107c188a37c564e02f1f48b90282ef5804c5b86",
+    "bundled": true
+  },
+  {
+    "id": "twin_cleave",
+    "name": "회전베기",
+    "path": "apps/client/src/assets/illustrations/distinct-twin-cleave.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "88d859356e63a245f053b49fea23a4da3cb05c5314dc6b02ac22c03b462ab223",
+    "pixelSHA256": "c9e53e4472d6d8fef03865696e441069c9b0c98c0353025826cd372db9d03322",
+    "bundled": true
+  },
+  {
+    "id": "champion_strike",
+    "name": "영웅의 일격",
+    "path": "apps/client/src/assets/illustrations/distinct-champion-strike.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3c22b61f9386582342e1bbf0e94dc7542c9e7ba17048004b2627c0b5b0d58630",
+    "pixelSHA256": "f524a73fa7393aa6a8af156461bf365c004fb30384957b284709943d684833c5",
+    "bundled": true
+  },
+  {
+    "id": "charge_officer",
+    "name": "전쟁노래 사령관",
+    "path": "apps/client/src/assets/illustrations/distinct-charge-officer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b30de22b963083e17ce9b5e07300f28586341e02e89fb3ec8850b556a6e0d460",
+    "pixelSHA256": "82c65d870e7442377ace6ed57a3fa0e9a7f26986f72ab8b2dd0385811563a741",
+    "bundled": true
+  },
+  {
+    "id": "vanguard_elite",
+    "name": "망령 선봉대",
+    "path": "apps/client/src/assets/illustrations/knight-swordswoman.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a3865dd6a1424a5cdc939a0069a0a001e6a78ee6bcfd869d8ae5961c72afbc88",
+    "pixelSHA256": "d24fb36d4532e07174227d36728dc832e877e6b8b208b896f9788acd417f3163",
+    "bundled": true
+  },
+  {
+    "id": "valor_blessing",
+    "name": "힘의 축복",
+    "path": "apps/client/src/assets/illustrations/classic-valor-blessing.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "49a2e04a31c8d2c8275136a35b6b9859490ade0888147540bb0368e2448314be",
+    "pixelSHA256": "83d3c977f3692ce8ffb24efde27a737de0d0518bd9d48c1447d6fbab3b83bbc6",
+    "bundled": true
+  },
+  {
+    "id": "dawn_mace",
+    "name": "빛의 정의",
+    "path": "apps/client/src/assets/illustrations/distinct-dawn-mace.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "536a5250cc59d3116b3355c7be2b200a9ab515a2a1991a766a5c91e5be53c970",
+    "pixelSHA256": "b8449473f01c690adb3a52f6f7ce29774704a2624d20c17fe16d03dff2cc1041",
+    "bundled": true
+  },
+  {
+    "id": "restoring_ray",
+    "name": "성스러운 빛",
+    "path": "apps/client/src/assets/illustrations/classic-restoring-ray.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "34db4d174e0c2c841c39ec5b05ebef58e89e2d8c82c64edcfa90be51fa9e9e9d",
+    "pixelSHA256": "4f0101c674d8301bf6f42b09d4f39e43d01465f99c18e268878250f27008f183",
+    "bundled": true
+  },
+  {
+    "id": "judgment_hammer",
+    "name": "천벌의 망치",
+    "path": "apps/client/src/assets/illustrations/hammer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d2610da8293d857e2f2f2103247fdbf298a30bed0ca0c3f41fb67502f3b094dc",
+    "pixelSHA256": "1944df2b29f0de0449e1fa05da071d2156756518baa1ed630ec1b942adba55f8",
+    "bundled": true
+  },
+  {
+    "id": "sovereign_blessing",
+    "name": "왕의 축복",
+    "path": "apps/client/src/assets/illustrations/classic-sovereign-blessing.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f82338ba6c49456122e9eb9ae274f2913369e81cda06a9619a41c39723e738cb",
+    "pixelSHA256": "89cb2027c970f46c44c725dcf0483894e53090fdc3e7c3d045a411f975684eaf",
+    "bundled": true
+  },
+  {
+    "id": "hallowed_ground",
+    "name": "신성화",
+    "path": "apps/client/src/assets/illustrations/classic-hallowed-ground.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8db4396b0a9bddc6ad9621c8802a0f06731c97ee6fab0c3a4091e644a8801c2b",
+    "pixelSHA256": "147da75604540b801156f1b13513794220307e6355b7c7fc921bbda0cf47e3a7",
+    "bundled": true
+  },
+  {
+    "id": "crown_sentinel",
+    "name": "왕관의 수호룡",
+    "path": "apps/client/src/assets/illustrations/knight.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2549ac32f2c2bafc88f4b7db8b7df7e975a35dea56a8f442e07d94ee9f4e2414",
+    "pixelSHA256": "91f08c78e260c6b5f310c837832fa1a6818734d50b268e7ba83b4b7c7e638722",
+    "bundled": true
+  },
+  {
+    "id": "moon_spark",
+    "name": "달빛섬광",
+    "path": "apps/client/src/assets/illustrations/classic-moon-spark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5be63ebcff1f8b8a29b3e30ae4aaed0c3ce3edb59af502185912b160c7b0bd6e",
+    "pixelSHA256": "293f0af85ca9d6a3e98d5c457af205a003cf930432a62163c2b1acb48fb5fefe",
+    "bundled": true
+  },
+  {
+    "id": "thorn_claw",
+    "name": "할퀴기",
+    "path": "apps/client/src/assets/illustrations/distinct-thorn-claw.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c5ed697aa640cb002f0b862f7d2304fa554ca2d55a732be33b0eae3a16f6347f",
+    "pixelSHA256": "6ac4f64b088589e97616b68b3096af54b6d905d44f95a1e24024f50924966bc8",
+    "bundled": true
+  },
+  {
+    "id": "wild_mark",
+    "name": "야생의 징표",
+    "path": "apps/client/src/assets/illustrations/distinct-wild-mark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ae4da60378317a18c9018ccf4468f6adfb8aac4eb94330a54b923f3b9ad4fe65",
+    "pixelSHA256": "9b6a6164531c73b40fdd568c69b0af749c6366dac4229998c7494dd6011db911",
+    "bundled": true
+  },
+  {
+    "id": "verdant_touch",
+    "name": "치유의 손길",
+    "path": "apps/client/src/assets/illustrations/distinct-verdant-touch.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b868e3c453e41b48f44004a368a22b526501898b21d0ee5b372219bba0994ba6",
+    "pixelSHA256": "d7a6604e5a513c3b82f79da341a980dd6830e14057f3b841856ffb3094df2dfb",
+    "bundled": true
+  },
+  {
+    "id": "forest_roar",
+    "name": "야생의 포효",
+    "path": "apps/client/src/assets/illustrations/classic-forest-roar.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4cc14e5adc6ae7a5b76662390953df3ebf1c6a4c78db32120de43bbc66a6c0ef",
+    "pixelSHA256": "a2f1f65d5cb57ee048addf7fc9dd8ce7faa3fda49fbbdd42611cb49e2d8a4af9",
+    "bundled": true
+  },
+  {
+    "id": "raking_storm",
+    "name": "휘둘러치기",
+    "path": "apps/client/src/assets/illustrations/storm.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1da1b24113fdbba7b104fcd49680be4eb60e1f2ba7ee9686353c5ddf270ff5a4",
+    "pixelSHA256": "b75ebaa5a3fd45a3732fc1695a42066e5d6d51669de31bfded97837be8116a7b",
+    "bundled": true
+  },
+  {
+    "id": "star_fall",
+    "name": "별빛섬광",
+    "path": "apps/client/src/assets/illustrations/classic-star-fall.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cbb10e910f0e45e404a73c206d4cb76ad2e1efb2a6f6c4b7e056641357a5840b",
+    "pixelSHA256": "e12285228d37198988cb484fb0f5d38da1b8369824081aa138ee040f75a52821",
+    "bundled": true
+  },
+  {
+    "id": "ironwood_guardian",
+    "name": "무쇠껍질 수호정령",
+    "path": "apps/client/src/assets/illustrations/plant.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cba0bb808933d00f9cdd1a3b51f10443d81d3506fd5a419e841de1059042a975",
+    "pixelSHA256": "074a7450461949c1a7a77dc6215c39f0cf578ecf5f96c51d5cdffa0f0c63c80b",
+    "bundled": true
+  },
+  {
+    "id": "sacred_spark",
+    "name": "성스러운 일격",
+    "path": "apps/client/src/assets/illustrations/classic-sacred-spark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "27e172899dd021a5ef4003eac9cf3f4dbc144517281928ebf9cb708fccfdb0c9",
+    "pixelSHA256": "3120999454798877049c0161fe2e6c23e61dc1fe27874b787402e348834a5245",
+    "bundled": true
+  },
+  {
+    "id": "mental_glimpse",
+    "name": "마음의 눈",
+    "path": "apps/client/src/assets/illustrations/distinct-mental-glimpse.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cc5d6ba68cbbaaf45c70c86a13a9a7cb67a5a1eb24ab6c2fb4fedf82b44027bc",
+    "pixelSHA256": "787477c0e3e15d8228a39e88a9dd5e025b83e3c441bfd958dff0cad4f47e2232",
+    "bundled": true
+  },
+  {
+    "id": "life_barrier",
+    "name": "신의 권능: 보호막",
+    "path": "apps/client/src/assets/illustrations/distinct-life-barrier.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d7e7353be43bc04b08a5c2420d9a015ec66e616db36d567a46efbc1ea7d0fb5d",
+    "pixelSHA256": "2f32070a2084f717da9e823ba431dd5df4971e749bf81ef0795a7b1c4f29a2cb",
+    "bundled": true
+  },
+  {
+    "id": "spirit_doubling",
+    "name": "천상의 정신",
+    "path": "apps/client/src/assets/illustrations/distinct-spirit-doubling.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b37d0fabf4fd65066f72ba6a7e209f1707b0ba9e8025695c842ee1c003de6aa3",
+    "pixelSHA256": "ed793210b25e4d7006a1223f88460125483d0a65dbfd17d79393f85f2cd10f87",
+    "bundled": true
+  },
+  {
+    "id": "mind_burst",
+    "name": "정신 분열",
+    "path": "apps/client/src/assets/illustrations/distinct-mind-burst.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "458dead0d312045d3b3d84e37560db63016f83a1198b4654f9c8b52217db2029",
+    "pixelSHA256": "0475e7a3b11ae9654e2a6cfa8e4cbf84e393b1539430369536c914502e00abae",
+    "bundled": true
+  },
+  {
+    "id": "radiant_wave",
+    "name": "신성한 폭발",
+    "path": "apps/client/src/assets/illustrations/classic-radiant-wave.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "15e618ebef42fdbd0201e85f611ff65c3a523f90679e10ff2a2082dfec117a6e",
+    "pixelSHA256": "090f16616cb1cbe0d6539a549c31ea088d9552a9a98d1fd7053285f3a1cb0148",
+    "bundled": true
+  },
+  {
+    "id": "night_strike",
+    "name": "사악한 일격",
+    "path": "apps/client/src/assets/illustrations/distinct-night-strike.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e3edbd300cabb7ece08e266733968b0df7fe7aab19ce0aeb72339f5ea23da203",
+    "pixelSHA256": "b04f4891e87b66b121f69823de1880da62e0b57b2ec2ace429efd10a172e4578",
+    "bundled": true
+  },
+  {
+    "id": "needle_cut",
+    "name": "독칼",
+    "path": "apps/client/src/assets/illustrations/distinct-needle-cut.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a0f1dde09e3b5fcc9a476be521b309e84b539d7c558b86db0d13f084508a5561",
+    "pixelSHA256": "1c704de5c22145d714f478739d28eb1edabed2e4567ca6a29397c28fc2c503eb",
+    "bundled": true
+  },
+  {
+    "id": "knife_fan",
+    "name": "칼날 부채",
+    "path": "apps/client/src/assets/illustrations/distinct-knife-fan.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "10a304c7c1a0a5a7842cf7f9b9074ef2098d4a9a570d50f5bc2bddb510db8fce",
+    "pixelSHA256": "550607fae2727c5b02883592cd69884eccaa5e61587eeab0a6cdfe8391df7f5b",
+    "bundled": true
+  },
+  {
+    "id": "silent_execution",
+    "name": "암살",
+    "path": "apps/client/src/assets/illustrations/distinct-silent-execution.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b87292b2c8b52cb3bdfbc466763b3476b32f94a4ea96dbc34349b2fa464352bf",
+    "pixelSHA256": "8ea12b18c9a1f6b164d98841910da706e5720a4bc2532c04fe283e6e8937a825",
+    "bundled": true
+  },
+  {
+    "id": "shadow_rapier",
+    "name": "암살자의 검",
+    "path": "apps/client/src/assets/illustrations/dagger.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "511e63ac20090006a699948e09ef506a430cce0eb6305a65f569599c8849dd91",
+    "pixelSHA256": "14ff663bfe7df56eb2c9800efc94c1c11a2f33fdf8e4fb6964d67066560d75ac",
+    "bundled": true
+  },
+  {
+    "id": "smoke_escape",
+    "name": "소멸",
+    "path": "apps/client/src/assets/illustrations/distinct-smoke-escape.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "109c5065d0f2b44bc5b64c1a9443eb9e77cd0828141241ab371ff94749cd7656",
+    "pixelSHA256": "d2b1668a4518f0865fe744941c37eefc3651e970757fb326972f503568d99e8f",
+    "bundled": true
+  },
+  {
+    "id": "rapid_mission",
+    "name": "전력 질주",
+    "path": "apps/client/src/assets/illustrations/distinct-rapid-mission.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "03499393e261783495f883b7e00a0b9b3a87f296494f105bc8f0b3957a7bacc5",
+    "pixelSHA256": "aad0e8ae0e6c8c7924143ace694727ab00af70750515333733bb9c13f4b4dd23",
+    "bundled": true
+  },
+  {
+    "id": "ancestral_renewal",
+    "name": "선인의 치유력",
+    "path": "apps/client/src/assets/illustrations/distinct-ancestral-renewal.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4685008a4ada035b4544a54b6749efbfcd672205d6eb720d018a03959e688b0f",
+    "pixelSHA256": "691920db230f441fbcd6ee0005bfae94fa9f386b8017a59fe4eadcd50f873ebc",
+    "bundled": true
+  },
+  {
+    "id": "totem_resilience",
+    "name": "토템의 힘",
+    "path": "apps/client/src/assets/illustrations/distinct-totem-resilience.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0ed183a12308e9a48f1465124eb703534f16bfe21728eb2e572a41965f23d2a5",
+    "pixelSHA256": "e6b30f02e69b4875e11401caba20e18af1a5bfd5987dfbba3299a1c23cdf1231",
+    "bundled": true
+  },
+  {
+    "id": "frost_jolt",
+    "name": "냉기 충격",
+    "path": "apps/client/src/assets/illustrations/distinct-frost-jolt.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "eddbeeaed1e1e42f89aa5787df60e73e10fd7fe818289c172ec473da1e9b2b1e",
+    "pixelSHA256": "ae29d0417e4cd773dc27902d682c10d18de1f7692552928e83e95ffe8d37cf02",
+    "bundled": true
+  },
+  {
+    "id": "stone_edge",
+    "name": "대지의 무기",
+    "path": "apps/client/src/assets/illustrations/distinct-stone-edge.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0c1db5c55150f69aecc1d8f6ff3abf05da82f92c073b1d1ca831bd0054089554",
+    "pixelSHA256": "7fe953a7563a47efdd631c5db0836bf4a2ac475aa7e43c5a0e9d2b7e66b6db6d",
+    "bundled": true
+  },
+  {
+    "id": "ember_totem",
+    "name": "불꽃의 토템",
+    "path": "apps/client/src/assets/illustrations/totem.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2b5e92080093f75851f1e650a4f681675e6992a4862bcfbc70f5bf6ab6e4e6be",
+    "pixelSHA256": "7304480e756ef86e1dcf583aa64d844db51d7863c706f9bf1fc277b9b21293b8",
+    "bundled": true
+  },
+  {
+    "id": "toad_curse",
+    "name": "사술",
+    "path": "apps/client/src/assets/illustrations/frog.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "18fd04b2e70b01cc994ea3af17a9e3f285f3e4809c61c87f9012d1c1b0b6be36",
+    "pixelSHA256": "f0311cb03f04272c51b0b4a111db8bd03a96159890a97a1aedb3dc348185d514",
+    "bundled": true
+  },
+  {
+    "id": "wind_oracle",
+    "name": "산호의 전령",
+    "path": "apps/client/src/assets/illustrations/classic-wind-oracle.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4bf309d518f3ce94aa1da7c084ca3864a67b717b6e29e815d643592a13d9852c",
+    "pixelSHA256": "3f230fcb0737b3d73962ca9499498b9eb38ea8be8bef60d52ce2aa77da0e835c",
+    "bundled": true
+  },
+  {
+    "id": "blood_ritual",
+    "name": "피의 욕망",
+    "path": "apps/client/src/assets/illustrations/blood.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "eb8189a436a45d16efe6d8f12a96d79004851ccb1ab751137653bc6ee7c254b7",
+    "pixelSHA256": "56ae82d9cce8fc86a04d62ceaf96347adbe0f4a0df2b2ef922e2bf87c0a22b57",
+    "bundled": true
+  },
+  {
+    "id": "flame_spirit",
+    "name": "불의 정령",
+    "path": "apps/client/src/assets/illustrations/elemental-fire.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6d434a2a37f67306da1f2d6218c22f5ae70621e8df5bb04b553e37c9029ddaa3",
+    "pixelSHA256": "788b9729ce8913d6a962ba5ca38aacea713ec606e917f8807988575173ecb415",
+    "bundled": true
+  },
+  {
+    "id": "demon_pact",
+    "name": "희생의 서약",
+    "path": "apps/client/src/assets/illustrations/distinct-demon-pact.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c444fe077a47902fde0f487da9bc60a4f1687c5c19a9a867e2e9a3dbb50610f1",
+    "pixelSHA256": "d283efb8eb23a1e3cae669b1248e99ea565c04f95270c7d16815ce3f3391d343",
+    "bundled": true
+  },
+  {
+    "id": "decay_mark",
+    "name": "부패",
+    "path": "apps/client/src/assets/illustrations/distinct-decay-mark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "efe326178377ff472df3f69c7f283fac42bcb5bb35d1eaf3f9bdd8b847559a91",
+    "pixelSHA256": "3c6516e78b7fc8f9d72dffc41f566d533bcfd1e4197d5dcbb8700f954a677911",
+    "bundled": true
+  },
+  {
+    "id": "life_thread",
+    "name": "필멸의 고리",
+    "path": "apps/client/src/assets/illustrations/distinct-life-thread.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2bb808b879585e51dad7cd2b5fb514ec70ea408c798c1433e74ed52279bc2093",
+    "pixelSHA256": "dda5ff5497a4d54bb4543ebc9e67fb585ea680e5a9ab3569cbce71a3989dbeaf",
+    "bundled": true
+  },
+  {
+    "id": "void_sentinel",
+    "name": "공허방랑자",
+    "path": "apps/client/src/assets/illustrations/distinct-void-sentinel.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0ffee18299c406c920ee1eea5706ea00725fca08d594e750c1c3d282a73f878f",
+    "pixelSHA256": "1bc21a93233e6a010534b284b6aa2d1555c2ecff94d01aa9f40c50ca950a9799",
+    "bundled": true
+  },
+  {
+    "id": "tempting_fiend",
+    "name": "지옥파수견",
+    "path": "apps/client/src/assets/illustrations/demon.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b6f0f54c17b3fe52821b7a0d9b04cd12864f6abc81ee7687700e7d5bfdb7c8ac",
+    "pixelSHA256": "ea62064de4a6b2b32ca5d7f90c5fde4f906cb19d215e4ef6a813cc0ea05e9e01",
+    "bundled": true
+  },
+  {
+    "id": "life_siphon",
+    "name": "생명력 흡수",
+    "path": "apps/client/src/assets/illustrations/classic-life-siphon.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "da939a8c97edffd2d225196c6e982f1e0697fc095163d5ba069ed1261360b2e2",
+    "pixelSHA256": "9b8b75a8e3c24a54861c20ad7a076e98e16212871ec83eb66e05624e4309c3cf",
+    "bundled": true
+  },
+  {
+    "id": "shadow_lance",
+    "name": "어둠의 화살",
+    "path": "apps/client/src/assets/illustrations/shadow-curse.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "722b1a145d78e2467358d32c4d186fb4055ce6b3c9c30f924849b6badb7b18a6",
+    "pixelSHA256": "6123b8a0326a77947d09f9f079e705dd097bfcab12352d3272e6700b2b196eee",
+    "bundled": true
+  },
+  {
+    "id": "infernal_blast",
+    "name": "지옥의 불길",
+    "path": "apps/client/src/assets/illustrations/distinct-infernal-blast.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cd4466c5c426086b4248678f81dabf2f8c6b5b16483b96639e7909b3f41a39b4",
+    "pixelSHA256": "b314a505b627f4f811c82a29016851791c05ca8464d030873d8ca74fec4c5c4b",
+    "bundled": true
+  },
+  {
+    "id": "abyssal_colossus",
+    "name": "공포의 지옥불악마",
+    "path": "apps/client/src/assets/illustrations/distinct-abyssal-colossus.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "dd618ae64d283a2ca7968a66fa1ca18921db7d339b8211200514bec9f97b32af",
+    "pixelSHA256": "669a866bd2680620f0b89558954090c84fc914eea5c336d76f13eac8660fa529",
+    "bundled": true
+  },
+  {
+    "id": "prey_mark",
+    "name": "사냥꾼의 징표",
+    "path": "apps/client/src/assets/illustrations/distinct-prey-mark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "612cfa2d963695ce575c8ee63199599ccf778fe59eed6d12bd8cb230467caaee",
+    "pixelSHA256": "9ae9ad348cd8adf7d36a27a8eae1e4c578ddadad8aa369841b778e744c238a89",
+    "bundled": true
+  },
+  {
+    "id": "arcane_arrow",
+    "name": "신비한 사격",
+    "path": "apps/client/src/assets/illustrations/arrow.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c31ec3c84ffffef5a5f2ea1df21e2b24782951864cf3519a4c9d30e5736db8b7",
+    "pixelSHA256": "0a9f39f4ef7b513df8c0f944265efbc7d38fac78d4db2cc987df4d386aa90d99",
+    "bundled": true
+  },
+  {
+    "id": "forest_wolf",
+    "name": "회갈색 늑대",
+    "path": "apps/client/src/assets/illustrations/wolf.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cca7f0d7333df3da1cf8fba7d9a851fc99cd11db1329248fa18b943de42db766",
+    "pixelSHA256": "7f7a35e0f2509b6df4668ec351d4d6ef251f8ca87ef678b3b3df5516489c32e2",
+    "bundled": true
+  },
+  {
+    "id": "companion_call",
+    "name": "야생의 벗",
+    "path": "apps/client/src/assets/illustrations/beast.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e4b4e8ce561758a96b2fe92e4b310c410f81a4a5a0181040f349fa37f7121e70",
+    "pixelSHA256": "e46265ee247eef9bb9080d05a68b0d442207f257a21e1d17f18c98141fa2029d",
+    "bundled": true
+  },
+  {
+    "id": "double_volley",
+    "name": "일제 사격",
+    "path": "apps/client/src/assets/illustrations/distinct-double-volley.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4cde5eb2268a9b6c2c6d63af2336ad86250b8959e9d9d83a2df1fba5d21ab613",
+    "pixelSHA256": "6fd55f6c18b4166dd2507212a3fb14e7b123f08d59522ce4a05f0b2dbfe7fe93",
+    "bundled": true
+  },
+  {
+    "id": "beast_tamer",
+    "name": "사냥개조련사",
+    "path": "apps/client/src/assets/illustrations/distinct-beast-tamer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b162809efa4c8aac215ee54ab4f7512731807b557f75eccc2659fef2004336f3",
+    "pixelSHA256": "5072b079012b6666b6f6790d1af237c633490cd739aace2cfa42a6f9ed29eb94",
+    "bundled": true
+  },
+  {
+    "id": "tundra_beast",
+    "name": "툰드라 코뿔소",
+    "path": "apps/client/src/assets/illustrations/rhino.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d770b2e57c060ac24d5c89efe4c44cca02c615442da547be30b773c08c245af7",
+    "pixelSHA256": "669e39b8f78b5a4f1fe6236dd4a5736c3046281e8900e24224f75c23d8d2ffd9",
+    "bundled": true
+  },
+  {
+    "id": "tracking_trail",
+    "name": "추적",
+    "path": "apps/client/src/assets/illustrations/distinct-tracking-trail.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7dd63082c5b8120b98fba8a574eabc5a5720422b76590a49098ecdcafa80027b",
+    "pixelSHA256": "25fe9971e9f7fef533cfa60e0e6b2858edb98a05565b6d66aa1aeb137a431433",
+    "bundled": true
+  },
+  {
+    "id": "reef_oracle",
+    "name": "성난비늘 수련사",
+    "path": "apps/client/src/assets/illustrations/distinct-reef-oracle.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7a81c2121ea9ca94a77eed399846296da9cd45dad3a1b2483e85e103576dd998",
+    "pixelSHA256": "94fc715bef3a26e8d6cdd1999bc2118128ca3c402408a2e938a50c3e629d85e1",
+    "bundled": true
+  },
+  {
+    "id": "wild_boar",
+    "name": "돌엄니멧돼지",
+    "path": "apps/client/src/assets/illustrations/release-wild-boar.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "763575a85a206711221fc76d041c950fc605d0530002b37f8085b4923148e848",
+    "pixelSHA256": "9f6aad3e77b04b5dc74f3c2e664fe7d286c778dcca32e3a5cd57a7cad600618d",
+    "bundled": true
+  },
+  {
+    "id": "herb_doctor",
+    "name": "샘의 정령",
+    "path": "apps/client/src/assets/illustrations/classic-herb-doctor.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7bf7952376736ca95d85287347b622a3d1a3f3a71c289a6384aa2d947c7b514e",
+    "pixelSHA256": "13cc11953ab202e090fc2e49470a36d20472dc2748e5719e6f1e5a3d1fde85e1",
+    "bundled": true
+  },
+  {
+    "id": "reef_charger",
+    "name": "푸른아가미 전사",
+    "path": "apps/client/src/assets/illustrations/fishfolk-warrior.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "85b9fd579e2f54b0c101c56ee2ec3c1d4bbbcd0409c8d9eabbd9621bec94833e",
+    "pixelSHA256": "4cb79c75db1b4a868b104355f4b12e0fdd7f81edd40addc007adfbd3e57d69cf",
+    "bundled": true
+  },
+  {
+    "id": "frost_guard",
+    "name": "서리 망령",
+    "path": "apps/client/src/assets/illustrations/distinct-frost-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7208abc15acf25fedb207952ad2f1d9ab5c18755db4f654bf4e60044aaf62dbb",
+    "pixelSHA256": "a1035b88055d2ae53af78bb4fcbe219f155944c9fe28f6848226e084c023dee9",
+    "bundled": true
+  },
+  {
+    "id": "earth_mage",
+    "name": "대지의 불꽃",
+    "path": "apps/client/src/assets/illustrations/classic-earth-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e53014486f4d68f2f12249d6aee71ce5290a5d9d6927ae1aacbe65a188fe8deb",
+    "pixelSHA256": "3a31ee4c5ec4be2bfa7b5aa809b4e37e76274d373ca14c58cfe01904ef0025ef",
+    "bundled": true
+  },
+  {
+    "id": "junior_inventor",
+    "name": "풋내기 기술자",
+    "path": "apps/client/src/assets/illustrations/dwarf-tinkerer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "200bea1bcc68e063855949f9eeca8d1dd5386dd63439a5cf55a467bc856d55c5",
+    "pixelSHA256": "e3a06f9d046c0dec1b9861c3bb133ea062c095877105667e83d25922cd80c190",
+    "bundled": true
+  },
+  {
+    "id": "river_lizard",
+    "name": "강의 도마뱀",
+    "path": "apps/client/src/assets/illustrations/crocodile.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2c86e1e33bdd3f6d194ac6ac97758b2eb52d8487bf341bcb0a66bf3d8f160534",
+    "pixelSHA256": "34a7acae3640c1825c7f0fc47c7e106b1da4d2f4f5233354ae5be568264430b6",
+    "bundled": true
+  },
+  {
+    "id": "tower_mage",
+    "name": "그물추 투척병",
+    "path": "apps/client/src/assets/illustrations/classic-tower-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "eea4ccadb98e92833565e143d1f19cb333753f2ae353dda612331a24638dc8dc",
+    "pixelSHA256": "f6ff496997444e100da0af4873e066fecaf0b3f5d0b73c706c76d7558bccd48b",
+    "bundled": true
+  },
+  {
+    "id": "mountain_rifleman",
+    "name": "산악 비룡",
+    "path": "apps/client/src/assets/illustrations/archer-falcon.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a9fcab409544477d51ac5a83931e57d523cedf371739709df50d88bdf7282227",
+    "pixelSHA256": "c4a54b9db911968801070ea948d050d49775577b3135d42710f44739764a4fa3",
+    "bundled": true
+  },
+  {
+    "id": "iron_bear",
+    "name": "무쇠가죽 불곰",
+    "path": "apps/client/src/assets/illustrations/release-iron-bear.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "820834b2b24f041f1505e25b3f4eecc90d39f3ac0b0f92af6a0fbd71952bff1d",
+    "pixelSHA256": "7b8394ef68a8b97e90876a5e19fc2d69701043f2d57b5ccf5f1058ccab0fc02c",
+    "bundled": true
+  },
+  {
+    "id": "lava_rager",
+    "name": "용암 정령",
+    "path": "apps/client/src/assets/illustrations/brute-lava.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "612deae7e6b5d0e7eebdc17e5a5189573f7ccab34bac3c69eb4cf0b3d09aa9f5",
+    "pixelSHA256": "8ed7018b083178695ea9770ef9feef8249a5672f29e010f6ee408258b8b32877",
+    "bundled": true
+  },
+  {
+    "id": "boar_trapper",
+    "name": "가시덩굴 사냥꾼",
+    "path": "apps/client/src/assets/illustrations/distinct-boar-trapper.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a9e4ae24ddf8e4d58b8ae4f20a1eaa84d4011fba27d7ac58a38fe06202c2423f",
+    "pixelSHA256": "b55f3b455da5cccfe18bfee70b5ca254eb020ad25f535107c28fa8f5bc4ba8db",
+    "bundled": true
+  },
+  {
+    "id": "dawn_cleric",
+    "name": "무너진 태양 성직자",
+    "path": "apps/client/src/assets/illustrations/classic-dawn-cleric.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "06226161af5e40b7eb3faf94f1441608a77b21cdcb31afa9508bfe7f915e2c21",
+    "pixelSHA256": "c04c9f9fbdebd2f15c4fb78f4c35680283474a9f0df53b59dc89431a5303563e",
+    "bundled": true
+  },
+  {
+    "id": "silver_gorilla",
+    "name": "룬등 돌격고릴라",
+    "path": "apps/client/src/assets/illustrations/ape.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "07b9512316445b4e2f877582835c354d967d0edee2c665f97f78590ba1665c35",
+    "pixelSHA256": "4154a5352f13e5642887076b1bc6d19b4dada27ccffefc735f1f934c5512c112",
+    "bundled": true
+  },
+  {
+    "id": "snow_brute",
+    "name": "설산 정령",
+    "path": "apps/client/src/assets/illustrations/brute-frost.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d2518295b7d7f6008d80b376f8b5bfa904467f497781697e30234c75fd1f5a3b",
+    "pixelSHA256": "9a47245e00a5bb7242edd859d9435e3cf2802d10ed5fe278db0158a53845e99f",
+    "bundled": true
+  },
+  {
+    "id": "clockwork_smith",
+    "name": "기계용 정비사",
+    "path": "apps/client/src/assets/illustrations/distinct-clockwork-smith.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "39341c4073c43ca7e8d7eb5a364e68eb0b26cd7811e65b2f239ef8eff0f35811",
+    "pixelSHA256": "5744a4c415bbf154add3dad99dc37f097e0a8ac06a2a808b4c8557b0f46f2411",
+    "bundled": true
+  },
+  {
+    "id": "senior_inventor",
+    "name": "노움 발명가",
+    "path": "apps/client/src/assets/illustrations/distinct-senior-inventor.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b4b0ef5ec2eaeb5ee81eefeb16b7eea2aa0e41478edb0ce28864926bdfa6e042",
+    "pixelSHA256": "bd096b0854749dd4d16b931b70d08b1a52589324a11f357e0470ca688c6c8937",
+    "bundled": true
+  },
+  {
+    "id": "oasis_turtle",
+    "name": "오아시스 무쇠턱거북",
+    "path": "apps/client/src/assets/illustrations/turtle.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "027f2214f5c14d09b9540ca12e3875e4575e6b120b6993c6f87fb7a843a3baf5",
+    "pixelSHA256": "19d3ca0d6ed0bf8e0936e2339940ec5ec64f6dcf95208b93f5551d4032494a2a",
+    "bundled": true
+  },
+  {
+    "id": "cave_mage",
+    "name": "오우거 마법사",
+    "path": "apps/client/src/assets/illustrations/distinct-cave-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a29683955cbd5d6ad55fe02c6ce347844a01c2f3fac662aee095125b542f1cf9",
+    "pixelSHA256": "169d5558873672a4ae94a551b278562fa343631ee184707cd2c4043eb9fc2a6a",
+    "bundled": true
+  },
+  {
+    "id": "citadel_guard",
+    "name": "센진 방패대가",
+    "path": "apps/client/src/assets/illustrations/distinct-citadel-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c23be8cc6bcd5f4dbac07bf84e60ac28ae442d60cf2dffd73d1cac60fb8c21d8",
+    "pixelSHA256": "b0a8ca8941f47494d2180214e91d1b87523799646094aa58847a72803bf358e8",
+    "bundled": true
+  },
+  {
+    "id": "citadel_knight",
+    "name": "망령 기사",
+    "path": "apps/client/src/assets/illustrations/knight-rider.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "52346e0052d4cd79f3917d6dd7677f68fcdfd9f0323225bece15ffe61a794547",
+    "pixelSHA256": "1af724e708d366fd8ddb479f6f62bb5432f062585551761f04fe28fc7f1586d6",
+    "bundled": true
+  },
+  {
+    "id": "port_guard",
+    "name": "항구의 방패 선원",
+    "path": "apps/client/src/assets/illustrations/distinct-port-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b7fcae8f24bbf5bf86e24c491fb5cef2067d0a2a0f17b1ba862b941e21de3747",
+    "pixelSHA256": "17fb4c5f36bc590c0cb3986265dc7dff339f2058930af995cedc9879c7d1cf60",
+    "bundled": true
+  },
+  {
+    "id": "moon_healer",
+    "name": "어둠비늘 치유사",
+    "path": "apps/client/src/assets/illustrations/classic-moon-healer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "03d546ce47fdd6199951ebadc89a618efb5df350c72dd5e652deaaf636bda950",
+    "pixelSHA256": "cc9a73005e297ccef7842cf6d29ace7d8fb59fcc1822b52df60d8f6f882bb210",
+    "bundled": true
+  },
+  {
+    "id": "frost_commander",
+    "name": "서리늑대 전쟁군주",
+    "path": "apps/client/src/assets/illustrations/frost-commander.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "bedba368525245ce3a0f9fdac91fe716c5f9879649946f58c9679f662102b6be",
+    "pixelSHA256": "318dff505f7b7675ec24570be8e413c9f0e74b238631e13edb04206c9d6d57c5",
+    "bundled": true
+  },
+  {
+    "id": "arena_berserker",
+    "name": "구루바시 광전사",
+    "path": "apps/client/src/assets/illustrations/distinct-arena-berserker.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "78d6847b1e889a12aa56eed2e01e0bde96768717ad38cdfa0db9ca5484526c5a",
+    "pixelSHA256": "79bc22a7cdad810a902aeb3554837cdc50c43bbd7da5f42659681072484d58d9",
+    "bundled": true
+  },
+  {
+    "id": "shadow_blade",
+    "name": "묘역의 칼잡이",
+    "path": "apps/client/src/assets/illustrations/distinct-shadow-blade.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cf7a3fdf75afbe0ad13706c8c766192668bc4de51ed469e675a062dc98e10424",
+    "pixelSHA256": "3c44cfc78bbdacb353c4ab6c3ab4f62902f4abedd23413de0ee357d40f11291e",
+    "bundled": true
+  },
+  {
+    "id": "peak_commando",
+    "name": "고산의 화염룡",
+    "path": "apps/client/src/assets/illustrations/distinct-peak-commando.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a31c61dea8b5681f3c8dc6b59d1ebe7d5cdb90f474d8641093a8b871adf2ce61",
+    "pixelSHA256": "d5e22dbe1bb3cb7108a5ff86668fdec1a6b906c309f58b713856539608224b32",
+    "bundled": true
+  },
+  {
+    "id": "high_mage",
+    "name": "대마법사",
+    "path": "apps/client/src/assets/illustrations/classic-high-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "639d6b548e907a44907ccc1c304c5f825af436ab6758f359151e4e72adeb6e56",
+    "pixelSHA256": "863b1c48ef74354ee16aa0e1d9d59f2702270905bf4f3fe1f6f19c0c75baf9d1",
+    "bundled": true
+  },
+  {
+    "id": "arena_master",
+    "name": "묘역의 투사",
+    "path": "apps/client/src/assets/illustrations/gladiator.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a965380a00c4bb933b44d80b19153eeaaa3b8e9c435480d9fa4ddec85138f78b",
+    "pixelSHA256": "3f363fd2fd8745d0a61e6eafc6452136a03d7c494dd6d9e5ec188c37ac74ad19",
+    "bundled": true
+  },
+  {
+    "id": "rocket_raider",
+    "name": "못 말리는 로켓병",
+    "path": "apps/client/src/assets/illustrations/rocket-pilot.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8ed06f49015d06a43ed78b41d005a8f3c7f9aeac19de8b20318267311091cec2",
+    "pixelSHA256": "82d9768377697356daca3355c5023a868b9ce36abde90f1d07b1e5e25e3703cc",
+    "bundled": true
+  },
+  {
+    "id": "core_hound",
+    "name": "심장부 사냥개",
+    "path": "apps/client/src/assets/illustrations/distinct-core-hound.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "98c2b919890178619fff8cdca9d063918533ddcd14bb8a03820594b9ff8ccfc3",
+    "pixelSHA256": "2e970806e42cc54cfc5999a2bd8bd87d9d3d746af27a387330b13ff0ea5b8927",
+    "bundled": true
+  },
+  {
+    "id": "citadel_champion",
+    "name": "스톰윈드 용사",
+    "path": "apps/client/src/assets/illustrations/distinct-citadel-champion.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "35a8e8708b646db0b5fc5233cfce8d88816d10446df7a7e6e7730811cdbec275",
+    "pixelSHA256": "0084f1e78847ea2671411c1a9b35adbbf29d09763d7e10e44d099db830a845aa",
+    "bundled": true
+  },
+  {
+    "id": "war_construct",
+    "name": "전쟁 골렘",
+    "path": "apps/client/src/assets/illustrations/golem.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "067f0d8d00341989c3f627a879e12fdcbec04d5b60cd688190b6a2c6898f11d0",
+    "pixelSHA256": "be202d7f2c521a650c579bf705a5682cdb8e5821257abfda4b1817ac39b92960",
+    "bundled": true
+  },
+  {
+    "id": "crystal_sentinel",
+    "name": "서리유리 수호병",
+    "path": "apps/client/src/assets/illustrations/knight-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b88c94c57dbc97e695163dd462e6ab5184dabe6c34ddc9b9cbfe8049f1bf5f7c",
+    "pixelSHA256": "713f7d2f94d783bef70d7fbd3978f2b740c5813b41e86f28bcf352f57be0f064",
+    "bundled": true
+  },
+  {
+    "id": "night_cat",
+    "name": "늑대인간 침투요원",
+    "path": "apps/client/src/assets/illustrations/classic-night-cat.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "132bb38e804b19794e6ee5d2f5388c425a1bba8d2f1406291e1ab417f383c19d",
+    "pixelSHA256": "0654a350d7087210db3bc7930c2fdeafc3623cb092a9e44d5b8dc8a17dae36d5",
+    "bundled": true
+  },
+  {
+    "id": "venom_snake",
+    "name": "황제 코브라",
+    "path": "apps/client/src/assets/illustrations/snake.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fe78de55cc524e85f900b15e6629d029a1435d97190ee21d7fac196ae62a7595",
+    "pixelSHA256": "923654a29104ace810bb06308a6a016f64bdde5f860de702cc10b8378dc1e849",
+    "bundled": true
+  },
+  {
+    "id": "field_medic",
+    "name": "균열가의 치료사",
+    "path": "apps/client/src/assets/illustrations/classic-field-medic.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f8691a665d38e5dd2a1c40fe196b4525a6ece7937eac95bfa5f808e52cabfcfa",
+    "pixelSHA256": "4f58de527d81a924da0dde6c736eb3f2fec437e8f651ea092e68753eaa0b5560",
+    "bundled": true
+  },
+  {
+    "id": "courier",
+    "name": "망자의 수집가",
+    "path": "apps/client/src/assets/illustrations/distinct-courier.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "db6bddb558585af22fe942d2409209c8043fd1efa08c8d0d517b8af75ef1da1d",
+    "pixelSHA256": "b8a32d2bca4feac9db23df2fd2808035b03e3b5e0d57f10cff5d4789c1641f58",
+    "bundled": true
+  },
+  {
+    "id": "tripwire",
+    "name": "저격",
+    "path": "apps/client/src/assets/illustrations/trap.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "755c1b16f621be4c3d851e6dbc66c4098b99cd71c989727b5b2fa116b5e7b31d",
+    "pixelSHA256": "0f9021b63d602fc2143551df8a5bf051a4fa7296700d8348aecf2a7a6851a311",
+    "bundled": true
+  },
+  {
+    "id": "forest_blessing",
+    "name": "야생의 힘",
+    "path": "apps/client/src/assets/illustrations/nature.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5330c97c0fc731f27a4ca81c73f36b799c450508a4a608b0e4378704e2ca5fdd",
+    "pixelSHA256": "246508b2eea9388dceabc3d051d0f6afb3a5695ee1ad0a75243700026df7a85e",
+    "bundled": true
+  },
+  {
+    "id": "imp_scout",
+    "name": "화염 임프",
+    "path": "apps/client/src/assets/illustrations/demon-green.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "162cdc47bf505a555d53ca49f95a537ce949b865c7c618461a9ec19ec5c426c5",
+    "pixelSHA256": "e4f20b182e0acf1b2a56515c86acfd8e8fe44bddfe54cb57606d66ab4cc189d5",
+    "bundled": true
+  },
+  {
+    "id": "arcane_barrier",
+    "name": "마법 차단",
+    "path": "apps/client/src/assets/illustrations/shield-barrier.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "215529cfad80ac1b4e39ccb0115fc7d46eb8db90571ed195ce37044ec87ad2a2",
+    "pixelSHA256": "d203474f5cebe5fd344033e1acf39cc2992a6b9fe0595bf227b715c0bdb2ae95",
+    "bundled": true
+  },
+  {
+    "id": "silencing_rune",
+    "name": "침묵",
+    "path": "apps/client/src/assets/illustrations/distinct-silencing-rune.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7c470322f11ce39750a062791063550643c74801d3394eae626c7859cb121600",
+    "pixelSHA256": "cf5694016f3646fa5a6900054e26e0717dea2a6f6d6000ca323d8666aec1d53d",
+    "bundled": true
+  },
+  {
+    "id": "twin_strike",
+    "name": "절개",
+    "path": "apps/client/src/assets/illustrations/distinct-twin-strike.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c2b80cf33d06ffbeb75423b2f5d85c5d51b673ac1773d3dab5e9c1a9b681e4cc",
+    "pixelSHA256": "9a3248be365ae61dd507d6715eecd1f12feaf9d4feba22fe2ddc2b5430a7bb17",
+    "bundled": true
+  },
+  {
+    "id": "lightning_debt",
+    "name": "번개 화살",
+    "path": "apps/client/src/assets/illustrations/lightning.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a6c730d61158dab0ee7b5e83cd8c6ef23f84583930cce333864c21e9498da1dc",
+    "pixelSHA256": "a70d3d2e5503e414f6489a11e6dfdb8d53ce8136c55f15ebafa41d2379ac7d88",
+    "bundled": true
+  },
+  {
+    "id": "banner_captain",
+    "name": "망루의 삼열대장",
+    "path": "apps/client/src/assets/illustrations/distinct-banner-captain.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b688ea8a6609d0e0b1abb3c5f30335ee6f80c209a48ade7fefb86ae379599513",
+    "pixelSHA256": "79cf5b45c538593eb8a759729c914c90ef0d5924a5b40db21f3e781035393b88",
+    "bundled": true
+  },
+  {
+    "id": "pack_wolf",
+    "name": "광포한 늑대 우두머리",
+    "path": "apps/client/src/assets/illustrations/distinct-pack-wolf.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "beae915ef98431b2fb5b08011f483811f55a2c9b30834f9fca7c6487acbafd07",
+    "pixelSHA256": "d5ae5e2cf3653a15ac2c56b9c37e003c958976af0eb74778a20076039e6244be",
+    "bundled": true
+  },
+  {
+    "id": "battle_watcher",
+    "name": "굶주린 식인 구울",
+    "path": "apps/client/src/assets/illustrations/undead.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "98141696474183446d80cc7d5a42bca6a8c1179aa1172007f46e221ddfb05398",
+    "pixelSHA256": "2a73f1dd32c77feffa94ba6ee9fb4bdc4136615bdd5720cf777f82975ae229cd",
+    "bundled": true
+  },
+  {
+    "id": "blood_veteran",
+    "name": "방어구 제작자",
+    "path": "apps/client/src/assets/illustrations/distinct-blood-veteran.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "79f33d88d8b338b69b8fa552f719668bf763870d8c7467fdca832999ffb8a857",
+    "pixelSHA256": "8b24aa3b917c54c4c3a7e2a7540aad8915d53be52be93ebc133ca29c1b88cb86",
+    "bundled": true
+  },
+  {
+    "id": "thunderstorm",
+    "name": "번개 폭풍",
+    "path": "apps/client/src/assets/illustrations/distinct-thunderstorm.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2250ac33178fb66004208d0b316cee34aee6e5d9459edd2c96a06337ee5196d2",
+    "pixelSHA256": "fa052d8efaca353582d1a78f67c46a86229be5701b33a1886aa631a6baba2f78",
+    "bundled": true
+  },
+  {
+    "id": "shadow_duelist",
+    "name": "SI:7 요원",
+    "path": "apps/client/src/assets/illustrations/rogue.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "01d0fd14ded655f10f673c313a8c7e667ffdd2459f51dcd478b6623f40b1b7aa",
+    "pixelSHA256": "d504c7abf269d2fb608d8eebbd9ee0c4026599bfe89c93d1be329cf8ed906d04",
+    "bundled": true
+  },
+  {
+    "id": "fire_trap",
+    "name": "폭발의 덫",
+    "path": "apps/client/src/assets/illustrations/distinct-fire-trap.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a94e391971fe730903cd014c361c36ef7e530bb6ab527409a96753c40c6cf8da",
+    "pixelSHA256": "6e0be8776a604917e4923791023a60d15349e58b316b4c33d77effb61cab7354",
+    "bundled": true
+  },
+  {
+    "id": "nature_wave",
+    "name": "별똥별",
+    "path": "apps/client/src/assets/illustrations/classic-nature-wave.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ed67a8226d854b2f464e08d52d87465b889bf8ea2055325a86cd78176018fd40",
+    "pixelSHA256": "fa8736abe6a61d804b19668f29255b3fe9ff05bb91a9fef21ba5591ccc970fe0",
+    "bundled": true
+  },
+  {
+    "id": "nature_choice",
+    "name": "천벌",
+    "path": "apps/client/src/assets/illustrations/nature-gem.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "98916fa8426ccc9d033a097206c4e96d63c842d32b8fff78511d5607817edfb1",
+    "pixelSHA256": "739a4753a627ef01b643bfb0e3c0cc2312467808b612c8a95435f9e819fc538d",
+    "bundled": true
+  },
+  {
+    "id": "ancient_warden",
+    "name": "숲의 수호령",
+    "path": "apps/client/src/assets/illustrations/distinct-ancient-warden.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "448552d71f015e169bb558434c71ed5f0c165186efff8400d055c70e998ff7ed",
+    "pixelSHA256": "f1a4f2ba4cc2637e3b90edaed0867ebc149bca3de81c22bda6403cf1aa512013",
+    "bundled": true
+  },
+  {
+    "id": "grove_choice",
+    "name": "자연의 징표",
+    "path": "apps/client/src/assets/illustrations/distinct-grove-choice.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5050bc29472e57277dcbe9ee86f300c448644574b2efaeb46affb28f2e74f584",
+    "pixelSHA256": "96e7921142b1c8e72c752bd3533a0d69df5602bdcf92f9f1a8a548dc777a3d50",
+    "bundled": true
+  },
+  {
+    "id": "thought_echo",
+    "name": "생각 훔치기",
+    "path": "apps/client/src/assets/illustrations/distinct-thought-echo.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "46bb3bdc8179156312ec6c0ce6c4c23446300f9ead6c2bc4e77c8ac0cf5b7256",
+    "pixelSHA256": "3e6354081bc5bac13f4805f6708be6b72b4b42658bace4f216142c298260a5c2",
+    "bundled": true
+  },
+  {
+    "id": "final_stand",
+    "name": "지휘의 외침",
+    "path": "apps/client/src/assets/illustrations/distinct-final-stand.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f23bf4eca751c5b946d196fa6f3257cee2caa07e34a046068fa80ec84ac7fa78",
+    "pixelSHA256": "cf784bda572f1d32ee389532433efc293daf871d3d07eb2ed18a22a318388737",
+    "bundled": true
+  },
+  {
+    "id": "scarred_rager",
+    "name": "상처눈 광전사",
+    "path": "apps/client/src/assets/illustrations/brute-troll.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "aadad8a8eaad9fc7bd68a7a8920a611ab0e084def48dd5db1700fa7d26ee65a6",
+    "pixelSHA256": "730fa3333ec8ce1bcb1f00bc6ff026c314258f26278375db7fe041295b10ef95",
+    "bundled": true
+  },
+  {
+    "id": "spell_tutor",
+    "name": "마술사의 수습생",
+    "path": "apps/client/src/assets/illustrations/classic-spell-tutor.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e7919626e736ccbfa56170686bcd16fb1bc9ef429b466f021ae13a3c4efa01fd",
+    "pixelSHA256": "57d37696db1bffee80a4a473af1cfd736de82d5a6a1faf75bde5bd9aa54ace29",
+    "bundled": true
+  },
+  {
+    "id": "tax_collector",
+    "name": "마나 망령",
+    "path": "apps/client/src/assets/illustrations/spirit.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d18c977e8c10360ced632668b507791ec1efe72f9f022d43156d759e6987ea12",
+    "pixelSHA256": "d6f118bdc861a743ccdf83ee700e6e73857403f47c856512bb2ef1a0d9da0827",
+    "bundled": true
+  },
+  {
+    "id": "blade_raider",
+    "name": "공포의 해적",
+    "path": "apps/client/src/assets/illustrations/distinct-blade-raider.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5acbf9d8c188fc02305f9f893386ecf6e5bcfa8a86fb4d4c117e70d5cd368131",
+    "pixelSHA256": "4aeaf140fba8a75f084597b46d90c2f96cca5df80e08feff8e8091319b02a034",
+    "bundled": true
+  },
+  {
+    "id": "hunter_bow",
+    "name": "독수리뿔 장궁",
+    "path": "apps/client/src/assets/illustrations/bow.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5527109f3b5c4c0f57805fdeebdc9db91f08123056eb613ee177087339e59443",
+    "pixelSHA256": "ef3141f8d927db4255bc92696747ca0a24a552cc6528240a96c75e206a8c97d5",
+    "bundled": true
+  },
+  {
+    "id": "storm_mace",
+    "name": "폭풍으로 벼려낸 도끼",
+    "path": "apps/client/src/assets/illustrations/distinct-storm-mace.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "bbf674e9dc40f5334957640163588595514d295995ae8976327a49ec84a83c59",
+    "pixelSHA256": "96adf2e977cc059192d2837db26d5a5efe8953c9d971cf30fb3fd0d20a36ccef",
+    "bundled": true
+  },
+  {
+    "id": "ambush_dagger",
+    "name": "전멸의 비수",
+    "path": "apps/client/src/assets/illustrations/distinct-ambush-dagger.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "9e3ba95e2e1455f94d988372dd5688ca279ec99e0b7c000e7e5704369136e809",
+    "pixelSHA256": "37ebd858615edd293511e5fd6675b911f423fdcb4103e790b92d44eebf4b181d",
+    "bundled": true
+  },
+  {
+    "id": "chaos_bomber",
+    "name": "수몰창고 발파공",
+    "path": "apps/client/src/assets/illustrations/goblin-bomber.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d4fe979225c48180cc19e0674ca9aa65ae6b5c2ef786fc30cbfc2d23539096d4",
+    "pixelSHA256": "fe9b34dc116b6cf663c81410d3585fc7b22adf47a50772d3d51124dfbafb96b6",
+    "bundled": true
+  },
+  {
+    "id": "test_of_steel",
+    "name": "격돌",
+    "path": "apps/client/src/assets/illustrations/distinct-test-of-steel.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a739f90d876dec751c66f57abe4307f8ed2e5190460c3957a76b5e0c4ee40dfb",
+    "pixelSHA256": "0a9c02cabacc32c2c61549b776cbeef7fbd89596b9fb973f26ebcda10b5b59ab",
+    "bundled": true
+  },
+  {
+    "id": "shadow_lease",
+    "name": "암흑의 광기",
+    "path": "apps/client/src/assets/illustrations/shadow.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e04627a062d2c7538a0ba00ec313e9af8a709903924df61f7e97d7d3f2cd091f",
+    "pixelSHA256": "dcc06bbaddd715e7a1f9b466cf9f99600606eeb6ee2bb5f192022669cf860540",
+    "bundled": true
+  },
+  {
+    "id": "crowd_recruiter",
+    "name": "폐촌의 신호 조작공",
+    "path": "apps/client/src/assets/illustrations/classic-crowd-recruiter.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f5f0515a82d6956e99d610612d076e41e48667ed755c7270f12fa4c5317f6ec5",
+    "pixelSHA256": "1e118d244d7341b72511c84a94260fd5112e84a7455dcfd41b1d6853d516af49",
+    "bundled": true
+  },
+  {
+    "id": "hidden_arrow",
+    "name": "치명적인 사격",
+    "path": "apps/client/src/assets/illustrations/distinct-hidden-arrow.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f924d29f677b51c261fafb270e52cce60669b0a1d8e6f244dcd6407493728b9d",
+    "pixelSHA256": "047a71c0c4ef0250461fb0fe44d28d36354cc5ea5aca3ac52a7a639a7459c586",
+    "bundled": true
+  },
+  {
+    "id": "inner_wrath",
+    "name": "내면의 분노",
+    "path": "apps/client/src/assets/illustrations/distinct-inner-wrath.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fb828dbad19e95793d9537c4f493e5ba4ccb6e646456039b922312c33786fb4e",
+    "pixelSHA256": "0f4c80a8cf9742d6a679856ca01402943edebf55a5c26f910250e1f01c07fd83",
+    "bundled": true
+  },
+  {
+    "id": "battle_frenzy",
+    "name": "광란",
+    "path": "apps/client/src/assets/illustrations/distinct-battle-frenzy.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a88dfca866eace35bd522de2af2d3c74c2284883df676d06f080b55e7b4c1eb2",
+    "pixelSHA256": "504ccc21dd2521c5915cb235fd9f65512ad773872e5aa024f6c1a43ed2b87612",
+    "bundled": true
+  },
+  {
+    "id": "battle_rage",
+    "name": "전투 격노",
+    "path": "apps/client/src/assets/illustrations/distinct-battle-rage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "88adf24e1cace9735dec5596099dec84490a121e88092aa15d251af29bea8d76",
+    "pixelSHA256": "4a0e0d0c2b49fe7a024fe7542e7965006565714825c640c6e4771efd50c403c4",
+    "bundled": true
+  },
+  {
+    "id": "harsh_overseer",
+    "name": "갑판 감독관",
+    "path": "apps/client/src/assets/illustrations/distinct-harsh-overseer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "42cd263901d368549536f8dbfa1fc8cbb7880499cce5b0643a7c355f301ee59f",
+    "pixelSHA256": "91577831373919cb8c1f4cb4107c18423daa5237c0884775cadb68a483d39fb7",
+    "bundled": true
+  },
+  {
+    "id": "war_smith",
+    "name": "함선 대장장이",
+    "path": "apps/client/src/assets/illustrations/distinct-war-smith.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ec8512eec2bfaa1c8085f5b865ab90e3d4a2f3842339e85b274367f7e3cc678f",
+    "pixelSHA256": "788ec5bc21c551821708a97f9e6a5d261d28dde32b37229a943150ffc5b5023e",
+    "bundled": true
+  },
+  {
+    "id": "frenzy_fighter",
+    "name": "거품 무는 광전사",
+    "path": "apps/client/src/assets/illustrations/distinct-frenzy-fighter.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "932df386f7f362a761196a0e34edae724e9e619cda5a3242b661f079c9a2bc6b",
+    "pixelSHA256": "9a41a3985890805d6c7a2cf10cfa4ac1e29bf042865e2b86702cebc7818ac466",
+    "bundled": true
+  },
+  {
+    "id": "mortal_blow",
+    "name": "필사의 일격",
+    "path": "apps/client/src/assets/illustrations/sword-dark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8799126d134990c96fc9ad4bfc0fe380543d596768a75ca49c69882ebb5c5491",
+    "pixelSHA256": "425611a7c6679d9f75cac2a934eb79ca693f237e6007504aee07c0ecdf0accbe",
+    "bundled": true
+  },
+  {
+    "id": "weapon_upgrade",
+    "name": "강화!",
+    "path": "apps/client/src/assets/illustrations/sword.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b2c27ad65863b86291f66cac506ae72ddafe2f10cef2e76670e59680758a270e",
+    "pixelSHA256": "b1074c4c697fc91760f57c7f2eebfe0d1445ae4c0cd9b1eeec9a97a6da8844bc",
+    "bundled": true
+  },
+  {
+    "id": "return_to_earth",
+    "name": "자연화",
+    "path": "apps/client/src/assets/illustrations/distinct-return-to-earth.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f51b3383cb44176d827a9ada569d19c6c480726b3ba9415fef582f196366644a",
+    "pixelSHA256": "119bc07cbd7f6a20483baab36218a57fbbd9a1247f7db32c749f6aa7b05fb4c8",
+    "bundled": true
+  },
+  {
+    "id": "forest_soul",
+    "name": "숲의 영혼",
+    "path": "apps/client/src/assets/illustrations/distinct-forest-soul.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fa16fe6732846d487ccc6f0674a65adb9514be6e67047f6cbf203b1c9dbf27f6",
+    "pixelSHA256": "db87df217332150ec78292c65f26ba313a0f34c1a5e4c17ecd7ffbcd4267586c",
+    "bundled": true
+  },
+  {
+    "id": "shape_guardian",
+    "name": "발톱의 드루이드",
+    "path": "apps/client/src/assets/illustrations/distinct-shape-guardian.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e1d934a2995082ea6392e13e7f42e0f5f60081737b7f04c384406d3cface12ea",
+    "pixelSHA256": "30b50888c9ce6957c18446fda64ed8ba04385bf6c51c9036a159d97b3b0a8888",
+    "bundled": true
+  },
+  {
+    "id": "wild_surge",
+    "name": "야생성",
+    "path": "apps/client/src/assets/illustrations/distinct-wild-surge.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "17a9bb9bdd198f4223a9da857988795cf961f78844426ca1bdc976ed628f8397",
+    "pixelSHA256": "fce90d7a0cceda948b1ac3d16bd415e3bb69ae11f20f61289d5fdce3acb62d13",
+    "bundled": true
+  },
+  {
+    "id": "fanged_bite",
+    "name": "물기",
+    "path": "apps/client/src/assets/illustrations/distinct-fanged-bite.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b4b87c8f80448ff28eda59e84561998881ac07db02199949673512fc168158fa",
+    "pixelSHA256": "a2f52f9e35b0c6dda3d8265f640c42f46ac4b42a02bd73b7c039132fdb0d86b5",
+    "bundled": true
+  },
+  {
+    "id": "fertile_land",
+    "name": "육성",
+    "path": "apps/client/src/assets/illustrations/distinct-fertile-land.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "54da88c11d24b89fcd598ed994417b3b19e25edf8971c6124e014beb29fa06a0",
+    "pixelSHA256": "bc96cbb2fb76d8650cdf2fc7129d29ce183afd0a77714bc3d8bc8047c3cd5ac0",
+    "bundled": true
+  },
+  {
+    "id": "shadow_step",
+    "name": "그림자 밟기",
+    "path": "apps/client/src/assets/illustrations/distinct-shadow-step.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "735856a696cc67d0547316833c93b9cbc4c7ce45acbce7aa3afc98c5b4a61080",
+    "pixelSHA256": "665c63ae7550293b36b8d8203aa618687193f0bc5b7ca006bac667ec452f1f65",
+    "bundled": true
+  },
+  {
+    "id": "cold_blade",
+    "name": "냉혈",
+    "path": "apps/client/src/assets/illustrations/distinct-cold-blade.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d30c00838ccb12d4d4f7a03721deb455bd43bd0273ba0e2a327fc04f94bc5f67",
+    "pixelSHA256": "f1e25f03d0aff8e5a62a771efcc8e51600f4b4fdea4cf951ab9b3e53bbacb0dc",
+    "bundled": true
+  },
+  {
+    "id": "smoke_veil",
+    "name": "은폐",
+    "path": "apps/client/src/assets/illustrations/distinct-smoke-veil.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e457237d422860accc1ba7eeb06c90b904f0f6b5f622204c223e977c7a637242",
+    "pixelSHA256": "d710a2ee1cfe4b0ef3d69e09a540f418870ac943244d8b7c2bc4673bf81d2b7b",
+    "bundled": true
+  },
+  {
+    "id": "treachery",
+    "name": "배신",
+    "path": "apps/client/src/assets/illustrations/distinct-treachery.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f538a9455e63dd7e7f591f907a39f16082ba64ca9a4e89c0f9dd74ecdc505534",
+    "pixelSHA256": "d24d807ee048647a0a1c73f24c88bc3f9c152bce38f3cf8b386c0acb64852ecd",
+    "bundled": true
+  },
+  {
+    "id": "bandit_leader",
+    "name": "도적단 두목",
+    "path": "apps/client/src/assets/illustrations/distinct-bandit-leader.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8ca08734df5c71066c5c0ec03bf7c91a8e766ff2a93737916a683559ef3a0b93",
+    "pixelSHA256": "71ba4bb11de01fae940dcb227f0f226e570af40b72e51d1778003220517b5ea8",
+    "bundled": true
+  },
+  {
+    "id": "blade_burst",
+    "name": "폭풍의 칼날",
+    "path": "apps/client/src/assets/illustrations/distinct-blade-burst.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3a19879f5f90bd2ef62228e6761842efea2e0a9278ec496ae1886115277dbb5e",
+    "pixelSHA256": "46d4c4db39b42c4c684268f2b3349b1313a4b3bb86ab6ab0e89e9fe1a9ef33ac",
+    "bundled": true
+  },
+  {
+    "id": "skull_strike",
+    "name": "머리 후려치기",
+    "path": "apps/client/src/assets/illustrations/distinct-skull-strike.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6fb1fe65990c2fc0414c46eca70af4b138132a0f0fd557dfabe7b89ae7330b09",
+    "pixelSHA256": "7889f9bdf27e552baaffa7519e1015185dff7f195f8b3a6bae75f44e603ad8ed",
+    "bundled": true
+  },
+  {
+    "id": "masked_agent",
+    "name": "가면 요원",
+    "path": "apps/client/src/assets/illustrations/distinct-masked-agent.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a9a41320a03113bc1286b5469ec5eda1ee30b719a5ac7467da5b4075acc21b89",
+    "pixelSHA256": "9175d24719afcd4fdd33c6e059c8fc4d3bdf3ed2caa4a4a6386f16704040d7c7",
+    "bundled": true
+  },
+  {
+    "id": "dust_wraith",
+    "name": "먼지 악령",
+    "path": "apps/client/src/assets/illustrations/elemental-sand.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "63700395cfb03548bc5888c0aa16a0b2ad9a0b401364177e3312c2fd6754d5d4",
+    "pixelSHA256": "7b522a0b2f9160b3c5205fb358e6ffd1b520ed60e078d6d546c131c49b283a91",
+    "bundled": true
+  },
+  {
+    "id": "earth_shock",
+    "name": "대지 충격",
+    "path": "apps/client/src/assets/illustrations/distinct-earth-shock.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d17765585382dfdc54433274bcfbfc49588b170c69b49064e656b4225f4deacf",
+    "pixelSHA256": "4475ce206590f0ab02da0842f905f8c78e85b53cfef279f5f35e6e0e9007ac61",
+    "bundled": true
+  },
+  {
+    "id": "forked_bolt",
+    "name": "갈래 번개",
+    "path": "apps/client/src/assets/illustrations/distinct-forked-bolt.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0e1fd06d2375dde2dd456d4ed15dd4b71d93b24e3864d1bcf49ffb28a27a0147",
+    "pixelSHA256": "e121fb07acf83631552d4fcdb5269914b6232843a5d983e7e8d7fc55cf95dda6",
+    "bundled": true
+  },
+  {
+    "id": "storm_elemental",
+    "name": "속박 풀린 정령",
+    "path": "apps/client/src/assets/illustrations/elemental-water.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "693aa1fc6467719b82483ddcd642724c6ddc1e85f9de547b5edc2e4fe8a650a5",
+    "pixelSHA256": "5db596e53d86f97613d1c7fd3c807f2b8869b15fcbf0a074432d5a50cf3a766d",
+    "bundled": true
+  },
+  {
+    "id": "lava_burst",
+    "name": "용암 폭발",
+    "path": "apps/client/src/assets/illustrations/distinct-lava-burst.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f78418dc72146547c99305e1fac610edec6035fbb55d524ac9a72139fd83e63d",
+    "pixelSHA256": "7d8b0c3bcdf76cc1c41629e508499bc51cd20cb25feb4e85f2ba91591fe3b9aa",
+    "bundled": true
+  },
+  {
+    "id": "spirit_pack",
+    "name": "야수 정령",
+    "path": "apps/client/src/assets/illustrations/distinct-spirit-pack.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e94e20829d1619d8966373a0af0ddc09a21eed80352b60887f9978c9af1c13fb",
+    "pixelSHA256": "186a8a88c7162c1d801636aafe6a33b9c49b032528ba83facf3552ca399a1774",
+    "bundled": true
+  },
+  {
+    "id": "mana_tide",
+    "name": "마나 해일 토템",
+    "path": "apps/client/src/assets/illustrations/distinct-mana-tide.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ea44f3588c342a46c1b8613c0ce3fe41e45ea36e6c4b6211ae76bacde2c0496e",
+    "pixelSHA256": "fe0cc5e70e3c22dcce8f4f4fa22673f96595f29ad8b04cdd45b07d6bb1eb8960",
+    "bundled": true
+  },
+  {
+    "id": "ancestor_spirit",
+    "name": "고대의 영혼",
+    "path": "apps/client/src/assets/illustrations/arcane.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f3b1d5b5e3a372c858923a3e561439157748c2d7a2c615e13d7d76397c806df2",
+    "pixelSHA256": "f18a985fc83beea558639c2b3c25e9cbb33191a3977e47c19e8daf7f746b81ba",
+    "bundled": true
+  },
+  {
+    "id": "blood_imp",
+    "name": "피의 임프",
+    "path": "apps/client/src/assets/illustrations/demon-imp.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f9c4020ad3182463f2bc1286c83993f4b8fab86901b3d90e0d27b7056b1425bc",
+    "pixelSHA256": "9f0d52d3d475a7017c810bcb8dc16d25d8a85e43c2bc4281e6182c71d4700e59",
+    "bundled": true
+  },
+  {
+    "id": "overpower",
+    "name": "압도적인 힘",
+    "path": "apps/client/src/assets/illustrations/distinct-overpower.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5801674acf61d1f191f2ffa2ba03872dc302b56247cc5201ad8852e797e0c3a4",
+    "pixelSHA256": "fd8522225e17c8461a1cb6e38941b32b9af49bfa890211750effecbc4dca4541",
+    "bundled": true
+  },
+  {
+    "id": "demon_seek",
+    "name": "악마 감지",
+    "path": "apps/client/src/assets/illustrations/distinct-demon-seek.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fc5e8b8bc296c630ef32a3de41bb91dc522beb5890f1aedb6ed1ac397631bb91",
+    "pixelSHA256": "136a59023ea200d94dc3c9d6b4c72f39bdc8f4550d47c4b937356b7cc2257fa4",
+    "bundled": true
+  },
+  {
+    "id": "demon_gate",
+    "name": "묘역의 문지기",
+    "path": "apps/client/src/assets/illustrations/portal.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e5ddf14f2a0747f82689cd7f1c495e5ca869587a7db0ed00bacad1b5b1f4e35e",
+    "pixelSHA256": "8bc8c2662874578b813c1a53f58bad24783814a5b02690c997fecf37295231f2",
+    "bundled": true
+  },
+  {
+    "id": "infernal_fire",
+    "name": "악마의 불꽃",
+    "path": "apps/client/src/assets/illustrations/distinct-infernal-fire.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0d765b8f9c7d5b7388fdd859dab9b314ec8f9bd20befba6210d06e58b7b57505",
+    "pixelSHA256": "4eff1501be5452be3ee603a4fe5aa739989d996e14f01dabd4be694b19aa9f73",
+    "bundled": true
+  },
+  {
+    "id": "fel_guard",
+    "name": "지옥수호병",
+    "path": "apps/client/src/assets/illustrations/demon-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e9397ed84c53f6dfb23a7e85029818d13fa89c7279f0096663df01469fa09410",
+    "pixelSHA256": "c0c5adc58795e3b893845989f15e74e2c7109d14e384f600f4f8b1e64545a9f2",
+    "bundled": true
+  },
+  {
+    "id": "void_devourer",
+    "name": "공허의 괴물",
+    "path": "apps/client/src/assets/illustrations/demon-void.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a4f6b1cffbd30934198afd8e8f5aba4f4f3ca81703337920a2a9532da8044e9d",
+    "pixelSHA256": "3480582b55d157b0bf4f14dfa16e04f3c64dfd2365fd9a290a5acc1bee3d831a",
+    "bundled": true
+  },
+  {
+    "id": "shadow_flame",
+    "name": "암흑불길",
+    "path": "apps/client/src/assets/illustrations/distinct-shadow-flame.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4143faa854e379edb70dfc7ad797f71e95736d8c3583b3c36acadb5c5a289e70",
+    "pixelSHA256": "25a35f110fe5770649eff6dc65835bf05d43e1510118aa4e1d140448c4cc2dce",
+    "bundled": true
+  },
+  {
+    "id": "doom_guard",
+    "name": "파멸수호병",
+    "path": "apps/client/src/assets/illustrations/distinct-doom-guard.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "13275d968080b82e88f0afc6f3effcfa981ca7554c1ba17c323aa3015e657eb8",
+    "pixelSHA256": "9dfcaf878c2b5b5a8478067fae0b64fb1bd9331d4f5cfb47046532e2d7564c81",
+    "bundled": true
+  },
+  {
+    "id": "soul_drain",
+    "name": "영혼 착취",
+    "path": "apps/client/src/assets/illustrations/distinct-soul-drain.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "792e23b7e9bdf1aff880d3fa62f8fe8fdaced2dfaf45f2c00437dd73444bf718",
+    "pixelSHA256": "caa41301c36c9c2fe49272547acedaca003e86a96ef6c636a16c3b51b7ee0b73",
+    "bundled": true
+  },
+  {
+    "id": "healing_circle",
+    "name": "치유의 마법진",
+    "path": "apps/client/src/assets/illustrations/classic-healing-circle.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "798ad0a02d782488d25e2a0799749ba39e25b767004a4b124bf0c3534b77bf9b",
+    "pixelSHA256": "53ee38d168066a107357a14c407eeeb1b5a90e5de65f37f8ddb24f7ce5d8d41d",
+    "bundled": true
+  },
+  {
+    "id": "light_entity",
+    "name": "빛의 정령",
+    "path": "apps/client/src/assets/illustrations/distinct-light-entity.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0547901f8513e1151763ef3c2382a986dd8cd511239776c2f52fd3004b7d7fad",
+    "pixelSHA256": "9eab6668808af388cd4a2b7a5699987edb6cda99cceaa3ccc3db0735222abd81",
+    "bundled": true
+  },
+  {
+    "id": "temple_guardian",
+    "name": "성전의 치유룡",
+    "path": "apps/client/src/assets/illustrations/classic-temple-guardian.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "221a022b868a848e8f8bd3d2851664584ddc4ab591c51c1ca352cd646dfdca80",
+    "pixelSHA256": "c0386d40334ed4010e39a0a1b69e4c8640dd24e9c9262a190d490b7672fec009",
+    "bundled": true
+  },
+  {
+    "id": "inner_light",
+    "name": "내면의 열정",
+    "path": "apps/client/src/assets/illustrations/classic-inner-light.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a6eeb6ff586c341641832981b9cce6c9a8ee5abac0185df9a06ffd4470fdbe42",
+    "pixelSHA256": "1ee8e4d3993d438b3c55572d12df87141371437a6ba7e4580b25a5cb1cd32297",
+    "bundled": true
+  },
+  {
+    "id": "light_well",
+    "name": "묘역의 치유등",
+    "path": "apps/client/src/assets/illustrations/classic-light-well.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "463c0e1e5c9f16265ad7d2de363b0f9c8f5dff27430eee9ac6e43c195e43f632",
+    "pixelSHA256": "633573c1cf7df13203657d9591744f61af76c77074f6904ab5be5c8f5c911476",
+    "bundled": true
+  },
+  {
+    "id": "shadow_healer",
+    "name": "아키나이 영혼사제",
+    "path": "apps/client/src/assets/illustrations/distinct-shadow-healer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "998301b2bfb4f45b88b038607268ad2e9230af5d6f02f7461ce5d673471100d3",
+    "pixelSHA256": "48bb13314a364b53edd9c583229acc71e0f152fcdebf0dc5876c860f68f33843",
+    "bundled": true
+  },
+  {
+    "id": "mass_dispel",
+    "name": "대규모 무효화",
+    "path": "apps/client/src/assets/illustrations/distinct-mass-dispel.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "06b8b2e34ff3691111572139ec9f50330458d175206b560e19b1bf23879fceba",
+    "pixelSHA256": "061eb32b1654ccb5bb0eeac719e57829a71f90e4a9be4852d48d8fc12cfff5af",
+    "bundled": true
+  },
+  {
+    "id": "holy_flame",
+    "name": "신성한 불꽃",
+    "path": "apps/client/src/assets/illustrations/classic-holy-flame.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5bd3894b70af190f0e3e697dc6a2e48f5066e4ed405d658b0a5cecf4838ff058",
+    "pixelSHA256": "2a5ea1608e57171ef0150ccefd27d3f14db9630e8ce4d0662859f59cd29d8599",
+    "bundled": true
+  },
+  {
+    "id": "ice_lance",
+    "name": "얼음창",
+    "path": "apps/client/src/assets/illustrations/distinct-ice-lance.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "14a4f1e9c77ed5205d7adb1ca7cd077d89c45ed2cd5e85d3af48aca5457f2aac",
+    "pixelSHA256": "2688432b119ac8ad893e66e1ebd353ab1813e2ab961a8af3095078081b91c5b0",
+    "bundled": true
+  },
+  {
+    "id": "mana_wyrm",
+    "name": "마력 불씨",
+    "path": "apps/client/src/assets/illustrations/distinct-mana-wyrm.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d1f5d8c20383f9a9e0d594ec7f0674e29027a02fabbebf786504cfd6e8c41f3d",
+    "pixelSHA256": "3b9cf5e470a2fbc925fe129526c01112f780fdb8b5f8e0e9e41eea9b490e7249",
+    "bundled": true
+  },
+  {
+    "id": "cold_cone",
+    "name": "냉기 돌풍",
+    "path": "apps/client/src/assets/illustrations/distinct-cold-cone.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "59175c346f7970a9c548bdf57625d54c348ea636024ddb287a010f3e47cbf89d",
+    "pixelSHA256": "a111dfb20c56451169f7aaa16bfdf0b6a1df47f06058ce9ff4cbb483e80f2017",
+    "bundled": true
+  },
+  {
+    "id": "ice_barrier",
+    "name": "얼음 보호막",
+    "path": "apps/client/src/assets/illustrations/distinct-ice-barrier.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5a853a2c04586709c81753b2799af55e2aba1ab552354819a50a49b6fb81970c",
+    "pixelSHA256": "1d95655e95572e21bdf5df827252e45073f017ffab1262f457cd321d56624eca",
+    "bundled": true
+  },
+  {
+    "id": "mirror_entity",
+    "name": "거울상",
+    "path": "apps/client/src/assets/illustrations/distinct-mirror-entity.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "776f57aac0152efeab8db8704f0f6592681f6cd6a9b91d43a80c332d7bfa6c79",
+    "pixelSHA256": "4d87d00362197b15cc7f38611ed7a0858d47f09629af4d4a792661509a430b49",
+    "bundled": true
+  },
+  {
+    "id": "vaporize",
+    "name": "증발시키기",
+    "path": "apps/client/src/assets/illustrations/distinct-vaporize.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ded18a557bf7b657f07b9e70e63af050d4bef493a6ba82f407536b263152b0e1",
+    "pixelSHA256": "5151221f58452a843850dcf458dd1a8bddafdf681a16acf6c215cc94626f37ee",
+    "bundled": true
+  },
+  {
+    "id": "ether_mage",
+    "name": "결계 정령",
+    "path": "apps/client/src/assets/illustrations/classic-ether-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3368df3f22da1fdc82967092e95cc446c19f9c1cf4ef880c1f69ff984e01dc4f",
+    "pixelSHA256": "0c94f720866e35ddfbc98793f2cdaa0c3e71603c57ac61e26dd1397319f1e987",
+    "bundled": true
+  },
+  {
+    "id": "blizzard",
+    "name": "눈보라",
+    "path": "apps/client/src/assets/illustrations/ice.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c84fe6318c40fd13fbad6badb33948e9a4fed220b9d5cc4f84fe7caad2a30517",
+    "pixelSHA256": "0158d6b1df6465f478457e1ef301054e352d3267e195d4d9bf41e03e766f874b",
+    "bundled": true
+  },
+  {
+    "id": "scavenger",
+    "name": "청소부 하이에나",
+    "path": "apps/client/src/assets/illustrations/hyena.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "40af212f6460cd64bf8aacd7b1f0785df557e56c5a0166c7f9658b59d9865acd",
+    "pixelSHA256": "921c1312901abded8ef56c40d23ceabab671a20aa44e049fd6e9ee7aacef77a9",
+    "bundled": true
+  },
+  {
+    "id": "freeze_trap",
+    "name": "빙결의 덫",
+    "path": "apps/client/src/assets/illustrations/distinct-freeze-trap.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0966a7327615679adb2890d52652731445a72b55efb11d03d3d2f821ee7cbf22",
+    "pixelSHA256": "86a5a84654a2ceab1bbe971b7e55705ebc77e4f343b87468b142d065e50eb6e3",
+    "bundled": true
+  },
+  {
+    "id": "hound_release",
+    "name": "개들을 풀어라",
+    "path": "apps/client/src/assets/illustrations/distinct-hound-release.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6a5c9bce26d92ed0f4be02561f0ba06411f9f98dd9ea52db043ff122eb4d4d37",
+    "pixelSHA256": "23c3a2f71a7d3f259c4303d40305080ab24c6c96388e94f024b2dd66937b0c7b",
+    "bundled": true
+  },
+  {
+    "id": "misdirection",
+    "name": "눈속임",
+    "path": "apps/client/src/assets/illustrations/distinct-misdirection.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "13117d6e365dc16f8b79c3fc7817b232ace4b19d27550d39a1a57d2e2d1d602f",
+    "pixelSHA256": "a85014413f1f7bb5598950fb46171d3b607dce9b7c3085bcfd4609695211a60c",
+    "bundled": true
+  },
+  {
+    "id": "highmane",
+    "name": "사바나 사자",
+    "path": "apps/client/src/assets/illustrations/cat.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cf3d1d55173a753b440b27286c5579e6712b7f801142c9aec853a12721489cd1",
+    "pixelSHA256": "5db65f6e415a7c06665598118562521366e73e6db3df6ba572088f7cf014dda8",
+    "bundled": true
+  },
+  {
+    "id": "explosive_shot",
+    "name": "폭발 사격",
+    "path": "apps/client/src/assets/illustrations/distinct-explosive-shot.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0dcaa633f3034e4595b4797e38078841c61e8cd2c6ebcc7ff9ffedbf58cc270d",
+    "pixelSHA256": "2340e7b0d65dd1e315f0b7a52daa09729a1eec12c528e8063a2192a6f20b4baf",
+    "bundled": true
+  },
+  {
+    "id": "flare",
+    "name": "섬광",
+    "path": "apps/client/src/assets/illustrations/distinct-flare.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a3979c7b560199eca5342748cebd69f3a9de0ab73e741fdb1f58a32594dd4b20",
+    "pixelSHA256": "acffdddffe18577d34af87bc1d43f3fffb826b8613a3057e0654e1c7f631a9e1",
+    "bundled": true
+  },
+  {
+    "id": "eye_for_eye",
+    "name": "눈에는 눈",
+    "path": "apps/client/src/assets/illustrations/eye.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "86b6ac2df26a84300474e492ff587f25c69ff4af76acee68286b8c3d0cee6720",
+    "pixelSHA256": "82c9161021a4940a17f897b08df3b0212a548ba0c68ee81b036c652af0b808c8",
+    "bundled": true
+  },
+  {
+    "id": "noble_sacrifice",
+    "name": "고귀한 희생",
+    "path": "apps/client/src/assets/illustrations/distinct-noble-sacrifice.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5daa270a26c4b63d62192083045c7d18624bd0f4fb0585d7988193bd34218903",
+    "pixelSHA256": "d7f8bcc128235c40a330ea54eb7db0f4520eef11d8da93150f6a33fd69b672a4",
+    "bundled": true
+  },
+  {
+    "id": "redemption",
+    "name": "구원",
+    "path": "apps/client/src/assets/illustrations/classic-redemption.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "be723950c284d04165c9347dc6bd0207c5298711593c390da30504812d4ca0f3",
+    "pixelSHA256": "bcee1ddc74dbdc7c5c70dfcd419e3997a539a3fbeabdd87433f384ca85005f71",
+    "bundled": true
+  },
+  {
+    "id": "repentance",
+    "name": "참회",
+    "path": "apps/client/src/assets/illustrations/classic-repentance.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "34b94fbb0bf9e9e5b910d4755fe164d10f5f6a4839acdccb3a2346ca7c3e675e",
+    "pixelSHA256": "77935e6cb653fc14b39816a74bec4b644ba6f8f28f514a9d4d294f4de2326c75",
+    "bundled": true
+  },
+  {
+    "id": "wisdom_blessing",
+    "name": "지혜의 축복",
+    "path": "apps/client/src/assets/illustrations/classic-wisdom-blessing.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8bb85fe30b2b8b05450cd78d3e7e6b5d355fd8619cb4f1744648ed92aee7b3d1",
+    "pixelSHA256": "14512e1a085d7855d7e4632a61529abcb077f3af60eeedfbda3501ba0e740547",
+    "bundled": true
+  },
+  {
+    "id": "silver_protector",
+    "name": "은빛 새끼용",
+    "path": "apps/client/src/assets/illustrations/distinct-silver-protector.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b3db0aa8b01298090f173476e07efd35a7ceb5675daa68ec3bc67cf422baf9ad",
+    "pixelSHA256": "eff211b88515f5bb3308b806a9c1bda20aa7cb80b3a8a0334a2b5ed35e1e6b0f",
+    "bundled": true
+  },
+  {
+    "id": "equality",
+    "name": "평등",
+    "path": "apps/client/src/assets/illustrations/classic-equality.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4b57152a0613cec3eba6836b8d4eecfced3ed35551e9c5eb857a70921511717d",
+    "pixelSHA256": "2577a0936c85d56c1b59c37066f0153f60500a8c419c23e264c8144afb6f79ed",
+    "bundled": true
+  },
+  {
+    "id": "divine_favor",
+    "name": "신의 은총",
+    "path": "apps/client/src/assets/illustrations/classic-divine-favor.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "50313900a18f7e7915ffcfa82063c91e99cbdbe0009819a0e076d057023edf0b",
+    "pixelSHA256": "862b26bc505eb9f69541488fa738af304f7a7bf2b9e6f860aed3b792427e6eac",
+    "bundled": true
+  },
+  {
+    "id": "peacekeeper",
+    "name": "알도르 평화감시단",
+    "path": "apps/client/src/assets/illustrations/peacekeeper.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "289a10d0602a5682b1e34549ff438a87adba4cf43238b0e8ff1895d1cd50a3dd",
+    "pixelSHA256": "f7858b5e519d8dd1c6662e3a96da073e90a7b764a7235b262c93b52d9c421b44",
+    "bundled": true
+  },
+  {
+    "id": "blessed_champion",
+    "name": "축복받은 용사",
+    "path": "apps/client/src/assets/illustrations/distinct-blessed-champion.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "41d17ff8a6b7936033237b9915c0340cd96c2db668d7b0c3ed45a31ea87e6ff8",
+    "pixelSHA256": "5eed9b9521bd53a52bec174a3986fb3a2c6c013a6440fe49d1205a41fbe20d23",
+    "bundled": true
+  },
+  {
+    "id": "holy_wrath",
+    "name": "신의 격노",
+    "path": "apps/client/src/assets/illustrations/classic-holy-wrath.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "95d331bffb651d77b84e85946c49db6bd5852a731c2f5e5121849c7cc26a40a3",
+    "pixelSHA256": "75a3e30ebc4f762ddfe9433af432e2e78b39a2a6ae0144f9b7ea658a3a6d1611",
+    "bundled": true
+  },
+  {
+    "id": "fen_creeper",
+    "name": "늪지 비룡",
+    "path": "apps/client/src/assets/illustrations/distinct-fen-creeper.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3db5facc1f9da822200c3b897ff7fba881f713d9a46fdf79ed884fecbdec983c",
+    "pixelSHA256": "e5dc3b5eb2b470c6d5c62ceafd4dba897c9f660adf4f3eaf0d978d334cc6c0ba",
+    "bundled": true
+  },
+  {
+    "id": "deckhand",
+    "name": "남쪽바다 갑판원",
+    "path": "apps/client/src/assets/illustrations/pirate-sailor.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "bf1b3dbcebd0f0d907560aba33c2f27cc8bcf34b89e5242ffbd25bd22f93e225",
+    "pixelSHA256": "c5fad570b924eb191d7d10410a8a2efb2204ec549128dd2284a7df6fc12a5e92",
+    "bundled": true
+  },
+  {
+    "id": "silver_knight",
+    "name": "들길의 순회 기사",
+    "path": "apps/client/src/assets/illustrations/distinct-silver-knight.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b4fcc8c92a6e4841aa48a1b36c4464b8456061ab3da92cc94d31ae2b5f321c28",
+    "pixelSHA256": "ac00452ad198e05c7b36110dd1d038a9882c10abb7e2e26e3d9a88b518b927b8",
+    "bundled": true
+  },
+  {
+    "id": "young_hawk",
+    "name": "어린 용매",
+    "path": "apps/client/src/assets/illustrations/distinct-young-hawk.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4c81b489fc606700265ee992868981a70d4045d2e4ec164da73dbe27a83387c7",
+    "pixelSHA256": "1fb81ed8ec3a7f2d23cc25b837708d7816b9a17f3f8e9f378010c2e71bf04bdf",
+    "bundled": true
+  },
+  {
+    "id": "harsh_sergeant",
+    "name": "가혹한 하사관",
+    "path": "apps/client/src/assets/illustrations/distinct-harsh-sergeant.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5893d422b67a975b6c634f9438c2f3e6835efa4c7e7699a0a6252996fb20bee1",
+    "pixelSHA256": "ff6f0662264ded1e8f1ce355e3e7d8e83e73fc4fe2a82c17ca8260ab1ff30934",
+    "bundled": true
+  },
+  {
+    "id": "silent_owl",
+    "name": "무쇠부리 올빼미",
+    "path": "apps/client/src/assets/illustrations/bird-owl.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "488a64a5f1eb7a0fdf4a684a2ed43b1d476602e1b57a2fd9ffc7023c38b8f075",
+    "pixelSHA256": "0499203f0fe72e21d71c936f703dd0b75e2e73d288aa680838e988a313a91805",
+    "bundled": true
+  },
+  {
+    "id": "weapon_smith",
+    "name": "원한 맺힌 대장장이",
+    "path": "apps/client/src/assets/illustrations/blacksmith.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7a363de9888b02ff43d00bf8f05ee1f9a08eb473b6554685f9553ff3d019a19f",
+    "pixelSHA256": "acb1ba5ef3bf74cac1bf2e32a2efb0d8bc6bd61da1e27d7d5f0407a7cd440558",
+    "bundled": true
+  },
+  {
+    "id": "venture_merc",
+    "name": "고갯길 통행세 징수인",
+    "path": "apps/client/src/assets/illustrations/knight-mercenary.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "28c2ee6893ac48fe6d0140a185828f0b455d7d7bea4a06aab2f50d6327dbda95",
+    "pixelSHA256": "251cd67e6c29c054b11c055a7d1346d7abd3787f208646fde5b6393db9c75377",
+    "bundled": true
+  },
+  {
+    "id": "wisp",
+    "name": "위습",
+    "path": "apps/client/src/assets/illustrations/spirit-wisp.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2b22f2cb5e51e460fdaafe5066370af8e3e94eec2fbc3bb1ca4c85a6643f7575",
+    "pixelSHA256": "074957bcdd0f1e6bae0b5637a050bd140134f0463b0641ab3ac5fb69688aa06d",
+    "bundled": true
+  },
+  {
+    "id": "pain_scholar",
+    "name": "상흔 기록사",
+    "path": "apps/client/src/assets/illustrations/classic-pain-scholar.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c25ed0fdbbfdd6c62895476081d3880f7123c5f58376bac48c96cf1112bb206c",
+    "pixelSHA256": "5a0132f7b659d1482fc13d41ccad655d8b465d47ec6cd11da98b0d69b2ff9531",
+    "bundled": true
+  },
+  {
+    "id": "silver_squire",
+    "name": "첫 순찰의 종자",
+    "path": "apps/client/src/assets/illustrations/squire.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5fd8eaac46c85acfeb8a06b06ef7876877b531a8ad51725635e22017a2754476",
+    "pixelSHA256": "9edb664301e86c1b5b5417195e844b0d214ba1115d03bd7f27a9613936c1e877",
+    "bundled": true
+  },
+  {
+    "id": "jungle_cat",
+    "name": "밀림 표범",
+    "path": "apps/client/src/assets/illustrations/release-jungle-cat.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "01e9edae341875ed67340c190c87f67c4b354079585e5a8005b8324e219204b1",
+    "pixelSHA256": "07b01a555800fa70a1d1fd7e44be9c54961543ac14996bf83cfdafbf82c419d9",
+    "bundled": true
+  },
+  {
+    "id": "scarlet_knight",
+    "name": "진홍 비룡",
+    "path": "apps/client/src/assets/illustrations/red-templar.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2dd2c5fb4d65de281708adeed20f2a40147e48191c5858fb8ea47090607a7507",
+    "pixelSHA256": "f5adf54816aeea384263de1355495797feb96237a069c87ad4381a623dd91e21",
+    "bundled": true
+  },
+  {
+    "id": "wind_farseer",
+    "name": "협곡의 맞바람잡이",
+    "path": "apps/client/src/assets/illustrations/classic-wind-farseer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "145648cabc96c563e3a425eb1034482974ce9fe09ba0439c2eb36e78fc11dca2",
+    "pixelSHA256": "880964ded36e9e67813456446b093bd844ed2b7e2dc5989c2f6aac7b600b6b51",
+    "bundled": true
+  },
+  {
+    "id": "jungle_tiger",
+    "name": "가시덤불 호랑이",
+    "path": "apps/client/src/assets/illustrations/distinct-jungle-tiger.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "275478ca20992cbc33f799a1718c175ebfab0defa96db48068f10000e2538fc6",
+    "pixelSHA256": "c90b2514f46f67a7dcc52469a4300bb260ac5c00d48c974b1378da524179ca26",
+    "bundled": true
+  },
+  {
+    "id": "plague_gnome",
+    "name": "역병 망자",
+    "path": "apps/client/src/assets/illustrations/classic-plague-gnome.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4dfa9aa41896d92aa174d34ac442345d218c2776260860c3452cac2634076b1d",
+    "pixelSHA256": "77d012a178a150cbb6e6704ab8fd247b5c05295ebbb8468ded1f0d5bf6302647",
+    "bundled": true
+  },
+  {
+    "id": "wind_harpy",
+    "name": "성난바람 하피",
+    "path": "apps/client/src/assets/illustrations/distinct-wind-harpy.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "7308444dca8678890011cac6402f55508f03ca1903ba3b897c4ed6a39fe1fd64",
+    "pixelSHA256": "589e32e781d7100df85d4606579bf2fbbc81fb25e126eb219c846980d874592f",
+    "bundled": true
+  },
+  {
+    "id": "iron_dwarf",
+    "name": "검은무쇠 드워프",
+    "path": "apps/client/src/assets/illustrations/distinct-iron-dwarf.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4e351ed49d7ce7317a8b610fc2246650cf1a13ea969e6d402f076f45b713005d",
+    "pixelSHA256": "6b3bb023ba7853098611ac07c6314dcce25c9a0fd99157a0fd07deb1952835e5",
+    "bundled": true
+  },
+  {
+    "id": "spell_breaker",
+    "name": "주문파괴자",
+    "path": "apps/client/src/assets/illustrations/classic-spell-breaker.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e44517d117b2c6def5c3a47be23c800370d3cadda00305d44e7c7fae591ebd30",
+    "pixelSHA256": "20d8e54b9d59ffee5b6457cbc7e2fbf93b169c746a249b8149e857e29e466a2a",
+    "bundled": true
+  },
+  {
+    "id": "young_brewer",
+    "name": "젊은 양조사",
+    "path": "apps/client/src/assets/illustrations/distinct-young-brewer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "10299d74c602351e81ac263e99b1d8ca420d5e8db059b648fe3aad1c9a785236",
+    "pixelSHA256": "d1af0dce3411f971bfd9425246d219e6f842fb776e838b72226aedcfc2162457",
+    "bundled": true
+  },
+  {
+    "id": "old_brewer",
+    "name": "고대의 양조사",
+    "path": "apps/client/src/assets/illustrations/dwarf.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b59a7eb405f10253cabd7b8f427508b791ce454254c01e8bb0ede2c5555c9aeb",
+    "pixelSHA256": "56e49a98798067cb991cd73eb28aa122c0d963b23ab6cb69ba4776045e282855",
+    "bundled": true
+  },
+  {
+    "id": "frost_elemental",
+    "name": "냉기 정령",
+    "path": "apps/client/src/assets/illustrations/elemental-ice.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1f10e96f1eba470b7d7ad68384b6c08479984d448ea925b499cd7f27f6ef19fc",
+    "pixelSHA256": "85de48f762c007dac1e35e9e06909b893fe14760ac9349c1c1916cc11ea6283c",
+    "bundled": true
+  },
+  {
+    "id": "tauren_guard",
+    "name": "뿔투구 성문병",
+    "path": "apps/client/src/assets/illustrations/brute-tauren.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "da17050b6e3dcb7e3dc24f9709fcd7abef6cef597136c820e2c3733b9566a5b9",
+    "pixelSHA256": "01e867b9de0c8c5a77d6ec83ba964ac5749b4dbba7ac226f9ea0044fbba41844",
+    "bundled": true
+  },
+  {
+    "id": "stone_warden",
+    "name": "바위의 감시령",
+    "path": "apps/client/src/assets/illustrations/distinct-stone-warden.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1e69cbb5c3b09d9acb55fcf1227661d89590446d8fae0d98c5c7125d544b09e9",
+    "pixelSHA256": "c0bb772beecc178d76a6ff8704aed4ad5d2f6c931d783e6d0692278a5c59bf9a",
+    "bundled": true
+  },
+  {
+    "id": "heavy_shield",
+    "name": "해골 방패병",
+    "path": "apps/client/src/assets/illustrations/shieldbearer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2a174e0c8ca4a78a497714c03e483a137e907d95a96d1c8e9ba54ca1acb6cded",
+    "pixelSHA256": "741cde1ab747aeac1f00964a79047efae63cad520aff1ee8b22d56c6b593074e",
+    "bundled": true
+  },
+  {
+    "id": "raging_wolf",
+    "name": "흉포한 늑대인간",
+    "path": "apps/client/src/assets/illustrations/classic-raging-wolf.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "76c74ce24fcada8f53a9e4b8b9af6b6a9558a7fbb4b04fe3f7580dbc615b88d7",
+    "pixelSHA256": "801707fb80a6ca8a642304a27fd3b21900e88da70b7a49e21aa04585717c8e61",
+    "bundled": true
+  },
+  {
+    "id": "harvest_golem",
+    "name": "허수아비골렘",
+    "path": "apps/client/src/assets/illustrations/harvest-golem.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "93d02e2b98499493c33c5bfbc40a9fb9915a50b14eab89506fb0cd9e5a7f8df1",
+    "pixelSHA256": "bc0c5632c6c7a8145cf8d3f71ad44744ae77b1d93ac27c58c9a58ceac1424a9b",
+    "bundled": true
+  },
+  {
+    "id": "moon_priestess",
+    "name": "월정의 여사제",
+    "path": "apps/client/src/assets/illustrations/priest-healer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "9ede020bbe0383820debeb93f14c21d5c96a2bf54c97591c15ed8cb9922f5084",
+    "pixelSHA256": "14ffc2c1367cbb72283081138584c6cfe68b0277a7b7d8ae31c4d715ce487e67",
+    "bundled": true
+  },
+  {
+    "id": "cult_master",
+    "name": "이교도 지도자",
+    "path": "apps/client/src/assets/illustrations/classic-cult-master.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "408083602a78d5a967f43aaa48ab31d74dd361812722ed337f5c73a5a13b4372",
+    "pixelSHA256": "39087d3fe3ac579582da764855f72ba70903bcd3d5efa867cc5156ebd1c79fe9",
+    "bundled": true
+  },
+  {
+    "id": "blood_raider",
+    "name": "붉은해적단 약탈자",
+    "path": "apps/client/src/assets/illustrations/pirate-white.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3e298155363ae89a54226a4343e007df0af580d3ab1da054deeca180cbb1cb62",
+    "pixelSHA256": "45b8043e9f80e08d0a36961824ce4d38d611ab31cb1dc18f24e235ee4c883ce0",
+    "bundled": true
+  },
+  {
+    "id": "faerie_drake",
+    "name": "요정용",
+    "path": "apps/client/src/assets/illustrations/dragon-green.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1ad1fd833a3004b33a4573bab15c254a5d57d04b08eff57b9e7750cf5431440c",
+    "pixelSHA256": "77d510bcb845782df768fe3ba3264e83d1e2ceb86e198b6d9d8ec2a60ff369a6",
+    "bundled": true
+  },
+  {
+    "id": "raven_assassin",
+    "name": "침수회랑의 잠복자",
+    "path": "apps/client/src/assets/illustrations/rogue-assassin.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b7ad803c056c6d190d7ac6239bc7f3f69f555364e9cce3cdd6033ee03e8447fc",
+    "pixelSHA256": "9619e19012fde0a48c07f0a47dc190e94f16e78d7c4cce875360a3c4099a9f04",
+    "bundled": true
+  },
+  {
+    "id": "injured_sword",
+    "name": "가시길의 선발 검객",
+    "path": "apps/client/src/assets/illustrations/injured-fighter.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3d0e379c9acb8c560338c1192a3d45390063b1b3b4bb01fe8a32e66135e8487b",
+    "pixelSHA256": "eaf7b10c4dca378bbac6b9b5e18cd47e73b3292d1266061d60863c7632b7d2f7",
+    "bundled": true
+  },
+  {
+    "id": "light_warden",
+    "name": "빛의 감시자",
+    "path": "apps/client/src/assets/illustrations/distinct-light-warden.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2e5873deda89c010e19ed0a62940235be2551f675355a95e822e9fefc0461a63",
+    "pixelSHA256": "d5f1b89ac40f6668f15522e19fabb94a8a10dae9001b9711a22a5b32ca1583cc",
+    "bundled": true
+  },
+  {
+    "id": "young_priestess",
+    "name": "젊은 여사제",
+    "path": "apps/client/src/assets/illustrations/classic-young-priestess.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3dad5ad57d1a3ddc1c92d83eddf0d5c87b45f6c3c92a8d311533260a46c71342",
+    "pixelSHA256": "8d5291b88af35b4815f11fa8b31fa79ce4be662c84d1f59fa2660bdbf12011b7",
+    "bundled": true
+  },
+  {
+    "id": "alarm_bot",
+    "name": "노움 자동경보기",
+    "path": "apps/client/src/assets/illustrations/alarm-robot.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e62e1b8f0ffc2e278f19c3fa283c4c81db2f00b004788526961d2bb5cca5eb0e",
+    "pixelSHA256": "0ac5c8cb5360cd6bb80d552b74db76534d519089ace2527630d685b7eba2dcda",
+    "bundled": true
+  },
+  {
+    "id": "angry_chicken",
+    "name": "화난 닭",
+    "path": "apps/client/src/assets/illustrations/distinct-angry-chicken.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6887b7b83daa20ae9dfc8d139dc52a17b203ea0a4cc15f925671e3d82b707e50",
+    "pixelSHA256": "212fb86028ddbd2a3b7b3951b5900facaec0327ecceea23882272aa7e23ea1ce",
+    "bundled": true
+  },
+  {
+    "id": "sun_walker",
+    "name": "태양길잡이",
+    "path": "apps/client/src/assets/illustrations/distinct-sun-walker.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3c01de106e9015238f45f48d989d6ba6433d3725651b25e46b8e16a615c2a2da",
+    "pixelSHA256": "cb917db9424cdac17a74b09cdd64d3e37ea0fa129f71707aa4f696bf927de14f",
+    "bundled": true
+  },
+  {
+    "id": "twilight_drake",
+    "name": "황혼의 비룡",
+    "path": "apps/client/src/assets/illustrations/dragon-red.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "31450d395e2b221c65077f23964cb38856171d815fe40672687af2d1ff2a4c12",
+    "pixelSHA256": "0afe7911bf31a96157fb6ca048148d544cd5da2ab2edb21c937f715ceaf605db",
+    "bundled": true
+  },
+  {
+    "id": "quest_adventurer",
+    "name": "퀘스트 중인 모험가",
+    "path": "apps/client/src/assets/illustrations/adventurer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "dcd580c414bce43d867aafd7baef2460f1e0dba06b23cd9aaad493c1fd1bef29",
+    "pixelSHA256": "1bb55fcbd28f8ddcddcd4aef76280974e3c928ba49ac4d7183bb06fae013ee19",
+    "bundled": true
+  },
+  {
+    "id": "ancient_watcher",
+    "name": "고대의 감시자",
+    "path": "apps/client/src/assets/illustrations/distinct-ancient-watcher.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "13b6a73ce62ebb5fdacb46ceb6768ade822b97b9eb16f0b0fc2842351c4dceb4",
+    "pixelSHA256": "df101b1ade921374e1ec0a07f4dfbde7c88677fba05699d4f7ba45ca6ed025bc",
+    "bundled": true
+  },
+  {
+    "id": "cold_oracle",
+    "name": "시린빛 점쟁이",
+    "path": "apps/client/src/assets/illustrations/distinct-cold-oracle.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "de3deb3b0be8fec4da8ca215d1002fe13434bc9d11d63ea32ae2925b401c1d13",
+    "pixelSHA256": "4172be680ce4e43e4fd2dec8e3735da3e52ed98bc1ad12214186c27c207ab5d2",
+    "bundled": true
+  },
+  {
+    "id": "mana_addict",
+    "name": "마나 중독자",
+    "path": "apps/client/src/assets/illustrations/classic-mana-addict.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2a5564b36b0aed231e07a53cb4c0f59bcab8e738541f0341ba37191e50426a34",
+    "pixelSHA256": "77d9b6c7c90cf0f6b63c1dd6bee1dd83a312777bc73e28d5d55fcba0fb403426",
+    "bundled": true
+  },
+  {
+    "id": "sun_protector",
+    "name": "새벽 교대 파수병",
+    "path": "apps/client/src/assets/illustrations/classic-sun-protector.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a5827ac93aec519a2d7d16d9bfde58c100fe8a4cf10947397e7e8c3b54e998ce",
+    "pixelSHA256": "a5d9f2001ed3a524a7456919cf80b075bbf2e65172d17ceb4bb3729260a4a9f7",
+    "bundled": true
+  },
+  {
+    "id": "mad_alchemist",
+    "name": "광기의 연금술사",
+    "path": "apps/client/src/assets/illustrations/dwarf-alchemist.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "92fbf8c32b13a6f269b724e4d8a2dd68132bc85afe89919aaa18b59fac96bd84",
+    "pixelSHA256": "6bf0e5e2795e16c66e7abf0fbd2c194394a99600c7ff34e1399b82a79ab19983",
+    "bundled": true
+  },
+  {
+    "id": "silver_champion",
+    "name": "서리능선 기병대장",
+    "path": "apps/client/src/assets/original-journey-cards/silver_champion.webp",
+    "width": 480,
+    "height": 640,
+    "sha256": "7b7c95e4c2635784db8d67a0340359afcd02de9779ca984ebe60124a5f684a74",
+    "pixelSHA256": "893d83e1265d42705f16cc9706b2a46beca9bedc43079184efd1e6405536a1c1",
+    "bundled": true
+  },
+  {
+    "id": "tiny_summoner",
+    "name": "자그마한 소환사",
+    "path": "apps/client/src/assets/illustrations/classic-tiny-summoner.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "22efe8b03ffeeaa36bc262783fa4d973ff231949146f399a0830acfe6606a10c",
+    "pixelSHA256": "c872b7c4765e142565651d4a53a28a3e1540fc65b3ce3a36d7efdefafb45ff04",
+    "bundled": true
+  },
+  {
+    "id": "secret_keeper",
+    "name": "비밀지기",
+    "path": "apps/client/src/assets/illustrations/distinct-secret-keeper.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1d42b2ebd307deb08f94aa336bf1c1c57f8983b565336aeb10c7fced4367257d",
+    "pixelSHA256": "a29299de0ce599323003102a311afdc3005a571f2bf79a84a58235be6d5be8e4",
+    "bundled": true
+  },
+  {
+    "id": "arcane_golem",
+    "name": "갑문 축전 골렘",
+    "path": "apps/client/src/assets/original-journey-cards/arcane_golem.webp",
+    "width": 480,
+    "height": 640,
+    "sha256": "8919964000a0e0ec9e2617a73793782f7bbfd757d83c12669e87881735496268",
+    "pixelSHA256": "58bb478fa3089b5a7fd1156a7ee0920141d2e8b262460120b2e1640c4d36e118",
+    "bundled": true
+  },
+  {
+    "id": "auctioneer",
+    "name": "광석 계량소의 경매인",
+    "path": "apps/client/src/assets/illustrations/auctioneer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ac050ee1253daaf2d9b4b5c0ebedbd950facf5accd9394135738c2ca948a4602",
+    "pixelSHA256": "2b86f12bbc3d942f5154a324f5d07f3135dae079959439e4e46ce114b476ac7d",
+    "bundled": true
+  },
+  {
+    "id": "abomination",
+    "name": "누더기골렘",
+    "path": "apps/client/src/assets/illustrations/undead-abomination.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "28b4c2bd53d03f05d8aa96bee0407c025be5b7958323373916935cb4bdf357a2",
+    "pixelSHA256": "f1338cd838eed957d4a47e0b0751a9bbdeef66e33bbcd1a9c3a8b5aaa7eb266a",
+    "bundled": true
+  },
+  {
+    "id": "demolisher",
+    "name": "고갯길 낙석포",
+    "path": "apps/client/src/assets/illustrations/demolisher.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a13f65da90d0db346a56e7aac73a6f064d77186118ebfcf0f319db0fa3253ed0",
+    "pixelSHA256": "9e9fed791609421180d7805b462e4b60e9ff5a79d922b734f809592a2cf963d8",
+    "bundled": true
+  },
+  {
+    "id": "cold_seer",
+    "name": "시린빛 예언자",
+    "path": "apps/client/src/assets/illustrations/distinct-cold-seer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "49874b50848b67458a4064c64dcd407ee9675eede3659b5449704e8e32011362",
+    "pixelSHA256": "64b1e5181932e475553cc5b15debcdcb240d5846af8e997d6f17537b13254c61",
+    "bundled": true
+  },
+  {
+    "id": "azure_drake",
+    "name": "하늘빛 비룡",
+    "path": "apps/client/src/assets/illustrations/dragon.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5ff9268ee24db6f35fc8bdca4375e1c3a8a78a9424efe4bcd7b061950d97d1ad",
+    "pixelSHA256": "bb1d47eae0e0b4ece55763127d144145e5826b234a57db9573150ac6d299db22",
+    "bundled": true
+  },
+  {
+    "id": "tide_caller",
+    "name": "어인족 파도술사",
+    "path": "apps/client/src/assets/illustrations/distinct-tide-caller.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ce1819a8522ffdcc2bbcd8ee3aa7eac58d58d6e1ebf7cce891ef45021fb2c0c4",
+    "pixelSHA256": "eec078d93ef28cbcf8afb1e42a3c4650e9502d8bc37384ca41f6c57b174ffacb",
+    "bundled": true
+  },
+  {
+    "id": "ancient_mage",
+    "name": "고대의 마법사",
+    "path": "apps/client/src/assets/illustrations/distinct-ancient-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3ad22ee55d8154ac658c05f2ab9b1669fdb4f9f9b2834c8209f365af6c52fef0",
+    "pixelSHA256": "894a5367a6a82ee9af546655df8c3e1ffd5a064c6016d1be5fe9ca8924588a75",
+    "bundled": true
+  },
+  {
+    "id": "imp_master",
+    "name": "임프 소환사",
+    "path": "apps/client/src/assets/illustrations/release-imp-master.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6c1d452f8a1b3a87735f1e04d52caa24be28898b5d24931208ab8db6eb081018",
+    "pixelSHA256": "2d268fa4ac87666361473b1aa45190a3953e3881fb322a6e53296e70a8a07be1",
+    "bundled": true
+  },
+  {
+    "id": "knife_juggler",
+    "name": "단검 곡예사",
+    "path": "apps/client/src/assets/illustrations/distinct-knife-juggler.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "f44b14da300dc3cbbca4c8782027a7ca7b1f1cbf0a0865e04cb8a7cc4fe5d209",
+    "pixelSHA256": "bf35c6abfaaa4edf3c5a6a406ab2b8fe863c04a30b1d6e2208a15779f2c410de",
+    "bundled": true
+  },
+  {
+    "id": "wild_pyromancer",
+    "name": "광기의 화염술사",
+    "path": "apps/client/src/assets/illustrations/mage-fire.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b96331295cb65f17e49a4380ccebc5846c7620b50b8a26f01290bc7712f5a121",
+    "pixelSHA256": "108866ac90d2570abb27bd463f8748118cc7654bff3a33c27385d26c7d8b3def",
+    "bundled": true
+  },
+  {
+    "id": "blood_corsair",
+    "name": "붉은해적단 바다사냥꾼",
+    "path": "apps/client/src/assets/illustrations/pirate.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "dd442075e42498eed5aeda1511764dbfe6d4d5aa21e87d65ee0a4467514cfdea",
+    "pixelSHA256": "252e7bf59e4ee5c044841471fd849a289ff32bd2cdc18f0870cdb7eecc460070",
+    "bundled": true
+  },
+  {
+    "id": "violet_teacher",
+    "name": "발자국 학교의 교사",
+    "path": "apps/client/src/assets/illustrations/mage-mystic.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ff4aa47a4bb5814e1c4e254218d321868d363a0af380da74f4a9e79d337719fb",
+    "pixelSHA256": "87b929fa58bfe50e058a491ac3fff763bd349d0246c363b5605d53d00af802a0",
+    "bundled": true
+  },
+  {
+    "id": "master_smith",
+    "name": "검 제작의 대가",
+    "path": "apps/client/src/assets/illustrations/distinct-master-smith.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c6e61457b64bc36e85caff6c6c6aba7b96508218e7e8fc07ef179364792ee835",
+    "pixelSHA256": "77404938702a5db8858f94c1297b36da110db64bf929a960de25e5ed4fb796f6",
+    "bundled": true
+  },
+  {
+    "id": "stampede_kodo",
+    "name": "숲길을 여는 코도",
+    "path": "apps/client/src/assets/illustrations/distinct-stampede-kodo.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d66bc01d5a3bf9fec819cf3fb8b16502a0dd8b1530bb3d18e2688db24e1246a6",
+    "pixelSHA256": "816c54cb9d1387d7e1ab4a33e844aa7353e7de5b8cd3cd8c8504211cc383aab9",
+    "bundled": true
+  },
+  {
+    "id": "kirin_mage",
+    "name": "키린 토 마법사",
+    "path": "apps/client/src/assets/illustrations/classic-kirin-mage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fb692eb5ac76aacd3843f5974a214dce47566865fc948d0b8d04204e7ba77ab0",
+    "pixelSHA256": "c275e17e0e92d5a2fa48751ea96d112d10cc1a3698931b15ce71209bc8e42142",
+    "bundled": true
+  },
+  {
+    "id": "brawl",
+    "name": "난투",
+    "path": "apps/client/src/assets/illustrations/epic-brawl.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6817e25397a9a4982826a549da4fae2e107694a8194e8c32c42ad3c986facd91",
+    "pixelSHA256": "7ac5af1cf523ffc42b82fea5808344b945afd8bd18c30087942650265520f5f0",
+    "bundled": true
+  },
+  {
+    "id": "shield_slam",
+    "name": "방패 밀쳐내기",
+    "path": "apps/client/src/assets/illustrations/epic-shield-slam.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3dc50f05226bb47edd03fe361ca767b140894ecf96531e0662b5a03426442bd2",
+    "pixelSHA256": "34e22f6ac4e08b9d8d920591a9ba206b2ab7a3a0e7d6f76c56cc04e7f65dbeae",
+    "bundled": true
+  },
+  {
+    "id": "gorehowl",
+    "name": "피의 울음소리",
+    "path": "apps/client/src/assets/illustrations/epic-gorehowl.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c47111350fbe4cf1723f672f5b847fbaab2e928c894f6b134886515ec7d1cd43",
+    "pixelSHA256": "36a241eba8331108d80ddd780de1cf8e1d9cc859d5dc506547a356976c1d6582",
+    "bundled": true
+  },
+  {
+    "id": "far_sight",
+    "name": "천리안",
+    "path": "apps/client/src/assets/illustrations/epic-far-sight.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2470032a91db1436221cf6a47fac86a6d6416ece6fd0ed15ed9c8d5985fe5b22",
+    "pixelSHA256": "aa78104cb4b824c97bf2b4a63a5e92753c09c233b9c04f22ef5c815c67450a46",
+    "bundled": true
+  },
+  {
+    "id": "doomhammer",
+    "name": "둠해머",
+    "path": "apps/client/src/assets/illustrations/epic-doomhammer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c4a763738081d5c541887590e6e17d881583e954ca68e2668e49c2030d271e9f",
+    "pixelSHA256": "6f7e7d2e76023c1995c282ad54eafaa9831850692604cc5d153817acfbaca9d9",
+    "bundled": true
+  },
+  {
+    "id": "earth_elemental",
+    "name": "대지의 정령",
+    "path": "apps/client/src/assets/illustrations/epic-earth-elemental.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3675381ea6d585c0896134675e720e0617739266f581485674006fd056a8f857",
+    "pixelSHA256": "67581f741378585fddcaf1ec167f4583491477195c4df3bf07ec79e7e302dc11",
+    "bundled": true
+  },
+  {
+    "id": "preparation",
+    "name": "마음가짐",
+    "path": "apps/client/src/assets/illustrations/epic-preparation.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "43d95279dee1a27e538b59d78143854d102e8ce84dab73c8665a35368dc0ab61",
+    "pixelSHA256": "030b6e977fd0ae344df857aea1c6e7578e45baae351750b43ac08030b885484c",
+    "bundled": true
+  },
+  {
+    "id": "patient_assassin",
+    "name": "망령 암살자",
+    "path": "apps/client/src/assets/illustrations/epic-assassin.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1edfc687828e8382357072e5bfa2ff69825d6a5f90ac96d01052b9bd0fe37a69",
+    "pixelSHA256": "2f1e4d16bfea8ca5a29fff9471bab696d009bc5c4350369e8a8f571a5a45adb6",
+    "bundled": true
+  },
+  {
+    "id": "kidnapper",
+    "name": "납치범",
+    "path": "apps/client/src/assets/illustrations/epic-kidnapper.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "88792649bf8f1125515bb6d3ef49d9f44b2011c51986a907ed46a8982bd84cc4",
+    "pixelSHA256": "d968efc6279f8e0c21b0ba39506271183e3fe1ab96e77419614d9b3b1f03546c",
+    "bundled": true
+  },
+  {
+    "id": "lay_on_hands",
+    "name": "신의 축복",
+    "path": "apps/client/src/assets/illustrations/epic-lay-on-hands.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4b189543345d3a5c1b8f29ddcbf2f0ed53d592341382125ba5c6b4bce2f49fae",
+    "pixelSHA256": "5924388e8dc2f7fe1fafca0edfc082c6cba0cb8bac1533d309c1c752dda68c70",
+    "bundled": true
+  },
+  {
+    "id": "avenging_wrath",
+    "name": "응징의 격노",
+    "path": "apps/client/src/assets/illustrations/epic-avenging-wrath.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "eb60b1e9bde485940785a149f3608411ab7f5524193981c3da5db5a7dab2d155",
+    "pixelSHA256": "0391a8e8eb67ac1ad196e261c4a995ff15f501a6ed566d67d4ae54458169c886",
+    "bundled": true
+  },
+  {
+    "id": "sword_of_justice",
+    "name": "정의의 칼날",
+    "path": "apps/client/src/assets/illustrations/epic-sword-justice.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0b74a3fb138b2fc875894ef7dbed4fb173bbba1a37474891f05eda84f28cdcaf",
+    "pixelSHA256": "daae73cd86d398024c20a7f27cc2e44f06eacf4d379edc5ceefea5f910581a69",
+    "bundled": true
+  },
+  {
+    "id": "bestial_wrath",
+    "name": "야수의 격노",
+    "path": "apps/client/src/assets/illustrations/epic-bestial-wrath.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "817c6db017f4f16a171910fdb6ee7183f4784191c36a33f9aab4da4f0331e4c9",
+    "pixelSHA256": "e8edc586d8dd96d950e0e701c1320c2445b59b7f89e5eb1508073598c42ed63d",
+    "bundled": true
+  },
+  {
+    "id": "snake_trap",
+    "name": "뱀 덫",
+    "path": "apps/client/src/assets/illustrations/epic-snake-trap.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0ac26d43ac88b3f8b563b2da790494613943f7fc64f61f61e69c5bf097481b2b",
+    "pixelSHA256": "c51f09179165bb2e29a21418fcc7b06f0498785a16f36afb6d57807cbd9d3a51",
+    "bundled": true
+  },
+  {
+    "id": "gladiators_longbow",
+    "name": "검투사의 장궁",
+    "path": "apps/client/src/assets/illustrations/epic-longbow.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1d7cb00c7a3e11dcd4f3ba96ece3dd1d799e943ca9480183cf5ce21c8cf3898a",
+    "pixelSHA256": "65f2d6405de8fee2b1ba802eaac0491e64b8832887a9b23b76daba8221d70dde",
+    "bundled": true
+  },
+  {
+    "id": "force_of_nature",
+    "name": "자연의 군대",
+    "path": "apps/client/src/assets/illustrations/epic-force-nature.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "186925ab5ca0781d67dfcd5937a941eca9111864b1b43ccd8b0e9d8c3a50a9c8",
+    "pixelSHA256": "3619c7be7513db49e0d8fda46d544b5e6045064b27185a7b39b2585e946ea50c",
+    "bundled": true
+  },
+  {
+    "id": "ancient_of_lore",
+    "name": "지식의 고대정령",
+    "path": "apps/client/src/assets/illustrations/epic-lore.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ffba48ef27ad869139eca219237d2d688f0744c8a257c8377dec547acfa5aa1a",
+    "pixelSHA256": "1070da7e05d674e590dfd30cff7498b4479d12a1fb927d407650761047859451",
+    "bundled": true
+  },
+  {
+    "id": "ancient_of_war",
+    "name": "산림의 용",
+    "path": "apps/client/src/assets/illustrations/epic-war.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e2ee0973cb33e6ca7f2f28035cb808a694d093045ee52d3d226cbb79db5ee7be",
+    "pixelSHA256": "ae20627398d383774febd4a06a47b4cb5ed8b721238f191704f60afcc76b3e84",
+    "bundled": true
+  },
+  {
+    "id": "twisting_nether",
+    "name": "뒤틀린 황천",
+    "path": "apps/client/src/assets/illustrations/epic-nether.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a289989ad887b0531f244371d3e6ce306e5612bc90d32c7daa4eec4524768598",
+    "pixelSHA256": "cbe272eea7d122c0a9f962f700ee4395d708e0c381c8650ccdcddb418b629616",
+    "bundled": true
+  },
+  {
+    "id": "bane_of_doom",
+    "name": "파멸의 저주",
+    "path": "apps/client/src/assets/illustrations/epic-bane.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cef5a069135534737a41d63b072ab0974f8a40fa0c7122f35a68c6ff503d91d6",
+    "pixelSHA256": "798db883ddad64cdf4ebf5cfc9aa286d8daa50ad3802b3a1724617bae762a690",
+    "bundled": true
+  },
+  {
+    "id": "pit_lord",
+    "name": "지옥의 군주",
+    "path": "apps/client/src/assets/illustrations/epic-pit-lord.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "31118f0820e4a6ffac260c60010e9841d1367b1f5b6c22ea07f4f916c9f9f38c",
+    "pixelSHA256": "360b45504592ce676b399306aa1474d06638f8be80a2a61df337049208be2427",
+    "bundled": true
+  },
+  {
+    "id": "pyroblast",
+    "name": "불덩이 작렬",
+    "path": "apps/client/src/assets/illustrations/epic-pyroblast.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ae16c4fb69ca41e15c4028031f8a591220d4bdc04b4b5bcf2eb928900e63d6e6",
+    "pixelSHA256": "e1903e7c8024d6966ea4df60c5fd0e2cc3e08aee7a41422472847d9ad61255d7",
+    "bundled": true
+  },
+  {
+    "id": "ice_block",
+    "name": "얼음 방패",
+    "path": "apps/client/src/assets/illustrations/epic-ice-block.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ffaa548c2674aac061c00397b958ac1787d4eb914b38cbd9468bac2520065e2e",
+    "pixelSHA256": "f57ba1371b80cc852c0522af636f82c431d6365b6286656c7cf61fd23e6a7184",
+    "bundled": true
+  },
+  {
+    "id": "spellbender",
+    "name": "주문왜곡사",
+    "path": "apps/client/src/assets/illustrations/epic-spellbender.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "20c2bc8b946e8be84128a11704b1044a5b2713cdbc3203cc1c5dee3fe8ece767",
+    "pixelSHA256": "b3ec73a0c11f0160df42853acc428e124b9110e323a7b63487868897a2200956",
+    "bundled": true
+  },
+  {
+    "id": "shadowform",
+    "name": "어둠의 형상",
+    "path": "apps/client/src/assets/illustrations/epic-shadowform.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "26b10fdfcf6015fa78d4f5584af7d1c2a002084a22c337eca147f744507fca65",
+    "pixelSHA256": "e00a8c09834542e1b8dd7ad3a9d576dd4a4eb16547feb5f6b4c10029ce08494d",
+    "bundled": true
+  },
+  {
+    "id": "cabal_shadow_priest",
+    "name": "망자의 집행자",
+    "path": "apps/client/src/assets/illustrations/epic-cabal.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c604e329b36ca6a1c87332117ca35dee59cbceb27b6371b46672798b27121a69",
+    "pixelSHA256": "b59d5a71f6ba6bb58d4d147366e0a1142d90f14008e8cc4b40950f914c7836ec",
+    "bundled": true
+  },
+  {
+    "id": "mindgames",
+    "name": "심리 조작",
+    "path": "apps/client/src/assets/illustrations/epic-mindgames.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "32307a507f789177f98c161bf6602cbc69e4fee4337f62076914b278c78d5e9c",
+    "pixelSHA256": "314208a42cfacc85db20bcf904c5dad9b665773dc6682aade9ac75cc494feb82",
+    "bundled": true
+  },
+  {
+    "id": "doomsayer",
+    "name": "파멸의 예언자",
+    "path": "apps/client/src/assets/illustrations/epic-doomsayer.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ef66d29ef6460ef15ca1bca47626cc6402bbb701abe84e9d89c53f09042b3c8a",
+    "pixelSHA256": "237a6fce4b6cdf609f3b78c544d8a0437ff66b7916be9fb1a0d52b92f55e45dd",
+    "bundled": true
+  },
+  {
+    "id": "big_game_hunter",
+    "name": "변경의 거수 사냥꾼",
+    "path": "apps/client/src/assets/illustrations/epic-big-game.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2b17a4408262e52d767e6df636ad3c88acd932314614620e8abd4f8aa30f6b4d",
+    "pixelSHA256": "91e932a83d0be1d62dd50bc92ea0088ac1b9108d1153bc6146912eb6fc0b8a9e",
+    "bundled": true
+  },
+  {
+    "id": "blood_knight",
+    "name": "혈기사",
+    "path": "apps/client/src/assets/illustrations/epic-blood-knight.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "954c8c98cc5c1abe1bf0e624f63b59e4bb3f23909f43c30357e28240ab0b8f62",
+    "pixelSHA256": "b745750e1516c620cf2cda40e15c20ce9f94a1b3536966d6de126046b9a98342",
+    "bundled": true
+  },
+  {
+    "id": "faceless_manipulator",
+    "name": "봉인실의 모방자",
+    "path": "apps/client/src/assets/illustrations/epic-faceless.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "44695dcba667182ac5689282cf445824c0f6ddc8f866c12316bfbd2156c8be3c",
+    "pixelSHA256": "16cbd66056c93fa09ae3091d0fe88cd8137ab7408d0c272b29cb8a633ea1986c",
+    "bundled": true
+  },
+  {
+    "id": "murloc_warleader",
+    "name": "어인족 전투대장",
+    "path": "apps/client/src/assets/illustrations/epic-murloc.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5038fca453e4988f54133946b2e48586d557603294a5cf7259bf1e1c51a2bfbd",
+    "pixelSHA256": "e1cf7973d2bc90e3407c377e6fb12349fd682af8e85c957c6cea342bad63d691",
+    "bundled": true
+  },
+  {
+    "id": "southsea_captain",
+    "name": "남쪽바다 선장",
+    "path": "apps/client/src/assets/illustrations/epic-pirate.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c8a2f5edc0410c98bcdb046db96a55ed700039fad7949d77ccb7fd957e463741",
+    "pixelSHA256": "58a197c2eaebdc312a4e5c87d9e6682ca8d863f423a4f4121784d085e5609978",
+    "bundled": true
+  },
+  {
+    "id": "hungry_crab",
+    "name": "굶주린 게",
+    "path": "apps/client/src/assets/illustrations/epic-crab.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "75336fa501c761cb066279466316f9e0feec9ccb98760cd59b73323a38f5614f",
+    "pixelSHA256": "3d6a6b907b3e781783ae8df229e15b8953f9b05c26011172c97736f29cdf0952",
+    "bundled": true
+  },
+  {
+    "id": "sea_giant",
+    "name": "바다 거인",
+    "path": "apps/client/src/assets/illustrations/epic-sea-giant.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "c7d5ef546bad1198b9efa496435f0e6ab3fc5a0b0198b10c9aa28d2c8ae55fa1",
+    "pixelSHA256": "16b1dbb61a2fb34b0bcea7ee354acf02188ab074eac8b782213b0b7819f62dda",
+    "bundled": true
+  },
+  {
+    "id": "mountain_giant",
+    "name": "산악 거인",
+    "path": "apps/client/src/assets/illustrations/epic-mountain-giant.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3801411d4aa1ddc300b88b42839d9724369030c66cb915579f0760af35bee159",
+    "pixelSHA256": "120b98050cc4cf49e464cfbee4c560ab6b156f82c7e3e37515e1bf730df75977",
+    "bundled": true
+  },
+  {
+    "id": "molten_giant",
+    "name": "용암 거인",
+    "path": "apps/client/src/assets/illustrations/epic-molten-giant.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5cc14c711ebbf35e0e22db7739d1b31a94e5b0fb4018964fe09d5ca51d836afa",
+    "pixelSHA256": "cbfb064d8597a7d0bdf40be2639890f0e56da6a8b63a9b7c552eee18117ecb60",
+    "bundled": true
+  },
+  {
+    "id": "captains_parrot",
+    "name": "선장의 앵무새",
+    "path": "apps/client/src/assets/illustrations/epic-parrot.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "4b904d55032783e1db1caeaf484dc5812234381c77657ae91b8832a7335382f5",
+    "pixelSHA256": "5f6097b8b379ee98e859e55e745cf573851fcb03321fa4a4043f8de7fd8af8b9",
+    "bundled": true
+  },
+  {
+    "id": "grommash_hellscream",
+    "name": "그롬마쉬 헬스크림",
+    "path": "apps/client/src/assets/illustrations/legend-grommash-hellscream.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d7eda4e42c74ac6c8b3a57c7f161a133b8118e68238cb586609017e921360e00",
+    "pixelSHA256": "f6c8213d3a1e2dff68fff4434c886a3556e647d7395387c531e94c5305982c8d",
+    "bundled": true
+  },
+  {
+    "id": "alakir",
+    "name": "바람의 군주 알아키르",
+    "path": "apps/client/src/assets/illustrations/legend-alakir.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8327af05d2f60ad58c12be77359ffdb1ee182708fb2834921bd821c4d117125f",
+    "pixelSHA256": "3042da2ee77247808ff1d7d751fb9febdf56535ed61c50dd24a61dd341f68e1a",
+    "bundled": true
+  },
+  {
+    "id": "edwin_vancleef",
+    "name": "그림자단 두목",
+    "path": "apps/client/src/assets/illustrations/legend-edwin-vancleef.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "08f63816d1ceb3da5932fb48e7715ad38cc5e2d582c7a3232dfbc099fa8dc4c9",
+    "pixelSHA256": "544d40595a1508979204bffc87d5aac7825f49b660e700b471f5acfa78fc8d6d",
+    "bundled": true
+  },
+  {
+    "id": "tirion_fordring",
+    "name": "티리온 폴드링",
+    "path": "apps/client/src/assets/illustrations/legend-tirion-fordring.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fbacd48721fa1b0518b02e0c92e91329bc339c2ce0f8872703ba9d39909003d7",
+    "pixelSHA256": "acd52e6326d4b75a281ce850daf9def5da8367cc9f08ea67abee27010fd6c3ca",
+    "bundled": true
+  },
+  {
+    "id": "king_krush",
+    "name": "왕 크루쉬",
+    "path": "apps/client/src/assets/illustrations/legend-king-krush.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "76d3f66fb495e34f1c5b9a037470842215c4dbb1fa87b171690284a5401a0bde",
+    "pixelSHA256": "e3e0a93bfe7d40f52d44930edc780c784ebd5eb0d73e9fd0d27c442797bd9fa2",
+    "bundled": true
+  },
+  {
+    "id": "cenarius",
+    "name": "세나리우스",
+    "path": "apps/client/src/assets/illustrations/legend-cenarius.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "49847616baaf212247392556ed9bc59704dc5bac6c3dde2bf87e4b566053f7d0",
+    "pixelSHA256": "6b77ef18597ea21ecbb06fad260e9df083d7f2f7a4ea5329d75069f7113a47c6",
+    "bundled": true
+  },
+  {
+    "id": "lord_jaraxxus",
+    "name": "군주 자락서스",
+    "path": "apps/client/src/assets/illustrations/legend-lord-jaraxxus.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "1684b2e7cb91bf97cafd4d8d7a41f73d52fef4d6df9ae99916a8f3a2f79cc5dc",
+    "pixelSHA256": "202fcd7d9a3ecda91a5484ad2ab5dcf805095245978c80f88639665c9999eb1b",
+    "bundled": true
+  },
+  {
+    "id": "archmage_antonidas",
+    "name": "별빛의 용 아르키온",
+    "path": "apps/client/src/assets/illustrations/legend-archmage-antonidas.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a7848e1bba14542588edd708925230377d14d4ce3b3f62e93d68127ca09a9efa",
+    "pixelSHA256": "18d3e355b6b1606a15009815e99923054b6b1836a4676cd045611d319cb1acfa",
+    "bundled": true
+  },
+  {
+    "id": "prophet_velen",
+    "name": "예언자 벨렌",
+    "path": "apps/client/src/assets/illustrations/legend-prophet-velen.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "ab4030004baef4207bf4d1332c0546ee1208b926d0047f8110872b93f6e24185",
+    "pixelSHA256": "295554ecfa8f3004aa450dbf2d3a8f2b97b26643b88643cb2df3183a642a92db",
+    "bundled": true
+  },
+  {
+    "id": "bloodmage_thalnos",
+    "name": "우물 아래의 혈문지기",
+    "path": "apps/client/src/assets/illustrations/legend-bloodmage-thalnos.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cdd06eb99f3f9199bfe5c0bddcef8acecd7e9ddcbe3684e14bd0e198568f1f4d",
+    "pixelSHA256": "7126f53967ac19b6f4a71f105b4f73fc3b2d426efb7a621cda5cd560a884bdce",
+    "bundled": true
+  },
+  {
+    "id": "lorewalker_cho",
+    "name": "메아리 필사관 초연",
+    "path": "apps/client/src/assets/illustrations/legend-lorewalker-cho.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "23a0662d823a780cd93153f801fd4c3836404023d40a1429af43d3f1f8ac374d",
+    "pixelSHA256": "ebdec5994848075a9b6339708e4e36dee5a72e94a620fdfaf385acd85b8c2d22",
+    "bundled": true
+  },
+  {
+    "id": "millhouse_manastorm",
+    "name": "맥문을 연 리오",
+    "path": "apps/client/src/assets/illustrations/legend-millhouse-manastorm.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "435e114ad0bc208b42e1484822c8b1f6a0288f9609fe95d387091317b172d30b",
+    "pixelSHA256": "4836b1d2bebb51b8cad528d6fe2660853bbc0232a6268bc21f057d846919cc87",
+    "bundled": true
+  },
+  {
+    "id": "nat_pagle",
+    "name": "옛 보의 마지막 낚시꾼",
+    "path": "apps/client/src/assets/illustrations/legend-nat-pagle.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "3f29086036e8454dba014bd670c1f679bb08a41b4cd67f7800bacede372f3f40",
+    "pixelSHA256": "16a15a5fd059d12893bdef976cfce7da9d5ef701f34d83467e7b9e224589f6b2",
+    "bundled": true
+  },
+  {
+    "id": "king_mukla",
+    "name": "과실숲의 외눈왕",
+    "path": "apps/client/src/assets/illustrations/legend-king-mukla.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8e7cb04d831fca042b950e1255604f5c07a79ad148b847d30834d146ba775d61",
+    "pixelSHA256": "0e7d87a9273e09a60f9de85adb4c0c65b4a0c2403fcbbd22608a9daa5b05e8f4",
+    "bundled": true
+  },
+  {
+    "id": "tinkmaster_overspark",
+    "name": "형틀장인 베르코",
+    "path": "apps/client/src/assets/illustrations/legend-tinkmaster-overspark.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b8e204add0aaed0fb5d0dc1351523bdc35f32ba83ace0f8017af2ad711134064",
+    "pixelSHA256": "7b1a525e35a263c17edee4ce59092e176ff3bee2d2642a3f3ebf11ca2578a7b4",
+    "bundled": true
+  },
+  {
+    "id": "old_murk_eye",
+    "name": "갯골의 늙은 거먹눈",
+    "path": "apps/client/src/assets/illustrations/legend-old-murk-eye.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "b8c941e97ccc0d0e64009bedad499df29ae164069ed3b07b4a688a57e39d4d3f",
+    "pixelSHA256": "4ca710ded02f59abeeccf49778889a2c05311f8cd0e88c2d37be9d89c203153b",
+    "bundled": true
+  },
+  {
+    "id": "captain_greenskin",
+    "name": "녹청항의 칼장이 선장",
+    "path": "apps/client/src/assets/illustrations/legend-captain-greenskin.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "35b2b6b6687f6e390f63c01a2cc540ddfb05260952d83e02d074b74fca1fb9ee",
+    "pixelSHA256": "0cc0efd41d556b84f109193ebfc670b36d336e51accae1ca957e4f865739cfb8",
+    "bundled": true
+  },
+  {
+    "id": "harrison_jones",
+    "name": "인양감정사 로엔",
+    "path": "apps/client/src/assets/illustrations/legend-harrison-jones.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d57ce9c9ce7fd33df766db78f42e036d8ec9625a47894cbe4988be77a92c8caf",
+    "pixelSHA256": "5a2c51b6b2e5fba55d7a15b0b43c1e10106c895e264d79af3f34f58fc68c548f",
+    "bundled": true
+  },
+  {
+    "id": "leeroy_jenkins",
+    "name": "알둥지를 깨운 돌격수",
+    "path": "apps/client/src/assets/illustrations/legend-leeroy-jenkins.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "768027f9ee20f1793680b1155659681764b1e8951856ce2ef01b591d1efc643d",
+    "pixelSHA256": "ba271d2d955689ba4c76af7ed4699ce3d4bc6ded533ea3b6a16c50aba1e6020a",
+    "bundled": true
+  },
+  {
+    "id": "cairne_bloodhoof",
+    "name": "두 세대의 길지기 아람",
+    "path": "apps/client/src/assets/illustrations/legend-cairne-bloodhoof.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "cd21f1defd54231033989d7f6a98d3d3e40157d958796bffc3f668b44cddb5c0",
+    "pixelSHA256": "2079fb15a9b5ec0fe65b65b5e086988d2a8be86eb3c76c159b38b62bb8dbf6e2",
+    "bundled": true
+  },
+  {
+    "id": "the_black_knight",
+    "name": "흑기사",
+    "path": "apps/client/src/assets/illustrations/legend-the-black-knight.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "0a1b842f5d00b5b210c8b1824650e557cb8b533b3ef47225af3f224f66f7f1f2",
+    "pixelSHA256": "e9a0f15975566c2f5aab62c041e123c26d0c507241630e0bd8f04322a82742fd",
+    "bundled": true
+  },
+  {
+    "id": "sylvanas_windrunner",
+    "name": "빈집의 주인 세이라",
+    "path": "apps/client/src/assets/illustrations/legend-sylvanas-windrunner.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "fcb9558871733c28b3b7e5851dedb7e3f092b17b8682848a7bea4cb511b8e7a4",
+    "pixelSHA256": "3fc40c2652f13f851e76927bd4ee7c514623793e2dad8b7e50161477b6f81c17",
+    "bundled": true
+  },
+  {
+    "id": "hogger",
+    "name": "둑길의 놀 두목",
+    "path": "apps/client/src/assets/illustrations/legend-hogger.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "e45c1d54e554e43a69ca976a863374d23b369157ac01860524a9165cc59c7546",
+    "pixelSHA256": "da32c2e72690a835c3c24ac04ea75758f09ca7c6d030462d28d7b1f7c3dba344",
+    "bundled": true
+  },
+  {
+    "id": "illidan_stormrage",
+    "name": "불씨지기 자르엔",
+    "path": "apps/client/src/assets/illustrations/legend-illidan-stormrage.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "a26cb3cb13f8d032ef01454d75e9e4a858fa6a188de6d95d07b6461a3ad030df",
+    "pixelSHA256": "5e9dbcf3dd9cc005352795b7d9f766539335634a4c2e3a93b55701ce6d0e1f60",
+    "bundled": true
+  },
+  {
+    "id": "baron_geddon",
+    "name": "노심의 주인 붉은맥",
+    "path": "apps/client/src/assets/illustrations/legend-baron-geddon.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "45f762b2c861ca71af677f000781f3af48f2bfa3745ffa84c7702c39691a2e5e",
+    "pixelSHA256": "0ceffc491e15189f39941121bfa107c1eace2f4b046b1fb5ec1fd07bbe975d69",
+    "bundled": true
+  },
+  {
+    "id": "gruul",
+    "name": "탈피석 거인 우람",
+    "path": "apps/client/src/assets/illustrations/legend-gruul.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "2a1700fb44c39e0b0344322f7d6989b9fb850691486b49772d706a76d206573d",
+    "pixelSHA256": "be59566c98402556dfa11a93f1a3e485260b5e061b8f699105fbdeb0c8d7a497",
+    "bundled": true
+  },
+  {
+    "id": "ragnaros",
+    "name": "봉인 화물의 잔화왕",
+    "path": "apps/client/src/assets/illustrations/legend-ragnaros.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "14719b018766ed158658314cac7123d0d14223db91e320887b30ed4717b65309",
+    "pixelSHA256": "0af97a485c772b3292e7925fd43e14d2537d6d08ea342bc75c767561eccd6c0a",
+    "bundled": true
+  },
+  {
+    "id": "alexstrasza",
+    "name": "숨결의 계량자 아라",
+    "path": "apps/client/src/assets/illustrations/legend-alexstrasza.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d4ef6e6d6cbdf291c03d80241b854854ba6c1587516542c2611a2ee80b857105",
+    "pixelSHA256": "89739d4ec08acb9ad706f7df2d260be6cef46857851f690a4993146e792d1130",
+    "bundled": true
+  },
+  {
+    "id": "malygos",
+    "name": "극광룡 이스렌",
+    "path": "apps/client/src/assets/illustrations/legend-malygos.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d602637baafff26a9ae7021b41689abd9c4fd5988661f4c027acfabe4902bd55",
+    "pixelSHA256": "c31c944e2e4e604ff87dd4df212fe5ee1f7c649510d35c930f90b825071a4386",
+    "bundled": true
+  },
+  {
+    "id": "onyxia",
+    "name": "골짜기 어미 네라",
+    "path": "apps/client/src/assets/illustrations/legend-onyxia.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "d86fe7cc840b6e2e2295471945062791b88c5527b7f53aa0e89d2c8b188efc9a",
+    "pixelSHA256": "3cb8022addd9f9ad57fdf4d18ab3f6487108c547257ea2df6d5ed8b8517cd164",
+    "bundled": true
+  },
+  {
+    "id": "ysera",
+    "name": "꿈숲의 숨결 세이란",
+    "path": "apps/client/src/assets/illustrations/legend-ysera.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8a29c4f00048c7ff1b8fdc83f1d71319f7329322b370ea5d6110ee35947a030d",
+    "pixelSHA256": "fb7f6bbe6df20c003eabc2f3502179e834dbbf960956d15d14e746a72525d8f5",
+    "bundled": true
+  },
+  {
+    "id": "deathwing",
+    "name": "마지막 봉인의 파열룡",
+    "path": "apps/client/src/assets/illustrations/legend-deathwing.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "5dfbb76dcfbbb0eb746e2bc25d9ff8781a785673e5673ce922c9a1a11adcfa12",
+    "pixelSHA256": "3ee95d31a04f4f29f6b9625cf417f5449827ed04a7b46c93f3541036a90367a2",
+    "bundled": true
+  },
+  {
+    "id": "gelbin_mekkatorque",
+    "name": "갱도 발명가 모란",
+    "path": "apps/client/src/assets/illustrations/legend-gelbin-mekkatorque.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "9ae18b6922f589fdd49ca5f385653025b6d400d3e764ed0ca94a8b55d57859d4",
+    "pixelSHA256": "809024032a3b02eb565069975d5880805d12470571cd0637a9ab15c048ea2178",
+    "bundled": true
+  },
+  {
+    "id": "elite_tauren_chieftain",
+    "name": "밀밭 장날의 북지기",
+    "path": "apps/client/src/assets/illustrations/legend-elite-tauren-chieftain.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "6a3afe919d6de64d6c1f103b05cd2bf5778ad9220357d27df8ebabcf2bf7bcb3",
+    "pixelSHA256": "97a8928534b37f02010b19e79b3504673a95481cf31a99660d965a972282505f",
+    "bundled": true
+  },
+  {
+    "id": "the_beast",
+    "name": "덫사냥꾼을 삼킨 짐승",
+    "path": "apps/client/src/assets/illustrations/legend-the-beast.webp",
+    "width": 300,
+    "height": 300,
+    "sha256": "8ef89dfdc7e5880aa8032441f776e183d4653bcf55fba88b1bc363ab2337a920",
+    "pixelSHA256": "c38090e2c53c248e748045d23cd7f9c7f75a08095a739ea36e068b5c935d572d",
+    "bundled": true
+  },
+  {
+    "id": "wr1_reed_rope",
+    "name": "갈대밧줄지기",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_reed_rope.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "8323dca847f7d2e7fb2e0a5322793f6c698019c60ca469696c399211e7345d8c",
+    "pixelSHA256": "eab7b0b48322a104a10150c52c7218fe61b2917e6f2c219364253cdf8a9e2997",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ash_finch",
+    "name": "재둑 방울새",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ash_finch.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "09910c4c843174fbdb257b567d94be205f75f9b35f59763dbef951e1421effa1",
+    "pixelSHA256": "a987831690bfd8d6c8b6639a5abeee5e8df7cc04b71a91a598c662b4e3138a57",
+    "bundled": true
+  },
+  {
+    "id": "wr1_shoal_runner",
+    "name": "여울길 연락병",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_shoal_runner.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "55ca6c9944173ce2efdaf3b98b6b923fbe644a6d7d30af79a6b1ca47410e1b8e",
+    "pixelSHA256": "60354a29664d9f9737ef84c77ae5f7c81bdf651a445f40b2b80691d8e6c74c2a",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ford_smith",
+    "name": "나룻쇠 수리공",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ford_smith.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "74eecd30ad115ff1e5635f815cd5c508ac41c488e229193b8b6363673d21514a",
+    "pixelSHA256": "1d09b0a801757ed73065440f5576b92f1262b157e7bd1d3ecc4cf87d32c2c326",
+    "bundled": true
+  },
+  {
+    "id": "wr1_reed_moth",
+    "name": "갈대등 나방",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_reed_moth.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "1732368973d7c501587aaf86570b2ea7124691d3db423d5bb60753ae51609e8b",
+    "pixelSHA256": "f46df1d8e753ab9e2dd4b2dcb63faa9a7970d0fe4420204bfd11007f4d3d4edb",
+    "bundled": true
+  },
+  {
+    "id": "wr1_kiln_guard",
+    "name": "가마터 돌지기",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_kiln_guard.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "faf33746a276cd17ff1f9079c4ca46f378746bfd82d1cafefafdc80f32db8a04",
+    "pixelSHA256": "459812a60e3495079232c6ab5a875471fac39769ce48d0b5d9ec5577f955b607",
+    "bundled": true
+  },
+  {
+    "id": "wr1_lock_bridge",
+    "name": "갑문 경비조장",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_lock_bridge.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "e9ae4030599ccde6278fa22d03331a8fea4a812190185d192de01ba6dacb8970",
+    "pixelSHA256": "614792fa06aa078266df0a9636624b08eeff73b63324f69faa5bad8b8e80cd19",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ferry_elk",
+    "name": "여울뿔 사슴",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ferry_elk.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "08051d043766e2a9085703584f6b0c07777c1d16aefe7ab775ee62568470264b",
+    "pixelSHA256": "1a3e8b8ef2ecb55bdadd7dfd0269a9ed745261515715c63f271856a874f53ee9",
+    "bundled": true
+  },
+  {
+    "id": "wr1_flint_diver",
+    "name": "부싯돌 잠수부",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_flint_diver.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "2e66571aaef559cd52ee9fa43d0639f8f4d5c5be64539e796da732baedc4d4f3",
+    "pixelSHA256": "43ebcecd866a7d34934d08035c1d5c643a726796448c237ca5ef5f091cd62f94",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ridge_ox",
+    "name": "돌고개 짐소",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ridge_ox.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "9973ef8c83f858c26d97c3d3c792bcf6b6a6e6cbf92ff0c0de295a36dc47aaa9",
+    "pixelSHA256": "3d69c755cc2f40bc82679689fc645ef2fece1336bd3e8a9d3b15ab613aec5799",
+    "bundled": true
+  },
+  {
+    "id": "wr1_sluice_ram",
+    "name": "수문 충각기",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_sluice_ram.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "753bca149eb8b3eb190e0c1398e12a00e5bd188641abae143669d6ac77adc14e",
+    "pixelSHA256": "a14e3b38aa52b35dbefbba820503e7394387f4a32760f9846431bc3694464032",
+    "bundled": true
+  },
+  {
+    "id": "wr1_chalk_warden",
+    "name": "백악절벽 문지기",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_chalk_warden.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "d5e012ae746821eb1f9d51dcb0255e0b38f25a2a823c26950db47b61240018e0",
+    "pixelSHA256": "c54e258964f4ff175f334e18ccf0567a606f8fce0b539d733d8948d51c1370de",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ember_carrier",
+    "name": "잔불 등짐거인",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ember_carrier.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "90283192e79b8c0ee073c9042bf3aba5076a7fd91e781b7496ae88608fc9069f",
+    "pixelSHA256": "5a56b5ad4d483bedf55c456fc715fac800712e6bb402f8c634d91054ad7411fa",
+    "bundled": true
+  },
+  {
+    "id": "wr1_marsh_back",
+    "name": "늪등 큰거북",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_marsh_back.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "0cc9a725a5bbea023d081e60afa35bafbbbc296f924a8e6938ea38b579eb9b50",
+    "pixelSHA256": "c75bf87c4931914e5324a3d0919abc6e0b12f317561289ff8e8320369c29c515",
+    "bundled": true
+  },
+  {
+    "id": "wr1_lamp_keeper",
+    "name": "등잔 심지꾼",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_lamp_keeper.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "113a683ccedc3017fc34dea943c32fd365aeeed4d5196e06f3fa879f13ae7fc9",
+    "pixelSHA256": "b778ccf6687728e5893eccc0448dda96310beb8f3075427b4b04fa39530f09b9",
+    "bundled": true
+  },
+  {
+    "id": "wr1_toll_ringer",
+    "name": "여울 종잡이",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_toll_ringer.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "b9b9405b882bd348c9de3f23901f591430b1ab03cef766e14eefd99bff4f59a3",
+    "pixelSHA256": "d54063cc901839678cc327aaa32c70cd377d600aae7f733aaf3a30b3114fcea5",
+    "bundled": true
+  },
+  {
+    "id": "wr1_glass_wing",
+    "name": "유리날개 보초",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_glass_wing.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "a20cd8b324e4dc6480b6c1b1ddb6d249bb6c940f54ba132e66754e3508a9331c",
+    "pixelSHA256": "6228c72209f15af9b286e48202da64acf4bb182cafad6c8ada5006d5fbb41697",
+    "bundled": true
+  },
+  {
+    "id": "wr1_flood_scribe",
+    "name": "침수 화물 기록관",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_flood_scribe.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "81cfbac616e93001c8d4492f952260a60834251d73f8445c94d1e6c25b13aa1b",
+    "pixelSHA256": "14c220d67c95d2d3b6f7acd236f83ca6a1f76353c9f2f1d433a40d46956279d9",
+    "bundled": true
+  },
+  {
+    "id": "wr1_bell_hart",
+    "name": "은종뿔 길잡이",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_bell_hart.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "1829de31e0b8a904f2dd0a9d1569e05f39f09e22052d84ca7b8fde6b6f659ce8",
+    "pixelSHA256": "689bae55f5a682b44c0cd00d346d317a42126ade8c5079580ebccd91526f1e1a",
+    "bundled": true
+  },
+  {
+    "id": "wr1_weir_keeper",
+    "name": "옛 보의 파수령",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_weir_keeper.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "668110a9e1aba1fd580585fafc307fde33739bd2f4945aaf405c8faf4eedab17",
+    "pixelSHA256": "54d42c5896b37be2eeb0523716ae67a5756d89001fea5cae5f1a65d6d3e0cec5",
+    "bundled": true
+  },
+  {
+    "id": "wr1_gate_winch",
+    "name": "눈보루 성문 견인기",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_gate_winch.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "ee16b6ee7a511659a3cbf1da598d257eafa0ba4d9e9eb2eede24c9f69dd20d51",
+    "pixelSHA256": "5cf549e116d5b09ef5dddf09b95b7ac8f88f844bdfcdcee01b8a011899ddd8b5",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ferry_roha",
+    "name": "마지막 나룻배의 로하",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ferry_roha.webp",
+    "width": 504,
+    "height": 376,
+    "sha256": "67fb56c320e102e38568a1492087ef598582e2e33865d778f2ada860228a2cac",
+    "pixelSHA256": "6a58a353cbe4b00404ecd0bf2dfca893235d47668799af4302defac8e438a7b5",
+    "bundled": true
+  },
+  {
+    "id": "wr1_logbridge_sentry",
+    "name": "외나무다리 초병",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_logbridge_sentry.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "8e286527d1eda185cd154c846bebb3e538dddde1c466462a16a070d42cfebcca",
+    "pixelSHA256": "1522c9650619df4410e85ab73bcb630f46fd1daabcad73bb91760dbc84094784",
+    "bundled": true
+  },
+  {
+    "id": "wr1_hillside_goat",
+    "name": "비탈길 산양",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_hillside_goat.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "6a9d837ad81dac0e64c4f13bf780a5a06553f0f55523b012d6387ac5c629cb25",
+    "pixelSHA256": "020008a26311200db05f45d1995802dc2cf520ac7f1bfeaf02c5dcd291a71a8f",
+    "bundled": true
+  },
+  {
+    "id": "wr1_pasture_herder",
+    "name": "방목지 목동",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_pasture_herder.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "e3a81a03d3bf8c8f03d5b581f6dce78d1ab2e07df4f8e1569e8a7379753f64c1",
+    "pixelSHA256": "ff4f906ea8a905a2420ddd240e61a276c108b0cb8ce5668bbf94c77101f1f28c",
+    "bundled": true
+  },
+  {
+    "id": "wr1_charcoal_kiln_warden",
+    "name": "숯가마 파수병",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_charcoal_kiln_warden.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "187e82d152c9f895bd7dc8267ffa7489d47342bc0f0f7047257a506ba5b55e59",
+    "pixelSHA256": "3ac4b02b9f027a1d31e0260a57803cde4088de487621f310e4562d7c2c1d8116",
+    "bundled": true
+  },
+  {
+    "id": "wr1_avalanche_waker",
+    "name": "눈사태를 깨운 거인",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_avalanche_waker.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "d0990da4c847f998d17e6e184200747241e5969eac3b58fb9481bc6f71f69946",
+    "pixelSHA256": "69cfbdd27f482fb570066c6cdeacb8768e212f2645063fe42361e91a27b940c4",
+    "bundled": true
+  },
+  {
+    "id": "wr1_chainbridge_gatekeeper",
+    "name": "사슬교 문지기",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_chainbridge_gatekeeper.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "fb5243c52085651725e844c8f22af85078b06ffdafe97b09e3eca4439d3f84bf",
+    "pixelSHA256": "20a3d69e5e00326dec28076865c5f222cf5b8dcab4d1a22fb6ebad9caec08ff4",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_1",
+    "name": "변방의 처형인",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_1.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "cc6774db087bd62a1a8caa52662dbbdd7f00e12e73f1baa34fab071c6a9b126f",
+    "pixelSHA256": "77f22ef4f7ae4c20b6a50f7b093ee06aac091550957a0a2b9e064597d7f8148e",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_2",
+    "name": "분열석 거인",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_2.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "f9ad44a6bc22fda7c440d3f32b8d60c84792410ea70baa83ba6abd59f1b63edf",
+    "pixelSHA256": "95a9921126cc4f2eeef80baeb3fe91f1d019049b510267ed771d13368f8ca5a2",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_3",
+    "name": "고산의 거대용",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_3.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "b898e5b8dc579f2a49bab6a65cf10dd562422d3522670a370594dc353f78b79c",
+    "pixelSHA256": "2d455713eece248312ab62ab7dea49f229a430f5cfd185731c8d798c88e985f2",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_4",
+    "name": "성역의 수호자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_4.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "c6a07fa766617d50a9f98b9f91c301e74f51e8a26203f8e2f05fd743db948e5b",
+    "pixelSHA256": "0b218df73da3125d33a3d53fa992e7958c2e4312b09d36ba21bf25642e2fff63",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_5",
+    "name": "성채 파괴자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_5.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "ccc0d82dc981c40a98857bd3e6279ec16bc494872356d4b6492a0c400b8fb3b3",
+    "pixelSHA256": "395fcc3bf424806bed1a1a3b5146092db7e83cbaf2737f4118d1b03f8030d4ff",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_6",
+    "name": "봉인에서 풀려난 자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_6.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "3f90148e3aa11c703d418ae52ed3b905e5f6a46939fb0a6e93f19f2b53386ee7",
+    "pixelSHA256": "1aa4df4b2b7f8903378dc302ac2609eaf363c3acf86453b5a503521167e63108",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_7",
+    "name": "성문 정찰병",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_7.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "3089f9e202323fd996dacf18d4cea2bdf1ee9b19b64f977f48266a0380752756",
+    "pixelSHA256": "a0ebfed6ee6372541fb5ce327e543a414c39b756dfcff2d41e8d04ec49339c0d",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_19",
+    "name": "밀수품 상인",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_19.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "5ee6b4bdd5aafba8701ea9f41b39c55c2c92874ff9379a499bc9e2736c38981c",
+    "pixelSHA256": "9367e76e1566c94ef18971875c52fccc784cfdf24f9f9c29c00516d8c4b11728",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_20",
+    "name": "봉인의 파편",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_20.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "3fc7b0c1fdeddb02d6531416d48d538cae4c0fde75dede7564102ba40feeebfd",
+    "pixelSHA256": "3f17e749922d3530c1ef7138f7d5b144043c27a0c1417c17079bb2d602c94aea",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_22",
+    "name": "순례자 아르넨",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_22.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "119926b7ff096398187e4532777556e297d153abfb32bfd7d059b32a359b7c82",
+    "pixelSHA256": "1eacde11089c25e5764d2b2345bf652c84d741be40406b08b0d9a55201df4d6d",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_24",
+    "name": "묘지기 모르",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_24.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "27cbd8705832ce164697a51f98732772ac7427aa9ef61b96ded6bcaa633dfdaa",
+    "pixelSHA256": "afdc2f3b4874c86525c31df77e551bc6e42d489490c85552a65c460eaa70edb1",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_33",
+    "name": "쌍둥이 망령",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_33.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "4766e801fe554fb20c04cac81f482643cd4eec35538b3d73ab9b3490b2810f4d",
+    "pixelSHA256": "a89db283b22d2d48719195f64e5c1515b8de7606b4e64fee4238eaad6ee9b457",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_51",
+    "name": "함선의 무기장인",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_51.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "a87fd1b231978ba98da892bdf35020bc453454e2785cc6945f14fbc5643363c0",
+    "pixelSHA256": "c4ebe995d5e3ce77a11b6d75eaaf39bdb0ce648760db5e9a529e9d88cddd8f71",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_56",
+    "name": "왕국의 구원자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_56.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "3bed9989319659cddd946439dfd8bc79e0f67c41288abc4de5f3fa0205aa5332",
+    "pixelSHA256": "81022832f31e0c55cdc59755f0bbecb3811c711e4ed00419099fee0ba19d33cb",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_66",
+    "name": "고대의 폭풍룡",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_66.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "bc45c037f9a8adc76dc7cc12489a844c9a0d32c1de871343c13275053ea08708",
+    "pixelSHA256": "13943781df49ea5e832afc389558d96d12d58b430725472da821627b0acf5e1e",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_72",
+    "name": "심해의 거대괴수",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_72.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "d51e9c760aea860ca6136a0d59d738f29a106d3352fca72e18f9219b80427fd5",
+    "pixelSHA256": "9f0d57f53c1d4401d016674c976acc5ea7d231ece017ad930bf872960ae9b366",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_8",
+    "name": "고독한 검객",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_8.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "c642acb5fa376ab75398530aa90f7fff75802fe54992d9dc49e8761a14a323b7",
+    "pixelSHA256": "ed57257ddf2d3d62216584c2f9d2b026e58e78077646d9b445fc70783fe09bcb",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_9",
+    "name": "숲길 약초꾼",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_9.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "6592d7f82394244142577cedabd1395e8c90b3fc5c66fcf6384f90c60329e98c",
+    "pixelSHA256": "3da37fadadbecb0f7fc30967f30b11deea1842a5d376224e16cbab7ff09cf006",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_10",
+    "name": "불안정한 불씨",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_10.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "c51cc5d350974d4396cc711f471b8541cc7d29274081000b7b48cb96eb041ecf",
+    "pixelSHA256": "25cbb53029d47012dd120cd71c8cda173b1e7ebf0f2f330f723eca4b1e323a80",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_11",
+    "name": "비늘 수호자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_11.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "51a6304ca81e56bbdc8233b515c66d12d60890dff88cb386105216534984b454",
+    "pixelSHA256": "92744c91e0ec3fa61688fe2c63c39231bf96a0f4af6e343663db1a3c3c02a863",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_12",
+    "name": "버려진 인형",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_12.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "30ab48ca214d030c0367a2f586e37f98323fd06262abd6a66776c98f50ec124e",
+    "pixelSHA256": "a39d506cce6a8d4bf0518326ed9a507d1faab099ca337d8e5c1c83325db200fb",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_13",
+    "name": "마력의 수련생",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_13.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "e308d49fccbea40a90e605e64752770bafb65ca73f88866052c825527d9c2839",
+    "pixelSHA256": "ef14decfafca3c62c7853bec5ed7430e4b10293d87a4928952bdc2ec898e3859",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_14",
+    "name": "묘역의 파수꾼",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_14.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "12647451f8f979b56f6d4b10bf258348f09035942ee0a24d4ebd4d4a8de5001b",
+    "pixelSHA256": "7a63bd30572dadb61b3becbe4f44f2fc03241af6dae9b391c756079f2a4cbf58",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_15",
+    "name": "금단의 계약자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_15.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "a51baeb31ddb1a0e9cf363ba24dc7115776a45d337d2d6cf364338ee93a27da3",
+    "pixelSHA256": "724a59df2c7aac8329891ca7fbc0f38b6b3aa21910d5da719ecc1bce848ad436",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_16",
+    "name": "잠든 석상",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_16.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "971aefc7205c124eee9fb568eb42968fb50e44cc44349ac6c366019373c1560b",
+    "pixelSHA256": "4bd4d46852cbebaf0c36bf2e60ccb51cc991f11b218ebdf5d81323df82a62b68",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_17",
+    "name": "마나 기생충",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_17.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "e193644795447d9cb839d929ad8fd2e97fbfed91dd76d37a7802fed7a00522ee",
+    "pixelSHA256": "3ccde12489c99f73064168d9e69d3c58d684aba88ea3c5b287233312f0da16f3",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_18",
+    "name": "거울 정령",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_18.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "7a057bc6b8d8148c68c89f890387268a131507ff6e6f13a0545b17f45c395135",
+    "pixelSHA256": "40eb9ac6de4f194390e528d6f0b268456129be84ed23be50668abc81328284e8",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_21",
+    "name": "잿불의 어린 용",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_21.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "fcdbba377bbb41bdc7e773bb06475442199f5d6352d11132f93a8cbdc5bbfabe",
+    "pixelSHA256": "b07e9006d011207212dbf9ee71f1e01ce3155ad8396c87711d0665f795c92d09",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_23",
+    "name": "기억의 수집가",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_23.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "61b0423780bcf5ffa864ab20416bf06a74006466fa0a90f4054623baac9f3491",
+    "pixelSHA256": "5fadbecde90e740d54ca329f103195734dd5470b95c626d115771c50e54c823d",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_25",
+    "name": "첫 번째 파수령",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_25.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "62879d1b4f4d1684f17a91f080858676e2d58add244ac028b9de1ed2451f423b",
+    "pixelSHA256": "f755c841e62ab53a74695882b1e864e097332f470f7d9fd03f6bcc54969ddbac",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_29",
+    "name": "성난비늘 투사",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_29.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "da64988271ba352633fd14fccd9c3a6fca2de80fccc004a8564dda50c616e4d3",
+    "pixelSHA256": "e12e232ccad39c77a18ac182b55412a1ec18a339f57fa2067c02b6f42606c3d6",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_30",
+    "name": "침몰선 약탈자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_30.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "ca5ea86347f0004907fc7c9017417db00d207a730d28adcba1a4d1e3eaeb3df6",
+    "pixelSHA256": "5e11225f7ca1b3194e5a36b3e76c28fe234969f66b90cbeddc8b7db1dd334892",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_31",
+    "name": "봉인술사",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_31.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "26b1f4fc66a89338d6a111c80aaac67feffbd5d409426fb2c9b72e8a07a1e002",
+    "pixelSHA256": "8ea3c6a6a1a78d47b63f2fa440ef7df7eef8e27ba4f4def9065a53f64b25560f",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_32",
+    "name": "마력의 흡수자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_32.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "4bc20838f78f02c110da59f4bef9712b0a8dfbc192a45fb518034e56f7580682",
+    "pixelSHA256": "8dd404fd38c90eae62c3501b70d2e512c58e0f990c7e2e088fa1513cc5ce48fc",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_36",
+    "name": "전장의 기록자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_36.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "1f2b22966ecd38be57865d4ef8923f8577505da6188a346e2057aa87e43279f9",
+    "pixelSHA256": "85c96ef505a3bf9d04bb82f557d4632f14d54db2db2f2314d15dbaede9b25814",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_37",
+    "name": "고대의 인형술사",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_37.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "18daf2a54799c5bf360ae8d86a71544c50cd6b00bbc9665b7aff9861fed746c9",
+    "pixelSHA256": "34bca870fb59be16474e8d13747aa8f559e255010d0f0e32048839ffe6542db3",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_41",
+    "name": "암초의 잠복자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_41.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "522656597e1efa3bebb690952a1882b646fb5e600134d5163b6dfdad038507cb",
+    "pixelSHA256": "c64dd5291f071eabfd898962a90a3aa1b26b7d9429fde50e042d9aef0f262aa3",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_42",
+    "name": "잊힌 제단의 수호자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_42.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "b73f36d8f9da60da1f199acbc65d679f2f472ab134cda21d86f270361b926560",
+    "pixelSHA256": "05798cdb1524b6b4c28817d7544ad980517c6a8d1a647ffcd293a9f4fd5c2490",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_43",
+    "name": "무덤의 약탈자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_43.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "8d19a497b62aefa7919980bb2660c62be65faad5f7753f106d1813e30ea08458",
+    "pixelSHA256": "972ef1c85e92731b0b7bbae3633643b09e66e5f5d430e9e670f814d1d2476366",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_44",
+    "name": "역전의 검투사",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_44.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "4c462819aa7beea3a2d49a790333d6663f44887dfb5a7814cc236d00436b04b9",
+    "pixelSHA256": "191886ceb1cceeb9e847bee092dc2dbd1198aaa9a932d4940e9d28b6d4c8269f",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_45",
+    "name": "수정 분쇄자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_45.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "759982022cd419b46fd3e592d66953bf12948030ed97f5be4c38e07c8c7ed2ca",
+    "pixelSHA256": "902bf89458c022aea1bccd60e9f5e9a4f96dfd9d6ebe7b0fc2c270e13827cbb6",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_46",
+    "name": "방랑기사 에르반",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_46.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "b1104f0688803eebae39e124a631647c0b935d2ee704237af9b0e308d3463b74",
+    "pixelSHA256": "80c308b0212ce4c73c8b70a11101c60eda0c48384b646b3b0766c68a2d5a3943",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_47",
+    "name": "황혼의 예언자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_47.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "42b03542ae6b3013fdf817a071c6f5bcc548bb570e20e2139826bdcb56a60d41",
+    "pixelSHA256": "55047c6a769687d4abb71ae05d9f58fb1d418e31ea73baad72bf853d72dc5ed8",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_48",
+    "name": "황혼의 추적자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_48.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "ee7dc5568eaea5450f34b230c7e34cf257392d8ec61da517bd1742af801a2a77",
+    "pixelSHA256": "5c21e4ec2988884cb6407a0011d74c5f0d72837e56db36f73fd70eaf62ff0418",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_49",
+    "name": "망각의 주술사",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_49.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "e6f76b3946381f8898dac41a3c388d7fc8665adf5a0530e2fa8d98e107ffe353",
+    "pixelSHA256": "a7523bee918571aae143b54cef77d2447c2ae9c485a4ef79b1c263615689e2b9",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_50",
+    "name": "거울의 수호병",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_50.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "5da97b9184162d1bd30b865f90d8037bc8d57aab7b31fc3dc7b5d72d15d2efd4",
+    "pixelSHA256": "cfd35646aafa2b6cbd1362580ab249974d7af804829e5dc6778a988d2c0efc17",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_52",
+    "name": "밀항선장 로벤",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_52.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "36a54084baf437b1f589a1151e596a680a8fb8c5c0b0e0942dc16d07bcf0a7aa",
+    "pixelSHA256": "99de758fb1fddb937e28e363f55fe03c798c982baf2490493a7d7ce33baaf9cf",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_53",
+    "name": "고대의 치유목",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_53.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "1c86c911e997470dae2a91f79e6ee561a09adbd366e951786cafd4ac792cc744",
+    "pixelSHA256": "4d193fdae0099fdb6ad3347a00c22b7be6b068833470d02c0f3b13f36507ff70",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_54",
+    "name": "철갑 코뿔소",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_54.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "20a9801a8bb9c41b17aad7772818da1a36e09aa79353822de02db054fb2379e6",
+    "pixelSHA256": "312bf85c03eca6c4ca564119e46c57fb530f32b09c0a1d7ac132e613f460d0b9",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_55",
+    "name": "산맥의 포식자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_55.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "a28586c45725a72c1de9bc6afd64a37e7cdea5ea2cc094db2d9412cd506f4c4c",
+    "pixelSHA256": "a12f2d762fc63fd05ff1b2e72fe8feec1ff8abb101873772c4a69658b928d85c",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_57",
+    "name": "저주받은 석상",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_57.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "e39c9c13082220b434cac9f37867a0c7269aa6f6536f187f8971db1c3a1311af",
+    "pixelSHA256": "698ed1ae882ef53a3bdd06155bc05d69b3d3cb64f9ac47cd465d29718bdb2902",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_58",
+    "name": "심연의 거울",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_58.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "09b9ee9a919c2d8f1e8cb20a947e92cdf34271fe72c52c6394bb998e3baced5b",
+    "pixelSHA256": "7dccfc7db7df6c9ea67c9d27cf0cb6b2fee957f204a6dc4da6f41656c28116c8",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_59",
+    "name": "망자의 군주",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_59.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "348e1f1e76ab823717252efd106f2cec2d1de88a222cc8512a576b96fb5717b2",
+    "pixelSHA256": "6aafaf71162562573b769666340ae5995d71aae9f64bf3e574db5b77822bc5ba",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_60",
+    "name": "백야의 기사 라헨",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_60.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "3099f8df9988a4a22accda8b146c72bf7c02845b8b749325f9d856575e362ce9",
+    "pixelSHA256": "7d6796b050b1fcc5a0997742b8b67214de4ae4ed903a84a73109c8c4d21a12de",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_61",
+    "name": "폭풍의 지휘관 카르온",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_61.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "24019fdff98065d5281ea757258ccf9a64416675d9ce3dd8a653781be7905c69",
+    "pixelSHA256": "3a501a833bb4f247d21aebcb22af3acea686064be03a72ad86967e5514b3e255",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_65",
+    "name": "폐허의 수집가",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_65.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "28ab385c353510481ff9ccd60c102e8796bec14a6202e9bb6ea90f4ccc12b617",
+    "pixelSHA256": "52b4d7ae3cf91bc706160d61646f19fdb1fdff828071bb79801953cb226ca51a",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_67",
+    "name": "심연의 포식자",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_67.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "9c35a6aa8141f72a0f62d7d3d31a5ece1864dda29e1eb547f2ed27e9ed200520",
+    "pixelSHA256": "0f6a6870e79a7d2aaf571d44346b5f430076b19410aa4595a18ee34fe0236204",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_68",
+    "name": "영혼의 감옥",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_68.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "b16623285a1256bfbb08c88dbd56dc35444be9c35eaa7cc90973f0af1854d486",
+    "pixelSHA256": "407e802e103f28fd5f047432595fd6965d581fd0f40f45c42ac44022df3e81ed",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_69",
+    "name": "시간의 감시자 에온",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_69.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "f02b5db0d65e3d964000c07038db1a80099eb6c6f6ff54f9461fded652742043",
+    "pixelSHA256": "4bd0d87982c6b395cd9d033c888af76cd8b5b6ebdb00901825315a97d1b81aed",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_73",
+    "name": "고대 왕국의 수호병",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_73.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "1ec89a21c7270ae713a623e67d726c3d102ed6f8ce886a9b56db813c86999f32",
+    "pixelSHA256": "5fd880871798317cd42f85eff747039f97d8aa9f2069321d9ab16ef94588a367",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_74",
+    "name": "왕국의 마지막 군단",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_74.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "858bca9892ee48264661b85a9f0830cf8c574cd1ffa16ce304e47bf8c9b848e5",
+    "pixelSHA256": "6a0de09689135e7d245af12b5f843b6fbf935ef3287a97d9cc1cba40dc72be52",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_75",
+    "name": "별빛의 수호룡",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_75.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "53d06dc318e4aaa9181b1a88011f1a99a1458b3fa1363fb47bb19755b3302eb4",
+    "pixelSHA256": "f884898d8a8388e5d01bd14648a5f69478403869901454fdfb11db31dad54826",
+    "bundled": true
+  },
+  {
+    "id": "draft_neutral_76",
+    "name": "세계를 삼키는 거인",
+    "path": "apps/client/src/assets/original-journey-cards/draft_neutral_76.webp",
+    "width": 600,
+    "height": 800,
+    "sha256": "39e7e3f36abd58640fe7906ea6fdefaf50b7c8c81a4326cb877c7e7fe411df66",
+    "pixelSHA256": "f2c3d0d0fc88c77de9b62458c4272162e1806bb41304ed6185804a5b4e7625a3",
+    "bundled": true
+  },
+  {
+    "id": "wr1_apprentice_scrivener",
+    "name": "견습 필경사",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_apprentice_scrivener.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "dbb7e50cc0aabc37c7ca36d32cd0cfb3ecdb33667f88dcdeadb4278f9ce06f38",
+    "pixelSHA256": "ce0731d3b877d436c42b5501add5e564bfb3d318e992884622598723a742785c",
+    "bundled": true
+  },
+  {
+    "id": "wr1_march_standard_bearer",
+    "name": "행군 기수",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_march_standard_bearer.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "e133b59c228166b10a213db43417cde3e9e274f33307609a482078e3d18c0d7e",
+    "pixelSHA256": "686abf0a759a844e6aec819df6074e4b5283e0455fa7a568afe7c6a9d480b027",
+    "bundled": true
+  },
+  {
+    "id": "wr1_woodtrail_banner_bearer",
+    "name": "숲길 깃발수",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_woodtrail_banner_bearer.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "34910d8460eda0861c4bcf5dba03caf5b96d2e8c02600964cb5e601c298b620b",
+    "pixelSHA256": "de4999d1be1ece48f5566e9fa05459ec77bc2c634ced134911f954ff48689ab6",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ledge_matriarch",
+    "name": "바위턱 어미산양",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ledge_matriarch.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "89d28e1e00c023bacdc927065c29a1be5d50f7ceaf9cade806fc3614d528d270",
+    "pixelSHA256": "ddda564187fd94c7e9e4aa0b1624d73c0ae84de8ad9c146f3977e47a281a11ce",
+    "bundled": true
+  },
+  {
+    "id": "wr1_ferryway_rescue_ship",
+    "name": "나루길 구원선",
+    "path": "apps/client/src/assets/original-journey-cards/wr1_ferryway_rescue_ship.webp",
+    "width": 640,
+    "height": 640,
+    "sha256": "887ee20fd2ec7fec9efa1a5187dfdfc41d8c30170450de568ecf7c92da86b004",
+    "pixelSHA256": "22ec340fc5f75feb27a367dfe9e5383a5c5cdc77ef0f2521cb3355ff68d2dca2",
+    "bundled": true
+  }
+]

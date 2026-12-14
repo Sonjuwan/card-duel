@@ -1,0 +1,124 @@
+✔ T217 basic hand, artwork and offline deck decision at 1280×800 (23232.837299ms)
+✔ T217 basic hand, artwork and offline deck decision at 844×390 (32691.006779ms)
+✔ T217 basic hand, artwork and offline deck decision at 640×300 (23964.359307ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80472.930207
+✔ T230 staged encounter, artwork, reward and offline save at 1280×800 (44349.626951ms)
+✔ T230 staged encounter, artwork, reward and offline save at 844×390 (37278.384346ms)
+✔ T230 staged encounter, artwork, reward and offline save at 640×300 (27719.063865ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110263.754927
+✔ install package embeds actual game and includes content-checked manifest resources (2251.7208ms)
+✔ candidate downloads only missing, modified or damaged active-release assets (1384.442194ms)
+✔ service worker completes precache, preserves old release until activation, then serves exact offline game (1069.868165ms)
+✔ an optional song is verified on demand and supports offline media seeking (860.294214ms)
+✔ interrupted or mixed patch never deletes old active version or activates partial assets (489.635251ms)
+✔ an exact cached release can reinstall offline and a partial repair never deletes its valid assets (1804.898829ms)
+✔ the installing worker reuses verified bytes but a restarted worker rechecks them (1092.843615ms)
+✔ a corrupted cached game or stylesheet is never served, but the exact release can repair it (2643.325995ms)
+✔ activation deletes only known previous active cache, preserving an overlapping future patch and legacy caches (2906.145116ms)
+✔ two complete releases coexist while a patch waits and an offline reload serves only the active release (1095.927148ms)
+✔ storage durability is requested only on user action and reports the browser decision (3.442234ms)
+✔ missing game module, stylesheet, or registration leaves a visible recovery message even after startup (4.092678ms)
+✔ insecure or service-worker-free browsers explain that play is possible but installation is unavailable (1.327367ms)
+✔ an older storage query cannot hide a newer successful persist or overwrite a failed request (2.059283ms)
+✔ real previous release can upgrade and roll back using complete isolated offline caches (3632.990933ms)
+✔ manual and focus patch checks preserve the current version and report waiting or failure without forcing activation (3.888449ms)
+✔ first-time installation reports long cache work, failure, and a later successful retry without duplicate listeners (2.040314ms)
+✔ cache progress comes only from the current installing worker and never replaces completion (1.377883ms)
+✔ slow ready callback never hides an already waiting verified patch (1.856467ms)
+✔ local-only launcher serves fixed app assets and denies unrelated paths and methods (616.249401ms)
+✔ launcher verifies a complete release and serves immutable files until a deliberate restart (1958.653386ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21981.262433
+✔ D464 all 198 playtest decks are legal and the featured reward actually plays (3306.167884ms)
+✔ D415 exact distribution, spending exhaustion, guarantee retention, and one card on each win until region completion (2.344393ms)
+✔ D472 class quests repeat across days and heroes; 3 wins unlock 1 and 5 unlock 5 (2.291362ms)
+✔ D472 preserves historical XP and cards, including leftover XP after exhausting the queue (0.340324ms)
+✔ D415 odds shown by the balanced rounding are the exact roll boundaries (0.571323ms)
+✔ D439–D442 change only four regional stats and preserve the previous catalog (79.68143ms)
+✔ D450 and D451 swap nine starter pairs while preserving class totals and unresolved effects (37.778604ms)
+✔ D452 and D455 distinct targets, damage, and next-turn overload (25.562315ms)
+✔ D454 volley accepts one or two different minions and AI considers legal pairs (70.871488ms)
+✔ D456 and D461 preserve dual-seat shields, Murlocs, and legendary triggers (27.800598ms)
+✔ D459 end-turn and deathrattle emit the approved damage and token stats (13.32976ms)
+✔ D502 keeps a returning mulligan card’s real draw turn and exposes anonymous opponent traces (3.387498ms)
+✔ D499 executioner plays from a legal encounter deck, rushes a minion and keeps its reward ID (5.969741ms)
+✔ T230 featured minions have enablers in the actual encounter decks (0.792528ms)
+✔ T217 all eleven basic minions are free on new and returning slots without regional unlocks (2.019311ms)
+✔ D466 and D467 match all 45 approved cells and count the 17 excluded costs separately (3.123479ms)
+✔ D463 Roha draws the most expensive minion and does not draw a more expensive spell (26.85009ms)
+✔ D465 high-cost battlecries, end-turn timing, and tokens resolve from the new definitions (97.155583ms)
+✔ D465 Holy Wrath summons first and reads the printed cost of the drawn card (26.900517ms)
+✔ D467 Frost Guard may freeze up to two distinct enemy minions; the bot selects two (105.731357ms)
+✔ D467 printed-cost discount, lowest-attack control, healing ties and weapon summons (48.065517ms)
+✔ D467 revised combat stats, triggers, tokens and formation effects (44.450746ms)
+✔ D470 Edwin excludes himself and King Krush can attack the enemy hero on entry (39.597462ms)
+✔ D485 four missiles can kill their source and continue resolving (37.359471ms)
+✔ candidate neutral patch preserves all historical collectible IDs and adds eleven approved starting cards (23.7719ms)
+✔ D481 bound minions cannot attack, but Ice Lance still freezes them on its first hit (41.32981ms)
+✔ Five approved regional candidates use their latest printed stats and resolve their effects (73.883018ms)
+✔ T230 approved defensive cards resolve against the right player, hand, and board (54.582535ms)
+✔ T230 scout privately acknowledges the opposing top card without moving it (25.382123ms)
+✔ T230 hero attack triggers use the weapon attack at contact, including its last charge (51.873912ms)
+✔ T230 twin wraith copies in hand retain their deathrattle through successive deaths (43.243952ms)
+✔ T230 Mor summons one 1/1 copy with original deathrattle and ignores later deaths in that turn (60.506115ms)
+✔ T230 leviathan freezes the attacked minion through Divine Shield and never freezes heroes (53.4542ms)
+✔ T230 Mor only reacts to the first allied death even when played mid-turn (39.821019ms)
+✔ T230 sacrifice is mandatory before entry and frees a full-board slot (59.12275ms)
+✔ T230 prison removes a minion without a death and returns the same card when destroyed (31.583833ms)
+✔ T230 stat swap takes two distinct allies and keeps both card identities (38.042423ms)
+✔ T230 attack protection is used once, and the bodyguard receives opposing turn hero damage (35.775367ms)
+✔ T230 combat modifiers compare current attack, then expire after contact (65.229893ms)
+✔ T230 regional deathrattle copies the opponent’s latest spell even when previously used (82.02385ms)
+✔ T230 first-summon health buff does not reset when its source enters mid-turn (90.396089ms)
+✔ T230 murloc attacks and deaths trigger different rewards, never from the source itself (18.834188ms)
+✔ T230 spell listeners distinguish friendly casts and the second opposing spell (13.102168ms)
+✔ T230 damage, deathrattle tokens, draws, healing and weapon durability resolve on death (88.7023ms)
+✔ T230 kill effects, temporary attack bonus, survival draw and damage reaction (55.252016ms)
+✔ T230 dragons, keywords and hand discounts affect only the approved tribe (23.376752ms)
+✔ T230 friendly and opposing draws, turn hooks, coin and hero recovery (13.289691ms)
+✔ T230 spell power stacks with the cost penalty and stealth; solo attack bonus drops on summon (11.700119ms)
+✔ T230 silence, temporary doubling, ally shields and two-sided return (32.948465ms)
+✔ T230 mirror swaps attack only with a played opposing minion (12.755424ms)
+✔ T230 the two zero attack minions react to enemy attacks without attacking themselves (24.17633ms)
+✔ D489 scrivener privately keeps or bottoms the same instance across a save (30.406976ms)
+✔ D489 standard bearer moves the same damaged ally without resummoning or refreshing attacks (35.535355ms)
+✔ D497 forest banner only gains +2/+1 after an allied minion attacked this turn, even if it died (23.261869ms)
+✔ D489 matriarch may return only another damaged ally (23.982889ms)
+✔ D489 rescue ship deploys up to two cheap minions from hand within space without battlecries (21.80014ms)
+✔ D497 ferry elk summons an actual opposing hand minion without its battlecry and respects a full board (50.496752ms)
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4488.105791
+ℹ tests 1256
+ℹ suites 0
+ℹ pass 1256
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94006.845388
