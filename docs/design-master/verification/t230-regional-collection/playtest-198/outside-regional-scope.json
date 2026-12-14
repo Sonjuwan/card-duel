@@ -1,0 +1,701 @@
+{
+  "basis": "D500 · 571장 후보 원장과 게임 후보 활성 목록 차이. 지역 수집 대상 누락 0. 아래 행은 다른 획득 경로에 해당하며 개별 승인 여부는 원 결정 우선.",
+  "regional": 198,
+  "candidateActive": 472,
+  "remaining": 99,
+  "rows": [
+    {
+      "id": "wr1_apprentice_scrivener",
+      "name": "견습 필경사",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": true
+    },
+    {
+      "id": "wr1_march_standard_bearer",
+      "name": "행군 기수",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": true
+    },
+    {
+      "id": "wr1_woodtrail_banner_bearer",
+      "name": "숲길 깃발수",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": true
+    },
+    {
+      "id": "wr1_ledge_matriarch",
+      "name": "바위턱 어미산양",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": true
+    },
+    {
+      "id": "wr1_ferryway_rescue_ship",
+      "name": "나루길 구원선",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": true
+    },
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "cardClass": "neutral",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "cardClass": "neutral",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "cardClass": "neutral",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "cardClass": "neutral",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "cardClass": "neutral",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "cardClass": "neutral",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "cardClass": "neutral",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "cardClass": "warrior",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "cardClass": "warrior",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "cardClass": "shaman",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "cardClass": "shaman",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "cardClass": "shaman",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "cardClass": "rogue",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "cardClass": "rogue",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "cardClass": "paladin",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "cardClass": "paladin",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "cardClass": "hunter",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "cardClass": "hunter",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "cardClass": "druid",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "cardClass": "druid",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "cardClass": "druid",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "cardClass": "warlock",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "cardClass": "warlock",
+      "sourceStatus": "CHANGE_PENDING_APPROVAL",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "cardClass": "mage",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "cardClass": "priest",
+      "sourceStatus": "BASELINE_PENDING_VERIFICATION",
+      "checkD489": false
+    }
+  ]
+}

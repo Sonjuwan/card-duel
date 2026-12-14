@@ -1,6 +1,6 @@
 {
-  "design": "8cd37d7",
-  "catalog": "8253f90",
+  "design": "4eb9cc1",
+  "catalog": "74070c10d8dccde5c0a390d3a968c3c0eccc560a",
   "rows": [
     {
       "id": "harvest_golem",
@@ -10,11 +10,22 @@
       "regionName": "초원길",
       "proposedRarity": "common",
       "catalogRarity": "common",
-      "artPath": "apps/client/src/assets/t1100-card-art/harvest_golem.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/harvest_golem.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        440,
+        440
+      ],
+      "artSha256": "61954fee8ffe76305142c6ae426946bfc7240304c1989c7d022d67f32ca0e95e",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__harvest_golem",
+      "rewardCardId": "harvest_golem",
+      "cost": 3,
+      "description": "죽메: 2/1 손상 골렘 소환."
     },
     {
       "id": "silver_squire",
@@ -25,10 +36,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/silver_squire.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "cf7478d675fae1545b8c0cd4dbb228217fac737b2a2cbc21543449b3e59f6ea2",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__silver_squire",
+      "rewardCardId": "silver_squire",
+      "cost": 1,
+      "description": "천상의 보호막"
     },
     {
       "id": "young_brewer",
@@ -39,10 +61,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/young_brewer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "a00ba607c31422a9eedb209798983de564d9c3ed0b5836e9a1d24c5b5540b6fa",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__young_brewer",
+      "rewardCardId": "young_brewer",
+      "cost": 2,
+      "description": "전투의 함성: 아군 하수인 하나 손으로 반환."
     },
     {
       "id": "wr1_ash_finch",
@@ -53,10 +86,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ash_finch.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "09910c4c843174fbdb257b567d94be205f75f9b35f59763dbef951e1421effa1",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__wr1_ash_finch",
+      "rewardCardId": "wr1_ash_finch",
+      "cost": 5,
+      "description": "죽음의 메아리: 내 영웅의 생명력을 5 회복합니다."
     },
     {
       "id": "wr1_reed_rope",
@@ -67,10 +111,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_reed_rope.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "8323dca847f7d2e7fb2e0a5322793f6c698019c60ca469696c399211e7345d8c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__wr1_reed_rope",
+      "rewardCardId": "wr1_reed_rope",
+      "cost": 1,
+      "description": "도발. 죽음의 메아리: 내 영웅의 생명력을 2 회복합니다."
     },
     {
       "id": "silver_knight",
@@ -81,10 +136,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/silver_knight.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "3fb42ca40d8c075322cfffa9fddc69ef2f4f9ead7eaacf9063ca3a5d8845f3bf",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__silver_knight",
+      "rewardCardId": "silver_knight",
+      "cost": 9,
+      "description": "전투의 함성: 도발 능력이 있는 2/2 종자 둘을 소환합니다."
     },
     {
       "id": "draft_neutral_1",
@@ -95,10 +161,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_1.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "cc6774db087bd62a1a8caa52662dbbdd7f00e12e73f1baa34fab071c6a9b126f",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_1",
+      "rewardCardId": "draft_neutral_1",
+      "cost": 7,
+      "description": "속공."
     },
     {
       "id": "angry_chicken",
@@ -109,10 +186,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/angry_chicken.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "c290591e8777d6881bbe7201ddae829132be19721e3875a4c229bc1ee3e06091",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__angry_chicken",
+      "rewardCardId": "angry_chicken",
+      "cost": 1,
+      "description": "격노: 공격력 +5."
     },
     {
       "id": "young_priestess",
@@ -123,10 +211,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/young_priestess.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f599518bb7ea6391664dfd56fab5b90401f9f6609c485cb3eec82f1cd2617188",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__young_priestess",
+      "rewardCardId": "young_priestess",
+      "cost": 1,
+      "description": "내 턴 종료 시 다른 무작위 아군 생명력 +1."
     },
     {
       "id": "light_warden",
@@ -137,10 +236,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/light_warden.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "e1364a1ac4928e8f424c301743e07bd31699e4214a82063cd349240947fca014",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__light_warden",
+      "rewardCardId": "light_warden",
+      "cost": 1,
+      "description": "캐릭터가 실제 치유될 때마다 공격력 +2."
     },
     {
       "id": "knife_juggler",
@@ -151,10 +261,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/knife_juggler.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "c513f18e44de1a2e9986485d346e332ddccac654c21f72abdcdecaa3767bc37b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__knife_juggler",
+      "rewardCardId": "knife_juggler",
+      "cost": 2,
+      "description": "다른 아군 하수인 소환마다 무작위 적에게 피해 1."
     },
     {
       "id": "draft_neutral_4",
@@ -165,24 +286,46 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_4.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "c6a07fa766617d50a9f98b9f91c301e74f51e8a26203f8e2f05fd743db948e5b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_4",
+      "rewardCardId": "draft_neutral_4",
+      "cost": 8,
+      "description": "전투의 함성: 내 영웅의 생명력을 8 회복합니다."
     },
     {
       "id": "draft_neutral_41",
       "existingName": "암초의 잠복자",
-      "proposedName": "암초의 잠복자",
+      "proposedName": "밀밭 둑의 잠복자",
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_41.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "522656597e1efa3bebb690952a1882b646fb5e600134d5163b6dfdad038507cb",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_41",
+      "rewardCardId": "draft_neutral_41",
+      "cost": 4,
+      "description": "은신. 다른 아군 멀록이 공격할 때마다 공격력 +1"
     },
     {
       "id": "wr1_toll_ringer",
@@ -193,10 +336,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_toll_ringer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "b9b9405b882bd348c9de3f23901f591430b1ab03cef766e14eefd99bff4f59a3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__wr1_toll_ringer",
+      "rewardCardId": "wr1_toll_ringer",
+      "cost": 2,
+      "description": "죽음의 메아리: 내 덱에서 비용이 1인 하수인 하나를 뽑습니다."
     },
     {
       "id": "hungry_crab",
@@ -207,10 +361,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/hungry_crab.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f75c1f450933831c3addbc6753b6ff1f3de209e82bc78e9c8aa13c5b97731a1d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__hungry_crab",
+      "rewardCardId": "hungry_crab",
+      "cost": 1,
+      "description": "전투의 함성: 멀록 하나를 처치하고 +2/+2를 얻습니다."
     },
     {
       "id": "draft_neutral_17",
@@ -219,12 +384,23 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_17.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "e193644795447d9cb839d929ad8fd2e97fbfed91dd76d37a7802fed7a00522ee",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_17",
+      "rewardCardId": "draft_neutral_17",
+      "cost": 1,
+      "description": "상대가 주문을 사용할 때마다 공격력 +1"
     },
     {
       "id": "draft_neutral_44",
@@ -233,26 +409,48 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_44.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "4c462819aa7beea3a2d49a790333d6663f44887dfb5a7814cc236d00436b04b9",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_44",
+      "rewardCardId": "draft_neutral_44",
+      "cost": 4,
+      "description": "공격력이 더 높은 하수인을 공격할 때 공격 중 공격력 +3"
     },
     {
       "id": "draft_neutral_59",
       "existingName": "망자의 군주",
-      "proposedName": "망자의 군주",
+      "proposedName": "들판의 망자 군주",
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_59.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "348e1f1e76ab823717252efd106f2cec2d1de88a222cc8512a576b96fb5717b2",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_59",
+      "rewardCardId": "draft_neutral_59",
+      "cost": 7,
+      "description": "죽음의 메아리: 2/2 해골 셋 소환"
     },
     {
       "id": "elite_tauren_chieftain",
@@ -263,10 +461,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/elite_tauren_chieftain.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "10a9042106ffd3e9c3b4625d9165e4806065e5bd21e349abb297b41a8fc8d826",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__elite_tauren_chieftain",
+      "rewardCardId": "elite_tauren_chieftain",
+      "cost": 5,
+      "description": "전투의 함성: 양쪽 손에 무작위 공연 카드 하나 추가."
     },
     {
       "id": "hogger",
@@ -277,10 +486,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/hogger.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "9284b1f1bd3dcbfc5ec842ee33d520647e626b27f4afea2200bfdb8c552a46f8",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__hogger",
+      "rewardCardId": "hogger",
+      "cost": 5,
+      "description": "내 턴이 끝날 때 1/2 도발 놀 소환."
     },
     {
       "id": "leeroy_jenkins",
@@ -290,11 +510,22 @@
       "regionName": "초원길",
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
-      "artPath": "apps/client/src/assets/t1100-card-art/leeroy_jenkins.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/leeroy_jenkins.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        440,
+        440
+      ],
+      "artSha256": "3931ac925669c02c1fcf291b3c6863de4e7d366628e3d92cd7e80d4ec3cb6f87",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__leeroy_jenkins",
+      "rewardCardId": "leeroy_jenkins",
+      "cost": 4,
+      "description": "돌진. 전투의 함성: 상대편에 1/1 새끼용 둘 소환."
     },
     {
       "id": "draft_neutral_46",
@@ -303,12 +534,23 @@
       "regionId": "grassroad",
       "regionName": "초원길",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_46.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "b1104f0688803eebae39e124a631647c0b935d2ee704237af9b0e308d3463b74",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "grassroad__draft_neutral_46",
+      "rewardCardId": "draft_neutral_46",
+      "cost": 4,
+      "description": "적 하수인을 공격해 처치할 때마다 천상의 보호막 획득"
     },
     {
       "id": "pack_wolf",
@@ -319,10 +561,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/pack_wolf.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "93744cd3893e120787c2bd4e329c8791dd78cfdadcc925e922c2bf2afc264103",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__pack_wolf",
+      "rewardCardId": "pack_wolf",
+      "cost": 2,
+      "description": "양옆 아군 공격력 +1."
     },
     {
       "id": "silent_owl",
@@ -333,10 +586,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/silent_owl.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "cc35b399a8111722a38cd491e5df0428f5dddbf889043a45ad33ed5927be6d64",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__silent_owl",
+      "rewardCardId": "silent_owl",
+      "cost": 2,
+      "description": "전함: 하수인 하나 침묵."
     },
     {
       "id": "jungle_cat",
@@ -347,10 +611,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/jungle_cat.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b8c6c6d71a9a3f31317f60c3c1854392fd0da81966ce131119ffa293f17fb3af",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__jungle_cat",
+      "rewardCardId": "jungle_cat",
+      "cost": 3,
+      "description": "은신"
     },
     {
       "id": "jungle_tiger",
@@ -361,10 +636,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/jungle_tiger.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "df9270bf3d37719d4208b8b6b2754f18c68a2679779f26bc446bd2e296232591",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__jungle_tiger",
+      "rewardCardId": "jungle_tiger",
+      "cost": 5,
+      "description": "은신"
     },
     {
       "id": "wr1_reed_moth",
@@ -375,10 +661,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_reed_moth.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "1732368973d7c501587aaf86570b2ea7124691d3db423d5bb60753ae51609e8b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__wr1_reed_moth",
+      "rewardCardId": "wr1_reed_moth",
+      "cost": 3,
+      "description": "죽음의 메아리: 내 손으로 카드 한 장을 뽑습니다."
     },
     {
       "id": "wr1_ferry_elk",
@@ -389,10 +686,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ferry_elk.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "08051d043766e2a9085703584f6b0c07777c1d16aefe7ab775ee62568470264b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__wr1_ferry_elk",
+      "rewardCardId": "wr1_ferry_elk",
+      "cost": 5,
+      "description": "속공."
     },
     {
       "id": "draft_neutral_7",
@@ -403,10 +711,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_7.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "3089f9e202323fd996dacf18d4cea2bdf1ee9b19b64f977f48266a0380752756",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_7",
+      "rewardCardId": "draft_neutral_7",
+      "cost": 1,
+      "description": "전투의 함성: 상대 덱 맨 위 카드를 봅니다."
     },
     {
       "id": "venom_snake",
@@ -417,10 +736,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/venom_snake.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "3a08e853b55f699a71e4d97f06fc487f3bdc558f40c0ccecc1efafc5872ee81c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__venom_snake",
+      "rewardCardId": "venom_snake",
+      "cost": 1,
+      "description": "독성."
     },
     {
       "id": "stampede_kodo",
@@ -431,10 +761,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/stampede_kodo.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "4247e25f4c3347beb0e9d0880e29a62b7b36338180a340155782d39f43d9ba4d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__stampede_kodo",
+      "rewardCardId": "stampede_kodo",
+      "cost": 7,
+      "description": "전투의 함성: 공격력이 3 이하인 무작위 적 하수인 하나를 처치합니다."
     },
     {
       "id": "tiny_summoner",
@@ -445,10 +786,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/tiny_summoner.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "6cc72eb7dd3fd2a3b404bf917b6818e109be3e92c0029cd7f6c7c509eb83ab71",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__tiny_summoner",
+      "rewardCardId": "tiny_summoner",
+      "cost": 2,
+      "description": "내 턴 첫 하수인 비용 -1."
     },
     {
       "id": "injured_sword",
@@ -459,10 +811,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/injured_sword.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f04540c05c57b0d9549e90929f99ea9365514d4c3f3d0ba72d741a796f5ad374",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__injured_sword",
+      "rewardCardId": "injured_sword",
+      "cost": 7,
+      "description": "전투의 함성: 자신에게 피해 4."
     },
     {
       "id": "draft_neutral_5",
@@ -473,10 +836,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_5.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "ccc0d82dc981c40a98857bd3e6279ec16bc494872356d4b6492a0c400b8fb3b3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_5",
+      "rewardCardId": "draft_neutral_5",
+      "cost": 9,
+      "description": "전투의 함성: 모든 적 도발 하수인을 처치합니다."
     },
     {
       "id": "draft_neutral_54",
@@ -485,12 +859,23 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_54.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "20a9801a8bb9c41b17aad7772818da1a36e09aa79353822de02db054fb2379e6",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_54",
+      "rewardCardId": "draft_neutral_54",
+      "cost": 6,
+      "description": "속공. 공격 중 받는 피해 1 감소"
     },
     {
       "id": "the_beast",
@@ -501,10 +886,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/the_beast.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "ec22cbaaed725c1026b7cfb52480d80fe32b0db0da54212782efda660075be1a",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__the_beast",
+      "rewardCardId": "the_beast",
+      "cost": 6,
+      "description": "죽음의 메아리: 상대편에 3/3 핑클 아인혼 소환."
     },
     {
       "id": "wr1_bell_hart",
@@ -515,10 +911,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_bell_hart.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "1829de31e0b8a904f2dd0a9d1569e05f39f09e22052d84ca7b8fde6b6f659ce8",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__wr1_bell_hart",
+      "rewardCardId": "wr1_bell_hart",
+      "cost": 5,
+      "description": "전투의 함성: 내 손의 가장 저렴한 하수인 하나의 비용을 2 줄입니다."
     },
     {
       "id": "draft_neutral_31",
@@ -527,12 +934,23 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_31.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "26b1f4fc66a89338d6a111c80aaac67feffbd5d409426fb2c9b72e8a07a1e002",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_31",
+      "rewardCardId": "draft_neutral_31",
+      "cost": 2,
+      "description": "전함: 다른 아군 하수인 하나를 침묵시키고 완전히 회복"
     },
     {
       "id": "draft_neutral_49",
@@ -541,26 +959,48 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_49.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "e6f76b3946381f8898dac41a3c388d7fc8665adf5a0530e2fa8d98e107ffe353",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_49",
+      "rewardCardId": "draft_neutral_49",
+      "cost": 5,
+      "description": "전투의 함성: 다른 모든 하수인 침묵"
     },
     {
       "id": "draft_neutral_67",
       "existingName": "심연의 포식자",
-      "proposedName": "심연의 포식자",
+      "proposedName": "뿌리굴 포식자",
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_67.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "9c35a6aa8141f72a0f62d7d3d31a5ece1864dda29e1eb547f2ed27e9ed200520",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_67",
+      "rewardCardId": "draft_neutral_67",
+      "cost": 8,
+      "description": "이 하수인을 내려면 다른 아군 하수인 하나를 처치해야 함"
     },
     {
       "id": "king_mukla",
@@ -571,10 +1011,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/king_mukla.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8b83093ad70c439b91ee074c98052fd907ab33f5be948c7eabe4e30829f04d54",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__king_mukla",
+      "rewardCardId": "king_mukla",
+      "cost": 4,
+      "description": "전투의 함성: 상대 손에 바나나 두 개 추가."
     },
     {
       "id": "ysera",
@@ -585,10 +1036,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/ysera.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "0b056901b5971b36ddb811d4e750f33635f6c381db72cba47d369d5ac1f3d77f",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__ysera",
+      "rewardCardId": "ysera",
+      "cost": 9,
+      "description": "내 턴이 끝날 때 무작위 꿈 카드 한 장 추가."
     },
     {
       "id": "cairne_bloodhoof",
@@ -599,10 +1061,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/cairne_bloodhoof.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b865a59aab0502e2c01888402e8b9aee6682143cd841f2d55f41a03de20435ae",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__cairne_bloodhoof",
+      "rewardCardId": "cairne_bloodhoof",
+      "cost": 5,
+      "description": "죽음의 메아리: 3/4 후계자 소환."
     },
     {
       "id": "draft_neutral_47",
@@ -611,12 +1084,23 @@
       "regionId": "woodpath",
       "regionName": "숲속 오솔길",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_47.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "42b03542ae6b3013fdf817a071c6f5bcc548bb570e20e2139826bdcb56a60d41",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "woodpath__draft_neutral_47",
+      "rewardCardId": "draft_neutral_47",
+      "cost": 4,
+      "description": "상대가 한 턴에 두 번째 주문을 사용하면 카드 2장 뽑기"
     },
     {
       "id": "venture_merc",
@@ -627,10 +1111,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/venture_merc.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "bfa408ce69e0ab9e7fb95b4082d3fdd45dd25ae93e25078e08ac80b2d0453c9d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__venture_merc",
+      "rewardCardId": "venture_merc",
+      "cost": 5,
+      "description": "내 하수인 비용 +3."
     },
     {
       "id": "iron_dwarf",
@@ -641,10 +1136,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/iron_dwarf.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "0c87cdacb4063b69226c6f34797646dcdd942ec3d9b90e280d1c47ba8271a815",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__iron_dwarf",
+      "rewardCardId": "iron_dwarf",
+      "cost": 4,
+      "description": "전함: 하수인 하나 이번 턴 공격력 +2."
     },
     {
       "id": "wr1_kiln_guard",
@@ -655,10 +1161,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_kiln_guard.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "faf33746a276cd17ff1f9079c4ca46f378746bfd82d1cafefafdc80f32db8a04",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__wr1_kiln_guard",
+      "rewardCardId": "wr1_kiln_guard",
+      "cost": 4,
+      "description": "도발. 전투의 함성: 내 영웅의 생명력을 2 회복합니다."
     },
     {
       "id": "wr1_ridge_ox",
@@ -669,10 +1186,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ridge_ox.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "9973ef8c83f858c26d97c3d3c792bcf6b6a6e6cbf92ff0c0de295a36dc47aaa9",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__wr1_ridge_ox",
+      "rewardCardId": "wr1_ridge_ox",
+      "cost": 6,
+      "description": "죽음의 메아리: 카드를 한 장 뽑습니다."
     },
     {
       "id": "wr1_chalk_warden",
@@ -683,10 +1211,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_chalk_warden.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "d5e012ae746821eb1f9d51dcb0255e0b38f25a2a823c26950db47b61240018e0",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__wr1_chalk_warden",
+      "rewardCardId": "wr1_chalk_warden",
+      "cost": 8,
+      "description": "도발."
     },
     {
       "id": "weapon_smith",
@@ -697,10 +1236,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/weapon_smith.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "4d595df038d7fbf907d084b6e8f414ccfb26c7eceff59e3185b8d2c518f7ae16",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__weapon_smith",
+      "rewardCardId": "weapon_smith",
+      "cost": 4,
+      "description": "피해를 입은 동안 내 무기의 공격력이 2 증가합니다."
     },
     {
       "id": "draft_neutral_8",
@@ -709,12 +1259,23 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_8.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "c642acb5fa376ab75398530aa90f7fff75802fe54992d9dc49e8761a14a323b7",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_8",
+      "rewardCardId": "draft_neutral_8",
+      "cost": 1,
+      "description": "다른 아군 하수인이 없으면 공격력 +1"
     },
     {
       "id": "demolisher",
@@ -725,10 +1286,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/demolisher.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "29d641e043ebe3438351742951fd14a4d5d60074ce8964e3053393a05d21ce0a",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__demolisher",
+      "rewardCardId": "demolisher",
+      "cost": 8,
+      "description": "내 턴이 끝날 때마다 무작위 적 하수인 하나에게 피해를 3 줍니다."
     },
     {
       "id": "auctioneer",
@@ -739,10 +1311,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/auctioneer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "c18dfb82b6057813e826e973f51290a820bc3a4126501576661b73e544005a3e",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__auctioneer",
+      "rewardCardId": "auctioneer",
+      "cost": 6,
+      "description": "내 주문 사용마다 카드 한 장 뽑기."
     },
     {
       "id": "master_smith",
@@ -753,10 +1336,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/master_smith.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "827c3bfa4bc878bed87c892113599f858b9730e8615a0dd8165b5d0633078e0c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__master_smith",
+      "rewardCardId": "master_smith",
+      "cost": 2,
+      "description": "내 턴 종료 시 다른 무작위 아군 공격력 +1."
     },
     {
       "id": "alarm_bot",
@@ -767,10 +1361,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/alarm_bot.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "fc581ed5975fa3bb5d4f8e9d3f2da343e02185ac92c42fd13e1625205f4c7587",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__alarm_bot",
+      "rewardCardId": "alarm_bot",
+      "cost": 3,
+      "description": "내 턴 시작 시 손패 무작위 하수인과 자리 교환."
     },
     {
       "id": "draft_neutral_2",
@@ -781,24 +1386,46 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_2.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "f9ad44a6bc22fda7c440d3f32b8d60c84792410ea70baa83ba6abd59f1b63edf",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_2",
+      "rewardCardId": "draft_neutral_2",
+      "cost": 7,
+      "description": "죽음의 메아리: 3/3 정령 둘을 소환합니다."
     },
     {
       "id": "draft_neutral_10",
       "existingName": "불안정한 불씨",
-      "proposedName": "불안정한 불씨",
+      "proposedName": "용광로의 불씨",
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_10.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "c51cc5d350974d4396cc711f471b8541cc7d29274081000b7b48cb96eb041ecf",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_10",
+      "rewardCardId": "draft_neutral_10",
+      "cost": 1,
+      "description": "죽음의 메아리: 내 영웅에게 피해 2"
     },
     {
       "id": "wr1_glass_wing",
@@ -809,10 +1436,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_glass_wing.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "a20cd8b324e4dc6480b6c1b1ddb6d249bb6c940f54ba132e66754e3508a9331c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__wr1_glass_wing",
+      "rewardCardId": "wr1_glass_wing",
+      "cost": 6,
+      "description": "천상의 보호막, 속공."
     },
     {
       "id": "mountain_giant",
@@ -823,10 +1461,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/mountain_giant.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "70ec23b592fa15df619c2829b38b1b1c46010f066eac0a7bcd014029dcc32d5a",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__mountain_giant",
+      "rewardCardId": "mountain_giant",
+      "cost": 10,
+      "description": "내 손의 다른 카드 하나당 비용이 (1) 감소합니다."
     },
     {
       "id": "gelbin_mekkatorque",
@@ -837,10 +1486,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/gelbin_mekkatorque.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "e6515ef11c69d27ee156a41efc5522ce3d22f62f2f201e855c2f9cba9240a459",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__gelbin_mekkatorque",
+      "rewardCardId": "gelbin_mekkatorque",
+      "cost": 6,
+      "description": "전투의 함성: 무작위 발명품 하나 소환."
     },
     {
       "id": "draft_neutral_18",
@@ -849,12 +1509,23 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_18.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "7a057bc6b8d8148c68c89f890387268a131507ff6e6f13a0545b17f45c395135",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_18",
+      "rewardCardId": "draft_neutral_18",
+      "cost": 1,
+      "description": "전함: 이번 턴 다른 아군 하수인 하나의 공격력 두 배"
     },
     {
       "id": "draft_neutral_20",
@@ -865,10 +1536,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_20.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "3fc7b0c1fdeddb02d6531416d48d538cae4c0fde75dede7564102ba40feeebfd",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_20",
+      "rewardCardId": "draft_neutral_20",
+      "cost": 1,
+      "description": "죽음의 메아리: 내 손의 무작위 하수인에게 천상의 보호막 부여"
     },
     {
       "id": "tinkmaster_overspark",
@@ -879,10 +1561,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/tinkmaster_overspark.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "fc5890756c4bb24ba341aa0f956cfe76190c2e708959932916986ec33608bae0",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__tinkmaster_overspark",
+      "rewardCardId": "tinkmaster_overspark",
+      "cost": 4,
+      "description": "전투의 함성: 다른 무작위 하수인을 5/5 데빌사우루스 또는 1/1 다람쥐로 변신."
     },
     {
       "id": "baron_geddon",
@@ -893,10 +1586,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/baron_geddon.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f0b8548c9760b0c18563faedc2179f86d8bbee5cc0be1198b1e689da60a58be4",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__baron_geddon",
+      "rewardCardId": "baron_geddon",
+      "cost": 7,
+      "description": "내 턴이 끝날 때 다른 모든 캐릭터에게 피해 2."
     },
     {
       "id": "draft_neutral_21",
@@ -905,12 +1609,23 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_21.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "fcdbba377bbb41bdc7e773bb06475442199f5d6352d11132f93a8cbdc5bbfabe",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_21",
+      "rewardCardId": "draft_neutral_21",
+      "cost": 1,
+      "description": "내 손의 비용 7 이상 용족 비용 1 감소"
     },
     {
       "id": "draft_neutral_25",
@@ -919,12 +1634,23 @@
       "regionId": "mountain_trade",
       "regionName": "산악 교역로",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_25.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "62879d1b4f4d1684f17a91f080858676e2d58add244ac028b9de1ed2451f423b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "mountain_trade__draft_neutral_25",
+      "rewardCardId": "draft_neutral_25",
+      "cost": 1,
+      "description": "각 턴 처음 소환되는 다른 하수인의 생명력 +1"
     },
     {
       "id": "blade_raider",
@@ -935,10 +1661,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/blade_raider.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "271f6e516f820bd1896352b7175f893865189c4a0494d505b7c724b3ebf64583",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__blade_raider",
+      "rewardCardId": "blade_raider",
+      "cost": 4,
+      "description": "도발. 내 무기 공격력만큼 비용 감소."
     },
     {
       "id": "deckhand",
@@ -949,10 +1686,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/deckhand.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "7582266228347cb6e8c5c672ba4189ba76f6b34e285d65854dd391bf67307acf",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__deckhand",
+      "rewardCardId": "deckhand",
+      "cost": 1,
+      "description": "무기를 장착한 동안 돌진."
     },
     {
       "id": "blood_raider",
@@ -963,10 +1711,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/blood_raider.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "19733416d9e0ccd7a1374c57bbc22f7399f6dafc7a381f05ba99e7a35aca808f",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__blood_raider",
+      "rewardCardId": "blood_raider",
+      "cost": 2,
+      "description": "전함: 무기 공격력만큼 공격력 증가."
     },
     {
       "id": "wr1_shoal_runner",
@@ -977,10 +1736,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_shoal_runner.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "55ca6c9944173ce2efdaf3b98b6b923fbe644a6d7d30af79a6b1ca47410e1b8e",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__wr1_shoal_runner",
+      "rewardCardId": "wr1_shoal_runner",
+      "cost": 7,
+      "description": "전투의 함성: 다른 아군 하수인 하나에게 +2/+2를 부여합니다."
     },
     {
       "id": "wr1_ford_smith",
@@ -991,10 +1761,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ford_smith.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "74eecd30ad115ff1e5635f815cd5c508ac41c488e229193b8b6363673d21514a",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__wr1_ford_smith",
+      "rewardCardId": "wr1_ford_smith",
+      "cost": 3,
+      "description": "전투의 함성: 내 영웅이 방어도를 2 얻습니다."
     },
     {
       "id": "wr1_flint_diver",
@@ -1005,24 +1786,46 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_flint_diver.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "2e66571aaef559cd52ee9fa43d0639f8f4d5c5be64539e796da732baedc4d4f3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__wr1_flint_diver",
+      "rewardCardId": "wr1_flint_diver",
+      "cost": 1,
+      "description": "전투의 함성: 이미 피해를 입은 적 하수인 하나에게 피해를 1 줍니다."
     },
     {
       "id": "draft_neutral_9",
       "existingName": "숲길 약초꾼",
-      "proposedName": "숲길 약초꾼",
+      "proposedName": "포구 약초꾼",
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_9.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "6592d7f82394244142577cedabd1395e8c90b3fc5c66fcf6384f90c60329e98c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_9",
+      "rewardCardId": "draft_neutral_9",
+      "cost": 1,
+      "description": "죽메: 내 영웅 생명력 3 회복"
     },
     {
       "id": "cold_oracle",
@@ -1033,10 +1836,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/cold_oracle.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "6b31502325ad4cfdd2059a2acc333ea73f1da7e3ea28b1871be59ecfb0dfdc47",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__cold_oracle",
+      "rewardCardId": "cold_oracle",
+      "cost": 3,
+      "description": "전함: 양쪽 카드 2장씩 뽑기."
     },
     {
       "id": "tide_caller",
@@ -1047,10 +1861,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/tide_caller.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "56f347c65f8cf9cbe1e1239e9d1e77c976c792ee73fe3fe61e6c0f6fab8b2251",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__tide_caller",
+      "rewardCardId": "tide_caller",
+      "cost": 1,
+      "description": "다른 멀록이 소환될 때마다 공격력 +1."
     },
     {
       "id": "blood_corsair",
@@ -1061,10 +1886,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/blood_corsair.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8791d381f3af0e7be3e874395824b22290eff25a98d6d37a665dbfcbbb952c9f",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__blood_corsair",
+      "rewardCardId": "blood_corsair",
+      "cost": 1,
+      "description": "전투의 함성: 상대 무기 내구도 1 감소."
     },
     {
       "id": "cold_seer",
@@ -1075,10 +1911,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/cold_seer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "ed35c83582791683e6c4e680c41f2ea042b1d815458da9c90520bfb7898bebca",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__cold_seer",
+      "rewardCardId": "cold_seer",
+      "cost": 3,
+      "description": "전투의 함성: 양쪽 전장의 다른 모든 멀록 생명력 +2."
     },
     {
       "id": "draft_neutral_13",
@@ -1087,12 +1934,23 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_13.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "e308d49fccbea40a90e605e64752770bafb65ca73f88866052c825527d9c2839",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_13",
+      "rewardCardId": "draft_neutral_13",
+      "cost": 1,
+      "description": "내가 주문을 사용할 때마다 생명력 +1"
     },
     {
       "id": "draft_neutral_30",
@@ -1101,12 +1959,23 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_30.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "ca5ea86347f0004907fc7c9017417db00d207a730d28adcba1a4d1e3eaeb3df6",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_30",
+      "rewardCardId": "draft_neutral_30",
+      "cost": 2,
+      "description": "죽음의 메아리: 내 무기 내구도 +1"
     },
     {
       "id": "murloc_warleader",
@@ -1117,10 +1986,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/murloc_warleader.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "623957716ad4456f4830b17d66cd55599e7242e6b40c000e3187ed4f8951a872",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__murloc_warleader",
+      "rewardCardId": "murloc_warleader",
+      "cost": 3,
+      "description": "다른 모든 멀록들이 +2/+1을 얻습니다."
     },
     {
       "id": "southsea_captain",
@@ -1131,10 +2011,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/southsea_captain.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "78b8f82d633d6c5b66bb2794d6fd17648b6c2741d2e1d9b1d3104b9b6dc506d8",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__southsea_captain",
+      "rewardCardId": "southsea_captain",
+      "cost": 3,
+      "description": "내 다른 선원 하수인에게 +1/+1을 부여합니다."
     },
     {
       "id": "draft_neutral_19",
@@ -1145,10 +2036,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_19.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "5ee6b4bdd5aafba8701ea9f41b39c55c2c92874ff9379a499bc9e2736c38981c",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_19",
+      "rewardCardId": "draft_neutral_19",
+      "cost": 1,
+      "description": "내 영웅이 공격할 때마다 은신을 얻고 공격력 +1."
     },
     {
       "id": "draft_neutral_51",
@@ -1159,10 +2061,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_51.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "a87fd1b231978ba98da892bdf35020bc453454e2785cc6945f14fbc5643363c0",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_51",
+      "rewardCardId": "draft_neutral_51",
+      "cost": 5,
+      "description": "내 영웅이 공격할 때마다 공격력 +2. 무기로 공격했다면 대신 그 무기의 공격력만큼 증가"
     },
     {
       "id": "draft_neutral_68",
@@ -1171,12 +2084,23 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_68.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "b16623285a1256bfbb08c88dbd56dc35444be9c35eaa7cc90973f0af1854d486",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_68",
+      "rewardCardId": "draft_neutral_68",
+      "cost": 8,
+      "description": "전함: 적 하수인 하나를 감금. 죽메: 그 하수인을 상대 전장에 반환"
     },
     {
       "id": "captain_greenskin",
@@ -1187,10 +2111,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/captain_greenskin.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "900892c4e00b3b648759541bca83db332922a0ac17f762126358811e55d0f82e",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__captain_greenskin",
+      "rewardCardId": "captain_greenskin",
+      "cost": 5,
+      "description": "전투의 함성: 내 무기 공격력과 내구도 +1."
     },
     {
       "id": "old_murk_eye",
@@ -1201,10 +2136,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/old_murk_eye.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "ef3287e0015b95fc8858558836a663e9673fe8b371d94721b31b39fd35de81bb",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__old_murk_eye",
+      "rewardCardId": "old_murk_eye",
+      "cost": 4,
+      "description": "돌진. 전장의 다른 멀록 하나당 공격력 +1."
     },
     {
       "id": "wr1_ferry_roha",
@@ -1215,10 +2161,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ferry_roha.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "67fb56c320e102e38568a1492087ef598582e2e33865d778f2ada860228a2cac",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__wr1_ferry_roha",
+      "rewardCardId": "wr1_ferry_roha",
+      "cost": 1,
+      "description": "죽음의 메아리: 내 덱에서 비용이 가장 높은 하수인 하나를 뽑습니다."
     },
     {
       "id": "draft_neutral_52",
@@ -1227,12 +2184,23 @@
       "regionId": "coast",
       "regionName": "해안 마을",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_52.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "36a54084baf437b1f589a1151e596a680a8fb8c5c0b0e0942dc16d07bcf0a7aa",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "coast__draft_neutral_52",
+      "rewardCardId": "draft_neutral_52",
+      "cost": 5,
+      "description": "내 영웅이 공격할 때마다 동전 1장 획득"
     },
     {
       "id": "courier",
@@ -1243,10 +2211,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/courier.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "d8764e0255b01212563e48e5aac39cab7091d1271a3981539fac2e0273b8dd08",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__courier",
+      "rewardCardId": "courier",
+      "cost": 2,
+      "description": "죽메: 카드 1장 뽑기."
     },
     {
       "id": "battle_watcher",
@@ -1257,10 +2236,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/battle_watcher.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "d90478011e3113a18f75c24936891f999ebe4f5e4c733a5c9c08343bbd5dd74c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__battle_watcher",
+      "rewardCardId": "battle_watcher",
+      "cost": 3,
+      "description": "하수인 사망마다 공격력 +1."
     },
     {
       "id": "plague_gnome",
@@ -1271,10 +2261,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/plague_gnome.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "04185f561986f3c198a0d99653cca6e6832c2fdba1c4c3cb7b9c42edde9fb0a2",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__plague_gnome",
+      "rewardCardId": "plague_gnome",
+      "cost": 9,
+      "description": "죽음의 메아리: 3/2 역병 망령 둘을 소환합니다."
     },
     {
       "id": "heavy_shield",
@@ -1285,10 +2286,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/heavy_shield.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "6ad9b73da344d3d31acf270af8be0dad3aca34f639c482789c9f180c2103137c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__heavy_shield",
+      "rewardCardId": "heavy_shield",
+      "cost": 7,
+      "description": "도발. 전투의 함성: 적 하수인 하나의 공격력을 상대의 다음 턴 종료까지 2 낮춥니다."
     },
     {
       "id": "raging_wolf",
@@ -1299,10 +2311,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/raging_wolf.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f00978538b19c76b6bdb11f0364d8cc6c367b84110f89ca026b80bf7d8689c99",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__raging_wolf",
+      "rewardCardId": "raging_wolf",
+      "cost": 3,
+      "description": "격노: 공격력 +1 및 질풍."
     },
     {
       "id": "pain_scholar",
@@ -1313,24 +2336,46 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/pain_scholar.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b92eed85dd5dc18bc7a12026d570232b1c3c64b5e44eee24caac3f5907eea3ee",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__pain_scholar",
+      "rewardCardId": "pain_scholar",
+      "cost": 4,
+      "description": "피해를 받을 때마다 카드 한 장을 뽑습니다."
     },
     {
       "id": "draft_neutral_29",
       "existingName": "성난비늘 투사",
-      "proposedName": "성난비늘 투사",
+      "proposedName": "폐촌의 성난비늘",
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_29.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "da64988271ba352633fd14fccd9c3a6fca2de80fccc004a8564dda50c616e4d3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_29",
+      "rewardCardId": "draft_neutral_29",
+      "cost": 2,
+      "description": "다른 아군 멀록이 죽을 때마다 생명력 +1"
     },
     {
       "id": "abomination",
@@ -1341,10 +2386,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/abomination.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "3922bf976596bc8cd96cc1ac2ed19fa556f8d7ad5a4fcae8f25865d081a714c4",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__abomination",
+      "rewardCardId": "abomination",
+      "cost": 5,
+      "description": "도발. 죽메: 모든 캐릭터에게 피해 2."
     },
     {
       "id": "mad_alchemist",
@@ -1355,10 +2411,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/mad_alchemist.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "c94d69ce2f6865d540ece9b5a9473d101cb70c10e3d8e52756a4086dfedfc18b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__mad_alchemist",
+      "rewardCardId": "mad_alchemist",
+      "cost": 2,
+      "description": "전함: 하수인 하나 공격력과 현재 생명력 맞교환."
     },
     {
       "id": "tax_collector",
@@ -1369,10 +2436,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/tax_collector.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "822bee6b74f088e46595bb06a534373902d1194bef69a66b5a25693eed3ba6d6",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__tax_collector",
+      "rewardCardId": "tax_collector",
+      "cost": 2,
+      "description": "양쪽 하수인 비용 +1."
     },
     {
       "id": "crowd_recruiter",
@@ -1382,11 +2460,22 @@
       "regionName": "버려진 마을",
       "proposedRarity": "rare",
       "catalogRarity": "rare",
-      "artPath": "apps/client/src/assets/t1100-card-art/crowd_recruiter.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/crowd_recruiter.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        720,
+        480
+      ],
+      "artSha256": "07662838cf39ee73c62fdb80ce44c94c8ff77e49bd7d4487f2eb008be571fad3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__crowd_recruiter",
+      "rewardCardId": "crowd_recruiter",
+      "cost": 7,
+      "description": "전투의 함성: 적 하수인이 4기 이상이면 그중 공격력이 가장 낮은 하나를 가져옵니다. 동률이면 무작위입니다."
     },
     {
       "id": "draft_neutral_14",
@@ -1395,12 +2484,23 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_14.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "12647451f8f979b56f6d4b10bf258348f09035942ee0a24d4ebd4d4a8de5001b",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_14",
+      "rewardCardId": "draft_neutral_14",
+      "cost": 1,
+      "description": "죽음의 메아리: 무작위 적 하수인에게 피해 1"
     },
     {
       "id": "draft_neutral_65",
@@ -1409,12 +2509,23 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_65.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "28ab385c353510481ff9ccd60c102e8796bec14a6202e9bb6ea90f4ccc12b617",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_65",
+      "rewardCardId": "draft_neutral_65",
+      "cost": 8,
+      "description": "전투의 함성: 카드 3장 뽑기"
     },
     {
       "id": "wr1_weir_keeper",
@@ -1425,10 +2536,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_weir_keeper.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "668110a9e1aba1fd580585fafc307fde33739bd2f4945aaf405c8faf4eedab17",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__wr1_weir_keeper",
+      "rewardCardId": "wr1_weir_keeper",
+      "cost": 6,
+      "description": "죽음의 메아리: 모든 적 하수인에게 피해를 2 줍니다."
     },
     {
       "id": "wr1_lamp_keeper",
@@ -1439,10 +2561,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_lamp_keeper.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "113a683ccedc3017fc34dea943c32fd365aeeed4d5196e06f3fa879f13ae7fc9",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__wr1_lamp_keeper",
+      "rewardCardId": "wr1_lamp_keeper",
+      "cost": 1,
+      "description": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴에만 공격력 +1과 속공을 부여합니다."
     },
     {
       "id": "draft_neutral_32",
@@ -1451,12 +2584,23 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_32.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "4bc20838f78f02c110da59f4bef9712b0a8dfbc192a45fb518034e56f7580682",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_32",
+      "rewardCardId": "draft_neutral_32",
+      "cost": 2,
+      "description": "주문 공격력 +2. 내 주문 비용 +1"
     },
     {
       "id": "draft_neutral_33",
@@ -1467,10 +2611,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_33.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "4766e801fe554fb20c04cac81f482643cd4eec35538b3d73ab9b3490b2810f4d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_33",
+      "rewardCardId": "draft_neutral_33",
+      "cost": 2,
+      "description": "죽음의 메아리: 이 하수인의 1/1 복사본을 손에 추가"
     },
     {
       "id": "draft_neutral_43",
@@ -1479,12 +2634,23 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_43.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "8d19a497b62aefa7919980bb2660c62be65faad5f7753f106d1813e30ea08458",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_43",
+      "rewardCardId": "draft_neutral_43",
+      "cost": 4,
+      "description": "죽음의 메아리: 카드 2장 뽑기"
     },
     {
       "id": "nat_pagle",
@@ -1495,10 +2661,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/nat_pagle.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "2a1c221a07988340cba65a00ba133141c3d23015bf097e06eccc636119eb0637",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__nat_pagle",
+      "rewardCardId": "nat_pagle",
+      "cost": 2,
+      "description": "내 턴 시작 시 50% 확률로 카드 한 장 뽑기."
     },
     {
       "id": "bloodmage_thalnos",
@@ -1509,10 +2686,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/bloodmage_thalnos.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b6a39cb1776ae6e1ebe7f6a301b3c41bc5c04b6f7c7698048f2aa2b9b5bf66a2",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__bloodmage_thalnos",
+      "rewardCardId": "bloodmage_thalnos",
+      "cost": 2,
+      "description": "주문 공격력 +1. 죽음의 메아리: 카드 한 장 뽑기."
     },
     {
       "id": "sylvanas_windrunner",
@@ -1523,10 +2711,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/sylvanas_windrunner.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "96b6206d91f9497df46cbb8deec8a92c49afefc348bf1721f9e58a11480680b2",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__sylvanas_windrunner",
+      "rewardCardId": "sylvanas_windrunner",
+      "cost": 6,
+      "description": "죽음의 메아리: 무작위 적 하수인 하나 지배."
     },
     {
       "id": "draft_neutral_23",
@@ -1535,12 +2734,23 @@
       "regionId": "abandoned",
       "regionName": "버려진 마을",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_23.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "61b0423780bcf5ffa864ab20416bf06a74006466fa0a90f4054623baac9f3491",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "abandoned__draft_neutral_23",
+      "rewardCardId": "draft_neutral_23",
+      "cost": 1,
+      "description": "죽음의 메아리: 상대가 마지막으로 사용한 주문을 복사해 내 손에 추가"
     },
     {
       "id": "fen_creeper",
@@ -1551,10 +2761,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/fen_creeper.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "5ce9b0554ed3ef11bd5e3a47947281018358b04094b1b19a577d5135a57e3d81",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__fen_creeper",
+      "rewardCardId": "fen_creeper",
+      "cost": 5,
+      "description": "도발"
     },
     {
       "id": "young_hawk",
@@ -1565,10 +2786,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/young_hawk.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "2d271dd870eb521d5a527af2af3f63438ebf260bcf04a937e1e2d1478bebd423",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__young_hawk",
+      "rewardCardId": "young_hawk",
+      "cost": 1,
+      "description": "질풍."
     },
     {
       "id": "scarlet_knight",
@@ -1579,10 +2811,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/scarlet_knight.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "7bb438db0f6d0c8fb36c119a3032989cb39effa57c0ce52c5090baf80f3c5b6d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__scarlet_knight",
+      "rewardCardId": "scarlet_knight",
+      "cost": 3,
+      "description": "천상의 보호막."
     },
     {
       "id": "wind_farseer",
@@ -1593,10 +2836,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/wind_farseer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "0839e8a1c738cadf9261d23f1897ade2d747e16060152dadf348b5fe6c7a7c00",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__wind_farseer",
+      "rewardCardId": "wind_farseer",
+      "cost": 3,
+      "description": "질풍."
     },
     {
       "id": "faerie_drake",
@@ -1607,10 +2861,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/faerie_drake.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8a3fef1f847dd3b39afb60d301479db48388cb2c8119175a9eb996664c330664",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__faerie_drake",
+      "rewardCardId": "faerie_drake",
+      "cost": 2,
+      "description": "주문과 영웅 능력으로 직접 지정할 수 없음."
     },
     {
       "id": "wr1_ember_carrier",
@@ -1621,10 +2886,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_ember_carrier.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "90283192e79b8c0ee073c9042bf3aba5076a7fd91e781b7496ae88608fc9069f",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__wr1_ember_carrier",
+      "rewardCardId": "wr1_ember_carrier",
+      "cost": 8,
+      "description": "전투의 함성: 적 하수인 하나에게 피해를 6 주고, 내 영웅에게 피해를 4 줍니다."
     },
     {
       "id": "draft_neutral_3",
@@ -1635,10 +2911,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_3.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "b898e5b8dc579f2a49bab6a65cf10dd562422d3522670a370594dc353f78b79c",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_3",
+      "rewardCardId": "draft_neutral_3",
+      "cost": 8,
+      "description": ""
     },
     {
       "id": "twilight_drake",
@@ -1649,10 +2936,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/twilight_drake.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b78eb79139259c773d2e0b0e2d8d4b15addfce17415e1441b8c8025e3fec2c5c",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__twilight_drake",
+      "rewardCardId": "twilight_drake",
+      "cost": 4,
+      "description": "전함: 내 손패 수만큼 생명력 증가."
     },
     {
       "id": "azure_drake",
@@ -1663,10 +2961,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/azure_drake.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "de7a90f948454b28933a3a886e71e726911e33db666dcd3afda477755250a600",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__azure_drake",
+      "rewardCardId": "azure_drake",
+      "cost": 5,
+      "description": "주문 공격력 +1. 전함: 카드 1장 뽑기."
     },
     {
       "id": "ancient_mage",
@@ -1677,10 +2986,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/ancient_mage.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "dc0963ac37d8aba1117b9a18850be0e9f6264ee95cbc88a0a3cdf91421364b7b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__ancient_mage",
+      "rewardCardId": "ancient_mage",
+      "cost": 8,
+      "description": "전투의 함성: 양옆 아군 하수인에게 각각 주문 공격력 +2를 부여합니다."
     },
     {
       "id": "violet_teacher",
@@ -1691,10 +3011,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/violet_teacher.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f9ca157c268db1f845d96f89acf3e52d47779e1727cbc6a386f02a395aa8f170",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__violet_teacher",
+      "rewardCardId": "violet_teacher",
+      "cost": 4,
+      "description": "내 주문 사용마다 1/1 수습생 소환."
     },
     {
       "id": "draft_neutral_11",
@@ -1703,12 +3034,23 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_11.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "51a6304ca81e56bbdc8233b515c66d12d60890dff88cb386105216534984b454",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_11",
+      "rewardCardId": "draft_neutral_11",
+      "cost": 1,
+      "description": "다른 아군 용족을 소환할 때마다 공격력 +1"
     },
     {
       "id": "draft_neutral_66",
@@ -1719,10 +3061,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_66.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "bc45c037f9a8adc76dc7cc12489a844c9a0d32c1de871343c13275053ea08708",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_66",
+      "rewardCardId": "draft_neutral_66",
+      "cost": 8,
+      "description": "전투의 함성: 모든 적 하수인에게 피해 2."
     },
     {
       "id": "onyxia",
@@ -1732,25 +3085,47 @@
       "regionName": "용의 발자취",
       "proposedRarity": "epic",
       "catalogRarity": "epic",
-      "artPath": "apps/client/src/assets/t1100-card-art/onyxia.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/onyxia.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        440,
+        440
+      ],
+      "artSha256": "f5b90413fce102f3b10e3c8622fe1f20cd0e0d296062bbe0ebf05f4b7e0d874d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__onyxia",
+      "rewardCardId": "onyxia",
+      "cost": 9,
+      "description": "전투의 함성: 내 전장을 1/1 새끼용으로 가득 채움."
     },
     {
       "id": "draft_neutral_16",
       "existingName": "잠든 석상",
-      "proposedName": "잠든 석상",
+      "proposedName": "협곡의 잠든 석상",
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_16.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "971aefc7205c124eee9fb568eb42968fb50e44cc44349ac6c366019373c1560b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_16",
+      "rewardCardId": "draft_neutral_16",
+      "cost": 1,
+      "description": "피해를 받고 살아남을 때마다 공격력 +2"
     },
     {
       "id": "draft_neutral_42",
@@ -1759,12 +3134,23 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_42.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "b73f36d8f9da60da1f199acbc65d679f2f472ab134cda21d86f270361b926560",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_42",
+      "rewardCardId": "draft_neutral_42",
+      "cost": 4,
+      "description": "내가 주문을 사용할 때마다 방어도 2 획득"
     },
     {
       "id": "draft_neutral_57",
@@ -1773,12 +3159,23 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_57.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "e39c9c13082220b434cac9f37867a0c7269aa6f6536f187f8971db1c3a1311af",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_57",
+      "rewardCardId": "draft_neutral_57",
+      "cost": 7,
+      "description": "내 턴 시작 시 무작위 손패 1장 버림"
     },
     {
       "id": "draft_neutral_76",
@@ -1787,12 +3184,23 @@
       "regionId": "dragon_trail",
       "regionName": "용의 발자취",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_76.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "39e7e3f36abd58640fe7906ea6fdefaf50b7c8c81a4326cb877c7e7fe411df66",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__draft_neutral_76",
+      "rewardCardId": "draft_neutral_76",
+      "cost": 9,
+      "description": "속공. 공격으로 하수인을 처치하고 살아남으면 완전히 회복"
     },
     {
       "id": "gruul",
@@ -1803,10 +3211,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/gruul.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "7642f500be9cbcb80095082d5c3586e4c1b27e12daae7e93fe548f2efca1f5ee",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__gruul",
+      "rewardCardId": "gruul",
+      "cost": 8,
+      "description": "매 턴이 끝날 때 +1/+1."
     },
     {
       "id": "millhouse_manastorm",
@@ -1817,10 +3236,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/millhouse_manastorm.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "db89bb6955de48b045e646bd9b23a75ce81f0be407e9d0c221208b7a8e11c97f",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__millhouse_manastorm",
+      "rewardCardId": "millhouse_manastorm",
+      "cost": 2,
+      "description": "전투의 함성: 다음 상대 턴 동안 상대 주문 비용 0."
     },
     {
       "id": "alexstrasza",
@@ -1831,10 +3261,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/alexstrasza.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "eb80d6d9e5f44914832967f695b50a63bb8cf707f44f9a1e22dcf81aaf44dbef",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__alexstrasza",
+      "rewardCardId": "alexstrasza",
+      "cost": 1,
+      "description": "전투의 함성: 생명력이 더 낮은 영웅의 생명력을 3 회복합니다. 동률이면 발동하지 않습니다."
     },
     {
       "id": "lorewalker_cho",
@@ -1845,10 +3286,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/lorewalker_cho.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "7906a925a1be60a4a45ba4ab3ee48d4e7aafa90fedded06c59bceefe03e07ceb",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "dragon_trail__lorewalker_cho",
+      "rewardCardId": "lorewalker_cho",
+      "cost": 2,
+      "description": "어느 쪽이든 주문을 사용하면 상대의 손에 복사본 추가."
     },
     {
       "id": "crystal_sentinel",
@@ -1858,11 +3310,22 @@
       "regionName": "북부 변경",
       "proposedRarity": "common",
       "catalogRarity": "common",
-      "artPath": "apps/client/src/assets/t1100-card-art/crystal_sentinel.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/crystal_sentinel.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        440,
+        440
+      ],
+      "artSha256": "32b01551a6d436955767539bdc8a81cd3cd72ee2be72d8df6beb5ef20d199a0a",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__crystal_sentinel",
+      "rewardCardId": "crystal_sentinel",
+      "cost": 4,
+      "description": "천상의 보호막."
     },
     {
       "id": "harsh_sergeant",
@@ -1873,10 +3336,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/harsh_sergeant.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "1bd9dc0d473c232b1dd5e198db3638bbc81abeea7f9fa64bd23016b0560023cb",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__harsh_sergeant",
+      "rewardCardId": "harsh_sergeant",
+      "cost": 5,
+      "description": "전투의 함성: 다른 아군 하수인 하나에게 이번 턴 공격력 +4."
     },
     {
       "id": "wind_harpy",
@@ -1887,10 +3361,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/wind_harpy.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "5679d5042fa5f3b38398c0d0adbeafdac7e71c58e76d07cb2ef2ad748b0a38a0",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__wind_harpy",
+      "rewardCardId": "wind_harpy",
+      "cost": 6,
+      "description": "질풍"
     },
     {
       "id": "frost_elemental",
@@ -1901,10 +3386,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/frost_elemental.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "6f0b7f17226a17d61d9e66dfc70fccdecc1a0f68ba59b4c54ce438a07c79331d",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__frost_elemental",
+      "rewardCardId": "frost_elemental",
+      "cost": 6,
+      "description": "전투의 함성: 캐릭터 하나 빙결."
     },
     {
       "id": "tauren_guard",
@@ -1915,10 +3411,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/tauren_guard.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8332ddea5d73afc1f9255cf56ef7519eb3693a408f7bbd97c555996fb5a68442",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__tauren_guard",
+      "rewardCardId": "tauren_guard",
+      "cost": 3,
+      "description": "도발. 격노: 공격력 +3."
     },
     {
       "id": "scarred_rager",
@@ -1929,10 +3436,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/scarred_rager.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "2c4cf1f1e3b87a159b5384db4df12281a3c563987a4e26453daed767fc3b17de",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__scarred_rager",
+      "rewardCardId": "scarred_rager",
+      "cost": 1,
+      "description": "피해를 받은 상태면 공격력 +2."
     },
     {
       "id": "draft_neutral_55",
@@ -1941,12 +3459,23 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_55.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "a28586c45725a72c1de9bc6afd64a37e7cdea5ea2cc094db2d9412cd506f4c4c",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_55",
+      "rewardCardId": "draft_neutral_55",
+      "cost": 7,
+      "description": "하수인을 공격할 때 공격 중 공격력 +2"
     },
     {
       "id": "sun_walker",
@@ -1957,10 +3486,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/sun_walker.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "650501a4db3142f81eaebb5560e1ab5e50d6acb47de96aaedac7e65460c8aae5",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__sun_walker",
+      "rewardCardId": "sun_walker",
+      "cost": 6,
+      "description": "도발, 천상의 보호막."
     },
     {
       "id": "sun_protector",
@@ -1971,10 +3511,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/sun_protector.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "632749146352f3681a6857b544695b381f410372121f1335fa30f30204d1dcf1",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__sun_protector",
+      "rewardCardId": "sun_protector",
+      "cost": 1,
+      "description": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다."
     },
     {
       "id": "silver_champion",
@@ -1985,10 +3536,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/silver_champion.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        480,
+        640
+      ],
+      "artSha256": "7b7c95e4c2635784db8d67a0340359afcd02de9779ca984ebe60124a5f684a74",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__silver_champion",
+      "rewardCardId": "silver_champion",
+      "cost": 6,
+      "description": "돌진, 천상의 보호막."
     },
     {
       "id": "banner_captain",
@@ -1999,10 +3561,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/banner_captain.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "33c3256f4b1cedcb51be97d4b6532403acb6f38d15a5d229d73558b08ade92ff",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__banner_captain",
+      "rewardCardId": "banner_captain",
+      "cost": 4,
+      "description": "전함: 양옆 하수인 +1/+1 및 도발."
     },
     {
       "id": "draft_neutral_48",
@@ -2011,12 +3584,23 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_48.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "ee7dc5568eaea5450f34b230c7e34cf257392d8ec61da517bd1742af801a2a77",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_48",
+      "rewardCardId": "draft_neutral_48",
+      "cost": 5,
+      "description": "은신. 주문 공격력 +1"
     },
     {
       "id": "draft_neutral_53",
@@ -2025,12 +3609,23 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_53.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "1c86c911e997470dae2a91f79e6ee561a09adbd366e951786cafd4ac792cc744",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_53",
+      "rewardCardId": "draft_neutral_53",
+      "cost": 6,
+      "description": "내 턴 종료 시 내 영웅 생명력 3 회복"
     },
     {
       "id": "wr1_gate_winch",
@@ -2041,10 +3636,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_gate_winch.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "ee16b6ee7a511659a3cbf1da598d257eafa0ba4d9e9eb2eede24c9f69dd20d51",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__wr1_gate_winch",
+      "rewardCardId": "wr1_gate_winch",
+      "cost": 8,
+      "description": "속공. 죽음의 메아리: 내 영웅이 방어도를 5 얻습니다."
     },
     {
       "id": "big_game_hunter",
@@ -2054,11 +3660,22 @@
       "regionName": "북부 변경",
       "proposedRarity": "epic",
       "catalogRarity": "epic",
-      "artPath": "apps/client/src/assets/t1100-card-art/big_game_hunter.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/big_game_hunter.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        720,
+        480
+      ],
+      "artSha256": "20e1353f7f220661939500e4345a94610a98d74f54f4d6d6e04f18ec54c60157",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__big_game_hunter",
+      "rewardCardId": "big_game_hunter",
+      "cost": 8,
+      "description": "전투의 함성: 공격력이 7 이상인 하수인 하나를 처치합니다."
     },
     {
       "id": "the_black_knight",
@@ -2069,10 +3686,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/the_black_knight.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "2a50099689cabbb22736dafd761846ff39095e08d0744cf00d0e1769853a20c3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__the_black_knight",
+      "rewardCardId": "the_black_knight",
+      "cost": 6,
+      "description": "전투의 함성: 적 도발 하수인 하나 파괴."
     },
     {
       "id": "blood_knight",
@@ -2083,24 +3711,46 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/blood_knight.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "9673e6d01452acb0dd8d15ec72739100106d1a2c94792cf1cb2e437ff27a0ca6",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__blood_knight",
+      "rewardCardId": "blood_knight",
+      "cost": 3,
+      "description": "전투의 함성: 모든 하수인의 천상의 보호막을 없애고, 하나당 +3/+3을 얻습니다."
     },
     {
       "id": "draft_neutral_58",
       "existingName": "심연의 거울",
-      "proposedName": "심연의 거울",
+      "proposedName": "서리숲의 거울",
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_58.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "09b9ee9a919c2d8f1e8cb20a947e92cdf34271fe72c52c6394bb998e3baced5b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_58",
+      "rewardCardId": "draft_neutral_58",
+      "cost": 7,
+      "description": "상대가 하수인을 낼 때마다 그 하수인과 공격력 교환"
     },
     {
       "id": "malygos",
@@ -2111,10 +3761,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/malygos.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8cee44954d8da8004360f859808f3d77169d5441257c6461bc57fe10500c40a5",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__malygos",
+      "rewardCardId": "malygos",
+      "cost": 9,
+      "description": "주문 공격력 +5."
     },
     {
       "id": "draft_neutral_22",
@@ -2125,10 +3786,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_22.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "119926b7ff096398187e4532777556e297d153abfb32bfd7d059b32a359b7c82",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_22",
+      "rewardCardId": "draft_neutral_22",
+      "cost": 1,
+      "description": "내 턴이 끝날 때 남은 마나만큼 내 영웅의 생명력을 회복합니다."
     },
     {
       "id": "draft_neutral_36",
@@ -2137,12 +3809,23 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_36.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "1f2b22966ecd38be57865d4ef8923f8577505da6188a346e2057aa87e43279f9",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_36",
+      "rewardCardId": "draft_neutral_36",
+      "cost": 3,
+      "description": "내 턴에 처음 공격하고 살아남은 다른 아군 하수인이 있으면 카드 1장 뽑기"
     },
     {
       "id": "draft_neutral_60",
@@ -2151,12 +3834,23 @@
       "regionId": "north",
       "regionName": "북부 변경",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_60.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "3099f8df9988a4a22accda8b146c72bf7c02845b8b749325f9d856575e362ce9",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "north__draft_neutral_60",
+      "rewardCardId": "draft_neutral_60",
+      "cost": 7,
+      "description": "상대 턴에 내 영웅이 받을 피해를 대신 받음"
     },
     {
       "id": "night_cat",
@@ -2167,10 +3861,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/night_cat.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8c901a8f497b33d590a0837df647be0bfae4d3d5565e99e7bd19b2a059b4867f",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__night_cat",
+      "rewardCardId": "night_cat",
+      "cost": 5,
+      "description": "은신. 은신이 풀린 뒤 처음 공격한 하수인에게 추가 피해 2."
     },
     {
       "id": "chaos_bomber",
@@ -2181,10 +3886,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/chaos_bomber.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "27cfb97e10ef95cb459ca834146f69bce223708534cc9af6a05681a52e90c53c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__chaos_bomber",
+      "rewardCardId": "chaos_bomber",
+      "cost": 2,
+      "description": "전투의 함성: 무작위 캐릭터 하나에게 피해를 1 줍니다. 네 번 반복합니다."
     },
     {
       "id": "wr1_lock_bridge",
@@ -2195,10 +3911,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_lock_bridge.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "e9ae4030599ccde6278fa22d03331a8fea4a812190185d192de01ba6dacb8970",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__wr1_lock_bridge",
+      "rewardCardId": "wr1_lock_bridge",
+      "cost": 4,
+      "description": "전투의 함성: 다른 아군 하수인 하나에게 도발을 부여합니다."
     },
     {
       "id": "wr1_sluice_ram",
@@ -2209,10 +3936,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_sluice_ram.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "753bca149eb8b3eb190e0c1398e12a00e5bd188641abae143669d6ac77adc14e",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__wr1_sluice_ram",
+      "rewardCardId": "wr1_sluice_ram",
+      "cost": 7,
+      "description": "속공."
     },
     {
       "id": "wr1_marsh_back",
@@ -2223,10 +3961,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_marsh_back.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "0cc9a725a5bbea023d081e60afa35bafbbbc296f924a8e6938ea38b579eb9b50",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__wr1_marsh_back",
+      "rewardCardId": "wr1_marsh_back",
+      "cost": 9,
+      "description": "전투의 함성: 내 영웅의 생명력을 6 회복합니다."
     },
     {
       "id": "old_brewer",
@@ -2237,10 +3986,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/old_brewer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "93531840cbda4b45a61d30bf40f7539f6a18f834b6cb7161e09c04e339744ca9",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__old_brewer",
+      "rewardCardId": "old_brewer",
+      "cost": 4,
+      "description": "전투의 함성: 아군 하수인 하나 손으로 반환."
     },
     {
       "id": "draft_neutral_72",
@@ -2251,10 +4011,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_72.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "d51e9c760aea860ca6136a0d59d738f29a106d3352fca72e18f9219b80427fd5",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_72",
+      "rewardCardId": "draft_neutral_72",
+      "cost": 9,
+      "description": "속공. 공격한 하수인을 빙결시킵니다."
     },
     {
       "id": "raven_assassin",
@@ -2265,10 +4036,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/raven_assassin.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "5b2b398aa05b002157feda2c24305d8e95228e5693e7d6f8190ead1e9ec9fb75",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__raven_assassin",
+      "rewardCardId": "raven_assassin",
+      "cost": 7,
+      "description": "은신"
     },
     {
       "id": "secret_keeper",
@@ -2279,10 +4061,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/secret_keeper.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "881eb4f24c675bf5d4f52b5f01e6f10a428ddc5b1459a8e03b674e3d602fc8cc",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__secret_keeper",
+      "rewardCardId": "secret_keeper",
+      "cost": 1,
+      "description": "누구든 비밀을 설치하면 +1/+1."
     },
     {
       "id": "arcane_golem",
@@ -2293,10 +4086,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/arcane_golem.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        480,
+        640
+      ],
+      "artSha256": "8919964000a0e0ec9e2617a73793782f7bbfd757d83c12669e87881735496268",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__arcane_golem",
+      "rewardCardId": "arcane_golem",
+      "cost": 3,
+      "description": "돌진. 전투의 함성: 상대에게 빈 마나 수정 하나를 줍니다."
     },
     {
       "id": "quest_adventurer",
@@ -2307,10 +4111,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/quest_adventurer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        384,
+        512
+      ],
+      "artSha256": "d06758daadef4f93f571e71ac198be864dea84faec10d766ed30557dadccfb11",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__quest_adventurer",
+      "rewardCardId": "quest_adventurer",
+      "cost": 3,
+      "description": "내가 다른 카드를 사용하면 +1/+1."
     },
     {
       "id": "draft_neutral_12",
@@ -2319,12 +4134,23 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_12.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "30ab48ca214d030c0367a2f586e37f98323fd06262abd6a66776c98f50ec124e",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_12",
+      "rewardCardId": "draft_neutral_12",
+      "cost": 1,
+      "description": "죽음의 메아리: 1코 2/1 기계를 손에 추가"
     },
     {
       "id": "draft_neutral_74",
@@ -2333,12 +4159,23 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_74.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "858bca9892ee48264661b85a9f0830cf8c574cd1ffa16ce304e47bf8c9b848e5",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_74",
+      "rewardCardId": "draft_neutral_74",
+      "cost": 9,
+      "description": "죽음의 메아리: 4/4 병사 둘 소환"
     },
     {
       "id": "wr1_flood_scribe",
@@ -2349,10 +4186,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/wr1_flood_scribe.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        504,
+        376
+      ],
+      "artSha256": "81cfbac616e93001c8d4492f952260a60834251d73f8445c94d1e6c25b13aa1b",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__wr1_flood_scribe",
+      "rewardCardId": "wr1_flood_scribe",
+      "cost": 4,
+      "description": "전투의 함성: 양쪽 플레이어가 카드를 한 장씩 뽑습니다. 죽음의 메아리: 내가 카드를 한 장 뽑습니다."
     },
     {
       "id": "sea_giant",
@@ -2363,10 +4211,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/sea_giant.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "c25ed75e4f5dd4da53f73894c281447368737bfa4f4b7e4024a0836e3dd943b3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__sea_giant",
+      "rewardCardId": "sea_giant",
+      "cost": 10,
+      "description": "전장에 있는 하수인 하나당 비용이 (1) 감소합니다."
     },
     {
       "id": "captains_parrot",
@@ -2377,10 +4236,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/captains_parrot.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b212ab2b70d421fcde819baa1b3d8afbfea18dbb49073ef7fd63dc425cdbb0a0",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__captains_parrot",
+      "rewardCardId": "captains_parrot",
+      "cost": 2,
+      "description": "전투의 함성: 내 덱에서 선원 카드 1장을 뽑습니다."
     },
     {
       "id": "draft_neutral_45",
@@ -2389,12 +4259,23 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_45.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "759982022cd419b46fd3e592d66953bf12948030ed97f5be4c38e07c8c7ed2ca",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_45",
+      "rewardCardId": "draft_neutral_45",
+      "cost": 4,
+      "description": "전투의 함성: 내 손의 무작위 기계 비용 2 감소"
     },
     {
       "id": "draft_neutral_50",
@@ -2403,12 +4284,23 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_50.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "5da97b9184162d1bd30b865f90d8037bc8d57aab7b31fc3dc7b5d72d15d2efd4",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_50",
+      "rewardCardId": "draft_neutral_50",
+      "cost": 5,
+      "description": "전투의 함성: 다른 아군 기계 하나의 키워드를 복사"
     },
     {
       "id": "harrison_jones",
@@ -2419,10 +4311,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/harrison_jones.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "32ad8653fa4c42a888f2db9b04a6becb8146550ef1c8303c378e3ad9d784ec01",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__harrison_jones",
+      "rewardCardId": "harrison_jones",
+      "cost": 5,
+      "description": "전투의 함성: 상대 무기를 파괴하고 내구도만큼 카드 뽑기."
     },
     {
       "id": "ragnaros",
@@ -2433,24 +4336,46 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/ragnaros.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b5b22891307fabb90f3aa17bd7751b592191519f26774c9acf95e7a0f7b91d91",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__ragnaros",
+      "rewardCardId": "ragnaros",
+      "cost": 7,
+      "description": "공격할 수 없음. 내 턴 끝에 무작위 적에게 피해 6."
     },
     {
       "id": "draft_neutral_37",
       "existingName": "고대의 인형술사",
-      "proposedName": "고대의 인형술사",
+      "proposedName": "수몰지 인형술사",
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_37.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "18daf2a54799c5bf360ae8d86a71544c50cd6b00bbc9665b7aff9861fed746c9",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_37",
+      "rewardCardId": "draft_neutral_37",
+      "cost": 3,
+      "description": "전투의 함성: 다른 아군 하수인 둘의 공격력과 생명력을 서로 교환"
     },
     {
       "id": "draft_neutral_61",
@@ -2459,12 +4384,23 @@
       "regionId": "lost_trade",
       "regionName": "잊힌 교역로",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_61.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "24019fdff98065d5281ea757258ccf9a64416675d9ce3dd8a653781be7905c69",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "lost_trade__draft_neutral_61",
+      "rewardCardId": "draft_neutral_61",
+      "cost": 7,
+      "description": "내 턴에 처음 공격하는 다른 아군 하수인은 그 공격 중 피해를 받지 않음"
     },
     {
       "id": "field_medic",
@@ -2474,11 +4410,22 @@
       "regionName": "금단의 폐허",
       "proposedRarity": "common",
       "catalogRarity": "common",
-      "artPath": "apps/client/src/assets/t1100-card-art/field_medic.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artPath": "apps/client/src/assets/wayrune-card-art/field_medic.webp",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        440,
+        440
+      ],
+      "artSha256": "8b7cbb63c6aab3ab36fed3e80959b0e635b1e227cfc4e134f2e105e2d2b3b132",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__field_medic",
+      "rewardCardId": "field_medic",
+      "cost": 3,
+      "description": "전함: 캐릭터 하나 생명력 3 회복."
     },
     {
       "id": "wisp",
@@ -2489,10 +4436,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/wisp.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "b44e30d05ecd40f5f4fa28c11d100373f003cfb07c1fd9e7b391a3a7ac18aec8",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__wisp",
+      "rewardCardId": "wisp",
+      "cost": 5,
+      "description": "전투의 함성: 1/1 위습 둘을 소환합니다."
     },
     {
       "id": "spell_breaker",
@@ -2503,10 +4461,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/spell_breaker.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8dae40cb2b9684dd6068c995157f3107efac51c069e10f4c483b81c42438dc75",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__spell_breaker",
+      "rewardCardId": "spell_breaker",
+      "cost": 4,
+      "description": "전함: 하수인 하나 침묵."
     },
     {
       "id": "stone_warden",
@@ -2517,10 +4486,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/stone_warden.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "f525cfb52cd90053e53582e1f76ceb298daf22c1247e7f66b27b1bef02ce5b09",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__stone_warden",
+      "rewardCardId": "stone_warden",
+      "cost": 4,
+      "description": "도발"
     },
     {
       "id": "moon_priestess",
@@ -2531,10 +4511,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/moon_priestess.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "4421b4e515da12061efbb0a7da753d8421cfd52c170f756bc83afa31082bdf21",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__moon_priestess",
+      "rewardCardId": "moon_priestess",
+      "cost": 6,
+      "description": "전함: 내 영웅 생명력 4 회복."
     },
     {
       "id": "cult_master",
@@ -2545,10 +4536,21 @@
       "proposedRarity": "common",
       "catalogRarity": "common",
       "artPath": "apps/client/src/assets/t1100-card-art/cult_master.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "13eed7999c47e62d003a9a0a2c8ca3cf107889a7ea7ca6648d88673d132a8546",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__cult_master",
+      "rewardCardId": "cult_master",
+      "cost": 4,
+      "description": "다른 아군 하수인 사망마다 카드 한 장 뽑기."
     },
     {
       "id": "draft_neutral_73",
@@ -2557,12 +4559,23 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "common",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "common",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_73.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "1ec89a21c7270ae713a623e67d726c3d102ed6f8ce886a9b56db813c86999f32",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_73",
+      "rewardCardId": "draft_neutral_73",
+      "cost": 9,
+      "description": "전함: 내 영웅 생명력 7 회복"
     },
     {
       "id": "imp_master",
@@ -2573,10 +4586,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/imp_master.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "219d3885ad259469d6f249bb738bace9444abe813a8ded9b78fb74e1dc8cd6a3",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__imp_master",
+      "rewardCardId": "imp_master",
+      "cost": 3,
+      "description": "내 턴 종료 시 자신에게 피해 1, 1/1 임프 소환."
     },
     {
       "id": "ancient_watcher",
@@ -2587,10 +4611,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/ancient_watcher.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "9753c82de9be3cc9378772597ba6cf049233998aca5a636daf47fa8461569893",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__ancient_watcher",
+      "rewardCardId": "ancient_watcher",
+      "cost": 2,
+      "description": "스스로 공격할 수 없음."
     },
     {
       "id": "mana_addict",
@@ -2601,10 +4636,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/mana_addict.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "bff1744043537902d7ee8867655d81ba93497d373ea9095b04db66735dcefa40",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__mana_addict",
+      "rewardCardId": "mana_addict",
+      "cost": 2,
+      "description": "내 주문 사용마다 이번 턴 공격력 +2."
     },
     {
       "id": "wild_pyromancer",
@@ -2615,10 +4661,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/t1100-card-art/wild_pyromancer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "dc0a2dd8be6c233c81a1ffa384784906eed211f9f6e7bd9fb283e72cd0f786ce",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__wild_pyromancer",
+      "rewardCardId": "wild_pyromancer",
+      "cost": 2,
+      "description": "내 주문 사용 후 모든 하수인에게 피해 1."
     },
     {
       "id": "draft_neutral_56",
@@ -2629,10 +4686,21 @@
       "proposedRarity": "rare",
       "catalogRarity": "rare",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_56.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "3bed9989319659cddd946439dfd8bc79e0f67c41288abc4de5f3fa0205aa5332",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_56",
+      "rewardCardId": "draft_neutral_56",
+      "cost": 7,
+      "description": "전투의 함성: 피해를 입은 모든 아군 하수인에게 천상의 보호막 부여."
     },
     {
       "id": "draft_neutral_75",
@@ -2641,12 +4709,23 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "rare",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "rare",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_75.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "53d06dc318e4aaa9181b1a88011f1a99a1458b3fa1363fb47bb19755b3302eb4",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_75",
+      "rewardCardId": "draft_neutral_75",
+      "cost": 9,
+      "description": "전투의 함성: 다른 모든 아군 하수인에게 천상의 보호막 부여"
     },
     {
       "id": "doomsayer",
@@ -2657,10 +4736,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/doomsayer.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "8fef9a2ed8742fa2b702f76548242a2e3b1d82a28fe3c7981fa0014c96a30c47",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__doomsayer",
+      "rewardCardId": "doomsayer",
+      "cost": 2,
+      "description": "내 턴이 시작될 때 모든 하수인을 처치합니다."
     },
     {
       "id": "faceless_manipulator",
@@ -2671,10 +4761,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/faceless_manipulator.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "73bddaccbb91291b138406b22ef9a90b63629478bffcf83fdbb649fd62031e4c",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__faceless_manipulator",
+      "rewardCardId": "faceless_manipulator",
+      "cost": 5,
+      "description": "전투의 함성: 하수인 하나를 선택해 그 하수인으로 변신합니다."
     },
     {
       "id": "molten_giant",
@@ -2685,10 +4786,21 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/t1100-card-art/molten_giant.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 재사용",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "51f26b8af686fe41964b62f26ecd79caf633d6debf082a22298b1597126ae981",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__molten_giant",
+      "rewardCardId": "molten_giant",
+      "cost": 18,
+      "description": "내 영웅이 잃은 생명력 하나당 비용이 (1) 감소합니다."
     },
     {
       "id": "draft_neutral_6",
@@ -2699,24 +4811,46 @@
       "proposedRarity": "epic",
       "catalogRarity": "epic",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_6.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "3f90148e3aa11c703d418ae52ed3b905e5f6a46939fb0a6e93f19f2b53386ee7",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_6",
+      "rewardCardId": "draft_neutral_6",
+      "cost": 9,
+      "description": "전투의 함성: 내 다른 하수인을 모두 처치합니다."
     },
     {
       "id": "draft_neutral_15",
       "existingName": "금단의 계약자",
-      "proposedName": "금단의 계약자",
+      "proposedName": "봉인실의 계약자",
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "epic",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "epic",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_15.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "a51baeb31ddb1a0e9cf363ba24dc7115776a45d337d2d6cf364338ee93a27da3",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_15",
+      "rewardCardId": "draft_neutral_15",
+      "cost": 1,
+      "description": "전투의 함성: 상대가 카드 1장 뽑기"
     },
     {
       "id": "illidan_stormrage",
@@ -2727,10 +4861,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/illidan_stormrage.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "70c9e94cb52fca8207401f49f4a41ebe90df68176f953630df5651de2fca11f7",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__illidan_stormrage",
+      "rewardCardId": "illidan_stormrage",
+      "cost": 6,
+      "description": "내가 카드를 사용할 때마다 2/1 아지노스의 불꽃 소환."
     },
     {
       "id": "deathwing",
@@ -2741,10 +4886,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/t1100-card-art/deathwing.webp",
-      "artStatus": "기존 파일 재사용 검토",
+      "artStatus": "기존 구도 조정",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "PRESENT",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        360,
+        480
+      ],
+      "artSha256": "1744e4e692385b1970540b166229e608b7e1800ea2e93b2b64304609f0749c69",
+      "focusPercent": 10,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__deathwing",
+      "rewardCardId": "deathwing",
+      "cost": 10,
+      "description": "전투의 함성: 다른 모든 하수인을 파괴하고 내 손패를 모두 버림."
     },
     {
       "id": "draft_neutral_24",
@@ -2755,10 +4911,21 @@
       "proposedRarity": "legendary",
       "catalogRarity": "legendary",
       "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_24.webp",
-      "artStatus": "신규 제작 · Chromium 카드 프레임 확인 · 지역화 검토 대기",
+      "artStatus": "신규",
       "placementStatus": "PLAYTEST",
-      "catalogStatus": "STAGED",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "27cbd8705832ce164697a51f98732772ac7427aa9ef61b96ded6bcaa633dfdaa",
+      "focusPercent": 22,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_24",
+      "rewardCardId": "draft_neutral_24",
+      "cost": 1,
+      "description": "내 턴에 다른 아군 하수인이 처음 죽으면 그 하수인의 1/1 복사본을 소환"
     },
     {
       "id": "draft_neutral_69",
@@ -2767,13 +4934,27 @@
       "regionId": "forbidden",
       "regionName": "금단의 폐허",
       "proposedRarity": "legendary",
-      "catalogRarity": null,
-      "artPath": null,
-      "artStatus": "지역 원화 미확인",
+      "catalogRarity": "legendary",
+      "artPath": "apps/client/src/assets/original-journey-cards/draft_neutral_69.webp",
+      "artStatus": "신규",
       "placementStatus": "REVIEW_REQUIRED",
-      "catalogStatus": "MISSING",
-      "rarityStatus": "CONFIRMED"
+      "catalogStatus": "PLAYTEST",
+      "rarityStatus": "CONFIRMED",
+      "artSize": [
+        600,
+        800
+      ],
+      "artSha256": "f02b5db0d65e3d964000c07038db1a80099eb6c6f6ff54f9461fded652742043",
+      "focusPercent": 43,
+      "artApproval": "REVIEW_REQUIRED",
+      "encounterId": "forbidden__draft_neutral_69",
+      "rewardCardId": "draft_neutral_69",
+      "cost": 8,
+      "description": "전투의 함성: 다른 모든 하수인을 각자의 손으로 반환"
     }
   ],
-  "playtest": "0fe9d1a"
+  "playtest": "74070c10d8dccde5c0a390d3a968c3c0eccc560a",
+  "playtestRelease": "37b2a77c9403bfbd726f6c1c2d064686b17d18ba3de9cd4ba943d1361112d041",
+  "sourceBranch": "codex/t230-regional-198-playtest",
+  "public": false
 }
