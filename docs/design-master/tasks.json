@@ -6278,6 +6278,14 @@
         "evidence": "verification/t217-basic-followup/README.md",
         "state": "IN_PROGRESS",
         "deployed": false
+      },
+      "originalFollowup": {
+        "owner": "개발장 1",
+        "branch": "codex/t230-regional-198-playtest",
+        "start": "070ce9b",
+        "design": "b25e167",
+        "state": "IN_PROGRESS",
+        "scope": "공용 189장 원본과 승인 예외를 대조하고 근거가 확인된 전투 사양을 후보에 적용. T230 희귀도와 기존 저장 보존, 전체 적용 전 배포 보류."
       }
     },
     {
@@ -6414,6 +6422,14 @@
         "evidence": "verification/t217-basic-followup/README.md",
         "state": "IN_PROGRESS",
         "deployed": false
+      },
+      "originalFollowup": {
+        "owner": "개발장 1",
+        "branch": "codex/t230-regional-198-playtest",
+        "start": "070ce9b",
+        "design": "b25e167",
+        "state": "IN_PROGRESS",
+        "scope": "공용 189장 원본과 승인 예외를 대조하고 근거가 확인된 전투 사양을 후보에 적용. T230 희귀도와 기존 저장 보존, 전체 적용 전 배포 보류."
       }
     },
     {

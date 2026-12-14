@@ -1147,3 +1147,5 @@ T217·T227 · 개발장 1 · IN_PROGRESS · 기획 1657665, codex/t230-regional-
 D489 공용 기본 11종 중 나머지 5종 추가, D497 숲길 깃발수와 여울뿔 사슴 적용, 기본 11종 원화 시안 연결 및 640 가로 덱 선택창 잘림 수정. 후보 477/571장, 지역 198/198장.
 
 개발장 1 · 기획 1657665 · codex/t230-regional-198-playtest@070ce9b · v0.414.0 후보, 카드 v0.43.0. 타입·회귀 1,256건, PWA 21건, 브라우저 6건 및 기존 슬롯 오프라인 복원 통과. 전체 카드풀 적용 전 배포 보류. [검증 기록과 화면](verification/t217-basic-followup/README.md) · [남은 94장](verification/t217-basic-followup/pending-94.md)
+
+T221·T227 · 개발장 1 · IN_PROGRESS · 기획 b25e167 · codex/t230-regional-198-playtest@070ce9b · 공용 189장 원본과 후속 승인 대조, 전투 사양 후보 반영. 배포 보류.
