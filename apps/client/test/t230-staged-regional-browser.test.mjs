@@ -115,6 +115,15 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const featured=list.locator(`[data-encounter-card="${rewardId}"]`);
     const sourceArt=await art(featured);
     assert.match(sourceArt,/^url\("data:image\/webp;base64,/);
+    await click(featured.locator('.battle-card'));
+    const detail=page.getByRole('dialog',{name:'카드 확대 상세'});
+    await detail.waitFor();
+    assert.equal(await art(detail),sourceArt);
+    assert.ok((await detail.innerText()).includes(review.names[rewardId]));
+    await shot('detail');
+    await click(detail.getByRole('button',{name:'닫기'}));
+    await list.waitFor();
+    assert.deepEqual((await save()).progress.collected,collected);
     await click(list.getByRole('button',{name:'닫기'}));
     await click(button('게임 시작'));
     const picker=page.getByRole('dialog',{name:'모험 덱 선택'});

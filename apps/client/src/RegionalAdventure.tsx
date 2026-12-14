@@ -12,6 +12,7 @@ import {regionalReviewNames} from './card-names.ts';
 import {Battle} from './Battle.tsx';
 import {className} from './data.ts';
 import {LobbyDialog} from './lobby-dialog.tsx';
+import {CollectionDetailDialog} from './collection-book.tsx';
 import {BattleCard} from './battle-pieces.tsx';
 import {prairieBattleTrack,preloadChapterScore,useChapterScore} from './chapter-music.ts';
 import {LocalDuel} from './local-duel.ts';
@@ -89,6 +90,11 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   const [regionId,setRegionId]=useState(collectionRegions[0].id);
   const [choosing,setChoosing]=useState(false);
   const pickerDialog=useRef<HTMLDialogElement>(null);
+  const encounterDetail=useRef<HTMLDialogElement>(null);
+  const [inspectedId,setInspectedId]=useState<string>();
+  useLayoutEffect(()=>{
+    if(inspectedId&&!encounterDetail.current?.open)encounterDetail.current?.showModal();
+  },[inspectedId]);
   useLayoutEffect(()=>{if(choosing&&!pickerDialog.current?.open)pickerDialog.current?.showModal();},[choosing]);
   const [room,setRoom]=useState<Room>();
   const [now,setNow]=useState(Date.now);
@@ -330,6 +336,9 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   const remaining=Math.max(0,Math.ceil((progress.nextSearchAt-now)/1000));
   return <section className="regional-adventure regional-explore" data-page="explore" aria-label={region.name}>
     <div className="regional-view">{backButton(showRegions)}<img src={regionalLandscape(regionId)} alt=""/></div>
+    <CollectionDetailDialog dialogRef={encounterDetail} catalog={regionalCatalog}
+      item={inspectedId?{card:regionalCatalog[inspectedId]}:null} currentPool owned={new Set(owned)}
+      onClosed={()=>setInspectedId(undefined)}/>
     <section className="regional-info" aria-label="지역 정보">
       <header><div><h2>{region.name}</h2><p>공용 {earnedHere}/{totalHere}종</p></div>
         <LobbyDialog label="등장 카드" showTitle><div className="regional-encounter-list">
@@ -337,7 +346,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
             const card=regionalCatalog[id];
             const rarity=card.kind==='coin'?'common':card.rarity;
             return <li key={id} data-encounter-card={id} data-rarity={rarity} data-cost={card.cost} data-owned={owned.includes(id)}>
-              <BattleCard card={card}/><small><span>{rarities[rarity as keyof typeof rarities]}</span> · <span>{owned.includes(id)?'보유':'미보유'}</span></small>
+              <BattleCard card={card} enabled actionLabel="카드 확대 상세" onClick={()=>setInspectedId(id)}/><small><span>{rarities[rarity as keyof typeof rarities]}</span> · <span>{owned.includes(id)?'보유':'미보유'}</span></small>
             </li>;
           })}</ul>
         </div></LobbyDialog>
