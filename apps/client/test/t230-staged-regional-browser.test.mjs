@@ -173,6 +173,12 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     await owned.locator('.new-card-badge').waitFor();
     assert.equal(await art(owned),sourceArt);
     await shot('collection');
+    assert.ok((await save()).progress.unreadCards.includes(rewardId));
+    await click(owned.locator('[data-preview-card]'));
+    await page.waitForFunction(({key,rewardId})=>!JSON.parse(localStorage.getItem(key)).progress.unreadCards.includes(rewardId),{key:profileKey,rewardId});
+    await go();
+    assert.deepEqual((await save()).progress.collected,[...collected,rewardId]);
+    assert.ok(!(await save()).progress.unreadCards.includes(rewardId));
     assert.deepEqual(errors,[]);
   });
 }

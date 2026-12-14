@@ -6,7 +6,7 @@
 .minion-medallion .painted-art{background-size:contain;background-position:center}
 .local-deck-tile .painted-art{background-position:center}
 /* Cover the full card art frame while preserving the painting aspect ratio. */
-.battle-card .card-art .painted-art{background-size:cover;background-position:center 43%}
+.battle-card .card-art .painted-art{background-size:cover;background-position:center var(--card-art-focus,43%)}
 .resume-hero .original-art{display:block;width:100%;height:100%}
 .painted-art.art-knight{background-image:url("./assets/illustrations/knight.webp")}
 .painted-art.art-mage{background-image:url("./assets/illustrations/mage.webp")}
@@ -466,3 +466,52 @@
 .painted-art.art-release-force-treant{background-image:url("./assets/illustrations/release-force-treant.webp")}
 .painted-art.art-release-spellbender-token{background-image:url("./assets/illustrations/release-spellbender-token.webp")}
 .painted-art.art-token-paladin-recruit{background-image:url("./assets/illustrations/token-paladin-recruit.webp")}
+
+/* Keep high faces and gestures inside the short card window. Full paintings
+   and board medallions use their own framing. */
+.original-art:is(
+  [data-card-art-id="silver_knight"],
+  [data-card-art-id="injured_sword"],
+  [data-card-art-id="draft_neutral_21"],
+  [data-card-art-id="deckhand"],
+  [data-card-art-id="draft_neutral_51"],
+  [data-card-art-id="sylvanas_windrunner"],
+  [data-card-art-id="alexstrasza"],
+  [data-card-art-id="twilight_drake"],
+  [data-card-art-id="draft_neutral_3"],
+  [data-card-art-id="banner_captain"],
+  [data-card-art-id="harsh_sergeant"],
+  [data-card-art-id="draft_neutral_55"],
+  [data-card-art-id="draft_neutral_37"],
+  [data-card-art-id="ragnaros"],
+  [data-card-art-id="imp_master"],
+  [data-card-art-id="moon_priestess"],
+  [data-card-art-id="illidan_stormrage"],
+  [data-card-art-id="deathwing"]
+){--card-art-focus:10%}
+.original-art:is(
+  [data-card-art-id="young_priestess"],
+  [data-card-art-id="draft_neutral_44"],
+  [data-card-art-id="elite_tauren_chieftain"],
+  [data-card-art-id="king_mukla"],
+  [data-card-art-id="draft_neutral_49"],
+  [data-card-art-id="the_beast"],
+  [data-card-art-id="draft_neutral_8"],
+  [data-card-art-id="weapon_smith"],
+  [data-card-art-id="draft_neutral_19"],
+  [data-card-art-id="blade_raider"],
+  [data-card-art-id="captain_greenskin"],
+  [data-card-art-id="draft_neutral_14"],
+  [data-card-art-id="pain_scholar"],
+  [data-card-art-id="millhouse_manastorm"],
+  [data-card-art-id="gruul"],
+  [data-card-art-id="sun_protector"],
+  [data-card-art-id="draft_neutral_22"],
+  [data-card-art-id="draft_neutral_36"],
+  [data-card-art-id="sun_walker"],
+  [data-card-art-id="draft_neutral_60"],
+  [data-card-art-id="draft_neutral_50"],
+  [data-card-art-id="draft_neutral_61"],
+  [data-card-art-id="draft_neutral_24"],
+  [data-card-art-id="cult_master"]
+){--card-art-focus:22%}
