@@ -473,7 +473,12 @@
     "draft_neutral_73",
     "draft_neutral_74",
     "draft_neutral_75",
-    "draft_neutral_76"
+    "draft_neutral_76",
+    "wr1_apprentice_scrivener",
+    "wr1_march_standard_bearer",
+    "wr1_woodtrail_banner_bearer",
+    "wr1_ledge_matriarch",
+    "wr1_ferryway_rescue_ship"
   ],
   "retiredCardIds": [
     "nozdormu"

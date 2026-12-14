@@ -1067,6 +1067,12 @@ export function applyAction(state: GameState, actor: PlayerId, action: unknown, 
         const choice=s.pendingChoice;requireRule(choice?.owner===actor,'선택할 카드가 없습니다.');
         const card=choice.cards.find(c=>c.instanceId===action.instanceId);requireRule(card,'잘못된 카드 선택');
         delete s.pendingChoice;
+        if(choice.scryTop!==undefined){
+          const deck=s.players[actor].deck;
+          requireRule(deck[0]?.instanceId===choice.scryTop,'확인 중인 덱 맨 위 카드가 바뀌었습니다.');
+          if(card===choice.cards[1])deck.push(deck.shift()!);
+          log(s,actor,'내 덱 맨 위 카드 확인 완료');break;
+        }
         if(choice.peekOnly){log(s,actor,'상대 덱 맨 위 카드 확인 완료');break;}
         const p=s.players[actor];
         if(choice.scoutDiscount){
@@ -1172,5 +1178,5 @@ export function getPlayerView(s: GameState, viewer: PlayerId): PlayerView {
     const reservations=boardReservations(s,side);
     return reservations.length?{boardReservations:reservations}:{};
   };
-  return { phase: s.phase, activePlayer: s.activePlayer, firstPlayer: s.firstPlayer, turn: s.turn, winner: s.winner, reason: s.reason, revision: s.revision,history:s.history.map(({turn,player,message})=>({turn,player,message})), ...(s.pendingChoice?{choicePending:true}:{}), self: { ...publicPlayer(self),deckRemaining:countDeckCards(self.deck),...(self.featuredOpeningId?{featuredOpeningId:self.featuredOpeningId}:{}),...markers(viewer), ...(self.startingLargeMinions!==undefined?{startingLargeMinions:self.startingLargeMinions}:{}), ...privateBattleProgress(self),...(self.resolvedSpellIds?{resolvedSpellIds:[...self.resolvedSpellIds]}:{}),...(self.friendlyDeathCards?{friendlyDeathCards:[...self.friendlyDeathCards]}:{}), hand: structuredClone(self.hand),secrets:structuredClone(self.secrets), ...(s.pendingChoice?.owner===viewer?{pendingChoice:structuredClone(s.pendingChoice.cards),...(s.pendingChoice.bottomOthers?{bottomChoiceOthers:true}:{}),...(s.pendingChoice.handDiscount||s.pendingChoice.copyStats?{handChoice:true}:{}),...(s.pendingChoice.peekOnly?{choiceKind:'peek' as const}:s.pendingChoice.scoutDiscount?{choiceKind:'scout' as const}:s.pendingChoice.copyStats?{choiceKind:'copy' as const}:s.pendingChoice.recoverRemaining?{choiceKind:'recover' as const}:{})}:{}) }, opponent: {...publicPlayer(s.players[other(viewer)]),...markers(other(viewer))} };
+  return { phase: s.phase, activePlayer: s.activePlayer, firstPlayer: s.firstPlayer, turn: s.turn, winner: s.winner, reason: s.reason, revision: s.revision,history:s.history.map(({turn,player,message})=>({turn,player,message})), ...(s.pendingChoice?{choicePending:true}:{}), self: { ...publicPlayer(self),deckRemaining:countDeckCards(self.deck),...(self.featuredOpeningId?{featuredOpeningId:self.featuredOpeningId}:{}),...markers(viewer), ...(self.startingLargeMinions!==undefined?{startingLargeMinions:self.startingLargeMinions}:{}), ...privateBattleProgress(self),...(self.resolvedSpellIds?{resolvedSpellIds:[...self.resolvedSpellIds]}:{}),...(self.friendlyDeathCards?{friendlyDeathCards:[...self.friendlyDeathCards]}:{}), hand: structuredClone(self.hand),secrets:structuredClone(self.secrets), ...(s.pendingChoice?.owner===viewer?{pendingChoice:structuredClone(s.pendingChoice.cards),...(s.pendingChoice.bottomOthers?{bottomChoiceOthers:true}:{}),...(s.pendingChoice.handDiscount||s.pendingChoice.copyStats?{handChoice:true}:{}),...(s.pendingChoice.scryTop!==undefined?{choiceKind:'scry' as const}:s.pendingChoice.peekOnly?{choiceKind:'peek' as const}:s.pendingChoice.scoutDiscount?{choiceKind:'scout' as const}:s.pendingChoice.copyStats?{choiceKind:'copy' as const}:s.pendingChoice.recoverRemaining?{choiceKind:'recover' as const}:{})}:{}) }, opponent: {...publicPlayer(s.players[other(viewer)]),...markers(other(viewer))} };
 }

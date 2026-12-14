@@ -76,7 +76,13 @@ function checkSavedState(s:Omit<GameState,'catalog'>,catalog:Catalog){
       choice.resolvedSpellId!==undefined&&catalog[choice.resolvedSpellId]?.kind!=='spell')
       throw new RuleError('저장 경기의 선택 상태가 손상되었습니다.');
     const player=s.players[choice.owner];
-    if(choice.peekOnly){
+    if(choice.scryTop!==undefined){
+      const top=player.deck[0];
+      if(!top||top.instanceId!==choice.scryTop||choice.cards.length!==2||choice.cards.some(c=>c.cardId!==top.cardId)||
+        choice.peekOnly||choice.handDiscount||choice.scoutDiscount||choice.copyStats||choice.recoverRemaining||choice.bottomOthers||choice.resolvedSpellId)
+        throw new RuleError('저장 경기의 덱 순서 선택이 손상되었습니다.');
+      for(const c of choice.cards)card(c);
+    }else if(choice.peekOnly){
       const top=s.players[choice.owner===0?1:0].deck[0];
       if(choice.cards.length!==1||choice.cards[0].cardId!==top?.cardId)throw new RuleError('저장 경기의 덱 확인 상태가 손상되었습니다.');
       card(choice.cards[0]);

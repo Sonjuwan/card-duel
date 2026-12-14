@@ -7,6 +7,7 @@ export type TargetRule = 'anyCharacter' | 'enemyCharacter' | 'friendlyCharacter'
 export type Selector = 'chosen' | 'self' | 'friendlyHero' | 'enemyHero' | 'friendlyMinions' | 'damagedFriendlyMinions' | 'enemyMinions' | 'damagedEnemyMinions' | 'allMinions' | 'otherMinions' | 'allCharacters' | 'friendlyCharacters' | 'enemyCharacters' | 'otherCharacters' | 'randomEnemy' | 'randomCharacter' | 'randomFriendlyMinion' | 'randomOtherFriendlyMinion' | 'randomDamagedFriendlyCharacter' | 'randomEnemyMinion' | 'eventTarget' | 'eventAttacker' | 'adjacent' | 'chosenAndAdjacent' | 'randomLowAttackEnemyMinion' | 'otherFriendlyMinions' | 'randomMinion' | 'randomOtherMinion' | 'randomDamagedCharacter' | 'damagedOtherFriendlyMinions' | 'lowestDamagedFriendlyCharacter' | 'lowestOtherFriendlyMinion' | 'lowestFriendlyMinion' | 'damagedOtherMinions' | 'highestEnemyMinion' | 'adjacentToChosen' | 'lowestAttackEnemyMinion' | 'strictLowestHealthHero';
 export type EffectCondition = { kind: 'friendlyTribe'; tribe: Tribe; minCount?: number } | {kind:'combo'} | {kind:'chosenSurvived'} | {kind:'chosenDied'} | {kind:'chosenFriendlyTribe';tribe:Tribe;negate?:boolean} | {kind:'enemyMinionCount';minCount:number} | {kind:'eventTargetAttackAtMost';amount:number} | {kind:'chosenFrozen';negate?:boolean} | {kind:'resonance';minTurns?:number;negate?:boolean} | {kind:'dragonHand';negate?:boolean} | {kind:'hasSecret'} | {kind:'chance';percent:number}
   | {kind:'all'|'any';conditions:EffectCondition[]} | {kind:'not';condition:EffectCondition}
+  | {kind:'friendlyMinionAttackedThisTurn'}
   | {kind:'heroAttacked';minionOnly?:boolean} | {kind:'hasWeapon'|'enemyWeapon'}
   | {kind:'lockedMana'|'spellsPlayed'|'friendlyDeaths';minCount:number}
   | {kind:'undeadDeath';when:'ownTurn'|'previousOpponentTurn'}
@@ -27,10 +28,10 @@ export type Effect =
   | {kind:'duelFromDeck'|'reviveFriendly'|'recoverSpellPair'|'halveNextSpell'|'revealSpellMissiles'|'grantPirateCoin';condition?:EffectCondition}
   | {kind:'joust';onWin:Effect[];condition?:EffectCondition}
   | {kind:'scoutDeck';discount:number;tribe?:Tribe;condition?:EffectCondition}
-  | {kind:'imprisonChosenMinion';target:'chosen';condition?:EffectCondition}
+  | {kind:'imprisonChosenMinion'|'moveChosenRight';target:'chosen';condition?:EffectCondition}
   | {kind:'copyLastEnemySpell'|'swapEventMinionAttack'|'releaseImprisonedMinion';condition?:EffectCondition}
   | (TargetedEffect & {kind:'copyMinionKeywords'})
-  | {kind:'peekEnemyDeck'|'copySelfToHandAsOne'|'copyDeadMinionAsOne';condition?:EffectCondition}
+  | {kind:'deployEnemyHandMinion'|'scryTop'|'peekEnemyDeck'|'copySelfToHandAsOne'|'copyDeadMinionAsOne';condition?:EffectCondition}
   | {kind:'copyMinion';zone:'deck'|'hand';stats:number;condition?:EffectCondition}
   | {kind:'sacrificeToDeployFromHand';target:'chosen';tribe:Tribe;maxPrintedCostMultiplier:number;condition?:EffectCondition}
   | {kind:'swapSelectedMinionStats';condition?:EffectCondition}
@@ -414,7 +415,7 @@ export interface GameState {
   firstMinionAttackers?:{turn:number;idsByPlayer:[string[],string[]]};
   revision: number;
   history: PublicEvent[];
-  pendingChoice?: {owner:PlayerId;cards:CardInstance[];bottomOthers?:boolean;handDiscount?:number;scoutDiscount?:number;peekOnly?:true;copyStats?:number;recoverRemaining?:number;resolvedSpellId?:string};
+  pendingChoice?: {owner:PlayerId;cards:CardInstance[];bottomOthers?:boolean;handDiscount?:number;scoutDiscount?:number;peekOnly?:true;scryTop?:string;copyStats?:number;recoverRemaining?:number;resolvedSpellId?:string};
 }
 export interface PublicEvent {turn:number;player:PlayerId;message:string}
 export interface PublicPlayer {
@@ -498,6 +499,6 @@ export interface PlayerView {
   revision: number;
   history: PublicEvent[];
   choicePending?:boolean;
-  self: PublicPlayer & { featuredOpeningId?:string;deckRemaining?:DeckRemaining; resolvedSpellIds?:string[]; friendlyDeathCards?:string[]; hand: CardInstance[]; secrets: CardInstance[]; pendingChoice?:CardInstance[];bottomChoiceOthers?:boolean;handChoice?:boolean;choiceKind?:'scout'|'copy'|'recover'|'peek' };
+  self: PublicPlayer & { featuredOpeningId?:string;deckRemaining?:DeckRemaining; resolvedSpellIds?:string[]; friendlyDeathCards?:string[]; hand: CardInstance[]; secrets: CardInstance[]; pendingChoice?:CardInstance[];bottomChoiceOthers?:boolean;handChoice?:boolean;choiceKind?:'scout'|'copy'|'recover'|'peek'|'scry' };
   opponent: PublicPlayer;
 }

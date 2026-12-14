@@ -193,11 +193,12 @@ test('D485 four missiles can kill their source and continue resolving',()=>{
   assert.ok(found);
 });
 
-test('candidate neutral patch preserves all historical collectible IDs and adds six approved starting cards',()=>{
+test('candidate neutral patch preserves all historical collectible IDs and adds eleven approved starting cards',()=>{
   const next=new CardStore().read('v0.43.0.json').catalog;
-  assert.equal(new Set(roster.cardIds).size,472);
+  assert.equal(new Set(roster.cardIds).size,477);
   assert.ok(historicalIds.every(id=>roster.cardIds.includes(id)));
   const additions=roster.cardIds.filter(id=>!historicalIds.includes(id)&&!id.startsWith('draft_neutral_'));
+  assert.equal(additions.length,11);
   for(const id of additions){
     const card=next[id];
     assert.ok(card?.kind==='minion'&&card.rarity==='basic'&&card.class==='neutral'&&card.collectible!==false);
@@ -709,5 +710,92 @@ test('T230 the two zero attack minions react to enemy attacks without attacking 
     }else{
       assert.deepEqual([after.board[0].attack,after.board[0].health],[2,1]);
     }
+  }
+});
+
+test('D489 scrivener privately keeps or bottoms the same instance across a save',()=>{
+  const state=regionalFixture(),deck=state.players[0].deck;
+  deck[0].costDiscount=1;
+  const after=play(state,'wr1_apprentice_scrivener');
+  const view=getPlayerView(after,0).self;
+  assert.equal(view.choiceKind,'scry');
+  assert.equal(view.pendingChoice![0].cardId,deck[0].cardId);
+  assert.equal(getPlayerView(after,1).self.pendingChoice,undefined);
+  assert.throws(()=>applyAction(after,0,{type:'chooseDeckCard',instanceId:deck[0].instanceId}));
+  for(const index of [0,1]){
+    const next=applyAction(JSON.parse(JSON.stringify(after)),0,{type:'chooseDeckCard',instanceId:view.pendingChoice![index].instanceId});
+    assert.equal(next.pendingChoice,undefined);
+    assert.equal(next.players[0].hand.length,0);
+    assert.deepEqual(next.players[0].deck,index?[...deck.slice(1),deck[0]]:deck);
+  }
+  state.players[0].deck=[];
+  assert.equal(play(state,'wr1_apprentice_scrivener').pendingChoice,undefined);
+});
+
+test('D489 standard bearer moves the same damaged ally without resummoning or refreshing attacks',()=>{
+  const s=regionalFixture(),a=unit('a');
+  a.health=2;a.attacksRemaining=0;
+  s.players[0].board=[a,unit('b')];
+  s.players[1].board=[unit('enemy')];
+  const id='wr1_march_standard_bearer';
+  assert.throws(()=>play(structuredClone(s),id,{choice:0,target:minion('enemy')}));
+  const kept=play(structuredClone(s),id,{choice:1});
+  assert.equal(kept.players[0].board[0].instanceId,'a');
+  const moved=play(s,id,{choice:0,target:minion('a')}).players[0].board;
+  assert.equal(moved.length,3);
+  assert.deepEqual(moved.at(-1),{...a,auraAttack:0,auraHealth:0});
+});
+
+test('D497 forest banner only gains +2/+1 after an allied minion attacked this turn, even if it died',()=>{
+  const s=regionalFixture(),id='wr1_woodtrail_banner_bearer';
+  const stats=(state:typeof s)=>play(state,id).players[0].board.slice(-1).map(m=>[m.attack,m.health]);
+  assert.deepEqual(stats(structuredClone(s)),[[3,4]]);
+  s.players[0].board=[unit('a',1,1)];
+  s.players[1].board=[unit('b',2,2)];
+  const next=applyAction(s,0,{type:'attack',attackerId:'a',target:minion('b')});
+  assert.equal(next.players[0].board.length,0);
+  assert.deepEqual(stats(structuredClone(next)),[[5,5]]);
+  assert.deepEqual(stats(applyAction(applyAction(next,0,pass),1,pass)),[[3,4]]);
+});
+
+test('D489 matriarch may return only another damaged ally',()=>{
+  const s=regionalFixture(),id='wr1_ledge_matriarch';
+  s.players[0].board=[unit('hurt'),unit('healthy')];
+  s.players[1].board=[unit('enemy')];
+  s.players[0].board[0].health=s.players[1].board[0].health=1;
+  for(const target of ['healthy','enemy'])assert.throws(()=>play(structuredClone(s),id,{choice:0,target:minion(target)}));
+  assert.equal(play(structuredClone(s),id,{choice:1}).players[0].board.length,3);
+  const next=play(s,id,{choice:0,target:minion('hurt')}).players[0];
+  assert.equal(next.board.length,2);
+  assert.deepEqual(next.hand.map(c=>c.cardId),['wolf']);
+});
+
+test('D489 rescue ship deploys up to two cheap minions from hand within space without battlecries',()=>{
+  for(const [size,expected] of [[0,2],[5,1],[6,0]]){
+    const s=regionalFixture(),p=s.players[0];
+    p.board=Array.from({length:size},(_,i)=>unit('ally-'+i));
+    p.hand=['wr1_apprentice_scrivener','wr1_logbridge_sentry','wr1_woodtrail_banner_bearer','ice_lance'].map((cardId,i)=>({instanceId:'hand-'+i,cardId}));
+    const next=play(s,'wr1_ferryway_rescue_ship');
+    assert.equal(next.pendingChoice,undefined);
+    assert.equal(next.players[0].board.length,size+1+expected);
+    assert.equal(next.players[0].hand.length,4-expected);
+    assert.deepEqual(next.players[0].hand.slice(-2),p.hand.slice(2,4));
+  }
+});
+
+test('D497 ferry elk summons an actual opposing hand minion without its battlecry and respects a full board',()=>{
+  for(const [count,hasMinion] of [[0,true],[7,true],[0,false]] as const){
+    const s=regionalFixture(),enemy=s.players[1];
+    enemy.board=Array.from({length:count},(_,i)=>unit('enemy-'+i));
+    enemy.hand=[{instanceId:'spell',cardId:'ice_lance'}];
+    if(hasMinion)enemy.hand.push({instanceId:'guest',cardId:'wr1_apprentice_scrivener'});
+    const next=play(s,'wr1_ferry_elk'),elk=next.players[0].board[0];
+    assert.deepEqual([elk.attack,elk.health,next.players[0].mana],[7,5,5]);
+    assert.ok(elk.keywords?.includes('rush'));
+    assert.equal(next.pendingChoice,undefined);
+    const pulled=count<7&&hasMinion;
+    assert.equal(next.players[1].board.length,count+Number(pulled));
+    assert.deepEqual(next.players[1].hand,pulled?enemy.hand.slice(0,1):enemy.hand);
+    if(pulled)assert.equal(next.players[1].board[0].instanceId,'guest');
   }
 });

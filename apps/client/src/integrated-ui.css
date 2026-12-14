@@ -1551,3 +1551,12 @@ body:has(.game-main,.lobby-main:not(.slot-entry)) #solo-app-banner:not([data-urg
 }
 .game-main .duel-screen .secret-counter{min-height:22px;white-space:nowrap}
 /* Same name baseline on physically equal spell and minion copies. */
+.choice-cards .scry-actions{display:grid;gap:8px;align-self:center;white-space:nowrap}
+@media (orientation:landscape) and (max-height:540px){
+  .game-main .battle-overlay .choice-window>.choice-cards:has(.scry-actions){
+    max-height:none;align-items:center;overflow:visible;
+  }
+  .game-main .battle-overlay .choice-window>.choice-cards:has(.scry-actions) .battle-card{
+    flex:0 0 auto;width:min(36dvh,136px);height:auto;max-height:none;
+  }
+}

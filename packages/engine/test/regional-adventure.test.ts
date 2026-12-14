@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {CardStore} from '../../../apps/server/card-store.ts';
 import {basicDeck} from '../../basic-decks.ts';
-import {beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
+import {candidateOwnedDeck,beginRegionalSearch,collectionRegions,newRegionalProgress,regionalDeck,regionalDistribution,regionalDifficulty,regionalOpponents,regionalSearchDelay,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,settleRegionalBattle} from '../../campaign/regional-adventure.ts';
 import type {RegionalEncounter,RegionalProgress} from '../../campaign/regional-adventure.ts';
 import {applyAction,canAttackMinion,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
 
@@ -399,5 +399,21 @@ test('T230 featured minions have enablers in the actual encounter decks',()=>{
   for(const id of [45,50]){
     const mechs=support(id).filter(c=>c.kind==='minion'&&c.tribe==='mech');
     assert.ok(mechs.length>=6&&mechs.some(c=>c.kind==='minion'&&c.keywords?.includes('divineShield')));
+  }
+});
+
+
+test('T217 all eleven basic minions are free on new and returning slots without regional unlocks',()=>{
+  const ids=['logbridge_sentry','hillside_goat','apprentice_scrivener','pasture_herder','march_standard_bearer',
+    'woodtrail_banner_bearer','charcoal_kiln_warden','ledge_matriarch','chainbridge_gatekeeper','ferryway_rescue_ship',
+    'avalanche_waker'].map(id=>'wr1_'+id);
+  const updated={...deck,cards:[...ids,...deck.cards.filter(id=>!ids.includes(id)).slice(0,30-ids.length)]};
+  const returning={...newRegionalProgress(),collected:['wr1_ferry_elk'],regionWins:{woodpath:1}};
+  for(const progress of [newRegionalProgress(),returning]){
+    const snapshot=structuredClone(progress);
+    candidateOwnedDeck(liveCatalog,progress,updated);
+    candidateOwnedDeck(liveCatalog,progress,deck);
+    assert.deepEqual(progress,snapshot);
+    assert.ok(ids.every(id=>!regionalOpponents.some(encounter=>encounter.rewardCardId===id)));
   }
 });

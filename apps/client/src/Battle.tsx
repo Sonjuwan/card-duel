@@ -341,7 +341,7 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
   const active=!!s&&s.phase==='playing'&&!s.choicePending&&s.activePlayer===seat&&connected&&opponentReady&&!inputBlocked&&!saveRetryable;
   const choiceKind=s?.self.choiceKind;
   const deckChoice=!!s?.self.pendingChoice?.length&&!s.self.handChoice&&choiceKind!=='recover';
-  const choiceHelp=choiceKind==='peek'?'상대 덱 맨 위 카드입니다. 카드를 눌러 확인을 마칩니다.':choiceKind==='scout'?'선택한 카드의 비용을 줄이고 후보 중 덱 위에 가장 가까웠던 자리로 옮깁니다.'
+  const choiceHelp=choiceKind==='scry'?'내 덱 맨 위 카드입니다. 어디에 둘까요?':choiceKind==='peek'?'상대 덱 맨 위 카드입니다. 카드를 눌러 확인을 마칩니다.':choiceKind==='scout'?'선택한 카드의 비용을 줄이고 후보 중 덱 위에 가장 가까웠던 자리로 옮깁니다.'
     :choiceKind==='copy'?'손패는 그대로 두고 선택한 하수인의 3/3 복사본을 소환합니다.'
     :choiceKind==='recover'?'서로 다른 주문을 한 장씩 골라 0코스트 복사본을 가져옵니다.':undefined;
   const choiceCollapsed=deckChoice&&s?.revision===collapsedChoice;
@@ -525,7 +525,7 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
   const chosenForBattlecry=(target:Target)=>multiTargets.some(chosen=>sameTarget(chosen,target))||!!singleTargetSpell?.firstTarget&&sameTarget(singleTargetSpell.firstTarget,target);
   const stagedAim=!!stagedMinion||stagedSpell;
   const cardTargeting=selected?.kind==='card'||selected?.kind==='cardChoice';
-  const handObscured=currentDrag?.kind==='card'||cardTargeting;
+  const handObscured=currentDrag?.kind==='card'||cardTargeting||(ownChoiceOpen&&choiceKind==='scry');
   const attackTargeting=highlight?.kind==='attack'||highlight?.kind==='heroAttack';
   const tauntBlocking=attackTargeting&&rules.opponent.board.some(unit=>unit.keywords?.includes('taunt')&&legalTargets.some(target=>target.kind==='minion'&&target.instanceId===unit.instanceId));
   const aimSource=highlight?.kind==='attack'?`minion:${highlight.id}`:highlight?.kind==='card'?(stagedMinion?'battlecry':stagedSpell?'chosen-spell':`card:${highlight.id}`):highlight?.kind==='heroAttack'?'hero':highlight?.kind==='power'?'power':null;
@@ -970,7 +970,14 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
             {(!deckChoice||!opponentReady)&&<h3>{!opponentReady?pauseMessage:s.self.pendingChoice?(choiceKind==='copy'?'복사할 하수인을 선택하세요':choiceKind==='recover'?'되찾을 주문을 선택하세요':'비용을 낮출 대형 하수인을 선택하세요'):'상대가 카드를 선택하는 중입니다'}</h3>}
             {s.self.pendingChoice&&<>
               <p>{choiceHelp??(s.self.handChoice?'선택한 손패 카드의 비용이 줄어듭니다.':s.self.bottomChoiceOthers?'한 장을 손패에 넣고 나머지는 덱 맨 아래에 둡니다.':'한 장을 손패에 넣고 나머지는 버립니다.')}</p>
-              <div className="choice-cards">{s.self.pendingChoice.map(c=><BattleCard key={c.instanceId} card={catalog[c.cardId]} enabled={connected&&opponentReady&&!busy} onClick={keyboard=>perform({type:'chooseDeckCard',instanceId:c.instanceId},keyboard)}/>)}</div>
+              <div className="choice-cards">{choiceKind==='scry'?<>
+                <BattleCard card={catalog[s.self.pendingChoice[0].cardId]} displayOnly/>
+                <div className="scry-actions">{s.self.pendingChoice.map((c,i)=>
+                  <button type="button" key={c.instanceId} disabled={!connected||!opponentReady||busy}
+                    onClick={event=>perform({type:'chooseDeckCard',instanceId:c.instanceId},event.detail===0)}>
+                    {i===0?'맨 위에 두기':'맨 아래로 보내기'}
+                  </button>)}</div>
+              </>:s.self.pendingChoice.map(c=><BattleCard key={c.instanceId} card={catalog[c.cardId]} enabled={connected&&opponentReady&&!busy} onClick={keyboard=>perform({type:'chooseDeckCard',instanceId:c.instanceId},keyboard)}/>)}</div>
               {deckChoice?<button type="button" className="secondary" aria-expanded={true} onClick={()=>setCollapsedChoice(s.revision)}>카드 선택 접기</button>:<>
                 {ownChoiceOpen&&onPause&&<button type="button" className="secondary" disabled={busy} onClick={onPause}>{saveRetryable?'저장 재시도 후 나가기':'저장 후 나가기'}</button>}
                 {ownChoiceOpen&&<button type="button" className="secondary" disabled={busy} onClick={leave}>나가기</button>}

@@ -145,6 +145,7 @@ function validateCondition(condition:unknown,context:string,rule?:TargetRule,dep
     case 'dragonHand':check(optionalBoolean(condition.negate));break;
     case 'eventTargetAttackAtMost':check(context==='event'&&integer(condition.amount,0,100));break;
     case 'chance':check(integer(condition.percent,0,100));break;
+    case 'friendlyMinionAttackedThisTurn':check(context==='battlecry');break;
     case 'heroAttacked':check(optionalBoolean(condition.minionOnly));break;
     case 'undeadDeath':check(condition.when==='ownTurn'||condition.when==='previousOpponentTurn');break;
     case 'chosenSide':check(condition.side==='friendly'||condition.side==='enemy');break;
@@ -325,11 +326,13 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       requireRule((context==='battlecry'||context==='weaponBattlecry')&&Array.isArray(e.onWin)&&e.onWin.length>0&&e.onWin.every(nested=>record(nested)&&nested.kind!=='joust'),'잘못된 창시합');
       validateEffects(e.onWin,catalog,context,rule);
     }
+    else if(e.kind==='moveChosenRight')requireRule(context==='battlecry'&&rule==='friendlyMinion'&&e.target==='chosen','잘못된 이동 대상');
     else if(e.kind==='imprisonChosenMinion')requireRule(context==='battlecry'&&rule==='enemyMinion'&&e.target==='chosen','잘못된 감금 대상');
     else if(e.kind==='releaseImprisonedMinion')requireRule(context==='trigger','잘못된 감금 해제 시점');
     else if(e.kind==='copyLastEnemySpell')requireRule(context==='trigger','주문 복사 시점이 올바르지 않습니다.');
     else if(e.kind==='swapEventMinionAttack')requireRule(context==='event','공격력 교환 시점이 올바르지 않습니다.');
-    else if(e.kind==='peekEnemyDeck')requireRule(context==='battlecry','덱 확인은 전투의 함성 전용입니다.');
+    else if(e.kind==='deployEnemyHandMinion')requireRule(context==='battlecry','상대 손에서 소환하는 효과는 전투의 함성 전용입니다.');
+    else if(e.kind==='peekEnemyDeck'||e.kind==='scryTop')requireRule(context==='battlecry','덱 확인은 전투의 함성 전용입니다.');
     else if(e.kind==='copySelfToHandAsOne')requireRule(context==='trigger','자신 복사는 죽음의 메아리 전용입니다.');
     else if(e.kind==='copyDeadMinionAsOne')requireRule(context==='event','사망 하수인 복사는 사건 효과입니다.');
     else if(e.kind==='scoutDeck')requireRule((context==='battlecry'||context==='weapon')&&integer(e.discount,1,10)&&(e.tribe===undefined||TRIBES.some(t=>t===e.tribe)),'잘못된 추적');
@@ -530,6 +533,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       case 'enemyMinionCount':return minions(s,other(ctx.owner)).length>=c.minCount;
       case 'eventTargetAttackAtMost':return ctx.eventTarget?.kind==='minion'&&ctx.eventTarget.minion.attack<=c.amount;
       case 'friendlyTribe':return select(s,ctx,'otherFriendlyMinions',c.tribe).length>=(c.minCount??1);
+      case 'friendlyMinionAttackedThisTurn':return s.firstMinionAttackers?.turn===s.turn&&s.firstMinionAttackers.idsByPlayer[ctx.owner].length>0;
       case 'heroAttacked':return c.minionOnly?!!p.heroAttackedMinionThisTurn:(p.heroAttacksMadeThisTurn??0)>0;
       case 'lockedMana':return p.lockedMana>=c.minCount;
       case 'spellsPlayed':return (p.spellsPlayedThisTurn??0)>=c.minCount;
@@ -1159,6 +1163,16 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         break;
       }
       case 'equip':{const w=e.cardId?s.catalog[e.cardId]:undefined;p.weapon={attack:w?.kind==='weapon'?w.attack:e.attack,durability:w?.kind==='weapon'?w.durability:e.durability,...(e.cardId?{cardId:e.cardId}:{})};ops.weaponEquipped(ctx.owner);break;}
+      case 'deployEnemyHandMinion':{
+        const owner=other(ctx.owner),hand=s.players[owner].hand;
+        if(boardSize(s,owner)>=RULES.maxBoard)break;
+        const item=randomCard(s,hand.filter(card=>s.catalog[card.cardId].kind==='minion'));
+        if(item){
+          hand.splice(hand.indexOf(item),1);
+          ops.summon(owner,item.cardId,item,undefined,ctx.owner);
+        }
+        break;
+      }
       case 'duelFromDeck':{
         const deploy=(owner:PlayerId):Character|undefined=>{
           if(boardSize(s,owner)>=RULES.maxBoard)return;
@@ -1183,6 +1197,13 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
         };
         const own=reveal(ctx.owner),opponent=reveal(other(ctx.owner));
         if(own!==undefined&&opponent!==undefined&&own>opponent)resolveEffects(s,e.onWin,ctx,ops);
+        break;
+      }
+      case 'moveChosenRight':{
+        const target=ctx.chosen;
+        if(target?.kind!=='minion'||target.player!==ctx.owner||!p.board.includes(target.minion))break;
+        removeBoardMinions(s,ctx.owner,m=>m!==target.minion);
+        insertBoardMinion(s,ctx.owner,boardSize(s,ctx.owner),target.minion);
         break;
       }
       case 'imprisonChosenMinion':{
@@ -1223,6 +1244,15 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
           for(const keyword of keywords)resolveEffects(s,[{kind:'giveKeyword',target:'self',keyword}],ctx,ops);
         }
         break;
+      case 'scryTop':{
+        const top=p.deck[0];
+        // Choice handles are private. The real instance never leaves the deck.
+        if(top)s.pendingChoice={owner:ctx.owner,scryTop:top.instanceId,cards:[
+          {instanceId:`keep-${s.revision}`,cardId:top.cardId},
+          {instanceId:`bottom-${s.revision}`,cardId:top.cardId}
+        ]};
+        break;
+      }
       case 'peekEnemyDeck':{
         const top=s.players[other(ctx.owner)].deck[0];
         if(top)s.pendingChoice={owner:ctx.owner,cards:[{instanceId:`peek-${s.revision}`,cardId:top.cardId}],peekOnly:true};
