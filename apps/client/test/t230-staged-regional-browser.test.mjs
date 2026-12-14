@@ -80,6 +80,14 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
           uniqueArt.add(card.hash);
         }
         await shot(region.id+'-list');
+        if(process.env.WAYRUNE_EVIDENCE&&process.env.WAYRUNE_CAPTURE_FRAMES){
+          const dir=process.env.WAYRUNE_EVIDENCE+'/frames/'+width;
+          await mkdir(dir,{recursive:true});
+          for(const id of ids){
+            const card=regionList.locator(`[data-encounter-card="${id}"] .battle-card`);
+            await card.screenshot({path:`${dir}/${id}.jpg`,quality:91});
+          }
+        }
         await click(regionList.getByRole('button',{name:'닫기'}));
         await click(page.locator('.regional-view').getByRole('button',{name:'뒤로'}));
       }
@@ -141,6 +149,13 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.equal(await art(reward),sourceArt);
     assert.deepEqual((await save()).progress.collected,[...collected,rewardId]);
     await shot('reward');
+    for(const name of ['건너뛰기','덱도감으로 이동하기']){
+      const visible=await result.getByRole('button',{name,exact:true}).evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return [r.top+2,r.bottom-2].every(y=>el.contains(document.elementFromPoint(r.left+r.width/2,y)));
+      });
+      assert.ok(visible,name);
+    }
     await click(result.getByRole('button',{name:'덱도감으로 이동하기'}));
     const owned=page.locator('.collection-item').filter({has:page.locator(`[data-preview-card="${rewardId}"]`)});
     await owned.locator('.new-card-badge').waitFor();

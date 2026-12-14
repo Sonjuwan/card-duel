@@ -181,3 +181,21 @@
 .regional-class-quests{list-style:none;margin:.35rem 0;padding:0}
 .regional-class-quests li{display:flex;justify-content:space-between;gap:.6rem;padding:.3rem 0}
 .card-back-draw-marker{position:absolute;inset:auto 0 0;font-size:clamp(7px,1.8dvh,12px);line-height:1.15;color:#fff5d7;background:#1b2332e8;text-align:center;pointer-events:none}
+
+/* Keep the region list title clear of the close control. */
+.regional-info .lobby-dialog:has(.regional-encounter-list) form {
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.regional-info .lobby-dialog:has(.regional-encounter-list) form>button {
+  position:static;margin:0;
+}
+/* On short screens the reward actions share a row below the card. */
+@media (orientation:landscape) and (max-height:520px){
+  .game-main .battle-overlay .result-window:has(.regional-awards>section) {
+    display:grid;grid-template-columns:auto auto;justify-content:center;
+    align-items:center;gap:4px 10px;padding-block:6px;
+  }
+  .game-main .battle-overlay .result-window:has(.regional-awards>section)>.sigil{display:none}
+  .game-main .battle-overlay .result-window:has(.regional-awards>section)>:not(button){grid-column:1/-1}
+  .game-main .battle-overlay .result-window:has(.regional-awards>section)>button{margin:0;min-height:36px}
+}

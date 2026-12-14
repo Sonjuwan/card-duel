@@ -532,3 +532,182 @@ test('T230 first-summon health buff does not reset when its source enters mid-tu
   state=play(state,'wolf');
   assert.equal(state.players[0].board.at(-1)?.health,wolf.health);
 });
+
+const regionalLive=new CardStore().read('v0.43.0.json').catalog;
+function regionalFixture(){
+  const state=ready();
+  state.catalog=regionalLive;
+  return state;
+}
+function deploy(state:ReturnType<typeof ready>,n:number,action:Partial<CardAction>={}){
+  state.players[0].mana=10;
+  return play(state,'draft_neutral_'+n,action);
+}
+
+test('T230 murloc attacks and deaths trigger different rewards, never from the source itself',()=>{
+  let state=deploy(deploy(regionalFixture(),41),29);
+  const [ambusher,warrior]=state.players[0].board;
+  assert.ok(ambusher.keywords?.includes('stealth'));
+  state.players[0].board.push(unit('charger',2,1,'reef_charger'));
+  state.players[1].board.push(unit('defender',3,8));
+  state=applyAction(state,0,{type:'attack',attackerId:'charger',target:minion('defender')});
+  assert.equal(state.players[0].board[0].attack,ambusher.attack+1);
+  assert.equal(state.players[0].board[1].health,warrior.health+1);
+});
+
+test('T230 spell listeners distinguish friendly casts and the second opposing spell',()=>{
+  let s=deploy(deploy(deploy(deploy(regionalFixture(),17),47),13),42);
+  const [parasite,,apprentice]=s.players[0].board;
+  s=play(s,'ice_shard',{target:hero(1)});
+  assert.equal(s.players[0].armor,2);
+  assert.equal(s.players[0].board[2].health,apprentice.health+1);
+  assert.equal(s.players[0].board[0].attack,parasite.attack);
+  s=applyAction(s,0,pass);
+  s.players[1].mana=10;
+  for(let i=1;i<=3;i++){
+    s.players[1].hand=[{instanceId:'cast-'+i,cardId:'ice_shard'}];
+    s=applyAction(s,1,{type:'playCard',instanceId:'cast-'+i,target:hero(0)});
+    assert.equal(s.players[0].board[0].attack,parasite.attack+i);
+    assert.equal(s.players[0].hand.length,i>=2?2:0);
+  }
+});
+
+test('T230 damage, deathrattle tokens, draws, healing and weapon durability resolve on death',()=>{
+  for(const n of [9,10,14,30,43,59,74]){
+    let s=deploy(regionalFixture(),n);
+    const p=s.players[0];
+    p.health=20;
+    p.weapon={attack:2,durability:1};
+    p.board[0].attacksRemaining=1;
+    s.players[1].board.push(unit('wall',30,60));
+    const hit=p.board[0].attack;
+    s=applyAction(s,0,{type:'attack',attackerId:p.board[0].instanceId,target:minion('wall')});
+    const after=s.players[0];
+    assert.equal(after.health,n===9?23:n===10?18:20);
+    assert.equal(after.weapon?.durability,n===30?2:1);
+    assert.equal(s.players[1].board[0].health,60-hit-(n===14?1:0));
+    assert.equal(after.hand.length,n===43?2:0);
+    const stats=after.board.map(m=>[m.attack,m.health]);
+    assert.deepEqual(stats,n===59?[[2,2],[2,2],[2,2]]:n===74?[[4,4],[4,4]]:[]);
+  }
+});
+
+test('T230 kill effects, temporary attack bonus, survival draw and damage reaction',()=>{
+  for(const n of [46,76,55]){
+    let s=deploy(deploy(regionalFixture(),36),n);
+    const attacker=s.players[0].board[1];
+    attacker.attacksRemaining=1;
+    s.players[1].board.push(unit('victim',1,n===55?15:1));
+    s=applyAction(s,0,{type:'attack',attackerId:attacker.instanceId,target:minion('victim')});
+    const after=s.players[0].board[1];
+    if(n===46)assert.ok(after.keywords?.includes('divineShield'));
+    if(n===76)assert.equal(after.health,after.maxHealth);
+    if(n===55)assert.equal(s.players[1].board[0].health,15-attacker.attack-2);
+    assert.equal(after.attack,attacker.attack);
+    assert.equal(s.players[0].hand.length,1);
+    s.players[0].board.push(unit('next'));
+    s=applyAction(s,0,{type:'attack',attackerId:'next',target:hero(1)});
+    assert.equal(s.players[0].hand.length,1);
+  }
+});
+
+test('T230 dragons, keywords and hand discounts affect only the approved tribe',()=>{
+  let s=deploy(regionalFixture(),11);
+  const before=s.players[0].board[0].attack;
+  s=deploy(s,21);
+  assert.equal(s.players[0].board[0].attack,before+1);
+  s=play(s,'recruit');
+  assert.equal(s.players[0].mana,2);
+  s=regionalFixture();
+  s.players[0].hand=[{instanceId:'mech',cardId:'harvest_golem'},{instanceId:'other',cardId:'wolf'}];
+  s=deploy(s,45);
+  assert.deepEqual(s.players[0].hand.map(c=>c.costDiscount??0),[2,0]);
+  s.players[0].board.push({...unit('machine',4,4,'wr1_glass_wing'),keywords:['rush','divineShield']});
+  s=deploy(s,50,{target:minion('machine')});
+  assert.deepEqual(new Set(s.players[0].board.at(-1)?.keywords),new Set(['rush','divineShield']));
+});
+
+test('T230 friendly and opposing draws, turn hooks, coin and hero recovery',()=>{
+  let s=deploy(regionalFixture(),65);
+  assert.equal(s.players[0].hand.length,3);
+  const enemy=s.players[1].hand.length;
+  s=deploy(s,15);
+  assert.equal(s.players[1].hand.length,enemy+1);
+  s.players[0].health=10;
+  s=deploy(deploy(deploy(deploy(s,73),53),57),52);
+  assert.equal(s.players[0].health,17);
+  s.players[0].heroAttack=1;
+  s.players[0].heroAttacksRemaining=1;
+  s=applyAction(s,0,{type:'heroAttack',target:hero(1)});
+  assert.equal(s.players[0].hand.at(-1)?.cardId,'__coin');
+  s=applyAction(s,0,pass);
+  assert.equal(s.players[0].health,20);
+  s=applyAction(s,1,pass);
+  assert.equal(s.players[0].hand.length,4);
+});
+
+test('T230 spell power stacks with the cost penalty and stealth; solo attack bonus drops on summon',()=>{
+  let s=deploy(regionalFixture(),8);
+  assert.equal(s.players[0].board[0].attack,2);
+  s=deploy(deploy(s,48),32);
+  assert.equal(s.players[0].board[0].attack,1);
+  assert.ok(s.players[0].board[1].keywords?.includes('stealth'));
+  s.players[0].mana=10;
+  s=play(s,'flame_sphere',{target:hero(1)});
+  assert.equal(s.players[0].mana,5);
+  assert.equal(s.players[1].health,21);
+});
+
+test('T230 silence, temporary doubling, ally shields and two-sided return',()=>{
+  let s=regionalFixture();
+  s.players[0].board=[{...unit('friend',3,5),health:2,keywords:['taunt']}];
+  s.players[1].board=[{...unit('foe'),keywords:['taunt']}];
+  s=deploy(s,31,{target:minion('friend')});
+  assert.equal(s.players[0].board[0].health,s.players[0].board[0].maxHealth);
+  assert.ok(s.players[0].board[0].silenced);
+  s=deploy(s,49);
+  assert.ok(s.players[1].board[0].silenced);
+  assert.ok(s.players[0].board[1].silenced);
+  const base=s.players[0].board[0].attack;
+  s=deploy(s,18,{target:minion('friend')});
+  assert.equal(s.players[0].board[0].attack,base*2);
+  s=applyAction(s,0,pass);
+  assert.equal(s.players[0].board[0].attack,base);
+  s=applyAction(s,1,pass);
+  s=deploy(s,75);
+  assert.ok(s.players[0].board.slice(0,-1).every(m=>m.keywords?.includes('divineShield')));
+  assert.ok(!s.players[0].board.at(-1)?.keywords?.includes('divineShield'));
+  s=deploy(s,69);
+  assert.deepEqual(s.players[0].board.map(c=>c.cardId),['draft_neutral_69']);
+  assert.equal(s.players[1].board.length,0);
+  assert.ok(s.players[1].hand.some(c=>c.instanceId==='foe'));
+});
+
+test('T230 mirror swaps attack only with a played opposing minion',()=>{
+  let s=deploy(regionalFixture(),58);
+  s=applyAction(s,0,pass);
+  s.players[1].mana=10;
+  s.players[1].hand=[{instanceId:'from-hand',cardId:'wolf'}];
+  s=applyAction(s,1,{type:'playCard',instanceId:'from-hand'});
+  const wolf=regionalLive.wolf;
+  assert.ok(wolf.kind==='minion');
+  assert.deepEqual([s.players[0].board[0].attack,s.players[1].board[0].attack],[wolf.attack,5]);
+});
+
+test('T230 the two zero attack minions react to enemy attacks without attacking themselves',()=>{
+  for(const n of [12,16]){
+    let s=deploy(regionalFixture(),n);
+    s.players[1].board=[unit('invader',2,4)];
+    s=applyAction(s,0,pass);
+    s=applyAction(s,1,{type:'attack',attackerId:'invader',target:minion(s.players[0].board[0].instanceId)});
+    const after=s.players[0];
+    if(n===12){
+      assert.equal(after.board.length,0);
+      const token=regionalLive[after.hand[0].cardId];
+      assert.ok(token.kind==='minion');
+      assert.deepEqual([token.tribe,token.cost,token.attack,token.health,token.collectible],['mech',1,2,1,false]);
+    }else{
+      assert.deepEqual([after.board[0].attack,after.board[0].health],[2,1]);
+    }
+  }
+});
