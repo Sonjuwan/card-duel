@@ -5301,6 +5301,55 @@
         "T209·T223–T226 원화 실물·ID 매핑·시각 검수·제작·적용",
         "실제 Android Chrome·iPhone Safari"
       ]
+    },
+    {
+      "id": "I274",
+      "state": "IN_PROGRESS",
+      "area": "지역 수집 카드 198장 후보",
+      "taskIds": [
+        "T230",
+        "T223",
+        "T224",
+        "T225",
+        "T226",
+        "T227"
+      ],
+      "decisionIds": [
+        "D495",
+        "D496",
+        "D500",
+        "D504"
+      ],
+      "observed": "2026-12-14",
+      "scope": "T230 · I274 · 개발장 1 · codex/t230-regional-198-playtest · 기획 4eb9cc1 · 후보 74070c1 (게임 v0.414.0, 카드 v0.43.0). 지역 198/198장, 9지역 7·6·5·4, 합법 덱·보상 및 원화 연결 검증. D504 배치·표시명·원화 검토와 전체 카드풀 통합 후 배포. 공개 v0.413.0 유지.",
+      "branch": "codex/t230-regional-198-playtest",
+      "sourceCommit": "74070c10d8dccde5c0a390d3a968c3c0eccc560a",
+      "testCommit": "c4d6e9852b9a9b1322f9610ea9df95c6e425974e",
+      "evidenceCommit": "8851f7730bd6b8b10b6b7309d3ddf6df355699b8",
+      "candidate": {
+        "gameVersion": "0.414.0",
+        "cardVersion": "0.43.0",
+        "release": "37b2a77c9403bfbd726f6c1c2d064686b17d18ba3de9cd4ba943d1361112d041",
+        "testsPassed": 1249,
+        "regionalIds": 198,
+        "decks": 198,
+        "artHashes": 198,
+        "viewports": [
+          "1280x800",
+          "844x390",
+          "640x300"
+        ],
+        "upgradeFrom": "0.413.0",
+        "offline": true
+      },
+      "evidence": "verification/t230-regional-collection/README.md",
+      "deploymentCommit": null,
+      "pending": [
+        "D504 지역별 배치·표시명·원화 최종 검토",
+        "지역 외 99종의 개별 승인·구현 이력 대조 및 카드풀 통합",
+        "Android Chrome 및 iPhone Safari 실기",
+        "정식 배포·공개 검증"
+      ]
     }
   ]
 }
