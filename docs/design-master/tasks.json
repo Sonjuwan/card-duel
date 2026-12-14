@@ -6397,6 +6397,13 @@
         "evidence": "verification/t217-basic-followup/README.md",
         "state": "IN_PROGRESS",
         "deployed": false
+      },
+      "regionalReadability": {
+        "statusRecord": "I277",
+        "state": "IN_PROGRESS",
+        "sourceCommit": "2d56606837bae90730c524f331fc59a97f0075a0",
+        "evidence": "verification/t221-neutral-original-review/playtest-477/regional/README.md",
+        "deployed": false
       }
     },
     {
@@ -6510,6 +6517,13 @@
         "state": "IN_PROGRESS",
         "sourceCommit": "0ab30823ff33067dfd10a9059946867cb9ca5e27",
         "evidence": "verification/t221-neutral-original-review/playtest-477/README.md",
+        "deployed": false
+      },
+      "regionalReadability": {
+        "statusRecord": "I277",
+        "state": "IN_PROGRESS",
+        "sourceCommit": "2d56606837bae90730c524f331fc59a97f0075a0",
+        "evidence": "verification/t221-neutral-original-review/playtest-477/regional/README.md",
         "deployed": false
       }
     }

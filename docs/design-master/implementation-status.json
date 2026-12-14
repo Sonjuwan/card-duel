@@ -5428,6 +5428,35 @@
         "지역 배치·명칭·원화 검토",
         "실기기 및 정식 공개 검증"
       ]
+    },
+    {
+      "id": "I277",
+      "area": "지역 등장 카드 가독성",
+      "taskIds": [
+        "T230",
+        "T226"
+      ],
+      "decisionIds": [
+        "D504",
+        "D496"
+      ],
+      "state": "IN_PROGRESS",
+      "observed": "2026-12-14",
+      "branch": "codex/t230-regional-198-playtest",
+      "sourceCommit": "2d56606837bae90730c524f331fc59a97f0075a0",
+      "designCommit": "f6e5852",
+      "scope": "지역 카드 198장의 최신 표시 순서와 원화 연결을 재검사하고, 지역 등장 카드 창의 이름·효과 문구 잘림을 수정했다.",
+      "evidence": "verification/t221-neutral-original-review/playtest-477/regional/README.md",
+      "gameVersion": "v0.414.0",
+      "cardVersion": "v0.43.0",
+      "release": "4ba69323e648683bf3f15085d1d526423139517be288662c5fee65d10a3b7734",
+      "tests": "typecheck, npm test 1262/1262, PWA 21/21, Chromium 6/6, 3×198, offline v0.413.0 update",
+      "deployment": "HOLD · 전체 카드풀 적용 전 배포 보류",
+      "pending": [
+        "D504 배치·이름·원화 검토",
+        "실기기",
+        "미편입 94장 및 최종 통합"
+      ]
     }
   ]
 }

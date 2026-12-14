@@ -1,0 +1,70 @@
+recheck
+✔ T230 staged encounter, artwork, reward and offline save at 1280×800 (43220.035133ms)
+✔ T230 staged encounter, artwork, reward and offline save at 844×390 (50031.860941ms)
+✔ T230 staged encounter, artwork, reward and offline save at 640×300 (53595.285728ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147484.709184
+
+rebasic
+✔ T217 basic hand, artwork and offline deck decision at 1280×800 (38384.538312ms)
+✔ T217 basic hand, artwork and offline deck decision at 844×390 (27337.937679ms)
+✔ T217 basic hand, artwork and offline deck decision at 640×300 (31758.548134ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 98088.08664
+
+repackage
+✔ install package embeds actual game and includes content-checked manifest resources (3135.979668ms)
+✔ candidate downloads only missing, modified or damaged active-release assets (725.598298ms)
+✔ service worker completes precache, preserves old release until activation, then serves exact offline game (1122.919574ms)
+✔ an optional song is verified on demand and supports offline media seeking (585.786173ms)
+✔ interrupted or mixed patch never deletes old active version or activates partial assets (594.293135ms)
+✔ an exact cached release can reinstall offline and a partial repair never deletes its valid assets (3004.097806ms)
+✔ the installing worker reuses verified bytes but a restarted worker rechecks them (734.352214ms)
+✔ a corrupted cached game or stylesheet is never served, but the exact release can repair it (4035.72801ms)
+✔ activation deletes only known previous active cache, preserving an overlapping future patch and legacy caches (2943.47155ms)
+✔ two complete releases coexist while a patch waits and an offline reload serves only the active release (1727.072605ms)
+✔ storage durability is requested only on user action and reports the browser decision (4.117874ms)
+✔ missing game module, stylesheet, or registration leaves a visible recovery message even after startup (5.067306ms)
+✔ insecure or service-worker-free browsers explain that play is possible but installation is unavailable (1.675578ms)
+✔ an older storage query cannot hide a newer successful persist or overwrite a failed request (2.858373ms)
+✔ real previous release can upgrade and roll back using complete isolated offline caches (3344.626527ms)
+✔ manual and focus patch checks preserve the current version and report waiting or failure without forcing activation (3.632946ms)
+✔ first-time installation reports long cache work, failure, and a later successful retry without duplicate listeners (1.072946ms)
+✔ cache progress comes only from the current installing worker and never replaces completion (1.238957ms)
+✔ slow ready callback never hides an already waiting verified patch (1.267761ms)
+✔ local-only launcher serves fixed app assets and denies unrelated paths and methods (579.544253ms)
+✔ launcher verifies a complete release and serves immutable files until a deliberate restart (1575.074559ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24313.845942
+
+reupdate
+v0.413.0 Prairie and regional checkpoints created
+{"version":"0.413.0 → 0.414.0","offline":true,"checkpointIdentical":true,"deckIdentical":true,"regionalCheckpointIdentical":true}
+
+resuite
+ℹ tests 1262
+ℹ suites 0
+ℹ pass 1262
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92496.927317

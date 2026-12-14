@@ -1155,3 +1155,7 @@ T221·T227 · 개발장 1 · IN_PROGRESS · 기획 b25e167 · codex/t230-regiona
 공용 189장 원본·승인 예외 대조 및 고정 전투 사용. 활성 공용 71장과 전용 토큰 2장 조정. 잿불의 어린 용 덱의 할인 대상 복구. 이전 후보 2종의 저장 판본 복원.
 
 개발장 1 · 기획 b25e167 · codex/t230-regional-198-playtest@0ab3082 · v0.414.0 후보, 카드 v0.43.0. 전체 477/571장, 지역 198/198장. 회귀 1,262건, PWA 21건, Chromium 6건 통과. 남은 94장 개별 사양 및 그물추 투척병 검토 전 배포 보류. [비교표·검증 화면·재개 지점](verification/t221-neutral-original-review/playtest-477/README.md)
+
+## I277 · T230·T226 지역 등장 카드
+
+지역 카드 198장의 최신 표시 순서와 원화 연결을 재검사하고, 지역 등장 카드 창의 이름·효과 문구 잘림을 수정했다. 개발장 1 · codex/t230-regional-198-playtest@2d56606 · v0.414.0 후보 · 카드 v0.43.0. 640×300에서 본문 높이 초과 173장 → 0장. 세 화면에서 이름·본문 검사 594건 통과. D504 검토와 전체 카드풀 통합 전 배포 보류. [198장 원장과 전후 화면](verification/t221-neutral-original-review/playtest-477/regional/README.md)
