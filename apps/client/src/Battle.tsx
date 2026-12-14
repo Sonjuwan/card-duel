@@ -354,7 +354,7 @@ function BattleView({preMulligan,battleCatalog,opponentName,opponentPortraitId,d
     if(!presentingResult)return;
     const dialog=resultRef.current;
     if(!dialog)return;
-    (dialog.querySelector<HTMLElement>('button:not(:disabled)')??dialog).focus();
+    (dialog.querySelector<HTMLElement>('button:not(:disabled):not([aria-disabled="true"])')??dialog).focus();
   },[presentingResult]);
   const resultKeys=(e:ReactKeyboardEvent<HTMLDivElement>)=>{
     if(e.key!=='Tab'||e.altKey||e.ctrlKey||e.metaKey)return;

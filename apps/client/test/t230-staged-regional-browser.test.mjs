@@ -174,6 +174,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
       assert.ok(await fullName.isVisible());
       assert.equal(await fullName.innerText(),review.names[rewardId]);
     }
+    await page.waitForFunction(()=>document.activeElement?.textContent==='덱도감으로 이동하기');
     await shot('reward');
     for(const name of ['건너뛰기','덱도감으로 이동하기']){
       const visible=await result.getByRole('button',{name,exact:true}).evaluate(el=>{
