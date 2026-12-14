@@ -60,6 +60,9 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
         const displayed=await regionList.locator('[data-encounter-card]').evaluateAll(rows=>rows.map(row=>row.dataset.encounterCard));
         assert.deepEqual(displayed.sort(),ids.sort());
         const cards=await regionList.locator('[data-encounter-card]').evaluateAll(rows=>Promise.all(rows.map(async row=>{
+          const clipped=[...row.querySelectorAll('.card-name,.card-copy')].filter(text=>
+            text.scrollWidth>text.clientWidth+1||text.scrollHeight>text.clientHeight+1
+          ).map(text=>text.className);
           const el=row.querySelector('.painted-art');
           const url=getComputedStyle(el).backgroundImage.slice(5,-2);
           const image=new Image();
@@ -68,13 +71,14 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
           const bytes=Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0));
           const hash=await crypto.subtle.digest('SHA-256',bytes);
           const {width,height}=el.getBoundingClientRect();
-          return {id:row.dataset.encounterCard,label:row.textContent,cost:Number(row.dataset.cost),width,height,
+          return {id:row.dataset.encounterCard,clipped,label:row.textContent,cost:Number(row.dataset.cost),width,height,
             size:[image.naturalWidth,image.naturalHeight],
             hash:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')};
         })));
         const costs=cards.map(c=>c.cost);
         assert.deepEqual(costs,[...costs].sort((a,b)=>a-b),region.name);
         for(const card of cards){
+          assert.deepEqual(card.clipped,[],card.id);
           assert.ok(card.width>0&&card.height>0,card.id);
           assert.equal(card.hash,await expectedDigest(card.id),card.id);
           if(card.id.startsWith('draft_neutral_'))assert.deepEqual(card.size,[600,800],card.id);
