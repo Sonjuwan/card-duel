@@ -7,6 +7,8 @@ import type { Card, CardInstance, Catalog, Effect, Minion, PlayerId, PlayerView,
 
 /** Common, public prerequisites. These never replace authoritative validation. */
 export function spellRequirementReason(effects:Effect[]|undefined, own:{board:Minion[];weapon:Weapon|null;hand?:CardInstance[];boardReservations?:PublicPlayer['boardReservations']}, foe:{board:Minion[]},catalog?:Catalog):string|undefined {
+  if(effects?.some(e=>e.kind==='original'&&e.op==='doubleSacrifice')&&own.board.length<2)return '아군 하수인이 둘 필요합니다.';
+  if(effects?.some(e=>e.kind==='original'&&e.op==='chooseDiscount')&&!own.hand?.some(c=>catalog?.[c.cardId]?.kind==='minion'))return '손패에 하수인이 없습니다.';
   if(catalog&&effects?.some(e=>e.kind==='modifyLargeHand'&&e.mode==='choose')&&!largeHandCards(catalog,own.hand??[]).length)return '손패에 선택할 대형 하수인이 없습니다.';
   if(effects?.some(e=>e.kind==='brawl')&&own.board.length+foe.board.length<2)return '난투에는 하수인이 2개 이상 필요합니다.';
   if(publicBoardSize(own)>=RULES.maxBoard&&effects?.length&&effects.every(e=>e.kind==='summon'||e.kind==='summonRandom'||e.kind==='summonUniqueRandom'||e.kind==='summonEnemyDeckMinion'))return '전장이 가득 차 하수인을 소환할 수 없습니다.';
@@ -61,6 +63,9 @@ export function cardChoiceReason(view:PlayerView,seat:PlayerId,card:Card,catalog
     const effects=choice===undefined?card.effects:card.choices?.[choice]?.effects;
     const requirement=spellRequirementReason(effects,view.self,view.opponent,catalog);if(requirement)return requirement;
     const rule=effectiveTargetRule(card,view.self.cardsPlayedThisTurn>0,choice,{player:view.self,turn:view.turn});
+    if(effects?.some(e=>e.kind==='original'&&e.op==='exchangeHealth')&&
+      (!legalPublicTargets(view,seat,'friendlyMinion',catalog,true).length||!legalPublicTargets(view,seat,'enemyMinion',catalog,true).length))return '양측에 하수인이 필요합니다.';
+    if(effects?.some(e=>e.kind==='original'&&e.op==='doubleSacrifice')&&legalPublicTargets(view,seat,'friendlyMinion',catalog,true).length<2)return '선택할 수 있는 아군 하수인 둘이 필요합니다.';
     if(rule&&!legalPublicTargets(view,seat,rule,catalog,true).length)return '선택할 수 있는 효과 대상이 없습니다.';
   }
 }

@@ -20,7 +20,7 @@ const wayruneNames:Readonly<Partial<Record<string,string>>>={
   ...chapterNames,
 };
 const preT112Names=new Map(oldClassCards.map(card=>[card.id,card.name]));
-// D504 playtest only. Keep printed combat names and previous search keys intact.
+// D504 approved labels. Keep printed combat names and previous search keys intact.
 export const regionalReviewNames:Readonly<Partial<Record<string,string>>>=regionalReview.names;
 const regionalAliases:Readonly<Partial<Record<string,readonly string[]>>>=roster.aliases;
 const previousNames=new Map(nameChanges.map(change=>[change.id,change.before]));

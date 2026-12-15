@@ -7,7 +7,9 @@ import {currentCost} from './costs.ts';
 import {deployedTypes} from './deployment.ts';
 import {unknownEffectFields,unknownConditionFields} from './card-schema.ts';
 
-export const TARGET_RULES = ['anyCharacter','enemyCharacter','friendlyCharacter','anyHero','anyMinion','enemyMinion','friendlyMinion','damagedMinion','enemyDamagedMinion','undamagedMinion','lowAttackEnemyMinion','highAttackEnemyMinion','lowAttackMinion','highAttackMinion','friendlyBeastMinion','demonMinion','attackAtLeast7Minion','enemyAttackAtMost2Minion','murlocMinion','tauntMinion','enemyTauntMinion','enemyUndamagedMinion','friendlyMechMinion','friendlyTauntOrMechMinion','friendlyLargeMechMinion','friendlyDemonOrUndeadMinion','enemyGiantMinion','enemyWeakPointMinion','enemyHighAttackMinion','enemyMurlocMinion','friendlySmallMinion','friendlyLargeMinion','friendlyDamagedMinion','friendlyAdjacentMinion'] as const;
+import {originalOps} from './types.ts';
+import {resolveOriginal,triggerSacrifice,abilitySources} from './original.ts';
+export const TARGET_RULES = ['friendlyRecruitMinion','friendlyTotemMinion','enemyFrozenMinion','anyCharacter','enemyCharacter','friendlyCharacter','anyHero','anyMinion','enemyMinion','friendlyMinion','damagedMinion','enemyDamagedMinion','undamagedMinion','lowAttackEnemyMinion','highAttackEnemyMinion','lowAttackMinion','highAttackMinion','friendlyBeastMinion','demonMinion','attackAtLeast7Minion','enemyAttackAtMost2Minion','murlocMinion','tauntMinion','enemyTauntMinion','enemyUndamagedMinion','friendlyMechMinion','friendlyTauntOrMechMinion','friendlyLargeMechMinion','friendlyDemonOrUndeadMinion','enemyGiantMinion','enemyWeakPointMinion','enemyHighAttackMinion','enemyMurlocMinion','friendlySmallMinion','friendlyLargeMinion','friendlyDamagedMinion','friendlyAdjacentMinion'] as const;
 export const KEYWORDS = ['taunt','charge','rush','divineShield','windfury','stealth','poisonous','lifesteal'] as const;
 const SELECTORS: readonly Selector[] = ['chosen','self','friendlyHero','enemyHero','friendlyMinions','damagedFriendlyMinions','enemyMinions','damagedEnemyMinions','allMinions','otherMinions','allCharacters','friendlyCharacters','enemyCharacters','otherCharacters','randomEnemy','randomCharacter','randomFriendlyMinion','randomOtherFriendlyMinion','randomDamagedFriendlyCharacter','randomEnemyMinion','eventTarget','eventAttacker','adjacent','chosenAndAdjacent','randomLowAttackEnemyMinion','otherFriendlyMinions','randomMinion','randomOtherMinion','randomDamagedCharacter','damagedOtherFriendlyMinions','lowestDamagedFriendlyCharacter','lowestOtherFriendlyMinion','lowestFriendlyMinion','damagedOtherMinions','highestEnemyMinion','adjacentToChosen','lowestAttackEnemyMinion','strictLowestHealthHero'];
 /** A transient death-wave snapshot: each original board slot remembers its replacements. */
@@ -61,6 +63,9 @@ export function targetMatchesRule(rule:TargetRule,owner:PlayerId,targetOwner:Pla
   if(rule.startsWith('friendly') && targetOwner!==owner) return false;
   if(m){
     if((rule==='tauntMinion'||rule==='enemyTauntMinion')&&!hasKeyword(m,'taunt'))return false;
+    if(rule==='friendlyRecruitMinion'&&m.cardId!=='__squire')return false;
+    if(rule==='friendlyTotemMinion'){const card=catalog?.[m.cardId];if(card?.kind!=='minion'||card.tribe!=='totem')return false;}
+    if(rule==='enemyFrozenMinion'&&m.frozenThroughTurn===undefined)return false;
     if(rule==='friendlyBeastMinion'||rule==='demonMinion'){
       const c=catalog?.[m.cardId];if(c?.kind!=='minion'||c.tribe!==(rule==='friendlyBeastMinion'?'beast':'demon'))return false;
     }
@@ -86,7 +91,7 @@ export function spellSelectsTwoTargets(card:Card,choice?:number):boolean{
   if(card.kind!=='spell')return false;
   if(card.id==='pirate_trial_grappling_hooks')return true;
   const effects=choice===undefined?card.effects:card.choices?.[choice]?.effects;
-  return effects?.some(e=>e.kind==='damageSplit'&&e.second!=='random')??false;
+  return effects?.some(e=>e.kind==='original'&&(e.op==='exchangeHealth'||e.op==='doubleSacrifice')||e.kind==='damageSplit'&&e.second!=='random')??false;
 }
 export function spellAllowsSingleTarget(card:Card,choice?:number):boolean{
   if(card.kind!=='spell')return false;
@@ -227,7 +232,7 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
       if(e.kind==='temporaryStats')requireRule(integer(e.attack,0,20)&&integer(e.health,0,20),'잘못된 임시 능력치');
       if(e.kind==='temporaryStealth')requireRule(e.count===undefined||integer(e.count,1,7),'잘못된 은신 대상 수');
       if(e.kind==='drawCostDamage')requireRule(e.cap===undefined||integer(e.cap,1,100),'잘못된 비용 피해 상한');
-      if(e.kind==='limitedWindfury')requireRule((e.combatAttack===undefined||integer(e.combatAttack,1,20))&&(e.minionsOnlyOnSecondAttack===undefined||typeof e.minionsOnlyOnSecondAttack==='boolean')&&e.target==='chosen'&&rule==='friendlyMinion','잘못된 임시 질풍');
+      if(e.kind==='limitedWindfury')requireRule((e.combatAttack===undefined||integer(e.combatAttack,1,20))&&(e.minionsOnlyOnSecondAttack===undefined||typeof e.minionsOnlyOnSecondAttack==='boolean')&&e.target==='chosen'&&(rule==='friendlyMinion'||rule==='friendlyBeastMinion'),'잘못된 임시 질풍');
       if(e.kind==='reducePermanentAttack')requireRule(integer(e.amount,1,100)&&(e.setToOneAt===undefined||integer(e.setToOneAt,1,100)),'잘못된 공격력 변경');
       if(e.kind==='copyPrintedStats')requireRule(context==='battlecry'&&e.target==='chosen'&&rule==='anyMinion','잘못된 기본 능력치 복사');
       if(e.kind==='reduceAttack'||e.kind==='reduceAttackUntilSourceTurn')requireRule(integer(e.amount,1,100),'잘못된 공격력 감소');
@@ -340,12 +345,13 @@ export function validateEffects(raw:unknown, catalog:Catalog, context:'spell'|'b
     else if(e.kind==='sacrificeToDeployFromHand')requireRule(context==='spell'&&rule==='friendlyMinion'&&e.target==='chosen'&&TRIBES.some(t=>t===e.tribe)&&integer(e.maxPrintedCostMultiplier,1,5),'잘못된 제물 소환');
     else if(e.kind==='halveNextSpell'||e.kind==='bindSelected'||e.kind==='swapSelectedMinionStats')requireRule(context==='battlecry','잘못된 전투의 함성');
     else if(['duelFromDeck','reviveFriendly','recoverSpellPair','revealSpellMissiles','grantPirateCoin'].some(kind=>kind===e.kind))requireRule(context==='spell','주문 전용 효과');
+    else if(e.kind==='original')requireRule(originalOps.some(op=>op===e.op),'잘못된 오리지널 효과');
     else if(e.kind==='noEffect')requireRule(context==='battlecry','대상 없음 선택은 전투의 함성 전용입니다.');
     else if(e.kind==='redirectAttackSummon')requireRule(context==='secret'&&typeof e.cardId==='string'&&Object.hasOwn(catalog,e.cardId)&&catalog[e.cardId].kind==='minion','잘못된 공격 대상 소환');
     else if(e.kind==='cancelEvent') requireRule(context==='secret','이벤트 취소는 비밀만 가능');
     else requireRule(false,'지원하지 않는 효과');
   }
-  if(rule) requireRule(raw.some(e=>e.kind==='damageSplit'||e.target==='chosen'||e.target==='chosenAndAdjacent'||e.target==='adjacentToChosen'),'targetRule에 대응하는 chosen 효과가 필요합니다.');
+  if(rule) requireRule(raw.some(e=>e.kind==='original'&&['returnAndSummon','packHunt','sacrificeGain','doubleSacrifice','shadowCopy','faithBond','exchangeHealth'].includes(e.op)||e.kind==='damageSplit'||e.target==='chosen'||e.target==='chosenAndAdjacent'||e.target==='adjacentToChosen'),'targetRule에 대응하는 chosen 효과가 필요합니다.');
 }
 function getTribe(s:GameState,c:Character):Tribe|undefined { if(c.kind!=='minion')return; const card=s.catalog[c.minion.cardId]; return card?.kind==='minion'?card.tribe:undefined; }
 function currentCharacter(s:GameState,c:Character):Character{if(c.kind==='minion'&&!s.players[c.player].board.includes(c.minion)&&s.players[other(c.player)].board.includes(c.minion))return {...c,player:other(c.player)};return c;}
@@ -462,7 +468,8 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
   const p=s.players[ctx.owner],tracking=observingCombat(s);
   let cause:CombatCause|undefined;
   let comboReported=false;
-  const destroy=(m:Minion)=>{if(cause&&m.health>0){markMortal(s,m,cause);markPirateTrialDeath(s,m,cause.owner);}m.health=0;};
+  const destroy=(m:Minion)=>{if(m.health>0&&p.board.includes(m))triggerSacrifice(s,ctx.owner,m,ops);
+    if(cause&&m.health>0){markMortal(s,m,cause);markPirateTrialDeath(s,m,cause.owner);}m.health=0;};
   // A minion-generated token belongs next to its source. Spell/hero-power tokens
   // go to the right edge. A deathrattle uses the source's old board slot even
   // if multiple minions died and their triggers resolve in a different order.
@@ -587,6 +594,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
     const combo=tracking&&!comboReported&&ctx.comboActive&&(e.condition?.kind==='combo'||e.kind==='damage'&&!!e.bonusIfCombo);
     let comboApplied=false;
     switch(e.kind){
+      case 'original':resolveOriginal(e.op,s,ctx,ops);break;
       case 'damage':{
         const bonus=e.bonusIfTribe&&minions(s,ctx.owner).some(c=>getTribe(s,c)===e.bonusIfTribe!.tribe)?e.bonusIfTribe.amount:0;
         const healthBonus=e.bonusIfHeroHealthAtMost&&p.health<=e.bonusIfHeroHealthAtMost.health?e.bonusIfHeroHealthAtMost.amount:0;
@@ -942,6 +950,7 @@ function resolveEffectList(s:GameState,effects:Effect[],ctx:EffectContext,ops:Ef
       case 'gainCrystal':{
         const who=e.side==='enemy'?other(ctx.owner):ctx.owner,receiver=s.players[who],gain=Math.min(RULES.maxMana-receiver.maxMana,e.amount);
         if(receiver.maxMana===RULES.maxMana){if(e.overflowCardId)ops.addCard(who,e.overflowCardId);if(e.drawAtCap)ops.draw(who,ctx.owner);}
+        if(gain)for(const m of abilitySources(s,who,'crystalGrowth')){m.attack+=gain;m.health+=gain;m.maxHealth+=gain;}
         receiver.maxMana+=gain;if(e.filled)receiver.mana=Math.min(RULES.maxMana,receiver.mana+gain);break;
       }
       case 'modifyLargeHand':{

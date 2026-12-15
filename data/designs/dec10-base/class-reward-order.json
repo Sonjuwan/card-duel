@@ -14,7 +14,13 @@
     "lay_on_hands",
     "avenging_wrath",
     "sword_of_justice",
-    "tirion_fordring"
+    "tirion_fordring",
+    "draft_paladin_기사의 서약",
+    "draft_paladin_왕실의 응답",
+    "draft_paladin_신병 교관",
+    "draft_paladin_성전의 깃발",
+    "draft_paladin_기사단의 진군",
+    "draft_paladin_왕실 원수 아르덴"
   ],
   "mage": [
     "mirage_patrol",
@@ -31,7 +37,13 @@
     "pyroblast",
     "ice_block",
     "spellbender",
-    "archmage_antonidas"
+    "archmage_antonidas",
+    "draft_mage_마력의 잔향",
+    "draft_mage_서리의 장막",
+    "draft_mage_룬의 기록관",
+    "draft_mage_마력 응축",
+    "draft_mage_빙결의 균열",
+    "draft_mage_별의 설계자 이레온"
   ],
   "warrior": [
     "twin_cleave",
@@ -48,7 +60,13 @@
     "brawl",
     "shield_slam",
     "gorehowl",
-    "grommash_hellscream"
+    "grommash_hellscream",
+    "draft_warrior_전투 준비",
+    "draft_warrior_부족의 선봉장",
+    "draft_warrior_방패 장인",
+    "draft_warrior_전장의 거인",
+    "draft_warrior_전쟁 준비",
+    "draft_warrior_부족왕 카르단"
   ],
   "druid": [
     "moon_spark",
@@ -65,7 +83,13 @@
     "force_of_nature",
     "ancient_of_lore",
     "ancient_of_war",
-    "cenarius"
+    "cenarius",
+    "draft_druid_뿌리 내리기",
+    "draft_druid_숲의 번성",
+    "draft_druid_계절의 수호령",
+    "draft_druid_고대 숲의 부름",
+    "draft_druid_숲의 순환",
+    "draft_druid_태고의 숲지기 엘로안"
   ],
   "priest": [
     "mental_glimpse",
@@ -82,7 +106,13 @@
     "shadowform",
     "cabal_shadow_priest",
     "mindgames",
-    "prophet_velen"
+    "prophet_velen",
+    "draft_priest_신앙의 결속",
+    "draft_priest_그림자의 속삭임",
+    "draft_priest_빛의 증인",
+    "draft_priest_영혼의 교환",
+    "draft_priest_성역의 기적",
+    "draft_priest_새벽의 대사제 세리온"
   ],
   "rogue": [
     "night_strike",
@@ -99,7 +129,13 @@
     "preparation",
     "patient_assassin",
     "kidnapper",
-    "edwin_vancleef"
+    "edwin_vancleef",
+    "draft_rogue_신속한 습격",
+    "draft_rogue_그림자 추적자",
+    "draft_rogue_독 묻은 단검",
+    "draft_rogue_밤길의 약탈자",
+    "draft_rogue_그림자 습격",
+    "draft_rogue_그림자 군주 라비엔"
   ],
   "shaman": [
     "ancestral_renewal",
@@ -116,7 +152,13 @@
     "far_sight",
     "doomhammer",
     "earth_elemental",
-    "alakir"
+    "alakir",
+    "draft_shaman_폭풍의 축전",
+    "draft_shaman_대지의 수호 토템",
+    "draft_shaman_폭풍의 망치",
+    "draft_shaman_폭풍 소환",
+    "draft_shaman_정령의 통찰",
+    "draft_shaman_대지의 군주 테라온"
   ],
   "warlock": [
     "demon_pact",
@@ -133,7 +175,13 @@
     "twisting_nether",
     "bane_of_doom",
     "pit_lord",
-    "lord_jaraxxus"
+    "lord_jaraxxus",
+    "draft_warlock_영혼의 거래",
+    "draft_warlock_고통의 수집가",
+    "draft_warlock_균열의 사제",
+    "draft_warlock_심연의 문",
+    "draft_warlock_금단의 서약",
+    "draft_warlock_계약의 군주 벨카르"
   ],
   "hunter": [
     "double_volley",
@@ -150,6 +198,12 @@
     "bestial_wrath",
     "snake_trap",
     "gladiators_longbow",
-    "king_krush"
+    "king_krush",
+    "draft_hunter_사냥감 추적",
+    "draft_hunter_매복의 덫",
+    "draft_hunter_노련한 추적자",
+    "draft_hunter_사냥꾼의 장창",
+    "draft_hunter_몰이 사냥",
+    "draft_hunter_백발의 대사냥꾼"
   ]
 }

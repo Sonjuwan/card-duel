@@ -47,7 +47,7 @@
 .regional-info>button{justify-self:stretch}
 .regional-awards>section{justify-items:center;display:grid;gap:.2rem}
 .regional-awards{display:grid;justify-items:center;gap:.25rem}
-.regional-collection .battle-card,.regional-awards .battle-card{width:104px;height:144px}
+.regional-awards .battle-card{width:104px;height:144px}
 .regional-result-count{font-variant-numeric:tabular-nums;color:#ffe4aa}
 .regional-battle-scenery{
   position:absolute;inset:0;pointer-events:none;border-radius:inherit;
@@ -106,8 +106,15 @@
   grid-column:1/-1;min-height:0;max-height:100%;overflow-y:auto;touch-action:pan-y;overscroll-behavior-y:contain;
   justify-items:center;padding:6px 6px 14px;box-sizing:border-box;scrollbar-gutter:stable;
 }
-.regional-collection .battle-card{max-width:100%;touch-action:pan-y}
-.regional-collection .battle-card .card-copy{overscroll-behavior-y:auto}
+.regional-collection{grid-template-columns:repeat(auto-fill,minmax(154px,1fr))}
+.regional-collection .battle-card{width:154px;height:218px;max-width:100%;touch-action:pan-y}
+.regional-collection .battle-card .card-art{height:96px}
+.regional-collection .battle-card .card-name{font-size:11.5px}
+.regional-collection .battle-card .card-copy{font-size:10.5px;line-height:1.1;overscroll-behavior-y:auto}
+@media (max-height:370px){
+  .regional-collection .battle-card{height:178px}
+  .regional-collection .battle-card .card-art{height:70px}
+}
 .game-main .duel-screen.preview-compact[data-regional-board] .arena-field>.arena-board:not(.drop-ready){
   background:transparent;box-shadow:none;border-color:transparent;
 }
@@ -226,3 +233,22 @@
   .regional-awards .battle-card .card-name{display:none}
   .regional-awards .battle-card .card-art{height:78cqh}
 }
+
+.regional-region-tools .lobby-dialog:has(.regional-quest){max-height:94dvh;padding:clamp(8px,2dvh,18px)}
+.regional-region-tools .lobby-dialog:has(.regional-quest) form{
+  align-items:center;justify-content:space-between;background:#25202a;padding-bottom:6px;
+}
+.regional-region-tools .lobby-dialog:has(.regional-quest) form button{min-height:38px}
+.regional-quest{display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:left;font-size:clamp(13px,2.3dvh,16px)}
+.regional-quest>section{display:grid;gap:.55em;align-content:start;line-height:1.45}
+.regional-quest h3,.regional-quest strong,.regional-quest summary{color:#ffda91}
+.regional-quest .quest-steps{display:flex;gap:5px}
+.regional-quest .quest-steps span{flex:1;height:7px;border-radius:4px;background:#514859}
+.regional-quest .quest-steps span[data-done=true]{background:#e8b25a}
+.regional-quest details{padding-left:.9em;border-left:1px solid #6e5c51}
+.regional-quest summary{cursor:pointer;padding:.6em 0;font-weight:700}
+.regional-quest label{display:flex;align-items:center;gap:.6em}
+.regional-quest select{min-height:34px;flex:1}
+.regional-quest ol{margin:.45em 0 0;padding-left:2.2em;line-height:1.75;max-height:clamp(72px,calc(90dvh - 160px),22em);overflow:auto;overscroll-behavior:contain}
+.regional-quest li::marker{color:#e9c78a}
+@media(max-width:500px){.regional-quest{grid-template-columns:1fr}}

@@ -50,9 +50,9 @@ export type RegionalProgress={
 };
 export const newRegionalProgress=():RegionalProgress=>({collected:[],regionWins:{},classes:{},classCards:[],nextSearchAt:0});
 
-const questHeroes=Object.keys(classRewards) as HeroClass[];
+export const regionalQuestHeroes:readonly HeroClass[]=Object.keys(classRewards) as HeroClass[];
 export function regionalActiveQuest(progress:RegionalProgress){
-  const hero=progress.activeQuestHero??questHeroes.find(hero=>regionalClassProgress(progress,hero).questWins>0)??questHeroes[0];
+  const hero=progress.activeQuestHero??regionalQuestHeroes.find(hero=>regionalClassProgress(progress,hero).questWins>0)??regionalQuestHeroes[0];
   return {hero,wins:progress.activeQuestWins??regionalClassProgress(progress,hero).questWins};
 }
 
@@ -69,20 +69,24 @@ export function regionalDeck(encounter:RegionalEncounter,catalog:Catalog):Deck{
 export function regionalDistribution(progress:RegionalProgress,regionId:string){
   const entries=regionalOpponents.filter(e=>e.regionId===regionId);
   const owned=new Set(progress.collected);
-  const pools=regionalRarities.map(rarity=>entries.filter(e=>e.rarity===rarity&&!owned.has(e.rewardCardId)));
+  // Keep normal collection complete in each region. Only all nine finished
+  // together unlock replay, with the same weighted picker and cooldown.
+  const replay=entries.length>0&&regionalOpponents.every(e=>owned.has(e.rewardCardId));
+  const poolEntries=replay?regionalOpponents:entries;
+  const pools=regionalRarities.map(rarity=>poolEntries.filter(e=>e.rarity===rarity&&(replay||!owned.has(e.rewardCardId))));
   const has=(rarities:readonly RegionalRarity[])=>entries.some(e=>rarities.includes(e.rarity)&&owned.has(e.rewardCardId));
   const wins=progress.regionWins[regionId]??0;
   const guarantee=wins>=7&&pools[3].length&&!has(['legendary'])?'legendary':
     wins>=3&&(pools[2].length||pools[3].length)&&!has(['epic','legendary'])?'epic':null;
   const steps=Math.min(6,wins);
-  const weights=[55-3*steps,28+steps,13+steps,4+steps].map((weight,i)=>
+  const weights=(replay?pools.map(pool=>pool.length):[55-3*steps,28+steps,13+steps,4+steps]).map((weight,i)=>
     pools[i].length&&(guarantee==='legendary'?i===3:guarantee==='epic'?i>=2:true)?weight:0);
   const total=weights.reduce((sum,weight)=>sum+weight,0);
-  if(!total)return {guarantee,rows:regionalRarities.map((rarity,i)=>({rarity,chance:0,pool:pools[i]})),complete:true};
+  if(!total)return {replay,guarantee,rows:regionalRarities.map((rarity,i)=>({rarity,chance:0,pool:pools[i]})),complete:true};
   const rounded=weights.map((weight,index)=>({index,chance:Math.floor(weight*whole/total),fraction:weight*whole%total}));
   const leftover=whole-rounded.reduce((sum,row)=>sum+row.chance,0);
   for(const row of rounded.slice().sort((a,b)=>b.fraction-a.fraction||a.index-b.index).slice(0,leftover))row.chance++;
-  return {guarantee,rows:regionalRarities.map((rarity,i)=>({rarity,chance:rounded[i].chance,pool:pools[i]})),complete:false};
+  return {replay,guarantee,rows:regionalRarities.map((rarity,i)=>({rarity,chance:rounded[i].chance,pool:pools[i]})),complete:false};
 }
 
 export function beginRegionalSearch(progress:RegionalProgress,regionId:string,playerDeck:Deck,catalog:Catalog,options:{
@@ -98,11 +102,11 @@ export function beginRegionalSearch(progress:RegionalProgress,regionId:string,pl
     if(!Number.isInteger(value)||value<0||value>=upper)throw Error('탐색 추첨 범위를 벗어났습니다.');
     return value;
   };
-  let roll=draw(whole);
+  let roll=distribution.replay?0:draw(whole);
   const row=distribution.rows.find(entry=>(roll-=entry.chance)<0)!;
-  const encounter=row.pool[draw(row.pool.length)];
+  const encounter=distribution.replay?regionalOpponents[draw(regionalOpponents.length)]:row.pool[draw(row.pool.length)];
   return {...progress,nextSearchAt:options.now+regionalSearchDelay,active:{
-    id:options.id,seed:options.seed,regionId,searchedAt:options.now,playerDeck:structuredClone(playerDeck),
+    id:options.id,seed:options.seed,regionId:encounter.regionId,searchedAt:options.now,playerDeck:structuredClone(playerDeck),
     encounterId:encounter.id,opponentDeck:regionalDeck(encounter,catalog),opponentName:encounter.opponent,rarity:encounter.rarity,
     featuredCardId:encounter.featuredCardId,rewardCardId:encounter.rewardCardId,
   }};
@@ -138,7 +142,7 @@ export function settleRegionalBattle(progress:RegionalProgress,id:string,state:P
     const quest=regionalActiveQuest(next);
     const questWins=quest.wins+Number(hero===quest.hero);
     const completed=questWins===regionalWinsPerQuest;
-    next.activeQuestHero=completed?questHeroes[(questHeroes.indexOf(quest.hero)+1)%questHeroes.length]:quest.hero;
+    next.activeQuestHero=completed?regionalQuestHeroes[(regionalQuestHeroes.indexOf(quest.hero)+1)%regionalQuestHeroes.length]:quest.hero;
     next.activeQuestWins=completed?0:questWins;
     xp=regionalXpPerWin+(completed?regionalQuestBonusXp:0);
     const availableXp=old.carryXp+xp;

@@ -7,7 +7,7 @@ import type {RegionalEncounter,RegionalProgress} from '../../campaign/regional-a
 import {applyAction,canAttackMinion,createGame,getPlayerView,rankBotActions} from '../src/index.ts';
 
 const {catalog}=new CardStore().read('v0.41.0.json');
-const liveCatalog=new CardStore().read('v0.43.0.json').catalog;
+const liveCatalog=new CardStore().read('v0.44.0.json').catalog;
 const deck=basicDeck(liveCatalog,'mage');
 const start=(progress:RegionalProgress,regionId:string,roll=0,pick=0)=>{
   const values=[roll,pick];

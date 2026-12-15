@@ -150,6 +150,10 @@ export function targetsFor(view:PlayerView,seat:PlayerId,catalog:Catalog,selecti
   const first=selection.firstTarget;
   if(!first)return targets;
   if(!targets.some(target=>sameTarget(target,first)))return [];
+  if(card.kind==='spell'&&card.effects?.some(e=>e.kind==='original'&&e.op==='exchangeHealth')){
+    const friendly=legalPublicTargets(view,seat,'friendlyMinion',catalog,true);
+    return friendly.some(t=>sameTarget(t,first))?legalPublicTargets(view,seat,'enemyMinion',catalog,true):friendly;
+  }
   return targets.filter(target=>!sameTarget(target,first));
 }
 export function targetIntent(view:PlayerView,seat:PlayerId,catalog:Catalog,selection:Selection|null,target:Target):Intent|null {

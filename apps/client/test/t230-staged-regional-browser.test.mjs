@@ -25,7 +25,11 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     server.prependListener('request',req=>{req.url=req.url.replace(/^\/ui-preview(?=\/)/,'');});
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     t.after(()=>{server.closeAllConnections();server.close();});
-    const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
+    const remote=process.env.WAYRUNE_CHECK_URL;
+    const url=remote&&(process.env.HTTPS_PROXY||process.env.https_proxy);
+    const u=url?new URL(url):undefined;
+    const proxy=u?{server:u.origin,username:decodeURIComponent(u.username),password:decodeURIComponent(u.password)}:undefined;
+    const browser=await chromium.launch({proxy,executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||undefined});
     t.after(()=>browser.close());
     const context=await browser.newContext({viewport:{width,height},isMobile:width<1000,hasTouch:width<1000,deviceScaleFactor:width<1000?2:1});
     const page=await context.newPage();
@@ -33,7 +37,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     page.on('pageerror',error=>errors.push(error.message));
     const button=name=>page.getByRole('button',{name,exact:typeof name==='string'});
     const click=locator=>width<1000?locator.tap():locator.click();
-    const go=()=>page.goto(`http://127.0.0.1:${server.address().port}/ui-preview/`,{waitUntil:'domcontentloaded'});
+    const go=()=>page.goto(remote||`http://127.0.0.1:${server.address().port}/ui-preview/`,{waitUntil:'domcontentloaded'});
     const save=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),profileKey);
     const art=locator=>locator.locator('.painted-art').first().evaluate(el=>getComputedStyle(el).backgroundImage);
     const shot=async name=>{

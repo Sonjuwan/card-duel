@@ -6,7 +6,7 @@ import type {Action,Catalog,Deck} from '../../../packages/engine/src/index.ts';
 import type {AnimationSpeed} from '../../../packages/protocol.ts';
 import {createCatalog,HERO_TOKENS} from '../../../packages/engine/src/index.ts';
 import {
-  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalActiveQuest,regionalClassUnlockOrder,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
+  beginRegionalSearch,collectionRegions,candidateCards,candidateOwnedDeck,newRegionalProgress,regionalDistribution,regionalDifficulty,regionalClassProgress,regionalActiveQuest,regionalQuestHeroes,regionalClassUnlockOrder,regionalWinsPerQuest,regionalXpPerWin,regionalQuestBonusXp,regionalXpPerUnlock,settleRegionalBattle,
 } from '../../../packages/campaign/regional-adventure.ts';
 import type {RegionalProgress,RegionalTicket} from '../../../packages/campaign/regional-adventure.ts';
 import {displayCardName,regionalReviewNames} from './card-names.ts';
@@ -29,6 +29,8 @@ import {beforePlacement,currentCardIds,currentOwnedCards,currentPlacement,hasPre
 import {regionalBoard,regionalLandscape} from './regional-art.ts';
 import './regional-adventure.css';
 
+import pre571 from '../../../data/cards/v0.43.0.json' with {type:'json'};
+const pre571Hash='db15efa197af560ff07ac3ba527171f010c6569391c022d4c386f7739b9a72e9';
 let previousCatalog:Catalog|undefined;
 const beforeBomberHash='a12d9836963b5044cc0d744dc606852f5ff4c2e0a9cd7439690dcda4a21d8167';
 const beforeNeutralPatchHash='10ee7a4c943289c8d8a750e98c2255b17085398de2ca98d4f26d49792b327c55';
@@ -38,6 +40,7 @@ let beforeCostRarityCatalog:Catalog|undefined;
 let beforePlacementCatalog:Catalog|undefined;
 let beforeBalanceCatalog:Catalog|undefined;
 function regionalBattleCatalog(hash:string):Catalog{
+  if(hash===pre571Hash)return {...createCatalog(pre571),...Object.fromEntries(HERO_TOKENS.map(c=>[c.id,c]))};
   const playtest=preD494Catalog(hash);
   if(playtest)return playtest;
   if(hash===beforeNeutralPatchHash){
@@ -79,6 +82,36 @@ function randomBelow(upper:number){
   let value=random32();
   while(value>=limit)value=random32();
   return value%upper;
+}
+
+function ClassQuest({progress}:{progress:RegionalProgress}){
+  const quest=regionalActiveQuest(progress);
+  const [selected,setSelected]=useState(quest.hero);
+  const next=regionalClassUnlockOrder(regionalCatalog,quest.hero,progress.classCards)[0];
+  const rewards=regionalClassUnlockOrder(regionalCatalog,selected,progress.classCards);
+  const xp=regionalClassProgress(progress,quest.hero).carryXp;
+  return <LobbyDialog label="직업 5승 퀘스트" showTitle>
+    <div className="regional-quest">
+      <section aria-label="진행 중인 직업 퀘스트">
+        <h3>{className[quest.hero]} · {quest.wins}/{regionalWinsPerQuest}승</h3>
+        <div className="quest-steps" aria-hidden="true">{Array.from({length:regionalWinsPerQuest},(_,i)=>
+          <span key={i} data-done={i<quest.wins}/>)}</div>
+        <p>승리한 직업에 {regionalXpPerWin} XP. {className[quest.hero]}로 {regionalWinsPerQuest}승을 채우면 {regionalQuestBonusXp} XP를 더 받고 다음 직업으로 넘어갑니다.</p>
+        <p>{next?<>다음 보상 <strong data-next-reward={next.id}>{displayCardName(next,true)}</strong> · {xp}/{regionalXpPerUnlock} XP</>:'이 직업의 카드를 모두 모았습니다.'}</p>
+      </section>
+      <details>
+        <summary>직업별 카드 보상 순서</summary>
+        <label>보상 목록
+          <select value={selected} onChange={event=>setSelected(event.target.value as typeof selected)}>
+            {regionalQuestHeroes.map(hero=><option value={hero} key={hero}>{className[hero]}</option>)}
+          </select>
+        </label>
+        {rewards.length?<ol key={selected} aria-label="남은 직업 카드 보상" tabIndex={0}>
+          {rewards.map(card=><li key={card.id} data-reward-id={card.id}>{displayCardName(card,true)}</li>)}
+        </ol>:<p>모든 카드를 획득했습니다.</p>}
+      </details>
+    </div>
+  </LobbyDialog>;
 }
 
 type Props={
@@ -123,7 +156,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
     const save=JSON.parse(value) as Save;
     if(save.schema!==1||!Array.isArray(save.progress?.collected)||!Array.isArray(save.progress.classCards)||
       save.checkpoint&&(save.checkpoint.input.code!==(save.progress.active?.id??save.receipt?.id)||
-        ![catalogHash,...preD494Hashes,beforeNeutralPatchHash,beforeBomberHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
+        ![catalogHash,pre571Hash,...preD494Hashes,beforeNeutralPatchHash,beforeBomberHash,BEFORE_COST_RARITY_HASH,BEFORE_REGIONAL_PLACEMENT_HASH,BEFORE_REGIONAL_BALANCE_HASH,BEFORE_JOURNEY_REGIONAL_HASH].includes(save.checkpoint.catalogHash)))
       throw Error('지역 저장을 읽을 수 없습니다.');
     const progress=currentPlacement(save.progress,true);
     if(!save.progress.placementVersion&&save.receipt){
@@ -221,7 +254,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
       });
       if(!next.active)throw Error('조우를 시작할 수 없습니다.');
       saveMatch({schema:1,progress:next,introPending:true},openMatch(next.active));
-      setChoosing(false);
+      setRegionId(next.active.regionId);setChoosing(false);
     });
   }
 
@@ -283,7 +316,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
         compactUi connected busy={busy} send={act} leave={()=>finish()}
         preMulligan={save.introPending&&ticket&&<section className="regional-battle-intro" role="dialog" aria-modal="true" aria-label="이번 조우" onClick={acknowledgeIntro}>
           <section aria-label="이번 상대 카드"><BattleCard enabled card={battleCatalog[ticket.featuredCardId]}/>
-            <span>승리 보상 · {rarities[ticket.rarity]}</span>
+            <span>{progress.collected.includes(ticket.rewardCardId)?'재대결 · 직업 XP만 지급':'승리 보상 · '+rarities[ticket.rarity]}</span>
           </section>
           <button type="button" autoFocus disabled={busy}>첫 손패 고르기</button>
         </section>}
@@ -298,7 +331,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
             <p className="regional-result-count">지역 수집 {settlement.before??Math.max(0,after-1)}/{rewardRegionTotal} → <strong>{after}/{rewardRegionTotal}</strong></p>
           </section>}
           {settlement.xp>0&&<p>직업 XP +{settlement.xp}{quest&&<> · 직업 퀘스트 {className[quest.hero]} {quest.wins}/{regionalWinsPerQuest} · 잔여 {carryXp} XP</>}</p>}
-          {settlement.classCards.map(id=><p key={id}>직업 카드 획득 · {regionalCatalog[id].name}</p>)}
+          {settlement.classCards.map(id=><p key={id}>직업 카드 획득 · {displayCardName(regionalCatalog[id],true)}</p>)}
         </div>}/>
     </>;
   }
@@ -322,30 +355,28 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
   const earnedHere=regionCount(regionId,progress.collected);
   if(screen==='regions')return menu('기본판 · 9지역',<>
     <div className="regional-region-tools"><button type="button" className="secondary" onClick={()=>setScreen('collection')}>새 모험 도감</button>
-      <LobbyDialog label="직업 5승 퀘스트" showTitle>
-        <p>정상 승리마다 +{regionalXpPerWin} XP, 같은 직업으로 매 {regionalWinsPerQuest}승마다 +{regionalQuestBonusXp} XP. {regionalXpPerUnlock} XP마다 순서대로 직업 카드 1종 해금.</p>
-        <p>{className[regionalActiveQuest(progress).hero]} · {regionalActiveQuest(progress).wins}/{regionalWinsPerQuest}승</p>
-        <ol aria-label="남은 직업 카드 보상">{regionalClassUnlockOrder(regionalCatalog,regionalActiveQuest(progress).hero,progress.classCards).map(card=><li key={card.id}>{card.name}</li>)}</ol>
-      </LobbyDialog>
+      <ClassQuest progress={progress}/>
     </div>
     <div className="regional-grid">{collectionRegions.map(item=><button key={item.id} type="button" onClick={()=>{setError('');setRegionId(item.id);setScreen('explore');}}>
       <img src={regionalLandscape(item.id)} alt=""/>
       <span><strong>{item.name}</strong><small>{regionCount(item.id,progress.collected)}/{regionalCardIds(item.id).length}</small></span>
     </button>)}</div>
   </>,()=>setScreen('sets'));
+  const cardDetail=<CollectionDetailDialog dialogRef={encounterDetail} catalog={regionalCatalog}
+      item={inspectedId?{card:regionalCatalog[inspectedId]}:null} currentPool owned={new Set(owned)}
+      onClosed={()=>setInspectedId(undefined)}/>;
   if(screen==='collection')return menu('새 모험 도감',<>
+    {cardDetail}
     <div className="regional-collection" tabIndex={0} aria-label="보유 카드 목록">
       {candidateCards(regionalCatalog).filter(card=>owned.includes(card.id))
-        .map(card=><BattleCard key={card.id} card={card}/>)}
+        .map(card=><BattleCard key={card.id} card={card} enabled actionLabel="카드 확대 상세" onClick={()=>setInspectedId(card.id)}/>)}
     </div>
   </>,showRegions);
   const rates=regionalDistribution(progress,region.id);
   const remaining=Math.max(0,Math.ceil((progress.nextSearchAt-now)/1000));
   return <section className="regional-adventure regional-explore" data-page="explore" aria-label={region.name}>
     <div className="regional-view">{backButton(showRegions)}<img src={regionalLandscape(regionId)} alt=""/></div>
-    <CollectionDetailDialog dialogRef={encounterDetail} catalog={regionalCatalog}
-      item={inspectedId?{card:regionalCatalog[inspectedId]}:null} currentPool owned={new Set(owned)}
-      onClosed={()=>setInspectedId(undefined)}/>
+    {cardDetail}
     <section className="regional-info" aria-label="지역 정보">
       <header><div><h2>{region.name}</h2><p>공용 {earnedHere}/{totalHere}종</p></div>
         <LobbyDialog label="등장 카드" showTitle><div className="regional-encounter-list">
@@ -358,7 +389,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
           })}</ul>
         </div></LobbyDialog>
       </header>
-      {scene&&<p className="regional-scene">{scene.scene}</p>}
+      {rates.replay?<p className="regional-scene">9지역 무작위 재대결 · 공용 카드 중복 지급 없음</p>:scene&&<p className="regional-scene">{scene.scene}</p>}
       {error&&<p role="alert">{error}</p>}
       <section aria-label="다음 상대 출현 확률">
         <h3>다음 상대 출현 확률</h3>
@@ -377,7 +408,7 @@ export function RegionalAdventure({slot,onBattle,picker,back,onRewardCatalog,onL
         :<button type="button" onClick={()=>setRegionId(savedEncounter.regionId)}>진행 중인 지역 조우 보기</button>
       :rates.complete?<strong role="status">지역 수집 완료 · {totalHere}/{totalHere}</strong>
       :<button type="button" className="regional-start" disabled={busy||remaining>0} onClick={()=>setChoosing(true)}>
-        {remaining>0?`지역 재탐색 · ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:'게임 시작'}
+        {remaining>0?`지역 재탐색 · ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`:rates.replay?'무작위 재대결':'게임 시작'}
       </button>}
     </section>
   </section>;

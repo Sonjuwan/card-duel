@@ -96,18 +96,18 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     const current=await save();
     for(const [label,hash] of [['before-472',snapshots.earlier.hash],['before-477',snapshots.hash],['after',current.checkpoint.catalogHash]]){
       await go();
-      await page.evaluate(({key,current,hash,omit})=>{
+      await page.evaluate(({key,current,hash,omit,allowed})=>{
         const cp=current.checkpoint;
         cp.catalogHash=cp.input.catalogHash=cp.summary.catalogHash=hash;
         // The 472-card save predates the five extra basic IDs.
         for(const side of [...cp.input.campaignSeats,...cp.state.players]){
-          if(side.generationPool)side.generationPool=side.generationPool.filter(id=>!omit.includes(id));
+          if(side.generationPool)side.generationPool=side.generationPool.filter(id=>(!allowed||allowed.includes(id))&&!omit.includes(id));
         }
         const p=cp.state.players[0];
         p.hand=['wisp','frost_guard','wr1_ferry_elk','ragnaros','wr1_weir_keeper'].map((cardId,i)=>({cardId,instanceId:'t221-'+i}));
         p.board=[];p.mana=p.maxMana=10;
         localStorage.setItem(key,JSON.stringify(current));
-      },{key:profileKey,current,hash,omit:hash===snapshots.earlier.hash?snapshots.earlier.omit:[]});
+      },{key:profileKey,current,hash,allowed:label==='after'?null:snapshots.cards.map(c=>c.id),omit:hash===snapshots.earlier.hash?snapshots.earlier.omit:[]});
       await resume();
       if(width<1000)await click(button(/내 손패 5장 펼치기/));
       const after=label==='after';
