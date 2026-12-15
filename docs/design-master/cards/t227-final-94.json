@@ -1,0 +1,2142 @@
+{
+  "taskId": "T227",
+  "status": "CONFIRMED",
+  "basis": "779d77a",
+  "cards": [
+    {
+      "id": "draft_neutral_26",
+      "name": "갯골 창병",
+      "class": "neutral",
+      "baseline": {
+        "cost": 2,
+        "stats": "2/1",
+        "effect": "전함: 적 하수인 피해 2"
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 2,
+        "stats": "2/1",
+        "effect": "전투의 함성: 적 하수인 하나에게 피해 1."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "murloc",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "2/1",
+        "effect": "전투의 함성: 적 하수인 하나에게 피해 1."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_neutral_27",
+      "name": "청동 수호기",
+      "class": "neutral",
+      "baseline": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "천상의 보호막"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "mech",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "천상의 보호막"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_neutral_28",
+      "name": "여행 상인",
+      "class": "neutral",
+      "baseline": {
+        "cost": 2,
+        "stats": "2/3",
+        "effect": "전함: 내 영웅 생명력 2 회복"
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전투의 함성: 내 영웅 생명력 2 회복."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전투의 함성: 내 영웅 생명력 2 회복."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_neutral_34",
+      "name": "고원 코뿔소",
+      "class": "neutral",
+      "baseline": {
+        "cost": 3,
+        "stats": "4/3",
+        "effect": "효과 없음"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "beast",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "4/3",
+        "effect": "효과 없음"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_neutral_35",
+      "name": "성벽의 궁수",
+      "class": "neutral",
+      "baseline": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "전함: 방어도 3 획득"
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 3,
+        "stats": "3/2",
+        "effect": "전투의 함성: 방어도 3 획득."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "3/2",
+        "effect": "전투의 함성: 방어도 3 획득."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_neutral_38",
+      "name": "성소의 파수꾼",
+      "class": "neutral",
+      "baseline": {
+        "cost": 4,
+        "stats": "3/5",
+        "effect": "전함: 아군 하수인 하나의 생명력 3 회복"
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전투의 함성: 아군 하수인 하나의 생명력 4 회복."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전투의 함성: 아군 하수인 하나의 생명력 4 회복."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_neutral_39",
+      "name": "고원의 거대늑대",
+      "class": "neutral",
+      "baseline": {
+        "cost": 4,
+        "stats": "5/4",
+        "effect": "효과 없음"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "beast",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "5/4",
+        "effect": "효과 없음"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_neutral_40",
+      "name": "갯골 치료사",
+      "class": "neutral",
+      "baseline": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전함: 내 영웅 생명력 5 회복"
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전투의 함성: 내 영웅 생명력 4 회복."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "murloc",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "3/4",
+        "effect": "전투의 함성: 내 영웅 생명력 4 회복."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_neutral_62",
+      "name": "대륙의 거대괴수",
+      "class": "neutral",
+      "baseline": {
+        "cost": 8,
+        "stats": "8/8",
+        "effect": "질풍"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "beast",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 8,
+        "stats": "8/8",
+        "effect": "질풍"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_neutral_63",
+      "name": "왕실 공성골렘",
+      "class": "neutral",
+      "baseline": {
+        "cost": 8,
+        "stats": "6/7",
+        "effect": "전함: 적 하수인 하나에게 피해 5"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "mech",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 8,
+        "stats": "6/7",
+        "effect": "전함: 적 하수인 하나에게 피해 5"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_neutral_64",
+      "name": "성벽의 거인",
+      "class": "neutral",
+      "baseline": {
+        "cost": 8,
+        "stats": "8/8",
+        "effect": "도발"
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 8,
+        "stats": "7/9",
+        "effect": "도발."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 8,
+        "stats": "7/9",
+        "effect": "도발."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_neutral_70",
+      "name": "마지막 성채의 수호자",
+      "class": "neutral",
+      "baseline": {
+        "cost": 9,
+        "stats": "5/10",
+        "effect": "도발. 천상의 보호막"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 9,
+        "stats": "5/10",
+        "effect": "도발. 천상의 보호막"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_neutral_71",
+      "name": "대지의 고대룡",
+      "class": "neutral",
+      "baseline": {
+        "cost": 9,
+        "stats": "9/10",
+        "effect": "효과 없음"
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "dragon",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 9,
+        "stats": "9/10",
+        "effect": "효과 없음"
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_방패 훈련",
+      "name": "방패 훈련",
+      "class": "warrior",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "방어도를 5 얻습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "방어도를 5 얻습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_변경의 검병",
+      "name": "변경의 검병",
+      "class": "warrior",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "전투의 함성: 내 영웅에게 이번 턴 공격력 +2를 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "전투의 함성: 내 영웅에게 이번 턴 공격력 +2를 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_부족의 전사",
+      "name": "부족의 전사",
+      "class": "warrior",
+      "baseline": {
+        "cost": 5,
+        "stats": "하수인 5/6",
+        "effect": "격노: 공격력 +2."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "하수인 5/6",
+        "effect": "격노: 공격력 +2."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_전투 준비",
+      "name": "전투 준비",
+      "class": "warrior",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 내 영웅이 공격했다면 카드를 2장 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 내 영웅이 공격했다면 카드를 2장 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_부족의 선봉장",
+      "name": "부족의 선봉장",
+      "class": "warrior",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나에게 천상의 보호막을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나에게 천상의 보호막을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_방패 장인",
+      "name": "방패 장인",
+      "class": "warrior",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 영웅이 공격한 후 방어도를 2 얻습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 영웅이 공격한 후 방어도를 2 얻습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_전장의 거인",
+      "name": "전장의 거인",
+      "class": "warrior",
+      "baseline": {
+        "cost": 6,
+        "stats": "하수인 6/6",
+        "effect": "속공. 피해를 입고 살아남으면 방어도를 3 얻습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "하수인 6/6",
+        "effect": "속공. 피해를 입고 살아남으면 방어도를 3 얻습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_전쟁 준비",
+      "name": "전쟁 준비",
+      "class": "warrior",
+      "baseline": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "내 방어도만큼 내 손의 가장 비싼 하수인의 비용을 감소시킵니다. 최대 4."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "내 방어도만큼 내 손의 가장 비싼 하수인의 비용을 감소시킵니다. 최대 4."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warrior_부족왕 카르단",
+      "name": "부족왕 카르단",
+      "class": "warrior",
+      "baseline": {
+        "cost": 9,
+        "stats": "하수인 7/9",
+        "effect": "전투의 함성: 다른 모든 하수인에게 피해를 3 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 9,
+        "stats": "7/9",
+        "effect": "전투의 함성: 다른 모든 하수인에게 피해 3. 피해를 받고 살아남은 아군 하수인마다 방어도 2 획득."
+      },
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 9,
+        "stats": "7/9",
+        "effect": "전투의 함성: 다른 모든 하수인에게 피해 3. 피해를 받고 살아남은 아군 하수인마다 방어도 2 획득."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_shaman_정령의 부름",
+      "name": "정령의 부름",
+      "class": "shaman",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "무작위 기본 토템 하나를 소환합니다. 카드를 한 장 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "무작위 기본 토템 하나를 소환합니다. 카드를 한 장 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_돌바람 정령",
+      "name": "돌바람 정령",
+      "class": "shaman",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/4 정령",
+        "effect": "전투의 함성: 내 토템 하나에 공격력 +2를 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "elemental",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/4 정령",
+        "effect": "전투의 함성: 내 토템 하나에 공격력 +2를 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_폭풍의 전령",
+      "name": "폭풍의 전령",
+      "class": "shaman",
+      "baseline": {
+        "cost": 5,
+        "stats": "하수인 4/6",
+        "effect": "질풍."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "하수인 4/6",
+        "effect": "질풍."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_폭풍의 축전",
+      "name": "폭풍의 축전",
+      "class": "shaman",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "과부하된 마나 수정 하나당 무작위 적 하수인에게 피해를 1 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "과부하된 마나 수정 하나당 무작위 적 하수인에게 피해를 1 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_대지의 수호 토템",
+      "name": "대지의 수호 토템",
+      "class": "shaman",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 0/3 토템",
+        "effect": "도발. 내 턴 종료 시 양옆 아군 생명력 +1."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "totem",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "하수인 0/3 토템",
+        "effect": "도발. 내 턴 종료 시 양옆 아군 생명력 +1."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_폭풍의 망치",
+      "name": "폭풍의 망치",
+      "class": "shaman",
+      "baseline": {
+        "cost": 3,
+        "stats": "무기 3/3",
+        "effect": "과부하: (1)."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "무기 3/3",
+        "effect": "과부하: (1)."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_폭풍 소환",
+      "name": "폭풍 소환",
+      "class": "shaman",
+      "baseline": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "4/4 정령 둘을 소환합니다. 과부하: (2)."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "4/4 정령 둘을 소환합니다. 과부하: (2)."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_shaman_정령의 통찰",
+      "name": "정령의 통찰",
+      "class": "shaman",
+      "baseline": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "카드를 2장 뽑습니다. 과부하 카드가 뽑히면 그 카드의 비용을 (1) 감소시킵니다."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "카드 2장 뽑기. 뽑은 과부하 카드의 비용 2 감소."
+      },
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "카드 2장 뽑기. 뽑은 과부하 카드의 비용 2 감소."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_shaman_대지의 군주 테라온",
+      "name": "대지의 군주 테라온",
+      "class": "shaman",
+      "baseline": {
+        "cost": 8,
+        "stats": "하수인 6/8 정령",
+        "effect": "도발. 내 턴이 시작될 때 잠긴 마나 수정 하나당 +1/+1을 얻습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 8,
+        "stats": "6/8 정령",
+        "effect": "도발. 내 턴 시작 시 잠긴 마나 수정 하나당 +2/+2."
+      },
+      "rarity": "전설",
+      "region": null,
+      "tribe": "elemental",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 8,
+        "stats": "6/8 정령",
+        "effect": "도발. 내 턴 시작 시 잠긴 마나 수정 하나당 +2/+2."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_rogue_단검 투척",
+      "name": "단검 투척",
+      "class": "rogue",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해를 3 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해를 3 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_골목의 검객",
+      "name": "골목의 검객",
+      "class": "rogue",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 4/2",
+        "effect": "은신."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 3,
+        "stats": "3/2",
+        "effect": "은신. 연계: +2/+1."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "3/2",
+        "effect": "은신. 연계: +2/+1."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_rogue_숙련된 암살자",
+      "name": "숙련된 암살자",
+      "class": "rogue",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 4/3",
+        "effect": "전투의 함성: 피해를 입은 적 하수인에게 피해를 2 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 4/3",
+        "effect": "전투의 함성: 피해를 입은 적 하수인에게 피해를 2 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_신속한 습격",
+      "name": "신속한 습격",
+      "class": "rogue",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해를 2 줍니다. 연계: 카드를 한 장 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해를 2 줍니다. 연계: 카드를 한 장 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_그림자 추적자",
+      "name": "그림자 추적자",
+      "class": "rogue",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "연계: 내 손에 있는 무작위 주문의 비용을 (1) 감소시킵니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "연계: 내 손에 있는 무작위 주문의 비용을 (1) 감소시킵니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_독 묻은 단검",
+      "name": "독 묻은 단검",
+      "class": "rogue",
+      "baseline": {
+        "cost": 3,
+        "stats": "무기 2/2",
+        "effect": "이 무기로 피해를 입힌 하수인을 처치합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "무기 2/2",
+        "effect": "이 무기로 피해를 입힌 하수인을 처치합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_밤길의 약탈자",
+      "name": "밤길의 약탈자",
+      "class": "rogue",
+      "baseline": {
+        "cost": 5,
+        "stats": "하수인 4/5",
+        "effect": "연계: 이번 턴에 사용한 카드 중 무작위 하나를 복사하여 내 손에 가져옵니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "하수인 4/5",
+        "effect": "연계: 이번 턴에 사용한 카드 중 무작위 하나를 복사하여 내 손에 가져옵니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_그림자 습격",
+      "name": "그림자 습격",
+      "class": "rogue",
+      "baseline": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 손으로 돌려보내고 그 복사본을 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 손으로 돌려보내고 그 복사본을 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_rogue_그림자 군주 라비엔",
+      "name": "그림자 군주 라비엔",
+      "class": "rogue",
+      "baseline": {
+        "cost": 6,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 처음 발동하는 연계 효과가 두 번 발동합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 처음 발동하는 연계 효과가 두 번 발동합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_기사단 소집",
+      "name": "기사단 소집",
+      "class": "paladin",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "1/1 신병을 소환합니다. 이미 신병이 있다면 하나 더 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "1/1 신병을 소환합니다. 이미 신병이 있다면 하나 더 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_왕실 방패병",
+      "name": "왕실 방패병",
+      "class": "paladin",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 2/2",
+        "effect": "천상의 보호막."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전투의 함성: 다른 아군 신병 하나에게 천상의 보호막 부여."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "2/2",
+        "effect": "전투의 함성: 다른 아군 신병 하나에게 천상의 보호막 부여."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_paladin_성소의 기사",
+      "name": "성소의 기사",
+      "class": "paladin",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 3/4",
+        "effect": "전투의 함성: 이번 턴 다른 아군 하수인 하나에게 면역을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 3/4",
+        "effect": "전투의 함성: 이번 턴 다른 아군 하수인 하나에게 면역을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_기사의 서약",
+      "name": "기사의 서약",
+      "class": "paladin",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "아군 하수인 하나에게 +1/+2를 부여합니다. 신병이면 천상의 보호막도 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "아군 하수인 하나에게 +1/+2를 부여합니다. 신병이면 천상의 보호막도 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_왕실의 응답",
+      "name": "왕실의 응답",
+      "class": "paladin",
+      "baseline": {
+        "cost": 1,
+        "stats": "비밀",
+        "effect": "내 하수인이 공격받으면 그 하수인에게 생명력 +3을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "비밀",
+        "effect": "내 하수인이 공격받으면 그 하수인에게 생명력 +3을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_신병 교관",
+      "name": "신병 교관",
+      "class": "paladin",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내가 신병을 소환할 때마다 그 신병에게 공격력 +1을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내가 신병을 소환할 때마다 그 신병에게 공격력 +1을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_성전의 깃발",
+      "name": "성전의 깃발",
+      "class": "paladin",
+      "baseline": {
+        "cost": 5,
+        "stats": "무기 3/3",
+        "effect": "내 영웅이 공격한 후 1/1 신병을 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "무기 3/3",
+        "effect": "내 영웅이 공격한 후 1/1 신병을 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_기사단의 진군",
+      "name": "기사단의 진군",
+      "class": "paladin",
+      "baseline": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 전장의 신병들을 4/4 기사로 변신시킵니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 전장의 신병들을 4/4 기사로 변신시킵니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_paladin_왕실 원수 아르덴",
+      "name": "왕실 원수 아르덴",
+      "class": "paladin",
+      "baseline": {
+        "cost": 7,
+        "stats": "하수인 5/7",
+        "effect": "내 턴에 처음으로 아군 하수인에게 강화 주문을 사용하면 그 주문을 다른 무작위 아군 하수인에게도 사용합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 7,
+        "stats": "하수인 5/7",
+        "effect": "내 턴에 처음으로 아군 하수인에게 강화 주문을 사용하면 그 주문을 다른 무작위 아군 하수인에게도 사용합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_사냥의 신호",
+      "name": "사냥의 신호",
+      "class": "hunter",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +3을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "이번 턴에 아군 야수 하나에게 공격력 +3을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_숲길 사냥개",
+      "name": "숲길 사냥개",
+      "class": "hunter",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 2/2 야수",
+        "effect": "속공."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "beast",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "하수인 2/2 야수",
+        "effect": "속공."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_매의 조련사",
+      "name": "매의 조련사",
+      "class": "hunter",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 3/3",
+        "effect": "전투의 함성: 이번 턴 아군 야수 하나에게 질풍을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 3/3",
+        "effect": "전투의 함성: 이번 턴 아군 야수 하나에게 질풍을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_사냥감 추적",
+      "name": "사냥감 추적",
+      "class": "hunter",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 덱에서 무작위 야수 하나를 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 덱에서 무작위 야수 하나를 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_매복의 덫",
+      "name": "매복의 덫",
+      "class": "hunter",
+      "baseline": {
+        "cost": 2,
+        "stats": "비밀",
+        "effect": "적 하수인이 내 영웅을 공격한 후 3/2 야수를 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "비밀",
+        "effect": "적 하수인이 내 영웅을 공격한 후 3/2 야수를 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_노련한 추적자",
+      "name": "노련한 추적자",
+      "class": "hunter",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 아군 야수가 처음으로 적 하수인을 처치하면 카드를 한 장 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 아군 야수가 처음으로 적 하수인을 처치하면 카드를 한 장 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_사냥꾼의 장창",
+      "name": "사냥꾼의 장창",
+      "class": "hunter",
+      "baseline": {
+        "cost": 4,
+        "stats": "무기 3/2",
+        "effect": "내 영웅이 하수인을 공격한 후 그 하수인이 살아있으면 내 무작위 야수에게 공격력 +2를 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "무기 3/2",
+        "effect": "내 영웅이 하수인을 공격한 후 그 하수인이 살아있으면 내 무작위 야수에게 공격력 +2를 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_몰이 사냥",
+      "name": "몰이 사냥",
+      "class": "hunter",
+      "baseline": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 야수들이 지정한 적 하수인을 차례로 공격합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 야수들이 지정한 적 하수인을 차례로 공격합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_hunter_백발의 대사냥꾼",
+      "name": "백발의 대사냥꾼",
+      "class": "hunter",
+      "baseline": {
+        "cost": 7,
+        "stats": "하수인 5/6",
+        "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비용이 높은 무작위 야수 하나를 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 6,
+        "stats": "5/6",
+        "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비싼 무작위 야수 하나를 뽑습니다."
+      },
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "5/6",
+        "effect": "내 턴에 아군 야수가 적 하수인을 처치하면 내 덱에서 그 야수보다 비싼 무작위 야수 하나를 뽑습니다."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_druid_숲의 숨결",
+      "name": "숲의 숨결",
+      "class": "druid",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "선택: 내 영웅에게 이번 턴 공격력 +2 또는 방어도 3을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "선택: 내 영웅에게 이번 턴 공격력 +2 또는 방어도 3을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_druid_숲길 수호자",
+      "name": "숲길 수호자",
+      "class": "druid",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/4",
+        "effect": "선택: 도발 또는 공격력 +1."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "선택: 도발 또는 공격력 +1."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "3/3",
+        "effect": "선택: 도발 또는 공격력 +1."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_druid_고목의 수호자",
+      "name": "고목의 수호자",
+      "class": "druid",
+      "baseline": {
+        "cost": 6,
+        "stats": "하수인 5/7",
+        "effect": "도발."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 6,
+        "stats": "5/7",
+        "effect": "선택: 도발 또는 공격력 +2."
+      },
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "5/7",
+        "effect": "선택: 도발 또는 공격력 +2."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_druid_뿌리 내리기",
+      "name": "뿌리 내리기",
+      "class": "druid",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 다음 하수인 비용 2 감소. 기본 비용 7 이상이면 카드 1장 뽑기."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴 다음 하수인 비용 2 감소. 기본 비용 7 이상이면 카드 1장 뽑기."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_druid_숲의 번성",
+      "name": "숲의 번성",
+      "class": "druid",
+      "baseline": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "선택: 2/2 나무정령 둘을 소환하거나 아군 하수인 하나에게 +3/+3을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "주문",
+        "effect": "선택: 2/2 나무정령 둘을 소환하거나 아군 하수인 하나에게 +3/+3을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_druid_계절의 수호령",
+      "name": "계절의 수호령",
+      "class": "druid",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 3/5 정령",
+        "effect": "내가 마나 수정을 얻을 때마다 +1/+1을 얻습니다. 턴 시작의 자연 증가 제외."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "elemental",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 3/5 정령",
+        "effect": "내가 마나 수정을 얻을 때마다 +1/+1을 얻습니다. 턴 시작의 자연 증가 제외."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_druid_고대 숲의 부름",
+      "name": "고대 숲의 부름",
+      "class": "druid",
+      "baseline": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "내 덱에서 비용이 7 이상인 하수인 하나를 뽑습니다. 그 카드의 비용을 (1) 감소시킵니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "내 덱에서 비용이 7 이상인 하수인 하나를 뽑습니다. 그 카드의 비용을 (1) 감소시킵니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_druid_숲의 순환",
+      "name": "숲의 순환",
+      "class": "druid",
+      "baseline": {
+        "cost": 7,
+        "stats": "주문",
+        "effect": "선택: 내 손의 하수인 하나의 비용을 (5) 감소시키거나 모든 아군 하수인에게 +2/+2를 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 7,
+        "stats": "주문",
+        "effect": "선택: 내 손의 하수인 하나의 비용을 (5) 감소시키거나 모든 아군 하수인에게 +2/+2를 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_druid_태고의 숲지기 엘로안",
+      "name": "태고의 숲지기 엘로안",
+      "class": "druid",
+      "baseline": {
+        "cost": 9,
+        "stats": "하수인 7/9",
+        "effect": "전투의 함성: 내 최대 마나 수정이 10개라면 5/5 도발 나무정령 둘을 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 9,
+        "stats": "하수인 7/9",
+        "effect": "전투의 함성: 내 최대 마나 수정이 10개라면 5/5 도발 나무정령 둘을 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_피의 계약",
+      "name": "피의 계약",
+      "class": "warlock",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 영웅에게 피해를 2 줍니다. 아군 하수인 하나에게 +2/+1을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "내 영웅에게 피해를 2 줍니다. 아군 하수인 하나에게 +2/+1을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_심연의 하수인",
+      "name": "심연의 하수인",
+      "class": "warlock",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 3/3 악마",
+        "effect": "전투의 함성: 내 영웅에게 피해를 2 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "demon",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "하수인 3/3 악마",
+        "effect": "전투의 함성: 내 영웅에게 피해를 2 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_제물의 인도자",
+      "name": "제물의 인도자",
+      "class": "warlock",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나를 처치할 수 있습니다. 그러면 +2/+2를 얻습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 4/4",
+        "effect": "전투의 함성: 다른 아군 하수인 하나를 처치할 수 있습니다. 그러면 +2/+2를 얻습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_영혼의 거래",
+      "name": "영혼의 거래",
+      "class": "warlock",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 처치합니다. 카드를 2장 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "아군 하수인 하나를 처치합니다. 카드를 2장 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_고통의 수집가",
+      "name": "고통의 수집가",
+      "class": "warlock",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/4 악마",
+        "effect": "내 턴에 내 영웅이 피해를 받을 때마다 공격력 +1을 얻습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "demon",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/4 악마",
+        "effect": "내 턴에 내 영웅이 피해를 받을 때마다 공격력 +1을 얻습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_균열의 사제",
+      "name": "균열의 사제",
+      "class": "warlock",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 2/4",
+        "effect": "내 턴에 처음으로 아군 하수인을 처치하는 내 카드의 효과가 발동하면 2/2 악마를 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 2/4",
+        "effect": "내 턴에 처음으로 아군 하수인을 처치하는 내 카드의 효과가 발동하면 2/2 악마를 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_심연의 문",
+      "name": "심연의 문",
+      "class": "warlock",
+      "baseline": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 둘을 처치합니다. 내 손에서 무작위 악마 하나를 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "아군 하수인 둘을 처치합니다. 내 손에서 무작위 악마 하나를 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_금단의 서약",
+      "name": "금단의 서약",
+      "class": "warlock",
+      "baseline": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 손의 무작위 악마 하나를 소환합니다. 그 악마의 비용만큼 내 영웅에게 피해를 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "내 손의 무작위 악마 하나를 소환합니다. 그 악마의 비용만큼 내 영웅에게 피해를 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_warlock_계약의 군주 벨카르",
+      "name": "계약의 군주 벨카르",
+      "class": "warlock",
+      "baseline": {
+        "cost": 8,
+        "stats": "하수인 7/8 악마",
+        "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 비용만큼 내 영웅의 생명력을 회복합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": {
+        "cost": 8,
+        "stats": "하수인 7/8 악마",
+        "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 기본 비용만큼 내 손의 무작위 악마 비용 감소."
+      },
+      "rarity": "전설",
+      "region": null,
+      "tribe": "demon",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 8,
+        "stats": "하수인 7/8 악마",
+        "effect": "내 턴에 처음으로 내 카드의 효과로 아군 하수인을 처치하면 그 하수인의 기본 비용만큼 내 손의 무작위 악마 비용 감소."
+      },
+      "chosen": "candidate"
+    },
+    {
+      "id": "draft_mage_비전의 파편",
+      "name": "비전의 파편",
+      "class": "mage",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해 1. 빙결되어 있다면 카드 1장 뽑기."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "적 하수인에게 피해 1. 빙결되어 있다면 카드 1장 뽑기."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_서리 수습생",
+      "name": "서리 수습생",
+      "class": "mage",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 빙결된 적 하수인 하나에게 피해 2."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 빙결된 적 하수인 하나에게 피해 2."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_비전 수호병",
+      "name": "비전 수호병",
+      "class": "mage",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 3/5",
+        "effect": "주문 공격력 +1."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 3/5",
+        "effect": "주문 공격력 +1."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_마력의 잔향",
+      "name": "마력의 잔향",
+      "class": "mage",
+      "baseline": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴에 주문을 사용했다면 3/2 정령을 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "주문",
+        "effect": "이번 턴에 주문을 사용했다면 3/2 정령을 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_서리의 장막",
+      "name": "서리의 장막",
+      "class": "mage",
+      "baseline": {
+        "cost": 3,
+        "stats": "비밀",
+        "effect": "상대가 하수인을 소환한 후 그 하수인을 빙결시키고 피해를 2 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "비밀",
+        "effect": "상대가 하수인을 소환한 후 그 하수인을 빙결시키고 피해를 2 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_룬의 기록관",
+      "name": "룬의 기록관",
+      "class": "mage",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 처음으로 비용이 3 이상인 주문을 사용하면 카드를 한 장 뽑습니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 3/3",
+        "effect": "내 턴에 처음으로 비용이 3 이상인 주문을 사용하면 카드를 한 장 뽑습니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_마력 응축",
+      "name": "마력 응축",
+      "class": "mage",
+      "baseline": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "이번 턴에 다음 주문의 비용이 (3) 감소합니다. 3/3 정령을 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 5,
+        "stats": "주문",
+        "effect": "이번 턴에 다음 주문의 비용이 (3) 감소합니다. 3/3 정령을 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_빙결의 균열",
+      "name": "빙결의 균열",
+      "class": "mage",
+      "baseline": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 적 하수인에게 피해를 3 줍니다. 빙결된 적 하수인에게는 대신 피해를 6 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 적 하수인에게 피해를 3 줍니다. 빙결된 적 하수인에게는 대신 피해를 6 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_mage_별의 설계자 이레온",
+      "name": "별의 설계자 이레온",
+      "class": "mage",
+      "baseline": {
+        "cost": 8,
+        "stats": "하수인 6/7",
+        "effect": "내 턴에 처음으로 비용이 5 이상인 주문을 사용하면 그 주문의 기본 비용과 같은 공격력과 생명력을 가진 정령을 소환합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 8,
+        "stats": "하수인 6/7",
+        "effect": "내 턴에 처음으로 비용이 5 이상인 주문을 사용하면 그 주문의 기본 비용과 같은 공격력과 생명력을 가진 정령을 소환합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_빛의 손길",
+      "name": "빛의 손길",
+      "class": "priest",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "하수인 하나의 생명력을 4 회복합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "하수인 하나의 생명력을 4 회복합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_성소의 수행자",
+      "name": "성소의 수행자",
+      "class": "priest",
+      "baseline": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나의 생명력을 2 회복합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 2,
+        "stats": "하수인 2/3",
+        "effect": "전투의 함성: 피해를 입은 아군 하수인 하나의 생명력을 2 회복합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_빛의 파수꾼",
+      "name": "빛의 파수꾼",
+      "class": "priest",
+      "baseline": {
+        "cost": 4,
+        "stats": "하수인 3/5",
+        "effect": "도발. 내 턴에 이 하수인이 회복될 때마다 이번 턴 공격력 +2."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "기본",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 4,
+        "stats": "하수인 3/5",
+        "effect": "도발. 내 턴에 이 하수인이 회복될 때마다 이번 턴 공격력 +2."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_신앙의 결속",
+      "name": "신앙의 결속",
+      "class": "priest",
+      "baseline": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "아군 하수인 생명력 +2. 이미 피해를 입었다면 생명력 2 회복."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 1,
+        "stats": "주문",
+        "effect": "아군 하수인 생명력 +2. 이미 피해를 입었다면 생명력 2 회복."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_그림자의 속삭임",
+      "name": "그림자의 속삭임",
+      "class": "priest",
+      "baseline": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 피해를 2 줍니다. 내 손에 그 하수인의 복사본을 가져옵니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "일반",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "적 하수인 하나에게 피해를 2 줍니다. 내 손에 그 하수인의 복사본을 가져옵니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_빛의 증인",
+      "name": "빛의 증인",
+      "class": "priest",
+      "baseline": {
+        "cost": 3,
+        "stats": "하수인 2/4",
+        "effect": "내 턴에 다른 아군 하수인의 생명력을 회복할 때마다 그 하수인에게 공격력 +1을 부여합니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "하수인 2/4",
+        "effect": "내 턴에 다른 아군 하수인의 생명력을 회복할 때마다 그 하수인에게 공격력 +1을 부여합니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_영혼의 교환",
+      "name": "영혼의 교환",
+      "class": "priest",
+      "baseline": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "아군 하수인 하나와 적 하수인 하나의 현재 생명력을 서로 바꿉니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "희귀",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 3,
+        "stats": "주문",
+        "effect": "아군 하수인 하나와 적 하수인 하나의 현재 생명력을 서로 바꿉니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_성역의 기적",
+      "name": "성역의 기적",
+      "class": "priest",
+      "baseline": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 아군 하수인의 생명력을 모두 회복합니다. 실제 회복량만큼 무작위 적 하수인에게 피해를 1씩 줍니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "영웅",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 6,
+        "stats": "주문",
+        "effect": "모든 아군 하수인의 생명력을 모두 회복합니다. 실제 회복량만큼 무작위 적 하수인에게 피해를 1씩 줍니다."
+      },
+      "chosen": "baseline"
+    },
+    {
+      "id": "draft_priest_새벽의 대사제 세리온",
+      "name": "새벽의 대사제 세리온",
+      "class": "priest",
+      "baseline": {
+        "cost": 7,
+        "stats": "하수인 4/8",
+        "effect": "내 턴에 처음으로 아군 하수인의 생명력을 모두 회복시키면 그 하수인의 공격력을 생명력과 같게 만듭니다."
+      },
+      "approvedCorrection": false,
+      "candidate": null,
+      "rarity": "전설",
+      "region": null,
+      "tribe": "none",
+      "status": "CONFIRMED",
+      "combat": {
+        "cost": 7,
+        "stats": "하수인 4/8",
+        "effect": "내 턴에 처음으로 아군 하수인의 생명력을 모두 회복시키면 그 하수인의 공격력을 생명력과 같게 만듭니다."
+      },
+      "chosen": "baseline"
+    }
+  ],
+  "tower_mage": {
+    "cost": 3,
+    "attack": 2,
+    "health": 4,
+    "spellPower": 1,
+    "bind": false
+  }
+}

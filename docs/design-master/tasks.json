@@ -6106,7 +6106,9 @@
         "sourceBase": "2d56606",
         "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
         "state": "IN_PROGRESS"
-      }
+      },
+      "finalApproval": "T207 · D476 후속 승인. 9지역 수집을 모두 마친 뒤 기존 상대와 재대결할 수 있다. 공용 카드를 중복 지급하지 않고 직업 XP와 5승 퀘스트, 5분 대기 시간은 기존 규칙을 유지한다.",
+      "next": "후보 구현·검증 및 전체 통합 이후 정식 배포"
     },
     {
       "id": "T208",
@@ -6461,7 +6463,9 @@
         "sourceBase": "2d56606",
         "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
         "state": "IN_PROGRESS"
-      }
+      },
+      "finalApproval": "T227 · D500 후속 승인. [94종 개별 사양](cards/t227-final-94.json)은 변경안 15종과 나머지 기준안 79종을 적용한다. 그물추 투척병 tower_mage는 3코 2/4 주문 공격력 +1을 적용한다. 이전 경기 판본은 유지한다.",
+      "next": "후보 구현·검증 및 전체 통합 이후 정식 배포"
     },
     {
       "id": "T228",
@@ -6520,7 +6524,7 @@
       },
       "assignee": "개발장 1",
       "designBase": "4eb9cc1",
-      "next": "D504 카드별 배치·표시명·원화 검토 및 나머지 카드풀과의 통합 후 배포",
+      "next": "후보 구현·검증 및 전체 통합 이후 정식 배포",
       "basicFollowup": {
         "statusRecord": "I275",
         "sourceCommit": "070ce9bc0037a1ad85673fdca279ab4170e0b163",
@@ -6549,7 +6553,8 @@
         "sourceBase": "2d56606",
         "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
         "state": "IN_PROGRESS"
-      }
+      },
+      "finalApproval": "T230 · D504 후속 승인. [198종 지역 검토표](verification/t221-neutral-original-review/playtest-477/regional/README.md)의 배치, 표시명 10종, 원화를 그대로 승인했다."
     }
   ]
 }
