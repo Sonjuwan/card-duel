@@ -80,7 +80,7 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     }
     for(const family of ['priest','warlock','rogue']){
       const item=page.locator('.regional-collection [data-card-art-id^="draft_'+family+'_"]').first();
-      await item.evaluate(el=>el.scrollIntoView({block:'center'}));
+      await item.evaluate(el=>el.closest('.battle-card').scrollIntoView({block:'center'}));
       await shot(family);
     }
     const selected=page.locator('.regional-collection [data-preview-card="draft_priest_그림자의 속삭임"]');
@@ -90,7 +90,8 @@ for(const [width,height] of [[1280,800],[844,390],[640,300]]){
     assert.match(await detail.innerText(),/그림자의 속삭임/);
     await shot('expanded');
     await click(detail.getByRole('button',{name:'닫기'}));
-    await all.last().scrollIntoViewIfNeeded();
+    await all.last().evaluate(el=>el.closest('.battle-card').scrollIntoView({block:'end'}));
+    assert.ok(await all.last().evaluate(el=>el.closest('.battle-card').getBoundingClientRect().bottom<=el.closest('.regional-collection').getBoundingClientRect().bottom+1));
     await shot('all');
     const clipped=await all.evaluateAll(els=>els.filter(el=>[...el.closest('.battle-card').querySelectorAll('.card-name,.card-copy')].some(text=>
       text.scrollWidth>text.clientWidth+1||text.scrollHeight>text.clientHeight+1)).map(el=>el.dataset.cardArtId));
