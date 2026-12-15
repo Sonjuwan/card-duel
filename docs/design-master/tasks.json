@@ -6108,7 +6108,8 @@
         "state": "IN_PROGRESS"
       },
       "finalApproval": "T207 · D476 후속 승인. 9지역 수집을 모두 마친 뒤 기존 상대와 재대결할 수 있다. 공용 카드를 중복 지급하지 않고 직업 XP와 5승 퀘스트, 5분 대기 시간은 기존 규칙을 유지한다.",
-      "next": "후보 구현·검증 및 전체 통합 이후 정식 배포"
+      "next": "후보 구현·검증 및 전체 통합 이후 정식 배포",
+      "randomRematch": "T207·T230 후속 확정. 모험 9지역 공용 198종 수집 후에는 기존 상대 전체에서 무작위로 다시 매칭한다. 재대결에서는 공용 카드를 중복 지급하지 않는다. 직업 XP·5승 및 5분 대기는 유지한다."
     },
     {
       "id": "T208",
@@ -6554,7 +6555,8 @@
         "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
         "state": "IN_PROGRESS"
       },
-      "finalApproval": "T230 · D504 후속 승인. [198종 지역 검토표](verification/t221-neutral-original-review/playtest-477/regional/README.md)의 배치, 표시명 10종, 원화를 그대로 승인했다."
+      "finalApproval": "T230 · D504 후속 승인. [198종 지역 검토표](verification/t221-neutral-original-review/playtest-477/regional/README.md)의 배치, 표시명 10종, 원화를 그대로 승인했다.",
+      "randomRematch": "T207·T230 후속 확정. 모험 9지역 공용 198종 수집 후에는 기존 상대 전체에서 무작위로 다시 매칭한다. 재대결에서는 공용 카드를 중복 지급하지 않는다. 직업 XP·5승 및 5분 대기는 유지한다."
     }
   ]
 }
