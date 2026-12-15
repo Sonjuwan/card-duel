@@ -6098,6 +6098,14 @@
         "release": "1c4f68a5dc7e202c22a565230884203753621863ed1d7b07a605a095efced0ac",
         "statusRecord": "I273",
         "evidence": "verification/2026-12-13/v0413-non-ai/README.md"
+      },
+      "collectionReadiness": {
+        "assignee": "개발장 1",
+        "branch": "codex/t230-regional-198-playtest",
+        "designBase": "779d77a",
+        "sourceBase": "2d56606",
+        "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
+        "state": "IN_PROGRESS"
       }
     },
     {
@@ -6445,6 +6453,14 @@
         "sourceCommit": "0ab30823ff33067dfd10a9059946867cb9ca5e27",
         "evidence": "verification/t221-neutral-original-review/playtest-477/README.md",
         "deployed": false
+      },
+      "collectionReadiness": {
+        "assignee": "개발장 1",
+        "branch": "codex/t230-regional-198-playtest",
+        "designBase": "779d77a",
+        "sourceBase": "2d56606",
+        "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
+        "state": "IN_PROGRESS"
       }
     },
     {
@@ -6525,6 +6541,14 @@
         "sourceCommit": "2d56606837bae90730c524f331fc59a97f0075a0",
         "evidence": "verification/t221-neutral-original-review/playtest-477/regional/README.md",
         "deployed": false
+      },
+      "collectionReadiness": {
+        "assignee": "개발장 1",
+        "branch": "codex/t230-regional-198-playtest",
+        "designBase": "779d77a",
+        "sourceBase": "2d56606",
+        "scope": "기본·지역·직업 획득 경로와 9지역 완주 뒤 직업 보상 도달 여부, 571장 배포 조건 대조",
+        "state": "IN_PROGRESS"
       }
     }
   ]
